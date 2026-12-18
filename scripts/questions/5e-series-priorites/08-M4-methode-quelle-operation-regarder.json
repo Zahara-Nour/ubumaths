@@ -1,0 +1,189 @@
+{
+	"id": "ff6d7168-e147-41d0-95ce-48af7c4857ee",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires > écriture d'une expression",
+		"point": "5-006"
+	},
+	"title": "Méthode : quelle opération regarder pour nommer un calcul",
+	"description": "Choix : pour nommer un calcul on regarde la dernière opération effectuée ; pièges : la première écrite, celle entre parenthèses, la prioritaire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour dire si ${{a}} \\times ({{b}} - {{c}})$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La première opération écrite.\n- L'opération entre parenthèses.\n- L'opération la plus prioritaire.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul porte le nom de sa dernière opération.",
+					"On calcule d'abord ${{b}} - {{c}}$, et la dernière opération est la multiplication : c'est un produit."
+				]
+			},
+			"hint": "Dans quel ordre calcule-t-on ? Quelle opération vient en dernier ?"
+		},
+		{
+			"statement": "Pour dire si ${{a}} + {{b}} \\div {{c}}$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La dernière opération écrite.\n- La première opération écrite.\n- L'opération la plus prioritaire.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c*k}}"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul porte le nom de sa dernière opération.",
+					"On calcule d'abord ${{b}} \\div {{c}}$, et la dernière opération est l'addition : c'est une somme."
+				]
+			},
+			"hint": "Dans quel ordre calcule-t-on ? Quelle opération vient en dernier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dernière effectuée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : première écrite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre parenthèses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la plus prioritaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dernière effectuée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "4",
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernière écrite",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "4",
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : première écrite",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "4",
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la plus prioritaire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "4",
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

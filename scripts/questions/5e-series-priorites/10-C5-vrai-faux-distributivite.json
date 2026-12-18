@@ -1,0 +1,233 @@
+{
+	"id": "03a4793c-1a2c-4ee1-8876-cba3d01bde87",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > distributivité",
+		"point": "5-008"
+	},
+	"title": "Cours : vrai ou faux sur la distributivité",
+	"description": "Vrai ou faux : k × (a + b) ≠ k × a + b ; a × b + a × c = a × (b + c) ; a × 99 = a × 100 − a ; a × b + a × c ≠ a × (b × c)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{b}} + {{c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le facteur ${{a}}$ doit multiplier **chaque** terme de la parenthèse.",
+					"${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{b}} + {{a}} \\times {{c}}$, ce qui n'est pas ${{a}} \\times {{b}} + {{c}}$."
+				]
+			},
+			"hint": "Le facteur de la parenthèse multiplie-t-il tous les termes ?"
+		},
+		{
+			"statement": "${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times {{eval:b+c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On factorise : le facteur commun ${{a}}$ multiplie la somme ${{b}} + {{c}}$.",
+					"${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{eval:b+c}}$."
+				]
+			},
+			"hint": "Quel facteur est commun aux deux produits ?"
+		},
+		{
+			"statement": "${{a}} \\times 99 = {{a}} \\times 100 - {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$99 = 100 - 1$, donc ${{a}} \\times 99 = {{a}} \\times (100 - 1)$.",
+					"${{a}} \\times (100 - 1) = {{a}} \\times 100 - {{a}} \\times 1 = {{a}} \\times 100 - {{a}}$."
+				]
+			},
+			"hint": "Écris $99$ comme une différence."
+		},
+		{
+			"statement": "${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times {{eval:b*c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["b+c!=b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On factorise : le facteur commun ${{a}}$ multiplie la **somme** ${{b}} + {{c}}$, pas le produit.",
+					"${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times {{eval:b+c}}$, et ${{eval:b+c}} \\neq {{eval:b*c}}$."
+				]
+			},
+			"hint": "Après avoir factorisé, que reste-t-il dans la parenthèse : une somme ou un produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

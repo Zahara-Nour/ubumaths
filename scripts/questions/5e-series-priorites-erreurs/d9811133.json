@@ -1,0 +1,594 @@
+{
+	"id": "d9811133-1a11-4fc8-86f7-cc391654a463",
+	"title": "Traduire un problème en une seule expression",
+	"description": "Écrire en une seule expression, sans l'effectuer, le calcul qui résout un problème : 3 × 2 + 1, 2 × 3 + 3 × 5, 40 − 3 × 7 ; (8 + 6) × 5 quand l'énoncé impose de calculer une journée d'abord",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{b}}+{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times({{b}}+{{c}})",
+							"message": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.",
+							"label": "Parenthèses mal placées"
+						},
+						{
+							"answer": "{{if:((a*b)-(a*b+c))*((a*b)-(a*(b+c)))!=0|{{a}}\\times{{b}}|{{a}}\\times({{b}}+{{c}})}}",
+							"message": "{{if:((a*b)-(a*b+c))*((a*b)-(a*(b+c)))!=0|Il manque une opération de l'énoncé : écris-la à la suite des autres.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Dernier achat oublié"
+						},
+						{
+							"answer": "{{if:((a+b+c)-(a*b+c))*((a+b+c)-(a*(b+c)))*((a+b+c)-(a*b))!=0|{{a}}+{{b}}+{{c}}|{{a}}\\times({{b}}+{{c}})}}",
+							"message": "{{if:((a+b+c)-(a*b+c))*((a+b+c)-(a*(b+c)))*((a+b+c)-(a*b))!=0|Tu as tout additionné : relis l'énoncé, une opération est une multiplication.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Léo achète ${{a}}$ cahiers à ${{b}}~\\unit{€}$ l'un et un stylo à ${{c}}~\\unit{€}$. On cherche le prix payé.\n\nÉcris le calcul en **une seule expression**, sans l'effectuer.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Une seule expression.** On écrit tout le calcul en une ligne, sans l'effectuer. La multiplication est prioritaire sur l'addition et la soustraction ; des **parenthèses** obligent à faire un calcul en premier.",
+					"Prix des cahiers : ${{a}} \\times {{b}}$ ; on ajoute le stylo. La multiplication se fait d'abord, pas besoin de parenthèses :",
+					"$$\\textcolor{{{color:primary.0}}}{{{a}} \\times {{b}} + {{c}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{b}}+{{c}}\\times{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{b}}+{{c}}+{{d}}",
+							"message": "Tu as tout additionné : relis l'énoncé, une opération est une multiplication.",
+							"label": "Second produit lu comme une somme"
+						},
+						{
+							"answer": "{{if:((a*b)-(a*b+c*d))*((a*b)-(a*b+c+d))!=0|{{a}}\\times{{b}}|{{a}}\\times{{b}}+{{c}}+{{d}}}}",
+							"message": "{{if:((a*b)-(a*b+c*d))*((a*b)-(a*b+c+d))!=0|Il manque une opération de l'énoncé : écris-la à la suite des autres.|Tu as tout additionné : relis l'énoncé, une opération est une multiplication.}}",
+							"label": "Second achat oublié"
+						},
+						{
+							"answer": "{{if:(((a*b+c)*d)-(a*b+c*d))*(((a*b+c)*d)-(a*b+c+d))*(((a*b+c)*d)-(a*b))!=0|({{a}}\\times{{b}}+{{c}})\\times{{d}}|{{a}}\\times{{b}}+{{c}}+{{d}}}}",
+							"message": "{{if:(((a*b+c)*d)-(a*b+c*d))*(((a*b+c)*d)-(a*b+c+d))*(((a*b+c)*d)-(a*b))!=0|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.|Tu as tout additionné : relis l'énoncé, une opération est une multiplication.}}",
+							"label": "Calcul de gauche à droite"
+						}
+					]
+				}
+			],
+			"statement": "Au marché, Nora achète ${{a}}~\\unit{kg}$ de pommes à ${{b}}~\\unit{€}$ le kilogramme et ${{c}}$ melons à ${{d}}~\\unit{€}$ l'un. On cherche le prix payé.\n\nÉcris le calcul en **une seule expression**, sans l'effectuer.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["a!=c"],
+			"correction": {
+				"steps": [
+					"**Une seule expression.** On écrit tout le calcul en une ligne, sans l'effectuer. La multiplication est prioritaire sur l'addition et la soustraction ; des **parenthèses** obligent à faire un calcul en premier.",
+					"Pommes : ${{a}} \\times {{b}}$ ; melons : ${{c}} \\times {{d}}$ ; on ajoute les deux prix. Les multiplications se font d'abord :",
+					"$$\\textcolor{{{color:primary.0}}}{{{a}} \\times {{b}} + {{c}} \\times {{d}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}-{{b}}\\times{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}-{{b}})\\times{{c}}",
+							"message": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.",
+							"label": "Parenthèses mal placées"
+						},
+						{
+							"answer": "{{if:((b*c-a)-(a-b*c))*((b*c-a)-((a-b)*c))!=0|{{b}}\\times{{c}}-{{a}}|({{a}}-{{b}})\\times{{c}}}}",
+							"message": "{{if:((b*c-a)-(a-b*c))*((b*c-a)-((a-b)*c))!=0|Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{if:((a-b-c)-(a-b*c))*((a-b-c)-((a-b)*c))*((a-b-c)-(b*c-a))!=0|{{a}}-{{b}}-{{c}}|({{a}}-{{b}})\\times{{c}}}}",
+							"message": "{{if:((a-b-c)-(a-b*c))*((a-b-c)-((a-b)*c))*((a-b-c)-(b*c-a))!=0|Tu as tout additionné : relis l'énoncé, une opération est une multiplication.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Multiplication lue comme une soustraction"
+						}
+					]
+				}
+			],
+			"statement": "Inès a ${{a}}~\\unit{€}$. Elle achète ${{b}}$ places de cinéma à ${{c}}~\\unit{€}$ l'une. On cherche ce qui lui reste.\n\nÉcris le calcul en **une seule expression**, sans l'effectuer.\n\n$?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "30|40|50"
+				}
+			],
+			"conditions": ["b*c<a"],
+			"correction": {
+				"steps": [
+					"**Une seule expression.** On écrit tout le calcul en une ligne, sans l'effectuer. La multiplication est prioritaire sur l'addition et la soustraction ; des **parenthèses** obligent à faire un calcul en premier.",
+					"Prix des places : ${{b}} \\times {{c}}$ ; on l'enlève à ${{a}}$. La multiplication se fait d'abord :",
+					"$$\\textcolor{{{color:primary.0}}}{{{a}} - {{b}} \\times {{c}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}+{{b}})\\times{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{b}}\\times{{c}}",
+							"message": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{if:((a+b+c)-((a+b)*c))*((a+b+c)-(a+b*c))!=0|{{a}}+{{b}}+{{c}}|{{a}}+{{b}}\\times{{c}}}}",
+							"message": "{{if:((a+b+c)-((a+b)*c))*((a+b+c)-(a+b*c))!=0|Tu as tout additionné : relis l'énoncé, une opération est une multiplication.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Multiplication lue comme une addition"
+						},
+						{
+							"answer": "{{if:((a*c+b)-((a+b)*c))*((a*c+b)-(a+b*c))*((a*c+b)-(a+b+c))!=0|{{a}}\\times{{c}}+{{b}}|{{a}}+{{b}}\\times{{c}}}}",
+							"message": "{{if:((a*c+b)-((a+b)*c))*((a*c+b)-(a+b*c))*((a*c+b)-(a+b+c))!=0|Tu as mélangé les nombres de l'énoncé : reprends-les dans l'ordre où ils sont donnés.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Un seul des deux nombres multiplié"
+						}
+					]
+				}
+			],
+			"statement": "Chaque jour, Tom lit ${{a}}$ pages le matin et ${{b}}$ pages le soir. Il calcule **d'abord** le nombre de pages lues en un jour, **puis** le nombre de pages lues en ${{c}}$ jours.\n\nÉcris le calcul de Tom en **une seule expression**, sans l'effectuer.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "5..15"
+				},
+				{
+					"name": "c",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"**Une seule expression.** On écrit tout le calcul en une ligne, sans l'effectuer. La multiplication est prioritaire sur l'addition et la soustraction ; des **parenthèses** obligent à faire un calcul en premier.",
+					"Tom calcule d'abord une journée : ${{a}} + {{b}}$ pages ; puis ${{c}}$ jours, ${{c}}$ fois plus. L'addition doit se faire **d'abord** : il faut des parenthèses.",
+					"$$\\textcolor{{{color:primary.0}}}{({{a}} + {{b}}) \\times {{c}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3\\times2+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "3 × 2 + 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1+3\\times2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "1 + 3 × 2 (ordre changé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2\\times3+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "2 × 3 + 1 (ordre changé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(3\\times2)+1"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "(3 × 2) + 1 : parenthèses superflues",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "Erreur : la valeur 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6+1"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "Erreur : 6 + 1 (calcul commencé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3\\times(2+1)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"description": "Erreur : 3 × (2 + 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2\\times3+3\\times5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"description": "2 × 3 + 3 × 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2\\times3+3+5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "5"
+			},
+			"description": "Erreur : 2 × 3 + 3 + 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["40-3\\times7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "40 − 3 × 7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(40-3)\\times7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : (40 − 3) × 7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3\\times7-40"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : 3 × 7 − 40",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(8+6)\\times5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "(8 + 6) × 5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5\\times(6+8)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "5 × (6 + 8) (ordre changé)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["8+6\\times5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "Erreur : 8 + 6 × 5 (parenthèses oubliées)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["8\\times5+6\\times5"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "Autre démarche que celle de Tom : 8 × 5 + 6 × 5 (forme refusée)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (Parenthèses mal placées) : 2\\times(3+2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2\\times(3+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Dernier achat oublié) : 2\\times3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2\\times3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une opération de l'énoncé : écris-la à la suite des autres."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 2+3+2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2+3+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout additionné : relis l'énoncé, une opération est une multiplication."
+			}
+		},
+		{
+			"description": "Erreur prévue (Second produit lu comme une somme) : 2\\times2+3+3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "3"
+			},
+			"answers": ["2\\times2+3+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout additionné : relis l'énoncé, une opération est une multiplication."
+			}
+		},
+		{
+			"description": "Erreur prévue (Second achat oublié) : 2\\times2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "3"
+			},
+			"answers": ["2\\times2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une opération de l'énoncé : écris-la à la suite des autres."
+			}
+		},
+		{
+			"description": "Erreur prévue (Calcul de gauche à droite) : (2\\times2+3)\\times3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "3"
+			},
+			"answers": ["(2\\times2+3)\\times3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses mal placées) : (30-2)\\times5",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["(30-2)\\times5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Soustraction à l'envers) : 2\\times5-30",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2\\times5-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une soustraction) : 30-2-5",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["30-2-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout additionné : relis l'énoncé, une opération est une multiplication."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses oubliées) : 5+6\\times3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["5+6\\times3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 5+6+3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["5+6+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout additionné : relis l'énoncé, une opération est une multiplication."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul des deux nombres multiplié) : 5\\times3+6",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "3"
+			},
+			"answers": ["5\\times3+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mélangé les nombres de l'énoncé : reprends-les dans l'ordre où ils sont donnés."
+			}
+		}
+	]
+}

@@ -1,0 +1,181 @@
+{
+	"id": "6582a056-9acb-4678-bb61-089a0135be51",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "5-003"
+	},
+	"title": "Cours : vrai ou faux sur la division par un décimal",
+	"description": "Vrai ou faux : 7,2 ÷ 0,9 = 72 ÷ 9 ; diviser par 0,5 donne un nombre plus petit ; 6 ÷ 0,1 = 0,6",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{x}} \\div {{y}} = {{eval:d*q}} \\div {{d}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:d*q/10;d}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{eval:d/10;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie le dividende **et** le diviseur par $10$ : le quotient ne change pas.",
+					"${{x}} \\div {{y}} = {{eval:d*q}} \\div {{d}} = {{q}}$."
+				]
+			},
+			"hint": "Multiplier les deux nombres par $10$ change-t-il le quotient ?"
+		},
+		{
+			"statement": "Diviser un nombre par ${{y}}$ donne un nombre plus petit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "y",
+					"expression": "{{eval:d/10;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par un nombre plus petit que $1$ donne un nombre **plus grand**.",
+					"Par exemple, $6 \\div {{y}} = {{eval:60/d}}$, et ${{eval:60/d}}$ est plus grand que $6$."
+				]
+			},
+			"hint": "Essaie avec $6 \\div {{y}}$ : combien de fois ${{y}}$ tient-il dans $6$ ?"
+		},
+		{
+			"statement": "${{n}} \\div {{eval:1/u;d}} = {{eval:n/u;d}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:j==1|10|100}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par ${{eval:1/u;d}}$, c'est multiplier par ${{u}}$.",
+					"${{n}} \\div {{eval:1/u;d}} = {{n}} \\times {{u}} = {{eval:n*u}}$, pas ${{eval:n/u;d}}$."
+				]
+			},
+			"hint": "Combien de fois ce petit nombre tient-il dans $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "9",
+				"q": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6",
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
