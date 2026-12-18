@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, découpage validé._
+_Mis à jour le 2026-12-18, PR #4224 (répartition des points) mergée._
 
-- **État** : 15 modèles `5` créés en prod (`draft`, ids au § Création) ; répartition des points proposée ·
-  **Prochaine action** : migration de répartition (worktree `cinquieme-points`) · **En attente de David** :
-  validation 2 (répartition) et question d’accès · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `5` créés en prod (`draft`) ; migration `20261218055828_chapter_template_points_5e` mergée
+  (PR #4224), pas encore appliquée · **Prochaine action** : après le `db:migrate`, vérifier 143 points reliés,
+  ajouter le tableau « Chapitres de l’année » et « Préparations à revoir », puis `/series-chapitre 5` ·
+  **En attente de David** : `pnpm db:migrate` depuis `../ubumaths-wt-cinquieme-migrate` (pousse aussi
+  `20261218055024`, rangement de l’indépendance 1re G, mergée) · **Pièges en cours** : modèles sans classe liée ·
+  **Worktree / branche** : `../ubumaths-wt-cinquieme-migrate` (détaché, pour le `db:migrate`).
 
 ---
 
@@ -119,7 +122,11 @@ celui des modèles de 6e, ordre porté par `created_at` (2026-12-18 09:00:01 →
 Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
 n'est pas liée.
 
-## Répartition des points (proposée le 2026-12-18, en attente de validation)
+## Répartition des points (validée par David le 2026-12-18)
+
+Migration `20261218055828_chapter_template_points_5e.sql` : simulée en prod (lecture seule : 143 points, 0 sans
+chapitre, 0 code ni rubrique inconnus), jouée en local dans une transaction annulée (rien à relier).
+`security-auditor` sans finding. PR #4224 mergée.
 
 Rubriques entières → chapitre : Nombres rationnels → 7 · Proportionnalité → 8 · Parallélogrammes → 9 ·
 Puissances → 10 (sauf 5-033) · Statistiques + Probabilités → 12 · Fonctions → 14 · Représentation de l'espace (et
@@ -151,5 +158,5 @@ graphiquement la proportionnalité, ch. 14 ↔ ch. 8) ; 5-114 (graphique cartés
 
 Contrôle : 14 + 13 + 4 + 7 + 3 + 14 + 4 + 9 + 10 + 5 + 14 + 21 + 5 + 11 + 9 = 143 points.
 
-Question d'accès de la migration (à trancher par David) : `chapter_template_points` n'est lu que par l'admin et
+Question d’accès de la migration (tranchée par David) : `chapter_template_points` n'est lu que par l'admin et
 par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne perd de lecture.
