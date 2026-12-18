@@ -314,13 +314,13 @@ describe('Environment validation', () => {
 			const schema = z.object({
 				PUBLIC_SUPABASE_URL: z.string().url(),
 				PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
-				SESSION_SECRET: z.string().min(32)
+				CRON_SECRET: z.string().min(16)
 			});
 
 			const result = schema.safeParse({
 				PUBLIC_SUPABASE_URL: 'invalid-url',
 				// Missing PUBLIC_SUPABASE_ANON_KEY
-				SESSION_SECRET: 'short'
+				CRON_SECRET: 'short'
 			});
 
 			expect(result.success).toBe(false);
