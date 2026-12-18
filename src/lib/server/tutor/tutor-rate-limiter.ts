@@ -559,9 +559,9 @@ export async function incrementTutorUsage(userId: string, exerciseId?: string): 
 	try {
 		// Helper to atomically increment a rate limit entry using RPC
 		// This prevents TOCTOU race conditions by using a single atomic operation
-		// Note: The function is defined in migration 20251227160535_atomic_rate_limit_increment.sql
+		// Note: The function is defined in 20260616220000_baseline_schema.sql
 		const incrementEntry = async (key: string, expiresAt: Date) => {
-			// Type assertion needed until database types are regenerated after migration
+			// Transtypage inutile (increment_rate_limit est typé), laissé : tuteur suspendu
 			const { error } = await (supabase.rpc as CallableFunction)('increment_rate_limit', {
 				p_key: key,
 				p_expires_at: expiresAt.toISOString()

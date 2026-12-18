@@ -20,7 +20,7 @@
 	import { isInsideRestriction } from '#lib/grapheur/restriction.ts';
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
-	// L'instance de l'atelier qui nous contient, ou celle par défaut.
+	// L'instance de l'atelier qui nous contient (aucun repli : grapheur-context.ts).
 	const grapheurStore = useGrapheurStore();
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import type { Point } from '#lib/geometry-core/viewport/index.ts';

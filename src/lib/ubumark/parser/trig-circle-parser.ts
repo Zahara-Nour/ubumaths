@@ -25,7 +25,7 @@
  *
  * Point à placer (une question) : `placer: M = 2*pi/3 ; N = -pi/4`, chaque point
  * sur un cran de π/12 ; `case: N` est posée par le générateur
- * (`docs/wip/cercle-trotteuse-progress.md` § 4).
+ * (`docs/archive/wip/cercle-trotteuse-progress.md` § 4).
  * Corrigé imprimé (outil 24) : `solution: oui` avec `placer:` dessine les points justes,
  * en vert, sur le cercle à crans ; ni geste ni case (un tel cercle n'est pas « à placer »).
  *

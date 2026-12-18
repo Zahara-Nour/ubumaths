@@ -3,7 +3,7 @@
  * =====================
  *
  * Motif évolutif à continuer (chantier `outil-motif-suivant`, journal
- * `docs/wip/outil-motif-suivant-progress.md`, outil n° 72). L'auteur dessine toutes les
+ * `docs/archive/wip/outil-motif-suivant-progress.md`, outil n° 72). L'auteur dessine toutes les
  * étapes ; la DERNIÈRE est celle que l'élève construit dans une grille vide (jetons à poser,
  * allumettes entre des points, hauteurs des piles de cubes sur une vue de dessus). Juste à une
  * translation près.

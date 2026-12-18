@@ -1,6 +1,6 @@
 /**
  * Question à étiquettes à ranger (` ```ranger `, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 21, 22)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 21, 22)
  *
  * Une case par place (note partielle). Le prof écrit les étiquettes dans le bon
  * ordre ; le tirage les mélange et l'énoncé de l'instance ne garde que l'ordre

@@ -4,7 +4,7 @@
  *
  * L'élève pose les DEUX aiguilles, indépendantes (pas de remontoir : l'erreur
  * « petite aiguille pile sur le 9 à 9 h 45 » reste possible), chacune sur l'un
- * des 60 crans du cadran (chantier `docs/wip/reponses-a-placer-progress.md`
+ * des 60 crans du cadran (chantier `docs/archive/wip/reponses-a-placer-progress.md`
  * § 13, 14).
  *
  * - Réponse de la case : `"47 25"` (cran de la petite aiguille, puis de la
@@ -14,7 +14,7 @@
  *   être pile sur l'heure si minutes = 0, strictement entre deux heures sinon ;
  *   le juge accepte aussi le cran de sa vraie place (`trueHourTick`).
  *
- * Trotteuse (chantier `docs/wip/cercle-trotteuse-progress.md`) : une heure à
+ * Trotteuse (chantier `docs/archive/wip/cercle-trotteuse-progress.md`) : une heure à
  * secondes (`placer: 9 h 25 min 40 s`) ajoute une TROISIÈME aiguille, jugée à la
  * seconde exacte ; réponse `"47 25 40"`, réponse attendue `"9 h 25 min 40 s"`.
  * Sans secondes, rien ne change.

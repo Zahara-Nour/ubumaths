@@ -3,7 +3,7 @@
  * ================================================
  *
  * L'élève pose UN point sur une graduation (chantier
- * `docs/wip/reponses-a-placer-progress.md` § 4, 6). Une graduation se désigne
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 4, 6). Une graduation se désigne
  * par son rang k (0 = `start`) ; sa réponse s'écrit par `placerAnswer`, la même
  * fonction pour la réponse attendue et pour celle de l'élève : le juge ordinaire
  * les compare sans souci d'écriture (`placer: 0.75` ou `3/4`, même réponse).

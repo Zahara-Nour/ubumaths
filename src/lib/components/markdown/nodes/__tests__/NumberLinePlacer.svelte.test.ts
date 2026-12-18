@@ -1,5 +1,5 @@
 /**
- * Droite graduée à placer à l'écran (phase 0 : `docs/wip/reponses-a-placer-progress.md` § 4, 6)
+ * Droite graduée à placer à l'écran (phase 0 : `docs/archive/wip/reponses-a-placer-progress.md` § 4, 6)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

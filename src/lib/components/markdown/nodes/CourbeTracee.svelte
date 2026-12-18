@@ -3,7 +3,7 @@
 	============================================================================
 
 	L'élève trace la courbe d'une fonction en posant ses points sur les nœuds de la
-	grille (outil 60, `docs/wip/outil-courbe-gestes-progress.md`) ; ils se relient de
+	grille (outil 60, `docs/archive/wip/outil-courbe-gestes-progress.md`) ; ils se relient de
 	gauche à droite par une ligne brisée, redessinée à chaque point.
 
 	- Toucher le repère pose un point sur le nœud le plus proche ; un point déjà posé

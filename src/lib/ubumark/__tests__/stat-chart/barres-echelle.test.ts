@@ -1,6 +1,6 @@
 /**
  * Échelle choisie par l'élève (` ```barres ` + `axe: à choisir`, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 24, 25)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 24, 25)
  *
  * L'axe a 10 graduations sans nombres ; l'élève choisit ce que vaut une
  * graduation parmi 1, 2, 5, 10, puis construit toutes les barres. Juste : la

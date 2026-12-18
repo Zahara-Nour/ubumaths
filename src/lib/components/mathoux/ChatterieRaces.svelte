@@ -4,7 +4,7 @@
 	 * l'élève et la vue du professeur.
 	 *
 	 * « Faire grandir » (v1.1) : chaque Mathou né mène à un Entraînement sur sa
-	 * notion (catégories calculées au serveur, lien construit ici) ; un Mathou endormi sans
+	 * notion (modèles lus au serveur, lien construit ici) ; un Mathou endormi sans
 	 * carte due se réveille par ce même Entraînement (« Réveiller » seul, sans
 	 * « Faire grandir »), sinon par les révisions.
 	 *

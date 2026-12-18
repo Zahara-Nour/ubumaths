@@ -2,7 +2,7 @@
 	RangerPlacer — étiquettes à ranger (```ranger)
 	==============================================
 
-	L'élève range des étiquettes (chantier `docs/wip/reponses-a-placer-progress.md`
+	L'élève range des étiquettes (chantier `docs/archive/wip/reponses-a-placer-progress.md`
 	§ 21, 22) : les étiquettes mélangées en haut, en dessous les places vides
 	séparées du signe (`□ < □ < □`). Avec `signe: aucun` (étapes d'une
 	démonstration) : étiquettes et places en colonne, places numérotées, sans signe.

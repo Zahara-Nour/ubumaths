@@ -31,7 +31,7 @@ Pas pour : relire du code sans bug (`code-reviewer`), une lenteur (`performance-
 - Typecheck : `pnpm check:incremental` (0 erreur) ; s'il rejoue un résultat douteux, `FORCE=1`. Jamais `tsc --noEmit`, `pnpm check`/`build`/`lint` complets (CLAUDE.md §Gros process).
 - Après un agent ou un test interrompu : chercher un `vitest` orphelin et le tuer.
 - Jamais `rm`/`mv` d'un fichier non suivi, jamais de `git reset`/revert sans accord (CLAUDE.md règle 0).
-- Serveur de dev : `pnpm dev --port 5175 --strictPort` (5173 = David).
+- Serveur de dev : `pnpm dev --port 5176 --strictPort`, dans un worktree (port libre à partir de 5176) (5173 = David).
 
 ## Rapport
 

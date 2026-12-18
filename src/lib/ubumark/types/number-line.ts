@@ -209,7 +209,7 @@ export interface NumberLineNode extends BaseNode {
 	segments: NumberLineSegment[];
 	/**
 	 * Droite à placer (`placer:`) : les points que l'élève doit poser, dans l'ordre
-	 * écrit (chantier `docs/wip/reponses-a-placer-progress.md`). Jamais dessinés.
+	 * écrit (chantier `docs/archive/wip/reponses-a-placer-progress.md`). Jamais dessinés.
 	 */
 	placer?: NumberLineTarget[];
 	/**
