@@ -210,7 +210,7 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
 ## Erreurs prévues des modèles publiés : écriture (2026-12-18)
 
 - Générateur `docs/wip/questions/series-5e-relatifs-erreurs.py`, instantané `scripts/questions/5e-series-relatifs-publies/`
-  → `scripts/questions/5e-series-relatifs-erreurs/` : 8 modèles, **38** erreurs prévues, une spec `incorrect` par
+  → `scripts/questions/5e-series-relatifs-erreurs/` : 8 modèles, **44** erreurs prévues, une spec `incorrect` par
   erreur ; lot `relatifs-erreurs-5`.
 - Vérifié : tous les tirages parcourus (2 155) ; gardes `{{if}}` : 0f182533 (inverse pour a = 1 → nombre recopié),
   a5418354 v1 (k = 5 → signe) ; `question:specs` 8/8 code 0, plus aucun « aucune erreur prévue » ; contrôle : seuls
