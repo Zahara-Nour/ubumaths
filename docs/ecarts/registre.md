@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V316 · L211 · M80 · C70 · D58 · T46 · E119
+Derniers numéros : V316 · L211 · M80 · C70 · D59 · T46 · E119
 
 ## Écarts
 
@@ -707,3 +707,4 @@ Derniers numéros : V316 · L211 · M80 · C70 · D58 · T46 · E119
 - V316 · bug visible · python · Un carnet Python qu'on vient d'ouvrir affiche « Non enregistré » dans sa barre d'état sans aucun changement (NotebookStatusBar.svelte:121, isModified vrai dès le chargement), et le garde après « Enregistrer » puis réouverture ; vu sur un carnet d'élève ordinaire en base locale. Relevé par ecarts-python (V265), 2026-12-18 · preuve : à la main · à faire
 - D58 · décision produit · conformite · Colonne pending_students.parent_email jamais lue par le code (sortie de M73) : la retirer efface les adresses de parents enregistrées à l'import ; migration destructive, geste de David. Relevé par le lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (décider le retrait de la colonne)
 - T46 · RGPD · conformite · Les jetons Google déjà accordés (table google_integrations) portent encore le scope gmail.send retiré par M73 : retirer le scope de la demande ne révoque pas l'accord. Compter les lignes en prod ; s'il y en a, le prof déconnecte puis reconnecte Google. Relevé par l'audit du lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (compter les lignes de google_integrations en prod)
+- D59 · décision produit · conformite · Le compilateur Typst (PDF, 22 Mo de wasm) est chargé depuis jsDelivr par le navigateur des élèves et des profs (src/lib/typst/compiler/typst-compiler.ts) : le servir depuis Chiphre (fichiers copiés à la construction, depuis node_modules) retirerait ces requêtes ; gain faible tant que Pyodide reste sur jsDelivr. Priorité basse (David, 2026-12-18). Relevé par le lot conformite-textes (D49) · preuve : à la main · à faire (priorité basse)
