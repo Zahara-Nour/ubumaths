@@ -1,21 +1,16 @@
 ---
 title: Lot d'écarts atelier-divers
 date: 2026-12-18
-status: en cours — phase 0 des bugs visibles posée, en attente de David
+status: fini (#4241, 2026-12-18)
 ---
 
 # Lot `atelier-divers`
 
 ## Reprendre ici
 
-- **État** : correctifs commités (9d9ff37e32), tests verts, revue `code-reviewer` en cours ; PR
-  pas encore ouverte. Tous les écarts traités sauf `w = 5` sur une liste (V257, 2e moitié).
-- **Prochaine action** : revue → PR → `pnpm pr:merger` ; après merge, barrer au registre.
-- **En attente de David** : V257, `w = 5` après la liste `w` : refus (A) ou nombre 5 (B) ? Question
-  posée le 2026-12-18 ; « je te suis » n'y a pas répondu (pas de recommandation faite).
-- **Pièges** : une liste `=ALEA.ENTRE.BORNES(1;6) ; 2` est coupée au `;` de l'appel (formule en
-  erreur) ; pas de cas réel, non inscrit.
-- **Worktree** : `../ubumaths-wt-ecarts-atelier-divers`, branche `fix/ecarts-atelier-divers`.
+- **État** : lot fini (#4241 mergée, 2026-12-18) ; les 12 écarts barrés au registre.
+- **V257** : `w = 5` sur une liste la garde en liste d'une valeur (décision de David du
+  2026-12-18, sur ma recommandation : même règle que `f = t + 1`, #905).
 
 ## Écarts du lot
 
