@@ -443,7 +443,8 @@ describe('BasePythonExecutor.validateExercise', () => {
 	// ===========================================================================
 
 	describe('boucle infinie (V262)', () => {
-		const ARRET = /tourne depuis plus de 30 secondes : il a été arrêté \(boucle infinie \?\)/;
+		const ARRET =
+			/tourne depuis plus de 30 secondes : il a été arrêté \(boucle infinie \?\)\. Python a redémarré : les variables précédentes sont effacées\./;
 
 		it("execute sans réponse : le worker est arrêté, un neuf est lancé, l'élève lit pourquoi", async () => {
 			vi.useFakeTimers();
@@ -488,6 +489,20 @@ describe('BasePythonExecutor.validateExercise', () => {
 
 			expect(ancien).not.toBe(MockWorker.instance);
 			expect(MockWorker.messages).toContainEqual({ type: 'init' });
+		});
+
+		it("une exécution coupée par la relance d'une validation bloquée le dit à l'élève", async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+
+			executor.execute('print(1)');
+			const promise = executor.validateExercise('while True: pass', makeOutputConfig(5000));
+			const assertion = expect(promise).rejects.toThrow(/Délai d'exécution dépassé/);
+			await vi.advanceTimersByTimeAsync(11_000);
+			await assertion;
+
+			expect(executor.stderr).toMatch(/Python a redémarré .*relance ton programme/);
+			expect(executor.getCurrentExecutionId()).toBeNull();
 		});
 	});
 

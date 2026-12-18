@@ -1872,6 +1872,9 @@ async function validateExercise(
 		}
 	} catch (e) {
 		console.warn('[Pyodide Worker] Chargement des paquets impossible :', e);
+		// Rend au main thread le délai normal de la validation (sinon il reste
+		// sur celui du chargement, 60 s)
+		postMessage({ type: 'packages-loaded', packages: [], id });
 	}
 
 	const result = await runExerciseValidation(pyodide, code, config, {

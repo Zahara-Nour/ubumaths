@@ -769,6 +769,13 @@ export class NotebookStore {
 			return;
 		}
 
+		// Python en cours de (re)chargement, par exemple après l'arrêt d'une
+		// boucle sans fin (V262) : rien n'est lancé, la file est abandonnée.
+		if (!this._executor.isReady) {
+			this.executionQueue = [];
+			return;
+		}
+
 		// Mark cell as running
 		cell.state = 'running';
 		cell.outputs = [];
@@ -792,6 +799,13 @@ export class NotebookStore {
 		cell.metadata = { ...cell.metadata, last_executed_source: cell.source };
 
 		this.isModified = true;
+
+		// Python relancé pendant cette cellule (V262) : les variables sont
+		// perdues, la suite de la file n'a plus de sens.
+		if (!this._executor.isReady) {
+			this.executionQueue = [];
+			return;
+		}
 
 		// Process next cell in queue if any
 		if (this.executionQueue.length > 0) {

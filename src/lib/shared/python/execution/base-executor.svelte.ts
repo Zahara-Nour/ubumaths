@@ -88,7 +88,11 @@ const PACKAGE_LOAD_TIMEOUT_MS = 60_000;
 /** Message montré quand un programme est arrêté au bout du délai (V262) */
 const STOPPED_MESSAGE = `Ton programme tourne depuis plus de ${
 	PYODIDE_CONFIG.TIMEOUT_MS / 1000
-} secondes : il a été arrêté (boucle infinie ?)`;
+} secondes : il a été arrêté (boucle infinie ?). Python a redémarré : les variables précédentes sont effacées.`;
+
+/** Message d'une exécution coupée par la relance due à une vérification bloquée (V262) */
+const RESTARTED_MESSAGE =
+	'Python a redémarré (une vérification ne répondait plus) : relance ton programme.';
 
 /** Timeout for autocomplete requests (ms) */
 const AUTOCOMPLETE_TIMEOUT_MS = 500;
@@ -572,10 +576,20 @@ export abstract class BasePythonExecutor {
 	 */
 	private restartWorker(): void {
 		if (!this.worker) return;
+		// Plus aucun message de l'ancien worker ne doit être traité
+		this.worker.onmessage = null;
+		this.worker.onerror = null;
 		this.worker.terminate();
 		this.worker = null;
 		this.clearExecutionTimeout();
-		this.currentExecutionId = null;
+
+		// Une exécution ordinaire coupée par la relance (relance due à une
+		// vérification bloquée) : l'élève doit le savoir.
+		if (this.currentExecutionId !== null) {
+			this.currentExecutionId = null;
+			this.stderr = RESTARTED_MESSAGE;
+			this.onExecutionError(RESTARTED_MESSAGE);
+		}
 
 		for (const [, pending] of this.pendingCompletions) {
 			clearTimeout(pending.timeout);

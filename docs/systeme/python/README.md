@@ -598,7 +598,7 @@ seulement ; arrêt au premier essai raté. Aucun changement du worker ni de ses 
 message cite l'essai tel que l'auteur l'a écrit (`seuil(2) : ta fonction rend 0, on attendait 1.`) ;
 erreurs de syntaxe courantes traduites. Boucle sans fin : au délai du fil principal
 (`timeout_ms` 5 s + 5 s de marge), l'exécuteur relance lui-même son worker (V262) ; le runtime
-remplace en plus l'exécuteur (`onStuck`), ce qui est redondant mais sans effet de bord. Pas d'autocomplétion dans l'éditeur de la case.
+garde le même exécuteur. Pas d'autocomplétion dans l'éditeur de la case.
 Jamais côté serveur : la case n'entre dans aucun contrôle noté. Test avec le vrai Pyodide :
 `src/lib/questions/python/__tests__/judge-python-case-real.svelte.test.ts` (motif `*-real`, hors CI
 ordinaire).

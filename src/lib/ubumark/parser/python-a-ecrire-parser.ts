@@ -190,13 +190,29 @@ export function callsFunction(essai: string, fonction: string): boolean {
 /**
  * Un essai nomme-t-il un argument (`seuil(A=100)`) ? Le juge passe les arguments
  * en tuple (`argumentsTuple`), où `(A=100,)` n'est pas du Python (L169).
- * `==`, `<=`, `>=`, `!=` et un `=` dans une chaîne ne comptent pas.
+ * `==`, `<=`, `>=`, `!=`, un `=` dans une chaîne ou dans un appel imbriqué ne comptent pas.
  */
 export function hasNamedArgument(essai: string): boolean {
 	const open = essai.indexOf('(');
 	const inner = essai.slice(open + 1, essai.lastIndexOf(')'));
 	const sansChaines = inner.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
-	return /(?:^|[(,])\s*[A-Za-z_][A-Za-z0-9_]*\s*=(?!=)/.test(sansChaines);
+	// Arguments de premier niveau seulement : `seuil(sorted(l, reverse=True))`
+	// est valide (l'argument nommé appartient à l'appel imbriqué).
+	const args: string[] = [];
+	let depth = 0;
+	let current = '';
+	for (const char of sansChaines) {
+		if ('([{'.includes(char)) depth++;
+		if (')]}'.includes(char)) depth--;
+		if (char === ',' && depth === 0) {
+			args.push(current);
+			current = '';
+		} else {
+			current += char;
+		}
+	}
+	args.push(current);
+	return args.some((arg) => /^\s*[A-Za-z_][A-Za-z0-9_]*\s*=(?!=)/.test(arg));
 }
 
 /** La solution définit-elle la fonction (`def seuil(` en tête de ligne) ? */
