@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : correctif écrit, tests verts, PR à ouvrir puis merger.
-- **Prochaine action** : PR, CI verte, `pnpm pr:merger`.
-- **En attente de David** : rien (option 2 validée le 2026-12-18).
+- **État** : **clos**, PR #4254 mergée le 2026-12-18. En prod au prochain `pnpm deploy:prod`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : `drawGameQuestions` est commun au Grand Prix et à la Bataille contre le Czar.
-- **Worktree** : `../ubumaths-wt-jeux-melange-tours`, branche `fix/jeux-melange-tours`.
 
 ## Constat (2026-12-18)
 
