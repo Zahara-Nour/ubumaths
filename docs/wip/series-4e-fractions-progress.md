@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : 12 brouillons créés en prod (ids dans les fichiers de la branche de rangement) ; migration de
-  rangement commitée (test vert avec, 4 échecs sans), audit en cours · **Prochaine action** : PR de rangement,
-  `db:migrate` par David, relecture dans `/dev/modeles?noeud=4&statut=draft` · **En attente de David** :
-  `update-published-questions --lot fractions-erreurs-4 --publier` (dépôt principal) · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-4e-fractions-rangement`,
-  `feat/series-4e-fractions-rangement`.
+- **État** : 12 brouillons en prod ; erreurs prévues écrites sur les 12 publiés ; PR de rangement #4260 mergée
+  (migration `20261218231551`, seule en attente en prod) · **Prochaine action** : après `db:migrate`, vérifier le
+  rangement en prod, puis relecture dans `/dev/modeles?noeud=4&statut=draft`, publication, fichier des séries (worktree
+  neuf `series-4e-fractions-fichier`) · **En attente de David** : `pnpm db:migrate` (dépôt principal), puis
+  relecture · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (retiré au merge).
 
 ---
 
@@ -181,3 +180,5 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   à David.
 - 2026-12-19 : 12 brouillons créés par David (C1 `5084cdd6` … M3 `077c297a`) ; migration
   `20261218231551_questions_4_series_fractions_rangement_tags.sql` : test vert avec (873), 4 échecs sans.
+- 2026-12-19 : `update-published-questions --lot fractions-erreurs-4 --publier` lancé par David (12
+  modifiés, vérifié en prod). `security-auditor` : aucun finding bloquant. PR #4260 mergée ; `db:migrate` demandé.

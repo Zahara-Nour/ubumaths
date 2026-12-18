@@ -6,6 +6,8 @@
 	podium, questions difficiles. Jamais un prénom. Phase 0 de la PR 3 validée
 	par David le 2026-12-10 (docs/wip/course-chevaux-progress.md). Ambiance sonore
 	(bips, sabots, hourras, fond de foule, clameur) : race-sounds.ts, race-audio.ts.
+	Foule des tribunes : race-crowd.ts ; à l'arrivée avec un gagnant, la piste reste
+	CELEBRATION_MS avant la photo-finish, le temps de la fête.
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
@@ -32,6 +34,11 @@
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { createRaceAudio, type RaceAudio } from '#lib/grand-prix/race-audio.ts';
 	import {
+		createCrowdDirector,
+		type CrowdDirector,
+		type CrowdScene
+	} from '#lib/grand-prix/race-crowd.ts';
+	import {
 		browserStorage,
 		COUNTDOWN_STEP_MS,
 		createSoundDirector,
@@ -50,6 +57,8 @@
 	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
 	const REFRESH_MS = 12_000;
 	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
+	/** Fête de la foule sur la piste, avant la photo-finish */
+	const CELEBRATION_MS = 4000;
 
 	let { data }: { data: PageData } = $props();
 
@@ -74,6 +83,11 @@
 	/** Son du tableau : actif par défaut, réglage retenu (localStorage) */
 	let soundEnabled = $state(true);
 	let audio: RaceAudio | null = null;
+	/** Foule des tribunes : créée au départ, avec les écuries en course */
+	let crowdDirector: CrowdDirector | null = null;
+	let crowd = $state<CrowdScene | null>(null);
+	/** Arrivée avec un gagnant : la piste reste le temps de la fête */
+	let celebrating = $state(false);
 	/** Minuteurs d'animation, annulés au démontage */
 	const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -114,6 +128,14 @@
 		audio?.play(soundDirector.start());
 	}
 
+	function resetCrowd() {
+		crowdDirector = createCrowdDirector(
+			board.format,
+			board.teams.map((t) => t.teamIndex)
+		);
+		crowd = crowdDirector.scene();
+	}
+
 	function onJoined(payload: RaceEvents['rider_joined']) {
 		if (board.riders.some((r) => r.raceName === payload.raceName)) return;
 		board.riders = [...board.riders, { teamIndex: payload.teamIndex, raceName: payload.raceName }];
@@ -132,6 +154,8 @@
 			}))
 			.sort((a, b) => a.teamIndex - b.teamIndex);
 		commentary = 'Et ils sont partis ! Répondez vite, répondez juste.';
+		resetCrowd();
+		crowd = crowdDirector?.start() ?? crowd;
 		playCountdown();
 	}
 
@@ -143,6 +167,7 @@
 		gallop(payload.teamIndex);
 		const now = Date.now();
 		audio?.play(soundDirector.stride(now));
+		if (crowdDirector) crowd = crowdDirector.stride(payload.teamIndex, now);
 
 		const team = board.teams.find((t) => t.teamIndex === payload.teamIndex);
 		const newLeader = leaderOf(board.teams);
@@ -151,6 +176,7 @@
 			if (leader !== null) {
 				commentary = `${nameOf(newLeader)} prend la tête !`;
 				highlight = true;
+				if (crowdDirector) crowd = crowdDirector.lead(newLeader, now);
 			}
 			leader = newLeader;
 		}
@@ -158,6 +184,7 @@
 			announced.add(team.teamIndex);
 			commentary = `Dernière ligne droite pour ${nameOf(team.teamIndex)} !`;
 			highlight = true;
+			if (crowdDirector) crowd = crowdDirector.lastStraight(team.teamIndex);
 		}
 		if (highlight) audio?.play(soundDirector.highlight(now));
 	}
@@ -168,6 +195,12 @@
 		if (board.status !== 'finished') {
 			audio?.cancelPending();
 			audio?.play(soundDirector.finish(winnerTeam));
+			if (crowdDirector) crowd = crowdDirector.finish(winnerTeam);
+			// Arrivée vue en direct : la foule fête avant la photo-finish
+			if (board.status === 'running' && winnerTeam !== null) {
+				celebrating = true;
+				later(() => (celebrating = false), CELEBRATION_MS);
+			}
 		}
 		board.status = 'finished';
 		board.winnerTeam = winnerTeam;
@@ -209,6 +242,8 @@
 				)
 			}))
 		};
+		// Départ manqué (annonce perdue, page rechargée) : la foule arrive avec la relecture
+		if (board.status === 'running' && !crowdDirector) resetCrowd();
 	}
 
 	async function post(path: string, method: 'POST' | 'DELETE' = 'POST'): Promise<unknown> {
@@ -285,6 +320,7 @@
 		audio = createRaceAudio();
 		audio.setEnabled(soundEnabled);
 		audio.setCrowd(crowdWanted);
+		if (board.status === 'running') resetCrowd();
 		// Page rechargée en pleine course : le premier clic, quel qu'il soit, rend le son
 		const unlockAudio = () => audio?.unlock();
 		window.addEventListener('pointerdown', unlockAudio);
@@ -417,7 +453,7 @@
 				starting={busy}
 				onStart={start}
 			/>
-		{:else if board.status === 'running'}
+		{:else if board.status === 'running' || celebrating}
 			<RaceTrack
 				format={board.format}
 				teams={board.teams}
@@ -426,6 +462,7 @@
 				{commentary}
 				{chrono}
 				{countdown}
+				{crowd}
 			/>
 		{:else}
 			<RacePodium

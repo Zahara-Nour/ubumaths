@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261218231551_questions_4_series_fractions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "5084cdd6-b8f2-438c-a516-8d770e20adc1",
+			"title": "Carte : simplifier une fraction",
+			"fichier": "01-C1-carte-simplifier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["4-005"]
+		},
+		{
+			"id": "621da6dc-6094-40ef-8ec5-ac72e84ddf08",
+			"title": "Cours : simplifier une fraction, vrai ou faux",
+			"fichier": "02-C2-vrai-faux-simplifier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["4-005"]
+		},
+		{
+			"id": "13f6fed9-c3ef-422a-9b6c-352954edfd21",
+			"title": "Méthode : simplifier une fraction, que faire ?",
+			"fichier": "03-M1-methode-simplifier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "simplification",
+			"points": ["4-005"]
+		},
+		{
+			"id": "75e98bc6-8964-405f-afce-7be331e31b21",
+			"title": "Carte : nombre rationnel et opposé",
+			"fichier": "04-C3-carte-rationnel.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-006"]
+		},
+		{
+			"id": "542b3062-5c99-4045-8008-48166d3c193d",
+			"title": "Cours : nombre rationnel, vrai ou faux",
+			"fichier": "05-C4-vrai-faux-rationnel.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-006"]
+		},
+		{
+			"id": "6f5df329-5f2e-4096-a9af-21723b39445f",
+			"title": "Cours : opposé d'un nombre rationnel, vrai ou faux",
+			"fichier": "06-C5-vrai-faux-oppose.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-007"]
+		},
+		{
+			"id": "30674857-ca3c-4531-be80-38a3a5ec79b2",
+			"title": "Carte : multiplier des fractions",
+			"fichier": "07-C6-carte-multiplier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["4-008"]
+		},
+		{
+			"id": "38d93fe1-2a10-48e8-9d1c-8fc7144fb78a",
+			"title": "Cours : produit de fractions, vrai ou faux",
+			"fichier": "08-C7-vrai-faux-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["4-008"]
+		},
+		{
+			"id": "27a04986-3c78-42bc-9e47-2d68f0cc3d6c",
+			"title": "Méthode : produit de fractions, par quoi commencer ?",
+			"fichier": "09-M2-methode-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["4-008"]
+		},
+		{
+			"id": "c7e9c401-66b1-4316-a937-8a4127857502",
+			"title": "Carte : fraction d'une fraction",
+			"fichier": "10-C8-carte-fraction-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["4-009"]
+		},
+		{
+			"id": "0cae96ae-f7c1-4a6f-9f5b-5437647c7a44",
+			"title": "Cours : fraction d'une fraction, vrai ou faux",
+			"fichier": "11-C9-vrai-faux-fraction-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["4-009"]
+		},
+		{
+			"id": "077c297a-4f06-4ae4-b754-36a587464ebf",
+			"title": "Méthode : fraction d'une fraction, quel calcul ?",
+			"fichier": "12-M3-methode-fraction-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["4-074"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

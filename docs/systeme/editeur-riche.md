@@ -27,6 +27,125 @@ verifie: 2026-12-08
 > Banc d'essai (admin seul) : `/dev/editeur-riche` — modes chat et form côte à côte, réglages,
 > import et export Markdown, onglet « Messagerie » (`Messagerie.svelte`, ex-`/demo/rich-text-editor-demo`).
 
+## En clair
+
+### Ce que ça fait
+
+Partout où l'on écrit plus qu'une ligne dans Chiphre, c'est **le même éditeur de texte** : la
+séance et les travaux du cahier de texte, l'énoncé d'un exercice, une énigme, une carte du
+kanban, un bloc de texte du tableau blanc, un message, le chat, la question posée au tuteur, le
+signalement d'une erreur dans une fiche. On y écrit du texte mis en forme **avec des formules**,
+qu'on tape comme dans une réponse d'élève.
+
+Une barre d'outils au-dessus, en sections qu'on ouvre une à une :
+
+- **T (texte)** : gras, italique, souligné, barré, code, indice, exposant ;
+- **¶ (paragraphe)** : titres, alignement ;
+- **+ (insertion)** : listes (à puces, numérotées, à cocher, en colonnes), couleurs, surlignage,
+  lien, émojis, et les objets de maths : droite graduée, tableau de variations, arbre de
+  probabilités, cercle trigonométrique, QR code ; une image, là où l'on peut en téléverser (les
+  exercices) ;
+- **Σ (formule)** : une formule dans la ligne, un bloc de formule centré, un calcul aligné sur
+  plusieurs lignes, et des modèles tout prêts (fraction, racine, puissance… : quatre ou neuf
+  selon l'endroit) ;
+- **⋯ (plus)**, là où la barre est complète : citation, bloc de code, ligne horizontale, et les
+  morceaux d'un modèle de question (variable `{{x}}`, nombre tiré, case à remplir).
+
+À droite : **l'œil** ouvre un aperçu à côté du texte, **la gomme** efface tout, et le dernier
+bouton passe en plein écran. Dans la zone de texte, un petit bouton en haut à droite montre le
+texte en **markdown** (le texte brut, avec ses `**gras**` et ses `$formules$`), qu'on peut
+modifier directement.
+
+Selon l'endroit, la barre est plus ou moins garnie : le tableau blanc n'a que le texte (avec la
+gomme et le plein écran) ; le cahier et le kanban ont le texte, les paragraphes, l'insertion et
+quatre modèles de formules ; partout ailleurs (exercices, messages, chat, tuteur), la barre est
+complète, avec seulement quatre modèles de formules pour un signalement d'erreur. Dans le texte
+de la séance du cahier (pas dans les travaux), un bouton **« Activité »** de plus range un
+passage dans un encadré (Cours, Exercices, Évaluation, Automatismes, Correction) ;
+voir [Cours et chapitres](cours-et-chapitres.md).
+
+<!-- capture: /demo/editeur format=ordi -->
+
+![La page de démonstration de l'éditeur : on écrit en haut, la même phrase apparaît dessous telle qu'on la lit dans un message, dans le cahier de texte et dans un énoncé](images/editeur-riche-demo.webp)
+
+**Coller un texte** marche comme on l'attend : un texte copié d'un traitement de texte ou d'une
+page web garde sa mise en forme (gras, listes, titres) ; un texte brut écrit en markdown (par
+exemple une réponse de Claude) est converti, ses `**gras**` et ses formules deviennent du vrai
+gras et de vraies formules.
+
+**Afficher sans risque ce qu'un élève a écrit.** Un message d'élève, son signalement d'erreur
+dans une fiche, ce qu'il écrit dans le chat sont lus par d'autres. Ils s'affichent en mode
+**restreint** : texte, gras, listes et formules simples, mais ni image venue d'un autre site, ni
+vidéo, ni couleur, ni formule qui porterait un lien ou un style caché. Un lien n'est gardé que
+s'il mène à une page web ordinaire, à une adresse mail ou à une page de Chiphre : un lien piégé
+qui lancerait un programme devient inerte. Un texte qui ne se lit plus s'affiche « [contenu
+illisible] » au lieu de casser la page.
+
+### Comment s'en servir
+
+**Le prof** :
+
+- **Écrire une séance, un travail, un énoncé** : taper le texte ; **Σ** pour une formule (ou un
+  modèle tout prêt) ; **+** pour une liste, un lien, un tableau de variations, une droite
+  graduée… ; **l'œil** pour voir le rendu à côté pendant qu'on écrit.
+- **Reprendre un texte écrit ailleurs** : le coller. Un texte venu de Claude ou d'un fichier
+  markdown est converti tout seul ; pour retoucher la syntaxe à la main, le bouton du mode
+  markdown, en haut à droite de la zone de texte.
+- **Ajouter une image à un exercice** : **+**, puis l'image ; une fenêtre montre les images déjà
+  téléversées, ou en téléverse une nouvelle.
+- **Essayer l'éditeur sans rien enregistrer** : la page de démonstration « L'éditeur de texte »
+  (adresse `/demo/editeur`, ouverte à tous).
+
+<!-- capture: /dashboard/teacher/cahier-texte/44444444-4444-4444-8444-444444444444/2026-12-15 compte=prof zone="main [data-slot=card]" -->
+
+![Le texte d'une séance du cahier de texte, dans l'éditeur : barre d'outils avec le bouton « Activité », et deux encadrés Cours et Exercices](images/editeur-riche-cahier.webp)
+
+Le prof écrit aussi ses messages avec lui, et sa réponse quand il refuse un signalement d'erreur.
+
+**L'élève** : le même éditeur pour écrire un message, dans le chat, au tuteur, ou pour signaler
+une erreur dans une fiche. Dans le chat et avec le tuteur, **Entrée** envoie, **Maj + Entrée**
+va à la ligne.
+
+**L'admin** : un banc d'essai complet (adresse `/dev/editeur-riche`) montre l'éditeur dans ses
+deux usages (un message qu'on envoie, un texte qu'on enregistre), avec tous ses réglages.
+
+### Les décisions et pourquoi
+
+- **Un seul éditeur pour tout** : une même façon d'écrire une formule partout, et une
+  correction profite à tous les endroits. La barre change selon l'endroit, pas l'éditeur.
+- **Les contenus du prof sont enregistrés en ubumark** (le markdown de Chiphre), pas en HTML :
+  le cahier de texte et les énigmes depuis novembre 2026. Un texte lisible, qu'on peut relire et
+  corriger à la main, et que l'écran et le PDF lisent de la même façon.
+- **Le texte d'un élève lu par d'autres passe par l'affichage restreint** (audit du
+  2026-10-03) : avant, il passait par l'affichage complet, où une image externe (qui peut servir
+  à pister le lecteur), une vidéo ou une formule stylée passaient. Les auteurs de confiance (prof,
+  admin) gardent l'affichage complet.
+- **Les liens : une liste de ce qui est permis, pas de ce qui est interdit** (pages web,
+  adresses mail, pages de Chiphre) : une liste d'interdits oublie toujours une astuce.
+- **Coller depuis un traitement de texte garde la mise en forme** (correction de l'écart V118) :
+  avant, une liste ou un mot en gras collés depuis Word devenaient du texte brut.
+- **Les encadrés du cahier n'ont pas de raccourci clavier** (David, 2026-12-08).
+- **Le nettoyeur de HTML, lourd, est tenu à l'écart des pages ordinaires** (mesuré le
+  2026-11-21) : tant que l'affichage des contenus en dépendait, 79 pages sur 338 le chargeaient à
+  chaque ouverture, pour rien.
+- **Un texte qui contient `{{` et `}}` n'est plus effacé** (2026-11-08) : un ancien réglage du
+  nettoyeur faisait disparaître tout ce qui se trouvait entre les deux, formules comprises
+  (`Bonjour {{prénom}}, ta note est {{note}}.` devenait `.`).
+
+### Ce qu'on pourrait améliorer
+
+- **Des mises en forme perdues à l'enregistrement** : la couleur du texte, le souligné, les
+  indices, les exposants et l'alignement du texte sont proposés par la barre, mais disparaissent quand le
+  texte est enregistré (cahier de texte, exercices, énigmes, kanban, tableau blanc) ou affiché en
+  mode restreint (messages, chat). Seuls le gras, l'italique, le barré, le surlignage, le code
+  et les liens restent. À trancher : les garder (la couleur s'écrirait avec les noms de la
+  palette, comme dans les modèles de questions) ou retirer ces boutons (écart V322).
+- **Des infobulles sans accents** (« Souligne », « Liste a puces », « Plein ecran ») et un bouton
+  qui dit « Retour à TipTap », le nom de la bibliothèque, au lieu de « Retour à l'éditeur »
+  (écart V323).
+- La fenêtre des images n'existe que pour les exercices : ni le cahier ni un message ne
+  permettent de placer une image dans le texte (un message a seulement ses pièces jointes).
+
 ## À quoi ça sert
 
 Profs et élèves écrivent du texte mis en forme avec des formules : messages, chat, cahier de
