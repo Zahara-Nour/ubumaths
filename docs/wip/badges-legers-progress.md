@@ -2,15 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, phase 0 validée._
+_Mis à jour le 2026-12-18, Q1 codée, PR à ouvrir._
 
-- **État** : phase 0 **validée par David** (section « Décisions de David »), **rien codé**.
-- **Prochaine action** : Q1 (Palotin gardé 10 min, petite PR), puis Q2. Mesure de départ
-  faite (section « Mesure de départ »).
+- **État** : Q1 codée et commitée sur la branche (Palotin gardé 10 min) ; mesure : 127 → 46
+  appels par retour à l'accueil (section « Mesure après Q1 »). Relecture `code-reviewer` en cours.
+- **Prochaine action** : PR de Q1 → CI → merge ; puis Q2 (fonction de badges en base,
+  `security invoker`, tests d'intégration rouges d'abord, `security-auditor`).
 - **En attente de David** : rien.
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
   La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
   doit être prouvée identique par un test. `db:migrate` pousse toutes les migrations en attente.
+  Mesurer en **navigation par liens** (le retour en classe), pas `page.goto` (recharge, vide la
+  mémoire de l'onglet). Script et module de mesure hors dépôt (scratchpad de session).
 - **Worktree** : `../ubumaths-wt-badges-legers`, branche `perf/badges-legers`.
 
 ## Pourquoi
@@ -131,6 +134,23 @@ ids de points), seulement leur poids.
 À noter, hors lot : chaque `POST /api/errors/log` (signalements Web Vitals « lent ») coûte 5
 appels à la base ; pendant un ralentissement, chaque élève en envoie plusieurs : la charge
 s'auto-entretient.
+
+## Mesure après Q1 (2026-12-18)
+
+**Décor** : comme la mesure de départ, mais retour à l'accueil **par un lien** (navigation
+SvelteKit, comme « Quitter la course » et « Retour au tableau de bord » du Grand Prix) : 3 allers
+`/grand-prix` → `/dashboard`. Avant = même code avec `CHATTERIE_MEMORY_MS` à 0 (copie restaurée).
+
+| Par retour à l'accueil (navigation par lien) | Avant Q1 | Après Q1 |
+| -------------------------------------------- | -------- | -------- |
+| `__data.json` de `/dashboard`                | 32       | 32       |
+| Palotin (`/api/student/mathoux`)             | 81       | **0**    |
+| 4 petits appels (cloche, messages, …)        | 14       | 14       |
+| **Total**                                    | **127**  | **46**   |
+
+Le premier affichage après une connexion ou un rechargement calcule toujours (81). Un
+rechargement complet (`page.goto`) vide la mémoire : 127 comme avant. Rendu vérifié
+(`pnpm voir /dashboard --compte eleve`, 0 erreur de console).
 
 Hors chantier, rappel : la machine Nano reste en manque de mémoire en permanence (forfait Pro +
 Micro : décision de David).
