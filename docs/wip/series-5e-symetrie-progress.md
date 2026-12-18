@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot écrit et essayé en local, PR du lot._
+_Mis à jour le 2026-12-19, PR du lot #4263 mergée._
 
-- **État** : phase 0 validée (David, 2026-12-19) ; 19 modèles écrits (`scripts/questions/5e-series-symetrie/`,
-  générateur `questions/series-5e-symetrie.py`) et erreurs prévues des 3 publiés (lot `symetrie-erreurs-5`,
-  `questions/series-5e-symetrie-erreurs.py`) ; specs vertes, essai local fait · **Prochaine action** : merger la PR
-  du lot, puis worktree `series-5e-symetrie-rangement`, brouillons en prod par David (`create-questions --publier`),
-  migration de rangement · **En attente de David** : rien avant le merge · **Pièges** : 0 chapitre de classe lié ;
-  bilan de la partie 2 sous « perpendiculaires et parallèles » · **Worktree** : `ubumaths-wt-series-5e-symetrie`
-  (`feat/series-5e-symetrie`).
+- **État** : lot mergé (#4263) : 19 modèles neufs et lot `symetrie-erreurs-5` sur `main` · **Prochaine action** :
+  après les deux écritures de David, migration de rangement (`migration-rangement.ts --nom 5_series_symetrie`) dans
+  le worktree de rangement, PR, `db:migrate` · **En attente de David** : `create-questions --publier` (chemin absolu
+  du worktree de rangement) et `update-published-questions --lot symetrie-erreurs-5 --publier` (dépôt principal) ·
+  **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous « perpendiculaires et parallèles » ·
+  **Worktree** : `ubumaths-wt-series-5e-symetrie-rangement` (`feat/series-5e-symetrie-rangement`).
 
 ---
 
