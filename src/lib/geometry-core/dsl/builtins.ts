@@ -271,7 +271,10 @@ const TRAIT_MAP: Record<string, 'dashed' | 'dotted' | undefined> = {
 	continu: undefined,
 	tirets: 'dashed',
 	pointilles: 'dotted',
-	pointille: 'dotted'
+	pointille: 'dotted',
+	// Graphies accentuées : refusées depuis que `trait=` est contrôlé (revue de L164)
+	pointillés: 'dotted',
+	pointillé: 'dotted'
 };
 
 /** Directions du DSL (`etiquette=`, `ancre=`) → direction interne */
@@ -6212,12 +6215,19 @@ function handleTriangleRectangle(ctx: BuiltinCtx): BuiltinResult {
 			{ summary: '`triangle_rectangle(A, B, …)` : `A` et `B` sont confondus, côté nul.' },
 			line
 		);
-	const rad = toRadians(angleDeg, angleMode);
+	// Compatibilité (revue de V260) : avant, `angle` était l'angle en A et `angle=90`
+	// le seul moyen d'avoir un vrai triangle rectangle, celui du défaut d'aujourd'hui.
+	// Un script ancien qui l'écrit garde donc sa figure.
+	const requested = toRadians(angleDeg, angleMode);
+	const rad = Math.abs(requested - Math.PI / 2) < 1e-12 ? Math.PI / 4 : requested;
 	if (!(rad > 0 && rad < Math.PI / 2))
 		throw new DslRuntimeError(
 			{
 				summary: '`triangle_rectangle(A, B, angle=…)` : l’angle en `B` doit être strictement aigu.',
-				hint: 'Donne un angle entre 0 et 90 degrés, bornes exclues.'
+				hint:
+					angleMode === 'rad'
+						? 'Donne un angle entre 0 et π/2, bornes exclues.'
+						: 'Donne un angle entre 0 et 90 degrés, bornes exclues.'
 			},
 			line
 		);

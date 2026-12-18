@@ -234,10 +234,18 @@ describe('stdlib — triangle_rectangle', () => {
 		expect(C.y).toBeCloseTo(4 * Math.tan(Math.PI / 6));
 	});
 
-	it('angle=90 : refusé avec un message clair', () => {
+	it('angle=90 (scripts d’avant V260) : même triangle qu’avant, C = (0, 4)', () => {
+		const C = thirdVertex(
+			['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=90)'].join('\n')
+		);
+		expect(C.x).toBeCloseTo(0);
+		expect(C.y).toBeCloseTo(4);
+	});
+
+	it('angle=120 : refusé avec un message clair', () => {
 		expect(() =>
 			runDsl(
-				['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=90)'].join('\n')
+				['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=120)'].join('\n')
 			)
 		).toThrow(/strictement aigu/);
 	});
@@ -934,6 +942,14 @@ describe('L164 — cercle, trait, mesure', () => {
 		expect(() => runDsl(['O = point(0, 0)', 'c = cercle(O, 2, rayon=3)'].join('\n'))).toThrow(
 			/rayon=` est de trop/
 		);
+	});
+
+	it('trait="pointillés" (accentué) accepté', () => {
+		expect(() =>
+			runDsl(
+				['A = point(0, 0)', 'B = point(1, 0)', 's = segment(A, B, trait="pointillés")'].join('\n')
+			)
+		).not.toThrow();
 	});
 
 	it('trait= inconnu : erreur, plus ignoré en silence', () => {

@@ -8,12 +8,12 @@ status: corrigé, revue à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, avant la revue._
+_Mis à jour le 2026-12-18, après la revue._
 
 - **État** : les 9 écarts sont corrigés sur la branche, avec leurs tests (verts). `check:incremental` = 0 erreur, cliquet tenu. Rendu de V259 vu à l'écran (test client `GeometryCanvas.implicit-label`).
-- **Prochaine action** : revue (`code-reviewer` opus et `security-auditor`, car l'API des constructions change), puis PR, puis clôture du lot (registre, `ecarts-lots.md`, archivage).
+- **Prochaine action** : PR, CI, merge, puis clôture du lot (registre, `ecarts-lots.md`, archivage). Revue faite : audit de sécurité sans finding ; points de la revue de code corrigés (planchers de `@vitesse` < 1, `pointillés`, conseil en radians, `angle=90` gardé compatible).
 - **En attente de David** : L186, la pause de lecture doit-elle aussi raccourcir avec `@vitesse` ? Pour l'instant, défaut de Claude, non tranché : elle reste telle quelle.
-- **Pièges en cours** : `parallele(P, d)` a sans doute le même défaut que L185 quand P porte d. Cas voisin non relevé chez un élève : ni corrigé, ni inscrit au registre.
+- **Pièges en cours** : prod non lue (MCP Supabase refusé) : usages de `triangle_rectangle` inconnus, d'où `angle=90` gardé compatible. `parallele(P, d)` a sans doute le même défaut que L185 quand P porte d. Cas voisin non relevé chez un élève : ni corrigé, ni inscrit au registre.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-geometrie-2` · `fix/ecarts-geometrie-2`.
 
 ## Phase 0 (2026-12-18)
@@ -25,6 +25,7 @@ _Mis à jour le 2026-12-18, avant la revue._
 
 ## Journal
 
+- 2026-12-18 : revue faite. Corrigé : planchers de durée qui ne s'allongent plus quand `@vitesse` < 1 ; `trait="pointillés"` accepté ; conseil de `triangle_rectangle` adapté aux radians ; `angle=90` (seul vrai triangle rectangle d'avant) donne le même triangle qu'avant.
 - 2026-12-18 : David suit les recommandations de la phase 0 (« je suis tes recos »). La pause de lecture de L186 reste ouverte. L184 a été fait par `geometry-expert` (voie « P sur la droite », 8 sous-étapes), L185 dans `builtins.ts` (`createHiddenPerpendicularPoint`).
 
 - 2026-12-18 : lot ouvert par `pnpm ecarts lancer`, écarts vérifiés.

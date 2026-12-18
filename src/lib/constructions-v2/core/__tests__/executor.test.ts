@@ -110,6 +110,8 @@ describe('executor — step durations', () => {
 		const normal = durationOf('');
 		const fast = durationOf('@vitesse(5)\n');
 		expect(fast).toBeLessThan(normal / 2);
+		// Une vitesse < 1 n'allonge pas les planchers (revue : plafond de 5 s dépassé sinon)
+		expect(durationOf('@vitesse(0.1)\n')).toBeLessThan(15_000);
 	});
 });
 

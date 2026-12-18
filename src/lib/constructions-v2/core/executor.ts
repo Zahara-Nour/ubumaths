@@ -221,11 +221,12 @@ export function readingPauseMs(instruction: string | undefined): number {
 /**
  * Plancher de durée suivant `@vitesse(f)` (L186) : les durées minimales
  * (tracé, déplacement de l'instrument, compas levé puis reposé) se divisent
- * aussi par la vitesse, sinon `@vitesse(5)` ne raccourcit presque pas un arc.
- * La pause de lecture, elle, ne change pas.
+ * aussi par une vitesse > 1, sinon `@vitesse(5)` ne raccourcit presque pas un arc.
+ * Une vitesse < 1 ne les allonge pas (revue : `@vitesse(0.1)` aurait dépassé le
+ * plafond `MAX_STEP_DURATION`). La pause de lecture, elle, ne change pas.
  */
 export function speedScaledMs(ms: number, speedFactor: number): number {
-	return Math.round(ms / speedFactor);
+	return Math.min(ms, Math.round(ms / speedFactor));
 }
 
 /** Instruction `masque(…)` ou `montre(…)` seule sur sa ligne (sans affectation). */
