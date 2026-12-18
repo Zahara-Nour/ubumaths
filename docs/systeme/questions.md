@@ -656,7 +656,9 @@ _Vérifié le 2026-12-08._
   `generate/[id]`) ; leurs écritures (`POST`, `PUT`, `DELETE`, `bulk-status`) se gardent par
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
   administration : [auth.md](auth.md) § Élévation admin ; la RLS réserve l'écriture des modèles
-  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404. Admin
+  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une panne imprévue
+  de `POST` ou `PUT` répond 500 `{ success: false, errors: ['Internal server error'] }` (un refus
+  du modèle, lui, garde son code et ses raisons dans `errors`). Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
   (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/` ; la page de modification de **sa** série porte « Ajouter au cahier de texte » (mon-travail PR 10, détail dans [cours-et-chapitres.md](cours-et-chapitres.md)).
@@ -743,7 +745,7 @@ rien (valeur vide). Garde : `AnswerEditor-figure-de-travail.svelte.test.ts`.
 `AnswerEditor` remet alors la liste à une entrée par case (`withBlockCases`, `choice-case-editor.ts` :
 entrée vide au rang de chaque bloc, les autres dans l'ordre, le sens que leur donne le générateur).
 Sans cela, la carte d'une figure prenait l'entrée que le générateur donne à la case suivante (énoncé
-collé dans un formulaire parti d'une entrée : pas de carte pour le choix, « aucune bonne réponse »). Seulement après une modification de l'énoncé (ouvrir un modèle ne le marque pas modifié). Énoncé à variables ou à expressions (`{{…}}`, `<<expr:…>>`) : le générateur compte les cases sur
+collé dans un formulaire parti d'une entrée : pas de carte pour le choix, « aucune bonne réponse »). À l'enregistrement, `choiceAnswerCountErrors` compte les mêmes cases de bloc que le générateur (`buildBlanks` compris) pour trouver la bonne réponse d'une case choix. Seulement après une modification de l'énoncé (ouvrir un modèle ne le marque pas modifié). Énoncé à variables ou à expressions (`{{…}}`, `<<expr:…>>`) : le générateur compte les cases sur
 l'énoncé résolu ; l'éditeur ne réaligne que si l'énoncé brut compte comme lui — aucune variable dans
 un ``operation (une division `{{a}} ÷ 7`porte deux cases), et même genre de cases dans le même
 ordre en comptant aussi l'énoncé où chaque`{{…}}`vaut`1`(un`{{if:k==1|[_]|…}}` qui porte une case
