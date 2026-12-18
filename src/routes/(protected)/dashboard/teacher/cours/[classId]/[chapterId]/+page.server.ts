@@ -83,6 +83,7 @@ import {
 } from '#lib/server/chapter-blockly.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
 import { loadCheckTable } from '#lib/server/chapter-check-table.ts';
+import { UnreleasedAssessmentError } from '#lib/server/journal-assessments.ts';
 
 const logger = createServerLogger(
 	'(protected)/dashboard/teacher/cours/[classId]/[chapterId]/+page.server'
@@ -753,11 +754,13 @@ export const actions: Actions = {
 			logger.error('[setPublication] Écriture impossible :', publicationError);
 			return fail(500, {
 				// Exercice (Blocs ou non) : publier l'ouvre à la classe ; un refus de l'ouverture
-				// (archivé, masqué, ouverture impossible) dit pourquoi. Jamais le message
-				// brut de Postgres (revue R5).
+				// (archivé, masqué, ouverture impossible) dit pourquoi. Fiche sujet d'une évaluation
+				// pas encore passée (L191) : refus dit aussi. Jamais le message brut de Postgres
+				// (revue R5).
 				error:
 					publicationError instanceof ChapterBlocklyError ||
-					publicationError instanceof ChapterExerciseOpenError
+					publicationError instanceof ChapterExerciseOpenError ||
+					publicationError instanceof UnreleasedAssessmentError
 						? publicationError.message
 						: PUBLISH_FAILED_ERROR,
 				action: 'setPublication'

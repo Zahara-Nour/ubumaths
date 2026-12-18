@@ -21,6 +21,14 @@ import { createMockSupabase, mockSuccess, mockError } from '#tests/helpers/index
 const openChapterBlocklyRow = vi.fn();
 vi.mock('../chapter-blockly.ts', () => ({ openChapterBlocklyRow }));
 
+// Sujet d'évaluation pas encore passé (L191) : la fonction SQL est testée en intégration
+// (tests/integration/sujet-evaluation-pas-encore-passe.test.ts) ; ici, la garde.
+const isUnreleasedAssessmentWorksheet = vi.fn();
+vi.mock('../journal-assessments.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('../journal-assessments.ts')>()),
+	isUnreleasedAssessmentWorksheet
+}));
+
 const CHAPITRE = '99999999-9999-4999-8999-999999999999';
 const ELEMENT = '11111111-1111-4111-8111-111111111111';
 const PROF = '22222222-2222-4222-8222-222222222222';
@@ -31,6 +39,7 @@ const PRINCIPALE = '66666666-6666-4666-8666-666666666666';
 
 beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
+	isUnreleasedAssessmentWorksheet.mockReset().mockResolvedValue(false);
 });
 
 describe('setContentPublication — les quatre types de contenu', () => {
@@ -219,6 +228,46 @@ describe('publier une fiche la distribue', () => {
 
 		expect(data).toBeNull();
 		expect(error).not.toBeNull();
+		expect(supabase._mockChain.update).not.toHaveBeenCalled();
+	});
+
+	// L191 (phase 0 du 2026-12-18) : publier un sujet d'encadré Évaluation pas encore passé
+	// le donnerait aux élèves avant l'évaluation.
+	it('refuse un sujet d’évaluation pas encore passé : rien créé, rien publié', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const { UnreleasedAssessmentError } = await import('../journal-assessments');
+		isUnreleasedAssessmentWorksheet.mockResolvedValue(true);
+		const supabase = createMockSupabase();
+		lienDeFiche(supabase);
+		mockSuccess(supabase, [], 'then'); // pas encore distribuée
+
+		const { data, error } = await setContentPublication(
+			{ contentType: 'worksheet', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(data).toBeNull();
+		expect(error).toBeInstanceOf(UnreleasedAssessmentError);
+		expect(isUnreleasedAssessmentWorksheet).toHaveBeenCalledWith(supabase, FICHE);
+		expect(supabase._mockChain.insert).not.toHaveBeenCalled();
+		expect(supabase._mockChain.update).not.toHaveBeenCalled();
+	});
+
+	it('lecture du sujet en échec : rien créé, rien publié', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		isUnreleasedAssessmentWorksheet.mockRejectedValue(new Error('panne'));
+		const supabase = createMockSupabase();
+		lienDeFiche(supabase);
+		mockSuccess(supabase, [], 'then');
+
+		const { data, error } = await setContentPublication(
+			{ contentType: 'worksheet', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(data).toBeNull();
+		expect(error).not.toBeNull();
+		expect(supabase._mockChain.insert).not.toHaveBeenCalled();
 		expect(supabase._mockChain.update).not.toHaveBeenCalled();
 	});
 
