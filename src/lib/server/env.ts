@@ -131,9 +131,6 @@ const envSchema = z
 		// ====================================================================
 		// Security Configuration
 		// ====================================================================
-		SESSION_SECRET: z.string().min(32, 'Session secret must be at least 32 characters').optional(),
-		CSRF_SECRET: z.string().min(32, 'CSRF secret must be at least 32 characters').optional(),
-
 		// Cron job authentication
 		CRON_SECRET: z.string().min(16, 'Cron secret must be at least 16 characters').optional(),
 

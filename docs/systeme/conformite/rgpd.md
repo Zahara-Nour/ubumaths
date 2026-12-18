@@ -331,9 +331,6 @@ SUPABASE_SERVICE_ROLE_KEY     # Cle admin Supabase
 CRON_SECRET                   # Secret taches planifiees
 ```
 
-`SESSION_SECRET` et `CSRF_SECRET` sont déclarées (optionnelles) dans `src/lib/server/env.ts` mais
-aucun code ne les lit.
-
 _Vérifié le 2026-12-08._
 
 ---
