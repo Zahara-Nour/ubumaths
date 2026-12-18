@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR 2 prête (revues en cours)._
+_Mis à jour le 2026-12-18, PR 2 #4229 verte, go de David pour merge + `db:migrate`._
 
-- **État** : PR 1 #4226 (L157, L158, L160, C46, C48) ouverte, `pr:merger` en route. PR 2 sur `fix/ecarts-fiches-3-suite` (worktree `../ubumaths-wt-ecarts-fiches-3-suite`, branchée sur la PR 1) : V255, V273, M68 commités. V256 → « Suspendus » (tuteur, D21). L208 faux, clos sans code.
-- **Prochaine action** : PR 1 mergée → rebaser la PR 2 sur `main`, l'ouvrir, `pnpm check:migrations --pr <n>`, `pr:merger`.
-- **En attente de David** : `db:migrate` de M68 après le merge : la preuve rouge du test est le rollback (la branche morte ne peut pas rendre un accès rouge), condition (2) non remplie à la lettre → lui demander.
-- **Pièges** : un seul compte prof en base (invariant mono-professeur) : aucun décor « collègue prof » possible. Au rangement de clôture (main) : V256 dans « Suspendus », L208 clos au registre.
+- **État** : PR 1 #4226 mergée (L157, L158, L160, C46, C48). PR 2 #4229 (V255, V273, M68) : CI verte, revues sans bloquant. V256 → « Suspendus » (tuteur, D21). L208 faux, clos sans code.
+- **Prochaine action** : `pnpm pr:merger 4229` ; puis, depuis `main` à jour, vérifier qu'aucune autre migration n'attend, `pnpm db:migrate` (M68, go de David le 2026-12-18) ; puis clôture du lot (registre barré, `ecarts-lots.md` : `fait`, V256 dans « Suspendus », journal archivé).
+- **En attente de David** : rien.
+- **Pièges** : `main` du dépôt principal porte un commit local d'une autre session (quatrième), pull refusé : ne pas y toucher, prévenir. `db:migrate` pousse TOUTES les migrations en attente : autre qu'elle → stop.
 - **Worktree** : `../ubumaths-wt-ecarts-fiches-3-suite`, branche `fix/ecarts-fiches-3-suite`.
 
 ## Journal
@@ -48,3 +48,8 @@ David : « oui » aux quatre recommandations (V255 crochets tels quels ; V273 en
 - **V273** : état `compileError` (remis à zéro à chaque génération), encadré `role="alert"` dans l'onglet Aperçu, « Réessayer » → `generatePreview`. Accents remis sur tous les textes visibles de `PdfPreview.svelte` et sur deux toasts de `WorksheetHeader.svelte`. Tests client (`PdfPreview-echec-compilation`, rouge avant) ; tests client et e2e qui cherchaient « Telecharger », « Apercu », « Generer pour tous les eleves », « Aucun eleve disponible » mis d'accord ; « Télécharger » cherché exactement (sinon « Tout télécharger (.zip) » répond aussi).
 - **M68** : migration `20261218061845_fiche_policies_sans_collegue` (policies réécrites sans la branche, rollback commenté). Test `fiche-policies-sans-collegue.test.ts` : la branche absente, l'auteur lit toujours, rollback éprouvé (il remet la branche : c'est la preuve rouge). Un cas « collègue » est impossible à créer : la base refuse un second compte prof. Tests d'intégration voisins (versions de fiche, anon) : 593 verts.
 - **L208 : faux, clos sans code.** Le déclencheur `worksheet_line_default_version` (20261203192014) remplit encore `worksheet_version_id` (version de la section, sinon la dernière) et `line_id` (l'id) ; le service n'est pas gardé par VF012. Vérifié par l'insert du test de M68 et par `versions-fiche-socle.test.ts` (point 2). Les lignes d'avertissement de (b) n'ont donc pas lieu d'être. `scripts/evaluations/creer.ts` (`pnpm evaluation:creer`) marche donc aussi.
+
+### 2026-12-18 : PR 2 ouverte, go de David
+
+- Revues (`code-reviewer` Opus, `security-auditor` Opus) : aucun bloquant. Corrigés : `pages-paquet7.spec.ts` cherchait « 2 eleves » ; accents de la liste de l'onglet Lot et de `PdfSvgView` ; cas admin ajouté au test de M68. Doc : `base-de-donnees.md` (lecture des lignes et sections).
+- PR #4229, CI verte (21 contrôles). David : go pour merger et `db:migrate` (M68).
