@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : phase 0 validée ; lot écrit (14 neufs + erreurs prévues de 7 publiés), PR du lot ouverte ·
-  **Prochaine action** : merger la PR, puis worktree de rangement, création des brouillons en prod par David ·
-  **En attente de David** : `create-questions … --publier` après le merge · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre de classe lié ; 8e571049 et 78feafed laissés à `series-5e-priorites` ·
-  **Worktree / branche** : `../ubumaths-wt-series-4e-relatifs`, `feat/series-4e-relatifs`.
+- **État** : PR #4236 (lot) mergée ; worktree de rangement ouvert · **Prochaine action** : après la création des
+  brouillons par David, vérifier les ids dans les fichiers, `migration-rangement.ts --nom 4_series_relatifs`, test,
+  auditeur, PR · **En attente de David** : `create-questions … --publier` (worktree de rangement) et
+  `update-published-questions --lot relatifs-erreurs-4 --publier` (dépôt principal) · **Pièges en cours** : 0
+  chapitre de classe lié ; 8e571049 et 78feafed laissés à `series-5e-priorites` · **Worktree / branche** :
+  `../ubumaths-wt-series-4e-relatifs-rangement`, `data/series-4e-relatifs-rangement`.
 
 ---
 
@@ -206,3 +207,5 @@ C6, M2, A1 (×2), P1 (×2), C7, M3.
   erreur ; specs vertes ; contrôle : seuls `expectedErrors` et les specs ajoutées changent ; simulation
   d'`update-published-questions` : 7 cibles, toutes les specs vertes. 92be516e v0 et v1 : deux erreurs seulement
   (une troisième ne serait pas une erreur d'élève).
+- 2026-12-18 : #4236 mergée (conflit sur `update-published-questions.ts` résolu en gardant les deux lots). Worktree
+  de rangement ouvert. Création des brouillons et erreurs prévues des publiés demandées à David.
