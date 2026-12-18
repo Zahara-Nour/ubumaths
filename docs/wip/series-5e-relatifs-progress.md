@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR du lot ouverte._
+_Mis à jour le 2026-12-18, après #4244 (lot mergé)._
 
-- **État** : 17 brouillons créés en prod (David) ; migration de rangement écrite, test rouge sans, `security-auditor`
-  sans finding ; PR #4244 ouverte, `pnpm pr:merger 4244` à (re)lancer depuis le dépôt principal · **Prochaine action** : au merge, `db:migrate` (David), puis
-  `update-published-questions --lot relatifs-erreurs-5 --publier` (David), relecture des 17 brouillons dans
-  `/dev/modeles`, publication, fichier des séries (générateur prêt : `series-5e-relatifs-fichier.py`) · **En attente
-  de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-5e-relatifs`, `feat/series-5e-relatifs` (retiré au merge).
+- **État** : #4244 mergée (17 brouillons, lot `relatifs-erreurs-5`, migration `20261218122802`) ; migration **pas
+  encore appliquée** · **Prochaine action** : David : `supabase db push --include-all --dry-run` puis sans
+  `--dry-run` (la migration des relatifs de 4e, `20261218123319`, plus récente, est déjà en prod) ; puis
+  `update-published-questions --lot relatifs-erreurs-5 --publier`, relecture des 17 brouillons, publication,
+  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) · **En attente de
+  David** : le `db push` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -232,3 +232,9 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
   gardés (`relatifs-erreurs-4` d'une autre session, `relatifs-erreurs-5`) ; simulation du lot refaite : 8 cibles.
 - Fichier des séries : simulation contre la prod sur une copie, 16 séries, 110 items (97 questions, 4 cartes, 9 de
   Préparation) ; seuls refus : les 17 brouillons pas encore publiés.
+
+## Après le merge de #4244 (2026-12-18)
+
+- Deux conflits avec `main` dans le commentaire d'usage de `update-published-questions.ts` (lots d'autres sessions) :
+  tous les lots gardés, simulation du lot refaite (8 cibles). Mergée le 2026-12-18 à 13:03 UTC.
+- Prod : `20261218123319` (relatifs de 4e) déjà appliquée, la nôtre (`20261218122802`) non : `db push --include-all`.
