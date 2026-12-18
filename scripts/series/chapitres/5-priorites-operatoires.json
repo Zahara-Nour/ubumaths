@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "e8bb7595-19f2-4532-8a8a-4254b130bffa",
 			"title": "5e · Calculer avec les priorités · Cours",
 			"series_type": "course",
 			"notion": "Entiers : priorités opératoires",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "894c6b49-cbd7-46a9-b1ad-8f02db9e720c",
 			"title": "5e · Calculer avec les priorités · Méthodes",
 			"series_type": "methods",
 			"notion": "Entiers : priorités opératoires",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "09362cbb-ea5a-45a3-ac56-396bfd313c2c",
 			"title": "5e · Calculer avec les priorités · Applications",
 			"series_type": "applications",
 			"notion": "Entiers : priorités opératoires",
@@ -101,6 +105,7 @@
 			]
 		},
 		{
+			"id": "c228fbb8-dd71-46ee-8681-f827073a541a",
 			"title": "5e · Écrire un calcul en une ligne · Cours",
 			"series_type": "course",
 			"notion": "écriture d'une expression",
@@ -136,6 +141,7 @@
 			]
 		},
 		{
+			"id": "102a44b4-454b-4edb-ac00-cd7f8eeca5a1",
 			"title": "5e · Écrire un calcul en une ligne · Méthodes",
 			"series_type": "methods",
 			"notion": "écriture d'une expression",
@@ -159,6 +165,7 @@
 			]
 		},
 		{
+			"id": "fdcff2af-871e-493f-8a5b-4930a9846fb7",
 			"title": "5e · Écrire un calcul en une ligne · Applications",
 			"series_type": "applications",
 			"notion": "écriture d'une expression",
@@ -188,6 +195,7 @@
 			]
 		},
 		{
+			"id": "c8bfc497-2d76-4e4b-b91a-cf7acf3f8165",
 			"title": "5e · Écrire un calcul en une ligne · Problèmes",
 			"series_type": "problems",
 			"notion": "écriture d'une expression",
@@ -205,6 +213,7 @@
 			]
 		},
 		{
+			"id": "305849f9-bbbb-4a58-8f1f-a9bc75afd7e7",
 			"title": "5e · Priorités opératoires · Bilan",
 			"series_type": "review",
 			"notion": "Entiers : priorités opératoires",
@@ -318,6 +327,7 @@
 			]
 		},
 		{
+			"id": "0c05322c-5888-4c8c-b67c-bd0693bf66b9",
 			"title": "5e · Distributivité · Cours",
 			"series_type": "course",
 			"notion": "distributivité",
@@ -341,6 +351,7 @@
 			]
 		},
 		{
+			"id": "abf78cd5-58a7-4254-ad2e-900eacf0d379",
 			"title": "5e · Distributivité · Méthodes",
 			"series_type": "methods",
 			"notion": "distributivité",
@@ -364,6 +375,7 @@
 			]
 		},
 		{
+			"id": "2632450c-5b1f-4fc0-ba58-a73b9ccf5964",
 			"title": "5e · Distributivité · Applications",
 			"series_type": "applications",
 			"notion": "distributivité",
@@ -411,6 +423,7 @@
 			]
 		},
 		{
+			"id": "7a0453a4-6daa-4e47-80a6-47093c3e58aa",
 			"title": "5e · Distributivité · Bilan",
 			"series_type": "review",
 			"notion": "distributivité",
@@ -476,6 +489,7 @@
 			]
 		},
 		{
+			"id": "d1831562-2836-4694-a3f1-929a98febc22",
 			"title": "5e · Diviser par un décimal · Cours",
 			"series_type": "course",
 			"notion": "division",
@@ -499,6 +513,7 @@
 			]
 		},
 		{
+			"id": "51647c64-2b28-41bc-bb1f-2b7b78e7cff4",
 			"title": "5e · Diviser par un décimal · Méthodes",
 			"series_type": "methods",
 			"notion": "division",
@@ -516,6 +531,7 @@
 			]
 		},
 		{
+			"id": "61920946-e39c-4374-9c77-57d08da7eb6d",
 			"title": "5e · Diviser par un décimal · Applications",
 			"series_type": "applications",
 			"notion": "division",
@@ -545,6 +561,7 @@
 			]
 		},
 		{
+			"id": "09019aa2-f3f7-4efc-882d-ac67fa8c2212",
 			"title": "5e · Choisir et contrôler · Méthodes",
 			"series_type": "methods",
 			"notion": "Décimaux : calculs",
@@ -574,6 +591,7 @@
 			]
 		},
 		{
+			"id": "68922cd5-03c4-4fd2-8e4c-ebb20f3646af",
 			"title": "5e · Choisir et contrôler · Problèmes",
 			"series_type": "problems",
 			"notion": "Décimaux : calculs",
@@ -597,6 +615,7 @@
 			]
 		},
 		{
+			"id": "64d8360b-ec75-4ab4-9c2f-7aa9a7f9b2b1",
 			"title": "5e · Problèmes avec des décimaux · Bilan",
 			"series_type": "review",
 			"notion": "Décimaux : calculs",
@@ -668,6 +687,7 @@
 			]
 		},
 		{
+			"id": "99e363c5-92ca-490c-8633-ad2ebcbbde43",
 			"title": "5e · Programmes · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Variables et instructions",
@@ -691,6 +711,7 @@
 			]
 		},
 		{
+			"id": "61191952-c757-4fce-b17f-b61854a6215d",
 			"title": "5e · Préparation · Calculer avec des parenthèses en 6e",
 			"section": "Préparation",
 			"items": [
