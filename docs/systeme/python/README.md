@@ -460,7 +460,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 ### Tests cachés
 
-Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et l'éventuel `error` (`redactIfHidden`, `validation-core/runners.ts`). Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
+Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et, en cas de plantage, un message neutre « Erreur pendant un test caché. » (`redactIfHidden`, `validation-core/runners.ts`) : le message d'origine pouvait porter ce que le code de l'élève y mettait, la valeur attendue comprise (L173). Limite connue : la config de validation, tests cachés compris, part dans la page de l'élève (seul `solution_code` est retiré par `GET /api/python-exercises/[id]`) ; des tests vraiment secrets demandent une correction côté serveur. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
 
 ### Soumissions
 
@@ -472,7 +472,7 @@ Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. 
 
 Le verdict est calculé **côté navigateur** (Pyodide) : il n'est pas re-vérifié côté serveur (la re-vérification, phase 1b, a été abandonnée et ses objets SQL supprimés par `20261016103000_python_recheck_supprime.sql`).
 
-Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
+Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de la personne connectée (jamais celles de ses élèves pour un prof) (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
 
 ### Mastery automatique (Bloc B)
 
@@ -490,17 +490,17 @@ Les tags d'un exercice Python vivent dans la jonction unifiée `resource_tags` (
 
 ### Endpoints
 
-| Endpoint                                        | Action                                                                            |
-| ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| `POST /api/python-exercises`                    | Créer (teacher)                                                                   |
-| `GET /api/python-exercises`                     | Lister (filtres : level, tags, is_public, author_id, pagination)                  |
-| `GET/PUT/DELETE /api/python-exercises/[id]`     | Auteur full ; autres : sans `solution_code` (RLS + strip API)                     |
-| `POST /api/python-exercises/[id]/assign`        | Assigner classe ou élève (due_date, max_attempts)                                 |
-| `POST /api/python-exercises/[id]/submit`        | Soumettre solution (mode assigné OU libre si `is_public: true`)                   |
-| `GET /api/python-exercises/[id]/my-submissions` | Soumissions de l'élève (RLS filtre : student → ses propres ; teacher → vue large) |
-| `GET /api/python-exercises/[id]/results`        | Résultats agrégés (teacher)                                                       |
-| `GET /api/python-exercises/mastery`             | Mastery globale de l'élève sur tous les exos                                      |
-| `GET /api/python-exercises/[id]/mastery`        | Mastery de l'élève sur un exo                                                     |
+| Endpoint                                        | Action                                                                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/python-exercises`                    | Créer (teacher)                                                                                                                              |
+| `GET /api/python-exercises`                     | Lister (filtres : level, tags, is_public, author_id, pagination)                                                                             |
+| `GET/PUT/DELETE /api/python-exercises/[id]`     | Auteur full ; autres : sans `solution_code` (RLS + strip API)                                                                                |
+| `POST /api/python-exercises/[id]/assign`        | Assigner classe ou élève (due_date, max_attempts)                                                                                            |
+| `POST /api/python-exercises/[id]/submit`        | Soumettre solution (mode assigné OU libre si `is_public: true`)                                                                              |
+| `GET /api/python-exercises/[id]/my-submissions` | Soumissions de la personne connectée seulement (`student_id = user.id`, prof compris : la RLS du prof rend aussi celles de ses élèves, V286) |
+| `GET /api/python-exercises/[id]/results`        | Résultats agrégés (teacher)                                                                                                                  |
+| `GET /api/python-exercises/mastery`             | Mastery globale de l'élève sur tous les exos                                                                                                 |
+| `GET /api/python-exercises/[id]/mastery`        | Mastery de l'élève sur un exo                                                                                                                |
 
 ### Sécurité
 
