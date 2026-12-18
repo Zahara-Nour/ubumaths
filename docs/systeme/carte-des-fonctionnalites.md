@@ -18,6 +18,122 @@ verifie: 2026-12-08
 > Le fonctionnement de chaque système est dans sa propre doc (carte : [docs/README.md](../README.md)) ;
 > le lore utilisable en vitrine est dans [univers-chiphre.md](univers-chiphre.md#le-lore-en-vitrine).
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc est **l'inventaire de ce que Chiphre offre, vu par celui qui arrive** : un visiteur sans
+compte, un élève, un parent, un professeur. Elle sert à trois choses :
+
+- savoir ce qu'on peut faire **sans compte**, et ce qu'un compte élève ajoute ;
+- **ne rien promettre** sur une page de présentation qui ne soit pas vrai dans le code : chaque
+  point fort a sa preuve, et une liste dit ce qu'il ne faut **pas** promettre ;
+- repérer les pages **mal exposées**, qui existent mais qu'on ne trouve pas.
+
+Elle décrit aussi les pages par lesquelles un visiteur **découvre** Chiphre : l'accueil, la roue
+des publics, les trois vues (Élève, Parent, Professeur) et le Tour du Royaume.
+
+**Sans compte**, un visiteur a déjà beaucoup : Automaths (travail libre, 10 questions), l'Atelier,
+le Cabinet Noir de Turingrad (chiffrement), la calculatrice, le simulateur Upsilon, Python, Blocs,
+la Tortue, les programmes de calcul, les Constructions, le simulateur de moyennes, les jeux, le
+Glossaire, le Shtam, l'Almanach, Zygomatics, les démonstrations, et les liens que le prof partage
+(exercice, cahier de textes, cours, figure). L'Atelier et le Cabinet Noir calculent dans le
+navigateur : rien ne part sur le serveur.
+
+**Avec un compte élève** (inscription par code de classe) : Mon Cabinet (cours, progression,
+travail, cahier de textes, carnet de liaison, messages…), les révisions espacées, Père Ubu
+tuteur dans les exercices, les énigmes, tournois, cartes VIP et gidouilles, et les Corvées
+Python (leur suivi, leurs résultats).
+
+<!-- capture: / -->
+
+![L'accueil sur téléphone, pour un visiteur sans compte : le titre « Chiphre, les maths de la chandelle verte », Père Ubu au centre, la chandelle verte « Tu es… ? » qui dérive à côté de lui, une dépêche du Shtam en bas](images/carte-accueil.webp)
+
+### Comment s'en servir
+
+**Le visiteur** entre par l'accueil :
+
+1. La **chandelle verte** (« Tu es… ? ») dérive lentement autour de Père Ubu. Elle s'ouvre au
+   survol (ou d'un toucher sur téléphone) et propose **Élève, Parent, Professeur**. Au bout d'une
+   minute, tout s'immobilise.
+2. Chaque choix mène à une **vue courte** : peu de texte, des phrases directes, les portes
+   d'entrée (« J'ai un code de classe », « J'inscris mon enfant », « Essayer Automaths »…) et,
+   pour les parents, des questions fréquentes repliées. La chandelle reste en bas à droite pour
+   passer d'une vue à l'autre.
+3. **Père Ubu** mène au **Tour du Royaume** : une visite guidée des six Provinces (une par grand
+   domaine des maths, avec gouverneur, capitale et devise), des lieux du site, des démonstrations
+   en direct (« La forme compte », le chiffre de César) et de ce qui rassure les parents. Chaque
+   ville a sa page, avec sa carte peinte et ses lieux (par exemple Sandomir, la capitale en
+   spirale).
+4. Le **menu** (barre de gauche sur ordinateur, tiroir sur téléphone) range les outils en groupes :
+   Accueil | Automaths, Jeux | Python, Blocs, Exercices Blocs | Calculatrice, Atelier,
+   Chiffrement, Constructions, Glossaire | Shtam, Zygomatics. Python n'y figure que pour les élèves
+   et le prof (la page s'ouvre pourtant sans compte) ; le prof y voit aussi le Whiteboard.
+   « Connexion » est en haut à droite ; « Créer un compte » est sur la page de connexion.
+5. Sur l'accueil seulement, le **« ? »** en bas à droite ouvre « Infos et confidentialité » :
+   « Chiphre, c'est quoi ? », les démonstrations, les données personnelles, les CGU et « Qui édite
+   Chiphre ».
+
+<!-- capture: /royaume format=ordi -->
+
+![Le Tour du Royaume sur ordinateur : le menu à gauche, le titre « Bienvenue au Royaume de Pologne, c'est-à-dire nulle part. », les boutons « Commencer la visite » et « J'ai un code de classe », la date du jour du Royaume et Père Ubu qui accueille le visiteur](images/carte-royaume.webp)
+
+<!-- capture: /parents -->
+
+![La vue Parents sur téléphone : « Des maths sérieuses, dans un monde fantaisiste », du CM1 à la Terminale, Père Ubu, et la chandelle verte posée en bas à droite pour passer à une autre vue](images/carte-parents.webp)
+
+**Celui qui écrit une page de présentation** (un texte de vitrine, un article, une description
+pour Google) lit d'abord cette doc : ce qui n'y est pas prouvé ne se promet pas.
+
+### Les décisions et pourquoi
+
+- **Rien n'est promis sans preuve** : chaque point fort renvoie au code qui le fait. Ce sont : la
+  forme de la réponse corrigée, les étapes en français, la correction concise puis détaillée, les
+  mots cliquables, les PDF faits dans le navigateur, la base de données à Paris, pas de
+  publicité, le consentement parental et le confort de lecture.
+- **Ce qu'on ne promet pas** :
+  - « toutes les données restent en Europe » : c'est faux, l'hébergeur du site, le tuteur IA et
+    d'autres prestataires sont aussi aux États-Unis. On dit « base de données hébergée à Paris ».
+  - un suivi « accessible aux parents » : il n'y a que le carnet de liaison, et seulement si le
+    prof l'active.
+  - une interface en plusieurs langues ;
+  - parler à Père Ubu sans compte ;
+  - des chiffres en dur, qui périment.
+- **Les fonctions du professeur ne sont pas un argument de vitrine** : Chiphre a un seul prof
+  (ADR 0002), il ne se vend pas à d'autres enseignants.
+- **La roue des publics et les trois vues** (2026-10-11) : un aiguillage court plutôt qu'une longue
+  page ; le lore détaillé reste au Tour du Royaume. La chandelle verte n'apparaît sur l'accueil
+  qu'au visiteur **sans compte**.
+- **Tout s'arrête de bouger au bout d'une minute** (2026-10-11), pour l'accessibilité : un
+  mouvement sans fin gêne la lecture. Rien ne bouge si l'appareil demande moins d'animations.
+- **L'argent** : on ne dit que ce qui restera vrai quand le site sera payant hors des classes de
+  son créateur. Ce sont : « Sans publicité », « En accès libre, sans compte », « Pour les élèves
+  des classes de son créateur, Chiphre est entièrement gratuit ». Jamais « gratuit » seul, ni
+  « pour toujours ». Les gidouilles ne s'achètent jamais avec de l'argent réel.
+- **Le ton** : les élèves sont tutoyés, les parents et les professeurs vouvoyés.
+- **Les parents** (revue du 2026-11-17) : sur la page, ce qui fait venir (qui est derrière, ce que
+  l'enfant y fait, le carnet de liaison, l'inscription et le prix). Dans les questions fréquentes,
+  repliées, ce qui rassure (à qui l'enfant parle, le tuteur IA et son prestataire américain,
+  nommé, les données, les jeux). La démonstration « La forme compte » reste aux professeurs.
+- **Le Tour du Royaume suit le Compendium**, qui fait foi pour les Provinces et les lieux ; ses
+  cartes viennent des illustrations validées. Il se lit aussi sans JavaScript : les cartes sont un
+  décor, et tout ce qu'elles permettent passe aussi par des liens.
+- **Le menu trié en groupes** (David, 2026-12-09), avec le Glossaire ajouté. La Tortue et les
+  programmes de calcul sont liés depuis Blocs, Upsilon depuis le Tour.
+- **Chaque page publique est rangée** : soit dans le plan du site donné à Google, soit écartée avec
+  sa raison (démonstrations internes, pages à compte ou à lien secret). Un test refuse toute
+  nouvelle page publique oubliée.
+
+### Ce qu'on pourrait améliorer
+
+- **Pages mal exposées** : l'Almanach et le simulateur de moyennes ne sont pas dans le menu. On
+  n'arrive à l'Almanach que par le Tour (ou Google), au simulateur que par la vue Élève (ou
+  Google).
+- Les **contrastes** du Tour du Royaume ont été mesurés le 2026-10-11 ; la mesure n'a pas été
+  refaite depuis.
+- Le carnet de liaison n'existe pas pour les **élèves hors classe** : la vue Parents ne peut le
+  promettre qu'aux classes.
+
 ## À quoi ça sert
 
 - Savoir ce qu'un **visiteur** peut faire sans compte, ce qu'un **élève** obtient, ce qu'on ne
@@ -49,17 +165,18 @@ toute nouvelle page publique qui n'est dans aucune des trois listes.
 | ------------------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------- |
 | Automaths                                  | `/automaths` ; prof : `/automaths/catalogue`       | Travail libre : niveau → branche → notion, 10 questions en Saisie, Flash-cards ou Contrôle blanc. Catalogue (menu du prof) : banque de questions ; une série se lance en **En classe**, **Contrôle blanc**, **Course aux nombres**, **Flash-cards** ou **Saisie** (`src/lib/components/test/TestModeDialog.svelte`) ; une série enregistrée se lance aussi par son lien `/automaths/serie/<id>` (Saisie, cité dans le cahier de texte, exclu du sitemap)                    | oui                     | oui      |
 | Atelier (vues Graphe, Géométrie, Données)  | `/atelier` (`/grapheur` y mène)                    | Console de calcul formel en français avec étapes, grapheur, géométrie, statistiques et probabilités ; partage par lien. Rien ne quitte le navigateur (commentaire d'en-tête de `src/routes/(public)/atelier/+page.svelte`)                                                                                                                                                                                                                                                  | oui                     | oui      |
+| Constructions                              | `/constructions`, `/constructions/[id]`            | Constructions géométriques animées (règle, compas, équerre, rapporteur), rangées par niveau ; un visiteur voit les publiées seulement, le prof aussi ses brouillons (2026-12-09, [geometrie/constructions.md](geometrie/constructions.md))                                                                                                                                                                                                                                  | oui                     | oui      |
 | Chiffrement — le Cabinet Noir de Turingrad | `/chiffrement`, 9 établis, `/chiffrement/depeches` | Chiffrer, déchiffrer, décrypter (César → RSA), calculs pas à pas ; campagne des 9 Dépêches du Czar (`src/lib/ciphers/dispatches.ts`). 100 % navigateur                                                                                                                                                                                                                                                                                                                      | oui                     | oui      |
 | Calculatrice                               | `/calculatrice`                                    | Calculatrice de Chiphre, Collège ou Lycée : calculs exacts et approchés, Fonctions, Résoudre, Suites, Statistiques, Probabilités, Hasard ; aussi dans un modèle de question ([calculatrice.md](calculatrice.md))                                                                                                                                                                                                                                                            | oui                     | oui      |
-| Upsilon                                    | `/upsilon`                                         | Simulateur de la calculatrice graphique Upsilon                                                                                                                                                                                                                                                                                                                                                                                                                             | oui                     | oui      |
+| Upsilon                                    | `/upsilon`                                         | Simulateur de la calculatrice graphique Upsilon                                                                                                                                                                                                                                                                                                                                                                                                                             | non (Tour du Royaume)   | oui      |
 | Blocs                                      | `/blocs`                                           | Programmer avec des blocs généraux (afficher, variables, conditions, boucles, texte, listes, tortue) ; console, tracé si tortue, aperçu Python. Dernier programme gardé dans le navigateur seulement, aucun JavaScript exécuté (ADR 0039)                                                                                                                                                                                                                                   | oui                     | oui      |
 | Exercices Blocs                            | `/blocs/exercices`                                 | Exercices écrits par les profs : programme en blocs vérifié par Chiphre sur plusieurs cas (visibles ou cachés) ; programme de départ à compléter (blocs figés), « Vérifier » sur le serveur. Création par le prof (`/blocs/exercices/nouveau`) ; « Donner » à une classe ou un élève (`/[id]/donner`) : l'exercice arrive dans « Mon travail », chaque « Vérifier » est un essai enregistré, « Résultats » du prof (`/[id]/resultats`) ; pages du prof hors du plan du site | oui                     | oui      |
-| La Tortue                                  | `/tortue`                                          | Programmer une tortue par blocs (avancer, tourner, répéter ; variables en 4e, conditions en 3e) ; tracé animé sur quadrillage, aperçu Python. Rien n'est enregistré, aucun JavaScript exécuté (ADR 0039)                                                                                                                                                                                                                                                                    | oui                     | oui      |
-| Programmes de calcul                       | `/programmes-de-calcul`                            | Construire un programme de calcul par blocs (nombre choisi, opérations, afficher) et l'essayer sur un nombre. Rien n'est enregistré ni jugé, aucun JavaScript exécuté (ADR 0039)                                                                                                                                                                                                                                                                                            | oui                     | oui      |
-| Simulateur de moyennes                     | `/moyennes`                                        | Notes ramenées sur 20, avec coefficients ou au total des points, côte à côte avec leur calcul ; effet d'une nouvelle note, note nécessaire pour gagner des points ou viser une moyenne. Notes gardées sur l'appareil seulement ([simulateur-moyennes.md](simulateur-moyennes.md))                                                                                                                                                                                           | oui                     | oui      |
+| La Tortue                                  | `/tortue`                                          | Programmer une tortue par blocs (avancer, tourner, répéter ; variables en 4e, conditions en 3e) ; tracé animé sur quadrillage, aperçu Python. Rien n'est enregistré, aucun JavaScript exécuté (ADR 0039)                                                                                                                                                                                                                                                                    | non (lien depuis Blocs) | oui      |
+| Programmes de calcul                       | `/programmes-de-calcul`                            | Construire un programme de calcul par blocs (nombre choisi, opérations, afficher) et l'essayer sur un nombre. Rien n'est enregistré ni jugé, aucun JavaScript exécuté (ADR 0039)                                                                                                                                                                                                                                                                                            | non (lien depuis Blocs) | oui      |
+| Simulateur de moyennes                     | `/moyennes`                                        | Notes ramenées sur 20, avec coefficients ou au total des points, côte à côte avec leur calcul ; effet d'une nouvelle note, note nécessaire pour gagner des points ou viser une moyenne. Notes gardées sur l'appareil seulement ([simulateur-moyennes.md](simulateur-moyennes.md))                                                                                                                                                                                           | **non** (vue Élève)     | oui      |
 | Python Playground                          | `/python`                                          | Python dans le navigateur (Pyodide), débogueur pas à pas, diagramme mémoire (`src/lib/components/python/debug/`)                                                                                                                                                                                                                                                                                                                                                            | élève et prof seulement | oui      |
 | Jeux : Trio, Mathémo, Démineur, 2048       | `/games/*`                                         | Jeux mathématiques, ouverts sans compte (`public: true`, `src/routes/(public)/games/+page.svelte`) ; gidouilles gagnées si l'élève est connecté, sauf au Trio ([jeux-et-economie.md](jeux-et-economie.md))                                                                                                                                                                                                                                                                  | oui                     | oui      |
-| Glossaire Mathématique                     | `/glossaire`                                       | Dictionnaire, définitions par niveau (671 entrées dans la copie figée `tests/fixtures/lexique/dictionnaire-reference.ts` ; la base fait foi) ; une page par terme `/glossaire/<slug>`                                                                                                                                                                                                                                                                                       | **non**                 | oui      |
+| Glossaire Mathématique                     | `/glossaire`                                       | Dictionnaire, définitions par niveau (671 entrées dans la copie figée `tests/fixtures/lexique/dictionnaire-reference.ts` ; la base fait foi) ; une page par terme `/glossaire/<slug>`                                                                                                                                                                                                                                                                                       | oui                     | oui      |
 | Le Shtam                                   | `/shtam`, `/shtam/[slug]`                          | Gazette parodique du Royaume ; chaque article finit par son « Vrai du faux »                                                                                                                                                                                                                                                                                                                                                                                                | oui                     | oui      |
 | L'Almanach des Chiphres                    | `/almanach`                                        | Calendrier pataphysique, date du jour, convertisseur                                                                                                                                                                                                                                                                                                                                                                                                                        | **non**                 | oui      |
 | Zygomatics (« Les presques évaluations »)  | `/presques-evaluations`                            | Parodies d'évaluations en PDF                                                                                                                                                                                                                                                                                                                                                                                                                                               | oui                     | oui      |
