@@ -1,0 +1,216 @@
+{
+	"id": "dd471e35-cd08-4bfb-b1ba-3f13cb82220d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures",
+		"point": "5-015"
+	},
+	"title": "Problème : que veut dire ce nombre relatif ?",
+	"description": "Choix : ce que veut dire une altitude, un étage, une température négative ; pièges : au-dessus, du fond, de la plage ; étage ; moins qu'hier",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un plongeur est à l'altitude $-{{a}}~\\unit{m}$. Cela veut dire qu'il est :\n\n```choix\n- à ${{a}}~\\unit{m}$ sous la surface de la mer\n- à ${{a}}~\\unit{m}$ au-dessus de la surface de la mer\n- à ${{a}}~\\unit{m}$ du fond de la mer\n- à ${{a}}~\\unit{m}$ de la plage\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le niveau de la mer est l'altitude $0$.",
+					"Une altitude négative est sous ce niveau : le plongeur est à ${{a}}~\\unit{m}$ sous la surface."
+				]
+			},
+			"hint": "Quelle altitude a la surface de la mer ?"
+		},
+		{
+			"statement": "Dans un immeuble, le rez-de-chaussée est l'étage $0$. L'ascenseur affiche $-{{a}}$. Il est :\n\n```choix\n- au {{if:a==1|premier|{{if:a==2|deuxième|troisième}}}} sous-sol\n- au {{if:a==1|premier|{{if:a==2|deuxième|troisième}}}} étage\n- ${{a}}$ étages sous le dernier étage\n- au rez-de-chaussée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les étages au-dessus du rez-de-chaussée ont des numéros positifs, ceux d'en dessous des numéros négatifs.",
+					"$-{{a}}$ est donc le {{if:a==1|premier|{{if:a==2|deuxième|troisième}}}} sous-sol."
+				]
+			},
+			"hint": "Le signe $-$ dit-il « au-dessus » ou « au-dessous » du rez-de-chaussée ?"
+		},
+		{
+			"statement": "Le thermomètre affiche $-{{a}}~\\unit{°C}$. Cela veut dire que :\n\n```choix\n- il fait ${{a}}$ degrés au-dessous de zéro\n- il fait ${{a}}$ degrés au-dessus de zéro\n- il fait ${{a}}$ degrés de moins qu'hier\n- il fait $0$ degré\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le thermomètre repère les températures à partir de $0~\\unit{°C}$.",
+					"Une température négative est au-dessous de zéro : il fait ${{a}}$ degrés au-dessous de zéro."
+				]
+			},
+			"hint": "Que repère le $0$ du thermomètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "sous la surface",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : du fond",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : de la plage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sous-sol",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : étage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sous le dernier étage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rez-de-chaussée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "au-dessous de zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moins qu'hier",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 degré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

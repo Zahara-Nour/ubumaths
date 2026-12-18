@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261218122802_questions_5_series_relatifs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "fb28e868-3327-4c67-b3dc-20792bd4da6d",
+			"title": "Cours : les nombres relatifs",
+			"fichier": "01-C1-cours-carte-nombres-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-012"]
+		},
+		{
+			"id": "7f60d060-161c-48a1-8a20-4ee4b3b2e7b3",
+			"title": "Cours : vrai ou faux sur l'opposé et la distance à zéro",
+			"fichier": "02-C2-vrai-faux-oppose-distance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-013"]
+		},
+		{
+			"id": "dd471e35-cd08-4bfb-b1ba-3f13cb82220d",
+			"title": "Problème : que veut dire ce nombre relatif ?",
+			"fichier": "03-P1-probleme-que-veut-dire-ce-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": null,
+			"points": ["5-015"]
+		},
+		{
+			"id": "cce7d1c9-81b2-4660-ab9d-fb11643e8f5c",
+			"title": "Cours : la droite graduée et les nombres relatifs",
+			"fichier": "04-C3-cours-carte-droite-graduee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["5-016"]
+		},
+		{
+			"id": "c875db4e-1a5c-4d46-8d60-ca8aa471416f",
+			"title": "Cours : vrai ou faux sur la droite graduée et les relatifs",
+			"fichier": "05-C4-vrai-faux-droite-graduee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["5-016"]
+		},
+		{
+			"id": "3b2ec8f2-f7bb-4d8a-87d8-65f937c2fbf1",
+			"title": "Méthode : lire une abscisse, par quoi commencer",
+			"fichier": "06-M1-methode-lire-abscisse-par-quoi-commencer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["5-016"]
+		},
+		{
+			"id": "203863f3-b751-479d-9b43-3522a8b7f8f1",
+			"title": "Méthode : entre quels entiers placer un relatif",
+			"fichier": "07-M2-methode-entre-quels-entiers.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["5-121"]
+		},
+		{
+			"id": "48a0e77d-6073-448b-9e87-01950f34ee0e",
+			"title": "Méthode : les étapes pour placer un relatif",
+			"fichier": "08-M3-methode-etapes-placer-relatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["5-121"]
+		},
+		{
+			"id": "9fa2af06-fc63-481c-94ed-e97ec715393c",
+			"title": "Cours : comparer deux nombres relatifs",
+			"fichier": "09-C5-cours-carte-comparer-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-017"]
+		},
+		{
+			"id": "2ef85a28-8332-441b-b131-c5a618e57543",
+			"title": "Cours : vrai ou faux sur la comparaison des relatifs",
+			"fichier": "10-C6-vrai-faux-comparer-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-017"]
+		},
+		{
+			"id": "90b16cf1-6b23-4d10-ac62-7870c79a5f82",
+			"title": "Méthode : comparer deux nombres négatifs",
+			"fichier": "11-M4-methode-comparer-negatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-017"]
+		},
+		{
+			"id": "a23fa1f5-2897-4c8d-a16d-a83ce85e55b6",
+			"title": "Encadrer un relatif entre deux entiers consécutifs",
+			"fichier": "12-A1-encadrer-relatif-entiers-consecutifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-017"]
+		},
+		{
+			"id": "05a2bf41-4953-4c77-a73b-0467ad79df57",
+			"title": "Problème : comparer des relatifs en contexte",
+			"fichier": "13-P2-probleme-comparer-en-contexte.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-122"]
+		},
+		{
+			"id": "25e4403a-0904-4b37-a830-fcd2c13070ec",
+			"title": "Cours : le repère du plan",
+			"fichier": "14-C7-cours-carte-repere-plan.json",
+			"branche": "Géométrie",
+			"notion": "Repérage et déplacements",
+			"sousNotion": "coordonnées dans le plan",
+			"points": ["5-047"]
+		},
+		{
+			"id": "cc52eca7-442a-4379-befd-914703f2c783",
+			"title": "Cours : vrai ou faux sur le repère du plan",
+			"fichier": "15-C8-vrai-faux-repere-plan.json",
+			"branche": "Géométrie",
+			"notion": "Repérage et déplacements",
+			"sousNotion": "coordonnées dans le plan",
+			"points": ["5-047"]
+		},
+		{
+			"id": "5df62587-3cac-4623-b1f6-e3fde3b27277",
+			"title": "Méthode : dans quel sens partir pour placer un point",
+			"fichier": "16-M5-methode-sens-placer-point.json",
+			"branche": "Géométrie",
+			"notion": "Repérage et déplacements",
+			"sousNotion": "coordonnées dans le plan",
+			"points": ["5-128"]
+		},
+		{
+			"id": "dff93d17-7696-42ca-bdde-5a7081ba96e3",
+			"title": "Méthode : les étapes pour lire des coordonnées",
+			"fichier": "17-M6-methode-etapes-lire-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Repérage et déplacements",
+			"sousNotion": "coordonnées dans le plan",
+			"points": ["5-047"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

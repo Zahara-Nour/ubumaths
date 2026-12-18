@@ -1,0 +1,484 @@
+{
+	"id": "2f1302fe-9caf-42b8-823d-a33dcd9c7681",
+	"title": "Lire l'abscisse d'un point sur une droite graduée",
+	"description": "Lire l'abscisse relative d'un point sur une droite graduée étiquetée en 0 et 1 : graduée en unités, en demis, en quarts, en tiers (réponse en fraction)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"message": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:k+k/abs(k)}}",
+							"message": "Tu as compté un trait de trop : compte les intervalles depuis zéro, pas les traits.",
+							"label": "un trait de trop"
+						},
+						{
+							"answer": "{{eval:k-k/abs(k)}}",
+							"message": "Tu as compté un intervalle de moins : compte tous les intervalles entre zéro et le point.",
+							"label": "un intervalle de moins"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: -6\nend: 6\nstep: 1\nmajor: 1\nlabels: 0, 1\npoints: A={{k}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Ce que vaut une graduation.** De $0$ à $1$, il y a une graduation : chaque graduation vaut $1$.",
+					"$A$ est à ${{eval:abs(k)}}$ graduations {{if:k<0|à gauche|à droite}} de $0$ : son abscisse est $\\textcolor{{{color:primary.0}}}{{{k}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k/2;d}}",
+							"message": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un.",
+							"label": "graduations comptées comme des unités"
+						},
+						{
+							"answer": "{{eval:k/10;d}}",
+							"message": "Une graduation ne vaut pas un dixième ici : regarde en combien de parts l'unité est partagée.",
+							"label": "graduation prise pour un dixième"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: -4\nend: 4\nstep: 0.5\nmajor: 2\nlabels: 0, 1\npoints: A={{eval:k/2;d}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..7;±"
+				}
+			],
+			"conditions": ["mod(k*k,2)!=0"],
+			"correction": {
+				"steps": [
+					"**Ce que vaut une graduation.** L'unité, de $0$ à $1$, est partagée en $2$ : chaque graduation vaut $0.5$.",
+					"$A$ est à ${{eval:abs(k)}}$ graduations {{if:k<0|à gauche|à droite}} de $0$ : ${{eval:abs(k)}} \\times 0.5 = {{eval:abs(k)/2;d}}$, donc son abscisse est $\\textcolor{{{color:primary.0}}}{{{eval:k/2;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/4;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k/4;d}}",
+							"message": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un.",
+							"label": "graduations comptées comme des unités"
+						},
+						{
+							"answer": "{{eval:k/10;d}}",
+							"message": "Une graduation ne vaut pas un dixième ici : regarde en combien de parts l'unité est partagée.",
+							"label": "graduation prise pour un dixième"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: -3\nend: 3\nstep: 0.25\nmajor: 4\nlabels: 0, 1\npoints: A={{eval:k/4;d}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..11;±"
+				}
+			],
+			"conditions": ["mod(k*k,2)!=0"],
+			"correction": {
+				"steps": [
+					"**Ce que vaut une graduation.** L'unité, de $0$ à $1$, est partagée en $4$ : chaque graduation vaut $0.25$.",
+					"$A$ est à ${{eval:abs(k)}}$ graduations {{if:k<0|à gauche|à droite}} de $0$ : ${{eval:abs(k)}} \\times 0.25 = {{eval:abs(k)/4;d}}$, donc son abscisse est $\\textcolor{{{color:primary.0}}}{{{eval:k/4;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s<0|-}}\\frac{{{a}}}{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s<0||-}}\\frac{ {{a}} }{3}",
+							"message": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:s*a}}",
+							"message": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un.",
+							"label": "graduations comptées comme des unités"
+						},
+						{
+							"answer": "{{if:s<0|-}}\\frac{3}{ {{a}} }",
+							"message": "Tu as renversé la fraction : le dénominateur est le nombre de parts de l'unité, le numérateur le nombre de parts comptées.",
+							"label": "fraction renversée"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: -3\nend: 3\nstep: 1/3\nmajor: 3\nlabels: 0, 1\npoints: A={{eval:s*a}}/3\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["mod(a,3)!=0"],
+			"correction": {
+				"steps": [
+					"**Ce que vaut une graduation.** L'unité, de $0$ à $1$, est partagée en $3$ : chaque graduation vaut $\\frac{1}{3}$.",
+					"$A$ est à ${{a}}$ graduations {{if:s<0|à gauche|à droite}} de $0$ : son abscisse est $\\textcolor{{{color:primary.0}}}{{{if:s<0|-}}\\frac{{{a}}}{3}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-3"
+			},
+			"description": "−3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-3"
+			},
+			"description": "Erreur : signe oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-5"
+			},
+			"description": "−2,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-5"
+			},
+			"description": "Erreur : graduations comptées (−5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-5"
+			},
+			"description": "Erreur : signe oublié (2,5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "1,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1,75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-7"
+			},
+			"description": "−1,75",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-1,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-7"
+			},
+			"description": "Erreur : −1,7 (graduation lue en dixièmes)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-1,25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-7"
+			},
+			"description": "Erreur : −1,25 (compté depuis −1 dans le mauvais sens)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0,75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "0,75",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"s": "-1"
+			},
+			"description": "−4/3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-1,3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"s": "-1"
+			},
+			"description": "Erreur : −1,3 (tiers lus en dixièmes)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"s": "-1"
+			},
+			"description": "Erreur : 4/3 (signe oublié)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"description": "2/3",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (signe) : -2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives."
+			}
+		},
+		{
+			"description": "Erreur prévue (un trait de trop) : 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un trait de trop : compte les intervalles depuis zéro, pas les traits."
+			}
+		},
+		{
+			"description": "Erreur prévue (un intervalle de moins) : 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un intervalle de moins : compte tous les intervalles entre zéro et le point."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : -0{,}5",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["-0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives."
+			}
+		},
+		{
+			"description": "Erreur prévue (graduations comptées comme des unités) : 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un."
+			}
+		},
+		{
+			"description": "Erreur prévue (graduation prise pour un dixième) : 0{,}1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation ne vaut pas un dixième ici : regarde en combien de parts l'unité est partagée."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : -0{,}25",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["-0{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives."
+			}
+		},
+		{
+			"description": "Erreur prévue (graduations comptées comme des unités) : 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un."
+			}
+		},
+		{
+			"description": "Erreur prévue (graduation prise pour un dixième) : 0{,}1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une graduation ne vaut pas un dixième ici : regarde en combien de parts l'unité est partagée."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : -\\frac{1}{3}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de zéro, les abscisses sont négatives ; à droite, elles sont positives."
+			}
+		},
+		{
+			"description": "Erreur prévue (graduations comptées comme des unités) : 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations comme des unités : regarde d'abord ce que vaut une graduation entre zéro et un."
+			}
+		},
+		{
+			"description": "Erreur prévue (fraction renversée) : 3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : le dénominateur est le nombre de parts de l'unité, le numérateur le nombre de parts comptées."
+			}
+		}
+	]
+}

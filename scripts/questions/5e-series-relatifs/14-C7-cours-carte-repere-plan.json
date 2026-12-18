@@ -1,0 +1,35 @@
+{
+	"id": "25e4403a-0904-4b37-a830-fcd2c13070ec",
+	"rangement": {
+		"noeud": "Géométrie > Repérage et déplacements > coordonnées dans le plan",
+		"point": "5-047"
+	},
+	"title": "Cours : le repère du plan",
+	"description": "Carte de cours : origine, axes des abscisses et des ordonnées ; abscisse d'abord ; A(3 ; −2) ; points sur les axes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment lit-on les coordonnées d'un point dans un repère ? Que veut dire $A(3\\,;\\,-2)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **repère** du plan a une **origine** $O$, un **axe des abscisses** (horizontal) et un **axe des ordonnées** (vertical).",
+					"Un point est repéré par ses **coordonnées** : d'abord l'**abscisse**, lue sur l'axe horizontal, puis l'**ordonnée**, lue sur l'axe vertical.",
+					"$A(3\\,;\\,-2)$ : $3$ unités vers la droite, $2$ unités vers le bas.",
+					"Un point de l'axe des abscisses a une ordonnée nulle ; un point de l'axe des ordonnées a une abscisse nulle.",
+					"```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 1 ; 1\npoints: A(3 ; -2)\ntaille: petite\ndescription: Repère gradué de 1 en 1 et le point A de coordonnées 3 et −2.\n```"
+				]
+			},
+			"hint": "Laquelle des deux coordonnées écrit-on en premier ?"
+		}
+	],
+	"testSpecs": []
+}

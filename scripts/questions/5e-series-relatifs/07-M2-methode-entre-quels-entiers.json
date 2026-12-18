@@ -1,0 +1,227 @@
+{
+	"id": "203863f3-b751-479d-9b43-3522a8b7f8f1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > droite graduée",
+		"point": "5-121"
+	},
+	"title": "Méthode : entre quels entiers placer un relatif",
+	"description": "Choix : entre quels entiers placer −a,b, −0,b, −a,5 ; pièges : entre a et a+1, entre −a et −(a−1), entre −a et 0",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour placer $-{{a}}{,}{{b}}$ sur une droite graduée, entre quels entiers le cherches-tu ?\n\n```choix\n- Entre $-{{eval:a+1}}$ et $-{{a}}$.\n- Entre ${{a}}$ et ${{eval:a+1}}$.\n- Entre $-{{a}}$ et $-{{eval:a-1}}$.\n- Entre $-{{a}}$ et $0$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b!=5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}{,}{{b}}$ est négatif : on le cherche à gauche de $0$.",
+					"Sa distance à zéro, ${{a}}{,}{{b}}$, est entre ${{a}}$ et ${{eval:a+1}}$ : il est entre $-{{eval:a+1}}$ et $-{{a}}$."
+				]
+			},
+			"hint": "Est-il à gauche ou à droite de $0$ ? À combien d'unités de $0$ ?"
+		},
+		{
+			"statement": "Pour placer $-0{,}{{b}}$ sur une droite graduée, entre quels entiers le cherches-tu ?\n\n```choix\n- Entre $-1$ et $0$.\n- Entre $0$ et $1$.\n- Entre $-2$ et $-1$.\n- Il n'est entre aucun entier.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-0{,}{{b}}$ est négatif : on le cherche à gauche de $0$.",
+					"Sa distance à zéro, $0{,}{{b}}$, est plus petite que $1$ : il est entre $-1$ et $0$."
+				]
+			},
+			"hint": "Est-il à gauche ou à droite de $0$ ? À moins d'une unité de $0$ ?"
+		},
+		{
+			"statement": "Pour placer $-{{a}}{,}5$ sur une droite graduée, entre quels entiers le cherches-tu ?\n\n```choix\n- Entre $-{{eval:a+1}}$ et $-{{a}}$.\n- Entre ${{a}}$ et ${{eval:a+1}}$.\n- Entre $-{{a}}$ et $-{{eval:a-1}}$.\n- Entre $-{{a}}$ et $0$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}{,}5$ est négatif : on le cherche à gauche de $0$.",
+					"Il est au milieu de $-{{eval:a+1}}$ et $-{{a}}$."
+				]
+			},
+			"hint": "Est-il à gauche ou à droite de $0$ ? À combien d'unités de $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "entre −(a+1) et −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : entre a et a+1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −a et −(a−1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −a et 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "entre −1 et 0",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : entre 0 et 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −2 et −1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucun",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "entre −(a+1) et −a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : entre a et a+1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −a et −(a−1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −a et 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
