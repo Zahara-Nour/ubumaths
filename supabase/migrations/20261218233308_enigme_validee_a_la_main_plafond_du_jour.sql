@@ -25,7 +25,10 @@
 -- l'ancienne validation n'écrivait rien dans `weekly_best_rewards` ; désormais la valeur
 -- théorique (jusqu'à 9) y entre, et `award_weekly_best_bonuses` la verse en fin de
 -- semaine si c'est la meilleure de l'élève pour les énigmes, comme en automatique.
--- Le jour compté est celui de la VALIDATION (NOW()), pas celui de la réponse.
+-- Jour compté : celui de la RÉPONSE de l'élève (`riddle_attempts.created_at`), pas celui
+-- de la validation (décision de David, 2026-12-19) : un prof qui valide en retard ne fait
+-- pas perdre la gidouille de chaque jour. Le record va à la semaine de la réponse ; si le
+-- bonus de cette semaine est déjà versé, il n'est pas recalculé (validation très tardive).
 --
 -- Additive : une fonction de plus, deux fonctions réécrites, aucune donnée touchée.
 --
@@ -36,7 +39,7 @@
 --      20260902091000_security_rpc_caller_guards.sql, puis
 --      ALTER FUNCTION public.validate_riddle_attempt(uuid, boolean)
 --        SET search_path = public, pg_temp;  -- (20261003210000_rpc_lot4_hygiene)
---   3. DROP FUNCTION public.credit_daily_game_reward(uuid, text, uuid, numeric, uuid);
+--   3. DROP FUNCTION public.credit_daily_game_reward(uuid, text, uuid, numeric, uuid, timestamptz);
 
 -- ============================================================================
 -- 1. Fonction interne : le cœur de record_game_reward, sans garde de l'appelant
@@ -47,7 +50,9 @@ CREATE FUNCTION public.credit_daily_game_reward(
   p_game_type text,
   p_game_id uuid,
   p_theoretical_reward numeric,
-  p_school_id uuid
+  p_school_id uuid,
+  -- Moment de la partie (jour compté) ; NULL = maintenant
+  p_played_at timestamptz DEFAULT NULL
 )
  RETURNS TABLE(actual_reward numeric, is_first_win boolean, week_best_reward numeric)
  LANGUAGE plpgsql
@@ -100,8 +105,8 @@ BEGIN
     RAISE EXCEPTION 'School % not found', p_school_id;
   END IF;
 
-  -- Jour du jeu dans le fuseau de l'école
-  v_game_date := (NOW() AT TIME ZONE v_timezone)::DATE;
+  -- Jour du jeu dans le fuseau de l'école (celui de la partie, à défaut maintenant)
+  v_game_date := (COALESCE(p_played_at, NOW()) AT TIME ZONE v_timezone)::DATE;
 
   SELECT w.week_start, w.week_end
   INTO v_week_start, v_week_end
@@ -171,7 +176,7 @@ $function$;
 -- Aucun rôle d'API : seuls record_game_reward et validate_riddle_attempt (propriétaire
 -- postgres) l'appellent. Supabase donne EXECUTE à anon, authenticated et service_role
 -- sur toute fonction neuve : on le retire explicitement à chacun.
-REVOKE ALL ON FUNCTION public.credit_daily_game_reward(uuid, text, uuid, numeric, uuid)
+REVOKE ALL ON FUNCTION public.credit_daily_game_reward(uuid, text, uuid, numeric, uuid, timestamptz)
   FROM PUBLIC, anon, authenticated, service_role;
 
 -- ============================================================================
@@ -223,6 +228,7 @@ DECLARE
   v_riddle_id UUID;
   v_difficulty INTEGER;
   v_attempt_number INTEGER;
+  v_answered_at TIMESTAMPTZ;
   v_theoretical_gidouilles NUMERIC(10,2);
   v_actual_gidouilles NUMERIC(10,2) := 0;
   v_is_first_win BOOLEAN;
@@ -235,8 +241,8 @@ BEGIN
     RAISE EXCEPTION 'unauthorized' USING ERRCODE = '42501';
   END IF;
 
-  SELECT ra.student_id, ra.riddle_id, ra.attempt_number
-  INTO v_student_id, v_riddle_id, v_attempt_number
+  SELECT ra.student_id, ra.riddle_id, ra.attempt_number, ra.created_at
+  INTO v_student_id, v_riddle_id, v_attempt_number, v_answered_at
   FROM riddle_attempts ra
   WHERE ra.id = p_attempt_id AND ra.is_correct IS NULL; -- Only validate pending attempts
 
@@ -293,7 +299,8 @@ BEGIN
      AND EXISTS (SELECT 1 FROM profiles p WHERE p.id = v_student_id AND p.role = 'student') THEN
     SELECT * INTO v_reward
     FROM public.credit_daily_game_reward(
-      v_student_id, 'riddle', p_attempt_id, v_theoretical_gidouilles, v_school_id
+      v_student_id, 'riddle', p_attempt_id, v_theoretical_gidouilles, v_school_id,
+      v_answered_at  -- jour de la réponse, pas de la validation
     );
 
     v_actual_gidouilles := COALESCE(v_reward.actual_reward, 0);

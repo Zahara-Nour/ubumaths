@@ -90,8 +90,10 @@ avec un podium payé en gidouilles), des statistiques et des succès.
   jeu joué, **la valeur de sa meilleure partie** (jusqu'à 8 gidouilles par jeu, 9 pour les
   énigmes) ;
 - une réponse d'énigme que le prof valide à la main suit la même règle : 1 gidouille si c'est la
-  première énigme gagnée du jour, inscrite au journal de l'élève ; sa valeur compte pour le record
-  de la semaine (depuis le 2026-12-19, L203) ;
+  première énigme gagnée **le jour où l'élève a répondu** (pas celui de la validation), inscrite
+  au journal de l'élève ; sa valeur compte pour le record de la semaine de la réponse (depuis le
+  2026-12-19, L203). Une validation faite après le versement du bonus de cette semaine ne le
+  recalcule pas ;
 - en fin de semaine aussi, **1 gidouille** à chaque élève qui n'a eu, dans la semaine, ni
   avertissement, ni retrait de gidouilles ou de carte pour avertissement ;
 - quelques succès (premier 2048, 50 parties de Mathémo…) rapportent une fois quelques gidouilles.
@@ -372,7 +374,8 @@ _Vérifié le 2026-12-08._
    jouer. Depuis `20261218233308` (L203), son corps vit dans `credit_daily_game_reward`, fonction
    interne qu'aucun rôle d'API n'exécute (pas même le client service) : `record_game_reward` garde
    la garde de l'appelant et l'appelle, `validate_riddle_attempt` (le prof valide une énigme à la
-   main) l'appelle aussi, pour la première victoire de l'élève sur cette énigme. La
+   main) l'appelle aussi, pour la première victoire de l'élève sur cette énigme, avec le moment
+   de la réponse (`p_played_at`) : le jour compté est celui de la réponse. La
    date et la semaine sont celles du fuseau et de la `week_config` de l'école
    (`calculate_week_boundaries`).
 2. **La récompense théorique ne sert qu'au bonus hebdomadaire.** Chaque partie gagnée met à jour

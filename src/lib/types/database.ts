@@ -17143,6 +17143,7 @@ export type Database = {
 				Args: {
 					p_game_id: string;
 					p_game_type: string;
+					p_played_at?: string;
 					p_school_id: string;
 					p_student_id: string;
 					p_theoretical_reward: number;

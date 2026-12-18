@@ -172,6 +172,29 @@ describe('énigme validée à la main : 1 gidouille par jour au plus, au journal
 		expect(await lignesDuJournal()).toBe(lignesAvant);
 	});
 
+	it('réponse d’hier validée aujourd’hui : comptée pour hier, sa gidouille est versée', async () => {
+		// L'élève a déjà gagné l'énigme d'aujourd'hui (premier test) ; sa réponse d'hier,
+		// validée aujourd'hui, compte pour le jour de la réponse (décision de David).
+		const attemptId = await tentativeEnAttente(await enigme('zz-énigme d’hier'));
+		const pg = await getPostgresClient();
+		await pg.query(
+			`update riddle_attempts set created_at = now() - interval '1 day' where id = $1`,
+			[attemptId]
+		);
+		const avant = await gidouilles();
+		const resultat = await valider(attemptId);
+
+		expect(Number(resultat.actual_reward)).toBe(1);
+		expect((await gidouilles()) - avant).toBe(1);
+		const { rows } = await pg.query<{ jour: string }>(
+			`select (game_date = (now() at time zone s.timezone)::date - 1) as jour
+			 from daily_game_rewards d join schools s on s.id = $2
+			 where d.game_id = $1`,
+			[attemptId, schoolId]
+		);
+		expect(rows).toEqual([{ jour: true }]);
+	});
+
 	it('élève sans classe active : validée, rien de versé, aucune ligne au journal', async () => {
 		const pg = await getPostgresClient();
 		await pg.query(`update class_members set status = 'archived' where student_id = $1`, [
