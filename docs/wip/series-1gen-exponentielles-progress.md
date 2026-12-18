@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, modèles publiés (11 neufs + erreurs prévues des 8)._
+_Mis à jour le 2026-12-18, fichier des séries prêt (simulation prod et essai local verts)._
 
-- **État** : 11 neufs publiés par David (`publier-lot`, 11/11) ; erreurs prévues des 8 publiés en prod
-  (`update-published-questions`, 8/8 relus conformes) ; vérifié en prod (19 publiés, specs aux bons nombres) ·
-  **Prochaine action** : fichier des séries du chapitre (`scripts/series/`, skill `/series-chapitre`, étape après
-  la publication), sur une branche dans un worktree · **En attente de David** : rien · **Pièges** : brouillons ou
-  ids à écrire depuis un worktree, jamais le dépôt principal · **Worktree** : aucun.
+- **État** : `scripts/series/chapitres/1_GEN-exponentielles.json` généré
+  (`questions/series-1gen-exponentielles-fichier.py`) : 21 séries, 108 items (106 questions + 2 cartes) ; simulation
+  prod 21 prêtes, 0 refus (0 chapitre lié : modèle en brouillon) ; essai local vert, page vue · **Prochaine action** :
+  `creer-series-chapitre --publier` par David (chemins du worktree), vérifier en prod, commit des ids, PR, merge ·
+  **En attente de David** : la commande `--publier` · **Pièges** : écrire depuis le worktree, jamais le dépôt
+  principal · **Worktree** : `ubumaths-wt-series-1gen-exponentielles-fichier` (`feat/series-1gen-exponentielles-fichier`).
 
 ---
 
@@ -179,3 +180,7 @@ prévoient.
   fc27769e, 3a8ef5f7). Simulations des deux publications vertes.
 - 2026-12-18 : `publier-lot --publier` (11/11) et `update-published-questions --lot series-1gen-exponentielles
 --publier` (8/8) par David ; vérifié en prod.
+- 2026-12-18 : fichier des séries généré (21 séries, 108 items) ; simulation prod 21 prêtes, 0 refus ; essai local
+  (modèle « Fonctions exponentielles 1re G (essai) », 11 neufs publiés en local) : 21 enregistrées, rattachées,
+  publiées, relance sans écriture ; page du chapitre côté prof vue (Préparation, 2 parties, bilans en fin de partie,
+  0 erreur de console).
