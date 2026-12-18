@@ -193,8 +193,6 @@ aujourd'hui, puisque la détection est éteinte.
   grosse classe en prod en est à 244 (V296).
 - La **surveillance** ne marcherait pas rallumée telle quelle (L126). Et un de ses motifs, « Trop de
   Easy », ne peut plus se déclencher depuis qu'il n'y a plus que deux boutons.
-- Après une révision, « Sa panse est pleine » ne s'affiche jamais quand le Palotin a atteint son
-  plafond du jour, contrairement aux autres séances (V269).
 - **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
   Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
   d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again », « flag »,
@@ -521,7 +519,9 @@ d'XP atteint ou non ; élèves seulement (la route ne demande la récompense que
 « Une fois par jour » : `srs_review_sessions.completed_at` marque la séance récompensée. Une séance
 déjà marquée aujourd'hui → rien, sans autre lecture. Réclamation conditionnelle (`completed_at is
 null`, vérifiée par `.select()`), puis l'XP (s'il y a un Palotin sous le plafond) et les gidouilles ;
-relâchée seulement si **rien** n'a été donné (relâcher après les gidouilles les ferait verser deux
+au plafond, le Palotin rendu a une XP nulle et `daily_cap_reached`, pour que la fin de séance dise
+« Sa panse est pleine » comme après un test (V269, 2026-12-19) ; relâchée seulement si **rien**
+n'a été donné (une panse pleine n'est pas un don) (relâcher après les gidouilles les ferait verser deux
 fois : un forfait d'XP en échec est alors perdu pour la journée, journalisé). Réclamation et relâche
 au client service, filtrées sur le `userId` de la session. Deux paquets réclamés au même instant :
 chacun voit l'autre, rien ce jour-là (côté sûr). `api/srs/review/submit` rend le gain sous
