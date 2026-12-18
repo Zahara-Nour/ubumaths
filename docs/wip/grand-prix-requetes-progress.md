@@ -276,6 +276,14 @@ gardées en cache, donc relues à chaque essai → **V318**.
 - **Connexions** : 21 à 29 sur 60 (pic vers 15 h 46), pas un goulot.
 - **Réseau sortant** : 1,3 Mo/s vers 15 h 46 (Czar), 800 Ko/s vers 16 h 10.
 
+**Cause trouvée (2026-12-18, 3ᵉ course de 16 h 24, même ralentissement)** : ce n'est ni le Grand
+Prix ni le Czar, c'est le **retour des élèves sur `/dashboard`** entre deux activités. Chaque
+retour calcule deux fois les badges de tous les points du niveau (`computePointBadges`) : tuile
+« Ma progression » (`getNotionsProgression`, chargement de la page) et annonce du Palotin
+(`BuddyWidget` → `/api/student/mathoux`). 11 élèves = 22 calculs lourds d'un coup. Même
+signature à 16 h 24 (`question_template_points` 259 lectures / 917 s) et après le Czar (15 h 46).
+V317 réécrit en ce sens ; pas d'écart séparé pour le Czar.
+
 **Conclusion** : le Grand Prix allégé ne fait plus de pic. La machine est en manque de mémoire
 **en permanence** (swap plus grand que la RAM) : n'importe quelle page qui lit beaucoup d'un coup
 (Chatterie / Descente V317, liste des modèles V318, Czar) la fait basculer. Les correctifs de
