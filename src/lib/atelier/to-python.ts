@@ -2,7 +2,7 @@
  * Atelier — « Ouvrir dans Python » : un objet traduit en code Python
  *
  * Le pont à sens unique décidé le 2026-10-24 (`docs/systeme/atelier.md`,
- * Décisions ; phase 0 `docs/wip/atelier-python-phase0.md`) : pas d'état
+ * Décisions ; phase 0 `docs/archive/wip/atelier-python-phase0.md`) : pas d'état
  * partagé, l'élève reçoit du code qu'il lit et modifie dans `/python`.
  *
  * La règle : le code qu'un élève de lycée écrirait, ou qu'un sujet de bac lui

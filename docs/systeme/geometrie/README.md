@@ -65,17 +65,16 @@ _Vérifié le 2026-12-08._
 
 ### `src/lib/geometry-core/` (~37 000 lignes hors tests)
 
-| Dossier        | Rôle                                                          | Fichiers clés                                                                                                                                                                                 |
-| -------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dsl/`         | Lire et exécuter un script                                    | `tokenizer.ts`, `parser.ts`, `interpreter.ts`, `builtins.ts` (7 700 lignes, les 93 builtins), `transform-apply.ts`, `serializer.ts`, `errors.ts`                                              |
-| `graph/`       | La figure : objets, dépendances, recalcul, solveurs           | `figure.ts` (classe `Figure`, ~5 100 lignes), `dependency-graph.ts`, `compute-position.ts`, `compute-locus.ts`, `parametric-*.ts`, `undo-redo.ts`                                             |
-| `types/`       | Les ~90 types `Geo*` et leurs gardes `isXxx`                  | `elements.ts`, `geo-value.ts` (`GeoValue` exact/numérique), `primitives.ts`, `schemas.ts` (Zod)                                                                                               |
-| `compute/`     | Arithmétique sur `GeoValue`                                   | `geo-arithmetic.ts`, `to-number.ts` (`geoToNumber`), `compare.ts`                                                                                                                             |
-| `geometry/`    | Formules analytiques                                          | `intersections.ts`, `transformations.ts`, `affine-transform.ts`, `conic-classify.ts`, `conic-properties.ts`, `circumcircle.ts`, `curve-nature.ts`                                             |
-| `rendering/`   | Dessin et exports                                             | `svg-primitives.ts`, `export-svg.ts`, `export-typst.ts`, `export-tikz.ts`, `marching-squares.ts`, `bezier.ts`, `rough-geometry.ts`, `colors.ts`, `label-placement.ts`, `viewport-clipping.ts` |
-| `viewport/`    | Repère écran ↔ maths, grille, échantillonnage                 | `viewport.ts` (`panViewport`, `zoomViewport`), `grid.ts` (`computeGridStep`), `sampler.ts`                                                                                                    |
-| `interaction/` | Souris                                                        | `hit-testing.ts` (`findPointNear`, `findElementNear`, `findElementsNear` : tous les éléments proches, le plus proche d’abord), `snap.ts` (`snapToGrid`)                                       |
-| `validation/`  | Prédicats de vérification (`checkParallel`, `checkDistance`…) | `checks.ts` — **aucun appelant hors du module** aujourd'hui                                                                                                                                   |
+| Dossier        | Rôle                                                | Fichiers clés                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dsl/`         | Lire et exécuter un script                          | `tokenizer.ts`, `parser.ts`, `interpreter.ts`, `builtins.ts` (7 700 lignes, les 93 builtins), `transform-apply.ts`, `serializer.ts`, `errors.ts`                                              |
+| `graph/`       | La figure : objets, dépendances, recalcul, solveurs | `figure.ts` (classe `Figure`, ~5 100 lignes), `dependency-graph.ts`, `compute-position.ts`, `compute-locus.ts`, `parametric-*.ts`, `undo-redo.ts`                                             |
+| `types/`       | Les ~90 types `Geo*` et leurs gardes `isXxx`        | `elements.ts`, `geo-value.ts` (`GeoValue` exact/numérique), `primitives.ts`, `schemas.ts` (Zod)                                                                                               |
+| `compute/`     | Arithmétique sur `GeoValue`                         | `geo-arithmetic.ts`, `to-number.ts` (`geoToNumber`), `compare.ts`                                                                                                                             |
+| `geometry/`    | Formules analytiques                                | `intersections.ts`, `transformations.ts`, `affine-transform.ts`, `conic-classify.ts`, `conic-properties.ts`, `circumcircle.ts`, `curve-nature.ts`                                             |
+| `rendering/`   | Dessin et exports                                   | `svg-primitives.ts`, `export-svg.ts`, `export-typst.ts`, `export-tikz.ts`, `marching-squares.ts`, `bezier.ts`, `rough-geometry.ts`, `colors.ts`, `label-placement.ts`, `viewport-clipping.ts` |
+| `viewport/`    | Repère écran ↔ maths, grille, échantillonnage       | `viewport.ts` (`panViewport`, `zoomViewport`), `grid.ts` (`computeGridStep`), `sampler.ts`                                                                                                    |
+| `interaction/` | Souris                                              | `hit-testing.ts` (`findPointNear`, `findElementNear`, `findElementsNear` : tous les éléments proches, le plus proche d’abord), `snap.ts` (`snapToGrid`)                                       |
 
 Point d'entrée : `index.ts` (barrel). API du DSL : `dsl/index.ts` → `parseDsl`, `interpretDsl`,
 `runDsl`, `serializeDsl`, `createStepper`.
@@ -504,8 +503,7 @@ pnpm test:client src/lib/components/geometry/__tests__/GeometryCanvas.theme.svel
 
 Angles morts connus : `compute-position.ts` n'est testé qu'à travers le DSL ; `rendering/bezier.ts`
 n'a qu'un fichier de test dans le module (`bezier-monotone.test.ts`), plus le bloc `bezier` de
-`src/lib/grapheur/__tests__/evaluator.test.ts` ; `validation/checks.ts` n'a pas d'appelant (seulement
-`validation/__tests__/checks.test.ts`).
+`src/lib/grapheur/__tests__/evaluator.test.ts`.
 
 _Vérifié le 2026-12-08._
 
@@ -532,8 +530,8 @@ Pas d'ADR propre à la géométrie ; le PDF suit [ADR 0004](../../adr/0004-pdf-t
   moteur a été dépassée : `constructions-v2` est construit SUR le DSL.)
 
 Abandonné ou jamais fait : machine à états d'outils (création d'objets à la souris), index spatial
-RBush, `validation/` branché sur des exercices. Les figures faites par l'élève sont jugées
-ailleurs, sans `checks.ts` : case « figure » des questions, `src/lib/questions/construction/`
+RBush, prédicats de vérification branchés sur des exercices (le module `validation/`, sans
+appelant, a été retiré, M70). Les figures faites par l'élève sont jugées ailleurs : case « figure » des questions, `src/lib/questions/construction/`
 ([questions](../questions.md)).
 
 _Vérifié le 2026-12-08._
@@ -547,8 +545,6 @@ _Vérifié le 2026-12-08._
   table.
 - La CSP autorise `unsafe-eval` pour Typst (`src/hooks.server.ts`).
 - `figure.ts` (~5 000 lignes) et `builtins.ts` (~7 400 lignes) sont les deux plus gros fichiers.
-- `GeometryCanvas` écrit le nom d'une courbe implicite au centre de la toile (décalé de
-  `labelOffset`), pas près de la courbe.
 
 _Vérifié le 2026-12-08._
 

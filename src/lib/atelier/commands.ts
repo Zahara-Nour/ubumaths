@@ -116,7 +116,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
-		// Servie par l'atelier (`expand.ts`) : le registre n'a pas d'`expand`
+		// Servie par l'atelier (`expand.ts`), avec le même calcul que le registre
+		// (`expand-answer.ts`, au registre depuis le 2026-11-29 ; ATELIER_ONLY_COMMANDS)
 		'expand',
 		{
 			french: 'développer',

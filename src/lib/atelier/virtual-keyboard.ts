@@ -1,5 +1,5 @@
 /**
- * Prototype JETABLE — le clavier virtuel de MathLive, configuré (décision 7)
+ * Le clavier virtuel de MathLive, configuré (décision 7)
  *
  * Onglet « Calcul » : les touches de l'ancienne `/calc` (`CalculatorKeyboard.svelte`),
  * les fonctions réciproques et x³ en appui long. Onglet « Commandes » : une

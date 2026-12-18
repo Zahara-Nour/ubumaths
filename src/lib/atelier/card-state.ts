@@ -12,7 +12,7 @@
 import type { Atelier } from './atelier.svelte';
 import type { CurveObject, ObjectStatus, PointObject } from './types';
 import { curveNatureOf } from './curve-nature';
-import { constructionNatureOf, constructionSummaryOf, isConstruction } from './construction';
+import { constructionNatureOf, isConstruction } from './construction';
 import { displayName } from './names';
 
 /** Ce que l'élève lit quand l'objet ne peut rien produire, ou `null` s'il est prêt. */
@@ -51,9 +51,6 @@ export function figureNatureOf(
 export function figureSeparatorOf(object: PointObject | CurveObject): ':' | '=' {
 	return object.kind === 'curve' && !isConstruction(object) ? ':' : '=';
 }
-
-/** Ce que vaut une construction (coordonnées, équation, longueur), en LaTeX et en texte. */
-export const figureSummaryOf = constructionSummaryOf;
 
 /**
  * Ce que dit l'icône de lien d'une construction : les objets qu'elle suit

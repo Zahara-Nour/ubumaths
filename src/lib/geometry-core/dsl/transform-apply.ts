@@ -5,6 +5,7 @@
  */
 
 import type { Figure } from '../graph/figure';
+import { DslRuntimeError } from './errors';
 import type {
 	GeoElement,
 	GeoTransformation,
@@ -319,7 +320,7 @@ export function applyTransformationToElement(
 	transformId: string,
 	sourceId: string,
 	sourceType: SymbolType,
-	options?: { label?: string }
+	options?: { label?: string; line?: number }
 ): TransformResult {
 	const transformEl = figure.getElementById(transformId);
 	if (!transformEl || !isTransformation(transformEl)) {
@@ -335,7 +336,10 @@ export function applyTransformationToElement(
 	if (containsNonAffineTransform(transformEl, figure, 'projection')) {
 		const unsupported: SymbolType[] = ['cercle', 'courbe', 'arc'];
 		if (unsupported.includes(sourceType)) {
-			throw new Error(`La projection ne supporte pas la transformation de type "${sourceType}"`);
+			throw new DslRuntimeError(
+				`La projection ne s’applique pas à un objet de type \`${sourceType}\`.`,
+				options?.line ?? 0
+			);
 		}
 	}
 
@@ -343,7 +347,10 @@ export function applyTransformationToElement(
 	if (containsNonAffineTransform(transformEl, figure, 'inversion')) {
 		const unsupported: SymbolType[] = ['segment', 'polygone', 'arc', 'demidroite', 'vecteur'];
 		if (unsupported.includes(sourceType)) {
-			throw new Error(`L'inversion ne supporte pas la transformation de type "${sourceType}"`);
+			throw new DslRuntimeError(
+				`L’inversion ne s’applique pas à un objet de type \`${sourceType}\`.`,
+				options?.line ?? 0
+			);
 		}
 		// For cercle and droite under inversion, use analytical conic output
 		if (sourceType === 'cercle' || sourceType === 'droite') {
@@ -669,7 +676,10 @@ export function applyTransformationToElement(
 		}
 
 		default:
-			throw new Error(`transforme() ne supporte pas encore le type "${sourceType}"`);
+			throw new DslRuntimeError(
+				`\`transforme()\` ne s’applique pas encore à un objet de type \`${sourceType}\`.`,
+				options?.line ?? 0
+			);
 	}
 }
 

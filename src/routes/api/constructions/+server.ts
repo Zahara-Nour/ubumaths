@@ -50,7 +50,8 @@ const createConstructionSchema = z.object({
 	format: z.literal('dsl').default('dsl'),
 	dsl_script: z
 		.string({ error: 'Le script DSL est requis' })
-		.max(50000, 'Le script DSL est trop long'),
+		.max(50000, 'Le script DSL est trop long')
+		.refine((script) => script.trim().length > 0, 'Le script DSL est vide'),
 	is_public: z.boolean().default(false),
 	// Rangement dans la bibliothèque (chantier constructions-bibliotheque).
 	...librarySchema,
