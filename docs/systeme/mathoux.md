@@ -580,8 +580,10 @@ elle-même, le widget ne demande rien et n'annonce rien : la page a déjà calcu
 **Gardé 10 minutes dans l'onglet** (`CHATTERIE_MEMORY_MS`, chantier `badges-legers`, 2026-12-18) :
 une classe qui revient à l'accueil entre deux courses faisait recalculer la Chatterie à chaque
 retour, de quoi faire ralentir la base pour tout le monde. La réponse est gardée en mémoire
-JavaScript (jamais stockée), pour l'élève du Palotin (`student_id`) : un autre élève sur la même
-tablette redemande. Pendant 10 minutes, seules les **siestes** sont redites ; une nouveauté,
+JavaScript (jamais stockée), pour l'élève du Palotin (`student_id`), et seulement si le serveur
+confirme avoir calculé pour lui (`studentId` du résumé : un autre onglet a pu connecter un autre
+élève) : un autre élève sur la même tablette redemande. Un oubli pendant une demande l'emporte sur
+sa réponse (compteur de génération). Pendant 10 minutes, seules les **siestes** sont redites ; une nouveauté,
 consommée par la lecture, n'est jamais rejouée. Réponse en échec ou mal formée : rien n'est gardé.
 La fin de séance (`fetchMathouNews`) oublie l'annonce gardée (les siestes ont pu finir). Revers
 accepté par David : un Mathou né entre-temps n'est annoncé par le Palotin qu'au bout de 10 minutes

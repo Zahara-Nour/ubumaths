@@ -147,7 +147,13 @@ describe('BuddyWidget — Mathoux en sieste', () => {
 	});
 
 	it('retour à l’accueil peu après : siestes redites sans redemander la Chatterie', async () => {
-		const fetchMock = mockSummary({ born: 5, napping: 2, toDiscover: 1, news: NO_NEWS });
+		const fetchMock = mockSummary({
+			studentId: buddy.student_id,
+			born: 5,
+			napping: 2,
+			toDiscover: 1,
+			news: NO_NEWS
+		});
 		const first = await render(BuddyWidget, { props: {} });
 		await expect
 			.element(page.getByText('2 Mathoux font la sieste.'), { timeout: 4000 })

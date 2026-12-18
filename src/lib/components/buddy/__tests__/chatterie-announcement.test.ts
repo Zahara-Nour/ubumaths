@@ -43,8 +43,8 @@ const NAISSANCE: MathouNews = {
 };
 
 // Functions
-function summary(napping: number, news: MathouNews = NO_NEWS) {
-	return { born: 3, napping, toDiscover: 0, news };
+function summary(napping: number, news: MathouNews = NO_NEWS, studentId: string = ELEVE_A) {
+	return { studentId, born: 3, napping, toDiscover: 0, news };
 }
 
 /** `fetch` simulé : rend les corps donnés, un par appel (le dernier ensuite). */
@@ -101,7 +101,7 @@ describe('annonce du Palotin gardée dans l’onglet', () => {
 	});
 
 	it('un autre élève sur le même onglet : jamais l’annonce du précédent', async () => {
-		const fetchMock = mockFetch(ok(summary(2)), ok(summary(0)));
+		const fetchMock = mockFetch(ok(summary(2)), ok(summary(0, NO_NEWS, ELEVE_B)));
 		await fetchChatterieAnnouncement(ELEVE_A, T0);
 		const other = await fetchChatterieAnnouncement(ELEVE_B, T0 + MINUTE);
 		expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -134,6 +134,44 @@ describe('annonce du Palotin gardée dans l’onglet', () => {
 		const fetchMock = mockFetch(ok(summary(2)), ok(summary(0)), ok(summary(0)));
 		await fetchChatterieAnnouncement(ELEVE_A, T0);
 		await fetchMathouNews();
+		const after = await fetchChatterieAnnouncement(ELEVE_A, T0 + MINUTE);
+		expect(fetchMock).toHaveBeenCalledTimes(3);
+		expect(after).toBeNull();
+	});
+
+	it('réponse d’une autre session que l’élève affiché : annoncée mais jamais gardée', async () => {
+		// Onglet qui affiche encore A alors qu'un autre onglet a connecté B
+		const fetchMock = mockFetch(ok(summary(4, NO_NEWS, ELEVE_B)), ok(summary(1)));
+		await fetchChatterieAnnouncement(ELEVE_A, T0);
+		const next = await fetchChatterieAnnouncement(ELEVE_A, T0 + MINUTE);
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		expect(next?.message).toBe('1 Mathou fait la sieste.');
+	});
+
+	it('un appel sans élève n’efface pas l’annonce gardée d’un élève', async () => {
+		const fetchMock = mockFetch(ok(summary(2)));
+		await fetchChatterieAnnouncement(ELEVE_A, T0);
+		await fetchChatterieAnnouncement(null, T0 + MINUTE);
+		await fetchChatterieAnnouncement(ELEVE_A, T0 + 2 * MINUTE);
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+	});
+
+	it('réponse partie avant la fin de séance : elle ne ressuscite pas l’annonce oubliée', async () => {
+		let release: (value: unknown) => void = () => {};
+		const pending = new Promise((resolve) => (release = resolve));
+		let call = 0;
+		const fetchMock = vi.fn().mockImplementation(async () => {
+			call++;
+			if (call === 1) await pending;
+			const body = call === 1 ? summary(3) : summary(0);
+			return { ok: true, json: () => Promise.resolve(body) };
+		});
+		vi.stubGlobal('fetch', fetchMock);
+
+		const inFlight = fetchChatterieAnnouncement(ELEVE_A, T0);
+		await fetchMathouNews(); // fin de séance pendant la demande du Palotin
+		release(undefined);
+		await inFlight;
 		const after = await fetchChatterieAnnouncement(ELEVE_A, T0 + MINUTE);
 		expect(fetchMock).toHaveBeenCalledTimes(3);
 		expect(after).toBeNull();

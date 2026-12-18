@@ -42,6 +42,8 @@ export const CHATTERIE_MEMORY_MS = 10 * 60_000;
 // Variables
 /** Dernière réponse lue : siestes de l'élève `studentId`, lue à `readAt`. */
 let remembered: { studentId: string; readAt: number; napping: number } | null = null;
+/** Incrémenté par chaque oubli : une réponse partie avant ne réécrit pas la mémoire. */
+let generation = 0;
 
 // Functions
 function nappingAnnouncement(napping: number): ChatterieAnnouncement | null {
@@ -65,13 +67,18 @@ export async function fetchChatterieAnnouncement(
 	) {
 		return nappingAnnouncement(remembered.napping);
 	}
+	const startedAt = generation;
 	try {
 		const response = await fetch('/api/student/mathoux');
 		if (!response.ok) return null;
 		const parsed = mathouxSummarySchema.safeParse(await response.json());
 		if (!parsed.success) return null;
 		const { napping } = parsed.data;
-		remembered = studentId ? { studentId, readAt: now, napping } : null;
+		// Gardée seulement si le serveur a calculé pour l'élève affiché (un autre onglet a
+		// pu connecter quelqu'un d'autre), et si rien ne l'a oubliée pendant la demande
+		if (studentId && parsed.data.studentId === studentId && startedAt === generation) {
+			remembered = { studentId, readAt: now, napping };
+		}
 		const news = newsSummaryPhrase(parsed.data.news);
 		if (news) return { kind: 'news', message: news, expression: 'happy' };
 		return nappingAnnouncement(napping);
@@ -83,4 +90,5 @@ export async function fetchChatterieAnnouncement(
 /** Oublie l'annonce gardée : la prochaine visite redemande au serveur. */
 export function forgetChatterieAnnouncement(): void {
 	remembered = null;
+	generation++;
 }
