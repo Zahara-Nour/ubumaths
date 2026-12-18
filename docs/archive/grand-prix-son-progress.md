@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (unique) ouverte, relue (code-reviewer), tests verts ; NE PAS merger avant l'écoute de David.
-- **Prochaine action** : David écoute les 6 sons (liens du message) ; remplacer ceux qui ne
-  plaisent pas (candidats ci-dessous), puis merger.
-- **En attente de David** : son écoute des sons.
-- **Pièges** : pas de ffmpeg sur le Mac mini ; découpe en Python (`wave`) + `afconvert`
-  (mp3 → wav → AAC m4a). L'espion du test reconnaît un son à la **durée** de son fichier : un
-  fichier remplacé change `SOUND_DURATIONS` dans `e2e/verifs/grand-prix.spec.ts`.
-- **Worktree** : `../ubumaths-wt-grand-prix-son`, branche `feat/grand-prix-son`.
+- **État** : chantier **clos**. PR #4250 mergée le 2026-12-18, après l'écoute et la validation
+  des 6 sons par David. Journal archivé ; le durable est dans `docs/systeme/grand-prix.md`
+  § Ambiance sonore.
+- **En attente de David** : `pnpm deploy:prod`, à sa demande, pour que les classes l'entendent.
+- **Pièges** : un fichier son remplacé change `SOUND_DURATIONS` dans
+  `e2e/verifs/grand-prix.spec.ts` (l'espion reconnaît un son à sa durée).
 
 ## Phase 0 (validée par David le 2026-12-18)
 
