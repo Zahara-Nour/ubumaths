@@ -127,8 +127,6 @@ Autres colonnes depuis : consentement (`consent_required`, `consent_granted_at`,
 - `classroom.coursework.students.readonly` - Notes et travaux
 - `classroom.courseworkmaterials` - Supports non notés (lecture/écriture)
 - `drive.file` - Fichiers Google Drive créés par l'application
-- `gmail.send` - Envoi emails bienvenue eleves (`src/lib/server/google/gmail.ts` ; aucun code
-  n'appelle ce module)
 
 ### 2.3 Donnees pre-enregistrees (`pending_students`)
 
@@ -558,9 +556,7 @@ _Vérifié le 2026-12-08._
 
 **Situation actuelle** :
 
-- Scope `gmail.send` conserve pour emails de bienvenue aux eleves (emails scolaires) — demandé
-  seulement à la connexion Google Classroom, désactivée ; aucun code n'appelle
-  `src/lib/server/google/gmail.ts`
+- Scope `gmail.send` retiré le 2026-12-18 (écart M73) : aucun courriel ne part par Gmail
 - Emails de consentement parental envoyes via Brevo (emails personnels parents)
 
 > **Amelioration 2026-01-16** : Strategie hybride pour l'envoi d'emails.
@@ -568,10 +564,8 @@ _Vérifié le 2026-12-08._
 > - **Brevo** (service francais RGPD natif) pour emails consentement parental
 >   - Variables : `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`
 >   - Implementation : `src/lib/server/email/brevo.ts`
-> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves — `sendWelcomeEmail` existe
->   (`src/lib/server/google/gmail.ts`) mais n'a aucun appelant : rien ne part par Gmail aujourd'hui
->   - Necessaire car emails scolaires (@ecole.fr) bloquent expediteurs externes
->   - Email envoye depuis le compte du professeur (meilleure delivrabilite)
+> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves : abandonnée, les courriels de
+>   bienvenue passent aussi par Brevo ; le module et le scope ont été retirés le 2026-12-18 (M73)
 >
 > **2026-10-21** : un enfant inscrit par son parent n'a pas d'adresse ; son compte porte une
 > adresse fictive `@eleves.chiph.re`. `sendEmail` refuse ce domaine : rien ne part vers l'enfant,

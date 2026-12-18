@@ -200,7 +200,7 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 - **OAuth tokens** : Access/refresh tokens (chiffres AES-256-GCM dans Supabase)
 - **Profil Google** : Email, nom, avatar
 - **Classroom** : cours, rubriques, eleves, devoirs ; ecriture des supports de cours exportés
-- **Gmail** : aucun envoi : `src/lib/server/google/gmail.ts` n'a plus d'appelant
+- **Gmail** : aucun envoi ; ni module ni scope `gmail.send` depuis le 2026-12-18 (M73)
 
 #### Scopes demandes
 
@@ -215,12 +215,11 @@ classroom.topics.readonly
 classroom.coursework.students.readonly
 classroom.courseworkmaterials
 drive.file
-gmail.send
 ```
 
-> **Note** : `gmail.send` est encore demandé, mais aucun courriel ne part par Gmail : les courriels
-> de bienvenue aux eleves passent par Brevo (`src/routes/api/teacher/send-welcome-email/+server.ts`),
-> comme ceux de consentement parental.
+> **Note** : aucun courriel ne part par Gmail : les courriels de bienvenue aux eleves passent par
+> Brevo (`src/routes/api/teacher/send-welcome-email/+server.ts`), comme ceux de consentement
+> parental.
 
 #### Localisation des donnees
 
@@ -369,8 +368,8 @@ https://console.groq.com/docs/legal/customer-data-processing-addendum (en vigueu
 
 #### Statut
 
-**OPTIONNEL** - Sentry n'est pas utilise : aucune dependance Sentry, `SENTRY_DSN` est declaree dans
-`src/lib/server/env.ts` sans etre lue ailleurs. Le monitoring des erreurs est gere via la table
+**OPTIONNEL** - Sentry n'est pas utilise : aucune dependance Sentry, et `SENTRY_DSN` a été retirée
+de `src/lib/server/env.ts` le 2026-12-18 (M73). Le monitoring des erreurs est gere via la table
 `error_logs` dans Supabase (`src/lib/server/errorMonitoring.ts`).
 
 #### Donnees potentiellement traitees (si active)

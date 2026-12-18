@@ -175,11 +175,6 @@ const envSchema = z
 		EMAIL_SERVICE_API_KEY: z.string().optional(),
 
 		// ====================================================================
-		// Monitoring & Error Tracking
-		// ====================================================================
-		SENTRY_DSN: z.string().url('Invalid Sentry DSN').optional(),
-
-		// ====================================================================
 		// Vercel Deployment (auto-populated by Vercel)
 		// ====================================================================
 		VERCEL: z.string().optional(),
