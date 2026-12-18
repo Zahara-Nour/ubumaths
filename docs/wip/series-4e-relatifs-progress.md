@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : découpage et composition proposés sur une seule page (artefact ci-dessous) · **Prochaine action** :
-  après le « oui » de David, phase 0 du lot (14 modèles neufs + erreurs prévues de 9 publiés) · **En attente de
-  David** : validation du découpage, de la composition et des 4 questions · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage, composition et 4 recommandations validés (« Oui ») ; phase 0 du lot proposée (14 neufs +
+  erreurs prévues de 9 publiés) · **Prochaine action** : après le « oui », ouvrir le worktree `series-4e-relatifs`
+  et écrire le lot · **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre
+  en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
