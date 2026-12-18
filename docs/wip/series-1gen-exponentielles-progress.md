@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, relecture validée, publications à lancer par David._
+_Mis à jour le 2026-12-18, modèles publiés (11 neufs + erreurs prévues des 8)._
 
-- **État** : 11 brouillons en prod, rangés (nœud + point vérifiés) ; relecture validée (« je valide », écarts à la
-  phase 0 compris) ; simulations : `publier-lot` 11/11 passent, `update-published-questions` 8 cibles vertes ·
-  **Prochaine action** : après les deux publications, vérifier en prod (11 publiés, erreurs des 8), puis fichier des
-  séries du chapitre (`scripts/series/`, `/series-chapitre`) · **En attente de David**, depuis le dépôt principal :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1gen-series-exponentielles --publier`, puis
-  `pnpm tsx scripts/update-published-questions.ts --lot series-1gen-exponentielles --publier` · **Pièges** : brouillons
-  suivants à créer depuis un worktree de rangement, jamais le dépôt principal · **Worktree** : aucun.
+- **État** : 11 neufs publiés par David (`publier-lot`, 11/11) ; erreurs prévues des 8 publiés en prod
+  (`update-published-questions`, 8/8 relus conformes) ; vérifié en prod (19 publiés, specs aux bons nombres) ·
+  **Prochaine action** : fichier des séries du chapitre (`scripts/series/`, skill `/series-chapitre`, étape après
+  la publication), sur une branche dans un worktree · **En attente de David** : rien · **Pièges** : brouillons ou
+  ids à écrire depuis un worktree, jamais le dépôt principal · **Worktree** : aucun.
 
 ---
 
@@ -179,3 +177,5 @@ prévoient.
 - 2026-12-18 : rangement en prod (les 2 migrations en attente passées, 11 nœuds et points vérifiés). Relecture dans
   `/dev/modeles?noeud=1_GEN&statut=draft` : « je valide » de David, y compris les écarts à la phase 0 (1a82af47,
   fc27769e, 3a8ef5f7). Simulations des deux publications vertes.
+- 2026-12-18 : `publier-lot --publier` (11/11) et `update-published-questions --lot series-1gen-exponentielles
+--publier` (8/8) par David ; vérifié en prod.
