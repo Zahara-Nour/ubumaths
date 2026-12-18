@@ -171,6 +171,7 @@ Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 | T13, T19 | Conformité, sur papier avec lui : registre des sous-traitants (Groq), essai de restauration.                                                                           |
 | T14      | Identité de l'éditeur, statut, directeur de publication (mentions légales).                                                                                            |
 | T15      | Ranger les 6 DPA dans son Drive, relire `conformite/violation-de-donnees.md`.                                                                                          |
+| D58      | Décider le retrait de la colonne `pending_students.parent_email` (jamais lue ; migration destructive : efface les adresses de parents de l'import).                    |
 | D42      | Relire trois passages des programmes.                                                                                                                                  |
 | C13      | Relire les récits du chiffrement, puis archivage du journal.                                                                                                           |
 | D53      | Trancher (suite de L188) : désigner comme sujet d'un encadré Évaluation une fiche déjà distribuée à une autre classe — refuser l'enregistrement ou seulement avertir ? |
