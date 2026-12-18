@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > produit",
+		"point": "4-001"
+	},
+	"title": "Démonstration : le produit de deux négatifs est positif",
+	"description": "Étapes à ranger : (−a) × (b + (−b)) = 0, distributivité, (−a) × b = −ab, donc (−a) × (−b) = ab ; et (−1) × (−1) = 1",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range les étapes qui démontrent que $(-{{a}}) \\times (-{{b}}) = {{eval:a*b}}$.\n\n```ranger\nsigne: aucun\n- ${{b}} + (-{{b}}) = 0$, donc $(-{{a}}) \\times ({{b}} + (-{{b}})) = 0$.\n- Par distributivité : $(-{{a}}) \\times {{b}} + (-{{a}}) \\times (-{{b}}) = 0$.\n- Or $(-{{a}}) \\times {{b}} = -{{eval:a*b}}$ (un seul facteur est négatif), donc $-{{eval:a*b}} + (-{{a}}) \\times (-{{b}}) = 0$.\n- $(-{{a}}) \\times (-{{b}})$ est donc l'opposé de $-{{eval:a*b}}$ : $(-{{a}}) \\times (-{{b}}) = {{eval:a*b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part d'une somme nulle, puis on développe.",
+					"${{b}} + (-{{b}}) = 0$, donc $(-{{a}}) \\times ({{b}} + (-{{b}})) = 0$.",
+					"Par distributivité : $(-{{a}}) \\times {{b}} + (-{{a}}) \\times (-{{b}}) = 0$.",
+					"Or $(-{{a}}) \\times {{b}} = -{{eval:a*b}}$ (un seul facteur est négatif), donc $-{{eval:a*b}} + (-{{a}}) \\times (-{{b}}) = 0$.",
+					"$(-{{a}}) \\times (-{{b}})$ est donc l'opposé de $-{{eval:a*b}}$ : $(-{{a}}) \\times (-{{b}}) = {{eval:a*b}}$."
+				]
+			},
+			"hint": "Commence par une somme de deux nombres opposés."
+		},
+		{
+			"statement": "Range les étapes qui démontrent que $(-1) \\times (-1) = 1$.\n\n```ranger\nsigne: aucun\n- $1 + (-1) = 0$, donc $(-1) \\times (1 + (-1)) = 0$.\n- Par distributivité : $(-1) \\times 1 + (-1) \\times (-1) = 0$.\n- Or $(-1) \\times 1 = -1$ (un seul facteur est négatif), donc $-1 + (-1) \\times (-1) = 0$.\n- $(-1) \\times (-1)$ est donc l'opposé de $-1$ : $(-1) \\times (-1) = 1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part d'une somme nulle, puis on développe.",
+					"$1 + (-1) = 0$, donc $(-1) \\times (1 + (-1)) = 0$.",
+					"Par distributivité : $(-1) \\times 1 + (-1) \\times (-1) = 0$.",
+					"Or $(-1) \\times 1 = -1$ (un seul facteur est négatif), donc $-1 + (-1) \\times (-1) = 0$.",
+					"$(-1) \\times (-1)$ est donc l'opposé de $-1$ : $(-1) \\times (-1) = 1$."
+				]
+			},
+			"hint": "Commence par une somme de deux nombres opposés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

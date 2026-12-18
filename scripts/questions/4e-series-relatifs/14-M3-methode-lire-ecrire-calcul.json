@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires > écriture d'une expression",
+		"point": "4-073"
+	},
+	"title": "Méthode : lire ou écrire un calcul, que chercher d'abord ?",
+	"description": "Choix de la démarche : nommer un calcul par sa dernière opération ; écrire « le produit de a par la différence de b et c » avec des parenthèses",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour nommer le calcul $({{a}} - {{b}}) \\div {{c}}$, on cherche d'abord…\n\n```choix\n- la dernière opération effectuée.\n- la première opération écrite, de gauche à droite.\n- l'opération entre parenthèses.\n- le plus grand nombre du calcul.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un calcul porte le nom de sa **dernière** opération.",
+					"Ici, on soustrait d'abord, puis on divise : c'est un **quotient**, le quotient de la différence de ${{a}}$ et ${{b}}$ par ${{c}}$."
+				]
+			},
+			"hint": "Quelle opération fait-on en dernier ?"
+		},
+		{
+			"statement": "Pour écrire « le produit de ${{a}}$ par la différence de ${{b}}$ et ${{c}}$ », il faut…\n\n```choix\n- des parenthèses autour de ${{b}} - {{c}}$.\n- aucune parenthèse : ${{a}} \\times {{b}} - {{c}}$.\n- des parenthèses autour de ${{a}} \\times {{b}}$.\n- des parenthèses autour de ${{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..20"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase commence par « le produit » : la dernière opération est la multiplication.",
+					"La différence doit donc se calculer avant : ${{a}} \\times ({{b}} - {{c}})$."
+				]
+			},
+			"hint": "Quelle opération la phrase nomme-t-elle en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la dernière opération",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "parenthèses autour de b − c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "12",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "12",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autour de a × b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "12",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autour de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "12",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

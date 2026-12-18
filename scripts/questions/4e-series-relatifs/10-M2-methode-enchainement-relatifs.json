@@ -1,0 +1,270 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs",
+		"point": "4-003"
+	},
+	"title": "Méthode : enchaînement de relatifs, par quoi commencer ?",
+	"description": "Choix du calcul à faire en premier : a − b × (−c), (−a + b) × (−c), (−p) ÷ b × (−c) ; pièges : le calcul de gauche, le signe d'abord",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}} - {{b}} \\times (-{{c}})$, on commence par…\n\n```choix\n- ${{b}} \\times (-{{c}})$\n- ${{a}} - {{b}}$\n- ${{a}} \\times (-{{c}})$\n- chercher le signe du résultat\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant la soustraction : on commence par ${{b}} \\times (-{{c}})$."
+				]
+			},
+			"hint": "Quelle opération est prioritaire ?"
+		},
+		{
+			"statement": "Pour calculer $(-{{a}} + {{b}}) \\times (-{{c}})$, on commence par…\n\n```choix\n- $-{{a}} + {{b}}$\n- ${{b}} \\times (-{{c}})$\n- $(-{{a}}) \\times (-{{c}})$\n- chercher le signe du résultat\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Ce qui est entre parenthèses se calcule en premier : $-{{a}} + {{b}}$."]
+			},
+			"hint": "Que calcule-t-on avant tout le reste ?"
+		},
+		{
+			"statement": "Pour calculer $(-{{p}}) \\div {{b}} \\times (-{{c}})$, on commence par…\n\n```choix\n- $(-{{p}}) \\div {{b}}$\n- ${{b}} \\times (-{{c}})$\n- $(-{{p}}) \\times (-{{c}})$\n- chercher le signe du résultat\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:b*k}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Division et multiplication ont la même priorité : on va de gauche à droite.",
+					"On commence donc par $(-{{p}}) \\div {{b}}$."
+				]
+			},
+			"hint": "Dans quel sens fait-on deux opérations de même priorité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "b × (−c)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × (−c)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−a + b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b × (−c)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (−a) × (−c)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(−p) ÷ b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6",
+				"p": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b × (−c)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6",
+				"p": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (−p) × (−c)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6",
+				"p": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6",
+				"p": "24"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
