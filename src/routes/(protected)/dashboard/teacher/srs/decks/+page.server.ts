@@ -8,6 +8,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { countDeckAssignments } from '#lib/server/srs/deck-assignments.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/srs/decks/+page.server');
 
@@ -52,6 +53,12 @@ export const load: PageServerLoad = async ({ locals: { supabase, safeGetSession 
 			};
 		}
 
+		// Attributions faites (L200) : `is_assigned` ne marque que les copies des élèves
+		const assignmentCounts = await countDeckAssignments(
+			supabase,
+			decks.map((deck) => deck.id)
+		);
+
 		// Get stats for each deck and map to camelCase
 		const decksWithStats = await Promise.all(
 			decks.map(async (deck) => {
@@ -70,6 +77,7 @@ export const load: PageServerLoad = async ({ locals: { supabase, safeGetSession 
 						ownerId: deck.owner_id,
 						deckType: deck.deck_type,
 						isAssigned: deck.is_assigned,
+						assignmentCount: assignmentCounts.get(deck.id) ?? 0,
 						config: deck.config,
 						createdAt: deck.created_at,
 						updatedAt: deck.updated_at,
@@ -100,6 +108,7 @@ export const load: PageServerLoad = async ({ locals: { supabase, safeGetSession 
 					ownerId: deck.owner_id,
 					deckType: deck.deck_type,
 					isAssigned: deck.is_assigned,
+					assignmentCount: assignmentCounts.get(deck.id) ?? 0,
 					config: deck.config,
 					createdAt: deck.created_at,
 					updatedAt: deck.updated_at,
