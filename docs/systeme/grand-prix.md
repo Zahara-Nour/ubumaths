@@ -10,6 +10,7 @@ couvre:
   - src/lib/server/validation/grand-prix.ts
   - 'src/routes/api/grand-prix/**'
   - 'src/lib/components/grand-prix/**'
+  - 'src/lib/components/class-game/**'
   - 'src/routes/(protected)/grand-prix/**'
   - 'src/routes/(protected)/dashboard/teacher/grand-prix/**'
   - 'src/routes/(public)/automaths/panier/__tests__/panier-grand-prix.svelte.test.ts'
