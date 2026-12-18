@@ -36,7 +36,6 @@
 -->
 
 <script lang="ts">
-	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
