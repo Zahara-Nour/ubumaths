@@ -13,6 +13,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import BuddyWidget from '../BuddyWidget.svelte';
 import { LINK_BUBBLE_DURATION } from '../buddy-timing';
+import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
 import type { BuddyState } from '#lib/types/buddy.ts';
 import { NO_NEWS, type MathouNews } from '#lib/mathoux/news.ts';
@@ -57,6 +58,8 @@ function bubbleText(): string {
 }
 
 beforeEach(() => {
+	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
+	forgetChatterieAnnouncement();
 	pageState.url = new URL('http://localhost:5175/dashboard');
 	studentCache.hydrateBuddy(buddy);
 });
@@ -141,6 +144,27 @@ describe('BuddyWidget — Mathoux en sieste', () => {
 		await render(BuddyWidget, { props: {} });
 		await new Promise((resolve) => setTimeout(resolve, 300));
 		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
+	it('retour à l’accueil peu après : siestes redites sans redemander la Chatterie', async () => {
+		const fetchMock = mockSummary({
+			studentId: buddy.student_id,
+			born: 5,
+			napping: 2,
+			toDiscover: 1,
+			news: NO_NEWS
+		});
+		const first = await render(BuddyWidget, { props: {} });
+		await expect
+			.element(page.getByText('2 Mathoux font la sieste.'), { timeout: 4000 })
+			.toBeVisible();
+		await first.unmount();
+
+		await render(BuddyWidget, { props: {} });
+		await expect
+			.element(page.getByText('2 Mathoux font la sieste.'), { timeout: 4000 })
+			.toBeVisible();
+		expect(fetchMock).toHaveBeenCalledTimes(1);
 	});
 });
 

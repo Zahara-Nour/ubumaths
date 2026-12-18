@@ -132,7 +132,7 @@
 	 * coupée.
 	 */
 	async function greetOrAnnounceChatterie(mountedAt: number, afterWelcomeBack: boolean) {
-		const announcement = await fetchChatterieAnnouncement();
+		const announcement = await fetchChatterieAnnouncement(buddy?.student_id);
 		if (!buddy) return;
 		// Après la réplique du retour, sa bulle passe d'abord, et pas de salutation
 		const minDelay = afterWelcomeBack ? 1000 + BUBBLE_DURATION : GREETING_DELAY;

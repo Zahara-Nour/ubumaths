@@ -37,7 +37,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			user.id,
 			profile.grade
 		);
-		summary = { ...collection.counts, news };
+		summary = { studentId: user.id, ...collection.counts, news };
 	} catch (err) {
 		logger.error('Chatterie illisible :', err);
 		throw error(500, 'Chatterie indisponible');
