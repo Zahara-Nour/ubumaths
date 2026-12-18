@@ -5,8 +5,10 @@
 	},
 	"grade": "1_GEN",
 	"niveauxPreparation": ["3", "2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "8b6248b3-29db-4d04-bc5c-680b1ad00d7e",
 			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Cours",
 			"series_type": "course",
 			"notion": "fonctions x ↦ aˣ",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "b417eaa0-7647-46b6-9cbe-59423193878a",
 			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions x ↦ aˣ",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "8b466a06-693f-4db3-8db1-ed800b62c042",
 			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Applications",
 			"series_type": "applications",
 			"notion": "fonctions x ↦ aˣ",
@@ -71,6 +75,7 @@
 			]
 		},
 		{
+			"id": "c6655e3d-b2dc-4401-8d41-9ab67f20ed5b",
 			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Cours",
 			"series_type": "course",
 			"notion": "fonctions x ↦ aˣ",
@@ -88,6 +93,7 @@
 			]
 		},
 		{
+			"id": "9d3d13e4-26be-4480-8888-7f7557e87bfc",
 			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions x ↦ aˣ",
@@ -105,6 +111,7 @@
 			]
 		},
 		{
+			"id": "bc7049e4-dabf-4c45-9262-dcac6314e55e",
 			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Applications",
 			"series_type": "applications",
 			"notion": "fonctions x ↦ aˣ",
@@ -141,6 +148,7 @@
 			]
 		},
 		{
+			"id": "58eaf3b7-60f0-4494-946e-108888667629",
 			"title": "1ère G · Fonctions aˣ · Exposant 1/n · Cours",
 			"series_type": "course",
 			"notion": "fonctions x ↦ aˣ",
@@ -158,6 +166,7 @@
 			]
 		},
 		{
+			"id": "6c7b3888-d1b5-4194-b2f3-853baa312535",
 			"title": "1ère G · Fonctions aˣ · Exposant 1/n · Applications",
 			"series_type": "applications",
 			"notion": "fonctions x ↦ aˣ",
@@ -175,6 +184,7 @@
 			]
 		},
 		{
+			"id": "58963f8d-85f7-40f2-904a-c53b4a4aa3b1",
 			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Cours",
 			"series_type": "course",
 			"notion": "fonctions x ↦ aˣ",
@@ -192,6 +202,7 @@
 			]
 		},
 		{
+			"id": "563af384-28db-4d9b-abf9-740002f034b5",
 			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions x ↦ aˣ",
@@ -209,6 +220,7 @@
 			]
 		},
 		{
+			"id": "3f55abc2-7382-4524-86af-b636a3a62d9b",
 			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Applications",
 			"series_type": "applications",
 			"notion": "fonctions x ↦ aˣ",
@@ -232,6 +244,7 @@
 			]
 		},
 		{
+			"id": "d7af6dac-226d-47c3-b1ab-d3abd369c2bb",
 			"title": "1ère G · Les fonctions x ↦ aˣ · Bilan",
 			"series_type": "review",
 			"notion": "fonctions x ↦ aˣ",
@@ -342,6 +355,7 @@
 			]
 		},
 		{
+			"id": "4da9c936-0bd5-4a2a-80a3-f0da56badb18",
 			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Cours",
 			"series_type": "course",
 			"notion": "croissance et décroissance exponentielles",
@@ -365,6 +379,7 @@
 			]
 		},
 		{
+			"id": "1032ad0d-1fa5-4d1a-9301-67deaaf69b40",
 			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Méthodes",
 			"series_type": "methods",
 			"notion": "croissance et décroissance exponentielles",
@@ -382,6 +397,7 @@
 			]
 		},
 		{
+			"id": "1ef6ee27-840e-4551-8c98-33a3ef5662dd",
 			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Applications",
 			"series_type": "applications",
 			"notion": "croissance et décroissance exponentielles",
@@ -400,6 +416,7 @@
 			]
 		},
 		{
+			"id": "d530c31f-8e50-44cc-b072-69cdb58a1cdb",
 			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Problèmes",
 			"series_type": "problems",
 			"notion": "croissance et décroissance exponentielles",
@@ -424,6 +441,7 @@
 			]
 		},
 		{
+			"id": "c119fbcd-1e8f-4d63-816e-7d91728024ac",
 			"title": "1ère G · Évolution continue · Ordres de grandeur · Applications",
 			"series_type": "applications",
 			"notion": "croissance et décroissance exponentielles",
@@ -441,6 +459,7 @@
 			]
 		},
 		{
+			"id": "055271de-9931-4d85-8d34-e5f2f6c801ee",
 			"title": "1ère G · Évolution continue · Seuil sur la courbe · Méthodes",
 			"series_type": "methods",
 			"notion": "croissance et décroissance exponentielles",
@@ -458,6 +477,7 @@
 			]
 		},
 		{
+			"id": "dd5dd487-54e0-4a63-8553-7a26e3d95cf3",
 			"title": "1ère G · Évolution continue · Seuil sur la courbe · Applications",
 			"series_type": "applications",
 			"notion": "croissance et décroissance exponentielles",
@@ -483,6 +503,7 @@
 			]
 		},
 		{
+			"id": "b0f81426-09b9-4976-ad14-adda794df702",
 			"title": "1ère G · Modéliser une évolution continue · Bilan",
 			"series_type": "review",
 			"notion": "croissance et décroissance exponentielles",
@@ -558,6 +579,7 @@
 			]
 		},
 		{
+			"id": "a37ca8d2-6cc0-4102-aece-ecf2e060b53c",
 			"title": "1ère G · Préparation · Puissances et évolutions répétées",
 			"section": "Préparation",
 			"items": [

@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, fichier des séries prêt (simulation prod et essai local verts)._
+_Mis à jour le 2026-12-18, 21 séries écrites en prod._
 
-- **État** : `scripts/series/chapitres/1_GEN-exponentielles.json` généré
-  (`questions/series-1gen-exponentielles-fichier.py`) : 21 séries, 108 items (106 questions + 2 cartes) ; simulation
-  prod 21 prêtes, 0 refus (0 chapitre lié : modèle en brouillon) ; essai local vert, page vue · **Prochaine action** :
-  `creer-series-chapitre --publier` par David (chemins du worktree), vérifier en prod, commit des ids, PR, merge ·
-  **En attente de David** : la commande `--publier` · **Pièges** : écrire depuis le worktree, jamais le dépôt
-  principal · **Worktree** : `ubumaths-wt-series-1gen-exponentielles-fichier` (`feat/series-1gen-exponentielles-fichier`).
+- **État** : 21 séries écrites en prod par David (`creer-series-chapitre --publier`), 21 rattachées au modèle
+  3962d3c0, 0 publication (modèle en brouillon, aucun chapitre lié : la diffusion se fera au lien d'une classe) ;
+  vérifié (20 typées, 0 sans notion ni partie, Préparation dans sa section) ; ids commités · **Prochaine action** :
+  merger la PR du fichier, puis finir (§ 6 de `/series-chapitre` : journal d'année, Préparations à revoir, versement)
+  · **En attente de David** : rien · **Worktree** : `ubumaths-wt-series-1gen-exponentielles-fichier`.
 
 ---
 
@@ -184,3 +183,5 @@ prévoient.
   (modèle « Fonctions exponentielles 1re G (essai) », 11 neufs publiés en local) : 21 enregistrées, rattachées,
   publiées, relance sans écriture ; page du chapitre côté prof vue (Préparation, 2 parties, bilans en fin de partie,
   0 erreur de console).
+- 2026-12-18 : `creer-series-chapitre --publier` par David : 21 séries enregistrées et rattachées, 0 publication
+  (0 chapitre lié) ; vérifié en prod (lecture seule) ; ids commités.
