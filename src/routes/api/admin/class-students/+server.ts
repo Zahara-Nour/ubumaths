@@ -26,7 +26,8 @@ const logger = createServerLogger('api/admin/class-students/+server');
  *
  * RETURNS:
  * Object with users array: { users: [...] }
- * Each user has: id, firstname, lastname, email, role, avatar_url, schools, class_members, class_ids
+ * Each user has: id, firstname, lastname, email, role, status, avatar_url, schools, class_members, class_ids
+ * (`status` : la fiche ne montre « Réinitialiser le mot de passe » qu'à un élève approuvé, V320)
  *
  * @example
  * fetch('/api/admin/class-students?class_id=abc-123')
@@ -71,6 +72,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					email,
 					avatar_url,
 					role,
+					status,
 					school_id,
 					is_test,
 					schools (name),
