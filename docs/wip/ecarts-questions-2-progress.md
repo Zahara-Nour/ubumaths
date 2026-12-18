@@ -57,3 +57,8 @@ _Mis à jour le 2026-12-18, après L182._
 
 - (a) `drawBreaksEval` (`instance-generator.ts`) : dans la boucle des tirages, essai à blanc (source jetable) des `{{eval:…}}` de PREMIER niveau de l'énoncé et des réponses attendues ; erreur ordinaire → tirage refait. Un eval dans une branche de `{{if:…}}` n'est pas essayé (sinon des tirages valides seraient rejetés).
 - (b) `hasZeroDenominator` (`questions/generator/variable-resolver.ts`, pas le résolveur partagé, qu'utilisent aussi les exercices) : valeur tirée à dénominateur nul → tirage refait ; `1/0` écrit par l'auteur reste affiché.
+- Avant/après sur `data/relecture/` (632 modèles × 15 graines = 9 480 tirages, `generateInstance`) : 0 différence, 0 échec avant comme après.
+
+## V254 (2026-12-18)
+
+- `seriesTotals` (`template-review.ts`) compte `effectiveDelay` ; `ParcoursRow.svelte` affiche `effectiveDelay(delay)` ; la `formatSeriesDuration` de `template-review.ts` est retirée, `/dev/modeles` et `ParcoursRow` prennent celle de `series-summary.ts`. Test `template-review-parcours.test.ts › V254`, rouge sans le correctif. Rendu à voir à l'écran en fin de lot.
