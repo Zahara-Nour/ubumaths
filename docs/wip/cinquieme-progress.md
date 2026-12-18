@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-18, découpage validé._
 
-- **État** : découpage validé ; script SQL de création prêt (essayé en local, transaction annulée) ·
-  **Prochaine action** : relire la création en prod, noter les ids, puis répartition des points (validation 2) ·
-  **En attente de David** : passer le script de création dans l’éditeur SQL de Supabase · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `5` créés en prod (`draft`, ids au § Création) ; répartition des points proposée ·
+  **Prochaine action** : migration de répartition (worktree `cinquieme-points`) · **En attente de David** :
+  validation 2 (répartition) et question d’accès · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -92,3 +92,64 @@ Raisons de l'ordre :
   les angles alternes-internes) ; Statistiques + Probabilités (ch. 12, comme en 6e).
 - Puissances (6 points) : petit chapitre propre (ch. 10). Autre choix : au début du ch. 11.
 - Pensée informatique : pas de chapitre, points répartis (validation 2). Automatismes : avec leur rubrique.
+
+## Création en prod (2026-12-18)
+
+Script passé par David (une transaction) ; relu en lecture seule : 15 modèles `draft`, `grades = {5}`, auteur =
+celui des modèles de 6e, ordre porté par `created_at` (2026-12-18 09:00:01 → 09:00:15 UTC), six sections chacun.
+
+| #   | id                                     | Titre                                                                   |
+| --- | -------------------------------------- | ----------------------------------------------------------------------- |
+| 1   | `408d79e6-9957-4925-9077-c3815ef8d912` | Calculer dans le bon ordre : les priorités opératoires                  |
+| 2   | `da401496-75f6-4e56-b337-05c589fa5bba` | Aller sous zéro : les nombres relatifs                                  |
+| 3   | `c1265c44-be1d-4490-830d-7f29c7c9dfe7` | Faire un demi-tour : la symétrie centrale                               |
+| 4   | `14fc8659-c9c9-4a82-8028-5a3627fb067c` | Calculer sous zéro : additionner et soustraire des relatifs             |
+| 5   | `b1e8fdbd-da42-4e04-a6d6-e32867ec9289` | Tester une division sans la poser : multiples et diviseurs              |
+| 6   | `d54c9a30-cf75-4da0-9823-438ebad11eb3` | Prouver avec les angles : les triangles                                 |
+| 7   | `9fdd8984-fa1b-4662-93e1-5c26be7d421a` | Ajouter des parts différentes : les fractions                           |
+| 8   | `a703e2b8-7f74-4138-bda0-3cdc2a49183b` | Raisonner sur des parts : proportionnalité et pourcentages              |
+| 9   | `deb56f6d-79a3-435c-b0ce-ba3adf1fa4af` | Reconnaître un quadrilatère : les parallélogrammes                      |
+| 10  | `6d31ea5a-b58e-4d68-8347-31c41253108a` | Écrire un produit répété : carrés et cubes                              |
+| 11  | `f9a03ec7-8286-4446-a991-322675913099` | Écrire une règle pour tous les nombres : le calcul littéral             |
+| 12  | `033b3463-da20-4af4-ae33-d30e08a0f462` | Résumer des données et prévoir le hasard : statistiques et probabilités |
+| 13  | `808c66f8-4726-4552-a0a8-7cd0a8d17ab6` | Trouver le nombre inconnu : les équations                               |
+| 14  | `8637466b-6e87-4113-b3fc-de5164e6e1c6` | Relier deux grandeurs : la notion de fonction                           |
+| 15  | `e8148409-22ca-42ed-abc4-bc6bf2a772bf` | Mesurer ce que contient un solide : les volumes                         |
+
+Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
+n'est pas liée.
+
+## Répartition des points (proposée le 2026-12-18, en attente de validation)
+
+Rubriques entières → chapitre : Nombres rationnels → 7 · Proportionnalité → 8 · Parallélogrammes → 9 ·
+Puissances → 10 (sauf 5-033) · Statistiques + Probabilités → 12 · Fonctions → 14 · Représentation de l'espace (et
+automatisme) → 15 · Triangles → 6 · Transformations + Angles (et automatisme) → 3 · Repérage → 2.
+
+Rubriques coupées (point par point) :
+
+- Opérations : 5-009, 5-010, 5-119 → 5 ; les 12 autres (5-001 à 5-008, 5-011, 5-116, 5-117, 5-118) → 1.
+- Nombres relatifs : 5-012 à 5-017, 5-120, 5-121, 5-122 → 2 ; 5-018 à 5-024 → 4.
+- Calcul littéral : 5-043, 5-044, 5-125, 5-045, 5-126 → 13 ; les 11 autres → 11.
+
+Exceptions :
+
+| Point | Contenu                                                     | Rubrique     | Ch. | Raison                                                            |
+| ----- | ----------------------------------------------------------- | ------------ | --- | ----------------------------------------------------------------- |
+| 5-033 | Valeur d'une expression littérale contenant une puissance   | Puissances   | 11  | la substitution (5-035) s'apprend au ch. 11, après les puissances |
+| 5-100 | Manipuler des instructions simples, les séquencer           | Informatique | 1   | programmes de calcul (5-117)                                      |
+| 5-104 | Prévoir la valeur d'une expression informatique             | Informatique | 1   | priorités opératoires dans un programme par blocs                 |
+| 5-105 | Analyser un programme simple, modifier ses paramètres       | Informatique | 6   | programme de tracé d'un triangle : changer une longueur, un angle |
+| 5-106 | Boucle inconditionnelle simple                              | Informatique | 6   | « répéter 3 fois » : triangle équilatéral (tourner de 120°)       |
+| 5-102 | Représenter des formules en expression par blocs            | Informatique | 11  | formules littérales                                               |
+| 5-103 | Calculer la valeur de formules par une suite d'instructions | Informatique | 11  | substitution                                                      |
+| 5-101 | Identifier les entrées et sorties d'un programme            | Informatique | 14  | « en fonction de » : la sortie dépend de l'entrée                 |
+
+Laissés dans leur rubrique malgré un lien : 5-008 (distributivité numérique, ch. 1 ↔ ch. 11) ; 5-011 (algorithme
+de calcul numérique, ch. 1 ↔ ch. 5) ; 5-052 (aire du disque, ch. 15 ↔ ch. 9, aires de figures) ; 5-099 (caractériser
+graphiquement la proportionnalité, ch. 14 ↔ ch. 8) ; 5-114 (graphique cartésien, ch. 12 ↔ ch. 14) ; 5-134
+(fréquence en pourcentage, ch. 12 ↔ ch. 8).
+
+Contrôle : 14 + 13 + 4 + 7 + 3 + 14 + 4 + 9 + 10 + 5 + 14 + 21 + 5 + 11 + 9 = 143 points.
+
+Question d'accès de la migration (à trancher par David) : `chapter_template_points` n'est lu que par l'admin et
+par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne perd de lecture.
