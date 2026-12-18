@@ -105,7 +105,9 @@ Props :
 	<Dialog.Content class="max-h-[90vh] max-w-lg overflow-y-auto">
 		<Dialog.Header>
 			<Dialog.Title>{GAME_TITLES[game]} — {klass.name}</Dialog.Title>
-			<Dialog.Description>Quelle série ?</Dialog.Description>
+			<Dialog.Description>
+				{outcome?.kind === 'other-game' ? 'Une autre partie est ouverte.' : 'Quelle série ?'}
+			</Dialog.Description>
 		</Dialog.Header>
 
 		{#if loading}
