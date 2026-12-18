@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, phase 0 écrite._
+_Mis à jour le 2026-12-18, phase 0 validée._
 
-- **État** : phase 0 écrite (section « Phase 0 »), **rien codé**.
-- **Prochaine action** : réponses de David aux questions Q1 à Q4, puis mesure locale de départ
-  (appels par retour à l'accueil), tests rouges, code.
-- **En attente de David** : Q1 à Q4 de la phase 0.
+- **État** : phase 0 **validée par David** (section « Décisions de David »), **rien codé**.
+- **Prochaine action** : mesure locale de départ (appels par retour à l'accueil), puis Q1
+  (Palotin gardé 10 min, petite PR), puis Q2.
+- **En attente de David** : rien.
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
   La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
   doit être prouvée identique par un test. `db:migrate` pousse toutes les migrations en attente.
@@ -92,6 +92,17 @@ après (même contenu, place réservée pour éviter le saut). Ne baisse pas la 
 (migration additive, tests d'intégration, `security-auditor`) → nouvelle mesure → Q3 si
 utile. La Chatterie entière en base (ses ~40 requêtes) n'est **pas** dans ce chantier : à
 décider après la mesure.
+
+### Décisions de David (2026-12-18)
+
+David suit les recommandations (« je te suis ») :
+
+- **Q1** : réponse du Palotin gardée **10 minutes** par onglet.
+- **Q2** : fonction en base, `security invoker`, élève connecté seulement. Question d'accès
+  tranchée : **personne ne lit rien de plus qu'avant**. Vue du prof inchangée.
+- **Q3** : **seulement si la mesure après Q1 + Q2 le justifie**.
+- **Q4** : ordre validé (mesure → Q1 → Q2 → mesure → Q3 si utile) ; Chatterie entière en base
+  hors chantier.
 
 Hors chantier, rappel : la machine Nano reste en manque de mémoire en permanence (forfait Pro +
 Micro : décision de David).
