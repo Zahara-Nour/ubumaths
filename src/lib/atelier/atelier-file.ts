@@ -102,7 +102,7 @@ export interface AtelierFile {
 }
 
 export type ReadAtelierFile =
-	/** Un atelier : il remplacera tout, console comprise. */
+	/** Un atelier : il remplacera objets et console ; l'atelier remplacé est d'abord mis de côté (R5, B8). */
 	| {
 			readonly kind: 'atelier';
 			readonly state: AtelierState;

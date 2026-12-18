@@ -14,9 +14,8 @@
  * une sortie texte relue — ce que l'invariant 10 de `atelier.md` interdit, et
  * qui a déjà coûté cher (`sin` relu `s i n`, constantes perdues). L'atelier a
  * déjà les ARBRES (dérivées développées, fonctions remplacées) : on les donne
- * tels quels à la figure. Et `courbe()` ne sait pas suivre un curseur dans une
- * conique (mesuré : `courbe("x^2 + y^2 = a^2")` rend une conique dégénérée,
- * `a` y vaut 0) ; l'API, si (`parameterRecipe`). La CLASSIFICATION, elle, est
+ * tels quels à la figure (une conique qui suit un curseur passe par
+ * `parameterRecipe`, comme `courbe()` dans le DSL). La CLASSIFICATION, elle, est
  * celle de `courbe()` : `curveShapeOf` (`geometry/curve-nature.ts`), lue d'abord
  * sur l'équation TELLE QU'ÉCRITE (`y = 1/x` reste une courbe y = f(x)) ; l'équation
  * développée ne sert que si l'écrite ne donne qu'une courbe implicite

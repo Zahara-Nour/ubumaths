@@ -173,15 +173,11 @@ ordinateur, « Mes objets » se replie aussi en bande, par son bouton.
 Relevé dans le registre des écarts et les limites connues :
 
 - **Des réponses fausses ou mal dites** : une fonction par morceaux n'a ni zéro ni extremum
-  marqué sur le graphe (V313) ; `.asymptotes a/x` répond « Je n'ai pas su lire cette
-  expression » au lieu de dire que le résultat dépend de `a` (V268) ; la carte `f′` ne dit pas la
-  valeur exclue que « Dériver » annonce (D46, laissé pour l'instant) ; redéfinir une liste en
-  fonction la garde en liste (V257) ; `20°C` collé s'affiche `20C°` (V258).
+  marqué sur le graphe (V313) ; la carte `f′` ne dit pas la
+  valeur exclue que « Dériver » annonce (D46, laissé pour l'instant).
 - **Des boutons qui trompent** : « Convertir » est visible sur une valeur à unité mais toujours
   grisé (« Cette action arrive dans un prochain lot. »), alors que la commande `.convertir km`
-  marche dans la console (V295) ; au chargement, la barre d'icônes saute (l'image d'attente a un bouton
-  de moins, V266) ; « Relancer » apparaît dans Données
-  pour une formule qui cite seulement le mot « alea » (L166).
+  marche dans la console (V295).
 - **Le vocabulaire** : l'ancien nom « Calcul » reste à l'écran (« Saisie dans Calcul », « Ce
   fichier n'est pas un historique de Calcul. ») alors que tout dit « Console » ; quelques
   abréviations au survol (« Inter », « Max », « Min ») et « Intersection: » à l'anglaise pour les
@@ -742,7 +738,8 @@ lit des modalités). Lecture : `withDegreeUnits` dans `readByProvenance` (`parse
 `computeInput` et sur la ligne d'une commande (`runCommand`). Un `°` qui ne suit rien (`°`,
 `cos(°60)`, `2 + °`, `^\circ` seul) est refusé : « Le signe ° s'écrit juste après un nombre ou un
 nom : 60°, cos(60°), a°. » (`strayDegreeRefusal`) — plus de « Unsupported symbol … circ », en
-anglais. `20 °C`, `°F` restent des températures. La réponse écrit `60°`, sans espace (règle
+anglais. `20 °C`, `°F` restent des températures ; collé, `20°C` se lit `20 °C` (V258,
+`GLUED_TEMPERATURE`). La réponse écrit `60°`, sans espace (règle
 typographique des angles), et `60{}^{\circ}` en LaTeX (`degreeSignWritten`, appliqué à la sortie de
 `runInput` : mesures d'angle comprises, `≈ 36,8699°`, la valeur approchée aussi). Un angle écrit
 en degrés pris par un sin, cos, tan devient un nombre de radians exact dans l'arbre substitué
@@ -812,8 +809,7 @@ ligne, comme pour une mesure (`(60°)^2`, `60°^2`) ; la grille écrit `60°` (`
 `cos(πx/180)`) : les zéros périodiques d'un domaine non borné ne sont que ceux d'une période, et
 l'échantillonnage ([-100 ; 100]) ne voyait pas ±180 ; il est coupé sur un intervalle non borné
 dans ce cas (`mathAST/sign/analyze.ts` : sur un intervalle non borné à zéros périodiques, `signOverOnePeriod`, `helpers/periodic-sign.ts`) — « sens
-indéterminé », comme pour `cos(x)`, dont le tableau ne change pas. `20°C` (collé) reste lu comme
-avant (sans effet).
+indéterminé », comme pour `cos(x)`, dont le tableau ne change pas.
 
 **Intersections et points sur un objet** (géométrie, lot 2, PR 3 — L5) : deux mots du DSL de
 plus dans le catalogue, mêmes arguments et même numérotation que lui
@@ -950,7 +946,10 @@ _« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer 
 entre fonction et suite. Avant, l'objet gardait son type rangé avec la nouvelle définition (une
 valeur a = x²), et `a = 3`, `f(x) = a x`, `a(x) = x^2` échappait au refus ci-dessus : `.dériver f`
 affichait 3x². Sans parenthèses, `f = t + 1` redéfinit toujours la fonction dans sa lettre (#905).
-Tests : `redefinir-autre-type.test.ts`.
+Une liste ne devient pas non plus une fonction ni une suite (V257) : `w = 3 ; 4` puis `w(x) = x`
+→ _« w » est déjà une liste : supprime-la ou choisis un autre nom pour créer une fonction._ ;
+`w = 5` sur une liste la garde en liste (non tranché). Tests : `redefinir-autre-type.test.ts`,
+`ecarts-atelier-divers.test.ts`.
 
 _Vérifié le 2026-12-08._
 
@@ -1601,7 +1600,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   les cite se recalculent (`GridState.seed`, `spreadDirty`). La graine est rangée (`grid.seed`,
   bornée par Zod) seulement si une case tire au hasard, et voyage dans le lien (Q-L5-4). Dans Calcul,
   `alea()` renvoie vers la grille. **Le bouton « Relancer »** (PR 2, Q-L5-2) est à côté de la barre,
-  seulement s'il y a des cases à hasard (`randomCells`) ; F9 fait de même tant que la vue Données
+  seulement s'il y a des cases à hasard (`randomCells`, lues comme la grille les calcule,
+  `drawsAtRandom` : `"alea"` entre guillemets ne compte pas, L166) ; F9 fait de même tant que la vue Données
   est là (`svelte:window`), et une région `role="status"` annonce « Nouveaux tirages : N cases. ».
   « Relancer » est une étape de la pile commune (la graine est dans la photo) : Ctrl+Z retrouve les
   tirages d'avant, Ctrl+Y ceux d'après (Q-L5-3) ; après un clic, le focus revient à la grille pour
@@ -3551,7 +3551,9 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   `.domaine`, `.réciproque`, y compris par `f'`) : « Le résultat dépend de a : donne-lui une
   valeur (a = 2) pour l'étudier. » (« de a et b : donne-leur … » à plusieurs). Mesuré avant :
   `.résoudre a x = 0` → x = 0, `.limite e^{a x} en +∞` → +∞, faux pour a ≤ 0. Le refus est large
-  (`.résoudre g(x)=0` de `g(x) = x^2 + k` y passe aussi). `.évaluer` n'y passe pas (E6).
+  (`.résoudre g(x)=0` de `g(x) = x^2 + k` y passe aussi). `.évaluer` n'y passe pas (E6). Le
+  refus `PARAMETER_DEPENDS` du registre s'affiche pour toute commande (V253, V268) :
+  `.asymptotes a/x`, `.tangente a x^2 en 1` → « Le résultat dépend de a… ».
 - **Ligne de calcul** (depuis la PR C3 de `registre-reference`, 2026-12-02 : le REGISTRE, à
   partir du contexte de calcul — `withContextCalls`, `mathAST/cli/core/context-calls.ts` ; avant,
   `parameterizedLine` et `expandInput` dans `calcul.ts`) : `f(2)` → `2a`, `f` seul → `a x`,
