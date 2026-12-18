@@ -340,7 +340,7 @@ async function publicQuestionAt(
 /**
  * Questions de la bataille : tours successifs de la série (graines neuves à
  * chaque tour), jusqu'à MIN_CZAR_QUESTIONS, au plus MAX_CZAR_QUESTIONS.
- * Mêmes questions pour tous, dans le même ordre.
+ * Chaque tour est mélangé. Mêmes questions pour tous, dans le même ordre.
  */
 export function drawBattleQuestions(
 	items: readonly SeriesItem[],
