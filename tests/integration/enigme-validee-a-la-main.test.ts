@@ -96,6 +96,15 @@ describe('énigme validée à la main : 1 gidouille par jour au plus, au journal
 		return Number(rows[0].gidouilles);
 	}
 
+	async function lignesDuJournal(): Promise<number> {
+		const pg = await getPostgresClient();
+		const { rows } = await pg.query<{ n: number }>(
+			'select count(*)::int as n from gidouilles_activity where student_id = $1',
+			[eleve.id]
+		);
+		return rows[0].n;
+	}
+
 	async function valider(attemptId: string) {
 		const client = await clientFor(prof.email);
 		const { data, error } = await client.rpc('validate_riddle_attempt', {
@@ -153,12 +162,35 @@ describe('énigme validée à la main : 1 gidouille par jour au plus, au journal
 		expect(rows).toEqual([{ delta: 1, reason: 'daily_game_reward:riddle' }]);
 	});
 
-	it('deuxième énigme le même jour : rien de plus', async () => {
+	it('deuxième énigme le même jour : rien de plus, aucune ligne au journal', async () => {
 		const avant = await gidouilles();
+		const lignesAvant = await lignesDuJournal();
 		const resultat = await valider(await tentativeEnAttente(await enigme('zz-énigme 2')));
 
 		expect(Number(resultat.actual_reward)).toBe(0);
 		expect(await gidouilles()).toBe(avant);
+		expect(await lignesDuJournal()).toBe(lignesAvant);
+	});
+
+	it('élève sans classe active : validée, rien de versé, aucune ligne au journal', async () => {
+		const pg = await getPostgresClient();
+		await pg.query(`update class_members set status = 'archived' where student_id = $1`, [
+			eleve.id
+		]);
+		try {
+			const avant = await gidouilles();
+			const lignesAvant = await lignesDuJournal();
+			const resultat = await valider(await tentativeEnAttente(await enigme('zz-énigme 3')));
+
+			expect(resultat.success).toBe(true);
+			expect(Number(resultat.actual_reward)).toBe(0);
+			expect(await gidouilles()).toBe(avant);
+			expect(await lignesDuJournal()).toBe(lignesAvant);
+		} finally {
+			await pg.query(`update class_members set status = 'active' where student_id = $1`, [
+				eleve.id
+			]);
+		}
 	});
 
 	it('la fonction interne ne s’appelle pas par l’API (élève, prof, client service)', async () => {

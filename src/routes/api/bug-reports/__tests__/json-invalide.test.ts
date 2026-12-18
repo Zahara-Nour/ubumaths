@@ -27,7 +27,7 @@ import { PATCH } from '../[reportId]/+server';
 const REPORT_ID = '33333333-3333-4333-8333-333333333333';
 const CORPS_ILLISIBLE = '{pas du json';
 
-async function statut(appel: () => Promise<unknown>): Promise<number> {
+async function statut(appel: () => unknown): Promise<number> {
 	try {
 		const res = await appel();
 		return (res as Response).status;

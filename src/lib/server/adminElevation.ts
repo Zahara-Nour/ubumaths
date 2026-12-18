@@ -172,13 +172,15 @@ export function createEphemeralAuthClient(): SupabaseClient<Database> {
  * le handle doit y lire le cookie, sinon le prof élevé y reçoit un 403
  * (suppression d'un modèle refusée, 2026-11-11). Sans cookie, aucun coût :
  * le handle rend la main avant toute requête. Le journal d'erreurs
- * (`/api/errors/log`, appelé par tous) reste hors périmètre.
+ * (`/api/errors/log`, appelé par tous) reste hors périmètre. Signalements : tout
+ * `/api/bug-reports` (L178, 2026-12-19) ; la création par un élève n'a pas de cookie,
+ * et la route ne donne le client admin qu'à l'élévation ou au vrai compte admin.
  */
 const ADMIN_WRITE_API_PREFIXES = [
 	'/api/questions/templates',
 	'/api/errors/bulk-resolve',
 	'/api/errors/delete-resolved',
-	'/api/bug-reports/config'
+	'/api/bug-reports'
 ] as const;
 
 /**

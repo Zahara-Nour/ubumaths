@@ -19,8 +19,13 @@
 -- fonction interne n'est exécutable ni par anon, ni par un compte connecté, ni par le
 -- client service. Le prof perd le pouvoir de verser jusqu'à 9 gidouilles par
 -- validation ; un élève sans classe active dans une école ne touche rien, comme en
--- automatique. La valeur théorique (jusqu'à 9) compte toujours pour le record de la
--- semaine (`weekly_best_rewards`).
+-- automatique.
+--
+-- Nouveau, conséquence de « même règle » (revue du 2026-12-19, signalé à David) :
+-- l'ancienne validation n'écrivait rien dans `weekly_best_rewards` ; désormais la valeur
+-- théorique (jusqu'à 9) y entre, et `award_weekly_best_bonuses` la verse en fin de
+-- semaine si c'est la meilleure de l'élève pour les énigmes, comme en automatique.
+-- Le jour compté est celui de la VALIDATION (NOW()), pas celui de la réponse.
 --
 -- Additive : une fonction de plus, deux fonctions réécrites, aucune donnée touchée.
 --
@@ -281,8 +286,11 @@ BEGIN
     AND cm.status = 'active'
   LIMIT 1;
 
-  -- L203 : plafond du jour et journal, comme une réponse jugée automatiquement
-  IF v_is_first_win AND v_theoretical_gidouilles > 0 AND v_school_id IS NOT NULL THEN
+  -- L203 : plafond du jour et journal, comme une réponse jugée automatiquement. Un
+  -- compte qui n'est pas élève (compte de test) ne gagne rien, sans faire échouer la
+  -- validation (la fonction interne lèverait une exception).
+  IF v_is_first_win AND v_theoretical_gidouilles > 0 AND v_school_id IS NOT NULL
+     AND EXISTS (SELECT 1 FROM profiles p WHERE p.id = v_student_id AND p.role = 'student') THEN
     SELECT * INTO v_reward
     FROM public.credit_daily_game_reward(
       v_student_id, 'riddle', p_attempt_id, v_theoretical_gidouilles, v_school_id

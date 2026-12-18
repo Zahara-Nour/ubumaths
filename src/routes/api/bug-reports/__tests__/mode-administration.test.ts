@@ -91,7 +91,7 @@ function evenement(
 	} as unknown as RequestEvent;
 }
 
-async function statut(promesse: Promise<Response>): Promise<number> {
+async function statut(promesse: Response | Promise<Response>): Promise<number> {
 	try {
 		return (await promesse).status;
 	} catch (err) {

@@ -119,7 +119,7 @@
 							{formatAttemptNumber(data.attempt.attempt_number)} tentative
 						</Badge>
 						<Badge variant="outline" class="bg-yellow-50 dark:bg-yellow-950">
-							vaut {weeklyRecordValue} pour le record de la semaine
+							vaut {weeklyRecordValue} gidouilles pour le record de la semaine
 						</Badge>
 					</div>
 				</div>
