@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le lot auth (commit direct sur `main`)._
+_Mis à jour le 2026-12-18, après le lot surveillance-des-erreurs (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-18, après le lot auth (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3). ·
-  **Prochaine action** : restent 14 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3). ·
+  **Prochaine action** : restent 13 docs de `systeme/` sans « En clair », toutes techniques
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -30,7 +30,7 @@ _Mis à jour le 2026-12-18, après le lot auth (commit direct sur `main`)._
   une page d'erreur se photographie avec `statut=404` (option ajoutée au lot page-erreur) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1039,3 +1039,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   « lien d'accord », qui vaut aussi en 1re/Tle où il confirme l'adresse). Le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, 3 images,
   « Détails techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot surveillance-des-erreurs — `surveillance-des-erreurs.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-surveillance`. « En clair » : trois boucles (erreurs relevées
+  seules, signalements, blocages), mesures de vitesse, outils de l'admin autour (Documentation,
+  Intégrité des données, `/dev`, recherche du prof) ; gestes de l'élève et de l'admin ; décisions
+  datées ; améliorations tirées du registre (V321 neuf, V303, L178, D48, L175, L213) et du code
+  (pas de notification à l'auteur, pas d'écran pour corriger un signalement en attente).
+- Vu à l'écran avant d'écrire : « Monitoring des Erreurs », « Rapports de bugs » (admin),
+  « Mes Signalements » (élève). **V321 ajouté** : gravité en anglais (« High », « Low »), titres et
+  badges anglais sur les deux pages de l'admin.
+- Captures (3, regardées) : `/dashboard/admin/errors` (40 Ko ; montre le journal local, URLs
+  `localhost`) ; `/dashboard/bug-reports` en élève, zone de la liste ; `/dashboard/admin/bug-reports`
+  (chiffres et configuration). Données locales ajoutées : deux signalements d'`eleve01`
+  (`b06a0000-…-0001` et `-0002`), déclarés dans `captures-de-la-doc.md`.
+- Confronté au code par un agent Sonnet : 8 précisions reprises (« Mes Signalements » menu élève
+  seul ; aucun écran pour modifier un signalement en attente ; description ≥ 20 caractères ;
+  recherche du prof : exercices, fiches, questions, évaluations, séries, chapitres, documents ;
+  intégrité : élèves importés non activés ; plafond serveur 20/min ; « Marquer tous » = non
+  résolues des filtres ; « Supprimer » = toutes les résolues ; « FAB », « freezes »). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, 3 images, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).

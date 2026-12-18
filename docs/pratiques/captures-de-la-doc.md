@@ -125,7 +125,10 @@ le Czar ne s'y lance pas tant qu'elle existe ; pour la Bataille contre le Czar :
 `c2a20000-0000-4000-8000-000000000001` « Second degré », **finie** (défaite, 3 PV sur 20) dans la
 Seconde Locale, avec les mêmes quatre élèves (`eleve01` : 5 coups, 2 erreurs). Une bataille finie
 ne bloque pas la classe, mais la règle d'une partie ouverte refuse de l'insérer tant que la course
-attend : insérée avec `set local session_replication_role = replica`) : sur une base neuve, la
+attend : insérée avec `set local session_replication_role = replica` ; pour la surveillance des
+erreurs : deux signalements d'`eleve01`, `b06a0000-0000-4000-8000-000000000001` « Correction
+illisible à la question 3 », en attente, et `…-0002` « Le chrono ne s'arrête pas », résolu avec
+une réponse) : sur une base neuve, la
 commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément

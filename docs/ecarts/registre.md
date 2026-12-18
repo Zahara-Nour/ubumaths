@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V320 · L213 · M80 · C70 · D59 · T46 · E119
+Derniers numéros : V321 · L213 · M80 · C70 · D59 · T46 · E119
 
 ## Écarts
 
@@ -714,3 +714,4 @@ Derniers numéros : V320 · L213 · M80 · C70 · D59 · T46 · E119
 - V320 · bug visible · admin · /dashboard/admin/users : le bouton « Réinitialiser le mot de passe » n'apparaît pas pour un élève trouvé par la recherche : search_users_unaccent ne renvoie pas status, la condition status === 'approved' est fausse · preuve : à la main · à faire
 - L212 · bug latent · auth · POST /api/admin/users/[id]/password ne lit pas le statut : un mot de passe provisoire peut être posé par appel direct à un élève pending ou rejected (le bouton, lui, n'apparaît que pour un approuvé) ; vu par l'audit de V320 · preuve : à la main · à faire
 - L213 · bug latent · performance · Chaque POST /api/errors/log coûte ~5 appels à la base (session, getUserContext, insertion) ; le navigateur y signale aussi les Web Vitals au-delà du seuil (FCP, LCP, TTFB lents). Pendant un ralentissement de la base, chaque élève d'une classe en envoie plusieurs : la charge s'auto-entretient (mesure locale du 2026-12-18, chantier badges-legers). Piste : ne pas journaliser en base les Web Vitals, ou les échantillonner / regrouper. · preuve : à la main · à faire
+- V321 · bug visible · erreurs · Pages de l'admin « Monitoring des Erreurs » et « Rapports de bugs » : gravité affichée brute en anglais (« High », « Low », « Medium » dans BugReportCard.svelte l. 108, alors que BUG_REPORT_SEVERITY_LABELS donne « Haute », « Faible » ; « warning », « error » sur /dashboard/admin/errors l. 549), titre « Monitoring des Erreurs », « Client JS ». Relevé par le chantier doc-en-clair (lot surveillance), 2026-12-18 · preuve : commande `! grep -q 'report.severity.charAt(0).toUpperCase()' src/lib/components/bug-reports/BugReportCard.svelte` · à faire

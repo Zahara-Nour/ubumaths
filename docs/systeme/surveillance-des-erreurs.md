@@ -34,6 +34,132 @@ verifie: 2026-12-08
 >
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette partie de Chiphre sert à **savoir quand quelque chose ne va pas**, sans attendre qu'on vienne
+le dire. Elle a trois boucles, et quelques outils de l'admin autour.
+
+**1. Les erreurs, relevées toutes seules.** Quand une page plante, chez un élève comme sur le
+serveur, Chiphre note l'erreur dans un journal, sans rien demander à personne. Les erreurs
+identiques sont regroupées et comptées (« ×129 ») : une erreur qui touche toute une classe fait une
+seule ligne, pas trente. Les pages trop lentes y sont notées aussi. Une erreur **critique**
+prévient l'admin tout de suite, par une notification. Le journal garde les erreurs **30 jours**,
+puis les efface.
+
+<!-- capture: /dashboard/admin/errors compte=admin -->
+
+![« Monitoring des Erreurs » : les chiffres du jour, les filtres, et les erreurs regroupées, la plus fréquente d'abord](images/surveillance-erreurs-admin.webp)
+
+**2. Les signalements, écrits par les utilisateurs.** Un bouton rond avec un insecte, en bas à
+droite du tableau de bord, ouvre « Signaler un problème » : type de problème (bug technique, erreur
+de contenu, ergonomie, suggestion, autre), importance, titre, description, et une capture d'écran si
+on veut (une image choisie par l'utilisateur ; Chiphre ne photographie jamais l'écran seul). Le
+signalement emporte sans rien demander l'adresse de la page, le navigateur, la taille de l'écran et
+les dernières actions (sur quel bouton on a cliqué, jamais ce qu'on a tapé). L'admin reçoit une
+notification à chaque signalement neuf.
+
+<!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
+
+![« Mes Signalements » : l'élève suit les siens, en attente ou résolus, avec la réponse de l'admin](images/surveillance-mes-signalements.webp)
+
+**3. Les blocages.** Chiphre surveille, dans le navigateur, une page qui ne répond plus. Après 15
+secondes de blocage, il propose d'envoyer un signalement tout prêt ; après 30 secondes, il peut
+l'envoyer seul. Il écarte les fausses alertes : onglet laissé en arrière-plan, ordinateur en
+veille, mode économie d'énergie.
+
+**Les mesures de vitesse.** Chiphre mesure aussi, chez les visiteurs, le temps d'affichage et de
+réaction de chaque page, de façon anonyme (ni compte, ni adresse de la page, ni heure précise). Un
+relevé mensuel en sort, qui dit quelles pages sont lentes. Gardées 90 jours.
+
+**Autour, pour l'admin** : la page **Documentation** (celle-ci), qu'on peut fouiller par mots ;
+la page **Intégrité des données** (comptes par rôle, élèves importés qui n'ont pas encore activé
+leur compte, profils sans nom, sans école ou sans classe) ; et les pages d'essai de `/dev` (la liste s'ouvre à cette adresse).
+La recherche du prof (« Recherche », dans son menu) trouve un exercice, une fiche, une question,
+une évaluation, une série, un chapitre ou un document par son titre ou ses tags.
+
+### Comment s'en servir
+
+**L'élève, le prof** (et tout compte connecté) :
+
+- **Signaler un problème** : le bouton rond en bas à droite, sur n'importe quelle page du tableau
+  de bord. Un titre de 5 caractères au moins, une description de 20 caractères au moins, puis
+  « Envoyer ».
+- **Suivre ses signalements** : « Mes Signalements » (menu de l'élève ; le prof n'a pas ce lien,
+  mais la page s'ouvre pour lui aussi). Chacun montre son état (en attente, pris en compte, en
+  cours, résolu, non corrigé, doublon) et la réponse de l'admin.
+
+**L'admin** :
+
+- **Lire les erreurs** : « Monitoring des Erreurs ». En haut, les chiffres des dernières 24 h ;
+  puis des filtres (type, gravité, résolue ou non, recherche dans le message) ; puis les erreurs,
+  regroupées, la plus fréquente d'abord. « Voir détails » ouvre une erreur ; on la marque
+  **résolue**, avec une note. « Marquer tous comme résolus » résout toutes les erreurs non
+  résolues qui répondent aux filtres ; « Supprimer les erreurs résolues » efface **toutes** les
+  erreurs résolues, quels que soient les filtres.
+- **Traiter les signalements** : « Rapports de bugs » (menu « Bug Reports »). Un clic sur un
+  rapport l'ouvre : description, capture, informations techniques, et **les erreurs que son auteur
+  a eues dans les 5 minutes d'avant**, retrouvées dans le journal. On y change le statut et on
+  écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
+  à la fois (cases à cocher), ou en supprimer.
+- **Passer un signalement à Claude** : « Export Claude Code » prépare un texte avec tout le
+  contexte (auteur, page, erreurs, fichiers du code probablement en cause, lien vers la capture
+  valable 7 jours), à copier ou à télécharger.
+- **Régler les signalements** : la carte « Configuration », en haut de « Rapports de bugs » (et
+  dans les réglages) : afficher ou non le bouton de signalement, la détection des blocages, la
+  proposition après 15 secondes, l'envoi seul après 30 secondes. Tout est allumé par défaut.
+
+<!-- capture: /dashboard/admin/bug-reports compte=admin -->
+
+![« Rapports de bugs » : les chiffres, puis la configuration des signalements ; la liste des rapports suit, plus bas](images/surveillance-rapports-admin.webp)
+
+Le prof passé en mode administration a les mêmes pages.
+
+### Les décisions et pourquoi
+
+- **Seul l'admin lit le journal des erreurs et les signalements des autres** (ADR 0002, un prof et
+  un admin) : une erreur peut porter le nom de la page d'un élève, un signalement une capture de
+  l'écran d'un camarade. Les captures sont rangées dans un espace privé et ne s'ouvrent que par un
+  lien temporaire (une heure pour la page, 7 jours pour l'export).
+- **Les erreurs jointes à un signalement ne sont pas copiées dedans** (David, 2026-10-13) : elles
+  sont retrouvées dans le journal à la lecture. L'auteur peut relire son signalement ; il ne doit
+  pas y lire des erreurs réservées à l'admin. Revers : un signalement de plus de 30 jours n'a plus
+  d'erreurs jointes.
+- **Rien de secret dans le journal** : mots de passe, jetons, adresses mail et liens secrets
+  (carnet de liaison, invitations) sont masqués avant d'être écrits. Une erreur garde seulement qui
+  l'a eue (le compte) et son rôle.
+- **Journal gardé 30 jours** (décision du 2026-10-11) ; mesures de vitesse 90 jours. Les
+  signalements, eux, restent jusqu'à ce que l'admin les supprime.
+- **Des plafonds** : un navigateur n'envoie pas plus de 10 erreurs par minute (le serveur en
+  reçoit 20 au plus par minute et par adresse), un compte pas plus de 10 signalements par heure. Une page qui plante en boucle ne noie pas le journal.
+- **Les mesures de vitesse sont gardées chez nous** (novembre 2026) : Vercel a rendu payant le
+  détail de ses mesures. Elles ne portent que le modèle de la page (« un cours »), jamais son
+  adresse réelle, qui peut contenir un jeton.
+- **Plus de page publique « le site est-il en vie ? »** (David, 2026-10-13) : Vercel surveille le
+  site.
+
+### Ce qu'on pourrait améliorer
+
+- **Des libellés en anglais** sur les deux pages de l'admin : « Monitoring des Erreurs »,
+  « warning », « error », « Client JS », et la gravité des rapports écrite « High », « Low »
+  alors que Chiphre a les mots français (écart V321) ; le menu dit « Bug Reports » (écart V303) ;
+  la carte « Configuration » parle de « FAB » et de « freezes ».
+- **Le prof en mode administration** est traité en simple prof par certaines actions des
+  signalements (ouvrir, changer le statut, supprimer, exporter), alors que les pages l'acceptent
+  (écart L178).
+- **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
+  décider).
+- Le lien de l'accord des parents n'est pas masqué dans le journal, comme le sont ceux du carnet
+  et des invitations (écart L175, à confirmer).
+- Pendant un ralentissement de la base, chaque élève envoie au journal ses mesures lentes, ce qui
+  charge encore la base (écart L213).
+- L'auteur d'un signalement n'est pas prévenu quand l'admin y répond : il doit aller voir « Mes
+  Signalements ».
+- Tant qu'un signalement est en attente, son auteur aurait le droit d'en corriger le titre et la
+  description, mais aucun écran ne le lui propose.
+- Rien ne teste la détection des blocages elle-même, ni les pages de l'admin.
+
 ## À quoi ça sert
 
 Trois boucles distinctes :
