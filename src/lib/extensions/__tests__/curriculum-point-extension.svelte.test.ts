@@ -10,7 +10,10 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { resourceItemsForQuery } from '../resource-link-extension';
-import { describePastille } from '../curriculum-point-extension';
+import { Editor } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
+import { CurriculumPoint, describePastille } from '../curriculum-point-extension';
+import { markdownToTipTap } from '#lib/components/rich-text/markdown-import.ts';
 import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
 
 const P_TANGENTE = '11111111-1111-4111-8111-111111111111';
@@ -94,5 +97,39 @@ describe('describePastille', () => {
 
 	it('sans catalogue : le repère écrit', () => {
 		expect(describePastille(null, P_TANGENTE, 'Repère')).toMatchObject({ text: 'Repère' });
+	});
+});
+
+describe('pastille dans l’éditeur : formules rendues (V277)', () => {
+	const P_NOTATIONS = 'abababab-abab-4bab-8bab-abababababab';
+
+	it('les formules de l’intitulé sont rendues, sans LaTeX brut', () => {
+		const element = document.body.appendChild(document.createElement('div'));
+		const editor = new Editor({
+			element,
+			extensions: [StarterKit, CurriculumPoint],
+			content: markdownToTipTap(`Suites : [[point:${P_NOTATIONS}|Notations]]`, {
+				curriculumPoints: true
+			})
+		});
+		editor.storage.curriculumPoint.catalog = {
+			...CATALOG,
+			points: [
+				...CATALOG.points,
+				{
+					id: P_NOTATIONS,
+					name: 'Notations : $u(n)$, $u_n$, $(u(n))$, $(u_n)$',
+					archived: false,
+					group: 'niveau',
+					notion: 'Suites'
+				}
+			]
+		};
+		editor.storage.curriculumPoint.refresh();
+		const pastille = editor.view.dom.querySelector('[data-point-id]');
+		expect(pastille?.querySelectorAll('.ML__latex')).toHaveLength(4);
+		expect(pastille?.textContent).not.toContain('$');
+		editor.destroy();
+		element.remove();
 	});
 });

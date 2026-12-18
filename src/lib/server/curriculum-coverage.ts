@@ -27,8 +27,11 @@ import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display
 import { keepLinksOfGrade } from '#lib/server/curriculum-grade.ts';
 import { keepCheckablePointIds } from '#lib/server/curriculum-point-status.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
 
 type Sb = App.Locals['supabase'];
+
+const logger = createServerLogger('server/curriculum-coverage');
 
 interface TemplatePointRow {
 	template_id: string;
@@ -555,7 +558,17 @@ async function coverageOfTexts(
 				// AFFICHÉS sont résolus vers les exercices.
 				const numeros = parseExerciseSelection(reference.selection);
 				if (numeros.length === 0) break;
-				const resolue = await resolveExercisesAtDisplayNumbers(supabase, reference.id, numeros);
+				// Une fiche illisible (déclinaison, numéros) n'apporte rien, mais ne prive pas le prof
+				// du reste du bilan ni des autres pastilles (L183)
+				const resolue = await resolveExercisesAtDisplayNumbers(
+					supabase,
+					reference.id,
+					numeros
+				).catch((cause: unknown) => {
+					logger.error('[curriculum-coverage] fiche citée illisible, ignorée :', cause);
+					return null;
+				});
+				if (!resolue) break;
 				if (resolue.introuvables.length > 0) {
 					numerosIntrouvables.push({ worksheetId: reference.id, numeros: resolue.introuvables });
 				}

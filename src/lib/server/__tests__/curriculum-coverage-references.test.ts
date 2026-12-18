@@ -53,11 +53,15 @@ interface FakeOptions {
 	entryClass?: string;
 	/** Classes lisibles (RLS) et leur niveau. */
 	classes?: Record<string, string | null>;
+	/** Réponses d'autres tables (fiches), essayées avant celles du décor */
+	extra?: (table: string) => { data: unknown } | undefined;
 }
 
 function fakeFor(options: FakeOptions = {}) {
 	const classes = options.classes ?? { [CLASSE]: '1SPE' };
 	return createFakeSupabase((table, calls) => {
+		const extra = options.extra?.(table);
+		if (extra) return extra;
 		switch (table) {
 			case 'class_journal_entries':
 				return {
@@ -195,5 +199,44 @@ describe('previewCoverage — calcul à blanc sur le texte non enregistré (A2, 
 		await expect(
 			previewCoverage(fake.client as never, { classId: CLASSE, entryId: ENTRY, contents: [''] })
 		).rejects.toBeInstanceOf(EntryNotReadableError);
+	});
+});
+
+describe('computeEntryCoverage — fiche citée illisible (L183)', () => {
+	const FICHE_ILLISIBLE = '99999999-9999-4999-8999-999999999998';
+	const VERSION = '99999999-9999-4999-8999-999999999997';
+
+	/** La fiche a une version prête, mais sa déclinaison principale ne se lit pas */
+	function fakeAvecFicheIllisible(lesson: string) {
+		return fakeFor({
+			lesson,
+			extra: (table) => {
+				if (table === 'worksheet_versions') return { data: { id: VERSION } };
+				if (table === 'worksheet_tracks') return { data: null };
+				return undefined;
+			}
+		});
+	}
+
+	const texte = [
+		`Exercice [[exercise:${EXO}|Dériver]]`,
+		`Fiche [[worksheet:${FICHE_ILLISIBLE}#3|Fiche]]`
+	].join('\n');
+
+	it('le reste du bilan se calcule : les autres références gardent leurs points', async () => {
+		const fake = fakeAvecFicheIllisible(texte);
+		const { origins, pointsByReference } = await computeEntryCoverage(fake.client as never, ENTRY);
+		expect(pointsByReference.get(`exercise:${EXO}`)).toEqual([P_DERIVEE]);
+		expect([...origins.keys()]).toEqual([P_DERIVEE]);
+	});
+
+	it('la fiche illisible n’apporte aucun point et n’est pas prise pour une faute de frappe', async () => {
+		const fake = fakeAvecFicheIllisible(texte);
+		const { pointsByReference, numerosIntrouvables } = await computeEntryCoverage(
+			fake.client as never,
+			ENTRY
+		);
+		expect(pointsByReference.get(`worksheet:${FICHE_ILLISIBLE}#3`)).toEqual([]);
+		expect(numerosIntrouvables).toEqual([]);
 	});
 });

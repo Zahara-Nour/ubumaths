@@ -6,7 +6,12 @@
  * proposé ; N2 : intitulé coupé à 40 caractères.
  */
 import { describe, it, expect } from 'vitest';
-import { pointSuggestions, shortPointLabel, type PointCatalog } from '../point-catalog';
+import {
+	pointLabelParts,
+	pointSuggestions,
+	shortPointLabel,
+	type PointCatalog
+} from '../point-catalog';
 
 const P_TANGENTE = '11111111-1111-4111-8111-111111111111';
 const P_DERIVEE = '22222222-2222-4222-8222-222222222222';
@@ -84,9 +89,59 @@ describe('shortPointLabel', () => {
 		expect(shortPointLabel('Nombre dérivé')).toBe('Nombre dérivé');
 	});
 
-	it('long : coupé à 40 caractères avec « … »', () => {
+	it('long : 40 caractères au plus, le début et la fin de l’intitulé (D52)', () => {
 		const label = shortPointLabel('Déterminer une équation réduite de la tangente à une courbe');
-		expect(label).toHaveLength(40);
-		expect(label.endsWith('…')).toBe(true);
+		expect(label.length).toBeLessThanOrEqual(40);
+		expect(label.startsWith('Déterminer une équation')).toBe(true);
+		expect(label).toContain('…');
+		expect(label.endsWith('à une courbe')).toBe(true);
+	});
+
+	it('D52 : deux intitulés au même début donnent deux pastilles différentes', () => {
+		const debut = 'Succession de deux épreuves indépendantes : représentation par ';
+		const arbre = shortPointLabel(`${debut}un arbre`);
+		const tableau = shortPointLabel(`${debut}un tableau`);
+		expect(arbre).not.toBe(tableau);
+		expect(arbre.endsWith('par un arbre')).toBe(true);
+		expect(tableau.endsWith('par un tableau')).toBe(true);
+	});
+
+	it('D52 : la fin gardée commence à un mot entier', () => {
+		const label = shortPointLabel('Déterminer une équation réduite de la tangente à une courbe');
+		const fin = label.slice(label.indexOf('…') + 1).trim();
+		expect('Déterminer une équation réduite de la tangente à une courbe'.split(' ')).toContain(
+			fin.split(' ')[0]
+		);
+	});
+});
+
+describe('pointLabelParts — formules de l’intitulé (V277)', () => {
+	it('sépare le texte et les formules, sans les dollars', () => {
+		const parts = pointLabelParts('Notations : $u(n)$, $u_n$, $(u(n))$, $(u_n)$');
+		expect(parts.filter((p) => p.kind === 'math').map((p) => p.latex)).toEqual([
+			'u(n)',
+			'u_n',
+			'(u(n))',
+			'(u_n)'
+		]);
+		expect(parts.some((p) => p.kind === 'text' && p.text.includes('$'))).toBe(false);
+	});
+
+	it('une formule compte pour ce qu’elle montre : l’intitulé court n’est pas coupé', () => {
+		const parts = pointLabelParts('Notations : $u(n)$, $u_n$, $(u(n))$, $(u_n)$');
+		expect(parts.some((p) => p.kind === 'text' && p.text.includes('…'))).toBe(false);
+	});
+
+	it('ne coupe jamais au milieu d’une formule', () => {
+		const formules = ['\\dfrac{a}{b}', 'x \\mapsto f(x)', '\\lim_{x \\to +\\infty} f(x)'];
+		const nom = `Calculer $${formules[0]}$ puis étudier la fonction $${formules[1]}$ et sa limite $${formules[2]}$ en détail`;
+		for (const part of pointLabelParts(nom)) {
+			if (part.kind === 'math') expect(formules).toContain(part.latex);
+		}
+		expect(pointLabelParts(nom).some((p) => p.kind === 'text' && p.text.includes('…'))).toBe(true);
+	});
+
+	it('un dollar seul reste du texte', () => {
+		expect(pointLabelParts('Prix en $')).toEqual([{ kind: 'text', text: 'Prix en $' }]);
 	});
 });

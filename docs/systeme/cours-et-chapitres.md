@@ -1036,6 +1036,9 @@ séance ».
 `referenceKey`, `series:<uuid>`, `worksheet:<uuid>#3`…), les points qu'elle apporte, non archivés.
 Une ressource qui peut porter des points mais n'en apporte aucun (exercice non tagué, fiche sans
 sélection) a une liste vide ; une ressource qui n'en porte jamais (chapitre, document) est absente.
+Une fiche citée dont les numéros ne se lisent pas (déclinaison principale illisible…) est ignorée
+seule, journalisée, et ne compte pas en « numéros introuvables » : le reste du bilan se calcule
+(L183).
 Avancement et « vu en classe » lisent `journal_entry_points`, donc ce qui a été **enregistré** : une
 séance dont le contenu est tagué après coup ne s'y allume qu'une fois réenregistrée (choix de
 David, 2026-12-09 ; la mise à jour au moment du tag est notée dans `docs/wip/outils-manquants.md`).

@@ -159,3 +159,46 @@ describe('dans l’éditeur', () => {
 		expect(groups[0].textContent).toBe('Fonction dérivée');
 	});
 });
+
+describe('formules et mise en forme (V277, V278)', () => {
+	const P_NOTATIONS = 'abababab-abab-4bab-8bab-abababababab';
+	const EXO_GRAS = 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd';
+	const catalogue: PointCatalog = {
+		...CATALOG,
+		points: [...CATALOG.points, point(P_NOTATIONS, 'Notations : $u(n)$, $u_n$')]
+	};
+
+	function avecPoints(markdown: string, points: PointsByReference): Editor {
+		const editor = createEditor(markdown);
+		editor.storage.referencePoints.pointsByReference = points;
+		editor.storage.referencePoints.catalog = catalogue;
+		refreshReferencePoints(editor);
+		return editor;
+	}
+
+	it('V277 : les formules de l’intitulé sont rendues, sans LaTeX brut', () => {
+		const editor = avecPoints(`Exercice [[exercise:${EXO}|Suites]]`, {
+			[`exercise:${EXO}`]: [P_NOTATIONS]
+		});
+		const pastille = editor.view.dom.querySelector('.curriculum-point--auto');
+		expect(pastille?.querySelectorAll('.ML__latex')).toHaveLength(2);
+		expect(pastille?.textContent).not.toContain('$');
+	});
+
+	it('V278 : une référence au libellé en partie en gras a sa pastille', () => {
+		const editor = avecPoints(`Exercice [[exercise:${EXO_GRAS}|Ex 3]] à finir.`, {
+			[`exercise:${EXO_GRAS}`]: [P1]
+		});
+		// Le prof met « Ex » en gras dans l'éditeur : la référence tient en trois nœuds texte
+		const debut = editor.state.doc.textContent.indexOf('|Ex 3') + 2;
+		editor
+			.chain()
+			.setTextSelection({ from: debut, to: debut + 2 })
+			.toggleBold()
+			.run();
+		expect(editor.getHTML()).toContain('<strong>Ex</strong>');
+		const groups = editor.view.dom.querySelectorAll('[data-reference-points]');
+		expect(groups).toHaveLength(1);
+		expect(groups[0].textContent).toBe('Nombre dérivé');
+	});
+});
