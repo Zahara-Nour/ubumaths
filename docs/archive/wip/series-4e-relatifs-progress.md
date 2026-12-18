@@ -4,11 +4,10 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : 14 brouillons en prod, rangés et tagués (#4245, `db:migrate` passé) ; erreurs prévues des 7 publiés
-  écrites en prod · **Prochaine action** : après la relecture, `publier-lot` en simulation, puis `--publier` par
-  David ; puis fichier des séries (worktree `series-4e-relatifs-fichier`) · **En attente de David** : `publier-lot --publier`
-  (relecture validée) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun.
+- **État** : chantier clos. 14 modèles neufs publiés, erreurs prévues de 7 publiés, 20 séries (18 du bloc + 2 de
+  Préparation) rattachées au modèle de chapitre (#4236, #4245, #4248) · **Prochaine action** : aucune · **En attente
+  de David** : ajout éventuel des Cours de la règle des signes à la Préparation de 2de « Tableaux de signes » ·
+  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -34,7 +33,7 @@ d'enchaînement avec des relatifs, aucun problème.** Aucun modèle de calcul n'
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-18)
 
-Données : [`questions/series-4e-relatifs-composition.py`](questions/series-4e-relatifs-composition.py).
+Données : [`questions/series-4e-relatifs-composition.py`](../../wip/questions/series-4e-relatifs-composition.py).
 Page unique : https://claude.ai/artifact/MD3LEKKYjCcebYJ3EmywEk (découpage et composition en tête, puis les 18
 modèles publiés retenus).
 
@@ -81,7 +80,7 @@ Formes : **Cours** = vrai/faux ou choix, et 2 cartes à retourner, chacune un mo
 **Démonstration** = étapes à ranger, `intent: "proof"` ; **Algorithme** = choix, `intent: "algorithm"` ;
 **Application, Problème** = case. Chaque variation a un coup de pouce et une correction (sans « 1. » en tête).
 
-Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : A1 en consigne d'exercice `Calcule.` et
+Énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : A1 en consigne d'exercice `Calcule.` et
 l'énoncé ne garde que le calcul (`$$(-2) + 3 \times (-4) = ?$$`) ; P1 en phrase à trou (« La température est alors
 de $?$ °C. ») ; les choix gardent leur question.
 
@@ -195,13 +194,13 @@ C6, M2, A1 (×2), P1 (×2), C7, M3.
 - 2026-12-18 : chapitre retrouvé, 7 points relevés, inventaire ; découpage et composition validés (« Oui »).
 - 2026-12-18 : phase 0 validée (« oui »). Écart à la phase 0 : `8e571049` et `78feafed` reçoivent déjà leurs
   erreurs prévues dans la PR #4234 (`series-5e-priorites`) : retirés de ce lot, qui en complète 7.
-- 2026-12-18 : lot écrit ([`questions/series-4e-relatifs.py`](questions/series-4e-relatifs.py), dossier
+- 2026-12-18 : lot écrit ([`questions/series-4e-relatifs.py`](../../wip/questions/series-4e-relatifs.py), dossier
   `scripts/questions/4e-series-relatifs/`) : 14 modèles, specs vertes, 0 avertissement ; erreurs prévues de A1 et
   P1 parcourues sur 8 613 tirages (conditions de tirage ajoutées là où deux erreurs ou une erreur et la réponse
   tombaient sur le même nombre). Simulation contre la prod : 14 à créer, 0 homonyme. Essai en base locale (copie) :
   14 brouillons créés, aperçu admin de A1, D1, AL1, P1 vu à 390 px, 0 erreur de console.
 - 2026-12-18 : erreurs prévues des 7 publiés
-  ([`questions/series-4e-relatifs-erreurs.py`](questions/series-4e-relatifs-erreurs.py), lot `relatifs-erreurs-4`) :
+  ([`questions/series-4e-relatifs-erreurs.py`](../../wip/questions/series-4e-relatifs-erreurs.py), lot `relatifs-erreurs-4`) :
   20 836 tirages parcourus, gardes `{{if}}` (doublon inerte) quand une erreur égalerait la réponse ou une autre
   erreur ; specs vertes ; contrôle : seuls `expectedErrors` et les specs ajoutées changent ; simulation
   d'`update-published-questions` : 7 cibles, toutes les specs vertes. 92be516e v0 et v1 : deux erreurs seulement
@@ -216,3 +215,10 @@ C6, M2, A1 (×2), P1 (×2), C7, M3.
   Relecture demandée.
 - 2026-12-18 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 14 brouillons passent le
   contrôle. Publication demandée à David.
+- 2026-12-18 : 14/14 publiés par David (`publier-lot --publier`, statut relu). Fichier des séries
+  (`scripts/series/chapitres/4-relatifs.json`, générateur
+  [`questions/series-4e-relatifs-fichier.py`](../../wip/questions/series-4e-relatifs-fichier.py)) : simulation 20 prêtes,
+  0 refus ; essai local (modèle « Prévoir le signe 4e (essai) », chapitre dans « 6B West Bay ») : 20 enregistrées,
+  rattachées, publiées, relance vide, page du prof vue, 0 erreur de console. `--publier` par David : 20 enregistrées,
+  20 rattachées, 0 chapitre lié. Vérifié en prod : 20 rattachements, 18 typées avec notion et partie, 2 en
+  Préparation. #4248 mergée. Chapitre clos.

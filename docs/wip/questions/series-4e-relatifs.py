@@ -1,7 +1,7 @@
 """Écrit les 14 modèles neufs du chantier series-4e-relatifs (4e, « Prévoir le signe : multiplier et
 diviser les relatifs ») dans scripts/questions/4e-series-relatifs/.
 
-Phase 0 validée par David le 2026-12-18 : docs/wip/series-4e-relatifs-progress.md, section
+Phase 0 validée par David le 2026-12-18 : docs/archive/wip/series-4e-relatifs-progress.md, section
 « Lot des modèles : phase 0 », groupes A à L.
 
 Formes (comme le lot series-5e-priorites) :
