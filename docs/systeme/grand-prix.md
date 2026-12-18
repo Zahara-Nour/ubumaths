@@ -15,6 +15,7 @@ couvre:
   - 'src/routes/(public)/automaths/panier/__tests__/panier-grand-prix.svelte.test.ts'
   - e2e/verifs/grand-prix.spec.ts
   - e2e/verifs/grand-prix-b3.spec.ts
+  - e2e/verifs/grand-prix-dashboard.spec.ts
 verifie: 2026-12-15
 ---
 
@@ -80,7 +81,12 @@ avec elle : elle se fait en classe, à l'arrivée.
 1. Depuis « Mes séries » (bouton « Lancer ») ou le panier (« Commencer »), choisir la carte
    **« Grand Prix »**. Le panier part tel quel, sans être enregistré : la course s'appelle alors
    « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un panier qui n'a
-   que des cartes de cours ne peut pas lancer de course.
+   que des cartes de cours ne peut pas lancer de course. Ou, plus court, depuis le **tableau de
+   bord** : bouton **« Grand Prix »** de la carte « Ma classe », pour la classe choisie. Une
+   fenêtre demande **quelle série** (les plus récentes en premier, avec une recherche sur le
+   titre), puis la fenêtre de lancement s'ouvre, classe déjà choisie. Si la classe a déjà une
+   course en cours, le bouton y mène tout droit ; si elle a une bataille contre le Czar en cours,
+   un message le dit, avec un lien vers elle. Une classe sans élève a le bouton grisé.
 2. Dans la fenêtre « Grand Prix de Phynances » : la **classe**, la **course** (« Par écuries » ou
    « Individuelle »), le **nombre d'écuries**, la **longueur de la piste** (« Courte »,
    « Normale », « Longue »). En individuelle, une classe de plus de 8 élèves est signalée : seuls
@@ -275,6 +281,20 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   cartes de cours seulement rend la carte indisponible (`classGameDisabledReason`, la même pour la
   carte de la bataille contre le Czar). Une bataille contre le Czar ouverte dans la classe : 409
   `openGame`, message et lien « Aller à la bataille » dans la fenêtre ([bataille-czar.md](bataille-czar.md)).
+- **Lancer du tableau de bord prof** (chantier `grand-prix-dashboard`, phase 0 du 2026-12-18) :
+  boutons « Grand Prix » et « Czar » de la carte « Ma classe » (`TeacherDashboard.svelte`, grisés
+  sans élève) → `ClassGameLauncher` (`src/lib/components/class-game/`), monté au clic pour la
+  classe choisie. Il lit `GET /api/teacher/classes/[classId]/class-game?game=grand_prix|czar`
+  (prof seulement, Zod sur la classe et le jeu ; `readClassGameLaunch`,
+  `src/lib/server/class-game/launch-context.ts`) : la partie ouverte de la classe et les séries du
+  prof (`id`, `title`, `updated_at` décroissant, 1 000 au plus), tout sous la RLS du prof
+  (`*_select_teacher`, sans client service ; classe d'un autre : 404). Une bataille au sablier vide
+  depuis plus de 2 s ne bloque pas un Grand Prix, comme dans `launchRace`. Suite au clic
+  (`launcherOutcome`, `src/lib/class-game/launcher.ts`) : partie du même jeu → sa page ; de
+  l'autre jeu → message et lien ; sinon « Quelle série ? » (`filterSeries` : casse et accents
+  ignorés) → `GrandPrixLaunchDialog` ou `CzarLaunchDialog` avec `initialClassId`. Le panier n'y
+  est pas proposé.
+  _Vérifié le 2026-12-18._
 - **Tableau projeté** `/dashboard/teacher/grand-prix/[id]` (prof de la course ; « Plein écran » met
   le tableau seul en plein écran) : attente (code, QR vers `/grand-prix?code=…`, cavaliers par
   écurie, « Donner le départ » dès 2), course (`RaceTrack` : 3-2-1, chevaux, foulées/ligne,
@@ -358,4 +378,9 @@ effacement), `grand-prix-effacement.test.ts` (effacement nocturne, seuils, trace
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
 écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
-survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale).
+survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale) ;
+`e2e/verifs/grand-prix-dashboard.spec.ts` : boutons du tableau de bord prof (séries récentes en
+premier, recherche, classe déjà choisie, course ouverte rejointe, Czar bloqué par la course).
+Lancement du tableau de bord : `src/lib/class-game/__tests__/launcher.test.ts`,
+`src/lib/server/class-game/__tests__/launch-context.test.ts`,
+`src/routes/api/teacher/classes/[classId]/class-game/__tests__/server.test.ts`.
