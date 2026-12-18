@@ -539,6 +539,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : multiplier et diviser des relatifs",
+					"templateId": "d03efe8b-0fa6-440e-99d6-90a129dcb874",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un produit de relatifs, vrai ou faux",
+					"templateId": "ad9b0dc4-2ed5-40fc-b648-2afc3502ec49",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un quotient de relatifs, vrai ou faux",
+					"templateId": "b77d597c-42a1-43a8-a564-6ee770105225",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Déterminer le signe d'un produit",
 					"templateId": "4bee24f9-60bc-47f3-aab9-e8904c8772bf",
 					"quantity": 1,

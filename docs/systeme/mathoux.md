@@ -378,9 +378,12 @@ partagé avec le tableau de bord, et n'est pas corrigé ici.
 
 C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page de l'espace élève :
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
-(`GET /api/student/mathoux`).
+(`GET /api/student/mathoux`), et l'onglet le garde 10 minutes (voir
+[Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Mesure du
+2026-12-18 (2de, base locale) : **81 appels** à la base par calcul, ~60 % de ceux d'un retour à
+l'accueil.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-18._
 
 ## Les dessins
 
@@ -574,7 +577,19 @@ retour ou d'une semaine, l'annonce vient après sa bulle, sans salutation. Sur l
 elle-même, le widget ne demande rien et n'annonce rien : la page a déjà calculé, et le lien mènerait
 à elle-même. Réponse en échec ou mal formée (Zod) → pas d'annonce.
 
-_Vérifié le 2026-12-08._
+**Gardé 10 minutes dans l'onglet** (`CHATTERIE_MEMORY_MS`, chantier `badges-legers`, 2026-12-18) :
+une classe qui revient à l'accueil entre deux courses faisait recalculer la Chatterie à chaque
+retour, de quoi faire ralentir la base pour tout le monde. La réponse est gardée en mémoire
+JavaScript (jamais stockée), pour l'élève du Palotin (`student_id`), et seulement si le serveur
+confirme avoir calculé pour lui (`studentId` du résumé : un autre onglet a pu connecter un autre
+élève) : un autre élève sur la même tablette redemande. Un oubli pendant une demande l'emporte sur
+sa réponse (compteur de génération). Pendant 10 minutes, seules les **siestes** sont redites ; une nouveauté,
+consommée par la lecture, n'est jamais rejouée. Réponse en échec ou mal formée : rien n'est gardé.
+La fin de séance (`fetchMathouNews`) oublie l'annonce gardée (les siestes ont pu finir). Revers
+accepté par David : un Mathou né entre-temps n'est annoncé par le Palotin qu'au bout de 10 minutes
+au plus (tout de suite en fin de séance et sur la page de la Chatterie).
+
+_Vérifié le 2026-12-18._
 
 ## Annonce des nouveautés en fin de séance (v1.2)
 

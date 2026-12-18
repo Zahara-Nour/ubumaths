@@ -15,6 +15,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import PalotinPresence from '../PalotinPresence.svelte';
+import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { LAST_PASSAGE_KEY, notifyBuddyActivity } from '../palotin-presence';
 import { playSeanceReaction, SEANCE_PASSAGE_DURATION } from '../seance-reactions';
 import { afterNavigate } from '$app/navigation';
@@ -96,7 +97,7 @@ function mockServer({ presence, napping = 0, news = NO_NEWS }: ServerState) {
 				return Promise.resolve({ ok: true, json: () => Promise.resolve(presenceBody) });
 			}
 			if (url === MATHOUX_URL) {
-				const body = { born: 2, napping, toDiscover: 0, news };
+				const body = { studentId: buddy.student_id, born: 2, napping, toDiscover: 0, news };
 				return Promise.resolve({ ok: true, json: () => Promise.resolve(body) });
 			}
 			return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
@@ -138,6 +139,8 @@ async function settle(ms = 300) {
 }
 
 beforeEach(() => {
+	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
+	forgetChatterieAnnouncement();
 	vi.mocked(afterNavigate).mockClear();
 	at('/dashboard/student/devoirs');
 	studentCache.hydrateBuddy(null);
@@ -307,6 +310,19 @@ describe('PalotinPresence — pages de passage', () => {
 		await settle(800);
 		expect(bubbleText()).toBe('');
 		expect(avatarButton()).toBeNull();
+	});
+
+	it('page de passage suivante, peu après : la Chatterie n’est pas redemandée', async () => {
+		mockServer({ napping: 2 });
+		const first = await render(PalotinPresence);
+		await vi.waitFor(() => expect(calls(MATHOUX_URL)).toHaveLength(1), { timeout: 3000 });
+		await settle(300);
+		await first.unmount();
+
+		await render(PalotinPresence);
+		await vi.waitFor(() => expect(badge()).not.toBeNull());
+		await settle(800);
+		expect(calls(MATHOUX_URL)).toHaveLength(1);
 	});
 
 	it('clic sur l’écusson : le Palotin entre avec son état', async () => {

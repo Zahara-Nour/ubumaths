@@ -283,6 +283,11 @@ de 2nde de répondre une fois à la question d'âge.
   porte « Réinitialiser le mot de passe » (`src/lib/components/admin/StudentPasswordReset.svelte`
   → `src/routes/api/admin/users/[id]/password/+server.ts`) : mot de passe provisoire affiché une
   fois, à changer à la connexion suivante ([auth.md § Mots de passe des élèves](auth.md#mots-de-passe-des-élèves)).
+  Le panneau lit le **statut** du profil (`pending`, `approved`, `rejected`) pour choisir entre ce
+  bouton et le bloc d'approbation : chaque source de la liste le rend donc. `search_users_unaccent`
+  ne le rend pas, `search-users` le lit à part dans `profiles` (une panne rend 500) ;
+  `class-students` le demande dans sa jointure. Sans lui, le bouton n'apparaissait jamais après une
+  recherche (V320, 2026-12-18).
 - **Import d'élèves** : `src/routes/(protected)/dashboard/admin/import-students/+page.server.ts`,
   action `import`. Les élèves vont dans `pending_students` (avec `class_ids` résolus depuis les
   codes de classe). Chaque élève est validé avant toute écriture (`importedStudentsSchema` :
