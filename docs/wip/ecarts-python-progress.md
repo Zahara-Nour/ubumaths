@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, V265 codé sur `fix/ecarts-python-v265`, PR pas encore ouverte._
+_Mis à jour le 2026-12-18, V265 revu et corrigé sur `fix/ecarts-python-v265`, PR pas encore ouverte._
 
-- **État** : V265 codé, testé, vu à l'écran (copie créée puis retrouvée, vérification sous le carnet d'origine, résultats du prof, cas des 50 carnets). Migration additive `20261218113209_carnet_copie_eleve.sql` (colonne `source_notebook_id`, index unique élève + origine), `db:types` fait.
-- **Prochaine action** : revues `code-reviewer` + `security-auditor`, puis PR, CI, merge, `db:migrate` (autonome : question d'accès tranchée « personne ne gagne d'accès », tests rouges sans la migration, additive).
-- **Décisions de David (2026-12-18)** : copie enregistrée à l'élève à l'ouverture d'un carnet assigné non verrouillé ; RLS inchangée ; lien par colonne, unique élève + origine ; la copie compte dans les 50 ; vérifications sous le carnet d'origine.
-- **En attente de David** : rien.
-- **Pièges** : unit_test sans test visible → le worker ne répond pas (Zod), délai de 10 s. La route PUT exige `metadata.created_at/updated_at` : la copie les remet à maintenant. Un carnet chargé affiche « Non enregistré » (V316, hors lot).
+- **État** : V265 codé, revues faites (code-reviewer : création au survol et présentation, corrigés ; security-auditor : rien de bloquant), vu à l'écran. Migration additive `20261218113209_carnet_copie_eleve.sql`.
+- **Prochaine action** : PR, CI. Merge puis `db:migrate` seulement après la réponse de David à la nuance ci-dessous.
+- **En attente de David** : la copie RESTE à l'élève quand il perd l'accès au carnet (assignation retirée, classe quittée, carnet du prof supprimé) : il garde le contenu du prof (consignes, tests des vérifications), qu'il avait déjà vu. D'accord, ou faut-il la retirer ?
+- **Décisions de David (2026-12-18)** : copie à l'élève à l'ouverture d'un carnet assigné non verrouillé ; RLS inchangée ; colonne, unique élève + origine ; compte dans les 50 ; vérifications sous le carnet d'origine.
+- **Pièges** : le `load` tourne au survol d'un lien (préchargement) : jamais d'écriture dedans, la copie se crée par POST. La route PUT exige `metadata.created_at/updated_at`. « Non enregistré » dès l'ouverture : V316, hors lot.
 - **Worktree** : `../ubumaths-wt-ecarts-python`, branche `fix/ecarts-python-v265`.
 
 ## Journal
@@ -28,3 +28,4 @@ _Mis à jour le 2026-12-18, V265 codé sur `fix/ecarts-python-v265`, PR pas enco
 - Revue sécurité : rien de bloquant ; M1 noté dans L209, F1 inscrit en L210, F3 (schémas Zod sans usage) retiré. Revue de code : file du carnet après relance, exécution coupée par une validation bloquée, faux positifs de L169 sur appel imbriqué, double relance de la case Python (`onStuck` retiré), test réel V262 rendu autonome : corrigés. Message d'arrêt complété : « Python a redémarré : les variables précédentes sont effacées. »
 - #4231 mergée. Décisions V265 consignées dans « Reprendre ici ».
 - V265 (PR 2) : tests d'intégration rouges sans la migration (7/8, colonne absente), verts avec (8/8) ; tests de la page (serveur) et du store rouges puis verts. Vu à l'écran (base locale, port 5177) : redirection vers la copie, enregistrement, vérification « Réussi » gardée à la réouverture, « 01 Élève : 3 essais » dans les résultats du prof, message des 50 carnets. Corrigé en route : dates du carnet dans la copie (la route PUT les exige), message des 50 carnets mis en forme comme les autres bandeaux. V316 inscrit (« Non enregistré » dès l'ouverture, hors lot).
+- Revues V265. code-reviewer : (1) la copie était créée dans le `load`, qui tourne au survol d'un lien (préchargement « hover » de `app.html`) → création déplacée dans `POST /api/python-notebooks/[id]/student-copy`, appelé par la page ; vu à l'écran : survol = 0 copie, clic = 1 copie, réouverture = la même ; (2) `/present` du carnet d'origine → renvoi vers celui de la copie (la présentation n'enregistre ni ne lit les vérifications, `previewMode`) ; (5) plusieurs assignations : lecture seule dès qu'une l'est ; (8) limite atteinte entre comptage et insertion → `limit`. Limites voulues (copie figée, modifiable après perte d'accès, consigne réécrivable) écrites dans la doc. security-auditor : rien de bloquant ; suppression par le prof testée sous sa session ; nuance d'accès posée à David (copie gardée après perte d'accès) ; policy restrictive sur `source_notebook_id` non retenue (aucun gain, l'élève ne vise que ses propres vérifications).

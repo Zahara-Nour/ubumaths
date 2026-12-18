@@ -2,11 +2,13 @@
  * V265 — `/python-notebook/[id]` (serveur) : carnet assigné non verrouillé
  * → copie de l'élève (décisions de David, 2026-12-18).
  *
- *   - élève, assignation non verrouillée : redirigé vers sa copie ;
- *   - élève, assignation en lecture seule : le carnet du prof, en lecture seule,
- *     aucune copie ;
- *   - élève à 50 carnets : le carnet du prof en lecture seule, avec le drapeau
- *     `copyLimitReached` ;
+ * Le `load` ne fait que LIRE : il tourne aussi au préchargement d'un lien
+ * survolé (`data-sveltekit-preload-data="hover"`). La copie absente est
+ * demandée par la page (POST `…/student-copy`), jamais créée ici.
+ *
+ *   - élève, assignation non verrouillée, copie existante : redirigé vers elle ;
+ *   - sans copie : `needsStudentCopy`, carnet du prof en lecture seule ;
+ *   - assignation en lecture seule : ni copie ni demande ;
  *   - la copie ouverte par son élève : vérifications sous le carnet d'origine ;
  *     le prof ne l'ouvre pas sur cette page (carnet privé d'élève, inchangé).
  */
@@ -17,8 +19,12 @@ import {
 } from '#tests/helpers/supabase/mock-client.ts';
 import { createMockLocals } from '#tests/helpers/supabase/mock-locals.ts';
 
-const findOrCreateStudentCopy = vi.hoisted(() => vi.fn());
-vi.mock('#lib/server/python/notebook-student-copy.ts', () => ({ findOrCreateStudentCopy }));
+const copy = vi.hoisted(() => ({
+	findStudentCopy: vi.fn(),
+	readAssignmentAccess: vi.fn(),
+	findOrCreateStudentCopy: vi.fn()
+}));
+vi.mock('#lib/server/python/notebook-student-copy.ts', () => copy);
 
 import { load } from '../+page.server.ts';
 
@@ -52,60 +58,55 @@ function run(userId: string, role: 'student' | 'teacher', id: string) {
 
 beforeEach(() => {
 	supabase = createMockSupabase();
-	findOrCreateStudentCopy.mockReset();
+	copy.findStudentCopy.mockReset();
+	copy.readAssignmentAccess.mockReset();
+	copy.findOrCreateStudentCopy.mockReset();
 });
 
 describe('carnet assigné à l’élève', () => {
-	it('assignation non verrouillée : redirige vers la copie de l’élève', async () => {
+	it('assignation non verrouillée, copie existante : redirige vers elle', async () => {
 		supabase._mockChain.single.mockResolvedValueOnce({ data: notebookRow(), error: null });
-		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: { id: 'a1', readonly: false },
-			error: null
-		});
-		findOrCreateStudentCopy.mockResolvedValueOnce({ kind: 'copy', id: COPY });
+		copy.readAssignmentAccess.mockResolvedValueOnce({ assigned: true, readonly: false });
+		copy.findStudentCopy.mockResolvedValueOnce(COPY);
 
 		await expect(run(STUDENT, 'student', ORIGIN)).rejects.toMatchObject({
 			status: 303,
 			location: `/python-notebook/${COPY}`
 		});
-		expect(findOrCreateStudentCopy).toHaveBeenCalledWith(
-			supabase,
-			STUDENT,
-			expect.objectContaining({ id: ORIGIN, title: 'Carnet ZZ' })
-		);
+		expect(copy.findStudentCopy).toHaveBeenCalledWith(supabase, STUDENT, ORIGIN);
 	});
 
-	it('assignation en lecture seule : aucune copie, carnet en lecture seule', async () => {
+	it('sans copie : la demande à la page, ne crée RIEN (préchargement au survol)', async () => {
 		supabase._mockChain.single.mockResolvedValueOnce({ data: notebookRow(), error: null });
-		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: { id: 'a1', readonly: true },
-			error: null
-		});
+		copy.readAssignmentAccess.mockResolvedValueOnce({ assigned: true, readonly: false });
+		copy.findStudentCopy.mockResolvedValueOnce(null);
 
 		const data = await run(STUDENT, 'student', ORIGIN);
-		expect(findOrCreateStudentCopy).not.toHaveBeenCalled();
-		expect(data).toMatchObject({ readonly: true, copyLimitReached: false });
+		expect(copy.findOrCreateStudentCopy).not.toHaveBeenCalled();
+		expect(supabase._mockChain.insert).not.toHaveBeenCalled();
+		expect(data).toMatchObject({ readonly: true, needsStudentCopy: true });
 	});
 
-	it('élève à 50 carnets : carnet en lecture seule, limite signalée', async () => {
+	it('assignation en lecture seule : ni copie ni demande', async () => {
 		supabase._mockChain.single.mockResolvedValueOnce({ data: notebookRow(), error: null });
-		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: { id: 'a1', readonly: false },
-			error: null
-		});
-		findOrCreateStudentCopy.mockResolvedValueOnce({ kind: 'limit' });
+		copy.readAssignmentAccess.mockResolvedValueOnce({ assigned: true, readonly: true });
 
 		const data = await run(STUDENT, 'student', ORIGIN);
-		expect(data).toMatchObject({ readonly: true, copyLimitReached: true });
+		expect(copy.findStudentCopy).not.toHaveBeenCalled();
+		expect(data).toMatchObject({ readonly: true, needsStudentCopy: false });
 	});
 
-	it('copie introuvable ni créable (panne) : erreur 500', async () => {
+	it('recherche de la copie en panne : erreur 500', async () => {
 		supabase._mockChain.single.mockResolvedValueOnce({ data: notebookRow(), error: null });
-		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
-			data: { id: 'a1', readonly: false },
-			error: null
-		});
-		findOrCreateStudentCopy.mockRejectedValueOnce(new Error('panne'));
+		copy.readAssignmentAccess.mockResolvedValueOnce({ assigned: true, readonly: false });
+		copy.findStudentCopy.mockRejectedValueOnce(new Error('panne'));
+
+		await expect(run(STUDENT, 'student', ORIGIN)).rejects.toMatchObject({ status: 500 });
+	});
+
+	it('contrôle d’accès en panne : erreur 500, pas un refus', async () => {
+		supabase._mockChain.single.mockResolvedValueOnce({ data: notebookRow(), error: null });
+		copy.readAssignmentAccess.mockRejectedValueOnce(new Error('panne'));
 
 		await expect(run(STUDENT, 'student', ORIGIN)).rejects.toMatchObject({ status: 500 });
 	});
@@ -122,16 +123,17 @@ describe('la copie de l’élève', () => {
 
 	it('ouverte par son élève : modifiable, vérifications sous le carnet d’origine', async () => {
 		supabase._mockChain.single.mockResolvedValueOnce({ data: copyRow(), error: null });
-		// La copie n'est pas assignée : aucune assignation trouvée.
-		supabase._mockChain.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
+		// La copie n'est pas assignée.
+		copy.readAssignmentAccess.mockResolvedValueOnce({ assigned: false, readonly: false });
 
 		const data = await run(STUDENT, 'student', COPY);
-		expect(findOrCreateStudentCopy).not.toHaveBeenCalled();
+		expect(copy.findStudentCopy).not.toHaveBeenCalled();
 		expect(data).toMatchObject({
 			readonly: false,
 			canEdit: true,
 			checkpointNotebookId: ORIGIN,
-			isStudentCopy: true
+			isStudentCopy: true,
+			needsStudentCopy: false
 		});
 	});
 

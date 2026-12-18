@@ -26,7 +26,11 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
-import { findOrCreateStudentCopy } from '#lib/server/python/notebook-student-copy.ts';
+import {
+	findOrCreateStudentCopy,
+	readAssignmentAccess
+} from '#lib/server/python/notebook-student-copy.ts';
+import { notebookContentSchema } from '#lib/server/validation/notebooks.ts';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -35,16 +39,32 @@ const ANON_KEY =
 
 const service = createServiceRoleClient();
 
+// Forme réelle d'un carnet enregistré par l'éditeur (schéma de la route PUT).
 const ORIGIN_CONTENT = {
 	version: '1.0',
-	metadata: { title: 'Carnet V265 ZZ' },
+	metadata: {
+		title: 'Carnet V265 ZZ',
+		created_at: '2026-09-01T08:00:00.000Z',
+		updated_at: '2026-09-02T08:00:00.000Z'
+	},
 	cells: [
-		{ id: 'cell-code-1', type: 'code', source: 'x = 1', outputs: [], execution_count: null },
+		{
+			id: 'cell-code-1',
+			type: 'code',
+			source: 'x = 1',
+			execution_count: 1,
+			outputs: [{ output_type: 'stream', name: 'stdout', text: '1\n' }],
+			state: 'success'
+		},
 		{
 			id: 'cell-checkpoint-1',
 			type: 'checkpoint',
 			source: '',
-			checkpoint: { mode: 'variable_check', checks: [] }
+			execution_count: null,
+			outputs: [],
+			state: 'idle',
+			checkpoint: { mode: 'variable_check', expected_vars: { x: 3 } },
+			hint: 'Change la valeur de x.'
 		}
 	]
 };
@@ -177,10 +197,11 @@ describe('V265 — copie de l’élève d’un carnet assigné non verrouillé',
 		// `cell_id` sous le carnet d'origine.
 		const cells = (row.content as { cells: Array<{ id: string }> }).cells;
 		expect(cells.map((c) => c.id)).toEqual(['cell-code-1', 'cell-checkpoint-1']);
-		// Dates du carnet posées : la route d'enregistrement (PUT) les exige.
+		// La copie s'enregistre : son contenu passe le schéma de la route PUT,
+		// avec ses propres dates (pas celles du carnet du prof).
+		expect(notebookContentSchema.safeParse(row.content).success).toBe(true);
 		const metadata = (row.content as { metadata: Record<string, unknown> }).metadata;
-		expect(typeof metadata.created_at).toBe('string');
-		expect(typeof metadata.updated_at).toBe('string');
+		expect(metadata.created_at).not.toBe(ORIGIN_CONTENT.metadata.created_at);
 	});
 
 	it('à l’ouverture suivante, retrouve la même copie sans en créer d’autre', async () => {
@@ -254,13 +275,45 @@ describe('V265 — copie de l’élève d’un carnet assigné non verrouillé',
 		expect(result.kind).toBe('copy');
 		if (result.kind !== 'copy') return;
 
-		const { error } = await service.from('python_notebooks').delete().eq('id', doomed);
+		// Suppression par le prof, sous SA session : l'action de la clé étrangère
+		// délie la copie de l'élève qu'il ne peut pas modifier lui-même.
+		const { data: deleted, error } = await teacher
+			.from('python_notebooks')
+			.delete()
+			.eq('id', doomed)
+			.select('id');
 		expect(error).toBeNull();
+		expect(deleted).toEqual([{ id: doomed }]);
 		const { data } = await service
 			.from('python_notebooks')
 			.select('id, source_notebook_id')
 			.eq('id', result.id)
 			.single();
 		expect(data).toEqual({ id: result.id, source_notebook_id: null });
+	});
+
+	it('plusieurs assignations du même carnet : lecture seule dès qu’une l’est', async () => {
+		const o = await origin();
+		const twice = await insertNotebook({ ...o, id: undefined, author_id: teacherId });
+		const klass2 = await TestData.class().withName('2de V265 bis ZZ').create();
+		const { error: mErr } = await service
+			.from('class_members')
+			.insert({ class_id: klass2.id, student_id: studentId, status: 'active' });
+		expect(mErr).toBeNull();
+		const { error: aErr } = await service.from('python_notebook_assignments').insert([
+			{ notebook_id: twice, class_id: classId, shared_by: teacherId, readonly: false },
+			{ notebook_id: twice, class_id: klass2.id, shared_by: teacherId, readonly: true }
+		]);
+		expect(aErr).toBeNull();
+
+		expect(await readAssignmentAccess(student, twice)).toEqual({ assigned: true, readonly: true });
+		expect(await readAssignmentAccess(student, originId)).toEqual({
+			assigned: true,
+			readonly: false
+		});
+		expect(await readAssignmentAccess(classmate, twice)).toEqual({
+			assigned: true,
+			readonly: false
+		});
 	});
 });
