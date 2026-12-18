@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-032"
+	},
+	"title": "Carte : la fonction x ↦ aˣ (1re G)",
+	"description": "Carte de cours : x ↦ aˣ prolonge la suite aⁿ ; a⁰ = 1, a¹ = a, aˣ > 0 ; règles de calcul ; sens de variation selon a ; courbe par (0 ; 1) et (1 ; a)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $x\\mapsto a^x$ ($a>0$, $x\\geqslant0$) : définition, valeurs à connaître, règles de calcul.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $a>0$, la fonction $x\\mapsto a^x$ est définie pour tout réel $x\\geqslant0$. Elle **prolonge** la suite géométrique $u(n)=a^n$ aux valeurs non entières : par exemple $2^{1{,}5}\\approx2{,}83$ (calculatrice).",
+					"Valeurs à connaître : $\\textcolor{{{color:primary.0}}}{a^0=1}$, $\\textcolor{{{color:primary.0}}}{a^1=a}$ et $\\textcolor{{{color:primary.0}}}{a^x>0}$ pour tout $x\\geqslant0$.",
+					"Règles de calcul (les mêmes que pour les puissances entières) : $a^x\\times a^y=a^{x+y}$, $\\dfrac{a^x}{a^y}=a^{x-y}$ (pour $x\\geqslant y$), $\\left(a^x\\right)^y=a^{xy}$, $a^x\\times b^x=(ab)^x$. Aucune règle pour une somme $a^x+a^y$.",
+					"Sens de variation sur $[0\\,;+\\infty[$ : **croissante** si $a>1$, **décroissante** si $0<a<1$, **constante** (égale à $1$) si $a=1$, comme la suite $a^n$.",
+					"Courbe : elle passe par les points $(0\\,;1)$ et $(1\\,;a)$, et reste au-dessus de l'axe des abscisses."
+				]
+			},
+			"hint": "Elle prolonge la suite géométrique aⁿ."
+		},
+		{
+			"statement": "La fonction $x\\mapsto a^x$ ($a>0$, $x\\geqslant0$) : sens de variation et courbe.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $a>0$, la fonction $x\\mapsto a^x$ est définie pour tout réel $x\\geqslant0$. Elle **prolonge** la suite géométrique $u(n)=a^n$ aux valeurs non entières : par exemple $2^{1{,}5}\\approx2{,}83$ (calculatrice).",
+					"Valeurs à connaître : $\\textcolor{{{color:primary.0}}}{a^0=1}$, $\\textcolor{{{color:primary.0}}}{a^1=a}$ et $\\textcolor{{{color:primary.0}}}{a^x>0}$ pour tout $x\\geqslant0$.",
+					"Règles de calcul (les mêmes que pour les puissances entières) : $a^x\\times a^y=a^{x+y}$, $\\dfrac{a^x}{a^y}=a^{x-y}$ (pour $x\\geqslant y$), $\\left(a^x\\right)^y=a^{xy}$, $a^x\\times b^x=(ab)^x$. Aucune règle pour une somme $a^x+a^y$.",
+					"Sens de variation sur $[0\\,;+\\infty[$ : **croissante** si $a>1$, **décroissante** si $0<a<1$, **constante** (égale à $1$) si $a=1$, comme la suite $a^n$.",
+					"Courbe : elle passe par les points $(0\\,;1)$ et $(1\\,;a)$, et reste au-dessus de l'axe des abscisses."
+				]
+			},
+			"hint": "Compare a à 1 ; la courbe passe par (0 ; 1)."
+		}
+	],
+	"testSpecs": []
+}

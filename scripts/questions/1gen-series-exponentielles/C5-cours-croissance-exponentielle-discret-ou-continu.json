@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Cours : croissance exponentielle, discret ou continu",
+	"description": "Instants entiers → suite géométrique ; tout instant → fonction k × aˣ ; une suite u(0) × qⁿ se prolonge par u(0) × qˣ ; valeur au bout de 2,5 ans → fonction",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nombre de bactéries est multiplié par $1{,}2$ chaque heure. On le relève à chaque heure entière $n=0$, $1$, $2$… On le modélise par :\n\n```choix\n- une suite géométrique $u(n)=u(0)\\times1{,}2^n$\n- une fonction $f(x)=k\\times1{,}2^x$ définie pour $x\\geqslant0$\n- une suite arithmétique de raison $1{,}2$\n- une fonction affine de coefficient $1{,}2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relevé aux instants entiers : c'est un phénomène $\\textcolor{{{color:primary.0}}}{\\text{discret}}$, modélisé par une suite géométrique.",
+					"La fonction $k\\times1{,}2^x$ conviendrait pour suivre le nombre à tout instant."
+				]
+			},
+			"hint": "Instants entiers : une suite. Tous les instants : une fonction."
+		},
+		{
+			"statement": "Un nombre de bactéries est multiplié par $1{,}2$ chaque heure. On veut le connaître à tout instant $x\\geqslant0$, en heures. On le modélise par :\n\n```choix\n- une fonction $f(x)=k\\times1{,}2^x$\n- une suite géométrique $u(n)=u(0)\\times1{,}2^n$\n- une fonction affine $f(x)=1{,}2x+k$\n- une suite arithmétique de raison $1{,}2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À tout instant : c'est un phénomène $\\textcolor{{{color:primary.0}}}{\\text{continu}}$, modélisé par la fonction $x\\mapsto k\\times1{,}2^x$.",
+					"Une suite ne donne la valeur qu'aux heures entières."
+				]
+			},
+			"hint": "Instants entiers : une suite. Tous les instants : une fonction."
+		},
+		{
+			"statement": "Une suite géométrique est définie par $u(n)=3\\times1{,}2^n$. On la prolonge à tous les réels $x\\geqslant0$ par la fonction :\n\n```choix\n- $f(x)=3\\times1{,}2^x$\n- $f(x)=3+1{,}2x$\n- $f(x)=3{,}6^x$\n- $f(x)=1{,}2\\times3^x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde le même premier terme et le même nombre $1{,}2$ : $\\textcolor{{{color:primary.0}}}{f(x)=3\\times1{,}2^x}$, et $f(n)=u(n)$ pour tout entier $n$.",
+					"$3{,}6^x$ multiplie $3$ par $1{,}2$ avant d'élever à la puissance : ce n'est pas la même fonction."
+				]
+			},
+			"hint": "Instants entiers : une suite. Tous les instants : une fonction."
+		},
+		{
+			"statement": "Un capital est placé à intérêts composés. On veut sa valeur au bout de $2{,}5$ années. On utilise :\n\n```choix\n- une fonction $x\\mapsto k\\times a^x$, car $2{,}5$ n'est pas un entier\n- une suite géométrique, car les intérêts sont annuels\n- une suite arithmétique, car le taux est fixe\n- une fonction affine, car le temps s'écoule régulièrement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2{,}5$ n'est pas un rang entier : la suite ne le donne pas. La fonction $\\textcolor{{{color:primary.0}}}{\\text{prolonge}}$ la suite aux valeurs non entières.",
+					"Un taux fixe donne une évolution exponentielle, pas linéaire."
+				]
+			},
+			"hint": "Instants entiers : une suite. Tous les instants : une fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Suite géométrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : fonction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : affine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fonction k × 1,2^x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : suite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : affine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 × 1,2^x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : affine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3,6^x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : suite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : affine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

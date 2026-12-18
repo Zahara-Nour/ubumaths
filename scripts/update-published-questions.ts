@@ -49,7 +49,7 @@
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
- *          priorites-erreurs-5, relatifs-erreurs-4
+ *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1333,6 +1333,19 @@ const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
 	'fe6f5606-df06-43c5-882f-afbe0430be0a' // 1_SPE « Compléter l'arbre de deux épreuves »
 ];
 
+/** Chantier `series-1gen-exponentielles` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « Fonctions exponentielles » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_EXPONENTIELLES: readonly string[] = [
+	'1a82af47-4609-4627-b1fb-295afa41d32b', // 1_GEN « Problème de seuil d'une évolution exponentielle, sur un graphique »
+	'3a8ef5f7-402f-48a3-9ddc-aca94723bf56', // 1_GEN « Puissance d'exposant 1/n »
+	'4de7638a-64c5-4e4e-9809-6a222bb903bb', // 1_GEN « Modéliser une évolution par une fonction exponentielle »
+	'60971c9a-82e7-4ed5-a18a-7520b40c38b2', // 1_GEN,T_TECHNO « Écrire sous la forme d'une seule puissance (exposants réels positifs) »
+	'a439df84-9d32-4138-bbc1-cf846616e0ca', // 1_GEN,T_TECHNO « Taux d'évolution moyen de plusieurs évolutions successives »
+	'e4e65a69-2710-45d1-9592-1edd100d9067', // 1_GEN,T_TECHNO « Calculer une valeur de a^x (exposant non entier) »
+	'f84e23a3-36c0-4cb0-801f-3807134f307d', // 1_GEN,T_TECHNO « Calculer un taux d'évolution moyen »
+	'fc27769e-ad53-4b35-8b97-b0d86acef03a' // 1_GEN « Lire sur la courbe d'une fonction exponentielle »
+];
+
 /** Chantier `series-5e-priorites` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Les priorités opératoires » (5e ; 78feafed est de 4e) ; rien d'autre ne change */
 const PRIORITES_ERREURS_5: readonly string[] = [
@@ -1617,6 +1630,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-independance': {
 		dossier: 'scripts/questions/1gen-series-independance-erreurs',
 		cibles: SERIES_1GEN_INDEPENDANCE
+	},
+	'series-1gen-exponentielles': {
+		dossier: 'scripts/questions/1gen-series-exponentielles-erreurs',
+		cibles: SERIES_1GEN_EXPONENTIELLES
 	},
 	'relatifs-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-relatifs-erreurs',

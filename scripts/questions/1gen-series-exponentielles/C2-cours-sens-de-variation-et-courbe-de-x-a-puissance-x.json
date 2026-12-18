@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-034"
+	},
+	"title": "Cours : sens de variation et courbe de x ↦ aˣ",
+	"description": "Sens de variation selon a (a > 1, 0 < a < 1, a = 1) ; vrai/faux : la courbe passe par (0 ; 1) et (1 ; a) ; même sens que la suite géométrique aⁿ",
+	"grades": ["1_GEN"],
+	"level": 3,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $a>1$, la fonction $x\\mapsto a^x$ est, sur $[0\\,;+\\infty[$ :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Pour $a>1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ : plus l'exposant est grand, plus $a^x$ est grand."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		},
+		{
+			"statement": "Si $0<a<1$, la fonction $x\\mapsto a^x$ est, sur $[0\\,;+\\infty[$ :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Pour $0<a<1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : multiplier par un nombre plus petit que $1$ fait diminuer."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		},
+		{
+			"statement": "Si $a=1$, la fonction $x\\mapsto a^x$ est, sur $[0\\,;+\\infty[$ :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $1^x=1$ pour tout $x$ : la fonction est $\\textcolor{{{color:primary.0}}}{\\text{constante}}$."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		},
+		{
+			"statement": "Pour tout réel $a>0$, la courbe de $x\\mapsto a^x$ passe par le point $(0\\,;1)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $a^0=1$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;1)}$ est sur la courbe, quel que soit $a$."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		},
+		{
+			"statement": "Pour tout réel $a>0$, la courbe de $x\\mapsto a^x$ passe par le point $(1\\,;a)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $a^1=a$ : le point $\\textcolor{{{color:primary.0}}}{(1\\,;a)}$ est sur la courbe. On y lit la valeur de $a$."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		},
+		{
+			"statement": "La fonction $x\\mapsto a^x$ et la suite géométrique $u(n)=a^n$ ont le même sens de variation.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} La fonction prolonge la suite : toutes deux sont $\\textcolor{{{color:primary.0}}}{\\text{croissantes}}$ si $a>1$, $\\textcolor{{{color:primary.0}}}{\\text{décroissantes}}$ si $0<a<1$."
+				]
+			},
+			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse croissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse décroissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-036"
+	},
+	"title": "Cours : l'exposant 1/n, vrai ou faux",
+	"description": "Vrai/faux : a^(1/n) est le positif dont la puissance n vaut a ; a^(1/2) = √a ; 8^(1/3) = 2 ; (a^(1/n))ⁿ = a (vrais) ; a^(1/n) = a/n (faux)",
+	"grades": ["1_GEN"],
+	"level": 5,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $a>0$ et $n$ entier non nul, $a^{\\frac{1}{n}}$ est le nombre positif dont la puissance $n$ vaut $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $\\left(a^{\\frac{1}{n}}\\right)^n=a^{\\frac{1}{n}\\times n}=a^1=a$ : c'est la $\\textcolor{{{color:primary.0}}}{\\text{racine n-ième}}$ de $a$."
+				]
+			},
+			"hint": "a^(1/n) est le nombre positif dont la puissance n vaut a."
+		},
+		{
+			"statement": "Pour $a>0$, $a^{\\frac{1}{2}}=\\sqrt{a}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $\\left(a^{\\frac{1}{2}}\\right)^2=a$ et $a^{\\frac{1}{2}}>0$ : c'est $\\textcolor{{{color:primary.0}}}{\\sqrt{a}}$."
+				]
+			},
+			"hint": "a^(1/n) est le nombre positif dont la puissance n vaut a."
+		},
+		{
+			"statement": "$8^{\\frac{1}{3}}=2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $2^3=8$ et $2>0$ : $\\textcolor{{{color:primary.0}}}{8^{\\frac{1}{3}}=2}$."
+				]
+			},
+			"hint": "a^(1/n) est le nombre positif dont la puissance n vaut a."
+		},
+		{
+			"statement": "Pour $a>0$ et $n$ entier non nul, $a^{\\frac{1}{n}}=\\dfrac{a}{n}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Élever à la puissance $\\dfrac{1}{n}$ n'est pas $\\textcolor{{{color:primary.0}}}{\\text{diviser par n}}$ : $8^{\\frac{1}{3}}=2$, alors que $\\dfrac{8}{3}\\approx2{,}67$."
+				]
+			},
+			"hint": "a^(1/n) est le nombre positif dont la puissance n vaut a."
+		},
+		{
+			"statement": "Pour $a>0$ et $n$ entier non nul, $\\left(a^{\\frac{1}{n}}\\right)^n=a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} On multiplie les exposants : $\\dfrac{1}{n}\\times n=1$, donc $\\textcolor{{{color:primary.0}}}{\\left(a^{\\frac{1}{n}}\\right)^n=a}$."
+				]
+			},
+			"hint": "a^(1/n) est le nombre positif dont la puissance n vaut a."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

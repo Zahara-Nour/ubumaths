@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-18, PR du lot ouverte (11 neufs + erreurs prévues de 8 publiés)._
 
-- **État** : composition validée par David (« je valide », 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
-  prévues (8 publiés) proposées · **Prochaine action** : après le « oui » de David, worktree
-  `../ubumaths-wt-series-1gen-exponentielles`, générateur `docs/wip/questions/series-1gen-exponentielles.py`, lot
-  `scripts/questions/1gen-series-exponentielles/` · **En attente de David** : « oui » aux deux phases 0 ·
-  **Pièges** : aucun pour l'instant · **Worktree** : aucun (journal sur `main`).
+- **État** : 11 neufs écrits (specs vertes, essai local) ; erreurs prévues des 8 publiés contrôlées (seuls
+  `expectedErrors` et specs changent ; specs code 0 ; simulation : vertes sur le fichier, rouges sur la prod) ; lot
+  `series-1gen-exponentielles` dans `update-published-questions.ts` ; PR du lot ouverte · **Prochaine action** :
+  merger la PR (CI verte), puis brouillons créés en prod par David (`create-questions`), migration de rangement,
+  relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : `--publier` des
+  erreurs prévues seulement après la relecture · **Worktree** : `../ubumaths-wt-series-1gen-exponentielles`, branche
+  `feat/series-1gen-exponentielles`.
 
 ---
 
@@ -155,3 +157,16 @@ prévoient.
   composition et page à cocher proposées ; écart D57 inscrit.
 - 2026-12-18 : « je valide » de David (composition et 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
   prévues (8 publiés) proposées.
+- 2026-12-18 : « je valide » de David aux deux phases 0. 11 neufs écrits (`series-1gen-exponentielles.py`) : specs
+  vertes (11 × code 0, sans avertissement), simulation prod 11 à créer ; essai local (copie du lot), aperçus de C2 et
+  M1 vus (iPhone, 0 erreur de console). Lot des erreurs prévues confié à un agent.
+- 2026-12-18 : lot des erreurs prévues contrôlé après `/clear` : 8 fichiers ; réexport de la prod → seuls
+  `expectedErrors` et `testSpecs` changent, anciennes specs gardées ; `question:specs` code 0 × 8 ; lot ajouté à
+  `update-published-questions.ts`, simulation 8 cibles (specs vertes sur le fichier, nouvelles rouges sur la prod :
+  preuve). PR du lot ouverte.
+- 2026-12-18 : **écarts à la phase 0** (agent des erreurs prévues, à confirmer par David à la relecture) :
+  1a82af47 v1, v2 — quand la graduation entière précédente ⌊R⌋ tombe dans la tolérance (R − ⌊R⌋ ⩽ 0,25), elle
+  devient la graduation suivante ⌊R⌋ + 1 (message adapté) ; elle passe en premier, le seuil recopié en second (tirage
+  k = 1, a = 1,4, s = 4 : les deux erreurs prévues tombaient dans la tolérance). fc27769e v2 — sur le seul tirage
+  k = 16, a = 0,7, y = 4, « y recopié » devient la graduation précédente ⌊X⌋ = 3. Ordre changé aussi dans 3a8ef5f7
+  (bⁿ, aⁿ en premier). Toutes les erreurs vérifiées sur tous les tirages (aucune n'égale la réponse ni une autre).

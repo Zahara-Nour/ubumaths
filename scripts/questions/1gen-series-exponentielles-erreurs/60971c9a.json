@@ -1,0 +1,518 @@
+{
+	"id": "60971c9a-82e7-4ed5-a18a-7520b40c38b2",
+	"title": "Écrire sous la forme d'une seule puissance (exposants réels positifs)",
+	"description": "Propriétés algébriques de x ↦ aˣ : produit, quotient, puissance d'une puissance, même exposant",
+	"grades": ["1_GEN", "T_TECHNO"],
+	"level": 2,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": "power",
+					"expectedAnswer": "{{a}}^{ {{eval:m+p;d}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m*p;d}} }",
+							"message": "Tu as multiplié les exposants : pour un produit de puissances de même base, on ajoute les exposants.",
+							"label": "Exposants multipliés"
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m-p;d}} }",
+							"message": "Tu as soustrait les exposants : pour un produit de puissances de même base, on les ajoute.",
+							"label": "Exposants soustraits"
+						},
+						{
+							"answer": "{{eval:a^2;d}}^{ {{eval:m+p;d}} }",
+							"message": "Tu as multiplié les bases : pour un produit de puissances de même base, la base reste la même et on ajoute les exposants.",
+							"label": "Bases multipliées"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une seule puissance : ${{a}}^{ {{m}} }\\times{{a}}^{ {{p}} }$.\n\n${{a}}^{ {{m}} }\\times{{a}}^{ {{p}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|1.5"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2|2.5|3"
+				},
+				{
+					"name": "p",
+					"expression": "0.5|1.5|2|2.5|3"
+				}
+			],
+			"conditions": ["m*p != m+p"],
+			"correction": {
+				"steps": [
+					"Pour $a>0$ et tous réels positifs $x$ et $y$ : $a^x\\times a^y=a^{x+y}$. On **ajoute** les exposants.",
+					"${{a}}^{ {{m}} }\\times{{a}}^{ {{p}} }={{a}}^{ {{m}}+{{p}} }=\\textcolor{{{color:primary.0}}}{{{a}}^{ {{eval:m+p;d}} }}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "power",
+					"expectedAnswer": "{{a}}^{ {{eval:m-p;d}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{\\frac{ {{m}} }{ {{p}} }}",
+							"message": "Tu as divisé les exposants : pour un quotient de puissances de même base, on soustrait les exposants.",
+							"label": "Exposants divisés"
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+p;d}} }",
+							"message": "Tu as ajouté les exposants : pour un quotient de puissances de même base, on les soustrait.",
+							"label": "Exposants ajoutés"
+						},
+						{
+							"answer": "1^{ {{eval:m-p;d}} }",
+							"message": "Tu as divisé les bases : la base reste la même, et on soustrait les exposants.",
+							"label": "Bases divisées"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une seule puissance : $\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{p}} } }$.\n\n$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{p}} } }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|1.5"
+				},
+				{
+					"name": "m",
+					"expression": "2|2.5|3|3.5|4.5"
+				},
+				{
+					"name": "p",
+					"expression": "0.5|1|1.5|2"
+				}
+			],
+			"conditions": ["m > p", "m/p != m-p"],
+			"correction": {
+				"steps": [
+					"Pour $a>0$ et des réels $x\\geqslant y\\geqslant0$ : $\\dfrac{a^x}{a^y}=a^{x-y}$. On **soustrait** les exposants.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ {{p}} } }={{a}}^{ {{m}}-{{p}} }=\\textcolor{{{color:primary.0}}}{{{a}}^{ {{eval:m-p;d}} }}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "power",
+					"expectedAnswer": "{{a}}^{ {{eval:m*k;d}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+k;d}} }",
+							"message": "Tu as ajouté les exposants : pour la puissance d'une puissance, on multiplie les exposants.",
+							"label": "Exposants ajoutés"
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m^k;d}} }",
+							"message": "Tu as élevé l'exposant à la puissance : pour la puissance d'une puissance, on multiplie les exposants.",
+							"label": "Puissance de l'exposant"
+						},
+						{
+							"answer": "{{if:k*a != a^k and k^m != a^k|{{eval:k*a;d}}^{ {{m}} }|{{a}}^{ {{eval:m+k;d}} }}}",
+							"message": "Tu as multiplié la base par l'exposant extérieur : la base reste la même, et on multiplie les exposants.",
+							"label": "Base multipliée"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une seule puissance : $\\left({{a}}^{ {{m}} }\\right)^{ {{k}} }$.\n\n$\\left({{a}}^{ {{m}} }\\right)^{ {{k}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|1.5"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["m*k != m+k"],
+			"correction": {
+				"steps": [
+					"Pour $a>0$ et tous réels positifs $x$ et $y$ : $\\left(a^x\\right)^y=a^{x\\times y}$. On **multiplie** les exposants.",
+					"$\\left({{a}}^{ {{m}} }\\right)^{ {{k}} }={{a}}^{ {{m}}\\times{{k}} }=\\textcolor{{{color:primary.0}}}{{{a}}^{ {{eval:m*k;d}} }}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "power",
+					"expectedAnswer": "{{eval:a*b;d}}^{ {{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b;d}}^{ {{eval:2*m;d}} }",
+							"message": "Tu as ajouté les exposants : les deux puissances ont le même exposant, on le garde et on multiplie les nombres.",
+							"label": "Exposants ajoutés"
+						},
+						{
+							"answer": "{{if:a+b != a*b|{{eval:a+b;d}}^{ {{m}} }|{{eval:a*b;d}}^{ {{eval:2*m;d}} }}}",
+							"message": "Tu as additionné les nombres : pour un produit de puissances de même exposant, on multiplie les nombres.",
+							"label": "Nombres additionnés"
+						},
+						{
+							"answer": "{{eval:a*b;d}}^{ {{eval:m^2;d}} }",
+							"message": "Tu as multiplié les exposants : les deux puissances ont le même exposant, on le garde et on multiplie les nombres.",
+							"label": "Exposants multipliés"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une seule puissance : ${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }$.\n\n${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|1.5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"Pour $a>0$, $b>0$ et tout réel positif $x$ : $a^x\\times b^x=(a\\times b)^x$. Les deux puissances ont le **même exposant** : on multiplie les nombres.",
+					"${{a}}^{ {{m}} }\\times{{b}}^{ {{m}} }=({{a}}\\times{{b}})^{ {{m}} }=\\textcolor{{{color:primary.0}}}{{{eval:a*b;d}}^{ {{m}} }}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2^{3,5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"description": "2^1,5 × 2^2 = 2^3,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2^{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"description": "Erreur : exposants multipliés (2^3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4^{3,5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"description": "Erreur : base multipliée (4^3,5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3^{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"m": "4.5",
+				"p": "1.5"
+			},
+			"description": "3^4,5 / 3^1,5 = 3^3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"m": "4.5",
+				"p": "1.5"
+			},
+			"description": "Forme : 27 au lieu d'une puissance",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2^{5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"m": "2.5",
+				"p": "0.5"
+			},
+			"description": "Erreur : exposants divisés (3^3 ≠ … ; 2^2,5/2^0,5 → 2^5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5^{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"m": "1.5"
+			},
+			"description": "(5^1,5)^2 = 5^3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5^{3,5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"k": "2",
+				"m": "1.5"
+			},
+			"description": "Erreur : exposants ajoutés (5^3,5)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6^{0,5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "0.5"
+			},
+			"description": "2^0,5 × 3^0,5 = 6^0,5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5^{0,5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "0.5"
+			},
+			"description": "Erreur : bases ajoutées (5^0,5)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6^{1}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "0.5"
+			},
+			"description": "Erreur : exposants ajoutés (6^1)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : a^(m × p)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"answers": ["2^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : pour un produit de puissances de même base, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^(m − p)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"answers": ["2^{ -0{,}5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les exposants : pour un produit de puissances de même base, on les ajoute."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a²)^(m + p)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"p": "2"
+			},
+			"answers": ["4^{ 3{,}5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les bases : pour un produit de puissances de même base, la base reste la même et on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^(m ÷ p)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"p": "1"
+			},
+			"answers": ["3^{\\frac{ 3 }{ 1 }}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les exposants : pour un quotient de puissances de même base, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^(m + p)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"p": "1"
+			},
+			"answers": ["3^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les exposants : pour un quotient de puissances de même base, on les soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1^(m − p)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "3",
+				"p": "1"
+			},
+			"answers": ["1^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les bases : la base reste la même, et on soustrait les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^(m + k)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["3^{ 4{,}5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les exposants : pour la puissance d'une puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^(m^k)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["3^{ 6{,}25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé l'exposant à la puissance : pour la puissance d'une puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : (k × a)^m",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["6^{ 2{,}5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par l'exposant extérieur : la base reste la même, et on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a × b)^(2m)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["6^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les exposants : les deux puissances ont le même exposant, on le garde et on multiplie les nombres."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a + b)^m",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["5^{ 1{,}5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres : pour un produit de puissances de même exposant, on multiplie les nombres."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a × b)^(m²)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "1.5"
+			},
+			"answers": ["6^{ 2{,}25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : les deux puissances ont le même exposant, on le garde et on multiplie les nombres."
+			}
+		}
+	]
+}
