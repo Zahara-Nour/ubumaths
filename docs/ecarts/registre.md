@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V315 · L211 · M80 · C70 · D56 · T45 · E119
+Derniers numéros : V315 · L211 · M80 · C70 · D57 · T45 · E119
 
 ## Écarts
 
@@ -703,3 +703,4 @@ Derniers numéros : V315 · L211 · M80 · C70 · D56 · T45 · E119
 - L209 · bug latent · python · Les tests cachés des exercices Python ne sont pas secrets : GET /api/python-exercises/[id] ne retire que solution_code, la validation_config (tests cachés, valeurs attendues, reference_code) part dans la page de l'élève, qui peut la lire dans les outils du navigateur. Les rendre vraiment secrets demande une correction côté serveur : chantier à part, décision de David du 2026-12-18 (lot python, L173). La revue de sécurité du lot python ajoute : une fonction d'élève peut garder `_chiphre_test_expected` dans une globale pendant un test caché et la renvoyer par l'erreur d'un test visible ; `_expected`, `_args`, `_actual` restent dans l'espace de noms (runners.ts, runUnitTestBehavior) ; à traiter avec ce chantier (test caché dans un espace de noms jetable). · preuve : à la main · à faire
 - L210 · bug latent · python · POST /api/python-notebooks/from-template/[templateId] ne vérifie pas le rôle de l'auteur du modèle : un prof peut encore cloner, par l'API directe, un carnet qu'un élève a passé en is_template + is_public, alors que la galerie (page et GET /api/python-notebook-templates) l'écarte (filterGalleryTemplates). Corriger dans la route de clonage, ou par la migration qui retire aux élèves l'écriture de is_template / is_public. Relevé par la revue de sécurité du lot python, 2026-12-18. · preuve : à la main · à faire
 - L211 · bug latent · questions · src/routes/api/questions/generate/[id]/+server.ts:85-88 : sur exception imprévue, la route rend 200 { success: false } avec 'Internal server error: ' + err.message (message brut, Postgres possible). Même défaut que L167 plus la fuite du message ; route prof/admin seulement. Correction : corps fixe et status 500, comme L167. Relevé par l'audit du lot questions-2, 2026-12-18 · preuve : à la main · à faire
+- D57 · décision produit · programmes · Le modèle publié cf4468c3 « Puissance d'une puissance » (3e, nœud puissance de puissance) n'est relié à aucun point du programme : la page à cocher le signale « sans point ». Relevé par series-1gen-exponentielles, 2026-12-18 · preuve : à la main · à faire
