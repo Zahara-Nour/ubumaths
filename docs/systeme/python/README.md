@@ -660,15 +660,13 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 
 ### Endpoints
 
-| Endpoint                         | Action                                  |
-| -------------------------------- | --------------------------------------- |
-| `POST /api/python-files`         | Créer fichier                           |
-| `GET /api/python-files`          | Lister (mes fichiers + assignés)        |
-| `GET/PUT/DELETE /[id]`           | CRUD                                    |
-| `POST/DELETE/GET /[id]/assign`   | Assigner à des classes, retirer, lister |
-| `GET /api/python-files/students` | Vue enseignant des fichiers étudiants   |
+| Endpoint                 | Action                           |
+| ------------------------ | -------------------------------- |
+| `POST /api/python-files` | Créer fichier                    |
+| `GET /api/python-files`  | Lister (mes fichiers + assignés) |
+| `GET/PUT/DELETE /[id]`   | CRUD                             |
 
-Aucune interface n'appelle `/assign` ni `/students` aujourd'hui (API seule) : seule l'interface élève des fichiers assignés (`PythonFileManager`) existe.
+Les routes `/[id]/assign` et `/students`, que rien n'appelait, ont été supprimées (L173, décision de David du 2026-12-18) : aucun écran ne permet d'assigner un fichier ; l'onglet élève des fichiers assignés (`PythonFileManager`) lit les assignations existantes par `GET /api/python-files?includeAssigned=true`.
 
 ### UI
 

@@ -392,7 +392,7 @@ export abstract class BasePythonExecutor {
 			case 'pyodide-ready':
 				this.state = 'ready';
 				this.loadingProgress = 100;
-				this.loadingStage = 'Pret !';
+				this.loadingStage = 'Prêt !';
 				// Hook for subclasses (e.g. NotebookExecutor sends `create-context`
 				// here so its persistent namespace exists before the first cell runs).
 				this.onPyodideReady();
