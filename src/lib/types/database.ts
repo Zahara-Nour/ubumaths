@@ -18075,6 +18075,14 @@ export type Database = {
 				Args: { p_chapter_id: string; p_template_id: string };
 				Returns: undefined;
 			};
+			list_expired_bug_reports: {
+				Args: { p_limit?: number };
+				Returns: {
+					id: string;
+					screenshot_path: string;
+					user_id: string;
+				}[];
+			};
 			list_orphan_message_attachment_files: {
 				Args: { p_limit?: number };
 				Returns: {
