@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR #4224 (répartition des points) mergée._
+_Mis à jour le 2026-12-18, modèles créés et points reliés en prod._
 
-- **État** : 15 modèles `5` créés en prod (`draft`) ; migration `20261218055828_chapter_template_points_5e` mergée
-  (PR #4224), pas encore appliquée · **Prochaine action** : après le `db:migrate`, vérifier 143 points reliés,
-  ajouter le tableau « Chapitres de l’année » et « Préparations à revoir », puis `/series-chapitre 5` ·
-  **En attente de David** : `pnpm db:migrate` depuis `../ubumaths-wt-cinquieme-migrate` (pousse aussi
-  `20261218055024`, rangement de l’indépendance 1re G, mergée) · **Pièges en cours** : modèles sans classe liée ·
-  **Worktree / branche** : `../ubumaths-wt-cinquieme-migrate` (détaché, pour le `db:migrate`).
+- **État** : 15 modèles `5` en prod (`draft`), 143 points reliés (vérifié, 0 sans modèle) · **Prochaine action** :
+  `/series-chapitre 5` (premier chapitre non coché) · **En attente de David** : rien · **Pièges en cours** :
+  modèles sans chapitre de classe lié : leurs séries ne sont publiées nulle part tant qu’une classe n’est pas liée
+  · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -126,7 +124,9 @@ n'est pas liée.
 
 Migration `20261218055828_chapter_template_points_5e.sql` : simulée en prod (lecture seule : 143 points, 0 sans
 chapitre, 0 code ni rubrique inconnus), jouée en local dans une transaction annulée (rien à relier).
-`security-auditor` sans finding. PR #4224 mergée.
+`security-auditor` sans finding. PR #4224 mergée ; `db:migrate` passé par David le 2026-12-18 (avec `20261218055024`, de la session de
+l’indépendance 1re G) ; vérifié en prod : 143 points reliés, 0 sans modèle (14 · 13 · 4 · 7 · 3 · 14 · 4 · 9 · 10 · 5 ·
+14 · 21 · 5 · 11 · 9).
 
 Rubriques entières → chapitre : Nombres rationnels → 7 · Proportionnalité → 8 · Parallélogrammes → 9 ·
 Puissances → 10 (sauf 5-033) · Statistiques + Probabilités → 12 · Fonctions → 14 · Représentation de l'espace (et
@@ -160,3 +160,32 @@ Contrôle : 14 + 13 + 4 + 7 + 3 + 14 + 4 + 9 + 10 + 5 + 14 + 21 + 5 + 11 + 9 = 1
 
 Question d’accès de la migration (tranchée par David) : `chapter_template_points` n'est lu que par l'admin et
 par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne perd de lecture.
+
+## Chapitres de l'année
+
+`/series-chapitre 5` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
+
+| #   | Chapitre                              | Séries  | Chantier                     |
+| --- | ------------------------------------- | ------- | ---------------------------- |
+| 1   | Priorités opératoires                 | à faire | `series-5e-priorites`        |
+| 2   | Nombres relatifs                      | à faire | `series-5e-relatifs`         |
+| 3   | Symétrie centrale                     | à faire | `series-5e-symetrie`         |
+| 4   | Addition et soustraction des relatifs | à faire | `series-5e-relatifs-calculs` |
+| 5   | Multiples et diviseurs                | à faire | `series-5e-multiples`        |
+| 6   | Triangles                             | à faire | `series-5e-triangles`        |
+| 7   | Fractions                             | à faire | `series-5e-fractions`        |
+| 8   | Proportionnalité et pourcentages      | à faire | `series-5e-proportionnalite` |
+| 9   | Parallélogrammes                      | à faire | `series-5e-parallelogrammes` |
+| 10  | Carrés et cubes                       | à faire | `series-5e-puissances`       |
+| 11  | Calcul littéral                       | à faire | `series-5e-calcul-litteral`  |
+| 12  | Statistiques et probabilités          | à faire | `series-5e-statistiques`     |
+| 13  | Équations                             | à faire | `series-5e-equations`        |
+| 14  | Notion de fonction                    | à faire | `series-5e-fonctions`        |
+| 15  | Volumes                               | à faire | `series-5e-volumes`          |
+
+## Préparations à revoir
+
+Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs encore incomplets, date.
+
+| Chapitre | Préparation | Ce qui est à revoir |
+| -------- | ----------- | ------------------- |
