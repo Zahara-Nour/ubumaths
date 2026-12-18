@@ -654,9 +654,9 @@ describe('ConstructionExecutor — parallele @euclide @parallelogramme (6 sub-st
 
 	it('perpendiculaire @euclide handles P on (AB) (degenerate distance = 0)', () => {
 		const exec = new ConstructionExecutor();
-		// P at midpoint of AB → P ∈ (AB), distance = 0.
-		// rayon_libre uses r = RAYON_LIBRE_MIN when d = 0, so arc still
-		// crosses (AB) at 2 distinct points.
+		// P at midpoint of AB → P ∈ (AB), distance = 0 : la voie bascule sur
+		// la construction « P sur la droite » (L184) : arcs en P → A*, B*,
+		// ouverture plus grande, arcs en A*, B* → Q, règle = 8 sous-étapes.
 		exec.load(
 			[
 				'A = point(0, 0)',
@@ -666,7 +666,7 @@ describe('ConstructionExecutor — parallele @euclide @parallelogramme (6 sub-st
 			].join('\n')
 		);
 		expect(exec.loadError).toBeNull();
-		expect(exec.totalSteps).toBe(10);
+		expect(exec.totalSteps).toBe(11);
 	});
 
 	it('perpendiculaire @equerre expands into 5 sub-step entries (pose + slide + trace + swap + extend)', () => {
@@ -2663,6 +2663,161 @@ describe('consignes : vrais noms', () => {
 			expect(exec.loadError!.message).toBe(
 				`Ligne 5 : \`parallele(M, d) ${voie}\` : M est sur la droite d : la parallèle est d elle-même, il n’y a rien à construire.`
 			);
+		});
+	}
+});
+
+// =============================================================================
+// L184 — perpendiculaire @euclide avec P sur la droite
+// =============================================================================
+//
+// P ∈ d : le symétrique de P par rapport à d est P lui-même, la construction
+// « symétrique » ne donne aucune direction. On trace la vraie perpendiculaire
+// en P : un arc de centre P coupe d en A* et B* de part et d'autre de P ;
+// avec une ouverture plus grande, deux arcs de centres A* et B* se croisent
+// en Q hors de d ; règle (PQ). Décor oblique, P distinct de A et de B.
+
+const OL_A: Pt = { x: 0, y: 0 };
+const OL_B: Pt = { x: 4, y: 1 };
+const OL_P: Pt = { x: 2, y: 0.5 };
+const OL_U: Pt = { x: OL_B.x - OL_A.x, y: OL_B.y - OL_A.y };
+const OL_DECOR = { name: 'L184', A: OL_A, B: OL_B, P: OL_P };
+
+/** Joue tout le script ; rend les sous-étapes chorégraphiées vues. */
+function playAllSubSteps(exec: ConstructionExecutor): SubStep[] {
+	const seen: SubStep[] = [];
+	while (exec.step()) {
+		const ss = exec.currentSubStep;
+		if (ss) seen.push(ss);
+	}
+	return seen;
+}
+
+describe('L184 — perpendiculaire @euclide, P sur la droite', () => {
+	const SCRIPTS: ReadonlyArray<[string, string]> = [
+		['(P, A, B) rayon_libre', 'd = perpendiculaire(P, A, B) @euclide'],
+		['(P, A, B) arcs_egaux', 'd = perpendiculaire(P, A, B) @euclide @arcs_egaux'],
+		['(P, d) rayon_libre', 'm = droite(A, B)\nd = perpendiculaire(P, m) @euclide'],
+		['(P, d) arcs_egaux', 'm = droite(A, B)\nd = perpendiculaire(P, m) @euclide @arcs_egaux']
+	];
+
+	function load(line: string): ConstructionExecutor {
+		const exec = new ConstructionExecutor();
+		exec.load(['A = point(0, 0)', 'B = point(4, 1)', 'P = point(2, 0.5)', line].join('\n'));
+		expect(exec.loadError).toBeNull();
+		return exec;
+	}
+
+	for (const [label, line] of SCRIPTS) {
+		it(`${label} : arc en P, ouverture plus grande, arcs en A* et B*, Q, règle (PQ)`, () => {
+			const exec = load(line);
+			const steps = playAllSubSteps(exec);
+			expect(steps.map((s) => s.kind)).toEqual([
+				'compass-draw', // petit arc en P → A*
+				'compass-draw', // même ouverture, de l'autre côté → B*
+				'point-fade-in', // A*, B*
+				'compass-measure', // ouverture plus grande
+				'compass-draw', // arc en A*
+				'compass-draw', // arc en B*
+				'point-fade-in', // Q
+				'ruler-trace' // règle (PQ)
+			]);
+			for (const s of steps) expect(s.instruction?.length ?? 0).toBeGreaterThan(0);
+
+			// A*, B* sur d, de part et d'autre de P, à égale distance de P.
+			const [As, Bs] = steps[2].animatePointIds.map((id) => posOf(exec, id));
+			expect(cross(minus(As, OL_A), OL_U)).toBeCloseTo(0, 9);
+			expect(cross(minus(Bs, OL_A), OL_U)).toBeCloseTo(0, 9);
+			expect(As.x + Bs.x).toBeCloseTo(2 * OL_P.x, 9);
+			expect(As.y + Bs.y).toBeCloseTo(2 * OL_P.y, 9);
+			const r1 = Math.hypot(As.x - OL_P.x, As.y - OL_P.y);
+			expect(r1).toBeGreaterThan(0.1);
+			expect(steps[0].compassRadius ?? 0).toBeCloseTo(r1, 9);
+
+			// Ouverture plus grande pour les arcs en A* et B*.
+			const r2 = steps[3].compassRadius ?? 0;
+			expect(r2).toBeGreaterThan(r1);
+			expect(steps[4].instrumentTarget?.x).toBeCloseTo(As.x, 9);
+			expect(steps[4].instrumentTarget?.y).toBeCloseTo(As.y, 9);
+			expect(steps[5].instrumentTarget?.x).toBeCloseTo(Bs.x, 9);
+			expect(steps[5].instrumentTarget?.y).toBeCloseTo(Bs.y, 9);
+
+			// Q : à distance r2 de A* et de B*, hors de d.
+			const Q = posOf(exec, steps[6].animatePointIds[0]);
+			expect(Math.hypot(Q.x - As.x, Q.y - As.y)).toBeCloseTo(r2, 9);
+			expect(Math.hypot(Q.x - Bs.x, Q.y - Bs.y)).toBeCloseTo(r2, 9);
+			expect(Math.hypot(Q.x - OL_P.x, Q.y - OL_P.y)).toBeGreaterThan(0.1);
+
+			// Le tracé de la règle et la droite construite : perpendiculaires à d en P.
+			expectPerpendicularThrough(exec, steps[7].animateDrawableIds[0], OL_DECOR);
+			const principal = exec.lastChoreographyResult?.produced.principal;
+			expect(principal).toBeDefined();
+			expectPerpendicularThrough(exec, principal ?? '', OL_DECOR);
+		});
+	}
+
+	it('P hors de la droite : la voie rayon_libre garde ses 7 sous-étapes', () => {
+		const exec = new ConstructionExecutor();
+		exec.load(
+			[
+				'A = point(0, 0)',
+				'B = point(4, 1)',
+				'P = point(1, 3)',
+				'd = perpendiculaire(P, A, B) @euclide'
+			].join('\n')
+		);
+		expect(playAllSubSteps(exec)).toHaveLength(7);
+	});
+});
+
+// =============================================================================
+// L185 — perpendiculaire(A, t) @equerre, t demi-droite d'origine A
+// =============================================================================
+
+describe('L185 — perpendiculaire à une demi-droite en son origine, à l’équerre', () => {
+	const A: Pt = { x: 1, y: 1 };
+	const B: Pt = { x: 4, y: 2 };
+
+	it('la chorégraphie équerre trace la perpendiculaire quand P est confondu avec A', () => {
+		// P distinct de A (autre point) mais aux mêmes coordonnées : le
+		// builtin ne bute pas, on isole la chorégraphie.
+		const exec = new ConstructionExecutor();
+		exec.load(
+			[
+				'A = point(1, 1)',
+				'B = point(4, 2)',
+				'P = point(1, 1)',
+				'd = perpendiculaire(P, A, B) @equerre'
+			].join('\n')
+		);
+		expect(exec.loadError).toBeNull();
+		const steps = playAllSubSteps(exec);
+		expect(steps.map((s) => s.kind)).toEqual([
+			'instrument-move',
+			'instrument-move',
+			'ruler-trace',
+			'instrument-move',
+			'ruler-trace'
+		]);
+		// Les deux portions tracées sont portées par la perpendiculaire en A.
+		for (const id of [steps[2].animateDrawableIds[0], steps[4].animateDrawableIds[0]]) {
+			expectPerpendicularThrough(exec, id, { name: 'L185', A, B, P: A });
+		}
+	});
+
+	for (const [label, line] of [
+		['@equerre', 'd = perpendiculaire(A, t) @equerre'],
+		['@euclide', 'd = perpendiculaire(A, t) @euclide']
+	] as const) {
+		it(`${label} : pas d'erreur, la droite tracée est la perpendiculaire à t en A`, () => {
+			const exec = new ConstructionExecutor();
+			exec.load(['A = point(1, 1)', 'B = point(4, 2)', 't = demidroite(A, B)', line].join('\n'));
+			expect(exec.loadError).toBeNull();
+			const steps = playAllSubSteps(exec);
+			expect(steps.length).toBeGreaterThan(0);
+			const principal = exec.lastChoreographyResult?.produced.principal;
+			expect(principal).toBeDefined();
+			expectPerpendicularThrough(exec, principal ?? '', { name: 'L185', A, B, P: A });
 		});
 	}
 });

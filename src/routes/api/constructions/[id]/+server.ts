@@ -41,7 +41,11 @@ const updateConstructionSchema = z.object({
 		.string()
 		.max(2000, 'La description ne doit pas dépasser 2000 caractères')
 		.optional(),
-	dsl_script: z.string().max(50000, 'Le script DSL est trop long').optional(),
+	dsl_script: z
+		.string()
+		.max(50000, 'Le script DSL est trop long')
+		.refine((script) => script.trim().length > 0, 'Le script DSL est vide')
+		.optional(),
 	is_public: z.boolean().optional(),
 	// Rangement dans la bibliothèque (chantier constructions-bibliotheque).
 	...librarySchema

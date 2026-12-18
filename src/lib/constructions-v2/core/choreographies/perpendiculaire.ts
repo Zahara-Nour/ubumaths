@@ -18,8 +18,9 @@
  * de [AB']) donc Q est sur les cercles de centre A et B' de rayon `|PA|`.
  *
  * Limitation : si `A` est loin de `P` (ou hors viewport), l'arc en P
- * traverse l'écran et n'est plus pédagogiquement lisible. Cas dégénéré
- * `P ∈ (AB)` : `Q = P` (arcs tangents en P).
+ * traverse l'écran et n'est plus pédagogiquement lisible. Quand
+ * `P ∈ (AB)`, le symétrique Q de P serait P lui-même (aucune direction) :
+ * la voie bascule sur la construction « P sur la droite » (voie 3).
  *
  * Sub-step layout (7 sub-steps) :
  *   SS1 — compass-measure |PA|.
@@ -56,6 +57,38 @@
  *   SS5 — compass-draw petit arc en B* → Q.
  *   SS6 — point-fade-in Q.
  *   SS7 — ruler-trace P→Q (line-fade-in m).
+ *
+ * Quand `P ∈ (AB)`, cette voie bascule elle aussi sur la voie 3.
+ *
+ * ─── Voie 3 : P sur la droite (bascule automatique des deux voies) ───────
+ *
+ * Le symétrique de P par rapport à (AB) est P lui-même : les voies 1 et 2
+ * ne donneraient aucune direction. On trace la perpendiculaire en P par la
+ * construction classique :
+ *
+ *   1. Compas en P, rayon `r₁ = RAYON_LIBRE_MIN` (lisible, indépendant du
+ *      viewport) : deux petits arcs coupent (AB) en A* et B*, de part et
+ *      d'autre de P.
+ *   2. Ouverture plus grande `r₂ = SUR_DROITE_OUTER_RADIUS` : deux arcs de
+ *      centres A* et B* se croisent en Q, hors de (AB).
+ *   3. Règle (P, Q).
+ *
+ * Justification : Q est équidistant de A* et B*, symétriques par rapport à
+ * P sur (AB), donc Q est sur la médiatrice de [A*B*], la perpendiculaire à
+ * (AB) en P. Avec u unitaire de (AB) et n = u tourné d'un quart de tour :
+ * A* = F + r₁u, B* = F − r₁u, Q = F + √(r₂² − r₁²)·n, où F est le pied de
+ * la perpendiculaire issue de P (F = P quand P est sur la droite ; le
+ * calcul par F garde A* et B* sur (AB)).
+ *
+ * Sub-step layout (8 sub-steps) :
+ *   SS1 — compass-draw petit arc en P côté A*.
+ *   SS2 — compass-draw petit arc en P côté B*.
+ *   SS3 — point-fade-in A*, B*.
+ *   SS4 — compass-measure : ouverture plus grande, compas en A*.
+ *   SS5 — compass-draw arc en A* → Q.
+ *   SS6 — compass-draw arc en B* → Q.
+ *   SS7 — point-fade-in Q.
+ *   SS8 — ruler-trace P→Q.
  */
 
 import type {
@@ -68,11 +101,19 @@ import type {
 } from './types';
 import { revealHiddenUsedPoints } from './reveal-points';
 import { de, en, labelAux, lineFormRoles, mesure, nom } from './names';
+import { numeric } from '#lib/geometry-core/types/geo-value.ts';
 
 const SEGMENT_TRACE_LENGTH_DEFAULT = 15;
 const SMALL_ARC_SWEEP_RAD = Math.PI / 6; // 30° total
 const RAYON_LIBRE_MIN = 1.5;
 const RAYON_LIBRE_FACTOR = 1.5;
+// Voie « P sur la droite » : ouverture des arcs en A* et B*, plus grande
+// que `RAYON_LIBRE_MIN` (l'ouverture en P) pour que les arcs se croisent
+// nettement hors de la droite.
+const SUR_DROITE_OUTER_RADIUS = 2.5;
+// P est sur (AB) quand sa distance à la droite est sous ce seuil (relatif
+// à |AB| au-delà de 1).
+const P_ON_LINE_EPSILON = 1e-9;
 // Équerre vertical edge length in math units. Since 2026-05-21 the
 // SetSquare component scales with `pixelsPerUnit` so its math-unit size
 // is constant regardless of canvas zoom : HAUTEUR = 223/40 ≈ 5.575
@@ -955,6 +996,270 @@ function buildRayonLibre(ctx: ChoreographyCtx): ChoreographyResult {
 	};
 }
 
+/** P est-il sur la droite (AB) ? (coordonnées au chargement) */
+function isPOnLine(ctx: ChoreographyCtx): boolean {
+	const [P, A, B] = ctx.args.coords;
+	const len = Math.hypot(B.x - A.x, B.y - A.y);
+	if (!(len > 0)) return false;
+	const dist = Math.abs((B.x - A.x) * (P.y - A.y) - (B.y - A.y) * (P.x - A.x)) / len;
+	return dist <= P_ON_LINE_EPSILON * Math.max(1, len);
+}
+
+/**
+ * Voie 3 (`P ∈ (AB)`) : perpendiculaire en P par A*, B* puis Q. Voir le
+ * commentaire de tête.
+ */
+function buildSurDroite(ctx: ChoreographyCtx): ChoreographyResult {
+	const { figure, args, principalId } = ctx;
+	const [Pid, Aid, Bid] = args.ids;
+	const [P, A, B] = args.coords;
+	const N = lineFormRoles(ctx, false);
+
+	figure.hideElement(principalId);
+
+	const r1 = RAYON_LIBRE_MIN;
+	const r2 = SUR_DROITE_OUTER_RADIUS;
+	const h = Math.sqrt(r2 * r2 - r1 * r1);
+	const halfSweep = SMALL_ARC_SWEEP_RAD / 2;
+	const halfTrace = SEGMENT_TRACE_LENGTH_DEFAULT / 2;
+	const toDeg = (rad: number) => (rad * 180) / Math.PI;
+
+	// ─── Valeurs initiales (position des instruments) ───
+	const ABlen0 = Math.hypot(B.x - A.x, B.y - A.y);
+	const ux0 = (B.x - A.x) / ABlen0;
+	const uy0 = (B.y - A.y) / ABlen0;
+	// n = (−uy, ux).
+	const nx0 = -uy0;
+	const ny0 = ux0;
+	const dPerp0 = -(A.x - P.x) * uy0 + (A.y - P.y) * ux0;
+	const Fx0 = P.x - dPerp0 * uy0;
+	const Fy0 = P.y + dPerp0 * ux0;
+	const As0 = { x: Fx0 + r1 * ux0, y: Fy0 + r1 * uy0 };
+	const Bs0 = { x: Fx0 - r1 * ux0, y: Fy0 - r1 * uy0 };
+	// Q − A* = h·n − r₁·u ; Q − B* = h·n + r₁·u.
+	const angAQ0 = Math.atan2(h * ny0 - r1 * uy0, h * nx0 - r1 * ux0);
+	const angBQ0 = Math.atan2(h * ny0 + r1 * uy0, h * nx0 + r1 * ux0);
+	const angPA0 = Math.atan2(uy0, ux0);
+	const angPB0 = Math.atan2(-uy0, -ux0);
+
+	// ─── Scalaires réactifs ───
+	type Vals = ReadonlyMap<string, number>;
+	const support: string[] = [];
+	const v = (vals: Vals, id: string): number => vals.get(id) ?? 0;
+	const expr = (compute: (vals: Vals) => number, deps: string[]): string => {
+		const id = figure.createScalarExpression(compute, deps);
+		support.push(id);
+		return id;
+	};
+	const Px = figure.createScalarCoordinate(Pid, 'x');
+	const Py = figure.createScalarCoordinate(Pid, 'y');
+	const Ax = figure.createScalarCoordinate(Aid, 'x');
+	const Ay = figure.createScalarCoordinate(Aid, 'y');
+	const Bx = figure.createScalarCoordinate(Bid, 'x');
+	const By = figure.createScalarCoordinate(Bid, 'y');
+	const dAB = figure.createScalarDistance(Aid, Bid);
+	support.push(Px, Py, Ax, Ay, Bx, By, dAB);
+	const ux = expr(
+		(vals) => (v(vals, Bx) - v(vals, Ax)) / Math.max(v(vals, dAB), 1e-12),
+		[Ax, Bx, dAB]
+	);
+	const uy = expr(
+		(vals) => (v(vals, By) - v(vals, Ay)) / Math.max(v(vals, dAB), 1e-12),
+		[Ay, By, dAB]
+	);
+	// dPerp = (A − P) · n ; F = P + dPerp·n (pied de la perpendiculaire).
+	const dPerp = expr(
+		(vals) =>
+			-(v(vals, Ax) - v(vals, Px)) * v(vals, uy) + (v(vals, Ay) - v(vals, Py)) * v(vals, ux),
+		[Ax, Ay, Px, Py, ux, uy]
+	);
+	const Fx = expr((vals) => v(vals, Px) - v(vals, dPerp) * v(vals, uy), [Px, dPerp, uy]);
+	const Fy = expr((vals) => v(vals, Py) + v(vals, dPerp) * v(vals, ux), [Py, dPerp, ux]);
+	const frame = [Fx, Fy, ux, uy];
+	/** Point calculé masqué, fonction de F et de u. */
+	const point = (fx: (vals: Vals) => number, fy: (vals: Vals) => number): string => {
+		const id = figure.createComputedPoint(
+			{ scalarRef: expr(fx, frame) },
+			{ scalarRef: expr(fy, frame) }
+		);
+		figure.hideElement(id);
+		return id;
+	};
+	const Astar = point(
+		(vals) => v(vals, Fx) + r1 * v(vals, ux),
+		(vals) => v(vals, Fy) + r1 * v(vals, uy)
+	);
+	const Bstar = point(
+		(vals) => v(vals, Fx) - r1 * v(vals, ux),
+		(vals) => v(vals, Fy) - r1 * v(vals, uy)
+	);
+	// Q = F + h·n, n = (−uy, ux).
+	const Q = point(
+		(vals) => v(vals, Fx) - h * v(vals, uy),
+		(vals) => v(vals, Fy) + h * v(vals, ux)
+	);
+	const nA = labelAux(ctx, Astar, 'A*');
+	const nB = labelAux(ctx, Bstar, 'B*');
+	const nQ = labelAux(ctx, Q, 'Q');
+
+	/** Petit arc de centre `centerId`, ±15° autour de la direction `angle`. */
+	const smallArc = (centerId: string, radius: number, angle: (vals: Vals) => number): string => {
+		const start = expr((vals) => angle(vals) - halfSweep, [ux, uy]);
+		const end = expr((vals) => angle(vals) + halfSweep, [ux, uy]);
+		const id = figure.createArcByAngles(
+			centerId,
+			numeric(radius),
+			{ scalarRef: start },
+			{ scalarRef: end }
+		);
+		figure.hideElement(id);
+		return id;
+	};
+	const arcPA = smallArc(Pid, r1, (vals) => Math.atan2(v(vals, uy), v(vals, ux)));
+	const arcPB = smallArc(Pid, r1, (vals) => Math.atan2(-v(vals, uy), -v(vals, ux)));
+	// Q − A* = h·n − r₁·u = (−h·uy − r₁·ux, h·ux − r₁·uy).
+	const arcA = smallArc(Astar, r2, (vals) =>
+		Math.atan2(h * v(vals, ux) - r1 * v(vals, uy), -h * v(vals, uy) - r1 * v(vals, ux))
+	);
+	// Q − B* = h·n + r₁·u = (−h·uy + r₁·ux, h·ux + r₁·uy).
+	const arcB = smallArc(Bstar, r2, (vals) =>
+		Math.atan2(h * v(vals, ux) + r1 * v(vals, uy), -h * v(vals, uy) + r1 * v(vals, ux))
+	);
+
+	// Tracé de la règle : centré sur F, porté par n.
+	const Iext1 = point(
+		(vals) => v(vals, Fx) + halfTrace * v(vals, uy),
+		(vals) => v(vals, Fy) - halfTrace * v(vals, ux)
+	);
+	const Iext2 = point(
+		(vals) => v(vals, Fx) - halfTrace * v(vals, uy),
+		(vals) => v(vals, Fy) + halfTrace * v(vals, ux)
+	);
+	const segmentTrace = figure.createSegment(Iext1, Iext2);
+	figure.hideElement(segmentTrace);
+
+	const arcSmall1 = r1 * SMALL_ARC_SWEEP_RAD;
+	const arcSmall2 = r2 * SMALL_ARC_SWEEP_RAD;
+	const subSteps: SubStep[] = [
+		// SS1 : petit arc en P côté A*.
+		{
+			kind: 'compass-draw',
+			instrument: 'compass',
+			instrumentTarget: { x: P.x, y: P.y, rotation: toDeg(angPA0 - halfSweep) },
+			compassRadius: r1,
+			geometricDistance: arcSmall1,
+			animateDrawableIds: [arcPA],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: `Compas ${en(N.P)}, on trace un petit arc qui coupe ${nom(N.d)} en ${nA}`
+		},
+		// SS2 : même ouverture, petit arc côté B*.
+		{
+			kind: 'compass-draw',
+			instrument: 'compass',
+			instrumentTarget: { x: P.x, y: P.y, rotation: toDeg(angPB0 - halfSweep) },
+			compassRadius: r1,
+			geometricDistance: arcSmall1,
+			animateDrawableIds: [arcPB],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: `Même ouverture, de l’autre côté ${de(N.P)} : un petit arc coupe ${nom(N.d)} en ${nB}`
+		},
+		// SS3 : A* et B* apparaissent.
+		{
+			kind: 'point-fade-in',
+			geometricDistance: 0,
+			animateDrawableIds: [],
+			animatePointIds: [Astar, Bstar],
+			animateLineIds: [],
+			instruction: `${nA} et ${nB} apparaissent sur ${nom(N.d)}, à égale distance ${de(N.P)}`
+		},
+		// SS4 : ouverture plus grande, compas en A*.
+		{
+			kind: 'compass-measure',
+			instrument: 'compass',
+			instrumentTarget: { x: As0.x, y: As0.y, rotation: toDeg(angAQ0) },
+			compassRadius: r2,
+			geometricDistance: 0,
+			animateDrawableIds: [],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: N.P.name
+				? `Compas en ${nA}, on l’ouvre davantage (plus grand que ${N.P.name}${nA})`
+				: `Compas en ${nA}, on l’ouvre davantage (plus que la première ouverture)`
+		},
+		// SS5 : arc en A*.
+		{
+			kind: 'compass-draw',
+			instrument: 'compass',
+			instrumentTarget: { x: As0.x, y: As0.y, rotation: toDeg(angAQ0 - halfSweep) },
+			compassRadius: r2,
+			geometricDistance: arcSmall2,
+			animateDrawableIds: [arcA],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: `On trace un arc de centre ${nA}`
+		},
+		// SS6 : même ouverture, arc en B*.
+		{
+			kind: 'compass-draw',
+			instrument: 'compass',
+			instrumentTarget: { x: Bs0.x, y: Bs0.y, rotation: toDeg(angBQ0 - halfSweep) },
+			compassRadius: r2,
+			geometricDistance: arcSmall2,
+			animateDrawableIds: [arcB],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: `Même ouverture en ${nB} : l’arc croise le précédent`
+		},
+		// SS7 : Q apparaît.
+		{
+			kind: 'point-fade-in',
+			geometricDistance: 0,
+			animateDrawableIds: [],
+			animatePointIds: [Q],
+			animateLineIds: [],
+			instruction: `Les arcs se croisent en ${nQ}`
+		},
+		// SS8 : règle (PQ).
+		{
+			kind: 'ruler-trace',
+			instrument: 'ruler',
+			secondaryInstrument: 'pencil',
+			instrumentTarget: {
+				x: Fx0 - halfTrace * nx0,
+				y: Fy0 - halfTrace * ny0,
+				rotation: toDeg(Math.atan2(ny0, nx0))
+			},
+			geometricDistance: 2 * halfTrace,
+			animateDrawableIds: [segmentTrace],
+			animatePointIds: [],
+			animateLineIds: [],
+			instruction: `Règle par ${nom(N.P)} et ${nQ} : on trace la perpendiculaire`
+		}
+	];
+
+	return {
+		subSteps,
+		produced: {
+			principal: principalId,
+			// Q : 2e point de la perpendiculaire (visible en @squelette).
+			charnieres: [Q],
+			// Les 4 arcs + A* + B* : gestes au compas, visibles en @complet.
+			traces: [arcPA, arcPB, arcA, arcB, Astar, Bstar],
+			traceTags: new Map<string, TraceTag>([
+				[arcPA, 'arc'],
+				[arcPB, 'arc'],
+				[arcA, 'arc'],
+				[arcB, 'arc'],
+				[Astar, 'auxiliary-point'],
+				[Bstar, 'auxiliary-point']
+			]),
+			hiddenSupport: [...support, segmentTrace, Iext1, Iext2]
+		}
+	};
+}
+
 /**
  * Voie sous `@equerre` : tracé direct à l'équerre puis prolongement
  * à la règle.
@@ -1253,9 +1558,13 @@ function buildEquerre(ctx: ChoreographyCtx): ChoreographyResult {
 }
 
 // Mesure |PA| et arc en A : A sert (révélé s'il est caché).
+// P sur la droite : les deux voies basculent sur `buildSurDroite` (A n'y sert pas).
 const arcsEgauxChoreography: ChoreographyFn = (ctx) =>
-	revealHiddenUsedPoints(ctx, ctx.args.ids.slice(1, 2), buildArcsEgaux);
-const rayonLibreChoreography: ChoreographyFn = (ctx) => buildRayonLibre(ctx);
+	isPOnLine(ctx)
+		? buildSurDroite(ctx)
+		: revealHiddenUsedPoints(ctx, ctx.args.ids.slice(1, 2), buildArcsEgaux);
+const rayonLibreChoreography: ChoreographyFn = (ctx) =>
+	isPOnLine(ctx) ? buildSurDroite(ctx) : buildRayonLibre(ctx);
 // Coin de l'équerre sur A : A sert (révélé s'il est caché).
 const equerreChoreography: ChoreographyFn = (ctx) =>
 	revealHiddenUsedPoints(ctx, ctx.args.ids.slice(1, 2), buildEquerre);

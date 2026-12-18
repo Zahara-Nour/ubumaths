@@ -375,7 +375,7 @@ Le moteur **d'avant le DSL** (src/lib/constructions (sans « -v2 »), scripts en
 au format JSON. Le système actuel est `constructions-v2` + `geometry-core`
 ([geometrie/README.md](geometrie/README.md)) ; son convertisseur XML InstrumenPoche → DSL
 (`/constructions/conversion`) est retiré depuis le 2026-12-10. `src/routes/api/constructions/` (liste, création, `[id]`) est l'API de ce système actuel, pas de
-l'ancien. Deux morceaux gardés, déplacés :
+l'ancien ; création et modification y refusent un script DSL vide ou fait d'espaces (400, L165). Deux morceaux gardés, déplacés :
 
 | Morceau                                        | Nouvelle place                               | Utilisé par                                            |
 | ---------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |

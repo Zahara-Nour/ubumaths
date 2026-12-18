@@ -776,7 +776,8 @@ export function judgeSymmetry(
 	const misplacedTraits: Segment[] = [];
 	let overshoot = false;
 	// Segments posés sur une droite image, hors de l'image des segments : « une droite ne
-	// s'arrête pas » si la droite manque, sinon trait de trop (revue : comme sur une demi-droite)
+	// s'arrête pas » si la droite manque, sinon « symétrique pas à sa place »
+	// (SYMMETRY_NOT_IN_PLACE_FEEDBACK ; revue : comme sur une demi-droite)
 	const onLineOnly: Segment[] = [];
 	for (const s of useful) {
 		const c = carrierOf(s);
