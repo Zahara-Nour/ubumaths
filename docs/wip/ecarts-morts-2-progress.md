@@ -45,3 +45,9 @@ M62, M79, M63, M64, M76, M77, M78 (code mort, lot sans décision sauf M63, `docs
 - **M64** : `GROQ_MODEL` retiré (`env.ts`, `.env.example`, `tuteur-ia.md`) ; le modèle reste écrit
   dans `api/chat/+server.ts`.
 - **M63** : non codé, migration destructive (question à David).
+- **M78 (contenus)** : David (2026-12-19) : `streak_*`, `theme_*`, `vip_card_*` retirés (et de
+  `CONTEXT_EXPRESSION_MAP`) ; anecdotes et accueil gardés, ligne dans `futurs-chantiers.md`.
+- **M63** : prod lue : 18 lignes dans `buddy_skins` (6 emplacements par Palotin, images jamais
+  faites), aucune tenue portée. Migration en attente du go de David, sur une branche à part.
+- Revue `code-reviewer` (Sonnet) : rien de bloquant ; doc du tuteur complétée (deux modèles). Note :
+  L101 (suspendu avec le tuteur) parle du réglage `GROQ_MODEL`, retiré ici : à voir par David.
