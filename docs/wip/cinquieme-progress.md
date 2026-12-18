@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, découpage proposé._
+_Mis à jour le 2026-12-18, découpage validé._
 
-- **État** : relevé fait ; découpage de l'année proposé (§ Découpage proposé) · **Prochaine action** : validation 1
-  par David (ordre et structure, puis titres), puis script SQL de création · **En attente de David** : la validation
-  du découpage · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage validé ; script SQL de création prêt (essayé en local, transaction annulée) ·
+  **Prochaine action** : relire la création en prod, noter les ids, puis répartition des points (validation 2) ·
+  **En attente de David** : passer le script de création dans l’éditeur SQL de Supabase · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -40,7 +40,7 @@ Aucun modèle de chapitre `5`. Aucun fichier `scripts/series/chapitres/5-*.json`
 Le BO (`src/lib/server/programmes/transcriptions/cycle-4/5-*.md`) ne donne ni durées ni ordre annuel. Il range
 l'aire du disque (5-052) sous « Représentation de l'espace », avec le volume du cylindre.
 
-## Découpage proposé (2026-12-18, en attente de validation)
+## Découpage validé (David, 2026-12-18 : ordre, structure avec les puissances à part, titres recommandés)
 
 | #   | Période      | Titres proposés (1er = recommandé)                                                                                                       | Contenu du BO                                                                                                       | Pts | Sem. |
 | --- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --- | ---- |
@@ -82,7 +82,7 @@ Raisons de l'ordre :
   (conversions).
 - Géométrie et données intercalées entre les chapitres de nombres.
 
-## Choix de structure (proposés)
+## Choix de structure (validés)
 
 - Relatifs (16 points) coupé en deux : sens et ordre (ch. 2), addition et soustraction (ch. 4).
 - Opérations (15 points) coupé en deux : calculs et priorités (ch. 1), multiples et diviseurs (ch. 5).
