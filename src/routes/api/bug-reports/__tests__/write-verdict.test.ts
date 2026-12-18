@@ -26,10 +26,12 @@ const OTHER_USER_ID = '550e8400-e29b-41d4-a716-446655440002';
 /** Signature PNG (octets magiques) suivie de quelques octets. */
 const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 
-function createLocals(client: unknown) {
+function createLocals(client: unknown, role: 'admin' | 'student' = 'admin') {
 	return {
 		supabase: client,
 		user: { id: USER_ID },
+		// Lu par la garde admin, comme le remplit le hook en prod
+		profile: { id: USER_ID, role },
 		safeGetSession: vi.fn().mockResolvedValue({
 			user: { id: USER_ID },
 			session: { access_token: 'token' }
@@ -323,7 +325,7 @@ describe('POST /api/bug-reports/[reportId]/screenshot', () => {
 				POST({
 					params: { reportId: REPORT_A },
 					request: screenshotRequest(),
-					locals: createLocals(client)
+					locals: createLocals(client, 'student')
 				} as never),
 			403
 		);
@@ -340,7 +342,7 @@ describe('POST /api/bug-reports/[reportId]/screenshot', () => {
 		const response = await POST({
 			params: { reportId: REPORT_A },
 			request: screenshotRequest(),
-			locals: createLocals(client)
+			locals: createLocals(client, 'student')
 		} as never);
 
 		expect(await response.json()).toMatchObject({ success: true });
@@ -356,7 +358,7 @@ describe('POST /api/bug-reports/[reportId]/screenshot', () => {
 				POST({
 					params: { reportId: REPORT_A },
 					request: screenshotRequest(),
-					locals: createLocals(client)
+					locals: createLocals(client, 'student')
 				} as never),
 			403
 		);
@@ -371,7 +373,7 @@ describe('POST /api/bug-reports/[reportId]/screenshot', () => {
 		const response = await POST({
 			params: { reportId: REPORT_A },
 			request: screenshotRequest(),
-			locals: createLocals(client)
+			locals: createLocals(client, 'student')
 		} as never);
 
 		expect(await response.json()).toMatchObject({ success: true });
@@ -385,7 +387,7 @@ describe('POST /api/bug-reports/[reportId]/screenshot', () => {
 		await POST({
 			params: { reportId: REPORT_A },
 			request: screenshotRequest('capture.a/b'),
-			locals: createLocals(client)
+			locals: createLocals(client, 'student')
 		} as never);
 
 		expect(bucket.upload.mock.calls[0]?.[0]).toMatch(

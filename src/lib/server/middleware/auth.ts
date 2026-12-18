@@ -405,6 +405,22 @@ export async function requireAdmin(locals: App.Locals): Promise<AdminAuthResult>
 		throw error(401, 'Non autorisé - Authentification requise');
 	}
 
+	const admin = adminContext(locals);
+	if (admin) return admin;
+
+	// Authenticated, but neither elevated nor a real admin → 403.
+	throw error(403, 'Élévation admin requise');
+}
+
+/**
+ * Le pouvoir admin de la requête, sans lever d'erreur : pour une route ouverte à
+ * tous qui en fait plus pour l'admin (liste de TOUS les signalements, par exemple).
+ * Mêmes règles que `requireAdmin` : mode administration (client admin), puis vrai
+ * compte admin (son propre client) ; sinon, ou sans session, `null`.
+ */
+export function adminContext(locals: App.Locals): AdminAuthResult | null {
+	if (!locals.user) return null;
+
 	// 1) Active step-up elevation wins — use the admin-context client.
 	if (locals.adminElevation?.active && locals.adminSupabase) {
 		return {
@@ -413,11 +429,10 @@ export async function requireAdmin(locals: App.Locals): Promise<AdminAuthResult>
 		};
 	}
 
-	// 3) Genuine admin login → use the caller's own client.
+	// 2) Genuine admin login → use the caller's own client.
 	if (locals.profile?.role === 'admin') {
 		return { supabase: locals.supabase, adminUserId: locals.user.id };
 	}
 
-	// 4) Authenticated, but neither elevated nor a real admin → 403.
-	throw error(403, 'Élévation admin requise');
+	return null;
 }

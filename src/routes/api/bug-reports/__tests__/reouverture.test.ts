@@ -16,6 +16,8 @@ function createLocals(client: unknown) {
 	return {
 		supabase: client,
 		user: { id: ADMIN_ID },
+		// Lu par la garde admin, comme le remplit le hook en prod
+		profile: { id: ADMIN_ID, role: 'admin' },
 		safeGetSession: vi.fn().mockResolvedValue({
 			user: { id: ADMIN_ID },
 			session: { access_token: 'token' }

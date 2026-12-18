@@ -7,6 +7,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
+	adminContext: () => null,
 	requireAuth: vi.fn().mockResolvedValue({
 		user: { id: 'eleve-json' },
 		profile: { id: 'eleve-json', role: 'student' }
