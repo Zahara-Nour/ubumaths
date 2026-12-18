@@ -1,14 +1,14 @@
 ---
 title: Écarts, lot cahier-bilan (V277, V278, L183, D52) — journal
 date: 2026-12-18
-status: en cours
+status: clos
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, ouverture._
+_Mis à jour le 2026-12-18, clôture._
 
-- **État** : les quatre écarts traités sur la branche (tests rouges puis verts, vus à l'écran) ; revue `code-reviewer` (Sonnet) faite, ses 3 défauts de coupe corrigés · **Prochaine action** : PR, `pnpm pr:merger`, barrer V277 V278 L183 D52 au registre · **En attente de David** : rien · **Pièges** : la pastille est en `inline-flex` (texte dans un seul `<span>` intérieur, sinon les espaces autour des formules tombent) ; `markdownToTipTap` ne lit les pastilles qu'avec `curriculumPoints: true` · **Worktree / branche** : `../ubumaths-wt-ecarts-cahier-bilan`, `fix/ecarts-cahier-bilan`
+- **État** : lot fini. PR #4228 mergée ; V277, V278, L183, D52 barrés au registre ; lot `fait` dans `ecarts-lots.md` · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges** : la pastille est en `inline-flex` (texte dans un seul `<span>` intérieur) ; `markdownToTipTap` ne lit les pastilles qu'avec `curriculumPoints: true` · **Worktree / branche** : retirés
 
 ---
 
