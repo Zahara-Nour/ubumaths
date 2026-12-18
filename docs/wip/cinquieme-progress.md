@@ -165,27 +165,28 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 
 `/series-chapitre 5` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
 
-| #   | Chapitre                              | Séries   | Chantier                     |
-| --- | ------------------------------------- | -------- | ---------------------------- |
-| 1   | Priorités opératoires                 | en cours | `series-5e-priorites`        |
-| 2   | Nombres relatifs                      | à faire  | `series-5e-relatifs`         |
-| 3   | Symétrie centrale                     | à faire  | `series-5e-symetrie`         |
-| 4   | Addition et soustraction des relatifs | à faire  | `series-5e-relatifs-calculs` |
-| 5   | Multiples et diviseurs                | à faire  | `series-5e-multiples`        |
-| 6   | Triangles                             | à faire  | `series-5e-triangles`        |
-| 7   | Fractions                             | à faire  | `series-5e-fractions`        |
-| 8   | Proportionnalité et pourcentages      | à faire  | `series-5e-proportionnalite` |
-| 9   | Parallélogrammes                      | à faire  | `series-5e-parallelogrammes` |
-| 10  | Carrés et cubes                       | à faire  | `series-5e-puissances`       |
-| 11  | Calcul littéral                       | à faire  | `series-5e-calcul-litteral`  |
-| 12  | Statistiques et probabilités          | à faire  | `series-5e-statistiques`     |
-| 13  | Équations                             | à faire  | `series-5e-equations`        |
-| 14  | Notion de fonction                    | à faire  | `series-5e-fonctions`        |
-| 15  | Volumes                               | à faire  | `series-5e-volumes`          |
+| #   | Chapitre                              | Séries                                       | Chantier                     |
+| --- | ------------------------------------- | -------------------------------------------- | ---------------------------- |
+| 1   | Priorités opératoires                 | ✅ 20 séries, `5-priorites-operatoires.json` | `series-5e-priorites`        |
+| 2   | Nombres relatifs                      | à faire                                      | `series-5e-relatifs`         |
+| 3   | Symétrie centrale                     | à faire                                      | `series-5e-symetrie`         |
+| 4   | Addition et soustraction des relatifs | à faire                                      | `series-5e-relatifs-calculs` |
+| 5   | Multiples et diviseurs                | à faire                                      | `series-5e-multiples`        |
+| 6   | Triangles                             | à faire                                      | `series-5e-triangles`        |
+| 7   | Fractions                             | à faire                                      | `series-5e-fractions`        |
+| 8   | Proportionnalité et pourcentages      | à faire                                      | `series-5e-proportionnalite` |
+| 9   | Parallélogrammes                      | à faire                                      | `series-5e-parallelogrammes` |
+| 10  | Carrés et cubes                       | à faire                                      | `series-5e-puissances`       |
+| 11  | Calcul littéral                       | à faire                                      | `series-5e-calcul-litteral`  |
+| 12  | Statistiques et probabilités          | à faire                                      | `series-5e-statistiques`     |
+| 13  | Équations                             | à faire                                      | `series-5e-equations`        |
+| 14  | Notion de fonction                    | à faire                                      | `series-5e-fonctions`        |
+| 15  | Volumes                               | à faire                                      | `series-5e-volumes`          |
 
 ## Préparations à revoir
 
 Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs encore incomplets, date.
 
-| Chapitre | Préparation | Ce qui est à revoir |
-| -------- | ----------- | ------------------- |
+| Chapitre                              | Préparation                                                                                                      | Ce qui est à revoir                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1. Priorités opératoires (2026-12-18) | « Calculer avec des parenthèses en 6e » : e0f6b04e ×2, 6ca011c9, 26d4c7c5, bf774c82, 571ca739, 26aceb03 (6e, CM) | rien : les prérequis de 6e existent (parenthèses, distributivité, produits, division par un entier) |

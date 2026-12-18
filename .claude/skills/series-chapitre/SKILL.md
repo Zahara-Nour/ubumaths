@@ -449,6 +449,17 @@ Pièges propres à ces modèles :
   déjà corrigé, puis `git merge -m "chore: fusion de origin/main" origin/main`, push, `pr:merger` (Suites géométriques
   de 1re G, 2026-12-17).
 
+- Formule centrée (`$$…$$`) au milieu d'une phrase (« Pour calculer $$a - b \times c$$, range les étapes… ») : l'aperçu
+  coupe la phrase, « , range les étapes » part seul sur sa ligne. `$$…$$` seulement en fin de phrase ou seule ; sinon
+  `$…$` (Priorités de 5e, 2026-12-18 : 10 énoncés repris après l'aperçu).
+- Essai local, modèle « (essai) » créé en SQL : `created_by` = le **prof** local (`11111111-…`), pas l'admin, sinon
+  `creer-series-chapitre` refuse (« le modèle de chapitre n'appartient pas au professeur »). La copie d'essai ne doit
+  pas être sous un chemin `scripts/series/chapitres/` (même dans le scratchpad) : `--publier` la prend pour le fichier
+  du dépôt et refuse.
+- `main` local en avance d'un commit d'une autre session que le pre-push refuse : mon commit de journal reste bloqué
+  derrière, et `pr:merger` ne met pas `main` à jour (`--ff-only` refusé). Ne rien toucher, prévenir la session
+  (`ListAgents`, `SendMessage`) ; elle retire son commit, puis `git pull --rebase` et `git push` (Priorités de 5e).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, #4234 mergée, rangement et erreurs prévues en prod._
+_Mis à jour le 2026-12-18, après #4237 : chantier clos, journal archivé._
 
-- **État** : #4234 mergée ; `db:migrate` et `update-published-questions --lot priorites-erreurs-5 --publier` lancés par
-  David et vérifiés en prod · **Prochaine action** : après la relecture, `publier-lot.ts --dir
-scripts/questions/5e-series-priorites` (simulation par moi, `--publier` par David, depuis le dépôt principal), puis
-  fichier des séries dans un worktree neuf `../ubumaths-wt-series-5e-priorites-fichier` (générateur
-  `series-5e-priorites-fichier.py`, déjà essayé en local) · **En attente de David** : relecture des 17 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` · **Pièges** : 0 chapitre de classe lié · **Worktree** : aucun.
+- **État** : clos : 17 modèles neufs publiés, 17 modèles repris complétés d'erreurs prévues (186), 20 séries écrites
+  en prod et rattachées au modèle (#4234, #4237) · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre
+5`, ch. 2) · **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (aucune publication
+  tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun.
 
 ---
 
@@ -55,7 +53,7 @@ modèles retenus : 053391dc 091c2784 2250fe9f 2de1b93d 49e31496 5007877e 5561579
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-18)
 
-Données : [`questions/series-5e-priorites-composition.py`](questions/series-5e-priorites-composition.py). Page à
+Données : [`questions/series-5e-priorites-composition.py`](../../wip/questions/series-5e-priorites-composition.py). Page à
 cocher par série : https://claude.ai/artifact/Dt3hmqSHTtBYquvcnz2T5J (capacité `db`).
 
 | Partie                         | Groupes (rangement) · types                                                                                                                          | Séries | À écrire |
@@ -91,7 +89,7 @@ cocher par série : https://claude.ai/artifact/Dt3hmqSHTtBYquvcnz2T5J (capacité
 chaque point est sur ce nœud). Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non
 évaluable) et 3 vrai/faux ; **Méthodes** = choix **simple** de la démarche, sans calcul, ou étapes à ranger ;
 **Applications** = 3 modèles à saisie. Chaque variation a un coup de pouce. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : consigne commune en `exerciseInstruction`
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : consigne commune en `exerciseInstruction`
 (`Calcule.`, `Calcule astucieusement.`), l'énoncé ne garde que la formule. Titres distincts des modèles de la prod
 (grepés le 2026-12-18 : aucun pris). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls
 admin et prof).
@@ -251,3 +249,14 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 17 modèles repris) 
   Vérifié en prod : 17 brouillons, chacun sous son nœud avec son point.
 - `update-published-questions.ts --lot priorites-erreurs-5 --publier` lancé par David : 17 modifiés, relus conformes.
   Vérifié en prod : 17 publiés, 61 cases, **186** erreurs prévues, 0 case à saisie sans erreur.
+
+## Publication et séries (2026-12-18)
+
+- David : « je valide » (relecture des 17 brouillons). `publier-lot.ts` en simulation : 17 passent ; David a lancé
+  `--publier` : 17/17 publiés (statut relu).
+- Fichier `scripts/series/chapitres/5-priorites-operatoires.json` (worktree `series-5e-priorites-fichier`) : simulation
+  contre la prod, 20 séries prêtes, 0 refus ; David a lancé `--publier` : 20 enregistrées, 20 rattachées au modèle,
+  0 publication (aucun chapitre de classe lié). Vérifié en prod : 20 rattachements, 19 séries typées avec notion et
+  partie, 1 de Préparation. #4237 mergée.
+- En route : le `main` local portait un commit non poussé d'une autre session (`series-4e-relatifs`) que le pre-push
+  refusait ; mon commit de journal attendait derrière. Prévenue, la session l'a retiré ; aucun geste de ma part.
