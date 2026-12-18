@@ -86,9 +86,9 @@ const NAMED_FORMULA_REGEX = new RegExp(
 /**
  * `P : -1x+(0)y+(1)z+(0)=0` nettoyé en `P : -x + z = 0`, le nom gardé tel qu'écrit.
  * Lue d'un bloc, la formule devenait `P : (-1)·x…` (le −1 n'était plus un coefficient
- * de tête), `(P)` perdait ses parenthèses et `\\mathcal{P}` la rendait illisible. Seule
- * une RELATION après le nom est concernée ; rien à nettoyer → `null` (lecture d'un bloc,
- * comme avant).
+ * de tête), `(P)` perdait ses parenthèses et `\\mathcal{P}` la rendait illisible. Relation
+ * ou expression après le nom (`P : 1x+0` → `P : x`, écart V272) ; rien à nettoyer → `null`
+ * (lecture d'un bloc, comme avant).
  */
 function cleanNamedFormula(
 	content: string,
@@ -104,7 +104,7 @@ function cleanNamedFormula(
 			genericFunctions,
 			capitalPairs
 		}).ast;
-	if (!ast || ast.type !== 'relation') return null;
+	if (!ast) return null;
 	const cleaned = cleanCoefficientsAst(ast);
 	if (cleaned === ast) return null;
 	return `${name} ${separator} ${toLatex(cleaned, { preserveHoles: true })}`;

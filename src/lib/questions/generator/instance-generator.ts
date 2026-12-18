@@ -40,6 +40,11 @@ import {
 	detectCircularDependencies
 } from '#lib/ubumark/index.ts';
 import { validateTemplate } from '../validators/template-validator';
+import {
+	SHOWN_FUNCTIONS,
+	TEMPLATE_ONLY_FUNCTIONS,
+	unknownFunctionMessage
+} from '#lib/mathAST/parser/custom/tokenizer.ts';
 import { resolveVariables } from './variable-resolver';
 import {
 	resolveMarkdownContent,
@@ -179,6 +184,22 @@ import {
 	impossibleAnswerLatex,
 	isImpossibleExpected
 } from '#lib/questions/impossible-answer.ts';
+
+/** Le nom d'un message « Fonction inconnue » du parseur */
+const UNKNOWN_FUNCTION_NAME = /Fonction inconnue : ([A-Za-z]+)\./;
+
+/**
+ * Message d'erreur d'un modèle : le « Fonction inconnue » du parseur cite aussi les
+ * fonctions que seul un modèle calcule (`factorial`, `binom`, `gcd`, `mod`) ; écart V272.
+ */
+function templateErrorMessage(message: string): string {
+	const name = UNKNOWN_FUNCTION_NAME.exec(message)?.[1];
+	if (name === undefined) return message;
+	return message.replace(
+		unknownFunctionMessage(name),
+		unknownFunctionMessage(name, [...SHOWN_FUNCTIONS, ...TEMPLATE_ONLY_FUNCTIONS])
+	);
+}
 
 // ============================================================================
 // SHARED DEFAULTS MERGING
@@ -786,6 +807,12 @@ function namesAssignedIn(figureSource: string): Set<string> {
  * ```
  */
 export function generateInstance(template: QuestionTemplate, seed?: number): GenerationResult {
+	const result = generateInstanceUnchecked(template, seed);
+	return result.success ? result : { ...result, errors: result.errors.map(templateErrorMessage) };
+}
+
+/** `generateInstance` sans la réécriture des messages d'erreur */
+function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): GenerationResult {
 	try {
 		// 1. Validate template structure
 		const validationErrors = validateTemplate(template);

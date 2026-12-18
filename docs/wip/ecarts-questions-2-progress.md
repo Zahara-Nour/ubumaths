@@ -62,3 +62,9 @@ _Mis à jour le 2026-12-18, après L182._
 ## V254 (2026-12-18)
 
 - `seriesTotals` (`template-review.ts`) compte `effectiveDelay` ; `ParcoursRow.svelte` affiche `effectiveDelay(delay)` ; la `formatSeriesDuration` de `template-review.ts` est retirée, `/dev/modeles` et `ParcoursRow` prennent celle de `series-summary.ts`. Test `template-review-parcours.test.ts › V254`, rouge sans le correctif. Rendu à voir à l'écran en fin de lot.
+
+## V272 (2026-12-18)
+
+- (1) `TEMPLATE_ONLY_FUNCTIONS` (`tokenizer.ts`) ; `unknownFunctionMessage(name, shown)` ; `generateInstance` réécrit le message « Fonction inconnue » de ses erreurs (`templateErrorMessage`, à la sortie : énoncé, variable, tous chemins). `SHOWN_FUNCTIONS`, message élève et Atelier inchangés. Test `fonction-inconnue-modele.test.ts`, rouge sans le correctif.
+- (2) `cleanNamedFormula` (`content-resolver.ts`) accepte une expression après le nom, plus seulement une relation : `P : 1x+0` → `P : x`, `(P) : -1x^2+(1)x` → `(P) : -x^2 + x` (perdait aussi ses parenthèses). `\colon` laissé (décision). Test `clean-coefficients.test.ts › expression après le nom`, rouge sans le correctif.
+- Avant/après sur `data/relecture/` : 0 différence (9 480 tirages). questions + ubumark + parser + atelier + conduite : 30 634 verts.
