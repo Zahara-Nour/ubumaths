@@ -318,6 +318,19 @@ export class NotebookStore {
 	previewMode = $state(false);
 
 	/**
+	 * Carnet sous lequel s'enregistrent les vérifications (checkpoints).
+	 * `null` : le carnet ouvert. Copie d'un élève d'un carnet assigné (V265) :
+	 * le carnet d'origine, pour que le prof suive les vérifications. Posé par
+	 * la page AVANT le chargement.
+	 */
+	checkpointNotebookId = $state<string | null>(null);
+
+	/** Identifiant à utiliser pour les routes `checkpoint-runs`. */
+	get checkpointTargetId(): string | null {
+		return this.checkpointNotebookId ?? this.notebook?.id ?? null;
+	}
+
+	/**
 	 * Verrou d'exécution — carnet d'un ÉLÈVE ouvert par quelqu'un d'autre
 	 * (décision de David, 2026-10-04). Le worker Pyodide est de même origine
 	 * que l'application : le code de l'élève tournerait avec la session du
@@ -954,10 +967,11 @@ export class NotebookStore {
 	 * for every checkpoint cell (✅ Réussi / ❌ Échec / Non vérifié).
 	 */
 	async loadCheckpointRuns(): Promise<void> {
-		if (!browser || !this.notebook) return;
+		const targetId = this.checkpointTargetId;
+		if (!browser || !this.notebook || !targetId) return;
 
 		try {
-			const res = await fetch(`/api/python-notebooks/${this.notebook.id}/checkpoint-runs`);
+			const res = await fetch(`/api/python-notebooks/${targetId}/checkpoint-runs`);
 			if (!res.ok) {
 				console.warn('[NotebookStore] Failed to load checkpoint runs:', res.status);
 				return;
@@ -1066,9 +1080,10 @@ export class NotebookStore {
 			// shouldn't pollute the results dashboard with self-runs, and the
 			// RLS policy would reject the upsert anyway (the teacher is not
 			// a class member of their own notebook).
-			if (browser && this.notebook && !this.previewMode) {
+			const targetId = this.checkpointTargetId;
+			if (browser && targetId && !this.previewMode) {
 				try {
-					await fetch(`/api/python-notebooks/${this.notebook.id}/checkpoint-runs`, {
+					await fetch(`/api/python-notebooks/${targetId}/checkpoint-runs`, {
 						method: 'POST',
 						headers: { 'Content-Type': 'application/json' },
 						body: JSON.stringify({

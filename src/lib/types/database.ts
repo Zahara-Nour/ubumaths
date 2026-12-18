@@ -10517,6 +10517,7 @@ export type Database = {
 					id: string;
 					is_public: boolean | null;
 					is_template: boolean;
+					source_notebook_id: string | null;
 					template_category: string | null;
 					title: string;
 					updated_at: string;
@@ -10530,6 +10531,7 @@ export type Database = {
 					id?: string;
 					is_public?: boolean | null;
 					is_template?: boolean;
+					source_notebook_id?: string | null;
 					template_category?: string | null;
 					title: string;
 					updated_at?: string;
@@ -10542,6 +10544,7 @@ export type Database = {
 					id?: string;
 					is_public?: boolean | null;
 					is_template?: boolean;
+					source_notebook_id?: string | null;
 					template_category?: string | null;
 					title?: string;
 					updated_at?: string;
@@ -10567,6 +10570,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'python_notebooks_source_notebook_id_fkey';
+						columns: ['source_notebook_id'];
+						isOneToOne: false;
+						referencedRelation: 'python_notebooks';
+						referencedColumns: ['id'];
 					}
 				];
 			};

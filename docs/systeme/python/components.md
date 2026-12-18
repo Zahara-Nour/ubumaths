@@ -389,7 +389,7 @@ Vue élève d'un checkpoint. Lit `notebook.getCheckpointStatus(cellId)`, `notebo
 { cell: CheckpointCell, notebook: NotebookStore | null, isReadonly?: boolean }
 ```
 
-Mode-spécifique : `assert` montre le code, `unit_test` liste `function_name(args) → expected`, `variable_check` liste `name == value`. `handleRevealHint()` flip un `$state` local `hintRevealed` (reset auto à `passed`). Auto-collapse de l'indice quand l'élève réussit. La révélation de l'indice est signalée au serveur (`PATCH /api/python-notebooks/<id>/checkpoint-runs/<cellId>/hint-revealed`, silencieux en cas d'échec, ignoré en `previewMode`).
+Mode-spécifique : `assert` montre le code, `unit_test` liste `function_name(args) → expected`, `variable_check` liste `name == value`. `handleRevealHint()` flip un `$state` local `hintRevealed` (reset auto à `passed`). Auto-collapse de l'indice quand l'élève réussit. La révélation de l'indice est signalée au serveur (`PATCH /api/python-notebooks/<id>/checkpoint-runs/<cellId>/hint-revealed`, `<id>` = `notebook.checkpointTargetId` : le carnet d'origine dans la copie d'un élève, V265 ; silencieux en cas d'échec, ignoré en `previewMode`).
 
 20 tests (`__tests__/CheckpointCell.svelte.test.ts`) : rendering 3 modes + status badge + Vérifier button + hint reveal threshold.
 
@@ -425,7 +425,7 @@ Deux sections affichées (Mes templates / Templates partagés, c.-à-d. publics 
 
 Modal pour packager le notebook courant en template. Inputs (titre / description / catégorie texte libre / `is_public`). POST `/api/python-notebooks/[id]/save-as-template` (CRÉE une copie — le notebook source reste utilisable).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-18._
 
 ---
 

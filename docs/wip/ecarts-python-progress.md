@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après #4231._
+_Mis à jour le 2026-12-18, V265 revu et corrigé sur `fix/ecarts-python-v265`, PR pas encore ouverte._
 
-- **État** : #4231 mergée (L173, V286, C57, C59, M71, M72, L169, V263, V261, V262 ; barrés au registre). Reste V265 seul, rien codé.
-- **Prochaine action** : V265 en PR 2, nouveau worktree `../ubumaths-wt-ecarts-python` depuis `origin/main` (branche `fix/ecarts-python-v265`). Tests d'intégration rouges d'abord, puis migration additive, `pnpm db:types`, code ; revues `code-reviewer` + `security-auditor`.
-- **Décisions de David (2026-12-18, « je te suis » sur mes trois recommandations)** : à l'ouverture d'un carnet assigné non verrouillé, l'élève obtient une copie enregistrée à lui (créée la 1re fois, retrouvée ensuite) ; personne ne gagne d'accès (l'élève crée déjà ses carnets, le prof lit déjà ceux de ses élèves, RLS inchangée) ; lien copie ↔ carnet d'origine dans une **colonne** de `python_notebooks` (migration additive, unicité élève + carnet d'origine) ; la copie **compte** dans la limite de 50 carnets (message clair si atteinte). Les checkpoints faits dans la copie s'enregistrent sous le carnet d'origine (suivi du prof, `python-notebook/[id]/results`).
-- **En attente de David** : rien.
-- **Pièges en cours** : unit_test sans test visible → le worker ne répond pas (Zod), délai de 10 s. Après suppression de routes : `FRESH=1 pnpm check:incremental`.
+- **État** : V265 codé, revues faites (code-reviewer : création au survol et présentation, corrigés ; security-auditor : rien de bloquant), vu à l'écran. Migration additive `20261218113209_carnet_copie_eleve.sql`.
+- **Prochaine action** : #4238 ouverte ; CI verte → `pnpm pr:merger 4238`, puis `db:migrate` depuis la branche mergée.
+- **En attente de David** : rien. Nuance d'accès tranchée le 2026-12-18 (voir journal).
+- **Décisions de David (2026-12-18)** : copie à l'élève à l'ouverture d'un carnet assigné non verrouillé ; RLS inchangée ; colonne, unique élève + origine ; compte dans les 50 ; vérifications sous le carnet d'origine.
+- **Pièges** : le `load` tourne au survol d'un lien (préchargement) : jamais d'écriture dedans, la copie se crée par POST. La route PUT exige `metadata.created_at/updated_at`. « Non enregistré » dès l'ouverture : V316, hors lot.
+- **Worktree** : `../ubumaths-wt-ecarts-python`, branche `fix/ecarts-python-v265`.
 
 ## Journal
 
@@ -26,3 +27,6 @@ _Mis à jour le 2026-12-18, après #4231._
 - V263, routes supprimées, V261 (paquets chargés avant la validation, délai suspendu pendant le chargement), V262 (worker arrêté et relancé au délai) faits. Vu dans Chrome (port 5177) : « Téléchargement de Python… » ; boucle infinie arrêtée avec le message, puis `print` qui répond.
 - Revue sécurité : rien de bloquant ; M1 noté dans L209, F1 inscrit en L210, F3 (schémas Zod sans usage) retiré. Revue de code : file du carnet après relance, exécution coupée par une validation bloquée, faux positifs de L169 sur appel imbriqué, double relance de la case Python (`onStuck` retiré), test réel V262 rendu autonome : corrigés. Message d'arrêt complété : « Python a redémarré : les variables précédentes sont effacées. »
 - #4231 mergée. Décisions V265 consignées dans « Reprendre ici ».
+- V265 (PR 2) : tests d'intégration rouges sans la migration (7/8, colonne absente), verts avec (8/8) ; tests de la page (serveur) et du store rouges puis verts. Vu à l'écran (base locale, port 5177) : redirection vers la copie, enregistrement, vérification « Réussi » gardée à la réouverture, « 01 Élève : 3 essais » dans les résultats du prof, message des 50 carnets. Corrigé en route : dates du carnet dans la copie (la route PUT les exige), message des 50 carnets mis en forme comme les autres bandeaux. V316 inscrit (« Non enregistré » dès l'ouverture, hors lot).
+- Revues V265. code-reviewer : (1) la copie était créée dans le `load`, qui tourne au survol d'un lien (préchargement « hover » de `app.html`) → création déplacée dans `POST /api/python-notebooks/[id]/student-copy`, appelé par la page ; vu à l'écran : survol = 0 copie, clic = 1 copie, réouverture = la même ; (2) `/present` du carnet d'origine → renvoi vers celui de la copie (la présentation n'enregistre ni ne lit les vérifications, `previewMode`) ; (5) plusieurs assignations : lecture seule dès qu'une l'est ; (8) limite atteinte entre comptage et insertion → `limit`. Limites voulues (copie figée, modifiable après perte d'accès, consigne réécrivable) écrites dans la doc. security-auditor : rien de bloquant ; suppression par le prof testée sous sa session ; nuance d'accès posée à David (copie gardée après perte d'accès) ; policy restrictive sur `source_notebook_id` non retenue (aucun gain, l'élève ne vise que ses propres vérifications).
+- **David valide (2026-12-18) mes trois recommandations** : (1) l'élève garde sa copie quand il perd l'accès au carnet (assignation retirée, classe quittée, carnet supprimé) : c'est son travail, le contenu du prof il l'a déjà vu ; (2) assignation passée en lecture seule après coup : la copie reste modifiable (figer des copies = chantier « rendu » à part) ; (3) plusieurs assignations du même carnet : lecture seule dès qu'une l'est.
