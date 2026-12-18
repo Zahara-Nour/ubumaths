@@ -1,0 +1,442 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs",
+		"point": "4-003"
+	},
+	"title": "Calculer un enchaînement d'opérations avec des relatifs",
+	"description": "Calculer (−a) + b × (−c), (−a + b) × (−c), (−a) × b − c × (−d), (−p) ÷ b × (−c) ; erreurs prévues : priorités, signes, − (−) lu comme −, de droite à gauche",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$(-{{a}}) + {{b}} \\times (-{{c}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b!=c", "a*(c+1)!=2*b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a-b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-a)*(-c)}}",
+							"message": "Tu as calculé de gauche à droite sans respecter les priorités : la multiplication passe avant l'addition.",
+							"label": "de gauche à droite"
+						},
+						{
+							"answer": "{{eval:-a+b*c}}",
+							"message": "Tu t'es trompé sur le signe d'un produit : revois la règle des signes.",
+							"label": "signe du produit"
+						},
+						{
+							"answer": "{{eval:-a+b-c}}",
+							"message": "Tu as additionné au lieu de multiplier.",
+							"label": "× lu comme +"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant l'addition.",
+					"$$\\begin{align} (-{{a}}) + {{b}} \\times (-{{c}}) &= (-{{a}}) + (-{{eval:b*c}}) \\\\ &= {{eval:-a-b*c}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par la multiplication, avec la règle des signes."
+		},
+		{
+			"statement": "$$(-{{a}} + {{b}}) \\times (-{{c}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "b*(c-1)!=2*a*c", "a*(c-1)!=2*b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b-a)*(-c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a-b*c}}",
+							"message": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier.",
+							"label": "parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:(a-b)*(-c)}}",
+							"message": "Tu t'es trompé sur un signe : la parenthèse et le facteur sont-ils de même signe ou de signes contraires ?",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:a*c+b}}",
+							"message": "Tu n'as multiplié qu'un seul terme de la parenthèse.",
+							"label": "un seul terme multiplié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, puis le produit avec la règle des signes.",
+					"$$\\begin{align} (-{{a}} + {{b}}) \\times (-{{c}}) &= ({{eval:b-a}}) \\times (-{{c}}) \\\\ &= {{eval:(b-a)*(-c)}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par ce qui est entre parenthèses."
+		},
+		{
+			"statement": "$$(-{{a}}) \\times {{b}} - {{c}} \\times (-{{d}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b+c*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b-c*d}}",
+							"message": "Tu as lu « − (−…) » comme « − » : soustraire un nombre négatif revient à ajouter son opposé.",
+							"label": "− (−) lu comme −"
+						},
+						{
+							"answer": "{{eval:a*b+c*d}}",
+							"message": "Tu t'es trompé sur le signe du premier produit : un seul de ses facteurs est négatif.",
+							"label": "signe du premier produit"
+						},
+						{
+							"answer": "{{eval:(a*b+c)*d}}",
+							"message": "Tu as calculé de gauche à droite sans respecter les priorités : les deux produits passent avant la soustraction.",
+							"label": "de gauche à droite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord les deux produits, puis la soustraction.",
+					"$$\\begin{align} (-{{a}}) \\times {{b}} - {{c}} \\times (-{{d}}) &= (-{{eval:a*b}}) - (-{{eval:c*d}}) \\\\ &= -{{eval:a*b}} + {{eval:c*d}} \\\\ &= {{eval:-a*b+c*d}} \\end{align}$$"
+				]
+			},
+			"hint": "Calcule chaque produit avec la règle des signes, puis la soustraction."
+		},
+		{
+			"statement": "$$(-{{p}}) \\div {{b}} \\times (-{{c}}) = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:b*c*m}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*c*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Tu as calculé de droite à gauche : à priorité égale, on calcule de gauche à droite, donc la division d'abord.",
+							"label": "de droite à gauche"
+						},
+						{
+							"answer": "{{eval:-c*c*m}}",
+							"message": "Tu t'es trompé sur le signe : il y a deux nombres négatifs dans ce calcul.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:-c*m}}",
+							"message": "Tu as oublié la dernière multiplication.",
+							"label": "dernière multiplication oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Division et multiplication ont la même priorité : on va de gauche à droite.",
+					"$$\\begin{align} (-{{p}}) \\div {{b}} \\times (-{{c}}) &= (-{{eval:c*m}}) \\times (-{{c}}) \\\\ &= {{eval:c*c*m}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par la division."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -14",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["-14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé de gauche à droite sans respecter les priorités : la multiplication passe avant l'addition.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite sans respecter les priorités : la multiplication passe avant l'addition."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu t'es trompé sur le signe d'un produit : revois la règle des signes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé sur le signe d'un produit : revois la règle des signes."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as additionné au lieu de multiplier.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné au lieu de multiplier."
+			}
+		},
+		{
+			"description": "Réponse juste : 8",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu t'es trompé sur un signe : la parenthèse et le facteur sont-ils de même signe ou de signes contraires ?",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé sur un signe : la parenthèse et le facteur sont-ils de même signe ou de signes contraires ?"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as multiplié qu'un seul terme de la parenthèse.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié qu'un seul terme de la parenthèse."
+			}
+		},
+		{
+			"description": "Réponse juste : -2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as lu « − (−…) » comme « − » : soustraire un nombre négatif revient à ajouter son opposé.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu « − (−…) » comme « − » : soustraire un nombre négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu t'es trompé sur le signe du premier produit : un seul de ses facteurs est négatif.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé sur le signe du premier produit : un seul de ses facteurs est négatif."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé de gauche à droite sans respecter les priorités : les deux produits passent avant la soustraction.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite sans respecter les priorités : les deux produits passent avant la soustraction."
+			}
+		},
+		{
+			"description": "Réponse juste : 18",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"c": "3",
+				"m": "2",
+				"p": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé de droite à gauche : à priorité égale, on calcule de gauche à droite, donc la division d'abord.",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"c": "3",
+				"m": "2",
+				"p": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de droite à gauche : à priorité égale, on calcule de gauche à droite, donc la division d'abord."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu t'es trompé sur le signe : il y a deux nombres négatifs dans ce calcul.",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"c": "3",
+				"m": "2",
+				"p": "12"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé sur le signe : il y a deux nombres négatifs dans ce calcul."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié la dernière multiplication.",
+			"variationIndex": 3,
+			"variables": {
+				"b": "2",
+				"c": "3",
+				"m": "2",
+				"p": "12"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière multiplication."
+			}
+		}
+	]
+}

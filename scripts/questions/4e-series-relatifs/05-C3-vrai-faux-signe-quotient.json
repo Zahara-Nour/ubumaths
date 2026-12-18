@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > quotient",
+		"point": "4-002"
+	},
+	"title": "Cours : signe d'un quotient de relatifs, vrai ou faux",
+	"description": "Vrai ou faux : quotient de deux négatifs, (−ab) ÷ b, même règle que le produit",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le quotient de deux nombres négatifs est un nombre positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux nombres de même signe ont un quotient **positif** : $(-12) \\div (-3) = 4$."
+				]
+			},
+			"hint": "Essaie avec $(-12) \\div (-3)$."
+		},
+		{
+			"statement": "$(-{{p}}) \\div {{b}} = {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:a*b}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-{{p}}$ et ${{b}}$ sont de signes contraires : le quotient est **négatif**.",
+					"$(-{{p}}) \\div {{b}} = -{{a}}$"
+				]
+			},
+			"hint": "Quel est le signe du quotient ?"
+		},
+		{
+			"statement": "Le quotient de deux nombres relatifs suit la même règle des signes que leur produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Même signe : positif ; signes contraires : négatif, pour le produit comme pour le quotient."
+				]
+			},
+			"hint": "Compare $(-12) \\times 3$ et $(-12) \\div 3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"p": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"p": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
