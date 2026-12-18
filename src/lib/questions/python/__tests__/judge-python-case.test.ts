@@ -179,14 +179,12 @@ describe('judgePythonCase — erreurs', () => {
 		);
 	});
 
-	it('boucle sans fin (délai du fil principal) : « ne s’arrête pas », le worker est signalé bloqué', async () => {
-		const onStuck = vi.fn();
+	it('boucle sans fin (délai du fil principal) : « ne s’arrête pas »', async () => {
 		const { exec } = executor([new Error("Délai d'exécution dépassé")]);
-		expect(await judgePythonCase(CODE, ATTENDU, exec, { onStuck })).toEqual({
+		expect(await judgePythonCase(CODE, ATTENDU, exec)).toEqual({
 			juste: false,
 			message: 'Ton programme ne s’arrête pas : vérifie la condition de ta boucle.'
 		});
-		expect(onStuck).toHaveBeenCalledOnce();
 	});
 
 	it('délai dépassé rendu par le worker : même message', async () => {

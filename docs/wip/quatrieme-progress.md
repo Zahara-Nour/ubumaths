@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18 : répartition validée, migration en PR._
+_Mis à jour le 2026-12-18 : points répartis en prod, chapitres prêts pour `/series-chapitre`._
 
-- **État** : 15 modèles `4` en prod ; répartition des points validée ; migration
-  `20261218060249_chapter_template_points_4e.sql` écrite (simulée en prod : 82 points, 0 sans chapitre) ·
-  **Prochaine action** : `security-auditor`, PR, `pnpm check:migrations --pr <n>`, merge, `db:migrate`, puis
-  vérifier en prod (7 · 6 · 4 · 5 · 4 · 7 · 6 · 5 · 9 · 4 · 4 · 5 · 4 · 8 · 4) · **En attente de David** : rien ·
-  **Pièges en cours** : modèles en `draft`, liés à aucune classe · **Worktree / branche** :
-  `../ubumaths-wt-chapitres-4e`, `feat/chapitres-4e-points`.
+- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés (PR #4225, `db:migrate` par
+  David) ; aucun chapitre n'a encore de séries · **Prochaine action** : `/series-chapitre 4`, chapitre 1
+  (relatifs) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -131,7 +129,9 @@ n'est pas liée.
 Validée par David (« oui »), avec la question d'accès : personne ne gagne ni ne perd de lecture (les liens ne
 sont lisibles que par l'auteur des modèles et l'admin). Migration `20261218060249_chapter_template_points_4e.sql` :
 simulée en prod (lecture seule, 82 points, 0 sans chapitre), jouée dans une transaction annulée sur la pile de
-test (rien à relier).
+test (rien à relier). `security-auditor` sans finding bloquant. PR #4225 mergée ; `db:migrate` passé par David le
+2026-12-18 (avec `20261218061845_fiche_policies_sans_collegue`, d'une autre session) ; vérifié en prod : 82 points
+reliés, 0 sans modèle (7 · 6 · 4 · 5 · 4 · 7 · 6 · 5 · 9 · 4 · 4 · 5 · 4 · 8 · 4).
 
 Rubriques entières → chapitre : Opérations sur les relatifs et son automatisme → 1 · Parallélogrammes et
 translations → 3 · Puissances → 5 · Fonctions → 6 · Racine carrée → 7 · Statistiques → 9 · Probabilités → 14 ·
@@ -162,23 +162,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries  | Chantier                    |
-| --- | ----------------------------- | ------- | --------------------------- |
-| 1   | Relatifs                      | à faire | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | à faire | `series-4e-fractions`       |
-| 3   | Translation                   | à faire | `series-4e-translation`     |
-| 4   | Inverse et division           | à faire | `series-4e-inverse`         |
-| 5   | Puissances                    | à faire | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | à faire | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | à faire | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | à faire | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | à faire | `series-4e-statistiques`    |
-| 10  | Équations                     | à faire | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | à faire | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
-| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
+| #   | Chapitre                      | Séries   | Chantier                    |
+| --- | ----------------------------- | -------- | --------------------------- |
+| 1   | Relatifs                      | en cours | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | à faire  | `series-4e-fractions`       |
+| 3   | Translation                   | à faire  | `series-4e-translation`     |
+| 4   | Inverse et division           | à faire  | `series-4e-inverse`         |
+| 5   | Puissances                    | à faire  | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | à faire  | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | à faire  | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | à faire  | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | à faire  | `series-4e-statistiques`    |
+| 10  | Équations                     | à faire  | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | à faire  | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | à faire  | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire  | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire  | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire  | `series-4e-espace`          |
 
 ## Préparations à revoir
 

@@ -6,6 +6,7 @@
 <script lang="ts">
 	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import Calculator from '#lib/components/calculator/Calculator.svelte';
+	import { resolve } from '$app/paths';
 </script>
 
 <SeoHead
@@ -18,5 +19,17 @@
 	class="flex h-[calc(100dvh-5rem)] min-h-[28rem] flex-col px-4 py-3 [@media(max-height:500px)]:h-dvh [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:py-2"
 >
 	<h1 class="sr-only">Calculatrice</h1>
-	<Calculator />
+	<div class="min-h-0 flex-1">
+		<Calculator />
+	</div>
+	<!-- Upsilon n'est plus dans la barre latérale : on le retrouve d'ici (masqué sur écran bas) -->
+	<p
+		class="shrink-0 pt-2 text-center text-xs text-muted-foreground [@media(max-height:500px)]:hidden"
+	>
+		Une autre calculatrice :
+		<a
+			href={resolve('/(public)/upsilon')}
+			class="underline underline-offset-2 hover:text-foreground">le simulateur Upsilon</a
+		>
+	</p>
 </div>

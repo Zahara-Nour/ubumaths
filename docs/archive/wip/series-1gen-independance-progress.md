@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, rangement appliqué en prod (#4223 mergée, `db:migrate` par David)._
+_Mis à jour le 2026-12-18, chantier clos (PR du fichier #4232 mergée)._
 
-- **État** : 7 brouillons créés et rangés en prod (nœuds et points vérifiés) · **Prochaine action** : relecture
-  par David dans `/dev/modeles?noeud=1_GEN&statut=draft` (les 7 seuls brouillons du niveau), puis `publier-lot`
-  et `update-published-questions --lot series-1gen-independance` par David (dépôt principal), puis le fichier
-  des séries (worktree `series-1gen-independance-fichier`) · **En attente de David** : la relecture
-  · **Pièges** : P1 restreint aux décimaux courts ; 5 des 6 publiés sont `1_SPE` seuls · **Worktree** : aucun.
+- **État** : 19 séries en prod, fichier `1_GEN-independance.json` sur `main` ; 7 modèles neufs publiés ; erreurs
+  prévues de 6 publiés · **Prochaine action** : aucune (ch. 6 : `/series-chapitre 1_GEN`) · **En attente de
+  David** : rien · **Pièges** : le modèle de chapitre n'a aucun chapitre de classe lié · **Worktree** : aucun.
 
 ---
 
@@ -39,7 +37,7 @@ ou de variable aléatoire), un problème sur les jeux de hasard du BO.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-17)
 
-Données : [`questions/series-1gen-independance-composition.py`](questions/series-1gen-independance-composition.py)
+Données : [`questions/series-1gen-independance-composition.py`](../../wip/questions/series-1gen-independance-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/1SkmnjeLzkHdPs8Dtm6WoR (capacité `db`).
 
@@ -82,7 +80,7 @@ Lot `scripts/questions/1gen-series-independance/`, générateur `docs/wip/questi
 Tous `grades: ['1_GEN']`, **un point** chacun, sur son nœud (lu en base : 009, 012, 047 sur « indépendance » ; 010,
 011, 046 sur « épreuves indépendantes successives »). Titres grepés en prod : aucun pris (les voisins publiés sont
 « Indépendance de deux événements », « Tester l'indépendance… », « Répéter une épreuve de Bernoulli »). Règles
-d'énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : phrase à trou, consigne de la liste fermée en
+d'énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : phrase à trou, consigne de la liste fermée en
 `exerciseInstruction`, « évènement » (graphie du BO de 1re G), ni loi ni schéma de Bernoulli, ni variable aléatoire,
 n ⩽ 4. Cases choix et vrai/faux : pas d'erreur prévue (outil n° 124), le piège de chaque option va dans la
 correction. Cases à saisir : trois erreurs prévues par case, **passées par script sur tous les tirages** (aucune
@@ -135,16 +133,26 @@ générateur), après le « oui ».
 - 2026-12-17 : « je valide » de David (les quatre) ; écart D56 inscrit ; phase 0 du lot (7 neufs) et des erreurs
   prévues (6 publiés) proposées.
 - 2026-12-17 : « oui » de David à la phase 0. Lot `scripts/questions/1gen-series-independance/` (générateur
-  [`questions/series-1gen-independance.py`](questions/series-1gen-independance.py)) : 7 modèles, specs vertes
+  [`questions/series-1gen-independance.py`](../../wip/questions/series-1gen-independance.py)) : 7 modèles, specs vertes
   (79), `create-questions` simulé contre la prod (7 à créer, aucun refus d'énoncé), essai en base locale et aperçu
   admin (`pnpm voir`, 0 erreur de console). Écarts à la phase 0 : P1 a 5 variations (le QCM en deux : toutes justes,
   au moins une juste) ; QCM à 3 ou 5 réponses et contrôle à 10 ou 20 % de pièces défectueuses, car un décimal exact
   de 6 chiffres (1/64 = 0,015625 ; 0,135375) est jugé « forme non optimale » ; titres des deux cartes suivis de
   « (carte) ».
 - 2026-12-17 : lot d'erreurs `scripts/questions/1gen-series-independance-erreurs/` (générateur
-  [`questions/series-1gen-independance-erreurs.py`](questions/series-1gen-independance-erreurs.py), lot
+  [`questions/series-1gen-independance-erreurs.py`](../../wip/questions/series-1gen-independance-erreurs.py), lot
   `series-1gen-independance` d'`update-published-questions.ts`) : 60 erreurs prévues, chacune passée sur tous les
   tirages ; gardes `{{if}}` en entiers (2f4f4ae0 v1 et v2, 36010981 « ni A ni B », 4bd92a32 k = 5, 82e6baff c = 5,
   fe6f5606). Contrôle : seuls `expectedErrors` et les specs changent. Simulation : 6 cibles, specs vertes sur le
   fichier, rouges sur la prod (preuve). Restent sans erreur prévue deux variations **non retenues** : 22332630 v2,
   82e6baff v1.
+- 2026-12-18 : PR du lot #4219 mergée ; 7 brouillons créés en prod par David (worktree de rangement) ; migration
+  `20261218055024_questions_1_series_independance_rangement_tags` (#4223), `db:migrate` par David, rangement vérifié
+  (nœuds et points) ; relecture validée (« je valide ») ; `publier-lot` (7/7) et `update-published-questions`
+  (6/6, relus conformes) par David.
+- 2026-12-18 : fichier `scripts/series/chapitres/1_GEN-independance.json` (générateur
+  [`questions/series-1gen-independance-fichier.py`](../../wip/questions/series-1gen-independance-fichier.py)) : 19 séries,
+  164 items (160 questions + 4 cartes). Simulation prod sans refus ; essai local (18 séries, la série « Deux épreuves
+  indépendantes · Cours » ôtée de la copie : 56a8a031 absent en local), relance sans écriture, page prof 0 erreur de
+  console. `--publier` par David : 19 enregistrées, 19 rattachées ; vérifié en prod (18 typées avec notion et
+  partie, 1 en Préparation). PR #4232. Aucune Préparation d'un autre niveau à compléter (la 1re G n'en précède aucun).

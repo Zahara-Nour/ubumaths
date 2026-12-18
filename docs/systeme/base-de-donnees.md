@@ -598,6 +598,11 @@ _Vérifié le 2026-12-13._
   coquilles, le passage à une autre version de l'exercice (ADR 0044), et les cascades (fiche ou
   version supprimées). Seuls les comptes connectés (`anon`, `authenticated`) sont gardés : le rôle
   service et les migrations (scripts de contenu qui écrivent des fiches publiées) ne le sont pas.
+- **Lecture des lignes et sections** (`Users can view worksheet exercises` / `… sections`,
+  dernière définition `20261218061845`) : l'auteur de la fiche, l'admin, l'élève (la version et la
+  déclinaison de son affectation). La branche « fiche publiée d'un prof du même établissement » est
+  retirée (M68) : morte depuis la fin du partage entre profs (`20260618093000`), la policy de
+  `worksheets` ne montrant au prof que ses fiches.
   Test : `tests/integration/versions-fiche-lignes-figees.test.ts`.
   Un **exercice cité par une version prête d'une fiche publiée ne se supprime pas** (écart L144,
   `20261205104313`, déclencheur `exercises_guard_cited_by_ready_version`, SECURITY DEFINER, BEFORE

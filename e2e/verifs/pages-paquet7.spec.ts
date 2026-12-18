@@ -871,7 +871,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 	test.skip(() => projectName() !== 'ordi-chrome', 'PDF : même fichier quel que soit l’écran');
 	test.afterAll(effacerFiches);
 
-	test('#2581, #2582 — « English » dans « Langue d’impression » : l’aperçu passe en anglais, l’avertissement des exercices non traduits apparaît, « Telecharger » propose Titre_EN.pdf ; la fiche reste en français pour ses élèves', async ({
+	test('#2581, #2582 — « English » dans « Langue d’impression » : l’aperçu passe en anglais, l’avertissement des exercices non traduits apparaît, « Télécharger » propose Titre_EN.pdf ; la fiche reste en français pour ses élèves', async ({
 		page
 	}) => {
 		const fiche = await ficheEnPartieTraduite();
@@ -880,7 +880,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		// En français d'abord : pas d'avertissement, le PDF porte le nom du titre
 		await expect(page.getByText(/sortira? en français/)).toHaveCount(0);
-		const francais = await savePdf(page, 'Telecharger', 'pages7-fiche-fr.pdf');
+		const francais = await savePdf(page, 'Télécharger', 'pages7-fiche-fr.pdf');
 		expect(suggestedNames.get(francais)).toBe(`${fiche.fichier}.pdf`);
 		const textFr = pdfText(francais).join('\n');
 		const valeurFr = /double de (\d{3})/.exec(textFr)?.[1];
@@ -895,14 +895,14 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await expect(page.getByText('1 exercice sortira en français').locator('..')).toContainText(
 			`${workerPrefix()} exercice B`
 		);
-		await expect(page.getByRole('button', { name: 'Telecharger' })).toBeEnabled({
+		await expect(page.getByRole('button', { name: 'Télécharger', exact: true })).toBeEnabled({
 			timeout: 90_000
 		});
 		const apres = await page
 			.locator('svg')
 			.evaluateAll((els) => els.map((e) => e.outerHTML.length).join());
 		expect(apres, 'l’aperçu a été refait').not.toBe(avant);
-		const anglais = await savePdf(page, 'Telecharger', 'pages7-fiche-en.pdf');
+		const anglais = await savePdf(page, 'Télécharger', 'pages7-fiche-en.pdf');
 		expect(suggestedNames.get(anglais), 'nom du PDF anglais').toBe(`${fiche.fichier}_EN.pdf`);
 		const textEn = pdfText(anglais).join('\n');
 		expect(textEn).toContain('Find the double of');
@@ -933,7 +933,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await login(page, TEACHER.email, TEACHER.password);
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
-		await expect(page.getByRole('button', { name: 'Telecharger' })).toBeEnabled({
+		await expect(page.getByRole('button', { name: 'Télécharger', exact: true })).toBeEnabled({
 			timeout: 90_000
 		});
 		const telechargement = page.waitForEvent('download', { timeout: 360_000 });
@@ -1010,8 +1010,8 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		await page.getByRole('tab', { name: 'Lot' }).click();
-		await expect(page.getByText('2 eleves', { exact: true })).toBeVisible();
-		await expect(page.getByText('Aucun eleve disponible')).toHaveCount(0);
+		await expect(page.getByText('2 élèves', { exact: true })).toBeVisible();
+		await expect(page.getByText('Aucun élève disponible')).toHaveCount(0);
 		const langue = page.getByRole('combobox', { name: "Langue d'impression du lot", exact: true });
 		await expect(langue).toBeVisible();
 		await langue.click();
@@ -1020,7 +1020,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 			page.getByRole('tabpanel', { name: 'Lot' }).getByText('1 exercice sortira en français')
 		).toBeVisible();
 
-		const lot = page.getByRole('button', { name: 'Generer pour tous les eleves' });
+		const lot = page.getByRole('button', { name: 'Générer pour tous les élèves' });
 		await expect(lot).toBeEnabled({ timeout: 90_000 });
 		const telechargement = page.waitForEvent('download', { timeout: 240_000 });
 		await lot.click();
@@ -1039,7 +1039,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		expect(pdfText(cible).join('\n')).toMatch(/double of \d{3}/);
 	});
 
-	test('#2581 — onglet « Lot » d’une fiche affectée à personne : « Aucun eleve disponible »', async ({
+	test('#2581 — onglet « Lot » d’une fiche affectée à personne : « Aucun élève disponible »', async ({
 		page
 	}) => {
 		const fiche = await ficheEnPartieTraduite();
@@ -1047,6 +1047,6 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		await page.getByRole('tab', { name: 'Lot' }).click();
-		await expect(page.getByText('Aucun eleve disponible')).toBeVisible();
+		await expect(page.getByText('Aucun élève disponible')).toBeVisible();
 	});
 });

@@ -30,7 +30,8 @@ import type { DebugSnapshot, DebugPauseReason } from '../debug/types';
  *
  * Features:
  * - No persistent context (contextId = undefined)
- * - State reset between executions
+ * - Runs in Pyodide's global namespace: variables survive between runs
+ *   (no isolated context, see docs/systeme/python/worker.md)
  * - Simple execution model suitable for quick code experiments
  *
  * Note: This executor handles the worker communication and state.
@@ -51,14 +52,6 @@ export class PlaygroundExecutor extends BasePythonExecutor {
 	 */
 	getContextId(): string | undefined {
 		return undefined;
-	}
-
-	/**
-	 * Whether this executor uses persistent context.
-	 * Playground mode does not persist state between runs.
-	 */
-	isPersistentContext(): boolean {
-		return false;
 	}
 
 	/**

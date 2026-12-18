@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, à l'ouverture._
+_Mis à jour le 2026-12-18. Lot clos, journal archivé._
 
-- **État** : les 10 écarts sont vérifiés dans le code et tous encore vrais (détail ci-dessous). V256 est rangé avec le tuteur suspendu, sans code. Phase 0 posée à David pour V255, V273, M68 et L208.
-- **Prochaine action** : PR 1 sans question (C46, C48, L157, L158, L160) ; puis V255 et V273 une fois la phase 0 tranchée.
-- **En attente de David** : la phase 0 (V255, V273), la question d'accès de M68 et le choix pour L208.
-- **Pièges** : M68 est une migration (policies de `worksheet_exercises` et `worksheet_sections`) : question d'accès en miroir tranchée par David avant le SQL. L208 touche 36 scripts.
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-3`, branche `fix/ecarts-fiches-3`.
+- **État** : lot `fiches-3` fini. PR 1 #4226 (L157, L158, L160, C46, C48) et PR 2 #4229 (V255, V273, M68) mergées ; migration `20261218061845` en prod (passée par le `db:migrate` de la session `quatrieme`, avec la sienne ; `migration list --linked` : rien en attente). L208 clos (faux), V256 dans « Suspendus » (tuteur). Écarts barrés au registre.
+- **Prochaine action** : aucune. **En attente de David** : rien (code en prod au prochain `deploy:prod`).
+- **Worktrees / branches** : retirés par `pnpm pr:merger`.
 
 ## Journal
 
@@ -39,3 +37,17 @@ _Mis à jour le 2026-12-18, à l'ouverture._
 2. **V273** : compilation du PDF en échec → seulement un toast « Erreur lors de la generation du PDF ». Proposé : un encadré rouge dans la carte « Génération PDF » avec le message de l'erreur et « Réessayer », comme l'encadré d'échec du chargement ; accents remis sur les textes relevés.
 3. **M68** (question d'accès en miroir) : « qui ne pourra plus lire ce qu'il lisait ? » → personne : un prof ne voit déjà pas la fiche d'un collègue (`Users can view worksheets`), donc ni ses exercices ni ses sections. Proposé : migration qui réécrit les deux policies sans la branche « même établissement ».
 4. **L208** : 36 vieux scripts de création de fiches ne marchent plus s'ils sont relancés. (a) les corriger tous ; (b) une ligne en tête de chacun, « ne se relance plus, modèle : `scripts/create-evaluation-suites-1spe.ts` », et clore. Recommandé : (b).
+
+### 2026-12-18 : phase 0 tranchée, PR 2
+
+David : « oui » aux quatre recommandations (V255 crochets tels quels ; V273 encadré + « Réessayer » + accents ; M68 retrait, personne ne perd d'accès ; L208 (b)).
+
+- **V255** : `escapeTypstBrackets` pour la consigne d'affectation. Le gabarit « Fiche élève » ne pose pas `{{instructions}}` (consigne rendue par `renderDocumentPreamble`, déjà échappée par L140) : seuls Standard et Contrôle étaient touchés. Test sur ces deux styles (rouge avant).
+- **V273** : état `compileError` (remis à zéro à chaque génération), encadré `role="alert"` dans l'onglet Aperçu, « Réessayer » → `generatePreview`. Accents remis sur tous les textes visibles de `PdfPreview.svelte` et sur deux toasts de `WorksheetHeader.svelte`. Tests client (`PdfPreview-echec-compilation`, rouge avant) ; tests client et e2e qui cherchaient « Telecharger », « Apercu », « Generer pour tous les eleves », « Aucun eleve disponible » mis d'accord ; « Télécharger » cherché exactement (sinon « Tout télécharger (.zip) » répond aussi).
+- **M68** : migration `20261218061845_fiche_policies_sans_collegue` (policies réécrites sans la branche, rollback commenté). Test `fiche-policies-sans-collegue.test.ts` : la branche absente, l'auteur lit toujours, rollback éprouvé (il remet la branche : c'est la preuve rouge). Un cas « collègue » est impossible à créer : la base refuse un second compte prof. Tests d'intégration voisins (versions de fiche, anon) : 593 verts.
+- **L208 : faux, clos sans code.** Le déclencheur `worksheet_line_default_version` (20261203192014) remplit encore `worksheet_version_id` (version de la section, sinon la dernière) et `line_id` (l'id) ; le service n'est pas gardé par VF012. Vérifié par l'insert du test de M68 et par `versions-fiche-socle.test.ts` (point 2). Les lignes d'avertissement de (b) n'ont donc pas lieu d'être. `scripts/evaluations/creer.ts` (`pnpm evaluation:creer`) marche donc aussi.
+
+### 2026-12-18 : PR 2 ouverte, go de David
+
+- Revues (`code-reviewer` Opus, `security-auditor` Opus) : aucun bloquant. Corrigés : `pages-paquet7.spec.ts` cherchait « 2 eleves » ; accents de la liste de l'onglet Lot et de `PdfSvgView` ; cas admin ajouté au test de M68. Doc : `base-de-donnees.md` (lecture des lignes et sections).
+- PR #4229, CI verte (21 contrôles). David : go pour merger et `db:migrate` (M68).

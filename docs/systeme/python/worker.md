@@ -161,7 +161,7 @@ Aucun package tiers n'est préchargé. Avant chaque `execute`, le worker :
    - `matplotlib` → `setupMatplotlib()` (backend AGG, helpers `_chiphre_get_plot_base64`, suppression warning)
    - `plotly` → `setupPlotly()` (helpers `_chiphre_get_plotly_json`, `_chiphre_check_plotly_result`)
 
-`loadedPackages` est cumulatif sur la durée de vie du worker : un 2e `execute` qui importe NumPy ne recharge rien. Ce chargement a lieu avant `execute` et `debug-start` ; `validate-exercise` n'y passe pas.
+`loadedPackages` est cumulatif sur la durée de vie du worker : un 2e `execute` qui importe NumPy ne recharge rien. Ce chargement a lieu avant `execute`, `debug-start` et `validate-exercise` (code de l'élève, puis `reference_code` d'un `reference_solution` ; V261). Pendant une validation, le main thread suspend le délai de l'exercice le temps du chargement (`packages-loading` → délai de 60 s, `PACKAGE_LOAD_TIMEOUT_MS`), puis le réarme en entier à `packages-loaded` (`armValidationTimeout`, `base-executor.svelte.ts`).
 
 _Vérifié le 2026-12-08._
 
@@ -274,7 +274,7 @@ Discriminée sur `kind` (5 valeurs) :
 | `variable_check`     | `runVariableCheckBehavior`     | Exécute le code dans un namespace neuf et lit les variables nommées, comparaison via `validation/variable-compare.ts` (récursif, type-strict pour scalaires).                                                                                                                                                                                                                      |
 | `reference_solution` | `runReferenceSolutionBehavior` | Test différentiel : compare l'élève contre une solution de référence cachée sur des cas fixes (`runOneFixedRefCase`) + cas générés aléatoirement (`runOneGeneratorRefCase`, seed reproductible, refixée juste avant l'appel de la référence et avant celui de l'élève : un programme qui tire au hasard voit les mêmes nombres des deux côtés). Args deep-copy avant chaque appel. |
 
-**Tests cachés** (`hidden: true`) : la fonction `redactIfHidden` efface `input` / `expected` / `actual` / `diff` avant `postMessage`. Les fields ne traversent jamais la frontière worker → main.
+**Tests cachés** (`hidden: true`) : la fonction `redactIfHidden` efface `input` / `expected` / `actual` / `diff` avant `postMessage` et remplace l'éventuel `error` par « Erreur pendant un test caché. » : la valeur attendue vit dans l'espace où tourne le code de l'élève, qui pouvait la renvoyer dans son message d'erreur (L173). Les fields ne traversent jamais la frontière worker → main.
 
 **Isolation** : en mode exercice, chaque validation tourne dans un `dict()` Python neuf, détruit à la fin. Exception, le mode **checkpoint de notebook** (`contextId` présent) : la validation emprunte le namespace persistant du contexte (sans le détruire), sans ré-exécuter le code, et refuse les modes `output`, `reference_solution` et les `ast_requirements` (résultat `valid: false` avec `error`).
 
@@ -301,10 +301,10 @@ Le main thread ne parle **pas** directement au worker. Une classe abstraite `Bas
 
 Deux concrétisations :
 
-| Classe               | `getContextId()`           | `isPersistentContext()` | Consommateur                                                        |
-| -------------------- | -------------------------- | ----------------------- | ------------------------------------------------------------------- |
-| `PlaygroundExecutor` | `undefined`                | `false`                 | `pythonStore`, `ExerciseForm`, page exercice, `python-case-runtime` |
-| `NotebookExecutor`   | `'notebook_' + notebookId` | `true`                  | Une instance par notebook ouvert                                    |
+| Classe               | `getContextId()`           | Consommateur                                                        |
+| -------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `PlaygroundExecutor` | `undefined`                | `pythonStore`, `ExerciseForm`, page exercice, `python-case-runtime` |
+| `NotebookExecutor`   | `'notebook_' + notebookId` | Une instance par notebook ouvert                                    |
 
 → **Détails complets (API, hooks, état réactif, décisions de design)** : [`executor-pattern.md`](executor-pattern.md).
 
@@ -315,7 +315,7 @@ _Vérifié le 2026-12-08._
 ## Sécurité
 
 - **Sandboxing** : le worker est isolé thread + pas de DOM + pas d'accès réseau Python (Pyodide bloque `urllib`, `requests`, `socket`) (non vérifié le 2026-12-08).
-- **Watchdog 30 s** : `executionTimeout` worker-side + watchdog main-side `TIMEOUT_MS + TIMEOUT_BUFFER_MS`.
+- **Watchdog 30 s** : `executionTimeout` worker-side + watchdog main-side `TIMEOUT_MS + TIMEOUT_BUFFER_MS`. Au délai (message `timeout`, watchdog main-side, ou délai d'une validation), le main thread **arrête le worker et en lance un neuf** (`restartWorker`, `base-executor.svelte.ts` ; V262) : l'élève lit « Ton programme tourne depuis plus de 30 secondes : il a été arrêté (boucle infinie ?). Python a redémarré : les variables précédentes sont effacées. » ; variables perdues, Python rechargé, contexte du carnet recréé par `onPyodideReady`. Une exécution ordinaire coupée par la relance due à une validation bloquée reçoit « Python a redémarré (une vérification ne répondait plus) : relance ton programme. ». Le carnet abandonne sa file (« Tout exécuter ») quand Python n'est plus prêt (`notebookStore.executeCell`).
 - **Zod strict** : tout message non conforme est ignoré (loggé en warn).
 - **Redaction** : tests cachés expurgés au niveau du worker avant `postMessage`.
 - **Isolation namespace** : validation d'exercice = dict Python neuf à chaque validation (anti-contamination par effet de bord global), sauf en mode checkpoint de notebook.
@@ -326,7 +326,7 @@ _Vérifié le 2026-12-08._
 
 ## Limites connues
 
-- **Cancellation imparfaite** : Pyodide ne propose pas d'interrupt fiable. `cancel` cesse de traiter les messages liés à l'`id` annulé mais le code Python continue de tourner jusqu'au prochain await ou jusqu'au timeout.
+- **Cancellation imparfaite** : Pyodide ne propose pas d'interrupt fiable sans `SharedArrayBuffer` (en-têtes COOP/COEP sur tout le site, écartés le 2026-12-18). `cancel` cesse de traiter les messages liés à l'`id` annulé mais le code Python continue de tourner jusqu'au prochain await ; une boucle sans fin n'est arrêtée qu'au délai, en relançant le worker (V262).
 - **Lazy-load synchrone à l'exécution** : si l'élève importe un gros package pour la première fois, la 1re exécution paye le coût (~1-3 s pour NumPy, ~2-3 s pour Matplotlib ; non vérifié le 2026-12-08).
 - **Pas de FS persistant** : `pyodide.FS` est en mémoire, vidé à la fin de la session (comportement de Pyodide, non vérifié le 2026-12-08).
 - **Stdin** : aucun support `input()` côté playground (les exercices passent par `args` ou variables, jamais stdin interactif ; non vérifié le 2026-12-08).

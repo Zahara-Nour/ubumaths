@@ -185,7 +185,7 @@ async function teacherPdf(page: Page, worksheetId: string, options: { saveAs: st
 		await expect(kind).toBeVisible({ timeout: 8_000 });
 	}).toPass({ timeout: 90_000 });
 	await pick(page, /^PDF à générer/, /^Fiche\s*(✓)?$/);
-	return savePdf(page, 'Telecharger', options.saveAs);
+	return savePdf(page, 'Télécharger', options.saveAs);
 }
 
 async function openEditor(page: Page, id: string): Promise<void> {
@@ -887,7 +887,7 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 		const easy = page.getByRole('checkbox', { name: 'Lecture facilitée' });
 		await expect(easy).not.toBeChecked();
 		await easy.check();
-		const pdf = await savePdf(page, 'Telecharger', `p9-prof-easy-${test.info().project.name}.pdf`);
+		const pdf = await savePdf(page, 'Télécharger', `p9-prof-easy-${test.info().project.name}.pdf`);
 		expect(fontNames(pdf).filter((f) => !/^Luciole/i.test(f))).toEqual([]);
 		expect(fontNames(pdf).some((f) => /Luciole.*Math/i.test(f))).toBe(true);
 		// Rien n'est enregistré pour personne : le réglage de l'élève reste éteint

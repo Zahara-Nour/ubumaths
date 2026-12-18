@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-18, phases 0 validées, lots en écriture._
 
-- **État** : composition validée par David (2026-12-18) ; phases 0 du lot (17 neufs) et des erreurs prévues (17
-  repris) proposées · **Prochaine action** : après le « oui », worktree `../ubumaths-wt-series-5e-priorites`,
-  générateur du lot, puis celui des erreurs prévues · **En attente de David** : les deux phases 0 · **Pièges** :
-  0 chapitre de classe lié (aucune publication tant qu'une classe n'est pas liée) · **Worktree** : aucun encore.
+- **État** : phases 0 validées (« je valide ») ; lot des 17 neufs et lot des erreurs prévues des 17 repris en
+  écriture dans le worktree · **Prochaine action** : vérifier les deux lots (`question:specs`, simulations), essai
+  local, PR · **En attente de David** : rien · **Pièges** : 0 chapitre de classe lié · **Worktree** :
+  `../ubumaths-wt-series-5e-priorites`, branche `feat/series-5e-priorites` ; générateurs
+  `docs/wip/questions/series-5e-priorites.py` et `series-5e-priorites-erreurs.py`.
 
 ---
 

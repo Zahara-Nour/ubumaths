@@ -388,7 +388,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 ### Composants (`src/lib/components/python/debug/`)
 
-`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `LoopIndicator` (rendu par `DebugPanel`, mais `loops` reste vide en settrace V1), `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
+`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
 
 ### Progression
 
@@ -398,7 +398,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 ### Dette / suites (settrace V1)
 
-- **Indicateur de boucle** (`LoopIndicator`) : `loops` vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
+- **Indicateur de boucle** : retiré (M72) ; le champ `loops` des instantanés reste dans le protocole, toujours vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
 - **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` (un `debug-step` par pas, `PlaygroundExecutor.recordDebugSession`) — optimisable en un message `debug-record`.
 
 _Vérifié le 2026-12-08._
@@ -460,7 +460,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 ### Tests cachés
 
-Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et l'éventuel `error` (`redactIfHidden`, `validation-core/runners.ts`). Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
+Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et, en cas de plantage, un message neutre « Erreur pendant un test caché. » (`redactIfHidden`, `validation-core/runners.ts`) : le message d'origine pouvait porter ce que le code de l'élève y mettait, la valeur attendue comprise (L173). Limite connue : la config de validation, tests cachés compris, part dans la page de l'élève (seul `solution_code` est retiré par `GET /api/python-exercises/[id]`) ; des tests vraiment secrets demandent une correction côté serveur. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
 
 ### Soumissions
 
@@ -472,7 +472,7 @@ Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. 
 
 Le verdict est calculé **côté navigateur** (Pyodide) : il n'est pas re-vérifié côté serveur (la re-vérification, phase 1b, a été abandonnée et ses objets SQL supprimés par `20261016103000_python_recheck_supprime.sql`).
 
-Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
+Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de la personne connectée (jamais celles de ses élèves pour un prof) (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
 
 ### Mastery automatique (Bloc B)
 
@@ -490,17 +490,17 @@ Les tags d'un exercice Python vivent dans la jonction unifiée `resource_tags` (
 
 ### Endpoints
 
-| Endpoint                                        | Action                                                                            |
-| ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| `POST /api/python-exercises`                    | Créer (teacher)                                                                   |
-| `GET /api/python-exercises`                     | Lister (filtres : level, tags, is_public, author_id, pagination)                  |
-| `GET/PUT/DELETE /api/python-exercises/[id]`     | Auteur full ; autres : sans `solution_code` (RLS + strip API)                     |
-| `POST /api/python-exercises/[id]/assign`        | Assigner classe ou élève (due_date, max_attempts)                                 |
-| `POST /api/python-exercises/[id]/submit`        | Soumettre solution (mode assigné OU libre si `is_public: true`)                   |
-| `GET /api/python-exercises/[id]/my-submissions` | Soumissions de l'élève (RLS filtre : student → ses propres ; teacher → vue large) |
-| `GET /api/python-exercises/[id]/results`        | Résultats agrégés (teacher)                                                       |
-| `GET /api/python-exercises/mastery`             | Mastery globale de l'élève sur tous les exos                                      |
-| `GET /api/python-exercises/[id]/mastery`        | Mastery de l'élève sur un exo                                                     |
+| Endpoint                                        | Action                                                                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/python-exercises`                    | Créer (teacher)                                                                                                                              |
+| `GET /api/python-exercises`                     | Lister (filtres : level, tags, is_public, author_id, pagination)                                                                             |
+| `GET/PUT/DELETE /api/python-exercises/[id]`     | Auteur full ; autres : sans `solution_code` (RLS + strip API)                                                                                |
+| `POST /api/python-exercises/[id]/assign`        | Assigner classe ou élève (due_date, max_attempts)                                                                                            |
+| `POST /api/python-exercises/[id]/submit`        | Soumettre solution (mode assigné OU libre si `is_public: true`)                                                                              |
+| `GET /api/python-exercises/[id]/my-submissions` | Soumissions de la personne connectée seulement (`student_id = user.id`, prof compris : la RLS du prof rend aussi celles de ses élèves, V286) |
+| `GET /api/python-exercises/[id]/results`        | Résultats agrégés (teacher)                                                                                                                  |
+| `GET /api/python-exercises/mastery`             | Mastery globale de l'élève sur tous les exos                                                                                                 |
+| `GET /api/python-exercises/[id]/mastery`        | Mastery de l'élève sur un exo                                                                                                                |
 
 ### Sécurité
 
@@ -596,9 +596,9 @@ l'auteur en `reference_code`), `generator` réduit au tuple des arguments de l'e
 demandée, `uses_loop` pour `boucle`, `no_print` pour `sans print`) et syntaxe au premier appel
 seulement ; arrêt au premier essai raté. Aucun changement du worker ni de ses comparaisons. Le
 message cite l'essai tel que l'auteur l'a écrit (`seuil(2) : ta fonction rend 0, on attendait 1.`) ;
-erreurs de syntaxe courantes traduites. Boucle sans fin : le délai du fil principal
-(`timeout_ms` 5 s + 5 s de marge) rend la main mais le worker reste bloqué dans la boucle — le
-runtime le détruit et en crée un autre (`onStuck`). Pas d'autocomplétion dans l'éditeur de la case.
+erreurs de syntaxe courantes traduites. Boucle sans fin : au délai du fil principal
+(`timeout_ms` 5 s + 5 s de marge), l'exécuteur relance lui-même son worker (V262) ; le runtime
+garde le même exécuteur. Pas d'autocomplétion dans l'éditeur de la case.
 Jamais côté serveur : la case n'entre dans aucun contrôle noté. Test avec le vrai Pyodide :
 `src/lib/questions/python/__tests__/judge-python-case-real.svelte.test.ts` (motif `*-real`, hors CI
 ordinaire).
@@ -660,15 +660,13 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 
 ### Endpoints
 
-| Endpoint                         | Action                                  |
-| -------------------------------- | --------------------------------------- |
-| `POST /api/python-files`         | Créer fichier                           |
-| `GET /api/python-files`          | Lister (mes fichiers + assignés)        |
-| `GET/PUT/DELETE /[id]`           | CRUD                                    |
-| `POST/DELETE/GET /[id]/assign`   | Assigner à des classes, retirer, lister |
-| `GET /api/python-files/students` | Vue enseignant des fichiers étudiants   |
+| Endpoint                 | Action                           |
+| ------------------------ | -------------------------------- |
+| `POST /api/python-files` | Créer fichier                    |
+| `GET /api/python-files`  | Lister (mes fichiers + assignés) |
+| `GET/PUT/DELETE /[id]`   | CRUD                             |
 
-Aucune interface n'appelle `/assign` ni `/students` aujourd'hui (API seule) : seule l'interface élève des fichiers assignés (`PythonFileManager`) existe.
+Les routes `/[id]/assign` et `/students`, que rien n'appelait, ont été supprimées (L173, décision de David du 2026-12-18) : aucun écran ne permet d'assigner un fichier ; l'onglet élève des fichiers assignés (`PythonFileManager`) lit les assignations existantes par `GET /api/python-files?includeAssigned=true`.
 
 ### UI
 

@@ -131,7 +131,7 @@
 	const handleLogout = submitLogoutForm;
 </script>
 
-<header class="border-b border-border bg-background shadow-sm">
+<header class="border-b border-border bg-background">
 	<div class="flex h-16 items-center gap-4 px-4">
 		<!-- Hamburger menu - visible only on mobile (md:hidden) -->
 		<button
@@ -179,7 +179,15 @@
 					</a>
 				</div>
 			{:else}
-				<Button href="/auth/login" size="sm" variant="destructive" aria-label="Se connecter">
+				<!-- Contour dans la couleur d'accent ; texte en couleur normale (l'orange en texte serait
+					 trop peu contrasté sur fond clair) -->
+				<Button
+					href="/auth/login"
+					size="sm"
+					variant="outline"
+					class="border-primary hover:border-primary hover:bg-primary/10"
+					aria-label="Se connecter"
+				>
 					<LogIn class="h-4 w-4 sm:mr-2" />
 					<span class="hidden sm:inline">Connexion</span>
 				</Button>
