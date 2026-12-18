@@ -96,7 +96,7 @@ depuis la séance. Le prof voit, à côté de chaque travail enregistré, combie
 Une fiche citée dans un encadré **Évaluation** est un **sujet** : elle reste cachée aux élèves
 (ni lien, ni nom, partout où elle est citée) jusqu'à la fin du cours de la dernière séance qui la
 cite. Ensuite, l'élève la lit avec sa correction. Un sujet n'est jamais distribué, et le site refuse
-de l'ouvrir à une classe avant l'heure.
+de le distribuer avant l'heure, par toutes les voies (cahier, « Distribuer », chapitre).
 
 **Le programme** : le prof y lit les points du programme officiel de chaque niveau (page
 « Programme », en liste, en carte ou en BO). Chaque séance compte les points qu'elle travaille :
@@ -219,8 +219,7 @@ faire.
   caché (pas la fiche).
 - Au registre des écarts : formules d'un point en LaTeX brut dans les pastilles (V277), deux
   pastilles identiques une fois coupées (D52), pastille automatique absente d'une référence en
-  partie en gras (V278), sujet d'évaluation encore distribuable par « Distribuer » ou par un
-  chapitre (L190, L191, D53), Entrée en fin de séance parfois sans effet (E107), deux « Ajouter au
+  partie en gras (V278), fiche déjà distribuée puis désignée comme sujet (D53), Entrée en fin de séance parfois sans effet (E107), deux « Ajouter au
   cahier de texte » simultanés sur la même séance (L192).
 - Le tableau du bloc « Je vérifie que j'ai compris » n'est pas prévu au-delà de ~150 élèves dans
   une classe.
@@ -634,7 +633,9 @@ Publier une fiche dans un chapitre la **distribue** immédiatement à la classe 
 retire du chapitre mais **garde l'affectation** (l'élève la retrouve dans « Mon travail »).
 L'affectation créée désigne la **dernière version prête** de la fiche au moment de la publication
 ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md), Q7), et sa **déclinaison principale**
-(`mainWorksheetTrackId`).
+(`mainWorksheetTrackId`). Une fiche **sujet d'une évaluation pas encore passée** ne se publie pas
+(message montré au prof, `UnreleasedAssessmentError`) : la garde vit dans
+`distributeWorksheetToClass`, par où passent aussi le cahier et le raccourci (L191).
 Détails : [fiches-et-pdf.md](fiches-et-pdf.md) et le chantier
 [publication progressive](../wip/publication-progressive-progress.md).
 
@@ -953,11 +954,16 @@ publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distr
 ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
 `tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
 
-Une fiche **ordinaire** désignée comme sujet ne s'ouvre à aucune classe avant son heure :
-« L'ouvrir à la classe » et le raccourci « Ajouter au cahier de texte » la refusent (400, message
-montré au prof) tant que `is_unreleased_assessment_worksheet` (prof/admin, booléen seul) répond
-vrai ; lecture en échec → refus (500). Après l'évaluation, l'ouverture redevient possible (L188).
-Tests : `tests/integration/sujet-evaluation-pas-encore-passe.test.ts`.
+Une fiche **ordinaire** désignée comme sujet ne se distribue à personne avant son heure :
+« L'ouvrir à la classe », le raccourci « Ajouter au cahier de texte », « Distribuer » (classe ou
+élèves choisis, programmée comprise), l'activation d'un brouillon et la publication dans un
+chapitre la refusent (400, message montré au prof) tant que `is_unreleased_assessment_worksheet`
+(prof/admin, booléen seul) répond vrai ; lecture en échec → refus (500). Une distribution en
+**brouillon** reste permise (elle n'atteint personne). Après l'évaluation, tout redevient possible
+(L188, L190, L191 ; phase 0 du 2026-12-18). Tests :
+`tests/integration/sujet-evaluation-pas-encore-passe.test.ts`,
+`chapter-worksheet-publish-distributes.test.ts`, `sujet-evaluation.test.ts` des deux routes de
+distribution.
 
 _Vérifié le 2026-12-12._
 

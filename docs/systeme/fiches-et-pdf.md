@@ -213,8 +213,6 @@ cahier ; un sujet d'évaluation n'y apparaît qu'une fois l'évaluation passée,
   de la base).
 - Le lot de copies par élève peut sortir incomplet sans le dire si la liste d'une classe ne se lit
   pas.
-- Une fiche choisie comme sujet d'une évaluation à venir peut encore être distribuée ou publiée dans
-  un chapitre : ses élèves la verraient avant l'évaluation.
 - À l'écran (pas sur le PDF), quelques blocs placés dans une liste numérotée ne s'affichent pas
   (citation, associer, trous, tortue, calcul, robot, labyrinthe) ; aucune fiche n'en contient
   aujourd'hui.
@@ -459,6 +457,10 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   première). Le PATCH accepte une classe au plus et retire avant d'ajouter : passer d'une classe à
   des élèves choisis, ou l'inverse, est permis. Tests :
   `tests/integration/distribution-une-classe.test.ts`, `distribution-une-classe-api.test.ts`.
+  Une fiche **sujet d'une évaluation pas encore passée** (encadré Évaluation du cahier) ne se
+  distribue pas : le POST actif et le passage d'un brouillon à actif par le PATCH sont refusés
+  (400, message montré au prof) ; le brouillon reste permis (L190, voir
+  [cours-et-chapitres.md](cours-et-chapitres.md)).
 - **Travail à faire de la classe** : le bouton « Ajouter au cahier de texte » de l'en-tête de la
   page d'une fiche publiée (ni sujet ni examen) écrit la ligne du cahier qui la cite, et peut
   l'ouvrir à la classe ; voir [cours-et-chapitres.md](cours-et-chapitres.md) § cahier de texte.

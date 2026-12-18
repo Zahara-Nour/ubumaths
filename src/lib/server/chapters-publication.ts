@@ -23,6 +23,10 @@ import { latestReadyWorksheetVersionId } from './worksheets/worksheet-version.ts
 import { mainWorksheetTrackId } from './worksheets/worksheet-track.ts';
 import { openChapterBlocklyRow, HIDDEN_ON_PUBLISH_ERROR } from './chapter-blockly.ts';
 import { openExerciseToClass } from './journal-homework-exercises.ts';
+import {
+	isUnreleasedAssessmentWorksheet,
+	UnreleasedAssessmentError
+} from './journal-assessments.ts';
 import type { Database } from '#lib/types/database.ts';
 import { chapterIdOf, type ChapterContentType } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -354,6 +358,19 @@ export async function distributeWorksheetToClass(
 
 	if (dejaDistribuees!.has(worksheetId)) {
 		return { distributed: false, error: null };
+	}
+
+	// Sujet d'un encadré Évaluation pas encore passé : distribué, ses élèves le liraient avant
+	// l'évaluation (L188, L191). Toutes les voies passent ici : publication dans un chapitre,
+	// « L'ouvrir à la classe », « Ajouter au cahier de texte ». Lecture en échec → refus.
+	let unreleased: boolean;
+	try {
+		unreleased = await isUnreleasedAssessmentWorksheet(supabase, worksheetId);
+	} catch {
+		return { distributed: false, error: new Error('Distribution impossible') };
+	}
+	if (unreleased) {
+		return { distributed: false, error: new UnreleasedAssessmentError() };
 	}
 
 	// Créée en BROUILLON d'abord, activée en dernier.

@@ -35,6 +35,10 @@ import {
 	isOneClassViolation,
 	targetError
 } from '#lib/server/worksheets/assignment-target.ts';
+import {
+	isUnreleasedAssessmentWorksheet,
+	UNRELEASED_ASSESSMENT_REFUSAL
+} from '#lib/server/journal-assessments.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/+server');
 
@@ -290,7 +294,7 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 		// Verify user is the creator
 		const { data: assignment, error: fetchError } = await locals.supabase
 			.from('worksheet_assignments')
-			.select('id, created_by, worksheet_id')
+			.select('id, created_by, worksheet_id, status')
 			.eq('id', assignmentId)
 			.single();
 
@@ -300,6 +304,20 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 
 		if (assignment.created_by !== user.id && profile.role !== 'admin') {
 			throw error(403, 'Modification de cette affectation non autorisée');
+		}
+
+		// Activer un brouillon, c'est distribuer : un sujet d'encadré Évaluation pas encore passé
+		// serait lu avant l'évaluation (L190). Une distribution déjà active se modifie comme avant.
+		if (updateData.status === 'active' && assignment.status !== 'active') {
+			const unreleased = await isUnreleasedAssessmentWorksheet(
+				locals.supabase,
+				assignment.worksheet_id
+			).catch(() => {
+				throw error(500, 'Impossible de vérifier la fiche à distribuer');
+			});
+			if (unreleased) {
+				throw error(400, UNRELEASED_ASSESSMENT_REFUSAL);
+			}
 		}
 
 		// La version demandée : prête, de la fiche de l'affectation (ADR 0050, A13), vérifiée avant

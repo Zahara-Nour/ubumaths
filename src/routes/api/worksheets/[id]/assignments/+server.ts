@@ -34,6 +34,10 @@ import {
 	assignmentGroupsSchema,
 	writeAssignmentGroups
 } from '#lib/server/worksheets/assignment-groups.ts';
+import {
+	isUnreleasedAssessmentWorksheet,
+	UNRELEASED_ASSESSMENT_REFUSAL
+} from '#lib/server/journal-assessments.ts';
 
 /** Des groupes pour plusieurs classes, ou pour des élèves choisis */
 const GROUPS_ONE_CLASS_MESSAGE = 'Les groupes se règlent pour une seule classe à la fois';
@@ -341,6 +345,19 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 		// Verify worksheet is published
 		if (worksheet.status !== 'published') {
 			throw error(400, 'La fiche doit être publiée avant d’être distribuée');
+		}
+
+		// Sujet d'un encadré Évaluation pas encore passé : distribuée, ses élèves la liraient
+		// avant l'évaluation (L190, même règle que L188). Un brouillon n'atteint personne : permis.
+		if (data.status === 'active') {
+			const unreleased = await isUnreleasedAssessmentWorksheet(locals.supabase, worksheetId).catch(
+				() => {
+					throw error(500, 'Impossible de vérifier la fiche à distribuer');
+				}
+			);
+			if (unreleased) {
+				throw error(400, UNRELEASED_ASSESSMENT_REFUSAL);
+			}
 		}
 
 		// Verify all classes exist and user has access to them
