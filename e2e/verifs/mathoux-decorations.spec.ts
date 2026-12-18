@@ -767,19 +767,34 @@ test.describe('#1704 décorations de panse', () => {
 		await expect(part(napping, 'bonnet'), 'en sieste : bonnet de nuit').toHaveCount(1);
 
 		// Six Mathoux, dont des races à motif (marbré, croissant) : la décoration vient APRÈS le motif dans le dessin
-		const all = await bornMathoux(E14);
-		const raceOf = await page.locator('section[aria-labelledby^="race-"]').evaluateAll((sections) =>
-			sections.flatMap((section) => {
-				const race = section.querySelector('header p')?.textContent?.trim() ?? '';
-				return [...section.querySelectorAll('li')]
-					.filter((li) => li.querySelector('svg[data-stage]:not([data-silhouette])'))
-					.map((li) => ({
-						race,
-						notion: li.querySelector('p.text-xs')?.textContent?.trim() ?? ''
-					}));
-			})
-		);
 		const priority = ['le Marbré de Bedonstan', 'le Lunaire de Patatovie'];
+		const readRaces = () =>
+			page.locator('section[aria-labelledby^="race-"]').evaluateAll((sections) =>
+				sections.flatMap((section) => {
+					const race = section.querySelector('header p')?.textContent?.trim() ?? '';
+					return [...section.querySelectorAll('li')]
+						.filter((li) => li.querySelector('svg[data-stage]:not([data-silhouette])'))
+						.map((li) => ({
+							race,
+							notion: li.querySelector('p.text-xs')?.textContent?.trim() ?? ''
+						}));
+				})
+			);
+		let all = await bornMathoux(E14);
+		let raceOf = await readRaces();
+		// Le décor du db:neuf change d'un remplissage à l'autre (nuit du 2026-12-18 : aucun Lunaire
+		// chez eleve14) : une race voulue absente, on en fait naître un Mathou (remis par l'`afterAll`)
+		const absent = priority.filter(
+			(race) => !all.some((m) => raceOf.find((r) => r.notion === m.notionName)?.race === race)
+		);
+		if (absent.length > 0) {
+			for (const race of absent) {
+				expect(await giveMathouOfRace(E14, race), `${race} : une branche et une notion`).toBe(true);
+			}
+			await chatterie(page);
+			all = await bornMathoux(E14);
+			raceOf = await readRaces();
+		}
 		const ranked = all
 			.map((m) => ({ m, race: raceOf.find((r) => r.notion === m.notionName)?.race ?? '' }))
 			.sort((x, y) => Number(priority.includes(y.race)) - Number(priority.includes(x.race)));
