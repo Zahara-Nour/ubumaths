@@ -2,7 +2,7 @@
 	/**
 	 * Debug Panel Container Component
 	 *
-	 * Main container that combines VariablesPanel, CallStackPanel, and LoopIndicator.
+	 * Main container that combines VariablesPanel and CallStackPanel.
 	 * Only visible when debugging is active.
 	 */
 
@@ -11,7 +11,6 @@
 	import VariablesPanel from './VariablesPanel.svelte';
 	import VariablesHistory from './VariablesHistory.svelte';
 	import CallStackPanel from './CallStackPanel.svelte';
-	import LoopIndicator from './LoopIndicator.svelte';
 	import MemoryDiagramView from './MemoryDiagramView.svelte';
 	import RecursionTreeView from './RecursionTreeView.svelte';
 	import { cn } from '#lib/utils.ts';
@@ -53,7 +52,6 @@
 	let locals = $derived(currentSnapshot?.callStack[0]?.locals ?? []);
 	let globals = $derived(currentSnapshot?.globals ?? []);
 	let callStack = $derived(currentSnapshot?.callStack ?? []);
-	let loops = $derived(currentSnapshot?.loops ?? []);
 	let heap = $derived(debugStore.currentHeap);
 
 	/**
@@ -127,9 +125,6 @@
 				<span class="text-sm text-green-600 dark:text-green-400">Exécution terminée</span>
 			{/if}
 		</div>
-
-		<!-- Loop indicator (shown at top when active) -->
-		<LoopIndicator {loops} />
 
 		<!-- View mode toggle -->
 		<div class="flex items-center gap-2">

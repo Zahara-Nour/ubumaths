@@ -73,9 +73,6 @@ class TestExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
 	}
-	isPersistentContext(): boolean {
-		return false;
-	}
 	protected onExecutionComplete(duration: number): void {
 		this.completedDurations.push(duration);
 	}

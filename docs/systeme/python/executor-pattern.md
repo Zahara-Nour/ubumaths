@@ -50,8 +50,6 @@ _Vérifié le 2026-12-08._
    │                     │           │                     │
    │ getContextId()      │           │ getContextId()      │
    │   → undefined       │           │   → "notebook_<id>" │
-   │ isPersistentContext │           │ isPersistentContext │
-   │   → false           │           │   → true            │
    │                     │           │                     │
    │ Hooks debug         │           │ resetKernel(): clear│
    │   → debugStore      │           │   namespace via     │
@@ -118,7 +116,6 @@ isReady, isExecuting, isLoading, hasError, hasOutput, isLoadingPackages: boolean
 | Méthode                                       | Rôle                                                                   |
 | --------------------------------------------- | ---------------------------------------------------------------------- |
 | `getContextId(): string \| undefined`         | `undefined` → namespace éphémère ; string → namespace persistant nommé |
-| `isPersistentContext(): boolean`              | Drapeau d'information : aucun code de production ne le lit             |
 | `onExecutionComplete(duration: number): void` | Hook fin OK                                                            |
 | `onExecutionError(message, line?): void`      | Hook erreur d'exécution                                                |
 
@@ -154,9 +151,6 @@ Implémentation pour exécution isolée (pas de contexte nommé : `contextId` ab
 export class PlaygroundExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
-	}
-	isPersistentContext(): boolean {
-		return false;
 	}
 
 	protected onExecutionComplete(_duration: number): void {}
@@ -212,9 +206,6 @@ export class NotebookExecutor extends BasePythonExecutor {
 
 	getContextId(): string {
 		return this.notebookContextId;
-	}
-	isPersistentContext(): boolean {
-		return true;
 	}
 
 	/** Sans effet si pas `ready` ; envoie `reset-context` (namespace vidé sans détruire le contexte) et vide les sorties */

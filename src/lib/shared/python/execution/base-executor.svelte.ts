@@ -10,7 +10,6 @@
  * // Create a concrete implementation
  * class PlaygroundExecutor extends BasePythonExecutor {
  *   getContextId() { return undefined; }
- *   isPersistentContext() { return false; }
  *   protected onExecutionComplete(duration: number) { }
  *   protected onExecutionError(message: string, line?: number) { }
  * }
@@ -219,13 +218,6 @@ export abstract class BasePythonExecutor {
 	 * Return a string for persistent execution (notebook mode).
 	 */
 	abstract getContextId(): string | undefined;
-
-	/**
-	 * Whether this executor uses persistent context.
-	 * Playground: false (state reset between runs)
-	 * Notebook: true (state preserved across cells)
-	 */
-	abstract isPersistentContext(): boolean;
 
 	/**
 	 * Hook called when execution completes successfully.

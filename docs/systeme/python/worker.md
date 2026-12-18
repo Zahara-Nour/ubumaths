@@ -301,10 +301,10 @@ Le main thread ne parle **pas** directement au worker. Une classe abstraite `Bas
 
 Deux concrétisations :
 
-| Classe               | `getContextId()`           | `isPersistentContext()` | Consommateur                                                        |
-| -------------------- | -------------------------- | ----------------------- | ------------------------------------------------------------------- |
-| `PlaygroundExecutor` | `undefined`                | `false`                 | `pythonStore`, `ExerciseForm`, page exercice, `python-case-runtime` |
-| `NotebookExecutor`   | `'notebook_' + notebookId` | `true`                  | Une instance par notebook ouvert                                    |
+| Classe               | `getContextId()`           | Consommateur                                                        |
+| -------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `PlaygroundExecutor` | `undefined`                | `pythonStore`, `ExerciseForm`, page exercice, `python-case-runtime` |
+| `NotebookExecutor`   | `'notebook_' + notebookId` | Une instance par notebook ouvert                                    |
 
 → **Détails complets (API, hooks, état réactif, décisions de design)** : [`executor-pattern.md`](executor-pattern.md).
 

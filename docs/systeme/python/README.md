@@ -388,7 +388,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 ### Composants (`src/lib/components/python/debug/`)
 
-`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `LoopIndicator` (rendu par `DebugPanel`, mais `loops` reste vide en settrace V1), `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
+`DebugToolbar`, `DebugPanel`, `VariablesPanel`, `VariablesHistory`, `CallStackPanel`, `MemoryDiagramView` (rendu **elkjs** : `diagram-graph.ts` + `diagram-layout.ts`, cartes `FrameCard`/`HeapCard`), `FramesPanel`/`HeapPanel` (désormais le fallback 2 colonnes), `RecursionTreeView` (onglet « Arbre d'appels » : `call-tree.ts` + `call-tree-layout.ts` elkjs mrtree, `f(args)→retour`, construction progressive au scrub, sous-problèmes dupliqués teintés).
 
 ### Progression
 
@@ -398,7 +398,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 ### Dette / suites (settrace V1)
 
-- **Indicateur de boucle** (`LoopIndicator`) : `loops` vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
+- **Indicateur de boucle** : retiré (M72) ; le champ `loops` des instantanés reste dans le protocole, toujours vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
 - **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` (un `debug-step` par pas, `PlaygroundExecutor.recordDebugSession`) — optimisable en un message `debug-record`.
 
 _Vérifié le 2026-12-08._
