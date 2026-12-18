@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR du lot ouverte (11 neufs + erreurs prévues de 8 publiés)._
+_Mis à jour le 2026-12-18, PR du lot #4240 mergée._
 
-- **État** : 11 neufs écrits (specs vertes, essai local) ; erreurs prévues des 8 publiés contrôlées (seuls
-  `expectedErrors` et specs changent ; specs code 0 ; simulation : vertes sur le fichier, rouges sur la prod) ; lot
-  `series-1gen-exponentielles` dans `update-published-questions.ts` ; PR du lot ouverte · **Prochaine action** :
-  merger la PR (CI verte), puis brouillons créés en prod par David (`create-questions`), migration de rangement,
-  relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : `--publier` des
-  erreurs prévues seulement après la relecture · **Worktree** : `../ubumaths-wt-series-1gen-exponentielles`, branche
-  `feat/series-1gen-exponentielles`.
+- **État** : 11 neufs et erreurs prévues de 8 publiés sur `main` (#4240) ; rien encore en prod · **Prochaine
+  action** : après la création des brouillons par David, migration de rangement (nœuds + tags), puis relecture dans
+  `/dev/modeles` · **En attente de David** : créer les 11 brouillons en prod, depuis le dépôt principal :
+  `pnpm tsx scripts/create-questions.ts --dir scripts/questions/1gen-series-exponentielles --publier` ·
+  **Pièges** : `update-published-questions.ts --lot series-1gen-exponentielles --publier` seulement après la
+  relecture (écarts à la phase 0 de 1a82af47, fc27769e, 3a8ef5f7 à confirmer, cf. Journal) · **Worktree** : aucun
+  (retiré au merge).
 
 ---
 
@@ -170,3 +170,5 @@ prévoient.
   k = 1, a = 1,4, s = 4 : les deux erreurs prévues tombaient dans la tolérance). fc27769e v2 — sur le seul tirage
   k = 16, a = 0,7, y = 4, « y recopié » devient la graduation précédente ⌊X⌋ = 3. Ordre changé aussi dans 3a8ef5f7
   (bⁿ, aⁿ en premier). Toutes les erreurs vérifiées sur tous les tirages (aucune n'égale la réponse ni une autre).
+- 2026-12-18 : PR du lot #4240 mergée (deux conflits avec `main` sur `update-published-questions.ts`
+  résolus en gardant les lots `priorites-erreurs-5` et `relatifs-erreurs-4`).
