@@ -66,8 +66,11 @@ export const POINT_LABEL_MAX = 40;
  */
 const POINT_LABEL_TAIL = 15;
 
-/** Une formule entre dollars simples, non vide, sur une ligne. */
-const INLINE_MATH = /\$([^$\n]+)\$/g;
+/**
+ * Une formule entre dollars simples, sur une ligne, sans espace juste après le premier dollar ni
+ * juste avant le second : « 5 $ et 6 $ » reste du texte (comme KaTeX).
+ */
+const INLINE_MATH = /\$(?! )([^$\n]*[^$\s])\$/g;
 
 /** Taille de la liste : au-delà, on affine en tapant. */
 const MAX_SUGGESTIONS = 12;
@@ -93,7 +96,10 @@ export function pointLabelParts(name: string): PointLabelPart[] {
 	const tailLength = tail.reduce((n, p) => n + visibleLength(p), 0);
 	// « … » et l'espace qui le suit
 	const head = takeHead(parts, POINT_LABEL_MAX - tailLength - 2);
-	return mergeText([...head, { kind: 'text', text: '… ' }, ...tail]);
+	const headLength = head.reduce((n, p) => n + visibleLength(p), 0);
+	// Une formule trop longue gardée entière peut tout couvrir : rien à couper
+	if (headLength + tailLength >= total) return parts;
+	return mergeText([...head, { kind: 'text', text: tail.length > 0 ? '… ' : '…' }, ...tail]);
 }
 
 /** `Équation réduite de la tangente à une courbe en un point` → « Équation réduite de… en un point ». */
@@ -136,8 +142,13 @@ function takeHead(parts: readonly PointLabelPart[], budget: number): PointLabelP
 			left -= length;
 			continue;
 		}
-		if (part.kind === 'text' && left > 0)
+		if (part.kind === 'text' && left > 0) {
 			out.push({ kind: 'text', text: part.text.slice(0, left) });
+		} else if (part.kind === 'math' && out.length === 0) {
+			// L'intitulé commence par une formule trop longue : entière, quitte à dépasser, plutôt
+			// qu'une pastille sans début
+			out.push(part);
+		}
 		break;
 	}
 	const last = out.at(-1);
@@ -161,10 +172,17 @@ function takeTail(parts: readonly PointLabelPart[], budget: number): PointLabelP
 			continue;
 		}
 		if (part.kind === 'text' && left > 0) {
-			const cut = part.text.slice(part.text.length - left);
-			// Un mot entier : on part après la première espace, s'il en reste une
+			const start = part.text.length - left;
+			const cut = part.text.slice(start);
+			// Un mot entier : la coupe tombe déjà au début d'un mot, sinon on part après la première
+			// espace, s'il en reste une
 			const space = cut.indexOf(' ');
-			const fromWord = space >= 0 && space < cut.length - 1 ? cut.slice(space + 1) : '';
+			const atWord = part.text[start - 1] === ' ';
+			const fromWord = atWord
+				? cut
+				: space >= 0 && space < cut.length - 1
+					? cut.slice(space + 1)
+					: '';
 			if (fromWord) out.unshift({ kind: 'text', text: fromWord });
 			else if (out.length === 0) out.unshift({ kind: 'text', text: cut });
 		}

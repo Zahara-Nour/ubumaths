@@ -144,4 +144,21 @@ describe('pointLabelParts — formules de l’intitulé (V277)', () => {
 	it('un dollar seul reste du texte', () => {
 		expect(pointLabelParts('Prix en $')).toEqual([{ kind: 'text', text: 'Prix en $' }]);
 	});
+
+	it('des dollars entourés d’espaces restent du texte', () => {
+		expect(pointLabelParts('Prix 5 $ et 6 $ par élève')).toEqual([
+			{ kind: 'text', text: 'Prix 5 $ et 6 $ par élève' }
+		]);
+	});
+
+	const LONGUE = '\\dfrac{a_1+a_2+a_3+a_4+a_5+a_6}{b_1+b_2+b_3+b_4+b_5+b_6+b_7+b_8}';
+
+	it('une première formule trop longue est gardée entière, jamais perdue', () => {
+		const parts = pointLabelParts(`$${LONGUE}$ et encore du texte pour dépasser la limite`);
+		expect(parts[0]).toEqual({ kind: 'math', latex: LONGUE });
+	});
+
+	it('un intitulé fait d’une seule longue formule : la formule, sans « … »', () => {
+		expect(pointLabelParts(`$${LONGUE}$`)).toEqual([{ kind: 'math', latex: LONGUE }]);
+	});
 });

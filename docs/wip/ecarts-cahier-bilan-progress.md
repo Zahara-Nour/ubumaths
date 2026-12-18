@@ -8,7 +8,7 @@ status: en cours
 
 _Mis à jour le 2026-12-18, ouverture._
 
-- **État** : les quatre écarts traités sur la branche (tests rouges puis verts, vus à l'écran) ; revue `code-reviewer` (Sonnet) lancée avant un `/clear` : si son résultat n'est pas dans ce journal, la relancer sur le diff de la branche · **Prochaine action** : findings de la revue, puis PR, `pnpm pr:merger`, barrer V277 V278 L183 D52 au registre · **En attente de David** : rien · **Pièges** : la pastille est en `inline-flex` (texte dans un seul `<span>` intérieur, sinon les espaces autour des formules tombent) ; `markdownToTipTap` ne lit les pastilles qu'avec `curriculumPoints: true` · **Worktree / branche** : `../ubumaths-wt-ecarts-cahier-bilan`, `fix/ecarts-cahier-bilan`
+- **État** : les quatre écarts traités sur la branche (tests rouges puis verts, vus à l'écran) ; revue `code-reviewer` (Sonnet) faite, ses 3 défauts de coupe corrigés · **Prochaine action** : PR, `pnpm pr:merger`, barrer V277 V278 L183 D52 au registre · **En attente de David** : rien · **Pièges** : la pastille est en `inline-flex` (texte dans un seul `<span>` intérieur, sinon les espaces autour des formules tombent) ; `markdownToTipTap` ne lit les pastilles qu'avec `curriculumPoints: true` · **Worktree / branche** : `../ubumaths-wt-ecarts-cahier-bilan`, `fix/ecarts-cahier-bilan`
 
 ---
 
@@ -35,3 +35,7 @@ Pas reproduit : le bilan rend les formules en Chrome et en WebKit (iPhone), test
 ## V278
 
 `referencePositions` lit le texte du paragraphe entier (`textBetween`, un caractère par feuille). Le cas réel est le gras posé dans l'éditeur (à l'import, `**Ex**` reste du texte dans la référence). Test rouge sans le correctif.
+
+## Revue (code-reviewer, Sonnet)
+
+Aucun bloquant ; `innerHTML` et positions de V278 jugés sûrs. Corrigés : première formule trop longue perdue (gardée entière, quitte à dépasser), `$` entourés d'espaces lus comme formule, mot sauté quand la coupe tombe pile avant lui. Gardé : le `catch` de L183 avale aussi une vraie panne de lecture (journalisée) ; c'est le comportement demandé par le registre.
