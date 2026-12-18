@@ -1144,17 +1144,17 @@ export class NotebookStore {
 	}
 
 	/**
-	 * Schedule an autosave with debouncing (2 seconds).
+	 * Schedule an autosave with debouncing (AUTOSAVE_DELAY_MS, 5 seconds).
 	 * Only saves if the notebook is modified.
 	 *
 	 * Debouncing: Cancels any previous autosave and schedules a new one,
-	 * ensuring we only save 2 seconds after the last change.
+	 * ensuring we only save AUTOSAVE_DELAY_MS after the last change.
 	 */
 	scheduleAutoSave(): void {
 		// Cancel any existing timeout to reset the debounce timer
 		this.cancelAutoSave();
 
-		// Schedule a new autosave 2 seconds after the last change
+		// Schedule a new autosave AUTOSAVE_DELAY_MS after the last change
 		this.autoSaveTimeout = setTimeout(async () => {
 			// Defer if a cell is mid-execution: serialising `content` now would
 			// snapshot a `running` cell with empty outputs, race against the
