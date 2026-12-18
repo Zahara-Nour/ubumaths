@@ -9,7 +9,7 @@ _Mis à jour le 2026-12-18, après l'analyse de la vraie course en classe._
   (0 erreur, 0 doublon de carte, 95 % des requêtes sous 90 ms). **Report des cartes : inutile.**
 - **Ce qui a fait ralentir la base** n'est pas le Grand Prix : la collection des Mathoux / la
   Descente (**V317**) et la liste de tous les modèles (**V318**), au registre.
-- **Prochaine action** : David a validé le 2026-12-18 un chantier « Chatterie légère » (V317,
+- **Prochaine action** : David a validé le 2026-12-18 un chantier `badges-legers` (V317, ouvert, phase 0 écrite ;
   badges des points en une fonction en base, phase 0 d'abord) et le correctif de V318 (liste
   des modèles). Ce chantier-ci peut être clos une fois ces deux-là ouverts.
 - **En attente de David** : capture Supabase « Database → Memory » (et CPU / IOwait) du
