@@ -2,19 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, Q1 codée, PR à ouvrir._
+_Mis à jour le 2026-12-18, Q1 mergée (#4253)._
 
-- **État** : Q1 codée et commitée sur la branche (Palotin gardé 10 min) ; mesure : 127 → 46
-  appels par retour à l'accueil (section « Mesure après Q1 »). Relecture `code-reviewer` faite, 3 mineurs corrigés (élève confirmé par le serveur, appel sans élève, oubli pendant une demande).
-- **Prochaine action** : PR de Q1 → CI → merge ; puis Q2 (fonction de badges en base,
-  `security invoker`, tests d'intégration rouges d'abord, `security-auditor`).
-- **En attente de David** : rien.
+- **État** : Q1 **mergée** (#4253, Palotin gardé 10 min, élève confirmé par le serveur) : 127 → 46
+  appels par retour à l'accueil (section « Mesure après Q1 »). Pas en prod : `deploy:prod` sur
+  demande de David seulement. Worktree retiré.
+- **Prochaine action** : Q2 (fonction de badges en base, `security invoker`, élève connecté
+  seulement ; question d'accès tranchée : personne ne lit rien de plus) dans un nouveau worktree
+  `ubumaths-wt-badges-legers-q2` : tests d'intégration rouges d'abord, test d'égalité avec
+  `templateToBadge`, `security-auditor`, puis nouvelle mesure (Q3 seulement si elle le justifie).
+- **En attente de David** : rien (le gain de Q1 n'arrive aux élèves qu'au prochain `deploy:prod`).
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
   La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
   doit être prouvée identique par un test. `db:migrate` pousse toutes les migrations en attente.
   Mesurer en **navigation par liens** (le retour en classe), pas `page.goto` (recharge, vide la
-  mémoire de l'onglet). Script et module de mesure hors dépôt (scratchpad de session).
-- **Worktree** : `../ubumaths-wt-badges-legers`, branche `perf/badges-legers`.
+  mémoire de l'onglet). Script et module de mesure hors dépôt (à réécrire : `NODE_OPTIONS=--import`,
+  `AsyncLocalStorage`, voir « Mesure de départ »).
+- **Worktree** : aucun (prochain : `../ubumaths-wt-badges-legers-q2`).
 
 ## Pourquoi
 
