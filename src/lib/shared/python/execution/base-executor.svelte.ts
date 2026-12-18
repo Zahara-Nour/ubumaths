@@ -85,6 +85,11 @@ const DEFAULT_EXERCISE_TIMEOUT_MS = 5000;
  */
 const PACKAGE_LOAD_TIMEOUT_MS = 60_000;
 
+/** Message montré quand un programme est arrêté au bout du délai (V262) */
+const STOPPED_MESSAGE = `Ton programme tourne depuis plus de ${
+	PYODIDE_CONFIG.TIMEOUT_MS / 1000
+} secondes : il a été arrêté (boucle infinie ?)`;
+
 /** Timeout for autocomplete requests (ms) */
 const AUTOCOMPLETE_TIMEOUT_MS = 500;
 
@@ -498,12 +503,7 @@ export abstract class BasePythonExecutor {
 
 			case 'timeout':
 				if (message.id === this.currentExecutionId) {
-					this.stderr = "Delai d'execution depasse (30 secondes)";
-					this.state = 'ready';
-					this.clearExecutionTimeout();
-					this.currentExecutionId = null;
-					// Notify subclass of error
-					this.onExecutionError("Delai d'execution depasse (30 secondes)");
+					this.stopRunawayExecution();
 				}
 				break;
 
@@ -550,6 +550,54 @@ export abstract class BasePythonExecutor {
 	/**
 	 * Clear the execution timeout
 	 */
+	/**
+	 * Un programme qui dépasse le délai est arrêté (V262) : message à l'élève,
+	 * hook d'erreur de la sous-classe, puis worker relancé.
+	 */
+	private stopRunawayExecution(): void {
+		this.clearExecutionTimeout();
+		this.currentExecutionId = null;
+		this.stderr = STOPPED_MESSAGE;
+		this.onExecutionError(STOPPED_MESSAGE);
+		this.restartWorker();
+	}
+
+	/**
+	 * Arrête le worker et en lance un neuf (V262). Pendant `runPythonAsync`, un
+	 * programme qui ne rend pas la main (boucle infinie) bloque le worker : ni son
+	 * propre setTimeout ni le message `cancel` ne passent. Seul `terminate()`
+	 * l'arrête. Prix : les variables (contextes des carnets) sont perdues et
+	 * Python se recharge ; `onPyodideReady` recrée le contexte d'un carnet.
+	 * `stderr` est gardé, pour que l'élève lise pourquoi.
+	 */
+	private restartWorker(): void {
+		if (!this.worker) return;
+		this.worker.terminate();
+		this.worker = null;
+		this.clearExecutionTimeout();
+		this.currentExecutionId = null;
+
+		for (const [, pending] of this.pendingCompletions) {
+			clearTimeout(pending.timeout);
+			pending.reject(new Error('Python relancé'));
+		}
+		this.pendingCompletions.clear();
+
+		for (const [, pending] of this.pendingExerciseValidations) {
+			clearTimeout(pending.timeout);
+			pending.reject(new Error('Python relancé'));
+		}
+		this.pendingExerciseValidations.clear();
+
+		this.debugExecutionId = null;
+		this.debugStartTime = 0;
+		this.packagesLoading = [];
+		this.loadedPackages = [];
+
+		this.state = 'initial';
+		this.initPyodide();
+	}
+
 	private clearExecutionTimeout(): void {
 		if (this.executionTimeout) {
 			clearTimeout(this.executionTimeout);
@@ -591,13 +639,7 @@ export abstract class BasePythonExecutor {
 		// Set up main thread timeout as backup
 		this.executionTimeout = setTimeout(() => {
 			if (this.currentExecutionId === executionId && this.state === 'executing') {
-				this.stderr = "Delai d'execution depasse (30 secondes)";
-				this.state = 'ready';
-				this.currentExecutionId = null;
-				// Send cancel to worker
-				this.postToWorker({ type: 'cancel', id: executionId });
-				// Notify subclass
-				this.onExecutionError("Delai d'execution depasse (30 secondes)");
+				this.stopRunawayExecution();
 			}
 		}, PYODIDE_CONFIG.TIMEOUT_MS + TIMEOUT_BUFFER_MS);
 
@@ -709,6 +751,8 @@ export abstract class BasePythonExecutor {
 			if (this.pendingExerciseValidations.has(id)) {
 				this.pendingExerciseValidations.delete(id);
 				pending.reject(new Error("Délai d'exécution dépassé"));
+				// Le code validé tourne peut-être encore (boucle infinie) : V262
+				this.restartWorker();
 			}
 		}, ms);
 	}

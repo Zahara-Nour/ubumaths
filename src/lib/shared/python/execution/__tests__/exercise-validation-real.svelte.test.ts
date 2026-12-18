@@ -1506,5 +1506,23 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			},
 			TEST_TIMEOUT_MS
 		);
+
+		it(
+			'V262 : après une boucle infinie, Python est relancé et la validation suivante répond',
+			async () => {
+				// Le cas 8 a laissé tourner une boucle : sans relance, le worker resterait bloqué
+				await waitForReady(executor);
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'output',
+						comparison: { kind: 'exact' },
+						test_cases: [{ input: '', expected_output: 'ok\n' }]
+					}
+				};
+				const result = await executor.validateExercise('print("ok")\n', config);
+				expect(result.valid).toBe(true);
+			},
+			PYODIDE_LOAD_TIMEOUT_MS
+		);
 	});
 });

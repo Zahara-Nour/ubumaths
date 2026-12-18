@@ -522,7 +522,11 @@ describe('PythonPlaygroundStore', () => {
 				id: executeMessage?.id
 			});
 
+			// V262 : le programme est arrêté et Python relancé (worker neuf)
 			expect(pythonStore.stderr).toContain('30 secondes');
+			expect(pythonStore.stderr).toContain('il a été arrêté');
+			expect(pythonStore.state).toBe('loading-pyodide');
+			MockWorker.instance?.simulateMessage({ type: 'pyodide-ready' });
 			expect(pythonStore.state).toBe('ready');
 		});
 

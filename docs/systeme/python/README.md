@@ -596,9 +596,9 @@ l'auteur en `reference_code`), `generator` réduit au tuple des arguments de l'e
 demandée, `uses_loop` pour `boucle`, `no_print` pour `sans print`) et syntaxe au premier appel
 seulement ; arrêt au premier essai raté. Aucun changement du worker ni de ses comparaisons. Le
 message cite l'essai tel que l'auteur l'a écrit (`seuil(2) : ta fonction rend 0, on attendait 1.`) ;
-erreurs de syntaxe courantes traduites. Boucle sans fin : le délai du fil principal
-(`timeout_ms` 5 s + 5 s de marge) rend la main mais le worker reste bloqué dans la boucle — le
-runtime le détruit et en crée un autre (`onStuck`). Pas d'autocomplétion dans l'éditeur de la case.
+erreurs de syntaxe courantes traduites. Boucle sans fin : au délai du fil principal
+(`timeout_ms` 5 s + 5 s de marge), l'exécuteur relance lui-même son worker (V262) ; le runtime
+remplace en plus l'exécuteur (`onStuck`), ce qui est redondant mais sans effet de bord. Pas d'autocomplétion dans l'éditeur de la case.
 Jamais côté serveur : la case n'entre dans aucun contrôle noté. Test avec le vrai Pyodide :
 `src/lib/questions/python/__tests__/judge-python-case-real.svelte.test.ts` (motif `*-real`, hors CI
 ordinaire).

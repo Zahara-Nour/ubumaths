@@ -354,7 +354,7 @@ _Vérifié le 2026-12-08._
 14. composant Svelte voit pythonStore.state === 'ready' (réactivité)
 ```
 
-Les messages `error` / `timeout` suivent le même cycle avec `onExecutionError` (un `error` sans `id` pendant le chargement met l'état en `error` et n'appelle pas le hook).
+Les messages `error` / `timeout` suivent le même cycle avec `onExecutionError` (un `error` sans `id` pendant le chargement met l'état en `error` et n'appelle pas le hook). Un `timeout` (ou le watchdog main-side) arrête en plus le worker et en relance un neuf (`stopRunawayExecution` → `restartWorker`, V262) : l'état repasse par `loading-pyodide`, `stderr` garde le message d'arrêt.
 
 _Vérifié le 2026-12-08._
 
@@ -374,7 +374,7 @@ const result = await executor.validateExercise(code, {   // executor = instance 
 - N'altère pas `stdout` / `stderr` / `state` du store (l'élève peut continuer à voir sa dernière exécution `Run`).
 - Tourne **en parallèle** d'un `execute` actif si besoin (ids distincts, worker mono-thread).
 - Sans `contextId`, le namespace de validation est éphémère, créé pour la durée du `validateExercise` puis détruit (anti-contamination). Avec `contextId` (checkpoint de notebook, `notebookStore`), la validation emprunte le namespace persistant du contexte (non détruit, code non ré-exécuté) ; contexte introuvable → résultat `valid: false`.
-- La promesse rejette seulement si Pyodide n'est pas prêt, en cas de timeout (`timeout_ms` + `TIMEOUT_BUFFER_MS`) ou worker détruit ; un test échoué résout avec `valid: false`.
+- La promesse rejette seulement si Pyodide n'est pas prêt, en cas de timeout (`timeout_ms` + `TIMEOUT_BUFFER_MS`, suspendu pendant un chargement de paquets) ou worker détruit ou relancé ; un test échoué résout avec `valid: false`. Au timeout, le worker est relancé (`restartWorker`, V262).
 
 Utilisée par `ExerciseForm` (bouton "Vérifier"), par la page exercice (`/python-exercises/[id]`, "Vérifier" + "Soumettre") et par `notebookStore` (cellules checkpoint).
 

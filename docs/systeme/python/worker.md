@@ -315,7 +315,7 @@ _Vérifié le 2026-12-08._
 ## Sécurité
 
 - **Sandboxing** : le worker est isolé thread + pas de DOM + pas d'accès réseau Python (Pyodide bloque `urllib`, `requests`, `socket`) (non vérifié le 2026-12-08).
-- **Watchdog 30 s** : `executionTimeout` worker-side + watchdog main-side `TIMEOUT_MS + TIMEOUT_BUFFER_MS`.
+- **Watchdog 30 s** : `executionTimeout` worker-side + watchdog main-side `TIMEOUT_MS + TIMEOUT_BUFFER_MS`. Au délai (message `timeout`, watchdog main-side, ou délai d'une validation), le main thread **arrête le worker et en lance un neuf** (`restartWorker`, `base-executor.svelte.ts` ; V262) : l'élève lit « Ton programme tourne depuis plus de 30 secondes : il a été arrêté (boucle infinie ?) » ; variables perdues, Python rechargé, contexte du carnet recréé par `onPyodideReady`.
 - **Zod strict** : tout message non conforme est ignoré (loggé en warn).
 - **Redaction** : tests cachés expurgés au niveau du worker avant `postMessage`.
 - **Isolation namespace** : validation d'exercice = dict Python neuf à chaque validation (anti-contamination par effet de bord global), sauf en mode checkpoint de notebook.
@@ -326,7 +326,7 @@ _Vérifié le 2026-12-08._
 
 ## Limites connues
 
-- **Cancellation imparfaite** : Pyodide ne propose pas d'interrupt fiable. `cancel` cesse de traiter les messages liés à l'`id` annulé mais le code Python continue de tourner jusqu'au prochain await ou jusqu'au timeout.
+- **Cancellation imparfaite** : Pyodide ne propose pas d'interrupt fiable sans `SharedArrayBuffer` (en-têtes COOP/COEP sur tout le site, écartés le 2026-12-18). `cancel` cesse de traiter les messages liés à l'`id` annulé mais le code Python continue de tourner jusqu'au prochain await ; une boucle sans fin n'est arrêtée qu'au délai, en relançant le worker (V262).
 - **Lazy-load synchrone à l'exécution** : si l'élève importe un gros package pour la première fois, la 1re exécution paye le coût (~1-3 s pour NumPy, ~2-3 s pour Matplotlib ; non vérifié le 2026-12-08).
 - **Pas de FS persistant** : `pyodide.FS` est en mémoire, vidé à la fin de la session (comportement de Pyodide, non vérifié le 2026-12-08).
 - **Stdin** : aucun support `input()` côté playground (les exercices passent par `args` ou variables, jamais stdin interactif ; non vérifié le 2026-12-08).
