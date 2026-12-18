@@ -26,9 +26,13 @@
  * existe déjà dans le thème ou si une fiche de même titre existe ; chaque écriture doit rendre
  * sa ligne ; en cas d'échec, fiches et exercices créés sont supprimés.
  *
+ * Réutilisé pour l'évaluation 2 (2026-12-18, 55 min) : `--dossier <nom>` choisit le dossier sous
+ * data/fiches/ ; `duree_min` et `description` de son plan.json remplacent les valeurs par défaut.
+ *
  * Usage :
  *   pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts            # simulation
  *   pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --publier  # écrit en prod
+ *   pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --dossier eval2-fonctions-affines-2nde
  */
 
 import { readFileSync } from 'node:fs';
@@ -54,9 +58,11 @@ const MODELE_FICHE_ELEVE = '00000000-0000-4000-8000-000000000012';
 const TOPIC = 'Fonctions affines';
 const GRADES = ['2'];
 const CATEGORIE = 'automatisme';
-const DUREE_MIN = 20;
-const DIR = join(import.meta.dirname, '..', 'data', 'fiches', 'eval-fonctions-affines-2nde');
-const DESCRIPTION =
+const ARG_DOSSIER = process.argv.indexOf('--dossier');
+const DOSSIER = ARG_DOSSIER > 0 ? process.argv[ARG_DOSSIER + 1] : 'eval-fonctions-affines-2nde';
+if (!DOSSIER || !/^[a-z0-9-]+$/.test(DOSSIER)) throw new Error(`Dossier invalide : ${DOSSIER}`);
+const DIR = join(import.meta.dirname, '..', 'data', 'fiches', DOSSIER);
+const DESCRIPTION_PAR_DEFAUT =
 	'Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie ; compléter le tableau et tracer la droite sur le sujet.';
 const CONFIG_FICHE = {
 	language: 'fr',
@@ -70,10 +76,15 @@ type Variation = { label: string; statement_md: string; solution_md: string; hin
 type Exo = { title: string; key: string; generic: string[]; variations: Variation[] };
 type Fiche = { sujet: string; title: string; exos: Exo[] };
 type Plan = {
+	duree_min?: number;
+	description?: string;
 	fiches: { sujet: string; title: string; exercises: { key: string; title: string }[] }[];
 };
 
 const lire = (p: string) => readFileSync(p, 'utf8').trim();
+const PLAN = JSON.parse(readFileSync(join(DIR, 'plan.json'), 'utf8')) as Plan;
+const DUREE_MIN = PLAN.duree_min ?? 20;
+const DESCRIPTION = PLAN.description ?? DESCRIPTION_PAR_DEFAUT;
 
 function variation(fichier: string): Variation {
 	return {
@@ -102,9 +113,8 @@ function lettresDeclarees(): Map<string, string[]> {
 }
 
 function chargerFiches(): Fiche[] {
-	const plan = JSON.parse(readFileSync(join(DIR, 'plan.json'), 'utf8')) as Plan;
 	const lettres = lettresDeclarees();
-	return plan.fiches.map((f) => ({
+	return PLAN.fiches.map((f) => ({
 		sujet: f.sujet,
 		title: f.title,
 		exos: f.exercises.map((e) => ({
