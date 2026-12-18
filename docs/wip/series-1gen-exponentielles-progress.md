@@ -164,3 +164,9 @@ prévoient.
   `expectedErrors` et `testSpecs` changent, anciennes specs gardées ; `question:specs` code 0 × 8 ; lot ajouté à
   `update-published-questions.ts`, simulation 8 cibles (specs vertes sur le fichier, nouvelles rouges sur la prod :
   preuve). PR du lot ouverte.
+- 2026-12-18 : **écarts à la phase 0** (agent des erreurs prévues, à confirmer par David à la relecture) :
+  1a82af47 v1, v2 — quand la graduation entière précédente ⌊R⌋ tombe dans la tolérance (R − ⌊R⌋ ⩽ 0,25), elle
+  devient la graduation suivante ⌊R⌋ + 1 (message adapté) ; elle passe en premier, le seuil recopié en second (tirage
+  k = 1, a = 1,4, s = 4 : les deux erreurs prévues tombaient dans la tolérance). fc27769e v2 — sur le seul tirage
+  k = 16, a = 0,7, y = 4, « y recopié » devient la graduation précédente ⌊X⌋ = 3. Ordre changé aussi dans 3a8ef5f7
+  (bⁿ, aⁿ en premier). Toutes les erreurs vérifiées sur tous les tirages (aucune n'égale la réponse ni une autre).
