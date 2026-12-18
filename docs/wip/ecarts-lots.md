@@ -152,14 +152,13 @@ l'Atelier (`runInput`), jamais `pnpm math`. Agent `mathast-expert`, revue `code-
 
 ## Portés par un chantier
 
-| Écarts    | Chantier              | Où                                                                                                                    |
-| --------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| V194      | `registre-reference`  | PR C10b (questions du dessin : extremums, asymptotes)                                                                 |
-| V207      | `registre-reference`  | prochaine action (`.tangente sin(x) en pi/4`, π refusé), avant C10b-4                                                 |
-| V196      | `registre-reference`  | PR C10c (grille)                                                                                                      |
-| D30, V203 | `registre-reference`  | l'étape D (`pnpm math` répond comme l'Atelier)                                                                        |
-| D55       | `corrections-modeles` | R8, étape 6 (lot de reprise des énoncés) : `3806ee3d` « Résoudre x² = a », forme du collège, erreurs prévues et specs |
-| V165      | `registre-reference`  | C9 (retrait du sac : `a := 2` puis `f(3)` sans contexte ; l'Atelier, `pnpm math` et le contexte répondent déjà 6)     |
+| Écarts | Chantier              | Où                                                                                                                    |
+| ------ | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| V194   | `registre-reference`  | PR C10b (questions du dessin : extremums, asymptotes)                                                                 |
+| V207   | `registre-reference`  | prochaine action (`.tangente sin(x) en pi/4`, π refusé), avant C10b-4                                                 |
+| V196   | `registre-reference`  | PR C10c (grille)                                                                                                      |
+| D30    | `registre-reference`  | l'étape D (`pnpm math` répond comme l'Atelier)                                                                        |
+| D55    | `corrections-modeles` | R8, étape 6 (lot de reprise des énoncés) : `3806ee3d` « Résoudre x² = a », forme du collège, erreurs prévues et specs |
 
 Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 

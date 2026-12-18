@@ -14,8 +14,7 @@ _Mis à jour le 2026-12-18, après le lot contexte-de-calcul (commit direct sur 
   `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran). ·
   **Prochaine action** : restent 15 docs de `systeme/` sans « En clair », toutes techniques
   (`grep -L '^## En clair' docs/systeme/*.md`), puis `pratiques/`. ·
-  **En attente de David** : clore V165 et V203 au registre (périmés, vérifiés au lot
-  contexte-de-calcul) ? ·
+  **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
   seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
@@ -1019,7 +1018,6 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `.vars` et `.fns` retirées du registre mais alias de `.valeurs` / `.fonctions` dans `pnpm math` ;
   phrases de `pnpm math` pour `.def` et `.clear`). Le reste exact.
 - **Écarts périmés** (sonde de l'agent dans une session `pnpm math`) : V165 (`f(3)` répond 6 après
-  `a = 2`, `a := 2` refusé d'une phrase) et V203 (loi sur un nom déjà pris refusée). Non clos :
-  question posée à David. L'« En clair » les cite dans les améliorations.
+  `a = 2`, `a := 2` refusé d'une phrase) et V203 (loi sur un nom déjà pris refusée). Clos le 2026-12-18 sur l'accord de David (registre et `ecarts-lots.md`), « En clair » remis d'accord.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).

@@ -77,14 +77,9 @@ l'Atelier. Un test qui enchaîne plusieurs lignes passe lui aussi par une mémoi
 
 ### Ce qu'on pourrait améliorer
 
-- **Le registre des écarts n'est pas à jour.** Deux écarts encore ouverts décrivent des défauts
-  disparus (vérifié le 2026-12-18) :
-  - V165 : `f(x) = a*x`, `a := 2`, puis `f(3)` répondrait « Écriture non reconnue ». Aujourd'hui,
-    `a := 2` est refusé d'une phrase, et après `a = 2`, `f(3)` répond 6 ;
-  - V203 : `pnpm math` accepterait une loi sur un nom déjà pris. Aujourd'hui, il répond « L est
-    déjà une liste : choisis une autre lettre pour la variable aléatoire ».
-- Rien d'autre de connu : les ADR n'annoncent rien sur ce point, et le registre n'a pas d'autre
-  écart ouvert sur la zone.
+- Rien de connu : les ADR n'annoncent rien sur ce point, et le registre des écarts n'a aucun écart
+  ouvert sur la zone. Les deux derniers (V165, V203) décrivaient des défauts disparus avec le
+  retrait du sac ; ils ont été clos le 2026-12-18.
 
 ## Trois étages
 
