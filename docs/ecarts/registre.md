@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V316 · L211 · M80 · C70 · D59 · T46 · E119
+Derniers numéros : V318 · L211 · M80 · C70 · D59 · T46 · E119
 
 ## Écarts
 
@@ -708,3 +708,5 @@ Derniers numéros : V316 · L211 · M80 · C70 · D59 · T46 · E119
 - D58 · décision produit · conformite · Colonne pending_students.parent_email jamais lue par le code (sortie de M73) : la retirer efface les adresses de parents enregistrées à l'import ; migration destructive, geste de David. Relevé par le lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (décider le retrait de la colonne)
 - T46 · RGPD · conformite · Les jetons Google déjà accordés (table google_integrations) portent encore le scope gmail.send retiré par M73 : retirer le scope de la demande ne révoque pas l'accord. Compter les lignes en prod ; s'il y en a, le prof déconnecte puis reconnecte Google. Relevé par l'audit du lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (compter les lignes de google_integrations en prod)
 - D59 · décision produit · conformite · Le compilateur Typst (PDF, 22 Mo de wasm) est chargé depuis jsDelivr par le navigateur des élèves et des profs (src/lib/typst/compiler/typst-compiler.ts) : le servir depuis Chiphre (fichiers copiés à la construction, depuis node_modules) retirerait ces requêtes ; gain faible tant que Pyodide reste sur jsDelivr. Priorité basse (David, 2026-12-18). Relevé par le lot conformite-textes (D49) · preuve : à la main · à faire (priorité basse)
+- V317 · bug visible · mathoux · Une page de la collection des Mathoux (et la Descente, même calcul computePointBadges) lit l'état de tous les points du programme de l'élève par dizaines de requêtes découpées (question_template_points, srs_card_stats, student_point_state) : 11 élèves sur ces pages entre deux courses ont ralenti toute la base de 16 h 09 à 16 h 11 le 2026-12-18 (temps médian 17 ms → 1,2 s, 5 % au-dessus de 10 s, élèves lents à rejoindre le Grand Prix suivant). Piste : une seule fonction en base, comme la réponse du Grand Prix. Relevé par l'analyse de la course du 2026-12-18 (journal grand-prix-requetes) · preuve : à la main · à faire (phase 0 à valider par David)
+- V318 · bug visible · catalogue · La liste publique de tous les modèles (/api/questions/templates/all, 4 388 modèles avec variations, 5 pages de 1 000 lues par le compte anonyme limité à 3 s) dépasse le délai quand la base est chargée : 8 pages coupées (500) le 2026-12-18 à 16 h 09-16 h 11, prof très lent à créer une course ; un échec n'est pas gardé en cache, chaque essai relit tout. Pistes : pages plus petites, resservir l'ancienne copie en cas d'échec. Relevé par l'analyse de la course du 2026-12-18 (journal grand-prix-requetes) · preuve : à la main · à faire
