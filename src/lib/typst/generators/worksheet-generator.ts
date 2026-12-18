@@ -129,8 +129,8 @@ export interface WorksheetGeneratorOptions {
 	 */
 	inlineCorrections?: boolean;
 	/**
-	 * Taille du texte (accessibilité, `text-size.ts`) : le gabarit grandit et
-	 * passe sur une colonne au-delà de la taille normale. Normale par défaut.
+	 * Taille du texte (accessibilité, `text-size.ts`) : les tailles du gabarit
+	 * grandissent, ses colonnes et ses marges ne changent pas. Normale par défaut.
 	 */
 	textSize?: TextSize;
 	/**

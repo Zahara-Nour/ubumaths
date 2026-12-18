@@ -183,9 +183,10 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 				.eq('class_id', ca.class_id)
 				.eq('status', 'active');
 
+			// Sauter la classe rendait une liste amputée, et un lot de PDF incomplet (L158)
 			if (membersError) {
 				logger.error('Error fetching class members:', membersError);
-				continue;
+				throw error(500, 'Impossible de charger les élèves des classes');
 			}
 
 			for (const member of classMembers || []) {

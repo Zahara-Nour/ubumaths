@@ -106,7 +106,7 @@ export interface PdfGenerationOptions {
  * ```typescript
  * const result = await generatePdfFromTypst(
  *   () => myTypstGenerator(),
- *   { imageFetchTimeout: 15000, priority: PRIORITY.HIGH }
+ *   { imageFetchTimeout: 15000, priority: PRIORITY.NORMAL }
  * );
  * ```
  */

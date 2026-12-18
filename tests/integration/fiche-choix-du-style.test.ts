@@ -212,7 +212,7 @@ afterAll(async () => {
 });
 
 describe('les styles proposés au prof', () => {
-	it('les 8 styles de Chiphre du menu (ADR 0030), dans l’ordre du code, puis les siens ; pas ceux de l’admin', async () => {
+	it('les styles de Chiphre du menu (ADR 0030), dans l’ordre du code, puis les siens ; pas ceux de l’admin', async () => {
 		const ownId = await seedStyle(teacherId, 'du prof');
 		const styles = await listWorksheetStyles(teacherClient as never, teacherId);
 		const ids = styles.map((s) => s.id);

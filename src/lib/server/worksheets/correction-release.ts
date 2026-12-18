@@ -276,16 +276,18 @@ export async function releaseCorrections(
 
 	// Update the correction_release_at timestamp AND show_corrections
 	const now = new Date().toISOString();
-	const { error: updateError } = await supabase
+	// `.select('id')` : un refus de la RLS rend zéro ligne sans erreur (L157)
+	const { data: updated, error: updateError } = await supabase
 		.from('worksheet_assignments')
 		.update({
 			correction_release_at: now,
 			show_corrections: true, // Sync with correction_release_at
 			updated_at: now
 		})
-		.eq('id', assignmentId);
+		.eq('id', assignmentId)
+		.select('id');
 
-	if (updateError) {
+	if (updateError || !updated?.length) {
 		return {
 			success: false,
 			message: 'Erreur lors de la publication des corrections'
