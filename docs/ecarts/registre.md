@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V324 · L216 · M80 · C70 · D59 · T47 · E119
+Derniers numéros : V324 · L216 · M80 · C71 · D59 · T47 · E119
 
 ## Écarts
 
@@ -722,3 +722,4 @@ Derniers numéros : V324 · L216 · M80 · C70 · D59 · T47 · E119
 - T47 · RGPD · accord parental · La page d'accord parental /consent/<jeton>, qui affiche le prénom et le nom de l'enfant, ne dit pas aux moteurs de ne pas l'indexer : ni en-tête X-Robots-Tag, ni balise noindex, ni ligne dans robots.txt (les autres pages à jeton, cahier, cours, carnet, invitation, ont les deux). Si son adresse fuitait sur une page publique, Google pourrait la garder. Relevé par le lot seo de doc-en-clair, 2026-12-19 · preuve : commande `! grep -rqiE 'noindex|X-Robots-Tag' 'src/routes/(public)/consent/[token]/'` · à faire
 - V324 · bug visible · exercices · Formulaire d'exercice du prof (Nouvelle Corvée, modification) : libellés sans accents, « Metadonnees », « Theme », « Selectionnez une categorie... », « Ex: Equations du premier degre », « Ex: Algebre » (ExerciseForm.svelte), « Seuls les eleves assignes ou avec un lien de partage peuvent y acceder » (ExerciseVisibilityFields.svelte). Relevé par le lot seo de doc-en-clair, 2026-12-19 · preuve : commande `! grep -qE 'Metadonnees|eleves assignes' src/lib/components/exercises/ExerciseForm.svelte src/lib/components/exercises/ExerciseVisibilityFields.svelte` · à faire
 - L216 · bug latent · jeux · Gidouille du jour des jeux : deux enregistrements simultanés (deux validations d'énigme par le prof, ou une validation pendant une réponse jugée automatiquement) peuvent toucher chacun la gidouille du jour : le NOT EXISTS … FOR UPDATE de credit_daily_game_reward ne verrouille rien quand aucune ligne n'existe, daily_game_rewards n'a pas d'index UNIQUE partiel (student_id, game_date, game_type) WHERE is_first_win_of_day, et validate_riddle_attempt lit la tentative sans FOR UPDATE. Quelques gidouilles par course. Relevé par les revues du lot ecarts-divers-3, 2026-12-19 · preuve : à la main · à faire
+- C71 · commentaire périmé · référencement · Commentaire d'en-tête de src/routes/sitemap.xml/+server.ts : « Seuls les articles du Shtam et les exercices portent un lastmod », alors que les termes du glossaire et les constructions publiées en portent aussi (le même commentaire le dit plus bas). Relevé par le lot seo de doc-en-clair, 2026-12-19 · preuve : commande `! grep -q 'Seuls les articles du Shtam (date de parution) et les exercices' src/routes/sitemap.xml/+server.ts` · à faire
