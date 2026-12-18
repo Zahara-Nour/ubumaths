@@ -65,6 +65,28 @@ describe('browserCookieMethods (client navigateur)', () => {
 		expect(doc.writes).toEqual(['sb-x-auth-token.1=; Max-Age=0; Path=/']);
 	});
 
+	it('ajoute Secure quand la page est servie en HTTPS (écart V264)', () => {
+		const doc = fakeDocument();
+		browserCookieMethods(codec, doc, true).setAll([
+			{
+				name: 'sb-x-auth-token',
+				value: 'base64-abc',
+				options: { path: '/', sameSite: 'lax', maxAge: FOUR_HUNDRED_DAYS }
+			}
+		]);
+		expect(doc.writes).toEqual([
+			`sb-x-auth-token=base64-abc; Max-Age=${MAX_SESSION_AGE}; Path=/; Secure; SameSite=Lax`
+		]);
+	});
+
+	it('n’ajoute pas Secure en HTTP (serveur de dev local)', () => {
+		const doc = fakeDocument();
+		browserCookieMethods(codec, doc, false).setAll([
+			{ name: 'sb-x-auth-token', value: 'v', options: { path: '/', sameSite: 'lax' } }
+		]);
+		expect(doc.writes).toEqual(['sb-x-auth-token=v; Path=/; SameSite=Lax']);
+	});
+
 	it('relit tous les cookies du document', () => {
 		const doc = fakeDocument('sb-x-auth-token=base64-abc; theme=dark');
 		expect(browserCookieMethods(codec, doc).getAll()).toEqual([

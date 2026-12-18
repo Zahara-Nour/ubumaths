@@ -182,7 +182,7 @@ _Vérifié le 2026-12-08._
 | Grades déclencheurs                     | 6,5,4,3,2 + défaut sûr | **tout sauf 1re/Tle** (base) | ⚠️ corrigé le 2026-10-10    |
 | **Période de grâce**                    | 30 jours               | **30 jours glissants**       | ✓ (date fixe retirée)       |
 | Service email                           | Gmail                  | **Brevo** (`email/brevo.ts`) | modifié                     |
-| Endpoints protégés                      | ~12                    | **22** (`requireConsent`)    | étendu (+jeux, marketplace) |
+| Endpoints protégés                      | ~12                    | **23** (`requireConsent`)    | étendu (+jeux, marketplace) |
 | Tables / fonctions / mode lecture seule | présents               | présents                     | ✓                           |
 
 > **Règle (A3, décision de David du 2026-10-10)** : la **base fait foi** —

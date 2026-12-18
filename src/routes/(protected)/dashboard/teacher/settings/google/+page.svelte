@@ -2,7 +2,7 @@
 	Google Integration Settings Page
 	=================================
 
-	Teacher interface for managing Google integration (Classroom + Gmail).
+	Teacher interface for managing Google integration (Classroom + Drive).
 	Allows teachers to connect, sync, and disconnect their Google account.
 
 	FEATURES:
@@ -16,7 +16,6 @@
 
 	SCOPES REQUESTED:
 	- Google Classroom (courses, topics, coursework)
-	- Gmail (send emails to students)
 	- Google Drive (read files attached to coursework)
 
 	NAVIGATION:
@@ -37,7 +36,6 @@
 -->
 
 <script lang="ts">
-	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -350,9 +348,6 @@
 								<li>
 									<strong>Google Classroom</strong> : Synchronisation de vos cours et travaux
 								</li>
-								<li>
-									<strong>Gmail</strong> : Envoi d'emails de bienvenue aux {lore.entities.student}s
-								</li>
 								<li>La synchronisation ne modifie jamais vos données Google</li>
 							</ul>
 						</div>
@@ -361,7 +356,7 @@
 					<!-- Not Connected State -->
 					<div class="space-y-4">
 						<p class="text-muted-foreground">
-							Connectez votre compte Google pour accéder aux fonctionnalités Classroom et Gmail.
+							Connectez votre compte Google pour accéder aux fonctionnalités Classroom.
 						</p>
 
 						<!-- Benefits List -->
@@ -369,10 +364,6 @@
 							<p class="mb-3 font-medium text-foreground">Fonctionnalités disponibles :</p>
 							<ul class="ml-5 list-disc space-y-2 text-sm text-muted-foreground">
 								<li><strong>Google Classroom</strong> : Importez vos cours et travaux existants</li>
-								<li>
-									<strong>Gmail</strong> : Envoyez des emails de bienvenue aux nouveaux {lore
-										.entities.student}s
-								</li>
 								<li>Synchronisation automatique de vos données</li>
 								<li>Vos données Google ne sont jamais modifiées</li>
 							</ul>

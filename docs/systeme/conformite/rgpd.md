@@ -72,7 +72,7 @@ Scores attribués par l'audit de janvier 2026 (appréciation, pas une mesure du 
 - Chiffrement AES-256-GCM des tokens Google (`src/lib/server/google/encryption.ts`)
 - Row-Level Security (RLS) activée sur toutes les tables de `public` (la RLS dit seulement que les
   policies s'appliquent, pas qu'elles sont justes)
-- Cookies de session Supabase `sb-*` : `sameSite=lax`, durée plafonnée à 30 jours
+- Cookies de session Supabase `sb-*` : `secure` (en HTTPS) et `sameSite=lax`, durée plafonnée à 30 jours
   (`src/lib/utils/session-cookies.ts`) — **pas `httpOnly`** : `@supabase/ssr` les écrit avec
   `httpOnly: false` et le client du navigateur les lit et les réécrit (`document.cookie`). Seuls les
   cookies du flux OAuth Google (`google_oauth_state`, `google_code_verifier`) sont `httpOnly`.
@@ -127,8 +127,6 @@ Autres colonnes depuis : consentement (`consent_required`, `consent_granted_at`,
 - `classroom.coursework.students.readonly` - Notes et travaux
 - `classroom.courseworkmaterials` - Supports non notés (lecture/écriture)
 - `drive.file` - Fichiers Google Drive créés par l'application
-- `gmail.send` - Envoi emails bienvenue eleves (`src/lib/server/google/gmail.ts` ; aucun code
-  n'appelle ce module)
 
 ### 2.3 Donnees pre-enregistrees (`pending_students`)
 
@@ -317,7 +315,7 @@ Colonne « Evaluation » : appréciation de janvier 2026.
 | Mecanisme          | Implementation                                                                                                   | Evaluation    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------- |
 | Chiffrement tokens | AES-256-GCM                                                                                                      | Excellent     |
-| Cookies            | Session `sb-*` : `sameSite=lax`, 30 j max, **pas `httpOnly`** ; OAuth Google : `httpOnly`, `secure`              | ~~Excellent~~ |
+| Cookies            | Session `sb-*` : `secure`, `sameSite=lax`, 30 j max, **pas `httpOnly`** ; OAuth Google : `httpOnly`, `secure`    | ~~Excellent~~ |
 | Authentication     | Google OAuth PKCE + `state` (Classroom, désactivé)                                                               | Excellent     |
 | JWT                | Signe, expiry 1h (`jwt_expiry = 3600` de `supabase/config.toml` ; prod non vérifiée le 2026-12-08), refresh auto | Bon           |
 | Validation inputs  | Zod (« sur tous endpoints » non vérifié le 2026-12-08)                                                           | Bon           |
@@ -558,9 +556,7 @@ _Vérifié le 2026-12-08._
 
 **Situation actuelle** :
 
-- Scope `gmail.send` conserve pour emails de bienvenue aux eleves (emails scolaires) — demandé
-  seulement à la connexion Google Classroom, désactivée ; aucun code n'appelle
-  `src/lib/server/google/gmail.ts`
+- Scope `gmail.send` retiré le 2026-12-18 (écart M73) : aucun courriel ne part par Gmail
 - Emails de consentement parental envoyes via Brevo (emails personnels parents)
 
 > **Amelioration 2026-01-16** : Strategie hybride pour l'envoi d'emails.
@@ -568,10 +564,8 @@ _Vérifié le 2026-12-08._
 > - **Brevo** (service francais RGPD natif) pour emails consentement parental
 >   - Variables : `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`
 >   - Implementation : `src/lib/server/email/brevo.ts`
-> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves — `sendWelcomeEmail` existe
->   (`src/lib/server/google/gmail.ts`) mais n'a aucun appelant : rien ne part par Gmail aujourd'hui
->   - Necessaire car emails scolaires (@ecole.fr) bloquent expediteurs externes
->   - Email envoye depuis le compte du professeur (meilleure delivrabilite)
+> - **Gmail API** (scope `gmail.send`) pour emails bienvenue eleves : abandonnée, les courriels de
+>   bienvenue passent aussi par Brevo ; le module et le scope ont été retirés le 2026-12-18 (M73)
 >
 > **2026-10-21** : un enfant inscrit par son parent n'a pas d'adresse ; son compte porte une
 > adresse fictive `@eleves.chiph.re`. `sendEmail` refuse ce domaine : rien ne part vers l'enfant,
