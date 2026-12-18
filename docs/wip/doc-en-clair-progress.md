@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, après le lot guides-calculatrices (commit direct sur `main`)._
+_Mis à jour le 2026-12-18, après le lot qr-codes (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,10 +11,10 @@ _Mis à jour le 2026-12-17, après le lot guides-calculatrices (commit direct su
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1). ·
-  **Prochaine action** : outils de l'élève finis. Restent 20 docs de `systeme/` sans « En clair »
+  `guides-calculatrices` (1), `qr-codes` (1). ·
+  **Prochaine action** : restent 19 docs de `systeme/` sans « En clair »
   (`grep -L '^## En clair' docs/systeme/*.md`) : d'abord celles qui ont un écran
-  (`qr-codes`, `statistiques`, `carte-des-fonctionnalites`), puis la
+  (`statistiques`, `carte-des-fonctionnalites`), puis la
   technique, puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -29,9 +29,9 @@ _Mis à jour le 2026-12-17, après le lot guides-calculatrices (commit direct su
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-guides-calculatrices`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-qr-codes`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -923,5 +923,26 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   (licence à trancher). Aucune inventée.
 - Capture (1, regardée) : la carte « Sur la courbe : image, zéro, intersection… » du guide NumWorks
   de Seconde, téléphone (48 Ko), étiquette « Non relu » dite dans la légende.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot qr-codes — `qr-codes.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-qr-codes`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) et les phases 0
+  `qr-codes`, `qr-codes-style` et `liens-courts` (décisions du 2026-10-19 et du 2026-11-19).
+  Registre muet sur les QR (seul E92, clos).
+- Vu à l'écran avant d'écrire : page « Classes » (prof, ordinateur), fenêtre du QR du glossaire
+  (Chrome par `pnpm lien`, thème sombre : fond du QR bien blanc), fiche « Aide à l'écriture » ›
+  « QR code » (prof). Aucun bloc ```qr ni lien court en base locale.
+- Capture (1, regardée) : l'exemple « Avec légende » de l'Aide à l'écriture (11 Ko), sans donnée
+  locale. Écartées : la fenêtre du bouton (une capture ne clique pas), le QR d'en-tête des fiches
+  (56 px, déjà dans `fiches-et-pdf`), la carte de la classe (déjà dans `comptes-classes-ecoles`).
+- Confronté au code par un agent Sonnet : 3 imprécisions corrigées (bouton QR de la classe à côté
+  du code, pas dessous ; bouton de l'éditeur à icône seule, « Insérer un QR code » est
+  l'infobulle ; « toujours `www.chiph.re` » vaut pour le bouton, un QR placé par l'auteur peut
+  mener dehors). Le reste (~25) vérifié exact ; chat élève confirmé par `qr-restreint.test.ts`.
+- Améliorations : QR vers un atelier enregistré et public, bouton QR d'une fiche, liens courts
+  au-delà des séries, mesures du 2026-10-19 à refaire. Aucune inventée.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).
