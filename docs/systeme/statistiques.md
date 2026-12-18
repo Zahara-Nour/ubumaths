@@ -17,6 +17,126 @@ verifie: 2026-12-08
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
+## En clair
+
+### Ce que ça fait
+
+Cette partie de Chiphre est **la calculatrice des statistiques et des probabilités** du site.
+Elle n'a pas d'écran à elle : elle fait les calculs que montrent l'Atelier, la calculatrice et les
+graphiques des énoncés, des cours et des fiches. Tous passent par elle, si bien qu'**un même
+calcul donne le même nombre partout**.
+
+Ce qu'elle sait faire, du collège au post-bac :
+
+- **Une série statistique** (une liste de valeurs, une liste avec effectifs, des classes
+  `[a ; b[`) : effectif, moyenne, médiane, quartiles, déciles, étendue, variance, écart type,
+  tableau des effectifs et des fréquences cumulées. Une liste brute peut aussi être regroupée en
+  classes.
+- **Un tableau croisé** : totaux, fréquences, fréquences par ligne ou par colonne.
+- **Deux séries** (un nuage de points) : point moyen, droite d'ajustement, coefficient de
+  corrélation, prévision ; aussi après un changement de variable (`z = ln(y)`…).
+- **Les lois de probabilité** : une loi donnée par un tableau, binomiale, géométrique, uniforme,
+  hypergéométrique, de Poisson, à densité (uniforme, exponentielle, normale), et celles du
+  supérieur (Student, khi-deux, Fisher, gamma, bêta). Pour chacune : probabilités, espérance,
+  variance, écart type, seuils (« le plus petit k tel que… »), quantiles, intervalle de
+  fluctuation ; la loi de la somme de deux lois ; l'approximation d'une loi par une autre, avec
+  l'écart affiché.
+- **Les simulations** : tirer au hasard selon une loi, suivre la fréquence au fil des tirages,
+  répéter des échantillons.
+- **Les tests et les intervalles de confiance** du post-bac : proportion, moyenne, Student,
+  khi-deux, avec la p-valeur.
+
+Les nombres sont écrits **à la française** (virgule, `= 15,75` quand c'est exact, `≈ 14,44`
+quand c'est arrondi), avec la valeur exacte quand elle existe : `E(X) = 7/2 = 3,5`.
+
+<!-- capture: /aide-ecriture/blocs/statistiques compte=prof zone="article:has-text('Un dé équilibré')" -->
+
+![Un exemple de l'Aide à l'écriture : à gauche, le bloc tapé par l'auteur (la loi d'un dé équilibré, espérance et écart type demandés) ; à droite, ce qu'il donne : le tableau de la loi, l'espérance et l'écart type calculés](images/statistiques-loi.webp)
+
+### Comment s'en servir
+
+On ne s'en sert jamais directement : on passe par l'un des outils qui l'appellent.
+
+**L'élève — dans l'Atelier.** Une liste (`L = 12 ; 15 ; 9`) a dans son menu « Statistiques » et
+ses diagrammes. La console, rubriques « Statistiques » et « Probabilités et simulations » de
+`.aide`, fait le reste : `.stats L`, `.classes L pas 5`, `.comparer L M` (de 2 à 5 séries,
+boîtes à moustaches côte à côte), `.croiser L M`, `.ajustement`, `.binomiale X 10 0,3`,
+`.poisson X 3 P(X ⩽ 4)`, `.approcher X par N`, `.simuler`, `.fréquence`, `.échantillons`,
+`.test`, `.confiance`. Voir [atelier.md](atelier.md).
+
+**L'élève — dans la calculatrice.** Applications « Statistiques » (grille « Valeur | Effectif »),
+« Hasard » au collège (simuler, sans jamais donner la probabilité théorique) et « Probabilités »
+au lycée (binomiale, géométrique, loi donnée par un tableau). Voir
+[calculatrice.md](calculatrice.md).
+
+**Le prof — dans un énoncé, un cours ou une fiche.** Des blocs dessinent et calculent à partir des
+données écrites : diagramme en barres, circulaire, histogramme, fréquences cumulées, tableau
+croisé, tableau d'effectifs, loi, simulation, nuage de points, boîte à moustaches. Leur mode
+d'emploi est dans « Aide à l'écriture » › « Graphiques statistiques » et « Boîte à moustaches ».
+Dans une question, l'élève peut **construire** des barres ou une boîte à moustaches : la réponse
+attendue est calculée ici. Une **simulation porte une graine** : les mêmes tirages sortent à
+l'écran et sur le PDF.
+
+<!-- capture: /aide-ecriture/blocs/statistiques compte=prof zone="article:has-text('La droite d’ajustement, son équation')" -->
+
+![Un exemple de l'Aide à l'écriture : le bloc « nuage » tapé par l'auteur (années et ventes, ajustement affine, prévision en x = 7) et le nuage de points qu'il donne, avec la droite d'ajustement, le point moyen, l'équation, r et la prévision](images/statistiques-nuage.webp)
+
+Une saisie fausse ne fait jamais planter la page : un message en français dit ce qui ne va pas et
+où (« Ligne 1 : « [0 ; 10 » : écrire une classe sous la forme [a ; b[ », « La somme des
+probabilités fait 7/6, pas 1. »). Chaque calcul a un plafond (10 000 valeurs, 1 000 dans
+`.stats` ; B(n ; p) exacte jusqu'à n = 1 000 ; 100 000 tirages…) pour rester instantané.
+
+### Les décisions et pourquoi
+
+- **Les quartiles du programme de Seconde**, pas ceux des calculatrices : Q1 est la plus petite
+  valeur qui atteint 25 % des effectifs cumulés, c'est toujours une valeur de la série. Sur
+  `3 ; 5 ; 7 ; 8 ; 12 ; 13 ; 14 ; 18 ; 21`, Q1 = 7 (une calculatrice donne 6). La médiane est la
+  médiane usuelle et ne s'appelle **jamais « Q2 »**. Au post-bac (2026-12-06), la méthode des
+  calculatrices est montrée **en plus** dans `.stats`, seulement quand elle diffère, et nommée par
+  sa méthode, jamais par une marque.
+- **L'écart type divise par l'effectif total** (celui du programme et de la touche σₓ), tranché le
+  2026-09-16. L'écart type « s » des calculatrices (division par n − 1) est donné en plus au
+  post-bac.
+- **Exact d'abord, arrondi une seule fois** : les probabilités et les espérances sont calculées en
+  fractions (`E(X) = 7/2`, pas 3,5000000000000004), puis arrondies à l'affichage par **une seule
+  règle** pour tout le site (2026-10-11).
+- **Une probabilité très petite n'est jamais écrite « 0 »** : « ≈ 6,2 × 10⁻¹⁶ », ou
+  « < 10⁻³⁰⁰ » ; « = 0 » seulement pour un événement impossible.
+- **Une approximation affiche son écart** au lieu d'une règle du type « valable si n ⩾ 30 » : on
+  voit de combien elle se trompe.
+- **Un test ne conclut jamais sur le monde réel** (2026-12-06) : il donne la p-valeur et, avec un
+  seuil, « on rejette H₀ » ou « on ne rejette pas H₀ », jamais « on accepte », ni « donc le
+  traitement est efficace ».
+- **Une simulation a une graine** : un atelier partagé montre au prof les tirages qu'a vus
+  l'élève, un PDF les mêmes que l'écran.
+- **Un seul endroit calcule** : l'Atelier, la calculatrice et les blocs ne refont pas leurs
+  propres calculs.
+- **Aucun code copié** d'un autre logiciel de statistiques, même libre : on s'en inspire et on
+  réécrit. Les résultats sont vérifiés contre des références à 50 chiffres, et contre R
+  (2026-12-09 : tout d'accord, sauf 42 quantiles extrêmes où R se trompe).
+- **Hors champ** : modèles linéaires complets, séries temporelles, classification ; écartés :
+  courbe de densité lissée, matrice de corrélations.
+
+### Ce qu'on pourrait améliorer
+
+- **Ce qui a été mis de côté pour plus tard** (chantier des lois post-bac, décembre 2026) : ANOVA,
+  test F, test sur la pente, tests sans hypothèse de normalité et tests de normalité, test exact
+  de Fisher, McNemar, puissance et taille d'échantillon, taille d'effet, loi d'un couple, lois de
+  Pascal, Weibull, log-normale, Cauchy, asymétrie et aplatissement, corrélation de rang,
+  rééchantillonnage, test par permutation, Bayes, diagramme quantile-quantile, **courbe des
+  fréquences cumulées dans l'Atelier**, loi construite en tirant les barres, **jeux de données
+  d'exemple**.
+- Les lois de **Student, du khi-deux, de Fisher, gamma et bêta** ne se tirent pas au hasard dans
+  l'Atelier. La **loi d'une somme** n'est donnée que pour deux lois finies et quelques familles
+  (deux binomiales de même p, deux Poisson, deux normales, deux khi-deux) : ailleurs, seules
+  l'espérance et la variance de la somme sont données. Une loi donnée par un tableau n'a pas
+  encore d'approximation.
+- Sur un **petit téléphone**, la dernière graduation d'un graphique des fréquences cumulées est
+  coupée au bord droit.
+- Sur un nuage de points, les points n'ont pas chacun leur forme (reporté le 2026-11-03).
+- Côté code, sans effet visible : la droite d'ajustement est calculée à trois endroits, et
+  quelques plafonds sont écrits deux fois.
+
 ## À quoi ça sert
 
 **La** source de calcul des statistiques et probabilités du site : indicateurs d'une **série

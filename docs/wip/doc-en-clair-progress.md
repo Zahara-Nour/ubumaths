@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le lot qr-codes (commit direct sur `main`)._
+_Mis à jour le 2026-12-18, après le lot statistiques (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,10 +11,10 @@ _Mis à jour le 2026-12-18, après le lot qr-codes (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1). ·
-  **Prochaine action** : restent 19 docs de `systeme/` sans « En clair »
-  (`grep -L '^## En clair' docs/systeme/*.md`) : d'abord celles qui ont un écran
-  (`statistiques`, `carte-des-fonctionnalites`), puis la
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2). ·
+  **Prochaine action** : restent 18 docs de `systeme/` sans « En clair »
+  (`grep -L '^## En clair' docs/systeme/*.md`) : d'abord celle qui a un écran
+  (`carte-des-fonctionnalites`), puis la
   technique, puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -29,9 +29,9 @@ _Mis à jour le 2026-12-18, après le lot qr-codes (commit direct sur `main`)._
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-qr-codes`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-statistiques`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -945,4 +945,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Améliorations : QR vers un atelier enregistré et public, bouton QR d'une fiche, liens courts
   au-delà des séries, mesures du 2026-10-19 à refaire. Aucune inventée.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot statistiques — `statistiques.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-statistiques`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08/09) : module de calcul sans écran à lui, présenté par ses
+  usages (Atelier, calculatrice, blocs des documents). Décisions tirées du § Décisions et des
+  conventions (quartiles du programme, σ par n, exact d'abord, D2, D8, références mpmath/R).
+- Vu à l'écran avant d'écrire : « Aide à l'écriture » › « Graphiques statistiques » (prof,
+  ordinateur) ; un atelier partagé avec une liste s'ouvre sur le graphe vide (une capture ne clique
+  pas : pas de `.stats` photographiable).
+- Captures (2, regardées) : exemple « Loi de probabilité » (dé, `E(X) = 7/2 = 3,5`, 12 Ko) et
+  « Nuage de points avec ajustement affine » (25 Ko). Écartée : l'exemple « Loi binomiale », plus
+  haut que l'écran (image coupée).
+- Confronté au code par un agent Sonnet : 4 imprécisions corrigées (Student et khi-deux ne se
+  tirent pas non plus, loi d'une somme limitée aux lois finies et à quatre familles ; `.stats`
+  plafonné à 1 000 valeurs ; deux messages cités inexactement). Le reste (~40) vérifié exact.
+- Améliorations : liste « plus tard » de lois-post-bac (D6, D8), tirages et sommes manquants,
+  approximation d'une loi par tableau, V288, D6 (grapheur), points non vérifiés et M76. Aucune
+  inventée.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
