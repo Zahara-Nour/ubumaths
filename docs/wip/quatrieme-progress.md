@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18 : modèles créés en prod, répartition des points proposée._
+_Mis à jour le 2026-12-18 : répartition validée, migration en PR._
 
-- **État** : 15 modèles `4` créés en prod et relus (§ Création en prod) ; répartition des points proposée
-  (§ Répartition des points) · **Prochaine action** : après la validation 2 et la réponse à la question d'accès,
-  migration de répartition (worktree `ubumaths-wt-chapitres-4e`, modèle : `..._chapter_template_points_3e.sql`) ·
-  **En attente de David** : validation 2 + question d'accès · **Pièges en cours** : modèles en `draft`, liés à
-  aucune classe · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `4` en prod ; répartition des points validée ; migration
+  `20261218060249_chapter_template_points_4e.sql` écrite (simulée en prod : 82 points, 0 sans chapitre) ·
+  **Prochaine action** : `security-auditor`, PR, `pnpm check:migrations --pr <n>`, merge, `db:migrate`, puis
+  vérifier en prod (7 · 6 · 4 · 5 · 4 · 7 · 6 · 5 · 9 · 4 · 4 · 5 · 4 · 8 · 4) · **En attente de David** : rien ·
+  **Pièges en cours** : modèles en `draft`, liés à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-chapitres-4e`, `feat/chapitres-4e-points`.
 
 ---
 
@@ -125,7 +126,12 @@ exercices · Méthodes · Résumé · Bilan).
 Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
 n'est pas liée.
 
-## Répartition des points (proposée, en attente de validation)
+## Répartition des points (validée le 2026-12-18)
+
+Validée par David (« oui »), avec la question d'accès : personne ne gagne ni ne perd de lecture (les liens ne
+sont lisibles que par l'auteur des modèles et l'admin). Migration `20261218060249_chapter_template_points_4e.sql` :
+simulée en prod (lecture seule, 82 points, 0 sans chapitre), jouée dans une transaction annulée sur la pile de
+test (rien à relier).
 
 Rubriques entières → chapitre : Opérations sur les relatifs et son automatisme → 1 · Parallélogrammes et
 translations → 3 · Puissances → 5 · Fonctions → 6 · Racine carrée → 7 · Statistiques → 9 · Probabilités → 14 ·
@@ -153,3 +159,28 @@ de calcul, ch. 6) ; 4-061 (remonter un programme, ch. 10) ; 4-021, 4-075 (formul
 (réciproque et contraposée, ch. 11) ; 4-026 (conjecturer au tableur, informatique).
 
 Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 points.
+
+## Chapitres de l'année
+
+| #   | Chapitre                      | Séries  | Chantier                    |
+| --- | ----------------------------- | ------- | --------------------------- |
+| 1   | Relatifs                      | à faire | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | à faire | `series-4e-fractions`       |
+| 3   | Translation                   | à faire | `series-4e-translation`     |
+| 4   | Inverse et division           | à faire | `series-4e-inverse`         |
+| 5   | Puissances                    | à faire | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | à faire | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | à faire | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | à faire | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | à faire | `series-4e-statistiques`    |
+| 10  | Équations                     | à faire | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | à faire | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
+
+## Préparations à revoir
+
+| Chapitre | Préparation | Ce qui est à revoir |
+| -------- | ----------- | ------------------- |
