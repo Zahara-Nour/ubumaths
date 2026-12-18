@@ -50,7 +50,7 @@
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
- *          fractions-erreurs-4
+ *          fractions-erreurs-4, symetrie-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1397,6 +1397,12 @@ const RELATIFS_ERREURS_5: readonly string[] = [
 	'f7f22023-19cd-4745-aa96-8a3c930cde0f' // 5 « Une soustraction enfin possible »
 ];
 
+const SYMETRIE_ERREURS_5: readonly string[] = [
+	'a69eb7f7-599b-4962-9751-5be7b8cd850d', // 5 « Angles et droites parallèles »
+	'b05fcd29-73ce-4b7f-8223-109ce7fd48a2', // 5 « Propriétés de la symétrie centrale »
+	'ddf4a07c-1a2b-43a9-9a31-83e797e0efbd' // 5 « Les angles de l'équerre »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1691,6 +1697,10 @@ const LOTS: Record<string, Lot> = {
 	'relatifs-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-relatifs-erreurs',
 		cibles: RELATIFS_ERREURS_5
+	},
+	'symetrie-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-symetrie-erreurs',
+		cibles: SYMETRIE_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

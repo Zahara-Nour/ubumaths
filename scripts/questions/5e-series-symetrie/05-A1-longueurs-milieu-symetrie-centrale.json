@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-054"
+	},
+	"title": "Longueurs et milieu dans une symétrie centrale",
+	"description": "Saisie : AA' à partir de OA, OA' à partir de AA' (O milieu) ; erreurs : longueur recopiée, moitié au lieu du double et inversement",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A'$ est le symétrique de $A$ par rapport au point $O$, et $OA = {{a}}$ cm.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6\ndescription: Les points A, O et A' sont alignés, et O est le milieu du segment [AA'].\n---\nA = point(1, 1.5, etiquette=\"bas\")\nO = point(5, 3, etiquette=\"bas\")\nAp = point(9, 4.5, etiquette=\"aucune\")\ntexte(9.25, 4.9, \"A'\")\nsegment(A, Ap)\nmarque_segment(A, O)\nmarque_segment(O, Ap)\n```\n\n$AA' = ?$ cm",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "O est le milieu de [AA'] : OA' = OA, mais AA' = OA + OA'. Tu as donné la moitié de AA'.",
+							"label": "OA recopié"
+						},
+						{
+							"answer": "{{eval:a/2}}",
+							"message": "Tu as partagé OA en deux au lieu de doubler : O est le milieu de [AA'], donc AA' = 2 × OA.",
+							"label": "moitié au lieu du double"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de $[AA']$ : $OA' = OA = {{a}}$ cm.",
+					"$AA' = OA + OA' = {{a}} + {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:2*a}}}$ cm."
+				]
+			},
+			"hint": "Où est $O$ sur le segment $[AA']$ ?"
+		},
+		{
+			"statement": "$A'$ est le symétrique de $A$ par rapport au point $O$, et $AA' = {{eval:2*k}}$ cm.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6\ndescription: Les points A, O et A' sont alignés, et O est le milieu du segment [AA'].\n---\nA = point(1, 1.5, etiquette=\"bas\")\nO = point(5, 3, etiquette=\"bas\")\nAp = point(9, 4.5, etiquette=\"aucune\")\ntexte(9.25, 4.9, \"A'\")\nsegment(A, Ap)\nmarque_segment(A, O)\nmarque_segment(O, Ap)\n```\n\n$OA' = ?$ cm",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}",
+							"message": "Tu as recopié AA' : O est le milieu de [AA'], donc OA' est la moitié de AA'.",
+							"label": "AA' recopié"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Tu as doublé au lieu de partager : OA' est la moitié de AA', puisque O en est le milieu.",
+							"label": "double au lieu de la moitié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de $[AA']$ : $OA'$ est la moitié de $AA'$.",
+					"$OA' = {{eval:2*k}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{k}}}$ cm."
+				]
+			},
+			"hint": "Où est $O$ sur le segment $[AA']$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (OA recopié) : 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "O est le milieu de [AA'] : OA' = OA, mais AA' = OA + OA'. Tu as donné la moitié de AA'."
+			}
+		},
+		{
+			"description": "Erreur prévue (moitié au lieu du double) : 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé OA en deux au lieu de doubler : O est le milieu de [AA'], donc AA' = 2 × OA."
+			}
+		},
+		{
+			"description": "Réponse juste : 6",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (AA' recopié) : 4",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié AA' : O est le milieu de [AA'], donc OA' est la moitié de AA'."
+			}
+		},
+		{
+			"description": "Erreur prévue (double au lieu de la moitié) : 8",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé au lieu de partager : OA' est la moitié de AA', puisque O en est le milieu."
+			}
+		}
+	]
+}
