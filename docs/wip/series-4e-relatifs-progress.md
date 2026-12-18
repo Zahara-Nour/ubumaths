@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : PR #4236 (lot) mergée ; worktree de rangement ouvert · **Prochaine action** : après la création des
-  brouillons par David, vérifier les ids dans les fichiers, `migration-rangement.ts --nom 4_series_relatifs`, test,
-  auditeur, PR · **En attente de David** : `create-questions … --publier` (worktree de rangement) et
-  `update-published-questions --lot relatifs-erreurs-4 --publier` (dépôt principal) · **Pièges en cours** : 0
-  chapitre de classe lié ; 8e571049 et 78feafed laissés à `series-5e-priorites` · **Worktree / branche** :
-  `../ubumaths-wt-series-4e-relatifs-rangement`, `data/series-4e-relatifs-rangement`.
+- **État** : 14 brouillons en prod, rangés et tagués (#4245, `db:migrate` passé) ; erreurs prévues des 7 publiés
+  écrites en prod · **Prochaine action** : après la relecture, `publier-lot` en simulation, puis `--publier` par
+  David ; puis fichier des séries (worktree `series-4e-relatifs-fichier`) · **En attente de David** : relecture des 14
+  brouillons dans `/dev/modeles?noeud=4&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -209,3 +208,9 @@ C6, M2, A1 (×2), P1 (×2), C7, M3.
   (une troisième ne serait pas une erreur d'élève).
 - 2026-12-18 : #4236 mergée (conflit sur `update-published-questions.ts` résolu en gardant les deux lots). Worktree
   de rangement ouvert. Création des brouillons et erreurs prévues des publiés demandées à David.
+- 2026-12-18 : 14 brouillons créés en prod par David (C1 `d03efe8b` … M3 `036ab866`, ids dans les fichiers) ; erreurs
+  prévues des 7 publiés écrites par David (`--publier`, 7 modifiés, vérifié : 22 cases avec erreurs). Migration de
+  rangement : test vert avec (858), rouge sans (5 échecs), `security-auditor` sans finding bloquant ; #4245 mergée ;
+  seule migration en attente ; `db:migrate` par David. Vérifié en prod : 14 rangés et tagués (4 produit/4-001,
+  1 quotient/4-002, 5 « Relatifs : calculs »/4-003, 1 sommes/4-082, 1 conditions/4-065, 2 écriture/4-004 et 4-073).
+  Relecture demandée.
