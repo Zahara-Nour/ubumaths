@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+	browserStorage,
 	CHEER_GAP_MS,
 	COUNTDOWN_STEP_MS,
 	HOOVES_GAP_MS,
@@ -92,5 +93,24 @@ describe('Grand Prix : son activé ou coupé (réglage retenu)', () => {
 		expect(readSoundEnabled(broken)).toBe(true);
 		expect(() => writeSoundEnabled(broken, false)).not.toThrow();
 		expect(readSoundEnabled(null)).toBe(true);
+	});
+});
+
+describe('Grand Prix : stockage du navigateur', () => {
+	it('stockage refusé (SecurityError à la lecture de localStorage) : null, sans exception', () => {
+		const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+		Object.defineProperty(globalThis, 'localStorage', {
+			configurable: true,
+			get() {
+				throw new Error('SecurityError');
+			}
+		});
+		try {
+			expect(browserStorage()).toBeNull();
+			expect(readSoundEnabled(browserStorage())).toBe(true);
+		} finally {
+			if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
+			else delete (globalThis as { localStorage?: unknown }).localStorage;
+		}
 	});
 });

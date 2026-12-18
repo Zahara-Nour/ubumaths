@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (unique) codée, tests verts, en relecture.
+- **État** : PR 1 (unique) ouverte, relue (code-reviewer), tests verts ; NE PAS merger avant l'écoute de David.
 - **Prochaine action** : David écoute les 6 sons (liens du message) ; remplacer ceux qui ne
   plaisent pas (candidats ci-dessous), puis merger.
 - **En attente de David** : son écoute des sons.
@@ -49,3 +49,7 @@ anglaises), 381373 (murmure) ; sabots 197212 (noix de coco, bouclable), 684446 ;
   arrivée.
 - `e2e/verifs/grand-prix.spec.ts` : espion Web Audio, vert (ordi-chrome, 40 s).
 - Doc : `docs/systeme/grand-prix.md` § Ambiance sonore.
+- Relecture `code-reviewer` (Sonnet) : corrigés — stockage refusé qui empêchait le montage de la
+  page (`browserStorage()`), bips et trompette joués après un arrêt pendant le compte à rebours
+  (`cancelPending`), « Son coupé » qui laissait finir les sons en cours (gain maître), saturation
+  à l'arrivée (limiteur), contexte Safari « interrupted » non repris.

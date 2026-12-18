@@ -32,6 +32,7 @@
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
 	import { createRaceAudio, type RaceAudio } from '#lib/grand-prix/race-audio.ts';
 	import {
+		browserStorage,
 		COUNTDOWN_STEP_MS,
 		createSoundDirector,
 		readSoundEnabled,
@@ -162,8 +163,12 @@
 	}
 
 	function applyFinish(winnerTeam: number | null, standings: RaceStanding[]) {
+		// Arrêt pendant le compte à rebours : ni bips ni trompette après coup.
 		// Annonce en double (arrêt du prof puis canal) : une seule clameur
-		if (board.status !== 'finished') audio?.play(soundDirector.finish(winnerTeam));
+		if (board.status !== 'finished') {
+			audio?.cancelPending();
+			audio?.play(soundDirector.finish(winnerTeam));
+		}
 		board.status = 'finished';
 		board.winnerTeam = winnerTeam;
 		board.teams = [...standings].sort((a, b) => a.teamIndex - b.teamIndex);
@@ -224,7 +229,7 @@
 
 	function toggleSound() {
 		soundEnabled = !soundEnabled;
-		writeSoundEnabled(localStorage, soundEnabled);
+		writeSoundEnabled(browserStorage(), soundEnabled);
 		audio?.unlock();
 		audio?.setEnabled(soundEnabled);
 	}
@@ -270,9 +275,13 @@
 		const on = crowdWanted;
 		audio?.setCrowd(on);
 	});
+	// Course abandonnée pendant le compte à rebours : les sons en attente se taisent
+	$effect(() => {
+		if (abandoned) audio?.cancelPending();
+	});
 
 	onMount(() => {
-		soundEnabled = readSoundEnabled(localStorage);
+		soundEnabled = readSoundEnabled(browserStorage());
 		audio = createRaceAudio();
 		audio.setEnabled(soundEnabled);
 		audio.setCrowd(crowdWanted);

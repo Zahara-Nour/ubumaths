@@ -23,6 +23,8 @@ export interface RaceAudio {
 	/** Fond de foule en boucle, pendant la course */
 	setCrowd(on: boolean): void;
 	play(cues: readonly SoundCue[]): void;
+	/** Course arrêtée ou abandonnée pendant le compte à rebours : les sons en attente se taisent */
+	cancelPending(): void;
 	dispose(): void;
 }
 
@@ -49,6 +51,8 @@ const GAINS: Record<FileSound, number> = {
 const HOOVES_SLICE_S = 0.9;
 const FADE_S = 0.04;
 const CROWD_FADE_S = 1.2;
+/** Coupure du son : fondu très court, pour ne pas claquer */
+const MUTE_FADE_S = 0.08;
 const BEEP_HZ = 660;
 const BEEP_S = 0.18;
 const BEEP_GAIN = 0.15;
@@ -93,7 +97,11 @@ export function createRaceAudio(): RaceAudio {
 
 	if (context) {
 		master = context.createGain();
-		master.connect(context.destination);
+		// Clameur, fanfare et fond ensemble : le limiteur évite la saturation dans la salle
+		const limiter = context.createDynamicsCompressor();
+		limiter.threshold.value = -6;
+		limiter.ratio.value = 12;
+		master.connect(limiter).connect(context.destination);
 		for (const [name, file] of Object.entries(FILES) as Array<[FileSound, string]>) {
 			void loadBuffer(context, file).then((buffer) => {
 				if (!buffer || disposed) return;
@@ -205,13 +213,28 @@ export function createRaceAudio(): RaceAudio {
 		syncCrowd();
 	}
 
+	/** Coupé : même ce qui joue déjà se tait */
+	function applyMasterGain() {
+		if (!context || !master) return;
+		const now = context.currentTime;
+		master.gain.cancelScheduledValues(now);
+		master.gain.setValueAtTime(master.gain.value, now);
+		master.gain.linearRampToValueAtTime(enabled ? 1 : 0, now + MUTE_FADE_S);
+	}
+
+	function clearTimers() {
+		for (const timer of timers) clearTimeout(timer);
+		timers.clear();
+	}
+
 	if (typeof document !== 'undefined') {
 		document.addEventListener('visibilitychange', onVisibility);
 	}
 
 	return {
 		unlock() {
-			if (context?.state !== 'suspended') return;
+			// Safari peut laisser le contexte « interrupted » (veille, onglet caché)
+			if (!context || context.state === 'running' || context.state === 'closed') return;
 			context
 				.resume()
 				.then(syncCrowd)
@@ -219,6 +242,7 @@ export function createRaceAudio(): RaceAudio {
 		},
 		setEnabled(value) {
 			enabled = value;
+			applyMasterGain();
 			syncCrowd();
 		},
 		setCrowd(on) {
@@ -238,10 +262,10 @@ export function createRaceAudio(): RaceAudio {
 				timers.add(timer);
 			}
 		},
+		cancelPending: clearTimers,
 		dispose() {
 			disposed = true;
-			for (const timer of timers) clearTimeout(timer);
-			timers.clear();
+			clearTimers();
 			stopCrowd();
 			if (typeof document !== 'undefined') {
 				document.removeEventListener('visibilitychange', onVisibility);

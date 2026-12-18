@@ -76,6 +76,18 @@ export function createSoundDirector(): SoundDirector {
 	};
 }
 
+/**
+ * Le stockage du navigateur, ou null s'il est refusé : lire `localStorage`
+ * lève une `SecurityError` (cookies bloqués, certains modes privés)
+ */
+export function browserStorage(): PreferenceStorage | null {
+	try {
+		return typeof localStorage === 'undefined' ? null : localStorage;
+	} catch {
+		return null;
+	}
+}
+
 /** Son actif par défaut ; un stockage refusé ne casse rien */
 export function readSoundEnabled(storage: PreferenceStorage | null): boolean {
 	try {
