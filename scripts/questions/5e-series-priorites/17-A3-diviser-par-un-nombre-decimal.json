@@ -1,0 +1,344 @@
+{
+	"id": "7e284438-8aad-4fd7-ac61-0388aa0ab62e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "5-003"
+	},
+	"title": "Diviser par un nombre décimal",
+	"description": "Diviser par un nombre décimal : entier ÷ décimal, décimal ÷ 0,5 ou 0,25, nombre de bouteilles de 0,75 L ou 1,5 L ; erreurs prévues : diviseur seul rendu entier, quotient dix fois trop grand, multiplié (ou ÷ 2) au lieu de ÷ 0,5",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{x}} \\div {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "3..40"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:d*q/10;d}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{eval:d/10;d}}"
+				}
+			],
+			"conditions": ["d!=5", "mod(d*q,10)<1", "d*q>=30"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x/d}}",
+							"message": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+							"label": "diviseur seul rendu entier"
+						},
+						{
+							"answer": "{{eval:10*q}}",
+							"message": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+							"label": "quotient dix fois trop grand"
+						},
+						{
+							"answer": "{{eval:x*d/10}}",
+							"message": "Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende.",
+							"label": "multiplié au lieu de divisé"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le dividende et le diviseur par $10$ : ${{x}} \\div {{y}} = {{eval:x*10}} \\div {{d}}$.",
+					"${{eval:x*10}} \\div {{d}} = {{q}}$."
+				]
+			},
+			"hint": "Multiplie les deux nombres par la même puissance de $10$."
+		},
+		{
+			"statement": "$${{x}} \\div {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:2*z}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:z==1|5|25}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:z==1|10|100}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:z==1|1|10}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{if:z==1|0.5|0.25}}"
+				},
+				{
+					"name": "n",
+					"expression": "11..59"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:n/10;d}}"
+				}
+			],
+			"conditions": ["mod(n,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*m/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/10/w}}",
+							"message": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+							"label": "diviseur seul rendu entier"
+						},
+						{
+							"answer": "{{eval:n*m}}",
+							"message": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+							"label": "quotient dix fois trop grand"
+						},
+						{
+							"answer": "{{eval:n/10/m}}",
+							"message": "Diviser par 0,5 n'est pas diviser par 2 : on cherche combien de fois 0,5 tient dans le nombre, donc on multiplie par 2 (par 4 pour 0,25).",
+							"label": "divisé par 2 ou 4"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie le dividende et le diviseur par ${{r}}$ : ${{x}} \\div {{y}} = {{eval:n*p}} \\div {{w}}$.",
+					"${{eval:n*p}} \\div {{w}} = {{eval:n*m/10;d}}$."
+				]
+			},
+			"hint": "Multiplie les deux nombres par la même puissance de $10$ pour que le diviseur soit entier."
+		},
+		{
+			"statement": "Un récipient contient ${{V}}~\\unit{L}$. On le vide dans des bouteilles de ${{c}}~\\unit{L}$. Le nombre de bouteilles remplies est $?$.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "{{if:z==1|0.75|1.5}}"
+				},
+				{
+					"name": "q",
+					"expression": "4..16"
+				},
+				{
+					"name": "V",
+					"expression": "{{eval:q*c;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V/(100*c)}}",
+							"message": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+							"label": "diviseur seul rendu entier"
+						},
+						{
+							"answer": "{{eval:10*q}}",
+							"message": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+							"label": "quotient dix fois trop grand"
+						},
+						{
+							"answer": "{{eval:V*c}}",
+							"message": "Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende.",
+							"label": "multiplié au lieu de divisé"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de bouteilles est ${{V}} \\div {{c}}$.",
+					"${{V}} \\div {{c}} = {{eval:V*100}} \\div {{eval:c*100}} = {{q}}$."
+				]
+			},
+			"hint": "Combien de fois une bouteille tient-elle dans le récipient ? Rends le diviseur entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 30",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"q": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"q": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"q": "30"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende.",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"q": "30"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende."
+			}
+		},
+		{
+			"description": "Réponse juste : 5.2",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1",
+				"n": "26"
+			},
+			"answers": ["5.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1",
+				"n": "26"
+			},
+			"answers": ["0.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1",
+				"n": "26"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Diviser par 0,5 n'est pas diviser par 2 : on cherche combien de fois 0,5 tient dans le nombre, donc on multiplie par 2 (par 4 pour 0,25).",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1",
+				"n": "26"
+			},
+			"answers": ["1.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par 0,5 n'est pas diviser par 2 : on cherche combien de fois 0,5 tient dans le nombre, donc on multiplie par 2 (par 4 pour 0,25)."
+			}
+		},
+		{
+			"description": "Réponse juste : 8",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1",
+				"q": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10.",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1",
+				"q": "8"
+			},
+			"answers": ["0.08"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rendu le diviseur entier sans multiplier le dividende : il faut multiplier les deux par la même puissance de 10."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer.",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1",
+				"q": "8"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est dix fois trop grand : multiplie le dividende et le diviseur par la même puissance de 10, sans en changer."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende.",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1",
+				"q": "8"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : diviser par un nombre plus petit que 1 donne un quotient plus grand que le dividende."
+			}
+		}
+	]
+}
