@@ -77,8 +77,16 @@ export function createFakeSupabase(respond: Responder) {
 		return chain;
 	}
 
+	/** Fonction en base : requête enregistrée sous la « table » `rpc:<nom>`. */
+	function rpc(name: string, args: unknown): Promise<Result> {
+		const query: RecordedQuery = { table: `rpc:${name}`, calls: [{ method: 'rpc', args: [args] }] };
+		queries.push(query);
+		const result = respond(query.table, query.calls);
+		return Promise.resolve({ data: null, error: null, count: null, ...result });
+	}
+
 	return {
-		client: { from } as unknown as SupabaseClient<Database>,
+		client: { from, rpc } as unknown as SupabaseClient<Database>,
 		queries,
 		/** Requêtes faites sur une table */
 		on(table: string): RecordedQuery[] {

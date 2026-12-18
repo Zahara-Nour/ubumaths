@@ -352,7 +352,7 @@ _Vérifié le 2026-12-08._
 
 ### Coût
 
-Cinq allers-retours (six s'il y a du nouveau à retenir) :
+Quatre allers-retours (cinq s'il y a du nouveau à retenir) :
 
 1. `grade_ancestors`, la mémoire et l'identité (`auth.getUser`, non comptée dans les 39 requêtes ci-dessous), en parallèle ;
 2. une requête de points **par niveau** du parcours, en parallèle (239 points au plus par niveau
@@ -362,19 +362,20 @@ Cinq allers-retours (six s'il y a du nouveau à retenir) :
    1 000 lignes avec `.range()` ; la jointure rapporte aussi le statut et la durée du modèle,
    d'où « Faire grandir » sans requête de plus), l'arbre (branches et notions, environ 160 lignes) et les
    sous-notions référencées (lots de 100 nœuds) ;
-4. sur les seuls points **travaillables** : les états de l'élève, et les tags de
-   `computePointBadges` ;
-5. les états FSRS de `computePointBadges`.
+4. sur les seuls points **travaillables**, en parallèle : les états de l'élève, et ses badges en
+   une demande (`computePointBadges` → fonction `my_point_badges`, aux droits de l'élève). La vue
+   du prof (`readMathouCollection`) lit à la place les badges de l'élève par l'ancien calcul
+   (`computeStudentPointBadges` : tags puis cartes, en lots de 100).
 
 Pour un parcours de Tle spé, mesuré en prod le 2026-10-18 (non revérifié le 2026-12-08) : 12 niveaux, 1 624 points rattachés,
-440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) + 1 = **39 requêtes**, plus 1 pour la mémoire ; l'écriture
+440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) = **38 requêtes**, plus 1 pour la mémoire ; l'écriture
 n'ajoute rien quand rien n'a changé (le cas courant), 1 requête pour les naissances et 1 par
 Mathou qui grandit.
 
 Les tags sont lus par pages : un lot de 100 points peut dépasser 1 000 tags (14 au plus par point,
-1 499 en tout en prod), et PostgREST tronquerait en silence. ⚠️ `computePointBadges`
-(`src/lib/server/srs/curriculum-point-badge.ts`) garde ce plafond latent sur ses propres lots : il est
-partagé avec le tableau de bord, et n'est pas corrigé ici.
+1 499 en tout en prod), et PostgREST tronquerait en silence. `my_point_badges` rend au plus une
+ligne par point demandé, et `computePointBadges` lui envoie au plus 1 000 points par appel : pas de
+troncature. ⚠️ `computeStudentPointBadges` (vue du prof) garde ce plafond latent sur ses lots de tags.
 
 C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page de l'espace élève :
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
