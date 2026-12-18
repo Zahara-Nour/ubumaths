@@ -40,6 +40,8 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 		/** Série enregistrée ou panier ; `null` : rien à lancer */
 		source: LaunchSource | null;
 		classes: LaunchClass[];
+		/** Classe déjà choisie (bouton de la carte « Ma classe » du dashboard) */
+		initialClassId?: string;
 	}
 
 	// Constantes
@@ -54,10 +56,12 @@ Phase 0 de la PR 3 (docs/archive/course-chevaux-progress.md) ; panier : chantier
 		{ value: 'solo', label: 'Individuelle' }
 	];
 
-	let { open = $bindable(), source, classes }: Props = $props();
+	let { open = $bindable(), source, classes, initialClassId = '' }: Props = $props();
 
 	// Variables
-	let classId = $state('');
+	// Valeur de départ seulement : la fenêtre est montée pour une classe donnée
+	// svelte-ignore state_referenced_locally
+	let classId = $state(initialClassId);
 	let format = $state<RaceFormat>('teams');
 	let teamCount = $state(4);
 	let length = $state<RaceLength>('normal');

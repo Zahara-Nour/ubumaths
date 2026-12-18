@@ -10,6 +10,8 @@
 	  jours chômés selon le `week_config` de l'école
 	- tirage au sort d'un élève (Wheel), carte VIP, actions rapides par élève
 	  (StudentQuickActionsTable), lien vers les decks de révision, dialogues de jeux
+	- boutons « Grand Prix » et « Czar » de la classe choisie (ClassGameLauncher) :
+	  partie ouverte, sinon choix de la série puis lancement (chantier grand-prix-dashboard)
 
 	DONNÉES :
 	- classes : teacherCache (cache d'abord, sinon /api/teacher/classes)
@@ -35,10 +37,12 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
-	import { Calendar, Clock, Target, BookOpen, Users } from '@lucide/svelte';
+	import { Calendar, Clock, Target, BookOpen, Users, Flag, Shield } from '@lucide/svelte';
 	import Wheel from '#lib/components/Wheel.svelte';
 	import StudentQuickActionsTable from '#lib/components/teacher/StudentQuickActionsTable.svelte';
 	import VipCardUseDialog from '#lib/components/teacher/VipCardUseDialog.svelte';
+	import ClassGameLauncher from '#lib/components/class-game/ClassGameLauncher.svelte';
+	import type { ClassGameKind } from '#lib/class-game/launcher.ts';
 
 	// Stores & Utilities
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -173,6 +177,9 @@
 	let jeuModalOpen = $state(false);
 	let helpModalOpen = $state(false);
 	let memoireModalOpen = $state(false);
+
+	/** Jeu de classe en cours de lancement (bouton « Grand Prix » ou « Czar ») */
+	let classGame = $state<ClassGameKind | null>(null);
 
 	// ============================================================================
 	// CACHE HYDRATION
@@ -641,6 +648,26 @@
 					>
 						Trou de mémoire
 					</Button>
+
+					<!-- Jeux de classe : partie ouverte, sinon choix de la série -->
+					<Button
+						onclick={() => (classGame = 'grand_prix')}
+						variant="secondary"
+						size="sm"
+						disabled={(selectedClass.student_count || 0) === 0}
+					>
+						<Flag class="mr-2 h-4 w-4" />
+						Grand Prix
+					</Button>
+					<Button
+						onclick={() => (classGame = 'czar')}
+						variant="secondary"
+						size="sm"
+						disabled={(selectedClass.student_count || 0) === 0}
+					>
+						<Shield class="mr-2 h-4 w-4" />
+						Czar
+					</Button>
 				</div>
 			{/if}
 		</div>
@@ -767,3 +794,15 @@
 	title="Trou de mémoire"
 	classId={selectedClassId}
 />
+
+{#if classGame && selectedClass}
+	<ClassGameLauncher
+		game={classGame}
+		klass={{
+			id: selectedClass.id,
+			name: selectedClass.name,
+			studentCount: selectedClass.student_count || 0
+		}}
+		onclose={() => (classGame = null)}
+	/>
+{/if}

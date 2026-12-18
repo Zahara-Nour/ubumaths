@@ -37,6 +37,8 @@ Phase 0 de la PR 4 (docs/wip/boss-progress.md).
 		/** Série enregistrée ou panier ; `null` : rien à lancer */
 		source: LaunchSource | null;
 		classes: LaunchClass[];
+		/** Classe déjà choisie (bouton de la carte « Ma classe » du dashboard) */
+		initialClassId?: string;
 	}
 
 	// Constantes
@@ -46,10 +48,12 @@ Phase 0 de la PR 4 (docs/wip/boss-progress.md).
 		{ value: 'long', label: 'Longue' }
 	];
 
-	let { open = $bindable(), source, classes }: Props = $props();
+	let { open = $bindable(), source, classes, initialClassId = '' }: Props = $props();
 
 	// Variables
-	let classId = $state('');
+	// Valeur de départ seulement : la fenêtre est montée pour une classe donnée
+	// svelte-ignore state_referenced_locally
+	let classId = $state(initialClassId);
 	let length = $state<CzarLength>('normal');
 	let minutes = $state<CzarDurationMinutes>(8);
 	let submitting = $state(false);
