@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-18._
 
 - **État** : 14 brouillons en prod, rangés et tagués (#4245, `db:migrate` passé) ; erreurs prévues des 7 publiés
   écrites en prod · **Prochaine action** : après la relecture, `publier-lot` en simulation, puis `--publier` par
-  David ; puis fichier des séries (worktree `series-4e-relatifs-fichier`) · **En attente de David** : relecture des 14
-  brouillons dans `/dev/modeles?noeud=4&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié ·
+  David ; puis fichier des séries (worktree `series-4e-relatifs-fichier`) · **En attente de David** : `publier-lot --publier`
+  (relecture validée) · **Pièges en cours** : 0 chapitre de classe lié ·
   **Worktree / branche** : aucun.
 
 ---
@@ -214,3 +214,5 @@ C6, M2, A1 (×2), P1 (×2), C7, M3.
   seule migration en attente ; `db:migrate` par David. Vérifié en prod : 14 rangés et tagués (4 produit/4-001,
   1 quotient/4-002, 5 « Relatifs : calculs »/4-003, 1 sommes/4-082, 1 conditions/4-065, 2 écriture/4-004 et 4-073).
   Relecture demandée.
+- 2026-12-18 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 14 brouillons passent le
+  contrôle. Publication demandée à David.
