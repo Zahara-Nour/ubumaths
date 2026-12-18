@@ -1,0 +1,245 @@
+{
+	"id": "e5cf940b-0b97-41ba-8667-839c44c3e029",
+	"title": "Calculer une expression sans parenthèses",
+	"description": "Même priorité",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b}}",
+							"message": "Tu t'es arrêté à la division : il reste à multiplier.",
+							"label": "Division seule"
+						},
+						{
+							"answer": "{{if:((a*b*c)-(b*c))*((a*b*c)-(b))!=0|{{eval:a*b*c}}|{{eval:b}}}}",
+							"message": "{{if:((a*b*c)-(b*c))*((a*b*c)-(b))!=0|Tu as multiplié au lieu de diviser : le signe de division demande de diviser.|Tu t'es arrêté à la division : il reste à multiplier.}}",
+							"label": "Division lue comme une multiplication"
+						},
+						{
+							"answer": "{{if:((b+c)-(b*c))*((b+c)-(b))*((b+c)-(a*b*c))!=0|{{eval:b+c}}|{{eval:b}}}}",
+							"message": "{{if:((b+c)-(b*c))*((b+c)-(b))*((b+c)-(a*b*c))!=0|Tu as lu la multiplication comme une addition : elle se fait avant l'addition.|Tu t'es arrêté à la division : il reste à multiplier.}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b}}:{{a}}*{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a*b}}\\div {{a}}} \\times {{c}} \t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{b}}} \\times {{c}}\\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-a-b}}",
+							"message": "Tu as retiré la somme des deux derniers nombres. De gauche à droite : retire, puis ajoute.",
+							"label": "Parenthèses imaginées"
+						},
+						{
+							"answer": "{{if:((c-a)-(c-a+b))*((c-a)-(c-a-b))!=0|{{eval:c-a}}|{{eval:c-a-b}}}}",
+							"message": "{{if:((c-a)-(c-a+b))*((c-a)-(c-a-b))!=0|Tu as oublié la dernière opération.|Tu as retiré la somme des deux derniers nombres. De gauche à droite : retire, puis ajoute.}}",
+							"label": "Dernière opération oubliée"
+						},
+						{
+							"answer": "{{if:((a-c+b)-(c-a+b))*((a-c+b)-(c-a-b))*((a-c+b)-(c-a))!=0|{{eval:a-c+b}}|{{eval:c-a-b}}}}",
+							"message": "{{if:((a-c+b)-(c-a+b))*((a-c+b)-(c-a-b))*((a-c+b)-(c-a))!=0|Tu as inversé la soustraction : on retire le deuxième nombre du premier.|Tu as retiré la somme des deux derniers nombres. De gauche à droite : retire, puis ajoute.}}",
+							"label": "Soustraction à l'envers"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:a+1}}..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "c-a+b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{c}} - {{a}}} + {{b}}  \t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{eval:c-a}}} + {{b}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "63:7×9 = 81",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Erreur : 63:(7×9)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "9−6+9 = 12",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Erreur : 9−(6+9)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue (Division seule) : 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté à la division : il reste à multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Division lue comme une multiplication) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser : le signe de division demande de diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la multiplication comme une addition : elle se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses imaginées) : 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré la somme des deux derniers nombres. De gauche à droite : retire, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur prévue (Dernière opération oubliée) : 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière opération."
+			}
+		},
+		{
+			"description": "Erreur prévue (Soustraction à l'envers) : -1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la soustraction : on retire le deuxième nombre du premier."
+			}
+		}
+	]
+}

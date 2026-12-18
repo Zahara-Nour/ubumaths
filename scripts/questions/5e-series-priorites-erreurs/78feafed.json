@@ -1,0 +1,520 @@
+{
+	"id": "78feafed-650f-44e0-a2c3-1e677809722b",
+	"title": "Traduire une phrase en expression mathématique",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "4..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "2..{{eval:b-1}}!a"
+			}
+		]
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}*{{c}}+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}*({{c}}+{{b}})",
+							"message": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.",
+							"label": "Parenthèses mal placées"
+						},
+						{
+							"answer": "{{if:((a+c*b)-(a*c+b))*((a+c*b)-(a*(c+b)))!=0|{{a}}+{{c}}*{{b}}|{{a}}*({{c}}+{{b}})}}",
+							"message": "{{if:((a+c*b)-(a*c+b))*((a+c*b)-(a*(c+b)))!=0|Tu as mélangé les nombres de l'énoncé : reprends-les dans l'ordre où ils sont donnés.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Nombres mélangés"
+						},
+						{
+							"answer": "{{if:((a*c*b)-(a*c+b))*((a*c*b)-(a*(c+b)))*((a*c*b)-(a+c*b))!=0|{{a}}*{{c}}*{{b}}|{{a}}*({{c}}+{{b}})}}",
+							"message": "{{if:((a*c*b)-(a*c+b))*((a*c*b)-(a*(c+b)))*((a*c*b)-(a+c*b))!=0|Tu as tout multiplié : relis l'énoncé, une opération est une addition.|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.}}",
+							"label": "Somme lue comme un produit"
+						}
+					]
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : la somme du produit de ${{a}}$ par ${{c}}$ et de ${{b}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« la somme »]{.bleu} : la dernière opération est une addition. Son premier terme est [« le produit de ${{a}}$ par ${{c}}$ »]{.orange}, soit [${{a}} \\times {{c}}$]{.orange} ; le second est ${{b}}$. La multiplication est prioritaire : pas de parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}*({{b}}-{{c}})",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}*{{b}}-{{c}}",
+							"message": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{if:((a*(c-b))-(a*(b-c)))*((a*(c-b))-(a*b-c))!=0|{{a}}*({{c}}-{{b}})|{{a}}*{{b}}-{{c}}}}",
+							"message": "{{if:((a*(c-b))-(a*(b-c)))*((a*(c-b))-(a*b-c))!=0|Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Différence à l'envers"
+						},
+						{
+							"answer": "{{if:((a*(b+c))-(a*(b-c)))*((a*(b+c))-(a*b-c))*((a*(b+c))-(a*(c-b)))!=0|{{a}}*({{b}}+{{c}})|{{a}}*{{b}}-{{c}}}}",
+							"message": "{{if:((a*(b+c))-(a*(b-c)))*((a*(b+c))-(a*b-c))*((a*(b+c))-(a*(c-b)))!=0|Tu as remplacé une opération par une autre : relis l'énoncé opération par opération.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Différence lue comme une somme"
+						}
+					]
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : le produit de ${{a}}$ par la différence entre ${{b}}$ et ${{c}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« le produit »]{.bleu} : la dernière opération est une multiplication. Son second facteur est la différence [${{b}} - {{c}}$]{.orange}, à calculer AVANT : on la met entre parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "{{a}} - {{b}} / {{c}}"
+					},
+					"expectedAnswer": "{{a}}-{{b}}:{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}-{{b}}):{{c}}",
+							"message": "Tes parenthèses entourent trop de nombres : la division ne porte que sur le nombre qui suit.",
+							"label": "Parenthèses mal placées"
+						},
+						{
+							"answer": "{{if:(a*(1+c)-2*b)*(b-a*c)!=0|{{b}}:{{c}}-{{a}}|({{a}}-{{b}}):{{c}}}}",
+							"message": "{{if:(a*(1+c)-2*b)*(b-a*c)!=0|Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte.|Tes parenthèses entourent trop de nombres : la division ne porte que sur le nombre qui suit.}}",
+							"label": "Différence à l'envers"
+						},
+						{
+							"answer": "{{if:((a-b*c)-(a-b/c))*((a-b*c)-((a-b)/c))*((a-b*c)-(b/c-a))!=0|{{a}}-{{b}}*{{c}}|({{a}}-{{b}}):{{c}}}}",
+							"message": "{{if:((a-b*c)-(a-b/c))*((a-b*c)-((a-b)/c))*((a-b*c)-(b/c-a))!=0|Tu as remplacé une opération par une autre : relis l'énoncé opération par opération.|Tes parenthèses entourent trop de nombres : la division ne porte que sur le nombre qui suit.}}",
+							"label": "Quotient lu comme un produit"
+						}
+					]
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : la différence entre ${{a}}$ et le quotient de ${{b}}$ par ${{c}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« la différence »]{.bleu} : la dernière opération est une soustraction. Son second terme est le quotient [${{b}} : {{c}}$]{.orange} ; la division est prioritaire : pas de parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "({{a}} + {{c}}) / {{b}}"
+					},
+					"expectedAnswer": "({{a}}+{{c}}):{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{c}}:{{b}}",
+							"message": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{if:(((a+c)*b)-((a+c)/b))*(((a+c)*b)-(a+c/b))!=0|({{a}}+{{c}})*{{b}}|{{a}}+{{c}}:{{b}}}}",
+							"message": "{{if:(((a+c)*b)-((a+c)/b))*(((a+c)*b)-(a+c/b))!=0|Tu as remplacé une opération par une autre : relis l'énoncé opération par opération.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Quotient lu comme un produit"
+						},
+						{
+							"answer": "{{if:((a/(b+c))-((a+c)/b))*((a/(b+c))-(a+c/b))*((a/(b+c))-((a+c)*b))!=0|{{a}}:({{b}}+{{c}})|{{a}}+{{c}}:{{b}}}}",
+							"message": "{{if:((a/(b+c))-((a+c)/b))*((a/(b+c))-(a+c/b))*((a/(b+c))-((a+c)*b))!=0|Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier.|Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition.}}",
+							"label": "Parenthèses mal placées"
+						}
+					]
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : le quotient de la somme de ${{a}}$ et de ${{c}}$ par ${{b}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« le quotient »]{.bleu} : la dernière opération est une division. Son dividende est la somme [${{a}} + {{c}}$]{.orange}, à calculer AVANT : on la met entre parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7\\times8+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7×8+9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9+7\\times8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "9+7×8 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["65"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Valeur 65 refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7\\times(8+9)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Mauvaise structure 7×(8+9)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7\\times(9-8)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7×(9−8)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7\\times9-8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Parenthèses oubliées refusées",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7-9:8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7−9:8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(7+8):9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "(7+8):9",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7+8:9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Parenthèses oubliées refusées",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2\\times3+4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"description": "Borne b = 4, a = 2 : c = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9-\\frac{4}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "différence et quotient en fraction",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{9+2}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "quotient d'une somme en fraction",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["(9+2)\\div 4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "quotient d'une somme avec ÷",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{11}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "somme calculée d'abord",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (Parenthèses mal placées) : 2*(3+5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2*(3+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Nombres mélangés) : 2+3*5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2+3*5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mélangé les nombres de l'énoncé : reprends-les dans l'ordre où ils sont donnés."
+			}
+		},
+		{
+			"description": "Erreur prévue (Somme lue comme un produit) : 2*3*5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2*3*5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout multiplié : relis l'énoncé, une opération est une addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses oubliées) : 2*4-3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2*4-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Différence à l'envers) : 2*(3-4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2*(3-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte."
+			}
+		},
+		{
+			"description": "Erreur prévue (Différence lue comme une somme) : 2*(4+3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2*(4+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé une opération par une autre : relis l'énoncé opération par opération."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses mal placées) : (2-5):3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["(2-5):3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses entourent trop de nombres : la division ne porte que sur le nombre qui suit."
+			}
+		},
+		{
+			"description": "Erreur prévue (Différence à l'envers) : 5:3-2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["5:3-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les nombres dans l'ordre inverse : ici l'ordre compte."
+			}
+		},
+		{
+			"description": "Erreur prévue (Quotient lu comme un produit) : 2-5*3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2-5*3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé une opération par une autre : relis l'énoncé opération par opération."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses oubliées) : 2+3:4",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2+3:4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : sans elles, la multiplication se ferait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Quotient lu comme un produit) : (2+3)*4",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["(2+3)*4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé une opération par une autre : relis l'énoncé opération par opération."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses mal placées) : 2:(4+3)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["2:(4+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tes parenthèses ne sont pas au bon endroit : elles entourent ce qui se calcule en premier."
+			}
+		}
+	]
+}

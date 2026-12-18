@@ -49,7 +49,7 @@
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
- *          series-1gen-exponentielles
+ *          series-1gen-exponentielles, priorites-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1333,6 +1333,28 @@ const SERIES_1GEN_EXPONENTIELLES: readonly string[] = [
 	'fc27769e-ad53-4b35-8b97-b0d86acef03a' // 1_GEN « Lire sur la courbe d'une fonction exponentielle »
 ];
 
+/** Chantier `series-5e-priorites` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Les priorités opératoires » (5e ; 78feafed est de 4e) ; rien d'autre ne change */
+const PRIORITES_ERREURS_5: readonly string[] = [
+	'053391dc-f050-4e0a-afe0-9e5f8071035e', // 5 « Utiliser la distributivité »
+	'091c2784-a53e-4535-9a26-f5fdb9703ab9', // 5 « Traduire un programme de calcul »
+	'2250fe9f-4b62-4492-9cf2-1e16e66a710d', // 5 « Calculer une expression sans parenthèses »
+	'2de1b93d-925e-40f7-a074-f8d7de584d04', // 5 « Factoriser »
+	'49e31496-47be-4f0c-b462-3b65a8f26f42', // 5 « Calculer un quotient »
+	'5007877e-3abe-4cbf-ba69-0d48e78b31b3', // 5 « Enchaîner des opérations »
+	'55615796-d445-4f2d-8cdf-aec271a303f1', // 5 « Prévoir la valeur d'une expression »
+	'78feafed-650f-44e0-a2c3-1e677809722b', // 4 « Traduire une phrase en expression mathématique »
+	'7d004582-6216-4a5b-845a-ebb96c424fc9', // 5 « Calculer une expression sans parenthèses »
+	'8e571049-5485-4812-bdbd-3ae0b2b0942b', // 5 « Enchaîner des opérations »
+	'98c41bde-bb56-4569-88ec-76f09f21e783', // 5 « Utiliser la distributivité »
+	'9c7978da-6bf9-4ff6-b117-f26733bda9f0', // 5 « Calculer un quotient »
+	'a869c2c1-cd5a-432a-927c-565495c3c872', // 5 « Utiliser la distributivité »
+	'c241cf63-6aac-48dd-8ff7-73fb82212d6b', // 5 « Problèmes à deux opérations »
+	'c7fc49c4-1778-415a-b036-42180236ff48', // 5 « Traduire une succession d'opérations »
+	'd9811133-1a11-4fc8-86f7-cc391654a463', // 5 « Traduire un problème en une seule expression »
+	'e5cf940b-0b97-41ba-8667-839c44c3e029' // 5 « Calculer une expression sans parenthèses »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1611,6 +1633,10 @@ const LOTS: Record<string, Lot> = {
 	'volumes-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-volumes-erreurs',
 		cibles: VOLUMES_ERREURS_6
+	},
+	'priorites-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-priorites-erreurs',
+		cibles: PRIORITES_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

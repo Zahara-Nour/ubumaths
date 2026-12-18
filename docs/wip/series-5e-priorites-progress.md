@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, brouillons en prod, migration de rangement prête, PR #4234 en merge._
+_Mis à jour le 2026-12-18, #4234 mergée, rangement et erreurs prévues en prod._
 
-- **État** : 17 brouillons créés en prod par David ; migration de rangement `20261218113203` (test vert avec, rouge
-  sans ; `security-auditor` sans finding) ; essai local des 20 séries réussi ; `pr:merger 4234` lancé · **Prochaine
-  action** : après le merge, David lance `db:migrate` puis `update-published-questions --lot priorites-erreurs-5
---publier` (depuis le dépôt principal) ; relecture des 17 brouillons dans `/dev/modeles` ; publication ; fichier des
-  séries dans un worktree neuf `series-5e-priorites-fichier` (générateur `series-5e-priorites-fichier.py`, déjà
-  essayé en local) · **En attente de David** : rien avant le merge · **Pièges** : 0 chapitre de classe lié ·
-  **Worktree** : `../ubumaths-wt-series-5e-priorites` (retiré au merge).
+- **État** : #4234 mergée ; `db:migrate` et `update-published-questions --lot priorites-erreurs-5 --publier` lancés par
+  David et vérifiés en prod · **Prochaine action** : après la relecture, `publier-lot.ts --dir
+scripts/questions/5e-series-priorites` (simulation par moi, `--publier` par David, depuis le dépôt principal), puis
+  fichier des séries dans un worktree neuf `../ubumaths-wt-series-5e-priorites-fichier` (générateur
+  `series-5e-priorites-fichier.py`, déjà essayé en local) · **En attente de David** : relecture des 17 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft` · **Pièges** : 0 chapitre de classe lié · **Worktree** : aucun.
 
 ---
 
@@ -245,3 +244,10 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 17 modèles repris) 
   Bay » (pas de classe de 5e en local), lien, section « Préparation » du modèle (recopiée par trigger) ; les 17
   brouillons locaux publiés par SQL. Enregistrées, rattachées, publiées ; une relance n'écrit rien ; page du prof
   (`pnpm voir … --compte prof --ordi`) : Préparation, parties, groupes, bilans, 0 erreur de console.
+
+## Prod après le merge de #4234 (2026-12-18)
+
+- `pnpm db:migrate` lancé par David : seule `20261218113203` appliquée (vérifié avant : aucune autre en attente).
+  Vérifié en prod : 17 brouillons, chacun sous son nœud avec son point.
+- `update-published-questions.ts --lot priorites-erreurs-5 --publier` lancé par David : 17 modifiés, relus conformes.
+  Vérifié en prod : 17 publiés, 61 cases, **186** erreurs prévues, 0 case à saisie sans erreur.
