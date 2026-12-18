@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-18, Q1 codée, PR à ouvrir._
 
 - **État** : Q1 codée et commitée sur la branche (Palotin gardé 10 min) ; mesure : 127 → 46
-  appels par retour à l'accueil (section « Mesure après Q1 »). Relecture `code-reviewer` en cours.
+  appels par retour à l'accueil (section « Mesure après Q1 »). Relecture `code-reviewer` faite, 3 mineurs corrigés (élève confirmé par le serveur, appel sans élève, oubli pendant une demande).
 - **Prochaine action** : PR de Q1 → CI → merge ; puis Q2 (fonction de badges en base,
   `security invoker`, tests d'intégration rouges d'abord, `security-auditor`).
 - **En attente de David** : rien.
