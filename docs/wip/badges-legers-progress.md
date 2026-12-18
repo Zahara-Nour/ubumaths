@@ -1,0 +1,97 @@
+# Chantier `badges-legers` — le retour à l'accueil ne fait plus tomber la base (V317)
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-18, phase 0 écrite._
+
+- **État** : phase 0 écrite (section « Phase 0 »), **rien codé**.
+- **Prochaine action** : réponses de David aux questions Q1 à Q4, puis mesure locale de départ
+  (appels par retour à l'accueil), tests rouges, code.
+- **En attente de David** : Q1 à Q4 de la phase 0.
+- **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
+  La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
+  doit être prouvée identique par un test. `db:migrate` pousse toutes les migrations en attente.
+- **Worktree** : `../ubumaths-wt-badges-legers`, branche `perf/badges-legers`.
+
+## Pourquoi
+
+Le 2026-12-18, trois fois de suite (16 h 09, 16 h 24, et 15 h 46 après un Czar), la base a ralenti
+2 à 3 minutes pour tout le monde (médiane 17 ms → 1,2 s, 5 % au-dessus de 10 s ; élèves lents à
+rejoindre le Grand Prix suivant). Cause : la classe revient à l'accueil entre deux activités, et
+**chaque retour d'un élève calcule deux fois les badges de tous les points de son parcours**, en
+dizaines de requêtes découpées par lots de 100 ids. Machine Nano déjà dans le swap (swap ~500 Mo
+pour ~400 Mo de RAM) : la vague la fait basculer. Détail et chiffres : journal
+[`grand-prix-requetes`](grand-prix-requetes-progress.md), section « Course en classe du
+2026-12-18 ». Écart **V317** au registre.
+
+## Ce que fait un retour à l'accueil aujourd'hui (lecture du code)
+
+1. **Chargement de `/dashboard`** (`dashboard/+page.server.ts:187`) : tuile « Ma progression »,
+   `getNotionsProgression` → arbre du niveau, `loadPointStates` et `computePointBadges` sur
+   tous les points du niveau (2de : 300 points, ~600 tags). Le chargement de la page **attend**
+   ce calcul.
+2. **Après l'affichage, le Palotin** (`BuddyWidget.svelte:135` → `fetchChatterieAnnouncement`
+   → `GET /api/student/mathoux` → `loadMathouCollectionWithNews`) : toute la collection des
+   Mathoux, sur **tout le parcours** (niveau et niveaux antérieurs), soit ~40 requêtes
+   (`docs/systeme/mathoux.md` : 39 pour une Tle spé, 1 624 points), dont un second
+   `computePointBadges`. À chaque visite de l'accueil, pour une seule phrase du Palotin.
+3. `computePointBadges` lui-même : tags des points (`question_template_points`, lots de 100), puis
+   cartes de révision de l'élève (`srs_card_stats`, lots de 100), puis la règle en TypeScript.
+
+Ordre de grandeur : **~50 à 60 requêtes par élève et par retour** ; 11 élèves ≈ 600 requêtes en
+une minute, dont les plus lourdes de l'appli. La Descente (`descente/spawn.ts:216`) fait aussi
+`computePointBadges`.
+
+## Phase 0 (à valider par David)
+
+### Q1 — Le Palotin ne recalcule plus la Chatterie à chaque visite de l'accueil
+
+**Proposé** : le navigateur garde la réponse du Palotin 10 minutes (par onglet). Pendant ce
+temps, revenir à l'accueil ne redemande rien au serveur.
+
+Exemple : Léa revient à l'accueil à 16 h 05 (fin de course), 16 h 09 (pour rejoindre la suivante)
+et 16 h 20. Aujourd'hui : 3 calculs de la Chatterie. Avec Q1 : 2 (16 h 05 et 16 h 20).
+
+- Nominal : la 1ʳᵉ visite annonce comme aujourd'hui (nouveautés ou Mathoux en sieste).
+- Limite : un Mathou né pendant la course est annoncé jusqu'à 10 minutes plus tard (ou tout de
+  suite à la Chatterie elle-même, et en fin de séance de révision, inchangés).
+- Erreur : une réponse en échec n'est pas gardée (on redemandera à la visite suivante).
+- **Question** : 10 minutes te va ? (5 min = moins de retard d'annonce, moins de gain)
+
+### Q2 — Les badges calculés en une seule demande à la base
+
+**Proposé** : une fonction en base rend, pour une liste de points, le badge de **l'élève
+connecté** (mêmes 5 badges, même règle). Un appel au lieu de 10 à 30 ; sert la tuile, la
+Chatterie et la Descente.
+
+- **Qui pourra lire quoi, qu'il ne pouvait pas lire avant ? Personne.** La fonction s'exécute
+  avec les droits de l'élève (`security invoker`) : elle ne lit que ses propres cartes de
+  révision et les liens point → modèle, déjà lisibles par lui aujourd'hui.
+- Nominal : mêmes badges qu'aujourd'hui, point par point (test qui compare l'ancien calcul et le
+  nouveau sur les mêmes cartes, cas par cas : `new`, due, `relearning`, sans carte…).
+- Limite : un point sans modèle ou sans carte → « non commencée », comme aujourd'hui.
+- Erreur : même comportement qu'aujourd'hui (tuile : « non commencée » partout et la page
+  s'affiche ; Chatterie : erreur, jamais de siestes effacées en silence).
+- Vue du prof (collection d'un élève, grille de classe) : inchangée dans ce chantier (elle lit
+  pour un autre que soi ; à traiter à part si besoin).
+
+### Q3 — L'accueil s'affiche sans attendre la tuile « Ma progression »
+
+**Proposé** : la page d'accueil s'affiche tout de suite ; la tuile arrive une fraction de seconde
+après (même contenu, place réservée pour éviter le saut). Ne baisse pas la charge, mais un
+élève n'attend plus la tuile pour voir ses devoirs et le bouton de la course.
+
+- Erreur : tuile absente, comme aujourd'hui.
+- **Question** : on le fait dans ce chantier, ou seulement si la mesure après Q1 + Q2 le
+  justifie ?
+
+### Q4 — Ordre et mesure
+
+**Proposé** : mesure locale de départ (appels par retour à l'accueil, même méthode que
+`grand-prix-requetes`, instrumentation hors dépôt) → Q1 (petite PR, sans migration) → Q2
+(migration additive, tests d'intégration, `security-auditor`) → nouvelle mesure → Q3 si
+utile. La Chatterie entière en base (ses ~40 requêtes) n'est **pas** dans ce chantier : à
+décider après la mesure.
+
+Hors chantier, rappel : la machine Nano reste en manque de mémoire en permanence (forfait Pro +
+Micro : décision de David).
