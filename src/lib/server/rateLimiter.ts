@@ -62,7 +62,9 @@ const logger = createServerLogger('rateLimiter');
  *
  * **Security**:
  * - Rate limiting is a server-side system operation (not user-initiated)
- * - No user data or PII is stored in rate_limits table (only counters)
+ * - rate_limits keys contain personal data: IP addresses and emails
+ *   (e.g. `ratelimit:login:ip:<ip>`, `ratelimit:login:email:<email>`), next to a counter
+ *   and an expiry date
  * - Table is never exposed to client-side code
  *
  * **Performance**:
