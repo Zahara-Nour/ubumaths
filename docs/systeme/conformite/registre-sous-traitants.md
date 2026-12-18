@@ -166,8 +166,8 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 
 - **Finalité** : mesure d'audience (pages vues) et de performance (temps de chargement).
 - **Jetons retirés** : `redactAnalyticsEvent` (`src/lib/utils/analytics-redact.ts`) remplace le
-  jeton des liens du carnet de liaison et des invitations de cours particulier par `[token]` avant
-  l'envoi.
+  jeton des liens du carnet de liaison, des invitations de cours particulier et du consentement
+  parental (`/consent/<jeton>`) par `[token]` avant l'envoi.
 - **Sans cookie** ni identifiant persistant : Vercel compte les visites par une empreinte
   quotidienne non réversible, renouvelée chaque jour (non vérifié le 2026-12-08).
 - **Données** : URL de la page, référent, pays, type d'appareil et de navigateur, métriques Web

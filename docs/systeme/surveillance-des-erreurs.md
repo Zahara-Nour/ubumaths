@@ -127,7 +127,7 @@ Le prof passé en mode administration a les mêmes pages.
   pas y lire des erreurs réservées à l'admin. Revers : un signalement de plus de 30 jours n'a plus
   d'erreurs jointes.
 - **Rien de secret dans le journal** : mots de passe, jetons, adresses mail et liens secrets
-  (carnet de liaison, invitations) sont masqués avant d'être écrits. Une erreur garde seulement qui
+  (carnet de liaison, invitations, consentement parental) sont masqués avant d'être écrits. Une erreur garde seulement qui
   l'a eue (le compte) et son rôle.
 - **Journal gardé 30 jours** (décision du 2026-10-11) ; mesures de vitesse 90 jours. Les
   signalements, eux, restent jusqu'à ce que l'admin les supprime.
