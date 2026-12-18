@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3806._
+_Mis à jour le 2026-12-18, PR des trois retouches ouverte._
 
-- **État** : #3800 (icône « ? ») et #3806 (barre latérale triée en groupes) mergées, pas en prod · **Prochaine action** : rien dans ce chantier tant que David ne tranche pas les points en attente ; l'entrée « Constructions » viendra du chantier `constructions-publiques` (phase 0 validée) · **En attente de David** : ligne sous la topbar (ombre à retirer ?) ; bouton Connexion rouge (contour avec la couleur d'accent ?) ; lien « Upsilon » depuis la page Calculatrice · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré au merge)
+- **État** : #3800 et #3806 mergées ; PR `fix/accueil-topbar-connexion` ouverte (ombre de la barre du haut retirée, bouton Connexion à contour orange, lien Upsilon sous la Calculatrice) · **Prochaine action** : merger quand la CI est verte, puis le chantier est clos (versement du journal) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-accueil-infos-flottant` / `fix/accueil-topbar-connexion`
 
 ## Historique
 
@@ -27,3 +27,10 @@ _Mis à jour le 2026-12-09, après #3806._
   Barre codée : `section` obligatoire sur chaque lien, `groupNavItems`, trait entre groupes dans
   la barre et le tiroir, libellés d'une ligne (« Shtam »), survol sans agrandissement. Vu par
   `pnpm voir` (visiteur, prof) et Playwright (tiroir iPhone).
+- 2026-12-18 — David suit les trois recommandations : (1) la barre du haut garde son trait fin, l'ombre
+  part ; (2) Connexion n'est plus rouge (rouge = erreurs, suppressions) : contour dans la couleur
+  d'accent, texte en couleur normale (l'orange en texte manque de contraste sur fond clair) ; (3) sous la
+  Calculatrice, une ligne « Une autre calculatrice : le simulateur Upsilon », masquée sur écran bas.
+  La calculatrice passe dans un conteneur `flex-1 min-h-0` : sinon, avec `h-full`, la ligne la ferait
+  déborder. Vu par `pnpm voir` (accueil et calculatrice, ordi et iPhone SE) et par Playwright après le
+  choix « Lycée » (aucun défilement : hauteur de page = hauteur de fenêtre).
