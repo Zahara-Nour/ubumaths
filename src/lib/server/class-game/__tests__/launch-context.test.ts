@@ -44,9 +44,11 @@ function fauxClient(reponses: Record<string, Reponse>) {
 					return chaine;
 				},
 				limit: () => chaine,
-				maybeSingle: resultat,
-				then: (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) => resultat().then(ok, ko)
+				maybeSingle: resultat
 			};
+			// Comme une requête Supabase : la chaîne s'attend directement
+			chaine.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) =>
+				resultat().then(ok, ko);
 			return chaine;
 		}
 	};
