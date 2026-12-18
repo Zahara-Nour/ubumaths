@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-18, lot des 11 neufs écrit, erreurs prévues en cours._
 
-- **État** : composition validée par David (« je valide », 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
-  prévues (8 publiés) proposées · **Prochaine action** : après le « oui » de David, worktree
-  `../ubumaths-wt-series-1gen-exponentielles`, générateur `docs/wip/questions/series-1gen-exponentielles.py`, lot
-  `scripts/questions/1gen-series-exponentielles/` · **En attente de David** : « oui » aux deux phases 0 ·
-  **Pièges** : aucun pour l'instant · **Worktree** : aucun (journal sur `main`).
+- **État** : phases 0 validées (« je valide ») ; 11 neufs écrits, specs vertes, simulation prod 11 à créer, essai
+  local fait ; erreurs prévues des 8 publiés en cours (agent) · **Prochaine action** : PR du lot (neufs + erreurs),
+  puis brouillons créés en prod par David · **En attente de David** : rien · **Pièges** : le lot `-erreurs` (agent) n'est pas commité ; après un
+  `/clear`, vérifier qu'il est complet (8 fichiers, `question:specs` code 0 chacun, contrôle « seuls
+  `expectedErrors` et `testSpecs` changent », lot ajouté à `update-published-questions.ts`) ·
+  **Worktree** : `../ubumaths-wt-series-1gen-exponentielles`, branche `feat/series-1gen-exponentielles`.
 
 ---
 
@@ -155,3 +156,6 @@ prévoient.
   composition et page à cocher proposées ; écart D57 inscrit.
 - 2026-12-18 : « je valide » de David (composition et 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
   prévues (8 publiés) proposées.
+- 2026-12-18 : « je valide » de David aux deux phases 0. 11 neufs écrits (`series-1gen-exponentielles.py`) : specs
+  vertes (11 × code 0, sans avertissement), simulation prod 11 à créer ; essai local (copie du lot), aperçus de C2 et
+  M1 vus (iPhone, 0 erreur de console). Lot des erreurs prévues confié à un agent.

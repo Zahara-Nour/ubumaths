@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-059"
+	},
+	"title": "Méthode : que lire sur la courbe de x ↦ aˣ ?",
+	"description": "Choisir quoi lire ou faire, sans lire : a = ordonnée du point d'abscisse 1 ; croissante si a > 1 ; tracer en calculant des points et en reliant sans angle",
+	"grades": ["1_GEN"],
+	"level": 4,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On dispose de la courbe d'une fonction $f:x\\mapsto a^x$. Pour trouver $a$, on lit :\n\n```choix\n- l'ordonnée du point d'abscisse $1$\n- l'ordonnée du point d'abscisse $0$\n- l'abscisse du point d'ordonnée $1$\n- la pente de la courbe en $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(1)=a^1=a$ : on lit $\\textcolor{{{color:primary.0}}}{\\text{l'ordonnée du point d'abscisse 1}}$.",
+					"Le point d'abscisse $0$ a toujours pour ordonnée $a^0=1$ : il ne dit rien de $a$ ; le point d'ordonnée $1$ est ce même point."
+				]
+			},
+			"hint": "a⁰ = 1 et a¹ = a."
+		},
+		{
+			"statement": "On dispose de la courbe d'une fonction $f:x\\mapsto a^x$. Pour savoir si $f$ est croissante, on regarde :\n\n```choix\n- si $f(1)=a$ est plus grand que $1$\n- si $f(1)=a$ est positif\n- si la courbe passe par $(0\\,;1)$\n- si $f(0)$ est plus grand que $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante si et seulement si $\\textcolor{{{color:primary.0}}}{a>1}$, c'est-à-dire si le point d'abscisse $1$ est au-dessus de la droite $y=1$.",
+					"$a$ est toujours positif et la courbe passe toujours par $(0\\,;1)$ : ces deux remarques ne disent pas le sens de variation."
+				]
+			},
+			"hint": "a⁰ = 1 et a¹ = a."
+		},
+		{
+			"statement": "Pour tracer la courbe de $f:x\\mapsto1{,}5^x$ sur $[0\\,;4]$, on :\n\n```choix\n- calcule $f(0)$, $f(1)$, $f(2)$, … et relie les points par une courbe sans angle\n- place $(0\\,;1)$ et $(4\\,;f(4))$ et les relie à la règle\n- calcule $f(0)$, $f(1)$, $f(2)$, … et relie les points à la règle\n- trace la droite de coefficient directeur $1{,}5$ passant par $(0\\,;1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On place quelques points de la courbe, puis on les relie par une $\\textcolor{{{color:primary.0}}}{\\text{courbe sans angle}}$ : $f$ n'est pas affine.",
+					"Relier à la règle tracerait des segments : la courbe s'écarte de plus en plus d'une droite."
+				]
+			},
+			"hint": "a⁰ = 1 et a¹ = a."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Ordonnée en 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée en 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : abscisse en 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pente",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a > 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a positif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : passe par (0 ; 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(0) > 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Points et courbe sans angle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux points",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : règle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
