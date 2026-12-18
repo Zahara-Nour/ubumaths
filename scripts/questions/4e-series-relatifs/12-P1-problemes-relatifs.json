@@ -1,0 +1,335 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs",
+		"point": "4-003"
+	},
+	"title": "Problèmes : températures et scores avec des relatifs",
+	"description": "Problèmes : température qui baisse chaque heure, score d'un QCM avec points négatifs, moyenne de températures ; erreurs prévues : priorités, signes, une seule heure, somme non divisée",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le matin, la température est de ${{a}}~\\unit{°C}$. Elle baisse ensuite de ${{b}}~\\unit{°C}$ par heure pendant ${{n}}$ heures.\n\nÀ la fin, la température est de $?~\\unit{°C}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["a<b*n", "a!=b", "a*(n+1)!=2*b*n", "b*(n+1)!=2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a-b)*n}}",
+							"message": "Tu as soustrait la baisse d'une heure avant de multiplier : la température baisse de la même quantité chaque heure, calcule d'abord la baisse totale.",
+							"label": "(a − b) × n"
+						},
+						{
+							"answer": "{{eval:b*n-a}}",
+							"message": "Tu as oublié le signe : la température finale est en dessous de zéro.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "Tu n'as compté la baisse que pour une seule heure.",
+							"label": "une seule heure"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La baisse totale est de ${{b}} \\times {{n}} = {{eval:b*n}}~\\unit{°C}$.",
+					"$${{a}} - {{b}} \\times {{n}} = {{a}} - {{eval:b*n}} = {{eval:a-b*n}}$$",
+					"À la fin, la température est de ${{eval:a-b*n}}~\\unit{°C}$."
+				]
+			},
+			"hint": "De combien de degrés la température a-t-elle baissé en tout ?"
+		},
+		{
+			"statement": "Un QCM compte ${{N}}$ questions. Une bonne réponse rapporte $3$ points, une mauvaise en enlève $2$. Un élève répond à toutes les questions et en réussit ${{k}}$.\n\nSon score est de $?$ points.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "10..20"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k<N", "5*k!=2*N", "N!=2*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*k-2*N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "Tu as compté une perte de points pour chaque bonne réponse, au lieu de chaque mauvaise.",
+							"label": "−2 par bonne réponse"
+						},
+						{
+							"answer": "{{eval:k+2*N}}",
+							"message": "Une mauvaise réponse enlève des points : il faut les soustraire, pas les ajouter.",
+							"label": "points ajoutés"
+						},
+						{
+							"answer": "{{eval:3*k-2*N}}",
+							"message": "Tu as retiré des points pour toutes les questions, même les bonnes réponses.",
+							"label": "−2 pour toutes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'élève a ${{eval:N-k}}$ mauvaises réponses.",
+					"$${{k}} \\times 3 + {{eval:N-k}} \\times (-2) = {{eval:3*k}} + (-{{eval:2*(N-k)}}) = {{eval:5*k-2*N}}$$",
+					"Son score est de ${{eval:5*k-2*N}}$ points."
+				]
+			},
+			"hint": "Combien de mauvaises réponses a-t-il données ?"
+		},
+		{
+			"statement": "À midi, on a relevé la température pendant cinq jours : $-{{a}}$, ${{b}}$, $-{{c}}$, $-{{d}}$ et ${{f}}~\\unit{°C}$.\n\nLa température moyenne est de $?~\\unit{°C}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "f",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["a+c+d>b+f", "mod(a+c+d-b-f,5)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b+f-a-c-d)/5}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+f-a-c-d}}",
+							"message": "Tu as calculé la somme des températures : il faut encore la diviser par le nombre de jours.",
+							"label": "somme non divisée"
+						},
+						{
+							"answer": "{{eval:(a+c+d-b-f)/5}}",
+							"message": "Tu t'es trompé sur le signe : la somme des températures est négative.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:(a+b+c+d+f)/5}}",
+							"message": "Tu as compté les températures négatives comme des positives.",
+							"label": "négatifs comptés positifs"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne les cinq températures : $-{{a}} + {{b}} + (-{{c}}) + (-{{d}}) + {{f}} = {{eval:b+f-a-c-d}}$.",
+					"On divise par le nombre de jours : ${{eval:b+f-a-c-d}} \\div 5 = {{eval:(b+f-a-c-d)/5}}$.",
+					"La température moyenne est de ${{eval:(b+f-a-c-d)/5}}~\\unit{°C}$."
+				]
+			},
+			"hint": "Une moyenne, c'est la somme des valeurs divisée par leur nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -7",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as soustrait la baisse d'une heure avant de multiplier : la température baisse de la même quantité chaque heure, calcule d'abord la baisse totale.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait la baisse d'une heure avant de multiplier : la température baisse de la même quantité chaque heure, calcule d'abord la baisse totale."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié le signe : la température finale est en dessous de zéro.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe : la température finale est en dessous de zéro."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as compté la baisse que pour une seule heure.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté la baisse que pour une seule heure."
+			}
+		},
+		{
+			"description": "Réponse juste : -10",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"k": "6"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté une perte de points pour chaque bonne réponse, au lieu de chaque mauvaise.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"k": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une perte de points pour chaque bonne réponse, au lieu de chaque mauvaise."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Une mauvaise réponse enlève des points : il faut les soustraire, pas les ajouter.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"k": "6"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une mauvaise réponse enlève des points : il faut les soustraire, pas les ajouter."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as retiré des points pour toutes les questions, même les bonnes réponses.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"k": "6"
+			},
+			"answers": ["-22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré des points pour toutes les questions, même les bonnes réponses."
+			}
+		},
+		{
+			"description": "Réponse juste : -2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "5",
+				"d": "4",
+				"f": "4"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé la somme des températures : il faut encore la diviser par le nombre de jours.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "5",
+				"d": "4",
+				"f": "4"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la somme des températures : il faut encore la diviser par le nombre de jours."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu t'es trompé sur le signe : la somme des températures est négative.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "5",
+				"d": "4",
+				"f": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé sur le signe : la somme des températures est négative."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté les températures négatives comme des positives.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "5",
+				"d": "4",
+				"f": "4"
+			},
+			"answers": ["4.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les températures négatives comme des positives."
+			}
+		}
+	]
+}

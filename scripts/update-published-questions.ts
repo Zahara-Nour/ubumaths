@@ -48,7 +48,8 @@
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
- *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance
+ *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
+ *          relatifs-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1308,6 +1309,19 @@ const SERIES_1GEN_GEOMETRIQUES: readonly string[] = [
 	'f15045ec-2ecd-41b5-8196-077bf3d7b3a1' // 1_GEN « Calculer un terme d'une suite géométrique (forme explicite) »
 ];
 
+/** Chantier `series-4e-relatifs` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Prévoir le signe : multiplier et diviser les relatifs » (4e) et de sa Préparation (5e) ;
+ *  rien d'autre ne change */
+const RELATIFS_ERREURS_4: readonly string[] = [
+	'1d41e370-b662-4c43-89c5-519495d8fd2b', // 5 « Soustraire (cas général) »
+	'2da974f7-133c-4ad3-9053-dc18a48e4afd', // 4 « Calculer un produit »
+	'32469cec-a95f-4a47-9672-870707027eba', // 5 « Calculer une somme »
+	'8c7942e4-b81a-4049-9e78-7e2f14d5b055', // 5 « Simplifier l'écriture »
+	'92be516e-abb8-44a7-b628-f0db0fd3ce65', // 4 « Somme de deux opposés »
+	'995bd551-58e8-4295-bd06-f2d377784a64', // 4 « Diviser »
+	'b92b4b51-5ad2-45d9-bd32-a83547f7cc6c' // 5 « Additionner plusieurs nombres relatifs »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1581,6 +1595,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-independance': {
 		dossier: 'scripts/questions/1gen-series-independance-erreurs',
 		cibles: SERIES_1GEN_INDEPENDANCE
+	},
+	'relatifs-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-relatifs-erreurs',
+		cibles: RELATIFS_ERREURS_4
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',

@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "4-065"
+	},
+	"title": "Condition qui teste le signe d'un produit",
+	"description": "Choisir la condition qui teste le signe d'un produit (< 0) ou d'un quotient (> 0) ; pièges : le sens de l'inégalité, un seul nombre testé, « les deux négatifs »",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un programme demande deux nombres, `nombre1` et `nombre2`. Il doit dire « Négatif » quand leur produit est négatif. Quelle condition faut-il écrire ?\n\n```choix\n- `nombre1 × nombre2 < 0`\n- `nombre1 × nombre2 > 0`\n- `nombre1 < 0`\n- `nombre1 < 0 et nombre2 < 0`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre est négatif quand il est **inférieur à** $0$ : on teste `nombre1 × nombre2 < 0`.",
+					"`nombre1 < 0` ne suffit pas : si `nombre2` est négatif aussi, le produit est positif. Et deux nombres négatifs ont un produit positif."
+				]
+			},
+			"hint": "Que vérifie-t-on pour savoir qu'un nombre est négatif ?"
+		},
+		{
+			"statement": "Un programme demande deux nombres, `nombre1` et `nombre2` (non nuls). Il doit dire « Positif » quand leur quotient est positif. Quelle condition faut-il écrire ?\n\n```choix\n- `nombre1 ÷ nombre2 > 0`\n- `nombre1 ÷ nombre2 < 0`\n- `nombre1 > 0`\n- `nombre1 > 0 et nombre2 > 0`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre est positif quand il est **supérieur à** $0$ : on teste `nombre1 ÷ nombre2 > 0`.",
+					"`nombre1 > 0 et nombre2 > 0` oublie un cas : deux nombres négatifs ont aussi un quotient positif."
+				]
+			},
+			"hint": "Pense au cas où les deux nombres sont négatifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit < 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit > 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre1 < 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux négatifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient > 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient < 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre1 > 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux positifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

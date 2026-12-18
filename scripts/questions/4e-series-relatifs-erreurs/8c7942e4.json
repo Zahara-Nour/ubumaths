@@ -1,0 +1,449 @@
+{
+	"id": "8c7942e4-b81a-4049-9e78-7e2f14d5b055",
+	"title": "Simplifier l'écriture",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			}
+		]
+	},
+	"options": {
+		"constraints": {
+			"signs": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}-{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}+{{b}}",
+							"message": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{a}}+{{b}}",
+							"message": "Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a!=b|{{a}}-{{b}}|-{{a}}+{{b}}}}",
+							"message": "{{if:a!=b|Tu as changé le signe du premier nombre : seul le double signe se simplifie.|Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie les doubles signes de cette expression.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "-a+(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Doubles signes.** $+\\left( -b \\right)$ s’écrit $-b$ ; $-\\left( -b \\right)$ s’écrit $+b$ (soustraire un nombre, c’est ajouter son opposé).",
+					"Ajouter $\\textcolor{{{color:primary.0}}}{-}{{b}}$, c’est soustraire ${{b}}$.",
+					"$$\\begin{align} -{{a}} + \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= -{{a}} \\textcolor{{{color:primary.2}}}{-} {{b}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}-{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{b}}",
+							"message": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "-{{a}}-{{b}}",
+							"message": "Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a!=b|-{{a}}+{{b}}|{{a}}+{{b}}}}",
+							"message": "{{if:a!=b|Tu as changé le signe du premier nombre : seul le double signe se simplifie.|Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie les doubles signes de cette expression.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "a+(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Doubles signes.** $+\\left( -b \\right)$ s’écrit $-b$ ; $-\\left( -b \\right)$ s’écrit $+b$ (soustraire un nombre, c’est ajouter son opposé).",
+					"Ajouter $\\textcolor{{{color:primary.0}}}{-}{{b}}$, c’est soustraire ${{b}}$.",
+					"$$\\begin{align} {{a}} + \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= {{a}} \\textcolor{{{color:primary.2}}}{-} {{b}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}-{{b}}",
+							"message": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{a}}+{{b}}",
+							"message": "Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a!=b|{{a}}-{{b}}|-{{a}}-{{b}}}}",
+							"message": "{{if:a!=b|Tu as changé le signe du premier nombre : seul le double signe se simplifie.|Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie les doubles signes de cette expression.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "-a-(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Doubles signes.** $+\\left( -b \\right)$ s’écrit $-b$ ; $-\\left( -b \\right)$ s’écrit $+b$ (soustraire un nombre, c’est ajouter son opposé).",
+					"Soustraire $\\textcolor{{{color:primary.0}}}{-}{{b}}$, c’est ajouter ${{b}}$.",
+					"$$\\begin{align} -{{a}} - \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= -{{a}} \\textcolor{{{color:primary.2}}}{+} {{b}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}-{{b}}",
+							"message": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "-{{a}}-{{b}}",
+							"message": "Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a!=b|-{{a}}+{{b}}|{{a}}-{{b}}}}",
+							"message": "{{if:a!=b|Tu as changé le signe du premier nombre : seul le double signe se simplifie.|Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie les doubles signes de cette expression.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "a-(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Doubles signes.** $+\\left( -b \\right)$ s’écrit $-b$ ; $-\\left( -b \\right)$ s’écrit $+b$ (soustraire un nombre, c’est ajouter son opposé).",
+					"Soustraire $\\textcolor{{{color:primary.0}}}{-}{{b}}$, c’est ajouter ${{b}}$.",
+					"$$\\begin{align} {{a}} - \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= {{a}} \\textcolor{{{color:primary.2}}}{+} {{b}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2-9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "-a+(-b)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2+(-9)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["signs", "form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "double signe laissé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-11"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "calcul au lieu de simplifier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2-9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "a+(-b)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-9+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "a+(-b) termes permutés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "-a-(-b)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-2-(-9)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["signs", "form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "-a-(-b) double signe laissé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "a-(-b)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "a-(-b) calculé",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + »."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + »."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + »."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + ».",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal simplifié le double signe : « + (−…) » devient « − », et « − (−…) » devient « + »."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as changé le signe du premier nombre : seul le double signe se simplifie.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-3+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le double signe se simplifie."
+			}
+		}
+	]
+}
