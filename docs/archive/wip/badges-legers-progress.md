@@ -2,22 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, Q2 mergée (#4256)._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : Q1 (#4253) et Q2 (#4256) mergées. Q2 : fonction `my_point_badges` (migration
-  `20261218162629`, additive, seule en attente en prod), `computePointBadges` en une demande,
-  vue du prof sur l'ancien calcul (`computeStudentPointBadges`). Mesure : page 33 → 26, Palotin
-  81 → 48 (« Mesure après Q2 »). Worktree retiré.
-- **Prochaine action** : `pnpm db:migrate` depuis `main`, par **David** (écriture en prod : `!`) ;
-  puis, selon sa réponse, Q3 ou clôture du chantier (versement).
-- **En attente de David** : (1) `! pnpm db:migrate` ; (2) Q3 (accueil sans attendre la tuile) :
-  à faire ou non ? La tuile ne coûte plus qu'un appel ; Q3 ne baisserait pas la charge. Gain aux
-  élèves au prochain `deploy:prod` seulement, APRÈS la migration (le code appelle la fonction).
-- **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
-  La règle des badges vit en DEUX endroits : `templateToBadge` (TS) et `my_point_badges` (SQL),
-  liées par `tests/integration/badges-en-une-demande.test.ts`. `computePointBadges` lit l'élève
-  CONNECTÉ (`auth.uid()`) : un prof passe par `computeStudentPointBadges`. Mesure : le serveur
-  écrit dans SON journal (`MESURE_LOG` du serveur) ; module hors dépôt (`NODE_OPTIONS=--import`).
+- **État** : **clos**. Q1 (#4253) et Q2 (#4256) mergées, migration `20261218162629` en prod.
+  Q3 non faite (décision de David du 2026-12-19 : la tuile ne coûte plus qu'un appel, Q3 ne
+  baisserait pas la charge). V317 barré au registre. Gain aux élèves au prochain `deploy:prod`.
+- **Versé** : `docs/systeme/srs.md` (§ badges, `my_point_badges`), `docs/systeme/mathoux.md`
+  (Palotin gardé 10 min, coût de la Chatterie), `docs/systeme/base-de-donnees.md` (RPC).
+- **Reste ailleurs** : L213 (Web Vitals qui chargent la base pendant un ralentissement), V318
+  (liste de tous les modèles), au registre ; la Chatterie entière en base, à décider si besoin.
 - **Worktree** : aucun.
 
 ## Pourquoi
@@ -28,7 +21,7 @@ rejoindre le Grand Prix suivant). Cause : la classe revient à l'accueil entre d
 **chaque retour d'un élève calcule deux fois les badges de tous les points de son parcours**, en
 dizaines de requêtes découpées par lots de 100 ids. Machine Nano déjà dans le swap (swap ~500 Mo
 pour ~400 Mo de RAM) : la vague la fait basculer. Détail et chiffres : journal
-[`grand-prix-requetes`](grand-prix-requetes-progress.md), section « Course en classe du
+[`grand-prix-requetes`](../../wip/grand-prix-requetes-progress.md), section « Course en classe du
 2026-12-18 ». Écart **V317** au registre.
 
 ## Ce que fait un retour à l'accueil aujourd'hui (lecture du code)
@@ -178,3 +171,8 @@ Palotin : 49 (22 + 27) → 16 (14 tags de la Chatterie elle-même + 2 `my_point_
 local a plus de 1 000 points travaillables). Avec Q1, un retour par lien ne coûte plus que la
 page et les petits appels : ~40 au lieu de 127. Rendu vérifié (`pnpm voir /dashboard --compte
 eleve`, tuile affichée, 0 erreur de console).
+
+## Clôture (2026-12-19)
+
+Q3 abandonnée sur décision de David (« oui » à la recommandation de clore sans Q3). Journal
+archivé ; le durable est dans les docs système citées plus haut.

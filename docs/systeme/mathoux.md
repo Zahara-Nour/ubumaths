@@ -381,8 +381,8 @@ C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
 (`GET /api/student/mathoux`), et l'onglet le garde 10 minutes (voir
 [Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Mesure du
-2026-12-18 (2de, base locale) : **81 appels** à la base par calcul, ~60 % de ceux d'un retour à
-l'accueil.
+2026-12-18 (2de, base locale) : **48 appels** à la base par calcul depuis les badges en une demande
+(81 avant). Journal : [badges-legers](../archive/wip/badges-legers-progress.md).
 
 _Vérifié le 2026-12-18._
 
