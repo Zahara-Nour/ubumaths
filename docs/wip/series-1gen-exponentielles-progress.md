@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, modèles publiés (11 neufs + erreurs prévues des 8)._
+_Mis à jour le 2026-12-18, 21 séries écrites en prod._
 
-- **État** : 11 neufs publiés par David (`publier-lot`, 11/11) ; erreurs prévues des 8 publiés en prod
-  (`update-published-questions`, 8/8 relus conformes) ; vérifié en prod (19 publiés, specs aux bons nombres) ·
-  **Prochaine action** : fichier des séries du chapitre (`scripts/series/`, skill `/series-chapitre`, étape après
-  la publication), sur une branche dans un worktree · **En attente de David** : rien · **Pièges** : brouillons ou
-  ids à écrire depuis un worktree, jamais le dépôt principal · **Worktree** : aucun.
+- **État** : 21 séries écrites en prod par David (`creer-series-chapitre --publier`), 21 rattachées au modèle
+  3962d3c0, 0 publication (modèle en brouillon, aucun chapitre lié : la diffusion se fera au lien d'une classe) ;
+  vérifié (20 typées, 0 sans notion ni partie, Préparation dans sa section) ; ids commités · **Prochaine action** :
+  merger la PR du fichier, puis finir (§ 6 de `/series-chapitre` : journal d'année, Préparations à revoir, versement)
+  · **En attente de David** : rien · **Worktree** : `ubumaths-wt-series-1gen-exponentielles-fichier`.
 
 ---
 
@@ -179,3 +179,9 @@ prévoient.
   fc27769e, 3a8ef5f7). Simulations des deux publications vertes.
 - 2026-12-18 : `publier-lot --publier` (11/11) et `update-published-questions --lot series-1gen-exponentielles
 --publier` (8/8) par David ; vérifié en prod.
+- 2026-12-18 : fichier des séries généré (21 séries, 108 items) ; simulation prod 21 prêtes, 0 refus ; essai local
+  (modèle « Fonctions exponentielles 1re G (essai) », 11 neufs publiés en local) : 21 enregistrées, rattachées,
+  publiées, relance sans écriture ; page du chapitre côté prof vue (Préparation, 2 parties, bilans en fin de partie,
+  0 erreur de console).
+- 2026-12-18 : `creer-series-chapitre --publier` par David : 21 séries enregistrées et rattachées, 0 publication
+  (0 chapitre lié) ; vérifié en prod (lecture seule) ; ids commités.

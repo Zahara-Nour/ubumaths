@@ -1,0 +1,627 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Évoluer en continu au même taux : les fonctions exponentielles",
+		"id": "3962d3c0-575d-4db0-af9f-369f490f87f5"
+	},
+	"grade": "1_GEN",
+	"niveauxPreparation": ["3", "2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "8b6248b3-29db-4d04-bc5c-680b1ad00d7e",
+			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Cours",
+			"series_type": "course",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Définition et propriétés algébriques",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : la fonction x ↦ aˣ (1re G)",
+					"templateId": "ad60c921-81b1-44d5-9f53-0bc4b6a5ecac",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction x ↦ aˣ, vrai ou faux",
+					"templateId": "7f919ccc-bd47-4d1d-b813-9c5455686512",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b417eaa0-7647-46b6-9cbe-59423193878a",
+			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Définition et propriétés algébriques",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ?",
+					"templateId": "67cb7665-bbc1-47d0-a47d-f335281a8306",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8b466a06-693f-4db3-8db1-ed800b62c042",
+			"title": "1ère G · Fonctions aˣ · Définition et propriétés algébriques · Applications",
+			"series_type": "applications",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Définition et propriétés algébriques",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une valeur de a^x (exposant non entier)",
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Écrire sous la forme d'une seule puissance (exposants réels positifs)",
+					"templateId": "60971c9a-82e7-4ed5-a18a-7520b40c38b2",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c6655e3d-b2dc-4401-8d41-9ab67f20ed5b",
+			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Cours",
+			"series_type": "course",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Sens de variation et courbe",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : sens de variation et courbe de x ↦ aˣ",
+					"templateId": "60daa561-ac1b-49ca-a49f-bb455ba27989",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9d3d13e4-26be-4480-8888-7f7557e87bfc",
+			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Sens de variation et courbe",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que lire sur la courbe de x ↦ aˣ ?",
+					"templateId": "0105b434-4680-4eef-9185-e19774863bd6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bc7049e4-dabf-4c45-9262-dcac6314e55e",
+			"title": "1ère G · Fonctions aˣ · Sens de variation et courbe · Applications",
+			"series_type": "applications",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Sens de variation et courbe",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Sens de variation de la fonction x ↦ a^x",
+					"templateId": "2a9c316a-ee3d-44dc-89be-8b3b5c00ac2c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une courbe à sa fonction x ↦ a^x",
+					"templateId": "065eea60-1d6d-4404-9015-f4624e661ab2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Placer des points de la courbe d'une fonction exponentielle",
+					"templateId": "9ead685c-6032-4b2b-982d-0cadfcdf40b4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur la courbe d'une fonction exponentielle",
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "58eaf3b7-60f0-4494-946e-108888667629",
+			"title": "1ère G · Fonctions aˣ · Exposant 1/n · Cours",
+			"series_type": "course",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Exposant 1/n",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'exposant 1/n, vrai ou faux",
+					"templateId": "39a4089d-b767-4e97-be87-3efee934c20b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6c7b3888-d1b5-4194-b2f3-853baa312535",
+			"title": "1ère G · Fonctions aˣ · Exposant 1/n · Applications",
+			"series_type": "applications",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Exposant 1/n",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Puissance d'exposant 1/n",
+					"templateId": "3a8ef5f7-402f-48a3-9ddc-aca94723bf56",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "58963f8d-85f7-40f2-904a-c53b4a4aa3b1",
+			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Cours",
+			"series_type": "course",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Taux d'évolution moyen",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : taux d'évolution moyen, vrai ou faux",
+					"templateId": "62b31d20-b166-45ec-a4c9-b022307fa12a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "563af384-28db-4d9b-abf9-740002f034b5",
+			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Taux d'évolution moyen",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un taux d'évolution moyen ?",
+					"templateId": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3f55abc2-7382-4524-86af-b636a3a62d9b",
+			"title": "1ère G · Fonctions aˣ · Taux d'évolution moyen · Applications",
+			"series_type": "applications",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": "Taux d'évolution moyen",
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un taux d'évolution moyen",
+					"templateId": "f84e23a3-36c0-4cb0-801f-3807134f307d",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Taux d'évolution moyen de plusieurs évolutions successives",
+					"templateId": "a439df84-9d32-4138-bbc1-cf846616e0ca",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d7af6dac-226d-47c3-b1ab-d3abd369c2bb",
+			"title": "1ère G · Les fonctions x ↦ aˣ · Bilan",
+			"series_type": "review",
+			"notion": "fonctions x ↦ aˣ",
+			"notion_node_id": "c185c955-8e75-4c4b-b261-0e7915696cab",
+			"group_name": null,
+			"part_name": "Les fonctions x ↦ aˣ",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer une valeur de a^x (exposant non entier)",
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Écrire sous la forme d'une seule puissance (exposants réels positifs)",
+					"templateId": "60971c9a-82e7-4ed5-a18a-7520b40c38b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation de la fonction x ↦ a^x",
+					"templateId": "2a9c316a-ee3d-44dc-89be-8b3b5c00ac2c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une courbe à sa fonction x ↦ a^x",
+					"templateId": "065eea60-1d6d-4404-9015-f4624e661ab2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer des points de la courbe d'une fonction exponentielle",
+					"templateId": "9ead685c-6032-4b2b-982d-0cadfcdf40b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur la courbe d'une fonction exponentielle",
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Puissance d'exposant 1/n",
+					"templateId": "3a8ef5f7-402f-48a3-9ddc-aca94723bf56",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un taux d'évolution moyen",
+					"templateId": "f84e23a3-36c0-4cb0-801f-3807134f307d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Taux d'évolution moyen de plusieurs évolutions successives",
+					"templateId": "a439df84-9d32-4138-bbc1-cf846616e0ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction x ↦ aˣ, vrai ou faux",
+					"templateId": "7f919ccc-bd47-4d1d-b813-9c5455686512",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ?",
+					"templateId": "67cb7665-bbc1-47d0-a47d-f335281a8306",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation et courbe de x ↦ aˣ",
+					"templateId": "60daa561-ac1b-49ca-a49f-bb455ba27989",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que lire sur la courbe de x ↦ aˣ ?",
+					"templateId": "0105b434-4680-4eef-9185-e19774863bd6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'exposant 1/n, vrai ou faux",
+					"templateId": "39a4089d-b767-4e97-be87-3efee934c20b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : taux d'évolution moyen, vrai ou faux",
+					"templateId": "62b31d20-b166-45ec-a4c9-b022307fa12a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un taux d'évolution moyen ?",
+					"templateId": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4da9c936-0bd5-4a2a-80a3-f0da56badb18",
+			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Cours",
+			"series_type": "course",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une évolution continue",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : croissance exponentielle, vrai ou faux",
+					"templateId": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance exponentielle, discret ou continu",
+					"templateId": "0f0ecaf9-2ae3-4ac9-af9b-4f1acd0e3b59",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1032ad0d-1fa5-4d1a-9301-67deaaf69b40",
+			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Méthodes",
+			"series_type": "methods",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : suite géométrique ou fonction x ↦ k × aˣ ?",
+					"templateId": "bfbe4db5-2bdc-4f5d-aacb-dc113cce0362",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1ef6ee27-840e-4551-8c98-33a3ef5662dd",
+			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Applications",
+			"series_type": "applications",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [6, 7]
+				}
+			]
+		},
+		{
+			"id": "d530c31f-8e50-44cc-b072-69cdb58a1cdb",
+			"title": "1ère G · Évolution continue · Reconnaître et modéliser · Problèmes",
+			"series_type": "problems",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Modéliser une évolution par une fonction exponentielle",
+					"templateId": "4de7638a-64c5-4e4e-9809-6a222bb903bb",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une valeur de a^x (exposant non entier)",
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "c119fbcd-1e8f-4d63-816e-7d91728024ac",
+			"title": "1ère G · Évolution continue · Ordres de grandeur · Applications",
+			"series_type": "applications",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Ordres de grandeur",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ordre de grandeur d'une évolution exponentielle",
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "055271de-9931-4d85-8d34-e5f2f6c801ee",
+			"title": "1ère G · Évolution continue · Seuil sur la courbe · Méthodes",
+			"series_type": "methods",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Seuil sur la courbe",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : seuil sur la courbe d'une fonction exponentielle (étapes)",
+					"templateId": "34a48107-64c2-49a5-9880-dd4030852c54",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dd5dd487-54e0-4a63-8553-7a26e3d95cf3",
+			"title": "1ère G · Évolution continue · Seuil sur la courbe · Applications",
+			"series_type": "applications",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": "Seuil sur la courbe",
+			"part_name": "Modéliser une évolution continue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Lire sur la courbe d'une fonction exponentielle",
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "b0f81426-09b9-4976-ad14-adda794df702",
+			"title": "1ère G · Modéliser une évolution continue · Bilan",
+			"series_type": "review",
+			"notion": "croissance et décroissance exponentielles",
+			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"group_name": null,
+			"part_name": "Modéliser une évolution continue",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : croissance exponentielle, vrai ou faux",
+					"templateId": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [6, 7]
+				},
+				{
+					"modele": "Modéliser une évolution par une fonction exponentielle",
+					"templateId": "4de7638a-64c5-4e4e-9809-6a222bb903bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une valeur de a^x (exposant non entier)",
+					"templateId": "e4e65a69-2710-45d1-9592-1edd100d9067",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Ordre de grandeur d'une évolution exponentielle",
+					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Lire sur la courbe d'une fonction exponentielle",
+					"templateId": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : croissance exponentielle, discret ou continu",
+					"templateId": "0f0ecaf9-2ae3-4ac9-af9b-4f1acd0e3b59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite géométrique ou fonction x ↦ k × aˣ ?",
+					"templateId": "bfbe4db5-2bdc-4f5d-aacb-dc113cce0362",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : seuil sur la courbe d'une fonction exponentielle (étapes)",
+					"templateId": "34a48107-64c2-49a5-9880-dd4030852c54",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a37ca8d2-6cc0-4102-aece-ecf2e060b53c",
+			"title": "1ère G · Préparation · Puissances et évolutions répétées",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : les règles de calcul sur les puissances",
+					"templateId": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le produit ou le quotient de deux puissances",
+					"templateId": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances",
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle règle de calcul utiliser",
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'une puissance",
+					"templateId": "a1ae1558-89ca-4a60-8704-8e7e4ebc23ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient multiplicateur d'une évolution répétée",
+					"templateId": "8b59ca4b-9a09-49df-a10c-4f3772176d46",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}
