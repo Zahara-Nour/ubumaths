@@ -34,7 +34,9 @@
 	let isSubmitting = $state(false);
 	let selectedValidation: boolean | null = $state(null);
 
-	const potentialGidouilles = $derived(
+	// Valeur pour le record de la semaine ; l'élève, lui, reçoit au plus 1 gidouille par
+	// jour pour les énigmes, comme en correction automatique (écart L203)
+	const weeklyRecordValue = $derived(
 		calculateGidouilles(data.attempt.riddle.difficulty, data.attempt.attempt_number)
 	);
 
@@ -42,7 +44,7 @@
 		if (isSubmitting) return;
 
 		const confirmMessage = isCorrect
-			? `Confirmer la validation de la réponse ? Le ${lore.entities.student} recevra ${potentialGidouilles} gidouilles.`
+			? `Confirmer la validation de la réponse ? Le ${lore.entities.student} recevra 1 gidouille si c’est sa première énigme réussie du jour.`
 			: `Confirmer le refus de la réponse ? Le ${lore.entities.student} pourra réessayer.`;
 
 		if (!confirm(confirmMessage)) return;
@@ -117,7 +119,7 @@
 							{formatAttemptNumber(data.attempt.attempt_number)} tentative
 						</Badge>
 						<Badge variant="outline" class="bg-yellow-50 dark:bg-yellow-950">
-							{potentialGidouilles} gidouilles si validé
+							vaut {weeklyRecordValue} pour le record de la semaine
 						</Badge>
 					</div>
 				</div>
@@ -227,7 +229,7 @@
 			<CheckCircle2 class="mr-2 h-5 w-5" />
 			{isSubmitting && selectedValidation === true
 				? 'Validation en cours...'
-				: `Valider (+${potentialGidouilles} gidouilles)`}
+				: 'Valider (+1 gidouille au plus)'}
 		</Button>
 	</div>
 </div>

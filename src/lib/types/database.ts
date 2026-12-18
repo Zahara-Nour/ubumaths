@@ -17139,6 +17139,20 @@ export type Database = {
 					isSetofReturn: false;
 				};
 			};
+			credit_daily_game_reward: {
+				Args: {
+					p_game_id: string;
+					p_game_type: string;
+					p_school_id: string;
+					p_student_id: string;
+					p_theoretical_reward: number;
+				};
+				Returns: {
+					actual_reward: number;
+					is_first_win: boolean;
+					week_best_reward: number;
+				}[];
+			};
 			current_school_year: {
 				Args: { p_school_id: string };
 				Returns: {
