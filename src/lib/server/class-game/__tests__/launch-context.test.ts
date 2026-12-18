@@ -43,12 +43,10 @@ function fauxClient(reponses: Record<string, Reponse>) {
 					appel.ordre.push([col, opts]);
 					return chaine;
 				},
-				limit: () => chaine,
+				// Les requêtes lues finissent toutes par `limit` ou `maybeSingle`
+				limit: resultat,
 				maybeSingle: resultat
 			};
-			// Comme une requête Supabase : la chaîne s'attend directement
-			chaine.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) =>
-				resultat().then(ok, ko);
 			return chaine;
 		}
 	};
