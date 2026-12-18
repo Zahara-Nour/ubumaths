@@ -23,11 +23,16 @@ const ORIGIN = {
 /** Client minimal : recherche sans copie, 49 carnets, insertion refusée. */
 function fakeClient(insertCode: string) {
 	const insert = vi.fn();
+	// Recherche de la copie : select('id').eq().eq().maybeSingle() ;
+	// comptage : select('id', { count }).eq(), attendu directement.
+	const search = {
+		eq: () => search,
+		maybeSingle: async () => ({ data: null, error: null })
+	};
+	const counting = { eq: async () => ({ count: 49, error: null }) };
 	const query = {
-		select: () => query,
-		eq: () => query,
-		maybeSingle: async () => ({ data: null, error: null }),
-		then: (resolve: (v: unknown) => unknown) => resolve({ count: 49, error: null }),
+		select: (_columns: string, options?: { count?: string }) =>
+			options?.count ? counting : search,
 		insert: (row: unknown) => {
 			insert(row);
 			return {
