@@ -168,7 +168,7 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 | #   | Chapitre                              | Séries                                       | Chantier                     |
 | --- | ------------------------------------- | -------------------------------------------- | ---------------------------- |
 | 1   | Priorités opératoires                 | ✅ 20 séries, `5-priorites-operatoires.json` | `series-5e-priorites`        |
-| 2   | Nombres relatifs                      | à faire                                      | `series-5e-relatifs`         |
+| 2   | Nombres relatifs                      | ✅ 16 séries, `5-nombres-relatifs.json`      | `series-5e-relatifs`         |
 | 3   | Symétrie centrale                     | à faire                                      | `series-5e-symetrie`         |
 | 4   | Addition et soustraction des relatifs | à faire                                      | `series-5e-relatifs-calculs` |
 | 5   | Multiples et diviseurs                | à faire                                      | `series-5e-multiples`        |
@@ -187,6 +187,7 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 
 Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs encore incomplets, date.
 
-| Chapitre                              | Préparation                                                                                                      | Ce qui est à revoir                                                                                 |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 1. Priorités opératoires (2026-12-18) | « Calculer avec des parenthèses en 6e » : e0f6b04e ×2, 6ca011c9, 26d4c7c5, bf774c82, 571ca739, 26aceb03 (6e, CM) | rien : les prérequis de 6e existent (parenthèses, distributivité, produits, division par un entier) |
+| Chapitre                              | Préparation                                                                                                                                      | Ce qui est à revoir                                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| 1. Priorités opératoires (2026-12-18) | « Calculer avec des parenthèses en 6e » : e0f6b04e ×2, 6ca011c9, 26d4c7c5, bf774c82, 571ca739, 26aceb03 (6e, CM)                                 | rien : les prérequis de 6e existent (parenthèses, distributivité, produits, division par un entier)   |
+| 2. Nombres relatifs (2026-12-18)      | « Repérer et comparer des décimaux en 6e » : 85bd1a70 ×2, ef73bd99, a1b46489 ×2 (v0, v2), 92db5823, 6dba93c8 (v1), 03c5df14 (v0), a434bd68 (CM1) | rien : les prérequis de 6e et CM existent (comparer, ranger, droite graduée, repère du premier quart) |

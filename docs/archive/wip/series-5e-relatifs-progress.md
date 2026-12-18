@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, 16 séries écrites en prod, PR du fichier en cours._
+_Mis à jour le 2026-12-18, chantier clos et archivé._
 
-- **État** : 8 publiés repris (44 erreurs prévues), 17 modèles neufs publiés ; `creer-series-chapitre --publier`
-  (David) : 16 séries enregistrées, 16 rattachées au modèle, 0 publication (0 chapitre lié) ; vérifié en prod (15
-  avec notion et partie, la Préparation en section) · **Prochaine action** : merger la PR du fichier, puis finir le
-  chantier (skill `series-chapitre` § 6 : archivage du journal, journal d'année, Préparations des autres années) ·
+- **État** : clos. 8 publiés repris (44 erreurs prévues), 17 modèles neufs publiés, 16 séries écrites en prod et
+  rattachées au modèle « Aller sous zéro : les nombres relatifs » ; fichier `scripts/series/chapitres/5-nombres-relatifs.json`
+  (#4258) · **Prochaine action** : aucune ; chapitre suivant de 5e : `/series-chapitre 5` (symétrie centrale) ·
   **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (les classes auront les séries en
-  liant un chapitre au modèle) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-fichier`,
-  `feat/series-5e-relatifs-fichier`.
+  liant un chapitre au modèle) · **Worktree / branche** : aucun.
 
 ---
 
@@ -53,7 +51,7 @@ choix (fc8fb430, e0b6d00a, 12e27dba), rangement (8683328e), points à placer (64
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-18)
 
-Données : [`questions/series-5e-relatifs-composition.py`](questions/series-5e-relatifs-composition.py) (totaux par
+Données : [`questions/series-5e-relatifs-composition.py`](../../wip/questions/series-5e-relatifs-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/VCCJbaBRFnWRi2Ppwr74wC (capacité `db`).
 
 | Partie                     | Groupes (rangement) · types                                                                                                                                                                        | Séries | À écrire |
@@ -88,7 +86,7 @@ dans ce chantier, phase 0 à part).
 chaque point est sur ce nœud ; 5-015 est sur la notion « Relatifs : sens et écritures »). Formes : **Cours** = 4
 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux ; **Méthodes** = choix **simple**,
 sans calcul, ou étapes à ranger ; A1 à saisie ; P1 en choix, P2 en choix et rangement. Chaque variation a un coup de
-pouce. Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
+pouce. Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
 `exerciseInstruction`, formules dans la ligne (`$$…$$` seulement seule ou en fin de phrase). Titres grepés en prod le
 2026-12-18 : aucun pris. Seule case à saisie : A1 (erreurs prévues ci-dessous) ; les choix n'en reçoivent pas, le
 piège de chaque option va dans la correction. Question d'accès : personne ne lit rien de neuf (brouillons, visibles
@@ -254,3 +252,6 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
 - `creer-series-chapitre --publier` (David) : 16 enregistrées, 16 rattachées, 0 publication (0 chapitre lié) ; ids et
   `base` écrits dans le fichier. Vérifié en prod : 16 `chapter_series` du modèle, 16 séries distinctes, parties « Les
   nombres relatifs » et « Se repérer dans le plan », seule la Préparation sans notion ni partie (en section).
+- #4258 mergée (fichier avec ids). Ligne de 4e « Préparations à revoir » (ch. 1, Relatifs) gardée ouverte, décision de
+  David : les Cours publiés ici portent sur le sens et l'ordre, la Préparation de 4e attend ceux de l'addition et de la
+  soustraction (5e, ch. 4). Chantier clos, journal archivé.
