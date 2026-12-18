@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : code, tests et doc faits sur `feat/grand-prix-dashboard` ; vérifié à l'écran (`e2e/verifs/grand-prix-dashboard.spec.ts`, captures `.captures/verifs/grand-prix-dashboard/`).
-- **Prochaine action** : revue (`code-reviewer` + `security-auditor`) → PR → merge.
+- **Prochaine action** : PR ouverte, CI → merge (`pnpm pr:merger`).
 - **En attente de David** : rien.
 - **Pièges** : une seule partie ouverte par classe (Grand Prix OU Czar, ADR 0056) ; une bataille au sablier vide ne bloque pas un Grand Prix (règle de `launchRace`).
 - **Worktree** : `../ubumaths-wt-grand-prix-dashboard`, branche `feat/grand-prix-dashboard`.
@@ -34,3 +34,4 @@ Porte choisie : **A**, des boutons **Grand Prix** et **Czar** dans la carte « M
 
 - 2026-12-18 — phase 0 validée (A, Czar aussi, récentes en premier).
 - 2026-12-18 — route `GET /api/teacher/classes/[classId]/class-game` (sous RLS, sans client service, aucune migration), `ClassGameLauncher`, boutons du dashboard, `initialClassId` sur les deux fenêtres de lancement. Tests : 32 unitaires/route verts, test à l'écran vert sur ordi-chrome (4 captures regardées). Docs : grand-prix, bataille-czar, tableaux-de-bord-et-navigation, comptes-classes-ecoles.
+- 2026-12-18 — revue : `security-auditor` sans finding (personne ne gagne ni ne perd d'accès ; 404 de classe = classe inconnue seulement, en mono-professeur) ; `code-reviewer` : 2 défauts corrigés dans `ClassGameLauncher` (navigation après « Annuler » pendant la lecture ; échec de `goto` invisible qui bloquait le bouton). Lecture des parties par le prof déjà couverte en intégration (`grand-prix-base.test.ts`, `czar-base.test.ts`).
