@@ -1,7 +1,7 @@
 ---
 couvre:
   - 'scripts/doc-captures/**'
-verifie: 2026-12-15
+verifie: 2026-12-18
 ---
 
 # `pnpm doc:captures` : les images de la doc, refaites par une commande
@@ -56,6 +56,9 @@ des lignes vides permises entre les deux :
   ⚠️ Les tableaux de bord défilent dans un cadre de la hauteur de l'écran : une zone plus haute que
   ce cadre est coupée en bas (2026-12-14, onglet entier de « Mes Bataillons »). Viser une partie
   plus petite.
+- **`statut=`** un code d'erreur de 400 à 599 : la page doit répondre **ce code exactement**
+  (photographier la page d'erreur, cf. [page-erreur.md](../systeme/page-erreur.md)). Sans lui, une
+  page qui répond une erreur est refusée.
 - **Image** : un `.webp` sous `docs/systeme/`, `docs/pratiques/` ou `docs/adr/`, chemin relatif à
   la doc. Une image sans déclaration (schéma fait à la main) n'est pas touchée.
 
@@ -85,7 +88,8 @@ pnpm doc:captures --port 5177           # si deux serveurs tournent dans le work
 
 ## Échecs (l'image n'est pas écrite, les autres continuent, sortie 1)
 
-- La page répond une erreur (≥ 400), ou lève une exception.
+- La page répond une erreur (≥ 400) sans `statut=`, ou un autre code que celui de `statut=`, ou
+  lève une exception.
 - La page renvoie vers la connexion : `compte=` manquant.
 - `zone=` ne répond à rien de visible en 5 s.
 

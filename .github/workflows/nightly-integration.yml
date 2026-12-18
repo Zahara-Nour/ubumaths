@@ -156,6 +156,7 @@ on:
       - 'src/lib/types/database-helpers.ts'
       - 'src/lib/types/grades.ts'
       - 'src/lib/types/locale.ts'
+      - 'src/lib/types/notebook.ts'
       - 'src/lib/types/vip-card.ts'
       - 'src/lib/typst/correction-fonts.ts'
       - 'src/lib/typst/image-loader.ts'

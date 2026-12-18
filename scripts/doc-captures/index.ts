@@ -22,6 +22,7 @@ import {
 	parseArgs,
 	parseDocCaptures,
 	selectDocs,
+	statusProblem,
 	type CaptureSpec
 } from './logique';
 import {
@@ -111,8 +112,8 @@ async function shoot(
 	page.on('pageerror', (error) => exceptions.push(error.message));
 	try {
 		const response = await page.goto(url, { waitUntil: 'load' });
-		if (response && response.status() >= 400)
-			throw new CapturesError(`la page répond ${response.status()}`);
+		const problem = statusProblem(response?.status() ?? null, capture.status);
+		if (problem) throw new CapturesError(problem);
 		await waitUntilLoaded(page);
 		if (isLoginRedirect(url, page.url()))
 			throw new CapturesError('la page renvoie vers la connexion (compte= manquant ?)');

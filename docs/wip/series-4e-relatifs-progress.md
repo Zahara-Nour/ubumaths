@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : découpage, composition et 4 recommandations validés (« Oui ») ; phase 0 du lot proposée (14 neufs +
-  erreurs prévues de 9 publiés) · **Prochaine action** : après le « oui », ouvrir le worktree `series-4e-relatifs`
-  et écrire le lot · **En attente de David** : validation de la phase 0 · **Pièges en cours** : modèle de chapitre
-  en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit (14 neufs + erreurs prévues de 7 publiés), PR du lot ouverte ·
+  **Prochaine action** : merger la PR, puis worktree de rangement, création des brouillons en prod par David ·
+  **En attente de David** : `create-questions … --publier` après le merge · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre de classe lié ; 8e571049 et 78feafed laissés à `series-5e-priorites` ·
+  **Worktree / branche** : `../ubumaths-wt-series-4e-relatifs`, `feat/series-4e-relatifs`.
 
 ---
 
@@ -184,3 +185,24 @@ lancé par David ; seuls `expectedErrors` et les specs changent) :
 
 Bilans : chaque neuf évaluable hors D1 et AL1 y entre une fois au moins : partie 1 → C2, M1, C3, C4 ; partie 2 →
 C6, M2, A1 (×2), P1 (×2), C7, M3.
+
+### Réponse de David (2026-12-18)
+
+« oui » : phase 0 validée.
+
+## Journal
+
+- 2026-12-18 : chapitre retrouvé, 7 points relevés, inventaire ; découpage et composition validés (« Oui »).
+- 2026-12-18 : phase 0 validée (« oui »). Écart à la phase 0 : `8e571049` et `78feafed` reçoivent déjà leurs
+  erreurs prévues dans la PR #4234 (`series-5e-priorites`) : retirés de ce lot, qui en complète 7.
+- 2026-12-18 : lot écrit ([`questions/series-4e-relatifs.py`](questions/series-4e-relatifs.py), dossier
+  `scripts/questions/4e-series-relatifs/`) : 14 modèles, specs vertes, 0 avertissement ; erreurs prévues de A1 et
+  P1 parcourues sur 8 613 tirages (conditions de tirage ajoutées là où deux erreurs ou une erreur et la réponse
+  tombaient sur le même nombre). Simulation contre la prod : 14 à créer, 0 homonyme. Essai en base locale (copie) :
+  14 brouillons créés, aperçu admin de A1, D1, AL1, P1 vu à 390 px, 0 erreur de console.
+- 2026-12-18 : erreurs prévues des 7 publiés
+  ([`questions/series-4e-relatifs-erreurs.py`](questions/series-4e-relatifs-erreurs.py), lot `relatifs-erreurs-4`) :
+  20 836 tirages parcourus, gardes `{{if}}` (doublon inerte) quand une erreur égalerait la réponse ou une autre
+  erreur ; specs vertes ; contrôle : seuls `expectedErrors` et les specs ajoutées changent ; simulation
+  d'`update-published-questions` : 7 cibles, toutes les specs vertes. 92be516e v0 et v1 : deux erreurs seulement
+  (une troisième ne serait pas une erreur d'élève).

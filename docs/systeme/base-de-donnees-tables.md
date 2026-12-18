@@ -744,9 +744,9 @@ Liens : `notebook_id` → `python_notebooks` · `user_id` → `profiles`
 
 ### `python_notebooks`
 
-`author_id` · `content` · `created_at` · `description?` · `id` · `is_public?` · `is_template` · `template_category?` · `title` · `updated_at`
+`author_id` · `content` · `created_at` · `description?` · `id` · `is_public?` · `is_template` · `source_notebook_id?` · `template_category?` · `title` · `updated_at`
 
-Liens : `author_id` → `profiles`
+Liens : `author_id` → `profiles` · `source_notebook_id` → `python_notebooks`
 
 ## Blocs (exercices de programmation) (4)
 

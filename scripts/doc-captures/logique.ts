@@ -31,6 +31,8 @@ export interface CaptureSpec {
 	format: CaptureFormat;
 	/** Sélecteur CSS de la partie de la page à photographier ; `null` = l'écran entier */
 	zone: string | null;
+	/** Code d'erreur que la page doit répondre (page d'erreur photographiée) ; `null` = moins de 400 */
+	status: number | null;
 	/** Image à écrire, chemin sous `docs/` */
 	image: string;
 	alt: string;
@@ -51,7 +53,7 @@ const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)/;
 const FENCE = /^\s*(`{3,}|~{3,})/;
 /** `cle=valeur`, `cle="valeur avec espaces"`, ou un mot seul */
 const TOKEN = /(\w+)=(?:"([^"]*)"|(\S*))|(\S+)/g;
-const OPTIONS = new Set(['compte', 'format', 'zone']);
+const OPTIONS = new Set(['compte', 'format', 'zone', 'statut']);
 const FORMATS: readonly CaptureFormat[] = ['ordi', 'telephone'];
 const USAGE = 'Usage : pnpm doc:captures [<doc>…] [--essai] [--port <n>]';
 
@@ -77,15 +79,20 @@ function isSitePage(value: string): boolean {
  * Lit une déclaration (le texte après `capture:`) ; rend la capture sans son
  * image, ou le message d'erreur.
  */
-function parseDeclaration(
-	text: string
-):
-	| { page: string; account: AccountName | null; format: CaptureFormat | null; zone: string | null }
+function parseDeclaration(text: string):
+	| {
+			page: string;
+			account: AccountName | null;
+			format: CaptureFormat | null;
+			zone: string | null;
+			status: number | null;
+	  }
 	| string {
 	let page: string | null = null;
 	let account: AccountName | null = null;
 	let format: CaptureFormat | null = null;
 	let zone: string | null = null;
+	let status: number | null = null;
 	const seen = new Set<string>();
 	for (const match of text.matchAll(TOKEN)) {
 		const [, key, quoted, bare, word] = match;
@@ -107,13 +114,18 @@ function parseDeclaration(
 		} else if (key === 'format') {
 			if (!isFormat(value)) return `format= attend ordi ou telephone (reçu : « ${value} »)`;
 			format = value;
+		} else if (key === 'statut') {
+			const code = /^\d{3}$/.test(value) ? Number(value) : NaN;
+			if (!(code >= 400 && code <= 599))
+				return `statut= attend un code d’erreur de 400 à 599 (reçu : « ${value} »)`;
+			status = code;
 		} else {
 			if (value.trim() === '') return 'zone= vide';
 			zone = value;
 		}
 	}
 	if (page === null) return 'page manquante';
-	return { page, account, format, zone };
+	return { page, account, format, zone, status };
 }
 
 /**
@@ -170,11 +182,24 @@ export function parseDocCaptures(
 				parsed.format ??
 				(parsed.account === 'prof' || parsed.account === 'admin' ? 'ordi' : 'telephone'),
 			zone: parsed.zone,
+			status: parsed.status,
 			image: key,
 			alt
 		});
 	}
 	return { captures, errors };
+}
+
+/**
+ * Motif du refus si la page ne répond pas comme prévu, sinon `null` : sans
+ * `statut=`, une erreur (400 et plus) est refusée ; avec, ce code exactement.
+ */
+export function statusProblem(actual: number | null, expected: number | null): string | null {
+	// Aucune réponse (ancre, about:blank) : rien à contrôler, sauf si un code est attendu
+	if (actual === null)
+		return expected === null ? null : `la page ne répond pas (${expected} attendu)`;
+	if (expected === null) return actual >= 400 ? `la page répond ${actual}` : null;
+	return actual === expected ? null : `la page répond ${actual} au lieu de ${expected}`;
 }
 
 /** Images déclarées plus d'une fois : une seule déclaration doit dire ce qu'elles montrent. */

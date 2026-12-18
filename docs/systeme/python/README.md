@@ -11,6 +11,7 @@ couvre:
   - 'src/lib/types/{python-exercises,python-worker,notebook}.ts'
   - 'src/lib/data/python-examples/**'
   - src/lib/server/notebook-template-gallery.ts
+  - 'src/lib/server/python/**'
   - 'src/lib/server/validation/{notebooks,notebook-checkpoints,notebook-templates,python-exercises,python-files,python-settings}.ts'
   - 'src/routes/(public)/python/**'
   - 'src/routes/(public)/python-exercises/**'
@@ -165,6 +166,7 @@ Interface Jupyter/Colab-like avec cellules code+markdown+checkpoint, exécution 
 | Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s)                                                        |
 | Partage                        | `ShareNotebookDialog` enseignant→classes, toggle readonly                                                               |
 | Mode readonly                  | Seul l'auteur édite ; tout lecteur non auteur est en lecture seule (cellules, « Tout exécuter », « Vérifier » inactifs) |
+| Copie de l'élève               | Carnet assigné non verrouillé : l'élève est redirigé vers SA copie (créée à la 1re ouverture, retrouvée ensuite ; V265) |
 | Carnet d'élève lu par un autre | Rendu restreint, exécution et export PDF refusés (`isForeignStudentNotebook`, `notebook-foreign-content.ts`)            |
 | Import/Export                  | Format `.ipynb` Jupyter natif (tests d'import et d'export)                                                              |
 | **PDF export**                 | Pipeline Typst (LaTeX + custom math + outputs + checkpoints), 4 options                                                 |
@@ -178,7 +180,11 @@ Interface Jupyter/Colab-like avec cellules code+markdown+checkpoint, exécution 
 | **Output fold**                | Sorties >20 lignes pliées (head+tail), bouton "Afficher N lignes masquées"                                              |
 | Limites                        | 200 cellules/notebook, 100 outputs/cellule, 50 notebooks/user (templates inclus)                                        |
 
-_Vérifié le 2026-12-08._
+**Copie de l'élève (V265, décisions de David du 2026-12-18).** Un élève qui ouvre un carnet assigné dont l'assignation n'est pas en lecture seule travaille dans sa copie (`src/lib/server/python/notebook-student-copy.ts`). Le `load` de `/python-notebook/[id]` ne fait que lire, car il tourne aussi au survol d'un lien (`data-sveltekit-preload-data="hover"`) : copie trouvée par `source_notebook_id` → redirection ; sinon `needsStudentCopy`, et la page demande la copie par `POST /api/python-notebooks/[id]/student-copy` (`findOrCreateStudentCopy`, client de l'élève, RLS d'insertion inchangée), puis s'y rend. Mêmes identifiants de cellules, dates du carnet remises à maintenant (le schéma de `PUT` les exige). La copie compte dans la limite de 50 carnets : à 50 (refus de la policy ou du trigger compris), le carnet du prof reste en lecture seule avec un bandeau. Plusieurs assignations du même carnet : lecture seule dès qu'une l'est (`readAssignmentAccess`). Dans la copie ouverte par son élève, les vérifications sont lues et enregistrées sous le carnet d'origine (`checkpointNotebookId` → `NotebookStore.checkpointTargetId`) : suivi du prof dans `/python-notebook/[id]/results`. `/present` du carnet d'origine renvoie vers celui de la copie. Le carnet d'origine supprimé, la copie reste à l'élève, déliée (`ON DELETE SET NULL`).
+
+Limites connues, voulues avec la décision : la copie est figée (une cellule ajoutée ensuite par le prof n'y apparaît pas) ; elle reste à l'élève et modifiable même si l'assignation passe en lecture seule, est retirée ou si l'élève quitte la classe (ses vérifications sont alors refusées par la RLS, sans message) ; l'élève peut réécrire la consigne d'une vérification dans sa copie, donc un « Réussi » n'est pas une preuve ; supprimée puis rouverte, une copie neuve repart de zéro mais ses anciens « Réussi » restent sous le carnet d'origine.
+
+_Vérifié le 2026-12-18._
 
 ### V2 — Checkpoint cells (2026-06)
 
@@ -686,21 +692,21 @@ _Vérifié le 2026-12-08._
 
 Les migrations antérieures au 2026-06-16 sont repliées dans `supabase/migrations/20260616220000_baseline_schema.sql` (tables, triggers, RPC, policies de ce chapitre comprises). Schéma de référence : [base-de-donnees.md](../base-de-donnees.md).
 
-| Table / objet                                     | Rôle                                                                                                                                                        |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python_files`, `python_file_assignments`         | Fichiers du playground (limite 50 par utilisateur, trigger `python_files_limit_trigger`) et assignations                                                    |
-| `profiles.python_settings` (JSONB)                | Réglages du playground                                                                                                                                      |
-| `python_exercises`, `python_exercise_assignments` | Exercices (`level` : college/lycee/nsi/etudiant, `source` ≤ 200 car., `validation_config` V2 `{ast_requirements, behavior}`)                                |
-| `python_exercise_submissions`                     | Soumissions immuables ; triggers `auto_submission_attempt_number`, `enforce_max_attempts`, `submission_rate_limit`                                          |
-| `python_exercise_mastery`                         | Maîtrise sticky `mastered` / `needs_review`, alimentée par `update_python_mastery_on_submission`                                                            |
-| `python_notebooks`, `python_notebook_assignments` | Carnets (`is_template`, `template_category`, index partiel `idx_python_notebooks_is_template`) et assignations                                              |
-| `python_notebook_checkpoint_runs`                 | Verdicts des checkpoints (PK `notebook_id, user_id, cell_id`, 4 policies) ; RPC `upsert_checkpoint_run`, `mark_checkpoint_hint_revealed` (SECURITY INVOKER) |
+| Table / objet                                     | Rôle                                                                                                                                                                               |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python_files`, `python_file_assignments`         | Fichiers du playground (limite 50 par utilisateur, trigger `python_files_limit_trigger`) et assignations                                                                           |
+| `profiles.python_settings` (JSONB)                | Réglages du playground                                                                                                                                                             |
+| `python_exercises`, `python_exercise_assignments` | Exercices (`level` : college/lycee/nsi/etudiant, `source` ≤ 200 car., `validation_config` V2 `{ast_requirements, behavior}`)                                                       |
+| `python_exercise_submissions`                     | Soumissions immuables ; triggers `auto_submission_attempt_number`, `enforce_max_attempts`, `submission_rate_limit`                                                                 |
+| `python_exercise_mastery`                         | Maîtrise sticky `mastered` / `needs_review`, alimentée par `update_python_mastery_on_submission`                                                                                   |
+| `python_notebooks`, `python_notebook_assignments` | Carnets (`is_template`, `template_category`, index partiel `idx_python_notebooks_is_template` ; `source_notebook_id` : copie d'élève, unique par élève et origine) et assignations |
+| `python_notebook_checkpoint_runs`                 | Verdicts des checkpoints (PK `notebook_id, user_id, cell_id`, 4 policies) ; RPC `upsert_checkpoint_run`, `mark_checkpoint_hint_revealed` (SECURITY INVOKER)                        |
 
-Migrations postérieures à la baseline qui touchent ces tables : tags unifiés (`20260908130000`, `20260908160000`, `20260908180000`), retrait de l'accès des membres archivés (`20260912170000_archived_members_lose_python_access.sql`), suppression de la re-vérification serveur (`20261016103000_python_recheck_supprime.sql`).
+Migrations postérieures à la baseline qui touchent ces tables : tags unifiés (`20260908130000`, `20260908160000`, `20260908180000`), retrait de l'accès des membres archivés (`20260912170000_archived_members_lose_python_access.sql`), suppression de la re-vérification serveur (`20261016103000_python_recheck_supprime.sql`), copie de l'élève d'un carnet assigné (`20261218113209_carnet_copie_eleve.sql`).
 
 Helpers `SECURITY DEFINER` partagés : `is_teacher_of_student`, `is_student_in_class`, `is_teacher_of_class`, `is_admin`, `is_file_assigned_to_student`, `is_notebook_assigned_to_student`, `count_user_python_files`, `count_user_notebooks`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-18._
 
 ---
 

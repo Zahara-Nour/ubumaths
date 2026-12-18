@@ -769,7 +769,7 @@ _Vérifié le 2026-12-08._
 
 Cellules de vérification d'exercice intégrées au flux notebook. `NotebookStore.runCheckpoint` appelle `validateExercise('', config, contextId)` de `BasePythonExecutor` (la même brique que les exercices Python). 3 modes : `assert`, `unit_test`, `variable_check` — `CheckpointConfig` est un discriminated union.
 
-Persistance via `python_notebook_checkpoint_runs` (PK `(notebook_id, user_id, cell_id)`, latest only, UPSERT `ON CONFLICT DO UPDATE`) ; un élève n'y écrit que sur un carnet qui lui est ASSIGNÉ (policies RESTRICTIVE `checkpoint_runs_carnet_assigne_*`).
+Persistance via `python_notebook_checkpoint_runs` (PK `(notebook_id, user_id, cell_id)`, latest only, UPSERT `ON CONFLICT DO UPDATE`) ; un élève n'y écrit que sur un carnet qui lui est ASSIGNÉ (policies RESTRICTIVE `checkpoint_runs_carnet_assigne_*`). Dans sa copie d'un carnet assigné (V265), les verdicts vont au carnet d'origine : la page passe `checkpointNotebookId` (seulement à l'auteur de la copie), le store vise `checkpointTargetId` pour la lecture, l'enregistrement et l'indice révélé.
 
 **Hint feature** : champ optionnel `hint?: string` sur la cellule (pas dans `checkpoint`, pour ne pas alourdir le payload de validation). Le compteur d'échecs `notebook.checkpointFailedAttempts: Record<cellId, number>` est volontairement **in-memory** — un reload remet à 0 (une réussite aussi), matche le framing « gagner l'indice ». L'indice apparaît à partir de 2 échecs (`HINT_THRESHOLD` de `CheckpointCell.svelte`).
 
@@ -777,7 +777,7 @@ Persistance via `python_notebook_checkpoint_runs` (PK `(notebook_id, user_id, ce
 
 → Voir [notebook-checkpoints-progress.md](../../archive/wip/notebook-checkpoints-progress.md).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-18._
 
 ### Pipeline tentatives élève dashboard
 
