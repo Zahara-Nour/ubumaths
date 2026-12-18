@@ -12,7 +12,8 @@
 --   - `security invoker` : la fonction lit `question_template_points` et
 --     `srs_card_stats` avec les droits de l'appelant, sous leur RLS actuelle ;
 --   - elle ne lit que les cartes de `auth.uid()` (aucun paramètre d'élève) ;
---   - `anon` n'a pas le droit de l'exécuter.
+--   - `anon` n'a pas le droit de l'exécuter ;
+--   - liste bornée à 5 000 points (erreur 22023 au-delà).
 --
 -- Règle : copie de `templateToBadge` + `worstBadge`
 -- (src/lib/server/srs/curriculum-point-badge.ts), prouvée identique par
@@ -31,11 +32,19 @@
 
 create function public.my_point_badges(p_point_ids uuid[])
 returns table (point_id uuid, badge text)
-language sql
+language plpgsql
 stable
 security invoker
 set search_path = ''
 as $$
+begin
+	-- Borne de la liste (le serveur envoie 1 000 points au plus par appel) ;
+	-- message sans accent : PostgREST rend un 500 sans code sur un message accentué
+	if cardinality(p_point_ids) > 5000 then
+		raise exception 'my_point_badges: too many points (max 5000)' using errcode = '22023';
+	end if;
+
+	return query
 	with priorities as (
 		select
 			qtp.point_id,
@@ -63,6 +72,7 @@ as $$
 		end as badge
 	from priorities p
 	group by p.point_id;
+end;
 $$;
 
 comment on function public.my_point_badges(uuid[]) is

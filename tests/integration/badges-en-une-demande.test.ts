@@ -11,10 +11,13 @@
  *   - mêmes badges que la règle TypeScript (`templateToBadge` + `worstBadge`), cas
  *     par cas : `new`, `learning` / `relearning` / `review` dus ou non, point sans
  *     modèle, modèle sans carte, plusieurs modèles (le pire l'emporte), carte d'un
- *     autre élève, carte « custom » de même identifiant ;
+ *     autre élève, carte « custom » de même identifiant, modèle tagué sur deux
+ *     points ;
  *   - `computePointBadges` rend la même chose, passée par la fonction ;
  *   - personne ne lit rien de plus : l'élève B, sur les points de A, ne voit que
- *     « non commencée » ; un visiteur anonyme est refusé.
+ *     « non commencée » ; le prof de A, à qui la RLS ouvre les cartes de A, n'en
+ *     tire rien ; un visiteur anonyme est refusé ; une liste de plus de 5 000
+ *     points est refusée.
  *
  * DOIVENT échouer sans la migration 20261218162629.
  *
@@ -107,6 +110,7 @@ let eleveA: Client;
 let eleveAId: string;
 let eleveB: Client;
 let eleveBId: string;
+let prof: Client;
 
 const pointIds: Record<string, string> = {};
 const templateIds: string[] = [];
@@ -138,14 +142,14 @@ async function insertNode(kind: string, name: string, parentId: string | null): 
 	return data.id;
 }
 
-async function insertPoint(label: string): Promise<string> {
+async function insertPoint(label: string, grade = '2'): Promise<string> {
 	const { data, error } = await service
 		.from('curriculum_points')
 		.insert({
 			kind: 'savoir_faire',
 			name: `${TAG} ${label}`,
 			code: `${TAG}-${label}`,
-			grade: '2',
+			grade,
 			node_id: nodeId
 		})
 		.select('id')
@@ -172,6 +176,14 @@ async function taggedTemplate(pointId: string): Promise<string> {
 		.insert({ template_id: templateId, point_id: pointId });
 	if (error) throw new Error(`décor : tag : ${error.message}`);
 	return templateId;
+}
+
+/** Tague aussi `templateId` (déjà rangé dans le nœud) sur un second point. */
+async function tagAlso(templateId: string, pointId: string): Promise<void> {
+	const { error } = await service
+		.from('question_template_points')
+		.insert({ template_id: templateId, point_id: pointId });
+	if (error) throw new Error(`décor : second tag : ${error.message}`);
 }
 
 async function insertCard(
@@ -245,6 +257,18 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 		eleveA = await clientFor(profilA.email);
 		eleveB = await clientFor(profilB.email);
 
+		// Le prof de A : la RLS lui ouvre les cartes de A
+		const profilProf = await TestData.profile().withRole('teacher').create();
+		prof = await clientFor(profilProf.email);
+		const cls = await TestData.class().create();
+		const membre = await service
+			.from('class_members')
+			.insert({ class_id: cls.id, student_id: eleveAId, status: 'active' })
+			.select('student_id');
+		if (membre.error || membre.data?.length !== 1) {
+			throw new Error(`décor : classe : ${membre.error?.message}`);
+		}
+
 		const branche = await insertNode('branch', 'branche', null);
 		nodeId = await insertNode('notion', 'notion', branche);
 
@@ -254,6 +278,12 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 				await insertCard(eleveAId, await taggedTemplate(pointId), card);
 			}
 		}
+
+		// Un même modèle tagué sur deux points (deux niveaux : un point par programme au
+		// plus) : sa carte compte pour les deux
+		const partage = await taggedTemplate(await insertPoint('partage_1'));
+		await tagAlso(partage, await insertPoint('partage_2', '3'));
+		await insertCard(eleveAId, partage, { state: 'review', days: -2 });
 
 		// Point sans aucun modèle
 		await insertPoint('sans_modele');
@@ -307,6 +337,9 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 		for (const [label, spec] of Object.entries(CASES)) {
 			expect({ label, badge: got[pointIds[label]] }).toEqual({ label, badge: spec.expected });
 		}
+		for (const label of ['partage_1', 'partage_2']) {
+			expect({ label, badge: got[pointIds[label]] }).toEqual({ label, badge: 'a_renforcer' });
+		}
 		for (const label of ['sans_modele', 'sans_carte', 'carte_de_b', 'carte_custom']) {
 			expect({ label, badge: got[pointIds[label]] }).toEqual({ label, badge: 'non_commencee' });
 		}
@@ -330,7 +363,7 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 		});
 		expect(error).toBeNull();
 		expect(new Set(data?.map((r) => r.point_id))).toEqual(
-			new Set(Object.keys(CASES).map((label) => pointIds[label]))
+			new Set([...Object.keys(CASES), 'partage_1', 'partage_2'].map((label) => pointIds[label]))
 		);
 	});
 
@@ -342,6 +375,26 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 		// Témoin : B voit bien sa propre carte
 		const sienne = await rpcBadges(eleveB, [pointIds.carte_de_b]);
 		expect(sienne[pointIds.carte_de_b]).toBe('a_remedier');
+	});
+
+	it('le prof de A, qui lit les cartes de A, n’en tire aucun badge : la fonction ne lit que les siennes', async () => {
+		// Témoin : la RLS lui ouvre bien les cartes de A
+		const cartes = await prof.from('srs_card_stats').select('id').eq('user_id', eleveAId);
+		expect(cartes.error).toBeNull();
+		expect(cartes.data?.length).toBeGreaterThan(0);
+
+		const { data, error } = await prof.rpc('my_point_badges', {
+			p_point_ids: Object.values(pointIds)
+		});
+		expect(error).toBeNull();
+		expect(data).toEqual([]);
+	});
+
+	it('plus de 5 000 points : refusé (borne de la liste)', async () => {
+		const ids = Array.from({ length: 5001 }, () => crypto.randomUUID());
+		const { data, error } = await eleveA.rpc('my_point_badges', { p_point_ids: ids });
+		expect(data).toBeNull();
+		expect(error?.code).toBe('22023');
 	});
 
 	it('un visiteur anonyme est refusé', async () => {

@@ -2,23 +2,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, Q1 mergée (#4253)._
+_Mis à jour le 2026-12-18, Q2 en PR (branche `perf/badges-legers-q2`)._
 
-- **État** : Q1 **mergée** (#4253, Palotin gardé 10 min, élève confirmé par le serveur) : 127 → 46
-  appels par retour à l'accueil (section « Mesure après Q1 »). Pas en prod : `deploy:prod` sur
-  demande de David seulement. Worktree retiré.
-- **Prochaine action** : Q2 (fonction de badges en base, `security invoker`, élève connecté
-  seulement ; question d'accès tranchée : personne ne lit rien de plus) dans un nouveau worktree
-  `ubumaths-wt-badges-legers-q2` : tests d'intégration rouges d'abord, test d'égalité avec
-  `templateToBadge`, `security-auditor`, puis nouvelle mesure (Q3 seulement si elle le justifie).
-- **En attente de David** : rien (le gain de Q1 n'arrive aux élèves qu'au prochain `deploy:prod`).
+- **État** : Q1 mergée (#4253). Q2 faite : fonction `my_point_badges` (migration
+  `20261218162629`, additive), `computePointBadges` en une demande, vue du prof sur l'ancien
+  calcul (`computeStudentPointBadges`). Tests d'intégration rouges puis verts, revues
+  `code-reviewer` + `security-auditor` sans finding bloquant. Mesure : page 33 → 26, Palotin
+  81 → 48 (section « Mesure après Q2 »).
+- **Prochaine action** : PR mergée → `db:migrate` depuis `main` (additive, conditions de
+  `CLAUDE.md` remplies) ; puis Q3 selon la réponse de David.
+- **En attente de David** : Q3 (accueil sans attendre la tuile) : à faire ou non ? La tuile ne
+  coûte plus qu'un appel ; Q3 ne baisserait pas la charge. Gain de Q1 + Q2 aux élèves au prochain
+  `deploy:prod` seulement.
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
-  La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
-  doit être prouvée identique par un test. `db:migrate` pousse toutes les migrations en attente.
-  Mesurer en **navigation par liens** (le retour en classe), pas `page.goto` (recharge, vide la
-  mémoire de l'onglet). Script et module de mesure hors dépôt (à réécrire : `NODE_OPTIONS=--import`,
-  `AsyncLocalStorage`, voir « Mesure de départ »).
-- **Worktree** : aucun (prochain : `../ubumaths-wt-badges-legers-q2`).
+  La règle des badges vit en DEUX endroits : `templateToBadge` (TS) et `my_point_badges` (SQL),
+  liées par `tests/integration/badges-en-une-demande.test.ts`. `computePointBadges` lit l'élève
+  CONNECTÉ (`auth.uid()`) : un prof passe par `computeStudentPointBadges`. `db:migrate` pousse
+  toutes les migrations en attente. Mesure : le serveur écrit dans SON journal (`MESURE_LOG` du
+  serveur), le script de jeu aussi ; module hors dépôt (`NODE_OPTIONS=--import`).
+- **Worktree** : `../ubumaths-wt-badges-legers-q2`.
 
 ## Pourquoi
 
@@ -158,3 +160,23 @@ rechargement complet (`page.goto`) vide la mémoire : 127 comme avant. Rendu vé
 
 Hors chantier, rappel : la machine Nano reste en manque de mémoire en permanence (forfait Pro +
 Micro : décision de David).
+
+## Mesure après Q2 (2026-12-18)
+
+**Décor** : base locale, élève fictif `student@local.test` (2de), 3 chargements complets de
+`/dashboard` (`page.goto` : mémoire de l'onglet vidée, le Palotin recalcule à chaque fois), même
+serveur ; « avant » = les 4 fichiers serveur de `origin/main` remis le temps de la mesure
+(restaurés depuis le commit). Identique aux 3 retours.
+
+| Par chargement complet de l'accueil | Avant Q2 | Après Q2 |
+| ----------------------------------- | -------- | -------- |
+| `GET /dashboard` (tuile comprise)   | 33       | **26**   |
+| Palotin (`/api/student/mathoux`)    | 81       | **48**   |
+| petits appels (cloche, messages, …) | ~23      | ~23      |
+| **Total**                           | **137**  | **~97**  |
+
+Tuile : 8 appels (5 `srs_card_stats` + 3 `question_template_points`) → 1 `my_point_badges`.
+Palotin : 49 (22 + 27) → 16 (14 tags de la Chatterie elle-même + 2 `my_point_badges`, l'élève
+local a plus de 1 000 points travaillables). Avec Q1, un retour par lien ne coûte plus que la
+page et les petits appels : ~40 au lieu de 127. Rendu vérifié (`pnpm voir /dashboard --compte
+eleve`, tuile affichée, 0 erreur de console).
