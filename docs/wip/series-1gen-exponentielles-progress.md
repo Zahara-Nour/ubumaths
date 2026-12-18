@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, découpage et composition proposés._
+_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
 
-- **État** : inventaire fait (45 candidats lus, 20 retenus), composition et page à cocher proposées · **Prochaine
-  action** : après le « oui » de David, phase 0 du lot (11 neufs) et des erreurs prévues (8 publiés) · **En attente
-  de David** : les 5 questions de « Questions posées à David » · **Pièges** : aucun pour l'instant · **Worktree** :
-  aucun (journal sur `main`).
+- **État** : composition validée par David (« je valide », 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
+  prévues (8 publiés) proposées · **Prochaine action** : après le « oui » de David, worktree
+  `../ubumaths-wt-series-1gen-exponentielles`, générateur `docs/wip/questions/series-1gen-exponentielles.py`, lot
+  `scripts/questions/1gen-series-exponentielles/` · **En attente de David** : « oui » aux deux phases 0 ·
+  **Pièges** : aucun pour l'instant · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -80,7 +81,77 @@ exponentielles (les trois groupes et le bilan).
 5. « Seuil sur la courbe » rangé sous « croissance et décroissance exponentielles » (son point est sous Suites ›
    Modèles d'évolution › seuil) : le bilan 2 garde ainsi une notion. Recommandation : oui.
 
+### Réponse de David (2026-12-18)
+
+« Je valide » : découpage et composition, `niveauxPreparation: ["3", "2"]` (pas de `niveauxAcceptes`), erreurs prévues
+des 8 publiés dans ce chantier avec une phase 0 à part, « Taux d'évolution moyen » rangé sous « fonctions x ↦ aˣ »,
+« Seuil sur la courbe » rangé sous « croissance et décroissance exponentielles ».
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-18)
+
+Lot `scripts/questions/1gen-series-exponentielles/`, générateur `docs/wip/questions/series-1gen-exponentielles.py`.
+Tous `grades: ['1_GEN']`, **un point** chacun, sur son nœud (lu en base : 032 à 036 et 059 sur fonctions x ↦ aˣ ;
+037, 040 sur taux d'évolution moyen ; 038, 056 sur croissance et décroissance exponentielles ; 060 sur seuil). Titres
+grepés en prod : aucun pris (`73f42371` « Cours : phénomène discret ou continu ? » est le linéaire du ch. 1, pas un
+doublon de C5). Règles d'énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : phrase à trou,
+consigne de la liste fermée en `exerciseInstruction` ; x ⩾ 0 et a > 0 partout, ni e ni exposant négatif. **Aucune case
+à saisir** dans ces 11 modèles (choix, vrai/faux, étapes, carte) : pas d'erreur prévue (outil n° 124), le piège de
+chaque option va dans la correction.
+
+| Modèle                                                                                 | Série                          | Forme · intention                    | Ce qu'il demande                                                                                                                                                                                                                                                                       | Point · nœud                                    |
+| -------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| K1 « Carte : la fonction x ↦ aˣ (1re G) »                                              | Déf. et propriétés · Cours     | carte · `course`, `courseCard`       | prolongement de u(n) = aⁿ aux réels x ⩾ 0 ; a⁰ = 1, a¹ = a, aˣ > 0 ; aˣ × aʸ, aˣ ÷ aʸ (x ⩾ y), (aˣ)ʸ, aˣ × bˣ ; sens de variation selon a ; courbe par (0 ; 1) et (1 ; a)                                                                                                              | 032 · fonctions x ↦ aˣ                          |
+| C1 « Cours : la fonction x ↦ aˣ, vrai ou faux »                                        | Déf. et propriétés · Cours     | flash, vrai/faux · `course`          | 7 var. à vérité fixe : a⁰ = 1 (V) ; aˣ prolonge la suite géométrique aⁿ (V) ; aˣ > 0 (V) ; aˣ × aʸ = aˣ⁺ʸ (V) ; aˣ + aʸ = aˣ⁺ʸ (F) ; (aˣ)ʸ = aˣ⁺ʸ (F) ; 2^1,5 = 3 (F)                                                                                                                  | 033 · fonctions x ↦ aˣ                          |
+| M1 « Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ? » | Déf. et propriétés · Méthodes  | choix simple · `method`              | 5 var. : 1,5^2,5 × 1,5^0,5 → ajouter les exposants ; 3^4,5 ÷ 3^1,5 → soustraire ; (2^1,5)³ → multiplier ; 2^0,5 × 5^0,5 → multiplier les bases ; 2^1,5 + 2^0,5 → aucune règle (mêmes quatre options à chaque variation)                                                                | 033 · fonctions x ↦ aˣ                          |
+| C2 « Cours : sens de variation et courbe de x ↦ aˣ »                                   | Variation et courbe · Cours    | flash, choix et vrai/faux · `course` | 6 var. : a > 1 → croissante ; 0 < a < 1 → décroissante ; a = 1 → constante ; la courbe passe par (0 ; 1) (V) ; par (1 ; a) (V) ; x ↦ aˣ et la suite aⁿ ont le même sens de variation (V)                                                                                               | 034 · fonctions x ↦ aˣ                          |
+| M2 « Méthode : que lire sur la courbe de x ↦ aˣ ? »                                    | Variation et courbe · Méthodes | choix simple · `method`              | 3 var. : trouver a → l'ordonnée du point d'abscisse 1 (pièges : d'abscisse 0, la pente, l'abscisse où f vaut 1) ; savoir si f croît → comparer a à 1 (pièges : signe de a, a comparé à 0) ; tracer la courbe → calculer a⁰, a¹, a², … et relier sans angle (piège : relier à la règle) | 059 · fonctions x ↦ aˣ                          |
+| C3 « Cours : l'exposant 1/n, vrai ou faux »                                            | Exposant 1/n · Cours           | flash, vrai/faux · `course`          | 5 var. : a^(1/n) est le nombre positif dont la puissance n vaut a (V) ; a^(1/2) = √a (V) ; 8^(1/3) = 2 (V) ; a^(1/n) = a/n (F) ; (a^(1/n))ⁿ = a (V)                                                                                                                                    | 036 · fonctions x ↦ aˣ                          |
+| C4 « Cours : taux d'évolution moyen, vrai ou faux »                                    | Taux moyen · Cours             | flash, vrai/faux · `course`          | 5 var. : t vérifie (1 + t)ⁿ = coefficient global (V) ; c'est la moyenne des taux (F) ; +10 % puis −10 % → taux moyen nul (F) ; +21 % en 2 ans → 10 % par an (V) ; +50 % en 5 ans → 10 % par an (F)                                                                                     | 037 · taux d'évolution moyen                    |
+| M3 « Méthode : quel calcul pour un taux d'évolution moyen ? »                          | Taux moyen · Méthodes          | choix simple · `method`              | 3 var. : coefficient global C sur n évolutions → C^(1/n) − 1 ; deux taux t₁, t₂ → ((1 + t₁)(1 + t₂))^(1/2) − 1 ; de V₀ à V₁ en n ans → (V₁/V₀)^(1/n) − 1 ; pièges : (t₁ + t₂)/2, (C − 1)/n, Cⁿ − 1, oubli du − 1                                                                       | 040 · taux d'évolution moyen                    |
+| C5 « Cours : croissance exponentielle, discret ou continu »                            | Reconnaître · Cours            | flash, choix · `course`              | 4 var. : relevé chaque heure entière → suite géométrique u(n) = u(0) × qⁿ ; à tout instant → fonction x ↦ k × aˣ ; une suite u(n) = 3 × 1,2ⁿ prolongée → f(x) = 3 × 1,2ˣ (même nombre) ; valeur au bout d'une demi-année → fonction, pas suite                                         | 056 · croissance et décroissance exponentielles |
+| M4 « Méthode : suite géométrique ou fonction x ↦ k × aˣ ? »                            | Reconnaître · Méthodes         | choix simple · `method`              | 4 var. : abonnés relevés chaque 1er janvier → suite ; médicament à tout instant → fonction ; capital au bout de 2,5 ans → fonction ; triangle de Sierpinski à l'étape n → suite ; pièges : suite arithmétique, fonction affine                                                         | 038 · croissance et décroissance exponentielles |
+| M5 « Méthode : seuil sur la courbe d'une fonction exponentielle (étapes) »             | Seuil sur la courbe · Méthodes | étapes à ranger · `method`           | 2 var. (croissance, décroissance) : tracer la droite y = S ; repérer le point d'intersection avec la courbe ; lire son abscisse ; conclure dans le contexte (« à partir de… », « au bout de… »)                                                                                        | 060 · seuil                                     |
+
+Quantités : comme la composition (C1, C2 ×4 ; M1, C3, C4, M3, C5, M4 ×3 ; M2, M5 ×2 ; K1 ×1) ; au bilan, un exemplaire
+de chacun (C1, M1, C2, M2, C3, C4, M3 au bilan 1 ; C5, M4, M5 au bilan 2).
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-18)
+
+Lot `scripts/questions/1gen-series-exponentielles-erreurs/` (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David). Seuls `expectedErrors` et leurs specs changent (contrôle
+par script). Variations retenues, numérotées depuis 1 comme dans l'appli. Chaque erreur passée sur tous les tirages par
+script : aucune n'égale la bonne réponse (ni n'entre dans la tolérance des lectures graphiques) ni une autre erreur ;
+sinon garde `{{if}}` ou retrait.
+
+| Modèle                           | Variations         | Erreurs prévues                                                                                                                                                                            |
+| -------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| e4e65a69 calculer aˣ             | v1 (aˣ)            | a × x (produit au lieu de puissance) ; x^a (base et exposant échangés) ; a^(partie entière de x)                                                                                           |
+|                                  | v2 (capital)       | intérêts simples c × (1 + x × t/100) ; années entières seulement c × q^⌊x⌋ ; les intérêts seuls V(x) − c                                                                                   |
+|                                  | v3 (demi-vies)     | n × 0,5^⌊x⌋ (demi-vies entières seulement) ; les noyaux désintégrés n − N(x) ; n ÷ (2x)                                                                                                    |
+| 60971c9a une seule puissance     | v1 (produit)       | a^(m × p) ; a^(m − p) ; (a²)^(m + p)                                                                                                                                                       |
+|                                  | v2 (quotient)      | a^(m ÷ p) ; a^(m + p) ; 1^(m − p)                                                                                                                                                          |
+|                                  | v3 (puissance)     | a^(m + k) ; a^(mᵏ) ; (k × a)^m                                                                                                                                                             |
+|                                  | v4 (même exposant) | (a × b)^(2m) ; (a + b)^m ; (a × b)^(m²)                                                                                                                                                    |
+| 3a8ef5f7 exposant 1/n            | v1, v2             | b ÷ n ; √b (racine carrée quel que soit n, gardée pour n = 2) ; bⁿ                                                                                                                         |
+|                                  | v3 ((a^(1/n))ⁿ)    | a ÷ n ; aⁿ ; 1                                                                                                                                                                             |
+| f84e23a3 taux moyen              | v1, v2             | taux global ÷ n (moyenne « linéaire ») ; le coefficient moyen × 100 (sans − 1) ; le taux global                                                                                            |
+|                                  | v3 (taux mensuel)  | t ÷ 12 ; le coefficient mensuel × 100 ; t                                                                                                                                                  |
+| a439df84 taux moyen de plusieurs | v1, v2, v3         | moyenne arithmétique des taux ; taux global ; le coefficient moyen × 100 (sans − 1)                                                                                                        |
+| 4de7638a modéliser par k × aˣ    | v1 (baisse p %)    | q × (1 + p/100)^t (sens) ; q × (p/100)^t ; q × (1 − p t/100) (linéaire)                                                                                                                    |
+|                                  | v2 (hausse p %)    | q × (p/100)^x ; q × (1 + p x/100) (linéaire) ; q × (1 + p)^x                                                                                                                               |
+|                                  | v3 (demi-vie)      | q × 2^t ; q × 0,5 × t ; 0,5^t (q oublié)                                                                                                                                                   |
+|                                  | v4 (rumeur)        | x^k ; k × x ; k^(x − 1)                                                                                                                                                                    |
+| 1a82af47 seuil sur la courbe     | v1, v2             | le seuil s recopié (ordonnée au lieu d'abscisse) ; la graduation entière précédente ⌊x⌋ (deux seulement : une lecture ne se trompe guère autrement ; gardées hors de la tolérance de 0,25) |
+| fc27769e lire sur la courbe      | v1 (lire f(x))     | f(x − 1) ; f(x + 1) (lecture décalée d'une graduation ; deux seulement)                                                                                                                    |
+|                                  | v2 (résoudre)      | y recopié (ordonnée au lieu d'abscisse) ; f(y) lu à l'abscisse y, quand il reste dans le repère (deux seulement)                                                                           |
+|                                  | v3 (lire a)        | 1 (point d'abscisse 0) ; a² (point d'abscisse 2), gardée hors de la tolérance (deux seulement)                                                                                             |
+
+Cases où moins de trois erreurs : les lectures graphiques (1a82af47, fc27769e), où seules les erreurs de lecture se
+prévoient.
+
 ## Journal
 
 - 2026-12-18 : chapitre retrouvé (11 points, 0 série, 0 chapitre lié) ; 45 modèles exportés et lus, 20 retenus ;
   composition et page à cocher proposées ; écart D57 inscrit.
+- 2026-12-18 : « je valide » de David (composition et 5 questions) ; phases 0 du lot (11 neufs) et des erreurs
+  prévues (8 publiés) proposées.
