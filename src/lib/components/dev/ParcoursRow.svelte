@@ -12,7 +12,9 @@
 	import type { QuestionTemplateRow } from '#lib/types/question-template.ts';
 	import { toQuestionTemplate } from '#lib/types/question-template.ts';
 	import type { TemplateReview } from '#lib/questions/template-review.ts';
-	import { formatSeriesDuration, VERDICT_LABELS } from '#lib/questions/template-review.ts';
+	import { VERDICT_LABELS } from '#lib/questions/template-review.ts';
+	import { formatSeriesDuration } from '#lib/questions/series-summary.ts';
+	import { effectiveDelay } from '#lib/types/duration-signals.ts';
 	import type { PreviewTab } from '#lib/components/questions/QuestionPreviewTabs.svelte';
 	import VariationPreview from '#lib/components/dev/VariationPreview.svelte';
 	import ReviewVerdictForm from '#lib/components/dev/ReviewVerdictForm.svelte';
@@ -64,7 +66,7 @@
 			<div class="flex flex-wrap items-center gap-1.5 text-xs">
 				{#if seriesLine}
 					<Badge variant="secondary">
-						× {seriesLine.quantity} · {formatSeriesDuration(seriesLine.delay)}
+						× {seriesLine.quantity} · {formatSeriesDuration(effectiveDelay(seriesLine.delay))}
 					</Badge>
 				{/if}
 				<Badge variant={row.status === 'published' ? 'default' : 'outline'}>

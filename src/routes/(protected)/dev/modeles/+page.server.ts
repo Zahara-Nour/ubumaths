@@ -36,7 +36,6 @@ import {
 	countTemplates,
 	findReviewNode,
 	isDefaultFilters,
-	formatSeriesDuration,
 	matchesFilters,
 	MAX_POINT_INPUT,
 	neighbourTemplates,
@@ -56,6 +55,7 @@ import {
 	templatesUnder,
 	type SeriesSheetEntry
 } from '#lib/questions/template-review.ts';
+import { formatSeriesDuration } from '#lib/questions/series-summary.ts';
 
 // Constantes
 

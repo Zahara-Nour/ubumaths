@@ -22,6 +22,8 @@ export interface FakeDb {
 	nodeError?: { code: string; message: string };
 	/** Refus de l'ancien index unique des publiés (23505) à toute écriture sur un modèle existant */
 	uniqueError?: { code: string; message: string };
+	/** Panne imprévue : toute requête lève une exception (réseau coupé, bug) */
+	crash?: boolean;
 }
 
 export const USER_ID = '11111111-1111-4111-8111-111111111111';
@@ -66,6 +68,7 @@ function fakeQuery(db: FakeDb, table: 'question_templates' | 'profiles') {
 	let single: false | 'single' | 'maybe' = false;
 
 	function execute() {
+		if (db.crash) throw new Error('panne simulée');
 		const written = inserted ?? patch;
 		if (db.nodeError && written && typeof written.classification_node_id === 'string') {
 			return { data: null, error: db.nodeError };
