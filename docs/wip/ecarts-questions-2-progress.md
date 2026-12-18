@@ -6,12 +6,12 @@ status: en cours, phase 0 posée à David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, à l'ouverture._
+_Mis à jour le 2026-12-18, après L182._
 
-- **État** : les 9 écarts vérifiés, tous encore vrais. L159, L167, C54 corrigés (commit `12feff570b`, pas de PR encore).
-- **Prochaine action** : L182 a (factorielle d'un négatif → relancer le tirage, comme une variable eval:), puis les réponses de la phase 0 ; enquête V287 avec le serveur.
-- **En attente de David** : phase 0 Q1 à Q6 ci-dessous.
-- **Pièges** : `cleanCoefficients` se lit dans `shared`, pas dans `options` (une sonde sans `shared` ne nettoie rien) ; `SHOWN_FUNCTIONS` (tokenizer mathAST) sert aussi à la complétion de l'Atelier ; MCP Supabase prod non authentifié dans cette session.
+- **État** : L159, L167, C54 poussés ; L182 (a et b) commité (test `tirage-relance-calcul.test.ts`, 6 verts ; questions + ubumark : 17 429 verts). Phase 0 tranchée (section « Décisions »). Pas de PR encore.
+- **Prochaine action** : comparaison avant/après de L182 sur `data/relecture/` (sonde prête, non suivie : `src/lib/questions/generator/__tests__/tmp/snap.test.ts`, `SNAP_OUT=<f>` ; « avant » = les deux fichiers de `HEAD~1`, restaurés ensuite DEPUIS UNE COPIE). Puis V254, V272 (message modèles + « : »), V315, enquête V287.
+- **En attente de David** : chiffre de la requête `pool` en prod (Q5, M65).
+- **Pièges** : `cleanCoefficients` se lit dans `shared` ; `SHOWN_FUNCTIONS` sert à la complétion de l'Atelier (ne pas l'étendre) ; une sonde non suivie sous `src/` fait rougir `lint:fast` au push (la sortir avant) ; « rien » dans une formule se lit r·i·e·n.
 - **Worktree** : `../ubumaths-wt-ecarts-questions-2`, branche `fix/ecarts-questions-2`.
 
 ---
@@ -43,3 +43,17 @@ _Mis à jour le 2026-12-18, à l'ouverture._
 - **Q5 M65** : retirer `pool` des types, des schémas et du générateur ; un modèle en prod qui l'aurait serait refusé à l'enregistrement → requête prod en lecture par David avant.
 - **Q6 V315** : un paragraphe écrit entre deux sous-listes reste entre elles.
 - **Q7 V287** : chaque aperçu doit pouvoir tomber sur n'importe quelle variation ; cause encore inconnue, enquête d'abord.
+
+## Décisions de David (2026-12-18, « oui » à mes recos)
+
+- Q1 : oui (20 s, une seule `formatSeriesDuration`, celle de `series-summary.ts`).
+- Q2 : (b) fonctions en plus citées dans le message des modèles seulement ; `SHOWN_FUNCTIONS` (Atelier) inchangée.
+- Q3 : corriger « : » ; `\colon` laissé (cas voisin, pas de cas réel).
+- Q4 : (a) relancer le tirage (`1/a`, a = 0).
+- Q5 : retirer `pool` partout si la requête prod rend 0 ; sinon seulement types et générateur, schémas tolérants, et le dire.
+- Q6 : oui. Q7 : oui ; si la cause est dans `pnpm voir`, le dire avant d'y toucher.
+
+## L182 (2026-12-18)
+
+- (a) `drawBreaksEval` (`instance-generator.ts`) : dans la boucle des tirages, essai à blanc (source jetable) des `{{eval:…}}` de PREMIER niveau de l'énoncé et des réponses attendues ; erreur ordinaire → tirage refait. Un eval dans une branche de `{{if:…}}` n'est pas essayé (sinon des tirages valides seraient rejetés).
+- (b) `hasZeroDenominator` (`questions/generator/variable-resolver.ts`, pas le résolveur partagé, qu'utilisent aussi les exercices) : valeur tirée à dénominateur nul → tirage refait ; `1/0` écrit par l'auteur reste affiché.
