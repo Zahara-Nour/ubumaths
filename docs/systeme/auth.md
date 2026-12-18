@@ -58,6 +58,137 @@ verifie: 2026-12-09
 >
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette partie de Chiphre répond à deux questions à chaque page ouverte : **qui est là**, et **qu'a-t-il
+le droit de faire**. Il y a trois sortes de comptes : **le prof** (un seul), **l'admin** (un compte à
+part) et **les élèves**. Les parents n'ont jamais de compte.
+
+**Se connecter** : une adresse (ou un identifiant) et un mot de passe. La connexion par Google est
+coupée depuis que Chiphre a quitté l'ancienne école. Une connexion dure au plus 30 jours ; ensuite,
+il faut retaper son mot de passe.
+
+<!-- capture: /auth/login zone="form:has(input[type=password])" -->
+
+![Le formulaire de connexion, sur téléphone](images/auth-connexion.webp)
+
+**Un compte élève naît de quatre façons** :
+
+| Comment                                                                             | L'élève se connecte avec                                          | Le compte                                 |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------- |
+| Il s'inscrit seul, avec le **code de sa classe** (ou le lien, le QR code)           | son adresse (ou celle d'un parent), après un clic de confirmation | sert tout de suite, il est dans la classe |
+| Un **parent l'inscrit** (« J'inscris mon enfant »), pour un enfant sans adresse     | un **identifiant** (`noelie042`) choisi par Chiphre               | sert tout de suite, il est dans la classe |
+| L'**admin l'importe** dans ses classes, puis l'élève s'inscrit avec la même adresse | son adresse                                                       | sert tout de suite, déjà dans ses classes |
+| L'**admin invite un parent** pour un cours particulier                              | un identifiant                                                    | sert tout de suite, dans une classe à lui |
+
+Un compte créé sans code de classe valable (les écrans ne le permettent plus, mais la porte existe
+encore) reste **en attente** : l'élève voit « En attente d'approbation » tant que le prof ne l'a pas
+approuvé.
+
+Derrière l'identifiant d'un enfant, Chiphre garde une fausse adresse qui ne reçoit rien : aucun
+courriel n'y part jamais. Tout ce qui concerne l'enfant part à l'adresse de son parent.
+
+<!-- capture: /auth/register/parent -->
+
+![« J'inscris mon enfant » : le parent crée le compte d'un enfant sans adresse](images/auth-inscription-parent.webp)
+
+**L'accord des parents** (de la primaire à la Seconde) se règle à part : sans lui, une fois passé le délai laissé pour l'obtenir, l'élève peut tout
+regarder mais rien de ce qu'il fait n'est enregistré. Voir
+[le consentement parental](conformite/consentement-parental.md).
+
+**Le prof devient admin un moment** en tapant le mot de passe du compte admin (l'« élévation ») :
+il garde sa connexion de prof, et l'accès admin s'arrête tout seul au bout d'une heure, ou dès
+qu'il se déconnecte.
+
+<!-- capture: /dashboard/elevate compte=prof zone="[data-slot=card]" -->
+
+![« Accès administration » : le prof tape le mot de passe de l'admin](images/auth-elevation.webp)
+
+### Comment s'en servir
+
+**L'élève** :
+
+- **Se connecter** : « Adresse email ou identifiant », puis « Mot de passe ».
+- **S'inscrire** : « Créer un compte », puis le code de la classe, son prénom, son nom, son
+  adresse et un mot de passe (8 caractères au moins, avec trois sortes de caractères parmi
+  minuscules, majuscules, chiffres et symboles). Avec le lien ou le QR code donné par le prof, il
+  n'a pas de code à taper : la page montre le nom de la classe et de l'école. Il reçoit ensuite un
+  courriel, dont il doit cliquer le lien avant de pouvoir se connecter.
+- **Changer son mot de passe** : sur son profil, « Changer mon mot de passe » (l'ancien est demandé).
+- **Mot de passe oublié** : lien de la page de connexion. Le lien part à l'adresse du compte ; pour
+  un enfant à identifiant, il part au parent.
+
+**Le parent** :
+
+- **« J'inscris mon enfant »** (lien sous le formulaire de « Créer un compte ») : code de la classe, prénom de
+  l'enfant, son mot de passe, l'adresse du parent. L'écran affiche l'identifiant de l'enfant ; un
+  courriel le redonne, avec le lien pour donner son accord. De la primaire à la Seconde, l'enfant est en lecture seule dès sa
+  création, et tant que le parent n'a pas cliqué ce lien.
+- **Mot de passe oublié de l'enfant** : « Mot de passe oublié » avec l'identifiant de l'enfant. Le
+  lien arrive au parent (s'il a déjà cliqué le lien reçu à l'inscription) et vaut une heure ; il choisit le
+  nouveau mot de passe sans jamais entrer dans le compte de l'enfant.
+
+**Le prof** :
+
+- **Un élève a oublié son mot de passe** : page des utilisateurs, panneau de l'élève,
+  « Réinitialiser le mot de passe ». Un mot de passe provisoire (`Tigre-Lune-47`) s'affiche **une
+  seule fois** ; l'élève devra en choisir un autre à sa prochaine connexion.
+- **Les comptes en attente** : page des utilisateurs, « En attente d'approbation », « Approuver » ou
+  « Refuser l'inscription ».
+- **Le code et le lien d'inscription** de chaque classe : page des classes (voir
+  [comptes, classes et écoles](comptes-classes-ecoles.md)).
+- **Passer en admin** : entrée « Administration » du menu ; Chiphre demande le mot de passe de
+  l'admin.
+
+### Les décisions et pourquoi
+
+- **Un seul prof, un admin à part** (ADR 0002, 2026-06-17) : le prof ne se donne jamais de droits
+  admin ; il emprunte ceux du compte admin, pour une heure au plus, et seulement dans la connexion
+  où il a tapé le mot de passe. Un élève qui se connecte ensuite sur le même ordinateur n'hérite de
+  rien.
+- **Un enfant sans adresse a un identifiant** (2026-10-21) : un enfant de primaire ou de collège
+  peut avoir un compte sans boîte mail. Le parent reçoit tout ; il ne se connecte jamais au compte de
+  l'enfant, même pour changer son mot de passe.
+- **Un compte sans code de classe attend l'approbation du prof** (2026-10-10) : avant, il entrait
+  d'office.
+- **Le même message quand la connexion échoue**, que le compte existe ou non (« Identifiants
+  invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail. ») : personne ne peut
+  tester si une adresse a un compte.
+- **Des plafonds de tentatives** assez larges pour une classe entière qui se connecte depuis le
+  réseau du lycée (100 essais par quart d'heure et par réseau, 2026-12-11 : 5 avait bloqué le prof
+  devant sa classe), mais 3 échecs de suite par adresse. Si la base qui les compte tombe en panne,
+  la connexion reste ouverte ; l'élévation admin, l'inscription par un parent ou par le lien
+  d'une classe, l'invitation d'un parent par l'admin et le changement de mot de passe, eux, se
+  ferment.
+- **Une lenteur ne déconnecte plus personne** (2026-12-11) : quand le serveur est lent, la page dit
+  « Le serveur est lent, réessaie dans un instant » ; on reste connecté. Avant, une base
+  lente pendant un Grand Prix avait déconnecté dix élèves et le prof.
+- **Une connexion dure 30 jours au plus**, au lieu de 400 par défaut.
+- **L'ancien mot de passe est exigé** pour le changer depuis le profil, mais seulement par l'écran
+  (risque accepté par David le 2026-10-21) : le fermer tout à fait enverrait un code à la fausse
+  adresse des enfants. Qui tient la connexion a déjà le compte ; le prof et le parent peuvent
+  réinitialiser.
+- **Connexion Google et Google Classroom coupées**, mais leur mécanique est gardée pour plus tard.
+
+### Ce qu'on pourrait améliorer
+
+- **« Mot de passe oublié » est cassé en prod** (écart V319) : le lien du courriel ramène l'élève
+  sur une page sans formulaire. Le correctif attend un réglage du modèle de courriel dans Supabase,
+  par David. En attendant, le prof réinitialise.
+- **Le bouton « Réinitialiser le mot de passe » n'apparaît pas** pour un élève trouvé par la
+  recherche de la page des utilisateurs (écart V320).
+- Un mot de passe provisoire peut être posé, par un appel direct, à un compte en attente ou refusé
+  (écart L212) ; le bouton, lui, ne le propose qu'aux comptes approuvés.
+- Les plafonds par réseau se contournent en IPv6, où un abonné change d'adresse à volonté (écart
+  L152, chantier à part décidé le 2026-12-08).
+- **Reporté** (2026-10-22) : l'élève qui s'inscrit seul donnerait lui-même l'adresse de son parent,
+  le lien d'accord partant après l'approbation du prof. Aujourd'hui, c'est le prof qui saisit cette
+  adresse.
+- La protection des pages contre les scripts injectés reste large (scripts « en ligne » permis) ;
+  la resserrer demanderait un chantier, non ouvert.
+
 ## À quoi ça sert
 
 Savoir **qui** fait une requête (connexion, session) et **ce qu'il a le droit de faire**

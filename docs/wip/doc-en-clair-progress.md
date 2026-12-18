@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le lot contexte-de-calcul (commit direct sur `main`)._
+_Mis à jour le 2026-12-18, après le lot auth (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-18, après le lot contexte-de-calcul (commit direct sur 
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran). ·
-  **Prochaine action** : restent 15 docs de `systeme/` sans « En clair », toutes techniques
-  (`grep -L '^## En clair' docs/systeme/*.md`), puis `pratiques/`. ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3). ·
+  **Prochaine action** : restent 14 docs de `systeme/` sans « En clair », toutes techniques
+  (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -30,7 +30,7 @@ _Mis à jour le 2026-12-18, après le lot contexte-de-calcul (commit direct sur 
   une page d'erreur se photographie avec `statut=404` (option ajoutée au lot page-erreur) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1021,3 +1021,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `a = 2`, `a := 2` refusé d'une phrase) et V203 (loi sur un nom déjà pris refusée). Clos le 2026-12-18 sur l'accord de David (registre et `ecarts-lots.md`), « En clair » remis d'accord.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot auth — `auth.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-auth`. « En clair » écrit d'après la doc technique : trois
+  sortes de comptes, connexion, quatre naissances d'un compte élève (tableau), identifiant d'enfant,
+  accord des parents (renvoi à `conformite/`), élévation, gestes de l'élève, du parent et du prof,
+  décisions datées, améliorations tirées du registre (V319, V320, L212, L152), du report du
+  2026-10-22 et de la CSP.
+- Captures (3) : `/auth/login` sur téléphone, zone `form:has(input[type=password])` (le cadre entier
+  montrerait les boutons des comptes fictifs du serveur de dev) ; `/auth/register/parent` ;
+  `/dashboard/elevate` en prof, zone `[data-slot=card]`. Aucune donnée locale ajoutée.
+- Confronté au code par un agent Sonnet : 5 précisions reprises (lecture seule seulement de la
+  primaire à la Seconde et après le délai ; plafonds fermés en panne : aussi lien de classe,
+  invitation, changement de mot de passe ; lien « sous le formulaire » ; lenteur : « on reste
+  connecté », la saisie gardée non retrouvée par l'agent, retirée ; lien d'inscription au lieu de
+  « lien d'accord », qui vaut aussi en 1re/Tle où il confirme l'adresse). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, 3 images,
+  « Détails techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
