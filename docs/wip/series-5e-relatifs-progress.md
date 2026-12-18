@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, fichier des séries prêt, écriture en prod à lancer par David._
+_Mis à jour le 2026-12-18, 16 séries écrites en prod, PR du fichier en cours._
 
-- **État** : 8 publiés repris (44 erreurs prévues) et 17 modèles neufs **publiés** en prod (vérifié : 17
-  `published`). Fichier `scripts/series/chapitres/5-nombres-relatifs.json` (16 séries, 110 items) : simulation prod
-  0 refus ; essai local fait (16 enregistrées, rattachées, publiées ; relance = rien ; `pnpm voir` prof : parties,
-  groupes, bilans, Préparation, 0 erreur de console) · **Prochaine action** : David lance
-  `creer-series-chapitre --publier` sur le fichier du worktree, puis vérifier en prod (16 séries, 16 rattachements),
-  commiter le fichier avec ses ids, PR, merge, finir le chantier (skill `series-chapitre` § 6) ·
-  **En attente de David** : la commande `--publier` · **Pièges en cours** : 0 chapitre de classe lié (0 publication,
-  normal) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-fichier`, `feat/series-5e-relatifs-fichier`.
+- **État** : 8 publiés repris (44 erreurs prévues), 17 modèles neufs publiés ; `creer-series-chapitre --publier`
+  (David) : 16 séries enregistrées, 16 rattachées au modèle, 0 publication (0 chapitre lié) ; vérifié en prod (15
+  avec notion et partie, la Préparation en section) · **Prochaine action** : merger la PR du fichier, puis finir le
+  chantier (skill `series-chapitre` § 6 : archivage du journal, journal d'année, Préparations des autres années) ·
+  **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (les classes auront les séries en
+  liant un chapitre au modèle) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-fichier`,
+  `feat/series-5e-relatifs-fichier`.
 
 ---
 
@@ -252,3 +251,6 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
   chapitre de 6B West Bay (`…-0012`), section Préparation du modèle (`…-0013`) ; 17 brouillons locaux publiés en SQL ;
   16 enregistrées, 16 rattachées, 16 publications ; relance : 0 écrit ; capture prof : 0 erreur de console (une
   seconde « Préparation » vide, celle semée par trigger, sans importance).
+- `creer-series-chapitre --publier` (David) : 16 enregistrées, 16 rattachées, 0 publication (0 chapitre lié) ; ids et
+  `base` écrits dans le fichier. Vérifié en prod : 16 `chapter_series` du modèle, 16 séries distinctes, parties « Les
+  nombres relatifs » et « Se repérer dans le plan », seule la Préparation sans notion ni partie (en section).

@@ -5,8 +5,10 @@
 	},
 	"grade": "5",
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "ca529f9f-96b9-4d23-ba64-11bd43722c1e",
 			"title": "5e · Signe, opposé, distance à zéro · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -36,6 +38,7 @@
 			]
 		},
 		{
+			"id": "c7fedf88-ad75-4cc0-b16d-fd2edee493cc",
 			"title": "5e · Signe, opposé, distance à zéro · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -71,6 +74,7 @@
 			]
 		},
 		{
+			"id": "32cdfdf4-b92c-48c4-99c5-ad32f7bbd2cd",
 			"title": "5e · Des nombres sous zéro · Problèmes",
 			"series_type": "problems",
 			"notion": "Relatifs : sens et écritures",
@@ -94,6 +98,7 @@
 			]
 		},
 		{
+			"id": "82e2e188-1849-40be-997e-dc1d65b77fe5",
 			"title": "5e · Droite graduée · Cours",
 			"series_type": "course",
 			"notion": "droite graduée",
@@ -117,6 +122,7 @@
 			]
 		},
 		{
+			"id": "7515038c-d20c-4afd-bbb2-8030dcbc7cd0",
 			"title": "5e · Droite graduée · Méthodes",
 			"series_type": "methods",
 			"notion": "droite graduée",
@@ -146,6 +152,7 @@
 			]
 		},
 		{
+			"id": "2e0be9c3-306e-4534-9132-44cff50e764e",
 			"title": "5e · Droite graduée · Applications",
 			"series_type": "applications",
 			"notion": "droite graduée",
@@ -181,6 +188,7 @@
 			]
 		},
 		{
+			"id": "f0850c13-b290-4682-8711-07affcbf7744",
 			"title": "5e · Comparer et ranger · Cours",
 			"series_type": "course",
 			"notion": "ordre",
@@ -204,6 +212,7 @@
 			]
 		},
 		{
+			"id": "ce9bc7e1-2458-422a-bc9d-34d93698a68c",
 			"title": "5e · Comparer et ranger · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -221,6 +230,7 @@
 			]
 		},
 		{
+			"id": "7c956cff-f181-4362-aecd-0a58d8f9da73",
 			"title": "5e · Comparer et ranger · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -256,6 +266,7 @@
 			]
 		},
 		{
+			"id": "ab459b02-f04a-4f26-89d5-87f7e3305f99",
 			"title": "5e · Comparer et ranger · Problèmes",
 			"series_type": "problems",
 			"notion": "ordre",
@@ -273,6 +284,7 @@
 			]
 		},
 		{
+			"id": "11326a62-d059-4d31-b305-5615aac36b7c",
 			"title": "5e · Les nombres relatifs · Bilan",
 			"series_type": "review",
 			"notion": "Relatifs : sens et écritures",
@@ -410,6 +422,7 @@
 			]
 		},
 		{
+			"id": "13a0fca0-c647-40cd-b794-78bb5cf7b9c6",
 			"title": "5e · Coordonnées d’un point · Cours",
 			"series_type": "course",
 			"notion": "coordonnées dans le plan",
@@ -433,6 +446,7 @@
 			]
 		},
 		{
+			"id": "35e1b921-93ec-4be4-854c-26e260ea14a2",
 			"title": "5e · Coordonnées d’un point · Méthodes",
 			"series_type": "methods",
 			"notion": "coordonnées dans le plan",
@@ -456,6 +470,7 @@
 			]
 		},
 		{
+			"id": "003f46f8-78e8-4d5a-8b0a-d92cf3f60878",
 			"title": "5e · Coordonnées d’un point · Applications",
 			"series_type": "applications",
 			"notion": "coordonnées dans le plan",
@@ -480,6 +495,7 @@
 			]
 		},
 		{
+			"id": "3e02acdc-c529-4927-9d9b-0659f992f47c",
 			"title": "5e · Se repérer dans le plan · Bilan",
 			"series_type": "review",
 			"notion": "coordonnées dans le plan",
@@ -522,6 +538,7 @@
 			]
 		},
 		{
+			"id": "5c71659a-3025-494b-b052-503c588e3803",
 			"title": "5e · Préparation · Repérer et comparer des décimaux en 6e",
 			"section": "Préparation",
 			"items": [
