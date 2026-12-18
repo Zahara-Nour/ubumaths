@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, lots écrits, PR #4234 ouverte (non mergée)._
+_Mis à jour le 2026-12-18, brouillons en prod, migration de rangement prête, PR #4234 en merge._
 
-- **État** : 17 neufs et erreurs prévues de 17 repris écrits et vérifiés, PR #4234 ouverte, pas encore mergée
-  (la migration de rangement s'y ajoutera) · **Prochaine action** : après la création des brouillons en prod par
-  David, vérifier les ids dans les fichiers, `migration-rangement.ts --nom 5_series_priorites`, test, auditeur ·
-  **En attente de David** : `create-questions … --publier` sur le worktree · **Pièges** : 0 chapitre de classe lié ;
-  `pnpm dev` du worktree sur 5176 (l'arrêter avant `pr:merger`) · **Worktree** : `../ubumaths-wt-series-5e-priorites`,
-  branche `feat/series-5e-priorites`.
+- **État** : 17 brouillons créés en prod par David ; migration de rangement `20261218113203` (test vert avec, rouge
+  sans ; `security-auditor` sans finding) ; essai local des 20 séries réussi ; `pr:merger 4234` lancé · **Prochaine
+  action** : après le merge, David lance `db:migrate` puis `update-published-questions --lot priorites-erreurs-5
+--publier` (depuis le dépôt principal) ; relecture des 17 brouillons dans `/dev/modeles` ; publication ; fichier des
+  séries dans un worktree neuf `series-5e-priorites-fichier` (générateur `series-5e-priorites-fichier.py`, déjà
+  essayé en local) · **En attente de David** : rien avant le merge · **Pièges** : 0 chapitre de classe lié ·
+  **Worktree** : `../ubumaths-wt-series-5e-priorites` (retiré au merge).
 
 ---
 
@@ -225,3 +226,22 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 17 modèles repris) 
   les specs ajoutées changent ; tous les tirages parcourus (gardes `{{if}}` exactes) ; simulation : 17 cibles, seuls
   `variations` et `testSpecs` changent. Quand aucune candidate ne convient sur un tirage, la place reprend la première
   erreur (doublon inerte, même message).
+
+## Rangement en prod (2026-12-18)
+
+- `create-questions --publier` lancé par David sur le worktree : 17 brouillons créés, ids écrits dans les fichiers.
+- `migration-rangement.ts --nom 5_series_priorites` → `20261218113203_questions_5_series_priorites_rangement_tags.sql`
+  - fixture ; test `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, diff
+    vide).
+- `security-auditor` : aucun finding bloquant (17 ids seulement, UPDATE du nœud et INSERT des tags, gardes tout ou
+  rien, statut et `updated_at` inchangés ; même gabarit que la migration 6e déjà passée). Question d'accès :
+  personne ne lit rien de neuf, personne ne perd d'accès.
+
+## Fichier des séries : essai local (2026-12-18)
+
+- Générateur `docs/wip/questions/series-5e-priorites-fichier.py` (composition + ids lus en prod) ; copie d'essai avec
+  les ids locaux : 20 séries, 132 items (121 questions + 4 cartes + 7 de Préparation).
+- Base locale : modèle « Priorités opératoires 5e (essai) » (`5e5e0000-…-0001`, prof local), chapitre dans « 6B West
+  Bay » (pas de classe de 5e en local), lien, section « Préparation » du modèle (recopiée par trigger) ; les 17
+  brouillons locaux publiés par SQL. Enregistrées, rattachées, publiées ; une relance n'écrit rien ; page du prof
+  (`pnpm voir … --compte prof --ordi`) : Préparation, parties, groupes, bilans, 0 erreur de console.
