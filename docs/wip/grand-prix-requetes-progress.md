@@ -2,20 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3988, la nouvelle mesure et la mise en prod (v0.151.0)._
+_Mis à jour le 2026-12-18, après l'analyse de la vraie course en classe._
 
-- **État** : C (#3977), doublon des cartes (#3981) et A (#3988) **en prod depuis la v0.151.0**
-  (`deploy:prod` du 2026-12-13, demandé par David ; migrations jouées avant). Mesure locale
-  après coup : une réponse passe de 16 à **12** appels (section « Mesure après C, doublon et
-  A »), plus aucun échec d'insertion de carte.
-- **Prochaine action** : après une vraie course en classe, regarder les journaux de Supabase
-  (sans rien en recopier ici) et dire à David si le report des cartes se justifie.
-- **En attente de David** : une vraie course en classe. **Report des cartes à la fin de la
-  course : NON pour l'instant** (décision du 2026-12-13, « je suis tes recos »). Leviers 3 et 4
-  (sécurité) toujours à lui.
-- **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. `db:migrate`
-  pousse toutes les migrations en attente.
-- **Worktree / branche** : aucun (worktree de mesure retiré, rien de commité dedans).
+- **État** : C, doublon et A en prod (v0.151.0). **Vraie course analysée le 2026-12-18**
+  (section « Course en classe du 2026-12-18 ») : la course elle-même ne charge plus la base
+  (0 erreur, 0 doublon de carte, 95 % des requêtes sous 90 ms). **Report des cartes : inutile.**
+- **Ce qui a fait ralentir la base** n'est pas le Grand Prix : la collection des Mathoux / la
+  Descente (**V317**) et la liste de tous les modèles (**V318**), au registre.
+- **Prochaine action** : David a validé le 2026-12-18 un chantier « Chatterie légère » (V317,
+  badges des points en une fonction en base, phase 0 d'abord) et le correctif de V318 (liste
+  des modèles). Ce chantier-ci peut être clos une fois ces deux-là ouverts.
+- **En attente de David** : capture Supabase « Database → Memory » (et CPU / IOwait) du
+  2026-12-18, 15 h 30 – 16 h 20, pour confirmer le swap à 16 h 09. Leviers 3 et 4 (sécurité).
+- **Pièges en cours** : journaux de Supabase = données réelles d'élèves, jamais ici (chiffres
+  agrégés seulement). `db:migrate` pousse toutes les migrations en attente.
+- **Worktree / branche** : aucun.
 
 ## Pourquoi
 
@@ -227,3 +228,38 @@ au repos (ordre de grandeur seulement).
 **Décision de David, 2026-12-13 (« je suis tes recos »)** : pas de report des cartes et des
 traces à la fin de la course pour l'instant. On livre d'abord C, le doublon et A, puis on regarde
 une vraie course en classe.
+
+## Course en classe du 2026-12-18 (journaux de Supabase, MCP en lecture)
+
+**Décor** : prod, machine Nano. Course finie de 15 h 39 à 15 h 42 (heure de Paris), 11 cavaliers,
+124 réponses ; puis un Czar (15 h 45 – 15 h 50) ; puis une 2ᵉ course créée à 16 h 09, restée en
+salle d'attente. Chiffres tirés des `edge_logs` (temps = `response.origin_time`) et des
+`postgres_logs`, agrégés ; **la mémoire elle-même n'est pas lisible par les journaux**.
+
+**La course** : 514 / 754 / 854 requêtes / min (comme le 11, mais 124 réponses en 2 min 30 :
+course plus rapide). Par réponse, les appels attendus (`grand_prix_answer_context` 125,
+`grand_prix_answer` 124, `srs_ensure_programme_card` 76…). **0 erreur 4xx / 5xx, 0 ligne
+`uq_srs_cards_deck_template`**, temps médian 16 à 19 ms, 95 % sous 90 ms. → A, C et le doublon
+ont porté ; **le report des cartes à la fin de la course ne se justifie pas**.
+
+**Le ralentissement de 16 h 09 – 16 h 11** (David : création de la 2ᵉ course très lente, élèves
+lents à la rejoindre) : toute la base a ralenti, puis est revenue d'elle-même à 16 h 12.
+
+| Minute (Paris) | Requêtes | Médiane | 95 %   | Session (max) | Rejoindre (max) |
+| -------------- | -------- | ------- | ------ | ------------- | --------------- |
+| 15 h 41        | 854      | 16 ms   | 70 ms  | 0,08 s        | —               |
+| 16 h 09        | 1 241    | 217 ms  | 11 s   | 4,3 s         | —               |
+| 16 h 10        | 1 166    | 294 ms  | 2,5 s  | 4,5 s         | 2,2 s           |
+| 16 h 11        | 307      | 1,2 s   | 10 s   | 3,3 s         | 1,9 s           |
+| 16 h 12        | 121      | 25 ms   | 0,13 s | 0,08 s        | —               |
+
+Temps de base cumulé sur ces 3 minutes : `question_template_points` 469 lectures / 1 439 s,
+`student_point_state` 216 / 570 s, `srs_card_stats` 511 / 441 s (signature de
+`mathoux/collection.ts` et `computePointBadges` : lectures découpées par paquets d'ids, pour
+tous les points du niveau de l'élève) → **V317**. La liste publique de tous les modèles
+(`/api/questions/templates/all`, 4 388 modèles, 5 pages de 1 000, compte anonyme limité à 3 s) :
+22 lectures / 131 s, **8 coupées** (« canceling statement due to statement timeout », 500), non
+gardées en cache, donc relues à chaque essai → **V318**.
+
+Épisode plus court pendant le Czar (15 h 45) : 95 % à 3,7 s. Hypothèse (non prouvée sans la
+capture mémoire) : ces pics de lecture font passer la Nano par le swap, comme le 11.
