@@ -1010,7 +1010,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		await page.getByRole('tab', { name: 'Lot' }).click();
-		await expect(page.getByText('2 eleves', { exact: true })).toBeVisible();
+		await expect(page.getByText('2 élèves', { exact: true })).toBeVisible();
 		await expect(page.getByText('Aucun élève disponible')).toHaveCount(0);
 		const langue = page.getByRole('combobox', { name: "Langue d'impression du lot", exact: true });
 		await expect(langue).toBeVisible();

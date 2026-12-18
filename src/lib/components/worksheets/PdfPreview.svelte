@@ -1149,19 +1149,19 @@ INFORMATIONS
 						<div class="space-y-3 rounded-lg border p-4">
 							<h4 class="flex items-center gap-2 font-medium">
 								<CheckCircle class="h-4 w-4 text-green-600" />
-								Fonctionnalites incluses
+								Fonctionnalités incluses
 							</h4>
 							<ul class="space-y-1 text-sm text-muted-foreground">
-								<li>- PDF personnalise avec le nom de chaque eleve</li>
+								<li>- PDF personnalisé avec le nom de chaque élève</li>
 								<li>- Variantes de {lore.learning.exercise}s selon la configuration</li>
-								<li>- Fichier ZIP contenant tous les PDFs</li>
+								<li>- Fichier ZIP contenant tous les PDF</li>
 								<li>- Document de synthèse avec la liste des élèves</li>
 								{#if mode === 'worksheet_correction'}
-									<li>- Chaque correction sous son enonce</li>
+									<li>- Chaque correction sous son énoncé</li>
 								{:else if mode === 'correction'}
-									<li>- Correction generale incluse</li>
+									<li>- Correction générale incluse</li>
 								{:else if mode === 'answers'}
-									<li>- Reponses generales incluses</li>
+									<li>- Réponses générales incluses</li>
 								{/if}
 								<li>- Génération 100 % côté client (pas de serveur)</li>
 							</ul>

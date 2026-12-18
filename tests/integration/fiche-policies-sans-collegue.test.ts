@@ -10,7 +10,8 @@
  *
  * Ce que le test prouve :
  * 1. Les deux policies ne portent plus la branche (rouge sans la migration).
- * 2. Accès de l'auteur inchangé : il lit la ligne et la section de sa fiche publiée.
+ * 2. Accès inchangés : l'auteur et l'admin lisent la ligne et la section de la fiche publiée.
+ *    L'élève (sa version, sa déclinaison) : `versions-fiche-socle.test.ts`, joué avec cette migration.
  * 3. Le rollback écrit en commentaire remet la branche (l'état d'avant la porte : preuve que le
  *    test 1 est rouge sans la migration).
  *
@@ -52,6 +53,7 @@ const RUN = `itest-m68-${Date.now().toString(36)}`;
 
 let pg: Client;
 let auteur: SupabaseClient;
+let admin: SupabaseClient;
 let ecoleId: string;
 let ficheId: string;
 let sectionId: string;
@@ -107,6 +109,7 @@ async function clauses(): Promise<string[]> {
 beforeAll(async () => {
 	pg = await getPostgresClient();
 	const profA = await TestData.profile().withRole('teacher').create();
+	const compteAdmin = await TestData.profile().withRole('admin').create();
 	ecoleId = (
 		await un<{ id: string }>(
 			`insert into public.schools (name, city, country) values ($1, 'Ville ZZ', 'France') returning id`,
@@ -149,6 +152,7 @@ beforeAll(async () => {
 	).id;
 
 	auteur = await connecte(profA.email);
+	admin = await connecte(compteAdmin.email);
 }, 60_000);
 
 afterAll(async () => {
@@ -170,9 +174,11 @@ describe('M68 : lignes et sections d’une fiche, plus de branche « collègue �
 		}
 	});
 
-	it('l’auteur lit la ligne et la section de sa fiche publiée', async () => {
-		expect(await idsLus(auteur, 'worksheet_exercises', ligneId)).toEqual([ligneId]);
-		expect(await idsLus(auteur, 'worksheet_sections', sectionId)).toEqual([sectionId]);
+	it('l’auteur et l’admin lisent la ligne et la section de la fiche publiée', async () => {
+		for (const lecteur of [auteur, admin]) {
+			expect(await idsLus(lecteur, 'worksheet_exercises', ligneId)).toEqual([ligneId]);
+			expect(await idsLus(lecteur, 'worksheet_sections', sectionId)).toEqual([sectionId]);
+		}
 	});
 
 	it('le rollback écrit en commentaire remet la branche', async () => {
