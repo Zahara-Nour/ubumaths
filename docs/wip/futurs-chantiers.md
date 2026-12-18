@@ -90,6 +90,14 @@
   `ubumaths-wt-evaluation-numerique`, journal sur la branche `feat/evaluation-numerique`, très en
   retard sur `main`).
 
+- **Mots proposés dans une case de texte (`pool`)** (David, 2026-12-18, écart M65 du lot
+  `questions-2`). Une case de texte peut porter `pool: [...]`, des mots proposés pendant la saisie
+  (aide, ne restreint pas la validation) ; prévu depuis le 2026-02-11 (`8c2a119783`), recopié dans
+  l'instance, mais `BlankInput.svelte` ne le lit pas : l'élève ne voit rien. Un modèle publié s'en
+  sert (« Variations et extremum d'une fonction du second degré » : croissante, décroissante,
+  minimum, maximum). À faire : phase 0 (affichage au clavier, téléphone, éditeur de modèle), puis
+  brancher. Détail : [ecarts-questions-2](../archive/wip/ecarts-questions-2-progress.md) § M65.
+
 ## Royaume, social
 
 - **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :

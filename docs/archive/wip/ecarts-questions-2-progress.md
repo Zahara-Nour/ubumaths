@@ -1,18 +1,15 @@
 ---
 title: Écarts, lot questions-2 — journal
 date: 2026-12-18
-status: en cours, reste M65 (attend David)
+status: clos (#4235 ; M65 → futurs-chantiers)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le merge de #4235._
+_Mis à jour le 2026-12-18, clôture du lot._
 
-- **État** : #4235 mergée (L159, L167, C54, L182, V254, V272, V315) ; V287 clos « non reproduit » ; lignes barrées au registre. Worktree et branche retirés. Reste **M65** seul.
-- **Prochaine action** : M65, dès le chiffre de David. Nouveau worktree `ubumaths-wt-ecarts-questions-2-m65` depuis `origin/main`. Requête : `select count(*) from question_templates where variations::text like '%"pool"%' or shared::text like '%"pool"%';` → 0 : retirer `pool` des types, des deux schémas Zod et du générateur (`instance-generator.ts`, recopie) ; sinon types et générateur seulement, schémas tolérants, et le dire.
-- **En attente de David** : le chiffre de la requête `pool` en prod.
-- **Pièges** : lancer `pnpm test:server` ENTIER avant le push ; une sonde sous `src/` fait rougir `lint:fast` et `types:cliquet` ; imports `#lib/…` avec extension (garde) ; dossier ignoré `__screenshots__/…svelte.test.ts/` fait rougir `aucun-javascript-execute` en local ; remplacer un bloc par `s[a:b]` : vérifier `a < b` (sinon chaîne vide, insérée partout : journal de 9 Mo le 2026-12-18).
-- **Worktree** : aucun (à créer pour M65).
+- **État** : lot clos. #4235 mergée (L159, L167, C54, L182, V254, V272, V315) ; V287 clos « non reproduit » ; M65 clos : pas du code mort, fonctionnalité à finir (`futurs-chantiers.md`). Journal versé dans `docs/archive/wip/`.
+- **Prochaine action** : aucune.
 
 ---
 
@@ -98,3 +95,9 @@ _Mis à jour le 2026-12-18, après le merge de #4235._
 - Suite serveur entière en local : 81 946 verts ; `ci-lint-fichiers` rouge sous charge seulement, vert seul ; `aucun-javascript-execute` rouge local seulement (dossier ignoré de capture nommé en `.ts`).
 - #4235 mergée le 2026-12-18 ; registre : L159, L167, C54, L182, V254, V272, V315, V287 barrés.
 - Journal : le commit d2202f7b14 l'avait gonflé à 9 Mo (bloc inséré entre chaque caractère) ; reconstruit depuis e4891c7e32 et les sections ajoutées depuis.
+
+## M65 (2026-12-18)
+
+- Requête prod (David) : 1 modèle porte `pool`, « Variations et extremum d'une fonction du second degré » (publié), trois cases de texte avec `pool: ["croissante", "décroissante", "minimum", "maximum"]`.
+- Historique : `pool` créé le 2026-02-11 (`8c2a119783`, « optional pool for text autocompletion ») : mots proposés pendant la saisie, sans restreindre la validation ; recopié dans l'instance, jamais lu par `BlankInput.svelte` (dit aussi par `docs/systeme/questions.md` § 4).
+- Décision de David (option B) : ne pas retirer ; brancher l'autocomplétion dans un chantier à part (`futurs-chantiers.md` § Modèles de questions). Branche de retrait (option A, jamais poussée) abandonnée.
