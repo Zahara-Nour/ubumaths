@@ -66,7 +66,11 @@ avec un commentaire (« Et ils sont partis ! », « … prend la tête ! », « 
 … ! »), puis un **photo-finish** et un **podium**. Le tableau **fait du bruit** : bips du compte
 à rebours, trompette au départ, fond de foule, sabots quand un cheval avance, hourra quand un
 cheval prend la tête ou entre dans la dernière ligne droite, clameur et fanfare à l'arrivée. Les
-appareils des élèves restent muets. La première écurie (ou le premier cavalier) à
+appareils des élèves restent muets. Une **foule** remplit les tribunes au-dessus de la piste : en
+course par écuries, chaque écurie a sa tribune à ses couleurs, qui sautille quand son cheval avance
+et se lève quand il prend la tête ; une ola fait le tour du stade ; à l'arrivée, la tribune
+gagnante fête sous les confettis, et la piste reste quelques secondes avant la photo-finish. En
+course individuelle, la foule est mêlée : elle fête la course, jamais un élève contre un autre. La première écurie (ou le premier cavalier) à
 sa ligne gagne ; les autres se classent selon la part de piste parcourue.
 
 **L'élève ne voit ni la piste ni son rang pendant la course** : il suit son cheval au tableau. À
@@ -311,7 +315,7 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
 - **Tableau projeté** `/dashboard/teacher/grand-prix/[id]` (prof de la course ; « Plein écran » met
   le tableau seul en plein écran) : attente (code, QR vers `/grand-prix?code=…`, cavaliers par
   écurie, « Donner le départ » dès 2), course (`RaceTrack` : 3-2-1, chevaux, foulées/ligne,
-  commentaire), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview`, partagé avec la bataille contre le Czar : route, nom du jeu et
+  commentaire, foule `RaceCrowd`), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview`, partagé avec la bataille contre le Czar : route, nom du jeu et
   bouton de retour en props :
   « les moins réussies d'abord », question à moins de 2 réponses non classée, ou ordre de la course ;
   la carte se retourne pour montrer la correction). « Arrêter la course » et « Abandonner » se
@@ -365,6 +369,40 @@ lecteur Web Audio : `race-audio.ts`.
 - **Réglage** : clé `grand-prix-son` du `localStorage` (`on`/`off`), actif sans réglage ; stockage
   refusé : actif, et rien ne casse.
 - Sans Web Audio, ou un fichier qui ne se décode pas : ce son manque, la course continue.
+
+## Foule des tribunes
+
+Phase 0 validée par David le 2026-12-18 (chantier `grand-prix-foule`, maquette « B + C »). Sur le
+**tableau projeté seulement**, sans lien avec le son (elle réagit son coupé). Qui réagit et
+comment : `src/lib/grand-prix/race-crowd.ts` (pur, testé) ; le dessin : `RaceCrowd.svelte`
+(spectateurs en SVG, décoratifs, `aria-hidden`), dans la bande des tribunes de `RaceTrack` (26 % de
+la hauteur, à la place de l'ancien ciel ; chrono et « Grand Prix » sur le toit).
+
+| Moment                      | Par écuries (une tribune par écurie, fanion)                                                      | Individuelle (foule mêlée)                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Avant et pendant la course  | ondule doucement                                                                                  | idem                                        |
+| Compte à rebours            | toute la foule se penche puis se relève                                                           | idem                                        |
+| Foulée                      | la tribune de l'écurie sautille, au plus une fois par `STAND_HOP_GAP_MS` (600 ms) **par tribune** | quelques spectateurs au hasard, même limite |
+| Prise de tête               | ola de gauche à droite, la tribune du meneur rebondit ; au plus une ola par `OLA_GAP_MS` (2,5 s)  | ola                                         |
+| Dernière ligne droite       | la tribune debout, l'ola tourne en boucle ailleurs                                                | ola en boucle                               |
+| Arrivée avec un gagnant     | tribune gagnante en fête sous les confettis, les autres applaudissent, flashs                     | fête générale, confettis partout            |
+| Course arrêtée sans gagnant | podium tout de suite                                                                              | idem                                        |
+
+- **Pas de tribune par cavalier en individuelle** : un couloir y est un élève ; une tribune qui
+  reste assise derrière un élève en difficulté le montrerait à toute la classe.
+- **Aucune réaction aux mauvaises réponses** (le tableau ne les montre pas).
+- **Bulles** (« Vas-y C ! », « Allez C, allez ! », « On a gagné ! ») : une à la fois, aux temps
+  forts seulement, s'effacent après 3 s.
+- **Arrivée vue en direct avec un gagnant** : la piste reste `CELEBRATION_MS` (4 s) avant la
+  photo-finish. Page rechargée après l'arrivée : photo-finish directement. Une course **arrêtée
+  par le prof** a un gagnant dès qu'un cheval a avancé (celui qui a parcouru la plus grande part de
+  sa piste) : elle se fête comme une arrivée, comme le podium et le son le font déjà (décision de
+  David, 2026-12-18).
+- **Une ola n'est pas coupée** par une foulée : sa tribune ne sautille qu'après `OLA_BUSY_MS`
+  (2,5 s), `OLA_UP_BUSY_MS` (4,5 s) pour celle du meneur, qui rebondit après la vague. Chaque
+  réaction finie, la foule se remet à onduler.
+- **Moins de mouvement** demandé : foule immobile, sans flashs ni confettis ; une bulle reste
+  affichée jusqu'à la suivante.
 
 ## Annonces
 

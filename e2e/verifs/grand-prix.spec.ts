@@ -21,6 +21,9 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
  * ce que joue le tableau (bips, trompette, fond, sabots, hourra, clameur,
  * fanfare), reconnu à la durée de son fichier ; puis le bouton « Son ».
  *
+ * Foule des tribunes (chantier grand-prix-foule) : une tribune par écurie, bulle à
+ * la prise de tête, fête sur la piste avant la photo-finish ; foule mêlée en solo.
+ *
  * Décor, base LOCALE seulement : une classe « Grand Prix verifs » (eleve28,
  * eleve29), un modèle publié (copie figée de `tests/fixtures`), une série du prof.
  * Captures : `.captures/verifs/grand-prix/`.
@@ -293,12 +296,18 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		await answerRight(b, raceId, studentIds[1], 2);
 		await prof.waitForTimeout(800);
 		await shoot(prof, '08-tableau-course');
+		// Une tribune par écurie ; la prise de tête de B fait parler la foule
+		await expect(prof.locator('[data-crowd="stands"]')).toBeVisible();
+		await expect(prof.getByText(/^Vas-y [A-F] !$/)).toBeVisible();
 		// Des sabots à chaque foulée (filtrées), un hourra quand B prend la tête
 		expect(await playedSounds(prof)).toEqual(expect.arrayContaining(['hooves', 'cheer']));
 		await answerRight(b, raceId, studentIds[1], 1);
 
-		// 6. Arrivée : photo-finish, podium, questions difficiles
-		await expect(prof.getByText('Photo-finish')).toBeVisible();
+		// 6. Arrivée : la foule fête sur la piste, puis photo-finish, podium, questions difficiles
+		await expect(prof.getByText('On a gagné !')).toBeVisible();
+		await prof.waitForTimeout(900);
+		await shoot(prof, '08b-tableau-arrivee-foule');
+		await expect(prof.getByText('Photo-finish')).toBeVisible({ timeout: 10_000 });
 		await shoot(prof, '09-photo-finish');
 		const atFinish = await playedSounds(prof);
 		expect(atFinish).toEqual(expect.arrayContaining(['roar', 'fanfare']));
@@ -388,6 +397,8 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		// Les couloirs portent les noms de course ; longueur normale : 10 bonnes réponses
 		for (const name of names) await expect(prof.getByText(`· ${name}`)).toBeVisible();
 		await expect(prof.getByText('0/10').first()).toBeVisible();
+		// Solo : une foule mêlée, pas de tribune par cavalier
+		await expect(prof.locator('[data-crowd="mixed"]')).toBeVisible();
 		await shoot(prof, '21-individuelle-course');
 
 		// Signaler la question en cours : sautée, ni juste ni fausse ; compteur du prof
