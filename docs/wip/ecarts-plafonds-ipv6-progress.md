@@ -8,12 +8,12 @@ status: phase 0 posée, attend David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, avant toute PR._
+_Mis à jour le 2026-12-19, avant toute PR._
 
 - **État** : lot pris, code lu, phase 0 écrite ci-dessous ; aucun code écrit.
-- **Prochaine action** : sur la réponse de David à Q1 et Q2, tests rouges puis code (un utilitaire
+- **Prochaine action** : sur la réponse de David à Q2, tests rouges puis code (un utilitaire
   commun, tiré de `rateLimitSubject` de `src/lib/server/web-vitals/reception.ts`).
-- **En attente de David** : Q1 (plafond de connexion, 5 essais par réseau) et Q2 (périmètre).
+- **En attente de David** : Q2 (périmètre). Q1 devenue sans objet (seuils relevés le 2026-12-11).
 - **Pièges en cours** : l'adresse gardée comme preuve (consentement parental, suppression de
   compte) reste l'adresse exacte, ne pas y brancher l'utilitaire. Pas de migration.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6` · `fix/ecarts-plafonds-ipv6`.
@@ -44,6 +44,21 @@ Déjà regroupé par /64 : les mesures web-vitals (`rateLimitSubject`, `receptio
 Le plafond de connexion compte **tous** les essais, réussis ou non (pas de remise à zéro après une
 connexion réussie).
 
+### Relu le 2026-12-19 (code changé par d'autres sessions)
+
+L'écart reste vrai : toutes les clés par IP prennent encore l'adresse exacte, seul web-vitals
+regroupe par /64. Ce qui a changé :
+
+- connexion par IP : 5 → **100 / 15 min** (`LOGIN_IP_LIMIT`, e9861ca43d) ;
+- inscription par IP : 40 → **100 / h** (`SIGNUP_IP_LIMIT`, 5252212949) ;
+- connexion réussie : remet à zéro le compteur **par adresse e-mail** (`clearLoginRateLimitByEmail`,
+  df70bd33b5), pas celui par IP ;
+- nouveau plafond par IP : vérification d'un exercice Blockly par un visiteur non connecté
+  (`blocs-verifier:ip:${ip}`, 20 / min, `api/blockly-exercises/[id]/verifier`).
+
+Conséquence : Q1 est sans objet (avec 100 essais par réseau, une classe en IPv6 regroupée par /64
+n'est plus bloquée au 6e élève). Q2 compte un plafond de plus (Blockly).
+
 ## Phase 0 — comportements (à valider)
 
 **Nominal**
@@ -67,8 +82,6 @@ connexion réussie).
 
 **Questions**
 
-- **Q1** : un établissement en IPv6 partagera un seul compteur, comme un établissement en IPv4
-  aujourd'hui. Le plafond de connexion par adresse et mot de passe (5 essais / 15 min par réseau,
-  réussis compris) bloquerait alors le 6e élève d'une classe. Le garder à 5, ou le relever ?
-- **Q2** : périmètre. Les six plafonds de `rateLimiter.ts` seulement, ou aussi le carnet et le
-  journal des erreurs (même utilitaire partout) ?
+- ~~**Q1**~~ : sans objet depuis le 2026-12-11 (connexion par IP portée à 100 / 15 min).
+- **Q2** : périmètre. Les six plafonds de `rateLimiter.ts` seulement, ou aussi le carnet, le
+  journal des erreurs et la vérification Blockly (même utilitaire partout) ?
