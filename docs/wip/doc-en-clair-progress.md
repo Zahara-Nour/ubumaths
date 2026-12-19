@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot consentement-parental (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot registre-traitements (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot consentement-parental (commit direct s
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran). ·
   **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 5 de `systeme/conformite/`
+  d'« En clair ») ; restent les 4 de `systeme/conformite/`
   (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot consentement-parental (commit direct s
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1378,3 +1378,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   7 jours, case exigée, bandeaux de l'élève. Rien à corriger dans la partie technique.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, deux images, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot registre-traitements — `conformite/registre-traitements.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-registre-traitements`, « go » de David. « En clair » : ce
+  qu'est le registre (article 30, interne, montré à la CNIL) ; les neuf fiches résumées avec leurs
+  durées ; les tableaux de reprise (prestataires, hors UE, protections, durées, mineurs, droits) ;
+  gestes (David : en-tête, question du début, bases légales, contrats ; mise à jour à chaque nouvel
+  usage ; Claude : registre et politique de confidentialité dans la même PR) ; décisions
+  (responsable de traitement, base en France 2026-06-15, intérêt légitime du carnet 2026-11-17,
+  audience sans cookie, signalements 90 jours 2026-12-19) ; améliorations (T14, T15, bases
+  légales, T50, T13, T19, lignes « non vérifié »).
+- Capture : aucune (document interne, pas d'écran à lui ; la politique de confidentialité est
+  déjà illustrée au lot aipd).
+- **Correction de la partie technique (v1.4)** : la purge des signalements du 2026-12-19 (D48)
+  n'y était pas reportée — T7 et le tableau des durées disaient « aucune purge automatique »,
+  maintenant 90 jours après traitement, 1 an au plus, tâche `bug-reports-retention` ; lien
+  d'export 24 h (plus 7 jours) ; T6 « active en production » → en pause depuis le 2026-11-03 ;
+  politique de confidentialité v1.7 ; `audit_logs` d'un compte supprimé (D50) ; ligne d'historique.
+- Écart neuf : **T50** (accord des parents et invitations de cours particulier sans fiche au
+  registre).
+- Confronté au code : purges (`run_cleanup_expired_data`, `run_retention_c11` : 5 ans, tuteur
+  1 an, préinscriptions 1 an ; messages 3 ans ; `audit_logs` 60 jours), tâches du site
+  (`vercel.json`), TTL des captures (1 h, 24 h), tableau des durées de la politique v1.7, colonnes
+  de `parental_consents` et `private_lesson_invitations`.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).

@@ -18,10 +18,105 @@ verifie: 2026-12-08
 | **Coordonnées**                               | contact@chiph.re — [adresse postale À COMPLÉTER]                                   |
 | **Représentant légal**                        | [À COMPLÉTER]                                                                      |
 | **Délégué à la protection des données (DPO)** | [À COMPLÉTER — facultatif sauf si désignation obligatoire ; sinon « Non désigné »] |
-| **Date de dernière mise à jour**              | 17 novembre 2026                                                                   |
-| **Version**                                   | 1.3                                                                                |
+| **Date de dernière mise à jour**              | 19 décembre 2026                                                                   |
+| **Version**                                   | 1.4                                                                                |
 
 _Vérifié le 2026-12-08._
+
+---
+
+## En clair
+
+### Ce que ça fait
+
+Cette page est le **registre des traitements** de Chiphre : la liste, exigée par la loi
+(article 30 du RGPD), de tout ce que l'appli fait avec des données personnelles. Ce n'est pas un
+écran de l'appli et elle n'est pas publiée : David la garde et la montre à la CNIL si elle la
+demande. Pour chaque usage des données, appelé un « traitement », une fiche dit **à quoi il sert,
+sur quelle base légale, qui est concerné, quelles données, d'où elles viennent, qui les reçoit,
+si elles quittent l'Union européenne, combien de temps on les garde et comment on les protège**.
+
+Il y a neuf fiches :
+
+- **Les comptes et la connexion** : prénom, nom, adresse e-mail, mot de passe (jamais gardé en
+  clair), connexion avec Google, rôle (élève, prof, admin), classe et école, état de l'accord des
+  parents, et pour un élève de Seconde sa réponse « 15 ans ou plus ». Un compte élève sans
+  connexion depuis **5 ans** est effacé ; ceux du prof et de l'admin ne le sont jamais.
+- **Le suivi du travail** : réponses, scores, maîtrise, progression. Effacé avec le compte.
+- **Les récompenses** : gidouilles, cartes, succès, classements, et le jour du dernier passage
+  (pour que le Palotin fête un retour après une longue absence).
+- **Les courriels** : vérification du compte, mot de passe oublié, invitations, notifications ;
+  envoyés par un prestataire français.
+- **Le chat et la messagerie** : messages et présence en ligne ; les messages sont effacés au bout
+  de **3 ans**.
+- **Le tuteur IA** : ce que l'élève lui écrit part chez un prestataire aux États-Unis, sans nom
+  ni adresse ajoutés. Il est **en pause** depuis le 2026-11-03 ; les conversations sont effacées
+  **un an** après le dernier message.
+- **Les signalements de bug** : la description et la capture d'écran, effacées **90 jours après
+  leur traitement**, un an au plus après l'envoi.
+- **La mesure d'audience** : vitesse des pages et pages vues, **sans cookie** et sans savoir qui
+  visite ; les mesures gardées chez nous sont effacées au bout de **90 jours**.
+- **Le carnet de liaison** : les adresses des parents, l'état de chaque lien et le journal des
+  courriels envoyés. Le carnet montre aux parents le travail de l'enfant, **jamais ses notes**.
+  L'adresse est effacée 90 jours après que l'élève n'est plus dans aucune classe, ou aussitôt si
+  la personne répond « Je ne suis pas le parent » ou si le prof la retire.
+
+Suivent les mêmes informations rangées autrement, pour qu'un contrôleur les trouve d'un coup
+d'œil : la liste des **prestataires** (hébergement de la base et du site à Paris, Google, envoi
+des courriels, tuteur), les données qui **quittent l'Union européenne** (connexion Google, tuteur),
+les **protections** (règles d'accès sur chaque table, mots de passe chiffrés, sessions de 30 jours
+au plus, trace des modifications), un tableau de **toutes les durées de conservation**, les
+précautions propres aux **mineurs**, et les **droits** des personnes (écrire à contact@chiph.re,
+ou se plaindre à la CNIL).
+
+Ce registre ne contient **aucune donnée** d'élève : il décrit des catégories (« adresse e-mail du
+parent »), jamais des personnes.
+
+### Comment s'en servir
+
+- **David** : remplir l'en-tête (son nom ou celui de sa structure, son adresse postale, son
+  représentant légal, et s'il a un délégué à la protection des données : sinon « Non désigné ») ;
+  trancher la question du début (voir plus bas) ; confirmer les bases légales marquées « À
+  CONFIRMER » ; garder une copie signée du contrat de chaque prestataire.
+- **À chaque nouvel usage des données** (nouvelle fonction, nouveau prestataire, nouvelle durée) :
+  ajouter ou corriger la fiche, monter la version et écrire une ligne dans l'historique, en bas.
+- **Claude** : quand un changement de code touche une durée de conservation, un prestataire ou une
+  donnée collectée, mettre à jour ce registre **et** la politique de confidentialité dans la même
+  PR : les deux doivent dire la même chose.
+- **Prof, élève, parent** : ne la voient pas. Leur version est la politique de confidentialité,
+  page publique du site.
+
+### Les décisions et pourquoi
+
+- **Chiphre se déclare responsable des données** (et non simple prestataire d'une école), parce
+  que c'est Chiphre qui décide à quoi elles servent. La question reste ouverte en tête du
+  registre : si un jour un établissement déploie Chiphre et décide lui-même, l'établissement
+  deviendra le responsable et il faudra un contrat avec lui.
+- **Base de données rapatriée en France** (2026-06-15) : elle était aux États-Unis ; depuis, les
+  données des élèves ne quittent plus l'Union européenne pour l'hébergement.
+- **Le carnet de liaison repose sur l'« intérêt légitime »** (2026-11-17), pas sur un
+  consentement : informer les parents fait partie du suivi scolaire, et chaque parent peut arrêter
+  les courriels en un clic. Quand le parent confirme son adresse, il ne donne donc pas son accord
+  au sens de la loi.
+- **Mesure d'audience sans cookie** : aucune bannière de cookies n'est nécessaire, et on ne sait
+  jamais quel élève a vu quelle page.
+- **Signalements effacés au bout de 90 jours** (2026-12-19) : auparavant rien ne les effaçait ;
+  une capture d'écran d'élève ne doit pas rester sans limite.
+
+### Ce qu'on pourrait améliorer
+
+- **L'en-tête est vide** : responsable, adresse, représentant, délégué (écarts T14 et T15).
+- **Trois bases légales restent « À CONFIRMER »** : comptes, suivi du travail, tuteur IA.
+- **Deux usages manquent dans les fiches** : l'**accord des parents** (adresse, nom, et la preuve :
+  date, adresse IP, navigateur) n'apparaît que comme un « état » dans la fiche des comptes ; les
+  **invitations de cours particulier** (prénom, adresse du parent, niveau) n'ont qu'une ligne dans
+  le tableau des durées (T50).
+- **Le tuteur IA** : le contrat avec le prestataire américain et la promesse qu'il ne garde rien
+  sont à vérifier avant toute reprise (T13).
+- **Les sauvegardes** sont citées comme protection, mais aucune restauration n'a jamais été
+  essayée (T19).
+- **Plusieurs lignes portent « non vérifié »** : elles dépendent de contrats (chiffrement chez
+  l'hébergeur, durée des journaux d'envoi des courriels) que seul David peut lire.
 
 ---
 
@@ -145,7 +240,10 @@ _Vérifié le 2026-12-08._
 
 _Vérifié le 2026-12-08._
 
-### T6 — Assistance IA (tuteur/chat + RAG) — **active en production**
+### T6 — Assistance IA (tuteur/chat + RAG) — **en pause depuis le 2026-11-03**
+
+Pause décidée par David (D21) ; rien ne coupe la route : elle répond tant que la clé Groq est posée
+en prod (non vérifié le 2026-12-19).
 
 | Champ                              | Contenu                                                                                                                                                                             |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -163,16 +261,16 @@ _Vérifié le 2026-12-08._
 
 ### T7 — Support et signalement de bugs
 
-| Champ                              | Contenu                                                                                                                           |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Finalité(s)**                    | Recevoir et traiter les signalements de bugs et demandes de support.                                                              |
-| **Base légale**                    | Intérêt légitime (art. 6.1.f).                                                                                                    |
-| **Personnes concernées**           | Tous les utilisateurs.                                                                                                            |
-| **Catégories de données**          | Description du problème, éventuelles captures d'écran, identifiant utilisateur, contexte technique.                               |
-| **Destinataires / sous-traitants** | Supabase (BDD + Storage privé pour captures).                                                                                     |
-| **Transferts hors UE**             | Néant (UE/France).                                                                                                                |
-| **Durée de conservation**          | [À COMPLÉTER] — aucune purge automatique : suppression à la main par l'admin, ou avec le compte (cascade).                        |
-| **Mesures de sécurité**            | Bucket privé `bug-report-screenshots` (l'auteur lit son dossier, l'admin tout), liens signés d'1 h (7 jours dans un export), RLS. |
+| Champ                              | Contenu                                                                                                                                                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Finalité(s)**                    | Recevoir et traiter les signalements de bugs et demandes de support.                                                                                                                                                  |
+| **Base légale**                    | Intérêt légitime (art. 6.1.f).                                                                                                                                                                                        |
+| **Personnes concernées**           | Tous les utilisateurs.                                                                                                                                                                                                |
+| **Catégories de données**          | Description du problème, éventuelles captures d'écran, identifiant utilisateur, contexte technique.                                                                                                                   |
+| **Destinataires / sous-traitants** | Supabase (BDD + Storage privé pour captures).                                                                                                                                                                         |
+| **Transferts hors UE**             | Néant (UE/France).                                                                                                                                                                                                    |
+| **Durée de conservation**          | 90 jours après le traitement, 1 an au plus après l'envoi (tâche du dimanche `/api/cron/bug-reports-retention`, D48, 2026-12-19 : fichiers du dossier puis ligne) ; plus tôt à la main par l'admin, ou avec le compte. |
+| **Mesures de sécurité**            | Bucket privé `bug-report-screenshots` (l'auteur lit son dossier, l'admin tout), liens signés d'1 h (24 h dans un export), RLS.                                                                                        |
 
 _Vérifié le 2026-12-08._
 
@@ -211,7 +309,7 @@ Mis en place par le chantier `partage-parents` (novembre 2026). Décision :
 | **Durée de conservation**          | Adresse : tant que l'élève est membre d'une classe active ; **effacée 90 jours** après qu'il n'en a plus aucune (passage quotidien) ; effacée aussitôt si le destinataire répond « Je ne suis pas le parent » ou si le professeur la retire (l'empreinte reste alors pour bloquer la ressaisie, jusqu'à l'effacement des 90 jours). Lien : expire à la **fin de l'année scolaire de l'école** (le 31 août si elle n'a pas saisi ses dates) ; effacé avec l'adresse. Épisodes d'exception : effacés avec l'adresse. Journal des courriels : chaque ligne **effacée 1 an** après l'envoi (passage quotidien, Q42). Tout est supprimé avec le profil de l'élève.                                                                 |
 | **Mesures de sécurité**            | Jetons de 32 octets aléatoires, stockés hachés ; accès par fonctions `SECURITY DEFINER` réservées au serveur, aucune policy `anon` ; pages `noindex`, `Cache-Control: private, no-store`, aucun Referer ; jeton masqué dans la mesure d'audience et dans le journal des erreurs ; limites de débit par IP et par adresse ; confirmation et refus par bouton (un antivirus de messagerie qui ouvre le lien ne confirme rien) ; réponse identique que l'adresse soit connue ou non (« J'ai perdu mon lien ») ; la forme du carnet est filtrée côté serveur (une donnée ajoutée par erreur ne descend pas).                                                                                                                      |
 | **Droits**                         | Le parent arrête les courriels en un clic (le carnet reste ouvert) ; le destinataire d'une confirmation se déclare « pas le parent » (adresse effacée) ; l'élève voit exactement ce que voient ses parents ; un élève majeur obtient la coupure du partage auprès du professeur. Autres droits : § Droits des personnes concernées.                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Remarque**                       | La politique de confidentialité publique (`/legal/confidentialite`, version 1.6 du 2026-11-28) décrit ce traitement : § 3.3, 4, 5.2, 6, 7 et 8.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Remarque**                       | La politique de confidentialité publique (`/legal/confidentialite`, version 1.7 du 2026-12-19) décrit ce traitement : § 3.3, 4, 5.2, 6, 7 et 8.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 _Vérifié le 2026-12-08._
 
@@ -268,7 +366,8 @@ _Vérifié le 2026-12-08._
   route le 2026-12-08).
 - **Minimisation** : ne sont collectées que les données nécessaires aux finalités.
 - **Journalisation** : `audit_logs` (écritures sur `profiles`, `exercise_completions`,
-  `student_exercise_mastery` ; 60 jours) ; logs d'accès de Supabase et Vercel (non vérifié le 2026-12-08).
+  `student_exercise_mastery` ; 60 jours ; à la suppression d'un compte, ses lignes perdent les
+  valeurs copiées, l'IP et le navigateur, D50) ; logs d'accès de Supabase et Vercel (non vérifié le 2026-12-08).
 - **Gestion des secrets** : variables d'environnement (Vercel) ; rotation des clés réalisée le
   15 juin 2026 (mots de passe BDD + clés API) (non vérifié le 2026-12-08).
 - **Sauvegardes** : sauvegardes automatiques Supabase (non vérifié le 2026-12-08).
@@ -291,15 +390,15 @@ _Vérifié le 2026-12-08._
 | Préinscriptions non activées             | 1 an                                                                                            |
 | Messages                                 | 3 ans                                                                                           |
 | Logs techniques                          | 30 jours (journaux d'erreurs) ; `audit_logs` 60 jours                                           |
-| Signalements de bugs                     | Aucune purge automatique (supprimés à la main par l'admin, ou avec le compte)                   |
+| Signalements de bugs (et leur capture)   | 90 jours après leur traitement, 1 an au plus après leur envoi                                   |
 | Invitations de cours particulier         | 30 jours après leur fin                                                                         |
 | Journal des courriels aux parents        | 1 an après l'envoi                                                                              |
 | Adresses des parents (carnet de liaison) | 90 jours après que l'élève n'est plus dans aucune classe active ; aussitôt sur refus ou retrait |
 | Liens du carnet de liaison               | Expirent à la fin de l'année scolaire de l'école (31 août par défaut) ; effacés avec l'adresse  |
 
 Purges : `run_cleanup_expired_data` (pg_cron `rgpd-retention-cleanup`, dimanche 03:00 UTC, actif en
-prod) et les tâches Vercel `/api/cron/carnet-de-liaison` et `/api/cron/invitations-cours-particulier`.
-La durée des signalements de bugs n'est pas dans la politique de confidentialité.
+prod) et les tâches Vercel `/api/cron/carnet-de-liaison`, `/api/cron/invitations-cours-particulier` et
+`/api/cron/bug-reports-retention`.
 
 _Vérifié le 2026-12-08._
 
@@ -335,6 +434,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                           |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 19 décembre 2026 | 1.4     | T7 : signalements effacés 90 jours après traitement, 1 an au plus (D48) ; lien d'export 24 h ; T6 en pause ; `audit_logs` d'un compte supprimé (D50).  |
 | 17 novembre 2026 | 1.3     | T9 : journal des courriels effacé au bout d'un an (Q42).                                                                                               |
 | 17 novembre 2026 | 1.2     | T9 : carnet de liaison (chantier `partage-parents`, ADR 0040) ; Brevo : courriels du carnet.                                                           |
 | 22 octobre 2026  | 1.1     | T3 : présence de l'élève pour le Palotin (`student_last_visits` : jour du dernier passage, jour du retour à fêter), finalité, données et conservation. |

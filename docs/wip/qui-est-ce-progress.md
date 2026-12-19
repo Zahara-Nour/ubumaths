@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-19, après #4299 (lot 3b mergé, `db:migrate` fait)._
 
 - **État** : lots 1, 2, 3a et 3b mergés. Le serveur du duel est sur `main`. La purge de nuit est en prod (`db:migrate` du 2026-12-19, vérifiée : étape 6 de `run_cleanup_all`, droits inchangés). Aucune page n'appelle encore l'API. Le jeu solo et l'API ne sont en prod qu'après un `deploy:prod` de David.
-- **Prochaine action** : phase 0 courte du lot 3c (page de duel, bouton « Défier un camarade », liste « Tes défis en cours », compte à rebours D21, « Nouveau défi » D22), rendu vérifié à deux comptes. Rien ne se code avant la validation de David.
-- **En attente de David** : rien.
+- **Prochaine action** : lot 3c (D24 à D26 validées) : worktree `ubumaths-wt-qui-est-ce-3c`, tests d'abord, rendu à deux comptes.
+- **En attente de David** : rien (phase 0 du lot 3c validée : D24 à D26).
 - **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Une question s'envoie par sa **clé**. Le joueur n'est jamais envoyé. La page relit la partie à chaque `moved` et toutes les 30 s en attendant (D21). Erreur 409 `stale` → relire, pas d'alerte.
 - **Worktree / branche** : aucun (celui du lot 3b est retiré).
 
@@ -260,3 +260,36 @@ Recommandations validées (« je valide ») :
   - message de limite en rejoignant ;
   - tests ajoutés : intrus, consentement retiré, réponse en retard, trappe datée, pas de réannonce, limite de 3.
 - **Limite connue, non corrigée** : une trappe écrite pendant le coup final de l'autre peut s'enregistrer juste après la fin. Elle ne change que le bilan du joueur lui-même.
+
+## Lot 3c — phase 0 (2026-12-19, en attente de David)
+
+Le serveur est prêt (lot 3b). Ce lot ajoute ce que voit l'élève : le bouton, la liste, la page de duel. Il ne touche pas à la base.
+
+### Comportements proposés
+
+- **Nominal** : sur la page du jeu, sous « Galopin / Czar », Léa (élève connectée) voit « Défier un camarade ». Le bouton crée l'invitation et ouvre `/games/polonais-masque/duel/<id>`. La page affiche « En attente d'un camarade », le lien, « Copier » (et « Partager » sur téléphone), et l'heure de fin de l'invitation. Tom ouvre le lien : « Léa te défie », puis « Accepter ». Chez Léa, la page passe seule à la partie grâce au canal. Le jeu reprend l'écran du solo : même grille, même trappe, mêmes questions et même « Est-ce … ? ». Un bandeau dit « À toi de jouer » ou « Tom réfléchit… ». Une réponse fausse est corrigée chez les deux joueurs (D3).
+- **Liste « Tes défis en cours » (D20)** : elle est sur la page du jeu, au-dessus du choix de l'adversaire, et seulement si elle n'est pas vide. Une ligne donne le prénom de l'autre (ou « invitation ouverte, encore 42 min »), puis « À toi de jouer » ou « Son tour », et un lien « Reprendre ».
+- **Compte à rebours (D21)** : il apparaît chez les deux joueurs dans la dernière minute, par exemple « Il te reste 0:45 pour jouer » ou « Tom a encore 0:45 pour jouer ». La page de celui qui attend relit la partie toutes les 30 s.
+- **Fin** : chacun voit les deux Polonais et son bilan, avec le même `EndReport` qu'en solo. La raison de la fin est écrite : « Tu as démasqué le Polonais de Tom », « Tom s'est trompé de Polonais : tu gagnes », « Tom n'a pas joué à temps : tu gagnes », « Tom a abandonné ». Puis viennent « Nouveau défi » (D22) et « Retour au jeu ».
+- **Limite** : Léa ouvre son propre lien et voit sa page d'attente. Un rechargement retrouve la partie. Un visiteur lit « Connecte-toi pour défier un camarade » ; le lien du duel le mène à la connexion, puis le ramène au lien. Un prof ou un admin ne voit ni le bouton ni la liste.
+- **Erreur** : le serveur renvoie un message clair (lien expiré, autre école, place prise, plus de 3 parties, consentement manquant). La page l'affiche tel quel, avec « Retour au jeu » ou « Nouveau défi » selon le cas. Pour une erreur 409 `stale`, la page relit la partie sans rien afficher. Si le canal est coupé, la relecture toutes les 30 s prend le relais.
+
+### Questions à David
+
+- **N1 — Consentement manquant** : un élève sans consentement parental voit-il le bouton ? (a) Le bouton est affiché, et un clic montre le message du serveur (« Consentement parental requis… »). (b) Le bouton est grisé, avec le message dessous, ce qui oblige la page à connaître le consentement dès le chargement. Ma recommandation : (b), pour que l'élève ne clique pas pour rien.
+- **N2 — « Partager » sur téléphone** : sur téléphone, le bouton ouvre le menu de partage du téléphone (Messages, WhatsApp…), en plus de « Copier ». Ma recommandation : oui. Sur ordinateur, seul « Copier » reste.
+- **N3 — Pendant le tour de l'autre** : l'élève peut passer des cartes à la trappe (la trappe se modifie à tout moment, lot 1), mais il ne peut pas poser de question. Ma recommandation : oui, comme en solo.
+
+### Plan proposé
+
+- `DuelBoard.svelte` (`src/lib/components/game/polonais-masque/`) reprend `CardGrid` et `EndReport`. La page `(protected)/games/polonais-masque/duel/[id]` porte l'attente, l'invitation, la partie et la fin. `DuelList.svelte` sert la liste. Le canal suit l'exemple de `czar-channel.ts`.
+- Tests d'abord : tests de composant (bandeau, compte à rebours, texte de fin selon la raison, erreur `stale` relue sans alerte). Ensuite, une partie entière jouée par Playwright à **deux comptes**, sur téléphone et sur ordinateur.
+- Revue : `code-reviewer` et `security-auditor` (D23), plus `accessibility-tester` sur la page de duel.
+
+## Décisions du lot 3c (David, 2026-12-19)
+
+Les recommandations sont validées (« je valide ») :
+
+- **D24 — Consentement manquant** : le bouton « Défier un camarade » est grisé, avec le message dessous. La page connaît donc le consentement dès le chargement.
+- **D25 — « Partager »** : sur téléphone, le menu de partage du téléphone (`navigator.share`) s'ajoute à « Copier ». Sur ordinateur, seul « Copier » reste.
+- **D26 — Trappe pendant le tour de l'autre** : permise. Poser une question ne l'est pas.
