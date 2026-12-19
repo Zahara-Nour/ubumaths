@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-058"
+	},
+	"title": "Problème : un triangle et une parallèle",
+	"description": "Saisie : (d) parallèle à (BC) par A, un angle alterne-interne et un angle du triangle donnés, le troisième angle ; erreurs : somme des deux angles, un seul angle retiré de 180°",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite $(d)$ passe par $A$ et elle est parallèle à $(BC)$. On sait que $\\widehat{EAB} = {{x}}^\\circ$ et $\\widehat{BAC} = {{y}}^\\circ$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec les points E et F. Les angles EAB et BAC sont marqués avec leurs mesures, l'angle ACB d'un point d'interrogation. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(E, A, B, couleur=\"bleu\")\ntexte(1.55, 3.75, \"{{x}}°\")\nangle(B, A, C, couleur=\"vert\")\ntexte(3.2, 2.85, \"{{y}}°\")\nangle(A, C, B, couleur=\"rouge\")\ntexte(6.2, 0.65, \"?\")\n```\n\n$\\widehat{ACB} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "40..75"
+				},
+				{
+					"name": "y",
+					"expression": "40..80"
+				}
+			],
+			"conditions": ["x!=y", "(x+y-90)*(2*x+y-180)*(x+2*y-180)!=0", "180-x-y>=25"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-x-y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y}}",
+							"message": "Tu as additionné les deux angles connus : l'angle cherché est ce qu'il reste de 180°.",
+							"label": "x + y"
+						},
+						{
+							"answer": "{{eval:180-x}}",
+							"message": "Tu n'as retiré de 180° qu'un des deux angles connus du triangle.",
+							"label": "180 − x"
+						},
+						{
+							"answer": "{{eval:180-y}}",
+							"message": "Tu n'as retiré de 180° qu'un angle : il faut retirer les deux angles connus du triangle.",
+							"label": "180 − y"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{EAB}$ et $\\widehat{ABC}$ sont alternes-internes et $(d) \\parallel (BC)$ : $\\widehat{ABC} = \\widehat{EAB} = {{x}}^\\circ$.",
+					"Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"$\\widehat{ACB} = 180 - {{x}} - {{y}} = \\textcolor{{{color:primary.0}}}{{{eval:180-x-y}}}^\\circ$."
+				]
+			},
+			"hint": "Commence par trouver un deuxième angle du triangle $ABC$ grâce à la parallèle."
+		},
+		{
+			"statement": "La droite $(d)$ passe par $A$ et elle est parallèle à $(BC)$. On sait que $\\widehat{FAC} = {{x}}^\\circ$ et $\\widehat{ABC} = {{y}}^\\circ$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec les points E et F. Les angles FAC et ABC sont marqués avec leurs mesures, l'angle BAC d'un point d'interrogation. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(C, A, F, couleur=\"rouge\")\ntexte(4.55, 3.95, \"{{x}}°\")\nangle(C, B, A, couleur=\"bleu\")\ntexte(1.75, 0.85, \"{{y}}°\")\nangle(B, A, C, couleur=\"vert\")\ntexte(3.2, 2.85, \"?\")\n```\n\n$\\widehat{BAC} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "40..75"
+				},
+				{
+					"name": "y",
+					"expression": "40..80"
+				}
+			],
+			"conditions": ["x!=y", "(x+y-90)*(2*x+y-180)*(x+2*y-180)!=0", "180-x-y>=25"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-x-y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y}}",
+							"message": "Tu as additionné les deux angles connus : l'angle cherché est ce qu'il reste de 180°.",
+							"label": "x + y"
+						},
+						{
+							"answer": "{{eval:180-x}}",
+							"message": "Tu n'as retiré de 180° qu'un des deux angles connus du triangle.",
+							"label": "180 − x"
+						},
+						{
+							"answer": "{{eval:180-y}}",
+							"message": "Tu n'as retiré de 180° qu'un angle : il faut retirer les deux angles connus du triangle.",
+							"label": "180 − y"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{FAC}$ et $\\widehat{ACB}$ sont alternes-internes et $(d) \\parallel (BC)$ : $\\widehat{ACB} = \\widehat{FAC} = {{x}}^\\circ$.",
+					"Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"$\\widehat{BAC} = 180 - {{x}} - {{y}} = \\textcolor{{{color:primary.0}}}{{{eval:180-x-y}}}^\\circ$."
+				]
+			},
+			"hint": "Commence par trouver un deuxième angle du triangle $ABC$ grâce à la parallèle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 79",
+			"variationIndex": 0,
+			"variables": {
+				"x": "58",
+				"y": "43"
+			},
+			"answers": ["79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (x + y) : 81",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux angles connus : l'angle cherché est ce qu'il reste de 180°."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − x) : 140",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180° qu'un des deux angles connus du triangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − y) : 139",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["139"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180° qu'un angle : il faut retirer les deux angles connus du triangle."
+			}
+		},
+		{
+			"description": "Réponse juste : 79",
+			"variationIndex": 1,
+			"variables": {
+				"x": "58",
+				"y": "43"
+			},
+			"answers": ["79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (x + y) : 81",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux angles connus : l'angle cherché est ce qu'il reste de 180°."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − x) : 140",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180° qu'un des deux angles connus du triangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − y) : 139",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "41"
+			},
+			"answers": ["139"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180° qu'un angle : il faut retirer les deux angles connus du triangle."
+			}
+		}
+	]
+}

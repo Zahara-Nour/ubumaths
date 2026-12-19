@@ -1,0 +1,763 @@
+{
+	"id": "4a1e0767-7d1a-416c-aff4-9818165924e3",
+	"title": "Trouver la base d'un triangle quelconque.",
+	"description": "À partir de son aire et de la hauteur associée.",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[mm]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[mm]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[mm]}}|{{eval:(b/2)[mm]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[mm^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[mm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[mm]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[mm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[mm^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[cm]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[cm]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[cm]}}|{{eval:(b/2)[cm]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[cm^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[cm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[cm]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[cm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[cm^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[dm]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[dm]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[dm]}}|{{eval:(b/2)[dm]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[dm^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dm]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[dm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[dm^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[m]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[m]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[m]}}|{{eval:(b/2)[m]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[m^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[m]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[m]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[m^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[m^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[dam]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[dam]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[dam]}}|{{eval:(b/2)[dam]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[dam^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dam]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dam]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[dam^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[dam^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[hm]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[hm]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[hm]}}|{{eval:(b/2)[hm]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[hm^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[hm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[hm]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[hm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[hm^2]}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b/2)[km]}}",
+							"message": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "aire ÷ donnée"
+						},
+						{
+							"answer": "{{eval:(b/4)[km]}}",
+							"message": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur.",
+							"label": "aire ÷ 2 ÷ donnée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:(a*b)[km]}}|{{eval:(b/2)[km]}}}}",
+							"message": "{{if:a!=1|Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur.|Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2.}}",
+							"label": "2 × aire"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la base d'un **triangle** de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[km^2]}}$ ?\n\nLa base mesure $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[km]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[km]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base d'un triangle de hauteur associée ${{c}}$ et d'aire ${{eval:c*d:2;[km^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[km^2]}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["11\\unit{mm}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v0 bonne réponse avec unité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["11\\unit{cm}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v1 bonne réponse avec unité",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["11\\unit{dm}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v2 bonne réponse avec unité",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["11\\unit{m}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v3 bonne réponse avec unité",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["11\\unit{dam}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v4 bonne réponse avec unité",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["11\\unit{hm}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v5 bonne réponse avec unité",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["11\\unit{km}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "v6 bonne réponse avec unité",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["5{,}5\\unit{mm}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "oubli du facteur 2 (aire ÷ hauteur)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "sans unité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["110\\unit{mm}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "11"
+			},
+			"description": "unité équivalente",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{mm}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{mm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{mm}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{mm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{mm}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{mm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{cm}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{cm}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{cm}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{dm}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{dm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{dm}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{dm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{dm}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{dm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{m}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{m}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{m}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{m}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{m}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{m}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{dam}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{dam}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{dam}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{dam}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{dam}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{dam}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{hm}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{hm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{hm}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{hm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{hm}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{hm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ donnée) : 1\\unit{km}",
+			"variationIndex": 6,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["1\\unit{km}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par la hauteur : il faut d'abord la multiplier par 2, car l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire ÷ 2 ÷ donnée) : 0{,}5\\unit{km}",
+			"variationIndex": 6,
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"answers": ["0{,}5\\unit{km}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2 au lieu de la multiplier par 2 : base = 2 × aire ÷ hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × aire) : 2\\unit{km}",
+			"variationIndex": 6,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\unit{km}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'aire par 2 sans diviser par la hauteur : base = 2 × aire ÷ hauteur."
+			}
+		}
+	]
+}

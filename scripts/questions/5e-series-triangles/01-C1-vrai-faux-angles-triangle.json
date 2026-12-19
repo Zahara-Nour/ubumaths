@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-058"
+	},
+	"title": "Cours : vrai ou faux sur les angles d'un triangle",
+	"description": "Vrai ou faux : deux angles droits, angles aigus d'un triangle rectangle, isocèle à deux angles de 100°, troisième angle déterminé par les deux autres",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un triangle peut avoir deux angles droits.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux angles droits font déjà $90^\\circ + 90^\\circ = 180^\\circ$.",
+					"Il ne resterait rien pour le troisième angle : c'est impossible. Dans un triangle, la somme des trois angles vaut $180^\\circ$."
+				]
+			},
+			"hint": "Combien resterait-il pour le troisième angle ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, la somme des deux angles aigus vaut $90^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'angle droit mesure $90^\\circ$, et les trois angles font $180^\\circ$.",
+					"Les deux autres font donc ensemble $180^\\circ - 90^\\circ = 90^\\circ$."
+				]
+			},
+			"hint": "Que reste-t-il de $180^\\circ$ quand on enlève l'angle droit ?"
+		},
+		{
+			"statement": "Un triangle isocèle peut avoir deux angles de $100^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux angles de $100^\\circ$ font déjà $200^\\circ$, plus que $180^\\circ$.",
+					"Dans un triangle isocèle, les deux angles égaux sont toujours aigus."
+				]
+			},
+			"hint": "Additionne les deux angles égaux."
+		},
+		{
+			"statement": "Si deux triangles ont deux angles égaux deux à deux, alors leurs troisièmes angles sont égaux aussi.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans chaque triangle, le troisième angle vaut $180^\\circ$ moins la somme des deux autres.",
+					"Les deux autres étant les mêmes, le troisième angle est le même."
+				]
+			},
+			"hint": "Comment calcule-t-on le troisième angle d'un triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Problème : semer un terrain triangulaire",
+	"description": "Saisie : aire d'un terrain triangulaire puis masse de graines ; erreurs : sans ÷ 2, aire seule, somme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un terrain a la forme d'un triangle de base ${{b}}$ m et de hauteur associée ${{h}}$ m. Il faut ${{g}}$ g de graines de gazon par $\\unit{m^2}$.\n\nMasse de graines $= ?$ g",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..12"
+				},
+				{
+					"name": "h",
+					"expression": "4..10"
+				},
+				{
+					"name": "g",
+					"expression": "10..30"
+				}
+			],
+			"conditions": ["mod(b*h,2)==0", "mod(g,5)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h*g/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h*g}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "sans ÷ 2"
+						},
+						{
+							"answer": "{{eval:b*h/2}}",
+							"message": "Tu as calculé l'aire du terrain, en m² : il reste à la multiplier par la masse de graines pour 1 m².",
+							"label": "aire seule"
+						},
+						{
+							"answer": "{{eval:(b+h)*g/2}}",
+							"message": "On multiplie la base par la hauteur pour l'aire, on ne les additionne pas.",
+							"label": "somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du terrain : ${{b}} \\times {{h}} \\div 2 = {{eval:b*h/2}}~\\unit{m^2}$.",
+					"Graines : ${{eval:b*h/2}} \\times {{g}} = \\textcolor{{{color:primary.0}}}{{{eval:b*h*g/2}}}$ g."
+				]
+			},
+			"hint": "Calcule d'abord l'aire du terrain."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 360",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"h": "8",
+				"g": "10"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (sans ÷ 2) : 240",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"h": "4",
+				"g": "10"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire seule) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"h": "4",
+				"g": "10"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du terrain, en m² : il reste à la multiplier par la masse de graines pour 1 m²."
+			}
+		},
+		{
+			"description": "Erreur prévue (somme) : 50",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"h": "4",
+				"g": "10"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie la base par la hauteur pour l'aire, on ne les additionne pas."
+			}
+		}
+	]
+}

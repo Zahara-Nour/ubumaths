@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Problème : la façade d'une maison",
+	"description": "Saisie : aire d'une façade (rectangle + pignon), hauteur du pignon donnée ou à déduire ; erreurs : sans ÷ 2, une seule figure, hauteur totale",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La façade d'une maison est un rectangle de ${{L}}$ m de large et ${{l}}$ m de haut, surmonté d'un pignon triangulaire de même base et de ${{t}}$ m de haut.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1.2 ; 7.4\ngrille: non\ndescription: Une façade : un rectangle surmonté d'un triangle, avec la largeur, la hauteur du rectangle et la hauteur du triangle. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(8, 4, etiquette=\"droite\")\nD = point(0, 4, etiquette=\"gauche\")\nE = point(4, 6.5, etiquette=\"haut\")\npolygone(A, B, C, D, remplissage=\"bleu\")\npolygone(D, C, E, remplissage=\"orange\")\nI = point(4, 4, visible=faux)\nsegment(E, I, trait=\"pointilles\")\nangle(C, I, E, marque=\"carre\")\ntexte(4, -0.6, \"{{L}} m\")\ntexte(-0.9, 2, \"{{l}} m\")\ntexte(4.55, 5.1, \"{{t}} m\")\n```\n\nAire de la façade $= ?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "6..12"
+				},
+				{
+					"name": "l",
+					"expression": "3..6"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l+L*t/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l+L*t}}",
+							"message": "Tu as oublié de diviser par 2 l'aire du pignon : un triangle est la moitié d'un rectangle.",
+							"label": "sans ÷ 2"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu n'as compté que le rectangle : il faut ajouter l'aire du pignon triangulaire.",
+							"label": "rectangle seul"
+						},
+						{
+							"answer": "{{eval:L*t/2}}",
+							"message": "Tu n'as compté que le pignon : il faut ajouter l'aire du rectangle.",
+							"label": "pignon seul"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rectangle : ${{L}} \\times {{l}} = {{eval:L*l}}~\\unit{m^2}$.",
+					"Pignon : ${{L}} \\times {{t}} \\div 2 = {{eval:L*t/2;d}}~\\unit{m^2}$.",
+					"Façade : ${{eval:L*l}} + {{eval:L*t/2;d}} = \\textcolor{{{color:primary.0}}}{{{eval:L*l+L*t/2;d}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Découpe la façade en deux figures dont tu connais les aires."
+		},
+		{
+			"statement": "La façade d'une maison est un rectangle de ${{L}}$ m de large et ${{l}}$ m de haut, surmonté d'un pignon triangulaire de même base. Du sol au sommet du toit, la maison mesure ${{eval:l+t}}$ m.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1.2 ; 7.4\ngrille: non\ndescription: Une façade : un rectangle surmonté d'un triangle, avec la largeur, la hauteur du rectangle et la hauteur totale, du sol au sommet. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(8, 4, etiquette=\"droite\")\nD = point(0, 4, etiquette=\"gauche\")\nE = point(4, 6.5, etiquette=\"haut\")\npolygone(A, B, C, D, remplissage=\"bleu\")\npolygone(D, C, E, remplissage=\"orange\")\nI = point(4, 4, visible=faux)\nsegment(E, I, trait=\"pointilles\")\nangle(C, I, E, marque=\"carre\")\nK1 = point(9.2, 0, visible=faux)\nK2 = point(9.2, 6.5, visible=faux)\nsegment(K1, K2, couleur=\"gris\")\nsegment(E, K2, trait=\"pointilles\", couleur=\"gris\")\nsegment(B, K1, trait=\"pointilles\", couleur=\"gris\")\ntexte(4, -0.6, \"{{L}} m\")\ntexte(-0.9, 2, \"{{l}} m\")\ntexte(9.9, 3.25, \"{{eval:l+t}} m\")\n```\n\nAire de la façade $= ?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "6..12"
+				},
+				{
+					"name": "l",
+					"expression": "3..6"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["l!=t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l+L*t/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l+L*(l+t)/2}}",
+							"message": "Tu as pris la hauteur totale de la maison pour le pignon : sa hauteur part du haut du rectangle.",
+							"label": "hauteur totale"
+						},
+						{
+							"answer": "{{eval:L*l+L*t}}",
+							"message": "Tu as oublié de diviser par 2 l'aire du pignon : un triangle est la moitié d'un rectangle.",
+							"label": "sans ÷ 2"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu n'as compté que le rectangle : il faut ajouter l'aire du pignon triangulaire.",
+							"label": "rectangle seul"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Hauteur du pignon : ${{eval:l+t}} - {{l}} = {{t}}$ m.",
+					"Rectangle : ${{L}} \\times {{l}} = {{eval:L*l}}~\\unit{m^2}$ ; pignon : ${{L}} \\times {{t}} \\div 2 = {{eval:L*t/2;d}}~\\unit{m^2}$.",
+					"Façade : $\\textcolor{{{color:primary.0}}}{{{eval:L*l+L*t/2;d}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Quelle est la hauteur du pignon seul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 54",
+			"variationIndex": 0,
+			"variables": {
+				"L": "9",
+				"l": "5",
+				"t": "2"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (sans ÷ 2) : 30",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 l'aire du pignon : un triangle est la moitié d'un rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (rectangle seul) : 18",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le rectangle : il faut ajouter l'aire du pignon triangulaire."
+			}
+		},
+		{
+			"description": "Erreur prévue (pignon seul) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le pignon : il faut ajouter l'aire du rectangle."
+			}
+		},
+		{
+			"description": "Réponse juste : 54",
+			"variationIndex": 1,
+			"variables": {
+				"L": "9",
+				"l": "5",
+				"t": "2"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (hauteur totale) : 33",
+			"variationIndex": 1,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la hauteur totale de la maison pour le pignon : sa hauteur part du haut du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (sans ÷ 2) : 30",
+			"variationIndex": 1,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 l'aire du pignon : un triangle est la moitié d'un rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (rectangle seul) : 18",
+			"variationIndex": 1,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"t": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le rectangle : il faut ajouter l'aire du pignon triangulaire."
+			}
+		}
+	]
+}

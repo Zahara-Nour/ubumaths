@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-064"
+	},
+	"title": "Méthode : hauteur, médiane ou médiatrice ?",
+	"description": "Choix : reconnaître médiane, hauteur, médiatrice d'après ce qu'elles vérifient ; pièges : les deux autres et la bissectrice",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, une droite passe par le sommet $A$ et par le milieu du côté $[BC]$. C'est :\n\n```choix\n- la médiane issue de $A$\n- la hauteur issue de $A$\n- la médiatrice de $[BC]$\n- la bissectrice de l'angle $\\widehat{BAC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un sommet et le milieu du côté opposé : c'est une **médiane**.",
+					"Rien ne dit qu'elle est perpendiculaire à $(BC)$ : ce n'est ni une hauteur, ni une médiatrice."
+				]
+			},
+			"hint": "Passe-t-elle par un sommet ? par un milieu ? fait-elle un angle droit ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, une droite passe par le sommet $A$ et elle est perpendiculaire à $(BC)$. C'est :\n\n```choix\n- la hauteur issue de $A$\n- la médiane issue de $A$\n- la médiatrice de $[BC]$\n- la bissectrice de l'angle $\\widehat{BAC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un sommet et un angle droit avec le côté opposé : c'est une **hauteur**.",
+					"Rien ne dit qu'elle passe par le milieu de $[BC]$ : ce n'est ni une médiane, ni une médiatrice."
+				]
+			},
+			"hint": "Passe-t-elle par un sommet ? par un milieu ? fait-elle un angle droit ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, une droite est perpendiculaire au côté $[BC]$ et passe par son milieu. C'est :\n\n```choix\n- la médiatrice de $[BC]$\n- la hauteur issue de $A$\n- la médiane issue de $A$\n- la bissectrice de l'angle $\\widehat{BAC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Perpendiculaire à un segment en son milieu : c'est la **médiatrice** de ce segment.",
+					"Rien ne dit qu'elle passe par $A$ : ce n'est ni une hauteur, ni une médiane."
+				]
+			},
+			"hint": "Passe-t-elle par un sommet ? par un milieu ? fait-elle un angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "médiane",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bissectrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "hauteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : médiane",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bissectrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "médiatrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiane",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bissectrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-064"
+	},
+	"title": "Cours : la médiane d'un triangle",
+	"description": "Carte de cours : médiane (sommet et milieu du côté opposé), différence avec la hauteur et la médiatrice",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la médiane issue de $A$ d'un triangle $ABC$ ? En quoi est-elle différente de la hauteur et de la médiatrice ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **médiane issue de $A$** est le segment $[AM]$ (ou la droite $(AM)$) qui joint $A$ au **milieu** $M$ du côté opposé $[BC]$.",
+					"La **hauteur** issue de $A$ passe par $A$ et elle est **perpendiculaire** à $(BC)$.",
+					"La **médiatrice** de $[BC]$ est perpendiculaire à $[BC]$ **en son milieu** ; elle ne passe pas en général par $A$.",
+					"Un triangle a trois médianes, une par sommet.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1.6 ; 5.6\ngrille: non\ndescription: Un triangle ABC ; M est le milieu de [BC], codé. En bleu la médiane [AM] ; en gris pointillé la hauteur [AH] ; en rouge la médiatrice de [BC], perpendiculaire à [BC] en M.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(1, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nM = point(4, 0, etiquette=\"bas\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nsegment(A, M, couleur=\"bleu\", epaisseur=2)\nH = point(1, 0, etiquette=\"bas\")\nsegment(A, H, trait=\"pointilles\", couleur=\"gris\")\nangle(C, H, A, marque=\"carre\")\nM2 = point(4, 5.2, visible=faux)\nM3 = point(4, -1.4, visible=faux)\nsegment(M3, M2, couleur=\"rouge\")\nangle(C, M, M2, marque=\"carre\")\n```"
+				]
+			},
+			"hint": "« Médiane » : pense à « milieu »."
+		}
+	],
+	"testSpecs": []
+}
