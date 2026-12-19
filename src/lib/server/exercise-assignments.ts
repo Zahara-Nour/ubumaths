@@ -53,6 +53,9 @@ import { withLatestVersions } from '#lib/server/exercise-versions.ts';
 
 const logger = createServerLogger('server/exercise-assignments');
 
+/** Code Postgres d'une violation d'unicité (ici `unique_student_completion`) */
+const UNIQUE_VIOLATION = '23505';
+
 type TypedSupabaseClient = SupabaseClient<Database>;
 
 /**
@@ -598,6 +601,30 @@ export async function deleteAssignment(
 // ============================================================================
 
 /**
+ * Ligne de marquage d'un élève pour un exercice (une au plus : contrainte
+ * `unique_student_completion`). PGRST116 = aucune ligne ; toute autre panne est levée
+ * pour ne pas créer par-dessus.
+ */
+async function readCompletion(
+	supabase: TypedSupabaseClient,
+	exerciseId: string,
+	studentId: string
+): Promise<ExerciseCompletion | null> {
+	const { data, error } = await supabase
+		.from('exercise_completions')
+		.select('*')
+		.eq('exercise_id', exerciseId)
+		.eq('student_id', studentId)
+		.maybeSingle();
+
+	if (error && error.code !== 'PGRST116') {
+		logger.error('Lecture impossible :', error);
+		throw new Error(error.message);
+	}
+	return (data as unknown as ExerciseCompletion | null) ?? null;
+}
+
+/**
  * Record that a student viewed an exercise
  *
  * Uses UPSERT pattern:
@@ -627,41 +654,8 @@ export async function markExerciseAsViewed(
 	studentId: string,
 	assignmentId?: string
 ): Promise<{ data: ExerciseCompletion | null; error: string | null }> {
-	// Check if completion record exists
-	const { data: existing, error: existingError } = await supabase
-		.from('exercise_completions')
-		.select('*')
-		.eq('exercise_id', exerciseId)
-		.eq('student_id', studentId)
-		.maybeSingle();
-
-	// PGRST116 = la row n'existe pas, ce que la suite traite déjà. Une AUTRE
-	// panne prenait le même visage et faisait créer par-dessus.
-	if (existingError && existingError.code !== 'PGRST116') {
-		logger.error('Lecture impossible :', existingError);
-		throw new Error(existingError.message);
-	}
-
-	if (existing) {
-		// Update existing record
-		const { data: updated, error } = await supabase
-			.from('exercise_completions')
-			.update({
-				view_count: (existing as unknown as ExerciseCompletion).view_count + 1,
-				last_viewed_at: new Date().toISOString()
-			})
-			.eq('id', (existing as unknown as ExerciseCompletion).id)
-			.select()
-			.single();
-
-		if (error) {
-			logger.error('Error updating view count:', error);
-			return { data: null, error: error.message };
-		}
-
-		return { data: updated as unknown as ExerciseCompletion, error: null };
-	} else {
-		// Create new record
+	const existing = await readCompletion(supabase, exerciseId, studentId);
+	if (!existing) {
 		const { data: created, error } = await supabase
 			.from('exercise_completions')
 			.insert({
@@ -675,13 +669,33 @@ export async function markExerciseAsViewed(
 			.select()
 			.single();
 
-		if (error) {
+		if (!error) return { data: created as unknown as ExerciseCompletion, error: null };
+		// Un autre onglet a créé la ligne entre la lecture et l'insertion (L193) : on la met à jour
+		if (error.code !== UNIQUE_VIOLATION) {
 			logger.error('Error creating completion record:', error);
 			return { data: null, error: error.message };
 		}
-
-		return { data: created as unknown as ExerciseCompletion, error: null };
 	}
+
+	const current = existing ?? (await readCompletion(supabase, exerciseId, studentId));
+	if (!current) return { data: null, error: 'Marquage introuvable' };
+
+	const { data: updated, error } = await supabase
+		.from('exercise_completions')
+		.update({
+			view_count: current.view_count + 1,
+			last_viewed_at: new Date().toISOString()
+		})
+		.eq('id', current.id)
+		.select()
+		.single();
+
+	if (error) {
+		logger.error('Error updating view count:', error);
+		return { data: null, error: error.message };
+	}
+
+	return { data: updated as unknown as ExerciseCompletion, error: null };
 }
 
 /**
@@ -713,44 +727,8 @@ export async function markExerciseAsComplete(
 ): Promise<{ data: ExerciseCompletion | null; error: string | null }> {
 	const now = new Date().toISOString();
 
-	// Check if completion record exists
-	const { data: existing, error: existingError } = await supabase
-		.from('exercise_completions')
-		.select('*')
-		.eq('exercise_id', exerciseId)
-		.eq('student_id', studentId)
-		.maybeSingle();
-
-	// PGRST116 = la row n'existe pas, ce que la suite traite déjà. Une AUTRE
-	// panne prenait le même visage et faisait créer par-dessus.
-	if (existingError && existingError.code !== 'PGRST116') {
-		logger.error('Lecture impossible :', existingError);
-		throw new Error(existingError.message);
-	}
-
-	if (existing) {
-		// Update existing record
-		const { data: updated, error } = await supabase
-			.from('exercise_completions')
-			.update({
-				completed_at: now,
-				last_viewed_at: now,
-				view_count: (existing as unknown as ExerciseCompletion).view_count + 1,
-				// Rattachée à l'affectation de l'élève : la page « Donner » compte par affectation (V285)
-				...(assignmentId ? { assignment_id: assignmentId } : {})
-			})
-			.eq('id', (existing as unknown as ExerciseCompletion).id)
-			.select()
-			.single();
-
-		if (error) {
-			logger.error('Error marking exercise as complete:', error);
-			return { data: null, error: error.message };
-		}
-
-		return { data: updated as unknown as ExerciseCompletion, error: null };
-	} else {
-		// Create new record
+	const existing = await readCompletion(supabase, exerciseId, studentId);
+	if (!existing) {
 		const { data: created, error } = await supabase
 			.from('exercise_completions')
 			.insert({
@@ -764,13 +742,36 @@ export async function markExerciseAsComplete(
 			.select()
 			.single();
 
-		if (error) {
+		if (!error) return { data: created as unknown as ExerciseCompletion, error: null };
+		// Un autre onglet a créé la ligne entre la lecture et l'insertion (L193) : on la met à jour
+		if (error.code !== UNIQUE_VIOLATION) {
 			logger.error('Error creating completion record:', error);
 			return { data: null, error: error.message };
 		}
-
-		return { data: created as unknown as ExerciseCompletion, error: null };
 	}
+
+	const current = existing ?? (await readCompletion(supabase, exerciseId, studentId));
+	if (!current) return { data: null, error: 'Marquage introuvable' };
+
+	const { data: updated, error } = await supabase
+		.from('exercise_completions')
+		.update({
+			completed_at: now,
+			last_viewed_at: now,
+			view_count: current.view_count + 1,
+			// Rattachée à l'affectation de l'élève : la page « Donner » compte par affectation (V285)
+			...(assignmentId ? { assignment_id: assignmentId } : {})
+		})
+		.eq('id', current.id)
+		.select()
+		.single();
+
+	if (error) {
+		logger.error('Error marking exercise as complete:', error);
+		return { data: null, error: error.message };
+	}
+
+	return { data: updated as unknown as ExerciseCompletion, error: null };
 }
 
 /**

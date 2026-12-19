@@ -8,18 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le merge de #4278._
+_Mis à jour le 2026-12-19, L193 en PR (branche `fix/ecarts-exercices-2-unicite`)._
 
-- **État** : #4278 mergée (V285, V291, V292, L198), worktree retiré. V291, V292, L198 clos au
-  registre ; V285 « en attente de David ». Hors lot inscrits : L222 (recherche de la banque en
-  500, `to_tsvector`), L223 (`assignment_id` forgé par l'élève, affectation `public`).
-- **Prochaine action** : L193 (unicité de `exercise_completions`), nouveau worktree, quand le
-  comptage des doublons en prod sera connu.
-- **En attente de David** : L193, comptage des doublons de `exercise_completions` en prod.
-  Migration `20261219063914` en prod (2026-12-19, `db:migrate` autorisé par David) ; `proacl` non
-  relu (MCP sans jeton), `CREATE OR REPLACE` le garde. V285 : clos au prochain `deploy:prod`.
+- **État** : L193 corrigé sur la branche, sans migration : l'unicité existe déjà
+  (`unique_student_completion`). Tests d'intégration verts. PR à ouvrir puis merger.
+- **Prochaine action** : PR L193, CI verte, `pnpm pr:merger` ; puis lot fini (V285 et L193 clos
+  au prochain `deploy:prod`).
+- **En attente de David** : rien (le comptage des doublons en prod n'est plus utile).
 - **Pièges** : pile de test partagée (exit 2 = attendre).
-- **Worktree / branche** : aucun (L193 : `fix/ecarts-exercices-2-unicite` à créer).
+- **Worktree / branche** : `ubumaths-wt-ecarts-exercices-2-unicite` · `fix/ecarts-exercices-2-unicite`.
 
 ## Journal
 
@@ -84,3 +81,14 @@ Recommandations de Claude, David : « je te suis ».
 - **L198** : action `deletePreview`, `worksheetsLosingExercise` (fiches au brouillon, versions en
   préparation, par RLS du prof) ; vu à l'écran (ordi, prof, décor local retiré ensuite).
 - Hors lot : recherche de la banque en 500 (`to_tsvector`), à inscrire au registre.
+
+### 2026-12-19 : L193
+
+- Le relevé de L193 était faux sur un point : la contrainte `unique_student_completion UNIQUE
+(exercise_id, student_id)` existe depuis le schéma de départ (`baseline_schema.sql`), présente
+  en base locale et de test. Pas de doublon possible, pas de migration, comptage en prod inutile.
+- Défaut réel : deux marquages simultanés (deux onglets) → la 2e insertion échoue en `23505` et
+  l'erreur remontait à l'élève. Test `tests/integration/exercice-completion-unique.test.ts` : 2
+  rouges sur 4 (« duplicate key value »), puis verts (3 passages) après correction : lecture
+  commune `readCompletion`, et sur `23505` relecture puis mise à jour
+  (`markExerciseAsViewed`, `markExerciseAsComplete`).
