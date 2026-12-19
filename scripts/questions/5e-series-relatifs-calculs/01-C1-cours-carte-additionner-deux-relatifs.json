@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-018"
+	},
+	"title": "Cours : additionner deux nombres relatifs",
+	"description": "Carte de cours : même signe, on ajoute les distances à zéro ; signes contraires, on les soustrait et on prend le signe de la plus grande ; somme de deux opposés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment additionne-t-on deux nombres relatifs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux nombres de **même signe** : on **ajoute** leurs distances à zéro et on garde ce signe. $(-3) + (-5) = -8$.",
+					"Deux nombres de **signes contraires** : on **soustrait** leurs distances à zéro (la plus petite de la plus grande) et on prend le signe de celui qui a la **plus grande distance à zéro**. $(-7{,}5) + 3{,}2 = -4{,}3$.",
+					"Deux nombres **opposés** ont pour somme $0$ : $(-6) + 6 = 0$."
+				]
+			},
+			"hint": "Regarde d'abord les signes des deux nombres : sont-ils les mêmes ?"
+		}
+	],
+	"testSpecs": []
+}

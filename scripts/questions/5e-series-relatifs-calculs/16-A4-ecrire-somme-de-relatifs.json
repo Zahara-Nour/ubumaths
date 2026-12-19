@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes algébriques",
+		"point": "5-022"
+	},
+	"title": "Écrire une suite de calculs comme une somme de relatifs",
+	"description": "Écrire a − b + c − d et −a − b + c − d comme une somme de relatifs (forme : additions seulement) ; erreurs prévues : signes perdus, un signe oublié, signe d'un positif changé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"signs": "off"
+		}
+	},
+	"shared": {
+		"requiredForm": "additionOnly"
+	},
+	"variations": [
+		{
+			"statement": "Écris ce calcul comme une somme de nombres relatifs, sans le calculer.\n\n$${{a}} - {{b}} + {{c}} - {{d}} = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "b!=c", "c!=d", "a+c!=b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}+(-{{b}})+{{c}}+(-{{d}})",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{b}}+{{c}}+{{d}}",
+							"message": "Tu as perdu tous les signes moins : un nombre précédé du signe $-$ est négatif.",
+							"label": "signes perdus"
+						},
+						{
+							"answer": "{{a}}+(-{{b}})+{{c}}+{{d}}",
+							"message": "Tu as oublié un signe moins : chaque nombre garde le signe écrit devant lui.",
+							"label": "un signe moins oublié"
+						},
+						{
+							"answer": "{{a}}+(-{{b}})+(-{{c}})+(-{{d}})",
+							"message": "Tu as rendu négatif un nombre positif : seul un nombre précédé du signe $-$ devient négatif.",
+							"label": "signe d'un positif changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui : « $-$ $b$ » se lit « $+$ $(-b)$ ».",
+					"$${{a}} - {{b}} + {{c}} - {{d}} = \\textcolor{{{color:primary.0}}}{ {{a}} + (-{{b}}) + {{c}} + (-{{d}}) }$$"
+				]
+			},
+			"hint": "Quel signe est écrit devant chaque nombre ?"
+		},
+		{
+			"statement": "Écris ce calcul comme une somme de nombres relatifs, sans le calculer.\n\n$$-{{a}} - {{b}} + {{c}} - {{d}} = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "b!=c", "c!=d", "c!=a+b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}+(-{{b}})+{{c}}+(-{{d}})",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}+{{b}}+{{c}}+{{d}}",
+							"message": "Tu as perdu tous les signes moins : un nombre précédé du signe $-$ est négatif.",
+							"label": "signes perdus"
+						},
+						{
+							"answer": "-{{a}}+(-{{b}})+{{c}}+{{d}}",
+							"message": "Tu as oublié un signe moins : chaque nombre garde le signe écrit devant lui.",
+							"label": "un signe moins oublié"
+						},
+						{
+							"answer": "-{{a}}+(-{{b}})+(-{{c}})+(-{{d}})",
+							"message": "Tu as rendu négatif un nombre positif : seul un nombre précédé du signe $-$ devient négatif.",
+							"label": "signe d'un positif changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui : « $-$ $b$ » se lit « $+$ $(-b)$ ».",
+					"En tête, $-{{a}}$ reste $-{{a}}$.",
+					"$$-{{a}} - {{b}} + {{c}} - {{d}} = \\textcolor{{{color:primary.0}}}{ -{{a}} + (-{{b}}) + {{c}} + (-{{d}}) }$$"
+				]
+			},
+			"hint": "Quel signe est écrit devant chaque nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 7+(-3)+5+(-2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7+(-3)+5+(-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signes perdus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7+3+5+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu tous les signes moins : un nombre précédé du signe $-$ est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : un signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7+(-3)+5+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un signe moins : chaque nombre garde le signe écrit devant lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe d'un positif changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7+(-3)+(-5)+(-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rendu négatif un nombre positif : seul un nombre précédé du signe $-$ devient négatif."
+			}
+		},
+		{
+			"description": "Réponse juste : -4+(-6)+9+(-3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["-4+(-6)+9+(-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signes perdus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["-4+6+9+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu tous les signes moins : un nombre précédé du signe $-$ est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : un signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["-4+(-6)+9+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un signe moins : chaque nombre garde le signe écrit devant lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe d'un positif changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["-4+(-6)+(-9)+(-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rendu négatif un nombre positif : seul un nombre précédé du signe $-$ devient négatif."
+			}
+		},
+		{
+			"description": "Résultat calculé refusé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Recopie refusée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["7-3+5-2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Parenthèses en tête : juste, mais écriture perfectible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["(-4)+(-6)+9+(-3)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			}
+		}
+	]
+}

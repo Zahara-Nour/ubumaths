@@ -1,0 +1,326 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > différences",
+		"point": "5-020"
+	},
+	"title": "Soustraire deux décimaux relatifs",
+	"description": "Calculer x − (−y), (−x) − y, x − y (y > x), décimaux ; erreurs prévues : « − (−) » gardé, signe faux, ordre inversé, addition au lieu de soustraction",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{x}} - (-{{y}}) = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(A+B)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(A-B)/10;d}}",
+							"message": "Soustraire un nombre négatif, c'est ajouter son opposé : « − (−…) » devient « + ».",
+							"label": "« − (−) » gardé en −"
+						},
+						{
+							"answer": "{{eval:-(A+B)/10;d}}",
+							"message": "Tu t'es trompé de signe : soustraire un nombre négatif, c'est ajouter son opposé, qui est positif.",
+							"label": "signe faux"
+						},
+						{
+							"answer": "{{eval:(B-A)/10;d}}",
+							"message": "Tu as changé le signe du premier nombre : seul le nombre soustrait est remplacé par son opposé.",
+							"label": "signe du premier nombre changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soustraire $-{{y}}$, c'est ajouter son opposé ${{y}}$.",
+					"$${{x}} - (-{{y}}) = {{x}} + {{y}} = \\textcolor{{{color:primary.0}}}{ {{eval:(A+B)/10;d}} }$$"
+				]
+			},
+			"hint": "Par quoi remplace-t-on « soustraire un nombre négatif » ?"
+		},
+		{
+			"statement": "$$(-{{x}}) - {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(A+B)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(B-A)/10;d}}",
+							"message": "Tu as ajouté le second nombre au lieu de le soustraire : soustraire un nombre positif, c'est ajouter son opposé, qui est négatif.",
+							"label": "second nombre ajouté"
+						},
+						{
+							"answer": "{{eval:(A+B)/10;d}}",
+							"message": "Tu as oublié le signe moins : le premier nombre est négatif.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "{{eval:(A-B)/10;d}}",
+							"message": "Tu as soustrait les distances à zéro : en écrivant l'addition de l'opposé, tu obtiens deux nombres négatifs, dont on ajoute les distances.",
+							"label": "distances soustraites"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soustraire ${{y}}$, c'est ajouter son opposé $-{{y}}$.",
+					"Deux nombres négatifs : on ajoute leurs distances à zéro et on garde le signe $-$.",
+					"$$(-{{x}}) - {{y}} = (-{{x}}) + (-{{y}}) = \\textcolor{{{color:primary.0}}}{ {{eval:-(A+B)/10;d}} }$$"
+				]
+			},
+			"hint": "Écris la soustraction comme l'addition de l'opposé."
+		},
+		{
+			"statement": "$${{x}} - {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "B>A"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(A-B)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(B-A)/10;d}}",
+							"message": "Tu as inversé l'ordre de la soustraction : le résultat est négatif, car on enlève le plus grand nombre.",
+							"label": "ordre inversé"
+						},
+						{
+							"answer": "{{eval:(A+B)/10;d}}",
+							"message": "Tu as ajouté au lieu de soustraire : soustraire un nombre, c'est ajouter son opposé.",
+							"label": "addition au lieu de soustraction"
+						},
+						{
+							"answer": "{{eval:-(A+B)/10;d}}",
+							"message": "Tu as ajouté les distances à zéro : écrit en addition, le calcul a deux nombres de signes contraires, il faut soustraire leurs distances.",
+							"label": "distances ajoutées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soustraire ${{y}}$, c'est ajouter son opposé : ${{x}} - {{y}} = {{x}} + (-{{y}})$.",
+					"$-{{y}}$ est le plus loin de zéro : le résultat est négatif.",
+					"$${{x}} - {{y}} = \\textcolor{{{color:primary.0}}}{ {{eval:(A-B)/10;d}} }$$"
+				]
+			},
+			"hint": "On enlève plus qu'on n'a : le résultat sera-t-il positif ou négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 7,3",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "26"
+			},
+			"answers": ["7,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : « − (−) » gardé en −",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "26"
+			},
+			"answers": ["2,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un nombre négatif, c'est ajouter son opposé : « − (−…) » devient « + »."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "26"
+			},
+			"answers": ["-7,3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : soustraire un nombre négatif, c'est ajouter son opposé, qui est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe du premier nombre changé",
+			"variationIndex": 0,
+			"variables": {
+				"A": "47",
+				"B": "26"
+			},
+			"answers": ["-2,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du premier nombre : seul le nombre soustrait est remplacé par son opposé."
+			}
+		},
+		{
+			"description": "Réponse juste : -5,2",
+			"variationIndex": 1,
+			"variables": {
+				"A": "38",
+				"B": "14"
+			},
+			"answers": ["-5,2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"A": "38",
+				"B": "14"
+			},
+			"answers": ["-2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le second nombre au lieu de le soustraire : soustraire un nombre positif, c'est ajouter son opposé, qui est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "38",
+				"B": "14"
+			},
+			"answers": ["5,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : le premier nombre est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : distances soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"A": "38",
+				"B": "14"
+			},
+			"answers": ["2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les distances à zéro : en écrivant l'addition de l'opposé, tu obtiens deux nombres négatifs, dont on ajoute les distances."
+			}
+		},
+		{
+			"description": "Réponse juste : -3,5",
+			"variationIndex": 2,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["-3,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : ordre inversé",
+			"variationIndex": 2,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["3,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre de la soustraction : le résultat est négatif, car on enlève le plus grand nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : addition au lieu de soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["8,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de soustraire : soustraire un nombre, c'est ajouter son opposé."
+			}
+		},
+		{
+			"description": "Erreur prévue : distances ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["-8,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les distances à zéro : écrit en addition, le calcul a deux nombres de signes contraires, il faut soustraire leurs distances."
+			}
+		}
+	]
+}

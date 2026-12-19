@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > différences",
+		"point": "5-020"
+	},
+	"title": "Cours : soustraire un nombre relatif",
+	"description": "Carte de cours : soustraire, c'est ajouter l'opposé ; 3 − 8 = 3 + (−8) = −5 ; (−2) − (−6) = (−2) + 6 = 4",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment soustrait-on un nombre relatif ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Soustraire un nombre, c'est ajouter son opposé** : $a - b = a + (-b)$.",
+					"$3 - 8 = 3 + (-8) = -5$.",
+					"$(-2) - (-6) = (-2) + 6 = 4$.",
+					"Une fois la soustraction écrite en addition, on applique la règle de l'addition de deux relatifs."
+				]
+			},
+			"hint": "Par quelle opération remplace-t-on une soustraction ?"
+		}
+	],
+	"testSpecs": []
+}

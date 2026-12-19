@@ -1,0 +1,164 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes algébriques",
+		"point": "5-023"
+	},
+	"title": "Méthode : les étapes pour enchaîner additions et soustractions",
+	"description": "Étapes à ranger pour enchaîner additions et soustractions : lire la somme, regrouper positifs et négatifs, calculer chaque groupe, additionner",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}} - {{b}} + {{c}} - {{d}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Lire le calcul comme une somme : ${{a}} + (-{{b}}) + {{c}} + (-{{d}})$.\n- Regrouper les termes positifs d'un côté, les termes négatifs de l'autre.\n- Calculer la somme des positifs et la somme des négatifs.\n- Additionner les deux résultats.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "a!=d", "b!=c", "b!=d", "c!=d", "a+c!=b+d"],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui : on lit une somme de relatifs.",
+					"On regroupe les positifs, ${{a}} + {{c}} = {{eval:a+c}}$, et les négatifs, $(-{{b}}) + (-{{d}}) = -{{eval:b+d}}$.",
+					"$${{eval:a+c}} + (-{{eval:b+d}}) = \\textcolor{{{color:primary.0}}}{ {{eval:a+c-b-d}} }$$"
+				]
+			},
+			"hint": "Que veut dire le signe écrit devant chaque nombre ?"
+		},
+		{
+			"statement": "Pour calculer $-{{a}} + {{b}} - {{c}} + {{d}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Lire le calcul comme une somme : $(-{{a}}) + {{b}} + (-{{c}}) + {{d}}$.\n- Regrouper les termes positifs d'un côté, les termes négatifs de l'autre.\n- Calculer la somme des positifs et la somme des négatifs.\n- Additionner les deux résultats.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "a!=d", "b!=c", "b!=d", "c!=d", "a+c!=b+d"],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui : on lit une somme de relatifs.",
+					"On regroupe les positifs, ${{b}} + {{d}} = {{eval:b+d}}$, et les négatifs, $(-{{a}}) + (-{{c}}) = -{{eval:a+c}}$.",
+					"$${{eval:b+d}} + (-{{eval:a+c}}) = \\textcolor{{{color:primary.0}}}{ {{eval:b+d-a-c}} }$$"
+				]
+			},
+			"hint": "Que veut dire le signe écrit devant chaque nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "9",
+				"d": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

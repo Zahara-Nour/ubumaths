@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-018"
+	},
+	"title": "Cours : vrai ou faux sur la somme de deux relatifs",
+	"description": "Vrai ou faux : somme de deux négatifs négative ; positif + négatif toujours négatif (faux) ; (−a) + b a le signe du plus éloigné de zéro ; (−a) + (−b) = a + b (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La somme de deux nombres négatifs est négative.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux nombres de même signe : on ajoute leurs distances à zéro et on garde ce signe.",
+					"Par exemple $(-{{a}}) + (-{{b}}) = -{{eval:a+b}}$."
+				]
+			},
+			"hint": "Quel signe garde-t-on quand les deux nombres ont le même signe ?"
+		},
+		{
+			"statement": "La somme d'un nombre positif et d'un nombre négatif est toujours négative.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme a le signe du nombre qui a la plus grande distance à zéro.",
+					"Par exemple $(-{{a}}) + {{b}} = {{eval:b-a}}$, qui est positif."
+				]
+			},
+			"hint": "Le signe de la somme dépend-il des distances à zéro ?"
+		},
+		{
+			"statement": "La somme $(-{{a}}) + {{b}}$ a le signe de celui des deux nombres qui a la plus grande distance à zéro.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-{{a}}$ et ${{b}}$ sont de signes contraires : la somme prend le signe de celui qui est le plus loin de zéro.",
+					"$(-{{a}}) + {{b}} = {{eval:b-a}}$."
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ?"
+		},
+		{
+			"statement": "$(-{{a}}) + (-{{b}}) = {{a}} + {{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux nombres négatifs ont une somme négative.",
+					"$(-{{a}}) + (-{{b}}) = -{{eval:a+b}}$, alors que ${{a}} + {{b}} = {{eval:a+b}}$."
+				]
+			},
+			"hint": "Quel est le signe de la somme de deux nombres négatifs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

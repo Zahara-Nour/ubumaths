@@ -4,15 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : phases 0 validées (2026-12-19). Deux agents écrivent le lot dans le worktree (non commité) :
-  `docs/wip/questions/series-5e-relatifs-calculs.py` → `scripts/questions/5e-series-relatifs-calculs/` (21 neufs) ;
-  `…-erreurs.py`, instantané `…-calculs-publies/` → `…-calculs-erreurs/`, lot `relatifs-calculs-erreurs-5` dans
-  `update-published-questions.ts` · **Prochaine action** : voir ce que les agents ont laissé (un `/clear` perd leurs
-  rapports), relancer les contrôles : `question:specs --file` sur chaque JSON (code 0, sans « aucune erreur
-  prévue »), simulations `create-questions` et `update-published-questions`, puis PR du lot · **En attente de
-  David** : rien · **Pièges en cours** : 0 chapitre de classe lié ; 0b491d0e v1 tire des écarts négatifs (corrigé
-  dans le lot d'erreurs) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-calculs`,
-  `feat/series-5e-relatifs-calculs`.
+- **État** : lot écrit et vérifié (21 neufs ; erreurs prévues de 12 publiés), PR du lot ouverte · **Prochaine
+  action** : CI verte → `pnpm pr:merger` ; puis worktree `<sujet>-rangement`, `create-questions --publier` par David,
+  migration de rangement, `update-published-questions --lot relatifs-calculs-erreurs-5 --publier` par David ·
+  **En attente de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-5e-relatifs-calculs`, `feat/series-5e-relatifs-calculs`.
 
 ---
 
@@ -228,3 +224,24 @@ v1) : oui ? Recommandation : oui.
   abc5d417, d5d1f676 (doublon inerte d'une autre erreur de la case) ; `question:specs` 12/12 code 0, plus aucun
   « aucune erreur prévue » (rejoué par la session) ; seuls `expectedErrors` et les specs ajoutées changent ;
   simulation `update-published-questions` : 12 cibles, 67 specs rouges sur le contenu actuel, vertes sur le nouveau.
+
+## Lot des modèles : écriture (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs.py` → `scripts/questions/5e-series-relatifs-calculs/` :
+  **21** modèles, `grades: ['5']`, brouillons, `intent` course/method (rien pour A1 à A5, P1, P2), rangement = nœud du
+  point.
+- Vérifié : 1 413 453 cases parcourues (toutes les saisies, tous les tirages ; A2 v1 par classes de sommes) : aucune
+  erreur égale à la réponse, aucune paire d'erreurs égales, aucune réponse nulle ; `question:specs` 21/21 code 0, specs
+  vertes, aucun « aucune erreur prévue » (rejoué par la session) ; simulation `create-questions` : 21 à créer, 0 déjà
+  en base.
+- Ordres affichés (`ranger-attendus.ts`) : M2, M5 `['2', '0', '1']` (v0, v1) ; M8 `['3', '0', '1', '2']` (v0, v1).
+- A4 : `requiredForm: 'additionOnly'` et `constraints.signs: 'off'`, comme 1b866448 ; specs : résultat calculé et
+  recopie refusés (`bad_form`), `(-4)+…` en tête jugé perfectible (`brackets`).
+- Écarts à la phase 0 : A4 sans `Complète.` (l'énoncé dit la forme exigée : « Écris ce calcul comme une somme de
+  nombres relatifs, sans le calculer. ») ; M3 : piège « les deux plus grands » → « les deux nombres les plus loin de
+  zéro » (en v1, les deux plus grands sont la bonne réponse) ; M4 v1 : piège « enlever les parenthèses » → « le calcul
+  est impossible » (pas de parenthèses dans $a - b$) ; M8 : « ajouter les positifs / les négatifs » pouvaient
+  s'échanger, devenus « regrouper ; calculer chaque groupe » ; C6 v0 écrit `${{a}} + {-}{{b}}$` (le moteur réécrivait
+  `a + -b` en `a + (-b)`) ; M2 : dernière étape « écrire le résultat avec le signe… » (soustraire et mettre le signe
+  pouvaient s'échanger) ; P1 v1 : l'erreur « remontée jusqu'à zéro seulement » ($x$) remplacée par « nouveau solde
+  recopié » ($y$), plus vraisemblable.

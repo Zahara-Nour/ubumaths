@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-018"
+	},
+	"title": "Méthode : additionner deux relatifs, que fait-on ?",
+	"description": "Choix : la démarche pour (−x) + y (négatif plus loin de 0, positif plus loin) et (−x) + (−y), décimaux ; pièges : l'autre opération sur les distances, le mauvais signe, le signe du premier nombre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{x}}) + {{y}}$, que fais-tu ?\n\n```choix\n- Je soustrais les distances à zéro, ${{x}} - {{y}}$, et je mets le signe $-$.\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je mets le signe $-$.\n- Je soustrais les distances à zéro, ${{x}} - {{y}}$, et je mets le signe $+$.\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je mets le signe $+$.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A>B"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{x}}$ et ${{y}}$ sont de signes contraires : on soustrait leurs distances à zéro.",
+					"$-{{x}}$ est le plus loin de zéro : la somme a son signe, $-$."
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ? Lequel est le plus loin de zéro ?"
+		},
+		{
+			"statement": "Pour calculer $(-{{x}}) + {{y}}$, que fais-tu ?\n\n```choix\n- Je soustrais les distances à zéro, ${{y}} - {{x}}$, et je mets le signe $+$.\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je mets le signe $+$.\n- Je soustrais les distances à zéro, ${{y}} - {{x}}$, et je mets le signe $-$ du premier nombre.\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je mets le signe $-$.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "B>A"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{x}}$ et ${{y}}$ sont de signes contraires : on soustrait leurs distances à zéro.",
+					"${{y}}$ est le plus loin de zéro : la somme a son signe, $+$. Le premier nombre ne décide pas du signe."
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ? Lequel est le plus loin de zéro ?"
+		},
+		{
+			"statement": "Pour calculer $(-{{x}}) + (-{{y}})$, que fais-tu ?\n\n```choix\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je garde le signe $-$.\n- Je soustrais les distances à zéro et je garde le signe $-$.\n- J'ajoute les distances à zéro, ${{x}} + {{y}}$, et je mets le signe $+$.\n- Je soustrais les distances à zéro et je mets le signe $+$.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{x}}$ et $-{{y}}$ ont le même signe : on ajoute leurs distances à zéro.",
+					"Ils sont tous les deux négatifs : la somme garde le signe $-$."
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "soustraire, signe −",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter, signe −",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire, signe +",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter, signe +",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "soustraire, signe +",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter, signe +",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe du premier",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter, signe −",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ajouter, signe −",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire, signe −",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter, signe +",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire, signe +",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
