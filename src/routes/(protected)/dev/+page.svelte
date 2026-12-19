@@ -42,6 +42,12 @@
 			description: 'Le composant de roue de tirage au sort.'
 		},
 		{
+			href: '/dev/czar-demo',
+			title: 'Démonstration du Czar',
+			description:
+				'La Bataille contre le Czar au tableau, avec des élèves imaginaires : sons et effets, sans compte d’élève.'
+		},
+		{
 			href: '/dev/champ-math',
 			title: 'Champ de saisie MathLive',
 			description: 'Le champ mathématique, ses options et ce qu’il produit.'

@@ -7,7 +7,8 @@
 	difficiles. Jamais un prénom, jamais une erreur montrée. Phase 0 de la PR 4
 	validée par David le 2026-12-13 (docs/wip/boss-progress.md). Ambiance sonore
 	(tambours, coups, tonnerre, tic-tac, fanfare ou ricanement) : czar-sounds.ts,
-	czar-audio.ts ; même réglage « Son » que le Grand Prix (docs/archive/czar-son-progress.md).
+	czar-audio.ts, réunis dans czar-board-sound.ts (partagé avec la démonstration
+	/dev/czar-demo) ; même réglage « Son » que le Grand Prix (docs/archive/czar-son-progress.md).
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
@@ -32,14 +33,8 @@
 		type Boom
 	} from '#lib/czar/display.ts';
 	import { openCzarChannel } from '#lib/czar/czar-channel.ts';
-	import { createCzarAudio, type CzarAudio } from '#lib/czar/czar-audio.ts';
-	import { ambienceOf, createCzarSoundDirector } from '#lib/czar/czar-sounds.ts';
-	// Un seul réglage « Son » pour les deux jeux du tableau (phase 0 du 2026-12-19)
-	import {
-		browserStorage,
-		readSoundEnabled,
-		writeSoundEnabled
-	} from '#lib/grand-prix/race-sounds.ts';
+	import { ambienceOf } from '#lib/czar/czar-sounds.ts';
+	import { createCzarBoardSound } from '#lib/czar/czar-board-sound.ts';
 	import { CZAR_GRACE_SECONDS, type CzarResult } from '#lib/czar/rules.ts';
 	import type { CzarBoard } from '#lib/server/czar/battle.ts';
 	import type { PageData } from './$types';
@@ -54,7 +49,7 @@
 	const MAX_BOOMS = 12;
 	/** Fin constatée par la relecture : elle ne sonne que si elle vient d'arriver */
 	const RECENT_FINISH_MS = 15_000;
-	const soundDirector = createCzarSoundDirector();
+	const sound = createCzarBoardSound();
 
 	let { data }: { data: PageData } = $props();
 
@@ -81,7 +76,6 @@
 	let boardElement = $state<HTMLElement>();
 	/** Son du tableau : actif par défaut, réglage retenu (localStorage) */
 	let soundEnabled = $state(true);
-	let audio: CzarAudio | null = null;
 	/** Minuteurs d'animation, annulés au démontage */
 	const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -125,7 +119,7 @@
 		// « 3 » tout de suite : le fond ne démarre pas avant le compte à rebours
 		countdown = COUNTDOWN[0];
 		playCountdown();
-		audio?.play(soundDirector.start());
+		sound.start();
 	}
 
 	function onHit(hp: number) {
@@ -144,8 +138,7 @@
 			star: Math.random() < 0.5
 		};
 		booms = [...booms, boom].slice(-MAX_BOOMS);
-		audio?.play(soundDirector.hit(boom.star, Date.now()));
-		audio?.play(soundDirector.threshold(before, hp, board.maxHp));
+		sound.hit(boom.star, before, hp, board.maxHp);
 		later(() => (booms = booms.filter((b) => b.id !== boom.id)), BOOM_MS);
 	}
 
@@ -165,8 +158,7 @@
 
 	/** Fin de la bataille : les sons en attente (compte à rebours) se taisent, puis la fin sonne */
 	function soundFinish(result: CzarResult) {
-		audio?.cancelPending();
-		audio?.play(soundDirector.finish(result));
+		sound.finish(result);
 	}
 
 	/** Fin toute récente : une page rouverte longtemps après la fin ne ricane pas */
@@ -215,7 +207,7 @@
 			board.maxHp !== null &&
 			board.hp < hpBefore
 		) {
-			audio?.play(soundDirector.threshold(hpBefore, board.hp, board.maxHp));
+			sound.threshold(hpBefore, board.hp, board.maxHp);
 		}
 	}
 
@@ -236,14 +228,11 @@
 	}
 
 	function toggleSound() {
-		soundEnabled = !soundEnabled;
-		writeSoundEnabled(browserStorage(), soundEnabled);
-		audio?.unlock();
-		audio?.setEnabled(soundEnabled);
+		soundEnabled = sound.toggle();
 	}
 
 	async function start() {
-		audio?.unlock();
+		sound.unlock();
 		const body = await post('/start');
 		if (
 			body &&
@@ -293,7 +282,7 @@
 		now = Date.now();
 		// Tic-tac des dernières secondes, après le compte à rebours
 		if (board.status === 'running' && board.endsAt && countdown === null && !abandoned) {
-			audio?.play(soundDirector.clock(secondsLeft(board.endsAt, now)));
+			sound.clock(secondsLeft(board.endsAt, now));
 		}
 		// Sablier vide : le serveur termine la bataille à la relecture (+ 2 s de tolérance)
 		if (
@@ -308,7 +297,7 @@
 	}
 
 	function onFighterJoined(count: number) {
-		if (count > board.fighterCount) audio?.play(soundDirector.joined(Date.now()));
+		if (count > board.fighterCount) sound.joined();
 		board.fighterCount = Math.max(board.fighterCount, count);
 	}
 
@@ -319,23 +308,16 @@
 			: ambienceOf(board.status, board.hp, board.maxHp, countdown)
 	);
 	$effect(() => {
-		const value = ambience;
-		audio?.setAmbience(value);
+		sound.setAmbience(ambience);
 	});
 	// Bataille abandonnée pendant le compte à rebours : les sons en attente se taisent
 	$effect(() => {
-		if (abandoned) audio?.cancelPending();
+		if (abandoned) sound.silence();
 	});
 
 	onMount(() => {
-		soundEnabled = readSoundEnabled(browserStorage());
-		audio = createCzarAudio();
-		audio.setEnabled(soundEnabled);
-		audio.setAmbience(ambience);
-		// Page rechargée en pleine bataille : le premier clic, quel qu'il soit, rend le son
-		const unlockAudio = () => audio?.unlock();
-		window.addEventListener('pointerdown', unlockAudio);
-		window.addEventListener('keydown', unlockAudio);
+		// Réglage « Son » lu ; le premier clic, quel qu'il soit, rend le son (page rechargée)
+		soundEnabled = sound.mount(window);
 		let leave: (() => void) | null = null;
 		let closed = false;
 		openCzarChannel(page.data.supabase, data.userId, board.battleId, {
@@ -376,10 +358,7 @@
 			timers.clear();
 			document.removeEventListener('visibilitychange', onVisible);
 			window.removeEventListener('online', onOnline);
-			window.removeEventListener('pointerdown', unlockAudio);
-			window.removeEventListener('keydown', unlockAudio);
-			audio?.dispose();
-			audio = null;
+			sound.unmount();
 		};
 	});
 </script>
