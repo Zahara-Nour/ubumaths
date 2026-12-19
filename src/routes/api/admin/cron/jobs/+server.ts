@@ -6,7 +6,7 @@
  *
  * Query params:
  * - job_name: Filter by job name (optional)
- * - status: all|running|success|failed|timeout (default: all)
+ * - status: all|running|success|partial|failed|timeout (default: all)
  * - period: 24h|7d|30d (default: 7d)
  * - limit: 1-100 (default: 50)
  * - offset: pagination offset (default: 0)
@@ -15,7 +15,12 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
-import { cronJobsQuerySchema, type CronJobsResponse } from '#lib/server/validation/cron.ts';
+import {
+	cronJobsQuerySchema,
+	type CronJobStatus,
+	type CronJobsResponse
+} from '#lib/server/validation/cron.ts';
+import { isCronJobFailure } from '#lib/config/cron-jobs.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/cron/jobs/+server');
@@ -92,8 +97,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		// Calculate stats
 		const totalRuns = statsData?.length ?? 0;
 		const successCount = statsData?.filter((j) => j.status === 'success').length ?? 0;
-		const failedCount =
-			statsData?.filter((j) => j.status === 'failed' || j.status === 'timeout').length ?? 0;
+		const failedCount = statsData?.filter((j) => isCronJobFailure(j.status)).length ?? 0;
 
 		const executionTimes =
 			statsData
@@ -109,7 +113,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			jobs: (jobs ?? []).map((job) => ({
 				id: job.id,
 				job_name: job.job_name,
-				status: job.status as 'running' | 'success' | 'failed' | 'timeout',
+				status: job.status as CronJobStatus,
 				started_at: job.started_at,
 				completed_at: job.completed_at,
 				execution_time_ms: job.execution_time_ms,

@@ -12,7 +12,8 @@ import type { Database } from '#lib/types/database.ts';
 import {
 	signBugReportScreenshots,
 	signBugReportScreenshot,
-	DISPLAY_SIGNED_URL_TTL
+	DISPLAY_SIGNED_URL_TTL,
+	EXPORT_SIGNED_URL_TTL
 } from '../bug-report-screenshots';
 
 // ----------------------------------------------------------------------------
@@ -92,9 +93,13 @@ describe('signBugReportScreenshots', () => {
 	it('honors a custom expiry (e.g. export TTL)', async () => {
 		const reports = [{ screenshot_path: 'uid/report/1.png', screenshot_url: null }];
 
-		await signBugReportScreenshots(supabase, reports, 604800);
+		await signBugReportScreenshots(supabase, reports, EXPORT_SIGNED_URL_TTL);
 
-		expect(createSignedUrl).toHaveBeenCalledWith('uid/report/1.png', 604800);
+		expect(createSignedUrl).toHaveBeenCalledWith('uid/report/1.png', EXPORT_SIGNED_URL_TTL);
+	});
+
+	it('le lien de l’export vaut 1 jour (écart D48)', () => {
+		expect(EXPORT_SIGNED_URL_TTL).toBe(24 * 60 * 60);
 	});
 });
 

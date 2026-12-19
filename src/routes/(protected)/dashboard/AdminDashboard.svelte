@@ -499,6 +499,12 @@
 													>
 														Échoué
 													</span>
+												{:else if job.status === 'partial'}
+													<span
+														class="inline-flex items-center rounded-full bg-destructive/10 px-2.5 py-0.5 text-xs font-medium text-destructive"
+													>
+														Partielle
+													</span>
 												{:else if job.status === 'running'}
 													<span
 														class="inline-flex items-center rounded-full bg-warning/10 px-2.5 py-0.5 text-xs font-medium text-warning"

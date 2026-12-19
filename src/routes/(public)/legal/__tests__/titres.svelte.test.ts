@@ -54,7 +54,12 @@ describe('confidentialité : durées de conservation appliquées', () => {
 	it.each([
 		['Profil utilisateur (élève)', 'Supprimé après 5 ans sans activité'],
 		['Conversations avec le tuteur IA', '1 an après le dernier message'],
-		['Préinscriptions non activées', '1 an']
+		['Préinscriptions non activées', '1 an'],
+		// D48 (décision de David, 2026-12-19) : tâche hebdomadaire bug-reports-retention.
+		[
+			"Signalements de bug (et leur capture d'écran)",
+			'90 jours après leur traitement, 1 an au plus après leur envoi'
+		]
 	])('%s : %s', async (type, duree) => {
 		const screen = await render(Confidentialite);
 		await expect

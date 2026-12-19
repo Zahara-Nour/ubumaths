@@ -11,6 +11,9 @@ couvre:
   - 'src/routes/(public)/legal/**'
   - 'supabase/migrations/*_security_rgpd_erasure.sql'
   - 'supabase/migrations/*_suppression_compte_art17.sql'
+  - 'supabase/migrations/*_purges_conformite.sql'
+  - src/lib/server/bug-reports-retention.ts
+  - 'src/routes/api/cron/bug-reports-retention/**'
 verifie: 2026-12-08
 ---
 
@@ -381,13 +384,23 @@ _Vérifié le 2026-12-08._
 
 > **Amelioration 2026-01-15** : Implementation de la politique de retention via pg_cron. Job hebdomadaire `rgpd-retention-cleanup` (dimanche 03:00 UTC) nettoie automatiquement les donnees expirees. Audit complet dans `background_job_runs` avec compteurs par table pour preuve de conformite. Messages en HARD delete (pas soft delete) conformement a l'Art. 17.
 >
-> Limites de cette preuve (code actuel, `20261121205833_mesures_web_vitals.sql`) : le passage
-> `retention_cleanup` compte les huit purges de tables (journaux d'erreurs, présence, amitiés,
-> messages, messages privés, `audit_logs`, `error_occurrences`, `background_job_runs`) et se note
-> `success` dès qu'**une** d'elles réussit ; `run_retention_c11`, `purge_trace_answers` et
-> `purge_web_vital_samples` ont chacune leur propre ligne (`retention_c11`, `trace_answers_purge`,
-> `web_vital_samples_purge`). Et `background_job_runs` est lui-même purgé à **7 jours** : la preuve
-> ne dure qu'une semaine.
+> Preuve (code actuel, `20261218235423_purges_conformite.sql`, écart D51, 2026-12-19) : le
+> passage `retention_cleanup` suit ses douze étapes (`run_retention_c11`, `purge_trace_answers`,
+> `purge_web_vital_samples`, puis journaux d'erreurs, présence, amitiés, messages, messages
+> privés, `audit_logs`, `error_occurrences`, `background_job_runs`, `account_deletion_audit`) et
+> se note `success` si toutes réussissent, **`partial`** si une au moins échoue et une au moins
+> réussit (compté avec les échecs dans la page admin des tâches), `failed` sinon ; chaque étape a
+> son `*_success` dans les métadonnées. `background_job_runs` est gardé **1 an** : la preuve dure
+> une année.
+
+- `bug_reports` (signalements) et leur capture d'écran : **90 jours après leur traitement**
+  (`resolved_at` : résolu, ne sera pas corrigé, doublon ; remis à zéro à la réouverture), **1 an au
+  plus après leur envoi** (écart D48, 2026-12-19). Tâche Vercel hebdomadaire
+  `/api/cron/bug-reports-retention` (`src/lib/server/bug-reports-retention.ts`) : liste par
+  `list_expired_bug_reports` (serveur seul), qui rend aussi tous les fichiers du dossier
+  `<auteur>/<rapport>/` (ancienne capture restée, dépôts directs de l'élève) ; fichiers retirés
+  d'abord, signalement effacé ensuite ; un fichier qui résiste garde le signalement, repris la
+  semaine suivante (passage `partial`). Le lien signé de la capture dans l'export d'un rapport vaut 1 jour.
 
 _Vérifié le 2026-12-08._
 
@@ -676,7 +689,7 @@ _Vérifié le 2026-12-08._
 
 **Implementation** : `run_cleanup_expired_data()` (créée par
 `supabase/migrations_archive/20260115100000_pg_cron_rgpd_retention_cleanup.sql`, dernière
-définition : `supabase/migrations/20261121205833_mesures_web_vitals.sql`), lancée par le job
+définition : `supabase/migrations/20261218235423_purges_conformite.sql`), lancée par le job
 pg_cron `rgpd-retention-cleanup` (`0 3 * * 0`, dimanche 03:00 UTC). L'extrait SQL de janvier
 (rétention pédagogique « 5 ans + inactif 2 ans », `student_attempts`, `student_progress`) ne
 correspond plus au code et a été retiré. Ordre actuel :
@@ -685,8 +698,11 @@ correspond plus au code et a été retiré. Ordre actuel :
    son échec n'arrête pas la suite) ;
 2. `error_logs` 30 j (toutes) ; `user_presence` 30 j ; `friendships` refusées 2 ans ; `messages`
    3 ans et `private_messages` 3 ans (HARD delete) ; `audit_logs` 60 j ; `error_occurrences` 30 j ;
-   `background_job_runs` 7 j ;
-3. compteurs par table dans `background_job_runs` (job `retention_cleanup`).
+   `background_job_runs` 1 an ; `account_deletion_audit` 1 an (`cleanup_account_deletion_audit`),
+   sauf les lignes dont les fichiers ne sont pas encore retirés du stockage (`storage_removed_at`
+   nul et `cleanup_result.storage_paths` non vide : la seule liste de ce qui reste à retirer) ;
+3. compteurs par table dans `background_job_runs` (job `retention_cleanup`), statut `success`,
+   `partial` (une étape au moins en échec) ou `failed`.
 
 **Verification** :
 
@@ -775,12 +791,15 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
 - sans identifiant, les lignes dont la clé étrangère est en `SET NULL` (`error_logs.user_id`,
   `audit_logs.user_id`, `message_moderation_logs.student_id`…) — mais `error_logs.request_body`,
   `message_moderation_logs.reason` gardent leur texte ;
-- **`audit_logs` garde des copies du profil** (`new_values` : la ligne entière à l'INSERT — e-mail,
-  nom, prénom —, les seules clés modifiées aux UPDATE) sous `record_id` = l'identifiant de l'élève,
-  sans clé étrangère, jusqu'à la purge à 60 jours : `delete_user_account` n'y touche pas ;
-- `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail, IP, navigateur, sans durée de
-  conservation appliquée (`cleanup_account_deletion_audit()`, 1 an, existe mais aucune purge ni
-  migration ne l'appelle ; job pg_cron éventuel non vérifié le 2026-12-08).
+- ~~`audit_logs` garde des copies du profil~~ **corrigé (écart D50, 2026-12-19,
+  `20261218235423`)** : `delete_user_account` vide `old_values`, `new_values`, `ip_address` et
+  `user_agent` des lignes de l'élève (ce qu'il a fait, son profil quel que soit l'auteur, les
+  lignes qui le nomment par `student_id`, ses lignes d'exercices) ; date, action, table, auteur et
+  ligne visée restent jusqu'à la purge à 60 jours. Les lignes écrites ensuite par l'effacement et
+  la cascade sont des `DELETE`, déjà sans valeurs ;
+- `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail, IP, navigateur ; purgée à
+  **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à
+  retirer du stockage.
 
 _Vérifié le 2026-12-08._
 
