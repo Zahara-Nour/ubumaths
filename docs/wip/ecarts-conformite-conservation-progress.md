@@ -8,16 +8,17 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : #4261 mergée (L175, C61 clos ; L214, L215 inscrits). D48, D50, D51 : décisions et
-  comportements validés par David le 2026-12-19 (section « Décisions » plus bas). PR 2 en cours
-  sur `fix/ecarts-conformite-purges`.
-- **Prochaine action** : migration + tâche planifiée + page admin + confidentialité, tests
-  d'intégration rouges d'abord ; revues `code-reviewer` + `security-auditor`.
-- **En attente de David** : « oui » explicite avant `db:migrate` (migration qui efface).
-- **Pièges** : le SQL ne peut pas effacer le stockage (`protect_objects_delete`) : captures
-  effacées côté serveur ; une ligne d'`account_deletion_audit` à `storage_removed_at` nul est la
-  liste des fichiers encore à retirer, ne jamais la purger ; statut `partial` absent de la
-  contrainte de `background_job_runs`.
+- **État** : #4261 mergée (L175, C61 clos). PR 2 (D48, D50, D51) ouverte sur
+  `fix/ecarts-conformite-purges` : migration `20261218235423_purges_conformite.sql`, tâche
+  `bug-reports-retention`, statut `partial`, confidentialité v1.7. Revues faites
+  (`code-reviewer` Opus, `security-auditor`) : rien de bloquant après correction du dossier des
+  signalements. Rendu vu à l'écran (page admin des tâches, confidentialité).
+- **Prochaine action** : CI verte → merge ; puis `db:migrate` **seulement après le « oui » de
+  David** (la migration efface) ; barrer D48, D50, D51 ; clore le lot (étape 7 de la skill).
+- **En attente de David** : « oui » pour `db:migrate`. La tâche Vercel ne tourne qu'après
+  `deploy:prod`.
+- **Pièges** : `list_expired_bug_reports` doit exister en prod avant que la route tourne
+  (migrer avant le `deploy:prod`) ; lignes `failed` d'`account_deletion_audit` gardées (L217).
 - **Worktree** : `../ubumaths-wt-ecarts-conformite-conservation`, branche
   `fix/ecarts-conformite-purges`.
 
@@ -56,3 +57,7 @@ status: en cours
   `/cahier/<jeton>` non masqués).
 - #4261 mergée ; L175, C61 barrés au registre ; L214, L215 inscrits.
 - Phase 0 de D48, D50, D51 validée par David (deux fois : recommandations, puis comportements).
+- PR 2 codée par un agent (Opus), tests d'intégration rouges puis verts (19). Revues :
+  `security-auditor` rien de bloquant (L217, L218 inscrits) ; `code-reviewer` : dossier entier
+  des signalements à vider (corrigé), L219 (run_cleanup_all « partial »), L220 (balayage
+  d'audit_logs sans index) inscrits. Page de confidentialité passée en v1.7.
