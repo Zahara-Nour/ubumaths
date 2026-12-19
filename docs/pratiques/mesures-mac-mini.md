@@ -17,6 +17,64 @@ verifie: 2026-12-08
 > (voir le Journal) : les commandes et règles ci-dessous sont celles de l'époque, gardées comme méthode
 > pour remesurer ; le Journal en bas porte les chiffres.
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc raconte comment on a revu les règles de prudence de la machine de travail quand
+David est passé d'un portable à 8 Go de mémoire à un Mac mini à 24 Go, le 2026-09-29. Sur le
+portable, les grosses vérifications (contrôle complet des types, construction du site, relecture
+complète du code) faisaient saturer la machine : elles étaient interdites en local et laissées
+aux machines de vérification en ligne. Avant d'assouplir ces interdits, Claude a mesuré ce que
+chaque commande coûte vraiment sur le Mac mini.
+
+La doc garde la méthode, pour pouvoir remesurer un jour (nouvelle machine, projet plus gros),
+et les chiffres du 2026-09-29 dans son Journal.
+
+Exemple : le contrôle complet des types, interdit sur le portable, a pris 82 secondes sur le
+Mac mini, sans que la machine ait eu à déborder sur le disque. Il est désormais permis en local.
+
+### Comment s'en servir
+
+**David** :
+
+- décide règle par règle ce qu'on garde, assouplit ou retire, au vu des mesures ; une
+  recommandation de Claude ne vaut pas décision.
+
+**Claude** :
+
+- s'il faut remesurer, suit les trois temps de la doc : mesurer sans rien changer, rapporter à
+  David avec les conditions de chaque mesure (ce qui tournait à côté), puis appliquer ce qu'il
+  a décidé ;
+- au quotidien, respecte la règle qui en est sortie : **une seule grosse commande à la fois sur
+  la machine**. Si une autre session en fait déjà tourner une, la commande refuse de démarrer et
+  dit qui la tient : on attend.
+
+### Les décisions et pourquoi
+
+- **Mesurer avant de changer une règle** : les interdits avaient été fixés pour 8 Go ; les
+  lever à l'aveugle risquait de rendre la machine inutilisable pendant que David travaille.
+- **Grosses commandes permises en local, une à la fois** (David, 2026-09-29) : seule, chacune
+  tient largement (moins de 6 Go) ; à plusieurs, elles se ralentissent et se gênent. Un verrou
+  commun à toutes les sessions l'impose.
+- **Deux façons de contrôler les types restent déconseillées** : elles plantent même sur le Mac
+  mini, non par manque de mémoire, mais parce que l'outil se fixe lui-même une limite trop
+  basse (environ 4 Go). Les commandes du projet sont réglées pour l'éviter.
+- **La relecture rapide du code avant chaque envoi est gardée**, pour sa durée (quelques
+  secondes, contre environ 9 minutes pour la relecture complète), et non plus pour la mémoire.
+- **Les sessions d'aide (agents) n'ont droit qu'aux petites vérifications** : les grosses
+  restent à la session principale, pour qu'elles ne s'empilent pas.
+
+### Ce qu'on pourrait améliorer
+
+- **Les chiffres datent du 2026-09-29** et n'ont pas été remesurés : depuis, le contrôle
+  quotidien des types a changé de moteur (le 2026-10-10, de 44 à environ 18 secondes) et le
+  projet a grossi ; le tableau du Journal ne dit plus les durées d'aujourd'hui.
+- **Le « pic de mémoire totale » surestime** : il additionne la mémoire de chaque programme et
+  compte plusieurs fois celle qu'ils partagent. Un relevé plus juste n'a pas été cherché.
+- **Les commandes de la méthode sont celles de l'époque** : certaines options n'existent plus ;
+  qui remesure doit d'abord les remettre à jour.
+
 ## Principe
 
 1. **Mesurer d'abord**, sans rien changer aux règles ni aux scripts.
