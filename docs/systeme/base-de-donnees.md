@@ -1156,7 +1156,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1240,6 +1240,17 @@ sur 24 heures glissantes**, coupé au plafond, libellé « Descente : victoire c
 en combat sont des traces au lieu `descente`, que la policy d'insertion de l'élève refuse ; le
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
+Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
+type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
+contraintes de `daily_game_rewards` et `weekly_best_rewards`, libellés « Comptes de Mère Ubu : … »
+du journal et du message de fin de semaine). `comptes_daily_wins` garde les Comptes du jour
+réussis (élève, `played_on` = date de Paris, une ligne par jour) : lisible par **l'élève seul**
+(policy SELECT sur `auth.uid()`), écrite par le serveur seul (client service, aucune policy
+d'écriture, `authenticated` en SELECT seul, `anon` sans droit), cascade depuis `profiles`, dans
+l'export RGPD. La même migration ferme une course de `credit_daily_game_reward` (tous les jeux) :
+verrou consultatif par élève, jeu et jour avant de chercher la première victoire du jour. Le
+classement se lit, comme celui des énigmes, par tout compte connecté de l'école (prof compris).
+Test : `tests/integration/comptes-mere-ubu.test.ts`.
 `student_last_visits` (migration `20261021210000`) garde le jour UTC du dernier passage de l'élève
 (dernière page vue hors API, `studentPresenceHandle`) et, depuis la migration `20261022100000`, le
 jour du retour à fêter (`welcome_back_on`), pour le Palotin triste après une longue absence. Lisible
@@ -1254,7 +1265,10 @@ depuis `profiles`. Test : `tests/integration/palotin-dernier-passage.test.ts`.
 Le solde vit dans `profiles.gidouilles` / `vip_cards`. L'élève lit ses propres traces, le professeur
 celles de tous les élèves ; les classements passent par `game_leaderboard`, borné à l'école
 (énigmes : `riddle_school_leaderboard` : rang, identifiant, prénom, gidouilles et nombre d'énigmes réussies, des
-seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800`).
+seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
+`comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
+Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
+`20261219210445`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
@@ -1376,7 +1390,7 @@ depuis 30 jours et les invitations expirées, chaque nuit : étape 6 de `run_cle
 `20261219155650` ; run noté `failed` si elle échoue. Question d'accès tranchée par David le
 2026-12-19. Le serveur du duel : [jeux-et-economie.md](jeux-et-economie.md#le-polonais-masqué).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 ### Google Classroom
 

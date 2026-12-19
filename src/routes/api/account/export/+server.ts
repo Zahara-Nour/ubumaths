@@ -93,6 +93,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			mathouxResult,
 			mathouDecorationsResult,
 			avatarsResult,
+			comptesDuJourResult,
 			beastsResult,
 			combatMovesResult,
 			buddyResult,
@@ -248,6 +249,14 @@ export const GET: RequestHandler = async ({ locals }) => {
 				.select('avatar_key, price_paid, purchased_at')
 				.eq('student_id', userId),
 
+			// Jeux — Les Comptes de Mère Ubu : Comptes du jour réussis (lisibles par l'élève
+			// seul ; un par jour au plus)
+			supabase
+				.from('comptes_daily_wins')
+				.select('played_on, created_at')
+				.eq('student_id', userId)
+				.order('played_on'),
+
 			// Jeux — La Descente de la Vistule : Bêtes de l'élève (vivantes, reparties,
 			// vaincues : le carnet), lisibles par lui seul
 			readAllPages((from, to) =>
@@ -313,6 +322,10 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 		if (avatarsResult.error) {
 			throw new Error(`student_avatars illisible : ${avatarsResult.error.message}`);
+		}
+
+		if (comptesDuJourResult.error) {
+			throw new Error(`comptes_daily_wins illisible : ${comptesDuJourResult.error.message}`);
 		}
 
 		if (beastsResult.error) {
@@ -419,6 +432,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 				mathoux: mathouxResult.data || [],
 				mathou_decorations: mathouDecorationsResult.data || [],
 				avatars: avatarsResult.data || [],
+				comptes_du_jour: comptesDuJourResult.data || [],
 				descente: {
 					beasts: beastsResult.data,
 					combat_moves: combatMovesResult.data
