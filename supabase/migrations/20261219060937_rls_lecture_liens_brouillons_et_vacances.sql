@@ -39,7 +39,9 @@
 -- ROLLBACK :
 --   alter policy "question_template_points_read_authenticated"
 --     on public.question_template_points using (true);
---   grant all on table public.school_holidays to anon;
+--   -- Pas de TRUNCATE : retiré à anon par 20260910160000, il contourne la RLS.
+--   grant select, insert, update, delete, references, trigger
+--     on table public.school_holidays to anon;
 --   alter policy "Admins can create school holidays" on public.school_holidays to public;
 --   alter policy "Admins can manage school holidays" on public.school_holidays to public;
 -- ============================================================================

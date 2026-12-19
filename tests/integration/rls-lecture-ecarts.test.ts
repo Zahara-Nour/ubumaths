@@ -202,6 +202,16 @@ describe('question_template_points : lecture des liens selon le statut du modèl
 		}
 	});
 
+	it("par un embed depuis le point, l'élève ne voit pas non plus le lien du brouillon", async () => {
+		const { data, error } = await eleve
+			.from('curriculum_points')
+			.select('id, question_template_points(template_id)')
+			.eq('id', pointId)
+			.in('question_template_points.template_id', TEMPLATE_IDS);
+		expect(error).toBeNull();
+		expect(data?.[0]?.question_template_points.map((l) => l.template_id)).toEqual([PUBLISHED_ID]);
+	});
+
 	it('le visiteur anonyme lit toujours le lien publié seulement', async () => {
 		expect(await liensLus(anonClient())).toEqual([PUBLISHED_ID]);
 	});
@@ -279,6 +289,25 @@ describe('school_holidays : droits et écriture', () => {
 			.eq('school_year_id', anneeId)
 			.select('id');
 		expect(modifiees ?? []).toEqual([]);
+		expect(await vacancesEnBase()).toEqual(['Vacances ZZ']);
+	});
+
+	it("ni l'élève ni le prof ne renomment ou ne suppriment des vacances", async () => {
+		for (const client of [eleve, prof]) {
+			const { data: renommees } = await client
+				.from('school_holidays')
+				.update({ name: 'Renommées' })
+				.eq('school_year_id', anneeId)
+				.select('id');
+			expect(renommees ?? []).toEqual([]);
+
+			const { data: supprimees } = await client
+				.from('school_holidays')
+				.delete()
+				.eq('school_year_id', anneeId)
+				.select('id');
+			expect(supprimees ?? []).toEqual([]);
+		}
 		expect(await vacancesEnBase()).toEqual(['Vacances ZZ']);
 	});
 
