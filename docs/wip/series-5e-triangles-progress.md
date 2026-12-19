@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : lot écrit, PR #4308 ouverte._
+_Mis à jour le 2026-12-19 : PR #4308 mergée, worktree de rangement ouvert._
 
-- **État** : lot écrit (33 modèles, specs vertes ; lot `triangles-erreurs-5` simulé), PR #4308 en CI ·
-  **Prochaine action** : après le merge, worktree `series-5e-triangles-rangement` ; David y crée les brouillons
-  (`create-questions --dir <worktree>/scripts/questions/5e-series-triangles --publier`), puis migration de
-  rangement `--nom 5_series_triangles` · **En attente de David** : rien tant que la CI tourne · **Pièges** :
-  `update-published-questions --lot triangles-erreurs-5 --publier` se lance depuis le dépôt principal une fois
-  mergé ; la tortue G1 et les étapes à ranger se voient dans l'aperçu admin, pas la page à cocher ·
-  **Worktree** : `ubumaths-wt-series-5e-triangles` (retiré par `pr:merger`).
+- **État** : lot mergé (PR #4308) · **Prochaine action** : David crée les 33 brouillons en prod depuis le worktree
+  de rangement, puis `migration-rangement.ts --nom 5_series_triangles`, PR, `db:migrate` par David ·
+  **En attente de David** : `create-questions --dir <worktree de rangement>/scripts/questions/5e-series-triangles
+--publier` · **Pièges** : `update-published-questions --lot triangles-erreurs-5 --publier` se lance depuis le
+  dépôt principal (lot sur `main`) ; vérifier que les 33 ids sont écrits avant d'enchaîner · **Worktree** :
+  `ubumaths-wt-series-5e-triangles-rangement`, branche `feat/series-5e-triangles-rangement`.
 
 ---
 
