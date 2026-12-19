@@ -58,6 +58,13 @@
 			public: true
 		},
 		{
+			title: 'Le Polonais masqué',
+			description: 'Démasque le nombre caché par des questions : pair ? multiple de 3 ?',
+			href: '/games/polonais-masque',
+			color: 'from-violet-500 to-fuchsia-600',
+			public: true
+		},
+		{
 			// Course lancée par le prof : l'élève la rejoint avec le code du tableau
 			title: 'Grand Prix',
 			description: 'Rejoins la course lancée par ton prof avec le code affiché au tableau.',
@@ -78,8 +85,8 @@
 </script>
 
 <SeoHead
-	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048 | Chiphre"
-	description="Quatre jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique) et 2048 (puissances de 2)."
+	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048, Polonais masqué | Chiphre"
+	description="Cinq jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique), 2048 (puissances de 2) et le Polonais masqué (propriétés des nombres)."
 />
 
 <div class="mx-auto max-w-6xl p-4 md:p-6">
