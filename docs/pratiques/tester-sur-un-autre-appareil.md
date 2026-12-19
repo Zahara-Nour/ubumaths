@@ -22,6 +22,76 @@ Le serveur de dev tourne sur le Mac mini. Les autres appareils de David (iPhone,
 joignent par **Tailscale** : adresse du Mac mini `100.79.226.105`, nom
 `serveur.tail99357e.ts.net` (non vérifié le 2026-12-08 : réglage du tailnet, hors dépôt).
 
+## En clair
+
+### Ce que ça fait
+
+Le site en cours de travail tourne sur le Mac mini, mais David l'essaie le plus souvent ailleurs :
+sur son iPhone ou sur son MacBook. Une adresse comme `localhost:5176` ne marche que sur le Mac
+mini lui-même. `pnpm lien` fabrique donc une **adresse en HTTPS**, comme celle d'un vrai site, qui
+ne s'ouvre que sur les appareils de David : ils sont reliés au Mac mini par **Tailscale**, un
+réseau privé entre ses machines (le « tailnet »). La commande donne le lien, un QR code à viser
+avec l'iPhone, et rappelle les comptes fictifs.
+
+Sur la page de connexion, trois boutons, « Prof », « Élève », « Admin », connectent d'un appui à
+un compte fictif : rien à taper sur le téléphone. Ils n'existent que sur le serveur de dev, jamais
+sur le site en ligne.
+
+<!-- capture: /auth/login format=telephone zone="[data-slot=card]" -->
+
+![La page de connexion du serveur de dev, avec sous le formulaire les trois boutons de comptes fictifs « Prof », « Élève », « Admin »](images/lien-comptes-fictifs.webp)
+
+Le navigateur de l'iPhone ne parle qu'au serveur de dev : celui-ci **relaie** vers la base de
+données locale tout ce que la page lui demande (connexion, images, mises à jour en direct). Un
+seul lien suffit donc.
+
+| Ce que Claude veut faire                           | Ce qu'il tape       |
+| -------------------------------------------------- | ------------------- |
+| donner à David un lien vers son serveur            | `pnpm lien`         |
+| voir tous les liens ouverts, chantier par chantier | `pnpm lien --liste` |
+| retirer son lien après l'essai                     | `pnpm lien --stop`  |
+
+### Comment s'en servir
+
+**Claude** : dès qu'il demande à David d'essayer quelque chose, lancer son serveur de dev dans
+son worktree, puis `pnpm lien`, et donner le lien d'office. Après l'essai, `pnpm lien --stop`.
+Pour regarder une page lui-même, il n'a pas besoin du lien : `pnpm voir`
+([voir-une-page.md](voir-une-page.md)).
+
+**David** : ouvrir le lien (ou viser le QR code), appuyer sur « Prof », « Élève » ou « Admin ».
+Sur le MacBook, il peut aussi taper `tunnel <port>` dans un terminal, puis ouvrir
+`http://localhost:<port>` (méthode de secours, plus bas).
+
+### Les décisions et pourquoi
+
+- **Réservé aux appareils de David** : le lien ne répond que sur le tailnet, jamais sur Internet
+  (pas de `funnel` ; la commande vérifie chaque lien et retire celui qui serait ouvert à
+  Internet). Par ce chemin, la limite d'essais de connexion ne s'applique pas : acceptable
+  seulement parce que personne d'autre ne peut l'emprunter.
+- **HTTPS, pas une simple adresse IP** : en HTTP sur une adresse IP, le navigateur jette le cookie
+  de connexion (la connexion « ne fait rien ») et l'Atelier plante au premier objet créé.
+- **Base locale seulement** : la commande refuse un serveur branché sur la vraie base. Sur un
+  autre appareil, aucune donnée d'élève réel ne peut s'afficher.
+- **Le serveur de la session, et lui seul** : la commande ne lance aucun serveur, prend celui de
+  son worktree et ne touche jamais aux liens des autres sessions (pas de `serve reset`). Chaque
+  lien a son port, à partir de 8444.
+- **Un relais plutôt qu'un second lien** : avant, la base locale avait son propre lien, à régler à
+  la main au lancement du serveur. Le relais ne vit que dans le serveur de dev : rien sur le site
+  en ligne.
+- **Le Mac mini s'appelle `serveur`** : un certificat HTTPS inscrit le nom de la machine dans des
+  registres publics, pour toujours. Son ancien nom contenait un prénom ; il a été changé avant.
+
+### Ce qu'on pourrait améliorer
+
+- **Un serveur lancé avant un `git pull`** montre un code d'avant : la commande prévient, mais ne
+  le relance pas. Une page qui refuse de charger se règle en relançant le serveur.
+- **Un lien reste ouvert tant qu'on ne le retire pas** : une session qui oublie `--stop` laisse
+  son lien, à retrouver par `--liste`.
+- **L'ancien lien de la base locale** (port 8443) n'est retiré par personne, au cas où un vieux
+  serveur s'en servirait encore.
+- **Une image oubliée par le relais** s'affiche cassée sur l'iPhone, pas sur le Mac mini : on ne
+  le voit qu'en essayant à distance.
+
 ## `pnpm lien` : le lien en une commande
 
 Dans le worktree, serveur de dev lancé **comme d'habitude, sans aucune variable** :
