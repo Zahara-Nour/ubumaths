@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot environnement (`pratiques/`)._
+_Mis à jour le 2026-12-19, après le lot evaluations-pratiques (`pratiques/`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot environnement (`pratiques/`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures), `pratiques/prevenir-david` (0 : notification sur l'iPhone), `pratiques/voir-une-page` (0 : l'outil sort des images de pages déjà illustrées ailleurs), `pratiques/alertes-machine` (0 : notification sur l'iPhone), `pratiques/base-de-donnees` (0 : pas d'écran), `pratiques/tester-sur-un-autre-appareil` (1 : boutons des comptes fictifs), `pratiques/shtam-articles` (1 : encadré « Le vrai du faux » d'un article court ; celui du Czar dépasse l'écran), `pratiques/claude-md-pourquoi` (0 : pas d'écran), `pratiques/failles-de-dependances` (0 : pas d'écran), `pratiques/qualite` (0 : pas d'écran), `pratiques/core-web-vitals` (0 : le relevé est une issue GitHub), `pratiques/safari-webkit-tdz` (0 : pas d'écran, doc restée en anglais), `pratiques/commandes` (0 : pas d'écran), `pratiques/composants-ui` (1 : bouton « Retour aux decks » au-dessus du titre), `pratiques/corrections-redaction` (0 : base locale sans modèle de question), `pratiques/couvrir-un-niveau` (0 : base locale sans modèle de question), `pratiques/css-color-tokens` (0 : règles d'écriture du code, pas d'écran à elles), `pratiques/enonces-redaction` (0 : base locale sans modèle de question ; exemple de fiche en bloc de texte), `pratiques/environnement-de-dev` (0 : pas d'écran). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures), `pratiques/prevenir-david` (0 : notification sur l'iPhone), `pratiques/voir-une-page` (0 : l'outil sort des images de pages déjà illustrées ailleurs), `pratiques/alertes-machine` (0 : notification sur l'iPhone), `pratiques/base-de-donnees` (0 : pas d'écran), `pratiques/tester-sur-un-autre-appareil` (1 : boutons des comptes fictifs), `pratiques/shtam-articles` (1 : encadré « Le vrai du faux » d'un article court ; celui du Czar dépasse l'écran), `pratiques/claude-md-pourquoi` (0 : pas d'écran), `pratiques/failles-de-dependances` (0 : pas d'écran), `pratiques/qualite` (0 : pas d'écran), `pratiques/core-web-vitals` (0 : le relevé est une issue GitHub), `pratiques/safari-webkit-tdz` (0 : pas d'écran, doc restée en anglais), `pratiques/commandes` (0 : pas d'écran), `pratiques/composants-ui` (1 : bouton « Retour aux decks » au-dessus du titre), `pratiques/corrections-redaction` (0 : base locale sans modèle de question), `pratiques/couvrir-un-niveau` (0 : base locale sans modèle de question), `pratiques/css-color-tokens` (0 : règles d'écriture du code, pas d'écran à elles), `pratiques/enonces-redaction` (0 : base locale sans modèle de question ; exemple de fiche en bloc de texte), `pratiques/environnement-de-dev` (0 : pas d'écran), `pratiques/evaluations` (0 : fiches d'évaluation déjà illustrées par la doc système `evaluations`). ·
   **Prochaine action** : `docs/systeme/` fini ; `pratiques/` commencé, au tour d'une doc suivante
-  (15 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). Pour `pratiques/`,
+  (14 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). Pour `pratiques/`,
   David et Claude nommés à la troisième personne, comme dans `pnpm-math`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot environnement (`pratiques/`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-environnement`, `-enonces`, `-css-tokens`, `-couvrir-un-niveau`, `-corrections-redaction`, `-composants-ui`, `-commandes`, `-safari`, `-cwv`, `-qualite`, `-failles`, `-claude-md`, `-shtam`, `-lien`, `-pratiques-bdd`, `-alertes-machine`, `-voir`, `-prevenir`, `-signaler`, `-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-evaluations-pratiques`, `-environnement`, `-enonces`, `-css-tokens`, `-couvrir-un-niveau`, `-corrections-redaction`, `-composants-ui`, `-commandes`, `-safari`, `-cwv`, `-qualite`, `-failles`, `-claude-md`, `-shtam`, `-lien`, `-pratiques-bdd`, `-alertes-machine`, `-voir`, `-prevenir`, `-signaler`, `-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1730,3 +1730,24 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   (`minimumReleaseAge: 4320`), `.versionrc.json` (`standard-version`), `check-incremental.sh`
   (« guard 2 » et « guard 3 »), `gros-process.sh` (4 à 6 Go), contexte de l'ADR 0021. Partie
   technique non relue ligne à ligne (675 lignes, `verifie: 2026-12-08`).
+
+## Lot evaluations-pratiques — `pratiques/evaluations.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-evaluations-pratiques`, enchaîné sans nouveau go. « En
+  clair » : devoir sur table, sujets A et B, dossier du dépôt puis brouillon en prod ; exemple réel
+  des probabilités conditionnelles de 1re spé ; gestes (David : relire les PDF, écrire en prod,
+  barème et distribution ; Claude : dossier, calculs, `evaluation:verifier`, simulation) ;
+  décisions (script commun, brouillon, pas de barème, anglais du 2026-12-07, tout ou rien,
+  traduction jamais écrasée, aucun résultat commun) ; améliorations (script à part pour les
+  évaluations tirées des modèles, sources perdues, aperçu et lettres-fonctions, titres français
+  des PDF anglais).
+- **Doc corrigée** : le tableau du § 5 oubliait `create-evaluation-second-degre-1spe.ts`
+  (« Le parc aquatique », 2026-10-14, sources dans un dossier temporaire) et
+  `create-evaluation-suites-1spe.ts` (2026-12-16, tirée des modèles, cadres de réponse) ;
+  l'introduction disait que toutes les évaluations passent par le script commun. Les deux lignes
+  sont ajoutées et l'introduction nuancée.
+- Capture : aucune. Rendu vérifié par `pnpm voir /dashboard/admin/docs/pratiques/evaluations
+--compte admin --ordi --chrome` : 0 erreur, « Détails techniques » replié.
+- Confronté au code : `package.json` (3 commandes), `scripts/evaluations/` (`plan.ts` refuse le
+  guillemet droit, `contenu.ts` `show_points: false`, `creer.ts` s'arrête hors prod), les cinq
+  `scripts/create-evaluation-*.ts`, `data/evaluations/` (deux dossiers).
