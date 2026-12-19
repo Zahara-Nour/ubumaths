@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot utilitaires-et-demos (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot violation-de-donnees (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot utilitaires-et-demos (commit direct su
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran). ·
   **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 8 de `systeme/conformite/`
+  d'« En clair ») ; restent les 7 de `systeme/conformite/`
   (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot utilitaires-et-demos (commit direct su
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1310,3 +1310,19 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   exemple est accepté par le parseur, pas son affichage) ; le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : 0 erreur de console. Revue :
   aucune (doc seule).
+
+## Lot violation-de-donnees — `conformite/violation-de-donnees.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-violation`, première doc de `conformite/` (la plus courte),
+  « go » de David. « En clair » : ce qui compte comme violation (exemples propres à Chiphre),
+  risque élevé présumé pour les mineurs ; les six temps de David (heure, contenir, évaluer, CNIL à
+  72 h, familles, après) ; registre des violations hors du dépôt ; décisions (2026-11-03, risque par
+  défaut, règle trop large = violation, registre privé) ; améliorations (T15, T14, T19, aucune
+  trace des lectures).
+- Capture : aucune (procédure humaine, pas d'écran à elle).
+- Confronté au code par la session (pas d'agent : doc courte) : durées des liens (pièces jointes
+  1 h, document de cours 60 s), maintenance (redéploiement, accès par lien secret), traces des
+  écritures seules, page « Notifications système » de l'admin. **Correction de la partie
+  technique** : la capture d'un signalement exporté expire en **24 h**, plus en 7 jours.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).
