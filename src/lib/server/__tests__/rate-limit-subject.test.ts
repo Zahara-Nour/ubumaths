@@ -3,7 +3,7 @@
  * préfixe /64 d'une IPv6 (un abonné dispose de tout un /64 et en change à volonté).
  */
 import { describe, it, expect } from 'vitest';
-import { rateLimitSubject } from '../rate-limit-subject.ts';
+import { rateLimitSubject, wideRateLimitSubject } from '../rate-limit-subject.ts';
 
 describe('rateLimitSubject', () => {
 	it('garde une adresse IPv4 entière, même sous sa forme IPv6', () => {
@@ -30,5 +30,21 @@ describe('rateLimitSubject', () => {
 	it('laisse telle quelle (en minuscules) une valeur qui n’est pas une adresse', () => {
 		expect(rateLimitSubject('')).toBe('');
 		expect(rateLimitSubject('unknown')).toBe('unknown');
+	});
+});
+
+// L224 : second compteur par /48 pour les plafonds par adresse
+describe('wideRateLimitSubject', () => {
+	it('réduit un sujet IPv6 /64 à son préfixe /48', () => {
+		expect(wideRateLimitSubject(rateLimitSubject('2001:db8:1:2::5'))).toBe('2001:db8:1');
+		expect(wideRateLimitSubject(rateLimitSubject('2001:DB8:0001:9::5'))).toBe('2001:db8:1');
+		expect(wideRateLimitSubject(rateLimitSubject('::1'))).toBe('0:0:0');
+	});
+
+	it('rend null pour une IPv4 ou une valeur qui n’est pas une adresse', () => {
+		expect(wideRateLimitSubject(rateLimitSubject('203.0.113.7'))).toBeNull();
+		expect(wideRateLimitSubject(rateLimitSubject('::ffff:203.0.113.7'))).toBeNull();
+		expect(wideRateLimitSubject('unknown')).toBeNull();
+		expect(wideRateLimitSubject('')).toBeNull();
 	});
 });

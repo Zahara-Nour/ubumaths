@@ -549,14 +549,15 @@ describe('Rate Limiter (Database-backed)', () => {
 		it.each(PLAFONDS_PAR_IP)('%s : deux adresses du même /64 → un compteur', async (_, check) => {
 			await check('2001:db8:1:2:aaaa::1');
 			await check('2001:DB8:1:2:bbbb:0:0:9');
-			expect([...rateLimits.values()].map((r) => r.count)).toEqual([2]);
-			expect([...rateLimits.keys()][0]).toMatch(/:2001:db8:1:2$/);
+			const compteurs64 = [...rateLimits.values()].filter((r) => !r.key.includes('/48:'));
+			expect(compteurs64.map((r) => r.count)).toEqual([2]);
+			expect(compteurs64[0].key).toMatch(/:2001:db8:1:2$/);
 		});
 
 		it.each(PLAFONDS_PAR_IP)('%s : un autre /64 → un autre compteur', async (_, check) => {
 			await check('2001:db8:1:2::1');
 			await check('2001:db8:1:3::1');
-			expect(rateLimits.size).toBe(2);
+			expect([...rateLimits.keys()].filter((k) => !k.includes('/48:'))).toHaveLength(2);
 		});
 
 		it.each(PLAFONDS_PAR_IP)('%s : IPv4 inchangée', async (_, check) => {
@@ -571,6 +572,65 @@ describe('Rate Limiter (Database-backed)', () => {
 				expect((await checkElevationRateLimitByIP(`2001:db8:1:2::${i}`)).allowed).toBe(true);
 			}
 			expect((await checkElevationRateLimitByIP('2001:db8:1:2::99')).allowed).toBe(false);
+		});
+	});
+
+	// L224 : un /48 IPv6 (tunnel gratuit) contient 65 536 blocs /64, donc autant de compteurs
+	// /64. Un second compteur par /48, au seuil dix fois plus large, borne cette rotation.
+	describe('IPv6 : un second compteur par /48, au seuil dix fois plus large (L224)', () => {
+		const PLAFONDS_PAR_IP = [
+			['connexion', checkLoginRateLimitByIP],
+			['connexion Google', checkOAuthRateLimitByIP],
+			['élévation admin', checkElevationRateLimitByIP],
+			['inscription', checkSignupRateLimitByIP],
+			['lien d’inscription d’une classe', checkClassSignupLinkRateLimitByIP],
+			['mot de passe oublié', checkPasswordResetRateLimitByIP]
+		] as const;
+		const compteurs48 = () => [...rateLimits.values()].filter((r) => r.key.includes('/48:'));
+
+		it.each(PLAFONDS_PAR_IP)('%s : deux /64 du même /48 → un compteur /48', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:DB8:0001:9::5');
+			expect(compteurs48().map((r) => r.count)).toEqual([2]);
+			expect(compteurs48()[0].key).toMatch(/\/48:2001:db8:1$/);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : un autre /48 → un autre compteur /48', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:db8:2:2::1');
+			expect(compteurs48()).toHaveLength(2);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : IPv4 → aucun compteur /48', async (_, check) => {
+			await check('203.0.113.7');
+			await check('::ffff:203.0.113.7');
+			expect(compteurs48()).toHaveLength(0);
+			expect(rateLimits.size).toBe(1);
+		});
+
+		it('l’élévation (5 par /64) bloque le /48 au 51e essai, même depuis un /64 neuf', async () => {
+			for (let i = 1; i <= 50; i++) {
+				const result = await checkElevationRateLimitByIP(`2001:db8:1:${i.toString(16)}::1`);
+				expect(result.allowed).toBe(true);
+			}
+			const bloque = await checkElevationRateLimitByIP('2001:db8:1:ffff::1');
+			expect(bloque.allowed).toBe(false);
+			expect(bloque.message).toBeTruthy();
+			// Un autre /48 n'est pas touché
+			expect((await checkElevationRateLimitByIP('2001:db8:2:1::1')).allowed).toBe(true);
+		});
+
+		it('l’inscription (100 par /64) bloque le /48 au 1 001e essai', async () => {
+			for (let i = 0; i < SIGNUP_IP_LIMIT * 10; i++) {
+				const result = await checkSignupRateLimitByIP(`2001:db8:1:${i.toString(16)}::1`);
+				expect(result.allowed).toBe(true);
+			}
+			expect((await checkSignupRateLimitByIP('2001:db8:1:ffff::1')).allowed).toBe(false);
+		});
+
+		it('un essai refusé par le /64 ne compte pas dans le /48', async () => {
+			for (let i = 0; i < 8; i++) await checkElevationRateLimitByIP('2001:db8:1:2::1');
+			expect(compteurs48().map((r) => r.count)).toEqual([5]);
 		});
 	});
 
