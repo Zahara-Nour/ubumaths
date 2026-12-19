@@ -2383,7 +2383,9 @@ _Vérifié le 2026-12-08._
 `buildSimpleCorrection` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
 puis `= 8` encadré, les **lignes de l'énoncé qui portent une case** remplies par les solutions
 (`keepBlankLines` : un bloc insécable, formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix,
-est gardé entier ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
+élément de liste et ses lignes de suite en retrait, est gardé entier ; des lignes `a | b` / `--|--`
+sans « | » en tête, qu'ubumark rend en un seul paragraphe, aussi ; un sous-élément de liste à case
+garde ses éléments parents, pas ses frères sans case ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
 réduit aux **valeurs** de l'élève séparées par « ; » (`yourAnswerMarkdown`), les choix d'une case
 choix (bon / coché à tort / oublié, à leur place dans les lignes à case), les remarques de forme.
 L'énoncé entier est au recto de la carte (décision « une seule carte » du 2026-12-15, journal
@@ -2396,6 +2398,12 @@ d'énoncé. Banc d'essai : `/dev/correction-simple`. Spécification d'origine R1
 Réponse attendue seule (R8, R10, opération posée) : `studentContext` dit comment écrire la réponse
 de l'élève, `math` (LaTeX neutralisé, rendu en formule : `224{,}41`, `\text{(nombre mal placé)}` de
 l'outil 119) ou `text` (case graphique ou texte, écrite telle quelle) ; écart V280, 2026-12-10.
+Case laissée vide : « Tu n'as rien répondu. » à la place de « Ta réponse : …… ». Opération posée
+commencée mais incomplète (`_ _ , _ 1 5`) : sa valeur reste vide et jugée vide, mais la grille le
+signale (`onIncomplete` de `Operation` et `OperationDivision`, quotient et reste → `FillBlanksInput.incompleteCases` → `StudentAnswer.incomplete`, jamais
+enregistré) et le verso montré juste après « Valider » dit « Ta réponse : incomplète » ; revue
+plus tard (résultats, évaluation), « Tu n'as rien répondu. » (écart E113, David, 2026-12-19). Rien
+répondu du tout : cette phrase une seule fois, à la fin (`singleEmptyLine`).
 
 Cadre de la solution (`colorLatex(…, boxed)` de `simple-correction-markdown.ts`) : coins arrondis,
 couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`

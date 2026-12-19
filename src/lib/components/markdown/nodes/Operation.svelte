@@ -68,6 +68,8 @@
 		isCorrect: boolean | null;
 		disabled: boolean;
 		onChange: (value: string) => void;
+		/** Grille commencée mais incomplète (valeur vide, E113) : dit au verso « incomplète » */
+		onIncomplete?: (incomplete: boolean) => void;
 		/** Entrée dans une case */
 		onSubmit?: () => void;
 		/** Seuil des espaces de groupement de la question (« Espaces dès 4 chiffres ») */
@@ -253,6 +255,7 @@
 		if (!scene || !answer) return;
 		const options = answer.minDigits === undefined ? {} : { minDigits: answer.minDigits };
 		const result = readOperationAnswer(scene, digits, options, readComma);
+		answer.onIncomplete?.(result === '' && digits.some((d) => d !== ''));
 		if (!placement) {
 			answer.onChange(result);
 			return;

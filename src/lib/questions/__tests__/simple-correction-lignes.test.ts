@@ -122,6 +122,38 @@ describe('keepBlankLines : blocs gardés entiers', () => {
 		expect(keepBlankLines(md)).toBe('| a | b |\n|---|---|\n| 1 | {{blank:0}} |');
 	});
 
+	it('L201 — tableau sans « | » en tête : reconnu par sa ligne de tirets, gardé entier', () => {
+		const md = 'Complète.\n\na | b\n--|--\n1 | {{blank:0}}\n\nMerci.';
+		expect(keepBlankLines(md)).toBe('a | b\n--|--\n1 | {{blank:0}}');
+	});
+
+	it('L201 — une ligne avec « | » sans ligne de tirets n’est pas un tableau', () => {
+		const md = 'Note : a | b\nIl vaut {{blank:0}}.';
+		expect(keepBlankLines(md)).toBe('Il vaut {{blank:0}}.');
+	});
+
+	it('L202 — élément de liste : ses lignes de suite gardées avec lui', () => {
+		const md = 'Consigne.\n\n- Le prix vaut {{blank:0}} €\n  après la remise.\n- Rien ici.';
+		expect(keepBlankLines(md)).toBe('- Le prix vaut {{blank:0}} €\n  après la remise.');
+	});
+
+	it('L202 — ligne sans retrait après la liste : un paragraphe à part, retiré', () => {
+		const md = 'Complète :\n- a = {{blank:0}}\n- b = {{blank:1}}\nAttention : pas de calculatrice.';
+		expect(keepBlankLines(md)).toBe('- a = {{blank:0}}\n- b = {{blank:1}}');
+	});
+
+	it('L202 — sous-élément à case : son parent gardé, ses frères sans case retirés', () => {
+		const md = '- Dans le triangle ABC :\n  - AB = 3 cm\n  - BC = {{blank:0}} cm\n- Autre.';
+		expect(keepBlankLines(md)).toBe('- Dans le triangle ABC :\n  - BC = {{blank:0}} cm');
+	});
+
+	it('L202 — liste numérotée, deux niveaux, deux cases', () => {
+		const md = '1. Figure :\n   - AB = {{blank:0}}\n2. Calcul :\n   - x = 4\n   - y = {{blank:1}}';
+		expect(keepBlankLines(md)).toBe(
+			'1. Figure :\n   - AB = {{blank:0}}\n2. Calcul :\n   - y = {{blank:1}}'
+		);
+	});
+
 	it('bloc de code sans case : retiré', () => {
 		const md = 'Voici un programme.\n```python\nprint(1)\n```\nIl affiche {{blank:0}}.';
 		expect(keepBlankLines(md)).toBe('Il affiche {{blank:0}}.');

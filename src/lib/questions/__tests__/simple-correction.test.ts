@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	buildSimpleCorrection,
+	EMPTY_ANSWER_TEXT,
 	fillMarkdown,
 	type SimpleCorrectionLine,
 	type SimpleCorrection
@@ -465,6 +466,39 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 		const only = line(r, 'expected-only');
 		expect(only.studentContext).toBe('math');
 		expect(only.studentAnswer).toContain('\\text{(nombre mal placé)}');
+	});
+
+	it('E113 — grille commencée mais incomplète : « Ta réponse : incomplète »', () => {
+		const r = buildSimpleCorrection(operationInstance('0,05 × 0,3', '0,015'), {
+			values: [''],
+			latex: [''],
+			incomplete: [0]
+		});
+		expect(line(r, 'expected-only')).toMatchObject({
+			studentAnswer: 'incomplète',
+			studentContext: 'text',
+			studentStatus: 'empty'
+		});
+		expect(r.lines.some((l) => l.kind === 'empty')).toBe(false);
+	});
+
+	it('E113 — grille laissée vide : « Tu n’as rien répondu. », sans « Ta réponse : …… »', () => {
+		const r = buildSimpleCorrection(operationInstance('0,05 × 0,3', '0,015'), answer(['']));
+		expect(line(r, 'expected-only')).not.toHaveProperty('studentAnswer');
+		expect(line(r, 'empty').text).toBe(EMPTY_ANSWER_TEXT);
+	});
+
+	it('E113 — division euclidienne laissée vide : « Tu n’as rien répondu. » une seule fois', () => {
+		const inst = {
+			...equalsInstance,
+			statement: 'Pose.\n\n```operation\ncalcul: 618 ÷ 3\n```' as ResolvedMarkdown,
+			blanks: [
+				{ expectedAnswer: '206', operation: true } as InstanceBlank,
+				{ expectedAnswer: '0', operation: true } as InstanceBlank
+			]
+		};
+		const r = buildSimpleCorrection(inst, answer(['', '']));
+		expect(r.lines.map((l) => l.kind)).toEqual(['expected-only', 'expected-only', 'empty']);
 	});
 
 	it('case graphique : réponse marquée « texte »', () => {

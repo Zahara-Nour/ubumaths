@@ -153,6 +153,8 @@
 		values?: string[];
 		/** LaTeX values for math blanks (empty string for text blanks) */
 		valuesLatex?: string[];
+		/** Cases commencées mais incomplètes (opération posée à trou, E113), pour le verso */
+		incompleteCases?: number[];
 		/** Whether inputs are disabled */
 		disabled?: boolean;
 		/** Flash mode: show blanks as static placeholders instead of inputs */
@@ -200,6 +202,7 @@
 		expressions,
 		values = $bindable([]),
 		valuesLatex = $bindable([]),
+		incompleteCases = $bindable([]),
 		disabled = false,
 		flashMode = false,
 		centerBlanks = false,
@@ -857,6 +860,14 @@
 	/**
 	 * Handle input changes from BlankInput (text) or MathPrompt (math)
 	 */
+	/** Opération posée : case commencée mais incomplète, ou plus (E113) */
+	function markIncomplete(index: number, incomplete: boolean) {
+		if (effectiveDisabled || incompleteCases.includes(index) === incomplete) return;
+		incompleteCases = incomplete
+			? [...incompleteCases, index]
+			: incompleteCases.filter((i) => i !== index);
+	}
+
 	function handleInputChange(index: number, value: string) {
 		if (effectiveDisabled) return;
 
@@ -1152,6 +1163,7 @@
 							isCorrect: state?.isCorrect ?? null,
 							disabled: effectiveDisabled,
 							onChange: (value) => handleInputChange(caseIndex, value),
+							onIncomplete: (incomplete) => markIncomplete(caseIndex, incomplete),
 							onSubmit: submitOrFocusFirstEmpty,
 							minDigits: digitGrouping()
 						}}
@@ -1161,6 +1173,7 @@
 									isCorrect: inputStates[caseIndex + 1]?.isCorrect ?? null,
 									disabled: effectiveDisabled,
 									onChange: (value) => handleInputChange(caseIndex + 1, value),
+									onIncomplete: (incomplete) => markIncomplete(caseIndex + 1, incomplete),
 									onSubmit: submitOrFocusFirstEmpty,
 									minDigits: digitGrouping()
 								}

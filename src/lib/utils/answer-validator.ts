@@ -3147,6 +3147,12 @@ export interface StudentAnswer {
 	values?: string[];
 	/** LaTeX tapé (MathLive), une entrée par case ; sert à juger la forme */
 	latex?: string[];
+	/**
+	 * Cases commencées mais incomplètes (opération posée à trou, E113) : leur valeur reste
+	 * vide et jugée vide ; seul le verso montré juste après « Valider » les lit
+	 * (« Ta réponse : incomplète »). Jamais enregistré.
+	 */
+	incomplete?: number[];
 }
 
 export interface BlankVerdict {

@@ -550,17 +550,50 @@ export function prepareStatement(statement: string, instance: QuestionInstance):
 /** Ouverture ou fermeture d'un bloc de code (```choix, ```python…) */
 const FENCE = /^\s*(`{3,}|~{3,})/;
 
+/** Ligne de tirets d'un tableau (`|---|:-:|`, `--|--`) : au moins un « | » */
+const TABLE_SEPARATOR = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$|^\s*\|\s*:?-+:?\s*\|?\s*$/;
+/** Élément de liste : son retrait, puis `-`, `*`, `+` ou `1.`, `1)` */
+const LIST_ITEM = /^(\s*)(?:[-*+]|\d{1,9}[.)])\s+/;
+
+interface MarkdownUnit {
+	from: number;
+	to: number;
+	/** Élément de liste : son retrait (un sous-élément est plus retiré que son parent) */
+	listIndent?: number;
+}
+
+/** Ligne qui commence un autre morceau : élément de liste, bloc de code, tableau, formule */
+function startsUnit(lines: readonly string[], i: number): boolean {
+	const text = lines[i];
+	return (
+		LIST_ITEM.test(text) ||
+		FENCE.test(text) ||
+		text.trim().startsWith('|') ||
+		isTableHead(lines, i) ||
+		(text.match(/\$\$/g) ?? []).length % 2 === 1
+	);
+}
+
+/** Tableau sans « | » en tête (L201) : une ligne à « | » suivie de sa ligne de tirets */
+function isTableHead(lines: readonly string[], i: number): boolean {
+	return lines[i].includes('|') && i + 1 < lines.length && TABLE_SEPARATOR.test(lines[i + 1]);
+}
+
 /**
  * Morceaux insécables d'un markdown, ligne par ligne : un bloc de code, une
- * formule `$$…$$` sur plusieurs lignes, un tableau sont un seul morceau ; toute
- * autre ligne en est un.
+ * formule `$$…$$` sur plusieurs lignes, un tableau (avec ou sans « | » en tête,
+ * L201), un élément de liste et ses lignes de suite (L202) sont un seul morceau ;
+ * toute autre ligne en est un. Un sous-élément de liste est un morceau à part,
+ * marqué de son retrait (`listIndent`).
  */
-function markdownUnits(lines: readonly string[]): { from: number; to: number }[] {
-	const units: { from: number; to: number }[] = [];
+function markdownUnits(lines: readonly string[]): MarkdownUnit[] {
+	const units: MarkdownUnit[] = [];
 	let i = 0;
 	while (i < lines.length) {
 		const from = i;
 		const fence = lines[i].match(FENCE);
+		const item = lines[i].match(LIST_ITEM);
+		let listIndent: number | undefined;
 		if (fence) {
 			i++;
 			while (i < lines.length && !lines[i].trim().startsWith(fence[1])) i++;
@@ -569,20 +602,73 @@ function markdownUnits(lines: readonly string[]): { from: number; to: number }[]
 			while (i < lines.length && (lines[i].match(/\$\$/g) ?? []).length % 2 === 0) i++;
 		} else if (lines[i].trim().startsWith('|')) {
 			while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) i++;
+		} else if (isTableHead(lines, i)) {
+			i++;
+			while (i + 1 < lines.length && lines[i + 1].trim() !== '' && lines[i + 1].includes('|')) {
+				i++;
+			}
+		} else if (item) {
+			listIndent = item[1].length;
+			// Lignes de suite : en retrait jusqu'au texte de l'élément (ubumark n'a pas de
+			// suite « paresseuse » : une ligne sans retrait est un paragraphe à part)
+			const content = item[0].length;
+			while (
+				i + 1 < lines.length &&
+				lines[i + 1].trim() !== '' &&
+				(lines[i + 1].match(/^\s*/)?.[0].length ?? 0) >= content &&
+				!startsUnit(lines, i + 1)
+			) {
+				i++;
+			}
 		}
 		const to = Math.min(i, lines.length - 1);
-		units.push({ from, to });
+		units.push(listIndent === undefined ? { from, to } : { from, to, listIndent });
 		i = to + 1;
 	}
 	return units;
 }
 
 /**
+ * Éléments de liste parents d'un morceau (L202) : en remontant la liste, chaque
+ * élément moins retiré que le dernier trouvé ; une ligne vide ne coupe pas la liste,
+ * tout autre morceau si
+ */
+function listParents(
+	units: readonly MarkdownUnit[],
+	lines: readonly string[],
+	k: number
+): number[] {
+	let indent = units[k].listIndent;
+	if (indent === undefined) return [];
+	const parents: number[] = [];
+	for (let j = k - 1; j >= 0 && indent > 0; j--) {
+		const unit = units[j];
+		if (unit.listIndent === undefined) {
+			if (
+				lines
+					.slice(unit.from, unit.to + 1)
+					.join('')
+					.trim() === ''
+			)
+				continue;
+			break;
+		}
+		if (unit.listIndent < indent) {
+			parents.push(j);
+			indent = unit.listIndent;
+		}
+	}
+	return parents;
+}
+
+/**
  * Correction simple (décision « une seule carte », 2026-12-15) : seulement les
  * lignes de l'énoncé qui portent une case — l'énoncé entier est au recto de la
  * carte. Bloc insécable (`markdownUnits`) gardé entier ; un bloc de code porte une
- * case s'il a une ligne `case: N` (```choix). Morceaux non voisins séparés par une
- * ligne vide. Aucune case repérée : le markdown tel quel.
+ * case s'il a une ligne `case: N` (```choix). Sous-élément de liste à case : ses
+ * éléments parents gardés aussi (L202, David, 2026-12-19). Morceaux non voisins
+ * séparés par une ligne vide, sauf dans une même liste. Aucune case repérée : le
+ * markdown tel quel.
  */
 export function keepBlankLines(markdown: string): string {
 	return blankLinesOf(markdown).markdown;
@@ -594,23 +680,39 @@ export function keepBlankLines(markdown: string): string {
  */
 function blankLinesOf(markdown: string): { markdown: string; contextRemoved: boolean } {
 	const lines = markdown.split('\n');
-	const units = markdownUnits(lines).map((unit) => {
-		const text = lines.slice(unit.from, unit.to + 1);
-		const blank = text.some(
+	const units = markdownUnits(lines);
+	const texts = units.map((unit) => lines.slice(unit.from, unit.to + 1));
+	const blank = texts.map((text, k) =>
+		text.some(
 			(l) =>
-				new RegExp(ANY_BLANK.source).test(l) || (unit.to > unit.from && CASE_LINE.test(l.trim()))
-		);
-		return { text: text.join('\n'), blank };
+				new RegExp(ANY_BLANK.source).test(l) ||
+				(units[k].to > units[k].from && CASE_LINE.test(l.trim()))
+		)
+	);
+	if (!blank.some(Boolean)) return { markdown, contextRemoved: false };
+	const kept = new Set<number>();
+	blank.forEach((b, k) => {
+		if (!b) return;
+		kept.add(k);
+		for (const parent of listParents(units, lines, k)) kept.add(parent);
 	});
-	if (!units.some((u) => u.blank)) return { markdown, contextRemoved: false };
 	let out = '';
+	let previous = -1;
 	units.forEach((unit, k) => {
-		if (!unit.blank) return;
-		if (out === '') out = unit.text;
-		else out += (units[k - 1].blank ? '\n' : '\n\n') + unit.text;
+		if (!kept.has(k)) return;
+		const text = texts[k].join('\n');
+		if (previous === -1) out = text;
+		else out += (sameBlock(units, previous, k) ? '\n' : '\n\n') + text;
+		previous = k;
 	});
-	const contextRemoved = units.some((u) => !u.blank && u.text.trim() !== '');
+	const contextRemoved = units.some((_, k) => !kept.has(k) && texts[k].join('').trim() !== '');
 	return { markdown: out, contextRemoved };
+}
+
+/** Deux morceaux gardés à recoller sans ligne vide : voisins, ou de la même liste */
+function sameBlock(units: readonly MarkdownUnit[], a: number, b: number): boolean {
+	if (b === a + 1) return true;
+	return units.slice(a, b + 1).every((unit) => unit.listIndent !== undefined);
 }
 
 /** Indices des cases présentes dans le markdown préparé */
@@ -657,6 +759,8 @@ interface BlankView {
 	student: string | null;
 	/** Réponse telle que saisie, jamais rendue (jeton d'une case de tableau de signes) */
 	typed: string;
+	/** Case vide mais commencée (opération posée à trou, E113) : « incomplète » */
+	incomplete: boolean;
 	status: ValidationStatus | null;
 	remarks: string[];
 	/** Case « figure » : texte du bloc et réponse brute (la figure la dessine, rien n'est rendu) */
@@ -792,6 +896,7 @@ function blankViews(
 				rulesDecide: rulesDecide(blank),
 				student,
 				typed,
+				incomplete: student === null && (answer?.incomplete?.includes(index) ?? false),
 				status: detail?.status ?? null,
 				remarks: detail ? blankRemarks(instance, detail) : [],
 				...(blank.construction && {
@@ -1113,6 +1218,20 @@ function signTableLines(
 	return [line, ...(withAnswer ? remarkLines(cells) : [])];
 }
 
+/** Réponse d'une case commencée mais incomplète (E113, David, 2026-12-19) */
+export const INCOMPLETE_ANSWER_TEXT = 'incomplète';
+
+/**
+ * Case hors du texte de l'énoncé (opération posée, case graphique…) : la réponse
+ * attendue, puis « Ta réponse : … » ; laissée vide, « Tu n'as rien répondu. » à la
+ * place, comme les autres cases (E113)
+ */
+function expectedOnlyLines(view: BlankView, withAnswer: boolean): SimpleCorrectionLine[] {
+	const line = expectedOnlyLine(view, withAnswer && (view.student !== null || view.incomplete));
+	if (!withAnswer || view.student !== null || view.incomplete) return [line];
+	return [line, { kind: 'empty', text: EMPTY_ANSWER_TEXT }];
+}
+
 function expectedOnlyLine(view: BlankView, withAnswer: boolean): SimpleCorrectionLine {
 	return {
 		kind: 'expected-only',
@@ -1122,8 +1241,9 @@ function expectedOnlyLine(view: BlankView, withAnswer: boolean): SimpleCorrectio
 		// R7 : la réponse montrée n'est qu'un exemple (case `rulesSuffice` non réussie)
 		possible: isOnlyPossible(view),
 		...(withAnswer && {
-			studentAnswer: view.student ?? '',
-			studentContext: view.context === 'math' && !view.graphical ? 'math' : 'text',
+			studentAnswer: view.incomplete ? INCOMPLETE_ANSWER_TEXT : (view.student ?? ''),
+			studentContext:
+				view.context === 'math' && !view.graphical && !view.incomplete ? 'math' : 'text',
 			studentStatus: toExpectedStatus(view.status ?? 'empty')
 		})
 	};
@@ -1179,9 +1299,23 @@ function build(
 	answer: StudentAnswer | undefined,
 	given: DetailedVerdict | undefined
 ): SimpleCorrection {
-	const result = buildAnswers(instance, answer, given);
+	const result = singleEmptyLine(buildAnswers(instance, answer, given));
 	const work = workFigureLines(instance, answer);
 	return work.length === 0 ? result : { ...result, lines: [...result.lines, ...work] };
+}
+
+/**
+ * Rien répondu du tout : « Tu n'as rien répondu. » une seule fois, à la fin (énoncé
+ * et cases hors du texte le diraient chacun) ; une réponse en partie : une par case
+ */
+function singleEmptyLine(result: SimpleCorrection): SimpleCorrection {
+	if (result.status !== 'empty') return result;
+	const isEmptyAnswer = (l: SimpleCorrectionLine) =>
+		l.kind === 'empty' && l.text === EMPTY_ANSWER_TEXT;
+	const count = result.lines.filter(isEmptyAnswer).length;
+	if (count < 2) return result;
+	const lines = result.lines.filter((l) => !isEmptyAnswer(l));
+	return { ...result, lines: [...lines, { kind: 'empty', text: EMPTY_ANSWER_TEXT }] };
 }
 
 /**
@@ -1273,7 +1407,7 @@ function buildAnswers(
 	const apart = [
 		...builds,
 		...outside.flatMap((v) =>
-			v.figure || v.build ? [] : [expectedOnlyLine(v, verdict !== undefined)]
+			v.figure || v.build ? [] : expectedOnlyLines(v, verdict !== undefined)
 		)
 	];
 	const choiceCases = choiceViews.flatMap((v) => choiceCaseOf(instance, v.index, verdict) ?? []);
