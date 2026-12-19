@@ -2,8 +2,10 @@
 @component
 Arrivée du Grand Prix au tableau : photo-finish (premier et second), puis podium.
 Le vainqueur est en tête ; les autres places suivent la part de piste parcourue.
+La démonstration (`/dev/grand-prix-demo`) remplace les boutons par les siens (`actions`).
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
 		finalOrder,
@@ -23,10 +25,20 @@ Le vainqueur est en tête ; les autres places suivent la part de piste parcourue
 		onHardest: () => void;
 		onAllQuestions: () => void;
 		newRaceHref: string;
+		/** Boutons du bas à la place des questions et de la nouvelle course */
+		actions?: Snippet;
 	}
 
-	let { format, teams, riders, winnerTeam, onHardest, onAllQuestions, newRaceHref }: Props =
-		$props();
+	let {
+		format,
+		teams,
+		riders,
+		winnerTeam,
+		onHardest,
+		onAllQuestions,
+		newRaceHref,
+		actions
+	}: Props = $props();
 
 	let showPhoto = $state(true);
 
@@ -103,12 +115,17 @@ Le vainqueur est en tête ; les autres places suivent la part de piste parcourue
 			</ol>
 		{/if}
 		<div class="flex flex-wrap justify-center gap-3">
-			<Button class="gp-button-gold" onclick={onHardest}
-				>Revenir sur les questions difficiles</Button
-			>
-			<Button variant="secondary" onclick={onAllQuestions}>Voir les questions et corrections</Button
-			>
-			<Button variant="outline" href={newRaceHref}>Nouvelle course</Button>
+			{#if actions}
+				{@render actions()}
+			{:else}
+				<Button class="gp-button-gold" onclick={onHardest}
+					>Revenir sur les questions difficiles</Button
+				>
+				<Button variant="secondary" onclick={onAllQuestions}
+					>Voir les questions et corrections</Button
+				>
+				<Button variant="outline" href={newRaceHref}>Nouvelle course</Button>
+			{/if}
 		</div>
 	</div>
 {/if}

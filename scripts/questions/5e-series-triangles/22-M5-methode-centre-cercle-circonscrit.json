@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-060"
+	},
+	"title": "Méthode : où est le centre du cercle circonscrit ?",
+	"description": "Choix : centre du cercle circonscrit d'un triangle rectangle (milieu de l'hypoténuse), d'un triangle isocèle (sur la hauteur issue du sommet principal)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Pour placer le centre de son cercle circonscrit, sans tracer de médiatrice :\n\n```choix\n- je place le milieu de l'hypoténuse $[BC]$\n- je prends le sommet $A$ de l'angle droit\n- je place le milieu du côté $[AB]$\n- c'est impossible : il faut tracer les trois médiatrices\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un triangle rectangle, le centre du cercle circonscrit est le **milieu de l'hypoténuse**.",
+					"Ici, l'hypoténuse est $[BC]$, le côté opposé à l'angle droit."
+				]
+			},
+			"hint": "Quel est le côté opposé à l'angle droit ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$. Le centre de son cercle circonscrit est forcément :\n\n```choix\n- sur la hauteur issue de $A$\n- au sommet $A$\n- au milieu du côté $[AB]$\n- sur la hauteur issue de $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre du cercle circonscrit est sur la médiatrice de $[BC]$.",
+					"Dans un triangle isocèle en $A$, cette médiatrice est aussi la hauteur issue de $A$."
+				]
+			},
+			"hint": "Dans un triangle isocèle en $A$, quelle droite est aussi la médiatrice de $[BC]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "milieu de l'hypoténuse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [AB]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "hauteur issue de A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [AB]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hauteur issue de B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

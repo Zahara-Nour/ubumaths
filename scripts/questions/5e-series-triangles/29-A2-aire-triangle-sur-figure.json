@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "L'aire d'un triangle sur une figure",
+	"description": "Saisie sur figure : base, hauteur associée et un côté en trop (triangle aigu, obtus) ; erreurs : oubli du ÷ 2, côté pris pour la hauteur, somme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les longueurs sont en centimètres.\n\n```figure\nfenetre: -1.2 ; 9.8 ; -1.2 ; 5.4\ngrille: non\ndescription: Un triangle ABC ; la base [BC], le côté [AB] et la hauteur [AH] sont marqués avec leurs longueurs. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(2.5, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\ntexte(5.2, -0.55, \"{{b}}\")\ntexte(0.65, 2.6, \"{{s}}\")\ntexte(3.1, 2, \"{{h}}\")\n```\n\nAire du triangle $ABC$ $= ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..12"
+				},
+				{
+					"name": "h",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..13"
+				}
+			],
+			"conditions": ["s>h", "s<=h+4", "s!=2*h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h}}",
+							"message": "Tu as oublié de diviser par 2 : base × hauteur est l'aire du rectangle, le triangle en est la moitié.",
+							"label": "b × h"
+						},
+						{
+							"answer": "{{eval:b*s/2}}",
+							"message": "Tu as pris un côté comme hauteur : la hauteur associée à la base est perpendiculaire à la base.",
+							"label": "b × s ÷ 2"
+						},
+						{
+							"answer": "{{eval:(b+h)/2}}",
+							"message": "On multiplie la base par la hauteur, on ne les additionne pas.",
+							"label": "(b + h) ÷ 2"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[BC]$ est $[AH]$, perpendiculaire à $(BC)$ : $AH = {{h}}$ cm. Le côté $AB$ ne sert pas.",
+					"$\\text{Aire} = {{b}} \\times {{h}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{eval:b*h/2;d}}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Quelle longueur est perpendiculaire à la base $[BC]$ ?"
+		},
+		{
+			"statement": "Les longueurs sont en centimètres.\n\n```figure\nfenetre: -1.2 ; 9.8 ; -1.2 ; 5.4\ngrille: non\ndescription: Un triangle ABC qui a un angle obtus en B ; la base [BC], le côté [AB] et la hauteur [AH], sur le prolongement de [BC], sont marqués avec leurs longueurs. La figure n'est pas en vraie grandeur.\n---\nB = point(3, 0, etiquette=\"bas\")\nC = point(9, 0, etiquette=\"bas-droite\")\nA = point(0.5, 4, etiquette=\"haut\")\ntriangle(A, B, C)\nH = point(0.5, 0, etiquette=\"bas-gauche\")\nsegment(H, B, trait=\"pointilles\")\nsegment(A, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, A, marque=\"carre\")\ntexte(6, -0.55, \"{{b}}\")\ntexte(2.35, 2.25, \"{{s}}\")\ntexte(-0.4, 2, \"{{h}}\")\n```\n\nAire du triangle $ABC$ $= ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..12"
+				},
+				{
+					"name": "h",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "4..13"
+				}
+			],
+			"conditions": ["s>h", "s<=h+4", "s!=2*h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h}}",
+							"message": "Tu as oublié de diviser par 2 : base × hauteur est l'aire du rectangle, le triangle en est la moitié.",
+							"label": "b × h"
+						},
+						{
+							"answer": "{{eval:b*s/2}}",
+							"message": "Tu as pris un côté comme hauteur : la hauteur associée à la base est perpendiculaire à la base.",
+							"label": "b × s ÷ 2"
+						},
+						{
+							"answer": "{{eval:(b+h)/2}}",
+							"message": "On multiplie la base par la hauteur, on ne les additionne pas.",
+							"label": "(b + h) ÷ 2"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[BC]$ est $[AH]$, perpendiculaire à $(BC)$ : $AH = {{h}}$ cm. Le côté $AB$ ne sert pas.",
+					"$\\text{Aire} = {{b}} \\times {{h}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{eval:b*h/2;d}}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Quelle longueur est perpendiculaire à la base $[BC]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 24",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"h": "6",
+				"s": "10"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (b × h) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : base × hauteur est l'aire du rectangle, le triangle en est la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue (b × s ÷ 2) : 8",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un côté comme hauteur : la hauteur associée à la base est perpendiculaire à la base."
+			}
+		},
+		{
+			"description": "Erreur prévue ((b + h) ÷ 2) : 3.5",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie la base par la hauteur, on ne les additionne pas."
+			}
+		},
+		{
+			"description": "Réponse juste : 24",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"h": "6",
+				"s": "10"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (b × h) : 12",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : base × hauteur est l'aire du rectangle, le triangle en est la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue (b × s ÷ 2) : 8",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un côté comme hauteur : la hauteur associée à la base est perpendiculaire à la base."
+			}
+		},
+		{
+			"description": "Erreur prévue ((b + h) ÷ 2) : 3.5",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"h": "3",
+				"s": "4"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie la base par la hauteur, on ne les additionne pas."
+			}
+		}
+	]
+}

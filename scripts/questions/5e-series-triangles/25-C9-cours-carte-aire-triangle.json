@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Cours : l'aire d'un triangle",
+	"description": "Carte de cours : base × hauteur associée ÷ 2, hauteur hors du triangle obtus, moitié d'un rectangle, triangle rectangle",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on l'aire d'un triangle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$$\\text{Aire} = \\text{base} \\times \\text{hauteur associée} \\div 2$$",
+					"La **hauteur associée** à une base est la hauteur perpendiculaire à cette base : dans un triangle qui a un angle obtus, elle peut tomber hors du triangle.",
+					"Un triangle est la **moitié d'un rectangle** de mêmes base et hauteur.",
+					"Triangle **rectangle** : on peut prendre les deux côtés de l'angle droit, l'un comme base, l'autre comme hauteur.\n\n```figure\nfenetre: -0.5 ; 15.5 ; -1 ; 5.4\ngrille: non\ndescription: À gauche, un triangle ABC aux angles aigus : la base [BC] et la hauteur associée [AH], perpendiculaire à [BC], en bleu. À droite, un triangle DEF qui a un angle obtus en E : la hauteur [DK] associée à la base [EF] tombe sur le prolongement de [EF], en pointillés.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nA = point(2, 4.5, etiquette=\"haut\")\npolygone(A, B, C, remplissage=\"bleu\")\nH = point(2, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\nE = point(10, 0, etiquette=\"bas\")\nF = point(15, 0, etiquette=\"bas-droite\")\nD = point(8, 4, etiquette=\"haut\")\npolygone(D, E, F, remplissage=\"bleu\")\nK = point(8, 0, etiquette=\"bas\")\nsegment(K, E, trait=\"pointilles\")\nsegment(D, K, couleur=\"bleu\", epaisseur=2)\nangle(E, K, D, marque=\"carre\")\n```"
+				]
+			},
+			"hint": "Pense au rectangle de même base et de même hauteur."
+		}
+	],
+	"testSpecs": []
+}

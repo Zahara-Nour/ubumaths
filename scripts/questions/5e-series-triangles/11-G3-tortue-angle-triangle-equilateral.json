@@ -1,0 +1,74 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "5-106"
+	},
+	"title": "Tortue : de combien tourner pour un triangle équilatéral ?",
+	"description": "Choix : la tortue tourne de 120° (et non de 60°, l'angle du triangle)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 25,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tracer un triangle équilatéral, la tortue répète trois fois : « avancer, puis tourner ». De combien doit-elle tourner à chaque coin ?\n\n```choix\n- $120^\\circ$\n- $60^\\circ$\n- $180^\\circ$\n- $90^\\circ$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles d'un triangle équilatéral mesurent $60^\\circ$, mais la tortue ne tourne pas de l'angle du triangle.",
+					"Pour repartir le long du côté suivant, elle fait demi-tour ($180^\\circ$) moins $60^\\circ$ : $120^\\circ$.",
+					"Vérification : en trois coins, elle fait un tour complet, $3 \\times 120^\\circ = 360^\\circ$."
+				]
+			},
+			"hint": "Après les trois coins, la tortue regarde à nouveau dans la même direction : combien de degrés a-t-elle tourné en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "120°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 60° (angle du triangle)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 90°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

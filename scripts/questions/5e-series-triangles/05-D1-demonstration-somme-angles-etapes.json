@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-130"
+	},
+	"title": "Démonstration : la somme des angles d'un triangle",
+	"description": "Étapes à ranger : parallèle à (BC) par A, deux paires d'angles alternes-internes, angle plat",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut démontrer que, dans le triangle $ABC$, $\\widehat{ABC} + \\widehat{BAC} + \\widehat{ACB} = 180^\\circ$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec E à gauche et F à droite de A. Les angles EAB et ABC sont marqués en bleu, FAC et ACB en rouge, BAC en vert.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(E, A, B, couleur=\"bleu\")\nangle(C, B, A, couleur=\"bleu\")\nangle(C, A, F, couleur=\"rouge\")\nangle(A, C, B, couleur=\"rouge\")\nangle(B, A, C, couleur=\"vert\")\n```\n\nRange les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On trace la droite $(d)$ parallèle à $(BC)$ qui passe par $A$.\n- $(d) \\parallel (BC)$, et $\\widehat{EAB}$ et $\\widehat{ABC}$ sont alternes-internes : donc $\\widehat{EAB} = \\widehat{ABC}$.\n- De même, $\\widehat{FAC}$ et $\\widehat{ACB}$ sont alternes-internes : donc $\\widehat{FAC} = \\widehat{ACB}$.\n- $\\widehat{EAB}$, $\\widehat{BAC}$ et $\\widehat{FAC}$ forment l'angle plat $\\widehat{EAF}$, donc $\\widehat{ABC} + \\widehat{BAC} + \\widehat{ACB} = 180^\\circ$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On commence par tracer la droite qui fait apparaître des angles alternes-internes : la parallèle à $(BC)$ par $A$.",
+					"Avec la sécante $(AB)$, puis avec la sécante $(AC)$, on trouve deux angles égaux à ceux du triangle en $B$ et en $C$.",
+					"En $A$, les trois angles mis bout à bout forment un angle plat : $180^\\circ$."
+				]
+			},
+			"hint": "Par quoi faut-il commencer pour pouvoir parler d'angles alternes-internes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

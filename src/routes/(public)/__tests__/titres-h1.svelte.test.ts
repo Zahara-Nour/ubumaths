@@ -18,10 +18,11 @@ import Game2048 from '../games/2048/+page.svelte';
 import Mathemo from '../games/mathemo/+page.svelte';
 import PolonaisMasque from '../games/polonais-masque/+page.svelte';
 
-// La connexion lit `?error=` dans l'URL (`page` de `$app/state`)
+// La connexion lit `?error=` dans l'URL (`page` de `$app/state`) ; le Polonais
+// masqué lit `page.data.profile` (vide : un visiteur)
 vi.mock('$app/state', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$app/state')>()),
-	page: { url: new URL('http://localhost/auth/login') }
+	page: { url: new URL('http://localhost/auth/login'), data: {} }
 }));
 
 const gameData = {

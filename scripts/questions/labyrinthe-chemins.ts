@@ -1,10 +1,12 @@
 /**
- * Chemins des specs d'un modèle à labyrinthe (chantier `labyrinthe`)
+ * Réponses des specs d'un modèle à labyrinthe ou à grille à rayer (chantiers `labyrinthe`,
+ * `comptes-mere-ubu`)
  *
- * Le bloc ```labyrinthe tire sa grille d'une graine qu'il pose dans l'énoncé ; une spec tourne
- * à graine fixe (`generateInstanceWithFixedVariables`), son bon chemin est donc connu d'avance.
- * Ce script le calcule pour chaque spec dont la réponse vaut `A_CALCULER` (le bon chemin),
- * `A_CALCULER:sans-fin` (sans sa dernière case) ou `A_CALCULER:sans-debut` (sans la première).
+ * Les blocs ```labyrinthe et ```rayer tirent leur grille d'une graine qu'ils posent dans
+ * l'énoncé ; une spec tourne à graine fixe (`generateInstanceWithFixedVariables`), sa bonne
+ * réponse (le chemin, ou les cases à rayer) est donc connue d'avance. Ce script la calcule pour
+ * chaque spec dont la réponse vaut `A_CALCULER` (la bonne réponse), `A_CALCULER:sans-fin` (sans
+ * sa dernière case) ou `A_CALCULER:sans-debut` (sans la première).
  *
  * Usage :
  *   pnpm tsx scripts/questions/labyrinthe-chemins.ts --dir scripts/questions/<lot>            # montre
@@ -41,7 +43,7 @@ function argument(nom: string): string | undefined {
 	return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
-/** Le bon chemin d'une spec, écrit comme la réponse de l'élève (`2,1 2,2 3,2`) */
+/** La bonne réponse d'une spec, écrite comme celle de l'élève (`2,1 2,2 3,2`) */
 function bonChemin(modele: QuestionTemplate, spec: SpecBrute): string {
 	const result = generateInstanceWithFixedVariables(
 		modele,
@@ -50,8 +52,9 @@ function bonChemin(modele: QuestionTemplate, spec: SpecBrute): string {
 	);
 	if (!result.success) throw new Error(`${spec.description} : ${result.errors.join('; ')}`);
 	const blank = result.instance.blanks?.[0];
-	if (blank?.construire !== 'labyrinthe' || !blank.expectedAnswerLatex) {
-		throw new Error(`${spec.description} : pas de labyrinthe à parcourir`);
+	const construire = blank?.construire;
+	if ((construire !== 'labyrinthe' && construire !== 'rayer') || !blank?.expectedAnswerLatex) {
+		throw new Error(`${spec.description} : ni labyrinthe à parcourir, ni grille à rayer`);
 	}
 	return blank.expectedAnswerLatex;
 }

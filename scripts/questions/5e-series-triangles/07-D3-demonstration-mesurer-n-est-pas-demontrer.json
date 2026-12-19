@@ -1,0 +1,90 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-130"
+	},
+	"title": "Démonstration : mesurer n'est pas démontrer",
+	"description": "Vrai ou faux : dix mesures ne démontrent pas ; la démonstration utilise les angles alternes-internes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 25,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Léo a mesuré au rapporteur les angles de dix triangles différents : à chaque fois, la somme vaut $180^\\circ$. Il a démontré que la somme des angles de **tous** les triangles vaut $180^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dix exemples, même justes, ne disent rien des autres triangles, et une mesure au rapporteur n'est jamais exacte.",
+					"Une démonstration utilise des propriétés vraies pour **tous** les triangles : la parallèle à un côté, les angles alternes-internes, l'angle plat."
+				]
+			},
+			"hint": "Dix triangles, est-ce tous les triangles ?"
+		},
+		{
+			"statement": "La démonstration de la somme des angles d'un triangle utilise la propriété des angles alternes-internes formés par deux droites parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On trace la parallèle au côté $[BC]$ par $A$ : les angles alternes-internes ramènent en $A$ les angles du triangle en $B$ et en $C$.",
+					"Avec l'angle en $A$, ils forment un angle plat : $180^\\circ$."
+				]
+			},
+			"hint": "Quelle droite trace-t-on au début de la démonstration ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-063"
+	},
+	"title": "Méthode : la troisième hauteur d'un triangle",
+	"description": "Choix : la troisième hauteur passe par le point de concours des deux autres (triangle aigu, obtus) ; pièges : milieu, médiatrice, impossible",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, on a tracé la hauteur issue de $A$ et la hauteur issue de $B$ : elles se coupent en $H$. Pour tracer la hauteur issue de $C$ sans équerre :\n\n```choix\n- je trace la droite $(CH)$\n- je trace la droite qui passe par $C$ et par le milieu de $[AB]$\n- je trace la médiatrice du segment $[AB]$\n- c'est impossible sans équerre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois hauteurs d'un triangle se coupent en un même point.",
+					"La hauteur issue de $C$ passe donc par $C$ et par $H$ : c'est la droite $(CH)$."
+				]
+			},
+			"hint": "Que sait-on des trois hauteurs d'un triangle ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ a un angle obtus en $A$. Les hauteurs issues de $B$ et de $C$, prolongées, se coupent en $H$, hors du triangle. Pour tracer la hauteur issue de $A$ sans équerre :\n\n```choix\n- je trace la droite $(AH)$\n- je trace la droite qui passe par $A$ et par le milieu de $[BC]$\n- je trace la médiatrice du segment $[BC]$\n- c'est impossible : $H$ est hors du triangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même quand elles sortent du triangle, les trois hauteurs (prolongées) se coupent en un même point.",
+					"La hauteur issue de $A$ passe donc par $A$ et par $H$ : c'est la droite $(AH)$."
+				]
+			},
+			"hint": "Le point de concours des hauteurs peut-il être hors du triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(CH)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(AH)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

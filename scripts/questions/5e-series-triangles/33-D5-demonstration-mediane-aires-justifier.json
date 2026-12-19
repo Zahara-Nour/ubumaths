@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-065"
+	},
+	"title": "Démonstration de la médiane et des aires : justifier une étape",
+	"description": "Choix : justifier BM = MC (définition de la médiane) et la hauteur commune ; pièges : mesure, médiane perpendiculaire, isocèle, superposables",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$[AM]$ est la médiane issue de $A$ du triangle $ABC$.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 5.4\ngrille: non\ndescription: Un triangle ABC et sa médiane [AM] : M est le milieu de [BC], codé. Le triangle ABM est colorié en bleu, AMC en orange. La hauteur [AH] issue de A, commune aux deux triangles, est en pointillés.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(2.5, 4.5, etiquette=\"haut\")\nM = point(4, 0, etiquette=\"bas\")\npolygone(A, B, M, remplissage=\"bleu\")\npolygone(A, M, C, remplissage=\"orange\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(A, H, trait=\"pointilles\")\nangle(C, H, A, marque=\"carre\")\n```\n\nPourquoi $BM = MC$ ?\n\n```choix\n- $M$ est le milieu de $[BC]$, par définition de la médiane\n- on les a mesurées sur la figure\n- la médiane est perpendiculaire à $(BC)$\n- le triangle $ABC$ est isocèle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane issue de $A$ joint $A$ au **milieu** de $[BC]$ : donc $BM = MC$.",
+					"Rien ne dit que la médiane est perpendiculaire à $(BC)$, ni que le triangle est isocèle."
+				]
+			},
+			"hint": "Relis la définition de la médiane."
+		},
+		{
+			"statement": "$[AM]$ est la médiane issue de $A$ du triangle $ABC$.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 5.4\ngrille: non\ndescription: Un triangle ABC et sa médiane [AM] : M est le milieu de [BC], codé. Le triangle ABM est colorié en bleu, AMC en orange. La hauteur [AH] issue de A, commune aux deux triangles, est en pointillés.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(2.5, 4.5, etiquette=\"haut\")\nM = point(4, 0, etiquette=\"bas\")\npolygone(A, B, M, remplissage=\"bleu\")\npolygone(A, M, C, remplissage=\"orange\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(A, H, trait=\"pointilles\")\nangle(C, H, A, marque=\"carre\")\n```\n\nPourquoi les triangles $ABM$ et $AMC$ ont-ils la même hauteur ?\n\n```choix\n- c'est la même hauteur $[AH]$, issue de $A$ et perpendiculaire à $(BC)$\n- $[AM]$ est leur hauteur commune\n- ils sont superposables\n- on l'a mesurée sur la figure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bases $[BM]$ et $[MC]$ sont sur la même droite $(BC)$, et les deux triangles ont le même sommet $A$.",
+					"La hauteur issue de $A$ est donc la même : $[AH]$. La médiane $[AM]$ n'est pas, en général, perpendiculaire à $(BC)$."
+				]
+			},
+			"hint": "Où sont les deux bases ? Quel est le sommet opposé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition de la médiane",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mesure",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isocèle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même hauteur AH",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AM hauteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : superposables",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesure",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,73 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Méthode : retrouver une base d'après l'aire d'un triangle",
+	"description": "Choix : base = 2 × aire ÷ hauteur ; pièges : oubli du 2, multiplier, diviser par 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît l'aire d'un triangle et la hauteur associée à une base. Pour trouver cette base, on calcule :\n\n```choix\n- $2 \\times \\text{aire} \\div \\text{hauteur}$\n- $\\text{aire} \\div \\text{hauteur}$\n- $\\text{aire} \\times 2 \\times \\text{hauteur}$\n- $\\text{aire} \\div 2 \\div \\text{hauteur}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\text{Aire} = \\text{base} \\times \\text{hauteur} \\div 2$, donc $\\text{base} \\times \\text{hauteur} = 2 \\times \\text{aire}$.",
+					"On divise ensuite par la hauteur : $\\text{base} = 2 \\times \\text{aire} \\div \\text{hauteur}$."
+				]
+			},
+			"hint": "Écris la formule de l'aire, puis remonte les calculs à l'envers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2 × aire ÷ hauteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aire ÷ hauteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aire × 2 × hauteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aire ÷ 2 ÷ hauteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

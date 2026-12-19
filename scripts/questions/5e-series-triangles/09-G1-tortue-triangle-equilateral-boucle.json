@@ -1,0 +1,120 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "5-106"
+	},
+	"title": "Tracer un triangle équilatéral avec une boucle (tortue)",
+	"description": "Tortue : répéter 3 [avancer c ; tourner 120], avec ou sans figure, au plus 3 blocs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Fais tracer à la tortue le triangle équilatéral dessiné en gris, de côté ${{c}}$, en utilisant le bloc **répéter**.\n\n```tortue\nattendu: répéter 3 [ avancer {{c}} ; tourner à gauche 120 ]\nmontrer: oui\ncomparer: forme\nblocs: 3\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un côté se trace en deux instructions : avancer de ${{c}}$, puis tourner.",
+					"À chaque coin, la tortue tourne de $120^\\circ$, et non de $60^\\circ$ : elle fait demi-tour ($180^\\circ$) moins l'angle du triangle ($60^\\circ$).",
+					"Le triangle a $3$ côtés : répéter $3$ [ avancer ${{c}}$ ; tourner à gauche $120$ ]."
+				]
+			},
+			"hint": "De combien la tortue doit-elle tourner à chaque coin pour que le tracé se referme ?"
+		},
+		{
+			"statement": "Fais tracer à la tortue un triangle équilatéral de côté ${{c}}$, en utilisant le bloc **répéter**.\n\n```tortue\nattendu: répéter 3 [ avancer {{c}} ; tourner à gauche 120 ]\ncomparer: forme\nblocs: 3\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un triangle équilatéral a trois côtés égaux et trois angles de $60^\\circ$.",
+					"À chaque coin, la tortue tourne de $180^\\circ - 60^\\circ = 120^\\circ$.",
+					"Programme : répéter $3$ [ avancer ${{c}}$ ; tourner à gauche $120$ ]."
+				]
+			},
+			"hint": "Combien de fois faut-il répéter « avancer, tourner » ? De combien tourner ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Triangle avec répéter",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tourné à droite (même forme)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à droite 120 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tourner de 60°",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à gauche 60 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 3 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Sans figure : triangle juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["répéter 3 [ avancer 5 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre côtés",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["répéter 4 [ avancer 5 ; tourner à gauche 90 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

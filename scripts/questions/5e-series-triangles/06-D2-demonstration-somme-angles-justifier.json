@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-130"
+	},
+	"title": "Démonstration de la somme des angles : justifier une étape",
+	"description": "Choix : la droite à tracer, pourquoi deux angles sont égaux, pourquoi la somme vaut 180° ; pièges : perpendiculaire, médiane, opposés, correspondants, mesure, raisonnement circulaire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour démontrer que la somme des angles du triangle $ABC$ vaut $180^\\circ$, on commence par tracer une droite. Laquelle ?\n\n```choix\n- la droite parallèle à $(BC)$ qui passe par $A$\n- la droite perpendiculaire à $(BC)$ qui passe par $A$\n- la droite qui passe par $A$ et par le milieu de $[BC]$\n- la médiatrice du segment $[BC]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une parallèle à $(BC)$ fait apparaître des angles **alternes-internes** avec les sécantes $(AB)$ et $(AC)$.",
+					"Ces angles sont égaux aux angles du triangle en $B$ et en $C$, et ils se placent en $A$."
+				]
+			},
+			"hint": "Quelle propriété du chapitre précédent fait intervenir deux droites parallèles ?"
+		},
+		{
+			"statement": "Dans la démonstration, $(d)$ est la parallèle à $(BC)$ passant par $A$, et $E$ est un point de $(d)$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec E à gauche et F à droite de A. Les angles EAB et ABC sont marqués en bleu, FAC et ACB en rouge, BAC en vert.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(E, A, B, couleur=\"bleu\")\nangle(C, B, A, couleur=\"bleu\")\nangle(C, A, F, couleur=\"rouge\")\nangle(A, C, B, couleur=\"rouge\")\nangle(B, A, C, couleur=\"vert\")\n```\n\nPourquoi $\\widehat{EAB} = \\widehat{ABC}$ ?\n\n```choix\n- ce sont des angles alternes-internes formés par deux droites parallèles\n- ce sont des angles opposés par le sommet\n- ce sont des angles correspondants\n- on les a mesurés au rapporteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{EAB}$ et $\\widehat{ABC}$ sont de part et d'autre de la sécante $(AB)$, entre $(d)$ et $(BC)$ : ils sont **alternes-internes**.",
+					"Comme $(d) \\parallel (BC)$, ils ont la même mesure. Une mesure ne prouve rien."
+				]
+			},
+			"hint": "Où sont ces deux angles par rapport à la sécante $(AB)$ ?"
+		},
+		{
+			"statement": "Dans la démonstration, on a obtenu $\\widehat{EAB} = \\widehat{ABC}$ et $\\widehat{FAC} = \\widehat{ACB}$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec E à gauche et F à droite de A. Les angles EAB et ABC sont marqués en bleu, FAC et ACB en rouge, BAC en vert.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(E, A, B, couleur=\"bleu\")\nangle(C, B, A, couleur=\"bleu\")\nangle(C, A, F, couleur=\"rouge\")\nangle(A, C, B, couleur=\"rouge\")\nangle(B, A, C, couleur=\"vert\")\n```\n\nPourquoi $\\widehat{EAB} + \\widehat{BAC} + \\widehat{FAC} = 180^\\circ$ ?\n\n```choix\n- ces trois angles forment l'angle plat $\\widehat{EAF}$\n- ce sont les trois angles d'un triangle\n- ces trois angles sont égaux\n- on l'a vérifié sur plusieurs triangles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E$, $A$ et $F$ sont alignés sur $(d)$ : les trois angles en $A$, mis bout à bout, forment un angle plat, qui mesure $180^\\circ$.",
+					"Dire « ce sont les angles d'un triangle » serait utiliser ce qu'on veut démontrer."
+				]
+			},
+			"hint": "Comment sont placés les points $E$, $A$ et $F$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "parallèle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiane",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médiatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "alternes-internes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opposés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : correspondants",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "angle plat",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : angles du triangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vérifié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

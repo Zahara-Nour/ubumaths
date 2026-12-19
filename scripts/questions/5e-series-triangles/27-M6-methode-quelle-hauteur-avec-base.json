@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Méthode : quelle hauteur avec cette base ?",
+	"description": "Choix sur figure : la hauteur associée à la base [BC] (triangle aigu ; obtus, hauteur hors du triangle) ; pièges : les côtés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer l'aire du triangle $ABC$ en prenant $[BC]$ comme base.\n\n```figure\nfenetre: -1.2 ; 9.8 ; -1.2 ; 5.4\ngrille: non\ndescription: Un triangle ABC aux angles aigus ; H est le pied de la hauteur issue de A, en pointillés bleus, perpendiculaire à [BC].\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(2.5, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\ntexte(5.2, -0.55, \"BC\")\ntexte(0.65, 2.6, \"AB\")\ntexte(3.1, 2, \"AH\")\n```\n\nQuelle longueur faut-il prendre comme hauteur ?\n\n```choix\n- $AH$\n- $AB$\n- $AC$\n- $BH$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[BC]$ est perpendiculaire à $[BC]$ et passe par le sommet opposé $A$ : c'est $[AH]$.",
+					"$[AB]$ et $[AC]$ sont des côtés : ils ne sont pas perpendiculaires à $[BC]$."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la base $[BC]$ ?"
+		},
+		{
+			"statement": "On veut calculer l'aire du triangle $ABC$, qui a un angle obtus en $B$, en prenant $[BC]$ comme base.\n\n```figure\nfenetre: -1.2 ; 9.8 ; -1.2 ; 5.4\ngrille: non\ndescription: Un triangle ABC qui a un angle obtus en B ; H est le pied de la hauteur issue de A, sur le prolongement de [BC], en pointillés bleus.\n---\nB = point(3, 0, etiquette=\"bas\")\nC = point(9, 0, etiquette=\"bas-droite\")\nA = point(0.5, 4, etiquette=\"haut\")\ntriangle(A, B, C)\nH = point(0.5, 0, etiquette=\"bas-gauche\")\nsegment(H, B, trait=\"pointilles\")\nsegment(A, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, A, marque=\"carre\")\ntexte(6, -0.55, \"BC\")\ntexte(2.35, 2.25, \"AB\")\ntexte(-0.4, 2, \"AH\")\n```\n\nQuelle longueur faut-il prendre comme hauteur ?\n\n```choix\n- $AH$, même si $H$ est hors du triangle\n- $AB$\n- $AC$\n- aucune : ce triangle n'a pas de hauteur associée à $[BC]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à $[BC]$ passe par $A$ et elle est perpendiculaire à la droite $(BC)$.",
+					"Le triangle a un angle obtus en $B$ : le pied $H$ est sur le prolongement de $[BC]$. C'est quand même $AH$ qu'on prend."
+				]
+			},
+			"hint": "La hauteur doit-elle rester à l'intérieur du triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AH",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BH",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AH",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

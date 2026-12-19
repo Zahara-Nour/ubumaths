@@ -51,7 +51,7 @@
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
- *          ecarts-modeles-contenu
+ *          triangles-erreurs-5, ecarts-modeles-contenu
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1444,6 +1444,15 @@ const ECARTS_MODELES_CONTENU: readonly string[] = [
 	'ee0bb30c-5d44-4edb-9c64-6244751b0976' // 3 « Balayage : la condition d'arrêt de la boucle » (C70)
 ];
 
+const TRIANGLES_ERREURS_5: readonly string[] = [
+	'6bf0a792-4b71-4117-af9d-1fcbce1ca65c', // 5 « Le troisième angle d'un triangle »
+	'0b7c4059-9ab3-48f0-86a8-1731ac53965b', // 5 « Cercle circonscrit d'un triangle particulier »
+	'd8991c01-e90b-482e-8daf-3b19cd623248', // 5 « Hauteurs et médianes des triangles particuliers »
+	'4a1e0767-7d1a-416c-aff4-9818165924e3', // 5 « Trouver la base d'un triangle quelconque. »
+	'91c0f9a0-3c4d-4ee1-86be-aed4b02b38fa', // 5 « Trouver la hauteur d'un triangle quelconque. »
+	'd006d936-c7a9-431f-819e-2f06da722c0e' // 5 « Trouver le deuxième côté de l'angle droit. »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1754,6 +1763,10 @@ const LOTS: Record<string, Lot> = {
 	'symetrie-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-symetrie-erreurs',
 		cibles: SYMETRIE_ERREURS_5
+	},
+	'triangles-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-triangles-erreurs',
+		cibles: TRIANGLES_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

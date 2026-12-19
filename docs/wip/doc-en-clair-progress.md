@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot rgpd (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot conformite-fin (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,10 +11,9 @@ _Mis à jour le 2026-12-19, après le lot rgpd (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1). ·
-  **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 2 de `systeme/conformite/` (`README`, `registre-sous-traitants`)
-  (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran). ·
+  **Prochaine action** : `docs/systeme/` fini, `conformite/` compris ; passer à `pratiques/`
+  (34 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -33,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot rgpd (commit direct sur `main`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1452,3 +1451,33 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   de suppression, liens légaux (`InfoPanel`, inscription, consentement), `GOOGLE_CLASSROOM_ENABLED`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot conformite-fin — `conformite/README.md`, `conformite/registre-sous-traitants.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-conformite-fin`, « go » de David. Fin de `docs/systeme/`.
+- « En clair » du **README** : entrée du dossier (sept documents, en mots simples) ; bilan
+  (janvier tient, base à Paris, erreurs nettoyées, trois trous refermés : export 2026-06-15,
+  suppression 2026-10-14, effacement à 5 ans 2026-10-11 ; accord des parents) ; gestes ; décisions
+  (comparer plutôt que réécrire, la base décide de l'accord 2026-10-10, 30 jours glissants
+  2026-11-03, suppression élèves seuls, journaux courts 2026-05-24) ; améliorations (T14, T15,
+  T49, T13, L217-L219, L214, L215, bilan trop long).
+- « En clair » du **registre des sous-traitants** : les prestataires (base, site, Google, Brevo,
+  Groq, pas branchés, services du navigateur) ; gestes (David : contrats et preuves, Groq ;
+  nouveau prestataire = trois documents ensemble ; Claude) ; décisions (Paris, Brevo 2026-01-16
+  puis élèves 2026-08-25, Gmail retiré 2026-12-18, texte libre tel quel, audience sans cookie,
+  services du navigateur 2026-12-18) ; améliorations (T13, T15, D61, T46, L215, « non vérifié »,
+  accents et tableau des transferts).
+- Captures : aucune (documents internes, sans écran ; la politique de confidentialité est
+  illustrée au lot aipd).
+- **Corrections de la partie technique** : registre des sous-traitants v1.6 (§ 3.3 disait le scope
+  `gmail.send` « encore demandé » et l'action « retirer » non cochée, alors que M73 l'a retiré le
+  2026-12-18 ; § 3.5 tuteur en pause) ; README : index (états et versions réels), § 7 Gmail
+  (« stratégie hybride » → retiré) et Groq (« actif » → branché, tuteur en pause).
+- Écart neuf : **D61** (paquets Typst téléchargés depuis `packages.typst.org`, absents du registre
+  et de la politique).
+- Confronté au code : `GOOGLE_CLASSROOM_SCOPES` (sans Gmail), fonctions `send*Email` de Brevo,
+  `redactSecretUrl`, `regions: ['cdg1']`, CSP (`connect-src`, `frame-src` : Wikipédia seulement
+  dans une démo `/dev`), `fetchPackageRegistry`, avertissement du chat, historique du courriel de
+  bienvenue (Brevo le 2026-08-25).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).
