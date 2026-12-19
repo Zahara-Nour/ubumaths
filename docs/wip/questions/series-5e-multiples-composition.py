@@ -62,7 +62,7 @@ S = [
 # Préparation (section « Préparation » du modèle de chapitre ; niveauxPreparation : ["6", "CM2", "CM1"]).
 PREPARATION = [
  dict(titre='Multiples, diviseurs et division euclidienne en CM et en 6e',
-  m=[('5dbcc8dd', 1, [0]), ('6dbea912', 1, [0]), ('16056d25', 1), ('d6e49340', 1), ('58cf29a1', 1), ('c04b78f8', 2, [0])],
+  m=[('5dbcc8dd', 1, [0]), ('6dbea912', 1, [0]), ('16056d25', 1), ('d6e49340', 1), ('58cf29a1', 1), ('c04b78f8', 2, [0, 1])],
   note="7 questions : multiple ou diviseur (CM1), critères par 2, 5 et 10 (CM1, automatisme du BO de 5e), égalité de la division euclidienne (6e, automatisme « 17 = 3 × 5 + 2 »)."),
 ]
 

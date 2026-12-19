@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, brouillons rangés en prod, relecture demandée._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : 17 brouillons créés et rangés en prod (vérifié) · **Prochaine action** : à la réponse de David sur la
-  relecture, `publier-lot` (simulation, puis `--publier` par David), puis fichier des séries (worktree
-  `series-5e-multiples-fichier`) · **En attente de David** : relecture des 17 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  aucun (worktrees du lot et du rangement retirés par `pr:merger`).
+- **État** : clos. 17 modèles publiés, 13 séries créées et rattachées au modèle de chapitre (0 chapitre de classe lié),
+  2 cartes de Cours ajoutées aux Préparations de 2de (ch. 3) et de 3e (ch. 1) · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Worktree / branche** : retirés au merge de la PR du fichier.
 
 ---
 
@@ -43,7 +41,7 @@ d01396e6 v2-v3 ; 84749b7b v1, seule sans erreur, est écartée).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-multiples-composition.py`](questions/series-5e-multiples-composition.py) (totaux par
+Données : [`questions/series-5e-multiples-composition.py`](../../wip/questions/series-5e-multiples-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/PyfSjhontnyGJmS2MmKaiN (capacité `db`).
 
 | Partie                      | Groupes (rangement) · types                                                                                                                                                                                                                        | Séries | À écrire |
@@ -78,7 +76,7 @@ de « Pour aller plus loin ») ; **4. oui** (partie 2 sans Problèmes).
 prod : 5-009 sur « multiples et diviseurs » ; 5-010, 5-119 sur « critères de divisibilité »). Formes : **Cours** = 2
 cartes (`courseCard`, chacune un modèle à part) et 2 vrai/faux ; **Méthodes** = choix **simple**, sans calcul, ou
 étapes à ranger ; Applications et Problèmes à saisie, sauf A5 (choix multiple). Chaque variation a un coup de pouce.
-Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
+Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
 `exerciseInstruction` (`Complète.`), `$$…$$` seule ou en fin de phrase. Entiers seulement ; aucune variable `e` ni `i`.
 Titres grepés en prod le 2026-12-19 : « Cours : vrai ou faux sur les multiples et les diviseurs » est pris (2de), d'où
 le titre de C2 ; les autres sont libres. Erreurs prévues : trois par case à saisie, parcourues par script sur tous les
@@ -157,7 +155,7 @@ des seuls admin et prof).
 
 ## Lot des modèles : écriture (2026-12-19)
 
-- Générateur [`questions/series-5e-multiples.py`](questions/series-5e-multiples.py) →
+- Générateur [`questions/series-5e-multiples.py`](../../wip/questions/series-5e-multiples.py) →
   `scripts/questions/5e-series-multiples/` : **17** modèles, `grades: ['5']`, brouillons, `intent` course/method (rien
   pour A1 à A5, P1, P2), rangement = nœud du point.
 - Vérifié : 2 369 cases parcourues (toutes les saisies, tous les tirages) : aucune erreur égale à la réponse, aucune
@@ -187,3 +185,32 @@ des seuls admin et prof).
   4e, prête d'après son journal). `db:migrate` lancé par David : les deux appliquées. Vérifié en prod : 17 brouillons
   rangés (multiples et diviseurs 11, tag 5-009 ; critères de divisibilité 6, tags 5-010 et 5-119). Seuls brouillons de
   5e en prod : les nôtres.
+
+## Fichier des séries (2026-12-19)
+
+- Relecture des 17 brouillons validée par David (« je valide », aucun avis en base) ; `publier-lot` en simulation : 17
+  brouillons passent le contrôle.
+- Générateur [`questions/series-5e-multiples-fichier.py`](../../wip/questions/series-5e-multiples-fichier.py) →
+  `scripts/series/chapitres/5-multiples-et-diviseurs.json` : 13 séries (12 typées + Préparation), 75 items (66 questions
+  - 2 cartes dans le bloc, 7 en Préparation) ; `niveauxAcceptes: ["6", "CM2"]`, `niveauxPreparation: ["6", "CM2",
+"CM1"]`. Ids des 15 modèles repris et des 2 nœuds lus en prod (lecture seule) : tous publiés.
+- Écart à la composition : Préparation, c04b78f8 ×2 sur v0 et **v1** (le schéma refuse une quantité plus grande que le
+  nombre de variations retenues ; v1 « écris la bonne égalité » a ses erreurs prévues).
+- Simulation contre la prod : 13 « à créer », 0 chapitre lié ; 31 refus, tous « pas publié (draft) » sur les 17
+  brouillons (aucun refus de niveau ni de bilan).
+- Essai local : copie du lot (ids locaux, publiés en SQL, base locale seulement) ; modèle « Multiples et diviseurs 5e
+  (essai) » (`5e5e0000-…-0041`, prof local) lié à un chapitre de 6B West Bay (`…-0042`), Préparation du modèle `…-0043`
+  (la « Préparation » par défaut du chapitre ôtée). 13 enregistrées, 13 rattachées, 13 publications ; relance : 0
+  écrit. Capture prof (`pnpm voir --ordi --chrome`) : Préparation dans sa section, deux parties, groupes, bilans en fin
+  de partie, 0 erreur de console.
+- Publication du lot par David (`publier-lot --publier`, 17/17). Simulation du fichier : 13 séries prêtes, 0 refus.
+  `creer-series-chapitre --publier` par David : 13 enregistrées, 13 rattachées ; vérifié en prod (13 séries distinctes,
+  aucune série typée sans notion ni partie).
+
+## Préparations des autres années (2026-12-19)
+
+- Validé par David (« oui ») : les cartes `66a5e797` (multiple, diviseur, divisible) et `08b91440` (critères par 3 et
+  par 9) en tête de « 2nde · Préparation · Multiples, diviseurs, critères de divisibilité » (`2-multiples-et-diviseurs.json`,
+  aucun Cours du collège jusque-là) et de « 3e · Préparation · Multiples et diviseurs » (`3-fractions.json`). Simulation :
+  « à compléter : + 2 modèle(s) » sur chacune, rien d'autre ; `--publier` par David : 1 complétée par fichier ; vérifié en
+  prod (5 items, les deux cartes en tête).
