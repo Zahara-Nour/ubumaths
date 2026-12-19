@@ -4,10 +4,10 @@
  *
  * La grille de nombres, le total de chaque ligne à droite et de chaque colonne en dessous, en
  * gras. À rayer (`rayer: oui`), l'élève barre au crayon : rien de plus. `solution: oui`
- * (corrigé imprimé) : les cases à rayer grisées et leur nombre barré, lisibles aussi imprimés
- * en noir et blanc.
+ * (corrigé imprimé) : les cases à rayer grisées et barrées en diagonale (un trait horizontal se
+ * confondrait avec le signe moins), lisibles aussi imprimées en noir et blanc.
  *
- * Formes Typst natives (`#grid`, `box`, `strike`), ni paquet ni image. Un bloc en erreur
+ * Formes Typst natives (`#grid`, `box`, `line`), ni paquet ni image. Un bloc en erreur
  * devient le cadre neutre « Grille indisponible » — jamais une erreur de compilation (une
  * seule erreur Typst fait échouer toute la fiche).
  *
@@ -65,7 +65,10 @@ export function generateRayerTypst(node: RayerNode): string {
 		for (let c = 0; c < spec.colonnes; c++) {
 			const nombre = ecrire(spec.valeurs[l][c]);
 			const rayee = spec.solution && spec.rayees[l][c];
-			const texte = rayee ? `#strike(stroke: 1pt)[${nombre}]` : nombre;
+			// Trait en diagonale, jamais horizontal (il se confondrait avec le signe moins)
+			const texte = rayee
+				? `#place(line(start: (0%, 100%), end: (100%, 0%), stroke: 0.8pt))#text(fill: luma(90))[${nombre}]`
+				: nombre;
 			cellules.push(
 				`box(width: ${cm(largeur)}, height: ${cm(HAUTEUR_CM)}, fill: ${rayee ? GRIS : 'white'}, stroke: 0.4pt + luma(110))[#align(center + horizon)[${texte}]]`
 			);

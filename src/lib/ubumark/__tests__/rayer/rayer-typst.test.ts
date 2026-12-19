@@ -31,7 +31,7 @@ const A_RAYER = bloc(
 const SOLUTION = bloc('grille: 4 x 3', 'nombres: relatifs de -9 à 9', 'solution: oui', 'graine: 5');
 
 const cases = (source: string) => source.match(/box\(width: [\d.]+cm, height: /g) ?? [];
-const barrees = (source: string) => source.match(/#strike\(/g) ?? [];
+const barrees = (source: string) => source.match(/#place\(line\(/g) ?? [];
 
 describe('rayer → Typst', () => {
 	it('à rayer : 12 cases, 7 totaux, rien de barré', () => {

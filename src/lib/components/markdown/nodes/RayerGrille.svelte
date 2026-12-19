@@ -203,15 +203,32 @@
 		outline-offset: -3px;
 	}
 
+	/*
+	 * Rayée : nombre grisé, trait fin en diagonale, lisible aussi sans couleur. Jamais un trait
+	 * horizontal : il se confondrait avec le signe moins d'un relatif (−9 rayé lu 9).
+	 */
 	.rayer-rayee {
-		background: var(--color-muted);
+		position: relative;
+		background: color-mix(in oklab, var(--color-muted-foreground) 18%, var(--color-background));
 	}
 
 	.rayer-rayee .rayer-nombre {
 		color: var(--color-muted-foreground);
-		text-decoration: line-through;
-		text-decoration-thickness: 2px;
-		text-decoration-color: var(--color-foreground);
+	}
+
+	.rayer-rayee::after {
+		--trait: color-mix(in oklab, var(--color-foreground) 60%, transparent);
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to top right,
+			transparent calc(50% - 0.75px),
+			var(--trait) calc(50% - 0.75px),
+			var(--trait) calc(50% + 0.75px),
+			transparent calc(50% + 0.75px)
+		);
+		pointer-events: none;
 	}
 
 	.rayer-total {
