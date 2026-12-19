@@ -2,6 +2,61 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.159.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.158.0...v0.159.0) (2026-12-19)
+
+### ✨ Features
+
+- **czar:** ambiance sonore et effets du tableau de la bataille ([f3a3597](https://github.com/Zahara-Nour/ubumaths/commit/f3a35978489b93628cb9a2176e664cbc690131c7))
+- **czar:** son du bouclier « shield guard », journal du chantier archivé ([78c8d32](https://github.com/Zahara-Nour/ubumaths/commit/78c8d328ef574fee91b26a2afd424b7b5827b14e))
+- **polonais-masque:** logique du jeu, arbitre et ordinateur adversaire (lot 1) ([e6d599c](https://github.com/Zahara-Nour/ubumaths/commit/e6d599cd3727d02c40be549db54b571462d7f922))
+- **questions:** 21 modèles neufs pour les séries des relatifs (calculs) de 5e ([fbfa712](https://github.com/Zahara-Nour/ubumaths/commit/fbfa712837d7efff1ca55ee18b1de6bbc6c171a6))
+- **questions:** erreurs prévues de 12 modèles publiés des relatifs de 5e ([9a9e08b](https://github.com/Zahara-Nour/ubumaths/commit/9a9e08b4b6b1523e84b95ba394ab7ab33b460945))
+- **questions:** lot de 9 modèles neufs des séries de la translation (4e) ([e44cf78](https://github.com/Zahara-Nour/ubumaths/commit/e44cf78a557690ddc51191680e7dd8676adcc604))
+- **questions:** rangement des 21 modèles des relatifs (calculs) de 5e ([a1e298e](https://github.com/Zahara-Nour/ubumaths/commit/a1e298e638bc09c45dbdb231794110dfab5aea0f))
+- **questions:** rangement et tags des 9 brouillons de la translation de 4e ([3a3adb7](https://github.com/Zahara-Nour/ubumaths/commit/3a3adb73c010e3ae73be5267e823775e9028f92b))
+- **series:** 13 séries du chapitre de la translation de 4e ([20030ff](https://github.com/Zahara-Nour/ubumaths/commit/20030ff94630b64ab12fd0ab62890775d151b51a))
+- **series:** cartes de cours de 5e en tête des Préparations de 4e (relatifs) ([e3831e7](https://github.com/Zahara-Nour/ubumaths/commit/e3831e7d88cbb1efe6a269758ac23e1608cab203))
+- **series:** fichier des séries des relatifs (calculs) de 5e ([bb5008f](https://github.com/Zahara-Nour/ubumaths/commit/bb5008f09912556e649f136c20dca210a3e65ef5))
+- **series:** ids des 17 séries des relatifs (calculs) de 5e ([93af613](https://github.com/Zahara-Nour/ubumaths/commit/93af613177fbf56240e1e830197e6ace01a1e6ce))
+
+### 🐛 Bug Fixes
+
+- **analytique:** libellés en mots du prof, vous et Bataillon partout (V299) ([af68879](https://github.com/Zahara-Nour/ubumaths/commit/af6887950a8d59719261d06ef383fdc836857e6a))
+- **czar:** fin sonnée seulement si récente, fond calme au départ, flocons finis ([bc786a3](https://github.com/Zahara-Nour/ubumaths/commit/bc786a3278b7163e849bf6595a4c19535bb6e5ab))
+- **exercices:** second marquage simultane relu et mis a jour au lieu d'une erreur (L193) ([c64c761](https://github.com/Zahara-Nour/ubumaths/commit/c64c761dfa1f8b34a6fb4426d370831db97b6dd6))
+
+### 📚 Documentation
+
+- **czar-son:** journal à jour (sons retenus, fait, reprendre ici) ([06c8d12](https://github.com/Zahara-Nour/ubumaths/commit/06c8d12b1aa0768c746fd06c4a0d020c172aaee3))
+- **czar-son:** ouvrir le chantier, phase 0 validée ([2943781](https://github.com/Zahara-Nour/ubumaths/commit/2943781c77c07a3e3cf650351d00b8ac5b0e3080))
+- **ecarts:** inscrire V325 (taylor en decimales) et V326 (pnpm math en anglais) ([b7e98b1](https://github.com/Zahara-Nour/ubumaths/commit/b7e98b15c2dac8fc95837f75e4fbb39949768e39))
+- **ecarts:** l193 attend le deploy, v285 clos, l225 inscrit, lot exercices-2 fini ([ccf4003](https://github.com/Zahara-Nour/ubumaths/commit/ccf4003211c407d83249eb946927bee313a4b08a))
+- **ecarts:** lot analytique fini ([#4275](https://github.com/Zahara-Nour/ubumaths/issues/4275), [#4279](https://github.com/Zahara-Nour/ubumaths/issues/4279), [#4282](https://github.com/Zahara-Nour/ubumaths/issues/4282)), V298 et V299 barrés ([be1daee](https://github.com/Zahara-Nour/ubumaths/commit/be1daee2b2b6192f204fb1e7fb31b902c78ce10a))
+- le Polonais masqué au glossaire, phase 0 validée ([8681943](https://github.com/Zahara-Nour/ubumaths/commit/868194312bb1d15f8762c426fb7ffc313961d6fc))
+- **srs:** surveillance, libellés « signalement » et « Marquer comme vu » (V299) ([4ded66f](https://github.com/Zahara-Nour/ubumaths/commit/4ded66f7ca43ff3b5f6863910de0a2632ff026b8))
+- **systeme:** en clair d'ubumark ([718facf](https://github.com/Zahara-Nour/ubumaths/commit/718facf64d4e9fca0367bd45f5a64db31e97c324))
+- **systeme:** en clair de l'architecture generale ([61a8e5f](https://github.com/Zahara-Nour/ubumaths/commit/61a8e5f7e6e500226dc6351190a21caa4c4ccae2))
+- **systeme:** en clair de la base de donnees ([1a86517](https://github.com/Zahara-Nour/ubumaths/commit/1a8651708ca5d8102d18dfc597155f7c4580bd4c))
+- **systeme:** en clair de la coquille et des caches ([84c6e11](https://github.com/Zahara-Nour/ubumaths/commit/84c6e1184b857b2f6cec13ebad100797375444bc))
+- **systeme:** en clair de la syntaxe des commandes de l'atelier ([b860e8d](https://github.com/Zahara-Nour/ubumaths/commit/b860e8d84cac15c964c5defe01118f251f208df6))
+- **systeme:** en clair de pnpm math ([ed23543](https://github.com/Zahara-Nour/ubumaths/commit/ed2354328ba5c19698f34597d7576d7a5675debf))
+- **systeme:** en clair du serveur ([2d6f7e3](https://github.com/Zahara-Nour/ubumaths/commit/2d6f7e35152485dcdb5c8628c667d4cee8d8d04e))
+- **systeme:** en clair du temps reel ([5895d6b](https://github.com/Zahara-Nour/ubumaths/commit/5895d6bdefa7811f11e79dbdfe2a1f6c5d3a3750))
+- **systeme:** le Polonais masqué dans la carte des jeux ([9a23c4b](https://github.com/Zahara-Nour/ubumaths/commit/9a23c4b31fcd62e9606b9b032559f6ca7acaccb9))
+- **wip:** doc-en-clair, lot ubumark ([32b8048](https://github.com/Zahara-Nour/ubumaths/commit/32b8048c0e04a543aa8f3846788807f32376b099))
+- **wip:** ecarts-analytique, revues de V299 ([06cc3aa](https://github.com/Zahara-Nour/ubumaths/commit/06cc3aae457d45259b5004f1ab589e2ec403897f))
+- **wip:** idees de jeux mathematiques venues d'ailleurs ([bf1aa4d](https://github.com/Zahara-Nour/ubumaths/commit/bf1aa4ddce515ec924246fc66cb27a23e5ad259d))
+- **wip:** qui-est-ce, bilan de l'ancienne branche et phase 0 ([7ffef47](https://github.com/Zahara-Nour/ubumaths/commit/7ffef4759ce28e82a43d87e85106118b379931bc))
+- **wip:** qui-est-ce, lot 1 mergé, décisions du lot 2 ([25c21e9](https://github.com/Zahara-Nour/ubumaths/commit/25c21e933c0bd6724d31a49571985fba4ee1b5bd))
+- **wip:** series-4e-inverse, inventaire et composition proposés ([9d05cc0](https://github.com/Zahara-Nour/ubumaths/commit/9d05cc036c9c6f15efd16ed534eb604549087e65))
+- **wip:** series-4e-translation, brouillons créés, migration de rangement ([3f4a192](https://github.com/Zahara-Nour/ubumaths/commit/3f4a1920724cce524d7284241215e29e24c1b165))
+- **wip:** series-4e-translation, rangement en prod, relecture ([8cd682e](https://github.com/Zahara-Nour/ubumaths/commit/8cd682ebe507ed1f99b97111fb5b4c3951207cb4))
+- **wip:** series-5e-relatifs-calculs clos, préparations de 4e complétées ([253faa1](https://github.com/Zahara-Nour/ubumaths/commit/253faa106530c9e58b1a2025b693f569279497e8))
+- **wip:** series-5e-relatifs-calculs, essai local du fichier des séries ([f9765d7](https://github.com/Zahara-Nour/ubumaths/commit/f9765d7d9413eef198ee1fff3e12c637d16d9d9a))
+- **wip:** series-5e-relatifs-calculs, fichier des séries mergé ([b9d6f2f](https://github.com/Zahara-Nour/ubumaths/commit/b9d6f2f5a80a42c329d01ae8612a899bfd4f8b5e))
+- **wip:** series-5e-relatifs-calculs, phases 0 validées, lot en écriture ([63ba8ad](https://github.com/Zahara-Nour/ubumaths/commit/63ba8add8603644d78cdf4dafaa2514711ac5d5b))
+- **wip:** series-5e-relatifs-calculs, rangement en prod, relecture attendue ([132cabd](https://github.com/Zahara-Nour/ubumaths/commit/132cabd82023ff4075680243b873a1b5dc5e9e60))
+
 ## [0.158.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.157.0...v0.158.0) (2026-12-19)
 
 ### ✨ Features
