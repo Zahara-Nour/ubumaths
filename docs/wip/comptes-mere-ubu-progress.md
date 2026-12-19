@@ -6,16 +6,14 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR 3 (rangement) mergée (#4319), migration jouée en prod._
+_Mis à jour le 2026-12-19 : les 6 modèles sont publiés en prod._
 
-- **État** : 6 modèles en prod, **brouillons**, rangés (entiers : notion « Entiers : addition et
-  soustraction », sans tag ; décimaux : 6-114 ; relatifs : 5-019), vérifié par MCP · **Prochaine
-  action** : David relit dans `https://chiph.re/dev/modeles?titre=Grille%20%C3%A0%20rayer` ; compter
-  les verdicts (`question_template_reviews`, `reviewed_at` > 2026-12-19 18:50) ; « À revoir » →
-  `create-questions --mettre-a-jour` ; puis `publier-lot.ts --dir scripts/questions/rayer-modeles`
-  (simulation), David `--publier` · **En attente de David** : la relecture · **Pièges** : specs à
-  graine fixe : `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde
-  les `id`) ; `--dir` en chemin absolu d'un worktree pour toute écriture · **Worktree / branche** : aucun.
+- **État** : découpage validé fait (PR 1 bloc #4304, PR 2 modèles #4309, rangement #4319) ; 6 modèles
+  **publiés** (relu en base) ; validés par David dans la conversation (aucun verdict en base) ·
+  **Prochaine action** : clôture si David la confirme (journal versé en archive, renvois du code
+  et de `docs/systeme/ubumark.md` mis à jour par PR, ligne 126 de `outils-manquants.md` en « Livré »)
+  · **En attente de David** : go de clôture ; le jeu de récréation reste « plus tard, avec sa
+  propre phase 0 » (`jeux-mathematiques-idees.md`) · **Worktree / branche** : aucun.
 
 ## PR 3 : rangement (2026-12-19)
 
@@ -25,6 +23,8 @@ _Mis à jour le 2026-12-19 : PR 3 (rangement) mergée (#4319), migration jouée 
   « Nombres et calculs > Entiers : addition et soustraction », sans tag. `lot-rayer.py` suivi.
 - `security-auditor` : aucun finding bloquant. #4319 mergée ; `db:migrate` (seule migration en
   attente) ; vérifié en prod : 6 brouillons, nœuds et tags attendus.
+- Relecture : « je valide » de David (conversation, aucun verdict en base) ; `publier-lot.ts`
+  simulé vert, lancé par David : 6/6 publiés, statut relu en base.
 
 ## Décisions de David (2026-12-19)
 
