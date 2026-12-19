@@ -335,8 +335,12 @@ export interface ClassFrameFit {
 	padRight: number;
 	/** Taille du `viewBox`, et largeur maximale du SVG */
 	viewWidth: number;
-	/** Une étiquette de borne écrite sur `labelStride` */
-	labelStride: number;
+	/**
+	 * Étiquettes de bornes écrites (une par borne) : une sur `stride` quand elles
+	 * se toucheraient, la première et la dernière toujours (V288 : la dernière borne
+	 * est celle qu'on cherche à lire)
+	 */
+	labelled: boolean[];
 }
 
 /**
@@ -353,6 +357,25 @@ function boundLabelStride(ticks: readonly SceneTick[], plotWidth: number): numbe
 	const needed =
 		Math.max(...ticks.map((t) => t.label.length)) * SCATTER_LABEL_CHAR_PX + TICK_LABEL_GAP_PX;
 	return Math.max(1, Math.ceil(needed / spacing - 1e-9));
+}
+
+/**
+ * Bornes étiquetées : une sur `stride`, plus la dernière ; l'étiquette écrite
+ * juste avant elle saute si les deux se toucheraient
+ */
+function labelledBounds(ticks: readonly SceneTick[], plotWidth: number): boolean[] {
+	const stride = boundLabelStride(ticks, plotWidth);
+	const last = ticks.length - 1;
+	const labelled = ticks.map((_, i) => i % stride === 0 || i === last);
+	if (last < 1 || last % stride === 0) return labelled;
+	const previous = last - (last % stride);
+	const span = ticks[last].value - ticks[0].value;
+	const px = span > 0 ? ((ticks[last].value - ticks[previous].value) / span) * plotWidth : 0;
+	const needed =
+		((ticks[last].label.length + ticks[previous].label.length) * SCATTER_LABEL_CHAR_PX) / 2 +
+		TICK_LABEL_GAP_PX;
+	if (previous > 0 && px < needed) labelled[previous] = false;
+	return labelled;
 }
 
 /**
@@ -380,5 +403,5 @@ export function fitClassFrame(
 			? naturalView
 			: Math.min(naturalView, Math.max(CLASS_SVG_MIN_WIDTH, Math.floor(available)));
 	const plotWidth = viewWidth - padLeft - padRight;
-	return { plotWidth, padRight, viewWidth, labelStride: boundLabelStride(xTicks, plotWidth) };
+	return { plotWidth, padRight, viewWidth, labelled: labelledBounds(xTicks, plotWidth) };
 }

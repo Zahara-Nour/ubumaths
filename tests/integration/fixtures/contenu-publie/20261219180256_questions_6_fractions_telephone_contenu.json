@@ -1,5 +1,5 @@
 {
-	"migration": "supabase/migrations/20261219175710_questions_6_fractions_telephone_contenu.sql",
+	"migration": "supabase/migrations/20261219180256_questions_6_fractions_telephone_contenu.sql",
 	"modeles": [
 		{
 			"id": "0a21fe2f-add6-4503-82e4-464732d2f662",
@@ -401,13 +401,13 @@
 						"variationIndex": 2
 					}
 				],
-				"description": "Placer a/d sur une demi-droite graduée de 0 à 3 dont l'unité est partagée en d parts (d de 2 à 10) : fraction plus petite que 1, entre 1 et 3, ou graduation en 1/2d (passer par une fraction égale)"
+				"description": "Placer a/d sur une demi-droite graduée dont l'unité est partagée en d parts (d de 2 à 10 ; droite de 0 à 3, 2 ou 1 selon d, graduations assez larges pour le doigt) : fraction plus petite que 1, plus grande que 1, ou graduation en 1/2d (passer par une fraction égale)"
 			},
 			"changements": {
 				"ajoutees": [],
 				"corrigees": [1, 2, 3],
 				"specs": true,
-				"description": false,
+				"description": true,
 				"options": false
 			}
 		},

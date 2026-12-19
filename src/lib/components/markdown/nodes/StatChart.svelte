@@ -240,7 +240,8 @@
 			: null
 	);
 	let classPadRight = $derived(classFit?.padRight ?? PAD_RIGHT);
-	let classLabelStride = $derived(classFit?.labelStride ?? 1);
+	/** Étiquettes des bornes écrites (polygone serré : pas toutes) ; null = toutes */
+	let classLabelled = $derived(classFit?.labelled ?? null);
 
 	let plotWidth = $derived(classFit?.plotWidth ?? scene?.pixelSize.width ?? 0);
 	let plotHeight = $derived(scene?.pixelSize.height ?? 0);
@@ -1732,7 +1733,7 @@
 								y2={cy(classYMin) + 4}
 							/>
 							<!-- « 10 000 » au bord droit d'une courbe selon n : aligné à droite, sinon coupé -->
-							{#if i % classLabelStride === 0}
+							{#if classLabelled === null || classLabelled[i]}
 								<text
 									x={cx(tick.value)}
 									y={cy(classYMin) + 16}

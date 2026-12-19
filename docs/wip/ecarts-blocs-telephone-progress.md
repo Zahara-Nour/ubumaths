@@ -8,11 +8,10 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : V288 et V284 corrigés sur la branche (tests verts, check 0 erreur) ; relecture
-  `code-reviewer` en cours, PR pas encore ouverte.
-- **Prochaine action** : appliquer la revue, pousser, ouvrir la PR, `pnpm pr:merger <n>` ; après le
+- **État** : V288 et V284 corrigés, revue `code-reviewer` appliquée ; PR ouverte, CI surveillée.
+- **Prochaine action** : `pnpm pr:merger <n>` ; après le
   merge, `pnpm db:migrate` depuis le dépôt principal (migration de contenu
-  `20261219175710_questions_6_fractions_telephone_contenu.sql`), puis clore le lot.
+  `20261219180256_questions_6_fractions_telephone_contenu.sql`), puis clore le lot.
 - **En attente de David** : rien.
 - **Pièges** : la migration est GÉNÉRÉE (`scripts/questions/migration-contenu.ts`), ne pas
   l'éditer ; la régénérer si les JSON changent.
@@ -52,3 +51,12 @@ Réponses de David, 2026-12-19 : « je te suis » aux deux propositions.
   migration de contenu générée, `migrations-contenu-publie.test.ts` vert. Tous les tirages
   possibles vérifiés ≥ 20 px (table des écarts × plages de variables). Vu dans `/dev/modeles`
   après `pnpm db:a-jour`.
+
+## Revue (code-reviewer, Sonnet)
+
+- Important, corrigé : avec une étiquette sur deux, la dernière borne pouvait sauter (11 classes) ;
+  `labelled` remplace `labelStride` (première et dernière toujours écrites), test rouge puis vert.
+- Mineur, corrigé : description de 0a21fe2f (« de 0 à 3 ») ; migration régénérée
+  (`20261219180256`), base locale ramenée par le rollback de l'ancienne puis rejouée.
+- Mineur, gardé : marge droite du polygone élargie de quelques px quand la dernière borne a 4
+  caractères ou plus, même sans manque de place (voulu : l'étiquette tient).

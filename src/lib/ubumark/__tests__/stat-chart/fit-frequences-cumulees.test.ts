@@ -33,6 +33,20 @@ const APPELS = polygon(
 	].join('\n')
 );
 
+/** Deux étiquettes écrites voisines ne se touchent pas (7 px par caractère) */
+function expectApart(
+	shown: CumulativeScene['xTicks'],
+	scene: CumulativeScene,
+	plotWidth: number
+): void {
+	const span = scene.xMax - scene.xMin;
+	for (let i = 1; i < shown.length; i++) {
+		const px = ((shown[i].value - shown[i - 1].value) / span) * plotWidth;
+		const half = ((shown[i].label.length + shown[i - 1].label.length) * 7) / 2;
+		expect(px).toBeGreaterThanOrEqual(half);
+	}
+}
+
 describe('fitClassFrame : largeur du dessin', () => {
 	it('largeur pas encore mesurée (rendu serveur) : le dessin de `taille:`', () => {
 		const fit = fitClassFrame(APPELS.pixelSize.width, PAD_LEFT, APPELS.xTicks, undefined);
@@ -75,7 +89,7 @@ describe('fitClassFrame : la dernière graduation tient dans le cadre', () => {
 describe('fitClassFrame : étiquettes des graduations', () => {
 	it('place suffisante : toutes écrites', () => {
 		const fit = fitClassFrame(APPELS.pixelSize.width, PAD_LEFT, APPELS.xTicks, 260);
-		expect(fit.labelStride).toBe(1);
+		expect(fit.labelled.every(Boolean)).toBe(true);
 	});
 
 	it('beaucoup de bornes serrées : une sur deux ou plus, sans qu’elles se touchent', () => {
@@ -85,9 +99,21 @@ describe('fitClassFrame : étiquettes des graduations', () => {
 		).join('\n');
 		const serre = polygon(rows);
 		const fit = fitClassFrame(serre.pixelSize.width, PAD_LEFT, serre.xTicks, 260);
-		expect(fit.labelStride).toBeGreaterThan(1);
-		const spacing = (fit.plotWidth / (serre.xTicks.length - 1)) * fit.labelStride;
-		const longest = Math.max(...serre.xTicks.map((t) => t.label.length));
-		expect(spacing).toBeGreaterThanOrEqual(longest * 7);
+		const shown = serre.xTicks.flatMap((t, i) => (fit.labelled[i] ? [t] : []));
+		expect(shown.length).toBeLessThan(serre.xTicks.length);
+		expectApart(shown, serre, fit.plotWidth);
+	});
+
+	it('11 classes, une étiquette sur deux : la dernière borne est quand même écrite', () => {
+		const rows = Array.from(
+			{ length: 11 },
+			(_, i) => `[${1000 + 100 * i} ; ${1100 + 100 * i}[ = 5`
+		).join('\n');
+		const serre = polygon(rows);
+		const fit = fitClassFrame(serre.pixelSize.width, PAD_LEFT, serre.xTicks, 260);
+		expect(fit.labelled.at(-1)).toBe(true);
+		expect(fit.labelled[0]).toBe(true);
+		const shown = serre.xTicks.flatMap((t, i) => (fit.labelled[i] ? [t] : []));
+		expectApart(shown, serre, fit.plotWidth);
 	});
 });
