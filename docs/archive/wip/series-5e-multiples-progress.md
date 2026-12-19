@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, fichier des séries prêt, publication du lot demandée._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : relecture validée (« je valide ») ; fichier des séries écrit et essayé en local ·
-  **Prochaine action** : lot publié → simulation (0 refus), puis `creer-series-chapitre --publier` par David sur le
-  fichier du worktree `series-5e-multiples-fichier`, vérification en prod, PR, merge, clôture · **En attente de
-  David** : `publier-lot --publier` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-5e-multiples-fichier`, `feat/series-5e-multiples-fichier`.
+- **État** : clos. 17 modèles publiés, 13 séries créées et rattachées au modèle de chapitre (0 chapitre de classe lié),
+  2 cartes de Cours ajoutées aux Préparations de 2de (ch. 3) et de 3e (ch. 1) · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Worktree / branche** : retirés au merge de la PR du fichier.
 
 ---
 
@@ -43,7 +41,7 @@ d01396e6 v2-v3 ; 84749b7b v1, seule sans erreur, est écartée).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-multiples-composition.py`](questions/series-5e-multiples-composition.py) (totaux par
+Données : [`questions/series-5e-multiples-composition.py`](../../wip/questions/series-5e-multiples-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/PyfSjhontnyGJmS2MmKaiN (capacité `db`).
 
 | Partie                      | Groupes (rangement) · types                                                                                                                                                                                                                        | Séries | À écrire |
@@ -157,7 +155,7 @@ des seuls admin et prof).
 
 ## Lot des modèles : écriture (2026-12-19)
 
-- Générateur [`questions/series-5e-multiples.py`](questions/series-5e-multiples.py) →
+- Générateur [`questions/series-5e-multiples.py`](../../wip/questions/series-5e-multiples.py) →
   `scripts/questions/5e-series-multiples/` : **17** modèles, `grades: ['5']`, brouillons, `intent` course/method (rien
   pour A1 à A5, P1, P2), rangement = nœud du point.
 - Vérifié : 2 369 cases parcourues (toutes les saisies, tous les tirages) : aucune erreur égale à la réponse, aucune
@@ -192,7 +190,7 @@ des seuls admin et prof).
 
 - Relecture des 17 brouillons validée par David (« je valide », aucun avis en base) ; `publier-lot` en simulation : 17
   brouillons passent le contrôle.
-- Générateur [`questions/series-5e-multiples-fichier.py`](questions/series-5e-multiples-fichier.py) →
+- Générateur [`questions/series-5e-multiples-fichier.py`](../../wip/questions/series-5e-multiples-fichier.py) →
   `scripts/series/chapitres/5-multiples-et-diviseurs.json` : 13 séries (12 typées + Préparation), 75 items (66 questions
   - 2 cartes dans le bloc, 7 en Préparation) ; `niveauxAcceptes: ["6", "CM2"]`, `niveauxPreparation: ["6", "CM2",
 "CM1"]`. Ids des 15 modèles repris et des 2 nœuds lus en prod (lecture seule) : tous publiés.
@@ -205,3 +203,14 @@ des seuls admin et prof).
   (la « Préparation » par défaut du chapitre ôtée). 13 enregistrées, 13 rattachées, 13 publications ; relance : 0
   écrit. Capture prof (`pnpm voir --ordi --chrome`) : Préparation dans sa section, deux parties, groupes, bilans en fin
   de partie, 0 erreur de console.
+- Publication du lot par David (`publier-lot --publier`, 17/17). Simulation du fichier : 13 séries prêtes, 0 refus.
+  `creer-series-chapitre --publier` par David : 13 enregistrées, 13 rattachées ; vérifié en prod (13 séries distinctes,
+  aucune série typée sans notion ni partie).
+
+## Préparations des autres années (2026-12-19)
+
+- Validé par David (« oui ») : les cartes `66a5e797` (multiple, diviseur, divisible) et `08b91440` (critères par 3 et
+  par 9) en tête de « 2nde · Préparation · Multiples, diviseurs, critères de divisibilité » (`2-multiples-et-diviseurs.json`,
+  aucun Cours du collège jusque-là) et de « 3e · Préparation · Multiples et diviseurs » (`3-fractions.json`). Simulation :
+  « à compléter : + 2 modèle(s) » sur chacune, rien d'autre ; `--publier` par David : 1 complétée par fichier ; vérifié en
+  prod (5 items, les deux cartes en tête).
