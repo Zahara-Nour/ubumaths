@@ -226,13 +226,13 @@ David) :
 
 ## Lot écrit (2026-12-19)
 
-- Générateur [`questions/series-5e-triangles.py`](questions/series-5e-triangles.py) (sur la branche du lot) :
+- Générateur `questions/series-5e-triangles.py` (sur la branche du lot) :
   33 modèles, 33/33 `question:specs` en code 0, sans avertissement ; 3 739 tirages vérifiés. Coïncidence corrigée :
   P5 v1, « hauteur totale » = « sans ÷ 2 » quand l = t, écarté (`l!=t`).
 - Figures regardées sur la page à cocher (Chromium) : mesures posées sur les arcs (`fig_para`) écartées ; codage
   du milieu caché par H dans la carte médiane, hauteur déplacée ; façade v1, cote verticale de la hauteur totale.
   Tortue G1 vue dans l'aperçu admin, 0 erreur de console.
-- Erreurs des publiés : [`questions/series-5e-triangles-erreurs.py`](questions/series-5e-triangles-erreurs.py),
+- Erreurs des publiés : `questions/series-5e-triangles-erreurs.py`,
   84 erreurs, 9 365 tirages ; une garde de plus que la phase 0 : 6bf0a792 v1, « s recopié » = « 180 − s » pour
   s = 90, gardée (`s!=90`). Contrôle par script : seuls `expectedErrors`, specs ajoutées et `intent` changent.
   Simulation contre la prod : specs rouges sur le contenu actuel, vertes sur les fichiers.
