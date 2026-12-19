@@ -550,17 +550,50 @@ export function prepareStatement(statement: string, instance: QuestionInstance):
 /** Ouverture ou fermeture d'un bloc de code (```choix, ```python…) */
 const FENCE = /^\s*(`{3,}|~{3,})/;
 
+/** Ligne de tirets d'un tableau (`|---|:-:|`, `--|--`) : au moins un « | » */
+const TABLE_SEPARATOR = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$|^\s*\|\s*:?-+:?\s*\|?\s*$/;
+/** Élément de liste : son retrait, puis `-`, `*`, `+` ou `1.`, `1)` */
+const LIST_ITEM = /^(\s*)(?:[-*+]|\d{1,9}[.)])\s+/;
+
+interface MarkdownUnit {
+	from: number;
+	to: number;
+	/** Élément de liste : son retrait (un sous-élément est plus retiré que son parent) */
+	listIndent?: number;
+}
+
+/** Ligne qui commence un autre morceau : élément de liste, bloc de code, tableau, formule */
+function startsUnit(lines: readonly string[], i: number): boolean {
+	const text = lines[i];
+	return (
+		LIST_ITEM.test(text) ||
+		FENCE.test(text) ||
+		text.trim().startsWith('|') ||
+		isTableHead(lines, i) ||
+		(text.match(/\$\$/g) ?? []).length % 2 === 1
+	);
+}
+
+/** Tableau sans « | » en tête (L201) : une ligne à « | » suivie de sa ligne de tirets */
+function isTableHead(lines: readonly string[], i: number): boolean {
+	return lines[i].includes('|') && i + 1 < lines.length && TABLE_SEPARATOR.test(lines[i + 1]);
+}
+
 /**
  * Morceaux insécables d'un markdown, ligne par ligne : un bloc de code, une
- * formule `$$…$$` sur plusieurs lignes, un tableau sont un seul morceau ; toute
- * autre ligne en est un.
+ * formule `$$…$$` sur plusieurs lignes, un tableau (avec ou sans « | » en tête,
+ * L201), un élément de liste et ses lignes de suite (L202) sont un seul morceau ;
+ * toute autre ligne en est un. Un sous-élément de liste est un morceau à part,
+ * marqué de son retrait (`listIndent`).
  */
-function markdownUnits(lines: readonly string[]): { from: number; to: number }[] {
-	const units: { from: number; to: number }[] = [];
+function markdownUnits(lines: readonly string[]): MarkdownUnit[] {
+	const units: MarkdownUnit[] = [];
 	let i = 0;
 	while (i < lines.length) {
 		const from = i;
 		const fence = lines[i].match(FENCE);
+		const item = lines[i].match(LIST_ITEM);
+		let listIndent: number | undefined;
 		if (fence) {
 			i++;
 			while (i < lines.length && !lines[i].trim().startsWith(fence[1])) i++;
@@ -569,20 +602,64 @@ function markdownUnits(lines: readonly string[]): { from: number; to: number }[]
 			while (i < lines.length && (lines[i].match(/\$\$/g) ?? []).length % 2 === 0) i++;
 		} else if (lines[i].trim().startsWith('|')) {
 			while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) i++;
+		} else if (isTableHead(lines, i)) {
+			i++;
+			while (i + 1 < lines.length && lines[i + 1].trim() !== '' && lines[i + 1].includes('|')) {
+				i++;
+			}
+		} else if (item) {
+			listIndent = item[1].length;
+			// Lignes de suite : non vides, jusqu'au prochain morceau
+			while (i + 1 < lines.length && lines[i + 1].trim() !== '' && !startsUnit(lines, i + 1)) i++;
 		}
 		const to = Math.min(i, lines.length - 1);
-		units.push({ from, to });
+		units.push(listIndent === undefined ? { from, to } : { from, to, listIndent });
 		i = to + 1;
 	}
 	return units;
 }
 
 /**
+ * Éléments de liste parents d'un morceau (L202) : en remontant la liste, chaque
+ * élément moins retiré que le dernier trouvé ; une ligne vide ne coupe pas la liste,
+ * tout autre morceau si
+ */
+function listParents(
+	units: readonly MarkdownUnit[],
+	lines: readonly string[],
+	k: number
+): number[] {
+	let indent = units[k].listIndent;
+	if (indent === undefined) return [];
+	const parents: number[] = [];
+	for (let j = k - 1; j >= 0 && indent > 0; j--) {
+		const unit = units[j];
+		if (unit.listIndent === undefined) {
+			if (
+				lines
+					.slice(unit.from, unit.to + 1)
+					.join('')
+					.trim() === ''
+			)
+				continue;
+			break;
+		}
+		if (unit.listIndent < indent) {
+			parents.push(j);
+			indent = unit.listIndent;
+		}
+	}
+	return parents;
+}
+
+/**
  * Correction simple (décision « une seule carte », 2026-12-15) : seulement les
  * lignes de l'énoncé qui portent une case — l'énoncé entier est au recto de la
  * carte. Bloc insécable (`markdownUnits`) gardé entier ; un bloc de code porte une
- * case s'il a une ligne `case: N` (```choix). Morceaux non voisins séparés par une
- * ligne vide. Aucune case repérée : le markdown tel quel.
+ * case s'il a une ligne `case: N` (```choix). Sous-élément de liste à case : ses
+ * éléments parents gardés aussi (L202, David, 2026-12-19). Morceaux non voisins
+ * séparés par une ligne vide, sauf dans une même liste. Aucune case repérée : le
+ * markdown tel quel.
  */
 export function keepBlankLines(markdown: string): string {
 	return blankLinesOf(markdown).markdown;
@@ -594,23 +671,39 @@ export function keepBlankLines(markdown: string): string {
  */
 function blankLinesOf(markdown: string): { markdown: string; contextRemoved: boolean } {
 	const lines = markdown.split('\n');
-	const units = markdownUnits(lines).map((unit) => {
-		const text = lines.slice(unit.from, unit.to + 1);
-		const blank = text.some(
+	const units = markdownUnits(lines);
+	const texts = units.map((unit) => lines.slice(unit.from, unit.to + 1));
+	const blank = texts.map((text, k) =>
+		text.some(
 			(l) =>
-				new RegExp(ANY_BLANK.source).test(l) || (unit.to > unit.from && CASE_LINE.test(l.trim()))
-		);
-		return { text: text.join('\n'), blank };
+				new RegExp(ANY_BLANK.source).test(l) ||
+				(units[k].to > units[k].from && CASE_LINE.test(l.trim()))
+		)
+	);
+	if (!blank.some(Boolean)) return { markdown, contextRemoved: false };
+	const kept = new Set<number>();
+	blank.forEach((b, k) => {
+		if (!b) return;
+		kept.add(k);
+		for (const parent of listParents(units, lines, k)) kept.add(parent);
 	});
-	if (!units.some((u) => u.blank)) return { markdown, contextRemoved: false };
 	let out = '';
+	let previous = -1;
 	units.forEach((unit, k) => {
-		if (!unit.blank) return;
-		if (out === '') out = unit.text;
-		else out += (units[k - 1].blank ? '\n' : '\n\n') + unit.text;
+		if (!kept.has(k)) return;
+		const text = texts[k].join('\n');
+		if (previous === -1) out = text;
+		else out += (sameBlock(units, previous, k) ? '\n' : '\n\n') + text;
+		previous = k;
 	});
-	const contextRemoved = units.some((u) => !u.blank && u.text.trim() !== '');
+	const contextRemoved = units.some((_, k) => !kept.has(k) && texts[k].join('').trim() !== '');
 	return { markdown: out, contextRemoved };
+}
+
+/** Deux morceaux gardés à recoller sans ligne vide : voisins, ou de la même liste */
+function sameBlock(units: readonly MarkdownUnit[], a: number, b: number): boolean {
+	if (b === a + 1) return true;
+	return units.slice(a, b + 1).every((unit) => unit.listIndent !== undefined);
 }
 
 /** Indices des cases présentes dans le markdown préparé */
