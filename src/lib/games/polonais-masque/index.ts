@@ -7,3 +7,5 @@ export * from './computer.ts';
 export * from './grid.ts';
 export * from './questions.ts';
 export * from './referee.ts';
+export * from './solo.ts';
+export * from './storage.ts';

@@ -1,9 +1,10 @@
 /**
  * Le Polonais masqué : l'ordinateur adversaire (D2 du journal docs/wip/qui-est-ce-progress.md).
  *
- * Il répond toujours juste, ne passe à la trappe que les cartes devenues impossibles, et pose
- * la question qui coupe ses cartes possibles au plus près de la moitié (au hasard entre les
- * meilleures). Quand il ne lui reste qu'une carte, il devine.
+ * Il répond toujours juste et ne passe à la trappe que les cartes devenues impossibles. Deux
+ * niveaux (D11) : le Galopin pose une question au hasard parmi celles qui coupent quelque chose ;
+ * le Czar pose celle qui coupe ses cartes possibles au plus près de la moitié (au hasard entre
+ * les meilleures). Quand il ne lui reste qu'une carte, il devine.
  */
 
 import { answerQuestion, QUESTIONS_2_99, type Question } from './questions.ts';
@@ -13,6 +14,7 @@ import { candidates, type GameState, type PlayerIndex } from './referee.ts';
 // Types
 // ============================================================================
 
+export type ComputerLevel = 'galopin' | 'czar';
 export type ComputerMove = { type: 'ask'; question: Question } | { type: 'guess'; card: number };
 
 // ============================================================================
@@ -25,9 +27,22 @@ export function computerAnswer(state: GameState, me: PlayerIndex): boolean {
 	return answerQuestion(state.secrets[me], state.pendingQuestion);
 }
 
-export function computerMove(state: GameState, me: PlayerIndex, rng: () => number): ComputerMove {
+export function computerMove(
+	state: GameState,
+	me: PlayerIndex,
+	rng: () => number,
+	level: ComputerLevel = 'czar'
+): ComputerMove {
 	const possible = candidates(state, me);
 	if (possible.length === 1) return { type: 'guess', card: possible[0] };
+
+	if (level === 'galopin') {
+		const cutting = QUESTIONS_2_99.filter((question) => {
+			const yes = possible.filter((n) => answerQuestion(n, question)).length;
+			return yes > 0 && yes < possible.length;
+		});
+		return { type: 'ask', question: cutting[Math.floor(rng() * cutting.length)] };
+	}
 
 	let best: Question[] = [];
 	let bestGap = Infinity;

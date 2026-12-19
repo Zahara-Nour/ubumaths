@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { computerAnswer, computerMove, computerTraps } from './computer.ts';
+import { computerAnswer, computerMove, computerTraps, type ComputerLevel } from './computer.ts';
 import { drawGrid, drawSecrets } from './grid.ts';
 import { answerQuestion, QUESTIONS_2_99, type Question } from './questions.ts';
 import {
@@ -60,6 +60,44 @@ describe('computerMove', () => {
 	});
 });
 
+describe('computerMove, niveau Galopin', () => {
+	it('pose toujours une question qui coupe ses cartes possibles', () => {
+		const s = newGame(GRID, [42, 7]);
+		for (let k = 0; k < 50; k++) {
+			const move = computerMove(s, 0, Math.random, 'galopin');
+			expect(move.type).toBe('ask');
+			if (move.type !== 'ask') return;
+			const yes = GRID.filter((n) => answerQuestion(n, move.question)).length;
+			expect(yes).toBeGreaterThan(0);
+			expect(yes).toBeLessThan(GRID.length);
+		}
+	});
+
+	it('pose aussi des questions qui ne coupent pas au plus près de la moitié', () => {
+		const s = newGame(GRID, [42, 7]);
+		const gap = (q: Question) =>
+			Math.abs(2 * GRID.filter((n) => answerQuestion(n, q)).length - GRID.length);
+		const best = Math.min(...QUESTIONS_2_99.map(gap));
+		const gaps = new Set<number>();
+		for (let k = 0; k < 40; k++) {
+			const move = computerMove(s, 0, () => k / 40, 'galopin');
+			if (move.type === 'ask') gaps.add(gap(move.question));
+		}
+		expect([...gaps].some((g) => g > best)).toBe(true);
+	});
+
+	it('devine lui aussi quand il ne reste qu’une carte possible', () => {
+		let s = newGame([10, 11], [10, 11]);
+		s = ok(ask(s, 0, { kind: 'even' }));
+		s = ok(answer(s, 1, false));
+		s = ok(endTurn(s, 0));
+		s = ok(ask(s, 1, { kind: 'even' }));
+		s = ok(answer(s, 0, true));
+		s = ok(endTurn(s, 1));
+		expect(computerMove(s, 0, Math.random, 'galopin')).toEqual({ type: 'guess', card: 11 });
+	});
+});
+
 describe('computerTraps', () => {
 	it('passe à la trappe exactement les cartes devenues impossibles', () => {
 		let s = ok(ask(newGame(GRID, [7, 42]), 0, { kind: 'even' }));
@@ -68,6 +106,49 @@ describe('computerTraps', () => {
 		expect(traps).toEqual(GRID.filter((n) => n % 2 === 1));
 		for (const card of traps) s = ok(trap(s, 0, card));
 		expect(computerTraps(s, 0)).toEqual([]);
+	});
+});
+
+/** Partie entière entre deux ordinateurs du même niveau ; rend le nombre de tours. */
+function playOut(seed: number, level: ComputerLevel): { state: GameState; turns: number } {
+	let x = seed;
+	const rng = () => {
+		x = (x * 16807) % 2147483647;
+		return x / 2147483647;
+	};
+	const grid = drawGrid(rng);
+	let s = newGame(grid, drawSecrets(grid, rng));
+	let turns = 0;
+	while (s.phase !== 'finished' && turns < 60) {
+		const me: PlayerIndex = s.turn;
+		const other: PlayerIndex = me === 0 ? 1 : 0;
+		const move = computerMove(s, me, rng, level);
+		if (move.type === 'guess') {
+			s = ok(guess(s, me, move.card));
+			break;
+		}
+		s = ok(ask(s, me, move.question));
+		s = ok(answer(s, other, computerAnswer(s, other)));
+		for (const card of computerTraps(s, me)) s = ok(trap(s, me, card));
+		s = ok(endTurn(s, me));
+		turns++;
+	}
+	return { state: s, turns };
+}
+
+describe('Galopin contre Galopin', () => {
+	it('la partie se termine toujours par un Polonais trouvé, plus lentement qu’entre Czars', () => {
+		let galopinTurns = 0;
+		let czarTurns = 0;
+		for (let seed = 1; seed <= 30; seed++) {
+			const galopin = playOut(seed, 'galopin');
+			expect(galopin.state.outcome?.reason, `graine ${seed}`).toBe('found');
+			// chaque question coupe au moins une carte : au plus 23 questions par joueur
+			expect(galopin.turns, `graine ${seed}`).toBeLessThanOrEqual(46);
+			galopinTurns += galopin.turns;
+			czarTurns += playOut(seed, 'czar').turns;
+		}
+		expect(galopinTurns).toBeGreaterThan(czarTurns);
 	});
 });
 
