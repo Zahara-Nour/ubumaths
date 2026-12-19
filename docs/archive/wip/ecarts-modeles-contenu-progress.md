@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-19._
 
 - **État** : V307 vérifié en prod (énoncé déjà en `{{Y}}`) → clos sans code. V297 et C70 corrigés dans les instantanés de `scripts/questions/ecarts-modeles-contenu/`, lot `ecarts-modeles-contenu` de `update-published-questions` (simulation : 3 cibles, diff relu). V293 fait après la phase 0 (David : « oui » aux deux points).
-- **Prochaine action** : PR, merge ; puis registre (V307 barré ; V293, V297, C70 en attente de l'écriture en prod) et geste de David dans `verifications-manuelles.md`.
+- **Prochaine action** : aucune ; lot fini (#4310 mergée le 2026-12-19), journal archivé.
 - **En attente de David** : après le merge, l'écriture en prod : `pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-contenu --publier`.
 - **Pièges** : écriture en prod = David ; `scripts/update-published-questions.ts` est aussi touché par d'autres lots (conflits de liste possibles) ; ne pas ajouter ffabe2ce (V307) au lot.
 - **Worktree** : `../ubumaths-wt-ecarts-modeles-contenu`, branche `fix/ecarts-modeles-contenu`.
