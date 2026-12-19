@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V334 · L225 · M80 · C71 · D60 · T50 · E119
+Derniers numéros : V335 · L225 · M80 · C71 · D60 · T50 · E119
 
 ## Écarts
 
@@ -746,3 +746,4 @@ Derniers numéros : V334 · L225 · M80 · C71 · D60 · T50 · E119
 - V332 · bug visible · auth · connexion par identifiant : redirectTo ignoré, retour au tableau de bord (lien d'un duel du Polonais ouvert sans être connecté : l'élève ne revient pas au défi) · preuve : commande `sed -n '/login: async/,$p' 'src/routes/(public)/auth/login/+page.server.ts' | grep -q redirectTo` · à faire
 - V333 · bug visible · recompenses · Page « Journal de <élève> » (prof, /dashboard/teacher/students/<id>/journal) : accents manquants, « Historique des recompenses et activites » et « Rafraichir » (texte pour lecteur d'écran) · preuve : à la main · à faire
 - V334 · bug visible · compte · Fenêtre « Supprimer votre compte » (page profil de l'élève) : accents manquants (« irreversible », « donnees », « definitivement supprimees », « supprime », « pieces jointes », « recompenses », « Conformement », « immediatement ») · preuve : à la main · à faire
+- V335 · bug visible · grand prix · photo-finish en course individuelle : une seule foulée d'écart (ligne de 5, 10 ou 15) s'affiche « de plusieurs longueurs » (gapText en part de piste), une arrivée serrée n'est jamais « d'une encolure » (vu sur /dev/grand-prix-demo, Individuelle + Arrivée serrée) · preuve : à la main · à faire
