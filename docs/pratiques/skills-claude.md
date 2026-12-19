@@ -13,6 +13,59 @@ projets, voir [en bas](#skills-personnels-hors-dépôt)).
 
 Un skill ajouté ou modifié n'est vu qu'**au démarrage d'une session** : `/clear` ou nouvelle session.
 
+## En clair
+
+### Ce que ça fait
+
+Un **skill** est une marche à suivre écrite pour Claude : quand David tape `/<nom>` ou dit une
+phrase qui y correspond, Claude charge ces consignes et suit la démarche du projet au lieu
+d'improviser. Le projet en a 16 (dans le dépôt, donc partagés par toutes les sessions), et David
+en a un personnel, `llm-council`, valable dans tous ses projets. Cette doc dit, pour chacun, ce
+qu'il fait et quand le taper.
+
+Exemple : après un `/clear`, David tape `/reprendre doc-en-clair`. Claude ne relit pas tout le
+journal du chantier, seulement son bloc « Reprendre ici », vérifie qu'il dit vrai (worktrees,
+PR), et résume en cinq lignes l'état et la prochaine action, puis attend le go.
+
+### Comment s'en servir
+
+**David** :
+
+- tape le skill qui va avec ce qu'il veut faire : `/prendre-lot` pour les écarts, `/reprendre`
+  et `/relancer` autour d'un `/clear`, `/couvrir-niveau`, `/series-chapitre`, `/automatismes`…
+  pour le contenu ; les familles de skills sont décrites plus bas ;
+- dit « note-le dans le skill » quand un goût ou un refus revient (le Shtam, par exemple) ;
+- lance lui-même toute écriture en production que prépare un skill (`--publier`, SQL dans
+  Supabase).
+
+**Claude** :
+
+- suit un skill dès que la demande y correspond, même sans la commande tapée ;
+- met cette doc à jour dans la même PR qu'un skill ajouté ou changé ;
+- sait qu'un skill modifié ne sera vu qu'à la session suivante.
+
+### Les décisions et pourquoi
+
+- **Des skills plutôt que des commandes** : les quatorze anciennes commandes ont été retirées le
+  2026-10-10 ; aucune n'avait servi en 60 jours, et plusieurs prescrivaient des gestes devenus
+  faux.
+- **Une seule porte par sorte de travail** : `/prendre-lot` pour tous les écarts (depuis le
+  2026-12-04), `/prendre-outil` pour les outils manquants ; deux sessions ne prennent pas le même
+  travail.
+- **Les skills légers tournent sur un modèle moins cher** (`reprendre`, `relancer`,
+  `menage-contexte` en Sonnet, `exporter-session` en Haiku) ; c'est pourquoi `reprendre` attend
+  toujours le go avant d'enchaîner.
+- **La production reste à David** : aucun skill n'y écrit seul ; `trier-nuit`, lancé par une
+  tâche planifiée, ne merge jamais.
+
+### Ce qu'on pourrait améliorer
+
+- **Les dix premières décisions d'architecture** (ADR 0001 à 0010) ont été reconstruites de
+  mémoire le 2026-09-28 : une date ou une nuance peut être fausse, et rien ne dit qu'elles ont
+  été vérifiées depuis.
+- **Le skill personnel `llm-council`** n'est pas dans le dépôt : il n'existe que sur le Mac de
+  David, et une autre machine ne l'aurait pas.
+
 ---
 
 ## `domain-modeling` — le vocabulaire et les décisions
