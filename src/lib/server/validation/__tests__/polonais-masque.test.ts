@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { duelCreateSchema, duelMoveSchema, duelTrapSchema } from '../polonais-masque.ts';
+import { FIGURE_QUESTIONS } from '#lib/games/polonais-masque/figures.ts';
 import { FRACTION_CARDS, FRACTION_QUESTIONS } from '#lib/games/polonais-masque/fractions.ts';
 import { QUESTIONS_2_99, questionKey } from '#lib/games/polonais-masque/questions.ts';
 
@@ -17,9 +18,24 @@ describe('duelCreateSchema', () => {
 		expect(duelCreateSchema.safeParse({ pack: 'geometrie' }).success).toBe(false);
 		expect(duelCreateSchema.safeParse({ pack: 'fractions', grid: [1] }).success).toBe(false);
 	});
+
+	it('refuse le pack des figures : pas encore de duel (lot 5c)', () => {
+		expect(duelCreateSchema.safeParse({ pack: 'figures' }).success).toBe(false);
+	});
 });
 
 describe('duelMoveSchema', () => {
+	it('refuse les questions des figures : pas encore de duel (lot 5c)', () => {
+		for (const question of FIGURE_QUESTIONS) {
+			const parsed = duelMoveSchema.safeParse({
+				type: 'ask',
+				question: questionKey(question),
+				version: 3
+			});
+			expect(parsed.success, questionKey(question)).toBe(false);
+		}
+	});
+
 	it('accepte chacune des 35 questions de la liste, rendue en question', () => {
 		expect(QUESTIONS_2_99).toHaveLength(35);
 		for (const question of QUESTIONS_2_99) {

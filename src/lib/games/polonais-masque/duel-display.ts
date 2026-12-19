@@ -56,7 +56,8 @@ export function countdownText(view: DuelView, now: Date): string | null {
 export function endText(view: DuelView): { won: boolean; text: string } {
 	if (view.end === null) return { won: false, text: '' };
 	const name = opponentName(view);
-	// Une carte se lit dans son pack : « 3/4 », jamais son numéro (lot 4c)
+	// Une carte se lit dans son pack : « 3/4 », jamais son numéro (lot 4c).
+	// Lot 5c (figures en duel) : `cardReveal`, avec la grille, pour « la figure K (le carré) »
 	const hidden = cardLabel(view.pack, view.end.opponentSecret);
 	const mine = cardLabel(view.pack, view.mySecret);
 	const won = view.end.winner === view.me;

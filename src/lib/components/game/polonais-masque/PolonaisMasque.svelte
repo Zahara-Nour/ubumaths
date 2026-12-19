@@ -9,10 +9,12 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
-		cardLabel,
+		cardName,
+		cardReveal,
 		COMPUTER,
 		computerPlays,
 		DEFAULT_PACK,
+		isDuelPackId,
 		newSoloGame,
 		parseSoloSave,
 		questionFact,
@@ -21,6 +23,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		questionsOf,
 		questionText,
 		PACK_IDS,
+		PACK_WORDS,
 		PACKS,
 		serializeSoloSave,
 		SOLO_STORAGE_KEY,
@@ -33,6 +36,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		guess,
 		wrongTraps,
 		type ComputerLevel,
+		type DuelPackId,
 		type GameState,
 		type MoveResult,
 		type PackId
@@ -46,8 +50,11 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	// ============================================================================
 
 	interface Props {
-		/** Sous le choix de l'adversaire : « Défier un camarade » (lot 3c), avec le pack choisi (lot 4c) */
-		challenge?: Snippet<[PackId]>;
+		/**
+		 * Sous le choix de l'adversaire : « Défier un camarade » (lot 3c), avec le pack choisi (lot 4c),
+		 * s'il se joue en duel (pas encore les figures : lot 5c)
+		 */
+		challenge?: Snippet<[DuelPackId]>;
 	}
 
 	// ============================================================================
@@ -103,6 +110,10 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const opponentThe = $derived(opponentLevel?.the ?? '');
 	const opponentTo = $derived(opponentLevel?.to ?? '');
 	const pack = $derived(game?.pack ?? packChoice);
+	/** « nombre » ou « figure », et ce qui s'accorde avec */
+	const words = $derived(PACK_WORDS[pack]);
+	const one = $derived(words.feminine ? 'une' : 'un');
+	const the = $derived(words.feminine ? 'la' : 'le');
 	const questionItems = $derived(
 		questionsOf(pack).map((question) => ({
 			value: questionKey(question),
@@ -118,7 +129,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const guessItems = $derived(
 		(game?.grid ?? []).map((card) => ({
 			value: String(card),
-			label: `Est-ce ${cardLabel(pack, card)} ?`
+			label: `Est-ce ${cardName(pack, game?.grid ?? [], card)} ?`
 		}))
 	);
 	/** La dernière réponse de l'élève était fausse : l'ordinateur rejoue (D3). */
@@ -136,12 +147,14 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	);
 	const outcomeText = $derived.by(() => {
 		if (game === null || game.outcome === null) return '';
-		const hidden = cardLabel(game.pack, game.secrets[COMPUTER]);
+		const hidden = cardReveal(game.pack, game.grid, game.secrets[COMPUTER]);
 		if (game.outcome.winner === STUDENT) return `Tu as démasqué le Polonais : c'était ${hidden}.`;
 		if (game.outcome.reason === 'wrong_guess') {
-			return `Ce n'était pas le bon nombre : le Polonais était ${hidden}.`;
+			const good = words.feminine ? 'la bonne' : 'le bon';
+			return `Ce n'était pas ${good} ${words.noun} : le Polonais était ${hidden}.`;
 		}
-		return `${opponent} a démasqué ton Polonais, ${cardLabel(game.pack, game.secrets[STUDENT])}. Le sien était ${hidden}.`;
+		const mine = cardReveal(game.pack, game.grid, game.secrets[STUDENT]);
+		return `${opponent} a démasqué ton Polonais, ${mine}. Le sien était ${hidden}.`;
 	});
 	/** La seule phrase lue par le lecteur d'écran à chaque changement de tour. */
 	const announcement = $derived.by(() => {
@@ -318,7 +331,13 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					</button>
 				{/each}
 			</div>
-			{@render challenge?.(packChoice)}
+			{#if isDuelPackId(packChoice)}
+				{@render challenge?.(packChoice)}
+			{:else if challenge !== undefined}
+				<p class="text-sm text-muted-foreground">
+					{PACKS[packChoice].title} ne se jouent pas encore contre un camarade, seulement contre l'ordinateur.
+				</p>
+			{/if}
 		</section>
 	{:else}
 		<div class="space-y-4">
@@ -329,11 +348,17 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					Ton Polonais :
 					<strong
 						class="ml-1 inline-flex items-center rounded bg-primary px-2 py-1 align-middle text-lg text-primary-foreground tabular-nums"
-						><CardFace pack={game.pack} card={game.secrets[STUDENT]} /></strong
+						><CardFace
+							pack={game.pack}
+							card={game.secrets[STUDENT]}
+							grid={game.grid}
+							small
+						/></strong
 					>
 				</p>
 				<p class="text-sm text-muted-foreground">
-					Il reste {computerLeft} nombre{computerLeft > 1 ? 's' : ''}
+					Il reste {computerLeft}
+					{computerLeft > 1 ? words.nouns : words.noun}
 					{opponentTo}.
 				</p>
 			</div>
@@ -369,7 +394,9 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 						<Button onclick={handleAsk} disabled={questionChoice === undefined}>Demander</Button>
 					</div>
 					<p class="pt-1 text-sm text-muted-foreground">
-						Ou démasque-le, si tu penses l'avoir trouvé (un nombre faux et tu perds) :
+						Ou démasque-le, si tu penses l'avoir trouvé ({one}
+						{words.noun}
+						{words.feminine ? 'fausse' : 'faux'} et tu perds) :
 					</p>
 					<div class="flex gap-2">
 						<div class="min-w-0 flex-1">
@@ -378,8 +405,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 								bind:value={guessChoice}
 								placeholder="Est-ce … ?"
 								triggerAriaLabel={guessChoice
-									? `Est-ce ${cardLabel(game.pack, Number(guessChoice))} ?`
-									: 'Est-ce … ? Choisis le nombre à démasquer'}
+									? `Est-ce ${cardName(game.pack, game.grid, Number(guessChoice))} ?`
+									: `Est-ce … ? Choisis ${the} ${words.noun} à démasquer`}
 							/>
 						</div>
 						<Button variant="outline" onclick={handleGuess} disabled={guessChoice === undefined}
@@ -391,14 +418,21 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 						{opponent} répond : <span class="uppercase">{yesNo(lastExchange.truth)}</span>
 					</h2>
 					<p class="text-sm text-muted-foreground">{questionText(lastExchange.question)}</p>
-					<p>Passe à la trappe les nombres qui ne peuvent plus être le Polonais, puis :</p>
+					<p>Passe à la trappe les {words.nouns} qui ne peuvent plus être le Polonais, puis :</p>
 					<Button onclick={handleEndTurn}>Fin de mon tour</Button>
 				{:else if game.turn === COMPUTER && game.phase === 'answering' && game.pendingQuestion !== null}
 					<h2 class="font-semibold" tabindex="-1">{opponent} te demande :</h2>
 					<p class="text-lg">
 						{questionText(game.pendingQuestion)}
 						<span class="text-sm text-muted-foreground"
-							>(ton nombre : <CardFace pack={game.pack} card={game.secrets[STUDENT]} />)</span
+							>({words.feminine ? 'ta' : 'ton'}
+							{words.noun} :
+							<CardFace
+								pack={game.pack}
+								card={game.secrets[STUDENT]}
+								grid={game.grid}
+								small
+							/>)</span
 						>
 					</p>
 					<div class="flex gap-2">
@@ -426,6 +460,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 			{#if finished}
 				<EndReport
 					pack={game.pack}
+					grid={game.grid}
 					wrongTraps={wrongTrapList}
 					wrongAnswers={game.exchanges.filter((e) => e.asker === COMPUTER && e.given !== e.truth)}
 					mySecret={game.secrets[STUDENT]}

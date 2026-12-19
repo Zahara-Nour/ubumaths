@@ -125,6 +125,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	const countdown = $derived(view ? countdownText(view, now) : null);
 	const myCorrection = $derived(view ? answerCorrection(view) : '');
 	const theirCorrection = $derived(view ? askerCorrection(view) : '');
+	// Lot 5c (figures en duel) : `cardName` ici, `cardLabel` donnerait le nom de la figure (D34)
 	const guessItems = $derived(
 		(view?.grid ?? []).map((card) => ({
 			value: String(card),

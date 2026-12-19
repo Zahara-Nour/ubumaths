@@ -6,6 +6,7 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 <script lang="ts">
 	import {
 		DEFAULT_PACK,
+		PACK_WORDS,
 		questionFact,
 		questionText,
 		type Exchange,
@@ -16,6 +17,8 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 
 	interface Props {
 		pack?: PackId;
+		/** La grille de la partie : elle donne sa lettre à une figure (D34). */
+		grid?: readonly number[];
 		wrongTraps: readonly WrongTrap[];
 		/** Les réponses fausses de l'élève aux questions de l'ordinateur. */
 		wrongAnswers: readonly Exchange[];
@@ -23,7 +26,11 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 		mySecret: number;
 	}
 
-	let { pack = DEFAULT_PACK, wrongTraps, wrongAnswers, mySecret }: Props = $props();
+	let { pack = DEFAULT_PACK, grid = [], wrongTraps, wrongAnswers, mySecret }: Props = $props();
+
+	const words = $derived(PACK_WORDS[pack]);
+	/** « passé », « passée », « passés » : accordé au nom des cartes du pack */
+	const passed = $derived(`passé${words.feminine ? 'e' : ''}`);
 
 	function yesNo(value: boolean): string {
 		return value ? 'oui' : 'non';
@@ -34,19 +41,33 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 	<h3 id="bilan-titre" class="text-lg font-semibold">Ton bilan</h3>
 
 	{#if wrongTraps.length === 0}
-		<p>Tu n'as passé à la trappe que des nombres déjà éliminés : sans faute !</p>
+		<p>
+			Tu n'as passé à la trappe que des {words.nouns} déjà
+			{words.feminine ? 'éliminées' : 'éliminés'} : sans faute !
+		</p>
 	{:else}
 		<p>
-			{wrongTraps.length === 1 ? 'Un nombre est passé' : `${wrongTraps.length} nombres sont passés`}
-			à la trappe alors qu'ils pouvaient encore être le Polonais :
+			{wrongTraps.length === 1
+				? `${words.feminine ? 'Une' : 'Un'} ${words.noun} est ${passed}`
+				: `${wrongTraps.length} ${words.nouns} sont ${passed}s`}
+			à la trappe alors {wrongTraps.length === 1
+				? words.feminine
+					? "qu'elle pouvait"
+					: "qu'il pouvait"
+				: words.feminine
+					? "qu'elles pouvaient"
+					: "qu'ils pouvaient"} encore être le Polonais :
 		</p>
 		<ul class="space-y-2">
 			{#each wrongTraps as wrongTrap (wrongTrap.card)}
 				<li class="rounded-md border border-destructive/40 p-3">
-					<p class="font-medium"><CardFace {pack} card={wrongTrap.card} /></p>
+					<p class="font-medium">
+						<CardFace {pack} card={wrongTrap.card} {grid} small />
+					</p>
 					{#if wrongTrap.exchanges.length === 0}
 						<p class="text-sm text-muted-foreground">
-							Passé à la trappe avant toute question : rien ne l'éliminait encore.
+							{words.feminine ? 'Passée' : 'Passé'} à la trappe avant toute question : rien ne l'éliminait
+							encore.
 						</p>
 					{:else}
 						<ul class="list-inside list-disc text-sm text-muted-foreground">
