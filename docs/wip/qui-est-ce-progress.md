@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4295 (lot 3a mergé, `db:migrate` fait)._
+_Mis à jour le 2026-12-19, lot 3b prêt (PR ouverte, non mergée)._
 
-- **État** : lots 1, 2 et 3a mergés. La base du duel (#4295) est en prod (`db:migrate` du 2026-12-19, vérifiée : RLS, policies, droits) ; aucune route ne l'écrit encore. Le jeu solo n'est en prod qu'après un `deploy:prod` de David.
-- **Prochaine action** : phase 0 courte du lot 3b (API, canal, page de duel, purge branchée), à partir de la liste « Pour le lot 3b » de la section « Lot 3a — fait ». Rien ne se code avant la validation de David.
-- **En attente de David** : rien.
-- **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
-- **Worktree / branche** : aucun (celui du lot 3a est retiré).
+- **État** : lots 1, 2, 3a mergés ; base du duel en prod. Lot 3b (serveur du duel, purge de nuit) fait, revu, PR ouverte sur `feat/polonais-duel-api`.
+- **Prochaine action** : au go de David, merger la PR du lot 3b puis `db:migrate` (migration `20261219155650`) aussitôt. Ensuite, phase 0 courte du lot 3c (page, bouton, liste).
+- **En attente de David** : go pour merger et migrer. La migration n'efface rien en s'appliquant, mais efface chaque nuit les parties finies depuis 30 jours (D15). Pas de merge avant (règle « migration destructive »).
+- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Le joueur n'est jamais reçu : il se déduit de la session. La page devra relire la partie à chaque annonce `moved` et toutes les 30 s en attendant (D21). Une question s'envoie par sa **clé**.
+- **Worktree / branche** : `ubumaths-wt-qui-est-ce-api` · `feat/polonais-duel-api`.
 
 ---
 
@@ -227,3 +227,36 @@ Les droits sont posés au lot 3a, et D12 à D19 tranchent les règles. Il reste 
 - **M2 — Les 5 minutes se voient-elles ?** Exemple : Léa attend que Tom joue. (a) Rien ne s'affiche, et au bout de 5 min la page de Léa dit « Tom n'a pas joué : tu gagnes ». (b) Un compte à rebours est affiché chez les deux à partir de 1 min restante (« Tom a encore 0:45 pour jouer »). Je recommande (b) : Tom ne perd pas sans avoir été prévenu. Dans les deux cas, la page de celui qui attend relit la partie toutes les 30 s, puisque le délai ne se vérifie qu'à la lecture.
 - **M3 — Après la partie** : (a) « Nouveau défi », un nouveau lien à renvoyer ; (b) « Revanche », proposée au même camarade sans nouveau lien. Je recommande (a) au lot 3b, et (b) plus tard si les élèves la réclament.
 - **M4 — Découpage** : le lot est gros (environ 8 routes, l'annonceur, le cron, la page). Je propose **3b**, l'API, l'annonceur et la purge, avec des tests d'API qui vérifient l'**absence** du Polonais de l'autre. Puis **3c**, la page de duel, le bouton et la liste, avec le rendu vérifié à deux comptes. Les deux passent par `code-reviewer` + `security-auditor`.
+
+## Décisions du lot 3b (David, 2026-12-19)
+
+Recommandations validées (« je valide ») :
+
+- **D20 — Liste « Tes défis en cours »** sur la page du jeu (3 parties au plus, plus l'invitation ouverte).
+- **D21 — Compte à rebours** chez les deux joueurs pendant la dernière minute ; la page de celui qui attend relit la partie toutes les 30 s.
+- **D22 — Après la partie : « Nouveau défi »** (nouveau lien) ; la revanche plus tard.
+- **D23 — Découpage** : 3b = API, annonceur, purge ; 3c = page, bouton, liste.
+
+## Lot 3b — plan
+
+- **Changement par rapport à la phase 0** : la purge n'a pas de cron Vercel à elle. Elle entre dans la purge de nuit existante `run_cleanup_all()` (pg_cron 2 h UTC), comme `purge_czar_battles()`. Il faut une migration qui ajoute l'étape, et personne ne gagne de lecture.
+- `src/lib/server/polonais-masque/duel.ts` : créer (ou retrouver son invitation ouverte), lire (joueur, ou aperçu d'invitation pour un élève de la même école), rejoindre, jouer (`ask`, `answer`, `end_turn`, `guess`, `resign`, avec `version` attendue), trappe (l'ensemble des cartes, réconcilié par l'arbitre), la liste de mes défis. `polonais_duels_settle` passe avant toute lecture ou tout coup. Écritures conditionnées sur `version`.
+- Routes `src/routes/api/games/polonais-masque/duel/` : `+server.ts` (GET liste, POST créer), `[id]/+server.ts` (GET), `[id]/join`, `[id]/move`, `[id]/trap`. Élève seulement, consentement exigé pour écrire.
+- Annonceur : canal `polonais:<id>`, événement `moved`, `{ version }` seulement.
+- Tests : `tests/integration/polonais-duel-serveur.test.ts` (parcours, refus, absence du Polonais de l'autre), test de la purge de nuit.
+
+## Lot 3b — fait (2026-12-19)
+
+- **Serveur** `src/lib/server/polonais-masque/duel.ts` (créer, lire, rejoindre, jouer, trappe, mes défis), annonceur `announce.ts` (`moved` `{ version }`), routes `src/routes/api/games/polonais-masque/duel/**`, Zod `src/lib/server/validation/polonais-masque.ts`.
+- **Purge de nuit** : étape 6 de `run_cleanup_all()`, migration `20261219155650_polonais_effacement_nocturne.sql` (au lieu d'un cron Vercel). Personne ne gagne de lecture.
+- **Tests** : `tests/integration/polonais-duel-serveur.test.ts`, 28 verts ; le test de purge est rouge sans la migration ; le test « écrit après les 5 minutes » est rouge sans la garde `last_move_at` (mutation). Zod : 6 verts.
+- **Revues** : `code-reviewer` et `security-auditor`, rien de bloquant. Corrigé :
+  - double envoi de « Rejoindre » ;
+  - fins par la garde SQL désormais annoncées (le serveur constate les 5 min avant d'insérer) ;
+  - dates jamais avant le dernier coup (écart d'horloge app/base) ;
+  - question toujours canonique ;
+  - plafond de 500 échanges à l'écriture ;
+  - liste limitée aux parties ouvertes ;
+  - message de limite en rejoignant ;
+  - tests ajoutés : intrus, consentement retiré, réponse en retard, trappe datée, pas de réannonce, limite de 3.
+- **Limite connue, non corrigée** : une trappe écrite pendant le coup final de l'autre peut s'enregistrer juste après la fin. Elle ne change que le bilan du joueur lui-même.
