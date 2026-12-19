@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, phase 0 du lot proposée._
+_Mis à jour le 2026-12-19, lot écrit, PR du lot ouverte._
 
-- **État** : composition validée (« je valide ») ; phase 0 du lot proposée · **Prochaine action** : à la réponse de
-  David, worktree `ubumaths-wt-series-5e-multiples`, générateur du lot · **En attente de David** : validation 3
-  (phase 0) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; 17 modèles écrits et vérifiés (`scripts/questions/5e-series-multiples/`),
+  PR du lot ouverte · **Prochaine action** : PR mergée → worktree `series-5e-multiples-rangement`, `create-questions
+--publier` par David, migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** :
+  0 chapitre de classe lié ; 17 brouillons d'essai dans la base LOCALE (ids locaux, copie du scratchpad) ·
+  **Worktree / branche** : `ubumaths-wt-series-5e-multiples`, `feat/series-5e-multiples`.
 
 ---
 
@@ -148,3 +150,25 @@ des seuls admin et prof).
     ne convient pas, sinon garde). (5-119)
 17. A5 « Par quels nombres est-il divisible ? », choix multiple parmi 2, 3, 5, 9, 10, 2 var. (divisible par 3 et pas
     par 9 ; par 9 et par 2), nombres de trois ou quatre chiffres tirés. (5-010)
+
+### Réponse de David (2026-12-19)
+
+« oui » : phase 0 validée telle quelle.
+
+## Lot des modèles : écriture (2026-12-19)
+
+- Générateur [`questions/series-5e-multiples.py`](questions/series-5e-multiples.py) →
+  `scripts/questions/5e-series-multiples/` : **17** modèles, `grades: ['5']`, brouillons, `intent` course/method (rien
+  pour A1 à A5, P1, P2), rangement = nœud du point.
+- Vérifié : 2 369 cases parcourues (toutes les saisies, tous les tirages) : aucune erreur égale à la réponse, aucune
+  paire d'erreurs égales ; contrôles métier sur tous les tirages (nombre de diviseurs, chiffre caché unique ou plus
+  petit, cases de A5, ppcm et pgcd de P2) ; `question:specs` 17/17 code 0, specs vertes, 0 avertissement ; simulation
+  `create-questions` contre la prod : 17 à créer, 0 déjà en base.
+- Essai local : lot créé dans la base LOCALE depuis une copie (scratchpad) ; page à cocher relue (énoncés,
+  corrections, aucune accolade restante) ; aperçu admin (`pnpm voir --chrome`) de M3 (étapes à ranger), A4 (carré du
+  chiffre caché) et A5 (cases à cocher) : rendu juste, 0 erreur de console.
+- Ordres affichés (`ranger-attendus.ts`) : M3 `['3', '0', '1', '2']` ; M6 `['2', '0', '1']` (v0, v1).
+- Écarts à la phase 0 : M3 en une variation qui tire 36 ou 48 (au lieu de deux variations identiques) ; A4 v1 : l'erreur
+  « le chiffre qui donne un multiple de 9 » et « 0 » remplacées par c + 6 (le troisième chiffre qui convient), qui ne
+  tombent jamais sur la réponse sans garde ; A2 : d tiré de 3 à 12 ; P2 v1 : y ≤ 30 et u, v différents de g (sinon
+  « billes par lot » égalait la réponse).

@@ -1,0 +1,130 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-119"
+	},
+	"title": "Méthode : les étapes du critère par 3 ou par 9",
+	"description": "Étapes à ranger du critère par 3 ou par 9 : additionner les chiffres, tester la somme, conclure",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si ${{N}}$ est divisible par ${{p}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Additionner les chiffres du nombre.\n- Regarder si la somme est divisible par ${{p}}$ ; si elle est grande, recommencer avec ses chiffres.\n- Conclure : le nombre est divisible par ${{p}}$ si, et seulement si, la somme l'est.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3"
+				},
+				{
+					"name": "N",
+					"expression": "10000..99999"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On additionne les chiffres de ${{N}}$.",
+					"On regarde si cette somme est divisible par ${{p}}$.",
+					"On conclut pour ${{N}}$ : même réponse que pour la somme."
+				]
+			},
+			"hint": "Que fait-on avec les chiffres du nombre ?"
+		},
+		{
+			"statement": "Pour savoir si ${{N}}$ est divisible par ${{p}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Additionner les chiffres du nombre.\n- Regarder si la somme est divisible par ${{p}}$ ; si elle est grande, recommencer avec ses chiffres.\n- Conclure : le nombre est divisible par ${{p}}$ si, et seulement si, la somme l'est.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "9"
+				},
+				{
+					"name": "N",
+					"expression": "10000..99999"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On additionne les chiffres de ${{N}}$.",
+					"On regarde si cette somme est divisible par ${{p}}$.",
+					"On conclut pour ${{N}}$ : même réponse que pour la somme."
+				]
+			},
+			"hint": "Que fait-on avec les chiffres du nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"N": "78921"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

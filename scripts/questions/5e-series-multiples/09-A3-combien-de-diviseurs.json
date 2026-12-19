@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Combien de diviseurs ?",
+	"description": "Compter les diviseurs de n ≤ 100 (6, 8 ou 9 diviseurs) ; erreurs prévues : 1 et n oubliés, n oublié, paires comptées (ou racine comptée deux fois pour un carré)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}$ a $?$ diviseurs.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|18|20|28|44|45|50|52|63|68|75|76|92|98|99"
+				},
+				{
+					"name": "D",
+					"expression": "6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{D}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:D-2}}",
+							"message": "Tu as oublié $1$ et ${{n}}$ : ce sont aussi des diviseurs de ${{n}}$.",
+							"label": "1 et n oubliés"
+						},
+						{
+							"answer": "{{eval:D-1}}",
+							"message": "Tu as oublié ${{n}}$ lui-même : ${{n}} = {{n}} \\times 1$.",
+							"label": "n oublié"
+						},
+						{
+							"answer": "{{eval:D/2}}",
+							"message": "Tu as compté les paires : chaque paire $d \\times k = {{n}}$ donne **deux** diviseurs, $d$ et $k$.",
+							"label": "paires comptées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit les paires : $1 \\times {{n}}${{if:mod(n,2)==0 && 4<=n| ; $2 \\times {{eval:n/2}}$|}}{{if:mod(n,3)==0 && 9<=n| ; $3 \\times {{eval:n/3}}$|}}{{if:mod(n,4)==0 && 16<=n| ; $4 \\times {{eval:n/4}}$|}}{{if:mod(n,5)==0 && 25<=n| ; $5 \\times {{eval:n/5}}$|}}{{if:mod(n,6)==0 && 36<=n| ; $6 \\times {{eval:n/6}}$|}}{{if:mod(n,7)==0 && 49<=n| ; $7 \\times {{eval:n/7}}$|}}{{if:mod(n,8)==0 && 64<=n| ; $8 \\times {{eval:n/8}}$|}}{{if:mod(n,9)==0 && 81<=n| ; $9 \\times {{eval:n/9}}$|}}{{if:mod(n,10)==0 && 100<=n| ; $10 \\times {{eval:n/10}}$|}}.",
+					"Chaque paire donne deux diviseurs ; une paire $k \\times k$ n'en donne qu'un.",
+					"${{n}}$ a $\\textcolor{{{color:primary.0}}}{ {{D}} }$ diviseurs."
+				]
+			},
+			"hint": "Cherche les diviseurs par paires : $1 \\times {{n}}$, puis $2$, $3$…"
+		},
+		{
+			"statement": "${{n}}$ a $?$ diviseurs.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "24|30|40|42|54|56|66|70|78|88"
+				},
+				{
+					"name": "D",
+					"expression": "8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{D}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:D-2}}",
+							"message": "Tu as oublié $1$ et ${{n}}$ : ce sont aussi des diviseurs de ${{n}}$.",
+							"label": "1 et n oubliés"
+						},
+						{
+							"answer": "{{eval:D-1}}",
+							"message": "Tu as oublié ${{n}}$ lui-même : ${{n}} = {{n}} \\times 1$.",
+							"label": "n oublié"
+						},
+						{
+							"answer": "{{eval:D/2}}",
+							"message": "Tu as compté les paires : chaque paire $d \\times k = {{n}}$ donne **deux** diviseurs, $d$ et $k$.",
+							"label": "paires comptées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit les paires : $1 \\times {{n}}${{if:mod(n,2)==0 && 4<=n| ; $2 \\times {{eval:n/2}}$|}}{{if:mod(n,3)==0 && 9<=n| ; $3 \\times {{eval:n/3}}$|}}{{if:mod(n,4)==0 && 16<=n| ; $4 \\times {{eval:n/4}}$|}}{{if:mod(n,5)==0 && 25<=n| ; $5 \\times {{eval:n/5}}$|}}{{if:mod(n,6)==0 && 36<=n| ; $6 \\times {{eval:n/6}}$|}}{{if:mod(n,7)==0 && 49<=n| ; $7 \\times {{eval:n/7}}$|}}{{if:mod(n,8)==0 && 64<=n| ; $8 \\times {{eval:n/8}}$|}}{{if:mod(n,9)==0 && 81<=n| ; $9 \\times {{eval:n/9}}$|}}{{if:mod(n,10)==0 && 100<=n| ; $10 \\times {{eval:n/10}}$|}}.",
+					"Chaque paire donne deux diviseurs ; une paire $k \\times k$ n'en donne qu'un.",
+					"${{n}}$ a $\\textcolor{{{color:primary.0}}}{ {{D}} }$ diviseurs."
+				]
+			},
+			"hint": "Cherche les diviseurs par paires : $1 \\times {{n}}$, puis $2$, $3$…"
+		},
+		{
+			"statement": "${{n}}$ a $?$ diviseurs.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "36|100"
+				},
+				{
+					"name": "r",
+					"expression": "eval:6+4*floor(n/100)"
+				},
+				{
+					"name": "D",
+					"expression": "9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{D}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:D-2}}",
+							"message": "Tu as oublié $1$ et ${{n}}$ : ce sont aussi des diviseurs de ${{n}}$.",
+							"label": "1 et n oubliés"
+						},
+						{
+							"answer": "{{eval:D-1}}",
+							"message": "Tu as oublié ${{n}}$ lui-même : ${{n}} = {{n}} \\times 1$.",
+							"label": "n oublié"
+						},
+						{
+							"answer": "{{eval:D+1}}",
+							"message": "${{eval:n/r}}$ est compté deux fois : ${{eval:r}} \\times {{eval:r}} = {{n}}$ ne donne qu'un diviseur.",
+							"label": "racine comptée deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit les paires : $1 \\times {{n}}${{if:mod(n,2)==0 && 4<=n| ; $2 \\times {{eval:n/2}}$|}}{{if:mod(n,3)==0 && 9<=n| ; $3 \\times {{eval:n/3}}$|}}{{if:mod(n,4)==0 && 16<=n| ; $4 \\times {{eval:n/4}}$|}}{{if:mod(n,5)==0 && 25<=n| ; $5 \\times {{eval:n/5}}$|}}{{if:mod(n,6)==0 && 36<=n| ; $6 \\times {{eval:n/6}}$|}}{{if:mod(n,7)==0 && 49<=n| ; $7 \\times {{eval:n/7}}$|}}{{if:mod(n,8)==0 && 64<=n| ; $8 \\times {{eval:n/8}}$|}}{{if:mod(n,9)==0 && 81<=n| ; $9 \\times {{eval:n/9}}$|}}{{if:mod(n,10)==0 && 100<=n| ; $10 \\times {{eval:n/10}}$|}}.",
+					"Chaque paire donne deux diviseurs ; une paire $k \\times k$ n'en donne qu'un.",
+					"${{n}}$ a $\\textcolor{{{color:primary.0}}}{ {{D}} }$ diviseurs."
+				]
+			},
+			"hint": "Cherche les diviseurs par paires ; attention à la paire de deux nombres égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 6",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 et n oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $1$ et $28$ : ce sont aussi des diviseurs de $28$."
+			}
+		},
+		{
+			"description": "Erreur prévue : n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $28$ lui-même : $28 = 28 \\times 1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : paires comptées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les paires : chaque paire $d \\times k = 28$ donne **deux** diviseurs, $d$ et $k$."
+			}
+		},
+		{
+			"description": "Réponse juste : 8",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 et n oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $1$ et $42$ : ce sont aussi des diviseurs de $42$."
+			}
+		},
+		{
+			"description": "Erreur prévue : n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $42$ lui-même : $42 = 42 \\times 1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : paires comptées",
+			"variationIndex": 1,
+			"variables": {
+				"n": "42"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les paires : chaque paire $d \\times k = 42$ donne **deux** diviseurs, $d$ et $k$."
+			}
+		},
+		{
+			"description": "Réponse juste : 9",
+			"variationIndex": 2,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 et n oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $1$ et $36$ : ce sont aussi des diviseurs de $36$."
+			}
+		},
+		{
+			"description": "Erreur prévue : n oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $36$ lui-même : $36 = 36 \\times 1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine comptée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6$ est compté deux fois : $6 \\times 6 = 36$ ne donne qu'un diviseur."
+			}
+		}
+	]
+}

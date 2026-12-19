@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Cours : vrai ou faux, multiple de ou diviseur de ?",
+	"description": "Vrai ou faux : divise / divisible ; ordre de « multiple de » ; 0 multiple ; 1 et n diviseurs ; reste non nul",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dire que ${{d}}$ divise ${{N}}$, c'est dire que ${{N}}$ est divisible par ${{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux phrases disent la même chose : ${{N}} = {{d}} \\times {{k}}$."
+				]
+			},
+			"hint": "Écris ${{N}}$ comme un produit."
+		},
+		{
+			"statement": "${{d}}$ est un multiple de ${{N}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'inverse : ${{N}} = {{d}} \\times {{k}}$, donc ${{N}}$ est un multiple de ${{d}}$.",
+					"Un multiple de ${{N}}$ est plus grand que ${{N}}$ (sauf $0$)."
+				]
+			},
+			"hint": "Lequel des deux nombres est dans la table de l'autre ?"
+		},
+		{
+			"statement": "$0$ est un multiple de ${{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0 = {{d}} \\times 0$ : $0$ est un multiple de tous les nombres."
+				]
+			},
+			"hint": "Peux-tu écrire $0 = {{d}} \\times \\ldots$ ?"
+		},
+		{
+			"statement": "Tout nombre entier plus grand que $1$ a au moins deux diviseurs : $1$ et lui-même.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$n = 1 \\times n$ : $1$ et $n$ divisent $n$."]
+			},
+			"hint": "Écris $n$ comme le produit de $1$ par un nombre."
+		},
+		{
+			"statement": "Le reste de la division euclidienne de ${{N}}$ par ${{d}}$ est ${{r}}$, donc ${{d}}$ divise ${{N}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "3..12"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{d}}$ divise ${{N}}$ seulement si le reste est $0$.",
+					"Ici ${{N}} = {{d}} \\times {{q}} + {{r}}$ : il reste ${{r}}$."
+				]
+			},
+			"hint": "Quel doit être le reste pour qu'un nombre en divise un autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

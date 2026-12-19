@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Problème : partager sans reste",
+	"description": "Partager sans reste : nombre d'équipes ; nombre de façons de ranger N chaises (diviseurs sauf 1 et N) ; erreurs prévues",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les ${{N}}$ élèves d'un collège forment des équipes de ${{d}}$ élèves, sans qu'il reste personne.\n\nIl y a $?$ équipes.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..8"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": ["d!=k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N*d}}",
+							"message": "Tu as multiplié : on répartit ${{N}}$ élèves en groupes de ${{d}}$, on divise.",
+							"label": "N × d"
+						},
+						{
+							"answer": "{{eval:N-d}}",
+							"message": "Tu as enlevé une seule équipe : on cherche combien de fois ${{d}}$ entre dans ${{N}}$.",
+							"label": "N − d"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "${{d}}$, c'est le nombre d'élèves par équipe, pas le nombre d'équipes.",
+							"label": "élèves par équipe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}} = {{d}} \\times {{k}}$ : ${{N}}$ est un multiple de ${{d}}$.",
+					"Il y a $\\textcolor{{{color:primary.0}}}{ {{k}} }$ équipes."
+				]
+			},
+			"hint": "Combien de fois ${{d}}$ entre-t-il dans ${{N}}$ ?"
+		},
+		{
+			"statement": "On range ${{n}}$ chaises en rangées qui ont toutes le même nombre de chaises. Il faut au moins $2$ rangées et au moins $2$ chaises par rangée. ($3$ rangées de $4$ et $4$ rangées de $3$ sont deux façons différentes.)\n\nIl y a $?$ façons de les ranger.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|18|20|28|45|50|63|75"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "Tu as compté $1$ rangée de ${{n}}$ et ${{n}}$ rangées de $1$ : il faut au moins $2$ rangées et $2$ chaises par rangée.",
+							"label": "tous les diviseurs comptés"
+						},
+						{
+							"answer": "2",
+							"message": "Tu as compté chaque paire une fois : $3$ rangées de $4$ et $4$ rangées de $3$ sont deux façons.",
+							"label": "paires comptées une fois"
+						},
+						{
+							"answer": "5",
+							"message": "Tu as gardé une des deux façons interdites ($1$ rangée ou $1$ chaise par rangée).",
+							"label": "une façon interdite gardée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de rangées est un diviseur de ${{n}}$ : $1 \\times {{n}}${{if:mod(n,2)==0 && 4<=n| ; $2 \\times {{eval:n/2}}$|}}{{if:mod(n,3)==0 && 9<=n| ; $3 \\times {{eval:n/3}}$|}}{{if:mod(n,4)==0 && 16<=n| ; $4 \\times {{eval:n/4}}$|}}{{if:mod(n,5)==0 && 25<=n| ; $5 \\times {{eval:n/5}}$|}}{{if:mod(n,6)==0 && 36<=n| ; $6 \\times {{eval:n/6}}$|}}{{if:mod(n,7)==0 && 49<=n| ; $7 \\times {{eval:n/7}}$|}}{{if:mod(n,8)==0 && 64<=n| ; $8 \\times {{eval:n/8}}$|}}{{if:mod(n,9)==0 && 81<=n| ; $9 \\times {{eval:n/9}}$|}}{{if:mod(n,10)==0 && 100<=n| ; $10 \\times {{eval:n/10}}$|}}.",
+					"On enlève $1$ et ${{n}}$ (une seule rangée, ou une chaise par rangée).",
+					"Il y a $\\textcolor{{{color:primary.0}}}{4}$ façons."
+				]
+			},
+			"hint": "Le nombre de rangées doit diviser ${{n}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 4",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : N × d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"k": "4"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on répartit $24$ élèves en groupes de $6$, on divise."
+			}
+		},
+		{
+			"description": "Erreur prévue : N − d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"k": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé une seule équipe : on cherche combien de fois $6$ entre dans $24$."
+			}
+		},
+		{
+			"description": "Erreur prévue : élèves par équipe",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"k": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6$, c'est le nombre d'élèves par équipe, pas le nombre d'équipes."
+			}
+		},
+		{
+			"description": "Réponse juste : 4",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tous les diviseurs comptés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $1$ rangée de $18$ et $18$ rangées de $1$ : il faut au moins $2$ rangées et $2$ chaises par rangée."
+			}
+		},
+		{
+			"description": "Erreur prévue : paires comptées une fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté chaque paire une fois : $3$ rangées de $4$ et $4$ rangées de $3$ sont deux façons."
+			}
+		},
+		{
+			"description": "Erreur prévue : une façon interdite gardée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "18"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé une des deux façons interdites ($1$ rangée ou $1$ chaise par rangée)."
+			}
+		}
+	]
+}

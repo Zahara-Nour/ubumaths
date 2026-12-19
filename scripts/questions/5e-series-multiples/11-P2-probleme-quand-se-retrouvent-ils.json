@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Problème : quand se retrouvent-ils ?",
+	"description": "Plus petit multiple commun (deux bus) et plus grand diviseur commun (lots identiques) ; erreurs prévues",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux bus partent ensemble de la gare. Le premier repart toutes les ${{a}}$ minutes, le second toutes les ${{b}}$ minutes.\n\nIls repartiront ensemble pour la première fois dans $?$ minutes.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "2..5"
+				},
+				{
+					"name": "v",
+					"expression": "3..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:g*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g*v"
+				},
+				{
+					"name": "m",
+					"expression": "eval:g*u*v"
+				}
+			],
+			"conditions": ["u<v", "gcd(u,v)==1", "b<=15"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "${{eval:a*b}}$ est bien un multiple commun, mais pas le premier : ils se retrouvent avant.",
+							"label": "a × b"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux durées : cherche un nombre qui est dans la table de ${{a}}$ et dans celle de ${{b}}$.",
+							"label": "a + b"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Au bout de ${{b}}$ minutes, le premier bus n'est pas à la gare : ${{b}}$ n'est pas un multiple de ${{a}}$.",
+							"label": "le plus grand"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier bus part aux multiples de ${{a}}$, le second aux multiples de ${{b}}$.",
+					"Multiples de ${{b}}$ : ${{b}}$ ; ${{eval:2*b}}$ ; ${{eval:3*b}}$… Le premier qui est aussi un multiple de ${{a}}$ est ${{m}}$.",
+					"Ils repartent ensemble dans $\\textcolor{{{color:primary.0}}}{ {{m}} }$ minutes."
+				]
+			},
+			"hint": "Écris les multiples de ${{b}}$."
+		},
+		{
+			"statement": "Léo a ${{x}}$ billes et ${{y}}$ calots. Il veut faire des lots identiques, avec toutes ses billes et tous ses calots.\n\nIl peut faire au plus $?$ lots.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				},
+				{
+					"name": "v",
+					"expression": "3..7"
+				},
+				{
+					"name": "x",
+					"expression": "eval:g*u"
+				},
+				{
+					"name": "y",
+					"expression": "eval:g*v"
+				}
+			],
+			"conditions": ["u<v", "gcd(u,v)==1", "y<=30", "u!=g", "v!=g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x}}",
+							"message": "Avec ${{x}}$ lots, les ${{y}}$ calots ne se partagent pas : ${{x}}$ ne divise pas ${{y}}$.",
+							"label": "le plus petit nombre"
+						},
+						{
+							"answer": "{{u}}",
+							"message": "${{u}}$, c'est le nombre de billes dans chaque lot, pas le nombre de lots.",
+							"label": "billes par lot"
+						},
+						{
+							"answer": "{{v}}",
+							"message": "${{v}}$, c'est le nombre de calots dans chaque lot, pas le nombre de lots.",
+							"label": "calots par lot"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de lots doit diviser ${{x}}$ et ${{y}}$ : c'est un diviseur commun.",
+					"Le plus grand diviseur commun à ${{x}}$ et ${{y}}$ est ${{g}}$ : ${{x}} = {{g}} \\times {{u}}$ et ${{y}} = {{g}} \\times {{v}}$.",
+					"Il peut faire $\\textcolor{{{color:primary.0}}}{ {{g}} }$ lots de ${{u}}$ billes et ${{v}}$ calots."
+				]
+			},
+			"hint": "Le nombre de lots doit diviser ${{x}}$ et aussi ${{y}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 30",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : a × b",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$60$ est bien un multiple commun, mais pas le premier : ils se retrouvent avant."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + b",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "5"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux durées : cherche un nombre qui est dans la table de $6$ et dans celle de $10$."
+			}
+		},
+		{
+			"description": "Erreur prévue : le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de $10$ minutes, le premier bus n'est pas à la gare : $10$ n'est pas un multiple de $6$."
+			}
+		},
+		{
+			"description": "Réponse juste : 4",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"u": "2",
+				"v": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : le plus petit nombre",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"u": "2",
+				"v": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $8$ lots, les $20$ calots ne se partagent pas : $8$ ne divise pas $20$."
+			}
+		},
+		{
+			"description": "Erreur prévue : billes par lot",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"u": "2",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$, c'est le nombre de billes dans chaque lot, pas le nombre de lots."
+			}
+		},
+		{
+			"description": "Erreur prévue : calots par lot",
+			"variationIndex": 1,
+			"variables": {
+				"g": "4",
+				"u": "2",
+				"v": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$, c'est le nombre de calots dans chaque lot, pas le nombre de lots."
+			}
+		}
+	]
+}

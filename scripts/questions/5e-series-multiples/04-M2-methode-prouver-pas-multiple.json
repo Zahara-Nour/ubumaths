@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Méthode : prouver qu'un nombre n'est pas un multiple",
+	"description": "Choix : prouver que N n'est pas un multiple de d (encadrement entre deux multiples consécutifs, reste non nul) ; pièges : table jusqu'à 10, dernier chiffre, parité",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment prouver que ${{N}}$ n'est pas un multiple de ${{d}}$ ?\n\n```choix\n- Je l'encadre entre deux multiples de ${{d}}$ qui se suivent : ${{d}} \\times {{k}} < {{N}} < {{d}} \\times {{eval:k+1}}$.\n- Je dis que ${{N}}$ ne se termine pas par ${{d}}$.\n- Je divise ${{d}}$ par ${{N}}$.\n- Je regarde si ${{N}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}} \\times {{k}} = {{eval:d*k}}$ et ${{d}} \\times {{eval:k+1}} = {{eval:d*k+d}}$ : ${{N}}$ est entre deux multiples de ${{d}}$ qui se suivent, il n'en est donc pas un.",
+					"Le dernier chiffre et la parité ne disent rien de la division par ${{d}}$."
+				]
+			},
+			"hint": "Quels sont les multiples de ${{d}}$ juste avant et juste après ${{N}}$ ?"
+		},
+		{
+			"statement": "Comment prouver que ${{N}}$ n'est pas un multiple de ${{d}}$ ?\n\n```choix\n- Je fais la division euclidienne de ${{N}}$ par ${{d}}$ : le reste n'est pas $0$.\n- Je dis que ${{N}}$ n'est pas dans la table de ${{d}}$, de ${{d}} \\times 1$ à ${{d}} \\times 10$.\n- Je dis que ${{N}}$ ne se termine pas par ${{d}}$.\n- Je regarde si ${{N}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "11..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}} = {{d}} \\times {{k}} + {{r}}$ : le reste vaut ${{r}}$, pas $0$.",
+					"La table s'arrête à ${{d}} \\times 10 = {{eval:10*d}}$, mais ${{N}}$ est plus grand : il pourrait être ${{d}} \\times {{k}}$ ou plus, sans être dans la table apprise."
+				]
+			},
+			"hint": "Quelle division peux-tu poser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "encadrement",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pair",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "reste non nul",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "14",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : table jusqu'à 10",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "14",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "14",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pair",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"k": "14",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

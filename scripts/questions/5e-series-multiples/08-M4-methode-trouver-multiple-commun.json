@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Méthode : trouver un multiple commun",
+	"description": "Choix : trouver un multiple commun (écrire les multiples du plus grand) ; pièges : somme, diviseurs communs, le plus grand des deux",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver un multiple commun à ${{a}}$ et ${{b}}$ (autre que $0$), que fais-tu ?\n\n```choix\n- J'écris les multiples de ${{b}}$ jusqu'à en trouver un qui est aussi un multiple de ${{a}}$.\n- J'additionne ${{a}}$ et ${{b}}$.\n- Je cherche les diviseurs communs à ${{a}}$ et ${{b}}$.\n- Je prends le plus grand des deux, ${{b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..12"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(a,b)"
+				}
+			],
+			"conditions": ["a<b", "g>1", "mod(b,a)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un multiple commun est dans la table de ${{a}}$ **et** dans celle de ${{b}}$.",
+					"On parcourt la table du plus grand, ${{b}}$, et on s'arrête au premier nombre qui est aussi dans la table de ${{a}}$ : ici ${{eval:b*a/g}}$.",
+					"${{a}} + {{b}}$ n'est en général dans aucune des deux tables ; les diviseurs communs, c'est une autre question."
+				]
+			},
+			"hint": "Un multiple commun doit être dans quelles tables ?"
+		},
+		{
+			"statement": "Deux feux clignotent, l'un toutes les ${{a}}$ secondes, l'autre toutes les ${{b}}$ secondes. Pour savoir quand ils clignotent ensemble, que fais-tu ?\n\n```choix\n- J'écris les multiples de ${{b}}$ jusqu'à en trouver un qui est aussi un multiple de ${{a}}$.\n- J'additionne ${{a}}$ et ${{b}}$.\n- Je cherche les diviseurs communs à ${{a}}$ et ${{b}}$.\n- Je prends le plus grand des deux, ${{b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..12"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(a,b)"
+				}
+			],
+			"conditions": ["a<b", "mod(b,a)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les clignotements du premier feu tombent sur les multiples de ${{a}}$, ceux du second sur les multiples de ${{b}}$ : on cherche un multiple commun.",
+					"On parcourt la table de ${{b}}$ : le premier qui est aussi dans celle de ${{a}}$ est ${{eval:b*a/g}}$."
+				]
+			},
+			"hint": "À quels moments clignote le premier feu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "multiples du plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviseurs communs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiples du plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviseurs communs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
