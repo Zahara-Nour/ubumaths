@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Écrire un multiple comme un produit",
+	"description": "Compléter N = d × ? (N ≤ 100 dans les tables ; N à trois chiffres, d de 11 à 25) ; erreurs prévues : k − 1, k + 1, N − d",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{N}} = {{d}} \\times ?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"message": "${{d}} \\times {{eval:k-1}} = {{eval:d*k-d}}$ : c'est le multiple de ${{d}}$ juste avant ${{N}}$.",
+							"label": "k − 1"
+						},
+						{
+							"answer": "{{eval:k+1}}",
+							"message": "${{d}} \\times {{eval:k+1}} = {{eval:d*k+d}}$ : c'est le multiple de ${{d}}$ juste après ${{N}}$.",
+							"label": "k + 1"
+						},
+						{
+							"answer": "{{eval:N-d}}",
+							"message": "Tu as soustrait ${{d}}$ à ${{N}}$ : on cherche par combien multiplier ${{d}}$ pour obtenir ${{N}}$.",
+							"label": "N − d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche dans la table de ${{d}}$ : ${{d}} \\times {{k}} = {{N}}$.",
+					"$${{N}} = {{d}} \\times \\textcolor{{{color:primary.0}}}{ {{k}} }$$",
+					"Donc ${{N}}$ est un multiple de ${{d}}$."
+				]
+			},
+			"hint": "Récite la table de ${{d}}$ jusqu'à ${{N}}$."
+		},
+		{
+			"statement": "$${{N}} = {{d}} \\times ?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "11..25"
+				},
+				{
+					"name": "k",
+					"expression": "6..19"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": ["N>=100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"message": "${{d}} \\times {{eval:k-1}} = {{eval:d*k-d}}$ : c'est le multiple de ${{d}}$ juste avant ${{N}}$.",
+							"label": "k − 1"
+						},
+						{
+							"answer": "{{eval:k+1}}",
+							"message": "${{d}} \\times {{eval:k+1}} = {{eval:d*k+d}}$ : c'est le multiple de ${{d}}$ juste après ${{N}}$.",
+							"label": "k + 1"
+						},
+						{
+							"answer": "{{eval:N-d}}",
+							"message": "Tu as soustrait ${{d}}$ à ${{N}}$ : on cherche par combien multiplier ${{d}}$ pour obtenir ${{N}}$.",
+							"label": "N − d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise ${{N}}$ par ${{d}}$ : le reste est $0$ et le quotient est ${{k}}$.",
+					"$${{N}} = {{d}} \\times \\textcolor{{{color:primary.0}}}{ {{k}} }$$",
+					"Vérification : ${{d}} \\times {{k}} = {{N}}$."
+				]
+			},
+			"hint": "Pose la division de ${{N}}$ par ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 8",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : k − 1",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$7 \\times 7 = 49$ : c'est le multiple de $7$ juste avant $56$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k + 1",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$7 \\times 9 = 63$ : c'est le multiple de $7$ juste après $56$."
+			}
+		},
+		{
+			"description": "Erreur prévue : N − d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "8"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $7$ à $56$ : on cherche par combien multiplier $7$ pour obtenir $56$."
+			}
+		},
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"k": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : k − 1",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"k": "12"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$13 \\times 11 = 143$ : c'est le multiple de $13$ juste avant $156$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k + 1",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"k": "12"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$13 \\times 13 = 169$ : c'est le multiple de $13$ juste après $156$."
+			}
+		},
+		{
+			"description": "Erreur prévue : N − d",
+			"variationIndex": 1,
+			"variables": {
+				"d": "13",
+				"k": "12"
+			},
+			"answers": ["143"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $13$ à $156$ : on cherche par combien multiplier $13$ pour obtenir $156$."
+			}
+		}
+	]
+}

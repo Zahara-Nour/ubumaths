@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-010"
+	},
+	"title": "Cours : critères de divisibilité par 3 et par 9",
+	"description": "Carte de cours : critères par 2, 5, 10 (chiffre des unités), par 3 et par 9 (somme des chiffres)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment savoir, sans poser la division, si un nombre est divisible par $3$ ? par $9$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Par $2$ : le chiffre des unités est $0$, $2$, $4$, $6$ ou $8$. Par $5$ : $0$ ou $5$. Par $10$ : $0$.",
+					"Par $3$ : la **somme des chiffres** est divisible par $3$.",
+					"Par $9$ : la **somme des chiffres** est divisible par $9$.",
+					"Exemple : $4\\,518$ ; $4 + 5 + 1 + 8 = 18$, divisible par $3$ et par $9$, donc $4\\,518$ aussi."
+				]
+			},
+			"hint": "Pour $2$, $5$ et $10$, on regarde le dernier chiffre. Et pour $3$ et $9$ ?"
+		}
+	],
+	"testSpecs": []
+}

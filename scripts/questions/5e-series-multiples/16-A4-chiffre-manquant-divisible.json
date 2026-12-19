@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-119"
+	},
+	"title": "Le chiffre manquant pour être divisible",
+	"description": "Chiffre caché pour être divisible par 9 (unique), plus petit chiffre pour être divisible par 3 ; erreurs prévues : autres chiffres, somme des chiffres connus",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour que ${{a}}\\square{{b}}$ soit divisible par $9$, le chiffre caché $\\square$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(18-a-b,9)"
+				}
+			],
+			"conditions": [
+				"c>=1",
+				"c<=8",
+				"a+b!=c",
+				"a+b!=c+3-9*floor((c+3)/10)",
+				"a+b!=c+6-9*floor((c+6)/10)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+3-9*floor((c+3)/10)}}",
+							"message": "Avec ce chiffre, la somme des chiffres est divisible par $3$, mais pas par $9$.",
+							"label": "divisible par 3 seulement (+3)"
+						},
+						{
+							"answer": "{{eval:c+6-9*floor((c+6)/10)}}",
+							"message": "Avec ce chiffre, la somme des chiffres est divisible par $3$, mais pas par $9$.",
+							"label": "divisible par 3 seulement (+6)"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "${{eval:a+b}}$ est la somme des chiffres connus ; on cherche le chiffre à ajouter pour que la somme soit dans la table de $9$.",
+							"label": "somme des chiffres connus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des chiffres : ${{a}} + \\square + {{b}} = {{eval:a+b}} + \\square$.",
+					"Elle doit être dans la table de $9$ : ${{eval:a+b}} + {{c}} = {{eval:a+b+c}}$.",
+					"Le chiffre caché est $\\textcolor{{{color:primary.0}}}{ {{c}} }$ : ${{a}}{{c}}{{b}}$ est divisible par $9$."
+				]
+			},
+			"hint": "Additionne les chiffres connus : que faut-il ajouter pour arriver dans la table de $9$ ?"
+		},
+		{
+			"statement": "Le plus petit chiffre $\\square$ pour que ${{a}}\\square{{b}}$ soit divisible par $3$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(9-a-b,3)"
+				}
+			],
+			"conditions": ["a+b!=c+3", "a+b!=c+6"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+3}}",
+							"message": "Ce chiffre convient aussi, mais il y en a un plus petit.",
+							"label": "un autre chiffre qui convient (+3)"
+						},
+						{
+							"answer": "{{eval:c+6}}",
+							"message": "Ce chiffre convient aussi, mais il y en a de plus petits.",
+							"label": "un autre chiffre qui convient (+6)"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "${{eval:a+b}}$ est la somme des chiffres connus ; on cherche le chiffre à ajouter pour que la somme soit dans la table de $3$.",
+							"label": "somme des chiffres connus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Somme des chiffres : ${{a}} + \\square + {{b}} = {{eval:a+b}} + \\square$.",
+					"Chiffres qui conviennent : ${{c}}$, ${{eval:c+3}}$, ${{eval:c+6}}${{if:c==0| et $9$|}}.",
+					"Le plus petit est $\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Additionne les chiffres connus : que faut-il ajouter pour arriver dans la table de $3$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisible par 3 seulement (+3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est divisible par $3$, mais pas par $9$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisible par 3 seulement (+6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce chiffre, la somme des chiffres est divisible par $3$, mais pas par $9$."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des chiffres connus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$12$ est la somme des chiffres connus ; on cherche le chiffre à ajouter pour que la somme soit dans la table de $9$."
+			}
+		},
+		{
+			"description": "Réponse juste : 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : un autre chiffre qui convient (+3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre convient aussi, mais il y en a un plus petit."
+			}
+		},
+		{
+			"description": "Erreur prévue : un autre chiffre qui convient (+6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce chiffre convient aussi, mais il y en a de plus petits."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des chiffres connus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$12$ est la somme des chiffres connus ; on cherche le chiffre à ajouter pour que la somme soit dans la table de $3$."
+			}
+		}
+	]
+}

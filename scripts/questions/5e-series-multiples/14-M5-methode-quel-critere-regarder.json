@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-010"
+	},
+	"title": "Méthode : quel critère de divisibilité regarder ?",
+	"description": "Choix : quel critère regarder pour 3, 9 (somme des chiffres) et 5 (chiffre des unités)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si ${{N}}$ est divisible par $3$, que regardes-tu ?\n\n```choix\n- La somme de ses chiffres.\n- Son chiffre des unités.\n- Son premier chiffre.\n- Son nombre de chiffres.\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1000..9999"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $3$ et pour $9$, on additionne les chiffres du nombre et on regarde si la somme est divisible.",
+					"Le dernier chiffre ne suffit que pour $2$, $5$ et $10$."
+				]
+			},
+			"hint": "Le critère par $3$ porte sur tous les chiffres."
+		},
+		{
+			"statement": "Pour savoir si ${{N}}$ est divisible par $9$, que regardes-tu ?\n\n```choix\n- La somme de ses chiffres.\n- Son chiffre des unités.\n- Son premier chiffre.\n- Son nombre de chiffres.\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1000..9999"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $3$ et pour $9$, on additionne les chiffres du nombre et on regarde si la somme est divisible.",
+					"Le dernier chiffre ne suffit que pour $2$, $5$ et $10$."
+				]
+			},
+			"hint": "Le critère par $9$ porte sur tous les chiffres."
+		},
+		{
+			"statement": "Pour savoir si ${{N}}$ est divisible par $5$, que regardes-tu ?\n\n```choix\n- Son chiffre des unités.\n- La somme de ses chiffres.\n- Son premier chiffre.\n- Son nombre de chiffres.\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "1000..9999"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $5$, on regarde le chiffre des unités : $0$ ou $5$.",
+					"La somme des chiffres sert pour $3$ et pour $9$."
+				]
+			},
+			"hint": "Comment se terminent les nombres de la table de $5$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "somme des chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4518"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : unités",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4518"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier chiffre",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4518"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4518"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme des chiffres",
+			"variationIndex": 1,
+			"variables": {
+				"N": "7281"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : unités",
+			"variationIndex": 1,
+			"variables": {
+				"N": "7281"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier chiffre",
+			"variationIndex": 1,
+			"variables": {
+				"N": "7281"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de chiffres",
+			"variationIndex": 1,
+			"variables": {
+				"N": "7281"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "chiffre des unités",
+			"variationIndex": 2,
+			"variables": {
+				"N": "3475"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"N": "3475"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier chiffre",
+			"variationIndex": 2,
+			"variables": {
+				"N": "3475"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de chiffres",
+			"variationIndex": 2,
+			"variables": {
+				"N": "3475"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

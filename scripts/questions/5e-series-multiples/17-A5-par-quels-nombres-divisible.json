@@ -1,0 +1,134 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-010"
+	},
+	"title": "Par quels nombres est-il divisible ?",
+	"description": "Choix multiple parmi 2, 3, 5, 9, 10 : nombre divisible par 3 seulement, puis par 2, 3 et 9",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Coche les nombres par lesquels ${{N}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n- $10$\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}$ se termine par ${{eval:mod(N,10)}}$ : pas divisible par $2$, ni par $5$, ni par $10$.",
+					"Somme des chiffres : ${{s}}$, divisible par $3$ mais pas par $9$.",
+					"${{N}}$ est divisible par $\\textcolor{{{color:primary.0}}}{3}$ seulement."
+				]
+			},
+			"hint": "Regarde le chiffre des unités, puis la somme des chiffres.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "34..3333"
+				},
+				{
+					"name": "N",
+					"expression": "eval:3*k"
+				},
+				{
+					"name": "s",
+					"expression": "eval:mod(N,10)+mod(floor(N/10),10)+mod(floor(N/100),10)+floor(N/1000)"
+				}
+			],
+			"conditions": ["mod(N,2)!=0", "mod(N,5)!=0", "mod(N,9)!=0"]
+		},
+		{
+			"statement": "Coche les nombres par lesquels ${{N}}$ est divisible.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $2$\n- $3$\n- $5$\n- $9$\n- $10$\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}}$ se termine par ${{eval:mod(N,10)}}$ : divisible par $2$, pas par $5$ ni par $10$.",
+					"Somme des chiffres : ${{s}}$, divisible par $9$, donc aussi par $3$.",
+					"${{N}}$ est divisible par $\\textcolor{{{color:primary.0}}}{2}$, $\\textcolor{{{color:primary.0}}}{3}$ et $\\textcolor{{{color:primary.0}}}{9}$."
+				]
+			},
+			"hint": "Regarde le chiffre des unités, puis la somme des chiffres.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "6..555"
+				},
+				{
+					"name": "N",
+					"expression": "eval:18*k"
+				},
+				{
+					"name": "s",
+					"expression": "eval:mod(N,10)+mod(floor(N/10),10)+mod(floor(N/100),10)+floor(N/1000)"
+				}
+			],
+			"conditions": ["mod(N,5)!=0"]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Par 3 seulement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "41"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 9 coché en plus",
+			"variationIndex": 0,
+			"variables": {
+				"k": "41"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3 non coché",
+			"variationIndex": 0,
+			"variables": {
+				"k": "41"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Par 2, 3 et 9",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 9 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		}
+	]
+}

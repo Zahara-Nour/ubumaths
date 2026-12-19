@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Méthode : savoir si un nombre en divise un autre",
+	"description": "Choix : pour savoir si d divise N, chercher dans la table ou faire la division euclidienne (reste nul) ; pièges : dernier chiffre, division à l'envers, parité",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si ${{d}}$ divise ${{N}}$, que fais-tu ?\n\n```choix\n- Je cherche dans la table de ${{d}}$ un nombre $k$ tel que ${{d}} \\times k = {{N}}$.\n- Je regarde si ${{N}}$ se termine par ${{d}}$.\n- Je divise ${{d}}$ par ${{N}}$.\n- Je regarde si ${{N}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}}$ divise ${{N}}$ quand ${{N}} = {{d}} \\times k$ avec $k$ entier, c'est-à-dire quand le reste de la division de ${{N}}$ par ${{d}}$ est $0$.",
+					"Le dernier chiffre ne suffit pas : $26$ se termine par $6$ mais n'est pas divisible par $6$.",
+					"On divise ${{N}}$ par ${{d}}$, pas l'inverse ; et « pair » ne parle que de la division par $2$."
+				]
+			},
+			"hint": "${{N}}$ est-il dans la table de ${{d}}$ ?"
+		},
+		{
+			"statement": "Pour savoir si ${{d}}$ divise ${{N}}$, que fais-tu ?\n\n```choix\n- Je fais la division euclidienne de ${{N}}$ par ${{d}}$ et je regarde si le reste est $0$.\n- Je regarde si ${{N}}$ se termine par ${{d}}$.\n- Je divise ${{d}}$ par ${{N}}$.\n- Je regarde si ${{N}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "N",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(N,10)!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}}$ divise ${{N}}$ quand ${{N}} = {{d}} \\times k$ avec $k$ entier, c'est-à-dire quand le reste de la division de ${{N}}$ par ${{d}}$ est $0$.",
+					"Le dernier chiffre ne suffit pas : $26$ se termine par $6$ mais n'est pas divisible par $6$.",
+					"On divise ${{N}}$ par ${{d}}$, pas l'inverse ; et « pair » ne parle que de la division par $2$."
+				]
+			},
+			"hint": "${{N}}$ est trop grand pour les tables : quelle division peux-tu poser ?"
+		},
+		{
+			"statement": "Pour savoir si ${{d}}$ divise ${{N}}$, que fais-tu ?\n\n```choix\n- Je fais la division euclidienne de ${{N}}$ par ${{d}}$ et je regarde si le reste est $0$.\n- Je regarde si ${{N}}$ se termine par ${{d}}$.\n- Je divise ${{d}}$ par ${{N}}$.\n- Je regarde si ${{N}}$ est pair.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "11..19"
+				},
+				{
+					"name": "N",
+					"expression": "150..999"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}}$ divise ${{N}}$ quand ${{N}} = {{d}} \\times k$ avec $k$ entier, c'est-à-dire quand le reste de la division de ${{N}}$ par ${{d}}$ est $0$.",
+					"Le dernier chiffre ne suffit pas : $26$ se termine par $6$ mais n'est pas divisible par $6$.",
+					"On divise ${{N}}$ par ${{d}}$, pas l'inverse ; et « pair » ne parle que de la division par $2$."
+				]
+			},
+			"hint": "Quelle division peux-tu poser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "table",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pair",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"k": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "division, reste nul",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"N": "343"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"N": "343"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"N": "343"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pair",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"N": "343"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "division, reste nul",
+			"variationIndex": 2,
+			"variables": {
+				"d": "13",
+				"N": "221"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 2,
+			"variables": {
+				"d": "13",
+				"N": "221"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"d": "13",
+				"N": "221"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pair",
+			"variationIndex": 2,
+			"variables": {
+				"d": "13",
+				"N": "221"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

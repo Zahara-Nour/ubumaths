@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Cours : multiple, diviseur, divisible",
+	"description": "Carte de cours : a = b × k ; multiple, diviseur, divise, divisible ; reste nul ; 0 et 1",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « $a$ est un multiple de $b$ » ? Comment le dire autrement ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $a = b \\times k$, avec $a$, $b$ et $k$ entiers, on dit que : $a$ est un **multiple** de $b$ ; $b$ est un **diviseur** de $a$ ; $b$ **divise** $a$ ; $a$ est **divisible** par $b$.",
+					"C'est la même chose que : le **reste** de la division euclidienne de $a$ par $b$ est $0$.",
+					"Exemple : $42 = 6 \\times 7$, donc $42$ est un multiple de $6$, et $6$ divise $42$.",
+					"$0$ est un multiple de tous les nombres ; $1$ divise tous les nombres."
+				]
+			},
+			"hint": "Pense à une égalité avec un produit : $a = b \\times \\ldots$"
+		}
+	],
+	"testSpecs": []
+}

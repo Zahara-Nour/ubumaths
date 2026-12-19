@@ -1,0 +1,71 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Méthode : les étapes pour écrire tous les diviseurs",
+	"description": "Étapes à ranger pour écrire tous les diviseurs (essais dans l'ordre, paires, arrêt, liste)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire tous les diviseurs de ${{n}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tester $1$, $2$, $3$… dans l'ordre : divisent-ils ${{n}}$ ?\n- À chaque diviseur $d$ trouvé, écrire la paire $d \\times k = {{n}}$.\n- S'arrêter quand $d$ dépasse $k$ : les paires suivantes sont déjà écrites.\n- Écrire la liste de tous les diviseurs dans l'ordre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "36|48"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On teste les nombres dans l'ordre, et on écrit chaque diviseur avec celui qui lui est associé : $1 \\times {{n}}${{if:mod(n,2)==0 && 4<=n| ; $2 \\times {{eval:n/2}}$|}}{{if:mod(n,3)==0 && 9<=n| ; $3 \\times {{eval:n/3}}$|}}{{if:mod(n,4)==0 && 16<=n| ; $4 \\times {{eval:n/4}}$|}}{{if:mod(n,5)==0 && 25<=n| ; $5 \\times {{eval:n/5}}$|}}{{if:mod(n,6)==0 && 36<=n| ; $6 \\times {{eval:n/6}}$|}}{{if:mod(n,7)==0 && 49<=n| ; $7 \\times {{eval:n/7}}$|}}{{if:mod(n,8)==0 && 64<=n| ; $8 \\times {{eval:n/8}}$|}}{{if:mod(n,9)==0 && 81<=n| ; $9 \\times {{eval:n/9}}$|}}{{if:mod(n,10)==0 && 100<=n| ; $10 \\times {{eval:n/10}}$|}}.",
+					"On s'arrête quand le premier facteur dépasse le second.",
+					"Les diviseurs de ${{n}}$ sont les nombres de ces paires."
+				]
+			},
+			"hint": "Par quoi commence-t-on : la liste finale ou les essais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "36"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
