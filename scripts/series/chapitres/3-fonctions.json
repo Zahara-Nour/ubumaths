@@ -376,6 +376,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : appliquer un programme de calcul (carte)",
+					"templateId": "b51c5017-4ee0-49fd-8613-cb2458902f7f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : remonter un programme de calcul (carte)",
+					"templateId": "df27b508-93ac-4866-bb10-edf2455841dd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Appliquer un programme de calcul",
 					"templateId": "edcc194a-bf2a-45ea-a20f-dd1d06713cdc",
 					"quantity": 2,
@@ -396,6 +408,12 @@
 			"title": "3e · Préparation · Lire un tableau ou un graphique",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : formule, tableau et graphique (carte)",
+					"templateId": "2a739ed3-6723-47bf-bad8-ad191f868a18",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Lire un tableau de valeurs",
 					"templateId": "87e396e4-dd51-43a5-b209-2ba406005ff6",
