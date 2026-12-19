@@ -19,6 +19,86 @@ _Vérifié le 2026-12-08._
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Une fiche d'exercices est un document que le prof distribue : énoncés à l'écran et en PDF, avec
+leur corrigé, en français et en anglais. Les fiches de cette doc ne s'écrivent pas dans
+l'éditeur de l'application : Claude rédige les exercices dans un dossier du dépôt, vérifie les
+calculs et le PDF, puis un script les met en base **en brouillon**, au nom de David. L'éditeur ne
+sert qu'ensuite, pour retoucher.
+
+Pour un chapitre, il y a en général deux fiches : un **entraînement technique** (calculs à
+enchaîner) et des **applications** (problèmes, souvent en deux versions : guidée et autonome).
+Exemple : « Fonctions affines » de Seconde (novembre 2026), avec 7 sections et 16 exercices
+d'entraînement, puis 4 sections et 9 exercices d'applications, dont 3 avec une illustration.
+
+Un troisième genre de fiche est fait de **séries d'automatismes** : deux séries de 8 questions
+tirées des modèles de questions, figées une fois pour toutes, si bien que toute la classe a la
+même copie. Exemple : « Automatismes : droites (1) » en 1re spécialité.
+
+La doc tient aussi la liste des fiches déjà faites (1re spécialité, Seconde, Terminale), et les
+pièges d'écriture d'un exercice ou d'un modèle de question relevés en chemin.
+
+### Comment s'en servir
+
+**David** :
+
+- dit quel thème et quel niveau il veut, et tranche les questions de contenu (ce qui est au
+  programme, ce qui part en « Pour aller plus loin ») ;
+- lance lui-même la commande qui écrit en prod, après la simulation de Claude ;
+- relit les brouillons dans l'application, les publie et les distribue.
+
+**Claude** :
+
+1. lit le programme du thème et fait l'inventaire des exercices déjà en base ;
+2. écrit les conventions du thème (notations, exercices à ne pas refaire), puis fait rédiger
+   énoncés et corrigés par des agents, avec un contenu fixé exercice par exercice ;
+3. vérifie chaque résultat par le calcul, puis fabrique les PDF avec le même compilateur que la
+   production, cherche les débordements et regarde chaque page ;
+4. prépare le script de création et le lance en simulation, sans rien écrire en prod ;
+5. après l'écriture par David, refait les PDF à partir de la base pour vérifier ce qui y est
+   vraiment.
+
+Un défaut du générateur de PDF (pas du contenu) se corrige dans le code, test d'abord. Il faut
+aussi vérifier que rien d'autre n'a bougé dans toutes les fiches en base.
+
+### Les décisions et pourquoi
+
+- **Les fiches s'écrivent hors de l'application** (septembre 2026) : on vérifie les calculs, le
+  rendu et le PDF avant qu'un seul exercice n'existe en base.
+- **Brouillons, et c'est David qui écrit en prod** : rien n'est visible des élèves avant sa
+  relecture.
+- **Les fiches incluent les exercices existants du thème sans les modifier** : un exercice publié
+  de David n'est jamais retouché sans son accord.
+- **Sections dans les deux fiches, illustrations dans celle d'applications** (demande de David du
+  2026-10-12).
+- **Hors programme dans une section « Pour aller plus loin (terminale) »** (nouveau programme, reçu
+  le 2026-09-25) ; une question hors programme dans un exercice au programme est réécrite.
+- **Automatismes figés par une graine** : même copie pour toute la classe. La fiche ne suit plus
+  le modèle : corriger un modèle ne corrige pas une fiche déjà créée.
+- **Les fiches d'automatismes de Seconde valent aussi pour la 1re** (décision du 2026-11-06) : ce
+  sont des automatismes à entretenir.
+- **Rédaction et vérification sur le modèle le plus fort (Opus)**, sans changer de modèle en cours
+  de chantier : une erreur de contenu part en production.
+- **Anglais britannique scolaire** ; le séparateur décimal suit la langue du document (virgule en
+  français, point en anglais).
+- **Numérotation 1) a) i)** depuis le 2026-10-18.
+- **Quatre couleurs au plus par figure** (2026-10-03), pour les élèves daltoniens.
+- **Les sources d'une fiche sont gardées dans le dépôt** : celles des fiches de 1re spécialité et
+  des premières fiches de Seconde ont été perdues dans un dossier temporaire.
+
+### Ce qu'on pourrait améliorer
+
+- **Chaque fiche a son propre script, copié sur celui du thème le plus proche** : les évaluations
+  ont abandonné cette méthode en décembre 2026, parce qu'elle recopiait les défauts d'un script à
+  l'autre. Les fiches n'ont pas encore de script commun.
+- **Les sources des fiches de 1re spécialité et des premières de Seconde sont perdues** : on ne
+  peut plus les retoucher que dans l'éditeur.
+- **Thèmes restant à couvrir en 1re spécialité** : les listes en Python dans chaque thème, la
+  logique et les ensembles, les démonstrations manquantes.
+
 ## 0. Quel modèle pour quelle tâche
 
 À régler **avant de commencer** : la session principale tourne sous Opus (`/model`), et **on ne
@@ -58,22 +138,30 @@ parfois `autonomous`). Depuis le 2026-10-12, David veut des **sections dans les 
 **illustrations** dans la fiche d'applications : le thème « Variables aléatoires » a été refait
 ainsi (voir la ligne du tableau) et sert de modèle.
 
-| Thème (topic en base)              | Entraînement technique                                                | Applications                     | Script                                                                            |
-| ---------------------------------- | --------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------- |
-| Second degré                       | `b5ca9ed3`                                                            | `d6c03510` (de David, complétée) | `create-fiche-technique-second-degre.ts`                                          |
-| Suites                             | `f09992e6`                                                            | `2d043bf5`                       | `create-suites-1spe.ts`                                                           |
-| Fonction exponentielle             | `ad1083a2`                                                            | `18f2252a`                       | `create-exponentielle-1spe.ts`                                                    |
-| Dérivation                         | `139ec069` (12 neufs + 17 existants)                                  | `4fea9f37`                       | `create-derivation-1spe.ts`                                                       |
-| Fonctions trigonométriques         | `808e2eee`                                                            | `dde45b26`                       | `create-trigonometrie-1spe.ts`                                                    |
-| Géométrie (produit scal.)          | `c20d4094` (10 neufs + 6 existants)                                   | `7d94d681` (7 + 5 existants)     | `create-produit-scalaire-1spe.ts`                                                 |
-| Probabilités                       | `570376ab`                                                            | `eaf297d5`                       | `create-probabilites-conditionnelles-1spe.ts`                                     |
-| Variables aléatoires               | `0ef45afb` (8 sections, 18 ex. dont « Rappels »)                      | `d720d039` (5 sections, 11 ex.)  | `create-variables-aleatoires-1spe.ts` puis `refonte-variables-aleatoires-1spe.ts` |
-| Géométrie repérée                  | `6ee9c178` (10 neufs + 2 existants)                                   | `bb53d116`                       | `create-geometrie-reperee-1spe.ts`                                                |
-| Automatismes (évolutions)          | `9217dfaa` « Automatismes : évolutions (1) », 2 séries de 8           | —                                | _(script retiré, fiche en base)_                                                  |
-| Automatismes (droites)             | `0f98be04` « Automatismes : droites (1) », 2 séries de 8              | —                                | `create-automatismes-droites-1spe.ts`                                             |
-| Automatismes (lectures graphiques) | `7ff081db` « Automatismes : lectures graphiques (1) », 2 séries de 8  | —                                | `create-automatismes-lectures-graphiques-1spe.ts`                                 |
-| Automatismes (statistiques)        | `d37413a3` « Automatismes : statistiques (1) », 2 séries de 8         | —                                | `create-automatismes-statistiques-1spe.ts`                                        |
-| Automatismes (probabilités)        | « Automatismes : probabilités (1) », 2 séries de 8 (à écrire en prod) | —                                | `create-automatismes-probabilites-1spe.ts`                                        |
+| Thème (topic en base)              | Entraînement technique                                               | Applications                     | Script                                                                                     |
+| ---------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
+| Second degré                       | `b5ca9ed3`                                                           | `d6c03510` (de David, complétée) | `create-exercices-technique-second-degre.ts` puis `create-fiche-technique-second-degre.ts` |
+| Suites                             | `f09992e6`                                                           | `2d043bf5`                       | `create-suites-1spe.ts`                                                                    |
+| Fonction exponentielle             | `ad1083a2`                                                           | `18f2252a`                       | `create-exponentielle-1spe.ts`                                                             |
+| Dérivation                         | `139ec069` (12 neufs + 17 existants)                                 | `4fea9f37`                       | `create-derivation-1spe.ts`                                                                |
+| Fonctions trigonométriques         | `808e2eee`                                                           | `dde45b26`                       | `create-trigonometrie-1spe.ts`                                                             |
+| Géométrie (produit scal.)          | `c20d4094` (10 neufs + 6 existants)                                  | `7d94d681` (7 + 5 existants)     | `create-produit-scalaire-1spe.ts`                                                          |
+| Probabilités                       | `570376ab`                                                           | `eaf297d5`                       | `create-probabilites-conditionnelles-1spe.ts`                                              |
+| Variables aléatoires               | `0ef45afb` (8 sections, 18 ex. dont « Rappels »)                     | `d720d039` (5 sections, 11 ex.)  | `create-variables-aleatoires-1spe.ts` puis `refonte-variables-aleatoires-1spe.ts`          |
+| Géométrie repérée                  | `6ee9c178` (10 neufs + 2 existants)                                  | `bb53d116`                       | `create-geometrie-reperee-1spe.ts`                                                         |
+| Automatismes (évolutions)          | `9217dfaa` « Automatismes : évolutions (1) », 2 séries de 8          | —                                | _(script retiré, fiche en base)_                                                           |
+| Automatismes (droites)             | `0f98be04` « Automatismes : droites (1) », 2 séries de 8             | —                                | `create-automatismes-droites-1spe.ts`                                                      |
+| Automatismes (lectures graphiques) | `7ff081db` « Automatismes : lectures graphiques (1) », 2 séries de 8 | —                                | `create-automatismes-lectures-graphiques-1spe.ts`                                          |
+| Automatismes (statistiques)        | `d37413a3` « Automatismes : statistiques (1) », 2 séries de 8        | —                                | `create-automatismes-statistiques-1spe.ts`                                                 |
+| Automatismes (probabilités)        | `84b512df` « Automatismes : probabilités (1) », 2 séries de 8        | —                                | `create-automatismes-probabilites-1spe.ts`                                                 |
+| Automatismes (calcul algébrique)   | `5210e1d7` « Automatismes : calcul algébrique (1) », 2 séries de 8   | —                                | `create-automatismes-calcul-1spe.ts`                                                       |
+
+Automatismes de 2de entretenus en 1re (fiches attachées à la 2de **et** à la 1re, décision de David
+du 2026-11-06), 2 séries de 8 chacune, brouillons : « Automatismes : nombres (1) » `9bd4bcc6`
+(`create-automatismes-nombres.ts`, aucun modèle neuf), « calcul littéral et équations (1) » `894f766e`
+(`create-automatismes-calcul-litteral.ts`), « proportions et pourcentages (1) » `f9608ee5`
+(`create-automatismes-proportions.ts`), « géométrie et repérage (1) » `c9e0effd`
+(`create-automatismes-geometrie.ts`).
 
 Terminale maths complémentaires : **« Loi binomiale »** (thème `Loi binomiale`, 2026-10-16) — technique
 `f054c015` (7 sections, 14 ex.), applications `19848611` (4 sections, 8 ex., 3 illustrations) —
@@ -142,7 +230,7 @@ dossier : `*.typ`, `*.pdf`, `fiche-*.png`, `corrige-*.png`, `virtual/`, cf. `dat
 Restent (priorité) : listes Python injectées dans les thèmes, logique et ensembles, démonstrations
 manquantes.
 
-_Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/` confrontés ; identifiants de fiches et chiffres en base : non vérifié le 2026-12-08.)
+_Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/` confrontés ; identifiants de fiches et chiffres en base : non vérifié le 2026-12-08.) Le 2026-12-19 : fiches « Automatismes : … » confrontées à la prod (lecture seule), lignes manquantes ajoutées.
 
 ---
 
@@ -835,8 +923,9 @@ _Vérifié le 2026-12-08._
 ## 5. Pièges techniques rencontrés (et corrigés)
 
 **Le PDF est compilé dans le navigateur par typst.ts 0.6.1-rc5** : une seule erreur Typst fait
-échouer tout le PDF de la fiche ; l'enseignant ne voit qu'un message générique (« Erreur lors de
-la generation du PDF »), sans la cause. Le Typst CLI local (0.14) n'est pas un témoin : il échoue
+échouer tout le PDF de la fiche. Depuis le 2026-12-18 (V273), l'aperçu affiche « Le PDF n'a pas
+pu être généré » avec le message du compilateur et un bouton « Réessayer » ; avant, l'enseignant ne
+voyait qu'un message générique, sans la cause. Le Typst CLI local (0.14) n'est pas un témoin : il échoue
 sur cetz 0.3.0 et accepte ce que 0.6.1-rc5 refuse (non vérifié le 2026-12-08 : pas de Typst CLI
 sur la machine). D'où `scripts/fiches/compile-prod.mjs`, qui compile avec le compilateur de la
 production.

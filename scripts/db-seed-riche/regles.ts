@@ -164,6 +164,7 @@ export const INVENTE: readonly string[] = [
 	'student_achievements',
 	'daily_game_rewards',
 	'weekly_best_rewards',
+	'comptes_daily_wins',
 	'vip_cards_activity',
 	// Boutique, Mathoux, Palotins
 	'student_avatars',

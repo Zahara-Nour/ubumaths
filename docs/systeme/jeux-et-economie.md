@@ -71,9 +71,9 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, le Polonais masqué, et le Grand Prix (la course lancée par le
-prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les cinq jeux se jouent
-**sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
+de maths à deviner), Démineur, 2048, le Polonais masqué, les Comptes de Mère Ubu, et le Grand Prix
+(la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les
+six jeux se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
 
 **Le Polonais masqué** : un nombre caché, le Polonais, se trouve parmi 24 cartes. L'élève choisit
@@ -101,6 +101,17 @@ réponses, jamais le Polonais de l'autre avant la fin. Un joueur qui ne joue pas
 5 minutes perd ; la dernière minute est décomptée chez les deux. « Tes défis en cours » (3 parties
 au plus, plus l'invitation ouverte) permet de reprendre une partie. Sans consentement parental, le
 bouton est grisé. Les parties finies sont effacées au bout de 30 jours.
+**Les Comptes de Mère Ubu** : une grille de nombres, le total de chaque ligne à sa droite et de
+chaque colonne en dessous ; l'élève raye les nombres en trop jusqu'à ce que tout tombe juste
+(« Vérifier » : les totaux faux passent en rouge, rien n'est perdu). La **campagne** compte 15
+registres, les mêmes pour tous, du plus simple (3 × 3, nombres de 1 à 9) au plus dur (5 × 5 de
+relatifs), en passant par les décimaux ; un registre réussi ouvre le suivant, puis vient un
+registre libre, une grille neuve à chaque partie. L'avancement est gardé sur l'appareil : sur un
+autre, on repart du registre 1. Le **Compte du jour**, pour les élèves connectés, est la même
+grille pour tous, une nouvelle chaque jour ; le classement de l'école compte les Comptes du jour
+réussis dans le mois (prénom seul, jamais de temps). Une grille réussie rapporte comme les autres
+jeux ; le serveur refait la grille et revérifie les cases rayées avant de payer. Le Compte de la
+veille rendu après minuit est refusé : « Ce Compte était celui d'hier : voici celui du jour ».
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
 
@@ -164,6 +175,8 @@ classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le 
 **L'élève** :
 
 1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
+   Comptes de Mère Ubu : « Campagne » ou « Compte du jour », toucher un nombre pour le rayer,
+   « Vérifier ».
 2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
    historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
    attente du prof.
@@ -233,6 +246,12 @@ sont ouverts comme à tous.
 - **Navadra et Evoland en pause** (2026-10-13) : deux jeux gardés dans le code, hors catalogue, sans
   travaux.
 - **Les cartes se règlent dans l'appli** : la prod fait foi, pas le code.
+- **Les Comptes de Mère Ubu** (2026-12-19, chantier `comptes-mere-ubu`) : premier défi passé par
+  toute la chaîne. La grille est la même que dans les séries de questions, mais en récréation elle
+  ne compte pas comme du travail. Campagne gardée sur l'appareil plutôt qu'en base (plus simple,
+  sans donnée de plus) ; classement du Compte du jour au nombre de réussites du mois, jamais au
+  temps (pas de chronomètre déguisé). Les défis restent hors des jeux de classe et de la Descente :
+  trop longs pour leur rythme.
 
 ### Ce qu'on pourrait améliorer
 
@@ -281,14 +300,15 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                  | Page                                                            | API / logique                                                                                                                                               | Gidouilles                                    |
-| -------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| **Démineur**         | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                       | oui, par `complete_minesweeper_game`          |
-| **2048**             | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                 | oui, `src/lib/server/games/reward-2048.ts`    |
-| **Mathémo** (mot)    | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                       | oui, `src/lib/server/games/reward-mathemo.ts` |
-| **Polonais masqué**  | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/` | non (solo sans compte ; duel élève)           |
-| **Trio** (a × b ± c) | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                      | non                                           |
-| **Énigmes**          | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                            | oui, par `submit_riddle_attempt`              |
+| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                       | Gidouilles                                    |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`          |
+| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`    |
+| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts` |
+| **Polonais masqué**     | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | non (solo sans compte ; duel élève)           |
+| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`      |
+| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                           |
+| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`              |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -442,6 +462,7 @@ _Vérifié le 2026-12-08._
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | **Classements unifiés** (2048, Mathémo, Démineur) | `src/routes/(protected)/games/leaderboards/+page.server.ts` → `game_leaderboard`, `minesweeper_scoped_leaderboard` ; constantes `src/lib/games/leaderboards.ts` | portée `class` / `grade` / `school`, toutes bornées par `my_school()` |
 | Tournoi                                           | `src/routes/api/games/minesweeper/tournaments/[id]/standings/+server.ts`                                                                                        | classes du tournoi                                                    |
+| Comptes du jour                                   | `src/routes/(public)/games/comptes/+page.server.ts` (`comptes_school_leaderboard`)                                                                              | école (`my_school()`), mois de Paris                                  |
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                           |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | —                                                                     |
 
@@ -453,14 +474,18 @@ déclaré par le navigateur, puisque le jeu tourne côté client.
 
 Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_leaderboard_union_order_by.sql`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 ## Invariants
 
 ### Gidouilles : sources et plafonds
 
-1. **Une gidouille par jour et par type de jeu.** `record_game_reward` (baseline) n'accepte que
-   `minesweeper`, `riddle`, `2048`, `mathemo`, et verse `1` à la première victoire du jour **de ce
+1. **Une gidouille par jour et par type de jeu.** Depuis `20261219210445`, un verrou consultatif par élève, jeu et jour
+   (`pg_advisory_xact_lock`) sérialise les appels : avant, des appels simultanés lisaient tous
+   « pas encore de victoire aujourd'hui » et versaient chacun leur gidouille (audit du
+   2026-12-19 : 12 appels, 12 gidouilles ; preuve `tests/integration/comptes-mere-ubu.test.ts`).
+   `record_game_reward` (baseline) n'accepte que
+   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
    fonction : « 1 gidouille/day PER GAME TYPE »). Elle n'accepte que le **serveur** (client
@@ -486,6 +511,14 @@ _Vérifié le 2026-12-08._
    - **Énigmes** : `calculate_riddle_gidouilles` = difficulté × 3 / 2 / 1 (1ᵉʳ, 2ᵉ, 3ᵉ+ essai).
    - **2048** : `calculate2048TheoreticalReward`, interpolation linéaire entre cinq points
      (`[1000, 0,5]` … `[50000, 8]`, plafond 8) ; rien sous `REWARD_2048_MIN_SCORE` (1000).
+   - **Comptes de Mère Ubu** : `valeurDe` (`src/lib/games/comptes/comptes.ts`), fixe par
+     partie : registres 1 à 3 → 1, 4 à 6 → 2, 7 à 9 → 4, 10 à 12 → 5, 13 à 15 et libre → 6,
+     Compte du jour → 4. Versée seulement si la grille, retirée de sa graine par le serveur, est
+     juste avec les cases envoyées. Route bornée à 20 grilles par minute et par élève
+     (`rateLimit`). Limite connue : l'avancement de la campagne vit dans le navigateur, le
+     serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
+     calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
+     bonus de la semaine).
    - **Mathémo** : `calculateMathemoTheoreticalReward`, base selon la longueur du mot
      (0,5 jusqu'à 4 lettres … 6 au-delà de 12) × efficacité (1,5 au 1ᵉʳ essai → 0,8 au dernier), bornée par `REWARD_MATHEMO_MIN` / `REWARD_MATHEMO_MAX`
      (0,3 / 8).
@@ -527,7 +560,7 @@ _Vérifié le 2026-12-08._
 8. **Toute écriture de gidouilles passe par `gidouilles_activity`**, d'où le journal
    (`reward_events`) — sauf Navadra (voir plus haut).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 ### Dépenses
 

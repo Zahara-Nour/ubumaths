@@ -23,6 +23,84 @@ verifie: 2026-12-08
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment un changement passe de l'ordinateur au site des élèves, et ce qui
+l'empêche de casser quelque chose en route. Plusieurs sessions de Claude travaillent en même
+temps sur le même dépôt : les règles servent surtout à ce qu'elles ne se marchent pas dessus.
+
+Le chemin d'un changement de code :
+
+1. Claude travaille dans une copie à part du dépôt (un « worktree »), sur une branche à son nom ;
+2. il ouvre une demande de fusion (une « PR ») ; les vérifications automatiques (la « CI ») la
+   relisent : types, tests, construction du site, sécurité ;
+3. tout est vert : il la fusionne dans `main`, la branche de travail. **Rien n'est encore en
+   ligne** ;
+4. la mise en ligne n'a lieu que lorsque David la demande : une seule commande crée la version,
+   attend que les vérifications passent dessus, puis avance la branche que le site suit.
+
+La doc pure (comme cette page) suit un chemin court : elle va directement sur `main`, sans PR,
+puisqu'elle ne change rien au site.
+
+Exemple : les 12 modèles de questions sur les programmes de calcul de 4e (#4335, 2026-12-19) ont
+suivi ce chemin. Fusionnés dans `main` le soir même, ils attendent, comme une centaine d'autres
+changements, la prochaine mise en ligne demandée par David.
+
+### Comment s'en servir
+
+**David** :
+
+- demande la mise en ligne quand il le veut ; Claude ne la lance jamais de lui-même ;
+- décide quand on répare une situation embrouillée dans le dépôt (Claude s'arrête et le prévient) ;
+- confirme les commandes qui peuvent perdre du travail (effacer, forcer, réécrire) : elles lui
+  sont toujours soumises.
+
+**Claude** :
+
+- ouvre, surveille et fusionne ses PR lui-même, dès que tout est vert, jamais en rouge ;
+- pour une doc, commite et envoie aussitôt, en nommant ses propres fichiers ;
+- s'arrête et prévient David dès qu'un envoi ou une mise à jour échoue, sauf quatre cas connus
+  sans risque (une autre session est passée juste avant, une mise en ligne est en cours, un
+  contrôle à corriger, deux mises à jour au même instant) ;
+- une session lancée par une tâche planifiée (la nuit) ouvre sa PR mais ne la fusionne jamais :
+  c'est David qui décide le matin.
+
+### Les décisions et pourquoi
+
+- **Une PR pour tout changement de code** (décidé avec David le 2026-06-17) : `main` reste toujours
+  en état d'être mis en ligne.
+- **La mise en ligne seulement sur demande de David** : une fusion ne change rien pour les
+  élèves ; David choisit le moment.
+- **La doc pure va directement sur `main`** : une PR de doc occuperait les machines de
+  vérification pour rien. Les liens de la doc sont vérifiés au moment de l'envoi.
+- **Chaque session nomme ses fichiers quand elle commite** : le 2026-10-23 et le 2026-10-24, un
+  commit de doc a emporté le travail d'une autre session, sans retour possible.
+- **Un envoi qui échoue arrête la session** : le 2026-10-13, une session a « contourné » un échec,
+  ce qui a mis le dépôt en désordre et bloqué une mise en ligne.
+- **Rien pendant une mise en ligne** (2026-11-01) : un envoi glissé pendant une mise en ligne l'a
+  fait échouer plusieurs fois dans la soirée ; un verrou refuse désormais toute fusion et tout
+  envoi pendant qu'elle tourne.
+- **Les changements de base de données passent avant ou après le code, selon leur nature** :
+  ce qui ajoute part dès la fusion, ce qui retire attend que le code qui s'en servait ne soit plus
+  en ligne.
+- **Aucune mention de Claude dans l'historique** : David est le seul auteur ; un contrôle refuse
+  ces mentions dans les messages.
+- **Aucune trace de la plateforme d'idées d'exercices** (David, 2026-11-21) : un contrôle refuse
+  son nom partout, dans les fichiers comme dans les messages.
+
+### Ce qu'on pourrait améliorer
+
+- **Plusieurs règles ne tiennent qu'à la discipline des sessions**, sans contrôle automatique :
+  vérifier qu'un commit de doc ne contient que de la doc, ne laisser aucun fichier en attente dans
+  le dépôt commun, relire le texte d'une PR (aucun contrôle n'y cherche une mention de Claude),
+  l'ordre des changements de base par rapport à la mise en ligne.
+- **Le retour arrière vers une ancienne version du site n'a pas de limite à jour** : la plus
+  ancienne version sûre a été relevée le 2026-10-19 et n'a pas été revérifiée depuis.
+- **La durée des vérifications d'une PR (environ 8 minutes) n'a pas été remesurée** depuis le
+  2026-12-08.
+
 ## 1. Règles d'or
 
 1. **`main` toujours vert et déployable** (la prod en est un instantané, `production`). Jamais de commit de **code** directement sur `main`.

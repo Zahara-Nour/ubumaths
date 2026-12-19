@@ -140,6 +140,9 @@ const mockAvatars = [
 	{ avatar_key: 'bonnet_ubu', price_paid: 15, purchased_at: '2026-11-12T10:00:00Z' }
 ];
 
+// Les Comptes de Mère Ubu (2026-12-19) : Comptes du jour réussis
+const mockComptesDuJour = [{ played_on: '2026-12-19', created_at: '2026-12-19T10:00:00Z' }];
+
 // La Descente de la Vistule (étape 2, 2026-11-18) : Bêtes et coups gagnés de l'élève
 const mockBeasts = [
 	{
@@ -255,6 +258,8 @@ function setupMockSupabase() {
 						return mockMathouDecorations;
 					case 'student_avatars':
 						return mockAvatars;
+					case 'comptes_daily_wins':
+						return mockComptesDuJour;
 					case 'student_beasts':
 						return mockBeasts;
 					case 'student_combat_moves':
@@ -562,6 +567,22 @@ describe('GET /api/account/export', () => {
 			]);
 		});
 
+		// Les Comptes de Mère Ubu (2026-12-19) : les Comptes du jour réussis de l'appelant
+		test('contient les Comptes du jour réussis de l’appelant (catégorie gaming)', async () => {
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.gaming.comptes_du_jour).toEqual(mockComptesDuJour);
+			const appel = mockSupabase.from.mock.calls.findIndex(
+				(c: unknown[]) => c[0] === 'comptes_daily_wins'
+			);
+			expect(appel).toBeGreaterThanOrEqual(0);
+			const chaine = mockSupabase.from.mock.results[appel].value;
+			expect(chaine.select.mock.calls[0][0]).toBe('played_on, created_at');
+			const eq = chaine.select.mock.results[0].value.eq;
+			expect(eq).toHaveBeenCalledWith('student_id', TEST_USER.id);
+		});
+
 		// Boutique d'avatars (2026-11-06, comportement 17) : collection et avatar porté
 		test('contient la collection d’avatars de l’appelant (catégorie gaming)', async () => {
 			const response = await GET(createMockEvent() as never);
@@ -736,6 +757,7 @@ describe('GET /api/account/export', () => {
 			'student_mathoux',
 			'student_mathou_decorations',
 			'student_avatars',
+			'comptes_daily_wins',
 			'student_beasts',
 			'student_combat_moves',
 			'student_buddies',

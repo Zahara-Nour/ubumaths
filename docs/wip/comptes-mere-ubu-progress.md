@@ -8,15 +8,21 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 3, phase 0 écrite, en attente de sa validation._
+_Mis à jour le 2026-12-19 : étape 3 mergée (#4338), migration à pousser en prod par David._
 
-- **État** : étapes 1 (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore en
-  prod) et 2 (défis hors de la Descente, rien à coder) faites · **Prochaine action** : étape 3,
-  après validation de la phase 0 : worktree, tests rouges, migration (§ Étape 3) · **En attente de
-  David** : validation de la phase 0 de l'étape 3 et réponse à la question d'accès ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
-  un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
-  `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
-  branche** : aucun.
+- **État** : étapes 1 (#4333), 2 et 3 (#4338, récréation `/games/comptes`) faites. Migration
+  `20261219210445` mergée, **pas encore en prod** : `db:migrate` refusé à la session (écriture
+  en prod = David). Seule migration en attente au 2026-12-19.
+- **Prochaine action** : étape 4, la page de référence `docs/pratiques/` tirée de l'essai
+  (un défi = un bloc, puis séries, puis récréation) ; elle sert ensuite aux Épures d'Achras et
+  aux Péages.
+- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (additive, 4
+  conditions tenues) ; puis `pnpm deploy:prod` (livre #4333 et #4338) quand il le veut.
+- **Pièges** : un défi = une **case** du bloc (`CHALLENGE_KINDS`) ; course de
+  `credit_daily_game_reward` prouvable seulement par connexions Postgres simultanées ; garde
+  SECURITY DEFINER : toute fonction neuve appelable par un élève va dans
+  `tests/integration/fixtures/fonctions-definer-verifiees.ts`.
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Les étapes (David, 2026-12-19 : « oui »)
 
@@ -148,6 +154,31 @@ _Compendium._ Ligne 🟡 à la fiche de Mère Ubu, « Quand elle intervient » :
 (Arène des Polonais) ».
 
 _Hors périmètre._ Ni travail compté (Q1), ni chrono, ni duel, ni aide payante.
+
+**David : « oui » (phase 0 et question d'accès, 2026-12-19).** Choix de Claude à l'écriture : le classement ne rend ni `student_id` ni
+autre colonne que rang, prénom, nombre, `is_me` (plus strict que celui des énigmes).
+
+**Écriture (2026-12-19).** Module partagé `src/lib/games/comptes/comptes.ts` (registres à
+graine fixe 7301 à 7315, libre, jour = date de Paris ; `jugerComptes` = juge du bloc), avancement
+`progression.ts` (localStorage), `ComptesPartie.svelte`, page `/games/comptes` (+ catalogue,
+sitemap), route `POST /api/games/comptes` → `src/lib/server/games/comptes.ts` (grille retirée et
+rejugée ; 409 `compte_perime` ; `recompense` versee / deja_gagnee / sans_ecole / echec ; 20 par
+minute), migration `20261219210445`, export RGPD `gaming.comptes_du_jour`, Compendium (fiche de
+Mère Ubu). Vu à l'écran (iPhone, élève local) : registre 1 faux puis juste, +1 gidouille, Compte
+du jour gardé, classement.
+`code-reviewer` : messages de la page faux ou muets (échec de la récompense, Compte d'hier,
+« réussi » affiché avant le serveur) → corrigés, test de composant. `security-auditor` : accès
+conforme à la question d'accès ; **course mesurée** sur la gidouille du jour (12 appels
+simultanés, 12 gidouilles, défaut ancien qui touchait aussi 2048, Mathémo, démineur, énigmes) →
+verrou consultatif dans `credit_daily_game_reward`, test rouge puis vert ; route sans limite de
+débit → 20 par minute. **Limite à trancher par David** : le serveur ne sait pas quels registres
+l'élève a ouverts (avancement dans le navigateur, phase 0 Q3) ; la solution d'un registre se
+calcule depuis le code de la page : un élève averti peut viser le registre 15 (bonus de semaine 6)
+sans jouer la campagne. Gain borné (1 par jour, 6 par semaine) ; documenté dans
+`jeux-et-economie.md`.
+**Tranché par David le 2026-12-19** : limite gardée telle quelle, rien à changer (gain
+borné, moins large que la confiance faite à 2048 et Mathémo, chaque bonus visible au journal
+des gidouilles).
 
 ## Historique
 

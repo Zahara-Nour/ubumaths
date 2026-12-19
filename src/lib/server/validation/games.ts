@@ -195,3 +195,53 @@ export const gameLeaderboardQuerySchema = z.object({
 			return Math.min(Math.max(Number.isFinite(t) ? t : 50, 1), 200);
 		})
 });
+
+// ============================================================================
+// COMPTES DE MÈRE UBU
+// ============================================================================
+
+/** Une case rayée : ligne et colonne, de 1 à 6 (taille la plus grande du bloc ```rayer) */
+const comptesCaseSchema = z
+	.object({
+		ligne: z.number().int().min(1).max(6),
+		col: z.number().int().min(1).max(6)
+	})
+	.strict();
+
+/**
+ * Une grille réussie
+ * POST /api/games/comptes
+ *
+ * Le serveur retire la grille de la partie (registre, graine ou date) et rejuge les cases
+ * rayées : rien de ce que dit le navigateur sur la grille n'est cru.
+ */
+export const comptesReussiteSchema = z
+	.object({
+		partie: z.discriminatedUnion('kind', [
+			z.object({ kind: z.literal('registre'), numero: z.number().int().min(1).max(15) }).strict(),
+			z
+				.object({
+					kind: z.literal('libre'),
+					graine: z.number().int().min(1).max(2_147_483_647)
+				})
+				.strict(),
+			z
+				.object({
+					kind: z.literal('jour'),
+					date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue')
+				})
+				.strict()
+		]),
+		rayees: z.array(comptesCaseSchema).min(1).max(36)
+	})
+	.strict();
+
+export type ComptesReussite = z.infer<typeof comptesReussiteSchema>;
+
+/** Réponse de POST /api/games/comptes */
+export const comptesReussiteResponseSchema = z.object({
+	/** Ce qu'il est advenu de la gidouille du jour (`ComptesRecompense`) */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']),
+	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
+	compte_du_jour_nouveau: z.boolean().nullable()
+});

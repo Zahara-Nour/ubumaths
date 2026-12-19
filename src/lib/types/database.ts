@@ -2426,6 +2426,47 @@ export type Database = {
 					}
 				];
 			};
+			comptes_daily_wins: {
+				Row: {
+					created_at: string;
+					played_on: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					played_on: string;
+					student_id: string;
+				};
+				Update: {
+					created_at?: string;
+					played_on?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'comptes_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'comptes_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'comptes_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			construction_demo_scripts: {
 				Row: {
 					author_id: string;
@@ -17167,6 +17208,15 @@ export type Database = {
 					grid_3bv: number;
 					score: number;
 					success: boolean;
+				}[];
+			};
+			comptes_school_leaderboard: {
+				Args: { p_limit?: number };
+				Returns: {
+					firstname: string;
+					is_me: boolean;
+					rank: number;
+					wins: number;
 				}[];
 			};
 			compute_calculer_level: {

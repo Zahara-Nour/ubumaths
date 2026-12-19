@@ -610,6 +610,7 @@ Dans Chiphre, **la pataphysique est l'art de chercher en se trompant**. C'est-à
 - **Tics de langage** : Plus posée, plus lettrée. « Mon ami, voyez comme cette transaction est avantageuse… », « Que voulez-vous, Père Ubu ne sait pas compter mais moi si. »
 - **Motivation** : Faire fructifier les phynances en douce.
 - **Quand elle intervient** : marketplace, boutique, tutoriels d'achat, recommandations.
+- **Les Comptes de Mère Ubu** 🟡 (décision de David, 2026-12-19) : jeu de l'Arène des Polonais. Elle a trouvé des écritures falsifiées dans les registres d'Empoche-les-Bains ; l'élève raye les nombres en trop jusqu'à ce que chaque ligne et chaque colonne tombe juste.
 
 #### ⚔️ Capitaine Bordure — _Sergent-Recruteur de l'Académie Pataphysique des Chiphres_
 
