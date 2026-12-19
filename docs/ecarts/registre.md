@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V335 · L227 · M80 · C71 · D61 · T51 · E119
+Derniers numéros : V336 · L227 · M80 · C71 · D61 · T51 · E119
 
 ## Écarts
 
@@ -751,3 +751,4 @@ Derniers numéros : V335 · L227 · M80 · C71 · D61 · T51 · E119
 - ~~D61 · décision produit · conformite · Les paquets Typst (@preview, dont cetz) sont téléchargés par le navigateur depuis packages.typst.org (TypstSnippet.fetchPackageRegistry, src/lib/typst/compiler/correction-fonts-compiler.ts:134 ; CSP connect-src, src/hooks.server.ts:252) quand un élève ou un prof fabrique un Corrigé de fiche ou la lecture facilitée : service absent du § 3.7 du registre des sous-traitants et de la politique de confidentialité (§ 6.2), qui ne citent que jsDelivr, Plotly, YouTube et unpkg. À décider par David : l'inscrire, ou servir les paquets depuis Chiphre. Relevé par le lot conformite-fin de doc-en-clair, 2026-12-19 · preuve : à la main · à faire~~ · clos le 2026-12-19 (#4317 : Typst inscrit au § 3.7 du registre des sous-traitants et dans la politique de confidentialité § 6.2 ; tout PDF à figure, courbe, tableau de variations, arbre ou axe gradué, pas seulement le Corrigé)
 - L226 · bug latent · questions (outils) · pnpm question:specs --template <uuid> juge tout modèle lu en base « NON importable — 1 erreur(s) de schéma » (Unrecognized keys created_at, updated_at, created_by) et sort en 1, même quand specs, tirages et garde \textcolor sont verts : toQuestionTemplate garde ces colonnes, le schéma strict de checkTemplate les refuse ; --file n'est pas touché. Vu sur 496f958d, ec2ccb2b, ee0bb30c et ffabe2ce (lot ecarts-modeles-contenu, 2026-12-19) · preuve : à la main · à faire
 - L227 · bug latent · outils · skill trier-nuit (étape 5) : pnpm prevenir question "tri du matin : …" sort en 1, question ne prend pas de texte ; David n'est pas prévenu · preuve : à la main · à faire
+- V336 · bug visible · grand prix · photo-finish : les deux chevaux côte à côte (gagnant à gauche), tournés vers la droite : le second a l'air devant. Correction décidée par David le 2026-12-19 : version (a), les deux chevaux l'un au-dessus de l'autre dans leurs couloirs, ligne d'arrivée verticale, le gagnant nez sur la ligne, le second en retrait selon l'écart (RacePodium.svelte). À corriger avec V335 (même écran) · preuve : à la main · à faire
