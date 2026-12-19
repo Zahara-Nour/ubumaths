@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : découpage et composition proposés._
+_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : après le
-  « oui » de David, phase 0 du lot (12 modèles neufs + erreurs prévues de 10 publiés) · **En attente de David** :
-  validation du découpage et de la composition, questions 1 à 4 · **Pièges** : titres « Enchaîner des calculs » et
+- **État** : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée ·
+  **Prochaine action** : après la validation de la phase 0, worktree `series-4e-inverse`, lot
+  `scripts/questions/4e-series-inverse/` + erreurs prévues (`inverse-erreurs-4`) · **En attente de David** :
+  validation de la phase 0 · **Pièges** : titres « Enchaîner des calculs » et
   « Diviser » déjà pris au chapitre 1 (groupes renommés) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -63,7 +64,131 @@ modèles publiés retenus).
 4. Trois Applications neuves (A1, A2, A3) pour les négatifs et la division dans les expressions, que l'existant ne
    tire jamais ? Recommandation : oui.
 
+### Réponse de David (2026-12-19)
+
+« oui » : découpage et composition validés ; **1. oui** (`niveauxPreparation: ["5", "6"]`) ; **2. oui**
+(`niveauxAcceptes: ["3"]`) ; **3. oui** (erreurs prévues des 10 publiés, même lot) ; **4. oui** (A1, A2, A3).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+12 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point
+(4-010, 4-011 → « inverse » ; 4-012 → « division » ; 4-013 → « Fractions : calculs » ; chaque point est sur ce nœud,
+lu en base). Titres distincts de la prod (vérifié). Question d'accès : personne ne lit rien de neuf (brouillons,
+visibles des seuls admin et prof).
+
+Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **Applications** = saisie.
+Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Nombres tirés partout où la phrase le
+permet.
+
+Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix = leur
+question ; Applications : consigne `Calcule.` en `exerciseInstruction`, l'énoncé ne garde que la formule ; `$$…$$`
+seulement en fin de phrase ; résultat attendu en fraction irréductible.
+
+Erreurs prévues : 3 par case des Applications neuves (cartes, vrai/faux et choix n'en prennent pas : le piège de
+chaque option va dans la correction). Vérifiées sur les tirages par script : aucune n'égale la bonne réponse, deux
+d'une même case ne coïncident pas (sinon garde `{{if}}`).
+
+**A. Inverse d'un nombre · Cours** (4-010)
+
+1. C1 « Carte : l'inverse d'un nombre » : deux nombres sont inverses quand leur produit vaut 1 ; l'inverse de a
+   (a ≠ 0) se note 1/a ; l'inverse de a/b est b/a ; 0 n'a pas d'inverse ; inverse ≠ opposé (4 : opposé −4, inverse
+   1/4 = 0,25) ; même signe (inverse de −2/3 : −3/2).
+2. C2 « Cours : l'inverse d'un nombre, vrai ou faux », 4 var. : n et 1/n en décimal sont inverses (vrai, n ∈ {2, 4,
+   5, 8}) ; l'inverse de n est −n (faux : l'opposé) ; l'inverse de −a/b est b/a (faux : −b/a) ; 0 a un inverse
+   (faux). ×4
+
+**B. Inverse d'un nombre · Méthodes** (4-011)
+
+1. M1 « Méthode : trouver l'inverse d'un nombre, que faire ? », 3 var. : inverse d'un décimal (0,4 → écrire 4/10,
+   puis renverser ; pièges : changer le signe ; écrire 4 ; écrire 0,04) ; inverse de −a/b (renverser, garder le
+   signe ; pièges : enlever le signe ; changer le signe sans renverser ; renverser et changer le signe) ; « x et y
+   sont-ils inverses ? » (calculer le produit, vaut-il 1 ? ; pièges : la somme vaut 0 ; comparer les chiffres ; la
+   différence vaut 1). ×3
+
+**C. Inverse d'un nombre · Applications** (4-011)
+
+1. A1 « Inverse d'un nombre négatif », 3 var. :
+   - v0 inverse de −n (n de 2 à 12) → −1/n ; erreurs : 1/n (signe oublié), n (l'opposé), −n (recopié) ;
+   - v1 inverse de −a/b (a ≠ b, premiers entre eux) → −b/a ; erreurs : b/a (signe oublié), a/b (l'opposé), −a/b
+     (recopié) ;
+   - v2 inverse de −x, x ∈ {0,5 ; 0,25 ; 0,2 ; 0,4 ; 0,8 ; 1,25 ; 2,5} → −2, −4, −5, −5/2, −5/4, −4/5, −2/5 ;
+     erreurs : la réponse sans le signe, x (l'opposé), −x (recopié). ×3
+
+**D. Diviser des fractions · Cours** (4-012)
+
+1. C3 « Carte : diviser par une fraction » : diviser par un nombre non nul, c'est multiplier par son inverse ;
+   a/b ÷ c/d = a/b × d/c ; une fraction à étages se lit comme une division ; a/b ÷ n = a/(b × n) ; le signe par la
+   règle des signes ; 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.
+2. C4 « Cours : diviser des fractions, vrai ou faux », 4 var. : a/b ÷ c/d = a/b × d/c (vrai) ; a/b ÷ c/d = b/a × c/d
+   (faux) ; diviser par 1/n, c'est multiplier par n (vrai) ; (−a/b) ÷ (−c/d) est négatif (faux). ×4
+
+**E. Diviser des fractions · Méthodes** (4-012)
+
+1. M2 « Méthode : diviser par une fraction, que faire ? », 3 var. : a/b ÷ c/d → multiplier a/b par d/c (pièges :
+   b/a × c/d ; a ÷ c sur b ÷ d ; même dénominateur) ; fraction à étages → la lire a/b ÷ c/d, puis multiplier par
+   l'inverse (pièges : multiplier les quatre nombres ; a ÷ b et c ÷ d ; a/b × c/d) ; a/b ÷ n → multiplier par 1/n,
+   donc le dénominateur par n (pièges : diviser a et b par n ; multiplier a par n ; a/b × n). ×3
+
+**F. Diviser des fractions · Applications** (4-012)
+
+1. A2 « Diviser des fractions avec des signes », 3 var., résultat irréductible :
+   - v0 (−a/b) ÷ c/d et v1 a/b ÷ (−c/d) → −ad/bc ; erreurs : le résultat sans le signe, la première fraction
+     renversée (−bc/ad), le produit sans renverser (−ac/bd) ;
+   - v2 (−a/b) ÷ (−n) → a/(bn) ; erreurs : −a/(bn) (signe faux), an/b (numérateur multiplié), bn/a (résultat
+     renversé). ×3
+
+**G. Calculs avec des fractions · Cours** (4-013)
+
+1. C5 « Carte : calculer une expression avec des fractions » : mêmes priorités qu'avec les entiers ; le même
+   dénominateur ne sert qu'à + et − ; simplifier à chaque étape ; 1/2 + 3/4 × 2/3 = 1 ; (1/2 + 1/3) ÷ 5/6 = 1.
+2. C6 « Cours : priorités avec des fractions, vrai ou faux », 3 var. : pour a/b + c/d × e/f, on commence par
+   l'addition (faux) ; dans (a/b + c/b) × e/f, on calcule d'abord la parenthèse (vrai) ; pour a/b − c/d ÷ e/f, on
+   met d'abord les trois au même dénominateur (faux). ×3
+
+**H. Calculs avec des fractions · Méthodes** (4-013)
+
+1. M3 « Méthode : expression avec des fractions, par où commencer ? », 3 var. : a/b − c/d × e/f → le produit
+   (pièges : la soustraction ; les trois au même dénominateur ; de gauche à droite) ; (a/b + c/d) ÷ e/f → la somme,
+   au même dénominateur (pièges : diviser chaque fraction ; renverser a/b ; multiplier par e/f) ; a/b ÷ c/d + e/f →
+   la division, en multipliant par d/c (pièges : c/d + e/f d'abord ; les trois au même dénominateur ; renverser
+   e/f). ×3
+
+**I. Calculs avec des fractions · Applications** (4-013)
+
+1. A3 « Expression avec une division de fractions », 3 var., résultat irréductible :
+   - v0 a/b + c/d ÷ e/f ; erreurs : de gauche à droite ((a/b + c/d) ÷ e/f), division sans renverser
+     (a/b + c/d × e/f), c/d renversée au lieu de e/f ;
+   - v1 (a/b − c/d) ÷ e/f ; erreurs : parenthèse ignorée (a/b − c/d ÷ e/f), sans renverser (× e/f), quotient
+     renversé (e/f ÷ (a/b − c/d)) ;
+   - v2 a/b ÷ c/d − e/f ; erreurs : la soustraction d'abord (a/b ÷ (c/d − e/f)), sans renverser (a/b × c/d − e/f),
+     la première renversée (b/a × d/c − e/f). ×3
+
+**N. Publiés repris, erreurs prévues ajoutées** (`export-question-templates.ts` puis
+`update-published-questions.ts` lancé par David ; seuls `expectedErrors` et les specs changent ; 3 par case,
+vérifiées sur les tirages) :
+
+- `4115768c` v0 (inverse de a) : −a (l'opposé), a (recopié), −1/a ; v1 (inverse de 1/a) : 1/a (recopié), −a, −1/a ;
+  v2 (inverse de a/b) : −a/b (l'opposé), a/b (recopié), −b/a.
+- `62eae788` v0 (a × ? = 1) : −a, a, 1 − a ; v1 (inverse d'un décimal x) : −x (l'opposé), x (recopié), le nombre
+  sans la virgule (0,25 → 25), gardés quand ils égalent la réponse ; v2 : choix, rien.
+- `30a906e7`, `2cefbf89` (a/c ÷ d/b) : première renversée (bc/ad), produit sans renverser (ad/bc), les deux
+  renversées (cd/ab) ; `3527eaae`, `9c8d35a9` (a/c ÷ b) : ab/c (numérateur multiplié), bc/a (renversé), a/c
+  (recopié) ; `a395f569` (a ÷ c/b) : ac/b (sans renverser), c/(ab) (renversé), a/(bc).
+- `a270c7aa` v0 à v3 : de gauche à droite ; parenthèses ignorées ; même dénominateur gardé pour le produit ; en v3,
+  le signe de −a/b oublié (trois de ces erreurs sont déjà dans ses specs, pas en erreurs prévues).
+- `05818fa0` v0 (argent dépensé en tout) : 1/p + 1/q (le reste oublié), 1/p × 1/q, ce qui reste ; v1 (verres) :
+  a/b × 1/c, le quotient renversé (1/c ÷ a/b), a × c ; v2 (ficelle) : n × a/b, n ÷ a, n × b.
+- `93998734` v0 (3e, élèves de 3e) : la somme des fractions au lieu du reste, numérateurs et dénominateurs ajoutés,
+  1 moins la première fraction seule ; v1 (argent de départ) : le reste lui-même, le reste ÷ la dernière fraction
+  restante, le reste × la somme des fractions dépensées.
+
+Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1, A1, C4, M2, A2 ; partie 2 → C6, M3,
+A3.
+
 ## Journal
 
 - 2026-12-19 : chapitre retrouvé (5 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher).
+- 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
+  neufs vérifiés libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.
