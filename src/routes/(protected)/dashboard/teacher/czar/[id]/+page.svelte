@@ -52,6 +52,8 @@
 	const BOOM_MS = 900;
 	/** Coups montrés en même temps, au plus (toute une classe qui répond juste) */
 	const MAX_BOOMS = 12;
+	/** Fin constatée par la relecture : elle ne sonne que si elle vient d'arriver */
+	const RECENT_FINISH_MS = 15_000;
 	const soundDirector = createCzarSoundDirector();
 
 	let { data }: { data: PageData } = $props();
@@ -120,6 +122,8 @@
 		board.endsAt = endsAt;
 		board.startedAt = new Date().toISOString();
 		line = CZAR_LINES.start;
+		// « 3 » tout de suite : le fond ne démarre pas avant le compte à rebours
+		countdown = COUNTDOWN[0];
 		playCountdown();
 		audio?.play(soundDirector.start());
 	}
@@ -165,6 +169,11 @@
 		audio?.play(soundDirector.finish(result));
 	}
 
+	/** Fin toute récente : une page rouverte longtemps après la fin ne ricane pas */
+	function justFinished(finishedAt: string | null): boolean {
+		return finishedAt !== null && Date.now() - Date.parse(finishedAt) < RECENT_FINISH_MS;
+	}
+
 	/** Relit la bataille (page revenue au premier plan, annonce perdue, sablier vide) */
 	async function refresh() {
 		const response = await fetch(`/api/czar/${board.battleId}`);
@@ -198,7 +207,7 @@
 		if (startedHere) line = CZAR_LINES.start;
 		// Seuil des 25 % franchi pendant une annonce perdue : la phrase suit quand même
 		else if (wasFurious === false && isFurious(board.hp, board.maxHp)) line = CZAR_LINES.furious;
-		if (finishedHere && board.result) soundFinish(board.result);
+		if (finishedHere && board.result && justFinished(board.finishedAt)) soundFinish(board.result);
 		else if (
 			board.status === 'running' &&
 			hpBefore !== null &&

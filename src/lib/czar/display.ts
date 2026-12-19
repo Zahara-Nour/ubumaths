@@ -25,6 +25,8 @@ export interface OpenClassGame {
 // Constantes
 /** Sous cette part de PV, le Czar est furieux (ADR 0056, point 7) */
 export const FURIOUS_BELOW = 0.25;
+/** Dernières secondes du sablier : il pulse, et le tic-tac sonne */
+export const URGENT_FROM_SECONDS = 15;
 /** Sous cette part, le Czar dit qu'il n'a presque plus de PV */
 const LAST_BREATH_BELOW = 0.08;
 

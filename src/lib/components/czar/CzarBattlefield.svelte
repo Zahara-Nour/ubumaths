@@ -8,10 +8,15 @@ trembler le Czar et jaillir un « −1 » ou une étoile (`booms`). Aucun nom, a
 erreur montrée (décision de David du 2026-12-13).
 -->
 <script lang="ts">
-	import { clockLabel, hpFraction, isFurious, type Boom } from '#lib/czar/display.ts';
+	import {
+		clockLabel,
+		hpFraction,
+		isFurious,
+		URGENT_FROM_SECONDS,
+		type Boom
+	} from '#lib/czar/display.ts';
 	import CzarFigure from './CzarFigure.svelte';
 	import Hourglass from './Hourglass.svelte';
-	import { TICK_FROM_SECONDS } from '#lib/czar/czar-sounds.ts';
 
 	interface Props {
 		hp: number;
@@ -30,7 +35,7 @@ erreur montrée (décision de David du 2026-12-13).
 	const uid = $props.id();
 	const furious = $derived(isFurious(hp, maxHp));
 	/** Dernières secondes : le sablier pulse (comme le tic-tac du son) */
-	const urgent = $derived(secondsLeft > 0 && secondsLeft <= TICK_FROM_SECONDS);
+	const urgent = $derived(secondsLeft > 0 && secondsLeft <= URGENT_FROM_SECONDS);
 	const TREES = [40, 110, 170, 1380, 1450, 1530];
 </script>
 

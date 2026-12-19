@@ -11,7 +11,7 @@
  * serait une bouillie. D'où les intervalles minimaux entre deux coups, et entre
  * deux boucliers qui arrivent.
  */
-import { isFurious, isLastBreath } from './display.ts';
+import { isFurious, isLastBreath, URGENT_FROM_SECONDS } from './display.ts';
 import type { CzarResult, CzarStatus } from './rules.ts';
 
 // Types
@@ -62,7 +62,7 @@ export const CLINK_GAP_MS = 400;
 /** Au plus un coup par intervalle */
 export const HIT_GAP_MS = 300;
 /** Le tic-tac commence à cette seconde du sablier */
-export const TICK_FROM_SECONDS = 15;
+export const TICK_FROM_SECONDS = URGENT_FROM_SECONDS;
 const GROWL_DELAY_MS = 350;
 /** Roulement après le tonnerre, si les deux seuils tombent ensemble */
 const ROLL_AFTER_THUNDER_MS = 1800;

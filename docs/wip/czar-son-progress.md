@@ -2,10 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : code, sons, tests et doc commités sur la branche ; relecture `code-reviewer` (Sonnet)
-  en cours ; PR pas encore ouverte.
-- **Prochaine action** : relancer `code-reviewer` (Sonnet) si son rapport est perdu, corriger les findings, pousser, ouvrir la PR, `pnpm pr:merger` après
-  l'écoute de David.
+- **État** : code, sons, tests et doc sur la branche ; relecture `code-reviewer` (Sonnet) faite,
+  aucun bloquant ; mineurs corrigés (pas de ricanement sur une page rouverte après la fin,
+  fond qui ne clignote plus au départ, `URGENT_FROM_SECONDS` dans `display.ts`, flocons finis).
+  PR ouverte, **pas mergée** : on attend l'avis de David sur les sons.
+- **Prochaine action** : remplacer les sons refusés par David (rechange ci-dessous, et
+  `SOUND_DURATIONS` du spec), puis `pnpm pr:merger <n>`.
 - **En attente de David** : écoute des 12 sons (liens `https://serveur.tail99357e.ts.net:8446/sounds/czar/<fichier>.m4a`,
   serveur de dev du worktree sur le port 5180).
 - **Pièges** : la fin au sablier vide arrive par `refresh()`, pas toujours par l'annonce
@@ -87,3 +89,9 @@ cor 512490, 402753 ; coup 616492, 556708 ; étoile 611113 ; tonnerre 581124, 744
 - `e2e/verifs/czar.spec.ts` : espion Web Audio, nouveau test « sablier vide » ; 4 tests verts
   (ordi-chrome, 1,5 min). Captures vues : éclair, sablier rouge, chute et flocons.
 - Doc : `docs/systeme/bataille-czar.md` § Ambiance sonore et effets, `grand-prix.md` (réglage commun).
+- Relecture `code-reviewer` (Sonnet) : rien de bloquant. Corrigés : fin constatée par la relecture
+  sonnée seulement si elle date de moins de 15 s ; « 3 » posé dès le départ (le fond ne
+  démarrait et ne s'arrêtait plus pour rien) ; constante des 15 s dans `display.ts` ; flocons
+  dorés limités à deux chutes. Acceptés : fin jamais sonnée depuis l'attente (annonces perdues),
+  éclair sans tonnerre sur une page rechargée déjà furieuse, chute muette si on revient des
+  questions.

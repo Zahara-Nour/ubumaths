@@ -132,7 +132,9 @@ bascule et tombe, des flocons dor√©s tombent (rien si moins d'animations demand√
 		box-shadow: 0 0 6px #f5d37a;
 		animation-name: cz-gold-fall;
 		animation-timing-function: linear;
-		animation-iteration-count: infinite;
+		/* Deux chutes, puis le projecteur se repose */
+		animation-iteration-count: 2;
+		animation-fill-mode: forwards;
 	}
 	@keyframes cz-gold-fall {
 		from {
