@@ -2,12 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée ; sons à choisir sur Freesound (CC0), code à écrire.
-- **Prochaine action** : chef d'orchestre pur `src/lib/czar/czar-sounds.ts` + tests, puis lecteur
-  `czar-audio.ts`, branchements du tableau, effets à l'écran.
-- **En attente de David** : écoute des sons retenus avant le merge (comme pour le Grand Prix).
-- **Pièges** : le sablier vide termine la bataille par une **relecture** (`refresh`), pas
-  forcément par l'annonce `finished` : les sons de fin doivent suivre les deux chemins.
+- **État** : code, sons, tests et doc commités sur la branche ; relecture `code-reviewer` (Sonnet)
+  en cours ; PR pas encore ouverte.
+- **Prochaine action** : relancer `code-reviewer` (Sonnet) si son rapport est perdu, corriger les findings, pousser, ouvrir la PR, `pnpm pr:merger` après
+  l'écoute de David.
+- **En attente de David** : écoute des 12 sons (liens `https://serveur.tail99357e.ts.net:8446/sounds/czar/<fichier>.m4a`,
+  serveur de dev du worktree sur le port 5180).
+- **Pièges** : la fin au sablier vide arrive par `refresh()`, pas toujours par l'annonce
+  `finished` ; un fichier son remplacé change `SOUND_DURATIONS` de `e2e/verifs/czar.spec.ts`
+  (durées choisies distinctes d'au moins 0,08 s) ; lancer ce spec avec son chemin
+  (`pnpm exec playwright test -c playwright.verifs.config.ts e2e/verifs/czar.spec.ts --project=ordi-chrome`),
+  `pnpm test:verifs czar` lance toute la suite.
 - **Worktree** : `../ubumaths-wt-czar-son`, branche `feat/czar-son`.
 
 ## Phase 0 (validée par David le 2026-12-19)
@@ -47,6 +52,38 @@ Réponses de David :
   pulse** sur les 15 dernières secondes, **chute du Czar** et **flocons dorés** à la victoire ;
   rien de tout ça si l'ordinateur demande moins d'animations.
 
+## Sons retenus (Freesound, CC0 vérifié sur chaque page le 2026-12-19)
+
+| Fichier        | Source                           | Découpe                        |
+| -------------- | -------------------------------- | ------------------------------ |
+| bouclier.m4a   | 738634 « metal clink »           | 0–0,6 s                        |
+| tambour.m4a    | 509528 « Alfaia Hit »            | 0–1,4 s                        |
+| cor.m4a        | 539956 « war horn »              | entier, 4,36 s                 |
+| coup.m4a       | 733887 « Sword Impact »          | 0–0,5 s                        |
+| etoile.m4a     | 333696 « Thin bell ding 1 »      | 0–1,6 s                        |
+| tonnerre.m4a   | 683421 « Short_Thunder_Mid »     | 0–6 s                          |
+| grognement.m4a | 171178 « MonsterGrowl »          | 0,05–2,64 s                    |
+| roulement.m4a  | 197763 « drum roll »             | entier, 1,71 s                 |
+| fracas.m4a     | 178202 « CrashingMetalObjects »  | 0–2,8 s                        |
+| ricanement.m4a | 646307 « Evil Laugh_1 »          | 0–2,4 s                        |
+| vent.m4a       | 117136 « Wind\_\_Artic\_\_Cold » | 2–30 s, bouclé en fondu de 2 s |
+| tambours.m4a   | 274223 « War Drum Loop »         | entier, bouclé en fondu 0,12 s |
+
+Clameur et fanfare : celles du Grand Prix. Tic-tac synthétisé. Traitement : `ffmpeg` (installé le
+2026-12-19 à la demande de David) pour décoder et encoder (AAC mono 64 kbit/s), script Python pour
+découpe, fondus, crête à −1 dBFS, boucles. Candidats de rechange (CC0) : tambour 88601, 410149 ;
+cor 512490, 402753 ; coup 616492, 556708 ; étoile 611113 ; tonnerre 581124, 744722 ; grognement
+449820, 188949 ; roulement 77305, 201211 ; fracas 703248, 471192 ; ricanement 169826, 362330 ; vent
+877972, 675701 ; tambours 342465, 328743.
+
 ## Fait
 
-(rien encore)
+- `src/lib/czar/czar-sounds.ts` (+ 12 tests) : chef d'orchestre pur ; `isLastBreath` dans `display.ts`.
+- `src/lib/czar/czar-audio.ts` : lecteur Web Audio (fond vent + tambours, calme ↔ furieux sans
+  couper la boucle, tic-tac synthétisé).
+- Tableau : bouton « Son » (clé `grand-prix-son` partagée), branchements attente, départ, coups,
+  seuils (aussi par la relecture), tic-tac, fin (annonce, arrêt ou relecture, une fois).
+- Effets : éclairs (furieux), sablier qui pulse (15 s), chute du Czar et flocons dorés (victoire).
+- `e2e/verifs/czar.spec.ts` : espion Web Audio, nouveau test « sablier vide » ; 4 tests verts
+  (ordi-chrome, 1,5 min). Captures vues : éclair, sablier rouge, chute et flocons.
+- Doc : `docs/systeme/bataille-czar.md` § Ambiance sonore et effets, `grand-prix.md` (réglage commun).
