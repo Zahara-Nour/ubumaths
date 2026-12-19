@@ -76,7 +76,7 @@ de « Pour aller plus loin ») ; **4. oui** (partie 2 sans Problèmes).
 prod : 5-009 sur « multiples et diviseurs » ; 5-010, 5-119 sur « critères de divisibilité »). Formes : **Cours** = 2
 cartes (`courseCard`, chacune un modèle à part) et 2 vrai/faux ; **Méthodes** = choix **simple**, sans calcul, ou
 étapes à ranger ; Applications et Problèmes à saisie, sauf A5 (choix multiple). Chaque variation a un coup de pouce.
-Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
+Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
 `exerciseInstruction` (`Complète.`), `$$…$$` seule ou en fin de phrase. Entiers seulement ; aucune variable `e` ni `i`.
 Titres grepés en prod le 2026-12-19 : « Cours : vrai ou faux sur les multiples et les diviseurs » est pris (2de), d'où
 le titre de C2 ; les autres sont libres. Erreurs prévues : trois par case à saisie, parcourues par script sur tous les
