@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-19._
 
 - **État** : 21 brouillons rangés et tagués en prod ; erreurs prévues des 12 publiés appliquées. Fichier des séries
   généré (`scripts/series/chapitres/5-relatifs-calculs.json`, 17 séries, 121 items) ; simulation prod : seuls refus =
-  les 21 brouillons · **Prochaine action** : essai en base locale, puis, après la relecture et `publier-lot
+  les 21 brouillons ; essai local fait · **Prochaine action** : après la relecture et `publier-lot
 --publier` (David), nouvelle simulation et `creer-series-chapitre --publier` (David) · **En attente de David** :
   relecture des 21 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe
   lié · **Worktree / branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`,
@@ -271,3 +271,9 @@ v1) : oui ? Recommandation : oui.
   Ids des 24 modèles repris et des 4 nœuds lus en prod (lecture seule) : tous publiés. Carte e5f7989a : `quantity: 1`.
 - Simulation contre la prod : 17 « à créer », 0 chapitre lié ; 34 refus, tous « pas publié (draft) » sur les 21
   brouillons (aucun refus de niveau).
+- Essai local : copie du lot sans ids (scratchpad) créée en local (21 modèles, publiés en SQL, base locale seulement) ;
+  modèle « Relatifs : calculs 5e (essai) » (`5e5e0000-…-0031`, prof local) lié à un chapitre de 6B West Bay
+  (`…-0032`), Préparation du modèle `…-0033`. 17 enregistrées, 17 rattachées, 17 publications ; relance : 0 écrit.
+  Capture prof (`pnpm voir`, ordi) : deux parties, six groupes, bilans en fin de partie, Préparation dans sa section,
+  0 erreur de console (seconde « Préparation » vide, semée par trigger, comme aux relatifs). Piège : le script refuse
+  une copie dont le chemin contient `scripts/series/chapitres/`, même hors du dépôt.
