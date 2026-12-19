@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19._
+_Mis à jour le 2026-12-19, #4287 mergée._
 
-- **État** : 21 modèles publiés (`publier-lot --publier`, David) ; 17 séries écrites en prod et rattachées au modèle
-  (`creer-series-chapitre --publier`, David), vérifiées ; fichier avec ids sur la branche · **Prochaine action** :
-  PR du fichier, merge, puis clôture (journal archivé) · **En attente de David** : Préparation de 4e (ch. 1,
-  Relatifs) à compléter avec les Cours de 5e ? · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`, `feat/series-5e-relatifs-calculs-fichier`.
+- **État** : 21 modèles publiés ; 17 séries en prod, rattachées au modèle ; fichier `5-relatifs-calculs.json` avec
+  ids sur `main` (#4287) ; chapitre coché dans `cinquieme-progress.md` · **Prochaine action** : selon la réponse de
+  David, compléter la Préparation de 4e (fichier `4-relatifs.json`), puis clôture (journal archivé) · **En attente
+  de David** : Préparation de 4e « Additionner et soustraire des relatifs » (ligne 1 de « Préparations à revoir » de
+  `quatrieme-progress.md`) : y ajouter en tête les cartes C1, C3, C5 ? et la Préparation « Priorités opératoires » :
+  la carte 6342c1a4 ? · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
