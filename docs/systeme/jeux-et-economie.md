@@ -70,9 +70,19 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, et le Grand Prix (la course lancée par le prof en classe, qui
-ne rapporte pas de gidouilles et a sa propre doc). Les quatre jeux se jouent **sans compte** ; il
-faut être connecté pour gagner des gidouilles, entrer au classement et garder ses statistiques.
+de maths à deviner), Démineur, 2048, le Polonais masqué, et le Grand Prix (la course lancée par le
+prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les cinq jeux se jouent
+**sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
+ses statistiques.
+
+**Le Polonais masqué** se joue pour l'instant seul contre l'ordinateur. Un nombre caché, le
+Polonais, se trouve parmi 24 entiers de 2 à 99. L'élève le cherche en posant des questions d'une
+liste (« pair ? », « multiple de 3 ? », « chiffre des unités 7 ? »…), et passe lui-même à la trappe
+les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
+juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
+(questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
+partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. Rien n'est enregistré
+en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
 
@@ -249,8 +259,8 @@ _Vérifié le 2026-12-08._
 
 ### Les jeux branchés
 
-Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048 ; Navadra
-commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
+Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048, Polonais
+masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
 | Jeu                  | Page                                                            | API / logique                                                                                                                         | Gidouilles                                    |
@@ -258,6 +268,7 @@ lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.m
 | **Démineur**         | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts` | oui, par `complete_minesweeper_game`          |
 | **2048**             | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                           | oui, `src/lib/server/games/reward-2048.ts`    |
 | **Mathémo** (mot)    | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                 | oui, `src/lib/server/games/reward-mathemo.ts` |
+| **Polonais masqué**  | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; aucune API                    | non (lot 2 : solo, sans compte)               |
 | **Trio** (a × b ± c) | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                | non                                           |
 | **Énigmes**          | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                      | oui, par `submit_riddle_attempt`              |
 
@@ -273,7 +284,7 @@ une énigme choisie à la main. `api/riddles/auto-select-daily` ne garde que le 
 **ubumark** par `RiddleForm.svelte` (lu dans chaque éditeur à l'envoi, `getMarkdown()`) et rendus
 par `MarkdownRenderer` (carte élève, énigme du jour, pages du prof).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 ### Démineur : tournois et multijoueur
 
@@ -312,14 +323,29 @@ dans le code, hors catalogue, sans travaux tant qu'ils ne reprennent pas.
   `NaN`.
 - **Evoland** (moteur d'aventure, `src/lib/games/evoland/`) : page `src/routes/(public)/games/evoland/+page.svelte`,
   aucun lien vers elle ; exclue du plan du site (`src/lib/seo/sitemap-pages.ts`).
-- **Le Polonais masqué** (devinette par élimination, en chantier : `docs/wip/qui-est-ce-progress.md`).
-  Seule la logique existe, sans page ni table : `src/lib/games/polonais-masque/`. Ce dossier
-  contient les questions du pack 2-99 (`questions.ts`), le tirage (`grid.ts`), un arbitre en
-  fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus, jamais d'exception) et
-  l'ordinateur adversaire (`computer.ts`). L'arbitre fait confiance à son appelant : la future API
-  devra borner les entrées par Zod.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
+
+### Le Polonais masqué
+
+Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Partie solo contre
+l'ordinateur, sans compte ni table ; le duel entre élèves d'une même école viendra ensuite.
+
+- `src/lib/games/polonais-masque/` — logique pure, sans écran : questions du pack 2-99
+  (`questions.ts`, avec `questionFact` pour les phrases de correction et `questionKey`), tirage
+  (`grid.ts`), arbitre en fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus,
+  jamais d'exception ; `wrongTraps` pour le bilan), ordinateur (`computer.ts`, niveaux `galopin`
+  et `czar`), enchaînement de la partie solo (`solo.ts` : l'élève est le joueur 0 et commence) et
+  sauvegarde (`storage.ts`).
+- `src/lib/components/game/polonais-masque/` — `PolonaisMasque.svelte` (choix de l'adversaire,
+  panneau du tour, minuterie de l'ordinateur), `CardGrid.svelte` (grille, boutons bascule de la
+  trappe), `EndReport.svelte` (bilan).
+- Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
+  (Polonais dans la grille et distincts, questions de la liste seulement, phase cohérente) ; une
+  sauvegarde illisible est ignorée et l'élève revient au choix de l'adversaire.
+- L'arbitre fait confiance à son appelant : la future API du duel devra borner les entrées par Zod.
+
+_Vérifié le 2026-12-19._
 
 ### Économie
 
