@@ -105,7 +105,9 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
   à la fois (cases à cocher), ou en supprimer.
 - **Passer un signalement à Claude** : « Export Claude Code » prépare un texte avec tout le
   contexte (auteur, page, erreurs, fichiers du code probablement en cause, lien vers la capture
-  valable 7 jours), à copier ou à télécharger.
+  valable 1 jour), à copier ou à télécharger. Un signalement est effacé, capture comprise,
+  90 jours après son traitement et au plus tard 1 an après son envoi (tâche du dimanche
+  `/api/cron/bug-reports-retention`, voir [conformite/rgpd.md](conformite/rgpd.md)).
 - **Régler les signalements** : la carte « Configuration », en haut de « Rapports de bugs » (et
   dans les réglages) : afficher ou non le bouton de signalement, la détection des blocages, la
   proposition après 15 secondes, l'envoi seul après 30 secondes. Tout est allumé par défaut.
@@ -121,7 +123,7 @@ Le prof passé en mode administration a les mêmes pages.
 - **Seul l'admin lit le journal des erreurs et les signalements des autres** (ADR 0002, un prof et
   un admin) : une erreur peut porter le nom de la page d'un élève, un signalement une capture de
   l'écran d'un camarade. Les captures sont rangées dans un espace privé et ne s'ouvrent que par un
-  lien temporaire (une heure pour la page, 7 jours pour l'export).
+  lien temporaire (une heure pour la page, un jour pour l'export).
 - **Les erreurs jointes à un signalement ne sont pas copiées dedans** (David, 2026-10-13) : elles
   sont retrouvées dans le journal à la lecture. L'auteur peut relire son signalement ; il ne doit
   pas y lire des erreurs réservées à l'admin. Revers : un signalement de plus de 30 jours n'a plus
@@ -402,7 +404,7 @@ _Vérifié le 2026-12-08._
   n'est jamais effacé : la ligne part seule.
 - **`src/lib/server/bug-report-screenshots.ts`** : le bucket est privé ; `bug_reports.screenshot_url`
   est recalculé à chaque lecture depuis `screenshot_path` en URL signée
-  (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 7 jours). Échec de signature
+  (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 1 jour, écart D48). Échec de signature
   → `null`, jamais une URL cassée.
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
   (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, erreurs,
@@ -437,7 +439,8 @@ _Vérifié le 2026-12-08._
 - Pas de route publique « le site est-il en vie ? » : `GET /api/health`, sans appelant, a été
   supprimée le 2026-10-13 (décision de David ; Vercel surveille le site).
 - `src/lib/server/healthStats.ts` : statistiques du tableau de bord admin (erreurs,
-  utilisateurs, performances, contenu, tâches), en cache 5 min dans `server_cache`. Lu
+  utilisateurs, performances, contenu, tâches ; un passage `partial` compte avec les échecs,
+  `isCronJobFailure` de `src/lib/config/cron-jobs.ts`), en cache 5 min dans `server_cache`. Lu
   par `/api/admin/health-stats` (hors de cette zone ; voir
   [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)). Schémas :
   `src/lib/server/validation/health.ts`.
@@ -585,7 +588,7 @@ _Vérifié le 2026-12-08._
   ces erreurs sont réservées à l'admin, qui les voit jointes à la lecture. La capture peut montrer n'importe quoi de l'écran (nom, copie d'un
   camarade) : d'où le bucket privé et les URL signées.
 - L'export pour Claude Code contient le nom (ou le mail) de l'auteur et une URL de capture
-  valable **7 jours**.
+  valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48).
 - Suppression de compte : tout le dossier `<son id>/` du bucket des captures est retiré du
   storage, fichiers qu'aucun rapport ne nomme compris (lu dans `storage.objects`, écart T34 :
   `supabase/migrations/20261128162608_suppression_compte_dossier_captures.sql`) ; rien du

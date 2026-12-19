@@ -8,9 +8,10 @@ import type { PageServerLoad } from './$types';
 import {
 	cronJobsQuerySchema,
 	type CronJobRun,
+	type CronJobStatus,
 	type CronJobsStats
 } from '#lib/server/validation/cron.ts';
-import { cronJobNames } from '#lib/config/cron-jobs.ts';
+import { cronJobNames, isCronJobFailure } from '#lib/config/cron-jobs.ts';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -71,7 +72,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const jobs: CronJobRun[] = ((jobsData as BackgroundJobRunRow[]) ?? []).map((job) => ({
 		id: job.id,
 		job_name: job.job_name,
-		status: job.status as 'running' | 'success' | 'failed' | 'timeout',
+		status: job.status as CronJobStatus,
 		started_at: job.started_at,
 		completed_at: job.completed_at,
 		execution_time_ms: job.execution_time_ms,
@@ -82,7 +83,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	// Calculate stats
 	const totalRuns = jobs.length;
 	const successCount = jobs.filter((j) => j.status === 'success').length;
-	const failedCount = jobs.filter((j) => j.status === 'failed' || j.status === 'timeout').length;
+	const failedCount = jobs.filter((j) => isCronJobFailure(j.status)).length;
 
 	const executionTimes = jobs
 		.filter((j) => j.execution_time_ms !== null)

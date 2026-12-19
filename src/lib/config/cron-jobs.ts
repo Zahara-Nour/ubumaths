@@ -12,6 +12,7 @@ export const CRON_JOB_TRIGGER_PATHS: Readonly<Record<string, string>> = {
 	deleted_account_files: '/api/cron/deleted-account-files',
 	carnet_de_liaison: '/api/cron/carnet-de-liaison',
 	private_lesson_invitations_purge: '/api/cron/invitations-cours-particulier',
+	bug_reports_retention: '/api/cron/bug-reports-retention',
 	// Tâches pg_cron (déclenchées par RPC, pas par HTTP)
 	cleanup_all: 'rpc:run_cleanup_all',
 	cleanup_stale_trades: 'rpc:cleanup_stale_trades',
@@ -21,6 +22,17 @@ export const CRON_JOB_TRIGGER_PATHS: Readonly<Record<string, string>> = {
 	weekly_rewards: 'rpc:run_weekly_rewards',
 	daily_summaries: 'rpc:run_daily_summaries'
 };
+
+/** Statuts d'un passage comptés comme des échecs (page admin, tableau de bord). */
+const FAILURE_STATUSES: readonly string[] = ['failed', 'timeout', 'partial'];
+
+/**
+ * Un passage à signaler à l'admin : échoué, interrompu, ou partiel (au moins une étape
+ * en échec, au moins une réussie ; écart D51).
+ */
+export function isCronJobFailure(status: string): boolean {
+	return FAILURE_STATUSES.includes(status);
+}
 
 /** Chemin de déclenchement manuel d'une tâche, '' si elle n'en a pas. */
 export function getCronJobPath(jobName: string): string {

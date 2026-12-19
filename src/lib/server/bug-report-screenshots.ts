@@ -23,8 +23,11 @@ const BUCKET_NAME = 'bug-report-screenshots';
 /** Signed URL validity for in-app display (1 hour). */
 export const DISPLAY_SIGNED_URL_TTL = 60 * 60;
 
-/** Signed URL validity for the Claude Code markdown export (7 days). */
-export const EXPORT_SIGNED_URL_TTL = 7 * 24 * 60 * 60;
+/**
+ * Validité du lien signé de la capture dans l'export Markdown d'un rapport (1 jour,
+ * écart D48) : le temps de traiter le rapport, sans laisser circuler une capture d'élève.
+ */
+export const EXPORT_SIGNED_URL_TTL = 24 * 60 * 60;
 
 /** Minimal shape needed to sign: a report carrying a storage path + url field. */
 interface SignableReport {

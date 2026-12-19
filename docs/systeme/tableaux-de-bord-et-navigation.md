@@ -297,7 +297,8 @@ première, ou vidée s'il n'y en a aucune ([coquille-et-caches.md](coquille-et-c
 
 La santé du système, lue dans `/api/admin/health-stats` (statistiques mises en cache au serveur,
 `healthStats.ts`, voir [serveur.md](serveur.md)) : état critique, activité des utilisateurs,
-performance et erreurs, contenu et activité, tâches de fond. Chargée à l'ouverture ; bouton
+performance et erreurs, contenu et activité, tâches de fond (une tâche « Partielle », dont une
+étape au moins a échoué, compte avec les échecs). Chargée à l'ouverture ; bouton
 « Rafraîchir » ; actualisation automatique toutes les 2 minutes quand l'interrupteur « Auto-refresh (2 min) » est activé.
 
 ## Invariants

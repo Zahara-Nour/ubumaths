@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 28 novembre 2026 | Version 1.6</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 19 décembre 2026 | Version 1.7</p>
 
 		<hr />
 
@@ -413,6 +413,10 @@
 						<tr>
 							<td>Liste des courriels envoyés aux parents</td>
 							<td>Chaque courriel en est effacé 1 an après son envoi ; supprimée avec le profil</td>
+						</tr>
+						<tr>
+							<td>Signalements de bug (et leur capture d'écran)</td>
+							<td>90 jours après leur traitement, 1 an au plus après leur envoi</td>
 						</tr>
 						<tr>
 							<td>Logs techniques</td>

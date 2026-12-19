@@ -19,7 +19,7 @@ describe('cronJobsQuerySchema', () => {
 	});
 
 	it('should accept all valid status values', () => {
-		const validStatuses = ['all', 'running', 'success', 'failed', 'timeout'];
+		const validStatuses = ['all', 'running', 'success', 'partial', 'failed', 'timeout'];
 
 		for (const status of validStatuses) {
 			const result = cronJobsQuerySchema.parse({ status });
@@ -138,9 +138,10 @@ describe('ALLOWED_JOB_PATHS', () => {
 	it('should be immutable (readonly)', () => {
 		// TypeScript should prevent mutation at compile time
 		// This test just verifies the array has the expected length
-		expect(ALLOWED_JOB_PATHS.length).toBe(11);
+		expect(ALLOWED_JOB_PATHS.length).toBe(12);
 		expect(ALLOWED_JOB_PATHS).toContain('/api/cron/deleted-account-files');
 		expect(ALLOWED_JOB_PATHS).toContain('/api/cron/carnet-de-liaison');
 		expect(ALLOWED_JOB_PATHS).toContain('/api/cron/invitations-cours-particulier');
+		expect(ALLOWED_JOB_PATHS).toContain('/api/cron/bug-reports-retention');
 	});
 });

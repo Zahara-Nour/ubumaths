@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, tri de la nuit du 2026-12-18 mergé (#4221)._
+_Mis à jour le 2026-12-19, tri de la nuit du 2026-12-19 mergé (#4270)._
 
-- **État** : nuit du 2026-12-18 triée : 2 rouges nouveaux (Chrome). `mathoux-decorations` sieste : décor du `db:neuf` (aucun Lunaire chez eleve14), test recalé, fichier vert. `cahier-pastilles-auto` : E107, laissé rouge.
-- **Prochaine action** : lire la nuit du 2026-12-19 : `mathoux-decorations` vert ; les rouges recalés par #4185 (`figures` #1341, `seances-paquet6` #2550 sous WebKit) toujours à surveiller (`seances-paquet6` #2550 rouge sur iPhone cette nuit, connu).
-- **En attente de David** : rien. #1748 (`operations`, E113) et E107 (`Entrée` sans ligne du cahier) restent rouges : à ne pas retrier.
-- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur (races des Mathoux comprises). WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
-- **Worktree / branche** : aucun (celui du 2026-12-18 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-19 triée : 18 rouges nouveaux, cinq tests. Trois tests périmés par des changements voulus, recalés (`atelier-graphe` #1415, `atelier-paquet6` #2553, `base-locale-paquet9` #3011). `cahier-pastilles-auto` Android = E107. `chapitres` #1394 iPhone à surveiller.
+- **Prochaine action** : nuit du 2026-12-20 : les trois tests recalés verts sur les six navigateurs ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19).
+- **En attente de David** : rien. #1748 (`operations`, E113) et E107 restent rouges : à ne pas retrier.
+- **Pièges en cours** : le décor de la base locale bouge aussi par les captures de la doc (`captures-de-la-doc.md`) : compter en base, jamais en dur. Un second essai ne rejoue que le test rouge d'un bloc série (`chapitres` : `-g "#1394"` seul saute #1390 qui crée le modèle). WebKit interdit de jour.
+- **Worktree / branche** : aucun (celui du 2026-12-19 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,35 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-19
+
+_Main joué : 9c53f8b678. 18 rouges nouveaux (cinq tests), 0 preuve cassée. La nuit a ouvert le
+tri. Rejoué sur 45bfb01048 (Chrome, Android ; WebKit jamais de jour), PR
+`test/verifs-nuit-2026-12-19`._
+
+- **atelier-graphe › #1415 #1416 #1418 #1419 grapheur** (six navigateurs, deux essais) : **défaut
+  du test, changement voulu** 7238f89a04 (lot `commentaires-2`, aria-label du grapheur accentué :
+  « Fenêtre de x = … à … »). Le test lisait « Fenetre de x=… a … » ; lecture recalée, attendu
+  inchangé. Vert sur Chrome.
+- **atelier-paquet6 › #2553 silhouette de l'atelier** (cinq navigateurs, deux essais) : **défaut du
+  test, changement voulu** 9d9ff37e32 (lot `atelier-divers`, bouton Plein écran : la silhouette
+  passe à 5 + 4 blocs d'outils). Attendu 8 → 9, d'après le commit. Vert sur Chrome.
+- **base-locale-paquet9 › #3011 Signalements de bug — 10** (cinq navigateurs, deux essais) :
+  **défaut du test, décor changé volontairement** par a256ace3e9 (doc de la surveillance des
+  erreurs : deux signalements fictifs d'`eleve01`, `b06a0000-…-0001` en attente et `…-0002`
+  résolu, posés à la main dans la base locale, décrits dans `captures-de-la-doc.md`). La page
+  affiche 12 rapports, 4 en attente, comme la base. Le test compte désormais en base (total et en
+  attente, au moins 10), puis vérifie que la page les affiche. Vert sur Chrome.
+- **cahier-pastilles-auto › une série citée** (Android, deux essais) : **vrai défaut connu, E107**
+  (`Entrée` en fin de texte sans ligne, même diagnostic). Rien ajouté ; test laissé rouge.
+- **chapitres › #1394 chapitre lié** (iPhone seul ; rouge aussi les 12 et 15) : **non classé, à
+  surveiller**. Premier essai : le clic sur l'interrupteur « Afficher ce qui est masqué » bute
+  15 s sur les annonces (svelte-sonner) et sur le bouton « Signaler » du serveur de dev. Second
+  essai : « Publier » introuvable, parce que le second essai ne rejoue que #1394, sans #1390 qui
+  crée le modèle (bloc série). Une attente du départ des annonces a été essayée puis retirée :
+  sur Chrome, « Chapitre lié créé » et « Élément masqué » restent plus de 15 s. Fichier entier
+  vert sur Android et sur Chrome (sans cette attente).
 
 ## Nuit du 2026-12-18
 

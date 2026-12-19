@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, PR du lot #4263 mergée._
+_Mis à jour le 2026-12-19, brouillons rangés en prod, relecture demandée._
 
-- **État** : lot mergé (#4263) : 19 modèles neufs et lot `symetrie-erreurs-5` sur `main` · **Prochaine action** :
-  après les deux écritures de David, migration de rangement (`migration-rangement.ts --nom 5_series_symetrie`) dans
-  le worktree de rangement, PR, `db:migrate` · **En attente de David** : `create-questions --publier` (chemin absolu
-  du worktree de rangement) et `update-published-questions --lot symetrie-erreurs-5 --publier` (dépôt principal) ·
-  **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous « perpendiculaires et parallèles » ·
-  **Worktree** : `ubumaths-wt-series-5e-symetrie-rangement` (`feat/series-5e-symetrie-rangement`).
+- **État** : 19 brouillons créés en prod et rangés (#4267, `db:migrate` passé par David) ; erreurs prévues des 3
+  publiés écrites en prod (`symetrie-erreurs-5`) · **Prochaine action** : lire les verdicts de David
+  (`question_template_reviews`), corriger les « À revoir », puis `publier-lot.ts --dir
+scripts/questions/5e-series-symetrie` en simulation et `--publier` par David ; ensuite le fichier des séries
+  (worktree `series-5e-symetrie-fichier`) · **En attente de David** : relecture des 19 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft` · **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous
+  « perpendiculaires et parallèles » · **Worktree** : `ubumaths-wt-series-5e-symetrie-migrate` (détaché, pour le
+  `db:migrate` ; à retirer) ; `ubumaths-wt-series-5e-symetrie-rangement` retiré par `pr:merger`.
 
 ---
 
@@ -212,3 +214,14 @@ David) :
 - **Essai local** : 19 brouillons créés en base locale (ids retirés des fichiers ensuite) ; figures vues dans Chrome
   sur la page à cocher du lot (milieu codé, triangle et image, équerres, angles 1-2-3 de la carte, A4 v0 et v1 :
   102° → 78°, 65° → 115°).
+
+## En prod (2026-12-19)
+
+- `update-published-questions --lot symetrie-erreurs-5 --publier` (David) : a69eb7f7, b05fcd29, ddf4a07c modifiés,
+  relus conformes ; en base, cases avec erreurs prévues : 4, 2, 2.
+- `create-questions --publier` (David, worktree de rangement) : 19 brouillons (ids dans les fichiers, #4267).
+- Migration `20261218234826_questions_5_series_symetrie_rangement_tags.sql` (#4267) : test d'intégration vert,
+  `security-auditor` sans finding ; `db push --dry-run` : elle seule ; `db:migrate` par David depuis un worktree
+  détaché (le dépôt principal avait une modification d'une autre session). Vérifié en prod : 11 sous « Symétrie
+  centrale » (5-054, 5-055), 2 sous « Angles » (5-056), 6 sous « perpendiculaires et parallèles » (5-057), tous
+  `draft`. Ce sont les seuls brouillons de 5e.

@@ -10,10 +10,14 @@ import { z } from 'zod';
 // ============================================================================
 
 /**
- * Background job status values
+ * Background job status values. `partial` : au moins une étape a échoué, au moins une a
+ * réussi (purge du dimanche, conservation des signalements) ; compté avec les échecs.
  */
-export const cronJobStatusSchema = z.enum(['running', 'success', 'failed', 'timeout']);
+export const cronJobStatusSchema = z.enum(['running', 'success', 'partial', 'failed', 'timeout']);
 export type CronJobStatus = z.infer<typeof cronJobStatusSchema>;
+
+// Statuts comptés comme des échecs : isCronJobFailure (#lib/config/cron-jobs.ts, lu aussi
+// par les pages).
 
 // ============================================================================
 // QUERY PARAMS - GET /api/admin/cron/jobs
@@ -28,7 +32,7 @@ export const cronJobsQuerySchema = z.object({
 		.max(100, 'Nom de tâche trop long (100 caractères au maximum)')
 		.optional()
 		.transform((val) => (val === '' ? undefined : val)),
-	status: z.enum(['all', 'running', 'success', 'failed', 'timeout']).default('all'),
+	status: z.enum(['all', 'running', 'success', 'partial', 'failed', 'timeout']).default('all'),
 	period: z.enum(['24h', '7d', '30d']).default('7d'),
 	limit: z.coerce
 		.number()
@@ -63,6 +67,8 @@ const ALLOWED_JOB_PATHS = [
 	'/api/cron/carnet-de-liaison',
 	// Invitations de cours particulier finies depuis 30 jours (cron Vercel quotidien)
 	'/api/cron/invitations-cours-particulier',
+	// Signalements expirés et leurs captures (cron Vercel hebdomadaire, écart D48)
+	'/api/cron/bug-reports-retention',
 	// pg_cron jobs (database RPC functions)
 	'rpc:cleanup_stale_trades',
 	'rpc:run_recalculate_minesweeper_ref_times',
