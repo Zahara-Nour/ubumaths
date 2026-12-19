@@ -123,9 +123,16 @@ export async function computeStudentPointBadges(
 	const result = new Map<string, CurriculumPointBadge>();
 	if (pointIds.length === 0) return result;
 
-	// 1. Mapping point → templates (M2M), par lots d'URL raisonnables
+	// 1. Mapping point → templates (M2M), par lots d'URL raisonnables. Modèles
+	// publiés seulement : l'élève ne lit que leurs liens (`my_point_badges`, sous
+	// sa RLS, 20261219060937) ; le prof, qui lit aussi ceux des brouillons, doit
+	// voir le même badge que lui (lot rls-lecture, David le 2026-12-19).
 	const { data: tagMappings, error: tagErr } = await fetchInChunks(pointIds, (batch) =>
-		supabase.from('question_template_points').select('point_id, template_id').in('point_id', batch)
+		supabase
+			.from('question_template_points')
+			.select('point_id, template_id, question_templates!inner(status)')
+			.eq('question_templates.status', 'published')
+			.in('point_id', batch)
 	);
 
 	if (tagErr) {

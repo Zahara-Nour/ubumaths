@@ -335,8 +335,9 @@ _Vérifié le 2026-12-08._
 
 Tout est lu avec le **client de l'élève** (la mémoire comprise ; seule son écriture passe par le
 client service). `grade_ancestors` est SECURITY INVOKER et lit
-`grade_predecessors`, lisible par tous ; `curriculum_points`, `question_template_points` et
-`classification_nodes` sont lisibles par tout utilisateur connecté ; `student_point_state` et
+`grade_predecessors`, lisible par tous ; `curriculum_points` et `classification_nodes` sont
+lisibles par tout utilisateur connecté ; `question_template_points` aussi, mais l'élève n'y lit que
+les liens des modèles **publiés** (`20261219060937`) ; `student_point_state` et
 `srs_card_stats` par l'élève lui-même et par le professeur (`srs_card_stats` : seulement depuis la
 migration `20261021173000` ; avant, le prof ne lisait que les cartes des élèves à qui il avait
 assigné un paquet). ⚠️ Un refus RLS rendrait une Chatterie
@@ -365,7 +366,8 @@ Quatre allers-retours (cinq s'il y a du nouveau à retenir) :
 4. sur les seuls points **travaillables**, en parallèle : les états de l'élève, et ses badges en
    une demande (`computePointBadges` → fonction `my_point_badges`, aux droits de l'élève). La vue
    du prof (`readMathouCollection`) lit à la place les badges de l'élève par l'ancien calcul
-   (`computeStudentPointBadges` : tags puis cartes, en lots de 100).
+   (`computeStudentPointBadges` : tags des modèles publiés, comme l'élève, puis cartes, en lots de
+   100).
 
 Pour un parcours de Tle spé, mesuré en prod le 2026-10-18 (non revérifié le 2026-12-08) : 12 niveaux, 1 624 points rattachés,
 440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) = **38 requêtes**, plus 1 pour la mémoire ; l'écriture

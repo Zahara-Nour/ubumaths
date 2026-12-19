@@ -39,6 +39,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { createFakeTemplate } from '../helpers/competence-referentiel.helpers';
 import {
 	computePointBadges,
+	computeStudentPointBadges,
 	templateToBadge,
 	worstBadge,
 	type CurriculumPointBadge
@@ -406,6 +407,29 @@ describe('my_point_badges : les badges en une demande, aux droits de l’élève
 		});
 		expect(data).toBeNull();
 		expect(error?.code).toBe('42501');
+	});
+
+	it('modèle repassé en brouillon : l’élève et son prof voient le même badge (lot rls-lecture)', async () => {
+		// L'élève ne lit plus les liens des brouillons (20261219060937) : la vue du prof
+		// ne doit pas compter, elle non plus, la carte due d'un modèle repassé en brouillon.
+		const pointId = await insertPoint('repasse_brouillon');
+		const publie = await taggedTemplate(pointId);
+		const brouillon = await taggedTemplate(pointId);
+		await insertCard(eleveAId, publie, { state: 'review', days: 10 });
+		await insertCard(eleveAId, brouillon, { state: 'review', days: -5 });
+		const repasse = await service
+			.from('question_templates')
+			.update({ status: 'draft' })
+			.eq('id', brouillon)
+			.select('id');
+		expect(repasse.data).toHaveLength(1);
+
+		const vueEleve = await rpcBadges(eleveA, [pointId]);
+		const vueProf = await computeStudentPointBadges(prof, eleveAId, [pointId], {
+			onError: 'throw'
+		});
+		expect(vueEleve[pointId]).toBe('acquise_en_memoire');
+		expect(vueProf.get(pointId)).toBe('acquise_en_memoire');
 	});
 
 	it('une liste vide rend une liste vide', async () => {

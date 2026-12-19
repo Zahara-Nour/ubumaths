@@ -135,7 +135,8 @@ Accès :
   école (`profiles.school_id`) ; les vacances depuis `20261215170547` (« Aujourd'hui » de « Mon
   travail » en a besoin pour situer le prochain cours, Q8 du chantier `aujourd-hui`). Jamais le
   calendrier d'une autre école. Le professeur et l'admin lisent celui de toutes les écoles
-  (`20260913140000`). _Vérifié le 2026-12-15._
+  (`20260913140000`) ; seul l'admin écrit les vacances. Le visiteur anonyme n'a aucun droit sur
+  `school_holidays` (`20261219060937`). _Vérifié le 2026-12-19._
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
   amitiés (et peut les supprimer), les consentements parentaux.
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
