@@ -75,6 +75,119 @@ _Vérifié le 2026-12-08._
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+La loi (article 8 du RGPD) demande l'**accord d'un parent** avant qu'un enfant de moins de 15 ans
+utilise un service en ligne. Chiphre le recueille par courriel : le prof envoie un lien au parent,
+le parent clique, l'élève a accès à tout.
+
+**Qui est concerné** : tout élève qui n'est pas en 1re ou en terminale, du CP à la Seconde, et
+aussi un élève dont le niveau est inconnu (par prudence). En **Seconde**, l'âge varie : l'élève voit
+une seule fois la question « As-tu 15 ans ou plus ? ». S'il répond oui, il est dispensé ; s'il
+répond non, il est concerné comme les autres. Chiphre ne demande jamais de date de naissance.
+
+**Le délai de 30 jours** : un élève concerné a d'abord un accès complet pendant 30 jours, comptés
+depuis la création de son compte, son passage dans un niveau concerné, ou le retour en classe d'un
+ancien compte. Un bandeau orange « Période de grâce » lui dit combien de jours il lui reste.
+L'enfant inscrit **par son parent** (« J'inscris mon enfant ») n'a pas ce délai : son accès est
+limité dès la création, tant que le parent n'a pas cliqué le lien qu'il a reçu.
+
+**Sans accord à l'échéance**, l'accès est limité (bandeau rouge « Accès limité ») : l'élève peut
+encore lire ses cours et ses devoirs, mais il ne peut plus répondre aux exercices, envoyer de
+messages, jouer, rien acheter (avatars, cartes, marché). Il peut encore retirer ce qu'il a déjà
+fait : supprimer ou signaler un de ses messages, annuler une de ses annonces du marché. Ses annonces
+sont cachées aux autres élèves, et les récompenses de la semaine le sautent (le prof peut toujours
+lui en donner à la main). Dès que le parent a donné son accord, tout se débloque.
+
+**Le parcours du lien** :
+
+1. Le prof tape l'adresse du parent et clique « Envoyer ». Le courriel « Consentement parental
+   requis » part ; son lien vaut **7 jours**. Cinq envois au plus par élève.
+2. Le parent ouvre la page : le prénom et le niveau de l'enfant, le nom du prof, ce que l'accord
+   permet. Il coche « Je suis le parent ou le responsable légal… » et clique « J'autorise
+   l'accès ».
+3. Chiphre garde la preuve : la date, l'adresse internet et le navigateur du clic. Le parent voit
+   une page de remerciement.
+
+<!-- capture: /consent/c0e5e000-0000-4000-8000-0000000000a1 format=telephone -->
+
+![Le haut de la page que le parent ouvre depuis le courriel, au téléphone : informations de l'élève (ici un compte sans prénom, d'où « votre enfant »), niveau, prof, puis l'explication de l'article 8 ; la case et le bouton « J'autorise l'accès » sont plus bas](images/consentement-page-du-parent.webp)
+
+**Ce que l'adresse du parent sert ensuite** : une fois l'accord donné, elle ne change plus. C'est là
+qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un identifiant, et elle
+devient une adresse du carnet de liaison quand le prof l'active pour la classe.
+
+**Les cours particuliers** : quand l'admin invite un parent, l'accord se donne dans le même
+formulaire que la création du compte (une case à cocher, toujours exigée). Aucun courriel de plus.
+
+### Comment s'en servir
+
+**Le prof** : page « Consentements parentaux » (bouton en haut de « Mes classes »).
+
+- En haut, quatre compteurs : élèves concernés, accords donnés, élèves dans leur délai, élèves en
+  attente.
+- Un onglet par classe. Pour chaque élève : son état (« Accordé », « Période de grâce », « En
+  attente », « Expiré » si le lien n'a pas été cliqué à temps), l'adresse du parent à taper ou à
+  corriger, « Envoyer » puis « Renvoyer », et le nombre d'envois déjà faits (sur 5).
+- Pour un élève de Seconde : sa réponse à la question d'âge, avec « Annuler la déclaration » si elle
+  est fausse. La question lui est reposée, et un nouveau délai de 30 jours s'ouvre.
+- Changer l'adresse d'une demande pas encore acceptée envoie un **nouveau** lien : l'ancien ne
+  marche plus, pour qu'un lien parti à une mauvaise adresse ne donne pas l'accord à la place du
+  parent. Une adresse déjà acceptée ne se change plus.
+- L'import d'élèves ne lit aucune adresse de parent : elles se tapent une à une.
+
+<!-- capture: /dashboard/teacher/consent compte=prof format=ordi zone="main .grid" -->
+
+![Les quatre compteurs de la page « Consentements parentaux » du prof : Galopins (élèves) concernés, consentements accordés, en période de grâce, en attente](images/consentement-compteurs-du-prof.webp)
+
+**L'élève** : il voit le bandeau orange pendant son délai, puis le bandeau rouge, qui lui dit de
+demander à son prof d'écrire à ses parents. Les boutons qu'il ne peut plus utiliser sont grisés,
+avec une bulle qui explique pourquoi. En Seconde, il répond une fois à la question d'âge.
+
+**Le parent** : il n'a pas de compte. Il reçoit le courriel, ouvre le lien, coche, clique. S'il
+n'a rien demandé, il peut fermer la page.
+
+**L'admin** : ne peut pas envoyer le courriel (c'est le geste du prof de l'élève).
+
+### Les décisions et pourquoi
+
+- **Tout sauf la 1re et la terminale** (2026-10-10) : la règle d'avant (« de la 6e à la Seconde »)
+  oubliait le primaire. La base fait foi, et un test vérifie que le site applique la même règle.
+- **Une question d'âge en Seconde seulement**, sans date de naissance : c'est le seul niveau où
+  l'âge change la règle, et on ne garde pas une donnée dont on n'a pas besoin.
+- **30 jours glissants** (confirmé le 2026-11-03) : chaque élève a ses 30 jours, au lieu d'une date
+  fixe pour tous (le 30 juin 2026) qui ne laissait presque rien aux élèves arrivés tard.
+- **Le délai ne repart qu'au changement de catégorie** (2026-10-01) : passer de 6e en 5e ne redonne
+  pas 30 jours. Sinon, un élève dont les parents n'ont jamais répondu regagnait un mois à chaque
+  rentrée.
+- **Accès limité plutôt que bloqué** : l'élève garde ses cours et ses devoirs ; il perd seulement ce
+  qui écrit ou échange avec d'autres.
+- **« Retirer oui, agir non »** (2026-10-10) : un élève à l'accès limité peut défaire ce qu'il a
+  fait (supprimer un message, annuler une annonce), pas faire du nouveau.
+- **Le blocage est aussi dans la base** (2026-10-10) : le site seul ne suffisait pas, un élève à
+  l'accès limité pouvait encore écrire dans le chat ou le marché en passant par-dessous.
+- **L'envoi est un geste du prof**, élève par élève : rien ne part sans qu'il l'ait voulu.
+- **Une adresse acceptée est figée** (2026-10-21) : elle reçoit les liens « Mot de passe oublié » de
+  l'enfant ; la changer sans nouvelle confirmation les enverrait à quelqu'un d'autre.
+- **Les courriels partent par un prestataire français** ; l'ancien envoi par Gmail a été retiré le
+  2026-12-18.
+
+### Ce qu'on pourrait améliorer
+
+- **Une faute à l'écran** : « fonctionnalités d'Chiphre » au lieu de « de Chiphre », dans le
+  bandeau rouge de l'élève et sur la page de remerciement du parent (V330).
+- **Un élève dispensé porte un état en anglais**, « not_required », sur la page du prof (par
+  exemple un élève de Seconde qui a répondu « 15 ans ou plus ») (V331).
+- **La dispense par le prof n'a pas de bouton** : la base sait qu'un prof peut dispenser un élève
+  (un accord donné sur papier, par exemple), mais aucun écran ne le permet. À ajouter, ou à
+  abandonner (D60).
+- **Aucune relance automatique** : un lien expiré au bout de 7 jours attend que le prof clique
+  « Renvoyer ».
+- **Le sous-titre de la page du prof** parle des « élèves de moins de 15 ans », alors que la page
+  liste tous les élèves concernés par niveau.
+
 ## Decisions Confirmed
 
 | Decision                 | Value                                                                                                                  |
