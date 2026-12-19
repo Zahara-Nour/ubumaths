@@ -209,7 +209,7 @@ describe('set_journal_entry_homework_checked', () => {
 		expect(await contenus(id)).toEqual(['Ligne 0', 'Ligne 1']);
 	});
 
-	it('refuse un élève (42501), même avec les bonnes lignes', async () => {
+	it('refuse un élève par sa garde (42501), même avec les bonnes lignes', async () => {
 		const { id } = await seance(0);
 		const { error } = await eleve.rpc('set_journal_entry_homework_checked', {
 			p_entry_id: id,
@@ -217,7 +217,69 @@ describe('set_journal_entry_homework_checked', () => {
 			p_expected_ids: []
 		});
 		expect(error?.code).toBe(PRIVILEGE_INSUFFISANT);
+		// Le message de la garde : un refus de policy plus loin rendrait aussi 42501
+		expect(error?.message).toContain('Reserve au professeur');
 		expect(await contenus(id)).toEqual([]);
+	});
+
+	it('un élève qui envoie une liste vide n’efface rien (refus de la garde, pas silence)', async () => {
+		const { id, lignes } = await seance(2);
+		const { error } = await eleve.rpc('set_journal_entry_homework_checked', {
+			p_entry_id: id,
+			p_items: [],
+			p_expected_ids: lignes
+		});
+		expect(error?.code).toBe(PRIVILEGE_INSUFFISANT);
+		expect(await contenus(id)).toEqual(['Ligne 0', 'Ligne 1']);
+	});
+
+	it('anon ne peut pas l’appeler, rien d’écrit', async () => {
+		const { id } = await seance(0);
+		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, CLIENT_OPTIONS);
+		const { error } = await anon.rpc('set_journal_entry_homework_checked', {
+			p_entry_id: id,
+			p_items: [{ content: 'Intrus', due_date: '' }],
+			p_expected_ids: []
+		});
+		expect(error?.code).toBe(PRIVILEGE_INSUFFISANT);
+		expect(await contenus(id)).toEqual([]);
+	});
+});
+
+// ============================================================================
+// TESTS — effacer la séance créée par un raccourci qui échoue
+// ============================================================================
+
+describe('delete_journal_entry_if_empty', () => {
+	async function existe(entryId: string): Promise<boolean> {
+		return (
+			(await sql('select 1 from public.class_journal_entries where id = $1', [entryId])).length ===
+			1
+		);
+	}
+
+	it('efface une séance vide', async () => {
+		const { id } = await seance(0);
+		const { data, error } = await prof.rpc('delete_journal_entry_if_empty', { p_entry_id: id });
+		expect(error).toBeNull();
+		expect(data).toBe(true);
+		expect(await existe(id)).toBe(false);
+	});
+
+	it('garde une séance qui porte un travail, et ce travail', async () => {
+		const { id } = await seance(1);
+		const { data, error } = await prof.rpc('delete_journal_entry_if_empty', { p_entry_id: id });
+		expect(error).toBeNull();
+		expect(data).toBe(false);
+		expect(await contenus(id)).toEqual(['Ligne 0']);
+	});
+
+	it('refuse un élève par sa garde (42501)', async () => {
+		const { id } = await seance(0);
+		const { error } = await eleve.rpc('delete_journal_entry_if_empty', { p_entry_id: id });
+		expect(error?.code).toBe(PRIVILEGE_INSUFFISANT);
+		expect(error?.message).toContain('Reserve au professeur');
+		expect(await existe(id)).toBe(true);
 	});
 });
 

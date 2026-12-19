@@ -405,25 +405,11 @@ export async function undoEntry(
 	entry: { id: string; created: boolean }
 ): Promise<void> {
 	if (!entry.created) return;
-	// Un autre ajout a pu écrire dans la séance entre-temps (L192) : l'effacer
-	// emporterait sa ligne. Une séance qui porte des travaux reste.
-	const { count, error: countError } = await supabase
-		.from('journal_entry_homework')
-		.select('id', { count: 'exact', head: true })
-		.eq('entry_id', entry.id);
-	if (countError || (count ?? 0) > 0) {
-		if (countError) logger.error('[raccourci] Séance créée non relue :', countError.message);
-		return;
-	}
-	// `.select()` : un refus RLS rend zéro ligne, sans erreur
-	const { data, error } = await supabase
-		.from('class_journal_entries')
-		.delete()
-		.eq('id', entry.id)
-		.select('id');
-	if (error || (data ?? []).length !== 1) {
-		logger.error('[raccourci] Séance créée non effacée :', entry.id, error?.message);
-	}
+	// Effacée seulement si vide, sous le verrou des écritures vérifiées : un autre ajout a pu
+	// y écrire sa ligne entre-temps, l'effacer l'emporterait (L192). `false` sans erreur :
+	// la séance porte des travaux (elle reste) ou un refus RLS l'a masquée.
+	const { error } = await supabase.rpc('delete_journal_entry_if_empty', { p_entry_id: entry.id });
+	if (error) logger.error('[raccourci] Séance créée non effacée :', entry.id, error.message);
 }
 
 /** Lignes de la séance, prêtes à réécrire : chacune garde son id et sa distribution. */
@@ -487,6 +473,8 @@ async function rewriteList(
 		const written = await writeList(supabase, classId, entryId, after, idsOf(before));
 		if (written.ok) return written;
 		if (!written.conflict) return { ok: false };
+		// Petite pause au hasard : deux essais simultanés ne se recroisent pas aussitôt
+		await new Promise((resolve) => setTimeout(resolve, 20 + Math.random() * 60));
 	}
 	logger.error('[raccourci] Liste de la séance changée à chaque essai :', entryId);
 	return { ok: false };

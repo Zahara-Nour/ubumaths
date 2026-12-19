@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L192 codé (migration `20261219061129` additive, `appendLine`/`removeLine` communs aux sept raccourcis, test d'intégration rouge sans la migration). E107 : trace lue, cause pas trouvée.
-- **Prochaine action** : L192 : `db:types`, typecheck, revues (`code-reviewer` + `security-auditor`), PR, `db:migrate` au merge. Puis E107 (instrumenter, rejouer la suite Android).
+- **État** : L192 codé, revu (`code-reviewer`, `security-auditor` : aucun bloquant, points appliqués), tests verts ; PR à ouvrir. E107 : relevé d'Entrée ajouté au helper, 5 passes Android vertes (pas reproduit).
+- **Prochaine action** : PR L192 + relevé E107, CI, merge, `db:migrate` depuis le dépôt principal. Puis E107 : attendre un rouge de nuit avec le relevé (« Entrée : … » dans le message).
 - **En attente de David** : rien.
 - **Pièges** : E107 ne se reproduit qu'en suite des tests du cahier (jamais seul) ; WebKit interdit dans `test:verifs`. Une correction de L192 en base = migration (question d'accès d'abord).
 - **Worktree** : `../ubumaths-wt-ecarts-cahier-2`, branche `fix/ecarts-cahier-2`.
@@ -39,6 +39,11 @@ serveur relit et recommence). Question d'accès : personne ne gagne de lecture.
   séance créée qui a reçu des lignes entre-temps. Les six autres raccourcis passent par `appendLine`
   / `removeLine`.
 - Test `tests/integration/journal-homework-concurrence.test.ts` : 5 rouges sur 6 sans la migration.
+- Revues (2026-12-19) appliquées : `undoEntry` passe par `delete_journal_entry_if_empty` (même
+  verrou ; le comptage puis l'effacement laissaient une fenêtre) ; pause au hasard entre deux
+  essais ; borne de 50 sur `p_expected_ids` ; tests de garde qui lisent le message (rouges sans la
+  garde, preuve faite) et cas anon. Non traité, noté en doc : l'éditeur de séance écrit sans
+  vérification (hors lot).
 - Constat : cinq ajouts à la même seconde, 3 essais ne suffisent pas à tous (un gagnant par tour) ;
   les perdants répondent « non ajoutée » (comportement validé). Le test le dit.
 
@@ -58,5 +63,8 @@ Lu le 2026-12-19 dans la trace de la nuit du 19 (Android,
 - Écartés à la lecture : les `handleKeyDown` de mention, hashtag, modèles (flèches seules) ; le
   menu de suggestions ne prend Entrée que s'il a des propositions (aucun menu à l'écran).
 
-Prochaine piste : instrumenter (journal console de qui reçoit / empêche Entrée) et rejouer la suite
+Fait (2026-12-19) : `watchEnter` dans `e2e/verifs/helpers/editeur-seance.ts` note chaque Entrée
+(`keydown` empêché avant / après tout le monde, `beforeinput`, `input`) et le message d'échec
+l'écrit (« Entrée : … »). Cinq passes des tests du cahier sur Android : vertes, pas reproduit.
+Ancienne piste : instrumenter (journal console de qui reçoit / empêche Entrée) et rejouer la suite
 des tests du cahier sur Android jusqu'au rouge.

@@ -891,7 +891,8 @@ leur id et leurs coches, leur échéance n'est pas rejugée. Écriture **vérifi
 n'est réécrite que si ses lignes sont encore celles lues ; sinon relecture et nouvel essai, trois au
 plus, puis « La ligne n'a pas été ajoutée ». Deux ajouts simultanés écrivent donc tous les deux leur
 ligne, et une séance créée par un raccourci qui échoue n'est effacée que si elle n'a reçu aucune
-ligne entre-temps. Une fiche **sujet d'une évaluation pas encore
+ligne entre-temps (`delete_journal_entry_if_empty`, même verrou). Entre deux essais, une pause
+de 20 à 80 ms au hasard. Une fiche **sujet d'une évaluation pas encore
 passée** (encadré Évaluation de n'importe quelle classe) est refusée (400), ici comme dans
 `open-worksheet` : ses élèves la liraient avant l'évaluation (L188, RPC
 `is_unreleased_assessment_worksheet`). « L'ouvrir à la classe » (fiche pas encore

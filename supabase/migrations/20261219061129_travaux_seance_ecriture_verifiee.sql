@@ -46,8 +46,8 @@ begin
 			using errcode = '42501';
 	end if;
 
-	if p_expected_ids is null then
-		raise exception 'Lignes lues manquantes'
+	if p_expected_ids is null or cardinality(p_expected_ids) > 50 then
+		raise exception 'Lignes lues manquantes ou trop nombreuses'
 			using errcode = '22023';
 	end if;
 
@@ -78,3 +78,42 @@ comment on function public.set_journal_entry_homework_checked(uuid, jsonb, uuid[
 
 revoke all on function public.set_journal_entry_homework_checked(uuid, jsonb, uuid[]) from public, anon;
 grant execute on function public.set_journal_entry_homework_checked(uuid, jsonb, uuid[]) to authenticated;
+
+-- -----------------------------------------------------------------------------
+-- Séance créée par un raccourci qui échoue : effacée seulement si elle est vide
+-- -----------------------------------------------------------------------------
+-- Un autre raccourci a pu y écrire sa ligne entre-temps ; l'effacer emporterait
+-- cette ligne (cascade). Même verrou que l'écriture vérifiée : le test « vide »
+-- et l'effacement ne laissent passer aucune écriture entre eux. Rend vrai si la
+-- séance est effacée. SECURITY INVOKER : la policy DELETE de la séance s'applique.
+--
+-- Rollback :
+--   drop function if exists public.delete_journal_entry_if_empty(uuid);
+create or replace function public.delete_journal_entry_if_empty(p_entry_id uuid)
+returns boolean
+language plpgsql
+security invoker
+set search_path = public, pg_temp
+as $$
+begin
+	if not public.is_teacher_or_admin() then
+		raise exception 'Reserve au professeur'
+			using errcode = '42501';
+	end if;
+
+	perform pg_advisory_xact_lock(hashtextextended('journal_entry_homework:' || p_entry_id::text, 0));
+
+	delete from public.class_journal_entries e
+	where e.id = p_entry_id
+		and not exists (
+			select 1 from public.journal_entry_homework h where h.entry_id = p_entry_id
+		);
+	return found;
+end;
+$$;
+
+comment on function public.delete_journal_entry_if_empty(uuid) is
+	'Efface la séance seulement si elle ne porte aucun travail, sous le verrou de set_journal_entry_homework_checked (L192). SECURITY INVOKER, professeur ou admin.';
+
+revoke all on function public.delete_journal_entry_if_empty(uuid) from public, anon;
+grant execute on function public.delete_journal_entry_if_empty(uuid) to authenticated;
