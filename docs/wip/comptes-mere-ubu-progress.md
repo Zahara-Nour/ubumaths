@@ -6,18 +6,17 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : phase 0 validée par David, PR 1 à commencer._
+_Mis à jour le 2026-12-19 : PR 1 écrite, testée et vue à l'écran ; revue en cours, PR pas ouverte._
 
-- **État** : phase 0 **validée** (Q1 à Q4, recos suivies), rien de codé · **Prochaine action** :
-  PR 1, le bloc ` ```rayer ` : tests rouges d'abord (moteur : tirage et solution unique ; parseur ;
-  juge), puis le code, branché là où le labyrinthe l'est (générateur, juge, copie corrigée, série,
-  éditeur riche, catalogue `block-catalog/rayer.ts`, PDF Typst) ; rendu vu par `pnpm voir --petit` ;
-  revue `code-reviewer` en `model: opus` (correction des réponses) · **En attente de David** :
-  rien · **Pièges** : suivre le labyrinthe pas à pas (journal
-  [labyrinthe](../archive/wip/labyrinthe/labyrinthe-progress.md) § PR 1 : graine posée par le
-  générateur, test « golden » qui fige le tirage, `expectedAnswerLatex` = une réponse juste) ;
-  aucun retour en direct sur les totaux (Q3) · **Worktree / branche** :
-  `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
+- **État** : PR 1 (bloc ` ```rayer `) codée et commitée sur la branche, non poussée : tests verts
+  (22 005 serveur, 55 navigateur), `check:incremental` 0, cliquet tenu, garde doc verte, rendu vu à
+  375 px (§ PR 1) · **Prochaine action** : revue `code-reviewer` (`model: opus`) — lancée avant le
+  `/clear`, son rapport est perdu avec la session : la **relancer** sur
+  `git diff origin/main...HEAD -- src`, corriger ses findings, puis pousser, ouvrir la PR,
+  `pnpm pr:merger <n>` en tâche de fond · **En attente de David** : rien · **Pièges** : tirage figé
+  (test « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale, jamais horizontale (signe
+  moins) ; le port 5176 est à une autre session (serveur de ce worktree : 5177, à arrêter par son
+  port) · **Worktree / branche** : `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
 
 ## Décisions de David (2026-12-19)
 
@@ -95,6 +94,28 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
     (campagne, « Compte du jour » commun à l'école, gidouille du jour, classement). Il touche aux
     gidouilles et aux classements, donc à la base : question d'accès et revue de sécurité à ce
     moment-là.
+
+## PR 1 : le bloc
+
+- Tests d'abord (rouges faute de module), puis verts : 12 moteur, 16 parseur et juge, 5 PDF
+  (compilation réelle), 14 génération, 4 éditeur riche, 1 série, 9 écran.
+- Code : `types/rayer.ts`, `utils/rayer-moteur.ts` (nombres, `compterSolutions`, `tirerGrille`),
+  `parser/rayer-parser.ts` (`avecGrainesRayer`), `utils/rayer-answer.ts` (juge sur les totaux,
+  `calculDeLigne`), `generators/rayer-typst.ts`, `Rayer.svelte` / `RayerGrille.svelte` /
+  `RayerCorrige.svelte`, branchés là où le labyrinthe l'est ; catalogue `block-catalog/rayer.ts`.
+- Mesuré avant d'écrire : avec 1 à 9 ou −9 à 9, plus de 9 grilles sur 10 n'ont qu'une solution, même
+  en 6 × 6 ; avec −3 à 3 en 6 × 6, 1 sur 7. D'où : au moins 5 nombres possibles, 300 tirages au
+  plus (720 grilles de toutes tailles et sortes testées : toutes uniques).
+- Choix faits en route (dans le cadre de la phase 0) : jamais de 0 (rayer un 0 ne change rien :
+  deux solutions) ; décimaux jamais entiers ; une ligne toute rayée compte pour l'unicité si son
+  total est 0 ; seuils de largeur du labyrinthe, colonne des totaux comprise ; PDF du corrigé de
+  série = la grille barrée seule (sans les calculs) ; « Tout remettre » à l'écran.
+- Vu à l'écran (`pnpm voir /aide-ecriture/blocs/rayer --petit`, iPhone SE) : grilles les plus
+  larges acceptées mesurées (6 × 6 d'entiers de 10 à 99 : 261 px ; relatifs 6 × 6 : 251 px ;
+  4 colonnes de décimaux : 236 px ; carte : 273 px). **Défaut vu et corrigé** : le trait
+  horizontal d'une case rayée se confondait avec le signe moins (−9 rayé lu 9) → trait en
+  diagonale, à l'écran et au PDF (PDF regardé). État faux (totaux rouges, message) et corrigé
+  (grille juste, calculs) photographiés.
 
 ## Historique
 
