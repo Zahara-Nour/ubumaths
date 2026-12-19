@@ -43,7 +43,10 @@ est vide. Pour un élève seulement (`enabled`).
 					<span>
 						<span class="font-medium">{text.who}</span>
 						<span class="text-sm text-muted-foreground"
-							><span aria-hidden="true">· </span>{text.state}</span
+							><span aria-hidden="true">·</span> {text.pack}</span
+						>
+						<span class="text-sm text-muted-foreground"
+							><span aria-hidden="true">·</span> {text.state}</span
 						>
 					</span>
 					<a

@@ -2,21 +2,38 @@
  * Le Polonais masqué : entrées des routes `/api/games/polonais-masque/duel/**` (Zod)
  *
  * Le joueur (0 ou 1) n'est JAMAIS reçu : le serveur le déduit de la session.
- * Une question est une clé de la liste du pack (D5) : rien d'autre ne passe.
+ * Une question est une clé de la liste d'un pack (D5) : rien d'autre ne passe.
  */
 import { z } from 'zod';
+import { FRACTION_CARDS } from '#lib/games/polonais-masque/fractions.ts';
 import { GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
+import { DEFAULT_PACK, PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
 import { questionFromKey, type Question } from '#lib/games/polonais-masque/questions.ts';
 
 const versionSchema = z.number().int().min(0).max(1_000_000);
-const cardSchema = z.number().int().min(2).max(99);
 
-/** Une clé de question de la liste du pack, rendue en question */
+/**
+ * Une carte de l'un des packs : de 0 (première fraction) à 161 (dernière). La
+ * route ne connaît pas la partie ; le serveur vérifie la carte dans SA grille.
+ */
+const cardSchema = z
+	.number()
+	.int()
+	.min(0)
+	.max(Math.max(99, FRACTION_CARDS.length - 1));
+
+/** Défier un camarade : le pack choisi, les entiers par défaut (D29) */
+export const duelCreateSchema = z.object({ pack: z.enum(PACK_IDS).default(DEFAULT_PACK) }).strict();
+
+/**
+ * Une clé de question de la liste de l'un des packs, rendue en question. Le
+ * serveur la refuse si elle n'est pas du pack de la partie.
+ */
 const questionKeySchema = z
 	.string()
-	.max(20)
+	.max(30)
 	.transform((key, ctx): Question => {
-		const question = questionFromKey(key);
+		const question = PACK_IDS.map((pack) => questionFromKey(key, pack)).find(Boolean);
 		if (!question) {
 			ctx.addIssue({ code: 'custom', message: 'Question inconnue' });
 			return z.NEVER;

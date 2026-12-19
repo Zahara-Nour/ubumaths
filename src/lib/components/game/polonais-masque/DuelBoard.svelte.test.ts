@@ -9,6 +9,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import type { DuelView, InvitationView } from '#lib/server/polonais-masque/duel.ts';
+import { fractionCard } from '#lib/games/polonais-masque/fractions.ts';
 import DuelBoard from './DuelBoard.svelte';
 
 const ID = '00000000-0000-4000-8000-0000000000aa';
@@ -20,6 +21,7 @@ function duel(overrides: Partial<DuelView> = {}): DuelView {
 	return {
 		kind: 'duel',
 		duelId: ID,
+		pack: 'entiers-2-99',
 		status: 'playing',
 		version: 4,
 		grid: GRID,
@@ -86,6 +88,7 @@ describe('DuelBoard — invitation', () => {
 		await board({
 			kind: 'invitation',
 			duelId: ID,
+			pack: 'entiers-2-99',
 			creatorFirstName: 'Léa',
 			expiresAt: new Date(Date.now() + 3_600_000).toISOString()
 		});
@@ -105,6 +108,7 @@ describe('DuelBoard — invitation', () => {
 			initial: {
 				kind: 'invitation',
 				duelId: ID,
+				pack: 'entiers-2-99',
 				creatorFirstName: 'Léa',
 				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
 			},
@@ -123,6 +127,7 @@ describe('DuelBoard — invitation', () => {
 			{
 				kind: 'invitation',
 				duelId: ID,
+				pack: 'entiers-2-99',
 				creatorFirstName: 'Léa',
 				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
 			},
@@ -335,6 +340,7 @@ describe('DuelBoard — concurrence', () => {
 		await board({
 			kind: 'invitation',
 			duelId: ID,
+			pack: 'entiers-2-99',
 			creatorFirstName: 'Léa',
 			expiresAt: new Date(Date.now() + 3_600_000).toISOString()
 		});
@@ -348,6 +354,7 @@ describe('DuelBoard — concurrence', () => {
 			reply({
 				kind: 'invitation',
 				duelId: ID,
+				pack: 'entiers-2-99',
 				creatorFirstName: 'Léa',
 				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
 			})
@@ -403,5 +410,108 @@ describe('DuelBoard — fin', () => {
 			)
 		);
 		expect(calls[0]).toMatchObject({ url: '/api/games/polonais-masque/duel', method: 'POST' });
+	});
+});
+
+describe('DuelBoard — pack des fractions (lot 4c)', () => {
+	/** 24 fractions : les 6 de dénominateur 2, les 9 de 3, puis 9 de 4 */
+	const FRACTIONS = Array.from({ length: 24 }, (_, i) => i);
+	const TROIS_QUARTS = fractionCard(3, 4);
+
+	it('l’invitation dit avec quelles cartes on joue', async () => {
+		server();
+		await board({
+			kind: 'invitation',
+			duelId: ID,
+			pack: 'fractions',
+			creatorFirstName: 'Léa',
+			expiresAt: new Date(Date.now() + 3_600_000).toISOString()
+		});
+		await expect.element(page.getByText('Cartes : Les fractions')).toBeVisible();
+	});
+
+	it('le créateur en attente voit aussi le pack', async () => {
+		server();
+		await board(
+			duel({
+				pack: 'fractions',
+				grid: FRACTIONS,
+				mySecret: TROIS_QUARTS,
+				status: 'waiting',
+				opponentFirstName: null,
+				deadline: null,
+				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
+			})
+		);
+		await expect.element(page.getByText('Cartes : Les fractions')).toBeVisible();
+	});
+
+	it('les questions du pack, et mon Polonais en fraction', async () => {
+		const calls = server(
+			reply(
+				duel({
+					pack: 'fractions',
+					grid: FRACTIONS,
+					mySecret: TROIS_QUARTS,
+					version: 5,
+					phase: 'answering',
+					pendingQuestion: { kind: 'frac_integer' }
+				})
+			)
+		);
+		await board(duel({ pack: 'fractions', grid: FRACTIONS, mySecret: TROIS_QUARTS }));
+		// Le Polonais : lu « 3/4 », jamais son numéro de carte
+		await expect.element(page.getByText('Ton Polonais :')).toHaveTextContent(/3\/4/);
+		await expect
+			.element(page.getByText('Ton Polonais :'))
+			.not.toHaveTextContent(new RegExp(`\\b${TROIS_QUARTS}\\b`));
+
+		await page.getByRole('combobox', { name: 'Choisis une question' }).click();
+		// Les questions des fractions seulement : « Ton nombre est-il pair ? » des entiers n'y est pas
+		const pairs = page.getByRole('option', { name: /pair/i }).elements();
+		expect(pairs.map((o) => o.textContent?.trim())).toEqual(['Son numérateur est-il pair ?']);
+		await expect
+			.element(page.getByRole('option', { name: /nombre entier/i }).first())
+			.toBeVisible();
+		await page
+			.getByRole('option', { name: /nombre entier/i })
+			.first()
+			.click();
+		await page.getByRole('button', { name: 'Demander' }).click();
+		await vi.waitFor(() =>
+			expect(calls[0]?.body).toMatchObject({ type: 'ask', question: 'frac_integer' })
+		);
+	});
+
+	it('« Est-ce … ? » propose les fractions de la grille', async () => {
+		server();
+		await board(duel({ pack: 'fractions', grid: FRACTIONS, mySecret: TROIS_QUARTS }));
+		await page.getByRole('combobox', { name: /Est-ce/ }).click();
+		await expect.element(page.getByRole('option', { name: 'Est-ce 1/2 ?' })).toBeVisible();
+		expect(page.getByRole('option', { name: 'Est-ce 0 ?' }).elements()).toHaveLength(0);
+	});
+
+	it('« Nouveau défi » garde le pack de la partie', async () => {
+		const calls = server(
+			reply({ duelId: '00000000-0000-4000-8000-0000000000bb', existing: false })
+		);
+		await board(
+			duel({
+				pack: 'fractions',
+				grid: FRACTIONS,
+				mySecret: TROIS_QUARTS,
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: { winner: 0, reason: 'resigned', opponentSecret: 0, wrongTraps: [] }
+			})
+		);
+		await expect
+			.element(
+				page.getByText('Tom a abandonné : tu gagnes. Son Polonais était 1/2.', { exact: true })
+			)
+			.toBeVisible();
+		await page.getByRole('button', { name: 'Nouveau défi' }).click();
+		await vi.waitFor(() => expect(calls[0]?.body).toEqual({ pack: 'fractions' }));
 	});
 });

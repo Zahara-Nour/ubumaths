@@ -5,6 +5,7 @@
  * Décisions : docs/wip/qui-est-ce-progress.md (D3, D12, D20, D21).
  */
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
+import { cardLabel, PACKS } from './packs.ts';
 import { questionFact } from './questions.ts';
 import type { Exchange, PlayerIndex } from './referee.ts';
 
@@ -55,7 +56,9 @@ export function countdownText(view: DuelView, now: Date): string | null {
 export function endText(view: DuelView): { won: boolean; text: string } {
 	if (view.end === null) return { won: false, text: '' };
 	const name = opponentName(view);
-	const hidden = view.end.opponentSecret;
+	// Une carte se lit dans son pack : « 3/4 », jamais son numéro (lot 4c)
+	const hidden = cardLabel(view.pack, view.end.opponentSecret);
+	const mine = cardLabel(view.pack, view.mySecret);
 	const won = view.end.winner === view.me;
 	switch (view.end.reason) {
 		case 'found':
@@ -63,7 +66,7 @@ export function endText(view: DuelView): { won: boolean; text: string } {
 				won,
 				text: won
 					? `Tu as démasqué le Polonais de ${name} : c’était ${hidden}.`
-					: `${name} a démasqué ton Polonais, ${view.mySecret}. Le sien était ${hidden}.`
+					: `${name} a démasqué ton Polonais, ${mine}. Le sien était ${hidden}.`
 			};
 		case 'wrong_guess':
 			return {
@@ -120,15 +123,20 @@ export function askerCorrection(view: DuelView): string {
 }
 
 /** Une ligne de « Tes défis en cours » (D20) */
-export function summaryText(summary: DuelSummary, now: Date): { who: string; state: string } {
+export function summaryText(
+	summary: DuelSummary,
+	now: Date
+): { who: string; state: string; pack: string } {
+	const pack = PACKS[summary.pack].title;
 	if (summary.status === 'waiting') {
 		const minutes = summary.expiresAt
 			? Math.max(1, Math.ceil((Date.parse(summary.expiresAt) - now.getTime()) / 60_000))
 			: 0;
-		return { who: 'Invitation ouverte', state: `encore ${minutes} min` };
+		return { who: 'Invitation ouverte', state: `encore ${minutes} min`, pack };
 	}
 	return {
 		who: `Contre ${summary.opponentFirstName ?? 'un camarade'}`,
-		state: summary.myTurn ? 'À toi de jouer' : 'Son tour'
+		state: summary.myTurn ? 'À toi de jouer' : 'Son tour',
+		pack
 	};
 }

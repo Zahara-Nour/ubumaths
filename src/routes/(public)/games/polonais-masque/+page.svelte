@@ -65,8 +65,8 @@
 	<DuelList enabled={player?.role === 'student' && player.hasSchool} />
 
 	<PolonaisMasque>
-		{#snippet challenge()}
-			<DuelChallenge {player} />
+		{#snippet challenge(pack)}
+			<DuelChallenge {player} {pack} />
 		{/snippet}
 	</PolonaisMasque>
 </div>

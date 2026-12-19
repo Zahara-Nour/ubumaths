@@ -806,7 +806,8 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 			['question en attente hors réponse', { pending_question: { kind: 'even' } }],
 			['réponse attendue sans question', { phase: 'answering' }],
 			['échanges qui ne sont pas une liste', { exchanges: {} }],
-			['pack inconnu', { pack: 'fractions' }]
+			['pack inconnu', { pack: 'geometrie' }],
+			['pack écrit comme dans le code', { pack: 'entiers-2-99' }]
 		];
 		for (const [nom, champs] of cas) {
 			const { error } = await service
@@ -818,6 +819,27 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 			.from('polonais_duel_players')
 			.insert({ duel_id: duelId, player: 2, student_id: spectateurId });
 		expect(joueur2.error?.code).toBe('23514');
+	});
+
+	it('les deux packs sont acceptés ; sans pack, la partie est des entiers (lot 4c, D29)', async () => {
+		const fractions = await service
+			.from('polonais_duels')
+			.insert({ school_id: ecoleId, grid: GRILLE, pack: 'fractions' })
+			.select('id, pack')
+			.single();
+		expect(fractions.error).toBeNull();
+		expect(fractions.data?.pack).toBe('fractions');
+		const sansPack = await service
+			.from('polonais_duels')
+			.insert({ school_id: ecoleId, grid: GRILLE })
+			.select('id, pack')
+			.single();
+		expect(sansPack.error).toBeNull();
+		expect(sansPack.data?.pack).toBe('integers_2_99');
+		await service
+			.from('polonais_duels')
+			.delete()
+			.in('id', [fractions.data?.id ?? '', sansPack.data?.id ?? '']);
 	});
 
 	it('effacer le compte d’un joueur emporte sa ligne et sa trappe (RGPD)', async () => {

@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
+import { fractionCard } from './fractions.ts';
 import {
 	answerCorrection,
 	askerCorrection,
@@ -20,6 +21,7 @@ function view(overrides: Partial<DuelView> = {}): DuelView {
 	return {
 		kind: 'duel',
 		duelId: '00000000-0000-4000-8000-000000000001',
+		pack: 'entiers-2-99',
 		status: 'playing',
 		version: 3,
 		grid: [3, 7, 10, 12],
@@ -162,6 +164,7 @@ describe('summaryText (D20)', () => {
 	function summary(overrides: Partial<DuelSummary>): DuelSummary {
 		return {
 			duelId: '00000000-0000-4000-8000-000000000002',
+			pack: 'entiers-2-99',
 			status: 'playing',
 			opponentFirstName: 'Tom',
 			myTurn: true,
@@ -182,14 +185,79 @@ describe('summaryText (D20)', () => {
 				}),
 				NOW
 			)
-		).toEqual({ who: 'Invitation ouverte', state: 'encore 43 min' });
+		).toEqual({
+			who: 'Invitation ouverte',
+			state: 'encore 43 min',
+			pack: 'Les nombres de 2 à 99'
+		});
 	});
 
 	it('partie en cours : à qui de jouer', () => {
-		expect(summaryText(summary({}), NOW)).toEqual({ who: 'Contre Tom', state: 'À toi de jouer' });
+		expect(summaryText(summary({}), NOW)).toEqual({
+			who: 'Contre Tom',
+			state: 'À toi de jouer',
+			pack: 'Les nombres de 2 à 99'
+		});
 		expect(summaryText(summary({ myTurn: false }), NOW)).toEqual({
 			who: 'Contre Tom',
-			state: 'Son tour'
+			state: 'Son tour',
+			pack: 'Les nombres de 2 à 99'
 		});
+	});
+});
+
+describe('pack des fractions (lot 4c)', () => {
+	const TROIS_QUARTS = fractionCard(3, 4);
+	const CINQ_TIERS = fractionCard(5, 3);
+
+	it('la fin écrit les Polonais en fractions, jamais par leur numéro de carte', () => {
+		const fin = endText(
+			view({
+				pack: 'fractions',
+				grid: [TROIS_QUARTS, CINQ_TIERS],
+				mySecret: TROIS_QUARTS,
+				status: 'finished',
+				phase: 'finished',
+				end: { winner: 1, reason: 'found', opponentSecret: CINQ_TIERS, wrongTraps: [] }
+			})
+		);
+		expect(fin.text).toBe('Tom a démasqué ton Polonais, 3/4. Le sien était 5/3.');
+	});
+
+	it('ma réponse fausse est corrigée par le fait sur MA fraction', () => {
+		const text = answerCorrection(
+			view({
+				pack: 'fractions',
+				mySecret: TROIS_QUARTS,
+				turn: 1,
+				phase: 'trapping',
+				exchanges: [
+					{
+						asker: 1,
+						question: { kind: 'frac_greater_than', threshold: '1' },
+						given: true,
+						truth: false
+					}
+				]
+			})
+		);
+		expect(text).toContain('3/4');
+		expect(text).not.toContain(String(TROIS_QUARTS));
+	});
+
+	it('la liste dit avec quelles cartes on joue', () => {
+		const summary: DuelSummary = {
+			duelId: '00000000-0000-4000-8000-000000000002',
+			pack: 'fractions',
+			status: 'playing',
+			opponentFirstName: 'Tom',
+			myTurn: true,
+			expiresAt: null,
+			deadline: null
+		};
+		expect(summaryText(summary, NOW).pack).toBe('Les fractions');
+		expect(summaryText({ ...summary, pack: 'entiers-2-99' }, NOW).pack).toBe(
+			'Les nombres de 2 à 99'
+		);
 	});
 });
