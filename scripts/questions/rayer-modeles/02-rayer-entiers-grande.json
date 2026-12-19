@@ -1,0 +1,136 @@
+{
+	"title": "Grille à rayer : des entiers (grande grille)",
+	"description": "Rayer des nombres de 1 à 9 pour que chaque ligne et chaque colonne donne son total (grilles 4 × 4, 5 × 4, 5 × 5)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Raye des nombres pour que chaque ligne et chaque colonne donne son total.\n\n```rayer\ngrille: 4 x 4\nrayer: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On additionne tous les nombres d’une ligne et on compare avec son total : l’écart, c’est ce qu’il faut rayer dans cette ligne.",
+					"**Un exemple.** La ligne $3$, $5$, $4$ doit donner $7$. Toute la ligne fait $3 + 5 + 4 = 12$ : il faut rayer $12 - 7 = 5$, donc le $5$.",
+					"**Le contrôle.** Une case rayée compte à la fois pour sa ligne et pour sa colonne : chaque choix se vérifie sur la colonne avant de passer à la ligne suivante."
+				]
+			},
+			"hint": "Additionne toute une ligne : l’écart avec son total, c’est ce qu’il faut rayer. Commence par la ligne où l’écart est le plus petit."
+		},
+		{
+			"statement": "Raye des nombres pour que chaque ligne et chaque colonne donne son total.\n\n```rayer\ngrille: 5 x 4\nrayer: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On additionne tous les nombres d’une ligne et on compare avec son total : l’écart, c’est ce qu’il faut rayer dans cette ligne.",
+					"**Un exemple.** La ligne $3$, $5$, $4$ doit donner $7$. Toute la ligne fait $3 + 5 + 4 = 12$ : il faut rayer $12 - 7 = 5$, donc le $5$.",
+					"**Le contrôle.** Une case rayée compte à la fois pour sa ligne et pour sa colonne : chaque choix se vérifie sur la colonne avant de passer à la ligne suivante."
+				]
+			},
+			"hint": "Additionne toute une ligne : l’écart avec son total, c’est ce qu’il faut rayer. Commence par la ligne où l’écart est le plus petit."
+		},
+		{
+			"statement": "Raye des nombres pour que chaque ligne et chaque colonne donne son total.\n\n```rayer\ngrille: 5 x 5\nrayer: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On additionne tous les nombres d’une ligne et on compare avec son total : l’écart, c’est ce qu’il faut rayer dans cette ligne.",
+					"**Un exemple.** La ligne $3$, $5$, $4$ doit donner $7$. Toute la ligne fait $3 + 5 + 4 = 12$ : il faut rayer $12 - 7 = 5$, donc le $5$.",
+					"**Le contrôle.** Une case rayée compte à la fois pour sa ligne et pour sa colonne : chaque choix se vérifie sur la colonne avant de passer à la ligne suivante."
+				]
+			},
+			"hint": "Additionne toute une ligne : l’écart avec son total, c’est ce qu’il faut rayer. Commence par la ligne où l’écart est le plus petit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Grille 4 x 4 : la bonne grille",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 1,2 2,3 4,4"]
+		},
+		{
+			"description": "Grille 4 x 4 : une case oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 1,2 2,3"]
+		},
+		{
+			"description": "Grille 4 x 4 : une autre case oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,2 2,3 4,4"]
+		},
+		{
+			"description": "Grille 5 x 4 : la bonne grille",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 1,2 1,3 2,3 3,1 3,5"]
+		},
+		{
+			"description": "Grille 5 x 4 : une case oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 1,2 1,3 2,3 3,1"]
+		},
+		{
+			"description": "Grille 5 x 4 : une autre case oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,2 1,3 2,3 3,1 3,5"]
+		},
+		{
+			"description": "Grille 5 x 5 : la bonne grille",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 1,2 1,3 1,5 2,1 2,2 3,2 3,5 4,1 4,2 4,3 5,3"]
+		},
+		{
+			"description": "Grille 5 x 5 : une case oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 1,2 1,3 1,5 2,1 2,2 3,2 3,5 4,1 4,2 4,3"]
+		},
+		{
+			"description": "Grille 5 x 5 : une autre case oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,2 1,3 1,5 2,1 2,2 3,2 3,5 4,1 4,2 4,3 5,3"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : addition et soustraction > somme",
+		"point": null
+	}
+}
