@@ -1436,8 +1436,10 @@ const SYMETRIE_ERREURS_5: readonly string[] = [
 
 /** Lot d'écarts `ecarts-modeles-contenu` : contenu de modèles publiés corrigé en place ; V297 (`\textcolor`
  *  hors `$` dans la correction des variations 2 et 3 de `ec2ccb2b`), C70 (case `<…>` non reconnue dans le
- *  bloc scratch de `ee0bb30c`, remplacée par la case vide `<>`) ; rien d'autre ne change */
+ *  bloc scratch de `ee0bb30c`, remplacée par la case vide `<>`), V293 (`496f958d` : forme `(…)eˣ` exigée
+ *  par un motif, −(3x−1)eˣ n'est plus juste ; trois erreurs prévues par variation) ; rien d'autre ne change */
 const ECARTS_MODELES_CONTENU: readonly string[] = [
+	'496f958d-4733-45a2-be3c-243dc9f7dd66', // 1_SPE « Dériver un produit de fonction affine et d'exponentielle » (V293)
 	'ec2ccb2b-2b2e-49f2-b1b6-fbca9f6f4e77', // 1_SPE « Cours : comparer la dispersion de deux lois » (V297)
 	'ee0bb30c-5d44-4edb-9c64-6244751b0976' // 3 « Balayage : la condition d'arrêt de la boucle » (C70)
 ];
