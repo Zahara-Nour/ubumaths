@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-064"
+	},
+	"title": "Cours : vrai ou faux sur les médianes d'un triangle",
+	"description": "Vrai ou faux : la médiane passe par le milieu, n'est pas perpendiculaire, médiatrice et sommet, trois médianes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La médiane issue de $A$ du triangle $ABC$ passe par le milieu de $[BC]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : la médiane issue de $A$ joint $A$ au milieu du côté opposé $[BC]$."
+				]
+			},
+			"hint": "Relis la définition de la médiane."
+		},
+		{
+			"statement": "La médiane issue de $A$ du triangle $ABC$ est perpendiculaire à $(BC)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la **hauteur** issue de $A$ qui est perpendiculaire à $(BC)$.",
+					"La médiane va au milieu de $[BC]$ ; en général, elle n'est pas perpendiculaire à $(BC)$."
+				]
+			},
+			"hint": "Qu'est-ce qui définit une médiane : un milieu ou un angle droit ?"
+		},
+		{
+			"statement": "La médiatrice du côté $[BC]$ du triangle $ABC$ passe toujours par le sommet $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La médiatrice de $[BC]$ est perpendiculaire à $[BC]$ en son milieu.",
+					"Elle ne passe par $A$ que si $AB = AC$, c'est-à-dire si le triangle est isocèle en $A$."
+				]
+			},
+			"hint": "Quels points sont sur la médiatrice de $[BC]$ ?"
+		},
+		{
+			"statement": "Un triangle a trois médianes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}Il y a une médiane issue de chaque sommet : trois en tout."]
+			},
+			"hint": "Combien de sommets a un triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

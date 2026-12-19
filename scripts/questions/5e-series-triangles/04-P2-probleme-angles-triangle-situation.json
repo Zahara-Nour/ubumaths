@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-058"
+	},
+	"title": "Problème : les angles d'un triangle en situation",
+	"description": "Saisie : échelle contre un mur (triangle rectangle), pignon isocèle (angle au sommet) ; erreurs : angle plat, angle recopié, un seul angle à la base, triangle pris pour rectangle, somme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une échelle est posée contre un mur vertical, sur un sol horizontal. Elle fait avec le sol un angle de ${{a}}^\\circ$.\n\nQuel angle fait-elle avec le mur ?\n\n$\\text{angle} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "55..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:90-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-a}}",
+							"message": "Tu as retiré l'angle de 180°, comme pour un angle plat : le troisième angle du triangle est l'angle droit, qu'il faut retirer aussi.",
+							"label": "180 − a"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié l'angle au sol : les deux angles aigus d'un triangle rectangle font ensemble 90°.",
+							"label": "a recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le mur, le sol et l'échelle forment un triangle **rectangle** : l'angle entre le mur et le sol est droit.",
+					"Dans un triangle, la somme des trois angles vaut $180^\\circ$. Il reste $180 - 90 - {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:90-a}}}^\\circ$."
+				]
+			},
+			"hint": "Dessine le triangle formé par le mur, le sol et l'échelle : quels sont ses angles ?"
+		},
+		{
+			"statement": "Le pignon d'une maison est un triangle **isocèle** : ses deux pans de toit ont la même longueur. Chaque pan fait avec le plancher du grenier un angle de ${{p}}^\\circ$.\n\nQuel est l'angle au sommet du toit ?\n\n$\\text{angle} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "25..50"
+				}
+			],
+			"conditions": ["p!=30", "p!=45"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-2*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-p}}",
+							"message": "Tu n'as retiré qu'un angle à la base : les deux angles à la base sont égaux, il faut retirer les deux.",
+							"label": "180 − p"
+						},
+						{
+							"answer": "{{eval:90-p}}",
+							"message": "Tu as fait comme si le triangle était rectangle : il est isocèle, ses deux angles à la base sont égaux.",
+							"label": "90 − p"
+						},
+						{
+							"answer": "{{eval:2*p}}",
+							"message": "Tu as additionné les deux angles à la base : l'angle au sommet est ce qu'il reste de 180°.",
+							"label": "2p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est isocèle : ses deux angles à la base mesurent ${{p}}^\\circ$ chacun.",
+					"Dans un triangle, la somme des trois angles vaut $180^\\circ$. Angle au sommet : $180 - {{p}} - {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:180-2*p}}}^\\circ$."
+				]
+			},
+			"hint": "Combien d'angles mesurent ${{p}}^\\circ$ dans ce triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 22",
+			"variationIndex": 0,
+			"variables": {
+				"a": "68"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − a) : 125",
+			"variationIndex": 0,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'angle de 180°, comme pour un angle plat : le troisième angle du triangle est l'angle droit, qu'il faut retirer aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue (a recopié) : 55",
+			"variationIndex": 0,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'angle au sol : les deux angles aigus d'un triangle rectangle font ensemble 90°."
+			}
+		},
+		{
+			"description": "Réponse juste : 104",
+			"variationIndex": 1,
+			"variables": {
+				"p": "38"
+			},
+			"answers": ["104"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − p) : 155",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25"
+			},
+			"answers": ["155"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'un angle à la base : les deux angles à la base sont égaux, il faut retirer les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (90 − p) : 65",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si le triangle était rectangle : il est isocèle, ses deux angles à la base sont égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue (2p) : 50",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux angles à la base : l'angle au sommet est ce qu'il reste de 180°."
+			}
+		}
+	]
+}

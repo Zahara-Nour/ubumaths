@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-059"
+	},
+	"title": "Cours : vrai ou faux sur les données pour construire un triangle",
+	"description": "Vrai ou faux : deux côtés et l'angle compris, trois angles ne fixent pas la taille, trois longueurs impossibles, deux angles de somme > 180°",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si on connaît deux côtés d'un triangle et l'angle qu'ils forment, on peut construire ce triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On trace le premier côté, puis l'angle au rapporteur, et on reporte le second côté sur le côté de l'angle.",
+					"Il ne reste qu'à relier les extrémités."
+				]
+			},
+			"hint": "Essaie de faire la construction dans ta tête, étape par étape."
+		},
+		{
+			"statement": "Si on connaît les trois angles d'un triangle, $50^\\circ$, $60^\\circ$ et $70^\\circ$, on peut construire **un seul** triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les angles ne fixent pas la taille : on peut agrandir ou réduire le triangle sans changer ses angles.",
+					"Il faut connaître au moins une longueur."
+				]
+			},
+			"hint": "Un petit triangle et un grand triangle peuvent-ils avoir les mêmes angles ?"
+		},
+		{
+			"statement": "On peut construire un triangle dont les côtés mesurent ${{a}}$ cm, ${{b}}$ cm et ${{eval:a+b+d}}$ cm.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le plus long côté, ${{eval:a+b+d}}$ cm, est plus long que les deux autres réunis : ${{a}} + {{b}} = {{eval:a+b}}$ cm.",
+					"Les deux arcs de cercle ne se coupent pas : le triangle n'existe pas."
+				]
+			},
+			"hint": "Compare le plus long côté à la somme des deux autres."
+		},
+		{
+			"statement": "Si on connaît un côté d'un triangle et les deux angles à ses extrémités, $100^\\circ$ et $90^\\circ$, on peut construire ce triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$100^\\circ + 90^\\circ = 190^\\circ$ : c'est plus que $180^\\circ$.",
+					"Les deux autres côtés ne se rencontrent pas : le triangle n'existe pas."
+				]
+			},
+			"hint": "Additionne les deux angles connus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

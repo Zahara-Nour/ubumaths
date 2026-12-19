@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-062"
+	},
+	"title": "Cours : vrai ou faux sur les hauteurs d'un triangle",
+	"description": "Vrai ou faux : hauteur et milieu, perpendiculaire, concourantes, pas toujours à l'intérieur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La hauteur issue de $A$ du triangle $ABC$ passe toujours par le milieu de $[BC]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La hauteur issue de $A$ est perpendiculaire à $(BC)$ ; elle ne passe pas en général par le milieu de $[BC]$.",
+					"C'est la **médiane** issue de $A$ qui passe par le milieu de $[BC]$."
+				]
+			},
+			"hint": "Qu'est-ce qui définit une hauteur : un milieu ou un angle droit ?"
+		},
+		{
+			"statement": "La hauteur issue de $A$ du triangle $ABC$ est perpendiculaire à la droite $(BC)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : la hauteur issue de $A$ passe par $A$ et elle est perpendiculaire à $(BC)$."
+				]
+			},
+			"hint": "Relis la définition de la hauteur."
+		},
+		{
+			"statement": "Les trois hauteurs d'un triangle se coupent en un même point.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les trois hauteurs d'un triangle sont **concourantes** : elles passent par un même point."
+				]
+			},
+			"hint": "Trace les trois hauteurs d'un triangle à main levée."
+		},
+		{
+			"statement": "Une hauteur d'un triangle est toujours à l'intérieur du triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un triangle qui a un angle obtus, le pied de deux des hauteurs est sur le **prolongement** d'un côté : ces hauteurs sortent du triangle."
+				]
+			},
+			"hint": "Pense à un triangle qui a un angle obtus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

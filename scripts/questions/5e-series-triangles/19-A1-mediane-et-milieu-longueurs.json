@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-064"
+	},
+	"title": "Médiane et milieu : des longueurs",
+	"description": "Saisie : BM à partir de BC, BC à partir de BM (M milieu, médiane) ; erreurs : recopié, double ou moitié, BC − 1, triple",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$[AM]$ est la médiane issue de $A$ du triangle $ABC$, et $BC = {{eval:2*k}}$ cm.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 5.4\ngrille: non\ndescription: Un triangle ABC et sa médiane [AM], en bleu : M est le milieu de [BC], codé par deux traits égaux. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(5.5, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nM = point(4, 0, etiquette=\"bas\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nsegment(A, M, couleur=\"bleu\", epaisseur=2)\n```\n\n$BM = ?$ cm",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}",
+							"message": "Tu as recopié BC : M est le milieu de [BC], donc BM n'en est que la moitié.",
+							"label": "BC recopié"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Tu as doublé au lieu de partager : M est le milieu de [BC], donc BM est la moitié de BC.",
+							"label": "double"
+						},
+						{
+							"answer": "{{eval:2*k-1}}",
+							"message": "Tu as retiré 1 : pour trouver BM, on partage BC en deux longueurs égales.",
+							"label": "BC − 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AM]$ est la médiane issue de $A$ : $M$ est le **milieu** de $[BC]$.",
+					"$BM = BC \\div 2 = {{eval:2*k}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{k}}}$ cm."
+				]
+			},
+			"hint": "Où est le point $M$ sur le segment $[BC]$ ?"
+		},
+		{
+			"statement": "$[AM]$ est la médiane issue de $A$ du triangle $ABC$, et $BM = {{m}}$ cm.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 5.4\ngrille: non\ndescription: Un triangle ABC et sa médiane [AM], en bleu : M est le milieu de [BC], codé par deux traits égaux. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(5.5, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nM = point(4, 0, etiquette=\"bas\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nsegment(A, M, couleur=\"bleu\", epaisseur=2)\n```\n\n$BC = ?$ cm",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Tu as recopié BM : M est le milieu de [BC], donc BC = 2 × BM.",
+							"label": "BM recopié"
+						},
+						{
+							"answer": "{{eval:m/2}}",
+							"message": "Tu as partagé au lieu de doubler : BM n'est que la moitié de BC.",
+							"label": "moitié"
+						},
+						{
+							"answer": "{{eval:3*m}}",
+							"message": "BC est formé de deux longueurs égales à BM, pas de trois : BC = 2 × BM.",
+							"label": "triple"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est le milieu de $[BC]$ : $MC = BM = {{m}}$ cm.",
+					"$BC = BM + MC = {{m}} + {{m}} = \\textcolor{{{color:primary.0}}}{{{eval:2*m}}}$ cm."
+				]
+			},
+			"hint": "Où est le point $M$ sur le segment $[BC]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (BC recopié) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié BC : M est le milieu de [BC], donc BM n'en est que la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue (double) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé au lieu de partager : M est le milieu de [BC], donc BM est la moitié de BC."
+			}
+		},
+		{
+			"description": "Erreur prévue (BC − 1) : 5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré 1 : pour trouver BM, on partage BC en deux longueurs égales."
+			}
+		},
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (BM recopié) : 3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié BM : M est le milieu de [BC], donc BC = 2 × BM."
+			}
+		},
+		{
+			"description": "Erreur prévue (moitié) : 1.5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé au lieu de doubler : BM n'est que la moitié de BC."
+			}
+		},
+		{
+			"description": "Erreur prévue (triple) : 9",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "BC est formé de deux longueurs égales à BM, pas de trois : BC = 2 × BM."
+			}
+		}
+	]
+}
