@@ -77,9 +77,29 @@ const announce: DuelAnnouncer = async (duelId, event, payload) => {
 	annonces.push({ duelId, event, payload });
 };
 
-function actors(userId: string): DuelActors {
-	return { service, userId, announce };
+function actors(userId: string, now?: () => Date): DuelActors {
+	return { service, userId, announce, now };
 }
+
+/** Les clés exactes d'une vue de joueur avant la fin : une fuite sous un autre nom se verrait */
+const CLES_VUE = [
+	'kind',
+	'duelId',
+	'status',
+	'version',
+	'grid',
+	'me',
+	'opponentFirstName',
+	'turn',
+	'phase',
+	'pendingQuestion',
+	'exchanges',
+	'trap',
+	'mySecret',
+	'expiresAt',
+	'deadline',
+	'end'
+].sort();
 
 async function erreur(promesse: Promise<unknown>): Promise<DuelError> {
 	try {
@@ -284,6 +304,43 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			}
 		});
 
+		it('double envoi de « Rejoindre » : les deux rendent la partie', async () => {
+			await oublier(lea, tom);
+			const { duelId } = await createDuel(actors(lea));
+			const [a, b] = await Promise.all([
+				joinDuel(actors(tom), duelId),
+				joinDuel(actors(tom), duelId)
+			]);
+			expect(a.me).toBe(1);
+			expect(b.me).toBe(1);
+		});
+
+		it('3 parties en cours : une quatrième est refusée, avec un message clair', async () => {
+			await oublier(lea, tom, zoe);
+			for (let i = 0; i < 3; i++) {
+				const { duelId } = await createDuel(actors(lea));
+				await joinDuel(actors(tom), duelId);
+			}
+			const { duelId } = await createDuel(actors(zoe));
+			const e = await erreur(joinDuel(actors(tom), duelId));
+			expect(e.status).toBe(409);
+			expect(e.details.code).toBe('too_many_duels');
+			expect(e.message).toBe('Toi ou ton camarade avez déjà 3 parties en cours.');
+		});
+
+		it('la garde constate les 5 minutes : la fin est annoncée', async () => {
+			await oublier(lea, tom);
+			const { duelId: dormante } = await createDuel(actors(lea));
+			await joinDuel(actors(tom), dormante);
+			await service
+				.from('polonais_duels')
+				.update({ started_at: ilYA(7), last_move_at: ilYA(6) })
+				.eq('id', dormante);
+			annonces.length = 0;
+			await createDuel(actors(lea));
+			expect(annonces.map((a) => a.duelId)).toEqual([dormante]);
+		});
+
 		it('une invitation expirée ne se rejoint plus', async () => {
 			await oublier(lea);
 			const { duelId } = await createDuel(actors(lea));
@@ -382,6 +439,53 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			expect(apres.version).toBe(vue.version + 1);
 		});
 
+		it('un élève qui ne joue pas ne touche à rien : même refus qu’une partie inconnue', async () => {
+			const duelId = await duelEnCours();
+			const avant = (await readDuel(actors(lea), duelId)) as DuelView;
+			for (const intrus of [zoe, etranger]) {
+				for (const appel of [
+					() => playMove(actors(intrus), duelId, { type: 'resign', version: avant.version }),
+					() => setTrap(actors(intrus), duelId, [avant.grid[0]])
+				]) {
+					const e = await erreur(appel());
+					expect(e.status).toBe(404);
+					expect(e.message).toBe(INTROUVABLE);
+				}
+			}
+			const apres = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(apres.version).toBe(avant.version);
+			expect(apres.status).toBe('playing');
+			const { data } = await service
+				.from('polonais_duel_players')
+				.select('trap')
+				.eq('duel_id', duelId);
+			expect((data ?? []).map((r) => r.trap)).toEqual([[], []]);
+		});
+
+		it('un joueur qui perd son consentement passe en lecture seule', async () => {
+			const duelId = await duelEnCours();
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			const retrait = await service
+				.from('profiles')
+				.update({
+					consent_required: true,
+					consent_granted_at: null,
+					consent_grace_period_ends: ilYA(60)
+				})
+				.eq('id', lea);
+			expect(retrait.error).toBeNull();
+			try {
+				const coup = await erreur(
+					playMove(actors(lea), duelId, { type: 'ask', question: PAIR, version: vue.version })
+				);
+				expect(coup.status).toBe(403);
+				expect((await erreur(setTrap(actors(lea), duelId, [vue.grid[0]]))).status).toBe(403);
+				expect(((await readDuel(actors(lea), duelId)) as DuelView).version).toBe(vue.version);
+			} finally {
+				await service.from('profiles').update({ consent_required: false }).eq('id', lea);
+			}
+		});
+
 		it('chaque coup annonce un numéro de version, rien d’autre', async () => {
 			const duelId = await duelEnCours();
 			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
@@ -403,14 +507,14 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			expect(vueLea.mySecret).toBe(secretLea);
 			expect(vueTom.mySecret).toBe(secretTom);
 			for (const vue of [vueLea, vueTom]) {
-				expect(Object.keys(vue)).not.toContain('opponentSecret');
+				expect(Object.keys(vue).sort()).toEqual(CLES_VUE);
 				expect(vue.end).toBeNull();
-				expect(JSON.stringify(vue)).not.toContain('secrets');
 			}
 			const liste = await listMyDuels(actors(lea));
 			expect(liste).toHaveLength(1);
-			expect(Object.keys(liste[0])).not.toContain('opponentSecret');
-			expect(Object.keys(liste[0])).not.toContain('mySecret');
+			expect(Object.keys(liste[0]).sort()).toEqual(
+				['duelId', 'status', 'opponentFirstName', 'myTurn', 'expiresAt', 'deadline'].sort()
+			);
 		});
 	});
 
@@ -449,6 +553,44 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 
 			// Tom ne voit pas la trappe de Léa
 			expect(((await readDuel(actors(tom), duelId)) as DuelView).trap).toEqual([]);
+		});
+
+		it('une carte ajoutée après une réponse est datée de cet échange (bilan D4)', async () => {
+			const duelId = await duelEnCours();
+			const secretTom = await secretDe(duelId, 1);
+			let vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			vue = await playMove(actors(lea), duelId, {
+				type: 'ask',
+				question: PAIR,
+				version: vue.version
+			});
+			vue = await playMove(actors(tom), duelId, {
+				type: 'answer',
+				value: vraieReponse(secretTom, PAIR),
+				version: vue.version
+			});
+			// Une carte encore possible (même parité que le Polonais de Tom), et une éliminée
+			const possible = vue.grid.find((c) => c !== secretTom && c % 2 === secretTom % 2) as number;
+			const eliminee = vue.grid.find((c) => c % 2 !== secretTom % 2) as number;
+			vue = await setTrap(actors(lea), duelId, [possible, eliminee]);
+			expect(vue.trap).toEqual([
+				{ card: possible, afterExchange: 0 },
+				{ card: eliminee, afterExchange: 0 }
+			]);
+			const fin = await playMove(actors(lea), duelId, { type: 'resign', version: vue.version });
+			expect(fin.end?.wrongTraps).toEqual([
+				{
+					card: possible,
+					exchanges: [
+						{
+							asker: 0,
+							question: PAIR,
+							given: vraieReponse(secretTom, PAIR),
+							truth: vraieReponse(secretTom, PAIR)
+						}
+					]
+				}
+			]);
 		});
 
 		it('une carte hors de la grille est refusée', async () => {
@@ -529,19 +671,43 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			expect(vue.status).toBe('finished');
 			expect(vue.end).toMatchObject({ winner: 1, reason: 'timeout' });
 			expect(annonces).toEqual([{ duelId, event: 'moved', payload: { version: vue.version } }]);
+
+			// Une fin déjà constatée n'est jamais réannoncée
+			annonces.length = 0;
+			await readDuel(actors(lea), duelId);
+			await listMyDuels(actors(lea));
+			expect(annonces).toEqual([]);
 		});
 
-		it('un coup au-delà des 5 minutes est refusé, même sans relecture avant', async () => {
+		it('5 minutes sans répondre : celui qui devait répondre perd (D12)', async () => {
 			const duelId = await duelEnCours();
 			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			await playMove(actors(lea), duelId, { type: 'ask', question: PAIR, version: vue.version });
 			await service
 				.from('polonais_duels')
 				.update({ started_at: ilYA(7), last_move_at: ilYA(6) })
 				.eq('id', duelId);
+			const fin = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(fin.end).toMatchObject({ winner: 0, reason: 'timeout' });
+		});
+
+		it('un coup lu à temps mais écrit après les 5 minutes est refusé (stale)', async () => {
+			const duelId = await duelEnCours();
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			// La lecture se fait à temps (horloge de la base) ; l'écriture, 6 minutes plus tard
+			const plusTard = () => new Date(Date.now() + 6 * 60_000);
 			const e = await erreur(
-				playMove(actors(lea), duelId, { type: 'ask', question: PAIR, version: vue.version })
+				playMove(actors(lea, plusTard), duelId, {
+					type: 'ask',
+					question: PAIR,
+					version: vue.version
+				})
 			);
 			expect(e.status).toBe(409);
+			expect(e.details.code).toBe('stale');
+			const apres = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(apres.version).toBe(vue.version);
+			expect(apres.phase).toBe('asking');
 		});
 	});
 

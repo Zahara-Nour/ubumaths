@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 3b en cours (M1 à M4 validés)._
+_Mis à jour le 2026-12-19, lot 3b prêt (PR ouverte, non mergée)._
 
-- **État** : lots 1, 2, 3a mergés ; base du duel en prod. Lot 3b (API, annonceur, purge) en cours sur `feat/polonais-duel-api`.
-- **Prochaine action** : finir le lot 3b (voir « Lot 3b — plan »), revues `code-reviewer` + `security-auditor`, PR, `db:migrate` de la purge au merge. Puis lot 3c (page, bouton, liste).
-- **En attente de David** : rien.
-- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). La sauvegarde solo refuse tout état sans action possible (`isSoloPhase`). Le joueur n'est jamais reçu : il se déduit de la session.
+- **État** : lots 1, 2, 3a mergés ; base du duel en prod. Lot 3b (serveur du duel, purge de nuit) fait, revu, PR ouverte sur `feat/polonais-duel-api`.
+- **Prochaine action** : au go de David, merger la PR du lot 3b puis `db:migrate` (migration `20261219155650`) aussitôt. Ensuite, phase 0 courte du lot 3c (page, bouton, liste).
+- **En attente de David** : go pour merger et migrer. La migration n'efface rien en s'appliquant, mais efface chaque nuit les parties finies depuis 30 jours (D15). Pas de merge avant (règle « migration destructive »).
+- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Le joueur n'est jamais reçu : il se déduit de la session. La page devra relire la partie à chaque annonce `moved` et toutes les 30 s en attendant (D21). Une question s'envoie par sa **clé**.
 - **Worktree / branche** : `ubumaths-wt-qui-est-ce-api` · `feat/polonais-duel-api`.
 
 ---
@@ -244,3 +244,19 @@ Recommandations validées (« je valide ») :
 - Routes `src/routes/api/games/polonais-masque/duel/` : `+server.ts` (GET liste, POST créer), `[id]/+server.ts` (GET), `[id]/join`, `[id]/move`, `[id]/trap`. Élève seulement, consentement exigé pour écrire.
 - Annonceur : canal `polonais:<id>`, événement `moved`, `{ version }` seulement.
 - Tests : `tests/integration/polonais-duel-serveur.test.ts` (parcours, refus, absence du Polonais de l'autre), test de la purge de nuit.
+
+## Lot 3b — fait (2026-12-19)
+
+- **Serveur** `src/lib/server/polonais-masque/duel.ts` (créer, lire, rejoindre, jouer, trappe, mes défis), annonceur `announce.ts` (`moved` `{ version }`), routes `src/routes/api/games/polonais-masque/duel/**`, Zod `src/lib/server/validation/polonais-masque.ts`.
+- **Purge de nuit** : étape 6 de `run_cleanup_all()`, migration `20261219155650_polonais_effacement_nocturne.sql` (au lieu d'un cron Vercel). Personne ne gagne de lecture.
+- **Tests** : `tests/integration/polonais-duel-serveur.test.ts`, 28 verts ; le test de purge est rouge sans la migration ; le test « écrit après les 5 minutes » est rouge sans la garde `last_move_at` (mutation). Zod : 6 verts.
+- **Revues** : `code-reviewer` et `security-auditor`, rien de bloquant. Corrigé :
+  - double envoi de « Rejoindre » ;
+  - fins par la garde SQL désormais annoncées (le serveur constate les 5 min avant d'insérer) ;
+  - dates jamais avant le dernier coup (écart d'horloge app/base) ;
+  - question toujours canonique ;
+  - plafond de 500 échanges à l'écriture ;
+  - liste limitée aux parties ouvertes ;
+  - message de limite en rejoignant ;
+  - tests ajoutés : intrus, consentement retiré, réponse en retard, trappe datée, pas de réannonce, limite de 3.
+- **Limite connue, non corrigée** : une trappe écrite pendant le coup final de l'autre peut s'enregistrer juste après la fin. Elle ne change que le bilan du joueur lui-même.

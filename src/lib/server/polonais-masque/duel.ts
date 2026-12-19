@@ -59,6 +59,9 @@ import {
 	type WrongTrap
 } from '#lib/games/polonais-masque/referee.ts';
 import type { DuelAnnouncer } from '#lib/server/polonais-masque/announce.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+const logger = createServerLogger('server/polonais-masque/duel');
 
 // Types
 type Db = SupabaseClient<Database>;
@@ -72,6 +75,8 @@ export interface DuelActors {
 	announce: DuelAnnouncer;
 	/** Hasard injectable (tests) : réel dans [0, 1[ */
 	random?: () => number;
+	/** Horloge injectable (tests) */
+	now?: () => Date;
 }
 
 export type DuelStatus = 'waiting' | 'playing' | 'finished';
@@ -169,6 +174,8 @@ const MESSAGES = {
 	notStudent: 'Seuls les élèves jouent en duel.',
 	consent: 'Consentement parental requis pour jouer aux jeux. Voir avec l’enseignant.',
 	tooMany: 'Trop de parties en cours : 3 au plus par élève.',
+	tooManyJoin: 'Toi ou ton camarade avez déjà 3 parties en cours.',
+	tooLong: 'Plus de question possible : il faut deviner.',
 	stale: 'La partie a bougé : elle a été relue.',
 	notStarted: "La partie n'a pas encore commencé.",
 	gameOver: 'La partie est finie.',
@@ -441,12 +448,37 @@ async function openInvitationOf(actors: DuelActors): Promise<string | null> {
 }
 
 /** Traduit un refus de la garde d'inscription (messages sans accent) */
-function guardError(message: string, code: string | undefined): DuelError | null {
+function guardError(message: string, code: string | undefined, joining: boolean): DuelError | null {
 	if (code === '23505') return new DuelError(409, MESSAGES.full);
 	if (message.includes('polonais_other_school')) return new DuelError(404, MESSAGES.notFound);
 	if (message.includes('polonais_not_student')) return new DuelError(403, MESSAGES.notStudent);
-	if (message.includes('polonais_too_many_duels')) return new DuelError(409, MESSAGES.tooMany);
+	if (message.includes('polonais_too_many_duels')) {
+		// En rejoignant, la limite peut être celle du créateur : la garde ne dit pas laquelle
+		return new DuelError(409, joining ? MESSAGES.tooManyJoin : MESSAGES.tooMany, {
+			code: 'too_many_duels'
+		});
+	}
 	return null;
+}
+
+/**
+ * Constate les 5 minutes (D12) dans les parties en cours de ces élèves, avec
+ * annonce, avant que la garde de la base ne le fasse sans rien annoncer.
+ */
+async function settleDuelsOf(actors: DuelActors, studentIds: string[]): Promise<void> {
+	const { data, error } = await actors.service
+		.from('polonais_duel_players')
+		.select('duel_id, polonais_duels!inner(status)')
+		.in('student_id', studentIds)
+		.eq('polonais_duels.status', 'playing');
+	if (error) throw new Error(`[polonais] parties illisibles : ${error.message}`);
+	await settle(actors, [...new Set((data ?? []).map((d) => d.duel_id))]);
+}
+
+/** La plus tardive des deux dates : jamais avant ce que la base a déjà écrit */
+function notBefore(now: Date, iso: string | null): string {
+	if (!iso) return now.toISOString();
+	return new Date(Math.max(now.getTime(), new Date(iso).getTime())).toISOString();
 }
 
 /**
@@ -460,6 +492,7 @@ export async function createDuel(
 
 	const existing = await openInvitationOf(actors);
 	if (existing) return { duelId: existing, existing: true };
+	await settleDuelsOf(actors, [actors.userId]);
 
 	const random = actors.random ?? cryptoRandom;
 	const grid = drawGrid(random);
@@ -484,14 +517,19 @@ export async function createDuel(
 
 	if (secretsError || playerError) {
 		// Pas de partie sans créateur (les Polonais partent avec, CASCADE)
-		await actors.service.from('polonais_duels').delete().eq('id', duel.id);
+		const { error: deleteError } = await actors.service
+			.from('polonais_duels')
+			.delete()
+			.eq('id', duel.id);
+		// Échec : la partie sans créateur reste jusqu'à la purge de nuit (invitation expirée)
+		if (deleteError) logger.error('[polonais] partie orpheline :', deleteError);
 		const message = (secretsError ?? playerError)?.message ?? '';
 		// Deux demandes simultanées : la seconde retrouve l'invitation de la première
 		if (message.includes('polonais_one_invitation')) {
 			const again = await openInvitationOf(actors);
 			if (again) return { duelId: again, existing: true };
 		}
-		const known = guardError(message, (secretsError ?? playerError)?.code);
+		const known = guardError(message, (secretsError ?? playerError)?.code, false);
 		if (known) throw known;
 		throw new Error(`[polonais] invitation non créée : ${message}`);
 	}
@@ -560,11 +598,20 @@ export async function joinDuel(actors: DuelActors, duelId: string): Promise<Duel
 		throw new DuelError(410, MESSAGES.expired);
 	}
 
+	const creator = loaded.players.find((p) => p.player === 0);
+	await settleDuelsOf(actors, creator ? [actors.userId, creator.studentId] : [actors.userId]);
+
 	const { error } = await actors.service
 		.from('polonais_duel_players')
 		.insert({ duel_id: duelId, player: 1, student_id: actors.userId });
 	if (error) {
-		const known = guardError(error.message, error.code);
+		// Double envoi : la première demande l'a déjà fait entrer
+		const mine = await load(actors, duelId);
+		if (mine && playerOf(mine, actors.userId) !== null) {
+			const { loaded: fresh, me } = await loadAsPlayer(actors, duelId);
+			return view(actors, fresh, me);
+		}
+		const known = guardError(error.message, error.code, true);
 		if (known) throw known;
 		if (error.message.includes('polonais_invitation_closed')) {
 			// Fermée entre la lecture et l'insertion : prise, ou expirée
@@ -613,7 +660,9 @@ export async function playMove(
 		throw new DuelError(409, MESSAGES.stale, { code: 'stale' });
 	}
 
-	const now = new Date();
+	const now = actors.now?.() ?? new Date();
+	// Jamais avant le dernier coup ni le départ (horloges de l'app et de la base)
+	const at = notBefore(now, duel.last_move_at);
 	let update: Database['public']['Tables']['polonais_duels']['Update'];
 	if (move.type === 'resign') {
 		update = {
@@ -622,12 +671,16 @@ export async function playMove(
 			pending_question: null,
 			winner: other(me),
 			end_reason: 'resigned',
-			finished_at: now.toISOString()
+			finished_at: at
 		};
 	} else {
 		if (move.type === 'ask' && !questionFromKey(questionKey(move.question))) {
 			// Une question de la liste du pack seulement (D5), même si la route l'a vérifié
 			throw new DuelError(400, 'Question inconnue.', { code: 'unknown_question' });
+		}
+		// Au-delà, la partie deviendrait illisible (bornes de lecture)
+		if (move.type === 'ask' && loaded.exchanges.length >= MAX_EXCHANGES) {
+			throw new DuelError(409, MESSAGES.tooLong, { code: 'too_long' });
 		}
 		const state = gameState(loaded, await readSecrets(actors, duelId));
 		const result = applyMove(state, me, move);
@@ -643,7 +696,7 @@ export async function playMove(
 						status: 'finished',
 						winner: next.outcome.winner,
 						end_reason: next.outcome.reason,
-						finished_at: now.toISOString()
+						finished_at: at
 					}
 				: {})
 		};
@@ -651,7 +704,7 @@ export async function playMove(
 
 	const { data: written, error } = await actors.service
 		.from('polonais_duels')
-		.update({ ...update, version: duel.version + 1, last_move_at: now.toISOString() })
+		.update({ ...update, version: duel.version + 1, last_move_at: at })
 		.eq('id', duelId)
 		.eq('status', 'playing')
 		.eq('version', duel.version)
@@ -677,8 +730,11 @@ function applyMove(
 	move: Exclude<DuelMove, { type: 'resign' }>
 ): MoveResult {
 	switch (move.type) {
-		case 'ask':
-			return ask(state, me, move.question);
+		case 'ask': {
+			// Toujours la question de la liste, jamais l'objet reçu
+			const listed = questionFromKey(questionKey(move.question));
+			return listed ? ask(state, me, listed) : { ok: false, error: 'wrong_phase' };
+		}
 		case 'answer':
 			return answer(state, me, move.value);
 		case 'end_turn':
@@ -723,6 +779,8 @@ export async function setTrap(
 
 	const { data: written, error } = await actors.service
 		.from('polonais_duel_players')
+		// Limite connue : une fin concurrente (devinette de l'autre) peut précéder cette
+		// écriture ; seule la trappe du joueur change, le bilan la relit tel quel.
 		.update({ trap: toJson(state.trap[me]) })
 		.eq('duel_id', duelId)
 		.eq('player', me)
@@ -738,10 +796,12 @@ export async function setTrap(
 
 /** « Tes défis en cours » (D20) : l'invitation ouverte et les parties en cours */
 export async function listMyDuels(actors: DuelActors): Promise<DuelSummary[]> {
+	// Seulement les parties ouvertes : les finies (gardées 30 jours) n'allongent pas la requête
 	const { data: mine, error } = await actors.service
 		.from('polonais_duel_players')
-		.select('duel_id, player')
-		.eq('student_id', actors.userId);
+		.select('duel_id, player, polonais_duels!inner(status)')
+		.eq('student_id', actors.userId)
+		.in('polonais_duels.status', ['waiting', 'playing']);
 	if (error) throw new Error(`[polonais] parties illisibles : ${error.message}`);
 	const ids = (mine ?? []).map((m) => m.duel_id);
 	if (ids.length === 0) return [];
