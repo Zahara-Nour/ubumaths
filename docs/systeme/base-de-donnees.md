@@ -1360,7 +1360,7 @@ La garde `polonais_duel_player_guard` (avant insertion d'un joueur, même par le
 consultatif par élève) refuse un compte qui n'est pas élève (`polonais_not_student`), un élève
 d'une autre école ou sans école (`polonais_other_school`, ADR 0002), une invitation commencée ou
 expirée (`polonais_invitation_closed`), une seconde invitation ouverte (`polonais_one_invitation`)
-et une 4e partie en cours (`polonais_too_many_duels`). Fonctions réservées à service_role :
+et une 4e partie en cours (`polonais_too_many_duels`), comptée pour l'élève **et**, quand il rejoint, pour le créateur. L'arrivée du joueur 1 démarre la partie dans la même transaction (`polonais_duel_start_on_join`) ; l'élève, la partie, la place et l'école d'une ligne ne changent plus ensuite, même par le serveur (`polonais_duel_identity_frozen`). Fonctions réservées à service_role :
 `polonais_duels_settle(ids)` termine les parties sans coup depuis 5 minutes (perd celui qui devait
 jouer ; la garde l'appelle avant de compter) et `polonais_duels_purge()` efface les parties finies
 depuis 30 jours et les invitations expirées. Question d'accès tranchée par David le 2026-12-19.
