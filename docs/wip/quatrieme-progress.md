@@ -168,8 +168,8 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 2   | Multiplier des fractions      | ✅ 15    | `series-4e-fractions`       |
 | 3   | Translation                   | ✅ 13    | `series-4e-translation`     |
 | 4   | Inverse et division           | ✅ 14    | `series-4e-inverse`         |
-| 5   | Puissances                    | en cours | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | à faire  | `series-4e-programmes`      |
+| 5   | Puissances                    | ✅ 12    | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | en cours | `series-4e-programmes`      |
 | 7   | Pythagore et racine carrée    | à faire  | `series-4e-pythagore`       |
 | 8   | Développer et factoriser      | à faire  | `series-4e-calcul-litteral` |
 | 9   | Statistiques                  | à faire  | `series-4e-statistiques`    |

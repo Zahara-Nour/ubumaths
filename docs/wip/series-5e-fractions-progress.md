@@ -4,18 +4,15 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : lot (#4325) et rangement + fichier des séries (#4327) mergés. 21 brouillons créés en prod. Migration
-  `20261219193808_questions_5_series_fractions_rangement_tags` sur `main` (test rouge sans, audit sans bloquant ;
-  `db push --dry-run` : elle seule).
-- **Prochaine action** : (migration appliquée, rangement vérifié en prod) relecture des 21 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` ; puis `publier-lot` et `update-published-questions --lot fractions-erreurs-5`
-  par David ; puis `creer-series-chapitre --publier` (fichier `scripts/series/chapitres/5-fractions.json`, essai local
-  avant) dans un worktree `series-5e-fractions-fichier`.
-- **En attente de David** : relecture des 21 brouillons (`/dev/modeles?noeud=5&statut=draft`, les seuls brouillons
-  de 5e), validation 4.
-- **Pièges** : simulation des séries avant publication = 39 refus « pas publié (draft) », attendus. `eae76a51` ×2 sur
-  sa seule variation 1 (composition validée), accepté par l'appli.
-- **Worktree** : aucun (les deux retirés par `pr:merger`).
+- **État** : relecture validée (« je valide »), 21 modèles publiés par David (21/21). Essai local des séries OK ;
+  simulation contre la prod : 15 séries prêtes, 0 chapitre lié.
+- **Prochaine action** : après les deux écritures de David, vérifier en prod (erreurs prévues des 4, 15 séries
+  rattachées), commiter `5-fractions.json` avec ses ids, PR, merge ; cocher le ch. 7 dans `cinquieme-progress.md` ;
+  archiver le journal.
+- **En attente de David** : `update-published-questions --lot fractions-erreurs-5 --publier` (dépôt principal) et
+  `creer-series-chapitre --publier` (worktree `series-5e-fractions-fichier`, chemins absolus).
+- **Pièges** : `eae76a51` ×2 sur sa seule variation 1 (composition validée), accepté par l'appli.
+- **Worktree** : `../ubumaths-wt-series-5e-fractions-fichier` (branche `feat/series-5e-fractions-fichier`).
 
 ---
 
@@ -228,3 +225,12 @@ Phase 0 du lot : oui ? Recommandation : oui.
   104 items. Simulation : seulement les refus « pas publié » des 21 brouillons.
 - Question d'accès : David, « oui » (personne ne gagne d'accès). `db:migrate` lancé par David : la migration seule
   appliquée. Prod : 12 modèles sous « ordre » (5-025), 9 sous « addition et soustraction » (5-026, 5-123, 5-027).
+
+## Publication et essai local des séries (2026-12-19)
+
+- Relecture : « je valide » (David). `publier-lot --publier` par David : 21/21 publiés.
+- Essai local : modèle « Fractions 5e (essai) » `5e5e0000-…-0061`, chapitre `…-0062` de 6B West Bay, Préparation
+  `…-0063` ; 21 brouillons locaux publiés en SQL ; 5 empruntés absents en local ôtés de la copie (ec3a7e7d, ed1681f3,
+  fabab9f8, c848b5a4, 8a1aa881). 15 enregistrées, rattachées, publiées ; relance : 0 écrit. Capture prof (`--ordi`) :
+  Préparation dans sa section, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- Simulation contre la prod : 15 séries prêtes.

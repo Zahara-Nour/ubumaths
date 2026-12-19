@@ -18,6 +18,76 @@ _Vérifié le 2026-12-08._
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Les pages de Chiphre sont construites avec des briques communes : listes déroulantes, cases à
+cocher, boutons, fenêtres de confirmation, messages qui s'affichent un instant en haut de l'écran,
+bouton de retour, éditeur de texte. Cette page dit quelle brique prendre et comment s'en servir,
+pour que tout le site se ressemble et se comporte de la même façon. Une liste déroulante a le même
+aspect partout et se touche facilement au doigt ; un bouton de retour mène toujours à la page
+parente.
+
+Exemple : un professeur ouvre une série depuis la liste de ses séries. En haut, au-dessus du titre,
+un lien « Retour aux séries » le ramène à cette liste. Le lien mène au même endroit s'il a ouvert la
+série dans un nouvel onglet, s'il a rechargé la page ou si on lui a envoyé l'adresse. Le libellé dit
+où il mène avant qu'il clique.
+
+<!-- capture: /dashboard/teacher/srs/decks/create compte=prof zone="main div.mb-6" -->
+
+![Le haut de la page « Créer un deck SRS » du prof : le lien « Retour aux decks » sur sa propre ligne, au-dessus du titre](images/composants-ui-bouton-retour.webp)
+
+### Comment s'en servir
+
+**Prof, élève, parent** : rien à faire, c'est la cohérence de l'écran. Quelques réglages
+s'offrent à tous dans le bandeau du haut : le mode sombre et la taille du texte, réglable de 75 % à
+150 % par crans de 12,5 %. Les messages brefs (« Évaluation créée », une erreur) s'empilent jusqu'à
+cinq sur ordinateur ; sur téléphone, seul le plus récent reste visible.
+
+**Le bouton de retour, selon la page** :
+
+- une page qu'on ouvre depuis le menu du site, ou une page « carrefour » (une liste, un outil) : pas
+  de bouton de retour, le menu joue ce rôle ;
+- une page qu'on ouvre depuis une autre (le détail d'une série, sa modification, ses résultats) :
+  « Retour à… » ou « Retour aux… » suivi du nom de la page parente, jamais « Retour » seul ;
+- une page où l'élève est en pleine activité (contrôle, révision, combat) : « Quitter ». Quitter un
+  contrôle noté demande confirmation : les réponses tapées sont perdues et le chrono d'une course
+  continue de tourner ;
+- une page qui a des modifications non enregistrées demande aussi confirmation avant de partir.
+
+**Claude** : prendre les briques de cette page plutôt que les éléments bruts du navigateur ou ceux
+de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse de la page, jamais
+« revenir à la page précédente ».
+
+### Les décisions et pourquoi
+
+- **Une liste déroulante et une case à cocher maison** (depuis le 2025-10-27 pour les listes) : la
+  liste de la bibliothèque d'origine s'affichait mal quand le serveur prépare la page, et les
+  éléments bruts du navigateur n'ont ni le style du site ni la taille au doigt. Les deux briques
+  maison font 44 pixels de haut sur un écran tactile.
+- **Un bouton de retour qui mène à la page parente, pas à la page précédente** (règle tranchée par
+  David le 2026-10-11) : la destination écrite dans le lien reste la même après un lien partagé, un
+  nouvel onglet ou un rechargement, et le libellé peut l'annoncer. Revenir là où on était, c'est le
+  rôle du bouton retour du navigateur ; ce lien ne le double pas. Une page qui a deux parents
+  possibles le dit dans son adresse (un exercice ouvert depuis une fiche ramène à la fiche). Une
+  garde refuse « revenir à la page précédente » partout, sauf sur la page d'erreur, qui ne connaît
+  pas de page parente.
+- **Le bouton de retour au-dessus du titre, sur sa propre ligne** : le titre reste aligné avec le
+  contenu et rien ne déborde sur téléphone.
+- **Les rubriques éditoriales gardent leur lien de retour** (le Shtam, le Cabinet Noir de
+  Turingrad) : il mène à la page parente et dit où il va, seul son style diffère, par choix.
+- **Les croix de fermeture se lisent « Fermer »** pour les lecteurs d'écran (avant, « Close ») ;
+  celle du menu au téléphone se touche sur 44 pixels, au lieu de 16 auparavant.
+
+### Ce qu'on pourrait améliorer
+
+- **La règle des listes déroulantes et des cases à cocher n'a pas de garde** : une quinzaine
+  d'écrans en gardent de brutes (tableau blanc, énigmes, import et export d'exercices, notifications,
+  rédaction d'un message, plusieurs pages d'administration, création d'un deck de révision, accueil
+  du prof). Elles sont inscrites au registre des écarts ; une garde comme celle du bouton de retour
+  empêcherait d'en ajouter.
+
 ## MySelect — sélecteurs (OBLIGATOIRE)
 
 **Règle n°2** : toujours `MySelect` — jamais `<select>` natif, jamais `import * as Select from '#lib/components/ui/select'`.
