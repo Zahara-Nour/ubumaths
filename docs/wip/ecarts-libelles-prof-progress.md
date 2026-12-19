@@ -1,17 +1,17 @@
 ---
 title: Lot d'écarts libelles-prof — journal
 date: 2026-12-19
-status: phase 0 validée, corrections en cours
+status: PR ouverte
 ---
 
 # Lot `libelles-prof`
 
 ## Reprendre ici
 
-- **État** : les 7 écarts (V289, V303, V304, V321, V324, V329, V333) vérifiés le 2026-12-19 : tous encore présents dans le code. Phase 0 validée par David (2026-12-19), corrections en cours.
-- **Prochaine action** : corriger selon § Phase 0, une seule PR.
+- **État** : les 7 écarts corrigés dans une seule PR (branche `fix/ecarts-libelles-prof`). Tests, `check:incremental`, `types:cliquet`, garde de doc : verts ; `code-reviewer` (Sonnet) : rien de bloquant ; rendu vu avec `pnpm voir` (accueil prof, tâches planifiées, erreurs, modération, cahier de texte).
+- **Prochaine action** : PR verte → merger, puis clore le lot (barrer V289 V303 V304 V321 V324 V329 V333 au registre, `fait (#PR, date)` dans `ecarts-lots.md`, archiver ce journal).
 - **En attente de David** : rien.
-- **Pièges** : `lore.nav.dashboard` (« Mon Cabinet ») et `lore.entities.class` (« Bataillon ») sont partagés avec l'élève : ne changer que les usages prof/admin. `src/lib/config/__tests__/dashboard-nav.test.ts` asserte les libellés anglais de la nav admin (l. 161) : le mettre à jour avec.
+- **Pièges** : `{#if}` suivi d'un saut de ligne mange l'espace devant le texte : écrire `{' - '}`. `VariationEditor.svelte` garde des textes sans accents (hors lot, cité dans `docs/systeme/exercices.md`).
 - **Worktree** : `../ubumaths-wt-ecarts-libelles-prof`, branche `fix/ecarts-libelles-prof`.
 
 ## Vérification des écarts (2026-12-19)
@@ -36,3 +36,14 @@ Accents manquants : corrigés sans question. Choix de mots **validés par David 
 4. Accueil du prof : « Mon Bataillon », « Actions rapides — Galopins », « Paquets de révision espacée », « Affichage : élèves réels / de test », liste des classes en `MySelect`.
 5. Admin : menu Écoles, Utilisateurs, Cartes VIP, Signalements de bugs, Tâches planifiées, Débogage, Réglages ; « Tableau de bord de l'administrateur », « Suivi des erreurs », « Tâches planifiées », « Rafraîchir toutes les 2 min », « La tâche sera lancée », gravités Haute / Moyenne / Faible et Avertissement / Erreur, « Navigateur (JS) ».
 6. Noms des tâches planifiées : table de libellés en français (choix a).
+
+## Fait (2026-12-19)
+
+- V289 : tableau de progression accentué ; « Cahier de texte » partout ; page « Mes cours » ; espace rétabli entre la classe et son niveau (`{' - '}`, trois pages du cahier).
+- V303 : nav admin en français ; « Accueil » chez le prof et l'admin (test) ; « Mon Bataillon », « Actions rapides — », « Paquets de révision espacée », `MySelect` pour la classe ; « Tableau de bord de l'administrateur » ; mode test « élèves ».
+- V304 : en-tête de la Modération accentué ; titre « Gestion » dans l'onglet ; colonne « Statut ».
+- V321 : gravités par `BUG_REPORT_SEVERITY_LABELS` et par les libellés du filtre ; « Suivi des erreurs » ; « Navigateur (JS) ».
+- V324 : formulaire d'exercice accentué (et messages d'erreur du slug, descriptions des cartes).
+- V329 : page « Tâches planifiées » en français ; `cronJobLabel` (test `src/lib/config/__tests__/cron-jobs.test.ts`).
+- V333 : journal d'un élève accentué.
+- Doc : 10 docs de `docs/systeme/` remises d'accord.
