@@ -13,6 +13,69 @@ verifie: 2026-12-08
 > une alerte. Le premier passage sur les journaux Vercel en a révélé trois
 > autres en quatre minutes. Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment savoir ce qui casse sur le site en ligne, alors que rien ne prévient tout
+seul. Beaucoup de pannes ne font aucun bruit : une page refuse une donnée sans afficher
+d'erreur, ou l'erreur est notée dans un journal que personne ne lit. Le 2026-09-15, trois pannes
+ont été découvertes par hasard ; un premier coup d'œil aux erreurs relevées par l'hébergeur du
+site (Vercel) en a trouvé trois autres en quatre minutes.
+
+Trois filets existent aujourd'hui :
+
+- **chaque matin** (6 h UTC), une vérification automatique ouvre les pages publiques comme le
+  ferait un visiteur ; si l'une ne répond pas, elle ouvre un ticket sur GitHub, et le referme
+  d'elle-même quand tout revient ;
+- **les erreurs non rattrapées** du site sont rangées dans une table, lisible sur la page
+  d'administration des erreurs ;
+- **le relevé des erreurs de Vercel**, qui regroupe les erreurs des 7 derniers jours, avec le
+  nombre d'utilisateurs touchés : celui-là, il faut aller le lire.
+
+Exemple : le classement des jeux renvoyait une erreur depuis le 6 septembre ; personne ne
+l'avait vu avant le relevé du 15. La page lançait sa demande avant d'avoir vérifié que la
+personne était connectée.
+
+### Comment s'en servir
+
+**David** :
+
+- peut lire lui-même le relevé dans le tableau de bord de Vercel (Observability → Errors) ;
+- tranche les questions d'accès qu'une erreur soulève (faut-il qu'une page publique lise telle
+  donnée ?) : ce sont des choix de produit, pas de code.
+
+**Claude** :
+
+- lit le relevé de Vercel en session, après chaque mise à jour de la base de production et au
+  début d'une session de travail sur la prod : c'est là qu'on casse le plus ;
+- trie ce qui remonte : une donnée simplement absente n'est pas une panne ; les adresses
+  bizarres (`/.netrc`, `/config.json`) sont des robots qui balaient le site, à ignorer ;
+- ne conclut jamais d'un journal vide que tout va bien.
+
+### Les décisions et pourquoi
+
+- **Un journal vide ne prouve rien** : le 2026-09-15, le marché était cassé pour toute carte
+  réelle, et le journal était vide, simplement parce qu'aucun élève ne l'avait ouvert depuis le
+  changement.
+- **Ne jamais rendre un accès aux visiteurs non connectés pour faire taire une erreur** : c'est
+  ce qu'avait corrigé l'audit de sécurité d'août. La page publique qui butait sur les profils a
+  perdu ce besoin plutôt que d'obtenir l'accès.
+- **Un rituel plutôt qu'une automatisation** : les tâches automatiques de claude.ai n'ont pas
+  accès au relevé de Vercel (vérifié quatre fois le 2026-06-14), et l'outil en ligne de
+  commande de Vercel ne voit pas les mêmes erreurs (« rien trouvé » là où le relevé en montrait
+  14 groupes). Un script bâti dessus annoncerait « aucune erreur » à tort : pire que rien.
+
+### Ce qu'on pourrait améliorer
+
+- **Le relevé ne garde que 7 jours** et rien n'est archivé : une panne corrigée il y a huit
+  jours est invisible, une panne vieille de trois semaines ne montre que sa dernière semaine.
+- **Le rituel ne tient qu'à la mémoire de la session** : aucun rappel ne le déclenche.
+- **Les douze autres pages protégées qui interrogent la base** ont été vérifiées une à une le
+  2026-09-15, plus depuis : une page neuve pourrait refaire l'erreur du classement des jeux.
+- **Les limites des outils de Vercel** (CLI, relevé) n'ont pas été remesurées depuis
+  septembre ; elles dépendent de leurs versions.
+
 ## Le problème, en une phrase
 
 **Rien ne prévient.** Les tests d'intégration ne tournent en CI que la nuit et
