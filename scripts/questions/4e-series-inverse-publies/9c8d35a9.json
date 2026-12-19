@@ -1,0 +1,83 @@
+{
+	"id": "9c8d35a9-bc07-48e6-b58e-5cf86a43b776",
+	"title": "Calculer un quotient",
+	"description": "Division par un entier, avec fraction",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{a}}}{{{eval:b*c}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}/b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{\\dfrac{{{a}}}{{{c}}}}{\\textcolor{{{color:primary.0}}}{{{b}}}} &= \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\div \\dfrac{{{b}}}{1}} \\\\ &= \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\times \\dfrac{1}{{{b}}}} \\\\ &= \\dfrac{{{a}} \\times 1}{{{c}} \\times {{b}}}  \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{4}{81}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2"
+			},
+			"description": "bornes basses",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{36}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "numérateur multiplié",
+			"variationIndex": 0
+		}
+	]
+}

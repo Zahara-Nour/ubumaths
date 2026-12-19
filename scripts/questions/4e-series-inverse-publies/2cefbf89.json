@@ -1,0 +1,90 @@
+{
+	"id": "2cefbf89-44a7-406b-83e2-e9d7f793c08e",
+	"title": "Calculer un quotient",
+	"description": "Pas de simplification",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b}}}{{{eval:c*d}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}/{d/b}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{\\dfrac{{{a}}}{{{c}}}}{\\textcolor{{{color:primary.0}}}{\\dfrac{{{d}}}{{{b}}}}} &= \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\times \\dfrac{{{b}}}{{{d}}}} \\\\ &= \\dfrac{{{a}} \\times {{b}}}{{{c}} \\times {{d}}}  \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{18}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{81}{64}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8",
+				"d": "8"
+			},
+			"description": "bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{15}{30}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "oubli de l’inverse",
+			"variationIndex": 0
+		}
+	]
+}

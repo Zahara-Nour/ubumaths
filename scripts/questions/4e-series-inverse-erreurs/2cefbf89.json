@@ -1,0 +1,152 @@
+{
+	"id": "2cefbf89-44a7-406b-83e2-e9d7f793c08e",
+	"title": "Calculer un quotient",
+	"description": "Pas de simplification",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b}}}{{{eval:c*d}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:b*c}}}{{{eval:a*d}}}",
+							"message": "Tu as renversé la première fraction : diviser par une fraction, c'est multiplier par l'inverse de la seconde.",
+							"label": "Première fraction renversée"
+						},
+						{
+							"answer": "{{if:a*d!=b*c|\\frac{{{eval:a*d}}}{{{eval:b*c}}}|\\frac{{{eval:b*c}}}{{{eval:a*d}}}}}",
+							"message": "{{if:a*d!=b*c|Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.|Tu as renversé la première fraction : diviser par une fraction, c'est multiplier par l'inverse de la seconde.}}",
+							"label": "Sans renverser"
+						},
+						{
+							"answer": "\\frac{{{eval:c*d}}}{{{eval:a*b}}}",
+							"message": "Tu as renversé les deux fractions : seule la fraction par laquelle on divise se renverse.",
+							"label": "Les deux renversées"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}/{d/b}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{\\dfrac{{{a}}}{{{c}}}}{\\textcolor{{{color:primary.0}}}{\\dfrac{{{d}}}{{{b}}}}} &= \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\times \\dfrac{{{b}}}{{{d}}}} \\\\ &= \\dfrac{{{a}} \\times {{b}}}{{{c}} \\times {{d}}}  \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{18}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{81}{64}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8",
+				"d": "8"
+			},
+			"description": "bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{15}{30}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "oubli de l’inverse",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : première fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la première fraction : diviser par une fraction, c'est multiplier par l'inverse de la seconde."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{21}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : les deux renversées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{35}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé les deux fractions : seule la fraction par laquelle on divise se renverse."
+			}
+		}
+	]
+}

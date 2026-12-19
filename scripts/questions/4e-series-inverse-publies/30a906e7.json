@@ -1,0 +1,105 @@
+{
+	"id": "30a906e7-b128-437c-9cc8-55361a50db36",
+	"title": "Calculer un quotient",
+	"description": "Pas de simplification, avec le symbole de la division",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b}}}{{{eval:c*d}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}:{d/b}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\div \\dfrac{{{d}}}{{{b}}}} &= \\dfrac{{{a}}}{{{c}}} \\textcolor{{{color:primary.0}}}{\\times \\dfrac{{{b}}}{{{d}}}} \\\\ &= \\dfrac{{{a}} \\times {{b}}}{{{c}} \\times {{d}}}  \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{54}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{81}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "9",
+				"d": "9"
+			},
+			"description": "bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{45}{30}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "oubli de l’inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9\\times6}{5\\times5}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "calcul non effectué",
+			"variationIndex": 0
+		}
+	]
+}
