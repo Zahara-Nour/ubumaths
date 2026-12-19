@@ -2,20 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : relecture validée, publication attendue ; fichier des séries prêt et essayé._
+_Mis à jour le 2026-12-19 : chantier clos._
 
-- **État** : David a validé la relecture des 12 brouillons ; simulation `publier-lot` : 12 passent. Fichier des
-  séries `scripts/series/chapitres/4-programmes.json` (16 séries, 91 items dont 4 cartes) écrit et commité sur la
-  branche `feat/series-4e-programmes-fichier` ; essai local fait (modèle « Programmes de calcul 4e (essai) »,
-  `4e4e0000-…-0006`, chapitre `…-0007` : 16 séries enregistrées, rattachées, publiées ; relance sans écriture ;
-  capture côté prof sans erreur) · **Prochaine action** : quand les 12 sont publiés, simulation contre la prod, puis
-  `--publier` par David, vérification, PR, merge · **En attente de David** : `publier-lot.ts --dir
-scripts/questions/4e-series-programmes --publier` depuis le dépôt principal · **Worktree / branche** :
-  `../ubumaths-wt-series-4e-programmes-fichier`, `feat/series-4e-programmes-fichier`.
+- **État** : clos. 12 modèles neufs publiés, 7 publiés complétés (erreurs prévues), 16 séries en prod
+  (`scripts/series/chapitres/4-programmes.json`, PR #4339) · **Prochaine action** : aucune · **En attente de
+  David** : rien (proposition faite pour la Préparation « Fonction » de 3e) · **Worktree / branche** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 6 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 6 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-19)
 
@@ -47,7 +42,7 @@ Toutes les specs vertes. Choix (v2 de `15dd2a0f`, v3 d'`edcc194a`, v4 de `cb545b
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-4e-programmes-composition.py`](questions/series-4e-programmes-composition.py).
+Données : [`questions/series-4e-programmes-composition.py`](../../wip/questions/series-4e-programmes-composition.py).
 Page unique : https://claude.ai/artifact/QGokenfALQVmL6VT2Vog7S (découpage et composition en tête, puis les 14
 modèles publiés retenus).
 
@@ -157,3 +152,5 @@ ajouter ? ») ; rangement : tout sous « Généralités sur les fonctions ».
   (vérifié en prod) ; relecture demandée.
 - 2026-12-19 : relecture validée (« je valide ») ; simulation de publication verte ; fichier des séries généré
   (`questions/series-4e-programmes-fichier.py`) et essayé en local.
+- 2026-12-19 : 12 modèles publiés par David ; 16 séries écrites en prod par David (`creer-series-chapitre
+--publier`), vérifiées (partie, groupe, notion, rattachement) ; PR #4339 mergée. Chantier clos, journal archivé.

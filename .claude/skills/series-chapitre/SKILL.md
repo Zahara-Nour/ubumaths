@@ -493,6 +493,15 @@ Pièges propres à ces modèles :
   fichier si la composition validée la demande (Fractions de 5e, 2026-12-19).
 - `git pull` du dépôt principal qui répond « unable to update local ref » puis « Cannot rebase onto multiple branches » :
   fetch d'une autre session au même moment ; attendre quelques secondes et relancer, sans rien toucher d'autre.
+- Erreurs prévues gardées qui se replient **l'une sur l'autre** (case c² d'un tableau : « 2c » gardée par `c!=2`
+  replie sur « 4c », gardée par `c!=4`, qui replie sur « 2c ») : un générateur qui construit le repli récursivement
+  boucle. Replier sur la réponse **brute** de l'autre erreur, et vérifier sur tous les tirages que le repli ne tombe
+  pas sur la bonne réponse (Programmes de calcul de 4e, 2026-12-19).
+- Question posée « Faut-il aussi … ? Je recommande non » et réponse « oui » d'un bloc : la lire à la lettre (on le
+  fait), et l'écrire au journal ; poser plutôt la question dans le sens de la recommandation.
+- Journal modifié dans le dépôt principal puis commit refusé (« main a n commit(s) de retard ») : une autre session
+  peut remettre `main` à jour à ce moment et la modification disparaît en silence. Commiter juste après l'édition,
+  et vérifier (`grep` d'une ligne neuve dans `origin/main`) avant de dire « poussé ».
 
 ## 5. Le fichier des séries
 
