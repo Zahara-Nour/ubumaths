@@ -92,8 +92,12 @@
 	/** Nom d'un élève ; en projection, son numéro de page (sinon sa ligne), jamais son nom */
 	function displayName(flag: FlagListItem): string {
 		if (anonymized) {
-			const idx = data?.flags.findIndex((f) => f.id === flag.id) ?? 0;
-			return projectionName(projectionNumbers, flag.student.id, Math.max(idx, 0));
+			if (projectionNumbers) return projectionName(projectionNumbers, flag.student.id, 0);
+			// Bloc monté seul : la place de la ligne ; drapeau sorti de la liste → sans numéro
+			const idx = data?.flags.findIndex((f) => f.id === flag.id) ?? -1;
+			return idx < 0
+				? `${lore.entities.student} ?`
+				: projectionName(undefined, flag.student.id, idx);
 		}
 		const fn = flag.student.first_name?.trim() ?? '';
 		const ln = flag.student.last_name?.trim() ?? '';

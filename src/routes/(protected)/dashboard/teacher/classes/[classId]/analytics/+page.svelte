@@ -96,10 +96,13 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<!-- Export vers l'ENT : action de fin de trimestre, sa place est ici (là où
 				 vivent les données) plutôt que dans le menu principal. -->
-			<Button variant="outline" size="sm" href="/dashboard/teacher/competences/export">
-				<Download class="mr-2 h-4 w-4" />
-				Exporter les compétences
-			</Button>
+			<!-- Pas en projection : la page d'export affiche les vrais noms (V298) -->
+			{#if !anonymized}
+				<Button variant="outline" size="sm" href="/dashboard/teacher/competences/export">
+					<Download class="mr-2 h-4 w-4" />
+					Exporter les compétences
+				</Button>
+			{/if}
 			<Button
 				variant="outline"
 				size="sm"
