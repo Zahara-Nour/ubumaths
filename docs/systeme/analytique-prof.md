@@ -8,7 +8,7 @@ couvre:
   - 'src/routes/api/teacher/classes/*/analytics/**'
   - 'src/routes/(protected)/dashboard/teacher/students/*/+page.*'
   - 'src/routes/(protected)/dashboard/teacher/students/*/__tests__/**'
-verifie: 2026-12-08
+verifie: 2026-12-19
 ---
 
 # Analytique prof — la page « analytics » d'une classe
@@ -24,8 +24,9 @@ verifie: 2026-12-08
 Deux pages disent au prof **où en sont ses élèves**, sans rien leur demander de plus : tout vient de
 ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof).
 
-**La page d'une classe** (bouton « Acquisition » de la liste des classes ; son titre dit
-« Analytics ») a trois onglets.
+**La page d'une classe** (bouton « Acquisition » de la liste des classes ; titre « Acquisition —
+<nom du Bataillon> ») a trois onglets. Ses textes vouvoient le prof et disent « Bataillon » ; ni
+« FSRS », ni « reviews », ni « flags » : « mémoire », « révisions », « signalements » (V299).
 
 **📘 Connaissances**, de haut en bas :
 
@@ -33,8 +34,8 @@ ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof
   classe a travaillé, rangées dans l'ordre du programme, la notion écrite sous chaque point. Chaque
   case porte une petite icône, qui dit où en est la **mémoire** de l'élève sur ce point (la même
   que celle des révisions) : **À remédier** (raté, à revoir maintenant), **À renforcer** (réussi,
-  mais il est temps de le revoir), **En apprentissage**, **Acquise**, **Non commencée**. Le nom de
-  l'icône apparaît au survol. Quand un point a plusieurs questions, la case montre la plus en
+  mais il est temps de le revoir), **En apprentissage**, **Acquise**, **Non commencée**. Une
+  légende sous le titre donne le nom de chaque icône ; il apparaît aussi au survol. Quand un point a plusieurs questions, la case montre la plus en
   retard. Sous chaque colonne : la part des élèves à « Acquise », puis celle des élèves à « À
   remédier » ou « À renforcer ».
 
@@ -68,8 +69,9 @@ ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof
 ![La régularité de la Seconde Locale : une case par semaine depuis la rentrée, plus ou moins foncée selon les jours de travail](images/analytique-regularite.webp)
 
 - **Détail par élève** : on choisit un élève et une branche du programme (Nombres et calculs,
-  Fonctions…), et une courbe montre, semaine par semaine sur les huit dernières, la probabilité
-  moyenne qu'il se souvienne encore de ce qu'il a révisé dans cette branche. Rien n'est tracé sous
+  Fonctions…), et une courbe montre, semaine par semaine sur les huit dernières, sa **mémoire
+  moyenne** : la probabilité qu'il se souvienne encore de ce qu'il a révisé dans cette branche, en
+  pourcentage (« mémoire 82 % (5 révisions) » au survol d'un point). Rien n'est tracé sous
   3 révisions.
 
 **🎯 Compétences** : la grille élèves × les six compétences mathématiques (Chercher, Modéliser,
@@ -77,10 +79,14 @@ Représenter, Raisonner, Calculer, Communiquer), avec le niveau que donnent les 
 (Insuffisante, Fragile, Satisfaisante, Très bonne maîtrise), et pour toute la classe le temps
 écoulé depuis la dernière saisie (« Dernière saisie : il y a 3 jours ») ; en dessous, les
 observables que le plus d'élèves ratent plus souvent qu'ils ne les réussissent (« Voir » : qui, et
-la date de sa dernière tentative).
+la date de sa dernière tentative). Un niveau pas encore saisi s'écrit « – », pour ne pas le
+confondre avec l'icône d'« Insuffisante ». Les deux tops disent leur base : « 75 % des Galopins
+(3 sur 4) » (tous les élèves pour les points, les élèves observés pour les observables).
 
 **🚨 Surveillance** : les élèves que la surveillance des révisions aurait signalés. Vide aujourd'hui :
-cette surveillance est éteinte (voir la doc des révisions).
+cette surveillance est éteinte (voir la doc des révisions). Chaque signalement dit son motif avec
+les boutons de l'élève (« Presque toujours « Réussi » », « Jamais « Pas réussi » », « Rafale de
+révisions »…, `flag-type-label.ts`) ; « Marquer comme vu » le range parmi les signalements vus.
 
 **La page de suivi d'un élève** rassemble ce que la page de la classe dit de lui, en quatre blocs :
 
@@ -163,12 +169,6 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
 
 ### Ce qu'on pourrait améliorer
 
-- **Vocabulaire de l'écran** (V299) : « Analytics » en titre alors que le bouton dit
-  « Acquisition » ; « l'Galopin » ; jargon visible (« FSRS-6 », « Retrievability », « R̄ = 0.82 »,
-  « reviews », « flags », « Trop de Easy », « Observables famille B », « en minus ») ;
-  « des Galopins concernés (3 Galopins) » ; classe et Bataillon, vous et tu mêlés. Aucune
-  légende des icônes de la grille : il faut survoler. Dans les compétences, « Non saisi » et
-  « Insuffisante » ont la même icône.
 - « Exporter les compétences » ne transmet pas la classe : la page d'export s'ouvre sur la première
   classe de la liste.
 - Idée de 2026-06-10, jamais faite : un clic sur une case de la grille ouvrirait la courbe de

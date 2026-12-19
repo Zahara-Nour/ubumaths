@@ -74,6 +74,8 @@ export interface TopCurriculumPointToRemediate {
 	point_name: string;
 	notion_name: string | null;
 	students_concerned: { student_id: string; display_name: string; badge: CurriculumPointBadge }[];
+	/** Base du pourcentage : tous les élèves de la classe (« 3 sur 4 », V299). */
+	students_total: number;
 	remediate_pct: number;
 }
 
@@ -389,6 +391,7 @@ export async function getClassTopCurriculumPointsToRemediate(
 			point_name: point.name,
 			notion_name: point.notion_name,
 			students_concerned: studentsConcerned,
+			students_total: grid.students.length,
 			remediate_pct: grid.columnStats[point.id]?.remediate_pct ?? 0
 		};
 	});

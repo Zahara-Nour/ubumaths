@@ -31,7 +31,12 @@ describe('TopCurriculumPointsToRemediate', () => {
 					point_id: 'cap1',
 					point_name: 'Calcul fractions',
 					notion_name: 'Fractions',
-					students_concerned: [{ student_id: 's1', display_name: 'Alice', badge: 'a_remedier' }],
+					students_concerned: [
+						{ student_id: 's1', display_name: 'Alice', badge: 'a_remedier' },
+						{ student_id: 's2', display_name: 'Bruno', badge: 'a_remedier' },
+						{ student_id: 's3', display_name: 'Chloé', badge: 'a_renforcer' }
+					],
+					students_total: 4,
 					remediate_pct: 75
 				}
 			]
@@ -40,7 +45,7 @@ describe('TopCurriculumPointsToRemediate', () => {
 		await expect.element(page.getByText('Calcul fractions')).toBeVisible();
 		await expect.element(page.getByText('Fractions', { exact: true })).toBeVisible();
 		await expect
-			.element(page.getByText(new RegExp(`75% des ${lore.entities.student}s concernés`)))
+			.element(page.getByText(`75 % des ${lore.entities.student}s (3 sur 4)`))
 			.toBeVisible();
 	});
 

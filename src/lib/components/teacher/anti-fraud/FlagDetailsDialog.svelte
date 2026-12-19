@@ -7,6 +7,7 @@
 	import { lore } from '#lib/config/lore.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { flagTypeLabel } from './flag-type-label.ts';
 
 	interface Flag {
 		flag_type: string;
@@ -30,25 +31,6 @@
 	function handleOpenChange(v: boolean) {
 		open = v;
 		if (!v) onclose?.();
-	}
-
-	function flagTypeLabel(type: string): string {
-		switch (type) {
-			case 'high_easy_ratio':
-				return 'Taux Easy anormal';
-			case 'no_again':
-				return 'Aucune Again sur séquence longue';
-			case 'fast_timeSpent':
-				return 'Reviews trop rapides';
-			case 'burst':
-				return 'Rafale de reviews';
-			case 'srs_vs_quiz_gap':
-				return 'Écart SRS vs Monde 1';
-			case 'composite':
-				return 'Synthèse multi-signaux';
-			default:
-				return type;
-		}
 	}
 
 	function formatDate(iso: string): string {
@@ -95,7 +77,7 @@
 						Score {Math.round(flag.score * 100)}/100
 					</Badge>
 					<Badge variant="outline">
-						{flag.sample_size} reviews
+						{flag.sample_size} révisions
 					</Badge>
 				</div>
 
@@ -118,9 +100,9 @@
 				{/if}
 
 				<p class="text-xs text-muted-foreground">
-					Ce drapeau n'est PAS visible côté {lore.entities.student}. Si vous estimez qu'il s'agit
-					d'un faux positif ({lore.entities.student} très rapide, séance de révision pure, etc.), marquez-le
-					comme OK.
+					Ce signalement n'est PAS visible du {lore.entities.student}. Si vous estimez qu'il s'agit
+					d'une fausse alerte ({lore.entities.student} très rapide, séance de révision pure, etc.), marquez-le
+					comme vu.
 				</p>
 			</div>
 		</Dialog.Content>

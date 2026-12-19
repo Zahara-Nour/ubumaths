@@ -24,7 +24,7 @@ describe('FlagDetailsDialog', () => {
 			flag: sampleFlag,
 			studentName: 'Alice Martin'
 		});
-		await expect.element(page.getByText('Taux Easy anormal')).toBeVisible();
+		await expect.element(page.getByText('Presque toujours « Réussi »')).toBeVisible();
 		await expect.element(page.getByText(/Alice Martin/)).toBeVisible();
 		await expect.element(page.getByText(/Additionner/)).toBeVisible();
 	});
@@ -37,7 +37,7 @@ describe('FlagDetailsDialog', () => {
 		});
 		await expect.element(page.getByText(/Sévérité 2\/5/)).toBeVisible();
 		await expect.element(page.getByText(/Score 50\/100/)).toBeVisible();
-		await expect.element(page.getByText(/25 reviews/)).toBeVisible();
+		await expect.element(page.getByText(/25 révisions/)).toBeVisible();
 	});
 
 	it('renders details JSONB entries', async () => {

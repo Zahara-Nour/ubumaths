@@ -61,11 +61,36 @@ describe('ClassCurriculumPointGrid', () => {
 		await expect.element(page.getByText('Fractions')).toBeVisible();
 	});
 
+	it('V299 : légende des icônes sous le titre, sans jargon FSRS', async () => {
+		mockFetch(sampleGrid);
+		const { container } = await render(ClassCurriculumPointGrid, { classId: 'class-1' });
+		const legend = page.getByRole('list', { name: 'Légende' });
+		await expect.element(legend).toBeVisible();
+		const items = [...container.querySelectorAll('ul[aria-label="Légende"] li')].map((li) =>
+			(li.textContent ?? '').trim()
+		);
+		expect(items).toEqual([
+			'À remédier',
+			'À renforcer',
+			'En apprentissage',
+			'Acquise',
+			'Non commencée'
+		]);
+		await expect
+			.element(
+				page.getByText(
+					`Où en est chaque ${lore.entities.student} sur chaque point, d’après ses révisions.`
+				)
+			)
+			.toBeVisible();
+		expect(container.textContent ?? '').not.toMatch(/FSRS/);
+	});
+
 	it('shows empty state when class has no students', async () => {
 		mockFetch({ students: [], points: [], cells: {}, columnStats: {} });
 		await render(ClassCurriculumPointGrid, { classId: 'class-1' });
 		await expect
-			.element(page.getByText(`Aucun ${lore.entities.student} dans cette classe.`))
+			.element(page.getByText(`Aucun ${lore.entities.student} dans ce ${lore.entities.class}.`))
 			.toBeVisible();
 	});
 

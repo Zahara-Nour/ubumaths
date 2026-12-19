@@ -92,7 +92,7 @@
 	<Card.Header>
 		<Card.Title>Régularité</Card.Title>
 		<Card.Description>
-			Jours actifs par semaine depuis la rentrée. Un jour est actif quand l'{lore.entities.student}
+			Jours actifs par semaine depuis la rentrée. Un jour est actif quand le {lore.entities.student}
 			donne au moins 5 réponses en travail autonome ; les contrôles ne comptent pas.
 		</Card.Description>
 	</Card.Header>
@@ -106,7 +106,7 @@
 			</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else}
 			<!-- Remonté quand l'ordre des lignes change (nouveau tirage) : la case choisie,

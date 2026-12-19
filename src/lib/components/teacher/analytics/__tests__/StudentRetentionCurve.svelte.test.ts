@@ -37,7 +37,7 @@ describe('StudentRetentionCurve', () => {
 			branchId: 'b-nombres',
 			branchName: 'Nombres'
 		});
-		await expect.element(page.getByText(/Pas assez de reviews/)).toBeVisible();
+		await expect.element(page.getByText(/Pas assez de révisions/)).toBeVisible();
 	});
 
 	it('renders curve when reviews >= 3', async () => {
@@ -48,14 +48,21 @@ describe('StudentRetentionCurve', () => {
 				{ week_start: '2026-05-15', retrievability_avg: 0.85, review_count: 2 }
 			]
 		});
-		await render(StudentRetentionCurve, {
+		const { container } = await render(StudentRetentionCurve, {
 			classId: 'class-1',
 			studentId: 'student-1',
 			studentName: 'Alice',
 			branchId: 'b-nombres',
 			branchName: 'Nombres'
 		});
-		await expect.element(page.getByText(/5 reviews sur la période/)).toBeVisible();
+		await expect.element(page.getByText(/5 révisions sur la période/)).toBeVisible();
+		// V299 : la mémoire en pourcentage, en français, jamais « R̄ » ni « reviews »
+		await expect.element(page.getByText(/Mémoire moyenne par semaine/)).toBeVisible();
+		const titles = [...container.querySelectorAll('circle title')].map((t) =>
+			(t.textContent ?? '').replace(/\s+/g, ' ').trim()
+		);
+		expect(titles[2]).toBe('Semaine 15/05 — mémoire 85 % (2 révisions)');
+		expect(container.textContent ?? '').not.toMatch(/R̄|Retrievability|reviews?\b/);
 	});
 
 	it('includes student name and branch in title, asks the branch', async () => {

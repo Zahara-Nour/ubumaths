@@ -97,7 +97,7 @@
 			<div>
 				<Card.Title>Grille compétences math × {lore.entities.student}s</Card.Title>
 				<Card.Description
-					>Niveaux famille B saisis par le {lore.entities.teacher} (6 compétences).</Card.Description
+					>Niveaux des 6 compétences, saisis par vous. « – » : pas encore saisi.</Card.Description
 				>
 			</div>
 			{#if data}
@@ -117,7 +117,7 @@
 			<p class="text-sm text-destructive">⚠ {error}</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else}
 			<div class="overflow-x-auto">
@@ -161,7 +161,7 @@
 											class="text-lg"
 											aria-label={lvl ? formatMathCompetenceLevel(lvl) : 'Non saisi'}
 										>
-											{lvl ? getMathCompetenceLevelVisual(lvl) : '◯'}
+											{lvl ? getMathCompetenceLevelVisual(lvl) : '–'}
 										</span>
 									</td>
 								{/each}

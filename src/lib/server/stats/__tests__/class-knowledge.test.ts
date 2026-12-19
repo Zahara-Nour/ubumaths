@@ -477,6 +477,8 @@ describe('getClassTopCurriculumPointsToRemediate', () => {
 		const rows = await getClassTopCurriculumPointsToRemediate(remediateFixture(1), 'class-1');
 		expect(rows.length).toBe(1);
 		expect(rows[0].remediate_pct).toBe(100);
+		// V299 : la base du pourcentage, pour « 1 sur 1 »
+		expect(rows[0].students_total).toBe(1);
 		expect(rows[0].notion_name).toBe('Fractions');
 		expect(rows[0].students_concerned[0].badge).toBe('a_remedier');
 	});

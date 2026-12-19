@@ -9,7 +9,7 @@
 	import { lore } from '#lib/config/lore.ts';
 	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 	import { ArrowUpDown } from '@lucide/svelte';
-	import { badgeMeta } from './curriculum-point-badge-meta';
+	import { BADGE_LEGEND_ORDER, badgeMeta } from './curriculum-point-badge-meta';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
@@ -105,8 +105,21 @@
 			<div>
 				<Card.Title>Grille points × {lore.entities.student}s</Card.Title>
 				<Card.Description
-					>État actuel agrégé via FSRS-6, points rangés dans l’ordre du programme.</Card.Description
+					>Où en est chaque {lore.entities.student} sur chaque point, d’après ses révisions.</Card.Description
 				>
+				<ul
+					class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
+					aria-label="Légende"
+				>
+					{#each BADGE_LEGEND_ORDER as badge (badge)}
+						{@const meta = badgeMeta(badge)}
+						{@const Icon = meta.icon}
+						<li class="flex items-center gap-1">
+							<Icon class="h-3.5 w-3.5 {meta.color}" aria-hidden="true" />
+							{meta.label}
+						</li>
+					{/each}
+				</ul>
 			</div>
 			<div class="flex flex-wrap items-center gap-3">
 				<MyCheckbox bind:checked={includeAllCycle} label="Tout le niveau" />
@@ -134,7 +147,7 @@
 			<p class="text-sm text-destructive">⚠ {error}</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else if orderedPoints.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">

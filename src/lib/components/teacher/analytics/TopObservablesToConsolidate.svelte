@@ -25,6 +25,7 @@
 		subdimension_name: string | null;
 		competence_code: string | null;
 		students_concerned: StudentRef[];
+		students_total: number;
 		minus_pct: number;
 	}
 
@@ -96,7 +97,9 @@
 <Card.Root>
 	<Card.Header>
 		<Card.Title>Top observables à consolider</Card.Title>
-		<Card.Description>Observables famille B avec le plus haut % de moins.</Card.Description>
+		<Card.Description
+			>Observables des compétences avec le plus haut % en difficulté.</Card.Description
+		>
 	</Card.Header>
 
 	<Card.Content>
@@ -129,9 +132,8 @@
 								</div>
 								<Progress value={row.minus_pct} class="mt-2 h-2" />
 								<p class="mt-1 text-xs text-muted-foreground">
-									{row.minus_pct}% des {lore.entities.student}s observés en minus ({row
-										.students_concerned.length}
-									{lore.entities.student}{row.students_concerned.length > 1 ? 's' : ''})
+									{row.minus_pct} % des {lore.entities.student}s observés en difficulté ({row
+										.students_concerned.length} sur {row.students_total})
 								</p>
 							</div>
 							<Button variant="outline" size="sm" onclick={() => openModal(row)}>
@@ -149,6 +151,6 @@
 <AnalyticsModal
 	bind:open={modalOpen}
 	title={modalTitle}
-	description="{lore.entities.student}s observés en minus sur cet observable."
+	description="{lore.entities.student}s observés en difficulté sur cet observable."
 	students={modalStudents}
 />
