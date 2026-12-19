@@ -95,6 +95,101 @@ verifie: 2026-12-08
 > Voisins : [seo.md](seo.md), [editeur-riche.md](editeur-riche.md),
 > [carte-des-fonctionnalites.md](carte-des-fonctionnalites.md), [serveur.md](serveur.md).
 
+## En clair
+
+### Ce que ça fait
+
+Ce document range ce qui n'appartient à aucun domaine de Chiphre : des **pages pour montrer,
+apprendre ou mettre au point**, une règle de **numérotation des listes**, et les **petits outils**
+partagés par tout le code.
+
+**Trois espaces de pages, chacun pour un public :**
+
+| Espace                  | Pour qui      | À quoi il sert                                                                                   |
+| ----------------------- | ------------- | ------------------------------------------------------------------------------------------------ |
+| la **vitrine**          | tout le monde | montrer à un visiteur, sans compte, ce que fait Chiphre ; rien n'y est enregistré                |
+| l'**aide à l'écriture** | le prof       | essayer et apprendre à écrire les figures et les blocs spéciaux de ses cours et de ses exercices |
+| la **mise au point**    | l'admin       | bancs d'essai, pages de contrôle et outils pour régler l'application                             |
+
+**La vitrine** (`/demo`) compte 11 pages : les questions sous leurs six formes, les corrigés des
+fiches, le diaporama, les figures de géométrie, les constructions à la règle et au compas, le
+cercle trigonométrique, les blocs du prof, l'éditeur de texte, le lexique, les cartes VIP et la
+structure d'une expression. Chacune est écrite pour un visiteur : son contenu est dans le code, et
+rien n'y est lu dans la base, sauf le dictionnaire, qui est public. Les moteurs de recherche la
+voient : une seule liste donne à chaque page son titre, son résumé et sa place dans le plan du
+site, et un test refuse une vitrine oubliée. On y arrive depuis les pages des publics (élèves,
+parents, profs) et le panneau d'informations.
+
+<!-- capture: /demo format=ordi -->
+
+![L'accueil de la vitrine : le titre « Démonstrations » et une carte par page de démonstration](images/utilitaires-vitrine.webp)
+
+**L'aide à l'écriture** (`/aide-ecriture`) sert au prof seul. Elle a trois entrées : la géométrie,
+thème par thème ; les blocs spéciaux, une fiche par bloc avec ses réglages, des exemples à copier,
+les erreurs fréquentes et une zone « Essayer » ; le cercle trigonométrique. Un test vérifie que chaque exemple d'une fiche est accepté, et que chaque erreur fréquente annoncée donne bien son message.
+
+<!-- capture: /aide-ecriture compte=prof -->
+
+![L'accueil de l'aide à l'écriture : trois cartes, Géométrie, Blocs spéciaux et Cercle trigonométrique](images/utilitaires-aide-ecriture.webp)
+
+**La mise au point** (`/dev`) sert à l'admin (page titrée « Pages de dev ») : une trentaine de pages (revue des modèles de
+questions, carte d'une question, correction, polices des formules, essais de PDF, droits de la
+base, erreurs…). Le lien « Debug » du menu de l'admin y mène.
+
+<!-- capture: /dev compte=admin -->
+
+![L’accueil de la mise au point de l’admin, titré « Pages de dev » : une carte par page (Session, Policies RLS, API, Surveillance des erreurs, Page d’erreur…)](images/utilitaires-mise-au-point.webp)
+
+**Les anciennes adresses** (pages `/test-…`, anciennes démonstrations, ancien débogage de l'admin)
+mènent à la nouvelle page, pour qu'un lien gardé ne tombe pas sur une page introuvable.
+
+**La numérotation des listes** est la même pour tout le monde et partout : une liste simple se
+numérote 1) 2) 3) ; une liste à plusieurs niveaux, 1, puis a, puis i, comme dans les PDF.
+
+**Les petits outils** : écrire un nombre à la française (virgule, espaces entre les milliers),
+afficher une échéance (« proche », « passée »), une durée, un nom de fichier, déconnecter
+l'élève en effaçant son travail du navigateur… Chacun est recensé avec ceux qui s'en servent.
+
+### Comment s'en servir
+
+**Le visiteur** ouvre `/demo` (par les pages des publics ou le panneau d'informations) et essaie :
+répondre aux questions, manipuler une figure, retourner une carte. Rien n'est enregistré.
+
+**Le prof** ouvre l'aide à l'écriture quand il écrit un cours ou un exercice : il copie un exemple,
+le modifie dans « Essayer » et voit tout de suite le rendu, ou le message qui dit ce qui ne va pas.
+
+**L'admin** ouvre « Debug » dans son menu. Un prof y entre aussi, une fois passé en mode
+administration ; sinon il est envoyé vers la page qui le lui propose.
+
+**David** ne règle rien ici. Il relit les modèles de questions dans `/dev/modeles`.
+
+**Claude**, pour une nouvelle page de démonstration, l'ajoute à la liste des vitrines (sinon un test
+échoue) ; pour un nouvel outil, regarde d'abord dans l'index s'il n'existe pas déjà.
+
+### Les décisions et pourquoi
+
+- **Trois espaces au lieu d'un fourre-tout** (David, 2026-10-24) : pages de test, de démonstration
+  et de débogage étaient mêlées ; un visiteur pouvait tomber sur un banc d'essai, et le prof n'avait
+  pas d'aide à lui.
+- **L'aide à l'écriture au prof, pas à l'admin** : le contenu pédagogique est l'affaire du prof ; un
+  compte admin n'y entre pas.
+- **Une vitrine écrite pour le visiteur, sans base** : rien de personnel ne peut y apparaître, et elle
+  s'affiche sans compte.
+- **Mise au point et aide fermées aux moteurs de recherche, vitrine ouverte** : seule la vitrine est
+  faite pour être trouvée.
+- **Chaque espace contrôlé deux fois** : à l'arrivée sur le site, puis à chaque changement de page
+  dans le navigateur, qui sans cela ne repasserait pas par le contrôle.
+- **Une seule numérotation des listes** (V120, 2026-11-28) : le réglage de l'admin ne changeait rien
+  pour les élèves et les profs ; il a été retiré.
+
+### Ce qu'on pourrait améliorer
+
+- **La saisie naturelle** (`/dev/saisie-naturelle`) est un prototype dont le travail est fait ; sa
+  suppression reste à trancher par David.
+- **Une même mise en forme des dates est recopiée des dizaines de fois** dans le code (M55).
+- **Sur téléphone, les flèches du diaporama de la vitrine** chevauchent parfois le bas d'une
+  diapositive ; pas encore vérifié à l'écran.
+
 ## À quoi ça sert
 
 Trois familles de fichiers sans domaine propre :
