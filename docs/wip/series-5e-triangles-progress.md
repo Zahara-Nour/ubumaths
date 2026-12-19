@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR de rangement #4311 mergée, `db:migrate` à lancer par David._
+_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture des brouillons par David._
 
-- **État** : 33 brouillons en prod ; erreurs des 6 publiés écrites ; migration de rangement mergée (seule en
-  attente au `db push --dry-run`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
-  puis relecture des brouillons (`/dev/modeles?noeud=5&statut=draft`), publication par David, puis fichier des
-  séries (`5-triangles.json`, worktree `series-5e-triangles-fichier`) · **En attente de David** : `pnpm
-db:migrate` depuis le dépôt principal · **Pièges** : la tortue G1 et les étapes à ranger se voient dans
-  l'aperçu, pas la page à cocher · **Worktree** : aucun.
+- **État** : 33 brouillons rangés et tagués en prod (23 triangles, 7 triangle quelconque, 2 boucle bornée,
+  1 Variables et instructions) ; erreurs des 6 publiés écrites · **Prochaine action** : retours de relecture,
+  puis `publier-lot.ts --dir scripts/questions/5e-series-triangles` (simulation par moi, `--publier` par David),
+  puis fichier des séries (`5-triangles.json`, worktree `series-5e-triangles-fichier`) · **En attente de
+  David** : relecture dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** : la tortue G1 et les étapes à ranger
+  se voient dans l'aperçu, pas la page à cocher · **Worktree** : aucun.
 
 ---
 
