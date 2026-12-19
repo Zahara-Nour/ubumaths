@@ -779,7 +779,7 @@ export type AnnotationToolType =
 export const ANNOTATION_TOOL_LABELS: Record<AnnotationToolType, string> = {
 	'annotation-select': 'Sélection',
 	'annotation-pen': 'Stylo',
-	'annotation-marker': 'Marqueur',
+	'annotation-marker': 'Feutre',
 	'annotation-highlighter': 'Surligneur',
 	'annotation-eraser': 'Gomme',
 	'annotation-line': 'Ligne',

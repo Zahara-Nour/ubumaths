@@ -89,7 +89,7 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 	{ label: 'Constructions', href: '/constructions', icon: Compass, section: 'outils' },
 	{ label: 'Glossaire', href: '/glossaire', icon: BookA, section: 'outils' },
 	{
-		label: 'Whiteboard',
+		label: 'Tableau blanc',
 		href: '/whiteboard',
 		icon: PenTool,
 		roles: ['teacher'],

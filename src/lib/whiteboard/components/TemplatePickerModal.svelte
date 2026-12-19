@@ -83,11 +83,11 @@
 	const GRID_SPACING_OPTIONS = [
 		{ value: '10', label: '10px (fin)' },
 		{ value: '15', label: '15px' },
-		{ value: '20', label: '20px (defaut)' },
+		{ value: '20', label: '20px (défaut)' },
 		{ value: '25', label: '25px' },
 		{ value: '30', label: '30px (large)' },
 		{ value: '40', label: '40px' },
-		{ value: '50', label: '50px (tres large)' }
+		{ value: '50', label: '50px (très large)' }
 	];
 
 	const BACKGROUND_COLORS = [
@@ -389,7 +389,7 @@
 							class="flex h-full flex-col items-center justify-center gap-4 text-muted-foreground"
 						>
 							<p class="text-sm">{error}</p>
-							<Button variant="outline" size="sm" onclick={loadTemplates}>Reessayer</Button>
+							<Button variant="outline" size="sm" onclick={loadTemplates}>Réessayer</Button>
 						</div>
 					{:else}
 						<!-- Favorites Section -->
@@ -508,7 +508,7 @@
 												{TEMPLATE_CATEGORY_LABELS[template.category]}
 											</span>
 											{#if template.isSystem}
-												<span class="system-badge">Systeme</span>
+												<span class="system-badge">Système</span>
 											{/if}
 										</div>
 									</div>
@@ -581,7 +581,7 @@
 								type="color"
 								bind:value={createBackgroundColor}
 								class="h-8 w-8 cursor-pointer rounded border"
-								title="Couleur personnalisee"
+								title="Couleur personnalisée"
 							/>
 						</div>
 					</div>
@@ -602,11 +602,11 @@
 
 					<!-- Font -->
 					<div class="grid gap-2">
-						<Label>Police par defaut (optionnel)</Label>
+						<Label>Police par défaut (optionnel)</Label>
 						<MySelect
 							type="single"
 							bind:value={createFont}
-							items={[{ value: '', label: 'Aucune preference' }, ...FONT_ITEMS]}
+							items={[{ value: '', label: 'Aucune préférence' }, ...FONT_ITEMS]}
 						/>
 					</div>
 
@@ -668,7 +668,7 @@
 						type="color"
 						bind:value={customBackgroundColor}
 						class="h-8 w-8 cursor-pointer rounded border"
-						title="Couleur personnalisee"
+						title="Couleur personnalisée"
 					/>
 				</div>
 			</div>
@@ -689,11 +689,11 @@
 
 			<!-- Font -->
 			<div class="grid gap-2">
-				<Label>Police par defaut</Label>
+				<Label>Police par défaut</Label>
 				<MySelect
 					type="single"
 					bind:value={customFont}
-					items={[{ value: '', label: 'Aucune preference' }, ...FONT_ITEMS]}
+					items={[{ value: '', label: 'Aucune préférence' }, ...FONT_ITEMS]}
 				/>
 			</div>
 

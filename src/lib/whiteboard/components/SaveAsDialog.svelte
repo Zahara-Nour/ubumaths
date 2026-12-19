@@ -2,6 +2,8 @@
 	import { lore } from '#lib/config/lore.ts';
 	/**
 	 * SaveAsDialog - Modal dialog to save whiteboard with a new name to Google Drive
+	 * (ou sur l'appareil : `title` et `description` changent, V302 — remplace le
+	 * `prompt()` du navigateur)
 	 *
 	 * Features:
 	 * - Text input for file name
@@ -25,9 +27,19 @@
 		saving: boolean;
 		onSave: (fileName: string) => void;
 		onClose: () => void;
+		title?: string;
+		description?: string;
 	}
 
-	let { open = $bindable(), defaultName, saving, onSave, onClose }: Props = $props();
+	let {
+		open = $bindable(),
+		defaultName,
+		saving,
+		onSave,
+		onClose,
+		title = 'Sauvegarder sur Drive',
+		description = 'Gardez le même nom pour mettre à jour, ou changez-le pour créer un nouveau fichier'
+	}: Props = $props();
 
 	// ==========================================================================
 	// State
@@ -100,10 +112,8 @@
 <Dialog.Root bind:open onOpenChange={(o) => !o && handleClose()}>
 	<Dialog.Content class="max-w-sm">
 		<Dialog.Header>
-			<Dialog.Title>Sauvegarder sur Drive</Dialog.Title>
-			<Dialog.Description>
-				Gardez le même nom pour mettre à jour, ou changez-le pour créer un nouveau fichier
-			</Dialog.Description>
+			<Dialog.Title>{title}</Dialog.Title>
+			<Dialog.Description>{description}</Dialog.Description>
 		</Dialog.Header>
 
 		<div class="py-4">

@@ -15,6 +15,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { REFERENCE_DICTIONARY } from '../fixtures/lexique/dictionnaire-reference';
 import { READING_WORDS_2026_10_11 } from '../fixtures/lexique/mots-lecture-2026-10-11';
+import { withReadableThemes } from '../fixtures/lexique/themes-lisibles-2026-12-19';
 import type { Database } from '#lib/types/database.ts';
 import { newProblems, type CheckedEntry } from '#lib/dictionary/consistency.ts';
 import { rowToTerm } from '#lib/dictionary/entry-schema.ts';
@@ -58,7 +59,7 @@ describe('Dictionnaire en base — mots de la lecture (2026-10-11)', () => {
 		expect(error).toBeNull();
 		const byTerm = new Map((data ?? []).map((row) => [row.term, row]));
 		expect([...byTerm.keys()].sort()).toEqual([...TERMS].sort());
-		for (const term of READING_WORDS_2026_10_11) {
+		for (const term of withReadableThemes(READING_WORDS_2026_10_11)) {
 			expect(byTerm.get(term.term)).toEqual({
 				term: term.term,
 				sense: null,

@@ -945,9 +945,12 @@
 				<span class="truncate font-medium">{whiteboardStore.document?.title ?? 'Sans titre'}</span>
 			</div>
 
-			<span class="flex-shrink-0 text-muted-foreground">
-				Page {currentPageIdx + 1}/{pageCount}
-			</span>
+			<!-- Aucune page tant que la fenêtre des modèles est ouverte : pas de « Page 1/0 » (V302) -->
+			{#if pageCount > 0}
+				<span class="flex-shrink-0 text-muted-foreground">
+					Page {currentPageIdx + 1}/{pageCount}
+				</span>
+			{/if}
 			<span class="hidden flex-shrink-0 text-muted-foreground sm:inline"
 				>{pageWidth}×{pageHeight}</span
 			>

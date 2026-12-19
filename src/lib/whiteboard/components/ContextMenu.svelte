@@ -288,7 +288,7 @@
 				onclick={handleSendToBack}
 			>
 				<ArrowDownToLine class="h-4 w-4" />
-				<span>Arriere-plan</span>
+				<span>Arrière-plan</span>
 			</button>
 
 			<div class="my-1 h-px bg-border"></div>
@@ -316,7 +316,7 @@
 				disabled={!hasSelectedGroups}
 			>
 				<Ungroup class="h-4 w-4" />
-				<span class="flex-1">Degrouper</span>
+				<span class="flex-1">Dégrouper</span>
 				<span class="text-xs text-muted-foreground">Ctrl+Shift+G</span>
 			</button>
 
@@ -331,7 +331,7 @@
 						type="button"
 						class="flex-1 rounded-sm p-1.5 hover:bg-accent"
 						onclick={handleAlignLeft}
-						title="Aligner a gauche"
+						title="Aligner à gauche"
 					>
 						<AlignStartVertical class="mx-auto h-4 w-4" />
 					</button>
@@ -347,7 +347,7 @@
 						type="button"
 						class="flex-1 rounded-sm p-1.5 hover:bg-accent"
 						onclick={handleAlignRight}
-						title="Aligner a droite"
+						title="Aligner à droite"
 					>
 						<AlignEndVertical class="mx-auto h-4 w-4" />
 					</button>

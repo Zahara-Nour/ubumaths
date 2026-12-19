@@ -253,7 +253,7 @@
 		</StyleSection>
 
 		<!-- Stroke Width Section -->
-		<StyleSection title="Epaisseur" defaultOpen>
+		<StyleSection title="Épaisseur" defaultOpen>
 			<div class="flex items-center gap-2">
 				<Slider
 					type="single"
@@ -264,7 +264,7 @@
 					max={STROKE_WIDTH_MAX}
 					step={1}
 					class="flex-1"
-					aria-label="Epaisseur: {currentStrokeWidth}px"
+					aria-label="Épaisseur : {currentStrokeWidth}px"
 				/>
 				<span class="w-8 text-right text-xs text-muted-foreground">{currentStrokeWidth}px</span>
 			</div>
@@ -308,7 +308,7 @@
 		{/if}
 
 		<!-- Opacity Section -->
-		<StyleSection title="Opacite" defaultOpen>
+		<StyleSection title="Opacité" defaultOpen>
 			<div class="flex items-center gap-2">
 				<Slider
 					type="single"
@@ -319,7 +319,7 @@
 					max={1}
 					step={0.1}
 					class="flex-1"
-					aria-label="Opacite: {Math.round(currentOpacity * 100)}%"
+					aria-label="Opacité : {Math.round(currentOpacity * 100)}%"
 				/>
 				<span class="w-8 text-right text-xs text-muted-foreground"
 					>{Math.round(currentOpacity * 100)}%</span
@@ -352,7 +352,7 @@
 							<ColorPicker value={currentFillColor} onchange={handleFillColorChange} size="sm" />
 						</div>
 						<div>
-							<span class="mb-1.5 block text-xs text-muted-foreground">Opacite</span>
+							<span class="mb-1.5 block text-xs text-muted-foreground">Opacité</span>
 							<div class="flex items-center gap-2">
 								<Slider
 									type="single"
@@ -429,7 +429,7 @@
 
 		<!-- Arrow Options Section (arrows only) -->
 		{#if showArrowControls}
-			<StyleSection title="Fleche">
+			<StyleSection title="Flèche">
 				<div class="flex flex-col gap-3">
 					<!-- Arrow type -->
 					<div>
@@ -476,7 +476,7 @@
 									handleStartArrowheadChange(value === 'none' ? null : (value as Arrowhead));
 								}}
 								class="h-8 flex-1 rounded-md border border-border bg-background px-2 text-xs"
-								title="Pointe debut"
+								title="Pointe début"
 							>
 								{#each Object.entries(ARROWHEAD_LABELS) as [value, label] (value)}
 									<option {value}>{label}</option>
