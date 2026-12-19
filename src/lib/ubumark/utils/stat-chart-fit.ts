@@ -314,3 +314,71 @@ export function fitBoxPlotScene(
 	}
 	return boxFit(scene, pads, viewWidth - pads.left - pads.right);
 }
+
+// ============================================================================
+// POLYGONE DES FRÉQUENCES CUMULÉES (écart V288)
+// ============================================================================
+
+/**
+ * En dessous, le polygone ne se resserre plus : il défile dans son cadre. Plus
+ * bas que celui des barres (300 px) : un petit téléphone (260 à 300 px de place
+ * dans une question) le voit en entier (choix A de David, 2026-12-19)
+ */
+export const CLASS_SVG_MIN_WIDTH = 240;
+
+/** Marge droite d'un cadre de classes : la demi-étiquette de la dernière borne y tient */
+const CLASS_PAD_RIGHT_MIN = 12;
+
+/** Un cadre de classes (abscisses continues, axe vertical gradué) prêt à dessiner */
+export interface ClassFrameFit {
+	plotWidth: number;
+	padRight: number;
+	/** Taille du `viewBox`, et largeur maximale du SVG */
+	viewWidth: number;
+	/** Une étiquette de borne écrite sur `labelStride` */
+	labelStride: number;
+}
+
+/**
+ * Une étiquette sur combien pour des bornes peut-être irrégulières : l'écart
+ * le plus petit entre deux bornes voisines décide
+ */
+function boundLabelStride(ticks: readonly SceneTick[], plotWidth: number): number {
+	if (ticks.length < 2 || !(plotWidth > 0)) return 1;
+	const span = ticks[ticks.length - 1].value - ticks[0].value;
+	if (!(span > 0)) return 1;
+	let gap = Infinity;
+	for (let i = 1; i < ticks.length; i++) gap = Math.min(gap, ticks[i].value - ticks[i - 1].value);
+	const spacing = (gap / span) * plotWidth;
+	const needed =
+		Math.max(...ticks.map((t) => t.label.length)) * SCATTER_LABEL_CHAR_PX + TICK_LABEL_GAP_PX;
+	return Math.max(1, Math.ceil(needed / spacing - 1e-9));
+}
+
+/**
+ * Cadre du polygone à la largeur disponible : le dessin de `taille:` quand il
+ * tient (ou tant que la place n'est pas mesurée), sinon la place disponible,
+ * jamais moins de `CLASS_SVG_MIN_WIDTH`. Le texte garde sa taille (échelle 1) :
+ * seules les abscisses se resserrent.
+ *
+ * @param naturalPlot largeur du cadre de `taille:`, en px
+ * @param padLeft marge gauche (graduations de l'axe vertical), en px
+ * @param xTicks bornes de l'axe horizontal
+ * @param available largeur disponible en px ; `undefined` tant qu'elle n'est pas mesurée
+ */
+export function fitClassFrame(
+	naturalPlot: number,
+	padLeft: number,
+	xTicks: readonly SceneTick[],
+	available: number | undefined
+): ClassFrameFit {
+	const last = xTicks.at(-1)?.label.length ?? 0;
+	const padRight = Math.max(CLASS_PAD_RIGHT_MIN, Math.ceil((last * SCATTER_LABEL_CHAR_PX) / 2 + 2));
+	const naturalView = padLeft + naturalPlot + padRight;
+	const viewWidth =
+		available === undefined || !(available > 0)
+			? naturalView
+			: Math.min(naturalView, Math.max(CLASS_SVG_MIN_WIDTH, Math.floor(available)));
+	const plotWidth = viewWidth - padLeft - padRight;
+	return { plotWidth, padRight, viewWidth, labelStride: boundLabelStride(xTicks, plotWidth) };
+}
