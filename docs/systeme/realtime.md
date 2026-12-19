@@ -186,15 +186,16 @@ await supabaseRealtimeManager.disconnect(); // tous les canaux
 
 ## Les canaux
 
-| Concern        | Nom du canal                   | Nature    | Mécanisme                                        |
-| -------------- | ------------------------------ | --------- | ------------------------------------------------ |
-| Notifications  | `'user-notifications'`         | public    | postgres_changes `notifications`                 |
-| Succès         | `'achievements-realtime'`      | public    | postgres_changes `student_achievements`          |
-| Chat           | `` `chat-${conversationId}` `` | **privé** | broadcast (signal) + postgres_changes `messages` |
-| Troc           | `` `trade:${tradeId}` ``       | **privé** | broadcast (signaux, chat éphémère, présence)     |
-| Match démineur | `` `match:${matchId}` ``       | public    | postgres_changes (canal direct)                  |
-| Grand Prix     | `` `grand-prix:${raceId}` ``   | **privé** | broadcast, émis par le serveur seul              |
-| Czar           | `` `czar:${battleId}` ``       | **privé** | broadcast, émis par le serveur seul              |
+| Concern         | Nom du canal                   | Nature    | Mécanisme                                        |
+| --------------- | ------------------------------ | --------- | ------------------------------------------------ |
+| Notifications   | `'user-notifications'`         | public    | postgres_changes `notifications`                 |
+| Succès          | `'achievements-realtime'`      | public    | postgres_changes `student_achievements`          |
+| Chat            | `` `chat-${conversationId}` `` | **privé** | broadcast (signal) + postgres_changes `messages` |
+| Troc            | `` `trade:${tradeId}` ``       | **privé** | broadcast (signaux, chat éphémère, présence)     |
+| Match démineur  | `` `match:${matchId}` ``       | public    | postgres_changes (canal direct)                  |
+| Grand Prix      | `` `grand-prix:${raceId}` ``   | **privé** | broadcast, émis par le serveur seul              |
+| Czar            | `` `czar:${battleId}` ``       | **privé** | broadcast, émis par le serveur seul              |
+| Polonais masqué | `` `polonais:${duelId}` ``     | **privé** | broadcast, émis par le serveur seul              |
 
 Un canal privé n'est joint que si les policies de `realtime.messages` l'acceptent :
 `chat_realtime_participants_receive` / `_send` (participants de la conversation) et
@@ -223,6 +224,13 @@ sur `src/lib/server/class-game/announce.ts`) ; annonces (`CzarEvents`, `src/lib/
 `finished` (victoire ou défaite, PV, arrêt par le prof), `abandoned`, `flagged` (nombre de
 signalements), jamais un identifiant d'élève. Écoutées par `src/lib/czar/czar-channel.ts`
 (payloads validés par Zod) : le tableau du prof et la page de l'élève.
+
+Polonais masqué, duel par lien (chantier `qui-est-ce`, D8) : `polonais_realtime_receive` laisse
+**recevoir** les deux joueurs du duel, ni le prof ni l'admin ; **aucune** policy d'émission. Le
+serveur y annoncera (lot 3b) un numéro de version seulement ; la page relit alors la partie par
+l'API, qui rend à chacun son Polonais et sa trappe. Migration
+`supabase/migrations/20261219143731_polonais_duel_base.sql`, test
+`tests/integration/polonais-duel-base.test.ts`.
 
 ## Les stores
 

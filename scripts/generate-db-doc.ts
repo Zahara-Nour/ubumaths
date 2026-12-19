@@ -152,6 +152,7 @@ export const DOMAINS: Domain[] = [
 			'game_',
 			'grand_prix_',
 			'czar_',
+			'polonais_duel',
 			'minesweeper_',
 			'mathemo_scores',
 			'riddle',

@@ -1347,6 +1347,24 @@ termine d'abord les batailles de la classe au sablier vide (une bataille que per
 bloque pas la classe), puis refuse (`23P01`) une partie quand l'autre jeu en a une non finie dans
 la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pas le rôle de prof.
 
+**Le Polonais masqué, duel par lien** (chantier `qui-est-ce`, décisions D8 et D12 à D19 du
+2026-12-19 ; migration `20261219143731`, tests `tests/integration/polonais-duel-base.test.ts`) :
+`polonais_duels` (la partie : école du créateur, grille de 24 cartes, tour, phase, question en
+attente, échanges, issue, `version` incrémentée à chaque coup, invitation valable 1 h par
+`expires_at`, `last_move_at`) → `polonais_duel_players` (joueur 0 = le créateur, joueur 1 = celui
+qui ouvre le lien, et sa trappe) ; `polonais_duel_secrets` (le Polonais de chaque joueur) :
+**service_role seul, prof et admin compris**. Lecture seule : un joueur lit sa partie et **sa
+seule ligne** de joueur (jamais la trappe de l'autre) ; le prof et l'admin lisent toutes les
+parties et toutes les trappes ; personne d'autre. Aucune écriture client.
+La garde `polonais_duel_player_guard` (avant insertion d'un joueur, même par le serveur, verrou
+consultatif par élève) refuse un compte qui n'est pas élève (`polonais_not_student`), un élève
+d'une autre école ou sans école (`polonais_other_school`, ADR 0002), une invitation commencée ou
+expirée (`polonais_invitation_closed`), une seconde invitation ouverte (`polonais_one_invitation`)
+et une 4e partie en cours (`polonais_too_many_duels`). Fonctions réservées à service_role :
+`polonais_duels_settle(ids)` termine les parties sans coup depuis 5 minutes (perd celui qui devait
+jouer ; la garde l'appelle avant de compter) et `polonais_duels_purge()` efface les parties finies
+depuis 30 jours et les invitations expirées. Question d'accès tranchée par David le 2026-12-19.
+
 _Vérifié le 2026-12-08._
 
 ### Google Classroom
