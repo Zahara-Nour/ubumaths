@@ -184,3 +184,18 @@ describe('Grand Prix, démonstration : horloge', () => {
 		expect(stridesDue(plan, 300, 300)).toEqual([]);
 	});
 });
+
+describe('Grand Prix, démonstration : hasard truqué', () => {
+	it('un hasard toujours à 0 (que des erreurs) ne fait pas boucler la course', () => {
+		const settings = settingsOf({ format: 'solo', riders: 2 });
+		const plan = planRaceDemoStrides(
+			settings,
+			new Map([
+				[0, 1],
+				[1, 1]
+			]),
+			() => 0
+		);
+		expect(plan.winnerTeam).not.toBeNull();
+	});
+});

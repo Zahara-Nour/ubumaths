@@ -5,7 +5,9 @@
 - **État** : phase 0 **validée par David le 2026-12-19** (recommandations : erreur = ralentit
   seulement ; arrêt sans confirmation, pas d'« Abandonner », chrono ×4 ; durées 1 min 30 /
   2 min 30 / 4 min ; individuelle 8 élèves par défaut). Simulateur, module partagé et page codés.
-- **Prochaine action** : vérifier à l'écran (démo + vrai tableau), e2e de la démo, revue, PR.
+- **Prochaine action** : PR ouverte (vérifs à l'écran vertes : démo + 3 specs du vrai tableau ;
+  revue `code-reviewer` sans bug) ; merger dès la CI verte, puis verser la doc et archiver ce
+  journal.
 - **En attente de David** : rien.
 - **Pièges** : modèle = chantier `czar-demo` ([journal](../archive/czar-demo-progress.md), doc
   `docs/systeme/bataille-czar.md` § Démonstration sans élèves) : simulateur pur, son du tableau
@@ -57,3 +59,4 @@ Où : `/dev/grand-prix-demo` (mise au point), rien en base, aucun compte d'élè
   galop, foule, son, fête — sortis du vrai tableau, communs avec la démo.
 - `RacePodium` : prop `actions` (« Rejouer » de la démo). Page `/dev/grand-prix-demo`, lien
   dans `/dev`.
+- Écart V335 inscrit (photo-finish individuelle toujours « de plusieurs longueurs »).

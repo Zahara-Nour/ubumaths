@@ -78,6 +78,7 @@ export const RACE_DEMO_FIRST_STRIDE_MS = 4 * COUNTDOWN_STEP_MS + 1500;
 const THINK_SECONDS = 8;
 /** Part des réponses fausses : l'élève trébuche, puis repart sur une autre question */
 const ERROR_CHANCE = 0.2;
+const MAX_ERRORS_IN_A_ROW = 3;
 /** Part des questions sur lesquelles l'élève s'arrête un moment */
 const PAUSE_CHANCE = 0.1;
 /** Arrivée serrée et course au hasard : part de piste des autres chevaux */
@@ -174,7 +175,10 @@ function rawStrideTimes(speeds: readonly number[], total: number, random: Random
 		let t = 0;
 		for (let j = 0; j < count; j++) {
 			const think = () => (THINK_SECONDS * between(0.6, 1.4, random)) / speeds[who];
-			while (random() < ERROR_CHANCE) t += think() + STUMBLE_SECONDS;
+			// Au plus MAX_ERRORS_IN_A_ROW erreurs d'affilée (un hasard truqué ne boucle pas)
+			for (let e = 0; e < MAX_ERRORS_IN_A_ROW && random() < ERROR_CHANCE; e++) {
+				t += think() + STUMBLE_SECONDS;
+			}
 			t += random() < PAUSE_CHANCE ? think() * between(3, 5, random) : think();
 			raw.push(t);
 		}
