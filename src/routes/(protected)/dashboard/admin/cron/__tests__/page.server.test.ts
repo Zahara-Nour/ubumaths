@@ -101,6 +101,21 @@ describe('chargement de la page admin des tâches planifiées', () => {
 		expect(data.jobNames).toContain('cleanup_stale_trades');
 	});
 
+	it('filtre les passages « partial » et les compte avec les échecs (écart D51)', async () => {
+		rows = [
+			{ ...staleTradesRun(1), job_name: 'retention_cleanup', status: 'partial' },
+			{ ...staleTradesRun(2), status: 'failed' },
+			staleTradesRun(3)
+		];
+		const data = (await run('?status=partial')) as unknown as {
+			stats: { failed_count: number; success_count: number };
+		};
+
+		expect(calls).toContainEqual({ method: 'eq', args: ['status', 'partial'] });
+		expect(data.stats.failed_count).toBe(2);
+		expect(data.stats.success_count).toBe(1);
+	});
+
 	it('refuse une période inconnue (400)', async () => {
 		let outcome: unknown;
 		try {
@@ -122,5 +137,26 @@ describe('table des tâches de la page', () => {
 		for (const path of Object.values(CRON_JOB_TRIGGER_PATHS)) {
 			expect(allowed).toContain(path);
 		}
+	});
+
+	it('la conservation des signalements est déclenchable et planifiée chaque semaine', async () => {
+		const { CRON_JOB_TRIGGER_PATHS } = await import('#lib/config/cron-jobs.ts');
+		const { readFileSync } = await import('node:fs');
+		const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
+			crons: { path: string; schedule: string }[];
+		};
+		expect(CRON_JOB_TRIGGER_PATHS.bug_reports_retention).toBe('/api/cron/bug-reports-retention');
+		expect(vercel.crons).toContainEqual({
+			path: '/api/cron/bug-reports-retention',
+			schedule: '15 4 * * 0'
+		});
+	});
+});
+
+describe('isCronJobFailure', () => {
+	it('compte failed, timeout et partial ; ni success ni running', async () => {
+		const { isCronJobFailure } = await import('#lib/config/cron-jobs.ts');
+		expect(['failed', 'timeout', 'partial'].map(isCronJobFailure)).toEqual([true, true, true]);
+		expect(['success', 'running'].map(isCronJobFailure)).toEqual([false, false]);
 	});
 });

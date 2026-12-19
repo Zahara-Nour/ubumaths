@@ -23,7 +23,7 @@
 		Activity
 	} from '@lucide/svelte';
 	import type { CronJobRun } from '#lib/server/validation/cron.ts';
-	import { getCronJobPath as getJobPath } from '#lib/config/cron-jobs.ts';
+	import { getCronJobPath as getJobPath, isCronJobFailure } from '#lib/config/cron-jobs.ts';
 
 	let { data } = $props();
 
@@ -58,6 +58,7 @@
 	const statusItems = [
 		{ value: 'all', label: 'Tous statuts' },
 		{ value: 'success', label: 'Succes' },
+		{ value: 'partial', label: 'Partielle' },
 		{ value: 'failed', label: 'Echec' },
 		{ value: 'running', label: 'En cours' },
 		{ value: 'timeout', label: 'Timeout' }
@@ -76,7 +77,7 @@
 	let displayStats = $derived({
 		total: filteredJobs.length,
 		success: filteredJobs.filter((j) => j.status === 'success').length,
-		failed: filteredJobs.filter((j) => j.status === 'failed' || j.status === 'timeout').length,
+		failed: filteredJobs.filter((j) => isCronJobFailure(j.status)).length,
 		avgTime: calculateAvgTime(filteredJobs)
 	});
 
@@ -119,6 +120,14 @@
 					class: 'bg-success hover:bg-success/90',
 					icon: CheckCircle2,
 					text: 'Succes'
+				};
+			case 'partial':
+				// Au moins une étape en échec : compté avec les échecs (écart D51).
+				return {
+					variant: 'destructive' as const,
+					class: 'bg-warning hover:bg-warning/90 text-warning-foreground',
+					icon: AlertTriangle,
+					text: 'Partielle'
 				};
 			case 'failed':
 				return { variant: 'destructive' as const, class: '', icon: XCircle, text: 'Echec' };

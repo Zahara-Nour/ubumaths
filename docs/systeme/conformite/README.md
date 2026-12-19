@@ -106,7 +106,8 @@ _Vérifié le 2026-12-08._
 > messages et économie supprimés) : détail dans [rgpd.md §7.2](rgpd.md#72-droit-a-loubli).
 > Fichiers du storage : retirés par la route, et repris chaque dimanche par
 > `/api/cron/deleted-account-files` tant que `account_deletion_audit.storage_removed_at` est nul
-> (purge C11 comprise, 2026-10-13).
+> (purge C11 comprise, 2026-10-13). Lignes d'`audit_logs` de l'élève vidées de leurs valeurs, IP et
+> navigateur (D50) ; `account_deletion_audit` purgée à 1 an, sauf fichiers encore à retirer (D51).
 
 _Vérifié le 2026-12-08._
 

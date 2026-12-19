@@ -1321,6 +1321,15 @@ stockage des captures (bucket `bug-report-screenshots`, `20261126060050`) sont c
 l'auteur lit, dépose, remplace et efface dans son dossier `<son id>/…`, l'admin gère tout,
 personne d'autre n'y accède ; le bucket lui-même est créé par `supabase/seed.sql`.
 Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`.
+Conservation (`20261218235423`, écart D48) : `list_expired_bug_reports(p_limit)` (serveur seul,
+`SECURITY INVOKER`, 1000 lignes au plus) rend les rapports traités depuis plus de 90 jours
+(`resolved_at`) ou créés il y a plus d'un an ; la tâche Vercel hebdomadaire
+`/api/cron/bug-reports-retention` retire leur capture puis efface la ligne (le SQL ne peut pas
+toucher au stockage). `grand_prix_questions.bug_report_id` et `czar_questions.bug_report_id`
+passent à NULL (`ON DELETE SET NULL`) ; aucune autre clé étrangère ne vise `bug_reports`.
+`background_job_runs` : statut `running`, `success`, `partial` (au moins une étape en échec, une
+au moins réussie ; `20261218235423`), `failed` ou `timeout` ; passages gardés **1 an** par
+`run_cleanup_expired_data`.
 `web_vital_samples` (`20261121205833`) : mesures de performance des visiteurs (LCP, FCP, TTFB, INP,
 CLS), **anonymes** : heure arrondie à l'heure, identifiant de ligne tiré au hasard (pas de
 compteur, qui garderait l'ordre des envois), page sous la forme de son identifiant de route
@@ -1340,6 +1349,13 @@ les chemins rangés chez l'élève (`20261016101200`) : il en écrit lui-même l
 captures de rapport de bug, il rend **tout le dossier `<élève>/`** du bucket
 `bug-report-screenshots`, lu dans `storage.objects` (`20261128162608`, écart T34) : l'élève y
 dépose aussi, par l'API du stockage, des fichiers qu'aucun rapport ne nomme.
+`delete_user_account` vide aussi (`20261218235423`, écart D50) `old_values`, `new_values`,
+`ip_address` et `user_agent` des lignes d'`audit_logs` de l'élève (même définition que la policy
+« Users can view audit logs for their own data », plus ses lignes d'exercices par `record_id`),
+avant ses effacements ; date, action, table, auteur et ligne visée restent. La purge du dimanche
+efface `account_deletion_audit` à **1 an** (`cleanup_account_deletion_audit`), sauf les lignes à
+`storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers.
+Preuve : `tests/integration/purges-conformite.test.ts`.
 
 _Vérifié le 2026-12-08._
 

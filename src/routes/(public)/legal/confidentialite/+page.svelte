@@ -415,6 +415,10 @@
 							<td>Chaque courriel en est effacé 1 an après son envoi ; supprimée avec le profil</td>
 						</tr>
 						<tr>
+							<td>Signalements de bug (et leur capture d'écran)</td>
+							<td>90 jours après leur traitement, 1 an au plus après leur envoi</td>
+						</tr>
+						<tr>
 							<td>Logs techniques</td>
 							<td>30 jours</td>
 						</tr>

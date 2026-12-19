@@ -320,7 +320,7 @@ _Vérifié le 2026-12-08._
 
 ## 3. Tâches planifiées
 
-**Quatre tâches planifiées côté Vercel** (`vercel.json`) : `/api/cron/riddle-of-the-day`, chaque jour
+**Cinq tâches planifiées côté Vercel** (`vercel.json`) : `/api/cron/riddle-of-the-day`, chaque jour
 à 00:05 UTC, qui choisit l'énigme du jour si le prof n'en a pas programmé (`src/lib/server/riddle-auto-select.ts`,
 client service) ; et `/api/cron/deleted-account-files`,
 le dimanche à 04:00 UTC (`vercel.json`), qui retire du storage les fichiers des comptes supprimés
@@ -330,7 +330,10 @@ chaque jour à 16:00 UTC, passage quotidien du carnet de liaison (liens manquant
 d'exception, message trimestriel, effacement des adresses ; `src/lib/server/carnet/courriels.ts`,
 [carnet-de-liaison.md](carnet-de-liaison.md#le-passage-quotidien)). `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC, efface les invitations de cours
 particulier finies depuis 30 jours et supprime les comptes orphelins d'une création interrompue ([comptes-classes-ecoles.md](comptes-classes-ecoles.md#admin--cours-particuliers)).
-Les quatre s'authentifient par `Bearer CRON_SECRET` seul
+`/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC, efface les signalements traités depuis
+90 jours ou envoyés il y a plus d'un an, capture d'abord (`src/lib/server/bug-reports-retention.ts`,
+écart D48) ; une capture qui résiste garde le signalement, et le passage est noté `partial`.
+Les cinq s'authentifient par `Bearer CRON_SECRET` seul
 (`verifyCronAuth`, `src/lib/server/auth/cron.ts`) : Vercel envoie ce jeton à ses crons, et
 l'en-tête `x-vercel-cron`, que n'importe qui peut envoyer, n'ouvre plus rien. Le reste du
 travail périodique vit dans **pg_cron**, programmé **hors migrations** (le baseline crée l'extension et la vue `admin_pg_cron_jobs`, pas les jobs). État en production, lu le 2026-12-08 (`cron.job`, MCP Supabase en lecture seule) :
