@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	browserStorage,
+	ARRIVAL_GAP_MS,
 	CHEER_GAP_MS,
 	COUNTDOWN_STEP_MS,
 	HOOVES_GAP_MS,
@@ -45,6 +46,20 @@ describe('Grand Prix : ambiance sonore (chef d’orchestre)', () => {
 		expect(director.stride(T0)).toHaveLength(1);
 		expect(director.highlight(T0 + 1)).toHaveLength(1);
 		expect(director.stride(T0 + 2)).toEqual([]);
+	});
+
+	it('un élève arrive : des sabots au pas, au plus un par intervalle (30 élèves d’un coup)', () => {
+		const director = createSoundDirector();
+		expect(director.joined(T0)).toEqual([{ sound: 'arrival', delayMs: 0 }]);
+		expect(director.joined(T0 + 200)).toEqual([]);
+		expect(director.joined(T0 + ARRIVAL_GAP_MS - 1)).toEqual([]);
+		expect(director.joined(T0 + ARRIVAL_GAP_MS)).toEqual([{ sound: 'arrival', delayMs: 0 }]);
+	});
+
+	it('les arrivées ne retiennent pas les foulées', () => {
+		const director = createSoundDirector();
+		expect(director.joined(T0)).toHaveLength(1);
+		expect(director.stride(T0 + 1)).toHaveLength(1);
 	});
 
 	it('arrivée avec un gagnant : la clameur et la fanfare', () => {

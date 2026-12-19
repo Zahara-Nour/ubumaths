@@ -1722,8 +1722,14 @@ Danse = 7            ```                                     ```
   `taille:`. Sous 300 px, ou quand les textes des colonnes se toucheraient (18 px par colonne
   au moins), le dessin garde sa largeur et défile dans son cadre. Boîtes : axe écrit trop serré
   pour le cadre → une graduation étiquetée sur `labelStride` (les traits restent tous). Le PDF
-  n'est pas concerné. Les autres genres (histogramme, nuage, circulaire…) gardent l'ancien
-  comportement (dessin rétréci). Prop `sticks` (calculatrice seulement, V241) : après ce
+  n'est pas concerné. **Polygone des fréquences cumulées** (écart V288, choix A de David,
+  2026-12-19) : même principe par `fitClassFrame` (test
+  `src/lib/ubumark/__tests__/stat-chart/fit-frequences-cumulees.test.ts`, rendu
+  `StatChart-frequences-cumulees-telephone.svelte.test.ts`) ; seule la largeur du cadre change
+  (la scène ne dépend pas de la largeur), plancher **240 px** (une question sur un téléphone de
+  375 px laisse 260 à 300 px), marge droite = demi-étiquette de la dernière borne, étiquettes
+  trop serrées écrites une sur `labelStride`. Les autres genres (histogramme, nuage, circulaire…)
+  gardent l'ancien comportement (dessin rétréci, ou 300 px qui défilent). Prop `sticks` (calculatrice seulement, V241) : après ce
   recalcul, les barres deviennent des bâtons fins (`asSticks`) ; sans elle, rien ne change.
 - ` ```barres ` à construire (chantier [reponses-a-placer](../archive/wip/reponses-a-placer-progress.md)
   § 17, 18 ; CP-072, CE1-088, CE2-082) — `src/lib/ubumark/__tests__/stat-chart/barres-placer.test.ts`,

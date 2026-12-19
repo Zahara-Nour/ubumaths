@@ -7,7 +7,7 @@
  * les meilleures). Quand il ne lui reste qu'une carte, il devine.
  */
 
-import { answerQuestion, QUESTIONS_2_99, type Question } from './questions.ts';
+import { answerQuestion, questionsOf, type Question } from './questions.ts';
 import { candidates, type GameState, type PlayerIndex } from './referee.ts';
 
 // ============================================================================
@@ -39,10 +39,11 @@ export function computerMove(
 	level: ComputerLevel = 'czar'
 ): ComputerMove {
 	const possible = candidates(state, me);
+	const questions = questionsOf(state.pack);
 	if (possible.length === 1) return { type: 'guess', card: possible[0] };
 
 	if (level === 'galopin') {
-		const cutting = QUESTIONS_2_99.filter((question) => {
+		const cutting = questions.filter((question) => {
 			const yes = possible.filter((n) => answerQuestion(n, question)).length;
 			return yes > 0 && yes < possible.length;
 		});
@@ -52,7 +53,7 @@ export function computerMove(
 
 	let best: Question[] = [];
 	let bestGap = Infinity;
-	for (const question of QUESTIONS_2_99) {
+	for (const question of questions) {
 		const yes = possible.filter((n) => answerQuestion(n, question)).length;
 		if (yes === 0 || yes === possible.length) continue; // ne coupe rien
 		const gap = Math.abs(2 * yes - possible.length);
@@ -63,8 +64,9 @@ export function computerMove(
 			best.push(question);
 		}
 	}
-	// Dans la plage 2-99, deux nombres distincts diffèrent toujours par un chiffre ; hors d'elle
-	// (sauvegarde retouchée), aucune question ne les sépare peut-être : on devine.
+	// Dans la plage 2-99, deux nombres distincts diffèrent toujours par un chiffre, et le tirage des
+	// fractions écarte les cartes inséparables ; hors de là (sauvegarde retouchée), aucune question
+	// ne les sépare peut-être : on devine.
 	if (best.length === 0) return guessAmong(possible, rng);
 	return { type: 'ask', question: best[Math.floor(rng() * best.length)] };
 }

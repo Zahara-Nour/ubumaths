@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot conformite-fin (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot conformite-fin et #4317 (D61 clos)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -1481,3 +1481,8 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   bienvenue (Brevo le 2026-08-25).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).
+- **Suite (« inscris-le », David)** : PR #4317 mergée, worktree retiré par `pr:merger` — Typst
+  (`packages.typst.org`) inscrit au § 3.7 du registre des sous-traitants (v1.7) et dans la
+  politique de confidentialité (§ 6.2, une phrase) ; D61 clos. Constat élargi : le compilateur
+  principal (`$typst`) charge aussi les paquets, donc tout PDF à figure, courbe, tableau de
+  variations, arbre ou axe gradué. En prod au prochain `deploy:prod`.

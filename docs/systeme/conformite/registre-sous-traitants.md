@@ -22,7 +22,7 @@ verifie: 2026-12-08
 
 > **Article RGPD** : Art. 28 - Sous-traitant
 > **Derniere mise a jour** : 2026-12-19
-> **Version** : 1.6
+> **Version** : 1.7
 
 ---
 
@@ -62,7 +62,8 @@ Les prestataires :
   recevrait aussi le message de l'élève ; et un service de suivi des erreurs (Sentry), remplacé par
   le journal des erreurs de notre propre base.
 - **Les fichiers que le navigateur va chercher lui-même** (jsDelivr pour le Python et les PDF,
-  Plotly pour les graphiques Python, YouTube sans cookie pour les vidéos, unpkg pour une page de
+  Typst pour les modules des PDF (figures, courbes, tableaux de variations), Plotly pour les
+  graphiques Python, YouTube sans cookie pour les vidéos, unpkg pour une page de
   l'admin) : Chiphre ne leur envoie rien, mais ils voient l'adresse IP de l'élève ou du prof,
   comme tout site visité. Aucun contrat avec eux.
 
@@ -101,15 +102,13 @@ qu'un contrat doit contenir.
 - **Les services appelés par le navigateur inscrits** (2026-12-18) : la police du jeu Evoland est
   désormais servie par Chiphre (plus de Google Fonts). Le Python reste chez jsDelivr : avec ses
   paquets, il pèse des centaines de Mo ; le compilateur des PDF aussi, pour l'instant (priorité
-  basse).
+  basse). Les modules des PDF, téléchargés chez Typst, y sont ajoutés le 2026-12-19.
 
 ### Ce qu'on pourrait améliorer
 
 - **Groq** : son contrat et sa promesse de ne rien garder restent à confirmer par écrit (T13) ;
   un prestataire européen serait plus simple.
 - **Les preuves d'acceptation des contrats** restent à ranger avec eux (T15).
-- **Un service manque** : les modules des PDF (tableaux de variations, figures) sont téléchargés
-  chez Typst quand un élève ou un prof fabrique le Corrigé d'une fiche (D61).
 - **Les anciennes autorisations Gmail** : les profs qui ont connecté Google avant le 2026-12-18 les
   ont encore données ; il faut compter ces comptes en prod (T46).
 - **La mesure d'audience** reçoit encore en clair l'adresse des cours et cahiers partagés par lien
@@ -460,14 +459,16 @@ https://console.groq.com/docs/legal/customer-data-processing-addendum (en vigueu
 
 Ces services ne reçoivent aucune donnée envoyée par Chiphre : c'est le navigateur de l'élève ou du
 prof qui leur demande un fichier, et ils voient donc son **adresse IP** et son navigateur, comme
-tout site visité. Aucun contrat n'est conclu avec eux. Inscrits le 2026-12-18 (écart D49).
+tout site visité. Aucun contrat n'est conclu avec eux. Inscrits le 2026-12-18 (écart D49) ; Typst
+le 2026-12-19 (écart D61).
 
-| Service                                  | Ce qui est chargé                                         | Qui, quand                                                                                                        | Code                                                                                              |
-| ---------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **jsDelivr** (`cdn.jsdelivr.net`)        | Pyodide (Python) et ses paquets ; compilateur Typst (PDF) | élève ou prof qui lance du Python ou fabrique un PDF                                                              | `src/lib/types/python-worker.ts`, `src/lib/typst/compiler/typst-compiler.ts`                      |
-| **Plotly** (`cdn.plot.ly`)               | la bibliothèque Plotly                                    | élève ou prof dont le code Python affiche un graphique Plotly                                                     | `src/lib/components/python/PythonOutput.svelte`, `src/lib/components/notebook/CellOutputs.svelte` |
-| **YouTube** (`www.youtube-nocookie.com`) | le lecteur d'une vidéo intégrée, sans cookie publicitaire | élève ou prof qui ouvre une page avec une vidéo                                                                   | `src/lib/extensions/video-extension.ts`                                                           |
-| **unpkg** (`unpkg.com`)                  | Swagger UI                                                | admin seul : la page `/dev/api` est réservée à l'administration en prod (`src/lib/server/reservedAreasHandle.ts`) | `src/routes/(protected)/dev/api/+page.svelte`                                                     |
+| Service                                  | Ce qui est chargé                                         | Qui, quand                                                                                                         | Code                                                                                                                                                                                            |
+| ---------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **jsDelivr** (`cdn.jsdelivr.net`)        | Pyodide (Python) et ses paquets ; compilateur Typst (PDF) | élève ou prof qui lance du Python ou fabrique un PDF                                                               | `src/lib/types/python-worker.ts`, `src/lib/typst/compiler/typst-compiler.ts`                                                                                                                    |
+| **Plotly** (`cdn.plot.ly`)               | la bibliothèque Plotly                                    | élève ou prof dont le code Python affiche un graphique Plotly                                                      | `src/lib/components/python/PythonOutput.svelte`, `src/lib/components/notebook/CellOutputs.svelte`                                                                                               |
+| **Typst** (`packages.typst.org`)         | les paquets Typst `@preview` (cetz…), à la demande        | élève ou prof qui fabrique un PDF avec une figure, une courbe, un tableau de variations, un arbre ou un axe gradué | `src/lib/typst/compiler/typst-compiler.ts` (`$typst` les charge par défaut), `src/lib/typst/compiler/correction-fonts-compiler.ts` ; paquets cités dans `src/lib/ubumark/generators/*-typst.ts` |
+| **YouTube** (`www.youtube-nocookie.com`) | le lecteur d'une vidéo intégrée, sans cookie publicitaire | élève ou prof qui ouvre une page avec une vidéo                                                                    | `src/lib/extensions/video-extension.ts`                                                                                                                                                         |
+| **unpkg** (`unpkg.com`)                  | Swagger UI                                                | admin seul : la page `/dev/api` est réservée à l'administration en prod (`src/lib/server/reservedAreasHandle.ts`)  | `src/routes/(protected)/dev/api/+page.svelte`                                                                                                                                                   |
 
 - La politique de confidentialité publique (§ 6.2) le dit en une phrase depuis le 2026-12-18.
 - **Google Fonts** n'en fait plus partie : la police du jeu Evoland est servie par Chiphre depuis le
@@ -559,6 +560,7 @@ _Vérifié le 2026-12-08._
 
 | Date       | Version | Modification                                                                                     |
 | ---------- | ------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-19 | 1.7     | § 3.7 Typst (`packages.typst.org`, paquets des PDF) inscrit (D61)                                |
 | 2026-12-19 | 1.6     | « En clair » ; § 3.3 scope `gmail.send` retiré (tableau et actions) ; § 3.5 tuteur en pause      |
 | 2026-12-18 | 1.5     | § 3.7 services chargés par le navigateur (D49) ; Google Fonts retiré ; `gmail.send` retiré (M73) |
 | 2026-12-08 | 1.4     | Revérifié contre le code : Brevo pour tous les courriels, scopes, HuggingFace, cookies, `cdg1`   |

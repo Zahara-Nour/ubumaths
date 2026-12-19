@@ -76,10 +76,13 @@ prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les cinq 
 **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
 
-**Le Polonais masqué** se joue pour l'instant seul contre l'ordinateur. Un nombre caché, le
-Polonais, se trouve parmi 24 entiers de 2 à 99. L'élève le cherche en posant des questions d'une
-liste (« pair ? », « multiple de 3 ? », « chiffre des unités 7 ? »…), et passe lui-même à la trappe
-les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
+**Le Polonais masqué** : un nombre caché, le Polonais, se trouve parmi 24 cartes. L'élève choisit
+d'abord son pack : **les entiers de 2 à 99** (questions « pair ? », « multiple de 3 ? », « chiffre
+des unités 7 ? »…) ou **les fractions** (dénominateur de 2 à 10, valeur jusqu'à 3, affichées avec
+une barre ; questions « plus grande que 1 ? », « égale à un entier ? », « dénominateur 4 ? »,
+« peut-on la simplifier ? »…). Une grille de fractions n'a jamais deux fractions de même valeur, ni
+deux cartes qu'aucune question ne départage. L'élève cherche le Polonais en posant des questions de
+la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
 partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. Rien n'est enregistré

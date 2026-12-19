@@ -33,7 +33,11 @@
 		type ScenePoint,
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
-	import { BAR_LABEL_CHAR_PX, fitBarScene } from '#lib/ubumark/utils/stat-chart-fit.ts';
+	import {
+		BAR_LABEL_CHAR_PX,
+		fitBarScene,
+		fitClassFrame
+	} from '#lib/ubumark/utils/stat-chart-fit.ts';
 	import { boxPlotSceneOf } from '#lib/ubumark/utils/boxplot-scene.ts';
 	import { readContentLocale } from '../content-locale';
 	import { STAT_TEXT } from '#lib/ubumark/utils/stat-chart-text.ts';
@@ -219,7 +223,27 @@
 	);
 	let classPadBottom = $derived(PAD_BOTTOM_FLAT + (classChart?.axisTitles.x ? AXIS_TITLE_PX : 0));
 
-	let plotWidth = $derived(scene?.pixelSize.width ?? 0);
+	/** Place disponible pour un cadre de classes, mesurée une fois le composant monté */
+	let classMeasured = $state<DOMRectReadOnly>();
+	/**
+	 * Polygone des fréquences cumulées à la largeur disponible (écart V288, choix
+	 * A de David) : sur un petit téléphone, il ne défile plus de côté
+	 */
+	let classFit = $derived(
+		cumulative
+			? fitClassFrame(
+					cumulative.pixelSize.width,
+					classPadLeft,
+					cumulative.xTicks,
+					classMeasured?.width
+				)
+			: null
+	);
+	let classPadRight = $derived(classFit?.padRight ?? PAD_RIGHT);
+	/** Étiquettes des bornes écrites (polygone serré : pas toutes) ; null = toutes */
+	let classLabelled = $derived(classFit?.labelled ?? null);
+
+	let plotWidth = $derived(classFit?.plotWidth ?? scene?.pixelSize.width ?? 0);
 	let plotHeight = $derived(scene?.pixelSize.height ?? 0);
 
 	/** Place disponible pour les barres, mesurée une fois le composant monté */
@@ -1152,200 +1176,32 @@
 				<!-- Deux séries (lot 5 PR c) : le nom au-dessus de chaque histogramme -->
 				<div class="stat-nom-serie">{histogram.seriesName}</div>
 			{/if}
-			<svg
-				role="img"
-				aria-labelledby={titleId}
-				aria-describedby={descId}
-				viewBox="0 0 {classPadLeft + plotWidth + PAD_RIGHT} {PAD_TOP + plotHeight + classPadBottom}"
-				style:max-width="{classPadLeft + plotWidth + PAD_RIGHT}px"
-				class="stat-svg"
-				class:stat-saisissable={seizable}
-				onpointerdown={seizable ? pointerDown : undefined}
-				onpointermove={seizable ? pointerMove : undefined}
-				onpointerup={seizable ? pointerUp : undefined}
-				onpointercancel={seizable ? pointerUp : undefined}
-				{@attach holdPointsStill}
-			>
-				<title id={titleId}>{scene.accessibleTitle}</title>
-				<desc id={descId}>{scene.description}</desc>
+			<div class="stat-mesure" bind:contentRect={classMeasured}>
+				<svg
+					role="img"
+					aria-labelledby={titleId}
+					aria-describedby={descId}
+					viewBox="0 0 {classPadLeft + plotWidth + classPadRight} {PAD_TOP +
+						plotHeight +
+						classPadBottom}"
+					style:max-width="{classPadLeft + plotWidth + classPadRight}px"
+					style:min-width={classFit && classMeasured ? `${classFit.viewWidth}px` : undefined}
+					style:height={classFit && classMeasured
+						? `${PAD_TOP + plotHeight + classPadBottom}px`
+						: undefined}
+					class="stat-svg"
+					class:stat-saisissable={seizable}
+					onpointerdown={seizable ? pointerDown : undefined}
+					onpointermove={seizable ? pointerMove : undefined}
+					onpointerup={seizable ? pointerUp : undefined}
+					onpointercancel={seizable ? pointerUp : undefined}
+					{@attach holdPointsStill}
+				>
+					<title id={titleId}>{scene.accessibleTitle}</title>
+					<desc id={descId}>{scene.description}</desc>
 
-				{#if histogram?.hatched}
-					<!-- Seconde série : hachures diagonales (Q117), lisibles sans la couleur -->
-					<defs>
-						<pattern
-							id={hatchId}
-							width="6"
-							height="6"
-							patternUnits="userSpaceOnUse"
-							patternTransform="rotate(45)"
-						>
-							<line
-								x1="0"
-								y1="0"
-								x2="0"
-								y2="6"
-								stroke-width="2.5"
-								style:stroke={COLOR_VAR[histogram.hatchColor ?? 'orange']}
-							/>
-						</pattern>
-					</defs>
-				{/if}
-
-				<!-- Graduations verticales, ou quadrillage d'un histogramme à carreaux -->
-				<g class="stat-graduations" aria-hidden="true">
-					{#if histogram?.mode !== 'carreaux'}
-						{#each classChart.ticks as tick, i (i)}
-							<line
-								class="stat-grille"
-								x1={cx(classChart.xMin)}
-								y1={cy(tick.value)}
-								x2={cx(classChart.xMax)}
-								y2={cy(tick.value)}
-							/>
-							<line
-								x1={classPadLeft - 4}
-								y1={cy(tick.value)}
-								x2={classPadLeft}
-								y2={cy(tick.value)}
-							/>
-							<text
-								x={classPadLeft - 6}
-								y={cy(tick.value)}
-								text-anchor="end"
-								dominant-baseline="middle">{tick.label}</text
-							>
-						{/each}
-					{/if}
-				</g>
-
-				{#if histogram}
-					{#each histogram.rects as rect, i (i)}
-						<rect
-							class="stat-rectangle"
-							x={cx(rect.lower)}
-							y={cy(rect.height)}
-							width={cx(rect.upper) - cx(rect.lower)}
-							height={cy(0) - cy(rect.height)}
-							class:stat-rectangle-hors={rect.highlighted === false}
-							class:stat-rectangle-hachure={histogram.hatched === true}
-							class:stat-rectangle-sous-courbe={histogram.densityCurve !== undefined}
-							style:fill={histogram.hatched
-								? `url(#${hatchId})`
-								: rect.highlighted === false
-									? 'var(--color-muted-foreground)'
-									: COLOR_VAR[histogram.color]}
-							style:stroke={histogram.hatched
-								? COLOR_VAR[histogram.hatchColor ?? 'orange']
-								: undefined}
-						/>
-						<!-- Au-dessus, pas dedans : un rectangle bas ou nul le cachait, et le
-						     texte clair sur rouge ou bleu sombre manquait de contraste (audit a11y) -->
-						{#if histogram.showValues}
-							<text
-								class="stat-valeur"
-								x={(cx(rect.lower) + cx(rect.upper)) / 2}
-								y={cy(rect.height) - 4}
-								text-anchor="middle">{rect.valueLabel}</text
-							>
-						{/if}
-					{/each}
-					{#if histogram.densityCurve}
-						<!-- Tirages d'une loi à densité (manche 14) : la courbe de la loi par-dessus -->
-						<polyline
-							class="stat-polygone stat-densite"
-							points={histogram.densityCurve.points
-								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-								.join(' ')}
-							style:stroke={COLOR_VAR[histogram.densityCurve.color]}
-						/>
-					{/if}
-				{/if}
-
-				<!-- Quadrillage du mode carreaux : APRÈS les rectangles, pour compter dedans -->
-				{#if histogram?.mode === 'carreaux'}
-					<g class="stat-quadrillage" aria-hidden="true">
-						{#each histogram.grid.xs as x, i (i)}
-							<line x1={cx(x)} y1={cy(0)} x2={cx(x)} y2={cy(classYMax)} />
-						{/each}
-						{#each histogram.grid.ys as y, i (i)}
-							<line x1={cx(classChart.xMin)} y1={cy(y)} x2={cx(classChart.xMax)} y2={cy(y)} />
-						{/each}
-					</g>
-				{/if}
-				{#if cumulative}
-					<polyline
-						class="stat-polygone"
-						points={cumulative.points
-							.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-							.join(' ')}
-						style:stroke={COLOR_VAR[cumulative.color]}
-					/>
-					{#each cumulative.points as p, i (i)}
-						<circle
-							class="stat-sommet"
-							cx={cx(p.x)}
-							cy={cy(p.y)}
-							r="2.5"
-							style:fill={COLOR_VAR[cumulative.color]}
-						/>
-					{/each}
-					<!-- Étiquette au début du pointillé, du côté libre : au-dessus si le
-					     polygone croît (il passe dessous à gauche), en dessous s'il décroît -->
-					{#if cumulative.second}
-						{@const second = cumulative.second}
-						<!-- Second polygone (lot 5 PR c) : pointillés, autre teinte -->
-						<polyline
-							class="stat-polygone stat-polygone-second"
-							points={second.points
-								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-								.join(' ')}
-							style:stroke={COLOR_VAR[second.color]}
-						/>
-						{#each second.points as p, i (i)}
-							<circle
-								class="stat-sommet"
-								cx={cx(p.x)}
-								cy={cy(p.y)}
-								r="2.5"
-								style:fill={COLOR_VAR[second.color]}
-							/>
-						{/each}
-						<!-- Ses lectures, étiquetées de l'autre côté du trait -->
-						{#each second.readings as reading, i (i)}
-							<g class="stat-lecture">
-								<polyline
-									points="{cx(cumulative.xMin)},{cy(reading.percent)} {cx(reading.x)},{cy(
-										reading.percent
-									)} {cx(reading.x)},{cy(0)}"
-									style:stroke={COLOR_VAR[second.color]}
-								/>
-								<text
-									x={cx(reading.x) + 4}
-									y={cy(reading.percent) + (cumulative.direction === 'croissantes' ? 12 : -4)}
-									style:fill={COLOR_VAR[second.color]}>{reading.text}</text
-								>
-							</g>
-						{/each}
-					{/if}
-					{#each cumulative.readings as reading, i (i)}
-						<g class="stat-lecture">
-							<polyline
-								points="{cx(cumulative.xMin)},{cy(reading.percent)} {cx(reading.x)},{cy(
-									reading.percent
-								)} {cx(reading.x)},{cy(0)}"
-							/>
-							<text
-								x={cx(cumulative.xMin) + 4}
-								y={cy(reading.percent) + (cumulative.direction === 'croissantes' ? -4 : 12)}
-								>{reading.text}</text
-							>
-						</g>
-					{/each}
-				{/if}
-
-				{#if density}
-					<!-- Loi à densité : l'aire de la probabilité hachurée, puis la courbe -->
-					{#if density.area}
+					{#if histogram?.hatched}
+						<!-- Seconde série : hachures diagonales (Q117), lisibles sans la couleur -->
 						<defs>
 							<pattern
 								id={hatchId}
@@ -1359,377 +1215,560 @@
 									y1="0"
 									x2="0"
 									y2="6"
-									stroke-width="2"
-									style:stroke={COLOR_VAR[density.color]}
+									stroke-width="2.5"
+									style:stroke={COLOR_VAR[histogram.hatchColor ?? 'orange']}
 								/>
 							</pattern>
 						</defs>
-						<polygon
-							class="stat-aire"
-							points={density.area
-								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-								.join(' ')}
-							style:fill="url(#{hatchId})"
-							style:stroke={COLOR_VAR[density.color]}
-						/>
 					{/if}
-					{#if density.test}
-						<!-- Le dessin d'un test (L2d) : la p-valeur coloriée, la région de rejet
-						     hachurée légèrement par-dessus, sous la courbe -->
-						{@const test = density.test}
-						{#if test.pArea}
-							<polygon
-								class="stat-test-p"
-								points={test.pArea
+
+					<!-- Graduations verticales, ou quadrillage d'un histogramme à carreaux -->
+					<g class="stat-graduations" aria-hidden="true">
+						{#if histogram?.mode !== 'carreaux'}
+							{#each classChart.ticks as tick, i (i)}
+								<line
+									class="stat-grille"
+									x1={cx(classChart.xMin)}
+									y1={cy(tick.value)}
+									x2={cx(classChart.xMax)}
+									y2={cy(tick.value)}
+								/>
+								<line
+									x1={classPadLeft - 4}
+									y1={cy(tick.value)}
+									x2={classPadLeft}
+									y2={cy(tick.value)}
+								/>
+								<text
+									x={classPadLeft - 6}
+									y={cy(tick.value)}
+									text-anchor="end"
+									dominant-baseline="middle">{tick.label}</text
+								>
+							{/each}
+						{/if}
+					</g>
+
+					{#if histogram}
+						{#each histogram.rects as rect, i (i)}
+							<rect
+								class="stat-rectangle"
+								x={cx(rect.lower)}
+								y={cy(rect.height)}
+								width={cx(rect.upper) - cx(rect.lower)}
+								height={cy(0) - cy(rect.height)}
+								class:stat-rectangle-hors={rect.highlighted === false}
+								class:stat-rectangle-hachure={histogram.hatched === true}
+								class:stat-rectangle-sous-courbe={histogram.densityCurve !== undefined}
+								style:fill={histogram.hatched
+									? `url(#${hatchId})`
+									: rect.highlighted === false
+										? 'var(--color-muted-foreground)'
+										: COLOR_VAR[histogram.color]}
+								style:stroke={histogram.hatched
+									? COLOR_VAR[histogram.hatchColor ?? 'orange']
+									: undefined}
+							/>
+							<!-- Au-dessus, pas dedans : un rectangle bas ou nul le cachait, et le
+						     texte clair sur rouge ou bleu sombre manquait de contraste (audit a11y) -->
+							{#if histogram.showValues}
+								<text
+									class="stat-valeur"
+									x={(cx(rect.lower) + cx(rect.upper)) / 2}
+									y={cy(rect.height) - 4}
+									text-anchor="middle">{rect.valueLabel}</text
+								>
+							{/if}
+						{/each}
+						{#if histogram.densityCurve}
+							<!-- Tirages d'une loi à densité (manche 14) : la courbe de la loi par-dessus -->
+							<polyline
+								class="stat-polygone stat-densite"
+								points={histogram.densityCurve.points
 									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
 									.join(' ')}
+								style:stroke={COLOR_VAR[histogram.densityCurve.color]}
 							/>
 						{/if}
-						{#if test.rejection}
-							<!-- Toujours défini avec un seuil : la légende s'en sert, même sans zone dans le cadre -->
+					{/if}
+
+					<!-- Quadrillage du mode carreaux : APRÈS les rectangles, pour compter dedans -->
+					{#if histogram?.mode === 'carreaux'}
+						<g class="stat-quadrillage" aria-hidden="true">
+							{#each histogram.grid.xs as x, i (i)}
+								<line x1={cx(x)} y1={cy(0)} x2={cx(x)} y2={cy(classYMax)} />
+							{/each}
+							{#each histogram.grid.ys as y, i (i)}
+								<line x1={cx(classChart.xMin)} y1={cy(y)} x2={cx(classChart.xMax)} y2={cy(y)} />
+							{/each}
+						</g>
+					{/if}
+					{#if cumulative}
+						<polyline
+							class="stat-polygone"
+							points={cumulative.points
+								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+								.join(' ')}
+							style:stroke={COLOR_VAR[cumulative.color]}
+						/>
+						{#each cumulative.points as p, i (i)}
+							<circle
+								class="stat-sommet"
+								cx={cx(p.x)}
+								cy={cy(p.y)}
+								r="2.5"
+								style:fill={COLOR_VAR[cumulative.color]}
+							/>
+						{/each}
+						<!-- Étiquette au début du pointillé, du côté libre : au-dessus si le
+					     polygone croît (il passe dessous à gauche), en dessous s'il décroît -->
+						{#if cumulative.second}
+							{@const second = cumulative.second}
+							<!-- Second polygone (lot 5 PR c) : pointillés, autre teinte -->
+							<polyline
+								class="stat-polygone stat-polygone-second"
+								points={second.points
+									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+									.join(' ')}
+								style:stroke={COLOR_VAR[second.color]}
+							/>
+							{#each second.points as p, i (i)}
+								<circle
+									class="stat-sommet"
+									cx={cx(p.x)}
+									cy={cy(p.y)}
+									r="2.5"
+									style:fill={COLOR_VAR[second.color]}
+								/>
+							{/each}
+							<!-- Ses lectures, étiquetées de l'autre côté du trait -->
+							{#each second.readings as reading, i (i)}
+								<g class="stat-lecture">
+									<polyline
+										points="{cx(cumulative.xMin)},{cy(reading.percent)} {cx(reading.x)},{cy(
+											reading.percent
+										)} {cx(reading.x)},{cy(0)}"
+										style:stroke={COLOR_VAR[second.color]}
+									/>
+									<text
+										x={cx(reading.x) + 4}
+										y={cy(reading.percent) + (cumulative.direction === 'croissantes' ? 12 : -4)}
+										style:fill={COLOR_VAR[second.color]}>{reading.text}</text
+									>
+								</g>
+							{/each}
+						{/if}
+						{#each cumulative.readings as reading, i (i)}
+							<g class="stat-lecture">
+								<polyline
+									points="{cx(cumulative.xMin)},{cy(reading.percent)} {cx(reading.x)},{cy(
+										reading.percent
+									)} {cx(reading.x)},{cy(0)}"
+								/>
+								<text
+									x={cx(cumulative.xMin) + 4}
+									y={cy(reading.percent) + (cumulative.direction === 'croissantes' ? -4 : 12)}
+									>{reading.text}</text
+								>
+							</g>
+						{/each}
+					{/if}
+
+					{#if density}
+						<!-- Loi à densité : l'aire de la probabilité hachurée, puis la courbe -->
+						{#if density.area}
 							<defs>
 								<pattern
-									id={rejectionId}
+									id={hatchId}
 									width="6"
 									height="6"
 									patternUnits="userSpaceOnUse"
-									patternTransform="rotate(-45)"
+									patternTransform="rotate(45)"
 								>
-									<line class="stat-test-hachure" x1="3" y1="0" x2="3" y2="6" />
+									<line
+										x1="0"
+										y1="0"
+										x2="0"
+										y2="6"
+										stroke-width="2"
+										style:stroke={COLOR_VAR[density.color]}
+									/>
 								</pattern>
 							</defs>
-						{/if}
-						{#if test.rejection?.area}
 							<polygon
-								points={test.rejection.area
+								class="stat-aire"
+								points={density.area
 									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
 									.join(' ')}
-								style:fill="url(#{rejectionId})"
-								style:stroke="none"
+								style:fill="url(#{hatchId})"
+								style:stroke={COLOR_VAR[density.color]}
 							/>
 						{/if}
-					{/if}
-					<polyline
-						class="stat-polygone stat-densite"
-						points={density.points
-							.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-							.join(' ')}
-						style:stroke={COLOR_VAR[density.color]}
-					/>
-					{#if density.second}
-						<!-- Une loi approchée par une autre (L1d) : la seconde courbe en pointillés -->
+						{#if density.test}
+							<!-- Le dessin d'un test (L2d) : la p-valeur coloriée, la région de rejet
+						     hachurée légèrement par-dessus, sous la courbe -->
+							{@const test = density.test}
+							{#if test.pArea}
+								<polygon
+									class="stat-test-p"
+									points={test.pArea
+										.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+										.join(' ')}
+								/>
+							{/if}
+							{#if test.rejection}
+								<!-- Toujours défini avec un seuil : la légende s'en sert, même sans zone dans le cadre -->
+								<defs>
+									<pattern
+										id={rejectionId}
+										width="6"
+										height="6"
+										patternUnits="userSpaceOnUse"
+										patternTransform="rotate(-45)"
+									>
+										<line class="stat-test-hachure" x1="3" y1="0" x2="3" y2="6" />
+									</pattern>
+								</defs>
+							{/if}
+							{#if test.rejection?.area}
+								<polygon
+									points={test.rejection.area
+										.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+										.join(' ')}
+									style:fill="url(#{rejectionId})"
+									style:stroke="none"
+								/>
+							{/if}
+						{/if}
 						<polyline
-							class="stat-polygone stat-polygone-second"
-							points={density.second.points
+							class="stat-polygone stat-densite"
+							points={density.points
 								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
 								.join(' ')}
-							style:stroke={COLOR_VAR[density.second.color]}
+							style:stroke={COLOR_VAR[density.color]}
 						/>
-					{/if}
-					{#if density.quantile}
-						<!-- Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur -->
-						{@const q = density.quantile}
-						{@const from = { x: cx(q.probability.x), y: cy(q.probability.y) }}
-						<g class="stat-quantile">
-							{#each q.marks as mark, i (i)}
-								{@const to = { x: cx(mark.x), y: cy(0) }}
-								{@const shaft = arrowLine(from.x, from.y, to.x, to.y, 9)}
-								<line x1={shaft.x1} y1={shaft.y1} x2={shaft.x2} y2={shaft.y2} />
-								<polygon points={arrowHead(from.x, from.y, to.x, to.y)} />
-								<text
-									x={to.x + (mark.side === 'right' ? 5 : -5)}
-									y={to.y - 6}
-									text-anchor={mark.side === 'right' ? 'start' : 'end'}>{mark.text}</text
+						{#if density.second}
+							<!-- Une loi approchée par une autre (L1d) : la seconde courbe en pointillés -->
+							<polyline
+								class="stat-polygone stat-polygone-second"
+								points={density.second.points
+									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+									.join(' ')}
+								style:stroke={COLOR_VAR[density.second.color]}
+							/>
+						{/if}
+						{#if density.quantile}
+							<!-- Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur -->
+							{@const q = density.quantile}
+							{@const from = { x: cx(q.probability.x), y: cy(q.probability.y) }}
+							<g class="stat-quantile">
+								{#each q.marks as mark, i (i)}
+									{@const to = { x: cx(mark.x), y: cy(0) }}
+									{@const shaft = arrowLine(from.x, from.y, to.x, to.y, 9)}
+									<line x1={shaft.x1} y1={shaft.y1} x2={shaft.x2} y2={shaft.y2} />
+									<polygon points={arrowHead(from.x, from.y, to.x, to.y)} />
+									<text
+										x={to.x + (mark.side === 'right' ? 5 : -5)}
+										y={to.y - 6}
+										text-anchor={mark.side === 'right' ? 'start' : 'end'}>{mark.text}</text
+									>
+								{/each}
+								<text x={from.x} y={from.y} text-anchor="middle" dominant-baseline="middle"
+									>{q.probability.text}</text
 								>
-							{/each}
-							<text x={from.x} y={from.y} text-anchor="middle" dominant-baseline="middle"
-								>{q.probability.text}</text
-							>
-						</g>
-					{/if}
-					{#if density.test}
-						<!-- Les bornes de rejet en pointillé, la valeur observée en trait plein ;
+							</g>
+						{/if}
+						{#if density.test}
+							<!-- Les bornes de rejet en pointillé, la valeur observée en trait plein ;
 						     hors du cadre, une flèche au bord (phase 0 du lot 2 § 3) -->
-						{@const test = density.test}
-						{@const middle = cy(density.yMax * 0.55)}
-						<g class="stat-test" aria-hidden="true">
-							{#each test.rejection?.bounds ?? [] as bound, i (i)}
-								{#if bound.beyond === null}
+							{@const test = density.test}
+							{@const middle = cy(density.yMax * 0.55)}
+							<g class="stat-test" aria-hidden="true">
+								{#each test.rejection?.bounds ?? [] as bound, i (i)}
+									{#if bound.beyond === null}
+										<line
+											class="stat-test-borne"
+											x1={cx(bound.x)}
+											y1={cy(0)}
+											x2={cx(bound.x)}
+											y2={PAD_TOP}
+										/>
+										<!-- Du côté intérieur de la borne : la valeur observée, rejetée, est au-delà -->
+										<text
+											x={cx(bound.x) + (bound.x >= 0 ? -4 : 4)}
+											y={middle}
+											text-anchor={bound.x >= 0 ? 'end' : 'start'}>{bound.text}</text
+										>
+									{:else}
+										<text
+											x={cx(bound.beyond === 'right' ? density.xMax : density.xMin)}
+											y={middle}
+											text-anchor={bound.beyond === 'right' ? 'end' : 'start'}
+											>{bound.beyond === 'right' ? `${bound.text} →` : `← ${bound.text}`}</text
+										>
+									{/if}
+								{/each}
+								{#if test.observed.beyond === null}
 									<line
-										class="stat-test-borne"
-										x1={cx(bound.x)}
+										class="stat-test-observee"
+										x1={cx(test.observed.x)}
 										y1={cy(0)}
-										x2={cx(bound.x)}
+										x2={cx(test.observed.x)}
 										y2={PAD_TOP}
 									/>
-									<!-- Du côté intérieur de la borne : la valeur observée, rejetée, est au-delà -->
 									<text
-										x={cx(bound.x) + (bound.x >= 0 ? -4 : 4)}
-										y={middle}
-										text-anchor={bound.x >= 0 ? 'end' : 'start'}>{bound.text}</text
+										class="stat-test-valeur"
+										x={cx(test.observed.x)}
+										y={PAD_TOP - 8}
+										text-anchor="middle">{test.observed.text}</text
 									>
 								{:else}
 									<text
-										x={cx(bound.beyond === 'right' ? density.xMax : density.xMin)}
-										y={middle}
-										text-anchor={bound.beyond === 'right' ? 'end' : 'start'}
-										>{bound.beyond === 'right' ? `${bound.text} →` : `← ${bound.text}`}</text
+										class="stat-test-valeur"
+										x={cx(test.observed.beyond === 'right' ? density.xMax : density.xMin)}
+										y={PAD_TOP - 8}
+										text-anchor={test.observed.beyond === 'right' ? 'end' : 'start'}
+										>{test.observed.beyond === 'right'
+											? `${test.observed.text} →`
+											: `← ${test.observed.text}`}</text
 									>
 								{/if}
-							{/each}
-							{#if test.observed.beyond === null}
-								<line
-									class="stat-test-observee"
-									x1={cx(test.observed.x)}
-									y1={cy(0)}
-									x2={cx(test.observed.x)}
-									y2={PAD_TOP}
-								/>
-								<text
-									class="stat-test-valeur"
-									x={cx(test.observed.x)}
-									y={PAD_TOP - 8}
-									text-anchor="middle">{test.observed.text}</text
-								>
-							{:else}
-								<text
-									class="stat-test-valeur"
-									x={cx(test.observed.beyond === 'right' ? density.xMax : density.xMin)}
-									y={PAD_TOP - 8}
-									text-anchor={test.observed.beyond === 'right' ? 'end' : 'start'}
-									>{test.observed.beyond === 'right'
-										? `${test.observed.text} →`
-										: `← ${test.observed.text}`}</text
-								>
-							{/if}
-						</g>
+							</g>
+						{/if}
+						{#if handles}
+							{@render handleGlyphs(PAD_TOP, cy(0))}
+						{/if}
 					{/if}
-					{#if handles}
-						{@render handleGlyphs(PAD_TOP, cy(0))}
-					{/if}
-				{/if}
 
-				{#if cdf}
-					<!-- Fonction de répartition (L1f) : la courbe, ou l'escalier (point plein
+					{#if cdf}
+						<!-- Fonction de répartition (L1f) : la courbe, ou l'escalier (point plein
 					     à gauche de chaque palier, ouvert à droite) -->
-					{#if cdf.points}
-						<polyline
-							class="stat-polygone stat-densite"
-							points={cdf.points
-								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
-								.join(' ')}
-							style:stroke={COLOR_VAR[cdf.color]}
-						/>
-					{/if}
-					{#if cdf.steps}
-						<g class="stat-paliers">
-							{#each cdf.steps as step, i (i)}
-								<line
-									x1={cx(step.from)}
-									y1={cy(step.y)}
-									x2={cx(step.to)}
-									y2={cy(step.y)}
-									style:stroke={COLOR_VAR[cdf.color]}
-								/>
-								{#if step.from > cdf.xMin}
-									<circle
-										cx={cx(step.from)}
-										cy={cy(step.y)}
-										r="3"
-										style:fill={COLOR_VAR[cdf.color]}
-									/>
-								{/if}
-								{#if step.to < cdf.xMax}
-									<circle
-										class="stat-point-ouvert"
-										cx={cx(step.to)}
-										cy={cy(step.y)}
-										r="3"
-										style:stroke={COLOR_VAR[cdf.color]}
-									/>
-								{/if}
-							{/each}
-						</g>
-					{/if}
-					{#each cdf.readings ?? [] as reading, i (i)}
-						<!-- Dans la moitié droite du cadre, l'écriture passe à gauche de a (sinon elle sort) -->
-						{@const right = reading.x > (cdf.xMin + cdf.xMax) / 2}
-						<!-- Quantile lu sur F (§ 6e) : de p sur l'axe vertical à la courbe, puis jusqu'à a -->
-						<g class="stat-lecture stat-quantile">
+						{#if cdf.points}
 							<polyline
-								points="{cx(cdf.xMin)},{cy(reading.level)} {cx(reading.x)},{cy(reading.level)} {cx(
-									reading.x
-								)},{cy(0)}"
-							/>
-							<text x={cx(cdf.xMin) + 4} y={cy(reading.level) - 4}>{reading.levelText}</text>
-							<text
-								x={cx(reading.x) + (right ? -5 : 5)}
-								y={cy(0) - 6}
-								text-anchor={right ? 'end' : 'start'}>{reading.text}</text
-							>
-						</g>
-					{/each}
-				{/if}
-
-				{#if mean}
-					<!-- Moyenne des tirages selon n (Q81), et la droite y = E(X) s'il y en a une -->
-					{#if mean.reference}
-						<line
-							class="stat-reference"
-							x1={cx(mean.xMin)}
-							y1={cy(mean.reference.value)}
-							x2={cx(mean.xMax)}
-							y2={cy(mean.reference.value)}
-						/>
-						<text
-							class="stat-reference-texte"
-							x={cx(mean.xMax)}
-							y={cy(mean.reference.value) - 4}
-							text-anchor="end">{mean.reference.label}</text
-						>
-					{/if}
-					<polyline
-						class="stat-polygone"
-						points={mean.points.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`).join(' ')}
-						style:stroke={COLOR_VAR[mean.color]}
-					/>
-				{/if}
-
-				{#if scatter}
-					<!-- Nuage (manche 15) : pointillés des prévisions vers les deux axes, comme
-					     les lectures du polygone, puis la droite, les points (croix), G -->
-					{#each scatter.predictions as p, i (i)}
-						<g class="stat-lecture">
-							<polyline
-								points="{cx(scatter.xMin)},{cy(p.y)} {cx(p.x)},{cy(p.y)} {cx(p.x)},{cy(
-									scatter.yMin
-								)}"
-							/>
-						</g>
-					{/each}
-					{#each scatter.curve ?? [] as segment, i (i)}
-						<!-- Changement de variable (PR b) : la relation retrouvée, morceau par morceau -->
-						<polyline
-							class="stat-polygone stat-courbe-nuage"
-							points={segment.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`).join(' ')}
-							style:stroke={COLOR_VAR[scatter.color]}
-						/>
-					{/each}
-					{#if scatter.squares}
-						<!-- Carrés des écarts (L3f) : un par point, coupés au cadre -->
-						<defs>
-							<clipPath id={frameClipId}>
-								<rect x={classPadLeft} y={PAD_TOP} width={plotWidth} height={plotHeight} />
-							</clipPath>
-						</defs>
-						<g class="stat-carres" clip-path="url(#{frameClipId})" aria-hidden="true">
-							{#each scatter.squares as square, i (i)}
-								{@const r = squareRect(square)}
-								<rect class="stat-carre" x={r.x} y={r.y} width={r.side} height={r.side} />
-							{/each}
-						</g>
-					{/if}
-					{#if scatter.line}
-						<line
-							class="stat-droite"
-							x1={cx(scatter.line[0].x)}
-							y1={cy(scatter.line[0].y)}
-							x2={cx(scatter.line[1].x)}
-							y2={cy(scatter.line[1].y)}
-							style:stroke={COLOR_VAR[scatter.color]}
-						/>
-					{/if}
-					{#each scatter.points as p, i (i)}
-						<g class="stat-nuage-point" style:stroke={COLOR_VAR[scatter.color]}>
-							<line x1={cx(p.x) - 3.5} y1={cy(p.y) - 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) + 3.5} />
-							<line x1={cx(p.x) - 3.5} y1={cy(p.y) + 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) - 3.5} />
-						</g>
-					{/each}
-					{#if points}
-						<!-- Les prises des points (L3e) : invisibles, un halo au focus du clavier
-						     ou sous le doigt ; le geste ne fait pas défiler la page -->
-						<g class="stat-nuage-prises" aria-hidden="true">
-							{#each scatter.points as p, i (i)}
-								<circle
-									class="stat-nuage-prise"
-									class:stat-nuage-prise-active={isActive('point', i)}
-									cx={cx(p.x)}
-									cy={cy(p.y)}
-									r="9"
-								/>
-							{/each}
-						</g>
-					{/if}
-					{#if scatter.hand}
-						<!-- Droite à la main (L3f) : en pointillés d'accent, deux poignées qu'on monte ou descend -->
-						{#if scatter.hand.line}
-							<line
-								class="stat-droite-main"
-								x1={cx(scatter.hand.line[0].x)}
-								y1={cy(scatter.hand.line[0].y)}
-								x2={cx(scatter.hand.line[1].x)}
-								y2={cy(scatter.hand.line[1].y)}
+								class="stat-polygone stat-densite"
+								points={cdf.points
+									.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+									.join(' ')}
+								style:stroke={COLOR_VAR[cdf.color]}
 							/>
 						{/if}
-						<g aria-hidden="true">
-							{#each scatter.hand.handles as handle, i (i)}
-								<g class="stat-poignee-main" class:stat-poignee-focus={isActive('hand', i)}>
-									<circle class="stat-poignee-halo" cx={cx(handle.x)} cy={cy(handle.y)} r="10" />
-									<circle cx={cx(handle.x)} cy={cy(handle.y)} r="5" />
-								</g>
-							{/each}
-						</g>
+						{#if cdf.steps}
+							<g class="stat-paliers">
+								{#each cdf.steps as step, i (i)}
+									<line
+										x1={cx(step.from)}
+										y1={cy(step.y)}
+										x2={cx(step.to)}
+										y2={cy(step.y)}
+										style:stroke={COLOR_VAR[cdf.color]}
+									/>
+									{#if step.from > cdf.xMin}
+										<circle
+											cx={cx(step.from)}
+											cy={cy(step.y)}
+											r="3"
+											style:fill={COLOR_VAR[cdf.color]}
+										/>
+									{/if}
+									{#if step.to < cdf.xMax}
+										<circle
+											class="stat-point-ouvert"
+											cx={cx(step.to)}
+											cy={cy(step.y)}
+											r="3"
+											style:stroke={COLOR_VAR[cdf.color]}
+										/>
+									{/if}
+								{/each}
+							</g>
+						{/if}
+						{#each cdf.readings ?? [] as reading, i (i)}
+							<!-- Dans la moitié droite du cadre, l'écriture passe à gauche de a (sinon elle sort) -->
+							{@const right = reading.x > (cdf.xMin + cdf.xMax) / 2}
+							<!-- Quantile lu sur F (§ 6e) : de p sur l'axe vertical à la courbe, puis jusqu'à a -->
+							<g class="stat-lecture stat-quantile">
+								<polyline
+									points="{cx(cdf.xMin)},{cy(reading.level)} {cx(reading.x)},{cy(
+										reading.level
+									)} {cx(reading.x)},{cy(0)}"
+								/>
+								<text x={cx(cdf.xMin) + 4} y={cy(reading.level) - 4}>{reading.levelText}</text>
+								<text
+									x={cx(reading.x) + (right ? -5 : 5)}
+									y={cy(0) - 6}
+									text-anchor={right ? 'end' : 'start'}>{reading.text}</text
+								>
+							</g>
+						{/each}
 					{/if}
-					{#if scatter.mean}
-						<g class="stat-point-moyen">
-							<circle cx={cx(scatter.mean.x)} cy={cy(scatter.mean.y)} r="3.5" />
-							<text x={cx(scatter.mean.x) - 5} y={cy(scatter.mean.y) - 6} text-anchor="end">G</text>
-						</g>
-					{/if}
-				{/if}
 
-				<!-- Bornes des classes et axes -->
-				<g class="stat-axes" aria-hidden="true">
-					{#each classChart.xTicks as tick, i (i)}
-						<line
-							x1={cx(tick.value)}
-							y1={cy(classYMin)}
-							x2={cx(tick.value)}
-							y2={cy(classYMin) + 4}
+					{#if mean}
+						<!-- Moyenne des tirages selon n (Q81), et la droite y = E(X) s'il y en a une -->
+						{#if mean.reference}
+							<line
+								class="stat-reference"
+								x1={cx(mean.xMin)}
+								y1={cy(mean.reference.value)}
+								x2={cx(mean.xMax)}
+								y2={cy(mean.reference.value)}
+							/>
+							<text
+								class="stat-reference-texte"
+								x={cx(mean.xMax)}
+								y={cy(mean.reference.value) - 4}
+								text-anchor="end">{mean.reference.label}</text
+							>
+						{/if}
+						<polyline
+							class="stat-polygone"
+							points={mean.points
+								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+								.join(' ')}
+							style:stroke={COLOR_VAR[mean.color]}
 						/>
-						<!-- « 10 000 » au bord droit d'une courbe selon n : aligné à droite, sinon coupé -->
-						<text
-							x={cx(tick.value)}
-							y={cy(classYMin) + 16}
-							text-anchor={mean && tick.value === mean.xMax ? 'end' : 'middle'}>{tick.label}</text
-						>
-					{/each}
-					<line
-						x1={classPadLeft}
-						y1={cy(classYMin)}
-						x2={classPadLeft + plotWidth}
-						y2={cy(classYMin)}
-					/>
-					<line x1={classPadLeft} y1={cy(classYMin)} x2={classPadLeft} y2={PAD_TOP - 10} />
-					<polygon
-						points="{classPadLeft},{PAD_TOP - 14} {classPadLeft - 3.5},{PAD_TOP - 7} {classPadLeft +
-							3.5},{PAD_TOP - 7}"
-					/>
-					{#if classChart.axisTitles.y}
-						<text class="stat-titre-axe" x={classPadLeft + 6} y={PAD_TOP - 12}
-							>{classChart.axisTitles.y}</text
-						>
 					{/if}
-					{#if classChart.axisTitles.x}
-						<text
-							class="stat-titre-axe"
-							x={classPadLeft + plotWidth / 2}
-							y={PAD_TOP + plotHeight + classPadBottom - 4}
-							text-anchor="middle">{classChart.axisTitles.x}</text
-						>
+
+					{#if scatter}
+						<!-- Nuage (manche 15) : pointillés des prévisions vers les deux axes, comme
+					     les lectures du polygone, puis la droite, les points (croix), G -->
+						{#each scatter.predictions as p, i (i)}
+							<g class="stat-lecture">
+								<polyline
+									points="{cx(scatter.xMin)},{cy(p.y)} {cx(p.x)},{cy(p.y)} {cx(p.x)},{cy(
+										scatter.yMin
+									)}"
+								/>
+							</g>
+						{/each}
+						{#each scatter.curve ?? [] as segment, i (i)}
+							<!-- Changement de variable (PR b) : la relation retrouvée, morceau par morceau -->
+							<polyline
+								class="stat-polygone stat-courbe-nuage"
+								points={segment.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`).join(' ')}
+								style:stroke={COLOR_VAR[scatter.color]}
+							/>
+						{/each}
+						{#if scatter.squares}
+							<!-- Carrés des écarts (L3f) : un par point, coupés au cadre -->
+							<defs>
+								<clipPath id={frameClipId}>
+									<rect x={classPadLeft} y={PAD_TOP} width={plotWidth} height={plotHeight} />
+								</clipPath>
+							</defs>
+							<g class="stat-carres" clip-path="url(#{frameClipId})" aria-hidden="true">
+								{#each scatter.squares as square, i (i)}
+									{@const r = squareRect(square)}
+									<rect class="stat-carre" x={r.x} y={r.y} width={r.side} height={r.side} />
+								{/each}
+							</g>
+						{/if}
+						{#if scatter.line}
+							<line
+								class="stat-droite"
+								x1={cx(scatter.line[0].x)}
+								y1={cy(scatter.line[0].y)}
+								x2={cx(scatter.line[1].x)}
+								y2={cy(scatter.line[1].y)}
+								style:stroke={COLOR_VAR[scatter.color]}
+							/>
+						{/if}
+						{#each scatter.points as p, i (i)}
+							<g class="stat-nuage-point" style:stroke={COLOR_VAR[scatter.color]}>
+								<line x1={cx(p.x) - 3.5} y1={cy(p.y) - 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) + 3.5} />
+								<line x1={cx(p.x) - 3.5} y1={cy(p.y) + 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) - 3.5} />
+							</g>
+						{/each}
+						{#if points}
+							<!-- Les prises des points (L3e) : invisibles, un halo au focus du clavier
+						     ou sous le doigt ; le geste ne fait pas défiler la page -->
+							<g class="stat-nuage-prises" aria-hidden="true">
+								{#each scatter.points as p, i (i)}
+									<circle
+										class="stat-nuage-prise"
+										class:stat-nuage-prise-active={isActive('point', i)}
+										cx={cx(p.x)}
+										cy={cy(p.y)}
+										r="9"
+									/>
+								{/each}
+							</g>
+						{/if}
+						{#if scatter.hand}
+							<!-- Droite à la main (L3f) : en pointillés d'accent, deux poignées qu'on monte ou descend -->
+							{#if scatter.hand.line}
+								<line
+									class="stat-droite-main"
+									x1={cx(scatter.hand.line[0].x)}
+									y1={cy(scatter.hand.line[0].y)}
+									x2={cx(scatter.hand.line[1].x)}
+									y2={cy(scatter.hand.line[1].y)}
+								/>
+							{/if}
+							<g aria-hidden="true">
+								{#each scatter.hand.handles as handle, i (i)}
+									<g class="stat-poignee-main" class:stat-poignee-focus={isActive('hand', i)}>
+										<circle class="stat-poignee-halo" cx={cx(handle.x)} cy={cy(handle.y)} r="10" />
+										<circle cx={cx(handle.x)} cy={cy(handle.y)} r="5" />
+									</g>
+								{/each}
+							</g>
+						{/if}
+						{#if scatter.mean}
+							<g class="stat-point-moyen">
+								<circle cx={cx(scatter.mean.x)} cy={cy(scatter.mean.y)} r="3.5" />
+								<text x={cx(scatter.mean.x) - 5} y={cy(scatter.mean.y) - 6} text-anchor="end"
+									>G</text
+								>
+							</g>
+						{/if}
 					{/if}
-				</g>
-			</svg>
+
+					<!-- Bornes des classes et axes -->
+					<g class="stat-axes" aria-hidden="true">
+						{#each classChart.xTicks as tick, i (i)}
+							<line
+								x1={cx(tick.value)}
+								y1={cy(classYMin)}
+								x2={cx(tick.value)}
+								y2={cy(classYMin) + 4}
+							/>
+							<!-- « 10 000 » au bord droit d'une courbe selon n : aligné à droite, sinon coupé -->
+							{#if classLabelled === null || classLabelled[i]}
+								<text
+									x={cx(tick.value)}
+									y={cy(classYMin) + 16}
+									text-anchor={mean && tick.value === mean.xMax ? 'end' : 'middle'}
+									>{tick.label}</text
+								>
+							{/if}
+						{/each}
+						<line
+							x1={classPadLeft}
+							y1={cy(classYMin)}
+							x2={classPadLeft + plotWidth}
+							y2={cy(classYMin)}
+						/>
+						<line x1={classPadLeft} y1={cy(classYMin)} x2={classPadLeft} y2={PAD_TOP - 10} />
+						<polygon
+							points="{classPadLeft},{PAD_TOP - 14} {classPadLeft - 3.5},{PAD_TOP -
+								7} {classPadLeft + 3.5},{PAD_TOP - 7}"
+						/>
+						{#if classChart.axisTitles.y}
+							<text class="stat-titre-axe" x={classPadLeft + 6} y={PAD_TOP - 12}
+								>{classChart.axisTitles.y}</text
+							>
+						{/if}
+						{#if classChart.axisTitles.x}
+							<text
+								class="stat-titre-axe"
+								x={classPadLeft + plotWidth / 2}
+								y={PAD_TOP + plotHeight + classPadBottom - 4}
+								text-anchor="middle">{classChart.axisTitles.x}</text
+							>
+						{/if}
+					</g>
+				</svg>
+			</div>
 			{#if histogram?.carreau}
 				<p class="stat-legende-aire">
 					<span class="stat-carreau" aria-hidden="true"></span>{histogram.carreau.legend}
