@@ -6,17 +6,16 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR des 6 modèles ouverte (fichiers seuls)._
+_Mis à jour le 2026-12-19 : PR 2 (les 6 modèles, fichiers seuls) mergée (#4309)._
 
-- **État** : 6 modèles écrits (`scripts/questions/rayer-modeles/`), simulation verte, joués en
-  base locale ; PR des fichiers ouverte · **Prochaine action** : la merger (CI verte) ; ensuite
-  rien en prod avant le `deploy:prod` qui livre le bloc (David) ; puis David lance
-  `create-questions --publier` (`--dir` = chemin absolu d'un worktree neuf), migration nœud + tag
-  (`migration-rangement.ts`), relecture `/dev/modeles`, publication · **En attente de David** :
-  le `deploy:prod` · **Pièges** : tirage figé (golden) ; specs à graine fixe :
-  `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot ; carte en miroir sous WebKit =
-  écart connu (lot `verifs-webkit-miroir`) · **Worktree / branche** :
-  `ubumaths-wt-comptes-mere-ubu-modeles`, `feat/comptes-mere-ubu-modeles`.
+- **État** : bloc ` ```rayer ` (#4304) et 6 modèles en fichiers (`scripts/questions/rayer-modeles/`,
+  #4309) sur `main` ; rien en prod · **Prochaine action** : après le `deploy:prod` qui livre le
+  bloc, David lance `create-questions --dir <chemin absolu d'un worktree neuf>/scripts/questions/rayer-modeles --publier`
+  (brouillons ; commiter les `id` écrits), puis migration nœud + tag
+  (`migration-rangement.ts`, PR + `security-auditor`), relecture `/dev/modeles`, publication ·
+  **En attente de David** : le `deploy:prod` · **Pièges** : specs à graine fixe :
+  `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde les `id`) ;
+  carte en miroir sous WebKit = écart connu (`verifs-webkit-miroir`) · **Worktree / branche** : aucun.
 
 ## Décisions de David (2026-12-19)
 
@@ -189,6 +188,10 @@ total. » puis le bloc avec `rayer: oui`. Chaque élève a sa grille (graine par
   → « Faux », ligne et colonne en rouge, grille juste et calculs ligne par ligne.
 
 ## Historique
+
+- 2026-12-19 : #4309 mergée (PR 2, les 6 modèles en fichiers). CI d'abord rouge : la garde de
+  complexité (`answer-complexity-corpus`) mesurait l'attendu d'une grille à rayer (JSON de la
+  grille, 214 caractères), jamais écrit par l'élève → non mesuré, comme le motif.
 
 - 2026-12-19 : #4304 mergée (PR 1, le bloc).
 - 2026-12-19 : chantier ouvert ; phase 0 écrite puis validée (Q1 `rayer`, Q2 entiers, relatifs,
