@@ -10,17 +10,18 @@ status: en cours
 
 _Mis à jour le 2026-12-19, avant /clear (aucune PR encore)._
 
-- **État** : V291 et V292 corrigés, vus à l'écran, commités (2a68189567). V285 : test
-  d'intégration `tests/integration/exercice-complete-compte-affectation.test.ts` écrit ;
-  `completeExerciseForStudent` n'est encore qu'un relais vers `markExerciseAsComplete` (souche
-  pour le rouge).
-- **Prochaine action** : lancer le test (doit être ROUGE sur 3 cas), puis implémenter :
-  `markExerciseAsComplete(…, assignmentId)` + `completeExerciseForStudent` retrouve l'affectation
-  (`exercise_assignments` actives + `pickStudentAssignment`) ; la route `/complete` l'appelle.
-- **En attente de David** : V285 (élève qui a fini AVANT l'affectation : compte ?) ; L193
-  (comptage des doublons en prod) ; L198 ((a) confirmation qui nomme les fiches, ou (b) refus).
+- **État** : V291, V292 (2a68189567) et V285 (86a24f9af0) corrigés sur la branche, poussés,
+  PR non ouverte. V285 : test d'intégration rouge puis vert (4/4), `check:incremental` 0 erreur,
+  tests unitaires voisins verts, `docs/systeme/exercices.md` à jour.
+- **Prochaine action** : selon les réponses de David, L193 (migration d'unicité + upsert) et
+  L198 ; puis revue `code-reviewer` + `security-auditor` (données d'élèves), PR, `pr:merger`.
+  Si David tarde : ouvrir la PR avec V285, V291, V292 seuls.
+- **En attente de David** : V285 (élève qui a fini AVANT l'affectation : compte ? aujourd'hui
+  non) ; L193 (comptage des doublons en prod) ; L198 ((a) confirmation qui nomme les fiches, ou
+  (b) refus).
 - **Pièges en cours** : pile de test partagée (exit 2 = attendre). `git pull` du dépôt principal :
-  « Cannot rebase onto multiple branches » quand six sessions fetchent ensemble ; `git fetch` suffit.
+  « Cannot rebase onto multiple branches » quand six sessions fetchent ensemble ; `git fetch`
+  suffit. `Doc-reportée:` ne vaut que pour une zone sans doc.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-exercices-2` · `fix/ecarts-exercices-2` ·
   serveur de dev à relancer sur 5176.
 
@@ -62,3 +63,9 @@ David : « je suis tes propositions » (réponse aux propositions faites, pas au
 - **L198** : **ouvert**, (a) la confirmation nomme les fiches en préparation, ou (b) refus.
 
 V291 et V292 corrigés et vus à l'écran (`pnpm voir`, iPhone élève ; ordi prof : 0 erreur de console).
+
+### 2026-12-19 : V285 corrigé
+
+Test `tests/integration/exercice-complete-compte-affectation.test.ts` rouge (3 cas sur 4, le prof
+voyait 0), puis vert après `completeExerciseForStudent` (affectation retrouvée par le serveur) et
+`markExerciseAsComplete(…, assignmentId)`.
