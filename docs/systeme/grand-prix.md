@@ -106,7 +106,8 @@ avec elle : elle se fait en classe, à l'arrivée.
 3. Le tableau s'ouvre : le **code** à 4 signes, un **QR code**, l'adresse à taper, les cavaliers
    qui arrivent. « Plein écran » met le tableau seul à l'écran. **« Donner le départ »** dès
    2 cavaliers : 3, 2, 1, partez. Personne ne peut plus entrer. Le bouton **« Son »** coupe ou
-   rend l'ambiance sonore ; le choix est retenu sur cet ordinateur.
+   rend l'ambiance sonore ; le choix est retenu sur cet ordinateur, et vaut aussi pour la
+   bataille contre le Czar.
 
 <!-- capture: /dashboard/teacher/grand-prix/9a000000-0000-4000-8000-000000000001 compte=prof zone="section[aria-label='Tableau de la course']" -->
 
@@ -367,7 +368,8 @@ lecteur Web Audio : `race-audio.ts`.
   rechargement en pleine course).
 - **Onglet caché** : silence, et rien ne s'accumule pour être joué au retour.
 - **Réglage** : clé `grand-prix-son` du `localStorage` (`on`/`off`), actif sans réglage ; stockage
-  refusé : actif, et rien ne casse.
+  refusé : actif, et rien ne casse. La bataille contre le Czar lit et écrit la même clé : un seul
+  réglage pour les deux jeux ([bataille-czar.md](bataille-czar.md#ambiance-sonore-et-effets)).
 - Sans Web Audio, ou un fichier qui ne se décode pas : ce son manque, la course continue.
 
 ## Foule des tribunes
