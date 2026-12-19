@@ -484,6 +484,16 @@ Pièges propres à ces modèles :
   prévues d'un modèle publié à réponse avec unité (`{{eval:(b/2)[cm]}}`) : la réponse tapée de la spec porte l'unité
   (`3\unit{cm}`) (Triangles de 5e, 2026-12-19).
 
+- Spec d'une erreur prévue dont le message porte des variables (`$\frac{{{a}}}{{{c}}}$`) : la spec attend le message
+  **résolu** avec les nombres du tirage (`$\frac{9}{7}$`), sinon elle reste rouge ; le générateur d'erreurs le résout
+  comme la réponse. Relire la phase 0 validée avant le commit du lot : une erreur changée en route (le produit au lieu de
+  « la mauvaise fraction multipliée ») est un écart à la validation (Fractions de 5e, 2026-12-19).
+- `quantity` plus grande que le nombre de variations retenues (`eae76a51` ×2 sur sa seule variation 1) : l'appli et
+  `creer-series-chapitre` l'acceptent (deux tirages de la même variation) ; ne pas la refuser dans le générateur du
+  fichier si la composition validée la demande (Fractions de 5e, 2026-12-19).
+- `git pull` du dépôt principal qui répond « unable to update local ref » puis « Cannot rebase onto multiple branches » :
+  fetch d'une autre session au même moment ; attendre quelques secondes et relancer, sans rien toucher d'autre.
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

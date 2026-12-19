@@ -2,17 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : relecture validée (« je valide »), 21 modèles publiés par David (21/21). Essai local des séries OK ;
-  simulation contre la prod : 15 séries prêtes, 0 chapitre lié.
-- **Prochaine action** : après les deux écritures de David, vérifier en prod (erreurs prévues des 4, 15 séries
-  rattachées), commiter `5-fractions.json` avec ses ids, PR, merge ; cocher le ch. 7 dans `cinquieme-progress.md` ;
-  archiver le journal.
-- **En attente de David** : `update-published-questions --lot fractions-erreurs-5 --publier` (dépôt principal) et
-  `creer-series-chapitre --publier` (worktree `series-5e-fractions-fichier`, chemins absolus).
-- **Pièges** : `eae76a51` ×2 sur sa seule variation 1 (composition validée), accepté par l'appli.
-- **Worktree** : `../ubumaths-wt-series-5e-fractions-fichier` (branche `feat/series-5e-fractions-fichier`).
+- **État** : fini. 21 modèles neufs publiés, erreurs prévues de 4 publiés, 15 séries rattachées au modèle de chapitre
+  (14 typées + Préparation), fichier `5-fractions.json` (PR #4332). Ch. 7 coché dans `cinquieme-progress.md`.
+- **Prochaine action** : aucune ; chapitre suivant de 5e : `/series-chapitre 5`.
+- **En attente de David** : proposition sur la Préparation du ch. 2 de 4e (voir « Fin »).
+- **Worktree** : aucun.
 
 ---
 
@@ -49,7 +45,7 @@ des choix.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-fractions-composition.py`](questions/series-5e-fractions-composition.py) (totaux par
+Données : [`questions/series-5e-fractions-composition.py`](../../wip/questions/series-5e-fractions-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/YMkZgYWorV9LQtmhEGERen.
 
 | Partie                                     | Groupes (rangement) · types                                                                                                                                           | Séries | À écrire |
@@ -92,7 +88,7 @@ prod : 5-025 sur « ordre » ; 5-026, 5-123, 5-027 sur « addition et soustracti
 (`courseCard`, chacune un modèle à part) et 3 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**, sans
 calcul, ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie, sauf A3 (signe), A4 (ranger) et P1
 (choix). Chaque variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
 (`Calcule.`, `Complète.`, `Complète avec le signe qui convient.`), `$$…$$` seule ou en fin de phrase. Entiers
 positifs seulement ; aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : les 21 sont libres.
 **Résultats** : fraction attendue sous toute forme égale ? Non : **fraction irréductible** demandée (consigne
@@ -234,3 +230,13 @@ Phase 0 du lot : oui ? Recommandation : oui.
   fabab9f8, c848b5a4, 8a1aa881). 15 enregistrées, rattachées, publiées ; relance : 0 écrit. Capture prof (`--ordi`) :
   Préparation dans sa section, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
 - Simulation contre la prod : 15 séries prêtes.
+
+## Fin (2026-12-19)
+
+- Erreurs prévues : `update-published-questions --lot fractions-erreurs-5 --publier` par David, 4/4 relus conformes.
+- Séries : `creer-series-chapitre --publier` par David : 15 enregistrées, 15 rattachées, 0 publication (aucun chapitre
+  de classe lié). Prod : 14 séries typées avec notion et partie, 1 de Préparation dans sa section. PR #4332.
+- Préparations des niveaux suivants : la ligne du ch. 2 de 4e (« Multiplier des fractions ») attendait les séries de
+  fractions de 5e ; proposé à David d'y ajouter la carte de 5e « Cours : le dénominateur commun de deux fractions »
+  (`629a0a85`), qui rappelle qu'on multiplie numérateur et dénominateur par le même nombre. Rien d'écrit sans son go.
+  3e : rien n'attendait ce chapitre.
