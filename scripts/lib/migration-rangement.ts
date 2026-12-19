@@ -808,8 +808,8 @@ ${lignes.join('\n')}
 -- tests/integration/migrations-rangement-tags.test.ts, qui rejoue CE fichier sur des copies
 -- portant les vrais identifiants (fixture rangement-tags/).
 --
--- Gardes : chaque modèle à ranger doit être encore en BROUILLON, SANS nœud et SANS aucun tag, chaque modèle qui
--- gagne un niveau doit avoir EXACTEMENT les niveaux du relevé, chaque modèle qui gagne un tag
+-- Gardes : chaque modèle à ranger doit être encore en BROUILLON, SANS nœud et SANS aucun tag,
+-- chaque modèle qui gagne un niveau doit avoir EXACTEMENT les niveaux du relevé, chaque modèle qui gagne un tag
 -- EXACTEMENT les tags du relevé, sinon une retouche faite depuis à la
 -- main serait écrasée. Nœud désigné par son chemin, résolu STRICTEMENT.
 --
