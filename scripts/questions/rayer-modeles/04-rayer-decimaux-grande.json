@@ -1,4 +1,5 @@
 {
+	"id": "967b47ac-be33-4b92-954a-6c4a00b7bd91",
 	"title": "Grille à rayer : des décimaux (grande grille)",
 	"description": "Rayer des décimaux de 0,1 à 9,9 pour que chaque ligne et chaque colonne donne son total (grille 4 × 4)",
 	"grades": ["6"],

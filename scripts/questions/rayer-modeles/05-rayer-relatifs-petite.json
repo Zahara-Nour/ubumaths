@@ -1,4 +1,5 @@
 {
+	"id": "d891f0d5-41c3-4508-9878-1d5d7f5aed78",
 	"title": "Grille à rayer : des relatifs (petite grille)",
 	"description": "Rayer des relatifs de −5 à 5 pour que chaque ligne et chaque colonne donne son total (grilles 3 × 3, 4 × 3)",
 	"grades": ["5"],

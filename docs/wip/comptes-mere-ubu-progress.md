@@ -6,16 +6,24 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR 2 (les 6 modèles, fichiers seuls) mergée (#4309)._
+_Mis à jour le 2026-12-19 : brouillons en prod, PR 3 (rangement) en cours._
 
-- **État** : bloc ` ```rayer ` (#4304) et 6 modèles en fichiers (`scripts/questions/rayer-modeles/`,
-  #4309) sur `main` ; rien en prod · **Prochaine action** : après le `deploy:prod` qui livre le
-  bloc, David lance `create-questions --dir <chemin absolu d'un worktree neuf>/scripts/questions/rayer-modeles --publier`
-  (brouillons ; commiter les `id` écrits), puis migration nœud + tag
-  (`migration-rangement.ts`, PR + `security-auditor`), relecture `/dev/modeles`, publication ·
-  **En attente de David** : le `deploy:prod` · **Pièges** : specs à graine fixe :
+- **État** : bloc en prod (0.160.0) ; 6 modèles créés en **brouillon** en prod par David (ids commités) ;
+  migration de rangement générée (`20261219184842_questions_rayer_modeles_rangement_tags.sql`),
+  test d'intégration vert · **Prochaine action** : `security-auditor`, PR, CI, `check:migrations`,
+  merge, `db:migrate` depuis le dépôt principal, vérifier en prod ; puis relecture `/dev/modeles`,
+  publication · **En attente de David** : rien · **Pièges** : nœud « Entiers … > somme » archivé
+  (2026-10-10) → entiers rangés sur la notion seule (David, 2026-12-19) ; specs à graine fixe :
   `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde les `id`) ;
-  carte en miroir sous WebKit = écart connu (`verifs-webkit-miroir`) · **Worktree / branche** : aucun.
+  carte en miroir sous WebKit = écart connu · **Worktree / branche** :
+  `ubumaths-wt-comptes-mere-ubu-rangement`, `feat/comptes-mere-ubu-rangement`.
+
+## PR 3 : rangement (2026-12-19)
+
+- Bloc ` ```rayer ` en prod depuis 0.160.0 ; David a lancé `create-questions --publier` : 6 brouillons.
+- Le nœud prévu pour les entiers, « Entiers : addition et soustraction > somme », est **archivé**
+  depuis le 2026-10-10 (le « vide » du relevé). Décision de David : la **notion seule**
+  « Nombres et calculs > Entiers : addition et soustraction », sans tag. `lot-rayer.py` suivi.
 
 ## Décisions de David (2026-12-19)
 

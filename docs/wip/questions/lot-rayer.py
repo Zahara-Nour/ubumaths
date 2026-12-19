@@ -17,7 +17,7 @@ DOSSIER = sys.argv[1]
 
 CONSIGNE = 'Raye des nombres pour que chaque ligne et chaque colonne donne son total.'
 
-NOEUD_ENTIERS = 'Nombres et calculs > Entiers : addition et soustraction > somme'
+NOEUD_ENTIERS = 'Nombres et calculs > Entiers : addition et soustraction'
 NOEUD_DECIMAUX = 'Nombres et calculs > Décimaux : calculs > addition'
 NOEUD_RELATIFS = 'Nombres et calculs > Relatifs : calculs > sommes'
 

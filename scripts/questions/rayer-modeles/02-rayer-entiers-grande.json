@@ -1,4 +1,5 @@
 {
+	"id": "fadac55b-e47e-43e3-a03a-579cc4b3d169",
 	"title": "Grille à rayer : des entiers (grande grille)",
 	"description": "Rayer des nombres de 1 à 9 pour que chaque ligne et chaque colonne donne son total (grilles 4 × 4, 5 × 4, 5 × 5)",
 	"grades": ["6"],
@@ -130,7 +131,7 @@
 		}
 	],
 	"rangement": {
-		"noeud": "Nombres et calculs > Entiers : addition et soustraction > somme",
+		"noeud": "Nombres et calculs > Entiers : addition et soustraction",
 		"point": null
 	}
 }
