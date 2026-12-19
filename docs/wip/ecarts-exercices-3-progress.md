@@ -6,15 +6,16 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, L222 et L223 codés._
+_Mis à jour le 2026-12-19, revues faites, PR à ouvrir._
 
-- **État** : L222 (migration `20261219162725`, recherche sans accents) et L223 (migration
-  `20261219162941`, déclencheur) codés, tests d'intégration rouges puis verts. L225 : rangé dans
-  « Suspendus » (décision de David), à écrire dans `ecarts-lots.md` à la clôture.
-- **Prochaine action** : revues (`code-reviewer` + `security-auditor`), rendu de la recherche à
-  l'écran, PR ; au merge, `db:migrate` (2 migrations additives).
-- **En attente de David** : rien.
-- **Pièges** : pile de test partagée (exit 2 = attendre).
+- **État** : L222 (migration `20261219162725`) et L223 (migration `20261219162941`) codés,
+  revus (`code-reviewer`, `security-auditor` : rien de bloquant, deux points corrigés), recherche
+  vue à l'écran. L225 : « Suspendus » (décision de David), à écrire dans `ecarts-lots.md`.
+- **Prochaine action** : PR, CI verte, `pnpm pr:merger` ; puis `db:migrate` depuis le dépôt
+  principal (conditions remplies : accès tranché, tests rouges sans, audit sans bloquant,
+  additives) ; registre (L222, L223 en attente du `deploy:prod`), L225 suspendu.
+- **En attente de David** : rien (puis `deploy:prod`).
+- **Pièges** : la pile de test rejoue une migration MODIFIÉE ; preuve rouge à refaire à la main.
 - **Worktree / branche** : `ubumaths-wt-ecarts-exercices-3` · `fix/ecarts-exercices-3`.
 
 ## Journal
@@ -47,3 +48,15 @@ _Mis à jour le 2026-12-19, L222 et L223 codés._
   (les trois refus passaient), vert après le déclencheur SECURITY DEFINER
   `check_completion_assignment_targets_student`. V285, L193, art. 17, membres archivés verts ;
   la graine `db-seed-riche` ne rattache qu'à des affectations qui visent l'élève.
+
+### 2026-12-19 : revues
+
+- `code-reviewer` : `\p{Diacritic}` retirait `^` et `·` (« x^2 » cherché « x2 ») → marques
+  combinantes seulement, test « x^2 ». Écart mineur gardé : `ý` replié en JS, pas en SQL.
+- `security-auditor` : rien de bloquant ; contournement sans effet (changer `exercise_id` en
+  gardant `assignment_id`) fermé : le déclencheur joue aussi sur `exercise_id`, `student_id`
+  (test rouge avec l'ancienne version, vert ensuite). Déclencheur non déclaré dans
+  `DECLENCHEURS_DEFINER_VERIFIES` : ce garde-fou exige une garde prof/admin, inapplicable à un
+  déclencheur d'élève.
+- Rendu : `pnpm voir …/contenu/exercices?search=equation --compte prof --ordi` : 24 Corvées
+  (« Équation… », « Inéquations… »), 0 erreur de console.

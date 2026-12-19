@@ -383,7 +383,7 @@ les marquages rattachés à elle. Une seule ligne de marquage par exercice et pa
 créent pas de doublon, la seconde relit la ligne et la met à jour (L193). Le rattachement
 (`assignment_id`) ne peut viser qu'une affectation du même exercice qui vise l'élève (lui, une de
 ses classes, ou publique) : le déclencheur `check_completion_assignment_targets_student` le
-refuse sinon, quand il change (L223).
+refuse sinon, quand le rattachement, l'exercice ou l'élève de la ligne change (L223).
 
 ## Partage par jeton
 

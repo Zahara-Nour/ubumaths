@@ -448,7 +448,7 @@ _Vérifié le 2026-12-08._
     « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
     seuls les marquages rattachés à elle. `assignment_id` ne peut viser qu'une affectation du même
     exercice qui vise l'élève (lui, une de ses classes, ou publique) : déclencheur SECURITY DEFINER
-    `check_completion_assignment_targets_student`, 23514 sinon, seulement quand il change (L223,
+    `check_completion_assignment_targets_student`, 23514 sinon, quand le rattachement, l'exercice ou l'élève de la ligne change (L223,
     `20261219162941`).
   - `exercises.search_text` : colonne générée, titre et source repliés par `search_fold`
     (minuscules, sans accents ; IMMUTABLE, translittération à la main comme `tag_slug`), cherchée
