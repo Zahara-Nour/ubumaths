@@ -820,8 +820,11 @@ ${lignes.join('\n')}
 --
 -- Rollback : retire les tags posés (ceux d'avant restent), rend les modèles sans nœud (gardé : seulement s'ils sont
 -- encore sur le nœud posé ici), rend les niveaux d'avant (gardé : seulement si les niveaux sont
--- encore ceux posés ici). Bloc éprouvé par le test d'intégration, à
--- jouer dans UNE transaction (\`psql -1 -v ON_ERROR_STOP=1 -f\`, ou l'éditeur SQL en un seul envoi) :
+-- encore ceux posés ici). Bloc éprouvé par le test d'intégration.
+-- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre \`begin;\` et \`commit;\` (ou \`psql -1 -v
+-- ON_ERROR_STOP=1 -f\`). Le bloc éteint puis rallume le trigger \`updated_at\` : joué en partie, il
+-- le laisserait éteint. Il ne porte pas lui-même \`begin\`/\`commit\` : les tests le jouent dans leur
+-- propre transaction (tests/helpers/database/migration-rollback.ts).
 -- ROLLBACK:BEGIN
 ${commenter(rollback(lot))}
 -- ROLLBACK:END

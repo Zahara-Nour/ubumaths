@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : L199 (1) corrigé (garde « encore en brouillon », test rouge puis vert) ; L199 (2)
-  faux, à clore sans code ; C69 corrigé (générateur + les deux migrations de déplacement citées).
-  Rien de mergé.
-- **Prochaine action** : la réponse de David sur L199 (3), puis PR.
-- **En attente de David** : L199 (3), voir « Question » ci-dessous.
+- **État** : L199 (1) corrigé (garde « encore en brouillon ») ; L199 (2) faux, clos sans code ;
+  L199 (3) tranché (option 1, avertissement réécrit) ; C69 corrigé. Branche poussée, PR à ouvrir
+  après la revue.
+- **Prochaine action** : revue `code-reviewer`, PR, `pnpm pr:merger`, puis clore le lot.
+- **En attente de David** : rien.
 - **Pièges** : `tests/helpers/database/migration-rollback.ts` refuse tout contrôle de transaction
   dans un rollback en commentaire (un `commit;` validerait la transaction du test).
 - **Worktree** : `../ubumaths-wt-ecarts-migrations-rangement`, branche
@@ -26,8 +26,13 @@
   change en base). Les migrations plus anciennes qui portent la même phrase restent telles
   quelles : histoire, plus copiées.
 
-## Question (L199 (3))
+## L199 (3), tranché par David le 2026-12-19 (option 1)
 
 Un rollback en commentaire désactive le trigger `updated_at`, puis le réactive. Collé en partie
 dans l'éditeur SQL, il peut laisser le trigger éteint. Le registre propose `BEGIN`/`COMMIT` dans
 le bloc ; la règle du dépôt l'interdit (le bloc se joue dans la transaction de l'appelant).
+
+Options proposées : (1) avertissement plus clair, aucun SQL changé ; (2) `BEGIN`/`COMMIT` dans le
+bloc, retirés par l'outil des tests ; (3) clore sans rien. David : « je te suis » → option 1.
+L'avertissement (« coller TOUT le bloc, d'un seul envoi, entre `begin;` et `commit;` ») est dans
+le générateur et dans les deux migrations de déplacement.

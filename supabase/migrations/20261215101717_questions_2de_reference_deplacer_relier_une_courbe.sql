@@ -35,8 +35,11 @@
 --
 -- Rollback (aucune donnée d'élève). Il retire le tag 2-329 et remet le modèle sur la notion.
 -- Garde : il refuse si le modèle présent n'est plus exactement sur le nœud et les tags laissés par
--- la migration. Bloc éprouvé par le test d'intégration, à jouer dans UNE transaction
--- (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
+-- la migration. Bloc éprouvé par le test d'intégration.
+-- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre `begin;` et `commit;` (ou `psql -1 -v
+-- ON_ERROR_STOP=1 -f`). Le bloc éteint puis rallume le trigger `updated_at` : joué en partie, il
+-- le laisserait éteint. Il ne porte pas lui-même `begin`/`commit` : les tests le jouent dans leur
+-- propre transaction (tests/helpers/database/migration-rollback.ts).
 -- ROLLBACK:BEGIN
 -- set local lock_timeout = '5s';
 -- drop table if exists pg_temp._ref2_retour;
