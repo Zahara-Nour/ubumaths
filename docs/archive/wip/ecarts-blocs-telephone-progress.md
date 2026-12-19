@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts blocs-telephone (V284, V288)
 date: 2026-12-19
-status: phase 0 posée, en attente de David
+status: clos (#4314, 2026-12-19)
 ---
 
 # Lot `blocs-telephone`
