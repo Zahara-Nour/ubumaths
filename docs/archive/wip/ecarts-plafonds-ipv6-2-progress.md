@@ -1,23 +1,20 @@
 ---
 title: Lot d'écarts plafonds-ipv6-2 (L224)
 date: 2026-12-19
-status: en cours
+status: archivé (fait, #4313)
 ---
 
 # Lot `plafonds-ipv6-2` : L224
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, revues faites, PR ouverte._
+_Mis à jour le 2026-12-19, après #4313. Lot fini, journal archivé._
 
-- **État** : Q1 et Q2 validées (« oui »). Correctif commité sur la branche : `checkAddressRateLimit`
-  dans `rateLimiter.ts`, `wideRateLimitSubject` dans `rate-limit-subject.ts`, doc `serveur.md`.
-  Tests verts (144), `check:incremental` 0 erreur, cliquet tenu.
-- **Prochaine action** : CI verte → merge (`pnpm pr:merger`), puis clore le lot (étape 7).
-- **En attente de David** : avis sur le blocage possible de l'élévation par un /48 (§ Revues).
-- **Pièges** : l'adresse gardée comme preuve reste exacte. Pas de migration (clés libres).
-  Rien à voir à l'écran (serveur seul).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6-2` · `fix/ecarts-plafonds-ipv6-2`.
+- **État** : #4313 mergée ; L224 en attente du `deploy:prod` (« Attend David » de `ecarts-lots.md`).
+- **Prochaine action** : aucune dans ce lot.
+- **En attente de David** : `deploy:prod`, puis une session barre L224.
+- **Pièges** : l'adresse gardée comme preuve reste exacte. Pas de migration.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## L'écart
 
@@ -93,3 +90,6 @@ Blockly sans compte.
   obtient au moins 10 /64 ; cible non choisie, coûteux, jugé acceptable. Parade si besoin :
   pas de /48 pour l'élévation. Le reste (plusieurs /48, formes d'adresse rares, journaux)
   raisonnable à laisser.
+- **Élévation admin (point de l'audit)** : gardée avec son compteur /48. La route refuse avant
+  tout compteur un visiteur qui n'est ni prof ni admin, et le plafond par compte admin (3 / 15 min)
+  permettait déjà à un prof de bloquer l'élévation : aucun risque nouveau (reco donnée à David).
