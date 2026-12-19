@@ -5,8 +5,10 @@
 	},
 	"grade": "5",
 	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "5afc7294-60eb-4ad3-8c7a-d41863569494",
 			"title": "5e · Le symétrique d’un point · Cours",
 			"series_type": "course",
 			"notion": "Symétrie centrale",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "73cf938c-e80e-4081-901f-3f8474f7d0d0",
 			"title": "5e · Le symétrique d’un point · Méthodes",
 			"series_type": "methods",
 			"notion": "Symétrie centrale",
@@ -60,6 +63,7 @@
 			]
 		},
 		{
+			"id": "35794127-7f5c-4bc9-981c-855369b1dbf9",
 			"title": "5e · Le symétrique d’un point · Applications",
 			"series_type": "applications",
 			"notion": "Symétrie centrale",
@@ -90,6 +94,7 @@
 			]
 		},
 		{
+			"id": "e6e4c02d-fdf9-4959-b127-b2b815219d71",
 			"title": "5e · Ce que conserve la symétrie centrale · Cours",
 			"series_type": "course",
 			"notion": "Symétrie centrale",
@@ -120,6 +125,7 @@
 			]
 		},
 		{
+			"id": "48defe68-ef50-41a3-a138-a64d9620a00d",
 			"title": "5e · Ce que conserve la symétrie centrale · Méthodes",
 			"series_type": "methods",
 			"notion": "Symétrie centrale",
@@ -143,6 +149,7 @@
 			]
 		},
 		{
+			"id": "ae0188bd-f65d-4a37-a029-c4f817fce2a6",
 			"title": "5e · Ce que conserve la symétrie centrale · Applications",
 			"series_type": "applications",
 			"notion": "Symétrie centrale",
@@ -167,6 +174,7 @@
 			]
 		},
 		{
+			"id": "90db3d9d-fb57-46ae-b429-4c0f47176bf1",
 			"title": "5e · Centre de symétrie d’une figure · Problèmes",
 			"series_type": "problems",
 			"notion": "Symétrie centrale",
@@ -184,6 +192,7 @@
 			]
 		},
 		{
+			"id": "7f1a452a-ed74-4213-80d6-4a744019addb",
 			"title": "5e · La symétrie centrale · Bilan",
 			"series_type": "review",
 			"notion": "Symétrie centrale",
@@ -262,6 +271,7 @@
 			]
 		},
 		{
+			"id": "62095ceb-16e3-48fe-b7aa-e18510958e9d",
 			"title": "5e · Les angles de l’équerre · Cours",
 			"series_type": "course",
 			"notion": "Angles",
@@ -286,6 +296,7 @@
 			]
 		},
 		{
+			"id": "4e3eaefa-0ae6-496f-a441-cf11a833d70d",
 			"title": "5e · Les angles de l’équerre · Applications",
 			"series_type": "applications",
 			"notion": "Angles",
@@ -310,6 +321,7 @@
 			]
 		},
 		{
+			"id": "6bd01d1c-9bf0-4581-8695-371ad2ff8526",
 			"title": "5e · Angles alternes-internes et correspondants · Cours",
 			"series_type": "course",
 			"notion": "perpendiculaires et parallèles",
@@ -333,6 +345,7 @@
 			]
 		},
 		{
+			"id": "701fa101-4ff7-422b-b671-430f5b578df0",
 			"title": "5e · Angles alternes-internes et correspondants · Méthodes",
 			"series_type": "methods",
 			"notion": "perpendiculaires et parallèles",
@@ -356,6 +369,7 @@
 			]
 		},
 		{
+			"id": "5e794ea0-703d-4358-a4db-8f8deac98e8c",
 			"title": "5e · Angles alternes-internes et correspondants · Applications",
 			"series_type": "applications",
 			"notion": "perpendiculaires et parallèles",
@@ -386,6 +400,7 @@
 			]
 		},
 		{
+			"id": "2bcb0793-d614-42ac-b733-11ba71083e5d",
 			"title": "5e · Angles alternes-internes et correspondants · Problèmes",
 			"series_type": "problems",
 			"notion": "perpendiculaires et parallèles",
@@ -403,6 +418,7 @@
 			]
 		},
 		{
+			"id": "11ad68fd-aea5-43ec-a1d7-fc10c40c8431",
 			"title": "5e · Angles et parallèles · Bilan",
 			"series_type": "review",
 			"notion": "perpendiculaires et parallèles",
@@ -469,6 +485,7 @@
 			]
 		},
 		{
+			"id": "425aca2d-d48a-4bce-b595-e178f7b7005a",
 			"title": "5e · Préparation · Symétrie axiale et angles en 6e",
 			"section": "Préparation",
 			"items": [
