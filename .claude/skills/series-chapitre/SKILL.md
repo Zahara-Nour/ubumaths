@@ -464,6 +464,11 @@ Pièges propres à ces modèles :
   db:neuf) ? » alors que les comptes existent ; le serveur compilait encore. Relancer `pnpm voir` une fois avant de
   toucher à la base (Fonctions exponentielles de 1re G, 2026-12-18).
 
+- Worktree détaché du `db:migrate` (dépôt principal occupé) : y donner aussi `publier-lot --publier` (le lot est sur
+  `main`), puis le retirer à la fin. `git worktree remove` est dans la liste `ask` : demander à David, ne pas le
+  laisser traîner. Préparation avec une carte de cours de quantité 0 dans la composition : le générateur du fichier
+  écrit `q or 1` (Symétrie centrale de 5e, 2026-12-19).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

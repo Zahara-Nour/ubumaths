@@ -2,20 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, brouillons rangés en prod, relecture demandée._
+_Mis à jour le 2026-12-19 : chantier clos._
 
-- **État** : 19 brouillons créés en prod et rangés (#4267, `db:migrate` passé par David) ; erreurs prévues des 3
-  publiés écrites en prod (`symetrie-erreurs-5`) · **Prochaine action** : lire les verdicts de David
-  (`question_template_reviews`), corriger les « À revoir », puis `publier-lot.ts --dir
-scripts/questions/5e-series-symetrie` en simulation et `--publier` par David ; ensuite le fichier des séries
-  (worktree `series-5e-symetrie-fichier`) · **En attente de David** : relecture des 19 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` · **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous
-  « perpendiculaires et parallèles » · **Worktree** : `ubumaths-wt-series-5e-symetrie-migrate` (détaché, pour le
-  `db:migrate` ; à retirer) ; `ubumaths-wt-series-5e-symetrie-rangement` retiré par `pr:merger`.
+- **État** : ✅ clos. 19 modèles neufs publiés (#4263, #4267), erreurs prévues de 3 publiés, 16 séries écrites en prod
+  (`5-symetrie-centrale.json`, #4272), rattachées au modèle `c1265c44` (0 chapitre de classe lié : rien publié dans
+  les classes) · **Prochaine action** : aucune ; chapitre suivant par `/series-chapitre 5` · **En attente de
+  David** : rien · **Worktree** : aucun (tous retirés).
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 3 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 3 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-19)
 
@@ -48,7 +44,7 @@ c8741112, 816e2b9a (angles).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-symetrie-composition.py`](questions/series-5e-symetrie-composition.py) (totaux par
+Données : [`questions/series-5e-symetrie-composition.py`](../../wip/questions/series-5e-symetrie-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/FYNMDJ4wc6oZcJZXAC2QLK (capacité `db`).
 
 | Partie                  | Groupes (rangement) · types                                                                                                                                                              | Séries | À écrire |
@@ -88,7 +84,7 @@ dans ce chantier). Page à cocher : aucun verdict enregistré.
 nœud). Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux, `intent:
 course` ; **Méthodes** = choix **simple** sans calcul ou étapes à ranger, `intent: method` ; Applications à saisie
 avec figure ; Problèmes en choix. Chaque variation a un coup de pouce. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (`$A'B' = ?$ cm`), aucune consigne commune
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou (`$A'B' = ?$ cm`), aucune consigne commune
 (chaque énoncé porte des données), `$$…$$` seulement seule ou en fin de phrase. Titres grepés en prod le 2026-12-19 :
 aucun pris. Figures : bloc `figure` comme 0d4760f8, b05fcd29 et a69eb7f7 (sécante et parallèles reprises de
 a69eb7f7). Erreurs prévues : trois par case à saisie, vérifiées sur tous les tirages (aucune n'égale la bonne réponse
@@ -195,7 +191,7 @@ David) :
 ## Lot écrit (2026-12-19)
 
 - **19 modèles neufs** : `scripts/questions/5e-series-symetrie/`, générés par
-  [`questions/series-5e-symetrie.py`](questions/series-5e-symetrie.py). `question:specs --file` : 19/19 code 0, toutes
+  [`questions/series-5e-symetrie.py`](../../wip/questions/series-5e-symetrie.py). `question:specs --file` : 19/19 code 0, toutes
   les specs vertes, aucun avertissement. Erreurs prévues des cases à saisie (A1 à A4) vérifiées par le générateur
   sur **472 tirages** (aucune n'égale la bonne réponse ; deux erreurs de même valeur ont le même message).
   Simulation de `create-questions` contre la prod : 19 à créer, 0 déjà en base.
@@ -225,3 +221,13 @@ David) :
   détaché (le dépôt principal avait une modification d'une autre session). Vérifié en prod : 11 sous « Symétrie
   centrale » (5-054, 5-055), 2 sous « Angles » (5-056), 6 sous « perpendiculaires et parallèles » (5-057), tous
   `draft`. Ce sont les seuls brouillons de 5e.
+
+- Publication (David, `publier-lot --publier`) : 19/19, statut relu en base. « Je valide » de David sans verdict dans
+  `/dev/modeles` : lot entier validé.
+- Fichier des séries (`series-5e-symetrie-fichier.py`) : simulation 16 prêtes, 0 refus ; essai local (modèle « Symétrie
+  centrale 5e (essai) » `5e5e0000-…-0021`, chapitre `…-0022` de 6B West Bay, Préparation `…-0023` ; 19 brouillons
+  locaux publiés en SQL ; 6 modèles de 6e de la Préparation absents en local, ôtés de la copie) : 16 enregistrées,
+  rattachées, publiées ; relance : 0 écrit ; capture prof : 0 erreur de console.
+- `creer-series-chapitre --publier` (David) : 16 enregistrées, 16 rattachées, 0 publication (0 chapitre lié). Vérifié en
+  prod : 16 `chapter_series` du modèle, 16 séries distinctes, toutes les typées avec notion et partie, une Préparation.
+  #4272 mergée. Chantier clos, journal archivé.
