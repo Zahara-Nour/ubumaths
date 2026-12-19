@@ -114,6 +114,8 @@ describe('Page analytique — mode projection (V298)', () => {
 		await userEvent.keyboard('{Escape}');
 		random.mockReturnValue(0.999);
 		await userEvent.click(page.getByRole('button', { name: 'Afficher les noms' }));
+		// Hors projection, la liste revient au choix d'avant (Alice, premier par défaut)
+		await expect.element(page.getByRole('combobox').first()).toHaveTextContent('Alice Martin');
 		await userEvent.click(page.getByRole('button', { name: 'Mode projection' }));
 		expect(gridRows()).toEqual([`${G} 1 : Acquise`, `${G} 2 : À remédier`]);
 	});

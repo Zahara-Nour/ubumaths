@@ -109,7 +109,11 @@
 				Aucun {lore.entities.student} dans cette classe.
 			</p>
 		{:else}
-			<RegularityTable weeks={data.weeks} students={rows} {anonymized} {projectionNumbers} />
+			<!-- Remonté quand l'ordre des lignes change (nouveau tirage) : la case choisie,
+				 retenue par numéro de ligne, désignerait sinon un autre élève -->
+			{#key rows.map((s) => s.id).join()}
+				<RegularityTable weeks={data.weeks} students={rows} {anonymized} {projectionNumbers} />
+			{/key}
 		{/if}
 	</Card.Content>
 </Card.Root>

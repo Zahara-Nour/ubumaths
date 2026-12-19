@@ -12,7 +12,7 @@ const alwaysLast = () => 0.999;
 describe('projection-names (V298)', () => {
 	it('chaque élève reçoit un numéro distinct de 1 à n', () => {
 		const numbers = projectionNumbers(['a', 'b', 'c', 'd']);
-		expect([...numbers.values()].sort()).toEqual([1, 2, 3, 4]);
+		expect([...numbers.values()].sort((a, b) => a - b)).toEqual([1, 2, 3, 4]);
 		expect([...numbers.keys()].sort()).toEqual(['a', 'b', 'c', 'd']);
 	});
 

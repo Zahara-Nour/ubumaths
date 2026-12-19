@@ -53,6 +53,8 @@
 	// Mode projection : un même numéro pour un même élève dans tous les blocs (V298)
 	// Tirés au hasard à chaque activation de la projection (David, 2026-12-19)
 	let numbers = $state<ProjectionNumbers>(new Map());
+	// Choix du « Détail par Galopin » avant la projection, remis en la quittant
+	let selectionBeforeProjection = '';
 	const studentItems = $derived(
 		(anonymized ? sortByProjection(data.students, (s) => s.id, numbers) : data.students).map(
 			(s, idx) => ({
@@ -75,7 +77,10 @@
 	}
 
 	function toggleAnonymized() {
-		if (!anonymized) {
+		if (anonymized) {
+			selectedStudentId = selectionBeforeProjection;
+		} else {
+			selectionBeforeProjection = selectedStudentId;
 			numbers = projectionNumbers(data.students.map((s) => s.id));
 			// Le choix par défaut est le premier par ordre alphabétique : en projection, on
 			// passe au Galopin 1, sinon son numéro dirait qui est le premier de la liste

@@ -36,7 +36,7 @@ export function sortByProjection<T>(
 	numbers: ProjectionNumbers | undefined
 ): T[] {
 	if (!numbers) return [...items];
-	const rank = (item: T) => numbers.get(idOf(item)) ?? Number.POSITIVE_INFINITY;
+	const rank = (item: T) => numbers.get(idOf(item)) ?? Number.MAX_SAFE_INTEGER;
 	return [...items].sort((a, b) => rank(a) - rank(b));
 }
 
