@@ -1,26 +1,17 @@
 ---
 title: Lot d'écarts conformite-conservation
 date: 2026-12-19
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `conformite-conservation`
 
 ## Reprendre ici
 
-- **État** : #4261 mergée (L175, C61 clos). PR 2 (D48, D50, D51) ouverte sur
-  `fix/ecarts-conformite-purges` : migration `20261218235423_purges_conformite.sql`, tâche
-  `bug-reports-retention`, statut `partial`, confidentialité v1.7. Revues faites
-  (`code-reviewer` Opus, `security-auditor`) : rien de bloquant après correction du dossier des
-  signalements. Rendu vu à l'écran (page admin des tâches, confidentialité).
-- **Prochaine action** : CI verte → merge ; puis `db:migrate` **seulement après le « oui » de
-  David** (la migration efface) ; barrer D48, D50, D51 ; clore le lot (étape 7 de la skill).
-- **En attente de David** : « oui » pour `db:migrate`. La tâche Vercel ne tourne qu'après
-  `deploy:prod`.
-- **Pièges** : `list_expired_bug_reports` doit exister en prod avant que la route tourne
-  (migrer avant le `deploy:prod`) ; lignes `failed` d'`account_deletion_audit` gardées (L217).
-- **Worktree** : `../ubumaths-wt-ecarts-conformite-conservation`, branche
-  `fix/ecarts-conformite-purges`.
+- **État** : lot clos le 2026-12-19. #4261 (L175, C61) et #4268 (D48, D50, D51) mergées ;
+  migration `20261218235423_purges_conformite.sql` en prod.
+- **Reste** : la tâche Vercel `bug-reports-retention` ne tourne qu'après le prochain
+  `deploy:prod`. Écarts nés du lot, au registre : L214, L215, L217, L218, L219, L220.
 
 ## Décisions de David (2026-12-19)
 
@@ -61,3 +52,5 @@ status: en cours
   `security-auditor` rien de bloquant (L217, L218 inscrits) ; `code-reviewer` : dossier entier
   des signalements à vider (corrigé), L219 (run_cleanup_all « partial »), L220 (balayage
   d'audit_logs sans index) inscrits. Page de confidentialité passée en v1.7.
+- #4268 mergée ; `db:migrate` après le « oui » de David (une migration d'une autre session en
+  attente : attendue, puis seule la nôtre poussée) ; prod à jour. Lot clos.
