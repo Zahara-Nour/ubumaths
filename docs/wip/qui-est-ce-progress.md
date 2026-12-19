@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 4 (pack des fractions) commencé._
+_Mis à jour le 2026-12-19, PR des lots 4a + 4b (fractions en solo) ouverte._
 
-- **État** : lots 1 à 3c mergés. Lot 4 (fractions) validé par David (D27 à D29), découpé en 4a logique, 4b solo, 4c duel. Rien n'est en prod avant un `deploy:prod` de David.
-- **Prochaine action** : lot 4a, la notion de pack et le pack des fractions (tests d'abord), sur `feat/qui-est-ce-fractions`.
+- **État** : lots 1 à 3c mergés. Lot 4 (fractions, D27 à D29) : 4a logique et 4b solo faits, en une PR sur `feat/qui-est-ce-fractions`. Rien en prod avant un `deploy:prod` de David.
+- **Prochaine action** : PR mergée → lot 4c, le duel avec le pack (migration additive `pack`, API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix). Écrire d'abord la question d'accès (aucun accès nouveau) et les tests d'intégration.
 - **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332, T51.
 - **Pièges** :
+  - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) — la garde `min(2).max(99)` du duel devra suivre le pack ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
-  - un `render` sans `await` est bloqué par le hook avant envoi ;
-  - toute page publique neuve : `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; un test qui rend une page lisant `page.data` doit fournir `data` à son faux `$app/state`.
+  - un `render` sans `await` est bloqué par le hook avant envoi.
 - **Worktree / branche** : `../ubumaths-wt-qui-est-ce-fractions`, `feat/qui-est-ce-fractions`.
 
 ## Ce qu'on reprend de l'ancienne branche
@@ -339,3 +339,13 @@ David m'a laissé choisir le lot suivant (« choisis pour moi ») : le pack des 
 - **4a — la logique** (sans écran ni base) : la notion de pack, le pack des fractions (cartes, questions, tirage), l'arbitre et l'ordinateur qui passent par le pack. Tests d'abord. `code-reviewer` (Sonnet).
 - **4b — le solo** : choix du pack avant la partie, cartes en fractions à barre, sauvegarde du navigateur avec son pack. Rendu vérifié.
 - **4c — le duel** : migration (colonne `pack`), API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix du pack. Tests d'intégration, `code-reviewer` + `security-auditor`.
+
+## Lots 4a et 4b — faits (2026-12-19)
+
+- **Logique** (`src/lib/games/polonais-masque/`) : `pack-id.ts` et `packs.ts` (titre, `cardLabel`, `isPackCard`), `fractions.ts` (162 cartes, 12 questions, tirage). `GameState.pack` ; `newGame`, `drawGrid`, `questionFromKey`, `newSoloGame` prennent le pack, les entiers par défaut (le serveur de duel ne change pas avant 4c). L'ordinateur pose les questions du pack de la partie.
+- **Écart à la proposition** : valeur **jusqu'à 3 compris** (et non « plus petite que 3 »), pour garder 6/2 et 9/3, cités en exemple à David.
+- **Sauvegarde du navigateur** : une sauvegarde d'avant les packs est une partie des entiers ; cartes et questions hors du pack de la partie → sauvegarde ignorée.
+- **Écran solo** : « Choisis tes cartes » au-dessus de « Choisis ton adversaire » ; `CardFace.svelte` montre une fraction avec sa barre (lue « 3/4 ») dans la grille, le Polonais, le rappel et le bilan. « Rejouer » garde le pack.
+- **Vocabulaire gardé** : « Il reste 12 nombres », « le bon nombre »… valent pour les fractions (une fraction est un nombre) ; rien n'a été changé.
+- **Revues** (`code-reviewer` ×2) : rien de bloquant. Deux assertions de `storage.test.ts` ne testaient pas la garde du pack : corrigées, rouges sans la garde. Le barré d'une fraction à la trappe, douté par la revue, est bien visible au rendu.
+- **Vu à l'écran** (iPhone, Chromium, `localhost:5179`) : choix du pack, grille, question, trappe, question de l'ordinateur, fin perdue avec le bilan ; console sans erreur.
