@@ -1,15 +1,15 @@
 ---
 title: Lot d'écarts palotins
 date: 2026-12-19
-status: corrigé, PR à ouvrir
+status: clos (#4312, 2026-12-19)
 ---
 
 # Lot d'écarts `palotins` (V310, V311)
 
 ## Reprendre ici
 
-- **État** : V310 et V311 corrigés (commit `fix(palotins)`), test de la modale vert, rendu de la page prof vu (`pnpm voir`). Revue `code-reviewer` en cours, puis PR.
-- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis clore le lot (registre barré, `fait (#PR, date)`, journal archivé).
+- **État** : lot clos, PR #4312 mergée le 2026-12-19 ; V310 et V311 barrés au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien (phase 0 tranchée le 2026-12-19 : « je te suis »).
 - **Pièges** : libellé du niveau = `lore.buddy.level` (« Tour de panse », `src/lib/config/lore.ts`). Refus du serveur impossible à provoquer depuis l'écran (bouton grisé sans gidouilles) : la preuve de V311 est le test de composant.
 - **Worktree** : `../ubumaths-wt-ecarts-palotins`, branche `fix/ecarts-palotins`.
