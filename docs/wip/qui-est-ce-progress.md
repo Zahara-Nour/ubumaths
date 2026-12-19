@@ -138,3 +138,38 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
   1. Après une réponse fausse de l'élève, la correction (« Tu as répondu oui, mais 7 n'est pas pair. Le Galopin rejoue. ») reste affichée jusqu'à sa réponse suivante, au-dessus de la nouvelle question de l'ordinateur. Sinon, elle disparaîtrait au bout de 0,9 s.
   2. Le bandeau dit « Il reste N nombres au Galopin » : l'élève voit où en est l'ordinateur.
   3. Une partie finie reste gardée : à la visite suivante, l'élève revoit le bilan, avec « Rejouer » et « Changer d'adversaire ».
+
+## Lot 3 — phase 0 (2026-12-19, en attente de David)
+
+Modèle suivi : la Bataille contre le Czar (ADR 0056, `20261213113628_czar_base.sql`). **Le serveur seul écrit et seul annonce** : l'élève n'écrit rien en base, il appelle l'API, qui fait jouer l'arbitre du lot 1.
+
+### Ce que je propose (comportements)
+
+- **Nominal** : Léa, connectée, ouvre le Polonais masqué et choisit « Défier un camarade ». Elle reçoit un lien (`/games/polonais-masque/duel/<identifiant>`) avec un bouton « Copier ». Tom, de la même école, ouvre le lien : il voit « Léa te défie » et accepte. Léa commence. Chaque coup passe par le serveur, et la page de l'autre bouge toute seule. À la fin, chacun voit les deux Polonais et **son** bilan (ses cartes passées trop tôt, ses réponses fausses).
+- **Limite** : Léa ouvre son propre lien : « En attente d'un camarade ». Un deuxième camarade ouvre un lien déjà pris : « Cette partie a déjà deux joueurs ». Une invitation que personne n'accepte expire. Un élève sans école ne peut ni défier ni rejoindre. Le rechargement de la page retrouve la partie (elle est en base).
+- **Erreur** : lien ouvert depuis une autre école → « Ce défi vient d'une autre école : tu ne peux pas le rejoindre. » Coup hors de son tour → refusé par le serveur. Question hors des 35 de la liste, joueur autre que 0 ou 1 → 400 (Zod). Deux coups simultanés → le second est refusé (numéro de version).
+
+### Traduction de D8 en droits (tout est neuf : personne ne perd rien)
+
+- `polonais_duels` (la partie : grille, tour, phase, questions et réponses, issue) : lue par ses **deux joueurs**, par le **prof** et par l'**admin**.
+- `polonais_duel_players` (un joueur : son compte, sa trappe) : chaque joueur lit **sa seule ligne** ; prof et admin lisent tout.
+- `polonais_duel_secrets` (les deux Polonais) : **personne** ne la lit, pas même le prof ; seul le serveur. L'API rend à chacun son Polonais, et les deux à la fin.
+- Écritures : **aucune** par un client. Créer, rejoindre, poser, répondre, passer à la trappe, deviner, abandonner : API seulement.
+- Prénom de l'adversaire : rendu par l'API, rien d'autre (ni nom, ni classe).
+- Canal temps réel **fermé** `polonais:<id>` : recevoir = les deux joueurs ; diffuser = personne (le serveur seul). Il annonce « la partie a bougé » avec un numéro de version, rien d'autre ; la page relit alors la partie par l'API.
+
+### Questions à David
+
+- **L1 — Duel en direct ou à distance ?** (a) **En direct**, les deux en même temps (en classe, à la maison le soir). Si celui dont c'est le tour ne joue pas pendant 5 minutes, la partie est abandonnée et l'autre gagne. (b) **Par correspondance**, sur plusieurs jours, comme les échecs par courrier. Le délai est alors de 2 jours. Ma recommandation : (a). C'est ce que dit le comportement validé (« délai de grâce, puis abandon »), et c'est plus simple.
+- **L2 — Combien de temps vit une invitation ?** Exemple : 1 heure, puis le lien dit « Ce défi a expiré ». Et combien de défis en même temps ? Je propose une invitation ouverte à la fois et au plus 3 parties en cours par élève.
+- **L3 — Un code à dicter, en plus du lien ?** En classe, Tom peut taper « K7QP » au lieu de recevoir un lien (comme le code du Grand Prix). Sans code, il faut se passer le lien par le chat ou autrement.
+- **L4 — Combien de temps garde-t-on les parties finies ?** Le prof doit les voir (D8), mais ce sont des données d'élèves mineurs. Exemple : 30 jours, puis effacées la nuit. Ou jusqu'à la fin de l'année scolaire.
+- **L5 — Le prof voit-il les Polonais (les secrets) ?** Je propose **non** : il voit tout le reste (questions, réponses, issue), et les Polonais seulement une fois la partie finie, comme les élèves.
+- **L6 — L'élève voit-il combien de cartes il reste à l'adversaire ?** En solo, le bandeau dit « Il reste N nombres au Galopin ». En duel, D8 dit que chacun ne voit que sa trappe. Je propose **non** : le compteur disparaît en duel.
+- **L7 — Page du prof dès le lot 3 ?** D8 donne au prof le droit de lire. Je propose de poser seulement le droit (et ses tests) au lot 3, et de faire la page « Parties de mes élèves » dans un lot suivant.
+- **L8 — Parties solo d'un élève connecté en base (D9) : au lot 3 ou plus tard ?** Je propose plus tard, avec les gidouilles (D7).
+
+### Découpage proposé (comme le Czar)
+
+- **Lot 3a — la base** : migration (trois tables, RLS, policy de réception du canal, rollback en commentaire), `pnpm db:types`, tests d'intégration RLS d'abord (rouges sans la migration). Revue `code-reviewer` + `security-auditor`. `db:migrate` au merge (additive).
+- **Lot 3b — l'API et la page** : routes `src/routes/api/games/polonais-masque/duel/…` avec Zod, annonceur, page `(protected)/games/polonais-masque/duel/[id]`, rendu vérifié à deux comptes. Même revue.
