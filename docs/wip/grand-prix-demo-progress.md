@@ -3,10 +3,8 @@
 ## Reprendre ici
 
 - **État** : chantier ouvert le 2026-12-19 ; phase 0 **proposée, pas validée** ; rien codé.
-- **Prochaine action** : relire le tableau du Grand Prix
-  (`src/routes/(protected)/dashboard/teacher/grand-prix/[id]/+page.svelte`, `src/lib/grand-prix/`,
-  `src/lib/components/grand-prix/`) pour vérifier les 6 points ci-dessous, puis reposer la phase 0
-  au propre à David (mots simples, un exemple par point).
+- **Prochaine action** : tableau relu le 2026-12-19, phase 0 reposée au propre (§ Phase 0
+  corrigée) ; attendre la réponse de David, puis tests du simulateur.
 - **En attente de David** : validation de la phase 0 (les 6 points).
 - **Pièges** : modèle = chantier `czar-demo` ([journal](../archive/czar-demo-progress.md), doc
   `docs/systeme/bataille-czar.md` § Démonstration sans élèves) : simulateur pur, son du tableau
@@ -33,6 +31,22 @@ David a demandé « le même style de démo avec le Grand Prix », après `czar-
 6. **Noms** : noms de course fictifs du jeu (`RACE_NAMES`), jamais un prénom.
 
 Où : `/dev/grand-prix-demo` (mise au point), rien en base, aucun compte d'élève.
+
+## Phase 0 corrigée (après relecture du tableau, 2026-12-19)
+
+Écarts trouvés entre la première proposition et le code :
+
+- Les formats s'appellent « Par écuries » / « Individuelle » ; l'individuelle refuse plus de
+  8 élèves (`MAX_SOLO_RIDERS`) et le départ en demande au moins 2 (`MIN_RIDERS`) : élèves
+  imaginaires 2 à 35 (écuries, 25 par défaut, 4 écuries par défaut) ou 2 à 8 (individuelle).
+- **Le tableau ne montre jamais un trébuchement** : le serveur n'annonce que les foulées (une
+  erreur n'est pas annoncée), `RaceTrack` n'a que `idle` / `run` ; `trip` n'existe que sur
+  l'écran de l'élève. Question posée : erreur = cheval qui ralentit seulement (fidèle), ou
+  trébuchement visible propre à la démo ?
+- Fin réelle : 4 s de fête, photo-finish (si gagnant et 2 couloirs au moins), podium avec
+  « Questions difficiles » / « Toutes les questions » / nouvelle course → la démo remplace ces
+  boutons par « Rejouer » (prop à ajouter à `RacePodium`, comme `CzarEnd`).
+- Pendant : le vrai « Arrêter la course » demande confirmation ; « Abandonner » existe aussi.
 
 ## Fait
 
