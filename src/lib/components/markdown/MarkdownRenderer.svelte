@@ -68,6 +68,7 @@
 	import TortueProgramme from './nodes/TortueProgramme.svelte';
 	import RobotCode from './nodes/RobotCode.svelte';
 	import Labyrinthe from './nodes/Labyrinthe.svelte';
+	import Rayer from './nodes/Rayer.svelte';
 	import Yohaku from './nodes/Yohaku.svelte';
 	import Tableur from './nodes/Tableur.svelte';
 	import Echiquier from './nodes/Echiquier.svelte';
@@ -444,6 +445,8 @@
 					<RobotCode {node} />
 				{:else if node.type === 'labyrinthe'}
 					<Labyrinthe {node} />
+				{:else if node.type === 'rayer'}
+					<Rayer {node} />
 				{:else if node.type === 'yohaku'}
 					<Yohaku {node} />
 				{:else if node.type === 'tableur'}

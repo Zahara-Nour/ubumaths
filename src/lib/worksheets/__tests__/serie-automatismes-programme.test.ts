@@ -209,6 +209,39 @@ describe('buildSerie — labyrinthe avec `solution: non` écrite par l’auteur'
 	});
 });
 
+describe('buildSerie — grille à rayer (chantier `comptes-mere-ubu`)', () => {
+	it('énoncé : la grille sans case: ; corrigé : la même grille, les bonnes cases barrées', () => {
+		const modeles = new Map([
+			[
+				'rayer',
+				modele(
+					'rayer',
+					[
+						'Raye des nombres.',
+						'',
+						'```rayer',
+						'grille: 4 x 4',
+						'nombres: relatifs',
+						'rayer: oui',
+						'solution: non',
+						'```'
+					].join('\n')
+				)
+			]
+		]);
+		const serie = buildSerie(modeles, [{ templateId: 'rayer', seed: 1 }]);
+		expect(serie.statement).toContain('```rayer');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		const graine = /graine: (\d+)/.exec(serie.statement)?.[1];
+		expect(graine).toBeDefined();
+		expect(serie.solution).toContain(`graine: ${graine}`);
+		// Une seule ligne solution: (celle de l'auteur, `non`, est retirée)
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution).not.toMatch(/rayer\s*:/);
+	});
+});
+
 describe('buildSerie — grille yohaku à remplir (chantier `outil-yohaku`)', () => {
 	const yohaku = new Map([
 		[

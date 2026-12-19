@@ -22,6 +22,7 @@ import { findCalculBlocks } from './calcul-parser';
 import { findPythonAEcrireBlocks } from './python-a-ecrire-parser';
 import { findRobotBlocks } from './robot-parser';
 import { findLabyrintheBlocks } from './labyrinthe-parser';
+import { findRayerBlocks } from './rayer-parser';
 import { findYohakuBlocks } from './yohaku-parser';
 import { findTableurBlocks } from './tableur-parser';
 import { findEchiquierBlocks } from './echiquier-parser';
@@ -66,6 +67,7 @@ export function blockLineRanges(lines: string[]): [number, number][] {
 		...findCalculBlocks(lines),
 		...findRobotBlocks(lines),
 		...findLabyrintheBlocks(lines),
+		...findRayerBlocks(lines),
 		...findYohakuBlocks(lines),
 		...findTableurBlocks(lines),
 		...findEchiquierBlocks(lines),

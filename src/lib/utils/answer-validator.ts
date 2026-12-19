@@ -110,6 +110,7 @@ import {
 	isLabyrintheAnswerCorrect,
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
+import { isRayerAnswerCorrect, rayerAnswerVerdict } from '#lib/ubumark/utils/rayer-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
 import { isTableurAnswerCorrect, tableurAnswerVerdict } from '#lib/ubumark/utils/tableur-answer.ts';
 import {
@@ -946,6 +947,8 @@ function validateBlankValue(
 	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
 	if (blank.construire === 'labyrinthe')
 		return isLabyrintheAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Grille à rayer : chaque ligne et chaque colonne, sans ses cases rayées, donne son total
+	if (blank.construire === 'rayer') return isRayerAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Figure à colorier : le nombre de parts coloriées, quelles qu'elles soient
 	if (blank.construire === 'partage') return isColoringCorrect(userAnswer, blank.expectedAnswer);
 	// Assemblage de cubes : la vue à une translation près, ou les mêmes vues
@@ -1762,6 +1765,13 @@ function judgeSingleBlank(
 	// Labyrinthe : faux, le chemin dit pourquoi (entrée, case sautée, intrus, sortie manquée)
 	if (blank.construire === 'labyrinthe') {
 		const verdict = labyrintheAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Grille à rayer : faux, le message dit quelles lignes ou colonnes ne donnent pas leur total
+	if (blank.construire === 'rayer') {
+		const verdict = rayerAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}

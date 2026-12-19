@@ -227,6 +227,9 @@ export type { RobotNode, RobotIssue, RobotSpec, RobotScene, Instruction } from '
 // LABYRINTHE (bloc ```labyrinthe)
 export type { LabyrintheNode, LabyrintheIssue, LabyrintheSpec, Regle } from './labyrinthe';
 
+// RAYER (bloc ```rayer)
+export type { RayerNode, RayerIssue, RayerSpec, Nombres } from './rayer';
+
 // ENGRENAGES (bloc ```engrenages)
 export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrenages';
 
