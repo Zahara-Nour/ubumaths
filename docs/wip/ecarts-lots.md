@@ -180,24 +180,23 @@ Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 
 ## Attend David
 
-| Écarts          | Ce que David doit faire                                                                                                                                                                                             |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| E21             | Publier des énigmes (contenu ; le code est prêt).                                                                                                                                                                   |
-| V117            | Les 4 images des cartes VIP de Mathémo (consignes : `~/Downloads/consignes-cartes-vip-mathemo.md`) ; ensuite `/reprendre ecarts-interface-eleve` vérifie.                                                           |
-| T13, T19        | Conformité, sur papier avec lui : registre des sous-traitants (Groq), essai de restauration.                                                                                                                        |
-| T14             | Identité de l'éditeur, statut, directeur de publication (mentions légales).                                                                                                                                         |
-| T15             | Ranger les 6 DPA dans son Drive, relire `conformite/violation-de-donnees.md`.                                                                                                                                       |
-| D58             | Décider le retrait de la colonne `pending_students.parent_email` (jamais lue ; migration destructive : efface les adresses de parents de l'import).                                                                 |
-| T46             | Compter en prod les jetons Google (`google_integrations`) qui portent encore `gmail.send` ; s'il y en a, déconnecter puis reconnecter Google.                                                                       |
-| D42             | Relire trois passages des programmes.                                                                                                                                                                               |
-| C13             | Relire les récits du chiffrement, puis archivage du journal.                                                                                                                                                        |
-| D53             | Trancher (suite de L188) : désigner comme sujet d'un encadré Évaluation une fiche déjà distribuée à une autre classe — refuser l'enregistrement ou seulement avertir ?                                              |
-| M4              | Migration destructive (table `worksheet_instances`) : explication à David, `db:migrate` lancé par lui.                                                                                                              |
-| L152            | `deploy:prod` (#4280) ; ensuite barrer la ligne au registre (plafonds par adresse en IPv6).                                                                                                                         |
-| D60             | Trancher : dispense du professeur pour le consentement parental (accord papier) — bouton pour la donner et la lever, ou dispense abandonnée ?                                                                       |
-| D61             | Trancher : paquets Typst téléchargés depuis packages.typst.org — inscrire le service aux sous-traitants et à la politique de confidentialité, ou servir les paquets depuis Chiphre (voisin de `typst-local`, D59) ? |
-| V319            | Essayer le lien « Mot de passe oublié » (modèle du courriel Reset Password changé le 2026-12-18, voir `verifications-manuelles.md`).                                                                                |
-| V293, V297, C70 | Écrire en prod le lot `ecarts-modeles-contenu` (#4310) : `pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-contenu --publier` ; ensuite barrer les trois lignes au registre.                     |
+| Écarts   | Ce que David doit faire                                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E21      | Publier des énigmes (contenu ; le code est prêt).                                                                                                                                                                   |
+| V117     | Les 4 images des cartes VIP de Mathémo (consignes : `~/Downloads/consignes-cartes-vip-mathemo.md`) ; ensuite `/reprendre ecarts-interface-eleve` vérifie.                                                           |
+| T13, T19 | Conformité, sur papier avec lui : registre des sous-traitants (Groq), essai de restauration.                                                                                                                        |
+| T14      | Identité de l'éditeur, statut, directeur de publication (mentions légales).                                                                                                                                         |
+| T15      | Ranger les 6 DPA dans son Drive, relire `conformite/violation-de-donnees.md`.                                                                                                                                       |
+| D58      | Décider le retrait de la colonne `pending_students.parent_email` (jamais lue ; migration destructive : efface les adresses de parents de l'import).                                                                 |
+| T46      | Compter en prod les jetons Google (`google_integrations`) qui portent encore `gmail.send` ; s'il y en a, déconnecter puis reconnecter Google.                                                                       |
+| D42      | Relire trois passages des programmes.                                                                                                                                                                               |
+| C13      | Relire les récits du chiffrement, puis archivage du journal.                                                                                                                                                        |
+| D53      | Trancher (suite de L188) : désigner comme sujet d'un encadré Évaluation une fiche déjà distribuée à une autre classe — refuser l'enregistrement ou seulement avertir ?                                              |
+| M4       | Migration destructive (table `worksheet_instances`) : explication à David, `db:migrate` lancé par lui.                                                                                                              |
+| L152     | `deploy:prod` (#4280) ; ensuite barrer la ligne au registre (plafonds par adresse en IPv6).                                                                                                                         |
+| D60      | Trancher : dispense du professeur pour le consentement parental (accord papier) — bouton pour la donner et la lever, ou dispense abandonnée ?                                                                       |
+| D61      | Trancher : paquets Typst téléchargés depuis packages.typst.org — inscrire le service aux sous-traitants et à la politique de confidentialité, ou servir les paquets depuis Chiphre (voisin de `typst-local`, D59) ? |
+| V319     | Essayer le lien « Mot de passe oublié » (modèle du courriel Reset Password changé le 2026-12-18, voir `verifications-manuelles.md`).                                                                                |
 
 ## Suspendus ou reportés
 
