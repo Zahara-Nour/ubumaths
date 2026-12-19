@@ -7,7 +7,8 @@
  * consentement parental) : une invitation d'une heure (D13). Un élève qui en a
  * déjà une ouverte la retrouve (`existing: true`), avec son pack.
  * Corps (Zod, facultatif) : { pack } (D29), les entiers de 2 à 99 par défaut.
- * Réponse : { duelId, existing }. Erreurs : 400 (pack inconnu), 403 (pas élève,
+ * Réponse : { duelId, existing, pack } (le pack du défi rendu, qui peut différer
+ * du pack demandé quand l'invitation existait déjà). Erreurs : 400 (pack inconnu), 403 (pas élève,
  * sans école, sans consentement), 409 (3 parties en cours), 429.
  *
  * Chantier : docs/wip/qui-est-ce-progress.md ; serveur :
