@@ -11,6 +11,70 @@ verifie: 2026-12-08
 
 Les commandes `pnpm <script>` de `package.json`, par usage. Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Tout ce qu'on fait sur le projet en dehors de l'écriture du code passe par une commande courte,
+tapée dans le terminal : lancer le site sur le Mac, vérifier le code, jouer les tests, mettre la
+base locale à jour, suivre la CI, mettre en prod. Il en existe un peu plus d'une centaine. Cette
+page les range par usage et dit, pour chacune, ce qu'elle fait et ce qu'il faut savoir avant de la
+lancer.
+
+Plusieurs sessions de Claude travaillent en même temps sur le même Mac. Les commandes les plus
+lourdes (la vérification complète du code, le build, le lint complet) prennent chacune plusieurs
+gigaoctets de mémoire ; lancées ensemble, elles feraient geler la machine. Elles passent donc par
+un **tour de rôle** : une seule à la fois, et la suivante attend son tour au lieu de forcer. Même
+chose pour la base locale, que toutes les sessions partagent.
+
+Exemple : supposons que deux sessions finissent leur travail en même temps et lancent chacune la
+vérification complète. La seconde s'arrête aussitôt en disant qui occupe la place ; elle relance
+quand la première a fini, au lieu de faire tomber les deux.
+
+### Comment s'en servir
+
+**David** : il en connaît surtout quelques-unes, qu'il tape lui-même ou demande à Claude :
+
+- la **mise en prod**, que Claude ne lance jamais de lui-même ;
+- le **mode maintenance**, qui met le site en pause le temps d'une intervention ;
+- les outils pour suivre le travail à distance : le lien vers le serveur d'une session pour
+  tester sur l'iPhone, les retours du bouton « Signaler », le bilan de la nuit.
+
+Le reste est l'outillage de Claude ; David n'a pas à le retenir.
+
+**Claude** : chercher ici la bonne commande avant d'en inventer une. Respecter les tours de rôle :
+une commande qui répond « occupé » se relance plus tard, sans contournement. Démarrer son serveur
+de dev seulement dans un worktree, sur un port à partir de 5176 ; le 5173 est celui de David.
+
+### Les décisions et pourquoi
+
+- **Un seul gros process à la fois** (tour de rôle commun depuis le 2026-10-10) : la
+  vérification complète prend environ 5 Go de mémoire, le build près de 6 Go, sur un Mac de 24 Go
+  partagé par plusieurs sessions.
+- **Une vérification rapide pour tous les jours, la complète pour la CI** : la rapide prend une
+  vingtaine de secondes, la complète plus d'une minute et le lint complet environ neuf. La CI fait
+  foi en cas de désaccord.
+- **La mise en prod est une commande à part, lancée à la demande de David** (décision du
+  2026-10-10) : avant, chaque merge mettait le site à jour, une quarantaine de fois par jour, et
+  le quota de l'hébergeur avait gelé la prod dix heures le 2026-09-30. Un merge ne met plus rien
+  en prod.
+- **Pas de serveur de dev dans le dépôt principal** : toutes les sessions y tirent leurs
+  commits, et le serveur recompilait chacun d'eux ; le 2026-11-19, il pesait 2,5 Go sans aucun
+  visiteur et le Mac a gelé. Une garde le refuse depuis.
+- **Jamais sur le port de David** : une erreur d'écriture courante faisait démarrer le serveur
+  d'une session sur le 5173, celui que David regarde (constaté le 2026-09-10). Une garde la refuse.
+- **Ce qui efface la base locale demande un « oui »** : la base est commune à toutes les
+  sessions ; l'effacer pour l'une casse le travail des autres.
+
+### Ce qu'on pourrait améliorer
+
+- **Plusieurs durées n'ont pas été remesurées** depuis septembre (build, vérification complète,
+  tests d'intégration) : elles sont signalées comme telles, mais personne ne les remet à jour.
+- **La liste se tient à la main** : une commande ajoutée sans ligne ici n'apparaît nulle part.
+  Une garde vérifie que les commandes citées existent, pas que toutes sont citées.
+
+## Ports
+
 > Ports : **5176 et suivants** (Claude, un par worktree : si `--strictPort` échoue, prendre le suivant), **5173** (David — jamais), **54321** (Supabase local). `pnpm dev` refuse de démarrer dans le dépôt principal (`scripts/garde-dev-depot-principal.sh`) : pas de serveur de dev hors worktree.
 > pnpm 12 : pas d'option `-s` (« unexpected argument »).
 
