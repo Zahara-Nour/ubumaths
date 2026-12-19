@@ -658,6 +658,18 @@ describe('cas synthétique (générateur)', () => {
 		});
 	});
 
+	it('un modèle à ranger publié depuis le relevé fait échouer la migration (L199)', async () => {
+		await enTransaction(pg, async () => {
+			await poserEtatProd(pg, cas);
+			await pg.query(`update public.question_templates set status = 'published' where id = $1`, [
+				cas.ranges[0].id
+			]);
+			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
+				/modèles plus en brouillon depuis le relevé : 1/
+			);
+		});
+	});
+
 	it('un point du lot archivé fait échouer la migration (résolution stricte)', async () => {
 		await enTransaction(pg, async () => {
 			await poserEtatProd(pg, cas);

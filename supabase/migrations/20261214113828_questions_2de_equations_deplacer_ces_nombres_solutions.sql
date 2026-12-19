@@ -80,8 +80,9 @@
 -- ROLLBACK:END
 -- ============================================================================
 
--- Pas de `lock table` : `supabase db push` n'ouvre pas de bloc de transaction, et LOCK TABLE y
--- est refusé (25P01). Les verrous sont pris après l'étape 1, ligne par ligne.
+-- Pas de `lock table` : `supabase db push` joue le fichier dans une transaction IMPLICITE, sans
+-- bloc explicite : LOCK TABLE y est refusé (25P01). C'est cette transaction qui rend le fichier
+-- atomique. Les verrous sont pris après l'étape 1, ligne par ligne.
 set local lock_timeout = '5s';
 
 -- ---- 1. Le modèle, en table temporaire ---------------------------------------------------------
