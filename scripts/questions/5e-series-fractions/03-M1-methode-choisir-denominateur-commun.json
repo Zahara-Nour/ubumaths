@@ -1,0 +1,297 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Méthode : choisir un dénominateur commun",
+	"description": "Choix : le plus petit dénominateur commun (le plus grand s'il est multiple de l'autre, le produit s'ils sont premiers entre eux, sinon le premier multiple commun) ; pièges : somme, produit, un des deux",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$ avec le plus petit dénominateur commun, lequel choisis-tu ?\n\n```choix\n- ${{d}}$, car ${{d}}$ est un multiple de ${{b}}$.\n- ${{eval:b+d}}$, la somme des dénominateurs.\n- ${{eval:b*d}}$, le produit des dénominateurs.\n- ${{b}}$, le plus petit des deux.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dénominateur commun est un nombre qui est dans la table de ${{b}}$ **et** dans celle de ${{d}}$.",
+					"On parcourt la table du plus grand, ${{d}}$ : ${{d}}$ ; ${{eval:2*d}}$ ; ${{eval:3*d}}$… et on garde le premier qui est aussi dans la table de ${{b}}$ : ${{eval:b*d/gcd(b,d)}}$.",
+					"La somme ${{eval:b+d}}$ n'est dans aucune des deux tables."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ : quel est le premier nombre qui est aussi dans celle de ${{b}}$ ?"
+		},
+		{
+			"statement": "Pour écrire $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$ avec le plus petit dénominateur commun, lequel choisis-tu ?\n\n```choix\n- ${{eval:b*d}}$, le produit des dénominateurs : aucun multiple commun n'est plus petit.\n- ${{eval:b+d}}$, la somme des dénominateurs.\n- ${{d}}$, le plus grand des deux.\n- ${{b}}$, le plus petit des deux.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(b,d)==1", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dénominateur commun est un nombre qui est dans la table de ${{b}}$ **et** dans celle de ${{d}}$.",
+					"On parcourt la table du plus grand, ${{d}}$ : ${{d}}$ ; ${{eval:2*d}}$ ; ${{eval:3*d}}$… et on garde le premier qui est aussi dans la table de ${{b}}$ : ${{eval:b*d/gcd(b,d)}}$.",
+					"La somme ${{eval:b+d}}$ n'est dans aucune des deux tables."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ : quel est le premier nombre qui est aussi dans celle de ${{b}}$ ?"
+		},
+		{
+			"statement": "Pour écrire $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$ avec le plus petit dénominateur commun, lequel choisis-tu ?\n\n```choix\n- ${{eval:b*d/gcd(b,d)}}$, le premier multiple de ${{d}}$ qui est aussi dans la table de ${{b}}$.\n- ${{eval:b+d}}$, la somme des dénominateurs.\n- ${{d}}$, le plus grand des deux.\n- ${{b}}$, le plus petit des deux.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dénominateur commun est un nombre qui est dans la table de ${{b}}$ **et** dans celle de ${{d}}$.",
+					"On parcourt la table du plus grand, ${{d}}$ : ${{d}}$ ; ${{eval:2*d}}$ ; ${{eval:3*d}}$… et on garde le premier qui est aussi dans la table de ${{b}}$ : ${{eval:b*d/gcd(b,d)}}$.",
+					"La somme ${{eval:b+d}}$ n'est dans aucune des deux tables."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ : quel est le premier nombre qui est aussi dans celle de ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "le plus grand, multiple de l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus petit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"k": "2",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le produit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "5",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "5",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "5",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "5",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le plus petit multiple commun",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le plus petit",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

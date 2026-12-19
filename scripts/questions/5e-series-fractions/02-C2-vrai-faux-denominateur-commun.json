@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Cours : vrai ou faux sur le dénominateur commun",
+	"description": "Vrai ou faux : le produit est un dénominateur commun ; la somme n'en est pas un ; le produit n'est pas toujours le plus petit ; le plus petit multiple commun en est un",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{eval:b*d}}$ est un dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b*d}} = {{b}} \\times {{d}}$ est dans la table de ${{b}}$ et dans celle de ${{d}}$ : le produit des dénominateurs convient toujours."
+				]
+			},
+			"hint": "${{eval:b*d}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"
+		},
+		{
+			"statement": "${{eval:b+d}}$ est un dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b+d}} = {{b}} + {{d}}$ n'est pas dans la table de ${{d}}$ : additionner les dénominateurs ne donne pas un multiple commun."
+				]
+			},
+			"hint": "${{eval:b+d}}$ est-il dans la table de ${{d}}$ ?"
+		},
+		{
+			"statement": "${{eval:b*d}}$ est le plus petit dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				}
+			],
+			"conditions": ["gcd(b,d)>1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b*d/gcd(b,d)}}$ est déjà dans la table de ${{b}}$ et dans celle de ${{d}}$, et il est plus petit que ${{eval:b*d}}$.",
+					"Le produit est un dénominateur commun, mais pas toujours le plus petit."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ : lequel est aussi dans celle de ${{b}}$ ?"
+		},
+		{
+			"statement": "${{eval:b*d/gcd(b,d)}}$ est un dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b*d/gcd(b,d)}} = {{b}} \\times {{eval:d/gcd(b,d)}} = {{d}} \\times {{eval:b/gcd(b,d)}}$ : c'est un multiple commun à ${{b}}$ et ${{d}}$."
+				]
+			},
+			"hint": "${{eval:b*d/gcd(b,d)}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

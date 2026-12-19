@@ -1,0 +1,111 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-123"
+	},
+	"title": "Méthode : les étapes pour soustraire deux fractions",
+	"description": "Étapes à ranger pour soustraire : dénominateur commun, écrire, soustraire les numérateurs, simplifier",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Chercher un dénominateur commun à ${{b}}$ et ${{d}}$.\n- Écrire chaque fraction avec ce dénominateur.\n- Soustraire les numérateurs et garder le dénominateur.\n- Simplifier le résultat si on peut.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "{{eval:u+1}}..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g*u"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g*v"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(u,v)==1", "gcd(a,b)==1", "gcd(c,d)==1", "a*d>c*b"],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} - \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b-c*m/d}}}{{{m}}}$.",
+					"{{if:gcd(a*m/b-c*m/d,m)>1|On simplifie : $\\frac{{{eval:a*m/b-c*m/d}}}{{{m}}} = \\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:m/gcd(a*m/b-c*m/d,m)}}}$.|Le résultat ne se simplifie pas.}}"
+				]
+			},
+			"hint": "Que faut-il faire avant de soustraire les numérateurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Cours : comparer deux fractions de dénominateurs quelconques",
+	"description": "Carte de cours : comparer à même dénominateur, à même numérateur, par rapport à 1, sinon au même dénominateur (3/4 et 7/18)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment comparer deux fractions ? Et $\\frac{3}{4}$ et $\\frac{7}{18}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Même dénominateur** : la plus grande est celle qui a le plus grand numérateur. $\\frac{5}{7} > \\frac{2}{7}$.",
+					"**Même numérateur** : la plus grande est celle qui a le plus petit dénominateur. $\\frac{8}{12} > \\frac{8}{21}$.",
+					"**Une plus grande que $1$, l'autre plus petite** : $\\frac{8}{3} > 1 > \\frac{6}{7}$.",
+					"**Sinon**, on les écrit avec un même dénominateur, puis on compare les numérateurs : $\\frac{3}{4} = \\frac{27}{36}$ et $\\frac{7}{18} = \\frac{14}{36}$, donc $\\frac{3}{4} > \\frac{7}{18}$."
+				]
+			},
+			"hint": "Regarde d'abord les dénominateurs, puis les numérateurs : y en a-t-il d'égaux ?"
+		}
+	],
+	"testSpecs": []
+}

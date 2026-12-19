@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-027"
+	},
+	"title": "Méthode : quel calcul pour un problème de parts",
+	"description": "Choix du calcul : ce qui reste après deux parts, 1 − (a/b + c/d) ; l'écart entre deux parts, a/b − c/d",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lou mange les $\\frac{{{a}}}{{{b}}}$ d'une pizza et Sam les $\\frac{{{c}}}{{{d}}}$ de la même pizza. Quel calcul donne la fraction de la pizza qui reste ?\n\n```choix\n- $1 - \\left( \\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} \\right)$\n- $1 - \\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$\n- $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$\n- $\\frac{{{a}}}{{{b}}} \\times \\frac{{{c}}}{{{d}}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a*d+c*b<b*d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pizza entière vaut $1$. Lou et Sam en mangent ensemble $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$.",
+					"Il reste $1$ moins ce qu'ils ont mangé ensemble : les parenthèses sont nécessaires.",
+					"$1 - \\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$ enlève la part de Lou mais **ajoute** celle de Sam."
+				]
+			},
+			"hint": "Combien vaut la pizza entière ? Que faut-il lui enlever ?"
+		},
+		{
+			"statement": "Paul a parcouru les $\\frac{{{a}}}{{{b}}}$ d'un trajet, Léa les $\\frac{{{c}}}{{{d}}}$ du même trajet. Quel calcul donne l'avance de Paul sur Léa ?\n\n```choix\n- $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$\n- $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$\n- $\\frac{{{c}}}{{{d}}} - \\frac{{{a}}}{{{b}}}$\n- $1 - \\frac{{{a}}}{{{b}}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:d+1}}..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a*d>c*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'avance de Paul, c'est l'écart entre ce qu'il a parcouru et ce que Léa a parcouru.",
+					"Paul est devant : on soustrait la part de Léa de la sienne, $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$.",
+					"$1 - \\frac{{{a}}}{{{b}}}$, c'est ce qu'il reste à parcourir à Paul."
+				]
+			},
+			"hint": "Un écart entre deux parts : addition ou soustraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1 − (somme)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans parenthèses",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "différence",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste de Paul",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

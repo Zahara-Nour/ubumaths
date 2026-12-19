@@ -51,7 +51,7 @@
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
- *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu
+ *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1468,6 +1468,15 @@ const TRIANGLES_ERREURS_5: readonly string[] = [
 	'd006d936-c7a9-431f-819e-2f06da722c0e' // 5 « Trouver le deuxième côté de l'angle droit. »
 ];
 
+/** Chantier `series-5e-fractions` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries
+ *  du chapitre « Ajouter des parts différentes : les fractions » ; rien d'autre ne change */
+const FRACTIONS_ERREURS_5: readonly string[] = [
+	'71ee6212-6739-4b1c-adf9-358cfda13cea', // 5 « Additionner des fractions » (dénominateurs multiples)
+	'e100ea6c-c52e-4f35-aec5-df72768d2041', // 5 « Soustraire des fractions » (dénominateurs multiples)
+	'176e619d-52e2-45d5-8a9d-6b015f7a865e', // 5 « Additionner ou soustraire » (fraction et entier)
+	'79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd' // 5 « Additionner ou soustraire » (simplifier d'abord)
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1786,6 +1795,10 @@ const LOTS: Record<string, Lot> = {
 	'triangles-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-triangles-erreurs',
 		cibles: TRIANGLES_ERREURS_5
+	},
+	'fractions-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-fractions-erreurs',
+		cibles: FRACTIONS_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

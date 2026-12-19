@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Ranger des fractions de dénominateurs différents",
+	"description": "Ranger trois fractions de dénominateurs différents (dénominateur commun 12 ; 20) ; l'ordre des numérateurs n'est pas celui des fractions",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range ces nombres dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}}$\n- $\\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}}$\n- $\\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}}$\n```",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "12"
+				},
+				{
+					"name": "x",
+					"expression": "2|3|4|6|8"
+				},
+				{
+					"name": "y",
+					"expression": "3|4|6|8|9"
+				},
+				{
+					"name": "z",
+					"expression": "4|6|8|9|10"
+				}
+			],
+			"conditions": [
+				"x<y",
+				"y<z",
+				"gcd(x,D)>1",
+				"gcd(y,D)>1",
+				"gcd(z,D)>1",
+				"gcd(x,D)!=gcd(y,D)",
+				"gcd(y,D)!=gcd(z,D)",
+				"gcd(x,D)!=gcd(z,D)",
+				"max(x/gcd(x,D)-y/gcd(y,D),y/gcd(y,D)-z/gcd(z,D))>=0"
+			],
+			"correction": {
+				"steps": [
+					"On écrit les trois fractions avec le dénominateur ${{D}}$ : $\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}} = \\frac{{{x}}}{{{D}}}$, $\\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}} = \\frac{{{y}}}{{{D}}}$, $\\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}} = \\frac{{{z}}}{{{D}}}$.",
+					"On range les numérateurs : ${{x}} < {{y}} < {{z}}$.",
+					"$$\\textcolor{{{color:primary.0}}}{\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}} < \\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}} < \\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}}}$$"
+				]
+			},
+			"hint": "Écris les trois fractions avec le dénominateur ${{D}}$."
+		},
+		{
+			"statement": "Range ces nombres dans l'ordre croissant.\n\n```ranger\nsigne: <\n- $\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}}$\n- $\\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}}$\n- $\\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}}$\n```",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "20"
+				},
+				{
+					"name": "x",
+					"expression": "2|4|5|6|8|10|12"
+				},
+				{
+					"name": "y",
+					"expression": "4|5|6|8|10|12|14|15"
+				},
+				{
+					"name": "z",
+					"expression": "5|6|8|10|12|14|15|16|18"
+				}
+			],
+			"conditions": [
+				"x<y",
+				"y<z",
+				"gcd(x,D)>1",
+				"gcd(y,D)>1",
+				"gcd(z,D)>1",
+				"gcd(x,D)!=gcd(y,D)",
+				"gcd(y,D)!=gcd(z,D)",
+				"gcd(x,D)!=gcd(z,D)",
+				"max(x/gcd(x,D)-y/gcd(y,D),y/gcd(y,D)-z/gcd(z,D))>=0"
+			],
+			"correction": {
+				"steps": [
+					"On écrit les trois fractions avec le dénominateur ${{D}}$ : $\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}} = \\frac{{{x}}}{{{D}}}$, $\\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}} = \\frac{{{y}}}{{{D}}}$, $\\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}} = \\frac{{{z}}}{{{D}}}$.",
+					"On range les numérateurs : ${{x}} < {{y}} < {{z}}$.",
+					"$$\\textcolor{{{color:primary.0}}}{\\frac{{{eval:x/gcd(x,D)}}}{{{eval:D/gcd(x,D)}}} < \\frac{{{eval:y/gcd(y,D)}}}{{{eval:D/gcd(y,D)}}} < \\frac{{{eval:z/gcd(z,D)}}}{{{eval:D/gcd(z,D)}}}}$$"
+				]
+			},
+			"hint": "Écris les trois fractions avec le dénominateur ${{D}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "3",
+				"y": "4",
+				"z": "10"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux fractions échangées",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "3",
+				"y": "4",
+				"z": "10"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"D": "12",
+				"x": "3",
+				"y": "4",
+				"z": "10"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "4",
+				"y": "5",
+				"z": "10"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux fractions échangées",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "4",
+				"y": "5",
+				"z": "10"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"D": "20",
+				"x": "4",
+				"y": "5",
+				"z": "10"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

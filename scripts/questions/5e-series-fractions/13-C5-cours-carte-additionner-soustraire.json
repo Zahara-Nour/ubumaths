@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-026"
+	},
+	"title": "Cours : additionner et soustraire des fractions de dénominateurs quelconques",
+	"description": "Carte de cours : même dénominateur, dénominateurs différents (2/3 + 1/4), entier (1 − 2/3), jamais ajouter les dénominateurs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $\\frac{2}{3} + \\frac{1}{4}$ ? Et $1 - \\frac{2}{3}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Même dénominateur** : on ajoute (ou on soustrait) les numérateurs et on garde le dénominateur : $\\frac{3}{5} + \\frac{4}{5} = \\frac{7}{5}$.",
+					"**Dénominateurs différents** : on écrit d'abord les deux fractions avec un même dénominateur : $\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$.",
+					"Un **entier** s'écrit comme une fraction : $1 = \\frac{3}{3}$, donc $1 - \\frac{2}{3} = \\frac{3}{3} - \\frac{2}{3} = \\frac{1}{3}$.",
+					"On n'ajoute **jamais** les dénominateurs entre eux. On simplifie le résultat quand on peut."
+				]
+			},
+			"hint": "Peut-on ajouter des tiers et des quarts sans les changer ?"
+		}
+	],
+	"testSpecs": []
+}

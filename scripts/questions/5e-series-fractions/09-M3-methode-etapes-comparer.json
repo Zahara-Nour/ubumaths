@@ -1,0 +1,106 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Méthode : les étapes pour comparer deux fractions",
+	"description": "Étapes à ranger pour comparer : dénominateur commun, écrire, comparer les numérateurs, conclure",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Chercher un dénominateur commun à ${{b}}$ et ${{d}}$.\n- Écrire chaque fraction avec ce dénominateur.\n- Comparer les numérateurs.\n- Conclure pour $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)>1",
+				"mod(d,b)!=0",
+				"mod(b,d)!=0",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d!=c*b"
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$.",
+					"${{eval:a*m/b}} {{if:a*d<c*b|<|>}} {{eval:c*m/d}}$, donc $\\frac{{{a}}}{{{b}}} {{if:a*d<c*b|<|>}} \\frac{{{c}}}{{{d}}}$."
+				]
+			},
+			"hint": "Peut-on comparer les numérateurs tout de suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

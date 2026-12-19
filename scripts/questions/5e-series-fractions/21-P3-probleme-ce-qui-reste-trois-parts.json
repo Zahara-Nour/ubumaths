@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-027"
+	},
+	"title": "Problème : ce qui reste après trois parts",
+	"description": "Ce qui reste d'un tout après trois parts (budget, journée), résultat irréductible ; erreurs prévues : somme des parts, 1 − la première, tout additionné",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une famille dépense {{if:a==1||les }}$\\frac{{{a}}}{{{p}}}$ de son budget pour le loyer, $\\frac{1}{{{q}}}$ pour les courses et $\\frac{1}{{{r}}}$ pour les loisirs.\n\nIl reste $?$ du budget.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "r",
+					"expression": "8|10|12"
+				},
+				{
+					"name": "L",
+					"expression": "eval:p*q/gcd(p,q)"
+				},
+				{
+					"name": "M",
+					"expression": "eval:L*r/gcd(L,r)"
+				}
+			],
+			"conditions": [
+				"p*q*r-a*q*r-p*r-p*q>0",
+				"p*q*r/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)<=60",
+				"gcd(a,p)==1",
+				"q!=r",
+				"p!=q",
+				"p!=r",
+				"(p*q*r-a*q*r-p*r-p*q)*2!=p*q*r",
+				"(a*q*r+p*r+p*q)*p!=(p-a)*p*q*r",
+				"(a*q*r+p*r+p*q)*(p+q+r)!=(p+q+r-a-2)*p*q*r",
+				"(p-a)*(p+q+r)!=(p+q+r-a-2)*p",
+				"(p*q*r-a*q*r-p*r-p*q)*(p+q+r)!=(p+q+r-a-2)*p*q*r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(p*q*r-a*q*r-p*r-p*q)/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)}}}{{{eval:(p*q*r)/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*q*r+p*r+p*q}}}{{{eval:p*q*r}}}",
+							"message": "Tu as calculé ce qui est utilisé : il reste $1$ moins cette fraction.",
+							"label": "somme des trois parts"
+						},
+						{
+							"answer": "\\frac{{{eval:p-a}}}{{{eval:p}}}",
+							"message": "Tu n'as enlevé que la première part : il faut enlever les trois.",
+							"label": "1 − la première part"
+						},
+						{
+							"answer": "\\frac{{{eval:p+q+r-a-2}}}{{{eval:p+q+r}}}",
+							"message": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les trois fractions avec un même dénominateur.",
+							"label": "tout additionné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun à ${{p}}$, ${{q}}$ et ${{r}}$ : ${{M}}$.",
+					"Les trois parts ensemble : $\\frac{{{a}}}{{{p}}} + \\frac{1}{{{q}}} + \\frac{1}{{{r}}} = \\frac{{{eval:a*M/p}}}{{{M}}} + \\frac{{{eval:M/q}}}{{{M}}} + \\frac{{{eval:M/r}}}{{{M}}} = \\frac{{{eval:a*M/p+M/q+M/r}}}{{{M}}}$.",
+					"Il reste $1 - \\frac{{{eval:a*M/p+M/q+M/r}}}{{{M}}} = \\frac{{{eval:M-(a*M/p+M/q+M/r)}}}{{{M}}}$.",
+					"Il reste $\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(M-(a*M/p+M/q+M/r))/gcd(M-(a*M/p+M/q+M/r),M)}}}{{{eval:(M)/gcd(M-(a*M/p+M/q+M/r),M)}}}}$ du budget."
+				]
+			},
+			"hint": "Additionne les trois parts, puis enlève-les au budget entier, $1$."
+		},
+		{
+			"statement": "Dans une journée, Noé dort {{if:a==1||les }}$\\frac{{{a}}}{{{p}}}$ du temps, passe $\\frac{1}{{{q}}}$ du temps au collège et $\\frac{1}{{{r}}}$ à manger.\n\nIl lui reste $?$ de la journée.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|8"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "4|6"
+				},
+				{
+					"name": "r",
+					"expression": "12|24"
+				},
+				{
+					"name": "L",
+					"expression": "eval:p*q/gcd(p,q)"
+				},
+				{
+					"name": "M",
+					"expression": "eval:L*r/gcd(L,r)"
+				}
+			],
+			"conditions": [
+				"p*q*r-a*q*r-p*r-p*q>0",
+				"p*q*r/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)<=60",
+				"gcd(a,p)==1",
+				"q!=r",
+				"p!=q",
+				"p!=r",
+				"(p*q*r-a*q*r-p*r-p*q)*2!=p*q*r",
+				"(a*q*r+p*r+p*q)*p!=(p-a)*p*q*r",
+				"(a*q*r+p*r+p*q)*(p+q+r)!=(p+q+r-a-2)*p*q*r",
+				"(p-a)*(p+q+r)!=(p+q+r-a-2)*p",
+				"(p*q*r-a*q*r-p*r-p*q)*(p+q+r)!=(p+q+r-a-2)*p*q*r",
+				"(p-3)*(a-3)==0",
+				"(p-8)*(a-1)==0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(p*q*r-a*q*r-p*r-p*q)/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)}}}{{{eval:(p*q*r)/gcd(p*q*r-a*q*r-p*r-p*q,p*q*r)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*q*r+p*r+p*q}}}{{{eval:p*q*r}}}",
+							"message": "Tu as calculé ce qui est utilisé : il reste $1$ moins cette fraction.",
+							"label": "somme des trois parts"
+						},
+						{
+							"answer": "\\frac{{{eval:p-a}}}{{{eval:p}}}",
+							"message": "Tu n'as enlevé que la première part : il faut enlever les trois.",
+							"label": "1 − la première part"
+						},
+						{
+							"answer": "\\frac{{{eval:p+q+r-a-2}}}{{{eval:p+q+r}}}",
+							"message": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les trois fractions avec un même dénominateur.",
+							"label": "tout additionné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun à ${{p}}$, ${{q}}$ et ${{r}}$ : ${{M}}$.",
+					"Les trois parts ensemble : $\\frac{{{a}}}{{{p}}} + \\frac{1}{{{q}}} + \\frac{1}{{{r}}} = \\frac{{{eval:a*M/p}}}{{{M}}} + \\frac{{{eval:M/q}}}{{{M}}} + \\frac{{{eval:M/r}}}{{{M}}} = \\frac{{{eval:a*M/p+M/q+M/r}}}{{{M}}}$.",
+					"Il reste $1 - \\frac{{{eval:a*M/p+M/q+M/r}}}{{{M}}} = \\frac{{{eval:M-(a*M/p+M/q+M/r)}}}{{{M}}}$.",
+					"Il reste $\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(M-(a*M/p+M/q+M/r))/gcd(M-(a*M/p+M/q+M/r),M)}}}{{{eval:(M)/gcd(M-(a*M/p+M/q+M/r),M)}}}}$ de la journée."
+				]
+			},
+			"hint": "Additionne les trois parts, puis enlève-les à la journée entière, $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{11}{24}",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"a": "1",
+				"q": "6",
+				"r": "8"
+			},
+			"answers": ["\\frac{11}{24}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des trois parts",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"a": "1",
+				"q": "6",
+				"r": "8"
+			},
+			"answers": ["\\frac{104}{192}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé ce qui est utilisé : il reste $1$ moins cette fraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 − la première part",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"a": "1",
+				"q": "6",
+				"r": "8"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as enlevé que la première part : il faut enlever les trois."
+			}
+		},
+		{
+			"description": "Erreur prévue : tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"a": "1",
+				"q": "6",
+				"r": "8"
+			},
+			"answers": ["\\frac{15}{18}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les trois fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{3}{8}",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "1",
+				"q": "4",
+				"r": "24"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des trois parts",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "1",
+				"q": "4",
+				"r": "24"
+			},
+			"answers": ["\\frac{180}{288}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé ce qui est utilisé : il reste $1$ moins cette fraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 − la première part",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "1",
+				"q": "4",
+				"r": "24"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as enlevé que la première part : il faut enlever les trois."
+			}
+		},
+		{
+			"description": "Erreur prévue : tout additionné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "1",
+				"q": "4",
+				"r": "24"
+			},
+			"answers": ["\\frac{28}{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les trois fractions avec un même dénominateur."
+			}
+		}
+	]
+}
