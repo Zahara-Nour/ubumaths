@@ -708,7 +708,8 @@ export async function markExerciseAsViewed(
 export async function markExerciseAsComplete(
 	supabase: TypedSupabaseClient,
 	exerciseId: string,
-	studentId: string
+	studentId: string,
+	assignmentId: string | null = null
 ): Promise<{ data: ExerciseCompletion | null; error: string | null }> {
 	const now = new Date().toISOString();
 
@@ -734,7 +735,9 @@ export async function markExerciseAsComplete(
 			.update({
 				completed_at: now,
 				last_viewed_at: now,
-				view_count: (existing as unknown as ExerciseCompletion).view_count + 1
+				view_count: (existing as unknown as ExerciseCompletion).view_count + 1,
+				// Rattachée à l'affectation de l'élève : la page « Donner » compte par affectation (V285)
+				...(assignmentId ? { assignment_id: assignmentId } : {})
 			})
 			.eq('id', (existing as unknown as ExerciseCompletion).id)
 			.select()
@@ -753,7 +756,7 @@ export async function markExerciseAsComplete(
 			.insert({
 				exercise_id: exerciseId,
 				student_id: studentId,
-				assignment_id: null,
+				assignment_id: assignmentId,
 				view_count: 1,
 				last_viewed_at: now,
 				completed_at: now
@@ -770,13 +773,43 @@ export async function markExerciseAsComplete(
 	}
 }
 
-/** Marquage « complété » par l'élève (POST /api/exercises/[id]/complete) */
+/**
+ * Marquage « complété » par l'élève (POST /api/exercises/[id]/complete), rattaché à
+ * l'affectation qui le concerne : la sienne, sinon celle d'une de ses classes actives
+ * (`pickStudentAssignment`, la même que montre la page). C'est le serveur qui la
+ * retrouve : l'élève ne la donne pas (V285, 2026-12-19). Sans affectation (exercice
+ * public), le marquage reste sans affectation.
+ */
 export async function completeExerciseForStudent(
 	supabase: TypedSupabaseClient,
 	exerciseId: string,
 	studentId: string
 ): Promise<{ data: ExerciseCompletion | null; error: string | null }> {
-	return markExerciseAsComplete(supabase, exerciseId, studentId);
+	const { data: memberships, error: membershipsError } = await supabase
+		.from('class_members')
+		.select('class_id')
+		.eq('student_id', studentId)
+		.eq('status', 'active');
+	if (membershipsError) {
+		logger.error('Classes de l’élève illisibles :', membershipsError);
+		return { data: null, error: membershipsError.message };
+	}
+
+	// La RLS ne rend que les affectations qui le concernent ; plusieurs possibles
+	const { data: rows, error: assignmentsError } = await supabase
+		.from('exercise_assignments')
+		.select('id, assigned_to_type, student_id, class_id, is_active')
+		.eq('exercise_id', exerciseId)
+		.eq('is_active', true)
+		.in('assigned_to_type', ['student', 'class']);
+	if (assignmentsError) {
+		logger.error('Affectations de l’exercice illisibles :', assignmentsError);
+		return { data: null, error: assignmentsError.message };
+	}
+
+	const classIds = (memberships ?? []).map((m) => m.class_id);
+	const assignment = pickStudentAssignment(rows ?? [], studentId, classIds);
+	return markExerciseAsComplete(supabase, exerciseId, studentId, assignment?.id ?? null);
 }
 
 /**

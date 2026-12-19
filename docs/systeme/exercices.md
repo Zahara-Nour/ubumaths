@@ -172,15 +172,10 @@ toutes leurs versions) et les restaurer.
 - **La solution est toujours visible pour l'élève** sur la page d'un exercice donné hors fiche
   (« Afficher la solution ») : rien ne permet au prof de la cacher jusqu'à une date, comme dans
   les fiches.
-- La page « Donner » peut compter trop peu d'élèves qui ont fini (« 0/N terminé ») : relevé au
-  registre, à confirmer.
 - Supprimer un exercice qui est dans une fiche encore au brouillon le retire de la fiche sans le
   dire.
 - Deux « Marquer comme complété » au même instant peuvent bloquer les suivants.
 - Deux ajouts au cahier de texte lancés en même temps sur la même séance : l'un peut disparaître.
-- Sur téléphone, le bouton « Marquer comme complété » sort coupé de la carte, et le niveau
-  s'affiche en code (« 1_SPE »).
-- Dans la liste, la colonne des actions est coupée à droite sur un écran d'ordinateur ordinaire.
 - Révoquer un lien de partage se fait sans confirmation ; l'import LaTeX sur un niveau déjà
   rempli demande confirmation par une fenêtre du navigateur, pas par celle de l'appli.
 - Le titre anglais ne suit pas un exercice exporté puis réimporté.
@@ -373,7 +368,11 @@ de cours (`?depuis=cours&chapitre=<uuid>`, `studentExerciseHref`), et « Quitter
 affectation `public` (`fetchExerciseItems`, `student-inbox.ts`) : elle n'ouvre rien. La page vérifie l'accès (`/api/exercises/[id]/access`), lit
 l'affectation à montrer (note, échéance : celle de l'élève, sinon celle d'une de ses classes
 actives, `pickStudentAssignment`), affiche l'exercice (`ExerciseDisplay mode="instance"`), enregistre une vue (`POST …/view`) et le
-« terminé » (`POST`/`DELETE …/complete`, dans `exercise_completions`).
+« terminé » (`POST`/`DELETE …/complete`, dans `exercise_completions`). Le « terminé » est
+rattaché à l'affectation que le serveur retrouve lui-même (`completeExerciseForStudent`, même
+`pickStudentAssignment`) : c'est par elle que la page « Donner » compte les élèves qui ont fini
+(`get_assignment_completion_stats`). Un « terminé » posé avant que l'exercice soit donné n'est
+pas recompté.
 
 ## Partage par jeton
 

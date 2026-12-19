@@ -7,7 +7,7 @@
 
 import type { RequestHandler } from './$types';
 import {
-	markExerciseAsComplete,
+	completeExerciseForStudent,
 	markExerciseAsIncomplete
 } from '#lib/server/exercise-assignments.ts';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
@@ -31,7 +31,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 	requireConsent(profile, 'submit_exercise');
 
 	// Mark exercise as complete
-	const { data: completion, error: completeError } = await markExerciseAsComplete(
+	const { data: completion, error: completeError } = await completeExerciseForStudent(
 		locals.supabase,
 		exerciseId,
 		user.id
