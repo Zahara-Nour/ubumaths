@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot voir (`pratiques/`)._
+_Mis à jour le 2026-12-19, après le lot alertes-machine (`pratiques/`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot voir (`pratiques/`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures), `pratiques/prevenir-david` (0 : notification sur l'iPhone), `pratiques/voir-une-page` (0 : l'outil sort des images de pages déjà illustrées ailleurs). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures), `pratiques/prevenir-david` (0 : notification sur l'iPhone), `pratiques/voir-une-page` (0 : l'outil sort des images de pages déjà illustrées ailleurs), `pratiques/alertes-machine` (0 : notification sur l'iPhone). ·
   **Prochaine action** : `docs/systeme/` fini ; `pratiques/` commencé, au tour d'une doc suivante
-  (31 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). Pour `pratiques/`,
+  (30 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). Pour `pratiques/`,
   David et Claude nommés à la troisième personne, comme dans `pnpm-math`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot voir (`pratiques/`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-voir`, `-prevenir`, `-signaler`, `-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-alertes-machine`, `-voir`, `-prevenir`, `-signaler`, `-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1543,3 +1543,27 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   hors `localhost`), `navigateur.ts` (`DESKTOP` 1440 × 900, `IDLE_TIMEOUT` 10 s, `keepOnServer`),
   `index.ts` (iPhone 15 / iPhone SE, `scale: 'css'`), `src/lib/dev/local-accounts.ts`
   (`eleve01` puis `student`). Rien de faux dans la partie technique.
+
+## Lot alertes-machine — `pratiques/alertes-machine.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-alertes-machine`, « prends la première » de David (première
+  de `grep -L '^## En clair' docs/pratiques/*.md`). « En clair » : surveillance toutes les 5 min,
+  prévient le plus souvent, n'agit seule que dans trois cas sûrs (serveur du dépôt principal,
+  orphelins de test, ménage à 95 % de swap), RAS quotidien et worktrees en danger, exemple d'une
+  alerte de swap ; gestes (David : la ligne du tableau, une phrase à une session, RAS absent =
+  réinstaller ; Claude : `machine:bilan` d'abord, `--essai` avant de fermer) ; décisions (gel du
+  2026-11-19, prévenir plutôt que fermer, ménage au bord du gel, ntfy sans rien de privé, rappel
+  1 h / 1 jour, RAS même après alertes, worktrees en danger du 2026-11-20, historique 14 jours) ;
+  améliorations (Mac gelé muet, sessions et navigateurs bloqués à la main, seuils de ce Mac, seuil
+  de 10 vieilles sessions invisible).
+- Pas de titre `## Utilisation` à ajouter : l'introduction n'a pas de bloc de commandes.
+- Lien vers « Alerte par alerte » retiré au profit de « (sous « Détails techniques ») » : la
+  section est dans le bloc replié, le lien ne menait à rien de visible.
+- Capture : aucune (notification sur l'iPhone). Rendu vérifié par `pnpm voir
+/dashboard/admin/docs/pratiques/alertes-machine --compte admin --ordi --chrome` : 0 erreur,
+  « Détails techniques » replié.
+- Confronté au code : `scripts/surveillance-machine.sh` (messages, `SEUIL_SWAP_POURCENT` 85,
+  `SEUIL_MENAGE_SWAP` 95, `SURVEILLANCE_RAPPEL_MIN` 60, `RAPPEL_JOUR_MIN`, `SEUIL_SESSIONS_VIEILLES`
+  10, historique 4 032 lignes = 14 jours, `SURVEILLANCE_HEURE_RAS` 9), `machine-commun.sh` (format
+  « En tête » en Go), `menage-machine.sh` (20 % de CPU, 6 h, 5173 épargné). Rien de faux dans la
+  partie technique.
