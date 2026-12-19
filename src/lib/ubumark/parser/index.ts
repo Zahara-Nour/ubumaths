@@ -180,6 +180,9 @@ export {
 	isLabyrintheBlockStart
 } from './labyrinthe-parser';
 
+// Bloc ```rayer
+export { parseRayer, parseRayerContent, findRayerBlocks, isRayerBlockStart } from './rayer-parser';
+
 // Bloc ```engrenages
 export {
 	parseEngrenages,
