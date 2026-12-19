@@ -8,15 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, L193 en PR (branche `fix/ecarts-exercices-2-unicite`)._
+_Mis à jour le 2026-12-19, après le merge de #4283._
 
-- **État** : L193 corrigé sur la branche, sans migration : l'unicité existe déjà
-  (`unique_student_completion`). Tests d'intégration verts. PR à ouvrir puis merger.
-- **Prochaine action** : PR L193, CI verte, `pnpm pr:merger` ; puis lot fini (V285 et L193 clos
-  au prochain `deploy:prod`).
-- **En attente de David** : rien (le comptage des doublons en prod n'est plus utile).
+- **État** : lot fini. #4278 (V285, V291, V292, L198) en prod ; V285 clos. #4283 (L193, sans
+  migration : unicité déjà en base) mergée, L193 « en attente de David » jusqu'au `deploy:prod`.
+  Hors lot inscrits : L222, L223, L225 (`view_count` lire-puis-écrire).
+- **Prochaine action** : aucune dans ce lot ; au prochain `deploy:prod`, barrer L193 puis
+  verser le journal (archive).
+- **En attente de David** : `deploy:prod` pour L193.
 - **Pièges** : pile de test partagée (exit 2 = attendre).
-- **Worktree / branche** : `ubumaths-wt-ecarts-exercices-2-unicite` · `fix/ecarts-exercices-2-unicite`.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Journal
 
@@ -92,3 +93,6 @@ Recommandations de Claude, David : « je te suis ».
   rouges sur 4 (« duplicate key value »), puis verts (3 passages) après correction : lecture
   commune `readCompletion`, et sur `23505` relecture puis mise à jour
   (`markExerciseAsViewed`, `markExerciseAsComplete`).
+- #4283 mergée (CI verte, après le `deploy:prod` qui a livré #4278). Revues : `code-reviewer` et
+  `security-auditor` sans finding bloquant. Hors lot : L225 (incrément de `view_count` perdu en
+  simultané) ; `assignment_id` forgé = L223.
