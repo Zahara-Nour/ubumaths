@@ -2,20 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 5a (pack des figures, la logique) en cours._
+_Mis à jour le 2026-12-19, après #4329 (lot 5a mergé)._
 
-- **État** : lots 1 à 4 mergés. Lot 5 (pack des figures) : phase 0 validée (D30 à D33) ; 5a (logique) codé sur `feat/qui-est-ce-figures`, tests verts, revue puis PR.
-- **Prochaine action** : merger 5a, puis 5b (le solo : figures dessinées et codées, choix du pack). Avant 5b, la question F5 ci-dessous.
-- **En attente de David** : F5 (comment désigner une figure dans « Est-ce … ? ») ; « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
+- **État** : lots 1 à 4 mergés ; lot 5 (pack des figures) : 5a, la logique, mergé (#4329). Rien n'est encore proposé à l'élève.
+- **Prochaine action** : lot 5b, le solo. `figures` dans `PACK_IDS` (sans l'offrir au duel avant 5c : `DB_PACKS` et « Défier un camarade »), figure dessinée en SVG et codée (D30), lettre A à X sur chaque carte et « Est-ce la figure K ? » (D34), nom dans les corrections et le bilan. Rendu vérifié à l'écran. Puis 5c (duel : migration de la contrainte, API).
+- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
 - **Pièges** :
   - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ; un pack neuf = valeur de plus dans `polonais_duels_pack_check` + `DB_PACKS` ;
-  - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) ; figures : rang dans `FIGURE_CARDS` ;
-  - `figures` n'est PAS encore dans `PACK_IDS` (5a) : l'y mettre en 5b propose le pack à l'écran, et au duel (refusé en base avant 5c) ;
-  - figures : seulement 28 profils de réponses pour 24 cartes ; une figure ajoutée ou retouchée peut faire tomber le tirage (test « assez de figures ») ;
+  - carte = valeur (2-99), rang dans `FRACTION_CARDS` (fractions), rang dans `FIGURE_CARDS` (figures) ;
+  - la lettre d'une figure dépend de sa place dans la grille, pas de la carte : `cardLabel(pack, card)` ne suffit plus en 5b ;
+  - figures : 28 profils pour 24 cartes ; une figure ajoutée ou retouchée peut faire tomber le tirage (test « assez de figures ») ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
-  - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
-  - un `render` sans `await` est bloqué par le hook avant envoi.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-figures`, `feat/qui-est-ce-figures`.
+  - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours.
+- **Worktree / branche** : aucun (retirés au merge de #4329).
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -373,7 +372,12 @@ David a dit « le suivant » : dans l'ordre de D6, les figures. Phase 0 proposé
 - **D32 — Niveau CM2 et 6e** (F3).
 - **D33 — Hors du lot 5** (F4) : le cercle, le centre de symétrie, les angles aigus et obtus.
 
-### Question ouverte pour 5b
+### Tranché pour 5b (David, « je te suis », 2026-12-19)
+
+- **D34 — Une lettre sur chaque carte** (A à X) : « Est-ce la figure K ? » ; le nom n'apparaît qu'aux corrections et au bilan.
+- **D35 — « Plus de 4 côtés ? » gardée** ; « 5 côtés ? » / « 6 côtés ? » seulement si les grilles se ressemblent trop une fois vues à l'écran.
+
+Question posée :
 
 - **F5 — Désigner une figure** (« Est-ce … ? », annonce de fin) : le nom (« le carré ») est la façon la plus simple, mais la liste « Est-ce le trapèze isocèle ? » souffle les réponses, et deux cartes d'une grille peuvent porter le même nom (« quadrilatère »). Proposition : une lettre sur chaque carte (A à X), le nom n'apparaissant qu'aux corrections et au bilan (« ce carré est un rectangle »).
 
@@ -386,3 +390,4 @@ David a dit « le suivant » : dans l'ordre de D6, les figures. Phase 0 proposé
 - **Limite** : 28 profils pour 24 cartes, les grilles se ressemblent (4 profils absents par partie). La variété vient des figures tournées ou allongées d'un même profil. Une question « 5 côtés ? » / « 6 côtés ? » en ajouterait, si les élèves s'en lassent.
 - `questions.ts` sait répondre aux questions des figures ; le pack n'est pas encore dans `PACK_IDS` (5b).
 - **Revue** (`code-reviewer`, Opus) : aucune erreur mathématique (axes justes sur tout le catalogue, ni comptés deux fois ni manqués). Corrigé : élision (« l'hexagone », « cet hexagone », « cet octogone ») ; angles droits rentrants (le coin à 270° d'une équerre) plus comptés, et la correction dit le nombre (« ce carré a 4 angles droits ») ; tests des figures non convexes (croix, T, équerres, maison). Laissé : la « flèche » reste un « quadrilatère » (même profil que le cerf-volant, jamais dans la même grille) ; l'hexagone à deux côtés égaux et parallèles est voulu (profil unique).
+- **Mergé** : #4329 (2026-12-19).
