@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, brouillons rangés en prod, relecture demandée._
+_Mis à jour le 2026-12-19, fichier des séries prêt, publication du lot demandée._
 
-- **État** : 17 brouillons créés et rangés en prod (vérifié) · **Prochaine action** : à la réponse de David sur la
-  relecture, `publier-lot` (simulation, puis `--publier` par David), puis fichier des séries (worktree
-  `series-5e-multiples-fichier`) · **En attente de David** : relecture des 17 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  aucun (worktrees du lot et du rangement retirés par `pr:merger`).
+- **État** : relecture validée (« je valide ») ; fichier des séries écrit et essayé en local ·
+  **Prochaine action** : lot publié → simulation (0 refus), puis `creer-series-chapitre --publier` par David sur le
+  fichier du worktree `series-5e-multiples-fichier`, vérification en prod, PR, merge, clôture · **En attente de
+  David** : `publier-lot --publier` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-5e-multiples-fichier`, `feat/series-5e-multiples-fichier`.
 
 ---
 
@@ -187,3 +187,21 @@ des seuls admin et prof).
   4e, prête d'après son journal). `db:migrate` lancé par David : les deux appliquées. Vérifié en prod : 17 brouillons
   rangés (multiples et diviseurs 11, tag 5-009 ; critères de divisibilité 6, tags 5-010 et 5-119). Seuls brouillons de
   5e en prod : les nôtres.
+
+## Fichier des séries (2026-12-19)
+
+- Relecture des 17 brouillons validée par David (« je valide », aucun avis en base) ; `publier-lot` en simulation : 17
+  brouillons passent le contrôle.
+- Générateur [`questions/series-5e-multiples-fichier.py`](questions/series-5e-multiples-fichier.py) →
+  `scripts/series/chapitres/5-multiples-et-diviseurs.json` : 13 séries (12 typées + Préparation), 75 items (66 questions
+  - 2 cartes dans le bloc, 7 en Préparation) ; `niveauxAcceptes: ["6", "CM2"]`, `niveauxPreparation: ["6", "CM2",
+"CM1"]`. Ids des 15 modèles repris et des 2 nœuds lus en prod (lecture seule) : tous publiés.
+- Écart à la composition : Préparation, c04b78f8 ×2 sur v0 et **v1** (le schéma refuse une quantité plus grande que le
+  nombre de variations retenues ; v1 « écris la bonne égalité » a ses erreurs prévues).
+- Simulation contre la prod : 13 « à créer », 0 chapitre lié ; 31 refus, tous « pas publié (draft) » sur les 17
+  brouillons (aucun refus de niveau ni de bilan).
+- Essai local : copie du lot (ids locaux, publiés en SQL, base locale seulement) ; modèle « Multiples et diviseurs 5e
+  (essai) » (`5e5e0000-…-0041`, prof local) lié à un chapitre de 6B West Bay (`…-0042`), Préparation du modèle `…-0043`
+  (la « Préparation » par défaut du chapitre ôtée). 13 enregistrées, 13 rattachées, 13 publications ; relance : 0
+  écrit. Capture prof (`pnpm voir --ordi --chrome`) : Préparation dans sa section, deux parties, groupes, bilans en fin
+  de partie, 0 erreur de console.
