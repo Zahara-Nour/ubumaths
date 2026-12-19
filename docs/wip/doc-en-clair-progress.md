@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot base-de-donnees (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot realtime (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, après le lot base-de-donnees (commit direct sur `ma
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran). ·
-  **Prochaine action** : restent 4 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs). ·
+  **Prochaine action** : restent 3 docs de `systeme/` sans « En clair » (`coquille-et-caches`, `serveur`, `utilitaires-et-demos`), toutes techniques
   (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot base-de-donnees (commit direct sur `ma
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1228,3 +1228,23 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   inutilisée par le code ; point cité par une séance ; 17 domaines). Le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot realtime — `realtime.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-realtime`, doc choisie par Claude (la plus courte des 4
+  restantes), « go » de David. « En clair » : les sept endroits qui bougent sans recharger
+  (tableau), présence des amis relue chaque minute, deux façons de prévenir une page, règle de
+  sûreté (signal relu en base, canaux fermés, serveur seul au Grand Prix et au Czar) ; gestes du
+  prof, de l'élève, de David (question d'accès, quota) et de Claude (cinq règles) ; décisions
+  (canaux privés du 2026-10-04, T1 et T2 du 2026-11-03, notifications non filtrées, ADR 0051,
+  0052, 0056, démineur hors registre) ; améliorations (présence hors de la page Amis, T3, accusés
+  de lecture jamais émis, nettoyage des présences non planifié). Aucun écart ouvert dans la zone.
+- Partie technique : les annonces du Czar étaient dites « PR 3 du chantier `boss` » alors
+  qu'elles existent → décrites (événements, annonceur commun, écoute par le prof et l'élève).
+- Capture : aucune (chat, troc, Grand Prix et Czar sont illustrés dans leurs propres docs).
+- Confronté au code par un agent Sonnet : 3 corrections reprises (le petit chat d'un échange porte
+  du texte, auteur lu en base ; le Grand Prix annonce des numéros d'écurie et le nom de la course,
+  pas des noms d'écurie ; nettoyage des présences lancé ni par une migration ni par la tâche de
+  nuit). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
