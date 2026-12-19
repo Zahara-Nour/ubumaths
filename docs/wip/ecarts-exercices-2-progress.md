@@ -34,3 +34,11 @@ _Mis à jour le 2026-12-19, ouverture du lot._
 - **L198** confirmé : le déclencheur VF014 ne refuse que pour une fiche non brouillon et une
   version non « en préparation » ; ailleurs la cascade retire l'exercice de la fiche. La
   confirmation de la banque dit « Cette action est irréversible. », sans nommer de fiche.
+- **V291** confirmé (`pnpm voir`, iPhone, élève fictif, exercice affecté) : « Marquer comme
+  complété » sort de la carte à droite ; « Niveaux: 1_SPE » en code brut. La catégorie s'affiche
+  « Application » (classe `capitalize` sur la valeur brute, `replace('_', ' ')`).
+- **V292** confirmé (`pnpm voir --ordi`, prof) : colonne « Actions » coupée (seul l'œil se voit) ;
+  « 459 Corvées trouvés » ; console `node_invalid_placement_ssr` (bouton dans le déclencheur
+  d'infobulle).
+- Prod non lue : le MCP Supabase demande un jeton. Doublons existants de (exercise_id,
+  student_id) inconnus : question à David (phase 0 de L193).
