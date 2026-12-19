@@ -21,8 +21,103 @@ verifie: 2026-12-08
 > autres).
 
 > **Article RGPD** : Art. 28 - Sous-traitant
-> **Derniere mise a jour** : 2026-12-18
-> **Version** : 1.5
+> **Derniere mise a jour** : 2026-12-19
+> **Version** : 1.6
+
+---
+
+## En clair
+
+### Ce que ça fait
+
+Cette page est le **registre des sous-traitants** de Chiphre : la liste, exigée par la loi
+(article 28 du RGPD), des entreprises qui traitent des données personnelles **pour le compte de
+Chiphre**. Pour chacune, elle dit ce qu'elle fait, quelles données elle reçoit, où elle les garde
+et quel contrat la lie à Chiphre (le « DPA », contrat de sous-traitance). Ce n'est pas un écran de
+l'appli et elle n'est pas publiée : David la garde et la montre à la CNIL si elle la demande.
+
+Les prestataires :
+
+- **L'hébergeur de la base de données** (Supabase) : tous les comptes, tout le travail des élèves,
+  les messages, les conversations avec le tuteur. Les données sont à **Paris** depuis le
+  2026-06-15.
+- **L'hébergeur du site** (Vercel) : le site tourne à **Paris** ; les fichiers sont servis par un
+  réseau mondial. Il voit les journaux des visites (adresse IP, navigateur, page demandée). Il
+  fait aussi la **mesure d'audience**, sans cookie ; avant l'envoi, le code secret des liens du
+  carnet de liaison, des invitations de cours particulier et de l'accord des parents est remplacé
+  par un mot neutre.
+- **Google** : la connexion avec Google, Google Classroom (classes, rubriques, devoirs, et l'export
+  des supports de cours) et Google Drive (les tableaux blancs, seulement les fichiers créés par
+  l'appli). Les clés d'accès à Google sont gardées chiffrées. **Gmail ne sert plus à rien** depuis
+  le 2026-12-18 : l'appli ne demande même plus l'autorisation d'envoyer des courriels.
+- **L'envoi des courriels** (Brevo, entreprise française, à Paris) : **tous** les courriels de
+  l'appli : demande d'accord aux parents, bienvenue aux élèves (la réponse va au prof), inscription
+  d'un enfant par son parent, nouveau mot de passe d'un enfant, cours particuliers, carnet de
+  liaison. Jamais à l'adresse inventée d'un enfant inscrit par son parent.
+- **L'intelligence artificielle** (Groq, **aux États-Unis**) : le chat du Père Ubu et le tuteur.
+  Elle reçoit ce que l'élève tape, **tel quel** (et ses images dans le chat), avec l'énoncé et la
+  correction de l'exercice ; l'appli n'y ajoute **ni nom, ni adresse, ni identifiant**. Le tuteur
+  est en pause depuis le 2026-11-03, mais rien ne le coupe.
+- **Pas branchés** : un service de recherche dans les cours pour le tuteur (HuggingFace), qui
+  recevrait aussi le message de l'élève ; et un service de suivi des erreurs (Sentry), remplacé par
+  le journal des erreurs de notre propre base.
+- **Les fichiers que le navigateur va chercher lui-même** (jsDelivr pour le Python et les PDF,
+  Plotly pour les graphiques Python, YouTube sans cookie pour les vidéos, unpkg pour une page de
+  l'admin) : Chiphre ne leur envoie rien, mais ils voient l'adresse IP de l'élève ou du prof,
+  comme tout site visité. Aucun contrat avec eux.
+
+Suivent les **transferts hors de l'Union européenne** et ce qui les encadre (clauses types de la
+Commission européenne, accord entre l'Union et les États-Unis de 2023), la **marche à suivre**
+pour ajouter un prestataire, l'**historique** des versions et la **liste de contrôle** de ce
+qu'un contrat doit contenir.
+
+### Comment s'en servir
+
+- **David** : garder les contrats. Leur texte est imprimé en PDF et rangé dans son dossier privé
+  depuis le 2026-11-03 ; il reste à y joindre, pour chacun, la preuve qu'il a été accepté (date
+  tirée du compte du prestataire). Obtenir de Groq, par écrit, qu'il ne garde rien des
+  conversations.
+- **Avant tout nouveau prestataire**, ou avant de brancher HuggingFace ou Sentry : vérifier ses
+  garanties, accepter son contrat, puis mettre à jour **ce registre, le registre des traitements
+  et la politique de confidentialité** ensemble.
+- **Claude** : quand le code appelle un nouveau service ou lui envoie une donnée de plus, mettre ce
+  registre à jour dans la même PR ; la garde de la doc le rappelle pour le code des courriels, de
+  Google, du chat, de la recherche dans les cours et de la mesure d'audience.
+- **Prof, élève, parent** : ne la voient pas. Leur version est la liste des prestataires de la
+  politique de confidentialité, page publique du site.
+
+### Les décisions et pourquoi
+
+- **Base de données rapatriée à Paris** (2026-06-15) : elle était aux États-Unis ; depuis,
+  l'hébergement des données des élèves ne quitte plus l'Union européenne. **Le site tourne lui
+  aussi à Paris.**
+- **Tous les courriels par Brevo** : d'abord ceux des parents (2026-01-16), puis ceux des élèves
+  (2026-08-25), qui partaient du compte Gmail du prof. Un prestataire français, et plus besoin d'accéder à la
+  messagerie du prof ; le reste de Gmail est retiré le 2026-12-18.
+- **Le texte de l'élève part tel quel vers l'IA** (décision de David) : le nettoyer de toute
+  information personnelle est impossible à garantir ; un avertissement, dans le chat et le tuteur,
+  demande à l'élève de n'en pas écrire.
+- **Mesure d'audience sans cookie**, et codes secrets des liens retirés avant l'envoi.
+- **Les services appelés par le navigateur inscrits** (2026-12-18) : la police du jeu Evoland est
+  désormais servie par Chiphre (plus de Google Fonts). Le Python reste chez jsDelivr : avec ses
+  paquets, il pèse des centaines de Mo ; le compilateur des PDF aussi, pour l'instant (priorité
+  basse).
+
+### Ce qu'on pourrait améliorer
+
+- **Groq** : son contrat et sa promesse de ne rien garder restent à confirmer par écrit (T13) ;
+  un prestataire européen serait plus simple.
+- **Les preuves d'acceptation des contrats** restent à ranger avec eux (T15).
+- **Un service manque** : les modules des PDF (tableaux de variations, figures) sont téléchargés
+  chez Typst quand un élève ou un prof fabrique le Corrigé d'une fiche (D61).
+- **Les anciennes autorisations Gmail** : les profs qui ont connecté Google avant le 2026-12-18 les
+  ont encore données ; il faut compter ces comptes en prod (T46).
+- **La mesure d'audience** reçoit encore en clair l'adresse des cours et cahiers partagés par lien
+  secret (L215).
+- **Beaucoup de lignes « non vérifié »** : lieux, certifications, conservation chez le prestataire
+  sont ses déclarations, que seuls les contrats confirment.
+- **Le document lui-même** : sans accents, contact « à définir » en bas, et le tableau des
+  transferts ne cite ni HuggingFace ni les services appelés par le navigateur.
 
 ---
 
@@ -194,7 +289,7 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 | Google OAuth         | Authentification (connexion par Google)   | Email, nom, photo profil                    |
 | Google Classroom API | Sync classes, export de supports de cours | Cours, rubriques, eleves, devoirs, supports |
 | Google Drive API     | Synchronisation des tableaux blancs       | Fichiers créés par l'application            |
-| Gmail API            | **Aucun appel** (scope encore demandé)    | —                                           |
+| Gmail API            | **Aucun appel** (scope retiré 2026-12-18) | —                                           |
 
 #### Donnees traitees
 
@@ -237,7 +332,8 @@ drive.file
 
 - [x] DPA Google Cloud accepte (non vérifié le 2026-12-08)
 - [ ] Verifier les parametres de localisation des donnees
-- [ ] Retirer le scope `gmail.send`, demandé sans usage
+- [x] Retirer le scope `gmail.send`, demandé sans usage (2026-12-18, M73)
+- [ ] Jetons déjà accordés avec `gmail.send` (`google_integrations`) : les compter en prod (T46)
 
 ---
 
@@ -311,6 +407,9 @@ DPA disponible sur demande via le dashboard Brevo (non vérifié le 2026-12-08).
   transmise
 - Contexte pedagogique ajoute par l'application : niveau scolaire, enonce, correction et tentatives
   de l'exercice, extraits de cours (RAG)
+
+**Tuteur en pause depuis le 2026-11-03** (décision de David) : aucun interrupteur ne le coupe, la
+route répond tant que la clé Groq est posée en prod ([tuteur-ia.md](../tuteur-ia.md)).
 
 #### Mesures de minimisation
 
@@ -460,6 +559,7 @@ _Vérifié le 2026-12-08._
 
 | Date       | Version | Modification                                                                                     |
 | ---------- | ------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-19 | 1.6     | « En clair » ; § 3.3 scope `gmail.send` retiré (tableau et actions) ; § 3.5 tuteur en pause      |
 | 2026-12-18 | 1.5     | § 3.7 services chargés par le navigateur (D49) ; Google Fonts retiré ; `gmail.send` retiré (M73) |
 | 2026-12-08 | 1.4     | Revérifié contre le code : Brevo pour tous les courriels, scopes, HuggingFace, cookies, `cdg1`   |
 | 2026-11-03 | 1.3     | HuggingFace (non activé), Vercel Analytics, Supabase eu-west-3                                   |
