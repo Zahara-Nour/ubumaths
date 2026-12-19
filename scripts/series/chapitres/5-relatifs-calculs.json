@@ -5,8 +5,10 @@
 	},
 	"grade": "5",
 	"niveauxPreparation": ["6", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "fd36407a-a054-4f0b-99b4-ae8a6ee882b3",
 			"title": "5e · Additionner deux relatifs · Cours",
 			"series_type": "course",
 			"notion": "sommes",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "9bd33b51-242f-488a-bc4e-032f9f59e898",
 			"title": "5e · Additionner deux relatifs · Méthodes",
 			"series_type": "methods",
 			"notion": "sommes",
@@ -59,6 +62,7 @@
 			]
 		},
 		{
+			"id": "81ddfb97-4c00-4849-adce-f4e6ce9ca3d1",
 			"title": "5e · Additionner deux relatifs · Applications",
 			"series_type": "applications",
 			"notion": "sommes",
@@ -114,6 +118,7 @@
 			]
 		},
 		{
+			"id": "269cf045-a451-475e-9ca4-3d2b31430dec",
 			"title": "5e · Additionner plusieurs relatifs · Méthodes",
 			"series_type": "methods",
 			"notion": "sommes",
@@ -131,6 +136,7 @@
 			]
 		},
 		{
+			"id": "e94c4df1-5992-4b25-81c9-593c5d27436d",
 			"title": "5e · Additionner plusieurs relatifs · Applications",
 			"series_type": "applications",
 			"notion": "sommes",
@@ -160,6 +166,7 @@
 			]
 		},
 		{
+			"id": "6d057427-bc06-494a-9c27-f80f6c4bc567",
 			"title": "5e · Soustraire un relatif · Cours",
 			"series_type": "course",
 			"notion": "différences",
@@ -183,6 +190,7 @@
 			]
 		},
 		{
+			"id": "c4983701-6629-4587-b7bc-a7c103092a68",
 			"title": "5e · Soustraire un relatif · Méthodes",
 			"series_type": "methods",
 			"notion": "différences",
@@ -206,6 +214,7 @@
 			]
 		},
 		{
+			"id": "3bac94de-23f9-418c-9c39-33f660359ce7",
 			"title": "5e · Soustraire un relatif · Applications",
 			"series_type": "applications",
 			"notion": "différences",
@@ -255,6 +264,7 @@
 			]
 		},
 		{
+			"id": "49b346eb-cab6-47f3-a702-3f5ddecbd9f1",
 			"title": "5e · Additionner et soustraire · Bilan",
 			"series_type": "review",
 			"notion": "Relatifs : calculs",
@@ -344,6 +354,7 @@
 			]
 		},
 		{
+			"id": "b550ebc2-689c-4574-9f1b-6529e3e42b09",
 			"title": "5e · Parenthèses et écriture simplifiée · Cours",
 			"series_type": "course",
 			"notion": "sommes algébriques",
@@ -367,6 +378,7 @@
 			]
 		},
 		{
+			"id": "156f8837-55e9-4b1c-ab09-f4f48ee3d562",
 			"title": "5e · Parenthèses et écriture simplifiée · Méthodes",
 			"series_type": "methods",
 			"notion": "sommes algébriques",
@@ -384,6 +396,7 @@
 			]
 		},
 		{
+			"id": "0c61bf3a-9338-49fa-8a80-aa67ebd4ae9c",
 			"title": "5e · Parenthèses et écriture simplifiée · Applications",
 			"series_type": "applications",
 			"notion": "sommes algébriques",
@@ -413,6 +426,7 @@
 			]
 		},
 		{
+			"id": "849cd21f-7d87-4b29-9e0d-32398894e725",
 			"title": "5e · Enchaîner additions et soustractions · Méthodes",
 			"series_type": "methods",
 			"notion": "sommes algébriques",
@@ -436,6 +450,7 @@
 			]
 		},
 		{
+			"id": "af3981bb-9580-44d8-b38d-01d109a66fc2",
 			"title": "5e · Enchaîner additions et soustractions · Applications",
 			"series_type": "applications",
 			"notion": "sommes algébriques",
@@ -459,6 +474,7 @@
 			]
 		},
 		{
+			"id": "4fb46e39-11fa-4aea-b306-bfdbcee440df",
 			"title": "5e · Calculer des écarts et des variations · Problèmes",
 			"series_type": "problems",
 			"notion": "Relatifs : calculs",
@@ -494,6 +510,7 @@
 			]
 		},
 		{
+			"id": "364dcc9e-ce80-4abe-b5e2-fb879b7646d2",
 			"title": "5e · Enchaîner les calculs · Bilan",
 			"series_type": "review",
 			"notion": "Relatifs : calculs",
@@ -571,6 +588,7 @@
 			]
 		},
 		{
+			"id": "76d699b8-2ce9-4bfe-93d6-57e3193e8adb",
 			"title": "5e · Préparation · Additionner et soustraire des décimaux en 6e",
 			"section": "Préparation",
 			"items": [

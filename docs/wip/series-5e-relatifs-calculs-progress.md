@@ -4,13 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : 21 brouillons rangés et tagués en prod ; erreurs prévues des 12 publiés appliquées. Fichier des séries
-  généré (`scripts/series/chapitres/5-relatifs-calculs.json`, 17 séries, 121 items) ; simulation prod : seuls refus =
-  les 21 brouillons ; essai local fait · **Prochaine action** : après la relecture et `publier-lot
---publier` (David), nouvelle simulation et `creer-series-chapitre --publier` (David) · **En attente de David** :
-  relecture des 21 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe
-  lié · **Worktree / branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`,
-  `feat/series-5e-relatifs-calculs-fichier`.
+- **État** : 21 modèles publiés (`publier-lot --publier`, David) ; 17 séries écrites en prod et rattachées au modèle
+  (`creer-series-chapitre --publier`, David), vérifiées ; fichier avec ids sur la branche · **Prochaine action** :
+  PR du fichier, merge, puis clôture (journal archivé) · **En attente de David** : Préparation de 4e (ch. 1,
+  Relatifs) à compléter avec les Cours de 5e ? · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`, `feat/series-5e-relatifs-calculs-fichier`.
 
 ---
 
@@ -277,3 +275,10 @@ v1) : oui ? Recommandation : oui.
   Capture prof (`pnpm voir`, ordi) : deux parties, six groupes, bilans en fin de partie, Préparation dans sa section,
   0 erreur de console (seconde « Préparation » vide, semée par trigger, comme aux relatifs). Piège : le script refuse
   une copie dont le chemin contient `scripts/series/chapitres/`, même hors du dépôt.
+
+- Relecture des 21 brouillons validée par David (« Je valide », aucun avis en base) ; `publier-lot --publier` (David) :
+  21/21 publiés. Simulation relancée : 17 séries prêtes, 0 refus.
+- `creer-series-chapitre --publier` (David) : 17 enregistrées, 17 rattachées, 0 publication (0 chapitre lié) ; ids et
+  `base` écrits dans le fichier du worktree (dépôt principal propre). Vérifié en prod : 17 `chapter_series` du modèle,
+  17 séries distinctes, parties « Additionner et soustraire » et « Enchaîner les calculs », seule la Préparation sans
+  notion ni partie (en section).
