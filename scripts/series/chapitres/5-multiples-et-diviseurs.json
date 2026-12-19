@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6", "CM2"],
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f0418fe7-74e4-4faa-8f6d-db46156c295c",
 			"title": "5e · Multiple, diviseur, divisible · Cours",
 			"series_type": "course",
 			"notion": "multiples et diviseurs",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "427de7c0-a735-406a-8a27-3eb047d0343a",
 			"title": "5e · Multiple, diviseur, divisible · Méthodes",
 			"series_type": "methods",
 			"notion": "multiples et diviseurs",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "a8d7ade6-d3fc-4ad4-badb-37f9a43c9604",
 			"title": "5e · Multiple, diviseur, divisible · Applications",
 			"series_type": "applications",
 			"notion": "multiples et diviseurs",
@@ -97,6 +101,7 @@
 			]
 		},
 		{
+			"id": "0b3737c5-964b-46d7-9796-f9c2c4a9a857",
 			"title": "5e · Lister des diviseurs et des multiples · Méthodes",
 			"series_type": "methods",
 			"notion": "multiples et diviseurs",
@@ -120,6 +125,7 @@
 			]
 		},
 		{
+			"id": "00a29a86-22af-41a3-8264-197ccad2e522",
 			"title": "5e · Lister des diviseurs et des multiples · Applications",
 			"series_type": "applications",
 			"notion": "multiples et diviseurs",
@@ -157,6 +163,7 @@
 			]
 		},
 		{
+			"id": "9b1597c8-30b1-47c0-b4bb-354637bead12",
 			"title": "5e · Problèmes de multiples et de diviseurs · Problèmes",
 			"series_type": "problems",
 			"notion": "multiples et diviseurs",
@@ -180,6 +187,7 @@
 			]
 		},
 		{
+			"id": "253e92ca-df7a-4b01-8379-0af9d2a8109e",
 			"title": "5e · Multiples et diviseurs avec un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "multiples et diviseurs",
@@ -197,6 +205,7 @@
 			]
 		},
 		{
+			"id": "915d3efe-a22d-48b2-b1b8-58ecebbf35f3",
 			"title": "5e · Multiples et diviseurs · Bilan",
 			"series_type": "review",
 			"notion": "multiples et diviseurs",
@@ -268,6 +277,7 @@
 			]
 		},
 		{
+			"id": "f3aef297-6ddc-4bc9-b2d3-a6fe4969497a",
 			"title": "5e · Critères de divisibilité par 3 et par 9 · Cours",
 			"series_type": "course",
 			"notion": "critères de divisibilité",
@@ -291,6 +301,7 @@
 			]
 		},
 		{
+			"id": "ace35e3a-4e03-416e-a086-20a5af0707a3",
 			"title": "5e · Critères de divisibilité par 3 et par 9 · Méthodes",
 			"series_type": "methods",
 			"notion": "critères de divisibilité",
@@ -314,6 +325,7 @@
 			]
 		},
 		{
+			"id": "3ac31f9f-e16c-4a82-ba59-f1d138a68005",
 			"title": "5e · Critères de divisibilité par 3 et par 9 · Applications",
 			"series_type": "applications",
 			"notion": "critères de divisibilité",
@@ -349,6 +361,7 @@
 			]
 		},
 		{
+			"id": "b92bb7d2-735d-478e-8cc4-6e7ae96ac346",
 			"title": "5e · Critères de divisibilité · Bilan",
 			"series_type": "review",
 			"notion": "critères de divisibilité",
@@ -402,6 +415,7 @@
 			]
 		},
 		{
+			"id": "da9c6795-9537-4740-8ffb-43dfcb5adbae",
 			"title": "5e · Préparation · Multiples, diviseurs et division euclidienne en CM et en 6e",
 			"section": "Préparation",
 			"items": [
