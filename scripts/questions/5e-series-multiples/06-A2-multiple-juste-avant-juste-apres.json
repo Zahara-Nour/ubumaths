@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "5-009"
+	},
+	"title": "Le multiple juste avant, le multiple juste après",
+	"description": "Le plus grand multiple de d inférieur à N, le plus petit supérieur à N (N non multiple, ≤ 200) ; erreurs prévues : N, le multiple de l'autre côté, N ∓ d",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le plus grand multiple de ${{d}}$ inférieur à ${{N}}$ est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "q",
+					"expression": "3..16"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N<=200"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{N}}",
+							"message": "${{N}}$ n'est pas un multiple de ${{d}}$ : ${{N}} = {{d}} \\times {{q}} + {{r}}$.",
+							"label": "N lui-même"
+						},
+						{
+							"answer": "{{eval:d*q+d}}",
+							"message": "${{eval:d*q+d}}$ est plus grand que ${{N}}$ : c'est le multiple juste après.",
+							"label": "multiple juste après"
+						},
+						{
+							"answer": "{{eval:N-d}}",
+							"message": "Tu as enlevé ${{d}}$ à ${{N}}$ : ${{eval:N-d}}$ n'est pas un multiple de ${{d}}$, il reste encore ${{r}}$.",
+							"label": "N − d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}} = {{d}} \\times {{q}} + {{r}}$.",
+					"${{d}} \\times {{q}} = {{eval:d*q}} < {{N}} < {{d}} \\times {{eval:q+1}} = {{eval:d*q+d}}$.",
+					"Le multiple juste avant est $\\textcolor{{{color:primary.0}}}{ {{eval:d*q}} }$."
+				]
+			},
+			"hint": "Fais la division euclidienne de ${{N}}$ par ${{d}}$."
+		},
+		{
+			"statement": "Le plus petit multiple de ${{d}}$ supérieur à ${{N}}$ est $?$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "q",
+					"expression": "3..16"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N<=200"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*q+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{N}}",
+							"message": "${{N}}$ n'est pas un multiple de ${{d}}$ : ${{N}} = {{d}} \\times {{q}} + {{r}}$.",
+							"label": "N lui-même"
+						},
+						{
+							"answer": "{{eval:d*q}}",
+							"message": "${{eval:d*q}}$ est plus petit que ${{N}}$ : c'est le multiple juste avant.",
+							"label": "multiple juste avant"
+						},
+						{
+							"answer": "{{eval:N+d}}",
+							"message": "Tu as ajouté ${{d}}$ à ${{N}}$ : ${{eval:N+d}}$ n'est pas un multiple de ${{d}}$, il reste encore ${{r}}$.",
+							"label": "N + d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}} = {{d}} \\times {{q}} + {{r}}$.",
+					"${{d}} \\times {{q}} = {{eval:d*q}} < {{N}} < {{d}} \\times {{eval:q+1}} = {{eval:d*q+d}}$.",
+					"Le multiple juste après est $\\textcolor{{{color:primary.0}}}{ {{eval:d*q+d}} }$."
+				]
+			},
+			"hint": "Fais la division euclidienne de ${{N}}$ par ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 56",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "4"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : N lui-même",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "4"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$60$ n'est pas un multiple de $7$ : $60 = 7 \\times 8 + 4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiple juste après",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "4"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$63$ est plus grand que $60$ : c'est le multiple juste après."
+			}
+		},
+		{
+			"description": "Erreur prévue : N − d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "8",
+				"r": "4"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé $7$ à $60$ : $53$ n'est pas un multiple de $7$, il reste encore $4$."
+			}
+		},
+		{
+			"description": "Réponse juste : 108",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "11",
+				"r": "2"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : N lui-même",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "11",
+				"r": "2"
+			},
+			"answers": ["101"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$101$ n'est pas un multiple de $9$ : $101 = 9 \\times 11 + 2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiple juste avant",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "11",
+				"r": "2"
+			},
+			"answers": ["99"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$99$ est plus petit que $101$ : c'est le multiple juste avant."
+			}
+		},
+		{
+			"description": "Erreur prévue : N + d",
+			"variationIndex": 1,
+			"variables": {
+				"d": "9",
+				"q": "11",
+				"r": "2"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $9$ à $101$ : $110$ n'est pas un multiple de $9$, il reste encore $2$."
+			}
+		}
+	]
+}

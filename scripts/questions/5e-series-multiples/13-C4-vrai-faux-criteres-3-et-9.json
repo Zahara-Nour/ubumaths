@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > critères de divisibilité",
+		"point": "5-119"
+	},
+	"title": "Cours : vrai ou faux sur les critères par 3 et par 9",
+	"description": "Vrai ou faux : par 9 ⇒ par 3 ; par 3 ⇏ par 9 ; dernier chiffre 3 ; somme des chiffres 27",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nombre divisible par $9$ est toujours divisible par $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$9 = 3 \\times 3$ : un multiple de $9$ est aussi un multiple de $3$.",
+					"Par exemple ${{eval:9*k}} = 9 \\times {{k}} = 3 \\times {{eval:3*k}}$."
+				]
+			},
+			"hint": "$9$ est-il un multiple de $3$ ?"
+		},
+		{
+			"statement": "${{N}}$ est divisible par $3$, donc ${{N}}$ est divisible par $9$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "34..300"
+				},
+				{
+					"name": "N",
+					"expression": "eval:3*k"
+				}
+			],
+			"conditions": ["mod(k,3)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme des chiffres de ${{N}}$ est divisible par $3$, mais pas par $9$.",
+					"${{N}} = 3 \\times {{k}}$ n'est pas un multiple de $9$."
+				]
+			},
+			"hint": "Calcule la somme des chiffres de ${{N}}$."
+		},
+		{
+			"statement": "${{N}}$ se termine par $3$, donc ${{N}}$ est divisible par $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..99"
+				},
+				{
+					"name": "N",
+					"expression": "eval:10*q+3"
+				}
+			],
+			"conditions": ["mod(N,3)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $3$, on ne regarde pas le dernier chiffre mais la somme des chiffres.",
+					"La somme des chiffres de ${{N}}$ n'est pas divisible par $3$ : ${{N}}$ ne l'est pas."
+				]
+			},
+			"hint": "Quel critère sert pour la division par $3$ ?"
+		},
+		{
+			"statement": "La somme des chiffres d'un nombre est $27$, donc ce nombre est divisible par $9$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$27 = 9 \\times 3$ : la somme des chiffres est divisible par $9$, le nombre aussi.",
+					"Par exemple $999$ : $9 + 9 + 9 = 27$ et $999 = 9 \\times 111$."
+				]
+			},
+			"hint": "$27$ est-il divisible par $9$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"k": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
