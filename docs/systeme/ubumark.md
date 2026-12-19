@@ -21,6 +21,152 @@ verifie: 2026-12-08
 > (grandeurs), [fiches-exercices](../pratiques/fiches-exercices.md) (fiches, pièges PDF).
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
+## En clair
+
+### Ce que ça fait
+
+**ubumark** est la façon d'écrire **tout le contenu** de Chiphre : les énoncés et les corrections
+des modèles de questions, les exercices, les cours, les fiches, le cahier de texte, les messages,
+les articles du Shtam. C'est du texte simple, celui qu'on écrirait dans un courriel, avec quelques
+signes en plus :
+
+- `**gras**`, `*italique*`, des listes, des titres, des tableaux, comme dans tout markdown ;
+- des **formules**, de deux façons : en LaTeX entre dollars (`$\dfrac{1}{2}x^2$`), ou dans la
+  notation de Chiphre entre tildes (`~1/2x^2~`), celle qu'un élève tape dans une réponse ;
+- des **grandeurs** avec leur unité (`~3[m.s^{-1}]~`), écrites correctement au rendu ;
+- de la **couleur** dans le texte (`[le cône]{.orange}`, les 12 couleurs des figures), un **mot du
+  lexique** rendu cliquable (`[nombre]{.def}`), un **rappel** ou une **méthode** en ligne
+  (`[…]{.rappel}`) ;
+- des **encadrés** : `> [!rappel]`, `> [!méthode]`, `> [!attention]` dans une correction ; dans
+  le cahier de texte, `> [!cours]`, `> [!exercices]`, `> [!évaluation]`… pour ranger une séance ;
+- une liste **en colonnes** (`:colonnes 2`), une image à la bonne taille, une vidéo.
+
+Surtout, des **blocs qui dessinent** : quelques lignes entre trois accents graves, et l'élève voit
+un dessin au lieu du texte. Par exemple :
+
+````
+```horloge
+heure: 10 h 25
+```
+````
+
+dessine une horloge à aiguilles qui marque 10 h 25. Il y en a une quarantaine, décrits dans 34
+fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
+
+- **lycée** : tableau de variations ou de signes, arbre de probabilités, cercle trigonométrique,
+  courbe (avec tangente, points à placer, vecteurs…), lois de probabilité et simulations (dans
+  la fiche des statistiques) ;
+- **collège** : droite graduée (avec zooms), figure de géométrie (à regarder, à compléter, ou pour
+  tracer librement), diagrammes (barres, circulaire, histogramme, nuage de points, boîte à
+  moustaches, effectifs…), schéma en barres, solides et patrons, assemblages de cubes,
+  programmes Scratch ou tortue, programme de calcul, Python, tableur ;
+- **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
+  parts égales, robot sur un quadrillage, labyrinthe de nombres, échiquier, motif à continuer,
+  engrenages, Yohaku ;
+- **pour répondre** : un QCM (bloc `choix`), des étiquettes à ranger, à associer, un texte à
+  trous, un QR code.
+
+Beaucoup de ces blocs servent aussi de **réponse** : l'élève place un point sur la droite, règle
+l'horloge, construit les barres, colorie les parts. C'est l'énoncé qui dit ce qui est à faire
+(`placer: A=3`), et Chiphre juge le geste.
+
+Pour les **modèles de questions**, ubumark sait aussi tirer des nombres au hasard et calculer :
+`{{a}}` (une variable), `{{1..10}}` (un nombre tiré entre 1 et 10), `{{eval:a+b}}` (un calcul),
+`{{blank:1}}` (une case à remplir). `{{eval:…}}` écrit le résultat comme un prof l'écrirait :
+jamais de chiffre faux, une virgule, un zéro final seulement s'il dit quelque chose (un arrondi
+demandé, des centimes : `3,70 €`), et sur demande un arrondi (`;a2`, deux décimales) ou une
+notation scientifique (`;sci`).
+
+**Une même source, deux sorties** : le texte s'affiche à l'écran, et donne aussi le **PDF** des
+fiches. Pour la plupart des dessins, l'écran et le PDF partent de la même construction : même
+graduation, point au même endroit. Quelques blocs (Scratch, tableur, Python…) ont deux rendus
+écrits à part, et un bloc qu'on ne sait pas imprimer devient un cadre neutre dans le PDF. Les nombres s'écrivent à la française (`0,3`, des espaces
+dans `30 000`) dans un contenu en français, à l'anglaise dans un contenu en anglais. Une formule
+est lue en français par un lecteur d'écran (« x au carré »), pas en anglais.
+
+**Un bloc mal écrit ne casse rien** : le prof voit le message d'erreur à sa place (« Ligne 2 :
+… »), l'élève voit un cadre neutre, et le reste de la page s'affiche. Un bloc qu'on a oublié de
+fermer s'arrête à la première ligne vide, au lieu d'avaler toute la fiche.
+
+**Ce qu'écrit un élève** (message, chat, signalement d'erreur) passe par un **affichage restreint**
+: texte, listes, formules simples, mais aucun bloc dessiné, ni vidéo, ni image venue d'ailleurs,
+ni couleur, ni formule trop longue ou porteuse de commandes douteuses (écrite alors en texte) (voir [Éditeur riche](editeur-riche.md)).
+
+<!-- capture: /demo/blocs format=ordi -->
+
+![La vitrine des blocs : une horloge, une division posée, une droite graduée, chacun avec le texte qu'écrit le prof replié dessous](images/ubumark-vitrine.webp)
+
+### Comment s'en servir
+
+**Le prof** :
+
+- **Écrire** : dans l'éditeur (cahier de texte, exercice, message), les boutons font le travail ;
+  le bouton du mode markdown, en haut à droite de la zone de texte, montre le texte ubumark et
+  permet de le retoucher à la main (voir [Éditeur riche](editeur-riche.md)). Un texte écrit en
+  markdown ailleurs (par exemple par Claude) se colle tel quel.
+- **Apprendre un bloc** : la page **« Aide à l'écriture »**, puis « Blocs » (adresse
+  `/aide-ecriture/blocs`, prof seulement) : une fiche par bloc, avec ses exemples et une zone
+  **« Essayer »** où l'on écrit et voit le dessin aussitôt. Une page à part pour les figures de
+  géométrie et le cercle trigonométrique.
+- **Montrer ce que Chiphre sait dessiner** : la vitrine **« Les blocs du prof »** (adresse
+  `/demo/blocs`, ouverte à tous), dix blocs rangés par niveau, avec le texte du prof sous chacun.
+
+<!-- capture: /aide-ecriture/blocs/horloge compte=prof zone="section:has(> h2:text-is('Essayer'))" -->
+
+![La zone « Essayer » de la fiche du bloc horloge : à gauche le texte du bloc, à droite les deux horloges qu'il dessine, refaites à chaque frappe](images/ubumark-aide-horloge.webp)
+
+**David, ou Claude pour lui** — avant d'enregistrer des énoncés ou des corrigés en base,
+`pnpm check:ubumark <dossier>` relit chaque fichier : formule qui ne se lit pas, lettre grecque
+sans antislash, `CM` lu comme `C × M`, courbe ou figure hors de sa fenêtre, et les erreurs d'une
+douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous.
+
+**L'élève** ne voit jamais ubumark : il voit le texte mis en forme, les dessins, les cases.
+
+### Les décisions et pourquoi
+
+- **Du texte, pas du HTML** : un contenu se relit et se corrige à la main, Claude sait l'écrire,
+  et l'écran et le PDF le lisent de la même façon. Le cahier de texte et les énigmes y sont passés
+  en novembre 2026.
+- **Le PDF par Typst, dans le navigateur** (ADR 0004, 2026-06-11) : de vraies fiches mises en
+  page, sans serveur d'impression. Contrepartie : une seule erreur fait échouer toute la fiche ;
+  d'où la règle, prise ensuite, qu'un bloc qu'on ne sait pas imprimer devient un cadre neutre.
+- **Deux notations de formule** : le LaTeX pour tout ce qu'on sait déjà écrire, la notation de
+  Chiphre (`~…~`) parce qu'elle est plus courte et que c'est celle des réponses des élèves. Elle
+  est gardée telle quelle et traduite seulement à l'affichage.
+- **Une correction concise, des détails à la demande** (ADR 0017, 2026-10-02) : les encadrés
+  rappel / méthode / attention et les détails en ligne. Au PDF, l'encadré a un bord et un titre,
+  pour rester lisible photocopié en noir et blanc.
+- **Le QCM est une case comme une autre** (ADR 0033, 2026-10-26) : le bloc `choix` se place dans
+  l'énoncé, à côté des autres cases, au lieu d'être un type de question à part.
+- **La couleur dans le texte, avec les noms des couleurs des figures** (ADR 0042, 2026-11-20) :
+  `{.orange}` plutôt qu'un code couleur, pour que le mot « le cône orange » et le cône de la
+  figure aient la même teinte. Une couleur inconnue (`{.turquoise}`) laisse le texte normal ;
+  le prof voit un message, l'élève rien.
+- **Les lettres de fonction se déclarent par exercice** : par défaut f, g, h… ; déclarer C et P
+  fait lire `C(x)` comme une fonction et pas comme un produit. Elles font partie de chaque version
+  de l'exercice (ADR 0044, 2026-11-25).
+- **Rien de dangereux dans ce qu'écrit un élève** : l'affichage restreint est une liste de ce qui
+  est permis ; un nouveau bloc n'y entre pas sans décision de David.
+- **Pendant une évaluation notée**, l'énoncé envoyé à l'élève ne contient pas la réponse : la
+  valeur d'un point à placer, l'heure à régler, les barres à construire deviennent `?`, et l'élève
+  ne peut pas les lire dans le code de la page. Les blocs sans valeur à cacher (opération posée,
+  étiquettes à ranger…) ne sont pas touchés.
+
+### Ce qu'on pourrait améliorer
+
+- **L'éditeur ne sait pas écrire la couleur** du texte (`{.orange}`) : d'après le registre, un mot
+  coloré à la main dans le mode markdown la perd quand l'éditeur enregistre (écart V322 de
+  l'éditeur riche, en attente d'une phase 0).
+- **Un QCM dont une option est un geste** (une horloge à régler dans un choix) n'est ni refusé ni
+  jugé : à trancher par David.
+- **Boîte à moustaches** : des choix faits en écrivant le geste attendent la confirmation de
+  David (passer au trait suivant, phrases de correction) ; ni boîte verticale, ni moustaches aux
+  déciles.
+- **Des étiquettes à ranger écrites dans une liste** s'affichent dans un cours, mais une question
+  les refuse (au premier niveau, elles marchent partout).
+- La plupart des tests du PDF vérifient le texte produit, pas l'impression réelle : avant de
+  publier une fiche, la compiler en entier.
+
 ## À quoi ça sert
 
 **ubumark** ([CONTEXT.md](../../CONTEXT.md)) est la notation texte de tout le contenu rédigé :
