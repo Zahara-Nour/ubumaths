@@ -114,15 +114,15 @@ describe('Sidebar (Outils libres)', () => {
 			await expect.element(page.getByText('Python', { exact: true })).toBeInTheDocument();
 		});
 
-		it('affiche Python et Whiteboard pour un prof', async () => {
+		it('affiche Python et Tableau blanc pour un prof', async () => {
 			await render(Sidebar, { profile: profile('teacher') });
 			await expect.element(page.getByText('Python', { exact: true })).toBeInTheDocument();
-			await expect.element(page.getByText('Whiteboard', { exact: true })).toBeInTheDocument();
+			await expect.element(page.getByText('Tableau blanc', { exact: true })).toBeInTheDocument();
 		});
 
-		it("n'affiche pas Whiteboard pour un élève", async () => {
+		it("n'affiche pas Tableau blanc pour un élève", async () => {
 			await render(Sidebar, { profile: profile('student') });
-			expect(page.getByText('Whiteboard', { exact: true }).elements()).toHaveLength(0);
+			expect(page.getByText('Tableau blanc', { exact: true }).elements()).toHaveLength(0);
 		});
 
 		it("n'affiche pas Python sans profile (role-restricted)", async () => {
@@ -140,7 +140,7 @@ describe('Sidebar (Outils libres)', () => {
 			expect(kinds.join('')).toBe('a|aa|aa|aaaaa|aa');
 		});
 
-		it('pour le prof, Python rejoint Blocs et Whiteboard ferme les outils', async () => {
+		it('pour le prof, Python rejoint Blocs et Tableau blanc ferme les outils', async () => {
 			const { container } = await render(Sidebar, { profile: profile('teacher') });
 			const nav = container.querySelector('nav')!;
 			const suite = [...nav.children].map((el) =>
@@ -161,7 +161,7 @@ describe('Sidebar (Outils libres)', () => {
 				'Chiffrement',
 				'Constructions',
 				'Glossaire',
-				'Whiteboard',
+				'Tableau blanc',
 				'|',
 				'Shtam',
 				'Zygomatics'
