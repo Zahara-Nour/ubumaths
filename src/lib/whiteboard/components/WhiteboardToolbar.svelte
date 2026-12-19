@@ -692,7 +692,7 @@
 							{...props}
 							type="button"
 							class="flex h-9 items-center gap-1.5 rounded-md px-2 text-sm transition-colors hover:bg-accent"
-							aria-label="Parametres de page"
+							aria-label="Paramètres de page"
 							title="Page"
 						>
 							<Grid3x3 class="h-4 w-4" />
@@ -822,7 +822,7 @@
 									>
 								</div>
 								<div class="flex items-center gap-2">
-									<span class="w-20 text-xs text-muted-foreground">Intensite</span>
+									<span class="w-20 text-xs text-muted-foreground">Intensité</span>
 									<Slider
 										type="single"
 										value={[currentGridOpacity]}
@@ -831,7 +831,7 @@
 										max={1}
 										step={0.05}
 										class="flex-1"
-										aria-label="Intensite: {Math.round(currentGridOpacity * 100)}%"
+										aria-label="Intensité : {Math.round(currentGridOpacity * 100)}%"
 									/>
 									<span class="w-10 text-right text-xs text-muted-foreground"
 										>{Math.round(currentGridOpacity * 100)}%</span
@@ -916,8 +916,8 @@
 							}
 						}}
 						class="ml-0.5 h-6 w-6 cursor-pointer rounded-sm border-0 p-0"
-						title="Couleur personnalisee"
-						aria-label="Couleur personnalisee"
+						title="Couleur personnalisée"
+						aria-label="Couleur personnalisée"
 					/>
 				</div>
 
@@ -934,7 +934,7 @@
 						max={STROKE_WIDTH_MAX}
 						step={1}
 						class="flex-1"
-						aria-label="Epaisseur: {currentStrokeWidth}px"
+						aria-label="Épaisseur : {currentStrokeWidth}px"
 					/>
 					<span class="w-6 text-right text-[10px] text-muted-foreground">{currentStrokeWidth}</span>
 				</div>
@@ -985,7 +985,7 @@
 						max={1}
 						step={0.1}
 						class="flex-1"
-						aria-label="Opacite: {Math.round(currentOpacity * 100)}%"
+						aria-label="Opacité : {Math.round(currentOpacity * 100)}%"
 					/>
 					<span class="w-6 text-right text-[10px] text-muted-foreground"
 						>{Math.round(currentOpacity * 100)}%</span
@@ -1105,7 +1105,7 @@
 									</div>
 									<div>
 										<span class="mb-1.5 block text-xs font-medium text-muted-foreground"
-											>Opacite</span
+											>Opacité</span
 										>
 										<div class="flex items-center gap-2">
 											<Slider

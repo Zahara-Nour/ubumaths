@@ -175,13 +175,7 @@ Relevé dans le registre des écarts et les limites connues :
 - **Des réponses fausses ou mal dites** : une fonction par morceaux n'a ni zéro ni extremum
   marqué sur le graphe (V313) ; la carte `f′` ne dit pas la
   valeur exclue que « Dériver » annonce (D46, laissé pour l'instant).
-- **Des boutons qui trompent** : « Convertir » est visible sur une valeur à unité mais toujours
-  grisé (« Cette action arrive dans un prochain lot. »), alors que la commande `.convertir km`
-  marche dans la console (V295).
-- **Le vocabulaire** : l'ancien nom « Calcul » reste à l'écran (« Saisie dans Calcul », « Ce
-  fichier n'est pas un historique de Calcul. ») alors que tout dit « Console » ; quelques
-  abréviations au survol (« Inter », « Max », « Min ») et « Intersection: » à l'anglaise pour les
-  lecteurs d'écran (V295).
+- **Le vocabulaire** : quelques abréviations au survol (« Inter », « Max », « Min »).
 - **Changer d'appareil** : l'atelier vit dans un navigateur ; sur un autre ordinateur, il faut un
   fichier ou un lien. Un lien a une taille limite (un gros atelier, de longues listes n'y tiennent
   pas).
@@ -317,7 +311,7 @@ _Vérifié le 2026-12-08._
 - `src/lib/atelier/steps-loader.ts` — Le composant des étapes (`GeneratedStepsCorrection`) chargé au premier « Comment ? » (`lazyLoader`, `src/lib/utils/lazy-loader.svelte.ts`)
 - `src/lib/atelier/copy-text.ts` — « Copier » d'une ligne : la réponse en texte lisible depuis son LaTeX (`readableText`, `answerToCopy`)
 - `src/lib/atelier/point-drag-mode.ts` — Réglage « Déplacement des points » (aimanté / fluide), retenu dans le navigateur
-- `src/lib/atelier/input-mode.ts` — Réglage « Saisie dans Calcul » (texte / écriture mathématique), retenu dans le navigateur
+- `src/lib/atelier/input-mode.ts` — Réglage « Saisie dans la console » (texte / écriture mathématique), retenu dans le navigateur
 - `src/lib/atelier/console-key.ts` — Raccourcis de la console : touche sous Échap (par `event.code`, hors d'un champ), Ctrl+Entrée
 - `src/lib/atelier/natural-input.ts` — Écriture mathématique : règles des mots, complétion, LaTeX du champ ↔ texte de Calcul (`calcTextOf`)
 - `src/lib/atelier/virtual-keyboard.ts` — Clavier virtuel de l'écriture mathématique : onglets « Calcul » et « Commandes »
@@ -535,7 +529,7 @@ _Vérifié le 2026-12-08._
 | `CalculView.svelte`               | Le contenu de la console : champ (texte ou écriture mathématique) validé par Entrée ou la touche ↵ du clavier virtuel ou du téléphone, sans bouton « Calculer » (2026-11-14), historique (`>` / `-->`), « Garder »                                                                                                                                                                               |
 | `StepsOnDemand.svelte`            | Les étapes d'une ligne dépliée : « Chargement des étapes… » au premier dépliage, puis le rendu ; échec → message et « Réessayer »                                                                                                                                                                                                                                                                |
 | `NaturalField.svelte`             | Le champ MathLive de l'écriture mathématique (en essai) : mots finis en texte, complétion, ↑ / ↓, clavier virtuel ; aussi la saisie de la calculatrice (sans clavier MathLive, touches par `press`, raccourcis en plus) ; une virgule tapée entre deux chiffres y devient `{,}` à la frappe (V236)                                                                                               |
-| `AtelierSettings.svelte`          | Le bouton « Réglages » (icône seule) et sa fenêtre : saisie dans Calcul, angles, simplifications qui changent le domaine, déplacement des points                                                                                                                                                                                                                                                 |
+| `AtelierSettings.svelte`          | Le bouton « Réglages » (icône seule) et sa fenêtre : saisie dans la console, angles, simplifications qui changent le domaine, déplacement des points                                                                                                                                                                                                                                             |
 | `FormulaText.svelte`              | Un message de l'atelier dont les formules `$…$` sont composées (refus de `.réciproque`, valeur interdite de `.évaluer`) ; texte lu par un lecteur d'écran en français (`speakLatexInFrench`, comme les cartes de fonction et la valeur exacte de Données, E32)                                                                                                                                   |
 | `FigureView.svelte`               | Vue Géométrie : `GeometryCanvas` sur la figure de `syncFigure`, barre d'outils, case « Repère », glisser des points, flèches, message d'un atelier sans figure                                                                                                                                                                                                                                   |
 | `DataView.svelte`                 | Vue Données : la grille (barre de cellule, mise en forme, clavier, nommer une colonne), aperçus, diagrammes                                                                                                                                                                                                                                                                                      |
@@ -2513,8 +2507,9 @@ la **sortie du champ**, et non plus 0,3 s après la frappe. Chaque carte dit son
   nul) n'a pas de curseur, il effacerait sa formule. Ces deux absences sont dites par
   « Curseur », indisponible avec sa raison ; un paramètre a « Curseur » coché et indisponible
   (« a est un paramètre (f la cite) »). « Bornes et pas du curseur… » ouvre une fenêtre
-  (`SliderSettings`). Actions : Convertir (unité), indisponible « dans un prochain lot » — il
-  échappait à `NOT_YET` et s'affichait actif sans effet (corrigé le 2026-10-23).
+  (`SliderSettings`). Actions : Convertir (unité) : le clic écrit la valeur de la carte dans la
+  console (`.convertir` agit sur le dernier résultat), puis y prépare `.convertir ` ; l'élève tape
+  l'unité (V295, 2026-12-19). Le brouillon déjà tapé est gardé, comme pour « Comparer ».
 - **Suite** (`SequenceCard.svelte`) : `● u(n) = [2n+1]` ou `● u(n+1) = [2u(n)+1]`. Sous la
   ligne, en petit : `u([0]) = [3]` (rang et premier terme, deux champs) pour une récurrence,
   « à partir du rang [0] » pour une suite explicite ; rang, premier terme et marches sont rangés à
@@ -2904,7 +2899,7 @@ rien à recalculer). **« Angles »** (2026-10-18, `angle-unit.ts`) : **Degrés*
 comme `unite_angle` du DSL) ou **Radians** — l'unité des seules mesures d'angle (`angle(A, B, C)`) ;
 un nombre seul reste en radians (`cos(60)`, dérivées, tracés inchangés). Retenu dans ce navigateur
 (`chiphre-atelier-angles`), posé sur l'atelier par `setAngleUnit` (hors `serialize()`, qui
-recalcule), jamais dans un lien. **« Saisie dans Calcul »** : **Texte** (le champ de toujours, un point
+recalcule), jamais dans un lien. **« Saisie dans la console »** : **Texte** (le champ de toujours, un point
 devant les commandes ; le défaut) ou **Écriture mathématique** (MathLive, sans point, marquée « en
 essai »). Le choix prend effet tout de suite et reste dans le navigateur (`chiphre-atelier-saisie`,
 à part de l'atelier) : ni dans un lien, ni dans un export ; présent aussi sur un atelier reçu.

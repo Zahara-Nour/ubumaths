@@ -36,8 +36,8 @@ classes du prof ou les gidouilles de l'élève.
   thème clair ou sombre et le plein écran ;
 - sur ordinateur, une **barre d'icônes à gauche**, en groupes séparés par un trait : Accueil ·
   Automaths, Jeux · Python, Blocs, Exercices Blocs · Calculatrice, Atelier, Chiffrement,
-  Constructions, Glossaire, Whiteboard (le tableau blanc) · Shtam, Zygomatics. Python n'apparaît
-  qu'à l'élève et au prof, Whiteboard qu'au prof ; « Automaths » mène le prof et l'admin au
+  Constructions, Glossaire, Tableau blanc · Shtam, Zygomatics. Python n'apparaît
+  qu'à l'élève et au prof, Tableau blanc qu'au prof ; « Automaths » mène le prof et l'admin au
   catalogue. Le lien de la page ouverte est surligné. Sur téléphone, les mêmes liens sont dans un
   menu, avec le thème, la taille du texte, la Lecture facilitée et, connecté, « Mon cabinet » et
   « Déconnexion » ;
@@ -151,8 +151,6 @@ par le menu du téléphone ; jamais dans l'un des deux seulement.
 
 ### Ce qu'on pourrait améliorer
 
-- **« Whiteboard »** : le lien de la barre et l'onglet du navigateur portent ce mot anglais, alors
-  que la page s'appelle « Tableau blanc ».
 - **La page des documents du tuteur IA** s'intitule « Documents RAG » (mot technique) et aucun
   lien n'y mène : on n'y arrive que par son adresse. David a choisi de la laisser ainsi tant que le
   tuteur est suspendu (2026-11-24).
@@ -200,7 +198,7 @@ _Vérifié le 2026-12-08._
   facilitée », thème, plein écran. Un trait fin le sépare de la page, sans ombre ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`), en groupes séparés par
   un trait (`section` de chaque lien, `groupNavItems`) : Accueil | Automaths, Jeux | Python (élève,
-  prof), Blocs, Exercices Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) |
+  prof), Blocs, Exercices Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Tableau blanc (prof) |
   Shtam, Zygomatics. Libellés sur une ligne, survol sans agrandissement de l'icône. Sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
   si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
   champ et la page resterait décalée (V228) ;

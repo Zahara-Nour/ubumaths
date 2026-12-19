@@ -21,6 +21,7 @@ import { READING_WORDS_2026_10_11 } from '../fixtures/lexique/mots-lecture-2026-
 import { withConsigneVerbs } from '../fixtures/lexique/verbes-consigne-2026-11-16';
 import { withSeoExamples } from '../fixtures/lexique/exemples-seo-2026-11-21';
 import { withSeoExamplesLot2 } from '../fixtures/lexique/exemples-seo-2026-11-23';
+import { withReadableThemes } from '../fixtures/lexique/themes-lisibles-2026-12-19';
 import type { Database } from '#lib/types/database.ts';
 import { forgetDictionary, loadDictionary } from '#lib/server/dictionary/load.ts';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
@@ -120,8 +121,10 @@ describe('Dictionnaire en base — lecture par le site (loadDictionary)', () => 
 	it('1. un visiteur lit exactement les entrées du fichier puis les ajouts, dans leur ordre', async () => {
 		const entries = await loadDictionary(anon);
 		expect(entries.filter((e) => !e.term.startsWith(TAG))).toEqual(
-			withSeoExamplesLot2(
-				withSeoExamples(withConsigneVerbs([...REFERENCE_DICTIONARY, ...READING_WORDS_2026_10_11]))
+			withReadableThemes(
+				withSeoExamplesLot2(
+					withSeoExamples(withConsigneVerbs([...REFERENCE_DICTIONARY, ...READING_WORDS_2026_10_11]))
+				)
 			)
 		);
 	});

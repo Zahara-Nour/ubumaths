@@ -351,7 +351,7 @@
 			if (pdfSize > MAX_PDF_SIZE) {
 				const sizeMB = (pdfSize / 1024 / 1024).toFixed(1);
 				toaster.error(
-					`Le PDF est trop volumineux (${sizeMB} Mo). Maximum: 3 Mo. Essayez de réduire le nombre de pages.`
+					`Le PDF est trop volumineux (${sizeMB} Mo). Maximum : 3 Mo. Essayez de réduire le nombre de pages.`
 				);
 				return;
 			}

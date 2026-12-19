@@ -124,9 +124,6 @@ dit pourquoi. Une modification se voit partout en moins de 5 minutes.
 
 ### Ce qu'on pourrait améliorer
 
-- Dans le glossaire, certains thèmes s'affichent sous leur **nom technique** (« operations »,
-  « racines-carrees »). L'étiquette « Niveau : » se coupe aussi sur deux lignes sur ordinateur
-  (V314).
 - Un lecteur d'écran lit les **vecteurs** écrits avec une flèche (\overrightarrow{AB}) sans leurs
   lettres : il ne dit que la flèche (E88, vu sur la page « représentant (vecteur) » du glossaire).
 - Au **doigt**, un mot masqué n'est pas cliquable : l'élève doit d'abord faire apparaître les mots.

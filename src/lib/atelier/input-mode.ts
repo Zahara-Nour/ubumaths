@@ -1,5 +1,5 @@
 /**
- * Le réglage « Saisie dans Calcul » : texte ou écriture mathématique.
+ * Le réglage « Saisie dans la console » : texte ou écriture mathématique.
  *
  * Phase 0 `docs/archive/wip/atelier-reglages-phase0.md`. Une préférence de l'élève,
  * retenue dans ce navigateur comme « Résumé / Détaillé » (`steps-summary.ts`) :

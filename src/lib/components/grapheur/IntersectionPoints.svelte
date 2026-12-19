@@ -129,7 +129,7 @@
 					onpointerenter={() => (hoveredIndex = i)}
 					onpointerleave={() => (hoveredIndex = null)}
 					role="img"
-					aria-label="Intersection: ({formatCoord(point.x)}, {formatCoord(point.y)})"
+					aria-label="Intersection : ({formatCoord(point.x)}, {formatCoord(point.y)})"
 				>
 					<!-- Invisible hit area for easier hover -->
 					<circle cx={svgPoint.x} cy={svgPoint.y} r={12} fill="transparent" class="hit-area" />

@@ -226,7 +226,7 @@
 	<div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start">
 		<!-- Level filter -->
 		<div class="flex items-center gap-2">
-			<span class="text-xs font-medium text-muted-foreground">Niveau :</span>
+			<span class="text-xs font-medium whitespace-nowrap text-muted-foreground">Niveau&nbsp;:</span>
 			<MySelect type="single" bind:value={selectedLevel} items={LEVEL_OPTIONS} />
 		</div>
 

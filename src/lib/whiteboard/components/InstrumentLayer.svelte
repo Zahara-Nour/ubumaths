@@ -158,7 +158,7 @@
 					onpointerdown={(e) => handlePointerDown(e, 'ruler', 'move')}
 					role="button"
 					tabindex="0"
-					aria-label="Deplacer la regle"
+					aria-label="Déplacer la règle"
 				>
 					<Ruler
 						x={instruments.ruler.x}
@@ -176,7 +176,7 @@
 					onpointerdown={(e) => handlePointerDown(e, 'ruler', 'rotate')}
 					role="button"
 					tabindex="0"
-					aria-label="Pivoter la regle"
+					aria-label="Pivoter la règle"
 				>
 					<circle
 						cx={ROTATION_HANDLE_POSITIONS.ruler.x}
@@ -211,7 +211,7 @@
 					onpointerdown={(e) => handlePointerDown(e, 'protractor', 'move')}
 					role="button"
 					tabindex="0"
-					aria-label="Deplacer le rapporteur"
+					aria-label="Déplacer le rapporteur"
 				>
 					<Protractor
 						x={instruments.protractor.x}
@@ -264,7 +264,7 @@
 					onpointerdown={(e) => handlePointerDown(e, 'setSquare', 'move')}
 					role="button"
 					tabindex="0"
-					aria-label="Deplacer l'equerre"
+					aria-label="Déplacer l'équerre"
 				>
 					<SetSquare
 						x={instruments.setSquare.x}
@@ -282,7 +282,7 @@
 					onpointerdown={(e) => handlePointerDown(e, 'setSquare', 'rotate')}
 					role="button"
 					tabindex="0"
-					aria-label="Pivoter l'equerre"
+					aria-label="Pivoter l'équerre"
 				>
 					<circle
 						cx={ROTATION_HANDLE_POSITIONS.setSquare.x}

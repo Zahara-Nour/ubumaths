@@ -38,7 +38,7 @@ classe, le **tableau blanc** et le **moteur des diaporamas** ; un sert à l'admi
 trois ne sont plus là, ou plus allumés : **Google Classroom**, l'**ancien tableur** et l'**ancien
 moteur de constructions**.
 
-**Le tableau blanc** (lien « Whiteboard » du menu, prof seulement) est une feuille à projeter pour
+**Le tableau blanc** (lien « Tableau blanc » du menu, prof seulement) est une feuille à projeter pour
 écrire un cours, sur plusieurs pages. À l'ouverture, s'il n'y a rien à reprendre, une fenêtre
 « Choisir un modèle » propose un fond de page : quadrillage, papier ligné ou pointé, repère, grilles
 de géométrie… Le prof peut marquer ses modèles favoris (étoile) et en créer d'autres (« Créer »).
@@ -66,8 +66,8 @@ et un **PDF**, qui devient le fond des pages : un énoncé à annoter, avec ou s
 **Où vont les tableaux** : nulle part sur le site. Le tableau en cours est gardé **dans le
 navigateur** de l'ordinateur, une minute après la dernière modification et à la fermeture de la
 page. Au retour, le dernier tableau se rouvre tout seul ; les neuf précédents se retrouvent dans
-« Fichiers ». Pour le garder vraiment, « Local » télécharge un fichier que « Ouvrir »
-recharge ; « Export » en fait une image PNG ou un PDF, de la page en cours, de toutes ou de certaines (une
+« Fichiers ». Pour le garder vraiment, « Local » télécharge un fichier (un tableau sans titre
+demande d'abord son nom, dans une fenêtre du site) que « Ouvrir » recharge ; « Export » en fait une image PNG ou un PDF, de la page en cours, de toutes ou de certaines (une
 image SVG : la page en cours seulement), avec ou sans les instruments et les annotations. Seuls les **modèles de page** sont
 enregistrés sur le site, et donc les mêmes d'un ordinateur à l'autre.
 
@@ -88,7 +88,7 @@ de documents, envoi d'un tableau blanc vers Classroom, enregistrement sur Google
 
 ### Comment s'en servir
 
-- **Le prof, en classe** : « Whiteboard » dans le menu, choisir un fond, écrire. Le tableau se
+- **Le prof, en classe** : « Tableau blanc » dans le menu, choisir un fond, écrire. Le tableau se
   retrouve tel quel en revenant sur la page **depuis le même ordinateur et le même navigateur**.
   Pour le garder ou le rouvrir ailleurs : « Fichiers », puis « Local » (un fichier sur l'ordinateur)
   ou « Export » (PDF, à distribuer aux élèves par exemple).
@@ -122,12 +122,6 @@ de documents, envoi d'un tableau blanc vers Classroom, enregistrement sur Google
 
 ### Ce qu'on pourrait améliorer
 
-- **Vocabulaire de l'écran** : « Whiteboard » dans le menu alors que la page s'appelle « Tableau
-  blanc » ; accents manquants dans la barre d'outils et dans la fenêtre des modèles (« Selection »,
-  « Deplacer la vue », « Systeme », « Papier ligne »…) ; le même stylo s'appelle « Feutre » dans la
-  barre et « Marqueur » en mode annotation ; « Page 1/0 » tant que la fenêtre des modèles est
-  ouverte ; le nom du fichier se demande dans une boîte du navigateur, pas dans une fenêtre du site
-  (V302).
 - **Un tableau ne suit pas le prof d'un ordinateur à l'autre** : seul le fichier téléchargé le
   permet. Un enregistrement sur le site, ou le retour de Drive, serait à décider.
 - **Annoter une série projetée « En classe »** : le moteur le sait déjà faire (voir plus haut).
@@ -138,7 +132,7 @@ de documents, envoi d'un tableau blanc vers Classroom, enregistrement sur Google
 
 | Outil                  | Route                                  | Lien dans l'interface                       | Données en prod (2026-10-10)                 | État                         |
 | ---------------------- | -------------------------------------- | ------------------------------------------- | -------------------------------------------- | ---------------------------- |
-| Tableau blanc          | `/whiteboard`                          | « Whiteboard » (Header, Sidebar), prof      | 11 modèles ; documents hors base             | **vivant**                   |
+| Tableau blanc          | `/whiteboard`                          | « Tableau blanc » (Header, Sidebar), prof   | 11 modèles ; documents hors base             | **vivant**                   |
 | Diaporamas (UbuSlides) | aucune propre (bibliothèque)           | via le notebook Python et `ClassroomSeries` | aucune table                                 | **vivant** (bibliothèque)    |
 | Tableur (V4)           | `/spreadsheet` → `/atelier` (308)      | aucun                                       | table supprimée le 2026-10-25                | **retiré** le 2026-10-24     |
 | Kanban                 | `/organisation/kanban`                 | « Suivi du site », menu **admin** seul      | 2 tableaux, 3 cartes (mai 2026)              | vivant, usage interne        |

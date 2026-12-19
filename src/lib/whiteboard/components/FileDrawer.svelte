@@ -72,6 +72,8 @@
 	let exportDialogOpen = $state(false);
 	let createDocumentDialogOpen = $state(false);
 	let saveAsDialogOpen = $state(false);
+	// « Local » : le nom se demande dans une fenêtre de l'appli, plus par `prompt()` (V302)
+	let localSaveDialogOpen = $state(false);
 	let createFolderDialogOpen = $state(false);
 	let autosaveRecoveryDialogOpen = $state(false);
 
@@ -623,7 +625,7 @@
 			const MAX_PDF_SIZE = 3 * 1024 * 1024;
 			if (pdfResult.blob.size > MAX_PDF_SIZE) {
 				const sizeMB = (pdfResult.blob.size / 1024 / 1024).toFixed(1);
-				toaster.error(`Le PDF est trop volumineux (${sizeMB} Mo). Maximum: 3 Mo.`);
+				toaster.error(`Le PDF est trop volumineux (${sizeMB} Mo). Maximum : 3 Mo.`);
 				return;
 			}
 
@@ -672,13 +674,19 @@
 		if (!doc) return;
 
 		if (doc.title === 'Sans titre' || !doc.title) {
-			const title = prompt('Nom du document:', doc.title || 'Sans titre');
-			if (title === null) return;
-			if (title) {
-				whiteboardStore.setTitle(title);
-			}
+			localSaveDialogOpen = true;
+			return;
 		}
+		saveLocally();
+	}
 
+	function handleLocalSaveConfirm(title: string) {
+		whiteboardStore.setTitle(title);
+		localSaveDialogOpen = false;
+		saveLocally();
+	}
+
+	function saveLocally() {
 		const result = whiteboardStore.saveToFile();
 		if (result.success) {
 			toaster.success('Document sauvegardé');
@@ -1225,7 +1233,7 @@
 						size="sm"
 						onclick={handleClearPage}
 						class="h-9 flex-col gap-1 p-1 text-destructive hover:bg-destructive/10 hover:text-destructive"
-						title="Effacer tous les elements de la page"
+						title="Effacer tous les éléments de la page"
 					>
 						<Trash2 class="h-4 w-4" />
 						<span class="text-[10px]">Effacer</span>
@@ -1275,6 +1283,15 @@
 	saving={isSavingToDrive}
 	onSave={handleSaveConfirm}
 	onClose={() => (saveAsDialogOpen = false)}
+/>
+<SaveAsDialog
+	bind:open={localSaveDialogOpen}
+	defaultName={whiteboardStore.document?.title || 'Sans titre'}
+	saving={false}
+	onSave={handleLocalSaveConfirm}
+	onClose={() => (localSaveDialogOpen = false)}
+	title="Enregistrer sur cet appareil"
+	description="Le document sera téléchargé sous ce nom."
 />
 <CreateFolderDialog
 	bind:open={createFolderDialogOpen}

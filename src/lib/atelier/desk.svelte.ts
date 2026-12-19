@@ -314,7 +314,8 @@ function actionStepLabel(actionId: string, name: string): string {
 		reciprocal: 'réciproque de',
 		table: 'tabuler',
 		terms: 'premiers termes de',
-		data: 'données de'
+		data: 'données de',
+		convert: 'convertir'
 	};
 	const root = actionId.split(':')[0];
 	return `${verbs[root] ?? 'action sur'} ${shown}`;
@@ -1308,6 +1309,19 @@ export class CalcDesk {
 		// (Q77), l'élève valide ou change le nombre
 		if (actionId.startsWith('simulate:')) {
 			this.#prepare(`.simuler ${name} ${actionId.slice('simulate:'.length)} 100`);
+			return 'needs-argument';
+		}
+
+		// « Convertir » une grandeur (V295, David, 2026-12-19) : `.convertir` agit
+		// sur le DERNIER résultat, donc la carte écrit d'abord sa valeur (sans quoi
+		// on convertirait le résultat d'avant), puis prépare la commande : l'élève
+		// tape l'unité. Le brouillon survit, comme pour « Comparer ».
+		if (actionId === 'convert') {
+			const { draft, notice } = this;
+			this.#submit(name, false);
+			this.draft = draft;
+			this.notice = notice;
+			this.#prepare('.convertir ');
 			return 'needs-argument';
 		}
 

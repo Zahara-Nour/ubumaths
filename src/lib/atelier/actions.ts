@@ -66,9 +66,6 @@ export interface ObjectAction {
 	readonly partner?: string;
 }
 
-/** Ce qu'on répond quand la vue qui rendrait l'action n'existe pas encore. */
-const NOT_YET_REASON = 'Cette action arrive dans un prochain lot.';
-
 /** Les gestes qui restent possibles quand plus rien d'autre ne l'est. */
 const ALWAYS: readonly ObjectAction[] = [
 	// Le panneau déplié sous la carte ; « Renommer » l'ouvre sur son nom (2026-10-23)
@@ -131,23 +128,6 @@ const BY_KIND: Readonly<Record<AtelierObject['kind'], readonly ObjectAction[]>> 
 	point: [],
 	curve: []
 };
-
-/**
- * Actions dont la vue n'existe pas encore.
- *
- * ⚠️ Mieux vaut un bouton qui dit pourquoi il ne répond pas qu'un bouton mort :
- * un élève qui clique sans rien voir arriver conclut que l'outil est cassé.
- * Cette liste se vide au fur et à mesure des lots (§3 E1).
- */
-const NOT_YET: ReadonlySet<string> = new Set([
-	// 'plot' est câblé depuis le lot « vue Graphe ».
-	// 'derive', 'solve' et 'variations' le sont depuis la vue Calcul ('image' a
-	// quitté la carte : elle s'écrit dans la console).
-	// 'stats', 'scatter' et 'fit' sont câblés depuis la vue Données, 'chart'
-	// depuis le lot 5 des outils statistiques, 'table' (le formulaire de la
-	// carte) depuis le lot 3 du tableur.
-	'convert'
-]);
 
 /**
  * Les listes partenaires d'une liste et celle retenue par défaut (Q46).
@@ -489,22 +469,15 @@ export function actionsFor(
 			// est plus précise que « cet objet ne peut rien produire » : on la garde.
 			return { ...action, disabledReason: action.disabledReason ?? reason };
 		}
-		// L'objet va bien, mais la vue qui rendrait cette action n'existe pas
-		// encore : on le dit, plutôt que de laisser un bouton sans effet.
-		// `scatter:M` et `fit:M` portent leur partenaire : c'est la racine qui
-		// décide si l'action attend son lot.
-		if (NOT_YET.has(root)) return { ...action, disabledReason: NOT_YET_REASON };
 		const follower = followerReason(object, action.id);
 		if (follower !== undefined) return { ...action, disabledReason: follower };
 		return action;
 	});
 
-	// « Convertir » n'existe que s'il y a une unité à convertir. Ajouté après la
-	// règle ci-dessus, il échappait à `NOT_YET` : un bouton actif sans effet (2026-10-23)
+	// « Convertir » n'existe que s'il y a une unité à convertir ; le clic prépare
+	// `.convertir` dans la console (V295, 2026-12-19)
 	const convert: ObjectAction[] =
-		isValue(object) && object.unit !== undefined
-			? [{ id: 'convert', label: 'Convertir', disabledReason: NOT_YET_REASON }]
-			: [];
+		isValue(object) && object.unit !== undefined ? [{ id: 'convert', label: 'Convertir' }] : [];
 
 	return [...specific, ...convert, ...pythonAction(object, atelier), ...ALWAYS];
 }

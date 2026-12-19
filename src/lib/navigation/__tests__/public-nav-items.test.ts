@@ -54,8 +54,8 @@ describe('navItemsForRole', () => {
 			navItemsForRole(PUBLIC_NAV_ITEMS, role).map((i) => i.label);
 		expect(labels(null)).not.toContain('Python');
 		expect(labels('student')).toContain('Python');
-		expect(labels('student')).not.toContain('Whiteboard');
-		expect(labels('teacher')).toContain('Whiteboard');
+		expect(labels('student')).not.toContain('Tableau blanc');
+		expect(labels('teacher')).toContain('Tableau blanc');
 	});
 });
 
