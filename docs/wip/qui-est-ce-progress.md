@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 1 codé (logique), PR en cours._
+_Mis à jour le 2026-12-19, après #4289 (lot 1 mergé)._
 
-- **État** : phase 0 **validée** (D1 à D8) ; nom inscrit dans CONTEXT.md ; lot 1 codé dans `src/lib/games/polonais-masque/` (39 tests verts).
-- **Prochaine action** : merger la PR du lot 1, puis lot 2 (page solo) une fois tranchées les questions « À trancher avant le lot 2 ».
-- **En attente de David** : les questions « À trancher avant le lot 2 », et le choix des questions du pack (premier exclu, voir « Lot 1 »).
-- **Pièges** : l'ancienne branche `origin/claude/guess-who-math-game-hOQCl` ne se merge pas. On n'y reprend que des idées et la logique maths (relue), jamais ses migrations ni ses policies.
-- **Worktree / branche** : `../ubumaths-wt-qui-est-ce` · `feat/qui-est-ce`.
+- **État** : lot 1 mergé (#4289) : la logique du jeu est dans `src/lib/games/polonais-masque/`, sans page ni table. Les décisions du lot 2 (D9 à D11) sont validées.
+- **Prochaine action** : lot 2, la page solo contre l'ordinateur (voir « Lot 2 — plan »). Nouveau worktree `../ubumaths-wt-qui-est-ce`, branche `feat/qui-est-ce-solo`.
+- **En attente de David** : rien pour le lot 2.
+- **Pièges** : l'arbitre fait confiance à son appelant (pas de Zod), ce qui est sans risque tant que tout tourne dans le navigateur. Le Zod arrive avec l'API au lot 3. L'ancienne branche `origin/claude/guess-who-math-game-hOQCl` ne se merge pas.
+- **Worktree / branche** : aucun (celui du lot 1 est retiré).
 
 ---
 
@@ -97,7 +97,7 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
 3. **Lot 3 — le duel par lien, même école** : tables et RLS (secret à part, D8), API avec Zod, temps réel. Tests d'intégration RLS, `code-reviewer` + `security-auditor`.
 4. **Lots suivants** : un pack ou une famille de packs par lot, puis les gidouilles (D7).
 
-## À trancher avant le lot 2
+## Tranché avant le lot 2 (2026-12-19)
 
 - La page solo est-elle **ouverte sans compte** (comme 2048), ou réservée aux élèves connectés ? Si on veut que le prof voie aussi les parties solo (D8), il faut un compte et une table dès le lot 2.
 - Où le jeu apparaît-il : dans le catalogue des jeux, dans une page de Patatovie, ou aux deux endroits ?
@@ -112,3 +112,18 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
 - **Pour le lot 2** : l'ordinateur joue « parfait », il trouve en 5 ou 6 questions. Un élève de CM2 risque de perdre à chaque fois. Faut-il un niveau « débutant » (une question au hasard parmi celles qui coupent) ?
 - **Bilan de fin (précisé après la revue)** : une carte est passée « à tort » si elle était encore possible **au moment** où elle est passée à la trappe, avec les réponses reçues jusque-là. Une carte passée au hasard avant la question qui l'élimine compte donc comme une erreur. Le bilan rend toutes les réponses connues à ce moment, pas seulement la dernière, pour que l'écran puisse dire pourquoi la carte restait possible.
 - **Pour le lot 3** (relevé par la revue) : le Zod de l'API devra borner la question aux 35 de la liste (D5) et le joueur à 0 ou 1. L'arbitre ne le vérifie pas : il fait confiance à son appelant.
+
+## Décisions du lot 2 (David, 2026-12-19)
+
+- **D9 — Sans compte** : la page solo est jouable sans compte et n'enregistre rien en base. La partie est gardée dans le navigateur pour être reprise après un rechargement. L'enregistrement (parties solo d'un élève connecté, gidouilles) arrive avec le duel, au lot 3 ou après.
+- **D10 — Où** : dans le **catalogue des jeux** seulement. Il n'y a pas de page de Patatovie à créer ; le rattachement se voit dans le décor et les textes.
+- **D11 — Deux niveaux d'ordinateur** : « **Galopin** », le niveau par défaut, pose une question au hasard parmi celles qui coupent quelque chose. « **Czar** » coupe au plus près de la moitié : c'est le `computerMove` actuel.
+- **Réglages du lot 1 confirmés** : pas de « premier » dans le pack 2-99 (il viendra dans un futur pack 5e-4e), et « multiple de » plutôt que « divisible par ».
+
+## Lot 2 — plan
+
+1. `computerMove` reçoit un niveau (`'galopin' | 'czar'`), avec ses tests d'abord. Le Galopin doit finir ses parties, plus lentement que le Czar.
+2. La page `src/routes/(public)/games/polonais-masque/` : choix du niveau, puis la grille de 24 cartes (un clic passe une carte à la trappe ou l'en sort), la liste des questions (`MySelect`), la réponse oui ou non de l'élève aux questions de l'ordinateur, « Est-ce … ? », l'historique, et le bilan de fin (`wrongTraps`).
+3. La partie est gardée dans `localStorage`. Une partie illisible est ignorée, et une neuve démarre.
+4. Une entrée dans le catalogue des jeux et dans le plan du site.
+5. Le rendu est vérifié à l'écran par la session (`pnpm voir`, téléphone et ordinateur). Revue par `code-reviewer` (Sonnet) et `accessibility-tester` sur la grille.
