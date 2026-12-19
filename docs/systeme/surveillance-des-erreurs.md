@@ -145,9 +145,6 @@ Le prof passé en mode administration a les mêmes pages.
   « warning », « error », « Client JS », et la gravité des rapports écrite « High », « Low »
   alors que Chiphre a les mots français (écart V321) ; le menu dit « Bug Reports » (écart V303) ;
   la carte « Configuration » parle de « FAB » et de « freezes ».
-- **Le prof en mode administration** est traité en simple prof par certaines actions des
-  signalements (ouvrir, changer le statut, supprimer, exporter), alors que les pages l'acceptent
-  (écart L178).
 - **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
   décider).
 - Le lien de l'accord des parents n'est pas masqué dans le journal, comme le sont ceux du carnet
@@ -362,6 +359,14 @@ _Vérifié le 2026-12-08._
   envoie catégorie, gravité, titre, description, URL, user-agent, taille d'écran et
   `getFreezeDetectionContext()`. La capture est un **fichier choisi** par l'utilisateur
   (JPEG, PNG, GIF, WebP) : aucune capture automatique de l'écran.
+- **Qui est admin pour ces routes** (L178, 2026-12-19) : le vrai compte admin **et le prof en mode
+  administration**. `GET` et `PATCH`, ouverts aussi à l'auteur, lisent `adminContext(locals)` ;
+  `DELETE`, l'export et le lot passent par `requireAdmin` (`src/lib/server/middleware/auth.ts`).
+  En mode administration, lectures et écritures passent par le client admin (`locals.adminSupabase`) :
+  la RLS de `bug_reports` réserve à `is_admin()` la lecture de tous les rapports, leur mise à jour
+  et leur suppression, et le client du prof rendrait zéro ligne sans erreur. Le résolveur noté est
+  le compte admin. Un corps qui n'est pas du JSON rend 400 (`POST`, `PATCH`, et `api/errors/log`),
+  jamais 500 (L177).
 - **`/api/bug-reports`** : `GET` (les siens ; tout pour l'admin), `POST` (crée, 10 par heure
   et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Le contexte envoyé
   par le client ne peut pas porter d'erreurs (`recentErrors`, `slowRequests` absents du
@@ -402,6 +407,9 @@ _Vérifié le 2026-12-08._
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
   (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, erreurs,
   fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
+
+_Vérifié le 2026-12-19._
+
 - **Pages** : `/dashboard/bug-reports` (« Mes Signalements », dans le menu élève) et
   `/dashboard/admin/bug-reports` ; les deux montrent `BugReportList` (qui range des
   `BugReportCard`) et `BugReportStatusBadge` ;

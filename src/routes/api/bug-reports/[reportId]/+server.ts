@@ -6,12 +6,13 @@
  * PATCH /api/bug-reports/[reportId] - Update report (user: pending only, admin: all)
  * DELETE /api/bug-reports/[reportId] - Delete report (admin only)
  *
- * AUTH: Authenticated users (own reports) or admin
+ * AUTH: Authenticated users (own reports) or admin (prof en mode administration compris :
+ * client admin, écart L178)
  */
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { adminContext, requireAdmin, requireAuth } from '#lib/server/middleware/auth.ts';
 import {
 	updateBugReportUserSchema,
 	updateBugReportAdminSchema
@@ -30,8 +31,9 @@ const reportIdSchema = z.string().uuid('ID de rapport invalide');
 // =============================================================================
 
 export const GET: RequestHandler = async ({ params, locals }) => {
-	const { user, profile } = await requireAuth(locals);
-	const isAdmin = profile.role === 'admin';
+	const { user } = await requireAuth(locals);
+	const admin = adminContext(locals);
+	const db = admin?.supabase ?? locals.supabase;
 
 	// Validate report ID
 	const idValidation = reportIdSchema.safeParse(params.reportId);
@@ -40,7 +42,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 	}
 
 	try {
-		const { data: report, error: queryError } = await locals.supabase
+		const { data: report, error: queryError } = await db
 			.from('bug_reports')
 			.select(
 				`
@@ -69,7 +71,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		}
 
 		// Check access: user can only see their own reports (RLS handles this, but double-check)
-		if (!isAdmin && report.user_id !== user.id) {
+		if (!admin && report.user_id !== user.id) {
 			throw error(403, 'Accès non autorisé');
 		}
 
@@ -88,8 +90,9 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 // =============================================================================
 
 export const PATCH: RequestHandler = async ({ params, request, locals }) => {
-	const { user, profile } = await requireAuth(locals);
-	const isAdmin = profile.role === 'admin';
+	const { user } = await requireAuth(locals);
+	const admin = adminContext(locals);
+	const db = admin?.supabase ?? locals.supabase;
 
 	// Validate report ID
 	const idValidation = reportIdSchema.safeParse(params.reportId);
@@ -97,11 +100,15 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 		throw error(400, idValidation.error.issues[0].message);
 	}
 
-	const body = await request.json();
+	// Corps illisible → 400 avant toute lecture de la base (une SyntaxError rendait 500)
+	const body: unknown = await request.json().catch(() => null);
+	if (body === null) {
+		throw error(400, 'Corps de requête invalide');
+	}
 
 	try {
 		// First, fetch the current report to check ownership and status
-		const { data: existingReport, error: fetchError } = await locals.supabase
+		const { data: existingReport, error: fetchError } = await db
 			.from('bug_reports')
 			.select('id, user_id, status')
 			.eq('id', params.reportId)
@@ -115,7 +122,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 		}
 
 		// Determine which schema to use based on role
-		if (isAdmin) {
+		if (admin) {
 			// Admin can update status and resolution notes
 			const validation = updateBugReportAdminSchema.safeParse(body);
 			if (!validation.success) {
@@ -133,7 +140,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 				// passée s'efface, sinon un rapport en attente garderait un nom de
 				// résolveur (écart L125).
 				if (['resolved', 'wont_fix', 'duplicate'].includes(validation.data.status)) {
-					updateData.resolved_by = user.id;
+					updateData.resolved_by = admin.adminUserId;
 					updateData.resolved_at = new Date().toISOString();
 				} else {
 					updateData.resolved_by = null;
@@ -145,7 +152,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 				updateData.resolution_notes = validation.data.resolutionNotes;
 			}
 
-			const { data: updatedReport, error: updateError } = await locals.supabase
+			const { data: updatedReport, error: updateError } = await db
 				.from('bug_reports')
 				.update(updateData)
 				.eq('id', params.reportId)
@@ -185,7 +192,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 				updateData.description = validation.data.description;
 			}
 
-			const { data: updatedReport, error: updateError } = await locals.supabase
+			const { data: updatedReport, error: updateError } = await db
 				.from('bug_reports')
 				.update(updateData)
 				.eq('id', params.reportId)
@@ -213,11 +220,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 // =============================================================================
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
-	const { profile } = await requireAuth(locals);
-
-	if (profile.role !== 'admin') {
-		throw error(403, 'Seuls les administrateurs peuvent supprimer des rapports');
-	}
+	const { supabase } = await requireAdmin(locals);
 
 	// Validate report ID
 	const idValidation = reportIdSchema.safeParse(params.reportId);
@@ -227,7 +230,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 
 	try {
 		// La capture d'écran part avec le rapport, et avant lui (écart T25).
-		const outcome = await deleteBugReportWithScreenshot(locals.supabase, idValidation.data);
+		const outcome = await deleteBugReportWithScreenshot(supabase, idValidation.data);
 
 		if (outcome === 'screenshot_failed') {
 			throw error(500, 'Suppression impossible : la capture n’a pas pu être effacée');
