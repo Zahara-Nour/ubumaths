@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L192 vérifié dans le code, toujours vrai ; phase 0 posée à David. E107 : trace de la nuit lue (Entrée ne change rien au DOM, même pas une ligne retirée aussitôt), voir § E107.
-- **Prochaine action** : E107, instrumenter et rejouer la suite des tests du cahier sur Android ; L192 selon la réponse de David.
-- **En attente de David** : réponse à la phase 0 de L192.
+- **État** : L192 codé (migration `20261219061129` additive, `appendLine`/`removeLine` communs aux sept raccourcis, test d'intégration rouge sans la migration). E107 : trace lue, cause pas trouvée.
+- **Prochaine action** : L192 : `db:types`, typecheck, revues (`code-reviewer` + `security-auditor`), PR, `db:migrate` au merge. Puis E107 (instrumenter, rejouer la suite Android).
+- **En attente de David** : rien.
 - **Pièges** : E107 ne se reproduit qu'en suite des tests du cahier (jamais seul) ; WebKit interdit dans `test:verifs`. Une correction de L192 en base = migration (question d'accès d'abord).
 - **Worktree** : `../ubumaths-wt-ecarts-cahier-2`, branche `fix/ecarts-cahier-2`.
 
@@ -21,6 +21,26 @@ la liste de la séance (`getHomeworkForEntry`), y ajoute la ligne, puis réécri
 (`writeList` → RPC `set_journal_entry_homework`). Deux ajouts qui lisent avant que l'autre écrive :
 le second réécrit la liste sans la ligne du premier. Même risque pour la remise en arrière après
 échec d'ouverture (`writeList(before)`) et pour `relinkEntry`.
+
+### Décision (David, 2026-12-19)
+
+Comportement validé : normal, les deux lignes écrites ; limite, séance pleine → « Cette séance a
+déjà N travaux à faire » ; erreur, liste changée à chaque essai (3) → « La ligne n'a pas été
+ajoutée », jamais de perte silencieuse. Correction choisie : **vérifier la liste** (fonction
+`set_journal_entry_homework_checked`, refus `40001` si les lignes ne sont plus celles lues ; le
+serveur relit et recommence). Question d'accès : personne ne gagne de lecture.
+
+### Fait
+
+- Migration `20261219061129_travaux_seance_ecriture_verifiee.sql` (additive, rollback en
+  commentaire) : verrou consultatif par séance, comparaison, puis `set_journal_entry_homework`.
+- `journal-homework.ts` : `setHomeworkForEntryChecked`. `journal-add-worksheet.ts` : `appendLine`,
+  `removeLine`, `relinkEntry` vérifiés (`rewriteList`, 3 essais) ; `undoEntry` n'efface plus une
+  séance créée qui a reçu des lignes entre-temps. Les six autres raccourcis passent par `appendLine`
+  / `removeLine`.
+- Test `tests/integration/journal-homework-concurrence.test.ts` : 5 rouges sur 6 sans la migration.
+- Constat : cinq ajouts à la même seconde, 3 essais ne suffisent pas à tous (un gagnant par tour) ;
+  les perdants répondent « non ajoutée » (comportement validé). Le test le dit.
 
 ## E107 : Entrée en fin de texte sans ligne
 

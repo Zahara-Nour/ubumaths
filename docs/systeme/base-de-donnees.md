@@ -452,6 +452,11 @@ point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni
   membre actif, dû depuis son arrivée, sujets cachés retirés du texte).
   `set_journal_entry_homework` garde les identifiants : `id` d'une ligne de la séance → mise à jour
   (coches gardées), sans `id` ou `id` étranger → ligne neuve, ligne absente → supprimée.
+  `set_journal_entry_homework_checked(p_entry_id, p_items, p_expected_ids)` (`20261219061129`,
+  L192, INVOKER, prof/admin sinon `42501`) : verrou consultatif par séance, puis refus `40001`
+  (rien d'écrit) si les lignes de la séance ne sont plus `p_expected_ids`, sinon appelle
+  `set_journal_entry_homework`. Les raccourcis « Ajouter au cahier de texte » l'utilisent ;
+  l'éditeur de la séance garde `set_journal_entry_homework`.
 - `journal_homework_worksheets` (`20261212071817`, mon-travail PR 2) : pour une ligne et une fiche
   que son texte cite, la **distribution retenue** (`assignment_id`, une distribution de la classe de
   la séance, `null` si la fiche n'est pas encore ouverte ou si la distribution est supprimée) et les

@@ -380,7 +380,7 @@ _Vérifié le 2026-12-08._
 | Fichier (`src/lib/server/`)         | Rôle                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `journal.ts`                        | Séances : `createJournalEntry`, `updateJournalEntry`, `deleteJournalEntry`, `getJournalEntriesForWeek` (vue semaine prof), `getUpcomingHomework` (élève).                                                                                                                                                                                                                                          |
-| `journal-homework.ts`               | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`).                                                                                                                                                                                                                                               |
+| `journal-homework.ts`               | Travaux à faire : `resolveHomeworkItems` (règle des échéances), `prepareHomeworkForEntry`, `setHomeworkForEntry` (RPC `set_journal_entry_homework`), `setHomeworkForEntryChecked` (RPC `set_journal_entry_homework_checked` : refus `40001` si la liste a changé depuis sa lecture, L192).                                                                                                         |
 | `journal-homework-worksheets.ts`    | Fiches citées par les travaux : `readClassDistributions`, `buildHomeworkWorksheets` (distribution retenue à l'enregistrement), `readStudentHomeworkWorksheets` (liens et avancement de l'élève), `countAutoDoneStudents` (compte du prof : fiches, exercices Blocs, contrôles, exercices, exercices Python et séries).                                                                             |
 | `journal-homework-blockly.ts`       | Exercices Blocs cités par les travaux : `readStudentHomeworkBlocks` (ouverts, réussis, liens de l'élève), `readSolvedPairs`, `readClassBlocklyStates` (état par classe pour le prof), `openBlocklyToClass`.                                                                                                                                                                                        |
 | `journal-add-blockly.ts`            | Raccourci « Ajouter au cahier de texte » d'un exercice Blocs : `readAddBlocklyForm`, `addBlocklyToJournal` (tout ou rien).                                                                                                                                                                                                                                                                         |
@@ -885,13 +885,19 @@ seulement ; obligatoire sans emploi du temps), les distributions de la fiche à 
 d'office, plusieurs → menu) et les lignes non échues qui la citent déjà (avertissement, l'ajout
 reste possible). La ligne = `[[worksheet:<id>|<titre>]]` (« fait » automatique), plus le texte du
 prof à la ligne (ligne mixte). Elle s'ajoute **à la fin** des travaux de la séance (créée non
-publiée et vide si absente) par `set_journal_entry_homework` : les autres lignes gardent leur id et
-leurs coches, leur échéance n'est pas rejugée. Une fiche **sujet d'une évaluation pas encore
+publiée et vide si absente) par `set_journal_entry_homework_checked` : les autres lignes gardent
+leur id et leurs coches, leur échéance n'est pas rejugée. Écriture **vérifiée** (L192, aides
+`appendLine` / `removeLine` de `journal-add-worksheet.ts`, communes aux sept raccourcis) : la liste
+n'est réécrite que si ses lignes sont encore celles lues ; sinon relecture et nouvel essai, trois au
+plus, puis « La ligne n'a pas été ajoutée ». Deux ajouts simultanés écrivent donc tous les deux leur
+ligne, et une séance créée par un raccourci qui échoue n'est effacée que si elle n'a reçu aucune
+ligne entre-temps. Une fiche **sujet d'une évaluation pas encore
 passée** (encadré Évaluation de n'importe quelle classe) est refusée (400), ici comme dans
 `open-worksheet` : ses élèves la liraient avant l'évaluation (L188, RPC
 `is_unreleased_assessment_worksheet`). « L'ouvrir à la classe » (fiche pas encore
 distribuée) vient **en dernier**, une distribution activée ne s'effaçant plus : en cas d'échec, la
-liste d'avant est remise et la séance créée effacée (tout ou rien). Même geste sur la page d'un
+ligne neuve est retirée (les autres, même ajoutées entre-temps, restent) et la séance créée
+effacée (tout ou rien). Même geste sur la page d'un
 exercice Blocs (`/blocs/exercices/[id]`, prof) : la ligne = `[[blockly_exercise:<id>|<titre>]]` plus
 le texte du prof, et « L'ouvrir à la classe » (affectation à la classe, sans date) vient en dernier,
 avec le même retour en arrière. Même geste sur la page d'un exercice (`contenu/exercices/[id]`) :

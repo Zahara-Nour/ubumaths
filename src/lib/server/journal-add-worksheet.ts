@@ -38,7 +38,7 @@ import {
 import {
 	getHomeworkForEntry,
 	resolveHomeworkItems,
-	setHomeworkForEntry,
+	setHomeworkForEntryChecked,
 	type HomeworkItemInput
 } from '#lib/server/journal-homework.ts';
 import {
@@ -106,6 +106,12 @@ export type AddWorksheetResult =
 const ASSESSMENT_TYPES = new Set(['assessment', 'exam']);
 
 const NOT_ADDED = 'La ligne n’a pas été ajoutée';
+
+/** Refus d'un ajout à une séance déjà pleine. */
+export const FULL_ENTRY = `Cette séance a déjà ${MAX_HOMEWORK_ITEMS} travaux à faire.`;
+
+/** Essais d'une écriture vérifiée quand une autre écriture passe entre-temps (L192). */
+const WRITE_ATTEMPTS = 3;
 
 // ============================================================================
 // FUNCTIONS — lecture (dialogue)
@@ -291,37 +297,18 @@ export async function addWorksheetToJournal(
 	const entry = await findOrCreateEntry(supabase, teacherId, classId, entryDate);
 	if (!entry) return { ok: false, status: 500, error: NOT_ADDED };
 
-	// 5. La liste de la séance, ligne neuve à la fin
-	let before: HomeworkItemInput[];
-	try {
-		before = (await getHomeworkForEntry(supabase, entry.id)).map((line) => ({
-			id: line.id,
-			content: line.content,
-			dueDate: line.dueDate,
-			choices: line.worksheetChoices
-		}));
-	} catch {
-		await undoEntry(supabase, entry);
-		return { ok: false, status: 500, error: NOT_ADDED };
-	}
-	if (before.length >= MAX_HOMEWORK_ITEMS) {
-		await undoEntry(supabase, entry);
-		return {
-			ok: false,
-			status: 400,
-			error: `Cette séance a déjà ${MAX_HOMEWORK_ITEMS} travaux à faire.`
-		};
-	}
+	// 5. Ligne neuve à la fin de la liste de la séance (écriture vérifiée, L192)
 	const newLine: HomeworkItemInput = {
 		content,
 		dueDate,
 		...(input.assignmentId ? { choices: { [worksheetId]: input.assignmentId } } : {})
 	};
-
-	const written = await writeList(supabase, classId, entry.id, [...before, newLine]);
-	if (!written.ok) {
+	const added = await appendLine(supabase, classId, entry.id, newLine);
+	if (!added.ok) {
 		await undoEntry(supabase, entry);
-		return { ok: false, status: 500, error: NOT_ADDED };
+		return added.reason === 'full'
+			? { ok: false, status: 400, error: FULL_ENTRY }
+			: { ok: false, status: 500, error: NOT_ADDED };
 	}
 
 	// 6. « L'ouvrir à la classe » EN DERNIER (une distribution activée ne s'efface plus)
@@ -333,15 +320,9 @@ export async function addWorksheetToJournal(
 			supabase
 		);
 		if (openError) {
-			// La liste d'avant, avec ce qu'elle retenait : la ligne neuve disparaît
-			const restored = await writeList(
-				supabase,
-				classId,
-				entry.id,
-				before,
-				written.payloads.slice(0, before.length)
-			);
-			if (!restored.ok) {
+			// La ligne neuve retirée, les autres (même ajoutées entre-temps) gardées
+			const removed = await removeLine(supabase, classId, entry.id, added.lineId);
+			if (!removed) {
 				// La ligne reste écrite : le dire, sinon le prof réessaie et la double
 				logger.error('[raccourci] Liste de la séance non remise après échec :', entry.id);
 				return {
@@ -424,6 +405,16 @@ export async function undoEntry(
 	entry: { id: string; created: boolean }
 ): Promise<void> {
 	if (!entry.created) return;
+	// Un autre ajout a pu écrire dans la séance entre-temps (L192) : l'effacer
+	// emporterait sa ligne. Une séance qui porte des travaux reste.
+	const { count, error: countError } = await supabase
+		.from('journal_entry_homework')
+		.select('id', { count: 'exact', head: true })
+		.eq('entry_id', entry.id);
+	if (countError || (count ?? 0) > 0) {
+		if (countError) logger.error('[raccourci] Séance créée non relue :', countError.message);
+		return;
+	}
 	// `.select()` : un refus RLS rend zéro ligne, sans erreur
 	const { data, error } = await supabase
 		.from('class_journal_entries')
@@ -435,52 +426,108 @@ export async function undoEntry(
 	}
 }
 
+/** Lignes de la séance, prêtes à réécrire : chacune garde son id et sa distribution. */
+async function readList(supabase: Sb, entryId: string): Promise<HomeworkItemInput[]> {
+	return (await getHomeworkForEntry(supabase, entryId)).map((line) => ({
+		id: line.id,
+		content: line.content,
+		dueDate: line.dueDate,
+		choices: line.worksheetChoices
+	}));
+}
+
+function idsOf(items: HomeworkItemInput[]): string[] {
+	return items.map((item) => item.id).filter((id): id is string => Boolean(id));
+}
+
 /**
- * Réécrit la liste de la séance. `payloads` : fiches retenues déjà calculées (remise de la
- * liste d'avant) ; sinon calculées ici.
+ * Réécrit la liste de la séance, seulement si ses lignes sont encore `expectedIds`.
+ * `conflict` : une autre écriture est passée depuis la lecture, rien n'est écrit.
  */
-export async function writeList(
+async function writeList(
 	supabase: Sb,
 	classId: string,
 	entryId: string,
 	items: HomeworkItemInput[],
-	payloads?: Awaited<ReturnType<typeof buildHomeworkWorksheets>>
-): Promise<
-	{ ok: true; payloads: Awaited<ReturnType<typeof buildHomeworkWorksheets>> } | { ok: false }
-> {
-	let worksheets = payloads;
-	if (!worksheets) {
+	expectedIds: string[]
+): Promise<{ ok: true; ids: string[] } | { ok: false; conflict: boolean }> {
+	let worksheets: Awaited<ReturnType<typeof buildHomeworkWorksheets>>;
+	try {
+		worksheets = await buildHomeworkWorksheets(supabase, classId, items);
+	} catch {
+		return { ok: false, conflict: false };
+	}
+	return setHomeworkForEntryChecked(
+		supabase,
+		entryId,
+		items.map((item, i) => ({ ...item, worksheets: worksheets[i] })),
+		expectedIds
+	);
+}
+
+/**
+ * Relit la liste, la transforme, la réécrit ; recommence si une autre écriture est passée
+ * entre la lecture et l'écriture (L192). `null` de `change` : rien à écrire.
+ */
+async function rewriteList(
+	supabase: Sb,
+	classId: string,
+	entryId: string,
+	change: (before: HomeworkItemInput[]) => HomeworkItemInput[] | null
+): Promise<{ ok: true; ids: string[] } | { ok: false }> {
+	for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
+		let before: HomeworkItemInput[];
 		try {
-			worksheets = await buildHomeworkWorksheets(supabase, classId, items);
+			before = await readList(supabase, entryId);
 		} catch {
 			return { ok: false };
 		}
+		const after = change(before);
+		if (after === null) return { ok: true, ids: idsOf(before) };
+		const written = await writeList(supabase, classId, entryId, after, idsOf(before));
+		if (written.ok) return written;
+		if (!written.conflict) return { ok: false };
 	}
-	const { error } = await setHomeworkForEntry(
-		supabase,
-		entryId,
-		items.map((item, i) => ({ ...item, worksheets: worksheets[i] }))
+	logger.error('[raccourci] Liste de la séance changée à chaque essai :', entryId);
+	return { ok: false };
+}
+
+/**
+ * Ajoute une ligne À LA FIN des travaux de la séance ; les autres gardent leur id
+ * (coches). Deux ajouts simultanés écrivent tous les deux leur ligne (L192).
+ */
+export async function appendLine(
+	supabase: Sb,
+	classId: string,
+	entryId: string,
+	line: HomeworkItemInput
+): Promise<{ ok: true; lineId: string } | { ok: false; reason: 'full' | 'error' }> {
+	let full = false;
+	const written = await rewriteList(supabase, classId, entryId, (before) => {
+		full = before.length >= MAX_HOMEWORK_ITEMS;
+		return full ? null : [...before, line];
+	});
+	if (full) return { ok: false, reason: 'full' };
+	if (!written.ok) return { ok: false, reason: 'error' };
+	const lineId = written.ids.at(-1);
+	return lineId ? { ok: true, lineId } : { ok: false, reason: 'error' };
+}
+
+/** Retire une ligne de la séance ; les autres, même écrites entre-temps, restent. */
+export async function removeLine(
+	supabase: Sb,
+	classId: string,
+	entryId: string,
+	lineId: string
+): Promise<boolean> {
+	const written = await rewriteList(supabase, classId, entryId, (before) =>
+		before.some((item) => item.id === lineId) ? before.filter((item) => item.id !== lineId) : null
 	);
-	return error ? { ok: false } : { ok: true, payloads: worksheets };
+	return written.ok;
 }
 
 /** Relit la séance et la réécrit telle quelle : chaque ligne retient sa distribution. */
 async function relinkEntry(supabase: Sb, classId: string, entryId: string): Promise<boolean> {
-	try {
-		const lines = await getHomeworkForEntry(supabase, entryId);
-		const written = await writeList(
-			supabase,
-			classId,
-			entryId,
-			lines.map((line) => ({
-				id: line.id,
-				content: line.content,
-				dueDate: line.dueDate,
-				choices: line.worksheetChoices
-			}))
-		);
-		return written.ok;
-	} catch {
-		return false;
-	}
+	const written = await rewriteList(supabase, classId, entryId, (before) => before);
+	return written.ok;
 }

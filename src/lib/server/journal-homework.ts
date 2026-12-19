@@ -246,6 +246,16 @@ export async function getHomeworkForEntry(
 	}));
 }
 
+/** Les lignes telles que les fonctions d'écriture de la base les attendent. */
+function toRpcItems(items: HomeworkItemInput[]) {
+	return items.map((item) => ({
+		...(item.id ? { id: item.id } : {}),
+		content: item.content,
+		due_date: item.dueDate ?? '',
+		worksheets: item.worksheets ?? []
+	}));
+}
+
 /**
  * Replace the whole list of homework for a session.
  *
@@ -260,12 +270,7 @@ export async function setHomeworkForEntry(
 ): Promise<{ error: Error | null }> {
 	const { error } = await supabase.rpc('set_journal_entry_homework', {
 		p_entry_id: entryId,
-		p_items: items.map((item) => ({
-			...(item.id ? { id: item.id } : {}),
-			content: item.content,
-			due_date: item.dueDate ?? '',
-			worksheets: item.worksheets ?? []
-		}))
+		p_items: toRpcItems(items)
 	});
 
 	if (error) {
@@ -274,6 +279,37 @@ export async function setHomeworkForEntry(
 	}
 
 	return { error: null };
+}
+
+/** Code SQL du refus « la liste a changé depuis sa lecture ». */
+const LIST_CHANGED = '40001';
+
+/**
+ * Comme `setHomeworkForEntry`, mais seulement si les lignes de la séance sont encore
+ * `expectedIds` (celles lues avant) : deux ajouts simultanés ne s'effacent plus (L192).
+ *
+ * `conflict` : la liste a changé entre-temps, rien n'est écrit ; relire et recommencer.
+ * `ids` : identifiants des lignes écrites, dans l'ordre de la liste.
+ */
+export async function setHomeworkForEntryChecked(
+	supabase: SupabaseClient<Database>,
+	entryId: string,
+	items: HomeworkItemInput[],
+	expectedIds: string[]
+): Promise<{ ok: true; ids: string[] } | { ok: false; conflict: boolean }> {
+	const { data, error } = await supabase.rpc('set_journal_entry_homework_checked', {
+		p_entry_id: entryId,
+		p_items: toRpcItems(items),
+		p_expected_ids: expectedIds
+	});
+
+	if (error) {
+		if (error.code === LIST_CHANGED) return { ok: false, conflict: true };
+		logger.error('[journal-homework] Écriture vérifiée des travaux impossible :', error.message);
+		return { ok: false, conflict: false };
+	}
+
+	return { ok: true, ids: (data ?? []).map((row) => row.id) };
 }
 
 /**
