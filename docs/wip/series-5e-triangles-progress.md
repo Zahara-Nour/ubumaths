@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : phase 0 du lot validée._
+_Mis à jour le 2026-12-19 : lot écrit, PR #4308 ouverte._
 
-- **État** : composition validée ; phase 0 validée (2026-12-19) · **Prochaine action** : écrire le lot
-  (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
-  rien · **Pièges** : 6bf0a792 porte `intent: proof` mais va
-  en Applications ; la 6e a déjà un chapitre Triangles complet, la 5e n'en reprend qu'une question par idée ·
-  **Worktree** : aucun (journal sur `main`).
+- **État** : lot écrit (33 modèles, specs vertes ; lot `triangles-erreurs-5` simulé), PR #4308 en CI ·
+  **Prochaine action** : après le merge, worktree `series-5e-triangles-rangement` ; David y crée les brouillons
+  (`create-questions --dir <worktree>/scripts/questions/5e-series-triangles --publier`), puis migration de
+  rangement `--nom 5_series_triangles` · **En attente de David** : rien tant que la CI tourne · **Pièges** :
+  `update-published-questions --lot triangles-erreurs-5 --publier` se lance depuis le dépôt principal une fois
+  mergé ; la tortue G1 et les étapes à ranger se voient dans l'aperçu admin, pas la page à cocher ·
+  **Worktree** : `ubumaths-wt-series-5e-triangles` (retiré par `pr:merger`).
 
 ---
 
@@ -221,3 +223,17 @@ David) :
 ### Réponse de David (2026-12-19)
 
 « oui » : phase 0 validée telle quelle.
+
+## Lot écrit (2026-12-19)
+
+- Générateur [`questions/series-5e-triangles.py`](questions/series-5e-triangles.py) (sur la branche du lot) :
+  33 modèles, 33/33 `question:specs` en code 0, sans avertissement ; 3 739 tirages vérifiés. Coïncidence corrigée :
+  P5 v1, « hauteur totale » = « sans ÷ 2 » quand l = t, écarté (`l!=t`).
+- Figures regardées sur la page à cocher (Chromium) : mesures posées sur les arcs (`fig_para`) écartées ; codage
+  du milieu caché par H dans la carte médiane, hauteur déplacée ; façade v1, cote verticale de la hauteur totale.
+  Tortue G1 vue dans l'aperçu admin, 0 erreur de console.
+- Erreurs des publiés : [`questions/series-5e-triangles-erreurs.py`](questions/series-5e-triangles-erreurs.py),
+  84 erreurs, 9 365 tirages ; une garde de plus que la phase 0 : 6bf0a792 v1, « s recopié » = « 180 − s » pour
+  s = 90, gardée (`s!=90`). Contrôle par script : seuls `expectedErrors`, specs ajoutées et `intent` changent.
+  Simulation contre la prod : specs rouges sur le contenu actuel, vertes sur les fichiers.
+- Simulation `create-questions` contre la prod : 33 à créer. Essai local : 33 brouillons. PR #4308.
