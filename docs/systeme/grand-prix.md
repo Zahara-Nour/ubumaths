@@ -17,8 +17,11 @@ couvre:
   - e2e/verifs/grand-prix.spec.ts
   - e2e/verifs/grand-prix-b3.spec.ts
   - e2e/verifs/grand-prix-dashboard.spec.ts
+  - e2e/verifs/grand-prix-demo.spec.ts
+  - e2e/verifs/helpers/sons-grand-prix.ts
+  - 'src/routes/(protected)/dev/grand-prix-demo/**'
   - 'static/sounds/grand-prix/**'
-verifie: 2026-12-18
+verifie: 2026-12-19
 ---
 
 # Le Grand Prix de Phynances — course de chevaux en classe
@@ -406,6 +409,45 @@ la hauteur, à la place de l'ancien ciel ; chrono et « Grand Prix » sur le toi
 - **Moins de mouvement** demandé : foule immobile, sans flashs ni confettis ; une bulle reste
   affichée jusqu'à la suivante.
 
+## Mise en scène du tableau
+
+Commentaire du speaker, compte à rebours, galop des chevaux, foule, son et fête de l'arrivée
+vivent dans **`src/lib/grand-prix/race-board-show.svelte.ts`** (classe `RaceBoardShow`, testée),
+commun au vrai tableau et à la démonstration : les deux pages ne disent que ce qui arrive
+(`start`, `stride`, `finish`) ; l'état de la course (écuries, foulées, statut) reste à elles.
+
+## Démonstration sans élèves
+
+Phase 0 validée par David le 2026-12-19 (chantier `grand-prix-demo`). **`/dev/grand-prix-demo`**
+(mise au point : admin, ou prof en mode administration ; donc aussi en prod, pour essayer le vrai
+projecteur) montre le vrai tableau (`RaceLobby`, `RaceTrack`, `RacePodium`, même mise en scène,
+même bouton « Son »), piloté par des **élèves imaginaires**. **Rien en base**, aucun compte
+d'élève, aucune requête vers l'API du Grand Prix, aucune question.
+
+- **Réglages** : « Par écuries » (2 à 6 écuries, 4 par défaut ; 2 à 35 élèves, 25 par défaut) ou
+  « Individuelle » (2 à 8 élèves, 8 par défaut, comme la vraie course) ; longueur (vraies lignes
+  d'arrivée) ; issue « Au hasard », « Arrivée serrée », « Une écurie écrase la course ». Changer un
+  réglage vide la salle d'attente.
+- **Durée** : le gagnant franchit la ligne en 1 min 30, 2 min 30 ou 4 min (courte, normale,
+  longue), quel que soit le nombre d'élèves : ce sont les élèves imaginaires qui répondent plus
+  ou moins vite.
+- **Déroulé** : « Faire entrer les élèves » (ils arrivent un par un en 6 s, dans l'écurie la moins
+  remplie ou un couloir libre, comme `grand_prix_join` ; le clic débloque aussi le son) →
+  « Donner le départ » → chacun répond à son rythme, avec des pauses → arrivée (fête,
+  photo-finish, podium) → « Rejouer ». Pendant la course : « Accélérer ×4 » (après le 3-2-1 ; le
+  chrono aussi) et « Arrêter la course » (sans confirmation ; le cheval en tête gagne, comme en
+  vrai). Pas d'« Abandonner ». Le podium remplace les boutons des questions par « Rejouer »
+  (`RacePodium`, prop `actions`).
+- **Erreurs** : un élève imaginaire se trompe de temps en temps et perd le trébuchement
+  (`STUMBLE_SECONDS`) ; le tableau ne le montre pas, son cheval avance seulement moins vite, comme
+  au vrai tableau (une erreur n'est jamais annoncée).
+- **Issues** : au hasard, l'écurie la plus rapide gagne et les autres finissent à la part de piste
+  que leur rythme leur donne ; arrivée serrée, les deux plus rapides au coude à coude, le second
+  à une foulée de la ligne ; écrasement, les autres n'ont pas fait les deux tiers.
+- **Code affiché** : `DEMO`, qui ne peut pas être celui d'une vraie course (le « O » n'est pas
+  dans l'alphabet des codes) ; le QR mène à un code refusé.
+- **Simulateur** : `src/lib/grand-prix/demo.ts` (pur, testé).
+
 ## Annonces
 
 `announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`, par
@@ -461,6 +503,9 @@ posé sur Web Audio y relève les sons joués, reconnus à la durée de leur fic
 survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale) ;
 `e2e/verifs/grand-prix-dashboard.spec.ts` : boutons du tableau de bord prof (séries récentes en
 premier, recherche, classe déjà choisie, course ouverte rejointe, Czar bloqué par la course).
+`e2e/verifs/grand-prix-demo.spec.ts` : la démonstration (écuries, individuelle serrée, arrêt,
+sons, aucune requête vers l'API ; captures `.captures/verifs/grand-prix-demo/`) ; l'espion des
+sons est commun (`e2e/verifs/helpers/sons-grand-prix.ts`).
 Lancement du tableau de bord : `src/lib/class-game/__tests__/launcher.test.ts`,
 `src/lib/server/class-game/__tests__/launch-context.test.ts`,
 `src/routes/api/teacher/classes/[classId]/class-game/__tests__/server.test.ts`.
