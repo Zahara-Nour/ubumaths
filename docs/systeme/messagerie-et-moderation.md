@@ -160,9 +160,6 @@ n'y entre pas, même si le site le laisserait supprimer n'importe quel message d
 
 - **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
   amitiés ne s'ouvrent qu'en tapant leur adresse.
-- **L'en-tête de la page « Modération »** est sans accents (« Moderation », « Gerez les
-  avertissements eleves… »), répète le titre plus bas, et la liste des signalements a une colonne
-  « Status » en anglais (V304).
 - **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
 - **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
   l'admin, que le site refuse ensuite de supprimer (V283).

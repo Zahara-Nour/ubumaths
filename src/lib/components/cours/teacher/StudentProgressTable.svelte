@@ -103,11 +103,11 @@
 		<div class="flex items-center justify-between">
 			<div class="flex items-center gap-2">
 				<Users class="h-5 w-5 text-primary" />
-				<Card.Title>Progression des eleves</Card.Title>
+				<Card.Title>Progression des élèves</Card.Title>
 			</div>
 			<div class="flex items-center gap-4 text-sm">
 				<span class="text-muted-foreground">
-					{students.length} eleve{students.length > 1 ? 's' : ''}
+					{students.length} élève{students.length > 1 ? 's' : ''}
 				</span>
 				<span class={cn('font-medium', getPercentColor(overallCompletion))}>
 					{overallCompletion}% global
@@ -118,17 +118,17 @@
 
 	<Card.Content>
 		{#if students.length === 0}
-			<p class="py-6 text-center text-sm text-muted-foreground">Aucun eleve dans cette classe.</p>
+			<p class="py-6 text-center text-sm text-muted-foreground">Aucun élève dans cette classe.</p>
 		{:else if checklistItems.length === 0}
 			<p class="py-6 text-center text-sm text-muted-foreground">
-				Aucun objectif defini pour ce chapitre.
+				Aucun objectif défini pour ce chapitre.
 			</p>
 		{:else}
 			<div class="overflow-x-auto">
 				<Table.Root>
 					<Table.Header>
 						<Table.Row>
-							<Table.Head class="sticky left-0 z-10 min-w-[150px] bg-card">Eleve</Table.Head>
+							<Table.Head class="sticky left-0 z-10 min-w-[150px] bg-card">Élève</Table.Head>
 							{#each sortedItems as item (item.id)}
 								<Table.Head class="min-w-[80px] text-center">
 									<div class="flex flex-col items-center gap-1">
@@ -198,13 +198,13 @@
 					<div class="rounded-full bg-green-100 p-1 dark:bg-green-900/30">
 						<Check class="h-3 w-3 text-green-600 dark:text-green-400" />
 					</div>
-					<span>Complete</span>
+					<span>Complété</span>
 				</div>
 				<div class="flex items-center gap-2">
 					<div class="rounded-full bg-muted p-1">
 						<X class="h-3 w-3 text-muted-foreground/50" />
 					</div>
-					<span>Non complete</span>
+					<span>Non complété</span>
 				</div>
 			</div>
 		{/if}

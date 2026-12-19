@@ -196,7 +196,7 @@ les siennes.
   l'appli.
 - Quelques libellés à reprendre : onglets « Publiées » / « Archivées » au féminin alors que la carte
   dit « Archivé » ; majuscules en trop (« Assignations Actuelles », « Détails des Résultats »,
-  « En Attente ») ; « Étudiants » dans l'interrupteur du mode test, là où le reste dit « élèves ».
+  « En Attente »).
 - Un élève **nommé** dans un contrôle le garde s'il quitte sa classe : le prof doit retirer
   l'assignation à la main.
 - Les élèves **sans classe** ne peuvent pas recevoir de contrôle.

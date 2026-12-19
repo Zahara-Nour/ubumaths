@@ -72,7 +72,7 @@
 	<div class="space-y-2">
 		<div class="flex items-center gap-3">
 			<ShieldAlert class="h-8 w-8 text-primary" />
-			<h1 class="text-3xl font-bold tracking-tight">Modération</h1>
+			<h1 class="text-3xl font-bold tracking-tight">Gestion</h1>
 		</div>
 		<p class="text-muted-foreground">
 			Gérez les signalements, les restrictions des utilisateurs et consultez l'historique des

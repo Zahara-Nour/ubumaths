@@ -648,7 +648,7 @@
 									href="/dashboard/teacher/cahier-texte?class={classItem.id}"
 								>
 									<BookOpen class="mr-2 h-4 w-4" />
-									Cahier de Texte
+									Cahier de texte
 								</Button>
 								<Button
 									variant="outline"

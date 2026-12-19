@@ -66,7 +66,7 @@ Corvées ») :
 
 1. « Nouvelle Corvée ». En haut, « Import LaTeX » reprend un exercice écrit en LaTeX (l'énoncé, et
    la solution si le fichier la sépare).
-2. Carte « Metadonnees » : titre (et « Titre en anglais »), source, catégorie (Automatisme,
+2. Carte « Métadonnées » : titre (et « Titre en anglais »), source, catégorie (Automatisme,
    Application, Adaptation, Recherche, Tâche complexe, Situation-problème, Challenge, Mission,
    Synthèse), thème, tags, niveaux, et les cases « Corvée publique » et « Afficher sur Google ».
 3. Carte « Niveaux de guidage » : un onglet par niveau (« Guidée » d'abord) ; « + » en ajoute un
@@ -168,7 +168,7 @@ toutes leurs versions) et les restaurer.
   « Donner », « Assigner », « assignation » pour le même geste ; « Galopins » et « élèves » sur la
   même page ; « Solution » et « correction » ; « Aides (hints) » ; « Theme » au lieu de notion ;
   « Complété » chez l'élève, « terminé » chez le prof. Tutoiement et vouvoiement mêlés, beaucoup de
-  textes sans accents (« Metadonnees », « Variables partagees »…), des mots anglais sur la page
+  textes sans accents hors du formulaire (« Variables propres a cette variation »…), des mots anglais sur la page
   publique (« Rookie / Scout / Boss », « Seed »), et « Token invalide » quand un lien de partage
   ne marche plus.
 - **Le mode des valeurs tirées** (mêmes nombres pour tous, par élève, ou à la demande) ne se règle

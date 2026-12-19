@@ -48,17 +48,17 @@ Lecture facilitée. Une **pastille** compte les messages non lus et, chez le pro
 cartes VIP en attente. Sur ordinateur, la cloche des notifications est dans la barre. En bas, sous un trait,
 « Mon Blason » et « Quitter le Royaume » (la déconnexion).
 
-- **Élève** : Mon Cabinet (l'accueil), Mes cours, Ma progression, Mon travail, Cahier de textes,
+- **Élève** : Mon Cabinet (l'accueil), Mes cours, Ma progression, Mon travail, Cahier de texte,
   Carnet de liaison (ce que reçoivent ses parents), Messages, Conjurés (les amis), Chat, le Marché
   Polonais quand il est ouvert, La Chatterie, la Trappe à Trésors (l'inventaire), Mes
   Signalements.
-- **Prof** : Mon Cabinet, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus,
+- **Prof** : Accueil, Classes, Mes cours, Cahier de texte, Programme, Avancement, Mes contenus,
   Aide à l'écriture, Recherche, Observations, Export des compétences, Séries, Contrôles en ligne,
   Mes exercices Python, Mes exercices Blocs, Figures, Récompenses, Modération, Messages, Conjurés,
   Chat, Administration : vingt-deux entrées, la barre défile.
-- **Admin** : Mon Cabinet, Administration, puis les pages de l'admin : écoles, cours particuliers,
+- **Admin** : Accueil, Administration, puis les pages de l'admin : écoles, cours particuliers,
   utilisateurs, classes, questions, cartes VIP, signalements, « Suivi du site » (le kanban),
-  tâches planifiées, Documentation, Intégrité des données, « Debug » (les pages de démonstration)
+  tâches planifiées, Documentation, Intégrité des données, « Débogage » (les pages de démonstration)
   et réglages.
 
 L'entrée de la page ouverte est **surlignée**. Une rubrique à onglets (Mes contenus, Récompenses,
@@ -90,7 +90,7 @@ titre, qui mène toujours à la même page parente.
 **L'accueil du prof** (« Espace enseignant ») sert pendant le cours :
 
 - la **période** en cours (trimestre, semestre…), en haut à droite ;
-- le choix de la **classe** (le bloc s'intitule « Ma Bataillon ») : une liste pour choisir la classe et un bouton **« Auto-détecter »**, qui
+- le choix de la **classe** (le bloc s'intitule « Mon Bataillon ») : une liste (`MySelect`) pour choisir la classe et un bouton **« Auto-détecter »**, qui
   trouve la classe d'après l'emploi du temps, le jour et l'heure. Le week-end, sans emploi du
   temps ou sans cours à cette heure, il le dit ;
 - une fois la classe choisie, la **roue de la fortune** (tirer un élève au sort ; grisée tant que
@@ -102,7 +102,7 @@ titre, qui mène toujours à la même page parente.
   d'avertissements applique la sanction graduée : trois gidouilles en moins, sinon une carte VIP
   retirée au hasard, sinon un avertissement. Une petite icône à côté du nom
   ouvre l'historique de ses récompenses (voir la doc des jeux et de l'économie) ;
-- un accès aux **paquets de révision** (« Gérer les decks »).
+- un accès aux **paquets de révision espacée** (« Gérer les paquets »).
 
 **L'accueil de l'admin** surveille la santé du site : état critique, activité des utilisateurs,
 performances et erreurs, contenus et activité des dernières 24 heures, tâches de fond. Un bouton
@@ -149,12 +149,6 @@ performances et erreurs, contenus et activité des dernières 24 heures, tâches
 
 ### Ce qu'on pourrait améliorer
 
-- **Vocabulaire de l'écran** : la barre de l'admin est en partie en anglais (« Schools »,
-  « Users », « VIP Cards », « Bug Reports », « CRON Jobs », « Settings », « Debug ») ; la première
-  entrée s'appelle « Mon Cabinet » aussi chez le prof et l'admin, dont l'espace porte un autre
-  nom ; « Mode Test » affiche « Étudiants réels » et « Étudiants de test » ; l'accueil du prof
-  dit « Ma Bataillon » et parle de « Decks SRS » et d'« Actions Rapides », celui de l'admin d'« Auto-refresh (2 min) »
-  (V303).
 - **La classe choisie ne suit pas le prof d'un ordinateur à l'autre** : elle est retenue dans le
   navigateur ; la retenir dans le compte, comme le « Mode Test », serait à décider.
 
@@ -202,7 +196,7 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
 
 - **Les liens dépendent du rôle de navigation** : `admin` si le profil est admin ou si une
   élévation admin est active (`adminElevation`, voir [auth.md](auth.md)), sinon le rôle du profil.
-- **Élève** : accueil, Mes cours, Ma progression, Mon travail, Cahier de textes, Carnet de liaison
+- **Élève** : accueil, Mes cours, Ma progression, Mon travail, Cahier de texte, Carnet de liaison
   (ce que reçoivent ses parents, toujours visible, ADR 0040), Messages (messagerie privée `/messages` ; pastille : messages non lus), amis, Chat, le
   marché s'il est ouvert, la Chatterie (Mathoux, [mathoux.md](mathoux.md)), inventaire, Mes
   Signalements.

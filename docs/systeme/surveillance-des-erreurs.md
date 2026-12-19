@@ -50,7 +50,7 @@ puis les efface.
 
 <!-- capture: /dashboard/admin/errors compte=admin -->
 
-![« Monitoring des Erreurs » : les chiffres du jour, les filtres, et les erreurs regroupées, la plus fréquente d'abord](images/surveillance-erreurs-admin.webp)
+![« Suivi des erreurs » : les chiffres du jour, les filtres, et les erreurs regroupées, la plus fréquente d'abord](images/surveillance-erreurs-admin.webp)
 
 **2. Les signalements, écrits par les utilisateurs.** Un bouton rond avec un insecte, en bas à
 droite du tableau de bord, ouvre « Signaler un problème » : type de problème (bug technique, erreur
@@ -92,13 +92,13 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
 
 **L'admin** :
 
-- **Lire les erreurs** : « Monitoring des Erreurs ». En haut, les chiffres des dernières 24 h ;
+- **Lire les erreurs** : « Suivi des erreurs ». En haut, les chiffres des dernières 24 h ;
   puis des filtres (type, gravité, résolue ou non, recherche dans le message) ; puis les erreurs,
   regroupées, la plus fréquente d'abord. « Voir détails » ouvre une erreur ; on la marque
   **résolue**, avec une note. « Marquer tous comme résolus » résout toutes les erreurs non
   résolues qui répondent aux filtres ; « Supprimer les erreurs résolues » efface **toutes** les
   erreurs résolues, quels que soient les filtres.
-- **Traiter les signalements** : « Rapports de bugs » (menu « Bug Reports »). Un clic sur un
+- **Traiter les signalements** : « Rapports de bugs » (menu « Signalements de bugs »). Un clic sur un
   rapport l'ouvre : description, capture, informations techniques, et **les erreurs que son auteur
   a eues dans les 5 minutes d'avant**, retrouvées dans le journal. On y change le statut et on
   écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
@@ -143,10 +143,9 @@ Le prof passé en mode administration a les mêmes pages.
 
 ### Ce qu'on pourrait améliorer
 
-- **Des libellés en anglais** sur les deux pages de l'admin : « Monitoring des Erreurs »,
-  « warning », « error », « Client JS », et la gravité des rapports écrite « High », « Low »
-  alors que Chiphre a les mots français (écart V321) ; le menu dit « Bug Reports » (écart V303) ;
-  la carte « Configuration » parle de « FAB » et de « freezes ».
+- **La carte « Configuration »** parle encore de « FAB » et de « freezes ». Les gravités, les
+  types d'erreur côté navigateur (« Navigateur (JS) ») et les titres sont en français depuis le lot
+  `libelles-prof` (V321, V303).
 - **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
   décider).
 - Le lien de l'accord des parents n'est pas masqué dans le journal, comme le sont ceux du carnet

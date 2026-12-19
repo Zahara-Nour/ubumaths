@@ -30,7 +30,7 @@
 	// Items for MySelect dropdowns
 	const typeItems = [
 		{ value: 'all', label: 'Tous types' },
-		{ value: 'client_js', label: 'Client JS' },
+		{ value: 'client_js', label: 'Navigateur (JS)' },
 		{ value: 'server_api', label: 'Server API' },
 		{ value: 'server_load', label: 'Server Load' },
 		{ value: 'server_action', label: 'Server Action' },
@@ -241,7 +241,7 @@
 	// Get error type display name
 	function getErrorTypeName(type: string): string {
 		const types: Record<string, string> = {
-			client_js: 'Client JS',
+			client_js: 'Navigateur (JS)',
 			server_api: 'Server API',
 			server_load: 'Server Load',
 			server_action: 'Server Action',
@@ -256,7 +256,7 @@
 <div class="container mx-auto py-8">
 	<!-- Header -->
 	<div class="mb-8">
-		<h1 class="mb-2 text-3xl font-bold">Monitoring des Erreurs</h1>
+		<h1 class="mb-2 text-3xl font-bold">Suivi des erreurs</h1>
 		<p class="text-muted-foreground">Surveillance et gestion des erreurs de l'application</p>
 	</div>
 
@@ -546,7 +546,8 @@
 								<div class="flex-1">
 									<div class="mb-2 flex items-center gap-2">
 										<Badge variant={getSeverityVariant(occurrence.severity)}>
-											{occurrence.severity}
+											{severityItems.find((item) => item.value === occurrence.severity)?.label ??
+												occurrence.severity}
 										</Badge>
 										<Badge variant="outline">{getErrorTypeName(occurrence.error_type)}</Badge>
 										{#if occurrence.is_resolved}

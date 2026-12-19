@@ -23,6 +23,27 @@ export const CRON_JOB_TRIGGER_PATHS: Readonly<Record<string, string>> = {
 	daily_summaries: 'rpc:run_daily_summaries'
 };
 
+/** Libellés français des tâches connues (page admin, V329). */
+const CRON_JOB_LABELS: Readonly<Record<string, string>> = {
+	auto_select_daily_riddle: 'Énigme du jour',
+	deleted_account_files: 'Fichiers des comptes supprimés',
+	carnet_de_liaison: 'Carnet de liaison',
+	private_lesson_invitations_purge: 'Purge des invitations aux cours particuliers',
+	bug_reports_retention: 'Purge des anciens signalements de bugs',
+	cleanup_all: 'Nettoyage général',
+	cleanup_stale_trades: 'Nettoyage des échanges abandonnés',
+	recalculate_minesweeper_ref_times: 'Temps de référence du démineur',
+	cleanup_stuck_job_runs: 'Nettoyage des passages bloqués',
+	weekly_best_bonuses: 'Bonus des meilleurs de la semaine',
+	weekly_rewards: 'Récompenses de la semaine',
+	daily_summaries: 'Résumés du jour'
+};
+
+/** Libellé d'une tâche ; une tâche inconnue garde son nom technique, tel quel. */
+export function cronJobLabel(jobName: string): string {
+	return CRON_JOB_LABELS[jobName] ?? jobName;
+}
+
 /** Statuts d'un passage comptés comme des échecs (page admin, tableau de bord). */
 const FAILURE_STATUSES: readonly string[] = ['failed', 'timeout', 'partial'];
 

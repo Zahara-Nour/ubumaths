@@ -30,8 +30,8 @@
 </script>
 
 <GroupedRouteLayout
-	title="Moderation"
-	description="Gerez les avertissements eleves et les signalements de messages"
+	title="Modération"
+	description="Gérez les avertissements des élèves et les signalements de messages"
 	{tabs}
 >
 	{@render children()}
