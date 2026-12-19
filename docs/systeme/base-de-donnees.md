@@ -446,7 +446,13 @@ _Vérifié le 2026-12-08._
   - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
     (page « Donner ») compte les élèves ciblés par exercice, et non par `assignment_id` : un
     « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
-    seuls les marquages rattachés à elle.
+    seuls les marquages rattachés à elle. `assignment_id` ne peut viser qu'une affectation du même
+    exercice qui vise l'élève (lui, une de ses classes, ou publique) : déclencheur SECURITY DEFINER
+    `check_completion_assignment_targets_student`, 23514 sinon, quand le rattachement, l'exercice ou l'élève de la ligne change (L223,
+    `20261219162941`).
+  - `exercises.search_text` : colonne générée, titre et source repliés par `search_fold`
+    (minuscules, sans accents ; IMMUTABLE, translittération à la main comme `tag_slug`), cherchée
+    par `ilike` depuis la banque (L222, `20261219162725`).
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`
@@ -1363,7 +1369,9 @@ expirée (`polonais_invitation_closed`), une seconde invitation ouverte (`polona
 et une 4e partie en cours (`polonais_too_many_duels`), comptée pour l'élève **et**, quand il rejoint, pour le créateur. L'arrivée du joueur 1 démarre la partie dans la même transaction (`polonais_duel_start_on_join`) ; l'élève, la partie, la place et l'école d'une ligne ne changent plus ensuite, même par le serveur (`polonais_duel_identity_frozen`). Fonctions réservées à service_role :
 `polonais_duels_settle(ids)` termine les parties sans coup depuis 5 minutes (perd celui qui devait
 jouer ; la garde l'appelle avant de compter) et `polonais_duels_purge()` efface les parties finies
-depuis 30 jours et les invitations expirées. Question d'accès tranchée par David le 2026-12-19.
+depuis 30 jours et les invitations expirées, chaque nuit : étape 6 de `run_cleanup_all`, migration
+`20261219155650` ; run noté `failed` si elle échoue. Question d'accès tranchée par David le
+2026-12-19. Le serveur du duel : [jeux-et-economie.md](jeux-et-economie.md#le-polonais-masqué).
 
 _Vérifié le 2026-12-08._
 

@@ -165,23 +165,23 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 
 `/series-chapitre 5` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
 
-| #   | Chapitre                              | Séries                                       | Chantier                     |
-| --- | ------------------------------------- | -------------------------------------------- | ---------------------------- |
-| 1   | Priorités opératoires                 | ✅ 20 séries, `5-priorites-operatoires.json` | `series-5e-priorites`        |
-| 2   | Nombres relatifs                      | ✅ 16 séries, `5-nombres-relatifs.json`      | `series-5e-relatifs`         |
-| 3   | Symétrie centrale                     | ✅ 16 séries, `5-symetrie-centrale.json`     | `series-5e-symetrie`         |
-| 4   | Addition et soustraction des relatifs | ✅ 17 séries, `5-relatifs-calculs.json`      | `series-5e-relatifs-calculs` |
-| 5   | Multiples et diviseurs                | à faire                                      | `series-5e-multiples`        |
-| 6   | Triangles                             | à faire                                      | `series-5e-triangles`        |
-| 7   | Fractions                             | à faire                                      | `series-5e-fractions`        |
-| 8   | Proportionnalité et pourcentages      | à faire                                      | `series-5e-proportionnalite` |
-| 9   | Parallélogrammes                      | à faire                                      | `series-5e-parallelogrammes` |
-| 10  | Carrés et cubes                       | à faire                                      | `series-5e-puissances`       |
-| 11  | Calcul littéral                       | à faire                                      | `series-5e-calcul-litteral`  |
-| 12  | Statistiques et probabilités          | à faire                                      | `series-5e-statistiques`     |
-| 13  | Équations                             | à faire                                      | `series-5e-equations`        |
-| 14  | Notion de fonction                    | à faire                                      | `series-5e-fonctions`        |
-| 15  | Volumes                               | à faire                                      | `series-5e-volumes`          |
+| #   | Chapitre                              | Séries                                        | Chantier                     |
+| --- | ------------------------------------- | --------------------------------------------- | ---------------------------- |
+| 1   | Priorités opératoires                 | ✅ 20 séries, `5-priorites-operatoires.json`  | `series-5e-priorites`        |
+| 2   | Nombres relatifs                      | ✅ 16 séries, `5-nombres-relatifs.json`       | `series-5e-relatifs`         |
+| 3   | Symétrie centrale                     | ✅ 16 séries, `5-symetrie-centrale.json`      | `series-5e-symetrie`         |
+| 4   | Addition et soustraction des relatifs | ✅ 17 séries, `5-relatifs-calculs.json`       | `series-5e-relatifs-calculs` |
+| 5   | Multiples et diviseurs                | ✅ 13 séries, `5-multiples-et-diviseurs.json` | `series-5e-multiples`        |
+| 6   | Triangles                             | à faire                                       | `series-5e-triangles`        |
+| 7   | Fractions                             | à faire                                       | `series-5e-fractions`        |
+| 8   | Proportionnalité et pourcentages      | à faire                                       | `series-5e-proportionnalite` |
+| 9   | Parallélogrammes                      | à faire                                       | `series-5e-parallelogrammes` |
+| 10  | Carrés et cubes                       | à faire                                       | `series-5e-puissances`       |
+| 11  | Calcul littéral                       | à faire                                       | `series-5e-calcul-litteral`  |
+| 12  | Statistiques et probabilités          | à faire                                       | `series-5e-statistiques`     |
+| 13  | Équations                             | à faire                                       | `series-5e-equations`        |
+| 14  | Notion de fonction                    | à faire                                       | `series-5e-fonctions`        |
+| 15  | Volumes                               | à faire                                       | `series-5e-volumes`          |
 
 ## Préparations à revoir
 
@@ -193,3 +193,4 @@ Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs 
 | 2. Nombres relatifs (2026-12-18)                      | « Repérer et comparer des décimaux en 6e » : 85bd1a70 ×2, ef73bd99, a1b46489 ×2 (v0, v2), 92db5823, 6dba93c8 (v1), 03c5df14 (v0), a434bd68 (CM1)                 | rien : les prérequis de 6e et CM existent (comparer, ranger, droite graduée, repère du premier quart)                                                                   |
 | 3. Symétrie centrale (2026-12-19)                     | « Symétrie axiale et angles en 6e » : d5e7c9f6, 4855cf55, 9e83ea34 (v0), ec5f54a1, e9b966de ×2 (v0, v2), a12524c2, 9afeabba, c8741112 ×2 (v1, v2), 816e2b9a (v1) | rien : les prérequis de 6e existent (symétrique par rapport à une droite, ce que conserve la symétrie axiale, angles adjacents, opposés par le sommet, supplémentaires) |
 | 4. Addition et soustraction des relatifs (2026-12-19) | « Additionner et soustraire des décimaux en 6e » : e5f7989a (carte), a8565b30 ×2, b586bdf8 ×2 (v0, v1), 4b0b03b7 ×2 (v0, v1), 7d57fb3b, 6a16303a, 6661b9ae (CM2) | rien : les prérequis de 6e et CM2 existent (poser, additionner, soustraire des décimaux, addition à trou)                                                               |
+| 5. Multiples et diviseurs (2026-12-19)                | « Multiples, diviseurs et division euclidienne en CM et en 6e » : 5dbcc8dd (v0), 6dbea912 (v0), 16056d25, d6e49340, 58cf29a1 (CM1), c04b78f8 ×2 (v0, v1) (6e)    | rien : les prérequis de CM et de 6e existent ; aucun Cours de CM sur multiple et diviseur (les cartes de 5e `66a5e797`, `08b91440` ouvrent le bloc)                     |

@@ -14,6 +14,11 @@ verifie: 2026-12-08
 
 # Carnet de liaison
 
+> Écrite au fil du chantier `partage-parents` (PR #2718, #2724, #2731, #2736, #2737,
+> novembre 2026), versée à sa fin. Revérifiée en entier le 2026-12-08 (`verifie:`). Décision :
+> [ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md). Registre RGPD : fiche T9 de
+> [registre-traitements.md](conformite/registre-traitements.md).
+
 ## En clair
 
 ### Ce que ça fait
@@ -121,11 +126,6 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   courriels dans la semaine**.
 - Le prof n'a **pas de liste des courriels partis** ; l'historique est effacé au bout d'**un an**.
 - Plus tard, avec l'offre payante : les notes, un compte parent.
-
-> Écrite au fil du chantier `partage-parents` (PR #2718, #2724, #2731, #2736, #2737,
-> novembre 2026), versée à sa fin. Revérifiée en entier le 2026-12-08 (`verifie:`). Décision :
-> [ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md). Registre RGPD : fiche T9 de
-> [registre-traitements.md](conformite/registre-traitements.md).
 
 ## À quoi ça sert
 

@@ -4,6 +4,7 @@ import { requireRole } from '#lib/server/middleware/auth.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import { getTeacherExercises } from '#lib/server/exercises.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { exerciseSearchSchema } from '#lib/server/validation/exercises.ts';
 
 const logger = createServerLogger('api/teacher/exercises/+server');
 
@@ -29,12 +30,16 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 	const { user } = await requireRole(locals, 'teacher');
 	const { supabase } = locals;
 
+	// Hors du try : un 400 ne doit pas devenir un 500
+	const searchParse = exerciseSearchSchema.safeParse(url.searchParams.get('search') ?? '');
+	if (!searchParse.success) throw error(400, 'Recherche invalide');
+	const search = searchParse.data;
+
 	try {
 		// Parse query parameters
 		const difficulty = url.searchParams.get('difficulty');
 		const tags = url.searchParams.get('tags')?.split(',').filter(Boolean);
 		const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
-		const search = url.searchParams.get('search') || '';
 		const unranked = url.searchParams.get('non_rangees') === '1';
 		const page = parseInt(url.searchParams.get('page') || '1');
 		const limit = parseInt(url.searchParams.get('limit') || '50');
