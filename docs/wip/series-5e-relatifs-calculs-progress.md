@@ -4,11 +4,10 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher créée · **Prochaine
-  action** : après le « oui » de David, phase 0 du lot (21 modèles neufs) et des erreurs prévues (12 publiés repris) ·
-  **En attente de David** : les trois questions de « Découpage et composition » · **Pièges en cours** : 0 chapitre de
-  classe lié ; 6 modèles de 4e sur ces nœuds, non empruntés (niveau suivant) · **Worktree / branche** : aucun (ouvert
-  au premier fichier hors `docs/`).
+- **État** : composition validée (2026-12-19) ; phases 0 du lot (21 neufs) et des erreurs prévues (12 repris)
+  proposées · **Prochaine action** : au « oui », worktree `series-5e-relatifs-calculs`, générateurs, specs, simulation
+  · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié ; 0b491d0e v1 tire des
+  écarts négatifs (correction dans le lot) · **Worktree / branche** : aucun.
 
 ---
 
@@ -68,3 +67,143 @@ en décimaux, 2 Problèmes (solde d'un compte, dates avant notre ère). Chaque g
    Recommandation : oui.
 3. Erreurs prévues des 12 modèles publiés repris qui n'en ont pas (11 du bloc + 6661b9ae de la Préparation) : dans ce
    chantier, phase 0 à part ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« oui », en réponse au message qui reprenait la composition et les trois recommandations : composition validée ;
+**2. oui** (`niveauxPreparation: ["6", "CM2"]`) ; **3. oui** (erreurs prévues des 12 modèles repris dans ce chantier,
+phase 0 à part).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+21 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (vérifié en
+prod : 5-018, 5-019 sur « sommes » ; 5-020 sur « différences » ; 5-021 à 5-023 sur « sommes algébriques » ; 5-024 sur
+la notion « Relatifs : calculs »). Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non
+évaluable) et 3 vrai/faux ; **Méthodes** = choix **simple**, sans calcul, ou étapes à ranger ; Applications et
+Problèmes à saisie. Chaque variation a un coup de pouce. Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
+(`Calcule.`, `Complète.`), formules dans la ligne (`$$…$$` seule ou en fin de phrase). Décimaux à une ou deux
+décimales, tirés distincts ; aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : aucun pris. Erreurs
+prévues : trois par case à saisie (moins quand une autre ne serait pas une vraie erreur d'élève, dit au modèle),
+parcourues par script sur tous les tirages (aucune égale à la réponse, aucune égale à une autre de la case ; sinon garde
+`{{if}}`). Les choix n'en reçoivent pas : le piège de chaque option va dans la correction. Question d'accès : personne
+ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Additionner deux relatifs** (« sommes »)
+
+1. C1 « Cours : additionner deux nombres relatifs », carte : mêmes signes → on ajoute les distances à zéro et on garde
+   le signe ($(-3) + (-5) = -8$) ; signes contraires → on soustrait les distances à zéro et on prend le signe de celui
+   qui a la plus grande ($(-7{,}5) + 3{,}2 = -4{,}3$) ; deux opposés ont pour somme 0. (5-018)
+2. C2 « Cours : vrai ou faux sur la somme de deux relatifs », 4 var. : « la somme de deux négatifs est négative »
+   (vrai) ; « la somme d'un positif et d'un négatif est toujours négative » (faux) ; « $(-a) + b$ a le signe de celui
+   qui a la plus grande distance à zéro » (vrai) ; « $(-a) + (-b) = a + b$ » (faux), nombres tirés. (5-018)
+3. M1 « Méthode : additionner deux relatifs, que fait-on ? », choix simple, 3 var. ($(-a{,}b) + c{,}d$, le négatif
+   plus loin de 0 ; le positif plus loin ; deux négatifs) : la bonne démarche (soustraire les distances et prendre le
+   signe de la plus grande ; ou ajouter les distances et garder le signe −) ; pièges : l'autre opération sur les
+   distances, le signe +, le signe du premier nombre. (5-018)
+4. M2 « Méthode : les étapes pour additionner deux relatifs », 3 étapes à ranger (comparer les distances à zéro ;
+   soustraire la plus petite de la plus grande ; mettre le signe de celui qui a la plus grande distance), 2 var.
+   (décimaux tirés). (5-018)
+5. A1 « Additionner deux décimaux relatifs », `Calcule.`, 3 var. : $(-x) + y$ ; $x + (-y)$ ; $(-x) + (-y)$.
+   Erreurs prévues : v0 et v1 → $-(x + y)$ ou $x + y$ (distances ajoutées), l'opposé de la réponse (signe du mauvais
+   nombre), $x + y$ sans signe (signes oubliés) ; v2 → $x + y$ (signe oublié), $-|x - y|$ et $|x - y|$ (distances
+   soustraites). (5-018)
+
+**B. Additionner plusieurs relatifs** (« sommes »)
+
+6. M3 « Méthode : quel regroupement pour additionner plusieurs relatifs ? », choix simple, 2 var. ($(-a) + b + a +
+   (-c)$ : les deux opposés ; $a + (-b) + c + (-d)$ : les positifs ensemble et les négatifs ensemble) ; pièges : de
+   gauche à droite deux par deux, les deux premiers, les deux plus grands. (5-019)
+7. A2 « Additionner cinq relatifs en regroupant », `Calcule.`, 2 var. : cinq entiers relatifs dont deux opposés ; cinq
+   décimaux à une décimale. Erreurs prévues : somme des distances à zéro (signes perdus) ; opposé de la réponse ;
+   somme des seuls positifs. (5-019)
+
+**C. Soustraire un relatif** (« différences »)
+
+8. C3 « Cours : soustraire un nombre relatif », carte : soustraire un nombre, c'est ajouter son opposé ; $a - b = a +
+   (-b)$ ; $3 - 8 = 3 + (-8) = -5$ ; $(-2) - (-6) = (-2) + 6 = 4$. (5-020)
+9. C4 « Cours : vrai ou faux sur la soustraction des relatifs », 4 var. : « soustraire $-a$, c'est ajouter $a$ »
+   (vrai) ; « $b - (-a) = b - a$ » (faux) ; « $a - b = b - a$ » (faux) ; « $(-a) - b$ est négatif » (vrai), nombres
+   tirés. (5-020)
+10. M4 « Méthode : soustraire un relatif, que fait-on d'abord ? », choix simple, 2 var. ($(-a) - (-b)$ ; $a - b$ avec
+    $b > a$) : remplacer la soustraction par l'addition de l'opposé ; pièges : soustraire les distances à zéro,
+    changer le signe du premier nombre, enlever les parenthèses sans rien changer. (5-020)
+11. M5 « Méthode : les étapes pour soustraire un relatif », 3 étapes à ranger (écrire l'addition de l'opposé ; comparer
+    les distances à zéro ; calculer la somme), 2 var. (5-020)
+12. A3 « Soustraire deux décimaux relatifs », `Calcule.`, 3 var. : $x - (-y)$ ; $(-x) - y$ ; $x - y$ avec $y > x$.
+    Erreurs prévues : v0 → $x - y$ (« − (−) » gardé en −), $-(x + y)$, $y - x$ ; v1 → $y - x$ ou $x - y$ selon le
+    tirage (on ajoute $y$ au lieu de l'enlever), $x + y$ (signe oublié), l'écart des deux ; v2 → $y - x$ (ordre
+    inversé), $x + y$, $-(x + y)$. (5-020)
+
+**D. Parenthèses et écriture simplifiée** (« sommes algébriques »)
+
+13. C5 « Cours : parenthèses et écriture simplifiée », carte : parenthèses indispensables quand deux signes se suivent
+    ($5 + (-3)$) ; en tête, $-3 + 5$ s'écrit sans parenthèses ; $5 + (-3) = 5 - 3$ et $5 - (-3) = 5 + 3$ ; $5 - 3 + 2$
+    se lit comme la somme $5 + (-3) + 2$. (5-021)
+14. C6 « Cours : vrai ou faux sur les parenthèses et les doubles signes », 4 var. : « on peut écrire $a + -b$ » (faux) ;
+    « $a - (-b) = a + b$ » (vrai) ; « $a + (-b) = a - b$ » (vrai) ; « dans $(-a) + b$, les parenthèses sont
+    indispensables » (faux). (5-021)
+15. M6 « Méthode : supprimer les doubles signes », choix simple, 2 var. ($a - (-b) + (-c)$ ; $(-a) + (-b) - (-c)$) : la
+    bonne écriture simplifiée ; pièges : les deux signes gardés, un seul double signe changé, tout en +. (5-022)
+16. A4 « Écrire une suite de calculs comme une somme de relatifs », `Complète.` ($a - b + c - d = ?$, une case
+    expression), 2 var. (premier terme positif ; négatif). Erreurs prévues : $a + b + c + d$ (signes perdus) ;
+    $a + (-b) + c + d$ (un signe − oublié) ; $a + (-b) + (-c) + (-d)$ (signe d'un terme positif changé). (5-022)
+
+**E. Enchaîner additions et soustractions** (« sommes algébriques »)
+
+17. M7 « Méthode : repérer les termes d'une somme algébrique », choix simple, 2 var. (« Dans $a - b + c - d$, les termes
+    sont… ») : $a$, $-b$, $c$, $-d$ ; pièges : $a$, $b$, $c$, $d$ ; $a$, $-b$, $-c$, $-d$ ; on ne peut pas le dire sans
+    parenthèses. (5-023)
+18. M8 « Méthode : les étapes pour enchaîner additions et soustractions », 4 étapes à ranger (lire la somme $a + (-b)
+    - c + (-d)$ ; ajouter les termes positifs ; ajouter les termes négatifs ; additionner les deux résultats), 2 var.
+      (5-023)
+19. A5 « Enchaîner additions et soustractions de décimaux relatifs », `Calcule.`, 3 var. : $x - y + z$ ; $-x + n - y$ ;
+    $n - (-x) + y$ (décimaux tirés). Erreurs prévues : calcul de droite à gauche (ex. $x - (y + z)$) ; un signe perdu ;
+    opposé de la réponse. (5-023)
+
+**F. Calculer des écarts et des variations** (« Relatifs : calculs »)
+
+20. P1 « Problème : le solde d'un compte », `Complète.`, 2 var. : solde de $-x$ €, une dépense de $y$ €, puis un dépôt
+    de $z$ € → nouveau solde ; un solde passe de $-x$ € à $y$ € → de combien a-t-il augmenté ? Erreurs prévues : v0 →
+    $x - y + z$ (signe du solde oublié), $-x + y + z$ (dépense ajoutée), $-x - y - z$ (dépôt retiré) ; v1 → $y - x$
+    (différence des distances), $x$, $-(x + y)$. (5-024)
+21. P2 « Problème : dates avant notre ère », `Complète.`, 2 var. : une personne née en $-a$, morte en $-b$ → âge ; un
+    monument construit en $-a$, détruit en $-b$ → durée. Les deux dates restent avant notre ère (pas de piège de
+    l'année 0, hors programme). Erreurs prévues : $a + b$ (distances ajoutées) ; $b - a$ (négatif). Deux seulement : une
+    troisième ne serait pas une vraie erreur d'élève. (5-024)
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-19)
+
+12 modèles repris, toutes les cases sans erreur prévue. Message au tutoiement et spec `incorrect` par erreur ;
+parcourues par script sur tous les tirages (garde `{{if}}` si une erreur tombe sur la réponse ou sur une autre erreur).
+Ensuite : export, `update-published-questions.ts` en simulation, lancé par David. Messages sur le modèle de ceux de
+32469cec et 1d41e370 (déjà publiés).
+
+- **0b491d0e** écart de températures : v0 ($-a$, $b$ → $a + b$) : $b - a$ (signe de $-a$ oublié), $-(a + b)$ ; v1
+  ($-a$, $-b$ → $a - b$) : $a + b$ (distances ajoutées), $-(a - b)$ ; v2 (décimaux, comme v0). 2 par case.
+  **Défaut relevé** : v1 tire $a$ de 3 à 20 et $b$ de 1 à 19 sans contrainte, donc l'écart attendu $a - b$ est négatif
+  ou nul quand $b \geqslant a$ (lu sur 600 tirages). Correction proposée dans le même lot : $b$ de 1 à $a - 1$.
+- **1b866448** réécrire en addition : v0 $(-a) - (-b)$ → $-a + (-b)$ (signe du nombre soustrait gardé), $a + b$ ; v1
+  $a - (-b)$ → $a + (-b)$, $-a + b$ ; v2 $a - b$ → $a + b$, $-a + b$ ; v3 $(-a) - b$ → $-a + b$, $a + (-b)$. 2 par
+  case.
+- **26cfe6ef** $a - (a + b) = -b$ : $b$ (signe oublié) ; $2a + b$ (distances ajoutées). 2.
+- **31144f5f** $(-a) + (-b)$ : $a + b$ (signe oublié) ; $-|a - b|$ et $|a - b|$ (distances soustraites, gardées
+  pour $a = b$). 3.
+- **347eb0d0** droite graduée : v0 $-a + b$ → comme 32469cec ; v1 $(-a) - b$ → $b - a$, $a + b$, $a - b$ ; v2 $a - b$
+  ($b > a$) → $b - a$ (ordre inversé), $a + b$, $-(a + b)$. 3 par case.
+- **3c0464a3** $(-a) + (a + b) = b$ : $-b$ ; $2a + b$ ; $-(2a + b)$. 3.
+- **469f1c9d** température et altitude : v0, v2 ($-a$ puis $+b$) → $a + b$, $-(a + b)$, $a - b$ ; v1 ($a$ puis $-b$) →
+  $a + b$, $b - a$, $-(a + b)$ ; v3 ($-a$ puis $-b$) → $b - a$, $a - b$, $a + b$. Gardes pour $a = b$. 3 par case.
+- **5b53b1be** droite graduée en demis : comme 347eb0d0, en décimaux. 3 par case.
+- **abc5d417** quatre relatifs tirés avec leur signe : somme des distances à zéro ; opposé de la réponse (gardé pour 0) ;
+  dernier terme pris avec le mauvais signe. 3.
+- **b896b6ce** deux opposés : $-2a$ ; $2a$. 2 (une troisième ne serait pas une vraie erreur).
+- **d5d1f676** décimaux : v0 $-x + y - z$ → $x + y + z$, $-(x + y + z)$, l'opposé de la réponse ; v1 $-x + y + x - z$
+  → $y + z$, $-y + z$ (ou l'opposé), $2x + y - z$. 3 par case.
+- **6661b9ae** (Préparation, CM2) addition à trou $n + ? = s$ : $n + s$ (addition au lieu de soustraction) ; $s$ (le
+  total recopié). 2.
+
+### Question posée à David
+
+Les deux phases 0 (21 modèles neufs ; erreurs prévues des 12 modèles repris, avec la correction du tirage de 0b491d0e
+v1) : oui ? Recommandation : oui.
