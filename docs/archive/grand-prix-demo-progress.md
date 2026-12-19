@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 **validée par David le 2026-12-19** (recommandations : erreur = ralentit
-  seulement ; arrêt sans confirmation, pas d'« Abandonner », chrono ×4 ; durées 1 min 30 /
-  2 min 30 / 4 min ; individuelle 8 élèves par défaut). Simulateur, module partagé et page codés.
-- **Prochaine action** : PR ouverte (vérifs à l'écran vertes : démo + 3 specs du vrai tableau ;
-  revue `code-reviewer` sans bug) ; merger dès la CI verte, puis verser la doc et archiver ce
-  journal.
+- **État** : chantier clos le 2026-12-19 : PR #4307 mergée, worktree retiré, journal archivé ;
+  doc durable dans `docs/systeme/grand-prix.md` § Démonstration sans élèves. Pas encore en prod
+  (un merge ne déploie rien).
+- **Prochaine action** : aucune. Écart V335 (photo-finish individuelle) au registre.
 - **En attente de David** : rien.
 - **Pièges** : modèle = chantier `czar-demo` ([journal](../archive/czar-demo-progress.md), doc
   `docs/systeme/bataille-czar.md` § Démonstration sans élèves) : simulateur pur, son du tableau
