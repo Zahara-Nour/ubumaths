@@ -112,8 +112,8 @@ données se chargent à l'ouverture ; « Actualiser » les relit sans quitter la
   colonnes de la plus acquise à la moins acquise.
 - **Avant de projeter la page en classe**, « Mode projection » remplace les noms par « Galopin 1 »,
   « Galopin 2 »… partout sur la page : grilles, survol des cases, liste du « Détail par Galopin »,
-  fenêtres « Voir », Surveillance. Un même élève garde le même numéro d'un bloc à l'autre (dans
-  l'ordre alphabétique de la classe). Les liens vers les suivis et le bouton « Exporter les compétences » (sa page montre les noms) disparaissent, et l'onglet
+  fenêtres « Voir », Surveillance. Un même élève garde le même numéro d'un bloc à l'autre. Les
+  numéros sont tirés au hasard à chaque activation, et chaque bloc range ses lignes par numéro. Les liens vers les suivis et le bouton « Exporter les compétences » (sa page montre les noms) disparaissent, et l'onglet
   « Erreurs » d'une fenêtre « Voir » dit seulement combien d'élèves ont répondu ainsi.
   « Afficher les noms » les remet.
 - « Exporter les compétences » ouvre la page qui prépare le fichier pour l'ENT (voir sa doc).
@@ -149,6 +149,9 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
 - **En projection, un numéro par élève pour toute la page** (David, 2026-12-19) : « Galopin 3 »
   désigne le même élève dans la grille des points, celle des compétences, la régularité, les
   fenêtres et la Surveillance ; on peut en parler au tableau sans se tromper d'élève.
+- **Les numéros de projection sont tirés au hasard** (David, 2026-12-19, après l'audit de V298) :
+  dans l'ordre alphabétique, un élève qui connaît la liste de sa classe devinait qui est
+  « Galopin 1 ». Le tirage change à chaque activation, et les lignes suivent les numéros.
 - **Les erreurs sont nominatives** (2026-11-14) : c'est le prof qui les lit, pour aider l'élève.
   Elles ne se regroupent qu'à énoncé identique : deux tirages différents n'ont pas la même bonne
   réponse.
@@ -304,12 +307,15 @@ En-tête : bouton **Exporter les compétences** (→ [export-competences.md](exp
 **Mode projection** (noms anonymisés « Galopin N », `lore.entities.student`), **Actualiser** (incrémente `refreshNonce`, que
 chaque widget suit dans son `$effect` de chargement).
 
-Mode projection (V298) : la page numérote une fois ses élèves (`data.students`, membres actifs
-triés par nom, le même ensemble que les API) avec `projectionNumbers`, et passe ces numéros
+Mode projection (V298) : à chaque activation, la page tire au hasard les numéros de ses élèves
+(`data.students`, membres actifs, le même ensemble que les API) avec `projectionNumbers` (mélange
+de Fisher-Yates), et passe ces numéros
 (`projectionNumbers`) avec `anonymized` aux grilles A, C (`RegularityTable`), F, aux widgets E et G
 (leurs fenêtres) et à la Surveillance ; `projectionName` donne « Galopin N », « Galopin ? » pour un
 élève absent de la liste de la page, la place dans le bloc pour un bloc monté sans numéros. Les
-titres des cases, la liste du sélecteur et le titre de la courbe B passent par le même nom.
+titres des cases, la liste du sélecteur et le titre de la courbe B passent par le même nom. En
+projection, chaque bloc range ses lignes par numéro (`sortByProjection`, élèves sans numéro à la
+fin) : la grille C range avant `RegularityTable`, dont la navigation au clavier suit les lignes.
 L'onglet « Erreurs » du widget E rend `QuestionErrorsPanel` en `hideNames` (le nombre d'élèves
 par groupe, sans noms : les groupes n'ont que des noms, pas d'identifiants).
 
