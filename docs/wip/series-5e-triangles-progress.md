@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : découpage et composition proposés._
+_Mis à jour le 2026-12-19 : composition validée._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : selon la
-  réponse de David, phase 0 du lot (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
-  validations 1 et 2 (composition) et les 5 questions ci-dessous · **Pièges** : 6bf0a792 porte `intent: proof` mais va
+- **État** : composition validée (2026-12-19) · **Prochaine action** : phase 0 du lot
+  (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
+  phase 0 du lot, à venir · **Pièges** : 6bf0a792 porte `intent: proof` mais va
   en Applications ; la 6e a déjà un chapitre Triangles complet, la 5e n'en reprend qu'une question par idée ·
   **Worktree** : aucun (journal sur `main`).
 
@@ -80,3 +80,10 @@ construction : b9060b9c, 6e7cab1e v2, 74faa0b3, f4f9235d, ec60179c, f06e45e8 (v1
 "CM1"]`, et `niveauxAcceptes: ["6"]` pour les emprunts du bloc ? Recommandation : oui.
 5. Erreurs prévues des 6 publiés repris (6bf0a792, 0b7c4059, d8991c01, 4a1e0767, 91c0f9a0, d006d936), et retrait de
    l'`intent: proof` de 6bf0a792 (c'est une application), dans ce chantier ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« oui », en réponse au message qui reprenait la composition et les cinq recommandations : composition validée ;
+**2. oui** (emprunts de 6e, une question par idée) ; **3. oui** (3 tortues neuves sur le triangle) ; **4. oui**
+(`niveauxPreparation: ["6", "CM2", "CM1"]`, `niveauxAcceptes: ["6"]`) ; **5. oui** (erreurs prévues des 6 publiés,
+`intent: proof` retiré de 6bf0a792). Page à cocher : aucun verdict enregistré.
