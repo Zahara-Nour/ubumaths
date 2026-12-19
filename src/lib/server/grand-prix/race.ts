@@ -37,10 +37,11 @@ import {
 	joinCode,
 	loadPublishedTemplates,
 	missedGameQuestion,
+	noQuestionMessage,
 	readComposition,
 	recordGameAnswer,
 	storedInstanceWithoutSeed,
-	type DrawnGameQuestion,
+	type GameDraw,
 	type GameErrors,
 	type MissedGameQuestion
 } from '#lib/server/class-game/questions.ts';
@@ -213,7 +214,6 @@ interface FunctionResult {
 
 // Constantes
 const UNAVAILABLE = 'Le Grand Prix est indisponible, réessayer dans un instant';
-const NO_QUESTION = "Cette série n'a pas de question à corriger";
 const CODE_ATTEMPTS = 8;
 const LOG = '[grand-prix]';
 
@@ -378,7 +378,7 @@ export function drawRaceQuestions(
 	items: readonly SeriesItem[],
 	templates: readonly QuestionTemplate[],
 	randomInt: (max: number) => number
-): DrawnGameQuestion[] {
+): GameDraw {
 	return drawGameQuestions(items, templates, randomInt, {
 		min: MIN_RACE_QUESTIONS,
 		max: MAX_RACE_QUESTIONS,
@@ -486,8 +486,9 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 		[...new Set(items.map((item) => item.templateId))],
 		ERRORS
 	);
-	const questions = drawRaceQuestions(items, templates, randomInt);
-	if (questions.length === 0) throw new GrandPrixError(409, NO_QUESTION);
+	const draw = drawRaceQuestions(items, templates, randomInt);
+	const { questions } = draw;
+	if (questions.length === 0) throw new GrandPrixError(409, noQuestionMessage(draw));
 
 	const teamCount = input.format === 'solo' ? MAX_SOLO_RIDERS : input.teamCount;
 	let raceId: string | null = null;

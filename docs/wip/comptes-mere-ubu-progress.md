@@ -8,14 +8,13 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : chantier rouvert._
+_Mis à jour le 2026-12-19 : étape 1 codée, PR en préparation._
 
-- **État** : bloc et 6 modèles en prod ; étape 1 : relevé fait, option 1 retenue (David) ·
-  **Prochaine action** : coder l'étape 1 après validation de sa phase 0 · **En attente de
-  David** : validation de la phase 0 de l'étape 1 et liste des blocs de défi (reco : `rayer`,
-  `labyrinthe`) · **Pièges** : les séries de Czar et de Grand Prix doivent contenir des
-  questions courtes à réussir ; un défi risque d'être long (remarque de David, 2026-12-19) ·
-  **Worktree / branche** : aucun.
+- **État** : étape 1 (défis écartés du Czar et du Grand Prix) codée et testée sur
+  `feat/comptes-mere-ubu-jeux-de-classe` · **Prochaine action** : `code-reviewer`, PR, merge ;
+  puis étape 2 (Descente) · **En attente de David** : rien · **Pièges** : un défi = une **case**
+  du bloc (`blank.construire`) ; un bloc montré sans geste (« Où regarde le robot ? », QCM) reste
+  dans les jeux · **Worktree / branche** : `ubumaths-wt-comptes-mere-ubu-jeux-de-classe`.
 
 ## Les étapes (David, 2026-12-19 : « oui »)
 
@@ -40,13 +39,23 @@ min ; pause 3 s). `rayer` et `labyrinthe` y passent donc.
 **Choix proposés à David** : 1 écarter les défis d'après le bloc (reco) ; 2 d'après la durée du
 modèle ; 3 garder les défis courts ; 4 rien (au prof). **David : « je suis tes recos » → 1.**
 
-**Phase 0 (en attente de validation).** Le tirage commun écarte toute question qui contient un
+**Phase 0 (validée par David le 2026-12-19, « oui », blocs de défi = `rayer`, `labyrinthe`,
+`tortue`, `motif`, `robot` d'après les durées des modèles publiés : 1 à 5 min).** Le tirage commun écarte toute question qui contient un
 bloc de défi (liste unique, à compléter par chaque nouveau défi). Nominal : série mixte → jeu
 lancé, défis jamais tirés. Limite : série de défis seuls → refus « Cette série n'a que des défis
 (grille à rayer…), trop longs pour un jeu de classe : choisis une autre série » (au lieu de « pas
 de question à corriger »). Inchangé : séries ordinaires, évaluations, révisions, Mathoux. Question :
 blocs de défi = `rayer`, `labyrinthe` (reco) ; `yohaku`, `robot`, `echiquier`, `motif`, `tortue`
 restent (peuvent être courts).
+
+**Écriture.** `CHALLENGE_KINDS` (`src/lib/class-game/rules.ts`) ; `drawGameQuestions` rend
+`{ questions, skippedChallenges }` ; `noQuestionMessage` (refus nommé) pour le Czar et le Grand
+Prix ; docs `bataille-czar.md`, `grand-prix.md`. Sonde sur les 4 575 modèles publiés : tous les
+modèles à geste de défi détectés (rayer 6/6, tortue 11/11, motif 3/3, labyrinthe 3/4, robot 5/7) ;
+les 3 non détectés montrent le bloc sans geste (30 à 60 s) et restent, comme voulu.
+`code-reviewer` : un finding retenu (défi + carte de cours → le message disait « que des
+défis ») : corrigé (`skippedOthers`, test). Suite possible (non faite) : griser la carte du jeu côté prof pour un panier de défis seuls
+(`classGameDisabledReason`), comme pour les cartes de cours.
 
 ## Historique
 

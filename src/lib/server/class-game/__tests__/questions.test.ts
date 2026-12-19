@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+	challengeKindsOf,
 	cryptoRandomInt,
 	drawGameQuestions,
+	noQuestionMessage,
 	gradeGameAnswer,
 	joinCode,
 	missedGameQuestion,
@@ -119,10 +121,36 @@ function modele(id: string, lettre: string): QuestionTemplate {
 const A = modele('00000000-0000-4000-8000-00000000000a', 'A');
 const B = modele('00000000-0000-4000-8000-00000000000b', 'B');
 const C = modele('00000000-0000-4000-8000-00000000000c', 'C');
+
+/** Défi (bloc de défi, chantier `comptes-mere-ubu`) : une grille à rayer */
+const D = {
+	id: '00000000-0000-4000-8000-00000000000d',
+	title: 'D',
+	status: 'published',
+	grades: ['5'],
+	level: 1,
+	variations: [
+		{
+			statement: templateMarkdown(
+				[
+					'Raye des nombres.',
+					'',
+					'```rayer',
+					'grille: 3 x 3',
+					'nombres: entiers de 1 à 9',
+					'rayer: oui',
+					'```'
+				].join('\n')
+			)
+		}
+	]
+} as QuestionTemplate;
+
 const NOMS = new Map([
 	[A.id, 'A'],
 	[B.id, 'B'],
-	[C.id, 'C']
+	[C.id, 'C'],
+	[D.id, 'D']
 ]);
 
 function ligne(template: QuestionTemplate, quantity = 1): SeriesItem {
@@ -131,11 +159,11 @@ function ligne(template: QuestionTemplate, quantity = 1): SeriesItem {
 
 /** Lettres des modèles de la partie tirée, dans l’ordre */
 function tours(items: SeriesItem[], bornes: { min: number; max: number; maxRounds: number }) {
-	const tirage = drawGameQuestions(items, [A, B, C], cryptoRandomInt, {
+	const tirage = drawGameQuestions(items, [A, B, C, D], cryptoRandomInt, {
 		...bornes,
 		logLabel: '[test]'
 	});
-	return tirage.map((question) => NOMS.get(question.templateId));
+	return tirage.questions.map((question) => NOMS.get(question.templateId));
 }
 
 describe('tirage d’une partie', () => {
@@ -176,5 +204,73 @@ describe('tirage d’une partie', () => {
 		expect(lettres).toHaveLength(7);
 		expect(lettres.slice(0, 3).sort()).toEqual(['A', 'B', 'C']);
 		expect(lettres.slice(3, 6).sort()).toEqual(['A', 'B', 'C']);
+	});
+});
+
+// ============================================================================
+// Défis : trop longs pour un jeu de classe (chantier `comptes-mere-ubu`, étape 1)
+// ============================================================================
+
+describe('défis écartés du tirage', () => {
+	it('une série mixte part sans ses défis', () => {
+		const tirage = drawGameQuestions([ligne(A), ligne(D), ligne(B)], [A, B, D], cryptoRandomInt, {
+			min: 6,
+			max: 6,
+			maxRounds: 3,
+			logLabel: '[test]'
+		});
+		const lettres = tirage.questions.map((question) => NOMS.get(question.templateId));
+		expect(lettres).toHaveLength(6);
+		expect(lettres).not.toContain('D');
+		expect(tirage.skippedChallenges).toEqual(['rayer']);
+	});
+
+	it('une série de défis seuls ne donne aucune question, et dit pourquoi', () => {
+		const tirage = drawGameQuestions([ligne(D)], [D], cryptoRandomInt, {
+			min: 6,
+			max: 6,
+			maxRounds: 3,
+			logLabel: '[test]'
+		});
+		expect(tirage.questions).toEqual([]);
+		expect(tirage.skippedOthers).toBe(false);
+		expect(noQuestionMessage(tirage)).toBe(
+			"Cette série n'a que des défis (grille à rayer), trop longs pour un jeu de classe : choisis une autre série"
+		);
+	});
+
+	it('une série sans défi garde le message ordinaire', () => {
+		expect(noQuestionMessage({ skippedChallenges: [], skippedOthers: true })).toBe(
+			"Cette série n'a pas de question à corriger"
+		);
+	});
+
+	it('un défi et une ligne écartée pour une autre raison : message ordinaire', () => {
+		// A n'est pas dans les modèles publiés lus : sa ligne saute, comme une carte de cours
+		const tirage = drawGameQuestions([ligne(D), ligne(A)], [D], cryptoRandomInt, {
+			min: 6,
+			max: 6,
+			maxRounds: 3,
+			logLabel: '[test]'
+		});
+		expect(tirage.questions).toEqual([]);
+		expect(tirage.skippedChallenges).toEqual(['rayer']);
+		expect(tirage.skippedOthers).toBe(true);
+		expect(noQuestionMessage(tirage)).toBe("Cette série n'a pas de question à corriger");
+	});
+
+	it('les blocs de défi : rayer, labyrinthe, tortue, motif, robot ; pas les autres gestes', () => {
+		const instance = (construire: string) =>
+			({
+				...QUESTION,
+				blanks: [{ expectedAnswer: '5', type: 'math', construire }]
+			}) as QuestionInstance;
+		for (const kind of ['rayer', 'labyrinthe', 'tortue', 'motif', 'robot']) {
+			expect(challengeKindsOf(instance(kind))).toEqual([kind]);
+		}
+		for (const kind of ['yohaku', 'echiquier', 'line', 'horloge', 'collection']) {
+			expect(challengeKindsOf(instance(kind))).toEqual([]);
+		}
+		expect(challengeKindsOf(QUESTION)).toEqual([]);
 	});
 });

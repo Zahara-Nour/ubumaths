@@ -97,7 +97,10 @@ elle : elle se fait en classe, à la fin de la bataille.
    **« Bataille contre le Czar »**. Le panier part tel quel, sans être enregistré : la bataille
    s'appelle alors « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un
    panier qui n'a que des cartes de cours, ou plus de 500 questions, ne peut pas lancer de bataille
-   (la carte le dit) ; une série sans question à corriger est refusée au lancement. Ou, depuis le
+   (la carte le dit) ; une série sans question à corriger est refusée au lancement. Les **défis**
+   (blocs `rayer`, `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de
+   `src/lib/class-game/rules.ts`), trop longs pour le rythme d'une partie, ne sont jamais tirés ;
+   une série de défis seuls est refusée au lancement, et le message nomme ses défis. Ou, depuis le
    **tableau de bord** : bouton **« Czar »** de la carte « Ma classe ». Il demande quelle série
    (les plus récentes en premier), puis ouvre la fenêtre de lancement, classe déjà choisie ; une
    bataille déjà ouverte dans la classe s'ouvre tout droit, un Grand Prix en cours est signalé avec
