@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
+_Mis à jour le 2026-12-19, après #4295 (lot 3a mergé, `db:migrate` fait)._
 
-- **État** : lot 3a (la base du duel) en PR, branche `feat/qui-est-ce-duel-base`. Lots 1 et 2 mergés ; rien en prod sans `deploy:prod`.
-- **Prochaine action** : après le merge de 3a et `db:migrate`, phase 0 courte puis lot 3b (API, canal, page, purge branchée), avec la liste « Pour le lot 3b » de la section « Lot 3a — fait ».
+- **État** : lots 1, 2 et 3a mergés. La base du duel (#4295) est en prod (`db:migrate` du 2026-12-19, vérifiée : RLS, policies, droits) ; aucune route ne l'écrit encore. Le jeu solo n'est en prod qu'après un `deploy:prod` de David.
+- **Prochaine action** : phase 0 courte du lot 3b (API, canal, page de duel, purge branchée), à partir de la liste « Pour le lot 3b » de la section « Lot 3a — fait ». Rien ne se code avant la validation de David.
 - **En attente de David** : rien.
 - **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-base`, `feat/qui-est-ce-duel-base`.
+- **Worktree / branche** : aucun (celui du lot 3a est retiré).
 
 ---
 
