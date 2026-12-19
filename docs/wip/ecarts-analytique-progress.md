@@ -101,3 +101,9 @@ Tableau de David appliqué tel quel. Choix de Claude au-delà du tableau, dans s
   pourcentage : tous les élèves pour les points, les observés pour les observables) ;
 - « Aucun Galopin dans cette classe » → « dans ce Bataillon » (trois grilles) ;
 - suivi d'un élève : « – » aussi pour une compétence non évaluée (même icône qu'« Insuffisante »).
+
+Revues de V299 : `security-auditor`, aucun finding (`students_total` n'expose rien de neuf, rien
+ne nomme un élève en projection) ; `code-reviewer`, rien de bloquant, fixture de la page de
+projection complétée (`students_total`). Rendu vu par `pnpm voir` (titre, légende, « 3 sur 5 »).
+Vu en passant, laissé tel quel : le carnet d'une classe dit « Aucun élève dans cette classe »
+(toute la page dit « élève », peut-être voulu) ; question pour David.
