@@ -4,6 +4,7 @@
  * Le hasard est injecté (`rng`, comme Math.random) pour que les tests soient rejouables.
  */
 
+import { drawFigureGrid } from './figures.ts';
 import { drawFractionGrid } from './fractions.ts';
 import { DEFAULT_PACK, GRID_SIZE, type PackId } from './pack-id.ts';
 
@@ -23,6 +24,7 @@ const MAX = 99;
 /** Les 24 cartes d'une grille du pack ; pour les entiers, 24 entiers distincts de 2 à 99 rangés. */
 export function drawGrid(rng: () => number, pack: PackId = DEFAULT_PACK): number[] {
 	if (pack === 'fractions') return drawFractionGrid(rng);
+	if (pack === 'figures') return drawFigureGrid(rng);
 	const pool = Array.from({ length: MAX - MIN + 1 }, (_, i) => i + MIN);
 	// Fisher-Yates partiel : les GRID_SIZE premières cases sont tirées sans remise
 	for (let i = 0; i < GRID_SIZE; i++) {

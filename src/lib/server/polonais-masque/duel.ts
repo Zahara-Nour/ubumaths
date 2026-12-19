@@ -40,7 +40,12 @@ import type { Database } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import { hasValidConsent } from '#lib/utils/consent.ts';
 import { drawGrid, drawSecrets, GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
-import { DEFAULT_PACK, isPackCard, type PackId } from '#lib/games/polonais-masque/packs.ts';
+import {
+	DEFAULT_PACK,
+	isPackCard,
+	type DuelPackId,
+	type PackId
+} from '#lib/games/polonais-masque/packs.ts';
 import {
 	questionFromKey,
 	questionKey,
@@ -195,15 +200,15 @@ const MESSAGES = {
 
 const playerSchema = z.union([z.literal(0), z.literal(1)]);
 
-/** Le pack en base (identifiant SQL) et dans le code (`PackId`) */
+/** Le pack en base (identifiant SQL) et dans le code (`DuelPackId` : pas encore les figures) */
 const DB_PACKS = {
 	'entiers-2-99': 'integers_2_99',
 	fractions: 'fractions'
-} as const satisfies Record<PackId, string>;
+} as const satisfies Record<DuelPackId, string>;
 
 const storedPackSchema = z
 	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions])
-	.transform((value): PackId => (value === DB_PACKS.fractions ? 'fractions' : 'entiers-2-99'));
+	.transform((value): DuelPackId => (value === DB_PACKS.fractions ? 'fractions' : 'entiers-2-99'));
 
 /** Les lectures de la base, pour le pack de la partie */
 function storedSchemas(pack: PackId) {
@@ -526,7 +531,7 @@ function notBefore(now: Date, iso: string | null): string {
  */
 export async function createDuel(
 	actors: DuelActors,
-	pack: PackId = DEFAULT_PACK
+	pack: DuelPackId = DEFAULT_PACK
 ): Promise<{ duelId: string; existing: boolean; pack: PackId }> {
 	const schoolId = requireStudentOfSchool(await readProfile(actors), true);
 

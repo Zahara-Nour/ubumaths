@@ -5,7 +5,7 @@ trappe, un second l'en sort. En fin de partie, la grille est figée : le Polonai
 montré, et les cartes passées à la trappe trop tôt sont marquées.
 -->
 <script lang="ts">
-	import { DEFAULT_PACK, type PackId } from '#lib/games/polonais-masque/index.ts';
+	import { DEFAULT_PACK, PACK_WORDS, type PackId } from '#lib/games/polonais-masque/index.ts';
 	import { cn } from '#lib/utils.ts';
 	import CardFace from './CardFace.svelte';
 
@@ -28,15 +28,21 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 	let { pack = DEFAULT_PACK, grid, trapped, revealed, wrong, ontoggle }: Props = $props();
 
 	const finished = $derived(revealed !== null);
-
-	const BASE =
-		'relative flex h-14 w-full items-center justify-center rounded-lg border-2 text-xl font-semibold tabular-nums';
+	const words = $derived(PACK_WORDS[pack]);
+	/** Une figure dessinée demande une carte plus haute qu'un nombre. */
+	const base = $derived(
+		cn(
+			'relative flex w-full items-center justify-center rounded-lg border-2 text-xl font-semibold tabular-nums',
+			pack === 'figures' ? 'aspect-square p-1' : 'h-14'
+		)
+	);
 
 	/** Nom de la carte en fin de partie, quand la grille n'est plus que du texte. */
 	function finalLabel(card: number): string {
 		if (card === revealed) return 'le Polonais';
-		if (wrong.has(card)) return 'passé à la trappe trop tôt';
-		return trapped.has(card) ? 'passé à la trappe' : '';
+		const passed = words.feminine ? 'passée' : 'passé';
+		if (wrong.has(card)) return `${passed} à la trappe trop tôt`;
+		return trapped.has(card) ? `${passed} à la trappe` : '';
 	}
 </script>
 
@@ -44,7 +50,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 	class="grid grid-cols-4 gap-2 sm:grid-cols-6"
 	aria-label={finished
 		? 'Ta grille en fin de partie'
-		: 'Ta grille : touche un nombre pour le passer à la trappe'}
+		: `Ta grille : touche ${words.feminine ? 'une' : 'un'} ${words.noun} pour ${words.feminine ? 'la' : 'le'} passer à la trappe`}
 >
 	{#each grid as card (card)}
 		{@const isTrapped = trapped.has(card)}
@@ -53,7 +59,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 				<!-- Fin de partie : du texte, plus des boutons (rien à toucher, tout à lire) -->
 				<div
 					class={cn(
-						BASE,
+						base,
 						isTrapped
 							? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
 							: 'border-border bg-card',
@@ -61,7 +67,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 						wrong.has(card) && 'border-solid border-destructive text-foreground'
 					)}
 				>
-					<CardFace {pack} {card} />
+					<CardFace {pack} {card} {grid} />
 					{#if card === revealed}
 						<span class="absolute top-0.5 right-1.5 text-sm no-underline" aria-hidden="true">★</span
 						>
@@ -79,7 +85,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 				<button
 					type="button"
 					class={cn(
-						BASE,
+						base,
 						'transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
 						isTrapped
 							? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
@@ -88,7 +94,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 					aria-pressed={isTrapped}
 					onclick={() => ontoggle(card)}
 				>
-					<CardFace {pack} {card} />
+					<CardFace {pack} {card} {grid} />
 				</button>
 			{/if}
 		</li>

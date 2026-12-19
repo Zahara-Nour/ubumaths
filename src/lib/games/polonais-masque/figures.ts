@@ -144,6 +144,13 @@ export function figureLabel(card: number): string {
 	return `${startsWithVowel(figureOf(card).name) ? 'l’' : 'le '}${figureOf(card).name}`;
 }
 
+/** La lettre d'une carte : sa place dans la grille, A pour la première, X pour la 24e (D34). */
+export function figureLetter(grid: readonly number[], card: number): string {
+	const index = grid.indexOf(card);
+	if (index < 0 || index >= 26) throw new Error(`Carte absente de la grille : ${card}`);
+	return String.fromCharCode(65 + index);
+}
+
 export function isFigureQuestion(question: { kind: string }): question is FigureQuestion {
 	return question.kind.startsWith('fig_');
 }

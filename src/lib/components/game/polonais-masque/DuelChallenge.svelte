@@ -9,15 +9,15 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { DEFAULT_PACK, isPackId, type PackId } from '#lib/games/polonais-masque/pack-id.ts';
+	import { DEFAULT_PACK, isPackId, type DuelPackId } from '#lib/games/polonais-masque/pack-id.ts';
 	import { PACKS } from '#lib/games/polonais-masque/packs.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 
 	interface Props {
 		/** null : visiteur sans compte */
 		player: { role: string; hasSchool: boolean; canPlay: boolean } | null;
-		/** Le pack choisi dans « Choisis tes cartes » (D29) */
-		pack?: PackId;
+		/** Le pack choisi dans « Choisis tes cartes » (D29), s'il se joue en duel */
+		pack?: DuelPackId;
 		/** Navigation (injectée par les tests) */
 		navigate?: (href: string) => unknown;
 	}

@@ -71,6 +71,24 @@ export function sideLengths(points: readonly Point[]): number[] {
 	return points.map((_, i) => length(edge(points, i)));
 }
 
+/**
+ * Le codage des côtés égaux (D30) : pour chaque côté, son nombre de traits. Les côtés de même
+ * longueur portent le même nombre ; la première famille rencontrée en a 1, la suivante 2… Un
+ * côté qu'aucun autre n'égale n'en a pas (0).
+ */
+export function sideMarks(points: readonly Point[]): number[] {
+	const lengths = sideLengths(points);
+	const families: number[] = [];
+	return lengths.map((l, i) => {
+		const twins = lengths.filter((m) => near(l, m)).length;
+		if (twins < 2) return 0;
+		const family = families.findIndex((f) => near(f, l));
+		if (family >= 0) return family + 1;
+		families.push(lengths[i]);
+		return families.length;
+	});
+}
+
 /** Aire orientée (positive si les sommets tournent dans le sens direct). */
 function signedArea(points: readonly Point[]): number {
 	return points.reduce((sum, p, i) => sum + cross(p, points[(i + 1) % points.length]), 0) / 2;

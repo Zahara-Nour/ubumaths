@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { FRACTION_CARDS } from '#lib/games/polonais-masque/fractions.ts';
 import { GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
-import { DEFAULT_PACK, PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
+import { DEFAULT_PACK, DUEL_PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
 import { questionFromKey, type Question } from '#lib/games/polonais-masque/questions.ts';
 
 const versionSchema = z.number().int().min(0).max(1_000_000);
@@ -22,18 +22,20 @@ const cardSchema = z
 	.min(0)
 	.max(Math.max(99, FRACTION_CARDS.length - 1));
 
-/** Défier un camarade : le pack choisi, les entiers par défaut (D29) */
-export const duelCreateSchema = z.object({ pack: z.enum(PACK_IDS).default(DEFAULT_PACK) }).strict();
+/** Défier un camarade : le pack choisi, les entiers par défaut (D29) ; pas encore les figures */
+export const duelCreateSchema = z
+	.object({ pack: z.enum(DUEL_PACK_IDS).default(DEFAULT_PACK) })
+	.strict();
 
 /**
- * Une clé de question de la liste de l'un des packs, rendue en question. Le
- * serveur la refuse si elle n'est pas du pack de la partie.
+ * Une clé de question de la liste de l'un des packs du duel, rendue en
+ * question. Le serveur la refuse si elle n'est pas du pack de la partie.
  */
 const questionKeySchema = z
 	.string()
 	.max(30)
 	.transform((key, ctx): Question => {
-		const question = PACK_IDS.map((pack) => questionFromKey(key, pack)).find(Boolean);
+		const question = DUEL_PACK_IDS.map((pack) => questionFromKey(key, pack)).find(Boolean);
 		if (!question) {
 			ctx.addIssue({ code: 'custom', message: 'Question inconnue' });
 			return z.NEVER;

@@ -2,12 +2,15 @@
  * Le Polonais masqué, partie solo : ce que l'élève voit et touche (lot 2,
  * docs/wip/qui-est-ce-progress.md). La logique est testée dans src/lib/games/polonais-masque/.
  */
+import { createRawSnippet } from 'svelte';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import {
 	drawGrid,
+	figureLabel,
+	figureQuestionFact,
 	fractionLabel,
 	newGame,
 	parseSoloSave,
@@ -163,5 +166,50 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByText('Ton Polonais :'))
 			.toHaveTextContent(fractionLabel(grid[0]));
+	});
+
+	it('les figures : 24 cartes dessinées, désignées par une lettre de A à X, sans défi (lot 5c)', async () => {
+		const challenge = createRawSnippet(() => ({ render: () => '<p>Défier un camarade</p>' }));
+		await render(PolonaisMasque, { challenge });
+		await expect.element(page.getByText('Défier un camarade')).toBeVisible();
+		await page.getByRole('button', { name: /Les figures/ }).click();
+		await expect.element(page.getByText('Défier un camarade')).not.toBeInTheDocument();
+		await expect.element(page.getByText(/pas encore contre un camarade/)).toBeVisible();
+		await page.getByRole('button', { name: /Le Galopin/ }).click();
+		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
+		const names = cards()
+			.elements()
+			.map((el) => el.textContent?.trim() ?? '');
+		expect(names).toEqual([...'ABCDEFGHIJKLMNOPQRSTUVWX'].map((l) => `Figure ${l}`));
+		expect(cards().first().element().querySelector('svg')).not.toBeNull();
+		await expect.element(page.getByText(/Il reste 24\s+figures/)).toBeVisible();
+	});
+
+	it('les figures : à la fin, le Polonais est nommé, et le bilan dit pourquoi (D34)', async () => {
+		const grid = drawGrid(() => 0.37, 'figures');
+		// Polonais de l'élève : la figure A ; de l'ordinateur : la figure B, passée à la trappe trop tôt
+		let state = newGame(grid, [grid[0], grid[1]], 'figures');
+		const question = { kind: 'fig_sides', sides: 3 } as const;
+		state = ok(studentAsks(state, question));
+		state = ok(trap(state, 0, grid[1]));
+		state = {
+			...state,
+			phase: 'finished',
+			outcome: { winner: 1, reason: 'found' }
+		};
+		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
+		await render(PolonaisMasque);
+		await expect.element(page.getByRole('heading', { name: 'Perdu…' })).toBeVisible();
+		await expect
+			.element(page.getByText(/a démasqué ton Polonais/).last())
+			.toHaveTextContent(
+				`Le Czar a démasqué ton Polonais, la figure A (${figureLabel(grid[0])}). Le sien était la figure B (${figureLabel(grid[1])}).`
+			);
+		await expect
+			.element(page.getByText(/Une figure est passée\s+à la trappe alors\s+qu'elle pouvait/))
+			.toBeVisible();
+		await expect
+			.element(page.getByText(figureQuestionFact(grid[1], question), { exact: false }))
+			.toBeVisible();
 	});
 });
