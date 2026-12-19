@@ -41,6 +41,86 @@ rangé et tagué par **migration**, relu sur une **page à cocher**, puis publi�
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Chaque niveau, du CP à la Terminale, a son programme officiel découpé en points (« multiplier
+deux nombres décimaux », « lire l'heure »…). Couvrir un niveau, c'est faire en sorte que chacun de
+ses points ait au moins un modèle de question juste, qui reste dans ce que le programme demande à
+ce niveau, rangé au bon endroit de l'arbre des notions et marqué de son point. Cette page décrit
+la démarche, du premier relevé à la publication, et les pièges déjà rencontrés.
+
+Les modèles ne s'écrivent pas dans l'application : Claude les écrit en fichiers dans le dépôt, les
+vérifie par des tests automatiques, les essaie sur le Mac, puis ils arrivent en prod en brouillon,
+invisibles des élèves. David les relit en les jouant, et c'est lui qui les publie.
+
+Exemple : supposons que le relevé de la 6e montre un point sans aucun modèle, « multiplier deux
+décimaux ». Claude propose à David un modèle et ses variations (du plus simple au plus difficile,
+avec les nombres permis par le programme de 6e) ; David valide ; Claude écrit le fichier, les
+réponses justes et les erreurs typiques qu'il doit reconnaître, et le teste. David crée le
+brouillon en prod ; une migration le range sous « Décimaux : calculs > multiplication » et le
+marque du point ; David le joue dans la page de relecture, puis le publie.
+
+### Comment s'en servir
+
+**David** :
+
+- il valide, avant tout fichier, ce que Claude propose pour chaque modèle (point, variations,
+  forme de la réponse) ;
+- il lance lui-même ce qui écrit en prod : la création des brouillons, l'enregistrement d'une
+  série de relecture, la publication. Claude lui donne la commande toute prête ;
+- il relit les modèles dans `/dev/modeles`, l'application réelle : il joue chaque modèle, et
+  donne un verdict « OK » ou « À revoir » avec un commentaire ;
+- quand un point ne peut pas se faire avec les outils existants (une horloge à régler, des
+  pièces à poser), il tranche l'outil à créer, ou décide que le point reste hors de l'application.
+
+**Claude** : faire le relevé du niveau, classer chaque point sans modèle (texte seul, outil qui
+existe, outil à créer, impossible dans l'application), proposer les lots, écrire et vérifier les
+fichiers, préparer les migrations, puis compter les verdicts de David en base avant de dire que
+tout est relu. Le guide pas à pas est la skill `couvrir-niveau`.
+
+### Les décisions et pourquoi
+
+- **Un point par modèle** ([ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md)) : un
+  modèle qui en couvre deux se scinde en deux.
+- **Les limites du programme font foi** : les nombres tirés et le vocabulaire de la correction
+  restent dans ce que le programme du niveau permet ; un « × » dans une correction de CP est hors
+  programme.
+- **Les modèles arrivent en brouillon, David publie** : les élèves ne voient rien qui n'ait été
+  relu, et l'écriture en prod est réservée à David.
+- **Relecture dans l'application réelle** (demandée par David le 2026-11-20) : un lot venait d'être
+  validé sur la seule page de relecture à part ; dans `/dev/modeles`, les
+  dessins sont ceux des élèves et les réponses sont jugées pour de vrai.
+- **Le rangement et la publication se font en tout ou rien** (migration de rangement générée
+  depuis le 2026-11-22, publication par lot) : un seul modèle en défaut, et rien n'est écrit.
+- **Une variation publiée ne se retire ni ne se déplace** : les réponses déjà données par les
+  élèves gardent le numéro de leur variation. On en ajoute à la fin, ou on la corrige.
+- **L'outil qui manque s'invente** : au CP, l'horloge, les pièces et billets, les jetons et
+  barres de dix, les opérations posées sont nés ainsi, chacun dans son propre chantier, avant
+  les modèles qui s'en servent.
+- **Chaque modèle reconnaît des erreurs typiques et a un coup de pouce** (décisions de David du
+  2026-11-21 et du 2026-11-22) : l'élève qui se trompe reçoit un message sur son erreur à lui ;
+  celui qui bloque peut ouvrir une piste, sauf en évaluation.
+- **Automatismes du lycée : ligne par ligne** (décision de David du 2026-11-30) : tous leurs
+  points avaient déjà un modèle, donc chercher les points sans modèle ne trouvait plus rien ; on
+  relit chaque ligne du programme.
+- **Les commandes de David visent le worktree de la session** : le 2026-11-29, trois
+  lancements faits depuis le dépôt principal y ont laissé des fichiers modifiés qui ont bloqué
+  toutes les sessions. Claude donne désormais la commande avec le chemin complet de son
+  worktree.
+
+### Ce qu'on pourrait améliorer
+
+- **Les pièges s'empilent par niveau** (CE1, CE2, CM1, CM2, Seconde, 3e…) dans une longue liste
+  datée ; rien ne dit lesquels sont corrigés depuis.
+- **La page de relecture à part ne dessine pas tout** (quelques graphiques statistiques, les
+  opérations posées) : elle les montre en texte et le signale.
+- **Les anciens scripts de lot écrivent encore des champs refusés aujourd'hui** ; il faut repartir du gabarit récent.
+- **Les anciens dossiers de modèles ne concordent plus forcément avec la base** : pour un
+  brouillon ancien, repartir d'un export de la prod.
+- **Les chiffres du chantier du CP** (84 points, 72 modèles publiés) n'ont pas été revérifiés.
+
 ## 1. Relevé (lecture seule, MCP Supabase prod)
 
 Trois relevés, collés dans le journal du chantier (`docs/wip/<sujet>-progress.md`) :
