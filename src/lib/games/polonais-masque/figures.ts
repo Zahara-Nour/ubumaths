@@ -93,6 +93,7 @@ export const FIGURE_CARDS: readonly Figure[] = [
 	{ name: 'pentagone', points: [[0, 0], [7, 0], [8, 4], [3, 7], [0, 4]] },
 	{ name: 'pentagone', points: [[0, 0], [6, 0], [6, 5], [3, 8], [0, 5]] },
 	{ name: 'pentagone régulier', points: regular(5, 5, UP) },
+	// voulu : deux côtés égaux et parallèles, sans axe (un profil que nulle autre figure n'a)
 	{ name: 'hexagone', points: [[0, 0], [5, -1], [9, 2], [8, 6], [3, 8], [-1, 4]] },
 	{ name: 'hexagone', points: [[0, 3], [2, 0], [8, 0], [10, 3], [8, 6], [2, 6]] },
 	{ name: 'hexagone', points: [[0, 0], [6, 0], [6, 2], [2, 2], [2, 7], [0, 7]] },
@@ -140,7 +141,7 @@ export function figurePropertiesOf(card: number): FigureProperties {
 
 /** La carte nommée : « le carré », « le triangle isocèle ». */
 export function figureLabel(card: number): string {
-	return `le ${figureOf(card).name}`;
+	return `${startsWithVowel(figureOf(card).name) ? 'l’' : 'le '}${figureOf(card).name}`;
 }
 
 export function isFigureQuestion(question: { kind: string }): question is FigureQuestion {
@@ -204,9 +205,15 @@ function axesFact(axes: number): string {
 	return `a ${axes} axes de symétrie`;
 }
 
+/** « hexagone », « octogone » : élision (« l’hexagone », « cet hexagone »), h muet compris. */
+function startsWithVowel(name: string): boolean {
+	return /^[aeiouyéèh]/i.test(name);
+}
+
 /** Ce qui est vrai pour la carte, en clair : « ce carré est un rectangle (4 angles droits) ». */
 export function figureQuestionFact(card: number, question: FigureQuestion): string {
-	const subject = `ce ${figureOf(card).name}`;
+	const { name } = figureOf(card);
+	const subject = `${startsWithVowel(name) ? 'cet' : 'ce'} ${name}`;
 	const p = figurePropertiesOf(card);
 	const yes = answerFigureQuestion(card, question);
 	switch (question.kind) {
@@ -214,7 +221,10 @@ export function figureQuestionFact(card: number, question: FigureQuestion): stri
 		case 'fig_more_than_4':
 			return `${subject} a ${p.sides} côtés`;
 		case 'fig_right_angle':
-			return yes ? `${subject} a un angle droit` : `${subject} n’a pas d’angle droit`;
+			if (!yes) return `${subject} n’a pas d’angle droit`;
+			return p.rightAngles === 1
+				? `${subject} a un angle droit`
+				: `${subject} a ${p.rightAngles} angles droits`;
 		case 'fig_all_equal':
 			return yes
 				? `${subject} a tous ses côtés de même longueur`

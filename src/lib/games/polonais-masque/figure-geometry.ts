@@ -13,7 +13,9 @@ export type Point = readonly [number, number];
 
 export interface FigureProperties {
 	sides: number;
-	/** Un angle droit au moins (même rentrant : jamais dans le catalogue). */
+	/** Nombre d'angles droits saillants (le coin rentrant d'une équerre ne compte pas). */
+	rightAngles: number;
+	/** Au moins un angle droit. */
 	rightAngle: boolean;
 	allSidesEqual: boolean;
 	/** Au moins deux côtés de même longueur. */
@@ -69,15 +71,25 @@ export function sideLengths(points: readonly Point[]): number[] {
 	return points.map((_, i) => length(edge(points, i)));
 }
 
-/** Les sommets où l'angle est droit. */
+/** Aire orientée (positive si les sommets tournent dans le sens direct). */
+function signedArea(points: readonly Point[]): number {
+	return points.reduce((sum, p, i) => sum + cross(p, points[(i + 1) % points.length]), 0) / 2;
+}
+
+/**
+ * Les sommets où l'angle est droit ET saillant : un coin rentrant à 270° (équerre, croix) a des
+ * côtés perpendiculaires mais n'est pas un angle droit de la figure.
+ */
 export function rightAngleVertices(points: readonly Point[]): number[] {
 	const n = points.length;
+	const orientation = Math.sign(signedArea(points));
 	return points
 		.map((_, i) => i)
 		.filter((i) => {
 			const before = edge(points, (i - 1 + n) % n);
 			const after = edge(points, i);
-			return Math.abs(dot(before, after)) < EPSILON * length(before) * length(after);
+			const perpendicular = Math.abs(dot(before, after)) < EPSILON * length(before) * length(after);
+			return perpendicular && Math.sign(cross(before, after)) === orientation;
 		});
 }
 
@@ -137,6 +149,7 @@ export function figureProperties(points: readonly Point[]): FigureProperties {
 	const twoSidesEqual = lengths.some((l, i) => lengths.some((m, j) => j > i && near(l, m)));
 	return {
 		sides,
+		rightAngles: rights,
 		rightAngle: rights > 0,
 		allSidesEqual,
 		twoSidesEqual,

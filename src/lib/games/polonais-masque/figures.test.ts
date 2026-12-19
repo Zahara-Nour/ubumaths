@@ -52,6 +52,7 @@ describe('le calcul des propriétés', () => {
 		]);
 		expect(p).toEqual({
 			sides: 4,
+			rightAngles: 4,
 			rightAngle: true,
 			allSidesEqual: true,
 			twoSidesEqual: true,
@@ -120,6 +121,48 @@ describe('le calcul des propriétés', () => {
 				[0, 6]
 			])
 		).toBe(1); // équerre symétrique
+	});
+
+	it('figures non convexes du catalogue : axes et angles droits saillants', () => {
+		const byPoints = (first: Point, n: number) =>
+			figurePropertiesOf(
+				FIGURE_CARDS.findIndex(
+					(f) => f.points.length === n && f.points[0][0] === first[0] && f.points[0][1] === first[1]
+				)
+			);
+		const cross = byPoints([2, 0], 12);
+		expect([cross.axes, cross.rightAngles]).toEqual([4, 8]); // les 4 coins rentrants ne comptent pas
+		const tee = byPoints([3, 0], 8);
+		expect([tee.axes, tee.rightAngles]).toEqual([1, 6]);
+		const bracket = figureProperties([
+			[0, 0],
+			[6, 0],
+			[6, 2],
+			[2, 2],
+			[2, 7],
+			[0, 7]
+		]);
+		expect([bracket.axes, bracket.rightAngles]).toEqual([0, 5]); // le coin (2, 2) est rentrant
+		const house = figureProperties([
+			[0, 0],
+			[6, 0],
+			[6, 5],
+			[3, 8],
+			[0, 5]
+		]);
+		expect([house.axes, house.rightAngles]).toEqual([1, 3]); // le toit aussi est droit
+	});
+
+	it('le sens de parcours ne change pas les angles droits', () => {
+		const bracket: Point[] = [
+			[0, 0],
+			[6, 0],
+			[6, 2],
+			[2, 2],
+			[2, 7],
+			[0, 7]
+		];
+		expect(figureProperties([...bracket].reverse()).rightAngles).toBe(5);
 	});
 
 	it('reconnaît angle droit et côtés parallèles sur une figure penchée', () => {
@@ -248,6 +291,19 @@ describe('les questions du pack des figures', () => {
 			'ce triangle n’a pas d’axe de symétrie'
 		);
 		expect(figureLabel(cardNamed('carré'))).toBe('le carré');
+		expect(figureLabel(cardNamed('hexagone'))).toBe('l’hexagone');
+		expect(figureQuestionFact(cardNamed('hexagone'), { kind: 'fig_sides', sides: 4 })).toBe(
+			'cet hexagone a 6 côtés'
+		);
+		expect(figureQuestionFact(cardNamed('octogone'), { kind: 'fig_axis' })).toBe(
+			'cet octogone a un seul axe de symétrie'
+		);
+		expect(figureQuestionFact(cardNamed('carré'), { kind: 'fig_right_angle' })).toBe(
+			'ce carré a 4 angles droits'
+		);
+		expect(figureQuestionFact(cardNamed('triangle rectangle'), { kind: 'fig_right_angle' })).toBe(
+			'ce triangle rectangle a un angle droit'
+		);
 	});
 });
 
