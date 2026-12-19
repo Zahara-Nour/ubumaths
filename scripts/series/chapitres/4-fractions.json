@@ -1,0 +1,573 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prendre une part d'une part : multiplier des fractions",
+		"id": "9a4fc290-6429-467e-ac4d-1baae392ac15"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["3", "6"],
+	"niveauxPreparation": ["6"],
+	"series": [
+		{
+			"title": "4e · Simplifier une fraction · Cours",
+			"series_type": "course",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Simplifier une fraction",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : simplifier une fraction",
+					"templateId": "5084cdd6-b8f2-438c-a516-8d770e20adc1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la bonne façon de simplifier une fraction",
+					"templateId": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : simplifier une fraction, vrai ou faux",
+					"templateId": "621da6dc-6094-40ef-8ec5-ac72e84ddf08",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Simplifier une fraction · Méthodes",
+			"series_type": "methods",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Simplifier une fraction",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : simplifier une fraction, que faire ?",
+					"templateId": "13f6fed9-c3ef-422a-9b6c-352954edfd21",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Simplifier une fraction · Applications",
+			"series_type": "applications",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Simplifier une fraction",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "d14fe0cf-cbbf-4349-a32d-4fd30de05c7f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "4f4a5c94-b162-4250-bc7c-255f9951c365",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "4e · Nombre rationnel et opposé · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Nombre rationnel et opposé",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : nombre rationnel et opposé",
+					"templateId": "75e98bc6-8964-405f-afce-7be331e31b21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fraction quotient",
+					"templateId": "6ee07e5a-3297-4d2f-9c85-90cfc252a666",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : nombre rationnel, vrai ou faux",
+					"templateId": "542b3062-5c99-4045-8008-48166d3c193d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : opposé d'un nombre rationnel, vrai ou faux",
+					"templateId": "6f5df329-5f2e-4096-a9af-21723b39445f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Nombre rationnel et opposé · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Nombre rationnel et opposé",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Nombre rationnel",
+					"templateId": "70c52ae9-4bdf-45be-b1e5-6fbde1ede513",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "b2af6f39-9f24-4491-95ba-7d25d53813fe",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Définition par quotient",
+					"templateId": "c415d81d-64be-453a-a30e-fb5625530a68",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Simplifier et écrire un rationnel · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : sens et écritures",
+			"notion_node_id": "df0b929e-ea8b-4f76-a7e3-8c19c7886184",
+			"part_name": "Simplifier et écrire un rationnel",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la bonne façon de simplifier une fraction",
+					"templateId": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "4f4a5c94-b162-4250-bc7c-255f9951c365",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fraction quotient",
+					"templateId": "6ee07e5a-3297-4d2f-9c85-90cfc252a666",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Nombre rationnel",
+					"templateId": "70c52ae9-4bdf-45be-b1e5-6fbde1ede513",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "b2af6f39-9f24-4491-95ba-7d25d53813fe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Définition par quotient",
+					"templateId": "c415d81d-64be-453a-a30e-fb5625530a68",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Cours : simplifier une fraction, vrai ou faux",
+					"templateId": "621da6dc-6094-40ef-8ec5-ac72e84ddf08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier une fraction, que faire ?",
+					"templateId": "13f6fed9-c3ef-422a-9b6c-352954edfd21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre rationnel, vrai ou faux",
+					"templateId": "542b3062-5c99-4045-8008-48166d3c193d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : opposé d'un nombre rationnel, vrai ou faux",
+					"templateId": "6f5df329-5f2e-4096-a9af-21723b39445f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Multiplier des fractions · Cours",
+			"series_type": "course",
+			"notion": "multiplication",
+			"notion_node_id": "ba8077bb-4aa8-473e-ae4f-c4a38b2a32ca",
+			"group_name": "Multiplier des fractions",
+			"part_name": "Multiplier des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : multiplier des fractions",
+					"templateId": "30674857-ca3c-4531-be80-38a3a5ec79b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : produit de fractions, vrai ou faux",
+					"templateId": "38d93fe1-2a10-48e8-9d1c-8fc7144fb78a",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Multiplier des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "multiplication",
+			"notion_node_id": "ba8077bb-4aa8-473e-ae4f-c4a38b2a32ca",
+			"group_name": "Multiplier des fractions",
+			"part_name": "Multiplier des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : produit de fractions, par quoi commencer ?",
+					"templateId": "27a04986-3c78-42bc-9e47-2d68f0cc3d6c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Multiplier des fractions · Applications",
+			"series_type": "applications",
+			"notion": "multiplication",
+			"notion_node_id": "ba8077bb-4aa8-473e-ae4f-c4a38b2a32ca",
+			"group_name": "Multiplier des fractions",
+			"part_name": "Multiplier des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un produit",
+					"templateId": "f4e3c18f-54ec-489a-8712-182c5ed53637",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "25b78a6f-7a6e-4067-a729-761351333b27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "4bbe387a-6577-437f-8ae5-58619f22c115",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Compléter une multiplication à trou",
+					"templateId": "23b29a15-e08d-4c9c-bccf-97e589587578",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Fraction d'une fraction · Cours",
+			"series_type": "course",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'une fraction",
+			"part_name": "Multiplier des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : fraction d'une fraction",
+					"templateId": "c7e9c401-66b1-4316-a937-8a4127857502",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : la fraction d'un nombre",
+					"templateId": "b7b0cfb6-4916-48cb-a94f-bdb431d71cd6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Traduire « de » par une multiplication",
+					"templateId": "ece43e92-c87e-4ea5-b1d1-28045635996f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fraction d'une fraction, vrai ou faux",
+					"templateId": "0cae96ae-f7c1-4a6f-9f5b-5437647c7a44",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fraction d'une fraction · Méthodes",
+			"series_type": "methods",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'une fraction",
+			"part_name": "Multiplier des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : fraction d'une fraction, quel calcul ?",
+					"templateId": "077c297a-4f06-4ae4-b754-36a587464ebf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Fraction d'une fraction · Applications",
+			"series_type": "applications",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'une fraction",
+			"part_name": "Multiplier des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fraction d'une fraction",
+					"templateId": "a635df43-313d-47f7-a445-2020867ed2e4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Représenter une fraction d'une fraction",
+					"templateId": "63a06b04-a830-47e2-a588-ade704b930af",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Appliquer une fraction à un entier",
+					"templateId": "c9c3a8a3-575a-4d8d-b278-cc22d348f274",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "4e · Fraction d'une fraction · Problèmes",
+			"series_type": "problems",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'une fraction",
+			"part_name": "Multiplier des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fraction d'une fraction",
+					"templateId": "a635df43-313d-47f7-a445-2020867ed2e4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Une partie d'une partie",
+					"templateId": "eede19fb-a23a-4a94-af93-3f3163370155",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Une partie, puis une partie du reste",
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "4e · Multiplier des fractions · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"part_name": "Multiplier des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer un produit",
+					"templateId": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "25b78a6f-7a6e-4067-a729-761351333b27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une multiplication à trou",
+					"templateId": "23b29a15-e08d-4c9c-bccf-97e589587578",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Traduire « de » par une multiplication",
+					"templateId": "ece43e92-c87e-4ea5-b1d1-28045635996f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fraction d'une fraction",
+					"templateId": "a635df43-313d-47f7-a445-2020867ed2e4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Représenter une fraction d'une fraction",
+					"templateId": "63a06b04-a830-47e2-a588-ade704b930af",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Une partie d'une partie",
+					"templateId": "eede19fb-a23a-4a94-af93-3f3163370155",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Une partie, puis une partie du reste",
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : produit de fractions, vrai ou faux",
+					"templateId": "38d93fe1-2a10-48e8-9d1c-8fc7144fb78a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : produit de fractions, par quoi commencer ?",
+					"templateId": "27a04986-3c78-42bc-9e47-2d68f0cc3d6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fraction d'une fraction, vrai ou faux",
+					"templateId": "0cae96ae-f7c1-4a6f-9f5b-5437647c7a44",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : fraction d'une fraction, quel calcul ?",
+					"templateId": "077c297a-4f06-4ae4-b754-36a587464ebf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Fractions de 6e : quotient et fraction d'un nombre",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : la fraction, un quotient",
+					"templateId": "87122074-bc9c-409b-9b91-427f51398f25",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : prendre une fraction d'un nombre",
+					"templateId": "9c28439b-9a44-4c0f-862a-d5b3509b235a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition par quotient",
+					"templateId": "6fdcdda1-abba-44d5-9e10-610599ff8b06",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Multiplier une fraction par un entier",
+					"templateId": "378aa770-4d92-4c21-aa2f-05d8f9cc4fb4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "9293eb9a-8b9a-43c1-b6bf-d2f71134dd44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "0be55013-6c7d-447b-98f4-bdfa574ad506",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
