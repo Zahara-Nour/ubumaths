@@ -9,6 +9,65 @@ verifie: 2026-12-08
 > exécutée contre la prod** : tant que les points « Reste à établir » ne sont
 > pas levés, aucune opération risquée sur la prod ne doit compter dessus.
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment faire une copie de secours de la base des élèves, et surtout comment la
+**remettre en place** si une opération tourne mal. Une sauvegarde qu'on ne sait pas restaurer ne
+protège rien : le 2026-09-29, on a découvert que l'ancienne « sauvegarde » des listes de
+vérification ne contenait que la structure des tables, sans aucune donnée, et que la commande
+prévue pour la restaurer n'existait pas.
+
+La procédure a été mise au point et prouvée **sur la base locale de l'ordinateur**, jamais sur
+la production. Elle tient en trois fichiers : la structure, les données, et quelques réglages
+rangés ailleurs (comme celui qui crée le profil d'un élève à son inscription).
+
+Exemple : avec seulement deux fichiers, la base revenait avec toutes ses données, mais toute
+nouvelle inscription créait un compte sans profil, sans le moindre message d'erreur. Les tests
+l'ont révélé (21 échecs) ; c'est ce qui a imposé le troisième fichier. Avec les trois, la base
+restaurée a passé tous les tests (1 065).
+
+### Comment s'en servir
+
+**David** :
+
+- a trois questions ouvertes à trancher, en bas de la doc : quelle perte de données serait
+  acceptable (une heure ? un jour ?), qui vérifie les sauvegardes proposées par Supabase, et
+  où garder une copie de la base de prod, combien de temps ;
+- toute écriture sur la prod passe par lui.
+
+**Claude** :
+
+- ne compte pas sur cette procédure pour une opération risquée sur la prod tant que les points
+  « Reste à établir » ne sont pas levés ;
+- tient à jour la liste des tâches automatiques de la base de prod (les nettoyages, les
+  récompenses de la semaine…) chaque fois qu'il en ajoute, change ou retire une : elles ont été
+  programmées à la main, et ce tableau est leur seule trace.
+
+### Les décisions et pourquoi
+
+- **Prouver la restauration, pas seulement la sauvegarde** : la base a été volontairement
+  abîmée (lignes, table et compte supprimés), puis restaurée, puis comparée à l'originale sur
+  253 mesures et contrôlée par toute la suite de tests.
+- **Un contrôle inverse** : retirer exprès les réglages du troisième fichier fait échouer
+  21 tests ; le succès avec eux prouve donc quelque chose.
+- **Couper le site et suspendre les tâches automatiques pendant une restauration** : certaines
+  tournent toutes les 10 minutes et travailleraient sur une base à moitié vide.
+- **Une copie de la base de prod ne va jamais dans le dépôt** : elle contient les données
+  d'élèves mineurs.
+
+### Ce qu'on pourrait améliorer
+
+- **Jamais essayée sur la prod** : ni la sauvegarde (durée, taille inconnues), ni une
+  restauration de répétition sur une base à part.
+- **Ce que la copie ne contient pas** : les fichiers déposés (documents, captures), et la
+  configuration du projet (connexion, e-mails, secrets).
+- **Les sauvegardes automatiques de Supabase** n'ont pas été vérifiées : existent-elles, à quel
+  rythme, combien de temps sont-elles gardées ?
+- **Les relevés de la prod datent du 2026-09-29** (tâches automatiques, droits) : non revus
+  depuis.
+
 ## Pourquoi
 
 La base de production contient les données réelles d'élèves mineurs. Une
