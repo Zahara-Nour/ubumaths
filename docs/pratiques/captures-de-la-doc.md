@@ -128,7 +128,7 @@ ne bloque pas la classe, mais la règle d'une partie ouverte refuse de l'insére
 attend : insérée avec `set local session_replication_role = replica` ; pour la surveillance des
 erreurs : deux signalements d'`eleve01`, `b06a0000-0000-4000-8000-000000000001` « Correction
 illisible à la question 3 », en attente, et `…-0002` « Le chrono ne s'arrête pas », résolu avec
-une réponse) : sur une base neuve, la
+une réponse) ; pour le consentement parental : la demande d'id `c0e5e000-0000-4000-8000-000000000001`, jeton `c0e5e000-0000-4000-8000-0000000000a1`, en attente jusqu'au 2027-12-31, de `student@local.test` (seul élève de la Seconde Locale sans autre classe : une classe rattachée à un lycée réel en afficherait le nom), adresse `parent.student@example.test`) : sur une base neuve, la
 commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément

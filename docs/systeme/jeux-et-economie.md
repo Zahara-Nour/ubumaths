@@ -3,11 +3,12 @@ couvre:
   - 'src/lib/games/**'
   - 'src/lib/server/achievements/**'
   - 'src/lib/server/games/**'
+  - 'src/lib/server/polonais-masque/**'
   - 'src/lib/server/marketplace/**'
   - src/lib/server/reward-journal-balance.ts
   - 'src/lib/server/riddle-*.ts'
   - 'src/lib/server/vip-card-*.ts'
-  - 'src/lib/server/validation/{achievements,choose-cards,draw-vip-cards,exchange-cards,games,marketplace-rpc,minesweeper,minesweeper-multiplayer,minesweeper-rpc,minesweeper-tournament,navadra,reward-journal,rewards,riddles,vip-card-admin,vip-card-rpc,vip-cards}.ts'
+  - 'src/lib/server/validation/{achievements,choose-cards,draw-vip-cards,exchange-cards,games,marketplace-rpc,minesweeper,minesweeper-multiplayer,minesweeper-rpc,minesweeper-tournament,navadra,reward-journal,rewards,riddles,vip-card-admin,vip-card-rpc,vip-cards,polonais-masque}.ts'
   - 'src/lib/stores/game/**'
   - 'src/lib/stores/{marketplace,minesweeper,multiplayer,rewardJournal,vipCardTemplates,holo-card,achievements}.svelte.ts'
   - 'src/lib/utils/{riddle-validator,riddle-badges,vip-cards,vip-card-modals,bonus-modals,holo-math}.ts'
@@ -263,14 +264,14 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                  | Page                                                            | API / logique                                                                                                                         | Gidouilles                                    |
-| -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| **Démineur**         | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts` | oui, par `complete_minesweeper_game`          |
-| **2048**             | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                           | oui, `src/lib/server/games/reward-2048.ts`    |
-| **Mathémo** (mot)    | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                 | oui, `src/lib/server/games/reward-mathemo.ts` |
-| **Polonais masqué**  | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; aucune API                    | non (lot 2 : solo, sans compte)               |
-| **Trio** (a × b ± c) | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                | non                                           |
-| **Énigmes**          | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                      | oui, par `submit_riddle_attempt`              |
+| Jeu                  | Page                                                            | API / logique                                                                                                                                               | Gidouilles                                    |
+| -------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **Démineur**         | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                       | oui, par `complete_minesweeper_game`          |
+| **2048**             | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                 | oui, `src/lib/server/games/reward-2048.ts`    |
+| **Mathémo** (mot)    | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                       | oui, `src/lib/server/games/reward-mathemo.ts` |
+| **Polonais masqué**  | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/` | non (lot 2 : solo, sans compte)               |
+| **Trio** (a × b ± c) | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                      | non                                           |
+| **Énigmes**          | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                            | oui, par `submit_riddle_attempt`              |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -329,7 +330,8 @@ _Vérifié le 2026-12-19._
 ### Le Polonais masqué
 
 Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Partie solo contre
-l'ordinateur, sans compte ni table ; le duel entre élèves d'une même école viendra ensuite.
+l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même école : le serveur est
+prêt (lot 3b), la page arrive au lot 3c.
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : questions du pack 2-99
   (`questions.ts`, avec `questionFact` pour les phrases de correction et `questionKey`), tirage
@@ -343,7 +345,27 @@ l'ordinateur, sans compte ni table ; le duel entre élèves d'une même école v
 - Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
   (Polonais dans la grille et distincts, questions de la liste seulement, phase cohérente) ; une
   sauvegarde illisible est ignorée et l'élève revient au choix de l'adversaire.
-- L'arbitre fait confiance à son appelant : la future API du duel devra borner les entrées par Zod.
+- L'arbitre fait confiance à son appelant : l'API du duel borne les entrées par Zod
+  (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste des
+  35 ; le joueur n'est jamais reçu, il se déduit de la session ; trappe de 24 cartes au plus).
+- **Duel, le serveur** — `src/lib/server/polonais-masque/duel.ts` : créer (une invitation d'une
+  heure ; l'élève qui en a déjà une la retrouve), lire, rejoindre, jouer, trappe, « Tes défis en
+  cours ». Élève d'une école seulement ; consentement parental exigé pour tout ce qui écrit.
+  - Tout passe par le client service_role après vérification de l'identité ; la base n'accepte
+    aucune écriture client. La garde de la base (école, invitation ouverte, une invitation, 3
+    parties) reste la référence : le module traduit ses refus.
+  - Un coup n'est écrit que si la partie n'a pas bougé (`version` lue par la page) et si les 5
+    minutes ne sont pas écoulées ; sinon 409 `stale`. Chaque lecture et chaque coup constatent
+    d'abord le délai (`polonais_duels_settle`). La trappe n'est pas un coup : ni version, ni
+    annonce, ni délai ; la page envoie l'ensemble de ses cartes, l'arbitre date les nouvelles.
+  - Ce qui n'est jamais rendu : le Polonais de l'autre avant la fin (la vue n'a pas la clé
+    `opponentSecret`), sa trappe, et quoi que ce soit (prénom compris) à un élève d'une autre
+    école, qui reçoit le même 404 qu'une partie inconnue.
+  - Annonces : `src/lib/server/polonais-masque/announce.ts`, canal privé `polonais:<id>`,
+    événement `moved`, `{ version }` seulement.
+- Routes `src/routes/api/games/polonais-masque/duel/` : `GET` (mes défis) et `POST` (créer) ;
+  `[id]` `GET` ; `[id]/join` `POST` ; `[id]/move` `POST` ; `[id]/trap` `PUT`. Tests :
+  `tests/integration/polonais-duel-serveur.test.ts`, `src/lib/server/validation/__tests__/polonais-masque.test.ts`.
 
 _Vérifié le 2026-12-19._
 

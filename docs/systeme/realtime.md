@@ -227,8 +227,9 @@ signalements), jamais un identifiant d'élève. Écoutées par `src/lib/czar/cza
 
 Polonais masqué, duel par lien (chantier `qui-est-ce`, D8) : `polonais_realtime_receive` laisse
 **recevoir** les deux joueurs du duel, ni le prof ni l'admin ; **aucune** policy d'émission. Le
-serveur y annoncera (lot 3b) un numéro de version seulement ; la page relit alors la partie par
-l'API, qui rend à chacun son Polonais et sa trappe. Migration
+serveur y annonce un numéro de version seulement (`moved` `{ version }`,
+`src/lib/server/polonais-masque/announce.ts`) ; la page relit alors la partie par l'API, qui rend
+à chacun son Polonais et sa trappe. Migration
 `supabase/migrations/20261219143731_polonais_duel_base.sql`, test
 `tests/integration/polonais-duel-base.test.ts`.
 
