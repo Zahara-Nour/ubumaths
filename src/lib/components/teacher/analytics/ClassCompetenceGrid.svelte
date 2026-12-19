@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -36,10 +37,12 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<GridData | null>(null);
 	let loading = $state(false);
@@ -70,7 +73,7 @@
 	});
 
 	function displayName(s: ClassStudent, idx: number): string {
-		return anonymized ? `${lore.entities.student} ${idx + 1}` : s.display_name;
+		return anonymized ? projectionName(projectionNumbers, s.id, idx) : s.display_name;
 	}
 
 	function freshnessLabel(iso: string | null): string {

@@ -38,4 +38,16 @@ Toutes confirmées :
 
 ## Phase 0 de V298 (posée le 2026-12-19)
 
-Voir le message à David ; réponse à recopier ici.
+Proposé : en projection, aucun vrai nom à l'écran (survol et fenêtres compris) ; liste « Choisir
+un Galopin » numérotée ; Surveillance numérotée par élève, plus « Galopin 1 » pour tous. Question :
+**A** un même numéro pour un même élève sur toute la page, ou **B** chaque bloc garde le sien.
+
+Réponse de David (2026-12-19) : « je suis tes recos » → **A**, et liste **numérotée** (les deux
+propositions de la question).
+
+Numérotation : l'ordre de la liste des élèves de la page (membres actifs, triés par nom), la
+même que celle des API.
+
+Défaut de Claude, non tranché par David : l'onglet « Erreurs » de la fenêtre du Top des points
+(sixième fuite, absente du registre) n'affiche en projection que le nombre d'élèves, pas de
+numéro (les groupes d'erreurs n'ont que des noms, pas d'identifiants).

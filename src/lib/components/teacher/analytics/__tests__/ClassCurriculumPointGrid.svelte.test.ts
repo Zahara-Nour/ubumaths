@@ -117,4 +117,21 @@ describe('ClassCurriculumPointGrid', () => {
 		await render(ClassCurriculumPointGrid, { classId: 'class-1' });
 		await expect.element(page.getByText('⚠ Internal')).toBeVisible();
 	});
+
+	it('V298 : projection, numéros de la page et infobulles sans vrai nom', async () => {
+		mockFetch(sampleGrid);
+		await render(ClassCurriculumPointGrid, {
+			classId: 'class-1',
+			anonymized: true,
+			projectionNumbers: new Map([
+				['s1', 4],
+				['s2', 7]
+			])
+		});
+		await expect.element(page.getByText(`${lore.entities.student} 4`)).toBeVisible();
+		await expect.element(page.getByText(`${lore.entities.student} 7`)).toBeVisible();
+		const titles = [...document.querySelectorAll('[title]')].map((e) => e.getAttribute('title'));
+		expect(titles.some((t) => t?.startsWith(`${lore.entities.student} 4 — `))).toBe(true);
+		expect(titles.filter((t) => /Alice|Bob/.test(t ?? ''))).toEqual([]);
+	});
 });

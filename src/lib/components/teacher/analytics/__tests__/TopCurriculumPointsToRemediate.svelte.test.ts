@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { lore } from '#lib/config/lore.ts';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import TopCurriculumPointsToRemediate from '../TopCurriculumPointsToRemediate.svelte';
 
 describe('TopCurriculumPointsToRemediate', () => {
@@ -60,5 +60,29 @@ describe('TopCurriculumPointsToRemediate', () => {
 		} as Response);
 		await render(TopCurriculumPointsToRemediate, { classId: 'class-1' });
 		await expect.element(page.getByText('⚠ Boom')).toBeVisible();
+	});
+
+	it('V298 : projection, la fenêtre « Voir » numérote les élèves', async () => {
+		mockFetch({
+			rows: [
+				{
+					point_id: 'cap1',
+					point_name: 'Calcul fractions',
+					notion_name: 'Fractions',
+					students_concerned: [
+						{ student_id: 's1', display_name: 'Alice Martin', badge: 'a_remedier' }
+					],
+					remediate_pct: 75
+				}
+			]
+		});
+		await render(TopCurriculumPointsToRemediate, {
+			classId: 'class-1',
+			anonymized: true,
+			projectionNumbers: new Map([['s1', 3]])
+		});
+		await userEvent.click(page.getByRole('button', { name: 'Voir' }));
+		await expect.element(page.getByText(`${lore.entities.student} 3`)).toBeVisible();
+		expect(document.body.textContent).not.toContain('Alice Martin');
 	});
 });
