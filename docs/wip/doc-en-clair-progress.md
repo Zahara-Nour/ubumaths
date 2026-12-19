@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot registre-traitements (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot audit-trail (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot registre-traitements (commit direct su
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1). ·
   **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 4 de `systeme/conformite/`
+  d'« En clair ») ; restent les 3 de `systeme/conformite/` (`rgpd`, `README`, `registre-sous-traitants`)
   (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot registre-traitements (commit direct su
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1404,3 +1404,27 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   de `parental_consents` et `private_lesson_invitations`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot audit-trail — `conformite/audit-trail.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-audit-trail`, « go » de David. Titre en français (« Les
+  journaux de la base : récompenses, modération, erreurs, écritures »). « En clair » : les quatre
+  journaux (récompenses, modération, erreurs 30 jours, écritures 60 jours, pas les lectures) ;
+  gestes (prof : journal d'un élève depuis Bataillons, accueil ou suivi, modération ; élève : ses
+  fenêtres « Journal des… » et l'export ; admin : surveillance des erreurs, journal des écritures
+  sans écran) ; décisions (journal commun rempli par la base 2025-11, écritures seules 2026-01-16,
+  copies réduites 2026-09-02, prof retiré 2026-12-13, D50 2026-12-19, modération qui survit au
+  message) ; améliorations (pas d'écran, IP et navigateur jamais remplis, pas d'index, journal des
+  récompenses sans durée, accents).
+- Capture : journal des récompenses d'`eleve01` côté prof (`audit-journal-recompenses-prof.webp`).
+- **Correction de la partie technique** : D50 (`20261218235423`) n'y était pas — la doc disait
+  encore « `delete_user_account` ne touche pas `audit_logs` » ; dernière définition de
+  `run_cleanup_expired_data` (`20261218235423`, plus `20261121205833`).
+- Écart neuf : **V333** (accents manquants sur la page du journal d'un élève, côté prof).
+- Confronté au code : migrations postérieures au 2026-12-08 sur ces tables (seules
+  `20261213092758`, `20261218233308` — insertion dans `gidouilles_activity`, schéma inchangé —
+  et `20261218235423`) ; écrivains de `moderation_logs` (`log_moderation_action` : suppression
+  de message, restriction, levée) ; lecteurs de `reward_events` (journal prof, fenêtres élève,
+  export) ; `studentJournalHref`.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
