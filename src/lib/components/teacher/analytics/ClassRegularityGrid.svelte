@@ -8,7 +8,7 @@
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import RegularityTable from './RegularityTable.svelte';
-	import type { ProjectionNumbers } from './projection-names.ts';
+	import { sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 
 	// Types
 
@@ -41,6 +41,12 @@
 	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<RegularityGrid | null>(null);
+	// En projection, lignes rangées par numéro : l'ordre alphabétique trahirait qui est qui
+	const rows = $derived(
+		anonymized
+			? sortByProjection(data?.students ?? [], (s) => s.id, projectionNumbers)
+			: (data?.students ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	/** Jeton de la dernière requête : une réponse périmée ne remplace pas la plus récente */
@@ -103,12 +109,11 @@
 				Aucun {lore.entities.student} dans cette classe.
 			</p>
 		{:else}
-			<RegularityTable
-				weeks={data.weeks}
-				students={data.students}
-				{anonymized}
-				{projectionNumbers}
-			/>
+			<!-- Remonté quand l'ordre des lignes change (nouveau tirage) : la case choisie,
+				 retenue par numéro de ligne, désignerait sinon un autre élève -->
+			{#key rows.map((s) => s.id).join()}
+				<RegularityTable weeks={data.weeks} students={rows} {anonymized} {projectionNumbers} />
+			{/key}
 		{/if}
 	</Card.Content>
 </Card.Root>

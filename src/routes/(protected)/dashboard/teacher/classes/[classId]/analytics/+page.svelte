@@ -27,7 +27,9 @@
 	import TopObservablesToConsolidate from '#lib/components/teacher/analytics/TopObservablesToConsolidate.svelte';
 	import {
 		projectionName,
-		projectionNumbers
+		projectionNumbers,
+		sortByProjection,
+		type ProjectionNumbers
 	} from '#lib/components/teacher/analytics/projection-names.ts';
 	import AntiFraudFlagsList from '#lib/components/teacher/anti-fraud/AntiFraudFlagsList.svelte';
 	import AntiFraudFilters from '#lib/components/teacher/anti-fraud/AntiFraudFilters.svelte';
@@ -49,12 +51,17 @@
 	let selectedBranchId = $state<string>(data.branches[0]?.id ?? '');
 
 	// Mode projection : un même numéro pour un même élève dans tous les blocs (V298)
-	const numbers = $derived(projectionNumbers(data.students.map((s) => s.id)));
+	// Tirés au hasard à chaque activation de la projection (David, 2026-12-19)
+	let numbers = $state<ProjectionNumbers>(new Map());
+	// Choix du « Détail par Galopin » avant la projection, remis en la quittant
+	let selectionBeforeProjection = '';
 	const studentItems = $derived(
-		data.students.map((s, idx) => ({
-			value: s.id,
-			label: anonymized ? projectionName(numbers, s.id, idx) : s.display_name
-		}))
+		(anonymized ? sortByProjection(data.students, (s) => s.id, numbers) : data.students).map(
+			(s, idx) => ({
+				value: s.id,
+				label: anonymized ? projectionName(numbers, s.id, idx) : s.display_name
+			})
+		)
 	);
 	const branchItems = $derived(data.branches.map((b) => ({ value: b.id, label: b.name })));
 	const selectedBranchName = $derived(
@@ -70,6 +77,16 @@
 	}
 
 	function toggleAnonymized() {
+		if (anonymized) {
+			selectedStudentId = selectionBeforeProjection;
+		} else {
+			selectionBeforeProjection = selectedStudentId;
+			numbers = projectionNumbers(data.students.map((s) => s.id));
+			// Le choix par défaut est le premier par ordre alphabétique : en projection, on
+			// passe au Galopin 1, sinon son numéro dirait qui est le premier de la liste
+			const first = sortByProjection(data.students, (s) => s.id, numbers)[0];
+			if (first) selectedStudentId = first.id;
+		}
 		anonymized = !anonymized;
 	}
 

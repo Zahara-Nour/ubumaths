@@ -15,6 +15,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import {
 		projectionName,
+		sortByProjection,
 		type ProjectionNumbers
 	} from '#lib/components/teacher/analytics/projection-names.ts';
 
@@ -57,6 +58,12 @@
 	}: Props = $props();
 
 	let data = $state<FlagsResponse | null>(null);
+	// En projection, signalements rangés par numéro d'élève : l'ordre ne trahit personne
+	const flags = $derived(
+		anonymized && projectionNumbers
+			? sortByProjection(data?.flags ?? [], (f) => f.student.id, projectionNumbers)
+			: (data?.flags ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	let dialogOpen = $state(false);
@@ -194,7 +201,7 @@
 			</p>
 		{:else}
 			<ul class="divide-y divide-border">
-				{#each data.flags as flag (flag.id)}
+				{#each flags as flag (flag.id)}
 					{@const SevIcon = severityIcon(flag.severity)}
 					<li class="flex flex-wrap items-center justify-between gap-2 py-3">
 						<div class="min-w-0 flex-1">

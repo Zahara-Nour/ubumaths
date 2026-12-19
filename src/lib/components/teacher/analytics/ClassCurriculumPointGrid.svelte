@@ -7,7 +7,7 @@
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
-	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
+	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 	import { ArrowUpDown } from '@lucide/svelte';
 	import { badgeMeta } from './curriculum-point-badge-meta';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -47,6 +47,12 @@
 	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<GridData | null>(null);
+	// En projection, lignes rangées par numéro : l'ordre alphabétique trahirait qui est qui
+	const rows = $derived(
+		anonymized
+			? sortByProjection(data?.students ?? [], (s) => s.id, projectionNumbers)
+			: (data?.students ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	let sortByAcquired = $state(false);
@@ -163,7 +169,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each data.students as student, idx (student.id)}
+						{#each rows as student, idx (student.id)}
 							<tr class="border-b border-border/50">
 								<td
 									class="sticky left-0 z-10 max-w-[10rem] truncate bg-background px-2 py-2 font-medium"
