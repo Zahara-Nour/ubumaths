@@ -1,9 +1,24 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import DuelChallenge from '#lib/components/game/polonais-masque/DuelChallenge.svelte';
+	import DuelList from '#lib/components/game/polonais-masque/DuelList.svelte';
 	import PolonaisMasque from '#lib/components/game/polonais-masque/PolonaisMasque.svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import SeoHead from '#lib/seo/SeoHead.svelte';
+	import { hasValidConsent } from '#lib/utils/consent.ts';
 
 	let showRules = $state(false);
+
+	/** Duel (lot 3c) : ce qu'il faut savoir du compte ; null pour un visiteur */
+	const player = $derived(
+		page.data.profile
+			? {
+					role: page.data.profile.role,
+					hasSchool: Boolean(page.data.profile.school_id),
+					canPlay: hasValidConsent(page.data.profile)
+				}
+			: null
+	);
 </script>
 
 <SeoHead
@@ -47,5 +62,11 @@
 		{/if}
 	</header>
 
-	<PolonaisMasque />
+	<DuelList enabled={player?.role === 'student' && player.hasSchool} />
+
+	<PolonaisMasque>
+		{#snippet challenge()}
+			<DuelChallenge {player} />
+		{/snippet}
+	</PolonaisMasque>
 </div>

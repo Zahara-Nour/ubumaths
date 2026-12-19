@@ -1,0 +1,120 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "5-105"
+	},
+	"title": "Modifier le programme d'un triangle (tortue)",
+	"description": "Tortue : changer le côté d'un triangle équilatéral (3 → c), corriger un programme qui tourne de 60°",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le programme posé dans l'espace de travail fait tracer à la tortue un triangle équilatéral de côté $3$.\n\nModifie-le pour qu'elle trace un triangle équilatéral de côté ${{c}}$.\n\n```tortue\nattendu: répéter 3 [ avancer {{c}} ; tourner à gauche 120 ]\ncomparer: forme\ndépart: répéter 3 [ avancer 3 ; tourner à gauche 120 ]\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..7"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur du côté est le nombre du bloc « avancer ».",
+					"On remplace $3$ par ${{c}}$ : répéter $3$ [ avancer ${{c}}$ ; tourner à gauche $120$ ].",
+					"Le nombre de répétitions et l'angle ne changent pas : c'est toujours un triangle équilatéral."
+				]
+			},
+			"hint": "Quel nombre du programme donne la longueur du côté ?"
+		},
+		{
+			"statement": "Ce programme devait tracer un triangle équilatéral de côté ${{c}}$, mais le tracé ne se referme pas.\n\nCorrige-le.\n\n```tortue\nattendu: répéter 3 [ avancer {{c}} ; tourner à gauche 120 ]\ncomparer: forme\ndépart: répéter 3 [ avancer {{c}} ; tourner à gauche 60 ]\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En tournant de $60^\\circ$, la tortue ne fait pas le bon angle : $60^\\circ$ est l'angle du triangle, pas l'angle dont elle doit tourner.",
+					"Elle doit tourner de $180^\\circ - 60^\\circ = 120^\\circ$ à chaque coin.",
+					"Programme corrigé : répéter $3$ [ avancer ${{c}}$ ; tourner à gauche $120$ ]."
+				]
+			},
+			"hint": "Imagine-toi à la place de la tortue : de combien dois-tu tourner pour repartir le long du côté suivant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Côté changé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["répéter 3 [ avancer 5 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : départ laissé tel quel",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["répéter 3 [ avancer 3 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : angle changé au lieu du côté",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["répéter 3 [ avancer 3 ; tourner à gauche 60 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Angle corrigé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à gauche 120 ]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : départ laissé tel quel",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à gauche 60 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tourner de 90°",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["répéter 3 [ avancer 4 ; tourner à gauche 90 ]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -6,14 +6,16 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR 1 (le bloc ` ```rayer `) mergée (#4304)._
+_Mis à jour le 2026-12-19 : PR 2 (les 6 modèles, fichiers seuls) mergée (#4309)._
 
-- **État** : bloc ` ```rayer ` sur `main` (#4304) ; il part en prod au prochain `deploy:prod` ·
-  **Prochaine action** : PR 2, les modèles (5e relatifs ; 6e entiers et décimaux) : relever les
-  points du programme, écrire la phase 0 du lot ici, la faire valider avant de coder ;
-  nouveau worktree `ubumaths-wt-comptes-mere-ubu-modeles` · **En attente de David** : rien ·
-  **Pièges** : tirage figé (test « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale,
-  jamais horizontale (signe moins) · **Worktree / branche** : aucun.
+- **État** : bloc ` ```rayer ` (#4304) et 6 modèles en fichiers (`scripts/questions/rayer-modeles/`,
+  #4309) sur `main` ; rien en prod · **Prochaine action** : après le `deploy:prod` qui livre le
+  bloc, David lance `create-questions --dir <chemin absolu d'un worktree neuf>/scripts/questions/rayer-modeles --publier`
+  (brouillons ; commiter les `id` écrits), puis migration nœud + tag
+  (`migration-rangement.ts`, PR + `security-auditor`), relecture `/dev/modeles`, publication ·
+  **En attente de David** : le `deploy:prod` · **Pièges** : specs à graine fixe :
+  `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde les `id`) ;
+  carte en miroir sous WebKit = écart connu (`verifs-webkit-miroir`) · **Worktree / branche** : aucun.
 
 ## Décisions de David (2026-12-19)
 
@@ -118,7 +120,78 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
   Corrigé : le nom accessible d'une grille dessinée dit ses cases rayées, « Ta grille » ne remplace
   plus la description.
 
+## PR 2 : les modèles — phase 0 (validée le 2026-12-19 : « je valide », recos suivies)
+
+**Relevé (prod, lecture seule).**
+
+| Point | Libellé                                                                                                     | Modèles                | Sous-notion du point                              |
+| ----- | ----------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------- |
+| 5-019 | Additionner plusieurs nombres décimaux relatifs                                                             | 4 (niveaux 1, 1, 1, 2) | Relatifs : calculs > sommes                       |
+| 6-114 | Additionner des nombres décimaux                                                                            | 9 (niveaux 1 à 5)      | Décimaux : calculs > addition                     |
+| —     | aucun point de 6e pour les sommes d'entiers (répertoire additif : CM1-035, CM2-035, sous-notion « tables ») |                        | Entiers : addition et soustraction > somme (vide) |
+
+Bornes : 5-019, décimaux relatifs, « règle établie d'abord sur des entiers » (accompagnement) :
+des relatifs entiers y entrent ; 6-114 sans borne propre. Le bloc ne tire que des relatifs
+**entiers** et des décimaux à **un** chiffre après la virgule : tout reste dans les bornes.
+5-023 (enchaîner additions et soustractions) écarté : la grille ne fait que des sommes.
+
+**Le lot : 6 modèles, deux paliers par sorte de nombres.** Un modèle = un palier de difficulté ;
+ses variations = des grilles de même difficulté et de formes différentes (tirées au hasard).
+Énoncé de chaque variation : « Raye des nombres pour que chaque ligne et chaque colonne donne son
+total. » puis le bloc avec `rayer: oui`. Chaque élève a sa grille (graine par question).
+
+| Modèle                             | Niveau(x) | Sous-notion · point                                | Niveau | Variations                  | Durée |
+| ---------------------------------- | --------- | -------------------------------------------------- | ------ | --------------------------- | ----- |
+| Grille à rayer : entiers (petite)  | 6e        | Entiers : addition et soustraction > somme · aucun | 1      | 3 × 3, 4 × 3, 3 × 4 ; 1 à 9 | 2 min |
+| Grille à rayer : entiers (grande)  | 6e        | idem · aucun                                       | 2      | 4 × 4, 5 × 4, 5 × 5 ; 1 à 9 | 4 min |
+| Grille à rayer : décimaux (petite) | 6e        | Décimaux : calculs > addition · 6-114              | 6      | 3 × 3, 4 × 3 ; 0,1 à 5      | 3 min |
+| Grille à rayer : décimaux (grande) | 6e        | idem · 6-114                                       | 7      | 4 × 4 ; 0,1 à 9,9           | 5 min |
+| Grille à rayer : relatifs (petite) | 5e        | Relatifs : calculs > sommes · 5-019                | 3      | 3 × 3, 4 × 3 ; −5 à 5       | 3 min |
+| Grille à rayer : relatifs (grande) | 5e        | idem · 5-019                                       | 4      | 4 × 4, 5 × 5 ; −9 à 9       | 5 min |
+
+- **Réponse** : la grille rayée (geste du bloc) ; pas de case, donc pas d'« erreurs prévues » de
+  case. **Coup de pouce** par variation, jamais la réponse (entiers : « Commence par la ligne où
+  il y a le moins à rayer : compare la somme de toute la ligne à son total. » ; relatifs : « Rayer
+  un nombre négatif fait monter le total de la ligne. »). **Corrigé** : deux ou trois étapes
+  (méthode : comparer somme de la ligne et total, l'écart = ce qu'il faut rayer ; puis contrôle
+  par les colonnes) ; le bloc ajoute la grille rayée et le calcul de chaque ligne.
+- `testSpecs` : réponses justes et fausses sur grille de graine fixée, comme les labyrinthes.
+- **Prod** : le bloc n'est pas encore en prod → les modèles restent en **brouillon** jusqu'au
+  `deploy:prod` (David), puis relecture dans `/dev/modeles`, puis publication.
+- **Question d'accès** (migration nœud + tag) : personne ne gagne de lecture ; la migration range
+  6 modèles et pose 4 tags, sans toucher aux règles d'accès.
+
+**Questions.**
+
+- **Q5 — Entiers sans point.** Aucun point de 6e ne parle de sommes d'entiers. Reco : ranger les
+  deux modèles d'entiers sous « Entiers : addition et soustraction > somme », **sans point** (comme
+  le labyrinthe du chiffre d'un rang). Autre choix : les ouvrir aussi au CM2 (niveaux CM2 et 6e),
+  toujours sans point (CM2-035 parle de deux nombres de 0 à 10 : pas notre geste).
+- **Q6 — Les paliers.** Reco : deux par sorte (petite et grande grille), 6 modèles. Autre choix :
+  un seul modèle par sorte, toutes tailles en variations (3 modèles, difficulté inégale d'une
+  question à l'autre).
+- **Q7 — Décimaux.** Reco : 0,1 à 5 pour la petite grille (calcul mental à portée), 0,1 à 9,9
+  pour la grande (4 colonnes au plus sur téléphone avec des totaux comme 31,4). D'accord ?
+- **Q8 — Niveaux.** Reco : à la suite des niveaux déjà pris par point (6-114 : 6 et 7 ;
+  5-019 : 3 et 4 ; entiers : 1 et 2). D'accord ?
+
+## PR 2 : écriture
+
+- Décisions : Q5 entiers en 6e seulement, sans point ; Q6 deux paliers par sorte (6 modèles) ;
+  Q7 décimaux 0,1 à 5 puis 0,1 à 9,9 ; Q8 niveaux 1-2 (entiers), 6-7 (6-114), 3-4 (5-019).
+- Script `docs/wip/questions/lot-rayer.py` → `scripts/questions/rayer-modeles/` (champ
+  `rangement` déjà posé). Specs : juste, puis deux grilles à une case oubliée ; réponses calculées
+  à graine fixe par `scripts/questions/labyrinthe-chemins.ts`, étendu aux grilles à rayer.
+- `create-questions` en simulation : 6 verts (39 specs). Créés en base **locale** depuis une
+  copie (ids locaux hors du dépôt), joués dans l'aperçu admin (iPhone SE, WebKit et Chromium) :
+  grilles 5 × 5 de relatifs et 4 × 4 de décimaux tiennent ; juste → « Juste » ; une case oubliée
+  → « Faux », ligne et colonne en rouge, grille juste et calculs ligne par ligne.
+
 ## Historique
+
+- 2026-12-19 : #4309 mergée (PR 2, les 6 modèles en fichiers). CI d'abord rouge : la garde de
+  complexité (`answer-complexity-corpus`) mesurait l'attendu d'une grille à rayer (JSON de la
+  grille, 214 caractères), jamais écrit par l'élève → non mesuré, comme le motif.
 
 - 2026-12-19 : #4304 mergée (PR 1, le bloc).
 - 2026-12-19 : chantier ouvert ; phase 0 écrite puis validée (Q1 `rayer`, Q2 entiers, relatifs,

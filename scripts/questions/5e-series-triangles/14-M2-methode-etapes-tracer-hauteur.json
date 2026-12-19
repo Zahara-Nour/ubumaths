@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-131"
+	},
+	"title": "Méthode : les étapes pour tracer une hauteur d'un triangle",
+	"description": "Étapes à ranger : équerre le long de (BC), glisser jusqu'à A, tracer",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tracer la hauteur issue de $A$ du triangle $ABC$ avec l'équerre, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer un côté de l'angle droit de l'équerre le long de la droite $(BC)$.\n- Faire glisser l'équerre le long de $(BC)$ jusqu'à ce que l'autre côté de l'angle droit passe par $A$.\n- Tracer la droite qui passe par $A$ le long de l'équerre, en prolongeant $(BC)$ si besoin.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La hauteur doit être perpendiculaire à $(BC)$ : l'angle droit de l'équerre s'appuie sur $(BC)$.",
+					"Elle doit passer par $A$ : on fait glisser l'équerre jusqu'à $A$, puis on trace."
+				]
+			},
+			"hint": "Que doit vérifier la hauteur issue de $A$ ? Par quoi commencer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-062"
+	},
+	"title": "Cours : la hauteur d'un triangle",
+	"description": "Carte de cours : définition de la hauteur, pied, triangle obtus, trois hauteurs concourantes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la hauteur issue de $A$ d'un triangle $ABC$ ? Où est son pied ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **hauteur issue de $A$** est la droite qui passe par $A$ et qui est **perpendiculaire** à $(BC)$. On appelle aussi hauteur le segment $[AH]$, où $H$ est son **pied** sur $(BC)$.",
+					"Dans un triangle qui a un angle obtus, le pied d'une hauteur peut être **hors du côté** : on prolonge le côté.",
+					"Un triangle a **trois hauteurs**, une par sommet. Elles se coupent en un **même point**.\n\n```figure\nfenetre: -0.5 ; 15 ; -1 ; 5.4\ngrille: non\ndescription: À gauche, un triangle ABC aux trois angles aigus et sa hauteur [AH], perpendiculaire à [BC], en bleu. À droite, un triangle DEF qui a un angle obtus en E : le pied K de la hauteur issue de D est sur le prolongement de [EF], en pointillés.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nA = point(2, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nH = point(2, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\nE = point(10, 0, etiquette=\"bas\")\nF = point(14.5, 0, etiquette=\"bas-droite\")\nD = point(8, 4, etiquette=\"haut\")\ntriangle(D, E, F)\nK = point(8, 0, etiquette=\"bas\")\nsegment(K, E, trait=\"pointilles\")\nsegment(D, K, couleur=\"bleu\", epaisseur=2)\nangle(E, K, D, marque=\"carre\")\n```"
+				]
+			},
+			"hint": "Pense à l'équerre : la hauteur part d'un sommet."
+		}
+	],
+	"testSpecs": []
+}

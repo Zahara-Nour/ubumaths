@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-058"
+	},
+	"title": "Méthode : somme des angles ou angles alternes-internes ?",
+	"description": "Choix : somme des angles (trois angles d'un triangle) ou angles alternes-internes (parallèle à (BC) par A) ; pièges : opposés par le sommet, supplémentaires, mesurer",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur la figure, on connaît $\\widehat{ABC}$ et $\\widehat{BAC}$, et on cherche $\\widehat{ACB}$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC ; les angles en B et en A sont marqués avec leurs mesures, l'angle en C d'un point d'interrogation. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nangle(C, B, A, couleur=\"bleu\")\ntexte(1.75, 0.85, \"{{b}}°\")\nangle(B, A, C, couleur=\"vert\")\ntexte(3.2, 2.85, \"{{a}}°\")\nangle(A, C, B, couleur=\"rouge\")\ntexte(6.2, 0.65, \"?\")\n```\n\nQuelle propriété utiliser ?\n\n```choix\n- la somme des angles d'un triangle\n- les angles alternes-internes\n- les angles opposés par le sommet\n- aucune : je mesure l'angle au rapporteur\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..80"
+				},
+				{
+					"name": "b",
+					"expression": "35..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois angles sont ceux d'un même triangle : Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"Il n'y a ici ni droites parallèles, ni angles opposés par le sommet ; et une figure qui n'est pas en vraie grandeur ne se mesure pas."
+				]
+			},
+			"hint": "Les trois angles appartiennent-ils au même triangle ?"
+		},
+		{
+			"statement": "Sur la figure, la droite $(d)$ est parallèle à $(BC)$. On connaît $\\widehat{ABC}$ et on cherche $\\widehat{EAB}$.\n\n```figure\nfenetre: -1.6 ; 10.6 ; -1 ; 5.6\ngrille: non\ndescription: Un triangle ABC et la droite (d) parallèle à (BC) passant par A, avec les points E et F. L'angle ABC est marqué avec sa mesure, l'angle EAB d'un point d'interrogation. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(3, 4.5, etiquette=\"haut\")\ntriangle(A, B, C)\nE = point(-1, 4.5, etiquette=\"haut\")\nF = point(9.5, 4.5, etiquette=\"haut\")\ndroite(E, F)\ntexte(9.9, 4.0, \"(d)\")\nangle(C, B, A, couleur=\"bleu\")\ntexte(1.75, 0.85, \"{{b}}°\")\nangle(E, A, B, couleur=\"bleu\")\ntexte(1.55, 3.75, \"?\")\n```\n\nQuelle propriété utiliser ?\n\n```choix\n- les angles alternes-internes\n- la somme des angles d'un triangle\n- les angles supplémentaires\n- aucune : je mesure l'angle au rapporteur\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "35..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{EAB}$ et $\\widehat{ABC}$ sont **alternes-internes** : de part et d'autre de la sécante $(AB)$, entre les droites $(d)$ et $(BC)$.",
+					"Comme $(d) \\parallel (BC)$, ils ont la même mesure. $\\widehat{EAB}$ n'est pas un angle du triangle : la somme des angles ne sert pas ici."
+				]
+			},
+			"hint": "$\\widehat{EAB}$ est-il un angle du triangle ? Où est-il par rapport à la sécante $(AB)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "somme des angles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : alternes-internes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opposés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "60",
+				"b": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "alternes-internes",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : supplémentaires",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

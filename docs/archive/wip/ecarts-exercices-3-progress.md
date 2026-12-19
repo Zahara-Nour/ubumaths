@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, lot fini et archivé._
 - **État** : #4302 mergée ; migrations `20261219162725` et `20261219162941` en prod
   (`db:migrate`, 2026-12-19, seules en attente). L223 clos (tout en base). L222 « en attente de
   David » jusqu'au `deploy:prod` (code de la recherche). L225 suspendu par David.
-- **Prochaine action** : au `deploy:prod`, barrer L222 au registre.
-- **En attente de David** : `deploy:prod`.
+- **Prochaine action** : aucune (L222 barré après 0.160.0).
+- **En attente de David** : rien.
 - **Worktree / branche** : aucun.
 
 ## Journal

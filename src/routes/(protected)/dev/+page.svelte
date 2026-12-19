@@ -48,6 +48,12 @@
 				'La Bataille contre le Czar au tableau, avec des élèves imaginaires : sons et effets, sans compte d’élève.'
 		},
 		{
+			href: '/dev/grand-prix-demo',
+			title: 'Démonstration du Grand Prix',
+			description:
+				'Le Grand Prix de Phynances au tableau, avec des élèves imaginaires : course, foule et sons, sans compte d’élève.'
+		},
+		{
 			href: '/dev/champ-math',
 			title: 'Champ de saisie MathLive',
 			description: 'Le champ mathématique, ses options et ce qu’il produit.'

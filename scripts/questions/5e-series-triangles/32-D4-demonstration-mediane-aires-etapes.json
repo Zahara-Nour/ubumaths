@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-065"
+	},
+	"title": "Démonstration : une médiane partage l'aire d'un triangle en deux",
+	"description": "Étapes à ranger : M milieu donc BM = MC, même hauteur issue de A, même aire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$[AM]$ est la médiane issue de $A$ du triangle $ABC$. On veut démontrer que les triangles $ABM$ et $AMC$ ont la même aire.\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 5.4\ngrille: non\ndescription: Un triangle ABC et sa médiane [AM] : M est le milieu de [BC], codé. Le triangle ABM est colorié en bleu, AMC en orange. La hauteur [AH] issue de A, commune aux deux triangles, est en pointillés.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(2.5, 4.5, etiquette=\"haut\")\nM = point(4, 0, etiquette=\"bas\")\npolygone(A, B, M, remplissage=\"bleu\")\npolygone(A, M, C, remplissage=\"orange\")\nmarque_segment(B, M)\nmarque_segment(M, C)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(A, H, trait=\"pointilles\")\nangle(C, H, A, marque=\"carre\")\n```\n\nRange les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- $[AM]$ est la médiane issue de $A$, donc $M$ est le milieu de $[BC]$ : $BM = MC$.\n- Les triangles $ABM$ et $AMC$ ont la même hauteur $[AH]$, issue de $A$, associée aux bases $[BM]$ et $[MC]$.\n- Ils ont des bases de même longueur et la même hauteur, donc la même aire : $BM \\times AH \\div 2 = MC \\times AH \\div 2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de la définition de la médiane : $M$ est le milieu de $[BC]$.",
+					"Les deux bases $[BM]$ et $[MC]$ sont sur la même droite $(BC)$ : la hauteur issue de $A$ est la même pour les deux triangles.",
+					"Même base, même hauteur : même aire."
+				]
+			},
+			"hint": "Que dit la définition de la médiane ? Puis, de quoi dépend l'aire d'un triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

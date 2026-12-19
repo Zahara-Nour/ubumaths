@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > triangle quelconque",
+		"point": "5-061"
+	},
+	"title": "Cours : vrai ou faux sur l'aire d'un triangle",
+	"description": "Vrai ou faux : base × hauteur, n'importe quelle base, côté de l'angle droit, même base et même hauteur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'aire d'un triangle est égale à base $\\times$ hauteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Base $\\times$ hauteur est l'aire du **rectangle** de mêmes base et hauteur.",
+					"Le triangle en est la moitié : $\\text{Aire} = \\text{base} \\times \\text{hauteur} \\div 2$."
+				]
+			},
+			"hint": "Quelle part d'un rectangle occupe un triangle de mêmes base et hauteur ?"
+		},
+		{
+			"statement": "Pour calculer l'aire d'un triangle, on peut prendre n'importe quel côté comme base, avec la hauteur qui lui est associée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les trois couples (base, hauteur associée) donnent la même aire.",
+					"Il faut seulement prendre la hauteur **associée** à la base choisie."
+				]
+			},
+			"hint": "Un triangle a-t-il une seule base ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, un côté de l'angle droit est une hauteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux côtés de l'angle droit sont perpendiculaires : chacun est la hauteur associée à l'autre."
+				]
+			},
+			"hint": "Une hauteur est perpendiculaire à la base."
+		},
+		{
+			"statement": "Deux triangles qui ont la même base et la même hauteur associée ont la même aire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Leur aire est $\\text{base} \\times \\text{hauteur} \\div 2$ : le même calcul, donc la même aire, même si leurs formes sont différentes."
+				]
+			},
+			"hint": "De quoi dépend l'aire d'un triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

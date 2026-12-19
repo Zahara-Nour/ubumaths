@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-066"
+	},
+	"title": "Problème : le poinçon d'un toit",
+	"description": "Saisie : pignon isocèle, la hauteur issue du sommet est la médiane (BH à partir de BC, BC à partir de BH) ; erreurs : recopié, double, moitié, − 1",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le pignon d'un toit est un triangle $ABC$ isocèle en $A$, de base $BC = {{eval:2*k}}$ m. Le poinçon $[AH]$ descend du sommet $A$ perpendiculairement à $[BC]$.\n\n```figure\nfenetre: -1 ; 11 ; -1 ; 4.8\ngrille: non\ndescription: Le pignon d'un toit : un triangle ABC isocèle en A, de base [BC] au sol. Le poinçon [AH], en bleu, descend du sommet A perpendiculairement à [BC]. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(10, 0, etiquette=\"bas-droite\")\nA = point(5, 3.8, etiquette=\"haut\")\ntriangle(A, B, C)\nmarque_segment(A, B)\nmarque_segment(A, C)\nH = point(5, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\n```\n\n$BH = ?$ m",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}",
+							"message": "Tu as donné toute la base : le pied du poinçon est au milieu de [BC], la distance en est la moitié.",
+							"label": "base"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Tu as doublé au lieu de partager : le pied du poinçon est au milieu de la base.",
+							"label": "double"
+						},
+						{
+							"answer": "{{eval:2*k-1}}",
+							"message": "Tu as retiré 1 : dans un triangle isocèle, la hauteur issue du sommet tombe au milieu de la base, on partage donc en deux.",
+							"label": "base − 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AH]$ est la hauteur issue de $A$ du triangle isocèle en $A$ : c'est aussi la **médiane**.",
+					"$H$ est donc le milieu de $[BC]$ : $BH = {{eval:2*k}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{k}}}$ m."
+				]
+			},
+			"hint": "Dans un triangle isocèle, où tombe la hauteur issue du sommet principal ?"
+		},
+		{
+			"statement": "Le pignon d'un toit est un triangle $ABC$ isocèle en $A$. Le poinçon $[AH]$ descend du sommet $A$ perpendiculairement à $[BC]$, et $BH = {{k}}$ m.\n\n```figure\nfenetre: -1 ; 11 ; -1 ; 4.8\ngrille: non\ndescription: Le pignon d'un toit : un triangle ABC isocèle en A, de base [BC] au sol. Le poinçon [AH], en bleu, descend du sommet A perpendiculairement à [BC]. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(10, 0, etiquette=\"bas-droite\")\nA = point(5, 3.8, etiquette=\"haut\")\ntriangle(A, B, C)\nmarque_segment(A, B)\nmarque_segment(A, C)\nH = point(5, 0, etiquette=\"bas\")\nsegment(A, H, couleur=\"bleu\", epaisseur=2)\nangle(C, H, A, marque=\"carre\")\n```\n\n$BC = ?$ m",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "Tu as recopié la distance : le pied du poinçon est au milieu de la base, la base est le double.",
+							"label": "BH recopié"
+						},
+						{
+							"answer": "{{eval:k/2}}",
+							"message": "Tu as partagé au lieu de doubler : la distance donnée est la moitié de la base.",
+							"label": "moitié"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "La base est formée de deux longueurs égales à la distance donnée : on double, pas plus.",
+							"label": "quadruple"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AH]$ est la hauteur issue de $A$ du triangle isocèle en $A$ : c'est aussi la médiane, et $H$ est le milieu de $[BC]$.",
+					"$BC = 2 \\times BH = 2 \\times {{k}} = \\textcolor{{{color:primary.0}}}{{{eval:2*k}}}$ m."
+				]
+			},
+			"hint": "Dans un triangle isocèle, où tombe la hauteur issue du sommet principal ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (base) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné toute la base : le pied du poinçon est au milieu de [BC], la distance en est la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue (double) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé au lieu de partager : le pied du poinçon est au milieu de la base."
+			}
+		},
+		{
+			"description": "Erreur prévue (base − 1) : 5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré 1 : dans un triangle isocèle, la hauteur issue du sommet tombe au milieu de la base, on partage donc en deux."
+			}
+		},
+		{
+			"description": "Réponse juste : 10",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (BH recopié) : 3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la distance : le pied du poinçon est au milieu de la base, la base est le double."
+			}
+		},
+		{
+			"description": "Erreur prévue (moitié) : 1.5",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé au lieu de doubler : la distance donnée est la moitié de la base."
+			}
+		},
+		{
+			"description": "Erreur prévue (quadruple) : 12",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La base est formée de deux longueurs égales à la distance donnée : on double, pas plus."
+			}
+		}
+	]
+}

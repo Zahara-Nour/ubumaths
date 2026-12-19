@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : phase 0 du lot validée._
+_Mis à jour le 2026-12-19 : brouillons créés, erreurs des publiés écrites, PR de rangement #4311._
 
-- **État** : composition validée ; phase 0 validée (2026-12-19) · **Prochaine action** : écrire le lot
-  (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
-  rien · **Pièges** : 6bf0a792 porte `intent: proof` mais va
-  en Applications ; la 6e a déjà un chapitre Triangles complet, la 5e n'en reprend qu'une question par idée ·
-  **Worktree** : aucun (journal sur `main`).
+- **État** : 33 brouillons en prod ; lot `triangles-erreurs-5` écrit en prod (6/6 relus conformes) ; migration de
+  rangement `20261219174802_questions_5_series_triangles_rangement_tags` en PR #4311 · **Prochaine action** :
+  après le merge, lire `migration list --linked`, puis `db:migrate` par David, puis relecture des brouillons
+  (`/dev/modeles?noeud=5&statut=draft`) · **En attente de David** : `db:migrate` après le merge · **Pièges** :
+  la tortue G1 et les étapes à ranger se voient dans l'aperçu, pas la page à cocher · **Worktree** :
+  `ubumaths-wt-series-5e-triangles-rangement` (retiré par `pr:merger`).
 
 ---
 
@@ -221,3 +222,17 @@ David) :
 ### Réponse de David (2026-12-19)
 
 « oui » : phase 0 validée telle quelle.
+
+## Lot écrit (2026-12-19)
+
+- Générateur `questions/series-5e-triangles.py` (sur la branche du lot) :
+  33 modèles, 33/33 `question:specs` en code 0, sans avertissement ; 3 739 tirages vérifiés. Coïncidence corrigée :
+  P5 v1, « hauteur totale » = « sans ÷ 2 » quand l = t, écarté (`l!=t`).
+- Figures regardées sur la page à cocher (Chromium) : mesures posées sur les arcs (`fig_para`) écartées ; codage
+  du milieu caché par H dans la carte médiane, hauteur déplacée ; façade v1, cote verticale de la hauteur totale.
+  Tortue G1 vue dans l'aperçu admin, 0 erreur de console.
+- Erreurs des publiés : `questions/series-5e-triangles-erreurs.py`,
+  84 erreurs, 9 365 tirages ; une garde de plus que la phase 0 : 6bf0a792 v1, « s recopié » = « 180 − s » pour
+  s = 90, gardée (`s!=90`). Contrôle par script : seuls `expectedErrors`, specs ajoutées et `intent` changent.
+  Simulation contre la prod : specs rouges sur le contenu actuel, vertes sur les fichiers.
+- Simulation `create-questions` contre la prod : 33 à créer. Essai local : 33 brouillons. PR #4308.

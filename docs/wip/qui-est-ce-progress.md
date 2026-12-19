@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, PR #4303 (lot 3c) ouverte, CI en cours (`pnpm pr:merger 4303` lancé)._
+_Mis à jour le 2026-12-19, après #4303 (lot 3c mergé)._
 
-- **État** : lots 1 à 3b mergés. Le lot 3c (page de duel, « Défier un camarade », « Tes défis en cours ») est dans la PR #4303 : revues faites, rendu vu à deux comptes. Le bilan est dans la section « Lot 3c — fait » de la branche. Rien n'est en prod avant un `deploy:prod` de David.
-- **Prochaine action** : vérifier que #4303 est `MERGED` (sinon relancer `pnpm pr:merger 4303`), puis réécrire ce bloc. Ensuite, lot suivant à proposer à David : page « Parties de mes élèves » du prof (D18), packs suivants (D6), gidouilles (D7, D19).
-- **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. L'écart V332 (connexion par identifiant sans `redirectTo`) est au registre.
+- **État** : lots 1 à 3c mergés (logique, page solo, droits et serveur du duel, page de duel, « Défier un camarade », « Tes défis en cours »). Rien n'est en prod avant un `deploy:prod` de David. Bilans : sections « Lot … — fait ».
+- **Prochaine action** : proposer à David le lot suivant, au choix : page « Parties de mes élèves » du prof (D18), packs suivants (D6 : fractions, puis familles à affichage propre), gidouilles avec parties solo en base (D7, D19). Puis phase 0 du lot choisi.
+- **En attente de David** : le choix du lot suivant. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332 (connexion par identifiant sans `redirectTo`), T51 (test de la liste blanche trop long en CI).
 - **Pièges** :
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
-  - un `render` sans `await` est bloqué par le hook avant envoi.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-3c`, `feat/polonais-duel-page` (retirés par `pr:merger` au merge).
+  - un `render` sans `await` est bloqué par le hook avant envoi ;
+  - toute page publique neuve : `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; un test qui rend une page lisant `page.data` doit fournir `data` à son faux `$app/state`.
+- **Worktree / branche** : aucun (retirés au merge de #4303).
 
 ---
 
@@ -297,3 +298,25 @@ Les recommandations sont validées (« je valide ») :
 - **D24 — Consentement manquant** : le bouton « Défier un camarade » est grisé, avec le message dessous. La page connaît donc le consentement dès le chargement.
 - **D25 — « Partager »** : sur téléphone, le menu de partage du téléphone (`navigator.share`) s'ajoute à « Copier ». Sur ordinateur, seul « Copier » reste.
 - **D26 — Trappe pendant le tour de l'autre** : permise. Poser une question ne l'est pas.
+
+## Lot 3c — fait (2026-12-19)
+
+- **Écran** :
+  - `DuelBoard.svelte` : invitation, attente avec le lien, partie, fin ;
+  - `DuelChallenge.svelte` : « Défier un camarade », grisé par `aria-disabled` et relié à son message (D24) ;
+  - `DuelList.svelte` : « Tes défis en cours » ;
+  - la page `src/routes/(public)/games/polonais-masque/duel/[id]/` ;
+  - les textes en fonctions pures, dans `duel-display.ts` ;
+  - le canal `duel-channel.ts`.
+- **Trouvé au rendu à deux comptes** : le canal ouvert sur l'invitation était refusé par la policy, et l'invité ne voyait jamais les coups de l'autre. Le canal s'ouvre désormais une fois l'élève joueur (test).
+- **Revues** (`code-reviewer`, `security-auditor`, `accessibility-tester`), sans point bloquant. Corrigé, avec des tests rouges sur l'ancien code :
+  - la trappe part en file, un envoi à la fois ; une relecture partie avant un toucher garde la trappe affichée ;
+  - une vieille invitation ne revient pas après « Accepter » ;
+  - un abandon refusé (409) est signalé ;
+  - l'invitation expirée du créateur affiche « Ce défi a expiré » ;
+  - l'horloge suit celle du serveur (en-tête `Date`) ;
+  - la page refuse un compte non approuvé, comme l'API (tests du `load`) ;
+  - accessibilité : le focus n'est plus repris à chaque relecture, il est géré pour l'abandon et les échecs ; le compte à rebours est lu à 60, 30 et 10 s ; la question et la correction sont annoncées ; les cibles « Reprendre » sont plus grandes.
+- **Non repris** : la correction d'une réponse fausse reste affichée au-dessus de la question suivante, comme en solo (confirmé par David au lot 3).
+- **Vu à l'écran** : partie entière jouée par Playwright, eleve01 sur téléphone et eleve02 sur ordinateur, sans erreur de console. On y voit le départ par le canal, la liste, la réponse fausse corrigée chez les deux, la trappe, la fin avec la raison et le bilan, et le bouton grisé sans consentement (délai de grâce d'eleve04 avancé puis remis). « Partager » n'est pas vu, faute de menu de partage dans le navigateur sans écran : ligne dans `verifications-manuelles.md`.
+- **Écart V332** (registre) : la connexion par identifiant ignore `redirectTo`, donc un élève non connecté qui ouvre un lien de défi arrive sur son tableau de bord.
