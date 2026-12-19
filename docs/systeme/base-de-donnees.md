@@ -1363,7 +1363,9 @@ expirée (`polonais_invitation_closed`), une seconde invitation ouverte (`polona
 et une 4e partie en cours (`polonais_too_many_duels`), comptée pour l'élève **et**, quand il rejoint, pour le créateur. L'arrivée du joueur 1 démarre la partie dans la même transaction (`polonais_duel_start_on_join`) ; l'élève, la partie, la place et l'école d'une ligne ne changent plus ensuite, même par le serveur (`polonais_duel_identity_frozen`). Fonctions réservées à service_role :
 `polonais_duels_settle(ids)` termine les parties sans coup depuis 5 minutes (perd celui qui devait
 jouer ; la garde l'appelle avant de compter) et `polonais_duels_purge()` efface les parties finies
-depuis 30 jours et les invitations expirées. Question d'accès tranchée par David le 2026-12-19.
+depuis 30 jours et les invitations expirées, chaque nuit : étape 6 de `run_cleanup_all`, migration
+`20261219155650` ; run noté `failed` si elle échoue. Question d'accès tranchée par David le
+2026-12-19. Le serveur du duel : [jeux-et-economie.md](jeux-et-economie.md#le-polonais-masqué).
 
 _Vérifié le 2026-12-08._
 
