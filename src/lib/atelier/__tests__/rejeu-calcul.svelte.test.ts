@@ -45,7 +45,10 @@ describe('lire un historique', () => {
 	it('refuse ce qui n’est pas du JSON (E1)', () => {
 		const result = readHistory('pas du json');
 
-		expect(result).toEqual({ ok: false, message: 'Ce fichier n’est pas un historique de Calcul.' });
+		expect(result).toEqual({
+			ok: false,
+			message: 'Ce fichier n’est pas un historique de la console.'
+		});
 	});
 
 	it('refuse un JSON d’une autre forme (E1)', () => {

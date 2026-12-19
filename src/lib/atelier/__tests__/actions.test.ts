@@ -140,18 +140,14 @@ describe('objets qui ne peuvent rien produire (§3 L2)', () => {
 		expect(action('f', 'properties')?.disabledReason).toBeUndefined();
 	});
 
-	// ⚠️ Une action dont la vue n'existe pas encore est VISIBLE et désactivée
-	// avec sa raison — jamais un bouton qui ne répond pas. Cette liste se vide au
-	// fil des lots : ce test a rougi quand « Tracer » a été câblé, puis quand la
-	// vue Calcul a câblé « Dériver ». C'est le signal attendu, pas une régression.
-	it('dit qu’une action attend son lot, au lieu de ne rien faire', () => {
+	// « Convertir » était la dernière action qui attendait son lot : câblé le
+	// 2026-12-19 (V295), il prépare `.convertir` dans la console (convertir-carte.test.ts)
+	it('« Convertir » est câblé', () => {
 		a.create({ kind: 'value', name: 'L', definition: '12[km]' });
 
-		// « Renommer » est câblé depuis le panneau « Propriétés » (2026-10-23) :
-		// « Convertir » attend encore
 		const convertir = action('L', 'convert');
 		expect(convertir).toBeDefined();
-		expect(convertir?.disabledReason).toContain('prochain lot');
+		expect(convertir?.disabledReason).toBeUndefined();
 	});
 
 	// Lot 3 du tableur : « Tabuler » ouvre le formulaire de la carte
