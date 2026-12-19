@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : découpage et composition proposés._
+_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page (validations 1 et 2 réunies) ·
-  **Prochaine action** : à la réponse de David, phase 0 du lot (12 modèles neufs + erreurs prévues des publiés) ·
-  **En attente de David** : « oui » ou corrections sur la page, et les 4 questions ci-dessous · **Pièges** : les six
-  points de fonctions sont sur le même nœud (« Généralités sur les fonctions »), sans sous-notion adaptée : toutes
-  les séries y sont rangées, avec un nom de groupe · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée · **Prochaine action** : à la
+  validation de la phase 0, worktree `series-4e-programmes`, générateur du lot, simulation, essai local · **En
+  attente de David** : phase 0, et deux confirmations (erreurs prévues des 5e ; nœud de rangement) · **Pièges** :
+  les six points de fonctions sont sur le même nœud (« Généralités sur les fonctions ») · **Worktree / branche** :
+  aucun (journal sur `main`).
 
 ---
 
@@ -75,7 +75,67 @@ d'« Écrire une formule ».
    des sous-notions (« programmes de calcul », « formules ») sous ce nœud, par une migration de l'arbre ?
    Recommandation : garder le nœud tel quel.
 
+### Réponse de David (2026-12-19)
+
+« oui » : découpage et composition validés ; **1. oui** (`niveauxPreparation: ["5"]`) ; **2. oui** (série
+Algorithmes de 8 questions) ; **3.** oui pour les 5 publiés de 4e ; la partie 5e (non recommandée) et **4.** (deux
+options) sont reposées avec la phase 0, faute de réponse explicite.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+12 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point
+(« Généralités sur les fonctions » `acb6a17e`, nœud de 4-060 à 4-064, lu en base). Titres libres en prod (vérifié).
+Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"`. Aucun modèle neuf n'a de
+case à écriture mathématique : pas d'erreur prévue (cases choix et vrai/faux) ; le piège de chaque option va dans
+la correction. Énoncés : phrases à trou plutôt que questions ; aucune consigne commune ne convient (chaque énoncé
+porte ses nombres). Nombres tirés ; `$$…$$` seulement en fin de phrase.
+
+| Id  | Titre                                                           | Point | Variations                                                                                                                          |
+| --- | --------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : appliquer un programme de calcul (carte)                | 4-060 | carte : étapes dans l'ordre, « le résultat » entre parenthèses, nombre négatif entre parenthèses, lettre → expression               |
+| C2  | Cours : vrai ou faux sur l'application d'un programme de calcul | 4-081 | 4 : x + a × b (faux) ; (x + a)² (vrai) ; 2 × (−k) + 1 (vrai) ; « +5 puis ×2 » = « ×2 puis +5 » (faux)                               |
+| C3  | Cours : remonter un programme de calcul (carte)                 | 4-061 | carte : ordre inverse, opération réciproque, vérification                                                                           |
+| C4  | Cours : vrai ou faux pour remonter un programme de calcul       | 4-061 | 3 : défaire « × a » en soustrayant a (faux) ; défaire d'abord la première étape (faux) ; défaire « − a » en ajoutant a (vrai)       |
+| C5  | Cours : une formule qui relie deux grandeurs (carte)            | 4-062 | carte : P(n) se lit « P de n », part fixe ajoutée, part par unité multipliée, diminution soustraite, passer par un exemple          |
+| C6  | Cours : vrai ou faux sur une formule P(n)                       | 4-062 | 3 : P(3) = prix de 3 places (vrai) ; P(3) = P × 3 (faux) ; P(n) = (a + b)n avec frais payés une fois (faux)                         |
+| C7  | Cours : formule, tableau et graphique (carte)                   | 4-064 | carte : trois façons de dire la dépendance, axes, sens du point (3 ; P(3)), calculer avant de placer                                |
+| C8  | Cours : vrai ou faux sur formule, tableau et graphique          | 4-064 | 3 : nombre de places sur l'axe horizontal (vrai) ; (2 ; k) = k places pour 2 € (faux) ; tableau et formule d'accord en n = 2 (vrai) |
+| M1  | Méthode : traduire un programme de calcul                       | 4-060 | 3 : (a x + b) × c ; (−k + a)² ; comparer deux programmes en appliquant chacun au même nombre                                        |
+| M2  | Méthode : quel calcul pour remonter un programme ?              | 4-061 | 3 : (r − b) ÷ a ; (r + c) ÷ b − a ; (r + b) × a                                                                                     |
+| M3  | Méthode : écrire une formule à partir d'une situation           | 4-062 | 3 : passer par 10 places ; frais ajoutés une fois ; a t soustrait du volume de départ                                               |
+| M4  | Méthode : passer d'une formule à un tableau ou un graphique     | 4-063 | 3 : placer (k ; P(k)) ; lire l'ordonnée au-dessus de k ; remplacer h dans la formule (h = 1, 3, 6)                                  |
+
+Pièges de chaque option : ceux de la composition (`questions/series-4e-programmes-composition.py`).
+
+**Erreurs prévues des publiés de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David), trois par case, chacune vérifiée sur tous les tirages (aucune égale à la bonne réponse ni à une autre) :
+
+| Modèle               | Var. | Erreurs prévues                                                                                                  |
+| -------------------- | ---- | ---------------------------------------------------------------------------------------------------------------- |
+| `edcc194a` appliquer | v2   | × 3 sur le seul dernier terme : 3 × 4x − a ; × 3 oublié : 4x − a ; signe : 3(4x + a)                             |
+| `bd2aa548` remonter  | v3   | étapes dans l'ordre : r × a + b ; − b défait en soustrayant : (r − b) × a ; ÷ a défait en divisant : (r + b) ÷ a |
+| `15dd2a0f` lettre    | v0   | parenthèses oubliées : a x + b × c ; c sur a x seul : ac x + b ; ordre des étapes : c × a(x + b)                 |
+| `15dd2a0f` lettre    | v1   | b non multiplié : ac x + b ; a x non multiplié : a x + bc ; × c pris pour + c : ac x + (b + c)                   |
+| `15dd2a0f` lettre    | v3   | « − x » oublié : b x + ab ; a non multiplié : (b − 1)x + a ; « − 1 » au lieu de « − x » : b x + ab − 1           |
+| `cb545bd7` formule   | v2   | demi-périmètre : 2x + a ; aire : x(x + a) ; a compté une fois : 4x + a                                           |
+| `20cb9b55` variable  | v0   | s0 oublié : k a ; un tour de moins : s0 + (k − 1)a ; un tour de plus : s0 + (k + 1)a                             |
+| `20cb9b55` variable  | v1   | un doublement de moins : a × 2ᵏ⁻¹ ; de plus : a × 2ᵏ⁺¹ ; + 2 au lieu de × 2 : a + 2k                             |
+
+`20cb9b55` v2 (compteur au dé) reste sans erreur prévue : écartée de la série.
+
+### Reposées à David avec la phase 0
+
+- Erreurs prévues des deux modèles de 5e de la Préparation (`2cc9db57`, `5e4f9ecf`) dans ce lot ? Recommandation :
+  non (chantier des séries de 5e).
+- Rangement : tout sous « Généralités sur les fonctions » avec des noms de groupe (recommandé), ou des sous-notions
+  neuves par une migration de l'arbre ?
+
 ## Journal
 
 - 2026-12-19 : chapitre retrouvé (7 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 5 coché (12 séries), chapitre 6 en cours.
+- 2026-12-19 : composition validée (« oui ») ; phase 0 du lot proposée (12 neufs, 8 variations de publiés à
+  compléter).
