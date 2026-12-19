@@ -329,7 +329,7 @@
 	<Card.Root>
 		<Card.Header>
 			<Card.Title>
-				Executions ({filteredJobs.length})
+				Passages ({filteredJobs.length})
 			</Card.Title>
 			<Card.Description>Historique des passages des tâches planifiées</Card.Description>
 		</Card.Header>
