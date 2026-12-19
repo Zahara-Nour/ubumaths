@@ -446,7 +446,13 @@ _Vérifié le 2026-12-08._
   - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
     (page « Donner ») compte les élèves ciblés par exercice, et non par `assignment_id` : un
     « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
-    seuls les marquages rattachés à elle.
+    seuls les marquages rattachés à elle. `assignment_id` ne peut viser qu'une affectation du même
+    exercice qui vise l'élève (lui, une de ses classes, ou publique) : déclencheur SECURITY DEFINER
+    `check_completion_assignment_targets_student`, 23514 sinon, seulement quand il change (L223,
+    `20261219162941`).
+  - `exercises.search_text` : colonne générée, titre et source repliés par `search_fold`
+    (minuscules, sans accents ; IMMUTABLE, translittération à la main comme `tag_slug`), cherchée
+    par `ilike` depuis la banque (L222, `20261219162725`).
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`
