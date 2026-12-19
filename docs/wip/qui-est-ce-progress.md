@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 3b prêt (PR ouverte, non mergée)._
+_Mis à jour le 2026-12-19, après #4299 (lot 3b mergé, `db:migrate` fait)._
 
-- **État** : lots 1, 2, 3a mergés ; base du duel en prod. Lot 3b (serveur du duel, purge de nuit) fait, revu, PR ouverte sur `feat/polonais-duel-api`.
-- **Prochaine action** : au go de David, merger la PR du lot 3b puis `db:migrate` (migration `20261219155650`) aussitôt. Ensuite, phase 0 courte du lot 3c (page, bouton, liste).
-- **En attente de David** : go pour merger et migrer. La migration n'efface rien en s'appliquant, mais efface chaque nuit les parties finies depuis 30 jours (D15). Pas de merge avant (règle « migration destructive »).
-- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Le joueur n'est jamais reçu : il se déduit de la session. La page devra relire la partie à chaque annonce `moved` et toutes les 30 s en attendant (D21). Une question s'envoie par sa **clé**.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-api` · `feat/polonais-duel-api`.
+- **État** : lots 1, 2, 3a et 3b mergés. Le serveur du duel est sur `main`. La purge de nuit est en prod (`db:migrate` du 2026-12-19, vérifiée : étape 6 de `run_cleanup_all`, droits inchangés). Aucune page n'appelle encore l'API. Le jeu solo et l'API ne sont en prod qu'après un `deploy:prod` de David.
+- **Prochaine action** : phase 0 courte du lot 3c (page de duel, bouton « Défier un camarade », liste « Tes défis en cours », compte à rebours D21, « Nouveau défi » D22), rendu vérifié à deux comptes. Rien ne se code avant la validation de David.
+- **En attente de David** : rien.
+- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Une question s'envoie par sa **clé**. Le joueur n'est jamais envoyé. La page relit la partie à chaque `moved` et toutes les 30 s en attendant (D21). Erreur 409 `stale` → relire, pas d'alerte.
+- **Worktree / branche** : aucun (celui du lot 3b est retiré).
 
 ---
 
