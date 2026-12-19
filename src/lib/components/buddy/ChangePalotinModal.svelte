@@ -28,6 +28,7 @@
 	let { open = $bindable(), buddy, onClose }: Props = $props();
 
 	const CHANGE_COST = 50;
+	const CHANGE_ERROR = 'Erreur lors du changement de Palotin';
 	const isFree = $derived(buddy.change_count === 0);
 	const rewards = $derived(studentCache.getRewardsSync());
 	const canAfford = $derived(isFree || (rewards?.gidouilles ?? 0) >= CHANGE_COST);
@@ -38,6 +39,16 @@
 
 	let selectedPalotin = $state<PalotinType | null>(null);
 	let isSubmitting = $state(false);
+
+	/** Message du serveur (`error(409, '…')` de SvelteKit), ou null si le corps n'en porte pas */
+	async function serverMessage(response: Response): Promise<string | null> {
+		const body: unknown = await response.json().catch(() => null);
+		if (body && typeof body === 'object' && 'message' in body) {
+			const { message } = body;
+			if (typeof message === 'string' && message.trim()) return message;
+		}
+		return null;
+	}
 
 	async function handleChange() {
 		if (!selectedPalotin || isSubmitting) return;
@@ -51,8 +62,10 @@
 			});
 
 			if (!response.ok) {
-				const data = await response.json().catch(() => ({}));
-				throw new Error(data.message || 'Erreur');
+				// L'élève lit la raison du refus (écart V311) ; sans message, le message général
+				const message = await serverMessage(response);
+				toaster.error(message ?? CHANGE_ERROR);
+				return;
 			}
 
 			const { buddy: updatedBuddy, cost } = await response.json();
@@ -68,7 +81,7 @@
 			onClose();
 		} catch (err) {
 			console.error('❌ [ChangePalotin] Error:', err);
-			toaster.error('Erreur lors du changement de Palotin');
+			toaster.error(CHANGE_ERROR);
 		} finally {
 			isSubmitting = false;
 		}
