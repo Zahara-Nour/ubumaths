@@ -330,8 +330,8 @@
 
 			<p>
 				Pour exécuter du Python, fabriquer un PDF ou afficher une vidéo, votre navigateur télécharge
-				des fichiers chez jsDelivr, Plotly ou YouTube (sans cookie), qui voient alors votre adresse
-				IP.
+				des fichiers chez jsDelivr, Typst, Plotly ou YouTube (sans cookie), qui voient alors votre
+				adresse IP.
 			</p>
 
 			<p class="rounded-lg bg-muted p-4">
