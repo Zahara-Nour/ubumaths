@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V336 · L227 · M80 · C71 · D61 · T51 · E119
+Derniers numéros : V337 · L228 · M80 · C71 · D61 · T51 · E119
 
 ## Écarts
 
@@ -752,3 +752,5 @@ Derniers numéros : V336 · L227 · M80 · C71 · D61 · T51 · E119
 - L226 · bug latent · questions (outils) · pnpm question:specs --template <uuid> juge tout modèle lu en base « NON importable — 1 erreur(s) de schéma » (Unrecognized keys created_at, updated_at, created_by) et sort en 1, même quand specs, tirages et garde \textcolor sont verts : toQuestionTemplate garde ces colonnes, le schéma strict de checkTemplate les refuse ; --file n'est pas touché. Vu sur 496f958d, ec2ccb2b, ee0bb30c et ffabe2ce (lot ecarts-modeles-contenu, 2026-12-19) · preuve : à la main · à faire
 - L227 · bug latent · outils · skill trier-nuit (étape 5) : pnpm prevenir question "tri du matin : …" sort en 1, question ne prend pas de texte ; David n'est pas prévenu · preuve : à la main · à faire
 - V336 · bug visible · grand prix · photo-finish : les deux chevaux côte à côte (gagnant à gauche), tournés vers la droite : le second a l'air devant. Correction décidée par David le 2026-12-19 : version (a), les deux chevaux l'un au-dessus de l'autre dans leurs couloirs, ligne d'arrivée verticale, le gagnant nez sur la ligne, le second en retrait selon l'écart (RacePodium.svelte). À corriger avec V335 (même écran) · preuve : à la main · à faire
+- L228 · bug latent · interface · Règle 2 de CLAUDE.md (MySelect / MyCheckbox) sans garde : listes déroulantes ou cases à cocher natives dans le tableau blanc (WhiteboardToolbar, StylePanel), les énigmes (RiddleForm), l'import et l'export d'exercices, le Mode Test, la rédaction d'un message, les notifications prof et admin, l'admin des classes, des questions et de l'organisation d'une école, la création d'un deck SRS, le contenu exercices du prof (hors /dev et hors l'accueil du prof, déjà V303). Relevé par doc-en-clair (lot composants-ui), 2026-12-19 · preuve : commande `! grep -rlE --include='*.svelte' '<select\b|type="checkbox"' src | grep -vE '/ui/calendar/|__tests__|/dev/|TeacherDashboard'` · à faire
+- V337 · bug visible · interface · Accents manquants dans des libellés du prof : « Creez » (TagBadgeSelector, affectation d'une fiche, cours, tournois de démineur « Creez et gerez … demineur », partage d'un exercice « donner acces », fiches « Nouvelle feuille » et liste « gerez … evaluations »). Relevé par doc-en-clair (lot composants-ui), 2026-12-19 · preuve : commande `! grep -rqE --include='*.svelte' 'Creez|gerez|demineur' src` · à faire
