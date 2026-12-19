@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : brouillons créés, erreurs des publiés écrites, PR de rangement #4311._
+_Mis à jour le 2026-12-19 : PR de rangement #4311 mergée, `db:migrate` à lancer par David._
 
-- **État** : 33 brouillons en prod ; lot `triangles-erreurs-5` écrit en prod (6/6 relus conformes) ; migration de
-  rangement `20261219174802_questions_5_series_triangles_rangement_tags` en PR #4311 · **Prochaine action** :
-  après le merge, lire `migration list --linked`, puis `db:migrate` par David, puis relecture des brouillons
-  (`/dev/modeles?noeud=5&statut=draft`) · **En attente de David** : `db:migrate` après le merge · **Pièges** :
-  la tortue G1 et les étapes à ranger se voient dans l'aperçu, pas la page à cocher · **Worktree** :
-  `ubumaths-wt-series-5e-triangles-rangement` (retiré par `pr:merger`).
+- **État** : 33 brouillons en prod ; erreurs des 6 publiés écrites ; migration de rangement mergée (seule en
+  attente au `db push --dry-run`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
+  puis relecture des brouillons (`/dev/modeles?noeud=5&statut=draft`), publication par David, puis fichier des
+  séries (`5-triangles.json`, worktree `series-5e-triangles-fichier`) · **En attente de David** : `pnpm
+db:migrate` depuis le dépôt principal · **Pièges** : la tortue G1 et les étapes à ranger se voient dans
+  l'aperçu, pas la page à cocher · **Worktree** : aucun.
 
 ---
 
