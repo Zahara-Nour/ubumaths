@@ -4,12 +4,14 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : composition validée (« je te suis »). Phase 0 du lot proposée (21 neufs + erreurs de 4 publiés).
-- **Prochaine action** : au « oui » de David, worktree `series-5e-fractions`, générateur
-  `docs/wip/questions/series-5e-fractions.py`, lot `scripts/questions/5e-series-fractions/`.
-- **En attente de David** : la phase 0 du lot.
-- **Pièges** : `7abb09ef` a ses variables hors de l'export (`export-question-templates`), il n'est pas cassé.
-- **Worktree** : aucun encore.
+- **État** : phase 0 validée (« oui »). Lot écrit et vérifié dans le worktree : 21 modèles neufs + erreurs prévues
+  des 4 publiés (lot `fractions-erreurs-5`). PR du lot ouverte (branche `feat/series-5e-fractions`).
+- **Prochaine action** : merger la PR du lot ; worktree `series-5e-fractions-rangement` ; David crée les brouillons
+  (`create-questions --publier`) ; migration de rangement `5_series_fractions`.
+- **En attente de David** : rien pour l'instant (brouillons en prod après le merge).
+- **Pièges** : `7abb09ef` a ses variables hors de l'export, il n'est pas cassé. Erreurs prévues : spec du message
+  résolue avec les nombres du tirage (`{{a}}` dans le message).
+- **Worktree** : `../ubumaths-wt-series-5e-fractions` (lot).
 
 ---
 
@@ -190,3 +192,24 @@ dans la correction. Question d'accès : personne ne lit rien de neuf (brouillons
 ### Question à David
 
 Phase 0 du lot : oui ? Recommandation : oui.
+
+### Réponse de David
+
+« oui » (2026-12-19) : phase 0 du lot validée telle quelle.
+
+## Lot des modèles (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-fractions.py` (sur la branche du lot) → 21 modèles dans
+  `scripts/questions/5e-series-fractions/`, `grades ['5']`. Contrôles sur tous les tirages : 1 854 cases à saisie,
+  erreurs distinctes de la bonne réponse et entre elles, contrôles métier OK. `question:specs` : 21/21 verts, aucun
+  avertissement. Simulation `create-questions` contre la prod : 21 à créer, 0 déjà en base.
+- Retouches vues à l'essai : P3, correction au dénominateur commun (PPCM des trois, plus le produit) et une étape
+  « Il reste … » de plus ; P2 et P3, article « le » retiré devant une fraction de numérateur 1 (« dépense $\frac15$ »).
+- Erreurs prévues des 4 publiés : générateur `docs/wip/questions/series-5e-fractions-erreurs.py` (instantané
+  `5e-series-fractions-publies/` → `5e-series-fractions-erreurs/`), lot `fractions-erreurs-5` de
+  `update-published-questions.ts`. 3 455 tirages énumérés (plages `!cd(x)` respectées) ; gardes `{{if}}` :
+  71ee6212 (a = b : (ad + b)/c), e100ea6c (a = b : (a − bd)/(cd)), 176e619d (bc/a qui coïncide : (b + c)/(a + c)),
+  79a9aaa1 ((a + b)/(cd) qui coïncide : (a + b)/(c + cd)). Seuls `expectedErrors` et les specs changent (contrôlé
+  par script). Simulation : 4 cibles, specs vertes.
+- Essai local : 21 brouillons créés en base locale, page à cocher sans accolade ni `undefined`, aperçu admin de M2,
+  A2, A4, P3 (`pnpm voir`) : rendu juste, 0 erreur de console.
