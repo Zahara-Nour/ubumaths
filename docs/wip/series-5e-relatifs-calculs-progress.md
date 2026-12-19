@@ -4,10 +4,15 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : composition validée (2026-12-19) ; phases 0 du lot (21 neufs) et des erreurs prévues (12 repris)
-  proposées · **Prochaine action** : au « oui », worktree `series-5e-relatifs-calculs`, générateurs, specs, simulation
-  · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié ; 0b491d0e v1 tire des
-  écarts négatifs (correction dans le lot) · **Worktree / branche** : aucun.
+- **État** : phases 0 validées (2026-12-19). Deux agents écrivent le lot dans le worktree (non commité) :
+  `docs/wip/questions/series-5e-relatifs-calculs.py` → `scripts/questions/5e-series-relatifs-calculs/` (21 neufs) ;
+  `…-erreurs.py`, instantané `…-calculs-publies/` → `…-calculs-erreurs/`, lot `relatifs-calculs-erreurs-5` dans
+  `update-published-questions.ts` · **Prochaine action** : voir ce que les agents ont laissé (un `/clear` perd leurs
+  rapports), relancer les contrôles : `question:specs --file` sur chaque JSON (code 0, sans « aucune erreur
+  prévue »), simulations `create-questions` et `update-published-questions`, puis PR du lot · **En attente de
+  David** : rien · **Pièges en cours** : 0 chapitre de classe lié ; 0b491d0e v1 tire des écarts négatifs (corrigé
+  dans le lot d'erreurs) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-calculs`,
+  `feat/series-5e-relatifs-calculs`.
 
 ---
 
@@ -207,3 +212,7 @@ Ensuite : export, `update-published-questions.ts` en simulation, lancé par Davi
 
 Les deux phases 0 (21 modèles neufs ; erreurs prévues des 12 modèles repris, avec la correction du tirage de 0b491d0e
 v1) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« oui » : les deux phases 0 validées telles quelles, avec la correction du tirage de 0b491d0e v1.
