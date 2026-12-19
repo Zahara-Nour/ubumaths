@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19._
+_Mis à jour le 2026-12-19 : chapitre clos._
 
-- **État** : 12 brouillons rangés (vérifié en prod), relus et validés par David ; fichier des séries écrit et commité
-  dans le worktree du fichier (15 séries, 95 items), essai local réussi · **Prochaine action** : après la
-  publication, simulation contre la prod (seuls refus actuels : les 12 brouillons), puis `--publier` par David ·
-  **En attente de David** : `publier-lot.ts --dir scripts/questions/4e-series-fractions --publier` (dépôt principal)
-  · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `ubumaths-wt-series-4e-fractions-fichier`, `feat/series-4e-fractions-fichier`.
+- **État** : chapitre clos ; 15 séries en prod (14 typées + 1 de Préparation), rattachées au modèle, fichier
+  `scripts/series/chapitres/4-fractions.json` (#4271) · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -36,7 +33,7 @@ Empruntables : 6e (Cours `6ee07e5a`, `b7b0cfb6`, `ece43e92`, cartes `87122074`, 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-18)
 
-Données : [`questions/series-4e-fractions-composition.py`](questions/series-4e-fractions-composition.py).
+Données : [`questions/series-4e-fractions-composition.py`](../../wip/questions/series-4e-fractions-composition.py).
 Page unique : https://claude.ai/artifact/RvjAA9WdqZNBGBBAGbKk3A (découpage et composition en tête, puis les 26
 modèles publiés retenus).
 
@@ -81,7 +78,7 @@ Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part, non év
 `intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"`. Chaque variation a un coup de
 pouce et une correction (sans « 1. » en tête). Nombres tirés partout où la phrase le permet.
 
-Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : les vrai/faux énoncent une affirmation, les
+Énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : les vrai/faux énoncent une affirmation, les
 choix gardent leur question ; formules `$$…$$` seulement en fin de phrase.
 
 Erreurs prévues : aucun modèle neuf n'a de case à écriture mathématique (cartes, vrai/faux, choix : le générateur
@@ -168,10 +165,10 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   cocher).
 - 2026-12-18 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée.
 - 2026-12-18 : phase 0 validée (« je valide »). Lot écrit
-  ([`questions/series-4e-fractions.py`](questions/series-4e-fractions.py), dossier
+  ([`questions/series-4e-fractions.py`](../../wip/questions/series-4e-fractions.py), dossier
   `scripts/questions/4e-series-fractions/`) : 12 modèles, specs vertes ; simulation contre la prod : 12 à créer, 0
   homonyme ; essai local (copie) : 12 brouillons, aperçu admin de C8, M2, M3 vu à 390 px, 0 erreur de console.
-  Erreurs prévues des 12 publiés ([`questions/series-4e-fractions-erreurs.py`](questions/series-4e-fractions-erreurs.py),
+  Erreurs prévues des 12 publiés ([`questions/series-4e-fractions-erreurs.py`](../../wip/questions/series-4e-fractions-erreurs.py),
   lot `fractions-erreurs-4`) : 66 509 tirages, gardes `{{if}}` (doublon inerte), 61 specs ajoutées, vertes ; seuls
   `expectedErrors` et les specs ajoutées changent ; simulation d'`update-published-questions` : 12 cibles. Écarts à la
   phase 0 : `23b29a15`, « division à l'envers » jamais entière, remplacée par « numérateur (dénominateur) du résultat
@@ -185,7 +182,10 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   modifiés, vérifié en prod). `security-auditor` : aucun finding bloquant. PR #4260 mergée ; `db:migrate` demandé.
 - 2026-12-19 : `db:migrate` par David ; rangement vérifié en prod (12 nœuds, 12 points). Relecture : « je valide ».
   Simulation de `publier-lot` : 12 passent. Fichier des séries (`scripts/series/chapitres/4-fractions.json`, générateur
-  `questions/series-4e-fractions-fichier.py`, sur la branche du fichier) :
+  [`questions/series-4e-fractions-fichier.py`](../../wip/questions/series-4e-fractions-fichier.py), sur la branche du fichier) :
   15 séries, 95 items (89 questions + 6 cartes) ; simulation contre la prod : 20 refus, tous des brouillons ; essai
   local (modèle « Multiplier des fractions 4e (essai) », chapitre dans « 6B West Bay ») : 15 enregistrées, rattachées,
   publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de partie), 0 erreur de console.
+- 2026-12-19 : 12/12 publiés par David (`publier-lot --publier`, statut relu). Simulation contre la prod : 15 prêtes,
+  0 refus. `--publier` par David : 15 enregistrées, 15 rattachées, 0 chapitre lié. Vérifié en prod : 15 rattachements,
+  14 typées avec notion et partie, 1 en Préparation. #4271 mergée. Chapitre clos.

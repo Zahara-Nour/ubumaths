@@ -21,19 +21,16 @@ import { getClassSessionCalendar, toSessionOptions } from '#lib/server/class-ses
 import type { ClassSessionCalendar } from '#lib/server/class-sessions.ts';
 import { reconcileCoverage } from '#lib/server/curriculum-coverage.ts';
 import {
+	appendLine,
 	defaultEntryDate,
 	findOrCreateEntry,
+	FULL_ENTRY,
 	nextSession,
-	undoEntry,
-	writeList
+	removeLine,
+	undoEntry
 } from '#lib/server/journal-add-worksheet.ts';
-import {
-	getHomeworkForEntry,
-	resolveHomeworkItems,
-	type HomeworkItemInput
-} from '#lib/server/journal-homework.ts';
+import { resolveHomeworkItems } from '#lib/server/journal-homework.ts';
 import { openBlocklyToClass } from '#lib/server/journal-homework-blockly.ts';
-import { MAX_HOMEWORK_ITEMS } from '#lib/server/validation/journal.ts';
 import { computeSessionDates } from '#lib/utils/class-sessions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -243,44 +240,20 @@ export async function addBlocklyToJournal(
 	const entry = await findOrCreateEntry(supabase, teacherId, classId, entryDate);
 	if (!entry) return { ok: false, status: 500, error: NOT_ADDED };
 
-	let before: HomeworkItemInput[];
-	try {
-		before = (await getHomeworkForEntry(supabase, entry.id)).map((line) => ({
-			id: line.id,
-			content: line.content,
-			dueDate: line.dueDate,
-			choices: line.worksheetChoices
-		}));
-	} catch {
+	// Ligne neuve à la fin de la liste de la séance (écriture vérifiée, L192)
+	const added = await appendLine(supabase, classId, entry.id, { content, dueDate });
+	if (!added.ok) {
 		await undoEntry(supabase, entry);
-		return { ok: false, status: 500, error: NOT_ADDED };
-	}
-	if (before.length >= MAX_HOMEWORK_ITEMS) {
-		await undoEntry(supabase, entry);
-		return {
-			ok: false,
-			status: 400,
-			error: `Cette séance a déjà ${MAX_HOMEWORK_ITEMS} travaux à faire.`
-		};
-	}
-
-	const written = await writeList(supabase, classId, entry.id, [...before, { content, dueDate }]);
-	if (!written.ok) {
-		await undoEntry(supabase, entry);
-		return { ok: false, status: 500, error: NOT_ADDED };
+		return added.reason === 'full'
+			? { ok: false, status: 400, error: FULL_ENTRY }
+			: { ok: false, status: 500, error: NOT_ADDED };
 	}
 
 	if (mustOpen) {
 		const opened = await openBlocklyToClass(supabase, teacherId, classId, exerciseId);
 		if (!opened.ok) {
-			const restored = await writeList(
-				supabase,
-				classId,
-				entry.id,
-				before,
-				written.payloads.slice(0, before.length)
-			);
-			if (!restored.ok) {
+			const restored = await removeLine(supabase, classId, entry.id, added.lineId);
+			if (!restored) {
 				logger.error('[raccourci Blocs] Liste de la séance non remise après échec :', entry.id);
 				return {
 					ok: false,

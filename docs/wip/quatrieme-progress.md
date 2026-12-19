@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18 : points répartis en prod, chapitres prêts pour `/series-chapitre`._
+_Mis à jour le 2026-12-19 : chapitre 2 (fractions) fait._
 
-- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés (PR #4225, `db:migrate` par
-  David) ; aucun chapitre n'a encore de séries · **Prochaine action** : `/series-chapitre 4`, chapitre 1
-  (relatifs) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+- **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
+  séries) et 2 (fractions, 15 séries) faits · **Prochaine action** : `/series-chapitre 4`, chapitre 3
+  (translation) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -165,7 +165,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | #   | Chapitre                      | Séries  | Chantier                    |
 | --- | ----------------------------- | ------- | --------------------------- |
 | 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | à faire | `series-4e-fractions`       |
+| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
 | 3   | Translation                   | à faire | `series-4e-translation`     |
 | 4   | Inverse et division           | à faire | `series-4e-inverse`         |
 | 5   | Puissances                    | à faire | `series-4e-puissances`      |
@@ -182,6 +182,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Préparations à revoir
 
-| Chapitre                         | Préparation                                                                                                     | Ce qui est à revoir                                                                                                                    |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 · Relatifs (`4-relatifs.json`) | 5e : « Additionner et soustraire des relatifs » (6), « Priorités opératoires » (2) ; seulement des Applications | quand la 5e aura des Cours des relatifs et des priorités (chantiers `series-5e-relatifs`, `series-5e-priorites`) : les ajouter en tête |
+| Chapitre                                          | Préparation                                                                                                     | Ce qui est à revoir                                                                                                                        |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 · Relatifs (`4-relatifs.json`)                  | 5e : « Additionner et soustraire des relatifs » (6), « Priorités opératoires » (2) ; seulement des Applications | quand la 5e aura des Cours des relatifs et des priorités (chantiers `series-5e-relatifs`, `series-5e-priorites`) : les ajouter en tête     |
+| 2 · Multiplier des fractions (`4-fractions.json`) | 6e : « Fractions de 6e : quotient et fraction d'un nombre » (2 cartes de Cours de 6e en tête, 6 questions)      | quand la 5e aura ses séries des fractions (égalité de fractions, aucun modèle de 5e publié ; chantier `series-5e-fractions`) : les ajouter |
