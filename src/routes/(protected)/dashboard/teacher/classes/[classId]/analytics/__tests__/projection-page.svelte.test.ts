@@ -72,7 +72,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe('Page analytique — mode projection (V298)', () => {
 	it('un même numéro par élève dans la grille, la liste et la fenêtre « Voir »', async () => {
 		stubFetch();
-		await render(AnalyticsPage, { data });
+		// Données de page partielles : seuls les champs lus par la page (même usage que les autres tests de page)
+		await render(AnalyticsPage, { props: { data } } as never);
 		await expect.element(page.getByRole('link', { name: 'Bob Dupont' })).toBeVisible();
 
 		await userEvent.click(page.getByRole('button', { name: 'Mode projection' }));
