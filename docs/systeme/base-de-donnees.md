@@ -8,6 +8,102 @@ verifie: 2026-12-10
 
 # Base de données — ce que la liste des tables ne dit pas
 
+## En clair
+
+### Ce que ça fait
+
+La base de données, c'est **l'armoire où Chiphre range tout** : les comptes, les écoles et les
+classes, ce que le prof prépare (modèles de questions, exercices, fiches, chapitres, évaluations),
+ce que les élèves font (réponses, révisions, notes), et la vie sociale (messagerie, chat, marché,
+jeux). Elle compte **256 tables**, rangées en dix-sept domaines, et se trouve **à Paris**,
+parce qu'elle garde des données d'élèves mineurs.
+
+**Chaque ligne de chaque table a sa règle de lecture et d'écriture.** Quand une page demande des
+données, la base ne rend que les lignes que la personne connectée a le droit de voir, et refuse
+d'écrire ailleurs. Les grandes règles :
+
+- **Le prof voit tous les élèves**, ceux de ses classes comme ceux qui n'en ont pas. Pour lui, une
+  classe est un **dossier** qui range les élèves, pas une barrière.
+- **L'admin** (le compte que le prof rejoint par élévation) voit presque tout ce que voit le prof,
+  plus l'exploitation : erreurs, tâches planifiées ; il modifie aussi les réglages du site (tout compte connecté les lit).
+- **L'élève voit son propre travail**, et ce qu'on lui a donné : les fiches, exercices et
+  évaluations de ses classes, les chapitres visibles. Il ne voit jamais le travail d'un autre.
+- **L'école est la frontière entre élèves** : amis, chat, marché et classements ne mettent en
+  relation que des élèves de la même école. Un élève d'une autre école n'existe pas pour lui.
+- **Le visiteur non connecté** ne lit que le contenu public : les modèles de questions publiés
+  (Automaths), les programmes officiels et l'arbre des notions, le glossaire, la liste des écoles, les exercices publics, les constructions publiées (par une opération dédiée), quelle énigme est celle du jour (pas son texte), les tables de référence du démineur, et ce que contiennent les liens de partage qu'on lui envoie (cours, cahier de texte, fiche).
+- **Certaines données ne sont lisibles par personne depuis une page** : seul le serveur y touche.
+  Par exemple les graines de tirage d'une évaluation notée (pour qu'un élève ne puisse pas reconstituer ses questions et leurs réponses), ou les compteurs anti-abus. D'autres se lisent mais ne
+  s'écrivent que par le serveur : l'élève voit son Palotin, il ne peut pas le modifier lui-même.
+
+**Quelques opérations passent outre ces règles**, parce qu'elles doivent croiser des données que la
+personne ne voit pas (par exemple lister les camarades de sa classe, ou créer un chat entre deux amis). Un test fait la liste de toutes celles qu'un compte peut appeler, chacune relue avec sa protection notée (qui peut l'appeler, ou pourquoi elle ne montre rien de personnel), et échoue si une nouvelle n'a pas été relue.
+
+**La base change par étapes écrites**, jamais à la main : chaque changement (une table, une colonne,
+une règle d'accès) est un petit fichier ajouté au dépôt, joué dans l'ordre. Il y en a plus de mille
+depuis juin 2026. Ces fichiers sont joués partout : sur la base de l'ordinateur, celle des tests et celle de la production ; seule la copie de départ n'a pas été rejouée en production.
+
+Pour qui veut le détail : la **liste complète des tables** est générée à part
+([base-de-donnees-tables.md](base-de-donnees-tables.md)) ; la suite de cette page dit qui lit quoi,
+domaine par domaine.
+
+### Comment s'en servir
+
+**David** n'utilise pas la base directement : il la voit à travers les pages. Ce qu'on lui
+demande :
+
+- **Trancher la question d'accès** avant tout changement de règle : « qui pourra lire quoi, qu'il ne
+  pouvait pas lire avant ? » (ou, quand on retire une règle, « qui ne pourra plus lire ce qu'il
+  lisait ? »). Claude la pose en français, avec un exemple, jamais le code.
+- **Donner son accord avant toute perte de données** (une table ou une colonne effacée) : Claude
+  s'arrête et explique ce qui sera perdu.
+- **Écrire en production lui-même** quand il le faut (corriger une ligne, ranger un contenu) : Claude
+  ne lit la production qu'en lecture seule et prépare la commande, David la lance.
+
+**Claude** écrit les changements, les essaie sur la base de son ordinateur puis sur une base de
+tests où de vrais comptes fictifs (prof, élèves de deux écoles, visiteur) vérifient que chacun voit
+ce qu'il doit voir, et rien de plus. Un changement qui ne fait qu'ajouter part en production au
+moment du merge ; un changement qui efface attend que le code qui n'en a plus besoin soit déjà en
+production.
+
+### Les décisions et pourquoi
+
+- **Un seul prof, l'école comme frontière** (ADR 0002, 2026-06-17) : Chiphre sert la classe de
+  David, pas un établissement. La base refuse un second compte prof ; un test qui en crée deux casse.
+- **La base est en Europe** (Paris) : données de mineurs, RGPD.
+- **Les règles d'accès sont dans la base elle-même**, pas seulement dans les pages : une page mal
+  écrite ne peut pas montrer à un élève ce que la base lui refuse.
+- **Une évaluation notée est corrigée par le serveur** (ADR 0015, 2026-09-30) : l'élève reçoit l'énoncé, mais les réponses attendues, les graines de tirage et la correction ne quittent jamais le serveur, qui corrige ce que l'élève envoie.
+- **Une nouvelle table est fermée au visiteur par défaut** (2026-10-01), après l'audit d'août 2026 :
+  une page publique doit l'ouvrir exprès. Le même audit avait trouvé que les profils étaient
+  lisibles sans compte ; c'est fermé depuis, ce qui a fait tomber Automaths une fois en production
+  (une règle cherchait le rôle du visiteur dans les profils) et a donné la règle actuelle.
+- **Les succès ne sont plus lisibles par un visiteur** (choix de David du 2026-12-13).
+- **Un point du programme qu'un élève a travaillé, ou qu'une séance du cahier de texte cite, ne peut pas être effacé** (2026-11-28) : il faut d'abord rattacher ce travail à un autre point. Les points sont le pivot du suivi (ADR 0020).
+- **La forme de la base se lit dans le dépôt, jamais dans la production** : le code et la base
+  qu'il attend arrivent ensemble dans la même PR, et la CI vérifie qu'ils sont d'accord.
+
+### Ce qu'on pourrait améliorer
+
+Des écarts ouverts au registre, tous invisibles pour un élève qui ne cherche pas :
+
+- un élève connecté peut appeler une opération qui compte, pour un point du programme, les modèles
+  en brouillon et les élèves qui l'ont travaillé (T48) ;
+- un élève qui connaît l'identifiant d'un modèle en brouillon peut y enregistrer une tentative (L221) ;
+- un élève peut rattacher sa propre réussite d'exercice à une autre affectation et fausser les statistiques de celle-ci (L223) ;
+- l'export des données d'un élève (RGPD) oublie les messages d'un chat qu'il a quitté (T44) ;
+- une table des fiches, vide et qu'aucun code n'utilise plus, attend d'être effacée (M4).
+
+Et des limites connues :
+
+- La liste de ce que lit un visiteur a été **relevée dans les règles**, pas mesurée en production.
+- La base de l'ordinateur part d'une copie de départ qui n'est **pas exactement** la production pour
+  la partie des comptes : après un travail sur la connexion, il faut vérifier la production à part.
+- Le prof voit tous les élèves : si Chiphre accueillait un jour plusieurs profs, les règles « du prof
+  de cet élève » seraient à réécrire (elles ignorent déjà l'élève qu'on leur donne).
+
+## Principe
+
 La base Supabase (Postgres, région **EU**, `eu-west-3`) porte tout l'état de Chiphre : comptes,
 classes, contenus du professeur (questions, exercices, fiches, chapitres), traces de travail des
 élèves (tentatives, révisions, évaluations), échanges sociaux (messagerie, marché, jeux). Elle

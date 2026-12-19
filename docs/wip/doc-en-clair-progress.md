@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot pnpm-math (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot base-de-donnees (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, après le lot pnpm-math (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran). ·
-  **Prochaine action** : restent 5 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran). ·
+  **Prochaine action** : restent 4 docs de `systeme/` sans « En clair », toutes techniques
   (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot pnpm-math (commit direct sur `main`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1209,3 +1209,22 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   commande sur deux »). Le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, exemple,
   « Détails techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot base-de-donnees — `base-de-donnees.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-base-de-donnees`, doc choisie par Claude, « go » de David.
+  « En clair » : l'armoire (256 tables, 17 domaines, à Paris) ; qui lit quoi (prof, admin, élève,
+  école frontière, visiteur, serveur seul) ; opérations qui passent outre et leur garde-fou ;
+  changements par fichiers joués partout ; gestes de David (question d'accès, accord avant perte,
+  écriture en prod) ; décisions (ADR 0002, 0015, 0020, fermeture au visiteur du 2026-10-01 après
+  l'audit d'août, succès du 2026-12-13) ; améliorations (T48, L221, L223, T44, M4 et trois limites).
+- Capture : aucune (pas d'écran). Titre `## Principe` ajouté au-dessus de l'introduction technique.
+- Confronté au code par un agent Sonnet (base locale interrogée) : 11 corrections reprises (Palotin
+  lisible, écrit par le serveur seul ; évaluation notée : énoncé envoyé, graines et réponses
+  gardées ; énigme du jour sans son texte ; constructions par opération dédiée ; écoles et liens de
+  partage lisibles par le visiteur ; réglages lus par tout compte ; « compter les élèves d'une
+  classe » n'existe pas → camarades de sa classe ; garde-fou : protection notée, pas toujours un
+  contrôle d'appelant ; copie de départ non rejouée en prod ; L223 fausse les statistiques ; M4
+  inutilisée par le code ; point cité par une séance ; 17 domaines). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).
