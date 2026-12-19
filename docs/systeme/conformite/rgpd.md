@@ -17,7 +17,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Audit de Conformite RGPD - UbuMaths
+# Le RGPD : l'audit de janvier 2026 et les droits des élèves
 
 > ⚠️ **DOCUMENT HISTORIQUE (2026-01-16).** Revérifiée en entier le 2026-12-08 (`verifie:`) contre
 > le code et les migrations : les affirmations fausses sont corrigées sur place, les scores, le plan
@@ -29,6 +29,107 @@ verifie: 2026-12-08
 > **Date d'audit** : 2026-01-16
 > **Version** : 1.12
 > **Statut global** : CONFORME (9/10) — appréciation de janvier 2026, non refaite.
+
+## En clair
+
+### Ce que ça fait
+
+Ce document est l'**audit RGPD de janvier 2026** : la liste de ce qui manquait alors pour
+respecter la loi sur les données personnelles (pas de droit à l'effacement, pas d'accord des
+parents, pas de durée de conservation…) et de ce qui a été construit pour y répondre. Il est
+gardé pour l'historique et corrigé sur place quand le code change ; l'état du jour, point par
+point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui pour les droits des
+élèves :
+
+- **Effacer son compte** : l'élève supprime lui-même son compte depuis sa page profil. Partent son
+  profil, sa progression, ses messages (pour tout le monde), ses gidouilles, bonus et cartes VIP,
+  ses fichiers et pièces jointes, ses jeux. Restent, sans son nom : les lignes du journal des
+  erreurs (30 jours) et du journal des écritures (60 jours, vidées des valeurs copiées), et une
+  trace de la suppression elle-même (adresse brouillée, gardée 1 an) pour pouvoir prouver qu'elle
+  a eu lieu.
+- **Emporter ses données** : tout compte télécharge, depuis sa page profil, un fichier qui
+  contient tout ce que Chiphre sait de lui : profil, accord des parents, évaluations et réponses,
+  exercices, cartes de révision, contrôles, messages, amitiés, jeux (Mathou, Palotin, Bêtes de la
+  Descente), récompenses, classes, conversations avec le tuteur.
+- **L'accord des parents** : pour tout élève hors 1re et terminale, un parent doit dire oui par
+  un lien reçu par courriel ; sans lui, après 30 jours de grâce, l'élève peut lire mais plus
+  répondre, jouer ni acheter (détail dans la doc du consentement parental).
+- **Ne rien garder trop longtemps** : chaque dimanche, une purge efface les comptes d'élèves
+  sans activité depuis **5 ans**, les messages de plus de **3 ans**, les conversations avec le
+  tuteur **1 an** après le dernier message, les pré-inscriptions jamais activées après **1 an**,
+  les erreurs après **30 jours**, le journal des écritures après **60 jours**. Chaque 1er août,
+  la réponse tapée case par case des questions de l'année passée est effacée (réussi ou raté
+  reste). Les signalements partent **90 jours** après leur traitement.
+- **Le travail laissé dans le navigateur** (conversation avec le Père Ubu, code Python et
+  Blocs, atelier, calculatrice, grapheur, parties de jeux…) est effacé à la déconnexion, et dès
+  qu'un autre compte ouvre une page sur le même appareil : l'élève suivant, sur l'ordinateur de la
+  salle, ne voit pas le travail du précédent.
+- **Les courriels** ne partent **qu'aux parents**, jamais à l'enfant, par un service français.
+  Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
+  essai n'écrive jamais à un vrai parent.
+- **Les pages publiques** : politique de confidentialité (version 1.7 du 19 décembre 2026),
+  conditions d'utilisation et mentions légales, ouvertes par le bouton « ? » de l'accueil, et
+  rappelées aux pages d'inscription et d'accord des parents.
+
+<!-- capture: /dashboard/profile compte=eleve zone="[aria-label='Gestion du compte']" -->
+
+![La partie « Compte » de la page profil d'un élève : changer son mot de passe, exporter ses données, se déconnecter, supprimer son compte](images/rgpd-compte-eleve.webp)
+
+### Comment s'en servir
+
+- **Élève** : page profil, partie « Compte ». « Exporter mes données » télécharge le fichier
+  (une fois par heure au plus). « Supprimer mon compte » ouvre un avertissement qui dit ce qui sera
+  supprimé, puis demande de taper `SUPPRIMER MON COMPTE` ; une seule tentative par 24 heures. La
+  suppression est immédiate et sans retour.
+- **Prof** : demande l'accord des parents depuis la page « Consentement parental » ; peut exporter ses
+  propres données, mais **ne peut pas supprimer son compte** lui-même (le bouton n'apparaît pas).
+- **Parent** : n'a pas de compte. Il donne son accord par le lien du courriel ; pour toute autre
+  demande (voir, corriger, effacer les données de son enfant), il s'adresse au prof.
+- **Admin (David)** : ferme à la main un compte de prof ou d'admin ; répond aux demandes des
+  parents (qui a modifié la fiche de l'enfant : le journal des écritures, 60 jours, se lit en
+  base, sans écran) ; garde la politique de confidentialité à jour à chaque nouvel usage des
+  données.
+
+### Les décisions et pourquoi
+
+- **Le genre n'est plus demandé** (2026-01-15) : la loi demande de ne collecter que le
+  nécessaire, et il ne servait à rien.
+- **Un service français pour les courriels aux parents** (2026-01-16) ; l'envoi par Gmail, prévu
+  pour les élèves, a été abandonné puis retiré (2026-12-18).
+- **Seul un élève peut supprimer son compte** (2026-10-10, décision de David) : avec un seul
+  prof, la suppression d'un compte de prof emporterait les classes et le travail de tous les
+  élèves.
+- **Les messages de l'élève partent pour tout le monde, et ses gidouilles sont supprimées plutôt
+  qu'anonymisées** (2026-10-10, décisions de David).
+- **La suppression a été réparée** (2026-10-14) : depuis la refonte des tables, elle échouait
+  pour tout le monde, sans que personne ne s'en aperçoive ; un test la surveille désormais. Elle
+  efface tout ou rien : si une donnée oubliée la retient, rien n'est effacé à moitié.
+- **Effacer les comptes d'élèves inactifs depuis 5 ans** (2026-10, décision de David) : l'audit
+  de janvier le disait fait, mais rien ne le faisait.
+- **Effacer le travail du navigateur à la déconnexion** (2026-10-13, décision de David) : les
+  ordinateurs de l'école passent d'un élève à l'autre.
+- **Effacer la réponse case par case à la rentrée** (2026-11-11) : elle sert au prof pendant
+  l'année, pas au-delà.
+- **Le parent n'est vérifié que par son clic** (2026-10-21, risque accepté) : un adolescent qui
+  donne sa propre seconde adresse se donne l'accord ; c'est la même limite qu'à l'inscription.
+- **Le journal des écritures d'un compte supprimé est vidé de ses valeurs** (2026-12-19, décision
+  de David).
+
+### Ce qu'on pourrait améliorer
+
+- **Le document lui-même** : notes, plan d'action et modèles de documents légaux datent de janvier
+  et ne servent plus ; l'état du jour vit dans le sommaire. On pourrait le réduire à l'historique.
+- **Les lectures ne sont pas notées** : à « qui a regardé les données de mon enfant ? », on ne
+  sait répondre que pour les modifications, et sans écran.
+- **Les cookies de connexion sont lisibles par le navigateur** : un script malveillant injecté
+  dans une page pourrait les lire (c'est le fonctionnement de la bibliothèque de connexion).
+- **Après la suppression d'un compte**, deux textes restent : la raison d'une modération qui le
+  visait et, en théorie, le contenu d'une requête en erreur ; l'adresse brouillée de la trace de
+  suppression pourrait être retrouvée par essais.
+- **Sans déconnexion**, le travail reste dans le navigateur jusqu'à ce qu'un autre compte ouvre
+  une page.
+- **Les comptes de prof et d'admin ne sont jamais purgés.**
+- **Accents manquants** dans la fenêtre « Supprimer votre compte ».
 
 ---
 
@@ -450,7 +551,7 @@ _Vérifié le 2026-12-08._
 > - **Detection automatique** : ~~Eleves en 6eme-2nde~~ aujourd'hui tout niveau sauf 1re et terminale
 >   (trigger `apply_consent_rule_by_grade`, `GRADES_EXEMPT_FROM_CONSENT` de `src/lib/utils/consent.ts`)
 > - **Mode lecture seule** : Sans consentement, eleves peuvent consulter mais pas soumettre/jouer/acheter
->   (`requireConsent` sur 22 routes, § 7.4)
+>   (`requireConsent` sur 23 routes, § 7.4)
 > - **Periode de grace** : 30 jours glissants (création du compte, passage dans un niveau soumis,
 >   retour en classe d'un compte `consent_rule_pending`)
 > - **Workflow enseignant** : Dashboard `/dashboard/teacher/consent` pour gerer les emails parents
@@ -596,7 +697,8 @@ _Vérifié le 2026-12-08._
 > `grant_parental_consent`) ; un second courriel Brevo (`sendPrivateLessonWelcomeEmail`) redit
 > l'identifiant au parent. Prénom et adresse du parent sont gardés dans `private_lesson_invitations`,
 > effacés 30 jours après la fin de l'invitation (cron quotidien) ; la politique de confidentialité
-> le dit (version de l'ajout, v1.5, non vérifiée le 2026-12-08 ; la page est en v1.6). Le jeton du lien ne sort pas : pas de
+> le dit (version de l'ajout, v1.5, non vérifiée le 2026-12-08 ; la page est en v1.7 depuis le
+> 2026-12-19). Le jeton du lien ne sort pas : pas de
 > referer, chemin masqué dans l'analytique et le journal des erreurs.
 > Le courriel d'inscription dit aussi comment réinitialiser le mot de passe (PR 3). « Mot de passe
 > oublié » avec l'identifiant envoie un second courriel Brevo (`sendChildPasswordResetEmail`) à
@@ -913,7 +1015,7 @@ Schéma résumé ; définition exacte dans le baseline (`20260616220000_baseline
 
 #### Endpoints proteges par `requireConsent()`
 
-22 routes (`git grep -l "requireConsent(" -- src/routes`) :
+23 routes (`git grep -l "requireConsent(" -- src/routes`, hors tests ; recomptées le 2026-12-19) :
 
 - `/api/exercises/[id]/complete` - Soumission exercices
 - `/api/python-exercises/[id]/submit` - Exercices Python
@@ -924,7 +1026,7 @@ Schéma résumé ; définition exacte dans le baseline (`20260616220000_baseline
 - `/api/games/2048/scores`, `/api/games/2048/use-power`, `/api/games/mathemo/scores`,
   `/api/games/mathemo/use-power` - Scores et pouvoirs des jeux
 - `/api/games/minesweeper/start` - Demarrage jeux
-- `/api/vip-cards/{choose,purchase,request-activation,sell,use-card}` - Cartes VIP
+- `/api/vip-cards/{choose,exchange,purchase,request-activation,sell,use-card}` - Cartes VIP
 - `/api/rewards/draw-vip-cards` - Tirage cartes
 - `/api/marketplace/trades` - Marketplace
 - `/api/student/avatars/buy`, `/api/student/mathoux/decorations/buy` - Achats
@@ -1195,7 +1297,7 @@ _Vérifié le 2026-12-08._
 | 2026-01-15 | 1.0     | Audit initial                                                                |
 
 Historique de janvier ; depuis, les corrections sont datées dans le corps du document (Gmail :
-module présent mais sans appelant, § 5.8).
+module et scope `gmail.send` retirés le 2026-12-18, § 5.8).
 
 _Vérifié le 2026-12-08._
 

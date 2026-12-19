@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot audit-trail (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot rgpd (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot audit-trail (commit direct sur `main`)
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1). ·
   **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 3 de `systeme/conformite/` (`rgpd`, `README`, `registre-sous-traitants`)
+  d'« En clair ») ; restent les 2 de `systeme/conformite/` (`README`, `registre-sous-traitants`)
   (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -33,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot audit-trail (commit direct sur `main`)
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1426,5 +1426,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   et `20261218235423`) ; écrivains de `moderation_logs` (`log_moderation_action` : suppression
   de message, restriction, levée) ; lecteurs de `reward_events` (journal prof, fenêtres élève,
   export) ; `studentJournalHref`.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot rgpd — `conformite/rgpd.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-rgpd`, « go » de David. Titre en français (« Le RGPD :
+  l'audit de janvier 2026 et les droits des élèves »). « En clair » : document historique, état du
+  jour dans le sommaire ; effacement (ce qui part, ce qui reste sans nom), export (tout compte),
+  accord des parents, durées de la purge, travail du navigateur effacé, courriels aux parents
+  seulement (capturés en local), pages publiques (politique v1.7) ; gestes (élève : partie
+  « Compte » du profil, phrase à taper, 1 par 24 h ; prof : pas de suppression ; parent : sans
+  compte ; admin) ; décisions (genre 2026-01-15, Brevo 2026-01-16 et Gmail retiré 2026-12-18,
+  élèves seuls 2026-10-10, messages et économie 2026-10-10, réparation 2026-10-14, 5 ans 2026-10,
+  navigateur 2026-10-13, réponse case par case 2026-11-11, clic du parent 2026-10-21, D50) ;
+  améliorations (document à réduire, lectures non notées, cookies non `httpOnly`, restes après
+  suppression, travail sans déconnexion, comptes prof/admin, accents).
+- Capture : partie « Compte » de la page profil d'`eleve01` (`rgpd-compte-eleve.webp`).
+- **Correction de la partie technique** : 23 routes sous `requireConsent` (plus 22 :
+  `/api/vip-cards/exchange` manquait) ; politique de confidentialité en v1.7 ; historique qui
+  disait le module Gmail encore présent (retiré le 2026-12-18, M73).
+- Écart neuf : **V334** (accents manquants dans la fenêtre « Supprimer votre compte »).
+- Confronté au code : routes `api/account/delete` (élève seul, 1 / 24 h, phrase) et
+  `api/account/export` (tout rôle, 1 / h, format 1.4, tables exportées), page profil, fenêtre
+  de suppression, liens légaux (`InfoPanel`, inscription, consentement), `GOOGLE_CLASSROOM_ENABLED`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
