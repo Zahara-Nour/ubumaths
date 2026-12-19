@@ -15,11 +15,9 @@ _Mis à jour le 2026-12-19, après le merge de #4278._
   500, `to_tsvector`), L223 (`assignment_id` forgé par l'élève, affectation `public`).
 - **Prochaine action** : L193 (unicité de `exercise_completions`), nouveau worktree, quand le
   comptage des doublons en prod sera connu.
-- **En attente de David** : (1) `db:migrate` de `20261219063914` (seule migration en attente,
-  additive, 4 conditions réunies ; refusé à Claude par le mode auto) : `! cd
-/Users/david/Coding/js/ubumaths && pnpm db:migrate`. Après : vérifier `proacl` de
-  `get_assignment_completion_stats` = {postgres, authenticated, service_role}. (2) L193 : comptage
-  des doublons en prod.
+- **En attente de David** : L193, comptage des doublons de `exercise_completions` en prod.
+  Migration `20261219063914` en prod (2026-12-19, `db:migrate` autorisé par David) ; `proacl` non
+  relu (MCP sans jeton), `CREATE OR REPLACE` le garde. V285 : clos au prochain `deploy:prod`.
 - **Pièges** : pile de test partagée (exit 2 = attendre).
 - **Worktree / branche** : aucun (L193 : `fix/ecarts-exercices-2-unicite` à créer).
 
