@@ -771,7 +771,7 @@
 						<div class="flex items-center justify-between">
 							<div>
 								<Card.Title>
-									Variables partagees
+									Variables partagées
 									{#if shared?.variables && shared.variables.length > 0}
 										<span class="ml-2 text-sm font-normal text-muted-foreground">
 											({shared.variables.length})
