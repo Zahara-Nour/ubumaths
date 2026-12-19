@@ -472,6 +472,12 @@ Pièges propres à ces modèles :
 - Erreurs prévues d'un modèle publié tiré par `2..9!cd(a),cd(b)` : `!cd(x)` exclut les nombres qui ont un diviseur
   commun avec x (tirage premier avec x, `random-parser.ts`). Énumérer les tirages ainsi : un sur-ensemble (tout 2..9)
   donne des centaines de fausses collisions et des gardes inutiles (Inverse de 4e, 2026-12-19).
+
+- Modèle publié dont la case n'attend que l'**exposant** (`answerFormats: {"expression1": "{{a}}^?"}`) : une erreur
+  prévue « bases multipliées » ne s'y écrit pas (l'exposant resterait juste) ; prévoir en phase 0 des erreurs
+  d'exposant (multipliés, soustraits, le plus grand). Méthode à choix sur le signe d'une puissance ((−a)ⁿ, −aⁿ) :
+  tirer un exposant **pair**, sinon un piège (« aⁿ puis un signe moins ») donne le bon résultat (Puissances de 4e,
+  2026-12-19).
 - Journal sur `main` qui lie un fichier encore sur la branche du lot (`[…](questions/<sujet>.py)`) : le pre-push
   (`check-doc-links`) refuse le push ; écrire le nom en texte (`` `questions/<sujet>.py` ``) jusqu'au merge. Étapes à
   ranger : relever l'ordre affiché par `scripts/questions/ranger-attendus.ts` avant d'écrire leurs specs. Erreurs
