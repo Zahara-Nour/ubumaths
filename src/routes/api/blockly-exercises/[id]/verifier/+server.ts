@@ -32,6 +32,7 @@ import {
 } from '#lib/server/blockly-exercises.ts';
 import { requireAuth, requireRole } from '#lib/server/middleware/auth.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import {
@@ -65,7 +66,7 @@ function messageEpuise(max: number): string {
 
 export const POST: RequestHandler = async ({ locals, params, request, getClientAddress }) => {
 	const exerciceId = validateUuidParam(params.id);
-	const qui = locals.user ? `u:${locals.user.id}` : `ip:${getClientAddress()}`;
+	const qui = locals.user ? `u:${locals.user.id}` : `ip:${rateLimitSubject(getClientAddress())}`;
 	await rateLimit(`blocs-verifier:${qui}`, VERIFICATIONS_PAR_MINUTE, 60_000);
 
 	const corps = verifierSchema.safeParse(await lireCorpsJson(request, CORPS_VERIFIER_MAX));

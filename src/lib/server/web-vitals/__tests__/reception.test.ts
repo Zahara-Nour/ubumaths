@@ -10,7 +10,6 @@ import {
 	KNOWN_ROUTES,
 	keepValidSamples,
 	rateLimitKey,
-	rateLimitSubject,
 	routeIdFromPageFile,
 	webVitalsBatchSchema
 } from '../reception.ts';
@@ -120,19 +119,6 @@ describe('keepValidSamples', () => {
 			{ route: '/', metric: 'TTFB', value: 90 },
 			{ route: '/', metric: 'CLS', value: 0 }
 		]);
-	});
-});
-
-describe('rateLimitSubject', () => {
-	it('garde une adresse IPv4 entière, même sous sa forme IPv6', () => {
-		expect(rateLimitSubject('203.0.113.7')).toBe('203.0.113.7');
-		expect(rateLimitSubject('::ffff:203.0.113.7')).toBe('203.0.113.7');
-	});
-
-	it('réduit une adresse IPv6 à son préfixe /64, quelle que soit son écriture', () => {
-		expect(rateLimitSubject('2001:db8:12:34:aaaa:bbbb:cccc:dddd')).toBe('2001:db8:12:34');
-		expect(rateLimitSubject('2001:0DB8:0012:0034::1')).toBe('2001:db8:12:34');
-		expect(rateLimitSubject('2001:db8::1')).toBe('2001:db8:0:0');
 	});
 });
 

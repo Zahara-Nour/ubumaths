@@ -13,7 +13,10 @@ vi.mock('#lib/server/errorMonitoring.ts', () => ({
 	logError: (...args: unknown[]) => logErrorMock(...args),
 	getUserContext: async () => ({ user_id: 'u1', user_role: 'student' })
 }));
-vi.mock('#lib/server/middleware/rateLimit.ts', () => ({ rateLimit: () => undefined }));
+const rateLimitMock = vi.fn();
+vi.mock('#lib/server/middleware/rateLimit.ts', () => ({
+	rateLimit: (...args: unknown[]) => rateLimitMock(...args)
+}));
 
 import { POST } from '../+server';
 import { logErrorSchema } from '#lib/server/validation/errors.ts';
@@ -98,5 +101,17 @@ describe('logErrorSchema — taille du contexte', () => {
 	it('accepte un contexte ordinaire', () => {
 		const result = logErrorSchema.safeParse({ ...CRITICAL, context: { drift: 1200 } });
 		expect(result.success).toBe(true);
+	});
+});
+
+describe('plafond par IP en IPv6 (L152)', () => {
+	it('compte l’abonné par son préfixe /64, pas par son adresse exacte', async () => {
+		logErrorMock.mockResolvedValue({ success: true, id: 'e1' });
+		rateLimitMock.mockReset();
+		const ev = event(CRITICAL, null);
+		(ev as unknown as { getClientAddress: () => string }).getClientAddress = () =>
+			'2001:db8:1:2:aaaa::7';
+		await POST(ev);
+		expect(rateLimitMock).toHaveBeenCalledWith('error-log:2001:db8:1:2', 20, 60000);
 	});
 });

@@ -77,3 +77,13 @@ describe('lien perdu', () => {
 		expect(resend).not.toHaveBeenCalled();
 	});
 });
+
+describe('plafond par IP en IPv6 (L152)', () => {
+	it('compte l’abonné par son préfixe /64, pas par son adresse exacte', async () => {
+		const ev = evenement('parent.lea@exemple.test');
+		(ev as unknown as { getClientAddress: () => string }).getClientAddress = () =>
+			'2001:db8:1:2:aaaa::7';
+		await actions.default(ev);
+		expect(rateLimit.mock.calls[0][0]).toBe('carnet-lost:2001:db8:1:2');
+	});
+});

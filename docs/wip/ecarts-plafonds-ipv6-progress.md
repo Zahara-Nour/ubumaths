@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts plafonds-ipv6 (L152)
 date: 2026-12-08
-status: phase 0 posée, attend David
+status: code écrit, revues en cours
 ---
 
 # Lot `plafonds-ipv6` : L152
@@ -10,10 +10,11 @@ status: phase 0 posée, attend David
 
 _Mis à jour le 2026-12-19, avant toute PR._
 
-- **État** : lot pris, code lu, phase 0 écrite ci-dessous ; aucun code écrit.
-- **Prochaine action** : sur la réponse de David à Q2, tests rouges puis code (un utilitaire
-  commun, tiré de `rateLimitSubject` de `src/lib/server/web-vitals/reception.ts`).
-- **En attente de David** : Q2 (périmètre). Q1 devenue sans objet (seuils relevés le 2026-12-11).
+- **État** : Q2 tranchée (« je te suis » : tous les plafonds). Code et tests écrits, verts ;
+  revues `code-reviewer` + `security-auditor` en cours, PR pas encore ouverte.
+- **Prochaine action** : revues → PR → merge ; puis L152 « en attente de David (deploy:prod) » au
+  registre et dans « Attend David » de `ecarts-lots.md`.
+- **En attente de David** : rien avant le merge ; `deploy:prod` ensuite.
 - **Pièges en cours** : l'adresse gardée comme preuve (consentement parental, suppression de
   compte) reste l'adresse exacte, ne pas y brancher l'utilitaire. Pas de migration.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6` · `fix/ecarts-plafonds-ipv6`.
@@ -85,3 +86,13 @@ n'est plus bloquée au 6e élève). Q2 compte un plafond de plus (Blockly).
 - ~~**Q1**~~ : sans objet depuis le 2026-12-11 (connexion par IP portée à 100 / 15 min).
 - **Q2** : périmètre. Les six plafonds de `rateLimiter.ts` seulement, ou aussi le carnet, le
   journal des erreurs et la vérification Blockly (même utilitaire partout) ?
+
+## Fait (2026-12-19)
+
+- **Q2** : David, « Je te suis » → tous les plafonds par adresse.
+- Outil commun `rateLimitSubject` (`src/lib/server/rate-limit-subject.ts`), sorti de
+  `web-vitals/reception.ts` (tests déplacés). Branché sur les six `…ByIP` de `rateLimiter.ts`, les
+  trois clés du carnet, `api/errors/log` et « Vérifier » de Blockly sans compte.
+- Tests rouges vus avant le correctif (18 rouges, chacun sur la clé ou le compteur), verts après.
+  Test neuf : `api/blockly-exercises/[id]/verifier/__tests__/plafond.test.ts`.
+- Doc : `docs/systeme/serveur.md` § 1.5 (règle et `couvre:`), ligne L152 retirée de `auth.md`.
