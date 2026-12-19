@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, PR #4303 (lot 3c) ouverte, CI en cours (`pnpm pr:merger 4303` lancé)._
+_Mis à jour le 2026-12-19, après #4303 (lot 3c mergé)._
 
-- **État** : lots 1 à 3b mergés. Le lot 3c (page de duel, « Défier un camarade », « Tes défis en cours ») est dans la PR #4303 : revues faites, rendu vu à deux comptes. Le bilan est dans la section « Lot 3c — fait » de la branche. Rien n'est en prod avant un `deploy:prod` de David.
-- **Prochaine action** : vérifier que #4303 est `MERGED` (sinon relancer `pnpm pr:merger 4303`), puis réécrire ce bloc. Ensuite, lot suivant à proposer à David : page « Parties de mes élèves » du prof (D18), packs suivants (D6), gidouilles (D7, D19).
-- **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. L'écart V332 (connexion par identifiant sans `redirectTo`) est au registre.
+- **État** : lots 1 à 3c mergés (logique, page solo, droits et serveur du duel, page de duel, « Défier un camarade », « Tes défis en cours »). Rien n'est en prod avant un `deploy:prod` de David. Bilans : sections « Lot … — fait ».
+- **Prochaine action** : proposer à David le lot suivant, au choix : page « Parties de mes élèves » du prof (D18), packs suivants (D6 : fractions, puis familles à affichage propre), gidouilles avec parties solo en base (D7, D19). Puis phase 0 du lot choisi.
+- **En attente de David** : le choix du lot suivant. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332 (connexion par identifiant sans `redirectTo`), T51 (test de la liste blanche trop long en CI).
 - **Pièges** :
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
-  - un `render` sans `await` est bloqué par le hook avant envoi.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-3c`, `feat/polonais-duel-page` (retirés par `pr:merger` au merge).
+  - un `render` sans `await` est bloqué par le hook avant envoi ;
+  - toute page publique neuve : `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; un test qui rend une page lisant `page.data` doit fournir `data` à son faux `$app/state`.
+- **Worktree / branche** : aucun (retirés au merge de #4303).
 
 ---
 
