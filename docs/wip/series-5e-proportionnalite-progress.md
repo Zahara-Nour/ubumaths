@@ -76,3 +76,132 @@ quatrième proportionnelle et linéarité de 6e (en Préparation) ; échelle de 
 3. Erreurs prévues des 3 publiés de 5e repris (950cfa36, ade95ae4, 8a3191ce) dans ce chantier ? Recommandation : oui.
 4. Échelle : écarter 24a8e2b1 et c1a54695 (sans erreur prévue, c1a54695 sans correction) et écrire A4 à la place,
    plutôt que de les compléter ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« je valide », en réponse au message qui donnait une recommandation pour chacune des quatre questions (lu comme aux
+chapitres précédents) : composition validée ; **2. oui** (`niveauxPreparation: ["6"]`, `niveauxAcceptes: ["6"]`) ;
+**3. oui** (erreurs prévues de 950cfa36, ade95ae4, 8a3191ce dans ce chantier) ; **4. oui** (24a8e2b1 et c1a54695
+écartés, A4 écrit).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+28 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (lu en prod :
+5-090, 5-141 sur « caractérisation » ; 5-089 sur « Situations de proportionnalité » ; 5-088 sur « coefficient de
+proportionnalité » ; 5-085, 5-086, 5-140 sur « calculs de pourcentages »). Formes : **Cours** = 5 cartes
+(`courseCard`, chacune un modèle à part) et 5 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**, sans
+calcul, ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie, sauf P1 et P4 (choix nommé). Chaque
+variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (« La vitesse moyenne est de ? km/h. »),
+consigne commune en `exerciseInstruction` quand l'énoncé n'est qu'une formule (`Calcule.` pour A5), `$$…$$` seule ou
+en fin de phrase. Aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : 27 libres, « Calculer une vitesse
+moyenne » pris (4e) → **« Calculer une vitesse moyenne en km/h »**. **Erreurs prévues** : trois par case à saisie,
+parcourues par script sur tous les tirages (aucune égale à la réponse ni à une autre de la case ; sinon garde `{{if}}`).
+Les choix n'en reçoivent pas : le piège de chaque option va dans la correction. Réponses décimales acceptées
+(`acceptDecimal` où la réponse est une fraction décimale). Question d'accès : personne ne lit rien de neuf (brouillons,
+visibles des seuls admin et prof).
+
+**A. Reconnaître une situation de proportionnalité** (« caractérisation », 5-090)
+
+1. C1 « Cours : reconnaître la proportionnalité avec les quotients », carte : dans chaque colonne, on calcule (nombre
+   du bas) ÷ (nombre du haut) ; tous égaux → proportionnalité, et ce quotient est le coefficient ; un seul différent →
+   non ; exemple 2 kg → 5 €, 4 kg → 10 €, 6 kg → 15 € (2,5 partout) ; contre-exemple : le taxi (3 € puis 2 €/km).
+2. C2 « Cours : vrai ou faux sur les quotients d'un tableau », 3 var. (nombres tirés) : quotients égaux → proportionnel
+   (vrai) ; écarts égaux entre les prix → proportionnel (faux, tableau à montant fixe tiré) ; un seul quotient
+   différent suffit pour dire non (vrai).
+3. M1 « Méthode : les étapes pour tester un tableau avec les quotients », 3 étapes à ranger (calculer le quotient
+   dans chaque colonne ; comparer les quotients ; conclure), tableau tiré.
+
+**B. Proportionnalité et graphique** (C3, C4, M2 : « caractérisation », 5-141 ; A1 : « Situations de
+proportionnalité », 5-089)
+
+4. C3 « Cours : proportionnalité et graphique », carte : chaque colonne du tableau donne un point (1re ligne en
+   abscisse) ; proportionnalité ↔ points alignés avec l'origine ; figure (bloc `courbe`) : une droite par l'origine
+   (prix au kilo) et une qui n'y passe pas (taxi).
+5. C4 « Cours : vrai ou faux sur le graphique d'une proportionnalité », 3 var. : des points alignés représentent
+   toujours une proportionnalité (faux) ; si le prix est proportionnel à la masse, le point (0 ; 0) est sur la droite
+   (vrai) ; les points d'une proportionnalité sont sur une droite qui passe par l'origine (vrai).
+6. M2 « Méthode : lire ou placer les points d'une proportionnalité », choix simple, 2 var. : que vérifier sur un
+   graphique (alignés **et** droite par l'origine ; pièges : les points montent, les points sont alignés, le premier
+   point est en (1 ; 1)) ; quel point pour la colonne (a ; b) (pièges : (b ; a), (a ; a), (0 ; b)), nombres tirés.
+7. A1 « Lire un graphique de proportionnalité pour compléter un tableau », bloc `courbe` (droite y = kx, grille), tableau
+   à 2 cases, 2 var. : masse → prix (k de 2 à 4 €/kg) ; durée → distance (k de 10 à 20 km/h). Case 1, valeur lue sur la
+   grille (k·a) ; erreurs : a recopié, k·(a + 1) (la graduation d'à côté), k + a. Case 2, valeur hors du graphique
+   (k·b, b = 10 ou 12) ; erreurs : k + b, k·a + (b − a) (ajouter l'écart des masses), b recopié.
+
+**C. Le coefficient de proportionnalité** (« coefficient de proportionnalité », 5-088)
+
+8. C5 « Cours : le coefficient de proportionnalité », carte : le nombre par lequel on multiplie la 1re grandeur pour
+   obtenir la 2de ; prix unitaire (€ par kg), vitesse moyenne (150 km en 2 h → 75 km/h), échelle (1 cm pour 500 m =
+   50 000 cm → 1/50 000) ; pour la 2de grandeur on multiplie, pour la 1re on divise.
+9. C6 « Cours : vrai ou faux sur le coefficient de proportionnalité », 3 var. (nombres tirés) : d km en t h → v km/h
+   (vrai) ; 3 kg pour 12 €, le prix au kilo est 36 € (faux) ; à l'échelle 1/1 000, 1 cm représente 10 m (vrai).
+10. M3 « Méthode : multiplier ou diviser par le coefficient », choix simple, 2 var. : 4 € le kilo, la masse pour 18 €
+    (diviser 18 par 4 ; pièges : multiplier, soustraire, 4 ÷ 18) ; 60 km/h, la distance en 3 h (multiplier ; pièges :
+    diviser, ajouter, 3 ÷ 60), nombres tirés.
+11. M4 « Méthode : quel quotient donne le coefficient », choix simple, 2 var. : prix ÷ masse (pièges : masse ÷ prix,
+    prix − masse, prix × masse) ; distance ÷ durée (pièges : durée ÷ distance, distance × durée, distance − durée).
+12. A2 « Calculer une vitesse moyenne en km/h », « La vitesse moyenne est de ? km/h. », 2 var. : d km en t h (t de 2
+    à 5) ; d km en m min (m = 15, 20 ou 30). Erreurs v0 : d × t, t/d, d − t ; v1 : d ÷ m, d × m, d recopié (les minutes
+    prises pour une heure).
+13. A3 « Compléter un tableau avec le coefficient de proportionnalité », 3 cases (le coefficient, une valeur par
+    multiplication, une par division), 2 var. : prix au kilo entier (2 à 9) ; prix au litre décimal (1,5 ; 2,5 ; 0,8).
+    Erreurs : coefficient → l'inverse (x/y), y − x, y × x ; valeur multipliée → x ÷ k, x + k, la valeur de la colonne
+    d'à côté ; valeur divisée → y × k, y − k, y recopié.
+14. A4 « Trouver l'échelle d'un plan ou d'une carte », réponse 1/n, 2 var. : 1 cm pour a m (1/(100a)) ; 1 cm pour
+    a km (1/(100 000a)). Erreurs : 1/a (sans conversion), un facteur 10 de trop ou de moins, n (l'inverse). ⚠ Un
+    dénominateur de 5 chiffres ou plus peut être jugé « forme non optimale » (espace des milliers) : sondé dans
+    `question:specs` ; s'il l'est, v1 passe à 1 cm pour a dam (1/(1 000a)) et la carte en km reste au cours.
+15. P1 « Problème : quelle offre est la moins chère ? », choix nommé (« le paquet A », « le paquet B », « le même
+    prix »), 2 var. : deux paquets (500 g à 3 € contre 750 g à 4,20 €) ; deux bouteilles (1,5 L contre 2 L) ; prix
+    unitaires jamais égaux, la plus grosse offre pas toujours la moins chère ; la correction calcule les deux prix
+    unitaires.
+16. P2 « Problème : vitesse moyenne, distance et durée », 2 var. : distance en t h à v km/h (erreurs : v ÷ t, v + t,
+    v × (t + 1)) ; durée pour d km à v km/h (erreurs : d × v, v/d, d − v).
+
+**D. Exprimer une proportion en pourcentage** (« calculs de pourcentages », 5-086)
+
+17. C7 « Cours : exprimer une proportion quelconque en pourcentage », carte : a sur b = a/b ; simplifier puis écrire
+    sur 100 ; 12 sur 48 = 1/4 = 25/100 = 25 % ; élection : 6 voix sur 24 = 25 %.
+18. C8 « Cours : vrai ou faux sur une proportion en pourcentage », 2 var. (nombres tirés) : « 12 sur 48, c'est
+    12 % » (faux) ; « 18 sur 24, c'est 3/4, donc 75 % » (vrai).
+19. M5 « Méthode : simplifier avant d'écrire un pourcentage », choix simple, 2 var. (12 sur 48 ; 21 sur 35, nombres
+    tirés) : simplifier la fraction d'abord ; pièges : calculer 48 − 12, écrire 12 %, multiplier 12 par 100.
+20. M6 « Méthode : les étapes pour écrire une proportion en pourcentage », 4 étapes à ranger (écrire la fraction ; la
+    simplifier ; l'écrire sur 100 ; lire le pourcentage), nombres tirés.
+21. P3 « Problème : les pourcentages d'une élection », tableau du BO (4 candidats, total 20, 24, 25, 40 ou 50,
+    pourcentages entiers ou en ,5), 4 cases, 2 var. (élection, sondage sur les sports). Erreurs par case : les voix
+    recopiées, voix ÷ total sans × 100 (0,25), total ÷ voix.
+22. P4 « Problème : quelle classe a la plus grande proportion ? », choix nommé (« la 5e A », « la 5e B »,
+    « autant »), 2 var. : 12 sur 25 contre 15 sur 30 ; 9 sur 20 contre 14 sur 40 (nombres tirés, jamais égales, le plus
+    grand nombre pas toujours la plus grande proportion).
+
+**E. Appliquer un pourcentage** (« calculs de pourcentages » ; 5-140, sauf M8 et P5 : 5-085)
+
+23. C9 « Cours : appliquer un pourcentage quelconque », carte : p % de N = N × p ÷ 100 ; de tête : 1 % (÷ 100), 10 %
+    (÷ 10), 50 % (÷ 2), 25 % (÷ 4) ; 7 % de 300 = 21 ; 25 % de 48 = 12 (BO).
+24. C10 « Cours : vrai ou faux sur le pourcentage d'une quantité », 2 var. (nombres tirés) : « 1 % de 350, c'est
+    3,5 » (vrai) ; « 25 % de 48, c'est 48 ÷ 25 » (faux).
+25. M7 « Méthode : le calcul de p % d'une quantité », choix simple, 2 var. (7 % de 300 ; 35 % de 60, nombres tirés) :
+    N × p ÷ 100 ; pièges : N ÷ p, N − p, N × p.
+26. M8 « Méthode : le calcul d'un prix après une réduction », choix simple, nombres tirés : N − p % de N ; pièges :
+    N − p, p % de N, N + p % de N. (5-085)
+27. A5 « Appliquer un pourcentage quelconque », `Calcule.`, $$p\,\% \text{ de } N = ?$$, 2 var. : p de 2 à 99 (ni
+    10, 25, 50) et N multiple de 100 ; p usuel (20, 25, 40, 60, 75, 80) et N qui n'est pas un multiple de 100 (25 % de
+    48), résultat entier. Erreurs : N × p, N ÷ p, N − p.
+28. P5 « Problème : une augmentation en pourcentage », 2 cases (montant de l'augmentation, nouveau prix), 2 var. :
+    abonnement + 10 % ; loyer + 5 %. Erreurs case 1 : p recopié, N × p, N ÷ p ; case 2 : N + p, N − montant (une
+    réduction), le montant recopié. (5-085)
+
+**F. Erreurs prévues des 3 publiés de 5e repris** (`export-question-templates.ts`, puis `update-published-questions.ts`
+lancé par David ; seuls `expectedErrors` et leurs specs changent)
+
+- 950cfa36 (1 % de q, v0 et v1 ; v2 : 1 % puis p %) : q ÷ 10, q ÷ 1 000, q − 1 ; v2 case 2 : p × q, p + q ÷ 100,
+  q − p.
+- ade95ae4 (n sur t → p %, 3 var.) : n (les voix recopiées), n ÷ t en décimal (0,25), t − n.
+- 8a3191ce (coefficient entier c) : 1/c (le sens inverse), a·c − a (la différence), a·c (recopié) ; garde `{{if}}`
+  si a·c − a = c (a = 2, c = 2).
+
+### Question à David
+
+Phase 0 du lot : oui ? Recommandation : oui.
