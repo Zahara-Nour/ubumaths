@@ -598,7 +598,7 @@ _Vérifié le 2026-12-08._
 
 ### Limites de débit
 
-En base, partagées par toutes les instances (`rateLimit()`, voir [serveur.md](serveur.md) §1.5) : `error-log:<ip>` 20/min,
+En base, partagées par toutes les instances (`rateLimit()`, voir [serveur.md](serveur.md) §1.5) : `error-log:<ip>` 20/min (IPv6 : préfixe /64, `rateLimitSubject`),
 `bug-report:<userId>` 10/h (test : `src/routes/api/bug-reports/__tests__/rate-limit.test.ts`),
 `search:<userId>` 30/min. Côté navigateur, 10 erreurs par minute.
 
