@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-19, après #4299 (lot 3b mergé, `db:migrate` fait)._
 
 - **État** : lots 1, 2, 3a et 3b mergés. Le serveur du duel est sur `main`. La purge de nuit est en prod (`db:migrate` du 2026-12-19, vérifiée : étape 6 de `run_cleanup_all`, droits inchangés). Aucune page n'appelle encore l'API. Le jeu solo et l'API ne sont en prod qu'après un `deploy:prod` de David.
-- **Prochaine action** : phase 0 du lot 3c écrite (section « Lot 3c — phase 0 ») ; après validation, worktree `ubumaths-wt-qui-est-ce-3c`, tests d'abord, rendu à deux comptes.
-- **En attente de David** : validation de la phase 0 du lot 3c (N1 à N3, section « Lot 3c — phase 0 »).
+- **Prochaine action** : lot 3c (D24 à D26 validées) : worktree `ubumaths-wt-qui-est-ce-3c`, tests d'abord, rendu à deux comptes.
+- **En attente de David** : rien (phase 0 du lot 3c validée : D24 à D26).
 - **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Une question s'envoie par sa **clé**. Le joueur n'est jamais envoyé. La page relit la partie à chaque `moved` et toutes les 30 s en attendant (D21). Erreur 409 `stale` → relire, pas d'alerte.
 - **Worktree / branche** : aucun (celui du lot 3b est retiré).
 
@@ -285,3 +285,11 @@ Le serveur est prêt (lot 3b). Ce lot ajoute ce que voit l'élève : le bouton, 
 - `DuelBoard.svelte` (`src/lib/components/game/polonais-masque/`) reprend `CardGrid` et `EndReport`. La page `(protected)/games/polonais-masque/duel/[id]` porte l'attente, l'invitation, la partie et la fin. `DuelList.svelte` sert la liste. Le canal suit l'exemple de `czar-channel.ts`.
 - Tests d'abord : tests de composant (bandeau, compte à rebours, texte de fin selon la raison, erreur `stale` relue sans alerte). Ensuite, une partie entière jouée par Playwright à **deux comptes**, sur téléphone et sur ordinateur.
 - Revue : `code-reviewer` et `security-auditor` (D23), plus `accessibility-tester` sur la page de duel.
+
+## Décisions du lot 3c (David, 2026-12-19)
+
+Les recommandations sont validées (« je valide ») :
+
+- **D24 — Consentement manquant** : le bouton « Défier un camarade » est grisé, avec le message dessous. La page connaît donc le consentement dès le chargement.
+- **D25 — « Partager »** : sur téléphone, le menu de partage du téléphone (`navigator.share`) s'ajoute à « Copier ». Sur ordinateur, seul « Copier » reste.
+- **D26 — Trappe pendant le tour de l'autre** : permise. Poser une question ne l'est pas.

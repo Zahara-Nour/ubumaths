@@ -5,7 +5,7 @@
  * Des élèves imaginaires rejoignent puis frappent le Czar, chacun à son rythme,
  * avec des pauses. Fonctions pures, sans horloge ni DOM : la page fait avancer
  * le temps (et l'accélère) ; rien en base, aucun compte d'élève. Phase 0 validée
- * par David le 2026-12-19 (docs/wip/czar-demo-progress.md).
+ * par David le 2026-12-19 (docs/archive/czar-demo-progress.md).
  */
 import type { RandomSource } from '#lib/utils/random.ts';
 import { HITS_BY_LENGTH, type CzarLength } from './rules.ts';
