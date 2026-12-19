@@ -38,9 +38,9 @@ describe('getNavLinks', () => {
 			expect(labels(links)).not.toContain('Cours');
 		});
 
-		it('ajoute "Cahier de textes" pointant vers /dashboard/student/cahier-texte', () => {
+		it('ajoute "Cahier de texte" pointant vers /dashboard/student/cahier-texte', () => {
 			const links = getNavLinks('student');
-			const cahier = links.find((l) => l.label === 'Cahier de textes');
+			const cahier = links.find((l) => l.label === 'Cahier de texte');
 			expect(cahier).toBeDefined();
 			expect(cahier?.href).toBe('/dashboard/student/cahier-texte');
 		});
@@ -84,6 +84,12 @@ describe('getNavLinks', () => {
 	});
 
 	describe('teacher', () => {
+		it("inclut « Accueil » en premier, pas le « Cabinet » de l'élève (V303)", () => {
+			const links = getNavLinks('teacher');
+			expect(links[0].label).toBe('Accueil');
+			expect(labels(links)).not.toContain(lore.nav.dashboard);
+		});
+
 		it('renomme Contenu → "Mes contenus", Python → "Mes exercices Python", Gamification → "Récompenses"', () => {
 			const lbls = labels(getNavLinks('teacher'));
 			expect(lbls).toContain('Mes contenus');
@@ -107,9 +113,9 @@ describe('getNavLinks', () => {
 			}
 		});
 
-		it('ajoute "Cahier de textes" pointant vers /dashboard/teacher/cahier-texte', () => {
+		it('ajoute "Cahier de texte" pointant vers /dashboard/teacher/cahier-texte', () => {
 			const links = getNavLinks('teacher');
-			const cahier = links.find((l) => l.label === 'Cahier de textes');
+			const cahier = links.find((l) => l.label === 'Cahier de texte');
 			expect(cahier).toBeDefined();
 			expect(cahier?.href).toBe('/dashboard/teacher/cahier-texte');
 		});
@@ -156,13 +162,20 @@ describe('getNavLinks', () => {
 	});
 
 	describe('admin', () => {
-		it('ne touche pas aux items techniques (Schools, Users, etc.)', () => {
+		it('nomme ses pages en français (V303)', () => {
 			const lbls = labels(getNavLinks('admin'));
-			['Schools', 'Users', 'Classes', 'VIP Cards', 'CRON Jobs', 'Debug', 'Settings'].forEach(
-				(label) => {
-					expect(lbls).toContain(label);
-				}
-			);
+			[
+				'Écoles',
+				'Utilisateurs',
+				'Classes',
+				'Cartes VIP',
+				'Signalements de bugs',
+				'Tâches planifiées',
+				'Débogage',
+				'Réglages'
+			].forEach((label) => {
+				expect(lbls).toContain(label);
+			});
 		});
 
 		// Écart D43 : le dictionnaire est au prof (onglet de « Mes contenus »)
@@ -171,9 +184,9 @@ describe('getNavLinks', () => {
 			expect(hrefs.some((href) => href.includes('dictionnaire'))).toBe(false);
 		});
 
-		it('inclut Tableau de bord en premier et footer en dernier', () => {
+		it("inclut « Accueil » en premier (pas le « Cabinet » de l'élève) et footer en dernier", () => {
 			const links = getNavLinks('admin');
-			expect(links[0].label).toBe(lore.nav.dashboard);
+			expect(links[0].label).toBe('Accueil');
 			expect(links[links.length - 1].label).toBe(lore.nav.logout);
 		});
 	});

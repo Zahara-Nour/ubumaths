@@ -630,7 +630,7 @@ test.describe('Base locale — compte élève (l’élève étoile), lecture seu
 		);
 		await check(
 			'/dashboard/student/cahier-texte',
-			['Cahier de Texte', 'Travail à faire', /Fiche de révision à finir/],
+			['Cahier de texte', 'Travail à faire', /Fiche de révision à finir/],
 			'cahier de texte'
 		);
 	});
@@ -1019,7 +1019,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 	test('#3011 : Cahier de texte et Avancement de la classe', async () => {
 		await check(
 			'/dashboard/teacher/cahier-texte',
-			['Cahier de Texte', /1SPE 1/, /Lien de consultation/],
+			['Cahier de texte', /1SPE 1/, /Lien de consultation/],
 			'cahier de texte'
 		);
 		await check(

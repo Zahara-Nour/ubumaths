@@ -2,7 +2,7 @@
 	import { journalContentPreview } from '#lib/journal/content.ts';
 	import { lore } from '#lib/config/lore.ts';
 	/**
-	 * Student Class Journal (Cahier de Texte) Page
+	 * Student Class Journal (Cahier de texte) Page
 	 * =============================================
 	 *
 	 * Shows published journal entries and upcoming homework.
@@ -143,7 +143,7 @@
 </script>
 
 <svelte:head>
-	<title>Cahier de Texte | Chiphre</title>
+	<title>Cahier de texte | Chiphre</title>
 </svelte:head>
 
 <main class="container mx-auto max-w-6xl px-4 py-8">
@@ -154,7 +154,7 @@
 				<BookOpen class="h-6 w-6 text-primary" />
 			</div>
 			<div>
-				<h1 class="text-3xl font-bold tracking-tight">Cahier de Texte</h1>
+				<h1 class="text-3xl font-bold tracking-tight">Cahier de texte</h1>
 				<p class="text-muted-foreground">Contenu des séances et travail à faire</p>
 			</div>
 		</div>
@@ -228,9 +228,9 @@
 												{formatDateLong(entry.entryDate)}
 											</Card.Title>
 											<Card.Description>
-												{entry.className}{#if entry.classGrade}
-													- {GRADES[entry.classGrade as GradeCode]?.displayName ??
-														entry.classGrade}{/if}
+												{entry.className}{#if entry.classGrade}{' - '}{GRADES[
+														entry.classGrade as GradeCode
+													]?.displayName ?? entry.classGrade}{/if}
 											</Card.Description>
 										</div>
 										<div class="flex gap-2">

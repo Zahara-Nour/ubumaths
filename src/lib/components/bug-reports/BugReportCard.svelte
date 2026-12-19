@@ -18,7 +18,8 @@
 	import {
 		BUG_REPORT_CATEGORY_ICONS,
 		BUG_REPORT_CATEGORY_LABELS,
-		BUG_REPORT_SEVERITY_COLORS
+		BUG_REPORT_SEVERITY_COLORS,
+		BUG_REPORT_SEVERITY_LABELS
 	} from '#lib/types/bug-reports.ts';
 	import BugReportStatusBadge from './BugReportStatusBadge.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
@@ -46,6 +47,10 @@
 	const categoryIcon = $derived(BUG_REPORT_CATEGORY_ICONS[report.category as BugReportCategory]);
 	const categoryLabel = $derived(BUG_REPORT_CATEGORY_LABELS[report.category as BugReportCategory]);
 	const severityColor = $derived(BUG_REPORT_SEVERITY_COLORS[report.severity as BugReportSeverity]);
+	// Gravité en français (V321) ; une valeur inconnue s'affiche telle quelle
+	const severityLabel = $derived(
+		BUG_REPORT_SEVERITY_LABELS[report.severity as BugReportSeverity] ?? report.severity
+	);
 
 	const timeAgo = $derived(
 		formatDistanceToNow(new Date(report.created_at), { addSuffix: true, locale: fr })
@@ -105,7 +110,7 @@
 				<!-- Metadata -->
 				<span class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 					<span class={cn('font-medium', severityColor)}>
-						{report.severity.charAt(0).toUpperCase() + report.severity.slice(1)}
+						{severityLabel}
 					</span>
 					<span>•</span>
 					<span>{categoryLabel}</span>

@@ -379,16 +379,16 @@
 		}
 
 		if (!category) {
-			errors.category = 'La categorie est requise';
+			errors.category = 'La catégorie est requise';
 		}
 
 		// Validate slug format if provided
 		if (slug.trim()) {
 			const slugRegex = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 			if (slug.length < 3) {
-				errors.slug = 'Le slug doit contenir au moins 3 caracteres';
+				errors.slug = 'Le slug doit contenir au moins 3 caractères';
 			} else if (slug.length > 100) {
-				errors.slug = 'Le slug ne peut pas depasser 100 caracteres';
+				errors.slug = 'Le slug ne peut pas dépasser 100 caractères';
 			} else if (!slugRegex.test(slug)) {
 				errors.slug = 'Format invalide (minuscules, chiffres et tirets uniquement)';
 			}
@@ -539,7 +539,7 @@
 					<Card.Header class="cursor-pointer py-3" {...props}>
 						<div class="flex items-center justify-between">
 							<div>
-								<Card.Title>Metadonnees</Card.Title>
+								<Card.Title>Métadonnées</Card.Title>
 								{#if !metadataOpen && title}
 									<Card.Description class="mt-1 truncate">{title}</Card.Description>
 								{/if}
@@ -563,7 +563,7 @@
 							<Input
 								id="title"
 								type="text"
-								placeholder="Ex: Equations du premier degre"
+								placeholder="Ex. : Équations du premier degré"
 								bind:value={title}
 							/>
 						</div>
@@ -601,7 +601,7 @@
 								value={category}
 								onValueChange={(v) => (category = v as ExerciseCategory)}
 								items={EXERCISE_CATEGORIES}
-								placeholder="Selectionnez une categorie..."
+								placeholder="Sélectionnez une catégorie…"
 							/>
 							{#if errors.category}
 								<p class="text-sm text-destructive">{errors.category}</p>
@@ -624,8 +624,8 @@
 						</div>
 
 						<div class="space-y-2">
-							<Label for="topic">Theme</Label>
-							<Input id="topic" type="text" placeholder="Ex: Algebre" bind:value={topic} />
+							<Label for="topic">Thème</Label>
+							<Input id="topic" type="text" placeholder="Ex. : Algèbre" bind:value={topic} />
 						</div>
 					</div>
 
@@ -778,7 +778,7 @@
 										</span>
 									{/if}
 								</Card.Title>
-								<Card.Description>Variables communes a toutes les variations</Card.Description>
+								<Card.Description>Variables communes à toutes les variations</Card.Description>
 							</div>
 							<span
 								class="text-muted-foreground transition-transform"
@@ -870,7 +870,7 @@
 									{/if}
 								</Card.Title>
 								<Card.Description>
-									Ajoutez des liens vers des videos, documents PDF, fichiers GeoGebra ou autres
+									Ajoutez des liens vers des vidéos, documents PDF, fichiers GeoGebra ou autres
 									ressources utiles.
 								</Card.Description>
 							</div>
@@ -901,7 +901,7 @@
 						<div class="flex items-center justify-between">
 							<div>
 								<Card.Title>
-									Fonctions generiques
+									Fonctions génériques
 									{#if genericFunctions.length > 0}
 										<span class="ml-2 text-sm font-normal text-muted-foreground">
 											({genericFunctions.length})
@@ -909,10 +909,10 @@
 									{/if}
 								</Card.Title>
 								<Card.Description>
-									Definissez quels identifiants doivent etre reconnus comme des fonctions dans les
-									expressions mathematiques. Utile pour les derivees (<code class="text-xs"
+									Définissez quels identifiants doivent être reconnus comme des fonctions dans les
+									expressions mathématiques. Utile pour les dérivées (<code class="text-xs"
 										>P'(x)</code
-									>) et fonctions personnalisees.
+									>) et fonctions personnalisées.
 								</Card.Description>
 							</div>
 							<span

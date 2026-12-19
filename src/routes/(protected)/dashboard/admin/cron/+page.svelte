@@ -23,7 +23,11 @@
 		Activity
 	} from '@lucide/svelte';
 	import type { CronJobRun } from '#lib/server/validation/cron.ts';
-	import { getCronJobPath as getJobPath, isCronJobFailure } from '#lib/config/cron-jobs.ts';
+	import {
+		cronJobLabel,
+		getCronJobPath as getJobPath,
+		isCronJobFailure
+	} from '#lib/config/cron-jobs.ts';
 
 	let { data } = $props();
 
@@ -48,20 +52,20 @@
 
 	// Filter items
 	const jobNameItems = $derived([
-		{ value: 'all', label: 'Tous les jobs' },
+		{ value: 'all', label: 'Toutes les tâches' },
 		...data.jobNames.map((name) => ({
 			value: name,
-			label: formatJobName(name)
+			label: cronJobLabel(name)
 		}))
 	]);
 
 	const statusItems = [
 		{ value: 'all', label: 'Tous statuts' },
-		{ value: 'success', label: 'Succes' },
+		{ value: 'success', label: 'Succès' },
 		{ value: 'partial', label: 'Partielle' },
-		{ value: 'failed', label: 'Echec' },
+		{ value: 'failed', label: 'Échec' },
 		{ value: 'running', label: 'En cours' },
-		{ value: 'timeout', label: 'Timeout' }
+		{ value: 'timeout', label: 'Délai dépassé' }
 	];
 
 	const periodItems = [
@@ -82,10 +86,6 @@
 	});
 
 	// Helper functions
-	function formatJobName(name: string): string {
-		return name.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-	}
-
 	function formatDate(dateString: string): string {
 		const date = new Date(dateString);
 		return new Intl.DateTimeFormat('fr-FR', {
@@ -119,7 +119,7 @@
 					variant: 'default' as const,
 					class: 'bg-success hover:bg-success/90',
 					icon: CheckCircle2,
-					text: 'Succes'
+					text: 'Succès'
 				};
 			case 'partial':
 				// Au moins une étape en échec : compté avec les échecs (écart D51).
@@ -130,7 +130,7 @@
 					text: 'Partielle'
 				};
 			case 'failed':
-				return { variant: 'destructive' as const, class: '', icon: XCircle, text: 'Echec' };
+				return { variant: 'destructive' as const, class: '', icon: XCircle, text: 'Échec' };
 			case 'running':
 				return {
 					variant: 'secondary' as const,
@@ -143,7 +143,7 @@
 					variant: 'destructive' as const,
 					class: 'bg-warning hover:bg-warning/90',
 					icon: AlertTriangle,
-					text: 'Timeout'
+					text: 'Délai dépassé'
 				};
 			default:
 				return { variant: 'outline' as const, class: '', icon: Clock, text: status };
@@ -203,7 +203,7 @@
 		if (response.status === 429) {
 			throw new Error(result.message || 'Rate limit atteint. Attendez avant de reessayer.');
 		}
-		throw new Error(result.message || 'Echec du declenchement du job');
+		throw new Error(result.message || 'Échec du lancement de la tâche');
 	}
 
 	// Auto-refresh effect
@@ -231,8 +231,8 @@
 	<!-- Header -->
 	<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 		<div>
-			<h1 class="text-3xl font-bold">Monitoring CRON Jobs</h1>
-			<p class="mt-1 text-muted-foreground">Suivi des taches planifiees et declenchement manuel</p>
+			<h1 class="text-3xl font-bold">Tâches planifiées</h1>
+			<p class="mt-1 text-muted-foreground">Suivi des tâches planifiées et lancement à la main</p>
 		</div>
 
 		<div class="flex flex-wrap items-center gap-3">
@@ -244,29 +244,29 @@
 					onCheckedChange={(checked) => (autoRefresh = checked ?? false)}
 				/>
 				<label for="auto-refresh" class="cursor-pointer text-sm font-medium">
-					Auto-refresh (2 min)
+					Rafraîchir toutes les 2 min
 				</label>
 			</div>
 
 			<!-- Refresh button -->
 			<Button onclick={refresh} variant="outline" size="sm" disabled={loading}>
 				<RefreshCw class={cn('mr-2 h-4 w-4', loading && 'animate-spin')} />
-				Rafraichir
+				Rafraîchir
 			</Button>
 		</div>
 	</div>
 
 	<!-- Statistics Cards -->
 	<div class="mb-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-		<MetricCard label="Executions ({periodFilter})" value={displayStats.total} icon={Activity} />
+		<MetricCard label="Passages ({periodFilter})" value={displayStats.total} icon={Activity} />
 		<MetricCard
-			label="Succes"
+			label="Succès"
 			value={displayStats.success}
 			icon={CheckCircle2}
 			status={displayStats.success > 0 ? 'ok' : undefined}
 		/>
 		<MetricCard
-			label="Echecs"
+			label="Échecs"
 			value={displayStats.failed}
 			icon={XCircle}
 			status={displayStats.failed > 0 ? 'critical' : 'ok'}
@@ -283,12 +283,12 @@
 			<div class="grid gap-4 md:grid-cols-3">
 				<!-- Job Name Filter -->
 				<div class="space-y-2">
-					<Label>Job</Label>
+					<Label>Tâche</Label>
 					<MySelect
 						type="single"
 						bind:value={() => jobNameFilter, (value) => (jobNameFilter = value)}
 						items={jobNameItems}
-						placeholder="Tous les jobs"
+						placeholder="Toutes les tâches"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
 					/>
 				</div>
@@ -307,7 +307,7 @@
 
 				<!-- Period Filter -->
 				<div class="space-y-2">
-					<Label>Periode</Label>
+					<Label>Période</Label>
 					<MySelect
 						type="single"
 						bind:value={() => periodFilter, (value) => (periodFilter = value)}
@@ -320,7 +320,7 @@
 
 			<div class="mt-4 flex gap-2">
 				<Button onclick={applyFilters} disabled={loading}>Appliquer</Button>
-				<Button variant="outline" onclick={resetFilters} disabled={loading}>Reinitialiser</Button>
+				<Button variant="outline" onclick={resetFilters} disabled={loading}>Réinitialiser</Button>
 			</div>
 		</Card.Content>
 	</Card.Root>
@@ -331,13 +331,13 @@
 			<Card.Title>
 				Executions ({filteredJobs.length})
 			</Card.Title>
-			<Card.Description>Historique des executions de jobs CRON</Card.Description>
+			<Card.Description>Historique des passages des tâches planifiées</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			{#if filteredJobs.length === 0}
 				<div class="py-8 text-center text-muted-foreground">
 					<Activity class="mx-auto mb-2 h-12 w-12 opacity-50" />
-					<p>Aucune execution trouvee</p>
+					<p>Aucun passage trouvé</p>
 				</div>
 			{:else}
 				<div class="space-y-3">
@@ -353,7 +353,7 @@
 										<statusInfo.icon class="mr-1 h-3 w-3" />
 										{statusInfo.text}
 									</Badge>
-									<span class="truncate font-medium">{formatJobName(job.job_name)}</span>
+									<span class="truncate font-medium">{cronJobLabel(job.job_name)}</span>
 								</div>
 								<div class="flex items-center gap-4 text-sm text-muted-foreground">
 									<span class="flex items-center gap-1">
@@ -376,19 +376,19 @@
 
 							<div class="ml-4 flex items-center gap-2">
 								<Button variant="outline" size="sm" onclick={() => openDetails(job)}>
-									Details
+									Détails
 								</Button>
 								{#if jobPath}
 									<TypedConfirmDialog
 										expected={TRIGGER_CONFIRM_KEYWORD}
 										onConfirm={() => triggerJob(jobPath)}
-										title="Declencher le job « {formatJobName(job.job_name)} »"
-										description="Le job sera execute immediatement. Vous ne pouvez declencher le meme job qu'une fois par minute."
-										confirmLabel="Declencher"
-										successMessage="Job declenche avec succes"
+										title="Lancer la tâche « {cronJobLabel(job.job_name)} »"
+										description="La tâche sera lancée tout de suite. Une même tâche ne se lance qu'une fois par minute."
+										confirmLabel="Lancer"
+										successMessage="Tâche lancée"
 									>
 										{#snippet trigger(props)}
-											<Button {...props} variant="ghost" size="sm" title="Relancer ce job">
+											<Button {...props} variant="ghost" size="sm" title="Relancer cette tâche">
 												<Play class="h-4 w-4" />
 											</Button>
 										{/snippet}
@@ -397,8 +397,8 @@
 									<Button
 										variant="ghost"
 										size="sm"
-										onclick={() => toaster.error('Ce job ne peut pas etre declenche manuellement')}
-										title="Relancer ce job"
+										onclick={() => toaster.error('Cette tâche ne se lance pas à la main')}
+										title="Relancer cette tâche"
 									>
 										<Play class="h-4 w-4" />
 									</Button>
@@ -416,10 +416,10 @@
 <Dialog.Root bind:open={detailsModalOpen}>
 	<Dialog.Content class="sm:max-w-[600px]">
 		<Dialog.Header>
-			<Dialog.Title>Details de l'execution</Dialog.Title>
+			<Dialog.Title>Détails du passage</Dialog.Title>
 			<Dialog.Description>
 				{#if selectedJob}
-					{formatJobName(selectedJob.job_name)}
+					{cronJobLabel(selectedJob.job_name)}
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>
@@ -437,7 +437,7 @@
 						</Badge>
 					</div>
 					<div>
-						<p class="text-sm font-medium text-muted-foreground">Duree</p>
+						<p class="text-sm font-medium text-muted-foreground">Durée</p>
 						<p class="mt-1 text-lg font-semibold">
 							{formatDuration(selectedJob.execution_time_ms)}
 						</p>
@@ -446,7 +446,7 @@
 
 				<div class="grid grid-cols-2 gap-4">
 					<div>
-						<p class="text-sm font-medium text-muted-foreground">Debut</p>
+						<p class="text-sm font-medium text-muted-foreground">Début</p>
 						<p class="mt-1">{formatDate(selectedJob.started_at)}</p>
 					</div>
 					<div>
@@ -471,7 +471,7 @@
 				<!-- Metadata -->
 				{#if selectedJob.metadata && Object.keys(selectedJob.metadata).length > 0}
 					<div>
-						<p class="text-sm font-medium text-muted-foreground">Metadata</p>
+						<p class="text-sm font-medium text-muted-foreground">Métadonnées</p>
 						<div class="mt-1 rounded-md bg-muted p-3">
 							<pre class="text-sm whitespace-pre-wrap">{JSON.stringify(
 									selectedJob.metadata,
@@ -492,10 +492,10 @@
 					<TypedConfirmDialog
 						expected={TRIGGER_CONFIRM_KEYWORD}
 						onConfirm={() => triggerJob(selectedJobPath)}
-						title="Declencher le job « {formatJobName(selectedJob.job_name)} »"
-						description="Le job sera execute immediatement. Vous ne pouvez declencher le meme job qu'une fois par minute."
-						confirmLabel="Declencher"
-						successMessage="Job declenche avec succes"
+						title="Lancer la tâche « {cronJobLabel(selectedJob.job_name)} »"
+						description="La tâche sera lancée tout de suite. Une même tâche ne se lance qu'une fois par minute."
+						confirmLabel="Lancer"
+						successMessage="Tâche lancée"
 					>
 						{#snippet trigger(props)}
 							<Button {...props}>
@@ -505,7 +505,7 @@
 						{/snippet}
 					</TypedConfirmDialog>
 				{:else}
-					<Button onclick={() => toaster.error('Ce job ne peut pas etre declenche manuellement')}>
+					<Button onclick={() => toaster.error('Cette tâche ne se lance pas à la main')}>
 						<Play class="mr-2 h-4 w-4" />
 						Relancer
 					</Button>

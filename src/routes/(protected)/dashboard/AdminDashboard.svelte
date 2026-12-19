@@ -229,7 +229,7 @@
 	<!-- Header with refresh controls -->
 	<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 		<div>
-			<h1 class="text-3xl font-bold text-foreground">Tableau de Bord Administrateur</h1>
+			<h1 class="text-3xl font-bold text-foreground">Tableau de bord de l'administrateur</h1>
 			<p class="mt-1 text-sm text-muted-foreground">
 				Vue d'ensemble de la santé du système et des statistiques en temps réel
 			</p>
@@ -244,7 +244,7 @@
 					onCheckedChange={(checked) => (autoRefresh = checked ?? false)}
 				/>
 				<label for="auto-refresh" class="cursor-pointer text-sm font-medium text-foreground">
-					Auto-refresh (2 min)
+					Rafraîchir toutes les 2 min
 				</label>
 			</div>
 
@@ -385,7 +385,7 @@
 							</div>
 							<div>
 								<p class="text-2xl font-bold text-foreground">{stats.content.srsDecks}</p>
-								<p class="text-xs text-muted-foreground">Decks SRS</p>
+								<p class="text-xs text-muted-foreground">Paquets de révision</p>
 							</div>
 						</div>
 					</Card.Content>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	/**
-	 * Teacher Class Journal (Cahier de Texte) Main Page
+	 * Teacher Class Journal (Cahier de texte) Main Page
 	 * ==================================================
 	 *
 	 * Weekly view of journal entries for the teacher's classes.
@@ -144,7 +144,7 @@
 </script>
 
 <svelte:head>
-	<title>Cahier de Texte | Chiphre</title>
+	<title>Cahier de texte | Chiphre</title>
 </svelte:head>
 
 <main class="container mx-auto max-w-6xl px-4 py-8">
@@ -155,7 +155,7 @@
 				<BookOpen class="h-6 w-6 text-primary" />
 			</div>
 			<div>
-				<h1 class="text-3xl font-bold tracking-tight">Cahier de Texte</h1>
+				<h1 class="text-3xl font-bold tracking-tight">Cahier de texte</h1>
 				<p class="text-muted-foreground">Gérez le contenu des séances et le travail à faire</p>
 			</div>
 		</div>
@@ -205,9 +205,9 @@
 			<h2 class="text-lg font-semibold">{formatWeekRange(data.weekStart)}</h2>
 			{#if data.weekView}
 				<p class="text-sm text-muted-foreground">
-					{data.weekView.className}{#if data.weekView.classGrade}
-						- {GRADES[data.weekView.classGrade as GradeCode]?.displayName ??
-							data.weekView.classGrade}{/if}
+					{data.weekView.className}{#if data.weekView.classGrade}{' - '}{GRADES[
+							data.weekView.classGrade as GradeCode
+						]?.displayName ?? data.weekView.classGrade}{/if}
 				</p>
 			{/if}
 		</div>

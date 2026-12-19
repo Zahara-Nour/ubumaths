@@ -128,8 +128,9 @@
 					{formatDateLong(data.entry.entryDate)}
 				</h1>
 				<p class="text-muted-foreground">
-					{data.classData.name}{#if data.classData.grade}
-						- {GRADES[data.classData.grade as GradeCode]?.displayName ?? data.classData.grade}{/if}
+					{data.classData.name}{#if data.classData.grade}{' - '}{GRADES[
+							data.classData.grade as GradeCode
+						]?.displayName ?? data.classData.grade}{/if}
 				</p>
 			</div>
 		</div>

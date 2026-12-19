@@ -206,7 +206,7 @@
 						<Table.Head>Message</Table.Head>
 						<Table.Head class="w-[120px]">Raison</Table.Head>
 						<Table.Head class="w-[150px]">Signalé par</Table.Head>
-						<Table.Head class="w-[100px]">Status</Table.Head>
+						<Table.Head class="w-[100px]">Statut</Table.Head>
 						<Table.Head class="w-[80px] text-right">Actions</Table.Head>
 					</Table.Row>
 				</Table.Header>

@@ -38,6 +38,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Calendar, Clock, Target, BookOpen, Users, Flag, Shield } from '@lucide/svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import Wheel from '#lib/components/Wheel.svelte';
 	import StudentQuickActionsTable from '#lib/components/teacher/StudentQuickActionsTable.svelte';
 	import VipCardUseDialog from '#lib/components/teacher/VipCardUseDialog.svelte';
@@ -312,11 +313,9 @@
 	 * Handle class selection change from dropdown
 	 * Updates reactive state and persists to localStorage
 	 *
-	 * @param event - Change event from native <select> element
+	 * @param value - id de la classe choisie dans le MySelect
 	 */
-	function handleClassChange(event: Event) {
-		const value = (event.target as HTMLSelectElement).value;
-
+	function handleClassChange(value: string) {
 		if (value) {
 			// Valid class selected
 			selectedClassId = value;
@@ -552,7 +551,7 @@
 		<div class="rounded-lg bg-card p-6 shadow">
 			<!-- Header row: Title + Period badge (mobile) -->
 			<div class="mb-4 flex items-center justify-between">
-				<h3 class="text-lg font-semibold text-foreground">Ma {lore.entities.class}</h3>
+				<h3 class="text-lg font-semibold text-foreground">Mon {lore.entities.class}</h3>
 				{#if selectedClass}
 					<Badge variant="outline" class="text-sm">
 						<Users class="mr-1.5 h-3.5 w-3.5" />
@@ -566,16 +565,14 @@
 			<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 				<!-- Dropdown -->
 				<div class="flex-1">
-					<select
-						value={selectedClassId || ''}
-						onchange={handleClassChange}
-						class="h-10 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium focus:border-ring focus:ring-2 focus:ring-ring focus:outline-none"
-					>
-						<option value="" disabled>Sélectionner une classe...</option>
-						{#each classes as cls (cls.id)}
-							<option value={cls.id}>{cls.name}</option>
-						{/each}
-					</select>
+					<MySelect
+						type="single"
+						value={selectedClassId ?? undefined}
+						onValueChange={handleClassChange}
+						items={classes.map((cls) => ({ value: cls.id, label: cls.name }))}
+						placeholder="Sélectionner une classe…"
+						triggerAriaLabel="Classe affichée"
+					/>
 				</div>
 
 				<!-- Find current class button -->
@@ -677,7 +674,7 @@
 	{#if selectedClassId && selectedPeriodId}
 		<div class="rounded-lg bg-card p-6 shadow">
 			<h3 class="mb-4 text-lg font-semibold text-foreground">
-				Actions Rapides - {lore.entities.student}s
+				Actions rapides — {lore.entities.student}s
 			</h3>
 			<StudentQuickActionsTable classId={selectedClassId} periodId={selectedPeriodId} />
 		</div>
@@ -687,15 +684,15 @@
 	<div class="rounded-lg bg-card p-6 shadow">
 		<div class="flex items-center justify-between">
 			<div>
-				<h3 class="text-lg font-semibold text-foreground">Decks SRS (Révision Espacée)</h3>
+				<h3 class="text-lg font-semibold text-foreground">Paquets de révision espacée</h3>
 				<p class="mt-1 text-sm text-muted-foreground">
-					Créez et gérez des decks de révision espacée pour vos {lore.entities.student}s
+					Créez et gérez des paquets de révision espacée pour vos {lore.entities.student}s
 				</p>
 			</div>
 			<a href="/dashboard/teacher/srs/decks" data-sveltekit-preload-data="hover">
 				<Button>
 					<BookOpen class="mr-2 h-4 w-4" />
-					Gérer les decks
+					Gérer les paquets
 				</Button>
 			</a>
 		</div>

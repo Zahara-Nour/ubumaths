@@ -84,10 +84,10 @@
 
 		{#if shown}
 			<Badge class="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200">
-				Affichage : Étudiants de test
+				Affichage : élèves de test
 			</Badge>
 		{:else}
-			<Badge variant="outline">Affichage : Étudiants réels</Badge>
+			<Badge variant="outline">Affichage : élèves réels</Badge>
 		{/if}
 	</div>
 {/if}

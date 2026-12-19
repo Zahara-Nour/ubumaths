@@ -97,8 +97,10 @@ export function getNavLinks(
 	marketplaceEnabled: boolean = false,
 	unreadMessagesCount: number = 0
 ): DashboardNavLink[] {
+	// « Mon Cabinet » est le nom de l'élève (lore) ; prof et admin ont un « Accueil » (V303).
+	const homeLabel = role === 'teacher' || role === 'admin' ? 'Accueil' : lore.nav.dashboard;
 	const common: DashboardNavLink[] = [
-		{ href: '/dashboard', label: lore.nav.dashboard, icon: LayoutDashboard }
+		{ href: '/dashboard', label: homeLabel, icon: LayoutDashboard }
 	];
 
 	if (role === 'student') {
@@ -111,7 +113,7 @@ export function getNavLinks(
 			{ href: '/dashboard/student/work', label: 'Mon travail', icon: ListTodo },
 			{
 				href: '/dashboard/student/cahier-texte',
-				label: 'Cahier de textes',
+				label: 'Cahier de texte',
 				icon: BookOpen
 			},
 			// Ce que voient ses parents (ADR 0040, Q3) : toujours visible, même carnet fermé
@@ -147,7 +149,7 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/cours', label: 'Mes cours', icon: Book },
 			{
 				href: '/dashboard/teacher/cahier-texte',
-				label: 'Cahier de textes',
+				label: 'Cahier de texte',
 				icon: BookOpen
 			},
 			{ href: '/dashboard/teacher/programme', label: 'Programme', icon: ListTodo },
@@ -198,19 +200,19 @@ export function getNavLinks(
 		return [
 			...common,
 			{ href: '/dashboard/admin', label: 'Administration', icon: ShieldCheck },
-			{ href: '/dashboard/admin/schools', label: 'Schools', icon: School },
+			{ href: '/dashboard/admin/schools', label: 'Écoles', icon: School },
 			{ href: '/dashboard/admin/cours-particuliers', label: 'Cours particuliers', icon: UserPlus },
-			{ href: '/dashboard/admin/users', label: 'Users', icon: Users },
+			{ href: '/dashboard/admin/users', label: 'Utilisateurs', icon: Users },
 			{ href: '/dashboard/admin/classes', label: 'Classes', icon: GraduationCap },
 			{ href: '/dashboard/admin/questions', label: 'Questions', icon: BookOpen },
-			{ href: '/dashboard/admin/vip-cards', label: 'VIP Cards', icon: Sparkles },
-			{ href: '/dashboard/admin/bug-reports', label: 'Bug Reports', icon: Bug },
+			{ href: '/dashboard/admin/vip-cards', label: 'Cartes VIP', icon: Sparkles },
+			{ href: '/dashboard/admin/bug-reports', label: 'Signalements de bugs', icon: Bug },
 			// Personal kanban board(s) for tracking site-wide work (features,
 			// bugs, roadmap). RLS already lets admins own + manage their own
 			// boards out of the box; this link is the only thing they were
 			// missing to reach it without typing the URL.
 			{ href: '/organisation/kanban', label: 'Suivi du site', icon: Kanban },
-			{ href: '/dashboard/admin/cron', label: 'CRON Jobs', icon: Clock },
+			{ href: '/dashboard/admin/cron', label: 'Tâches planifiées', icon: Clock },
 			{ href: '/dashboard/admin/docs', label: 'Documentation', icon: FileText },
 			{
 				href: '/dashboard/admin/integrite-donnees',
@@ -218,8 +220,8 @@ export function getNavLinks(
 				icon: DatabaseCheck
 			},
 			// Espace des pages de dev, hors du tableau de bord (chantier demo-debug).
-			{ href: '/dev', label: 'Debug', icon: Settings },
-			{ href: '/dashboard/admin/settings', label: 'Settings', icon: Settings },
+			{ href: '/dev', label: 'Débogage', icon: Settings },
+			{ href: '/dashboard/admin/settings', label: 'Réglages', icon: Settings },
 			...footerLinks
 		];
 	}
