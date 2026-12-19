@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : lot écrit (9 neufs `scripts/questions/4e-series-puissances/`, erreurs prévues des 10 publiés, lot
-  `puissances-erreurs-4`) ; fichier des séries essayé en local ; PR du lot ouverte · **Prochaine action** : merger la
-  PR du lot, ouvrir le worktree `series-4e-puissances-rangement`, demander à David `create-questions --publier` et
-  `update-published-questions --lot puissances-erreurs-4 --publier` · **En attente de David** : rien avant le merge ·
-  **Pièges** : le générateur des erreurs écrit avec l'indentation Python (`pnpm format` après une relance) ·
-  **Worktree / branche** : `ubumaths-wt-series-4e-puissances`, `feat/series-4e-puissances`.
+- **État** : lot mergé (#4321) ; 9 brouillons créés en prod, 10 publiés complétés (erreurs prévues) ; migration de
+  rangement prête (PR de rangement) · **Prochaine action** : merger la PR de rangement, `db:migrate` par David (pousse
+  aussi `20261219183851_polonais_duel_pack_fractions`, additive), puis relecture des 9 brouillons · **En attente de
+  David** : `db:migrate` après le merge · **Pièges** : le générateur des erreurs écrit avec l'indentation Python
+  (`pnpm format` après une relance) · **Worktree / branche** : `ubumaths-wt-series-4e-puissances-rangement`,
+  `feat/series-4e-puissances-rangement`.
 
 ---
 
@@ -180,3 +180,9 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   (81 questions + 3 cartes) ; essai local (modèle « Puissances 4e (essai) », chapitre dans « 6B West Bay ») : 12
   enregistrées, rattachées, publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de
   partie), 0 erreur de console.
+- 2026-12-19 : #4321 mergée. Worktree de rangement ouvert ; simulations rejouées : 9 à créer, 10 cibles. 9 brouillons
+  créés par David (C1 `7f0b4870` … A2 `138995d7`) ; `update-published-questions --lot puissances-erreurs-4 --publier`
+  par David : 10 modifiés, vérifié en prod (32 cases avec erreurs prévues, toujours publiés). Migration
+  `20261219191146_questions_4_series_puissances_rangement_tags.sql` : test vert avec (914), 5 échecs sans.
+  `security-auditor` : aucun finding ; en attente en prod avec elle : `20261219183851_polonais_duel_pack_fractions`
+  (#4320, élargit une contrainte CHECK, additive).
