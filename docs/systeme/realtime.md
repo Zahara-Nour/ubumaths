@@ -18,6 +18,103 @@ verifie: 2026-12-10
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Le temps réel, c'est ce qui fait **bouger une page toute seule**, sans qu'on la recharge, quand
+quelqu'un d'autre agit. Il sert à sept endroits :
+
+| Où                           | Ce qui arrive sans recharger                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Notifications**            | une notification envoyée par le prof (ou par Chiphre) apparaît dans la cloche                           |
+| **Succès** (élève)           | le bandeau « Succès débloqué » s'affiche dès que l'élève gagne un succès                                |
+| **Chat**                     | les messages et les réactions des autres apparaissent dans la conversation ouverte                      |
+| **Échange de cartes** (troc) | l'offre de l'autre élève, sa validation, l'annulation ; un petit chat de l'échange ; s'il est là ou non |
+| **Démineur à deux**          | les coups de l'adversaire                                                                               |
+| **Grand Prix**               | les cavaliers qui arrivent, le départ, l'avancée des écuries, l'arrivée — chez le prof et chez l'élève  |
+| **Bataille contre le Czar**  | le nombre d'inscrits, le départ, les points de vie du Czar, la fin, le nombre de questions signalées    |
+
+**La présence des amis n'est pas du temps réel.** La page Amis redemande chaque minute qui est en
+ligne ; l'élève qui l'a ouverte envoie un signe de vie toutes les trois minutes. Un ami est dit
+« en ligne » si son dernier signe de vie date de moins de quatre minutes et demie.
+
+**Deux façons de prévenir une page :**
+
+- **un changement dans la base** (une ligne ajoutée : notification, succès, message, coup de
+  démineur) : c'est la vérité, et la base ne prévient que ceux qui ont le droit de lire la ligne ;
+- **un petit signal** qui ne laisse aucune trace (« l'offre a changé », « un message est arrivé ») :
+  gratuit et éphémère, il dit seulement « va voir ».
+
+**Règle de sûreté, pour des élèves mineurs : on ne croit pas un signal venu d'un autre
+navigateur.** Dans le chat, et pour l'offre d'un échange de cartes, le signal ne porte qu'un numéro
+ou rien du tout, et la page relit la base, qui ne rend que ce que l'élève a le droit de voir : un
+signal inventé ou détourné n'affiche rien. Seul le petit chat d'un échange transporte du texte : il
+n'est pas gardé en base, il est limité en longueur et en nombre, et son auteur est lu dans la base
+(l'autre élève de l'échange), jamais dans le signal. Ces deux canaux sont **fermés** : seuls les
+participants d'une conversation, ou les deux élèves d'un échange, peuvent les rejoindre. Au Grand
+Prix et à la Bataille contre le Czar, **seul le serveur parle**, et il n'annonce que des nombres,
+des numéros d'écurie et le nom de la course, jamais un prénom ni une réponse. Les messages du chat s'affichent en mode restreint (ni couleur, ni
+vidéo, ni image venue d'ailleurs).
+
+### Comment s'en servir
+
+**Le prof** n'a rien à faire : ses notifications arrivent dans la cloche, et son tableau du Grand
+Prix ou de la Bataille contre le Czar avance tout seul pendant la partie. Si une annonce se perd
+(réseau coupé), rien n'est cassé : la partie est en base, et la page la relit quand on y revient.
+
+**L'élève** voit arriver ses messages de chat, ses succès et les gestes de l'autre élève pendant un
+échange de cartes. Pendant un échange, après dix minutes sans rien faire, une fenêtre lui demande
+s'il est toujours là ; l'échange n'est quitté que s'il choisit « Quitter ». Au démineur à deux, une
+coupure de moins de trente secondes ne fait pas perdre la partie.
+
+**David** tranche la question d'accès avant tout nouveau canal entre élèves : « qui pourra recevoir
+quoi, qu'il ne recevait pas avant ? ». Les rythmes (signe de vie toutes les trois minutes, présence
+dans un échange toutes les trente secondes) sont calculés sur le quota du fournisseur : Claude les
+recalcule avant d'en changer un.
+
+**Claude** suit cinq règles quand il touche au temps réel : fermer chaque canal en quittant la page
+(un canal oublié coûte du quota) ; un canal fermé pour tout ce qui passe entre élèves ; envoyer le
+signal **après** avoir écrit en base, pour que l'autre relise une ligne qui existe ; valider et
+relire tout ce qui vient d'un autre navigateur ; et, pour écouter une nouvelle table, l'ajouter à la
+liste des tables surveillées **et** au test qui garde cette liste (sans quoi la page n'est jamais
+prévenue, et aucune erreur ne le dit).
+
+### Les décisions et pourquoi
+
+- **Chat et troc par canal fermé et relecture** (2026-10-04) : avec un canal ouvert, n'importe quel
+  compte connecté pouvait écouter ou envoyer des signaux ; un test vérifie qu'un élève étranger à la
+  conversation ou à l'échange est refusé.
+- **Présence des amis relue chaque minute, sans canal** (décision de David du 2026-11-03) : rendre
+  la table des présences « écoutable » aurait diffusé l'identifiant d'un compte supprimé.
+- **Notifications, succès et démineur restent sur des canaux ouverts** (décision de David du
+  2026-11-03) : ils ne portent que des changements de la base, que la base filtre déjà ; mesuré ce
+  jour-là, un intrus qui rejoint le canal ne reçoit que ce qu'il pouvait déjà lire. Un test casse si
+  un de ces canaux se met à porter des signaux : il devrait alors devenir fermé.
+- **Une notification n'est pas filtrée par destinataire** : elle peut viser une liste d'élèves,
+  une classe, un rôle ou tout le monde ; c'est la base qui décide qui la reçoit, et un test vérifie
+  qu'un élève non visé ne la reçoit pas.
+- **Grand Prix et Bataille contre le Czar : le serveur seul annonce** (ADR 0051 et 0052 du
+  2026-12-10 pour le Grand Prix, ADR 0056 du 2026-12-13 pour le Czar) : aucun élève ne peut envoyer
+  sur ces canaux, et ils ne portent que des nombres, des numéros d'écurie et le nom de la course.
+- **Le démineur à deux gère son canal lui-même**, à cause de sa période de grâce de trente secondes
+  avant abandon : c'est voulu, pas un oubli.
+
+### Ce qu'on pourrait améliorer
+
+- **Présence des amis hors de la page Amis** : la liste des conversations, la fenêtre « Nouvelle
+  conversation » et celle qui propose un échange affichent un ami toujours « hors ligne », parce que
+  la présence n'est suivie que sur la page Amis.
+- **Exclusion immédiate** (limite acceptée par David le 2026-11-03) : un élève retiré d'une
+  conversation, ou dont le compte est suspendu, garde un canal déjà rejoint jusqu'à environ une
+  heure (renouvellement de sa connexion). Pour l'exclure tout de suite, il faut le déconnecter.
+- **Accusés de lecture** : la page du chat sait en recevoir, mais aucune ne les envoie ; « lu »
+  n'est donc jamais annoncé en direct.
+- **Nettoyage des présences** : la base garde « en ligne » un élève qui a fermé son onglet sans
+  quitter la page Amis ; l'écran corrige de lui-même au bout de quatre minutes et demie, mais le
+  nettoyage prévu dans la base n'est lancé ni par une migration, ni par la tâche de nettoyage de
+  nuit.
+
 ## À quoi ça sert
 
 Pousser vers le navigateur, sans rechargement : la présence des amis, les notifications, les
@@ -120,8 +217,12 @@ plan.
 Bataille contre le Czar (ADR 0056) : `czar_realtime_receive` laisse **recevoir** le prof de la
 bataille et ses inscrits ; **aucune** policy d'émission. Migration
 `supabase/migrations/20261213113628_czar_base.sql`, test `tests/integration/czar-base.test.ts`.
-Annonces (nombre d'inscrits, départ, PV restants, fin, signalements, jamais un identifiant
-d'élève) : PR 3 du chantier `boss`.
+Le serveur diffuse par l'annonceur commun aux jeux de classe (`src/lib/server/czar/announce.ts`,
+sur `src/lib/server/class-game/announce.ts`) ; annonces (`CzarEvents`, `src/lib/czar/rules.ts`) :
+`fighter_joined` (nombre d'inscrits), `started` (PV, fin du sablier), `hit` (PV restants),
+`finished` (victoire ou défaite, PV, arrêt par le prof), `abandoned`, `flagged` (nombre de
+signalements), jamais un identifiant d'élève. Écoutées par `src/lib/czar/czar-channel.ts`
+(payloads validés par Zod) : le tableau du prof et la page de l'élève.
 
 ## Les stores
 

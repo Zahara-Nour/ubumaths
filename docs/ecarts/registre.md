@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V326 · L225 · M80 · C71 · D59 · T48 · E119
+Derniers numéros : V328 · L225 · M80 · C71 · D59 · T48 · E119
 
 ## Écarts
 
@@ -735,3 +735,5 @@ Derniers numéros : V326 · L225 · M80 · C71 · D59 · T48 · E119
 - V325 · bug visible · registre (.taylor) · « .taylor e^x ordre 3 en 1 » répond en décimales (2,718281828 + 2,718281828(x−1) + 1,359140914(x−1)² + …) au lieu de e + e(x−1) + e/2 (x−1)² + e/6 (x−1)³, dans l'Atelier (réglage exact) comme dans pnpm math ; en 0 les coefficients restent exacts (1 + x + 1/2 x²). Vu au lot atelier-syntaxe de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
 - V326 · bug visible · pnpm math · pnpm math ne rend pas la réponse de l'Atelier pour .taylor et .intégrer : « Taylor series of e^x at x=0 (Maclaurin), order 2: » puis « 1+x+{1/2}x^2 », « Primitive: {1/3}x^3 », « ∫ x^2 dx = {1/3}x^3 + C » (anglais, accolades brutes), alors que l'Atelier écrit la formule seule et que pnpm-math.md promet la même réponse mot pour mot. Vu au lot atelier-syntaxe de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
 - L225 · bug latent · exercices · view_count de exercise_completions est un lire-puis-écrire (markExerciseAsViewed, markExerciseAsComplete) : deux vues simultanées sur une ligne existante peuvent perdre un incrément (update atomique view_count = view_count + 1 à faire). Relevé par code-reviewer sur #4283 (L193), 2026-12-19 · preuve : à la main · à faire
+- V327 · bug visible · pnpm math · pnpm math écrit en anglais la réponse de .simplifier (« .s (x+1)^2-x^2 » → « Simplified: 2x+1 »), là où l'Atelier écrit la formule seule (2x+1) ; les tests de math-terminal attendent « Simplified: … », même famille que V326. Vu au lot pnpm-math de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
+- V328 · bug visible · conduite · après « d = 5 km », la ligne « d en m » répond « edmn » (« en » lu comme e×n, produit de lettres) au lieu de convertir d en mètres ou de dire d'écrire « .convertir m » ; vu dans pnpm math, qui passe par la même conduite que l'Atelier (runInput). Vu au lot pnpm-math de doc-en-clair, 2026-12-19 · preuve : à la main · à faire

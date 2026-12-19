@@ -11,6 +11,120 @@ verifie: 2026-12-08
 > ADR [0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md) (la porte),
 > [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) (calcul, mémoire, outils).
 
+## En clair
+
+### Ce que ça fait
+
+`pnpm math`, c'est **l'Atelier sans écran**, dans le terminal du Mac. On tape une ligne, on lit
+la réponse : **la même que dans l'Atelier, mot pour mot**. Il ne sert ni aux élèves ni au prof ;
+c'est un outil de travail pour David et pour Claude.
+
+**Il se lance de trois façons** :
+
+| Ce qu'on tape                    | Ce qui se passe                                                            |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| `pnpm math`                      | une séance : on tape ligne après ligne, jusqu'à `.quit`                    |
+| `pnpm math "f(x) = 2x+3" "f(2)"` | les lignes sont jouées l'une après l'autre, chaque réponse est écrite      |
+| `pnpm math tree "x^2"`           | un outil de développement : la structure d'une formule, vue de l'intérieur |
+
+**Il se souvient de ce qu'on définit**, comme les cartes de l'Atelier : fonctions, suites, points,
+listes, grandeurs (`d = 5 km`). Un objet qui dépend d'une lettre pas encore définie est **en
+attente**, et c'est dit : `g(x) = b x` répond « En attente de « b », qui n'est pas encore
+défini. ». Exemple d'une séance (`math>` est l'invite, la réponse est dessous) :
+
+```
+math> f(x) = 2x+3
+f(x) = 2x+3
+math> f(2)
+7
+math> u(n+1) = 2u(n)
+u(n+1) = 2u(n) avec u(0) = 0
+math> u(0) = 3
+u(n+1) = 2u(n) avec u(0) = 3
+math> u(5)
+96
+math> 3 km en m
+3 km = 3000 m
+math> .binomiale X 10 0,3
+X suit B(10 ; 0,3)
+E(X) = 3
+V(X) = 2,1
+σ(X) ≈ 1,45
+math> P(X <= 3)
+P(X ⩽ 3) ≈ 0,650
+```
+
+**Il a quatre mots à lui** : `.objets` (la liste de ce qui est défini, avec son état),
+`.supprimer f` (f part, avec ce qui dépendait de f, et c'est dit), `.renommer f g`, `.quit`
+(`.exit`, `.q` et `.quitter` marchent aussi).
+
+**Toutes les commandes de l'Atelier y sont** (`.résoudre`, `.dériver`, `.factoriser`,
+`.convertir`…), avec les mêmes noms français, les mêmes raccourcis, les mêmes refus et les mêmes
+conseils (`ln x` → « écris ln(x) avec des parenthèses »). `.aide` donne l'aide de l'Atelier,
+précédée d'un court rappel des mots de la séance. Les différences viennent toutes de l'absence d'écran :
+
+- **ce qui ne vit qu'à l'écran est refusé** : simuler, fréquences, échantillons, croiser,
+  filtrer, comparer, relever, exporter répondent « seulement dans l'Atelier » ; pas de courbe, pas de curseur, pas d'étapes, pas de
+  grille ;
+- **un tableau de valeurs** (`.tabuler f de 0 à 3`) s'écrit en texte, ligne par ligne ;
+- **une loi de probabilité** écrit son espérance, sa variance et son écart type à la suite (dans
+  l'Atelier, ils sont à côté) ;
+- **les anciennes écritures** (`.def`…) répondent ce qu'il faut taper à la place.
+
+Pas d'image ici : `pnpm math` n'a pas d'écran.
+
+### Comment s'en servir
+
+**L'élève, le prof, le parent** : ils ne le voient jamais.
+
+**David** :
+
+- **Essayer un calcul vite**, sans ouvrir le site : `pnpm math "2/3 + 1/4"` depuis le dossier du
+  projet (réponse : `11/12`). Virgule décimale et « ; » s'écrivent comme dans l'Atelier.
+- **Rejouer un enchaînement** qui pose problème, en donnant toutes ses lignes d'un coup : les
+  réponses se copient et se collent dans un message.
+- **Regarder comment une formule est comprise** : `pnpm math tree "…"` (ou `parse`, `latex`…).
+  Ces outils de développement sont gardés tels qu'ils étaient, en anglais ; `pnpm math help` les
+  liste.
+
+**Claude** s'en sert pour sonder le moteur avant d'écrire une doc ou de corriger un écart. Mais
+**la réponse de l'Atelier fait foi** : en cas de doute, c'est l'Atelier qu'on regarde.
+
+### Les décisions et pourquoi
+
+- **Une seule porte traduit l'écriture française** (2026-11-29) : virgule décimale, « ; » et « ° »
+  sont traduits à un seul endroit, devant le moteur, pour l'Atelier comme pour `pnpm math`. Avant,
+  chaque commande lisait la virgule à sa façon, et une commande sur deux l'oubliait.
+- **Trois étages : le calcul, la mémoire, les outils** (2026-12-01) : le moteur calcule ; la
+  mémoire tient les objets et leurs liens ; l'Atelier, `pnpm math` et la future calculatrice sont
+  des outils posés dessus. Avant, `pnpm math` passait par son propre chemin : pas de virgule
+  décimale, pas de suites par récurrence, et des réponses qui différaient de l'Atelier.
+- **`pnpm math` a sa propre mémoire, sans écran** (2026-12-02) : c'est la preuve que la mémoire
+  des objets marche sans l'Atelier, donc qu'elle pourra servir à la calculatrice. Un test lance
+  `pnpm math` pour de bon ; il a trouvé un vrai défaut : la mémoire lisait un indicateur propre à
+  l'outil qui construit le site, et plantait hors de lui.
+- **Toute ligne passe par le même chemin que dans l'Atelier** (2026-12-05) : calculs, définitions
+  et commandes. Des tests jouent chaque enchaînement des deux côtés et comparent les réponses mot
+  pour mot.
+- **Les phrases communes ne nomment pas de lieu** (2026-12-05) : « « z » n'existe pas. » se lit
+  aussi bien dans l'Atelier que dans le terminal ; seules les phrases propres à l'écran disent
+  « dans l'Atelier ».
+- **Les outils de développement restent tels quels** (2026-12-05) : `tree`, `parse`, `latex`…
+  servent au développement, pas aux élèves ; ils n'ont pas été traduits.
+
+### Ce qu'on pourrait améliorer
+
+- **Quelques réponses sortent encore en anglais**, avec des accolades : développement limité
+  (« Taylor series of… »), intégrale (« Primitive: … »), simplification (« Simplified: 2x+1 »).
+  L'Atelier, lui, écrit la formule seule. Noté au registre des écarts.
+- **« d en m » ne convertit pas** : après `d = 5 km`, la ligne `d en m` répond « edmn » (« en » lu
+  comme e × n). Comme `pnpm math` passe par le même chemin que l'Atelier, l'élève y verrait la
+  même chose. Noté au registre.
+- **Un développement limité ailleurs qu'en 0** (`.taylor e^x ordre 3 en 1`) sort en décimales au
+  lieu de garder e, ici comme dans l'Atelier. Noté au registre.
+
+## Principe
+
 `pnpm math` est un **outil**, au sens de l'ADR 0048 : il crée SA mémoire des objets
 (`ObjectMemory`, sans rangement prêté) et passe par la porte du registre. Il n'a pas d'écran :
 c'est la preuve que la mémoire des objets vit sans l'Atelier, hors de Vite (sous `tsx`). **La

@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot realtime (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,9 @@ _Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct s
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran). ·
-  **Prochaine action** : restent 8 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs). ·
+  **Prochaine action** : restent 3 docs de `systeme/` sans « En clair » (`coquille-et-caches`, `serveur`, `utilitaires-et-demos`), toutes techniques
+  (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -31,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct s
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1165,5 +1166,85 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   approuvé : déconnexion, mot de passe, accord des parents, droits RGPD restent ouverts ; présence
   au plus une fois par jour, compte approuvé seulement) et 2 précisions (« +1 » / « −1 » ; `/dev` :
   le prof est envoyé vers l'élévation, `/aide-ecriture` « Accès réservé au professeur »). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot ubumark — `ubumark.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-ubumark`, doc choisie par Claude après le « go » de David (la
+  notation qu'il écrit, la plus utile des 7 techniques restantes). « En clair » : la notation
+  (formules en deux notations, grandeurs, couleurs, lexique, encadrés), les blocs qui dessinent
+  rangés par niveau à titre indicatif, les gestes de réponse, le paramétrage des modèles, écran et
+  PDF, bloc mal écrit, affichage restreint ; où l'écrire et l'apprendre (`/aide-ecriture/blocs`,
+  `/demo/blocs`, `pnpm check:ubumark`) ; décisions (ADR 0004, 0017, 0033, 0042, 0044, énoncé masqué
+  en évaluation notée) ; améliorations (V322, QCM à option geste, boîte à moustaches, `ranger` en
+  liste, tests PDF).
+- Captures : `/demo/blocs` (vitrine, public) et la zone « Essayer » de `/aide-ecriture/blocs/horloge`
+  (prof ; `zone=` avec `:text-is`, que Playwright accepte).
+- Confronté au code par un agent Sonnet : 5 corrections reprises (ADR 0044 ne tranche pas les
+  lettres de fonction, il les met dans la version ; écran et PDF ne partagent la scène que pour la
+  plupart des blocs ; `ranger` refusé seulement dans une liste ; `check:ubumark` ne couvre qu'une
+  douzaine de blocs ; le QCM n'a pas de fiche d'aide, lois et simulations dans celle des
+  statistiques) et 2 précisions (affichage restreint : formules douteuses en texte ; blocs sans
+  valeur à cacher non masqués). Exemple ` ```horloge ` : `heure: 10 h 25` (`10:25` refusé).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, images, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot pnpm-math — `pnpm-math.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-pnpm-math`, doc choisie par Claude après le « go » de David
+  (la plus courte des 6 techniques restantes). « En clair » : l'Atelier sans écran, trois façons de
+  le lancer (tableau), mémoire des objets et exemple de séance (sorties relevées pour de bon),
+  quatre mots de la séance, commandes de l'Atelier et différences dues à l'absence d'écran ;
+  usages de David et de Claude ; décisions (ADR 0046, 0048, étapes B et D du chantier
+  `registre-reference`) ; améliorations (V325, V326, V327, V328).
+- **Deux écarts neufs**, vus en sondant : **V327** (`.simplifier` écrit « Simplified: … » dans
+  `pnpm math`) ; **V328** (après `d = 5 km`, « d en m » répond « edmn », même conduite que l'Atelier).
+- Capture : aucune (pas d'écran). Rendu : le bloc d'exemple débordait (réécrit en colonne, invite
+  `math>`), et le paragraphe d'introduction technique s'affichait hors de « Détails techniques »
+  (titre `## Principe` ajouté).
+- Confronté au code par un agent Sonnet : 2 corrections reprises (le défaut trouvé en lançant
+  `pnpm math` date du 2026-12-02, pas du 2026-12-05 ; `.aide` précédée d'un rappel des mots de la
+  séance) et 3 précisions (`.exit`, `.q`, `.quitter` ; les huit commandes de l'écran seul ; « une
+  commande sur deux »). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, exemple,
+  « Détails techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot base-de-donnees — `base-de-donnees.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-base-de-donnees`, doc choisie par Claude, « go » de David.
+  « En clair » : l'armoire (256 tables, 17 domaines, à Paris) ; qui lit quoi (prof, admin, élève,
+  école frontière, visiteur, serveur seul) ; opérations qui passent outre et leur garde-fou ;
+  changements par fichiers joués partout ; gestes de David (question d'accès, accord avant perte,
+  écriture en prod) ; décisions (ADR 0002, 0015, 0020, fermeture au visiteur du 2026-10-01 après
+  l'audit d'août, succès du 2026-12-13) ; améliorations (T48, L221, L223, T44, M4 et trois limites).
+- Capture : aucune (pas d'écran). Titre `## Principe` ajouté au-dessus de l'introduction technique.
+- Confronté au code par un agent Sonnet (base locale interrogée) : 11 corrections reprises (Palotin
+  lisible, écrit par le serveur seul ; évaluation notée : énoncé envoyé, graines et réponses
+  gardées ; énigme du jour sans son texte ; constructions par opération dédiée ; écoles et liens de
+  partage lisibles par le visiteur ; réglages lus par tout compte ; « compter les élèves d'une
+  classe » n'existe pas → camarades de sa classe ; garde-fou : protection notée, pas toujours un
+  contrôle d'appelant ; copie de départ non rejouée en prod ; L223 fausse les statistiques ; M4
+  inutilisée par le code ; point cité par une séance ; 17 domaines). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot realtime — `realtime.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-realtime`, doc choisie par Claude (la plus courte des 4
+  restantes), « go » de David. « En clair » : les sept endroits qui bougent sans recharger
+  (tableau), présence des amis relue chaque minute, deux façons de prévenir une page, règle de
+  sûreté (signal relu en base, canaux fermés, serveur seul au Grand Prix et au Czar) ; gestes du
+  prof, de l'élève, de David (question d'accès, quota) et de Claude (cinq règles) ; décisions
+  (canaux privés du 2026-10-04, T1 et T2 du 2026-11-03, notifications non filtrées, ADR 0051,
+  0052, 0056, démineur hors registre) ; améliorations (présence hors de la page Amis, T3, accusés
+  de lecture jamais émis, nettoyage des présences non planifié). Aucun écart ouvert dans la zone.
+- Partie technique : les annonces du Czar étaient dites « PR 3 du chantier `boss` » alors
+  qu'elles existent → décrites (événements, annonceur commun, écoute par le prof et l'élève).
+- Capture : aucune (chat, troc, Grand Prix et Czar sont illustrés dans leurs propres docs).
+- Confronté au code par un agent Sonnet : 3 corrections reprises (le petit chat d'un échange porte
+  du texte, auteur lu en base ; le Grand Prix annonce des numéros d'écurie et le nom de la course,
+  pas des noms d'écurie ; nettoyage des présences lancé ni par une migration ni par la tâche de
+  nuit). Le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
