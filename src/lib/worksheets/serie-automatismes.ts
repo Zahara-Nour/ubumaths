@@ -17,7 +17,8 @@
  * quand un élément contient une courbe), texte à trous (la réserve et les trous numérotés /
  * « 1 → étiquette ; 2 → étiquette »), robot à produire (le quadrillage et 15 cases vides /
  * le quadrillage et « Un code juste : … »), labyrinthe à parcourir (la grille / le bon chemin
- * teinté et « Sortie 3 : 73 → 89 → … »), motif à continuer (les étapes données et la grille
+ * teinté et « Sortie 3 : 73 → 89 → … »), grille à rayer (la grille / les bonnes cases
+ * barrées), motif à continuer (les étapes données et la grille
  * vide / l'étape attendue dessinée), démonstration à remettre en ordre (les étapes lettrées et
  * « Ordre : …… » / l'ordre des lettres et la démonstration rangée), et les gestes d'école et de
  * collège (outil 112) : opération posée (carreaux vides / toute écrite), figure à colorier
@@ -85,6 +86,7 @@ import {
 	findLabyrinthesAParcourir,
 	parseLabyrintheContent
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
+import { findGrillesARayer, parseRayerContent } from '#lib/ubumark/parser/rayer-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findTableursARemplir, parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 import {
@@ -261,6 +263,8 @@ const PRODUIRE_LINE = /^\s*produire\s*:/i;
 const EXECUTER_LINE = /^(\s*)ex[ée]cuter\s*:/i;
 /** `parcourir: oui` d'un labyrinthe : `solution: oui` au corrigé (le bon chemin teinté) */
 const PARCOURIR_LINE = /^\s*parcourir\s*:/i;
+/** `rayer: oui` d'une grille à rayer : `solution: oui` au corrigé (les bonnes cases barrées) */
+const RAYER_LINE = /^\s*rayer\s*:/i;
 const SOLUTION_LINE = /^\s*solution\s*:/i;
 
 /**
@@ -833,6 +837,39 @@ function labyrinthesAFiger(
 		const suite = corrige ? ['', `**${cheminDit(node.spec)}**`] : [];
 		const fin = bloc.startIndex + bloc.body.length + 1;
 		lignes.splice(bloc.startIndex + 1, bloc.body.length + 1, ...corps, lignes[fin], ...suite);
+	}
+	return { texte: lignes.join('\n'), cases };
+}
+
+/**
+ * Grilles à rayer (```rayer, `rayer: oui`) : à l'énoncé, le bloc sans `case:` (l'élève barre au
+ * crayon) ; au corrigé (`corrige`), `rayer:` devient `solution: oui` (les bonnes cases
+ * barrées). La graine reste : énoncé et corrigé montrent la même grille. Une case par grille.
+ * Bloc en retrait ou cité, sans fin ou illisible → refus.
+ */
+function grillesARayerAFiger(
+	modele: string,
+	texte: string,
+	corrige: boolean
+): { texte: string; cases: number } {
+	const lignes = texte.split('\n');
+	const blocs = findGrillesARayer(texte);
+	let cases = 0;
+	// Du dernier au premier : les rangs des blocs précédents restent justes
+	for (const bloc of [...blocs].reverse()) {
+		const refus = (raison: string) => new Error(`${modele} : ${raison}`);
+		if (bloc.nested) throw refus('grille à rayer en retrait ou citée');
+		if (!bloc.closed) throw refus('grille à rayer sans fin de bloc');
+		const node = parseRayerContent(bloc.body.join('\n'));
+		if (node.errors.length > 0 || node.spec === null || node.caseIndex === undefined) {
+			throw refus(`grille à rayer illisible (${node.errors.map((e) => e.message).join(' ; ')})`);
+		}
+		cases += 1;
+		const corps = bloc.body
+			// Au corrigé, une `solution:` écrite par l'auteur (`non`) ferait une clé en double
+			.filter((ligne) => !CASE_LINE.test(ligne) && !(corrige && SOLUTION_LINE.test(ligne)))
+			.map((ligne) => (corrige && RAYER_LINE.test(ligne) ? 'solution: oui' : ligne));
+		lignes.splice(bloc.startIndex + 1, bloc.body.length, ...corps);
 	}
 	return { texte: lignes.join('\n'), cases };
 }
@@ -1466,9 +1503,13 @@ function figer(
 	const labyrinthesEnonce = labyrinthesAFiger(template.id, robotsEnonce.texte, false);
 	const labyrinthesCorrige = labyrinthesAFiger(template.id, robotsCorrige.texte, true);
 
+	// Grille à rayer : la grille à l'énoncé, les bonnes cases barrées au corrigé
+	const rayerEnonce = grillesARayerAFiger(template.id, labyrinthesEnonce.texte, false);
+	const rayerCorrige = grillesARayerAFiger(template.id, labyrinthesCorrige.texte, true);
+
 	// Grille yohaku à remplir : cases vides à l'énoncé, la solution de l'auteur au corrigé
-	const yohakusEnonce = yohakusARemplir(template.id, labyrinthesEnonce.texte, false);
-	const yohakusCorrige = yohakusARemplir(template.id, labyrinthesCorrige.texte, true);
+	const yohakusEnonce = yohakusARemplir(template.id, rayerEnonce.texte, false);
+	const yohakusCorrige = yohakusARemplir(template.id, rayerCorrige.texte, true);
 
 	// Formule de tableur : cellules vides à l'énoncé, les formules de l'auteur au corrigé
 	const tableursEnonce = tableursARemplir(template.id, yohakusEnonce.texte, false);
@@ -1532,6 +1573,7 @@ function figer(
 		trousEnonce.cases +
 		robotsEnonce.cases +
 		labyrinthesEnonce.cases +
+		rayerEnonce.cases +
 		yohakusEnonce.cases +
 		tableursEnonce.cases +
 		echiquiersEnonce.cases +
