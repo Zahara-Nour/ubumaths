@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-19, migration de rangement prête._
 
-- **État** : phase 0 validée (« oui ») ; 17 modèles écrits et vérifiés (`scripts/questions/5e-series-multiples/`),
-  PR du lot ouverte · **Prochaine action** : PR mergée → worktree `series-5e-multiples-rangement`, `create-questions
---publier` par David, migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** :
-  0 chapitre de classe lié ; 17 brouillons d'essai dans la base LOCALE (ids locaux, copie du scratchpad) ·
-  **Worktree / branche** : `ubumaths-wt-series-5e-multiples`, `feat/series-5e-multiples`.
+- **État** : PR du lot #4293 mergée ; 17 brouillons créés en prod (David) ; migration de rangement écrite, testée,
+  auditée, PR ouverte · **Prochaine action** : PR mergée → `db:migrate` par David, vérifier le rangement en prod, puis
+  relecture des brouillons dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge · **Pièges en
+  cours** : 0 chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-5e-multiples-rangement`,
+  `feat/series-5e-multiples-rangement`.
 
 ---
 
@@ -172,3 +172,14 @@ des seuls admin et prof).
   « le chiffre qui donne un multiple de 9 » et « 0 » remplacées par c + 6 (le troisième chiffre qui convient), qui ne
   tombent jamais sur la réponse sans garde ; A2 : d tiré de 3 à 12 ; P2 v1 : y ≤ 30 et u, v différents de g (sinon
   « billes par lot » égalait la réponse).
+
+## Rangement en prod (2026-12-19)
+
+- PR du lot #4293 mergée (14:47 UTC). Worktree de rangement `series-5e-multiples-rangement`.
+- `create-questions --publier` lancé par David : 17 brouillons créés, ids écrits dans les fichiers (branche de
+  rangement).
+- `migration-rangement.ts --nom 5_series_multiples` → `20261219154914_questions_5_series_multiples_rangement_tags.sql`
+  - fixture : 17 rangés (11 « multiples et diviseurs », 5-009 ; 6 « critères de divisibilité », 5-010 et 5-119) ; test
+    `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, à l'identique).
+- `security-auditor` : aucun finding bloquant (même gabarit que la migration des relatifs, 17 ids seulement, gardes
+  tout ou rien, rollback gardé). Question d'accès : personne ne lit rien de neuf, personne ne perd d'accès.
