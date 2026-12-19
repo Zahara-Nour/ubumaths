@@ -12,7 +12,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Lors de l'élection des délégués, ${{T}}$ élèves ont voté, chacun pour un seul candidat.\n\n|  | Alexis | Chloé | Salma | Djibril |\n|---|---|---|---|---|\n| Voix | ${{n1}}$ | ${{n2}}$ | ${{n3}}$ | ${{n4}}$ |\n\nComplète le pourcentage de chacun.\n\n|  | Alexis | Chloé | Salma | Djibril |\n|---|---|---|---|---|\n| Pourcentage | $?~\\%$ | $?~\\%$ | $?~\\%$ | $?~\\%$ |",
+			"statement": "Lors de l'élection des délégués, ${{T}}$ élèves ont voté, chacun pour un seul candidat.\n\nComplète le pourcentage de chacun.\n\n| Candidat | Voix | Pourcentage |\n|---|---|---|\n| Alexis | ${{n1}}$ | $?~\\%$ |\n| Chloé | ${{n2}}$ | $?~\\%$ |\n| Salma | ${{n3}}$ | $?~\\%$ |\n| Djibril | ${{n4}}$ | $?~\\%$ |",
 			"variables": [
 				{
 					"name": "T",
@@ -146,7 +146,7 @@
 			"hint": "${{T}}$ voix en tout : quelle fraction pour chacun ?"
 		},
 		{
-			"statement": "On a demandé à ${{T}}$ élèves leur sport préféré. Chacun a donné une seule réponse.\n\n|  | Football | Natation | Danse | Judo |\n|---|---|---|---|---|\n| Élèves | ${{n1}}$ | ${{n2}}$ | ${{n3}}$ | ${{n4}}$ |\n\nComplète le pourcentage de chacun.\n\n|  | Football | Natation | Danse | Judo |\n|---|---|---|---|---|\n| Pourcentage | $?~\\%$ | $?~\\%$ | $?~\\%$ | $?~\\%$ |",
+			"statement": "On a demandé à ${{T}}$ élèves leur sport préféré. Chacun a donné une seule réponse.\n\nComplète le pourcentage de chacun.\n\n| Sport | Élèves | Pourcentage |\n|---|---|---|\n| Football | ${{n1}}$ | $?~\\%$ |\n| Natation | ${{n2}}$ | $?~\\%$ |\n| Danse | ${{n3}}$ | $?~\\%$ |\n| Judo | ${{n4}}$ | $?~\\%$ |",
 			"variables": [
 				{
 					"name": "T",

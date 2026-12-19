@@ -781,10 +781,11 @@ def p3_case(n, T):
                r" total.", 'quotient inversé')])
 
 
-def p3_var(noms, contexte, total, unite):
-    tab_v = tableau(('', noms), [(unite, ['${{n1}}$', '${{n2}}$', '${{n3}}$', '${{n4}}$'])])
-    tab_p = tableau(('', noms), [('Pourcentage', ['$?~\\%$'] * 4)])
-    return saisie(contexte + '\n\n' + tab_v + '\n\n' + r"Complète le pourcentage de chacun." + '\n\n' + tab_p,
+def p3_var(noms, contexte, total, unite, titre):
+    # tableau vertical : quatre colonnes de noms débordent d'un petit téléphone
+    tab = tableau((titre, [unite, 'Pourcentage']),
+                  [(nom, ['${{n' + str(j) + '}}$', '$?~\\%$']) for j, nom in enumerate(noms, 1)])
+    return saisie(contexte + '\n\n' + r"Complète le pourcentage de chacun." + '\n\n' + tab,
                   [p3_case('n1', 'T'), p3_case('n2', 'T'), p3_case('n3', 'T'), p3_case('n4', 'T')],
                   [r"Pour chacun : nombre $\div$ total $\times 100$, avec un total de ${{T}}$.",
                    r"${{n1}} \div {{T}} \times 100 = " + SOL + r"{ {{eval:100*n1/T;d}} }$ ; ${{n2}} \div {{T}}"
@@ -803,10 +804,10 @@ ajouter('21-P3-pourcentages-election', modele(
     "Problème : les pourcentages d'une élection", '5-086', N_PC,
     [tirage(p3_var(['Alexis', 'Chloé', 'Salma', 'Djibril'],
                    r"Lors de l'élection des délégués, ${{T}}$ élèves ont voté, chacun pour un seul candidat.",
-                   'voix', 'Voix'), P3_V0, P3_COND),
+                   'voix', 'Voix', 'Candidat'), P3_V0, P3_COND),
      tirage(p3_var(['Football', 'Natation', 'Danse', 'Judo'],
                    r"On a demandé à ${{T}}$ élèves leur sport préféré. Chacun a donné une seule réponse.",
-                   'réponses', 'Élèves'), P3_V1, P3_COND)],
+                   'réponses', 'Élèves', 'Sport'), P3_V1, P3_COND)],
     [], "Pourcentages des voix d'une élection (total 20, 25 ou 50 ; 24 comme dans le BO) ; erreurs prévues : voix"
     " recopiées, sans × 100, quotient inversé", delay=60))
 
