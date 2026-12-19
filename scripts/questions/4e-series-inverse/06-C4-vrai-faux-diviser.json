@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > division",
+		"point": "4-012"
+	},
+	"title": "Cours : diviser des fractions, vrai ou faux",
+	"description": "Vrai ou faux : a/b ÷ c/d = a/b × d/c ; = b/a × c/d (faux) ; diviser par 1/n = multiplier par n ; (−a/b) ÷ (−c/d) négatif (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{d}}}{{{c}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "c!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par son inverse, $\\dfrac{{{d}}}{{{c}}}$."
+				]
+			},
+			"hint": "Par quoi multiplie-t-on quand on divise par une fraction ?"
+		},
+		{
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{b}}}{{{a}}} \\times \\dfrac{{{c}}}{{{d}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a*a*d*d!=b*b*c*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On renverse la fraction **par laquelle on divise**, $\\dfrac{{{c}}}{{{d}}}$, pas la première.",
+					"$\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{d}}}{{{c}}}$."
+				]
+			},
+			"hint": "Quelle fraction faut-il renverser ?"
+		},
+		{
+			"statement": "Diviser par $\\dfrac{1}{{{n}}}$, c'est multiplier par ${{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'inverse de $\\dfrac{1}{{{n}}}$ est ${{n}}$ : diviser par $\\dfrac{1}{{{n}}}$, c'est multiplier par ${{n}}$."
+				]
+			},
+			"hint": "Quel est l'inverse de $\\dfrac{1}{{{n}}}$ ?"
+		},
+		{
+			"statement": "$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\div \\left(-\\dfrac{{{c}}}{{{d}}}\\right)$ est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le quotient de deux nombres **négatifs** est **positif**, comme pour un produit."
+				]
+			},
+			"hint": "Quelle est la règle des signes pour un quotient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

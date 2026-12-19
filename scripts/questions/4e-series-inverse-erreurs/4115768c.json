@@ -1,0 +1,344 @@
+{
+	"id": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+	"title": "Calculer l'inverse d'un nombre",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..19"
+			},
+			{
+				"name": "b",
+				"expression": "2..19!cd(a)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Opposé"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "-\\frac{1}{{{a}}}",
+							"message": "Tu as changé le signe : un nombre et son inverse ont le même signe.",
+							"label": "Signe changé"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'inverse de ce nombre :\n\n$${{a}}$$\n\nL'inverse de ce nombre est $?$.",
+			"correction": {
+				"steps": [
+					"**Inverse.** L’inverse d’un nombre $a$ non nul est $\\dfrac{1}{a}$ ; l’inverse de $\\dfrac{a}{b}$ est $\\dfrac{b}{a}$.",
+					"$$\\begin{align} \\dfrac{1}{\\textcolor{{{color:primary.0}}}{{{a}}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{{{a}}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "-\\frac{1}{{{a}}}",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Opposé"
+						},
+						{
+							"answer": "-{{a}}",
+							"message": "Tu as changé le signe : un nombre et son inverse ont le même signe.",
+							"label": "Signe changé"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'inverse de ce nombre :\n\n$$\\dfrac{1}{{{a}}}$$\n\nL'inverse de ce nombre est $?$.",
+			"correction": {
+				"steps": [
+					"**Inverse.** L’inverse d’un nombre $a$ non nul est $\\dfrac{1}{a}$ ; l’inverse de $\\dfrac{a}{b}$ est $\\dfrac{b}{a}$.",
+					"$$\\begin{align} \\dfrac{1}{\\textcolor{{{color:primary.0}}}{\\dfrac{1}{{{a}}}}} &= 1 \\times \\dfrac{{{a}}}{1} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{b}}}{{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{{{a}}}{{{b}}}",
+							"message": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Opposé"
+						},
+						{
+							"answer": "\\frac{{{a}}}{{{b}}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "-\\frac{{{b}}}{{{a}}}",
+							"message": "Tu as changé le signe : un nombre et son inverse ont le même signe.",
+							"label": "Signe changé"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'inverse de ce nombre :\n\n$$\\dfrac{{{a}}}{{{b}}}$$\n\nL'inverse de ce nombre est $?$.",
+			"correction": {
+				"steps": [
+					"**Inverse.** L’inverse d’un nombre $a$ non nul est $\\dfrac{1}{a}$ ; l’inverse de $\\dfrac{a}{b}$ est $\\dfrac{b}{a}$.",
+					"$$\\begin{align} \\dfrac{1}{\\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{b}}}}} &= 1 \\times \\dfrac{{{b}}}{{{a}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v1 inverse d’un entier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v1 opposé au lieu de l’inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7^{-1}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v1 écriture puissance",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{19}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19",
+				"b": "3"
+			},
+			"description": "v1 borne",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v2 inverse de 1/a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{7}{1}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v2 fraction non simplifiée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v3 inverse de a/b",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{7}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"description": "v3 même fraction",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{18}{19}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19",
+				"b": "18"
+			},
+			"description": "v3 bornes",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe : un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe : un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-\\frac{7}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["\\frac{7}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe changé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["-\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe : un nombre et son inverse ont le même signe."
+			}
+		}
+	]
+}

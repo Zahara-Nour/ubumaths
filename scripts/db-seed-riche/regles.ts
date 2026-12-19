@@ -285,6 +285,10 @@ export const JAMAIS: readonly string[] = [
 	'czar_fighters',
 	'czar_questions',
 	'czar_flags',
+	// Polonais masqué : duels éphémères entre élèves, effacés 30 jours après la fin (D15)
+	'polonais_duels',
+	'polonais_duel_players',
+	'polonais_duel_secrets',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé

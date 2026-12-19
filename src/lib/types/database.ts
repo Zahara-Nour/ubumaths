@@ -9617,6 +9617,156 @@ export type Database = {
 					}
 				];
 			};
+			polonais_duel_players: {
+				Row: {
+					duel_id: string;
+					joined_at: string;
+					player: number;
+					student_id: string;
+					trap: NonNullable<Json>;
+				};
+				ComputedFields: never;
+				Insert: {
+					duel_id: string;
+					joined_at?: string;
+					player: number;
+					student_id: string;
+					trap?: NonNullable<Json>;
+				};
+				Update: {
+					duel_id?: string;
+					joined_at?: string;
+					player?: number;
+					student_id?: string;
+					trap?: NonNullable<Json>;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'polonais_duel_players_duel_id_fkey';
+						columns: ['duel_id'];
+						isOneToOne: false;
+						referencedRelation: 'polonais_duels';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'polonais_duel_players_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'polonais_duel_players_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'polonais_duel_players_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			polonais_duel_secrets: {
+				Row: {
+					card: number;
+					duel_id: string;
+					player: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					card: number;
+					duel_id: string;
+					player: number;
+				};
+				Update: {
+					card?: number;
+					duel_id?: string;
+					player?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'polonais_duel_secrets_duel_id_fkey';
+						columns: ['duel_id'];
+						isOneToOne: false;
+						referencedRelation: 'polonais_duels';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			polonais_duels: {
+				Row: {
+					created_at: string;
+					end_reason: string | null;
+					exchanges: NonNullable<Json>;
+					expires_at: string;
+					finished_at: string | null;
+					grid: number[];
+					id: string;
+					last_move_at: string | null;
+					pack: string;
+					pending_question: Json | null;
+					phase: string;
+					school_id: string;
+					started_at: string | null;
+					status: string;
+					turn: number;
+					version: number;
+					winner: number | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					end_reason?: string | null;
+					exchanges?: NonNullable<Json>;
+					expires_at?: string;
+					finished_at?: string | null;
+					grid: number[];
+					id?: string;
+					last_move_at?: string | null;
+					pack?: string;
+					pending_question?: Json | null;
+					phase?: string;
+					school_id: string;
+					started_at?: string | null;
+					status?: string;
+					turn?: number;
+					version?: number;
+					winner?: number | null;
+				};
+				Update: {
+					created_at?: string;
+					end_reason?: string | null;
+					exchanges?: NonNullable<Json>;
+					expires_at?: string;
+					finished_at?: string | null;
+					grid?: number[];
+					id?: string;
+					last_move_at?: string | null;
+					pack?: string;
+					pending_question?: Json | null;
+					phase?: string;
+					school_id?: string;
+					started_at?: string | null;
+					status?: string;
+					turn?: number;
+					version?: number;
+					winner?: number | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'polonais_duels_school_id_fkey';
+						columns: ['school_id'];
+						isOneToOne: false;
+						referencedRelation: 'schools';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			private_lesson_invitations: {
 				Row: {
 					cancelled_at: string | null;
@@ -18208,6 +18358,8 @@ export type Database = {
 					reason: string;
 				}[];
 			};
+			polonais_duels_purge: { Args: Record<PropertyKey, never>; Returns: number };
+			polonais_duels_settle: { Args: { p_duel_ids: string[] }; Returns: number };
 			process_achievement_event: {
 				Args: { p_event_data?: Json; p_event_type: string; p_student_id: string };
 				Returns: Json;
