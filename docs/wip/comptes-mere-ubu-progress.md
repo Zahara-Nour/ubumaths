@@ -6,14 +6,14 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR 1 revue (aucun bloquant), poussée, PR ouverte._
+_Mis à jour le 2026-12-19 : PR 1 (le bloc ` ```rayer `) mergée (#4304)._
 
-- **État** : PR 1 (bloc ` ```rayer `) ouverte, CI surveillée par `pnpm pr:merger` · **Prochaine
-  action** : PR mergée → réécrire ce bloc ; puis PR 2, les modèles (5e relatifs ; 6e entiers et
-  décimaux), phase 0 du lot à écrire et faire valider · **En attente de David** : rien ·
+- **État** : bloc ` ```rayer ` sur `main` (#4304) ; il part en prod au prochain `deploy:prod` ·
+  **Prochaine action** : PR 2, les modèles (5e relatifs ; 6e entiers et décimaux) : relever les
+  points du programme, écrire la phase 0 du lot ici, la faire valider avant de coder ;
+  nouveau worktree `ubumaths-wt-comptes-mere-ubu-modeles` · **En attente de David** : rien ·
   **Pièges** : tirage figé (test « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale,
-  jamais horizontale (signe moins) ; le port 5176 est à une autre session · **Worktree /
-  branche** : `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
+  jamais horizontale (signe moins) · **Worktree / branche** : aucun.
 
 ## Décisions de David (2026-12-19)
 
@@ -120,5 +120,6 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
 
 ## Historique
 
+- 2026-12-19 : #4304 mergée (PR 1, le bloc).
 - 2026-12-19 : chantier ouvert ; phase 0 écrite puis validée (Q1 `rayer`, Q2 entiers, relatifs,
   décimaux à un chiffre, Q3 pas de totaux en direct, Q4 PR 1 bloc, PR 2 modèles, jeu plus tard).
