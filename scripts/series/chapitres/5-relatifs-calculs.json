@@ -1,0 +1,624 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer sous zéro : additionner et soustraire des relatifs",
+		"id": "14fc8659-c9c9-4a82-8028-5a3627fb067c"
+	},
+	"grade": "5",
+	"niveauxPreparation": ["6", "CM2"],
+	"series": [
+		{
+			"title": "5e · Additionner deux relatifs · Cours",
+			"series_type": "course",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Additionner deux relatifs",
+			"part_name": "Additionner et soustraire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : additionner deux nombres relatifs",
+					"templateId": "ad0e2fb7-e96f-4938-ab98-bd543fa7f883",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la somme de deux relatifs",
+					"templateId": "8773fd42-8ac5-4b89-9f32-d1366b23adab",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner deux relatifs · Méthodes",
+			"series_type": "methods",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Additionner deux relatifs",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'une somme",
+					"templateId": "6e44d741-ec0a-49f2-8eb3-3c971c31dc11",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : additionner deux relatifs, que fait-on ?",
+					"templateId": "de6643bc-814d-4321-a56e-771f6940bd4f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour additionner deux relatifs",
+					"templateId": "bec392be-cd13-482d-a0ba-7b4b3f40cd80",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner deux relatifs · Applications",
+			"series_type": "applications",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Additionner deux relatifs",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une somme",
+					"templateId": "32469cec-a95f-4a47-9672-870707027eba",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter deux nombres négatifs",
+					"templateId": "31144f5f-04e1-40d3-8972-871527d5669c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter un nombre positif à un nombre négatif en dépassant $0$",
+					"templateId": "3c0464a3-4904-4e0d-b1a8-60e50e3e1f82",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter $2$ nombres opposés",
+					"templateId": "b896b6ce-9cf0-430a-87ef-b242204cbc3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme ou une différence",
+					"templateId": "347eb0d0-4607-4fdb-8f0f-2ecc42ff40b8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer une somme ou une différence",
+					"templateId": "5b53b1be-f9e7-4fc1-bbeb-be84e180a4fd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Additionner deux décimaux relatifs",
+					"templateId": "33b20f88-55fa-4161-b91b-d041b3f092a9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner plusieurs relatifs · Méthodes",
+			"series_type": "methods",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Additionner plusieurs relatifs",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel regroupement pour additionner plusieurs relatifs ?",
+					"templateId": "f9c70795-4b03-463c-b0fd-977dbf069760",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner plusieurs relatifs · Applications",
+			"series_type": "applications",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Additionner plusieurs relatifs",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Additionner plusieurs nombres relatifs",
+					"templateId": "b92b4b51-5ad2-45d9-bd32-a83547f7cc6c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner plusieurs nombres relatifs",
+					"templateId": "d5d1f676-561b-4cc1-acf6-8e0de532089b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner cinq relatifs en regroupant",
+					"templateId": "2f9909ad-8bdf-4cb2-bbf7-54b3e1b853fe",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Soustraire un relatif · Cours",
+			"series_type": "course",
+			"notion": "différences",
+			"notion_node_id": "b2173033-3c0f-424f-9380-73838306bc7a",
+			"group_name": "Soustraire un relatif",
+			"part_name": "Additionner et soustraire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : soustraire un nombre relatif",
+					"templateId": "681e2bdc-b69d-452f-be52-1f17f80c97fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la soustraction des relatifs",
+					"templateId": "68855855-4d33-408e-bb55-f6c957ce1241",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Soustraire un relatif · Méthodes",
+			"series_type": "methods",
+			"notion": "différences",
+			"notion_node_id": "b2173033-3c0f-424f-9380-73838306bc7a",
+			"group_name": "Soustraire un relatif",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : soustraire un relatif, que fait-on d'abord ?",
+					"templateId": "0ffcb80d-38c4-4998-9aeb-55efbe230c5f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour soustraire un relatif",
+					"templateId": "224fe944-a940-4eb6-a819-a462e7f46ba6",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Soustraire un relatif · Applications",
+			"series_type": "applications",
+			"notion": "différences",
+			"notion_node_id": "b2173033-3c0f-424f-9380-73838306bc7a",
+			"group_name": "Soustraire un relatif",
+			"part_name": "Additionner et soustraire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Transformer une soustraction en addition",
+					"templateId": "1b866448-717d-44a8-8a6e-648c4ec55a48",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire (cas général)",
+					"templateId": "1d41e370-b662-4c43-89c5-519495d8fd2b",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Enlever un nombre positif à un nombre positif en dépassant $0$",
+					"templateId": "26cfe6ef-55b4-4284-a431-495e0f18cf30",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme ou une différence",
+					"templateId": "347eb0d0-4607-4fdb-8f0f-2ecc42ff40b8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Calculer une somme ou une différence",
+					"templateId": "5b53b1be-f9e7-4fc1-bbeb-be84e180a4fd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Soustraire deux décimaux relatifs",
+					"templateId": "7050991f-fa4c-47a3-ab97-22515ace2668",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner et soustraire · Bilan",
+			"series_type": "review",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": null,
+			"part_name": "Additionner et soustraire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'une somme",
+					"templateId": "6e44d741-ec0a-49f2-8eb3-3c971c31dc11",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme",
+					"templateId": "32469cec-a95f-4a47-9672-870707027eba",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner plusieurs nombres relatifs",
+					"templateId": "b92b4b51-5ad2-45d9-bd32-a83547f7cc6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner plusieurs nombres relatifs",
+					"templateId": "d5d1f676-561b-4cc1-acf6-8e0de532089b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Transformer une soustraction en addition",
+					"templateId": "1b866448-717d-44a8-8a6e-648c4ec55a48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire (cas général)",
+					"templateId": "1d41e370-b662-4c43-89c5-519495d8fd2b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la somme de deux relatifs",
+					"templateId": "8773fd42-8ac5-4b89-9f32-d1366b23adab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : additionner deux relatifs, que fait-on ?",
+					"templateId": "de6643bc-814d-4321-a56e-771f6940bd4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner deux décimaux relatifs",
+					"templateId": "33b20f88-55fa-4161-b91b-d041b3f092a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel regroupement pour additionner plusieurs relatifs ?",
+					"templateId": "f9c70795-4b03-463c-b0fd-977dbf069760",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la soustraction des relatifs",
+					"templateId": "68855855-4d33-408e-bb55-f6c957ce1241",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire un relatif, que fait-on d'abord ?",
+					"templateId": "0ffcb80d-38c4-4998-9aeb-55efbe230c5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire deux décimaux relatifs",
+					"templateId": "7050991f-fa4c-47a3-ab97-22515ace2668",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Parenthèses et écriture simplifiée · Cours",
+			"series_type": "course",
+			"notion": "sommes algébriques",
+			"notion_node_id": "2a7e8723-a8be-4cf5-bfe3-25535d883534",
+			"group_name": "Parenthèses et écriture simplifiée",
+			"part_name": "Enchaîner les calculs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : parenthèses et écriture simplifiée",
+					"templateId": "8beb9169-b6fa-4ddb-80bd-65fd6bff8a72",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les parenthèses et les doubles signes",
+					"templateId": "32dbb772-7ef2-43dd-86ce-5024c6ccf641",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Parenthèses et écriture simplifiée · Méthodes",
+			"series_type": "methods",
+			"notion": "sommes algébriques",
+			"notion_node_id": "2a7e8723-a8be-4cf5-bfe3-25535d883534",
+			"group_name": "Parenthèses et écriture simplifiée",
+			"part_name": "Enchaîner les calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : supprimer les doubles signes",
+					"templateId": "31508211-4c8b-49ad-a56d-1d4aababb9ee",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Parenthèses et écriture simplifiée · Applications",
+			"series_type": "applications",
+			"notion": "sommes algébriques",
+			"notion_node_id": "2a7e8723-a8be-4cf5-bfe3-25535d883534",
+			"group_name": "Parenthèses et écriture simplifiée",
+			"part_name": "Enchaîner les calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Les parenthèses sont-elles indispensables ?",
+					"templateId": "7f9d7df5-3be5-43b2-8dac-9c37e04c7909",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier l'écriture",
+					"templateId": "8c7942e4-b81a-4049-9e78-7e2f14d5b055",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une suite de calculs comme une somme de relatifs",
+					"templateId": "3620a487-88e4-47d2-a893-d434a77cb45c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Enchaîner additions et soustractions · Méthodes",
+			"series_type": "methods",
+			"notion": "sommes algébriques",
+			"notion_node_id": "2a7e8723-a8be-4cf5-bfe3-25535d883534",
+			"group_name": "Enchaîner additions et soustractions",
+			"part_name": "Enchaîner les calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : repérer les termes d'une somme algébrique",
+					"templateId": "53e22c60-56e5-45a0-ac1a-e30e7017e147",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour enchaîner additions et soustractions",
+					"templateId": "ee6950da-b675-48b5-a841-e6df66e02ac5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Enchaîner additions et soustractions · Applications",
+			"series_type": "applications",
+			"notion": "sommes algébriques",
+			"notion_node_id": "2a7e8723-a8be-4cf5-bfe3-25535d883534",
+			"group_name": "Enchaîner additions et soustractions",
+			"part_name": "Enchaîner les calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une somme algébrique",
+					"templateId": "abc5d417-7638-4048-b710-0394c4ccc42c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner additions et soustractions de décimaux relatifs",
+					"templateId": "48b60d17-735c-4c0b-a556-ed89304ad165",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Calculer des écarts et des variations · Problèmes",
+			"series_type": "problems",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": "Calculer des écarts et des variations",
+			"part_name": "Enchaîner les calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Variation de température ou d'altitude",
+					"templateId": "469f1c9d-9f38-43e7-8464-ab4af7dfb682",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un écart",
+					"templateId": "0b491d0e-3063-426f-91aa-847b71fa9057",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le solde d'un compte",
+					"templateId": "ed96549e-43e8-435c-b180-99f33c92ae8d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : dates avant notre ère",
+					"templateId": "9f83edd0-552c-4444-b86d-73af34b0be59",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Enchaîner les calculs · Bilan",
+			"series_type": "review",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": null,
+			"part_name": "Enchaîner les calculs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Les parenthèses sont-elles indispensables ?",
+					"templateId": "7f9d7df5-3be5-43b2-8dac-9c37e04c7909",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier l'écriture",
+					"templateId": "8c7942e4-b81a-4049-9e78-7e2f14d5b055",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme algébrique",
+					"templateId": "abc5d417-7638-4048-b710-0394c4ccc42c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variation de température ou d'altitude",
+					"templateId": "469f1c9d-9f38-43e7-8464-ab4af7dfb682",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un écart",
+					"templateId": "0b491d0e-3063-426f-91aa-847b71fa9057",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les parenthèses et les doubles signes",
+					"templateId": "32dbb772-7ef2-43dd-86ce-5024c6ccf641",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : supprimer les doubles signes",
+					"templateId": "31508211-4c8b-49ad-a56d-1d4aababb9ee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une suite de calculs comme une somme de relatifs",
+					"templateId": "3620a487-88e4-47d2-a893-d434a77cb45c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : repérer les termes d'une somme algébrique",
+					"templateId": "53e22c60-56e5-45a0-ac1a-e30e7017e147",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner additions et soustractions de décimaux relatifs",
+					"templateId": "48b60d17-735c-4c0b-a556-ed89304ad165",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le solde d'un compte",
+					"templateId": "ed96549e-43e8-435c-b180-99f33c92ae8d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Additionner et soustraire des décimaux en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : poser une addition ou une soustraction de nombres décimaux",
+					"templateId": "e5f7989a-08db-4d8f-b208-a450001f0d53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'addition et la soustraction de décimaux",
+					"templateId": "a8565b30-2fa4-46ee-aa8a-93a639c7c159",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des nombres décimaux",
+					"templateId": "b586bdf8-0b7b-452b-9fe5-a7f3d6da456a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Soustraire des nombres décimaux",
+					"templateId": "4b0b03b7-3b46-4531-aaca-44ab04b13d1c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une différence",
+					"templateId": "7d57fb3b-a050-4920-8231-e5ac609fa07d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une différence",
+					"templateId": "6a16303a-acb1-46c4-aed2-ebae62cb5c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une addition à trou",
+					"templateId": "6661b9ae-ece2-4d5c-8bcf-91f6825cf56f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

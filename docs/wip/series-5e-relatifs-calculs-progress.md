@@ -4,11 +4,13 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : 21 brouillons rangés et tagués en prod (`db:migrate` du 2026-12-19) ; erreurs prévues des 12 publiés
-  appliquées · **Prochaine action** : après la relecture de David, `publier-lot --publier` (David), puis le fichier
-  des séries (worktree `series-5e-relatifs-calculs-fichier`) · **En attente de David** : relecture des 21 brouillons
-  dans `/dev/modeles?noeud=5&statut=draft` (seuls brouillons de 5e en prod) · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : aucun (PR #4281 et #4285 mergées).
+- **État** : 21 brouillons rangés et tagués en prod ; erreurs prévues des 12 publiés appliquées. Fichier des séries
+  généré (`scripts/series/chapitres/5-relatifs-calculs.json`, 17 séries, 121 items) ; simulation prod : seuls refus =
+  les 21 brouillons · **Prochaine action** : essai en base locale, puis, après la relecture et `publier-lot
+--publier` (David), nouvelle simulation et `creer-series-chapitre --publier` (David) · **En attente de David** :
+  relecture des 21 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe
+  lié · **Worktree / branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`,
+  `feat/series-5e-relatifs-calculs-fichier`.
 
 ---
 
@@ -261,3 +263,11 @@ v1) : oui ? Recommandation : oui.
   Relatifs : calculs 2), tags 5-018 à 5-024.
 - `update-published --lot relatifs-calculs-erreurs-5 --publier` (David) : 12/12 ; simulation relancée : 12
   « identique ».
+
+## Fichier des séries (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs-fichier.py` → `scripts/series/chapitres/5-relatifs-calculs.json` :
+  17 séries (16 typées + Préparation), 121 items (108 questions + 3 cartes dans le bloc, 9 + 1 carte en Préparation).
+  Ids des 24 modèles repris et des 4 nœuds lus en prod (lecture seule) : tous publiés. Carte e5f7989a : `quantity: 1`.
+- Simulation contre la prod : 17 « à créer », 0 chapitre lié ; 34 refus, tous « pas publié (draft) » sur les 21
+  brouillons (aucun refus de niveau).
