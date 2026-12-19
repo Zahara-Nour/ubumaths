@@ -17226,6 +17226,7 @@ export type Database = {
 			czar_stop: { Args: { p_battle_id: string; p_teacher_id: string }; Returns: Json };
 			delete_all_resolved_errors: { Args: Record<PropertyKey, never>; Returns: number };
 			delete_attachment: { Args: { p_attachment_id: string }; Returns: string };
+			delete_journal_entry_if_empty: { Args: { p_entry_id: string }; Returns: boolean };
 			delete_user_account: { Args: { p_user_id: string }; Returns: Json };
 			dictionary_slugify: { Args: { source: string }; Returns: string };
 			discard_vip_cards: {
@@ -18562,6 +18563,24 @@ export type Database = {
 			};
 			set_journal_entry_homework: {
 				Args: { p_entry_id: string; p_items: Json };
+				Returns: {
+					content: string;
+					created_at: string;
+					display_order: number;
+					due_date: string | null;
+					entry_id: string;
+					id: string;
+					updated_at: string;
+				}[];
+				SetofOptions: {
+					from: '*';
+					to: 'journal_entry_homework';
+					isOneToOne: false;
+					isSetofReturn: true;
+				};
+			};
+			set_journal_entry_homework_checked: {
+				Args: { p_entry_id: string; p_expected_ids: string[]; p_items: Json };
 				Returns: {
 					content: string;
 					created_at: string;
