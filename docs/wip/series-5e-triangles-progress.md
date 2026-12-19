@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture des brouillons par David._
+_Mis à jour le 2026-12-19 : relecture validée par David, fichier des séries prêt (essai local fait)._
 
-- **État** : 33 brouillons rangés et tagués en prod (23 triangles, 7 triangle quelconque, 2 boucle bornée,
-  1 Variables et instructions) ; erreurs des 6 publiés écrites · **Prochaine action** : retours de relecture,
-  puis `publier-lot.ts --dir scripts/questions/5e-series-triangles` (simulation par moi, `--publier` par David),
-  puis fichier des séries (`5-triangles.json`, worktree `series-5e-triangles-fichier`) · **En attente de
-  David** : relecture dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** : la tortue G1 et les étapes à ranger
-  se voient dans l'aperçu, pas la page à cocher · **Worktree** : aucun.
+- **État** : relecture validée (« je valide ») ; `publier-lot` simulé (33 passent) ; fichier
+  `scripts/series/chapitres/5-triangles.json` (28 séries, 153 items) commité dans le worktree du fichier, essai
+  local fait · **Prochaine action** : après la publication, simulation de `creer-series-chapitre` contre la prod,
+  puis `--publier` par David (chemins absolus du worktree), vérification en prod, PR du fichier, finir ·
+  **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/5e-series-triangles
+--publier` depuis le dépôt principal · **Pièges** : essai local = modèle `5e5e0000-…-0051`, chapitre `…-0052` ·
+  **Worktree** : `ubumaths-wt-series-5e-triangles-fichier`, branche `feat/series-5e-triangles-fichier`.
 
 ---
 
@@ -236,3 +237,13 @@ David) :
   s = 90, gardée (`s!=90`). Contrôle par script : seuls `expectedErrors`, specs ajoutées et `intent` changent.
   Simulation contre la prod : specs rouges sur le contenu actuel, vertes sur les fichiers.
 - Simulation `create-questions` contre la prod : 33 à créer. Essai local : 33 brouillons. PR #4308.
+
+## Relecture et fichier des séries (2026-12-19)
+
+- Rangement en prod vérifié : 33 brouillons rangés et tagués (23 triangles, 7 triangle quelconque, 2 boucle bornée,
+  1 Variables et instructions). Lot `triangles-erreurs-5` écrit par David (6/6 relus conformes).
+- Relecture : « je valide » (David). `publier-lot` simulé : 33 passent le contrôle.
+- Fichier des séries (`series-5e-triangles-fichier.py`) : 28 séries, 153 items (134 questions + 7 cartes dans le
+  bloc, Préparation 8 + 4 cartes). Essai local (modèle « Triangles 5e (essai) » `5e5e0000-…-0051`, chapitre `…-0052`
+  de 6B West Bay, Préparation `…-0053` ; 33 brouillons locaux publiés en SQL) : 28 enregistrées, rattachées,
+  publiées ; relance : 0 écrit ; capture prof : 0 erreur de console, parties, groupes et bilans en place.
