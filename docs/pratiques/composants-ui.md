@@ -26,20 +26,20 @@ _Vérifié le 2026-12-08._
 
 ### Props
 
-| Prop                                                                         | Type                                                     | Défaut        | Notes                                           |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | ----------------------------------------------- |
-| `type`                                                                       | `'single' \| 'multiple'`                                 | `'single'`    | Discriminant obligatoire pour `multiple`        |
-| `value`                                                                      | `string` (single) \| `string[]` (multiple)               | `$bindable`   | Bind ou callback                                |
-| `items`                                                                      | `{ value: string; label: string; disabled?: boolean }[]` | —             | Requis                                          |
-| `placeholder`                                                                | `string`                                                 | `'Select...'` |                                                 |
-| `variant`                                                                    | `'default' \| 'invisible'`                               | `'default'`   | `invisible` = sans bordure visible              |
-| `fitContent`                                                                 | `boolean`                                                | `false`       | Largeur du trigger = label le plus large        |
-| `triggerClass`                                                               | `string`                                                 | —             | Remplace la classe calculée                     |
-| `triggerAriaLabel`                                                           | `string`                                                 | `placeholder` | Nom accessible du déclencheur (voir ci-dessous) |
-| `class`                                                                      | `string`                                                 | —             |                                                 |
-| `onValueChange`                                                              | `(value) => void`                                        | —             | Callback à préférer                             |
-| `onchange`                                                                   | `(value) => void`                                        | —             | Alias rétro-compatible                          |
-| `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —             | Passés à Bits UI                                |
+| Prop                                                                         | Type                                                     | Défaut                                         | Notes                                           |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| `type`                                                                       | `'single' \| 'multiple'`                                 | `'single'`                                     | Discriminant obligatoire pour `multiple`        |
+| `value`                                                                      | `string` (single) \| `string[]` (multiple)               | `$bindable`                                    | Bind ou callback                                |
+| `items`                                                                      | `{ value: string; label: string; disabled?: boolean }[]` | —                                              | Requis                                          |
+| `placeholder`                                                                | `string`                                                 | `'Choisir…'` (plusieurs choix : « N choisis ») |                                                 |
+| `variant`                                                                    | `'default' \| 'invisible'`                               | `'default'`                                    | `invisible` = sans bordure visible              |
+| `fitContent`                                                                 | `boolean`                                                | `false`                                        | Largeur du trigger = label le plus large        |
+| `triggerClass`                                                               | `string`                                                 | —                                              | Remplace la classe calculée                     |
+| `triggerAriaLabel`                                                           | `string`                                                 | `placeholder`                                  | Nom accessible du déclencheur (voir ci-dessous) |
+| `class`                                                                      | `string`                                                 | —                                              |                                                 |
+| `onValueChange`                                                              | `(value) => void`                                        | —                                              | Callback à préférer                             |
+| `onchange`                                                                   | `(value) => void`                                        | —                                              | Alias rétro-compatible                          |
+| `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —                                              | Passés à Bits UI                                |
 
 **Nom accessible et tests.** Le déclencheur a le rôle `combobox` (Bits UI ≥ 2.20) : son nom ne vient
 jamais de son contenu. Il vaut `triggerAriaLabel`, sinon `placeholder`, sinon la valeur affichée.

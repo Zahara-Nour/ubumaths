@@ -1,24 +1,20 @@
 ---
 title: Chantier ecarts-morts-2
 date: 2026-12-19
-status: en cours
+status: clos (#4264 ; M63 gardé, décision de David)
 ---
 
 # Chantier `ecarts-morts-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : M62, M64, M76, M77, M79 faits et M78 pour sa part de code (commit 3525269a39, pas encore de
-  PR) ; check:incremental 0 erreur, cliquet tenu, tests ciblés verts (3406).
-- **Prochaine action** : selon la réponse de David, M78 (contenus) et M63 ; puis revue code-reviewer, PR.
-- **En attente de David** : (1) M63, retirer `buddy_skins` + `equipped_skin_id` = migration
-  destructive ; (2) M78, les répliques jamais jouées (thèmes, cartes VIP, séries, anecdotes, accueil
-  au-delà du 1er) : les retirer ou les garder pour plus tard ?
-- **Pièges** : prod non lisible par le MCP Supabase (jeton manquant) : nombre de lignes de
-  `buddy_skins` inconnu.
-- **Worktree** : `../ubumaths-wt-ecarts-morts-2`, branche `fix/ecarts-morts-2`.
+- **État** : clos. M62, M64, M76, M77, M78, M79 faits (#4264) · **M63** clos sans code : David
+  garde `buddy_skins` et `equipped_skin_id` pour de futures tenues (`futurs-chantiers.md`) ·
+  anecdotes et répliques d'accueil des Palotins gardées (`futurs-chantiers.md`) · **Worktree /
+  branche** : aucun.
+- **Pour David** : L101 (suspendu avec le tuteur) parle du réglage `GROQ_MODEL`, retiré par #4264.
 
 ## Lot
 
@@ -51,3 +47,4 @@ M62, M79, M63, M64, M76, M77, M78 (code mort, lot sans décision sauf M63, `docs
   faites), aucune tenue portée. Migration en attente du go de David, sur une branche à part.
 - Revue `code-reviewer` (Sonnet) : rien de bloquant ; doc du tuteur complétée (deux modèles). Note :
   L101 (suspendu avec le tuteur) parle du réglage `GROQ_MODEL`, retiré ici : à voir par David.
+- **Clôture** : #4264 mergée ; M63 gardé (David : « je préfère garder »).

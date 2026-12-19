@@ -74,6 +74,19 @@ describe('POST /api/errors/log', () => {
 
 		expect(loggedSeverity()).toBe('critical');
 	});
+
+	it('répond 400 à un corps qui n’est pas du JSON (écart L177)', async () => {
+		const illisible = {
+			...event(CRITICAL, null),
+			request: new Request('http://localhost/api/errors/log', {
+				method: 'POST',
+				body: '{pas du json'
+			})
+		} as PostEvent;
+
+		await expect(POST(illisible)).rejects.toMatchObject({ status: 400 });
+		expect(logErrorMock).not.toHaveBeenCalled();
+	});
 });
 
 describe('logErrorSchema — taille du contexte', () => {

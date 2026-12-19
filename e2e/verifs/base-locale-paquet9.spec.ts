@@ -1210,8 +1210,8 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 			'/dashboard/teacher/gamification/buddies',
 			[
 				'Palotins des élèves',
-				new RegExp(`1SPE 2\\s*${n2.n}/${n2.n} eleves avec un Palotin`),
-				new RegExp(`1SPE 1\\s*${n1.n}/${n1.n} eleves avec un Palotin`)
+				new RegExp(`1SPE 2\\s*${n2.n}/${n2.n} élèves avec un Palotin`),
+				new RegExp(`1SPE 1\\s*${n1.n}/${n1.n} élèves avec un Palotin`)
 			],
 			'Palotins'
 		);

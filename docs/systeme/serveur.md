@@ -43,14 +43,14 @@ _Vérifié le 2026-12-08._
 
 ### 1.1 Authentification et rôle
 
-| Besoin                                                  | Fonction                                                             | Fichier                                       |
-| ------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
-| API : connecté / un rôle / plusieurs rôles / admin      | `requireAuth(locals)`, `requireRole`, `requireRoles`, `requireAdmin` | `src/lib/server/middleware/auth.ts`           |
-| Page (`load`, action) : redirige au lieu de 401         | `requireUserOrRedirect(user)`, `requireRole(profile, …)`, `hasRole`  | `src/lib/server/auth.ts`                      |
-| Le prof est-il celui de cet élève ?                     | `verifyTeacherStudent`, `verifyTeacherStudentWithRole`               | `src/lib/server/middleware/student-access.ts` |
-| Le prof est-il celui de cette classe ? (analytique)     | `requireTeacherOfClass`                                              | `src/lib/server/stats/teacher-class-auth.ts`  |
-| Action d'élève soumise au consentement parental         | `requireConsent(profile, action)`                                    | `src/lib/server/middleware/consent.ts`        |
-| Action admin destructrice : mot tapé (`LANCER`, un nom) | `assertTypedConfirmation`                                            | `src/lib/server/confirmAction.ts`             |
+| Besoin                                                  | Fonction                                                                             | Fichier                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| API : connecté / un rôle / plusieurs rôles / admin      | `requireAuth(locals)`, `requireRole`, `requireRoles`, `requireAdmin`, `adminContext` | `src/lib/server/middleware/auth.ts`           |
+| Page (`load`, action) : redirige au lieu de 401         | `requireUserOrRedirect(user)`, `requireRole(profile, …)`, `hasRole`                  | `src/lib/server/auth.ts`                      |
+| Le prof est-il celui de cet élève ?                     | `verifyTeacherStudent`, `verifyTeacherStudentWithRole`                               | `src/lib/server/middleware/student-access.ts` |
+| Le prof est-il celui de cette classe ? (analytique)     | `requireTeacherOfClass`                                                              | `src/lib/server/stats/teacher-class-auth.ts`  |
+| Action d'élève soumise au consentement parental         | `requireConsent(profile, action)`                                                    | `src/lib/server/middleware/consent.ts`        |
+| Action admin destructrice : mot tapé (`LANCER`, un nom) | `assertTypedConfirmation`                                                            | `src/lib/server/confirmAction.ts`             |
 
 Mesure (2026-12-08, sur les 365 `+server.ts`) : **332** appellent une fonction de `middleware/auth.ts` ; les **33** autres sont des routes publiques ou protégées autrement (`api/dictionnaire`, `api/achievements`, `api/documents/[id]` sous RLS ; `api/web-vitals/releve` et `api/webhooks/brevo` par jeton ou secret), passent par `requireTeacherOfClass` ou une garde cron, ou lisent la session en option (`auth/logout`, `api/errors/log`). `api/admin/elevate` et `api/admin/elevate/revoke` lisent `locals.user`/`locals.profile` pour le parcours d'élévation. **Pour un nouvel endpoint : `middleware/auth.ts`, pas la garde à la main.** Les invariants (identité par `getUser()`, rôle lu dans `profiles`) : [auth.md § Invariants de sécurité](auth.md#invariants-de-sécurité). `requireConsent` est appelé par 23 routes élèves (chat, jeux, marché, messages, énigmes, Python, SRS, cartes VIP dont l'échange depuis le 2026-12-18, exercices, boutique d'avatars, décorations des Mathoux).
 
@@ -72,6 +72,10 @@ _Vérifié le 2026-12-08._
 
 - **Par défaut : `locals.supabase`**, client de l'appelant ; la RLS fait le travail ([base-de-donnees.md § 1](base-de-donnees.md#1-le-modèle-daccès)). Une écriture refusée rend **zéro ligne, pas d'erreur** : `.select()` après `update`/`delete` et vérifier ([rls-echecs-silencieux.md](../pratiques/rls-echecs-silencieux.md)).
 - **Admin élevé : `locals.adminSupabase`** ([auth.md § Élévation admin](auth.md#élévation-admin)).
+  Une route ouverte à tous qui en fait plus pour l'admin (signalements : tous les rapports) lit
+  `adminContext(locals)` : même règle que `requireAdmin` (mode administration, puis vrai compte
+  admin), mais `null` au lieu d'un 403 ; jamais `profile.role === 'admin'`, qui ignore le mode
+  administration (L178, 2026-12-19).
 - **Service role : `createServiceRoleClient()`** (`src/lib/server/serviceRoleClient.ts`), qui contourne la RLS. Seulement quand la base refuse légitimement l'écriture à l'utilisateur, **après** la garde d'identité, et en ajoutant le chemin à `ALLOWED_SERVICE_ROLE_PATHS` dans ce même fichier. Le contrôle de la liste est un avertissement du logger **en dev seulement**. Appelants (recomptés le 2026-12-08) : 38 endpoints (36 sous `api/`, plus `auth/callback` et `cours/[token]/document/[id]`), 11 pages, 28 fichiers de `src/lib/server/`. La raison de chaque entrée de `ALLOWED_SERVICE_ROLE_PATHS` est en commentaire dans la liste ; les ADR concernés : 0015 (évaluation notée), 0025 (lien du cours), 0029 (modèles de chapitre), 0040 (carnet de liaison), 0052 (Grand Prix), 0056 (Bataille contre le Czar).
 - **Client anonyme : `createAnonymousSupabase()`** (`src/lib/server/anonymous-supabase.ts`) voit exactement ce que voit un visiteur non connecté (rôle `anon`, RLS appliquée), quelle que soit la session de la requête ; aucune session gardée, aucun cookie écrit. Pour les sorties publiques destinées aux robots : lire avec la session du visiteur y mêlerait ses lignes privées, et le service role contournerait la RLS. Appelants : `src/routes/sitemap.xml/+server.ts` ([univers-chiphre.md](univers-chiphre.md)), `api/questions/templates/all` (réponse publique mise en cache), et `verifyCurrentPassword` de `child-password.ts` (client jetable pour vérifier l'ancien mot de passe).
 - `src/lib/server/rateLimiter.ts` crée **son propre** client service role (`createClient`) au lieu de passer par `serviceRoleClient.ts` (table `rate_limits` réservée à `service_role`).

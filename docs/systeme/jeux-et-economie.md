@@ -89,8 +89,11 @@ avec un podium payé en gidouilles), des statistiques et des succès.
   premier essai, × 2 au deuxième, × 1 ensuite) ; en fin de semaine, l'élève reçoit, pour chaque
   jeu joué, **la valeur de sa meilleure partie** (jusqu'à 8 gidouilles par jeu, 9 pour les
   énigmes) ;
-- exception : une réponse d'énigme que le prof valide à la main rapporte tout de suite toute sa
-  valeur, sans le plafond du jour (voir les améliorations) ;
+- une réponse d'énigme que le prof valide à la main suit la même règle : 1 gidouille si c'est la
+  première énigme gagnée **le jour où l'élève a répondu** (pas celui de la validation), inscrite
+  au journal de l'élève ; sa valeur compte pour le record de la semaine de la réponse (depuis le
+  2026-12-19, L203). Une validation faite après le versement du bonus de cette semaine ne le
+  recalcule pas ;
 - en fin de semaine aussi, **1 gidouille** à chaque élève qui n'a eu, dans la semaine, ni
   avertissement, ni retrait de gidouilles ou de carte pour avertissement ;
 - quelques succès (premier 2048, 50 parties de Mathémo…) rapportent une fois quelques gidouilles.
@@ -212,8 +215,6 @@ sont ouverts comme à tous.
 - Le catalogue des jeux n'a aucune présentation sous Trio, Mathémo, Démineur et 2048.
 - Les classements ne s'ouvrent que depuis les pages des jeux, et les tournois que depuis celle
   du démineur : aucun n'est dans le menu.
-- Une réponse d'énigme validée à la main par le prof rapporte toute sa valeur (jusqu'à 9), sans
-  le plafond du jour, et n'écrit rien au journal de l'élève (L203).
 - Les quatre cartes VIP de Mathémo s'affichent sans image (fichiers absents).
 - En prod, aucune énigme du jour : une seule énigme en base, en brouillon (contenu à publier).
 - Dans la liste des tournois du prof, « N participants » compte les parties, pas les élèves.
@@ -370,7 +371,11 @@ _Vérifié le 2026-12-08._
    `submit_riddle_attempt`, SECURITY DEFINER), refuse l'appel sans identité (`20261016100200`), exige le rôle `student` et une
    récompense théorique entre 0 et 1000. L'EXECUTE est retiré à `authenticated`
    (`20261016100700`) : un élève ne s'attribue plus la gidouille du jour de chaque type sans
-   jouer. La
+   jouer. Depuis `20261218233308` (L203), son corps vit dans `credit_daily_game_reward`, fonction
+   interne qu'aucun rôle d'API n'exécute (pas même le client service) : `record_game_reward` garde
+   la garde de l'appelant et l'appelle, `validate_riddle_attempt` (le prof valide une énigme à la
+   main) l'appelle aussi, pour la première victoire de l'élève sur cette énigme, avec le moment
+   de la réponse (`p_played_at`) : le jour compté est celui de la réponse. La
    date et la semaine sont celles du fuseau et de la `week_config` de l'école
    (`calculate_week_boundaries`).
 2. **La récompense théorique ne sert qu'au bonus hebdomadaire.** Chaque partie gagnée met à jour
@@ -575,7 +580,7 @@ _Vérifié le 2026-12-08 (section « L'école est la frontière sociale » enti�
 
 ## Comment étendre
 
-- **Nouveau jeu qui rapporte** : ajouter son type à la liste blanche de `record_game_reward`
+- **Nouveau jeu qui rapporte** : ajouter son type à la liste blanche de `credit_daily_game_reward`
   (migration), calculer la récompense théorique côté serveur (modèle :
   `src/lib/server/games/reward-2048.ts` + son test), appeler `record_game_reward` depuis la route
   de score **avec le client service**, l'ajouter au libellé de `award_weekly_best_bonuses`. Pour le classement : la liste

@@ -5,13 +5,13 @@
  * PATCH /api/bug-reports/batch - Batch update status (admin only)
  * DELETE /api/bug-reports/batch - Batch delete (admin only)
  *
- * AUTH: admin only
+ * AUTH: admin only (prof en mode administration compris, écart L178)
  */
 
 import { error } from '@sveltejs/kit';
 import { deleteBugReportWithScreenshot } from '#lib/server/bug-report-screenshots.ts';
 import type { RequestHandler } from './$types';
-import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import type { TablesUpdate } from '#lib/types/database.ts';
 import {
 	batchUpdateBugReportsSchema,
@@ -23,11 +23,7 @@ import {
 // =============================================================================
 
 export const PATCH: RequestHandler = async ({ request, locals }) => {
-	const { user, profile } = await requireAuth(locals);
-
-	if (profile.role !== 'admin') {
-		throw error(403, 'Seuls les administrateurs peuvent effectuer des opérations en lot');
-	}
+	const { supabase, adminUserId } = await requireAdmin(locals);
 
 	let body: unknown;
 	try {
@@ -55,7 +51,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 
 			// Rouvert (statut non résolu) : la résolution passée s'efface (écart L125).
 			if (needsResolvedBy) {
-				updateData.resolved_by = user.id;
+				updateData.resolved_by = adminUserId;
 				updateData.resolved_at = new Date().toISOString();
 			} else {
 				updateData.resolved_by = null;
@@ -64,7 +60,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 
 			// Zéro ligne touchée (rapport inconnu ou refus de la RLS) est un échec
 			// pour cet identifiant, pas un succès : le compte rendu doit le dire.
-			const { data: updatedRows, error: updateError } = await locals.supabase
+			const { data: updatedRows, error: updateError } = await supabase
 				.from('bug_reports')
 				.update(updateData)
 				.eq('id', reportId)
@@ -95,11 +91,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 // =============================================================================
 
 export const DELETE: RequestHandler = async ({ request, locals }) => {
-	const { profile } = await requireAuth(locals);
-
-	if (profile.role !== 'admin') {
-		throw error(403, 'Seuls les administrateurs peuvent effectuer des opérations en lot');
-	}
+	const { supabase } = await requireAdmin(locals);
 
 	let body: unknown;
 	try {
@@ -121,7 +113,7 @@ export const DELETE: RequestHandler = async ({ request, locals }) => {
 		try {
 			// Même règle que pour la mise à jour : zéro ligne = échec pour cet
 			// identifiant. La capture d'écran part avec le rapport (écart T25).
-			const outcome = await deleteBugReportWithScreenshot(locals.supabase, reportId);
+			const outcome = await deleteBugReportWithScreenshot(supabase, reportId);
 
 			if (outcome === 'deleted') {
 				deleted.push(reportId);

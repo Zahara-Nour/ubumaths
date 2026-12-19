@@ -1380,6 +1380,12 @@ authenticated` ne part qu'après le `deploy:prod` qui livre la route (sinon la p
   entre les deux). Exemple : `submit_riddle_attempt`, `record_game_reward`,
   `upsert_mathemo_score` (`20261016100700`, après v0.25.0). Un appel imbriqué par une autre
   fonction DEFINER garde son droit (droits du propriétaire).
+- **Fonction interne, sans garde d'appelant** : quand deux appelants aux gardes différentes
+  partagent un même cœur, ce cœur vit dans une fonction qu'**aucun** rôle d'API n'exécute
+  (`REVOKE ALL … FROM PUBLIC, anon, authenticated, service_role` : Supabase donne EXECUTE aux trois
+  sur toute fonction neuve), et chaque appelant garde sa garde. Exemple : `credit_daily_game_reward`
+  (`20261218233308`, L203), appelée par `record_game_reward` (client service ou l'élève) et
+  `validate_riddle_attempt` (prof).
 - **`search_path` terminé par `pg_temp`**.
 - **Garde-fou** : toute fonction DEFINER non-trigger exécutable par `authenticated` ou `anon` doit
   figurer, avec la garde **lue** dans son corps, dans

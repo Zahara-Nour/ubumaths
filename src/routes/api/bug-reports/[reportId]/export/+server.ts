@@ -4,14 +4,14 @@
  *
  * GET /api/bug-reports/[reportId]/export - Export bug report for Claude Code
  *
- * AUTH: Admin only
+ * AUTH: Admin only (prof en mode administration compris, écart L178)
  *
  * Returns: Markdown formatted bug report optimized for Claude Code debugging
  */
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { generateClaudeCodeExport } from '#lib/server/bug-report-export.ts';
 import { attachReportErrors } from '#lib/server/bug-report-errors.ts';
 import {
@@ -26,11 +26,7 @@ const logger = createServerLogger('api/bug-reports/[reportId]/export/+server');
 const reportIdSchema = z.string().uuid('ID de rapport invalide');
 
 export const GET: RequestHandler = async ({ params, locals }) => {
-	const { profile } = await requireAuth(locals);
-
-	if (profile.role !== 'admin') {
-		throw error(403, 'Seuls les administrateurs peuvent exporter des rapports');
-	}
+	const { supabase } = await requireAdmin(locals);
 
 	// Validate report ID
 	const idValidation = reportIdSchema.safeParse(params.reportId);
@@ -40,7 +36,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
 	try {
 		// Fetch the complete report with author info
-		const { data: report, error: fetchError } = await locals.supabase
+		const { data: report, error: fetchError } = await supabase
 			.from('bug_reports')
 			.select(
 				`
@@ -66,10 +62,10 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
 		// Sign the screenshot URL with a longer TTL so the exported markdown link
 		// stays openable after download (private bucket).
-		await signBugReportScreenshot(locals.supabase, report, EXPORT_SIGNED_URL_TTL);
+		await signBugReportScreenshot(supabase, report, EXPORT_SIGNED_URL_TTL);
 
 		// Erreurs de l'auteur avant le signalement : lues ici, réservées à l'admin.
-		await attachReportErrors(locals.supabase, [report]);
+		await attachReportErrors(supabase, [report]);
 
 		// Generate the export
 		const exportData = generateClaudeCodeExport(report);

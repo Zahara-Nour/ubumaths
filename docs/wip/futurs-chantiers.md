@@ -32,6 +32,10 @@
   [aujourd-hui](../archive/wip/aujourd-hui-progress.md).
 - **Indices et rappels du Palotin** (2026-11-11) : indices pendant une question, rappels (devoirs à
   rendre, révisions dues). Ouvrable. Journal : [palotins](../archive/palotins-progress.md).
+- **Tenues des Palotins** (2026-12-19, lot d'écarts `morts-2`, M63) : la table `buddy_skins` (18
+  emplacements en prod, 6 par Palotin, de « Base » à « Royal », débloqués par niveau ; images jamais
+  faites) et la colonne `student_buddies.equipped_skin_id` sont gardées par décision de David pour
+  de futures tenues. Aucun code ne les lit. Contexte : `docs/systeme/buddy-palotins.md`.
 - **Répliques écrites des Palotins, jamais jouées** (2026-12-19, lot d'écarts `morts-2`, M78) : les
   10 anecdotes par Palotin (`buddyAnecdotes`, `src/lib/config/buddy-messages.ts`), par exemple une au
   passage d'un Tour de panse ; les répliques de présentation au-delà de la première (`onboarding`,
