@@ -10,6 +10,60 @@ verifie: 2026-12-08
 > dizaine de bugs apparemment sans rapport. À lire avant d'écrire du code qui
 > lit ou écrit sous RLS, et avant de retirer une policy.
 
+## En clair
+
+### Ce que ça fait
+
+La base de données a ses propres règles d'accès (la « RLS ») : un élève ne voit que ce qu'il a le
+droit de voir. Le piège : quand une règle **refuse**, la base ne dit pas « interdit », elle
+répond comme s'il n'y avait **rien**. Le code croit alors que tout s'est bien passé. Cette doc
+raconte les formes que prend ce piège, toutes rencontrées le même jour (2026-09-15, une dizaine de
+bugs pour une seule cause), et comment s'en protéger.
+
+Exemple : l'écran d'administration annonçait « amitié supprimée » pour une amitié signalée entre
+deux élèves mineurs. En réalité, rien n'était supprimé : la règle ne prévoyait que le prof, pas
+l'admin, et la base avait refusé en silence. Depuis, l'écran compte les lignes réellement
+supprimées, et zéro ligne affiche une erreur.
+
+### Comment s'en servir
+
+**David** :
+
+- tranche, avant toute règle d'accès ajoutée ou retirée, la question « qui pourra lire quoi
+  qu'il ne pouvait pas lire avant ? », ou en miroir « qui ne pourra plus lire ce qu'il lisait ? ».
+
+**Claude** :
+
+- lit cette doc avant d'écrire du code qui lit ou écrit des données d'élèves, et avant de
+  retirer une règle ;
+- fait relire à chaque écriture le nombre de lignes touchées, et compare une lecture à ce qu'il
+  attendait ;
+- pour une règle qui laisse un élève modifier ses lignes, se demande **quelles colonnes** il
+  doit pouvoir changer, et protège les autres par un garde-fou en base ;
+- pour toute fonction qui passe outre les règles, vérifie qu'elle contrôle qui l'appelle : un
+  test le réclame d'office.
+
+### Les décisions et pourquoi
+
+- **Zéro ligne n'est pas une réponse neutre** : un bug qui fait une erreur se corrige le jour
+  même ; un bug qui rend une liste vide survit des mois.
+- **Chercher qui refait une vérification, pas seulement qui l'appelle** : trois endroits
+  refaisaient à la main la vérification « cet élève est dans la classe », sans écarter les
+  élèves archivés.
+- **Retirer une règle est aussi risqué qu'en ajouter une** : une règle qui semblait en trop sur
+  les cartes de révision était la seule à permettre deux usages normaux (David, 2026-09-28) ;
+  elle a été resserrée sans être supprimée, une fois le code changé (2026-10-03).
+- **Un garde-fou automatique plutôt qu'une relecture** : le test des fonctions qui passent outre
+  les règles bloque la PR tant qu'une nouvelle fonction n'a pas été vérifiée.
+
+### Ce qu'on pourrait améliorer
+
+- **Le contrôle des colonnes** n'a été posé que sur trois tables (messages, participants des
+  conversations, signalements de bugs) : d'autres tables d'élèves peuvent avoir le même trou.
+- **Les lectures** n'ont pas de garde générale : chaque endroit doit penser à comparer ce qu'il
+  reçoit à ce qu'il attendait.
+- **Une durée annoncée** (le garde-fou en moins d'une seconde) n'a pas été vérifiée.
+
 ## La règle en une phrase
 
 **Une opération refusée par la RLS ne rend PAS d'erreur. Elle rend zéro ligne.**
