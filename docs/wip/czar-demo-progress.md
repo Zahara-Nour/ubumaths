@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-19 ; rien codé.
-- **Prochaine action** : tests d'abord (simulateur pur des élèves imaginaires), puis extraire la
-  logique de son du tableau dans un module partagé, puis la page `/dev/czar-demo`.
+- **État** : tout codé et commité sur `feat/czar-demo` (simulateur, son partagé, page
+  `/dev/czar-demo`, tests, doc) ; check, lint:fast, cliquet, `czar.spec.ts` et
+  `czar-demo.spec.ts` verts. Non poussé. Revue lancée avant un `/clear` : son résultat est perdu.
+- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `origin/main...HEAD`,
+  traiter, pousser, ouvrir la PR, `pnpm pr:merger <n>`. Serveur 5176 + `pnpm lien` (port 8446)
+  ouverts : les arrêter au merge.
 - **En attente de David** : rien.
 - **Pièges** : le vrai tableau (`src/routes/(protected)/dashboard/teacher/czar/[id]/+page.svelte`)
   ne doit pas changer de comportement : rejouer `e2e/verifs/czar.spec.ts` par son chemin
   (`pnpm exec playwright test -c playwright.verifs.config.ts e2e/verifs/czar.spec.ts --project=ordi-chrome`) ;
-  `pnpm test:verifs czar` lance toute la suite. Sons et effets : chantier `czar-son`
-  ([journal](../archive/czar-son-progress.md)), doc `docs/systeme/bataille-czar.md`
-  § Ambiance sonore et effets.
+  idem `e2e/verifs/czar-demo.spec.ts`. Un clic Playwright avant l'hydratation se perd (réglage
+  « 1 min » ignoré) : le test reclique jusqu'à `aria-pressed`.
 - **Worktree** : `../ubumaths-wt-czar-demo`, branche `feat/czar-demo`.
 
 ## Phase 0 (validée par David le 2026-12-19)
@@ -37,4 +39,11 @@ fictifs côté serveur, écartée pour l'instant : données d'élèves, serveur,
 
 ## Fait
 
-(rien encore)
+- `src/lib/czar/demo.ts` (simulateur pur, `demo.test.ts`) ; `src/lib/czar/czar-board-sound.ts`
+  (son du tableau partagé, `czar-board-sound.test.ts`) ; vrai tableau branché dessus, sans
+  changement de comportement (`czar.spec.ts` vert, sons compris).
+- `/dev/czar-demo` (+ carte dans `/dev`) ; `CzarEnd` : prop `actions` (« Rejouer »). Code affiché
+  `DEMO`, impossible pour une vraie bataille (« O » hors alphabet).
+- `e2e/verifs/czar-demo.spec.ts` : victoire accélérée, sablier vide (tic-tac, ricanement), arrêt,
+  aucune requête `/api/czar`. Espion des sons sorti dans `e2e/verifs/helpers/sons-czar.ts`.
+- Doc : `docs/systeme/bataille-czar.md` § Démonstration sans élèves ; `utilitaires-et-demos.md`.
