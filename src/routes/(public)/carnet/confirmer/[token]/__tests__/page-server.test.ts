@@ -136,3 +136,14 @@ describe('refuse', () => {
 		expect((await issue(actions.refuse(ev))).status).toBe(410);
 	});
 });
+
+describe('plafond par IP en IPv6 (L152)', () => {
+	it('compte l’abonné par son préfixe /64, pas par son adresse exacte', async () => {
+		confirm.mockResolvedValue({ linkSent: true });
+		const { ev } = evenement<ActionEvent>(JETON);
+		(ev as unknown as { getClientAddress: () => string }).getClientAddress = () =>
+			'2001:db8:1:2:aaaa::7';
+		await issue(actions.confirm(ev));
+		expect(rateLimit).toHaveBeenCalledWith('carnet-confirm:2001:db8:1:2', 10, 60_000);
+	});
+});

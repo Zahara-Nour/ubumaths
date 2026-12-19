@@ -15,6 +15,7 @@
 
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
 	isMeasuredRoute,
@@ -77,31 +78,6 @@ export function keepValidSamples(
 		kept.push({ route, metric, value });
 	}
 	return kept;
-}
-
-/**
- * Ce qui compte pour un visiteur dans le compteur de débit : l'adresse IPv4 entière,
- * ou le préfixe /64 d'une adresse IPv6 (un abonné dispose de tout un /64 : compter
- * par adresse ne limiterait rien).
- */
-export function rateLimitSubject(clientAddress: string): string {
-	const address = clientAddress.toLowerCase();
-	const mapped = address.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-	if (mapped) return mapped[1];
-	if (!address.includes(':')) return address;
-
-	const [head, tail] = address.split('::');
-	const headGroups = head ? head.split(':') : [];
-	const tailGroups = tail ? tail.split(':') : [];
-	const missing = Math.max(8 - headGroups.length - tailGroups.length, 0);
-	const groups =
-		tail === undefined
-			? headGroups
-			: [...headGroups, ...Array<string>(missing).fill('0'), ...tailGroups];
-	return groups
-		.slice(0, 4)
-		.map((group) => group.replace(/^0+(?=.)/, ''))
-		.join(':');
 }
 
 /**

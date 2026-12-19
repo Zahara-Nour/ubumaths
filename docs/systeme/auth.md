@@ -181,8 +181,6 @@ qu'il se déconnecte.
   recherche de la page des utilisateurs (écart V320).
 - Un mot de passe provisoire peut être posé, par un appel direct, à un compte en attente ou refusé
   (écart L212) ; le bouton, lui, ne le propose qu'aux comptes approuvés.
-- Les plafonds par réseau se contournent en IPv6, où un abonné change d'adresse à volonté (écart
-  L152, chantier à part décidé le 2026-12-08).
 - **Reporté** (2026-10-22) : l'élève qui s'inscrit seul donnerait lui-même l'adresse de son parent,
   le lien d'accord partant après l'approbation du prof. Aujourd'hui, c'est le prof qui saisit cette
   adresse.

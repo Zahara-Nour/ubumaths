@@ -375,8 +375,8 @@ imbriqué : 400, pas 500), `lireCorpsJson` (lecture du flux arrêtée au plafond
   par l'élève et l'essai) ; élève, admin 403 ; exercice qu'il ne possède pas 404.
 - `GET /api/blockly-exercises/[id]` : 404 si la RLS ne rend pas l'exercice ; l'auteur reçoit
   solution et configuration, les autres `configurationPublique`, sans `author_id`.
-- `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne ou
-  adresse), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Sur un exercice
+- `POST /api/blockly-exercises/[id]/verifier` : ouvert sans compte, 20 par minute (personne, ou
+  adresse sans compte : préfixe /64 en IPv6, `rateLimitSubject`), corps ≤ 121 000 octets ; rend `{ verdict }` de `verifierExercice`. Sur un exercice
   **donné** à l'élève connecté, c'est un **essai**, avec ou sans `affectationId` (§ Affectations
   et essais) ; sinon, rien n'est enregistré.
 - **Taille du verdict bornée** : la console d'un lancement garde au plus 1 000 lignes et

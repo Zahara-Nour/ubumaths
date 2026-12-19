@@ -8,15 +8,15 @@ import type { RequestHandler } from './$types';
 import { logError, getUserContext, type LogErrorData } from '#lib/server/errorMonitoring.ts';
 import { logErrorSchema } from '#lib/server/validation/errors.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/errors/log/+server');
 
 export const POST: RequestHandler = async ({ request, locals, getClientAddress }) => {
 	try {
-		// ✅ SECURITY: Rate limit by IP to prevent DoS
-		const clientIp = getClientAddress();
-		await rateLimit(`error-log:${clientIp}`, 20, 60000); // 20 errors per minute per IP
+		// ✅ SECURITY: Rate limit by IP to prevent DoS (IPv6 : par préfixe /64, L152)
+		await rateLimit(`error-log:${rateLimitSubject(getClientAddress())}`, 20, 60000); // 20 / min
 
 		// ✅ SECURITY: Validate input with Zod
 		// Corps illisible → null, que Zod refuse (400), au lieu d'une SyntaxError (500)

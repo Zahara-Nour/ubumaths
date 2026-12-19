@@ -51,6 +51,7 @@ import {
 	checkElevationRateLimitByEmail,
 	checkChildSignupRateLimitByClass,
 	checkClassSignupLinkRateLimitByIP,
+	checkPasswordResetRateLimitByIP,
 	checkEndpointRateLimit
 } from '../rateLimiter';
 
@@ -530,6 +531,46 @@ describe('Rate Limiter (Database-backed)', () => {
 			const ipv6 = '2001:0db8:85a3:0000:0000:8a2e:0370:7334';
 			const result = await checkLoginRateLimitByIP(ipv6);
 			expect(result.allowed).toBe(true);
+		});
+	});
+
+	// L152 : en IPv6, un abonné change d'adresse à volonté dans son /64. Compté par adresse
+	// exacte, il contournait tous les plafonds par IP.
+	describe('IPv6 : un abonné (/64) partage un seul compteur (L152)', () => {
+		const PLAFONDS_PAR_IP = [
+			['connexion', checkLoginRateLimitByIP],
+			['connexion Google', checkOAuthRateLimitByIP],
+			['élévation admin', checkElevationRateLimitByIP],
+			['inscription', checkSignupRateLimitByIP],
+			['lien d’inscription d’une classe', checkClassSignupLinkRateLimitByIP],
+			['mot de passe oublié', checkPasswordResetRateLimitByIP]
+		] as const;
+
+		it.each(PLAFONDS_PAR_IP)('%s : deux adresses du même /64 → un compteur', async (_, check) => {
+			await check('2001:db8:1:2:aaaa::1');
+			await check('2001:DB8:1:2:bbbb:0:0:9');
+			expect([...rateLimits.values()].map((r) => r.count)).toEqual([2]);
+			expect([...rateLimits.keys()][0]).toMatch(/:2001:db8:1:2$/);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : un autre /64 → un autre compteur', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:db8:1:3::1');
+			expect(rateLimits.size).toBe(2);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : IPv4 inchangée', async (_, check) => {
+			await check('203.0.113.7');
+			await check('::ffff:203.0.113.7');
+			expect([...rateLimits.keys()]).toHaveLength(1);
+			expect([...rateLimits.keys()][0]).toMatch(/:203\.0\.113\.7$/);
+		});
+
+		it('le plafond de l’élévation bloque un abonné qui change d’adresse', async () => {
+			for (let i = 1; i <= 5; i++) {
+				expect((await checkElevationRateLimitByIP(`2001:db8:1:2::${i}`)).allowed).toBe(true);
+			}
+			expect((await checkElevationRateLimitByIP('2001:db8:1:2::99')).allowed).toBe(false);
 		});
 	});
 

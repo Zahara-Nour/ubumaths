@@ -33,6 +33,7 @@ import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { config } from 'dotenv';
 
 // Load environment variables from .env file
@@ -362,7 +363,7 @@ export async function checkLoginRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open rather than blocking legitimate users
 	}
 
-	const key = `ratelimit:login:ip:${ip}`;
+	const key = `ratelimit:login:ip:${rateLimitSubject(ip)}`;
 	const result = await checkRateLimitWithMessage(
 		key,
 		LOGIN_IP_LIMIT,
@@ -505,7 +506,7 @@ export async function checkElevationRateLimitByIP(ip: string): Promise<RateLimit
 		return { allowed: false, message: ELEVATION_UNAVAILABLE_MESSAGE }; // Fermé (B8)
 	}
 
-	const key = `ratelimit:elevate:ip:${ip}`;
+	const key = `ratelimit:elevate:ip:${rateLimitSubject(ip)}`;
 	const result = await checkRateLimitWithMessage(
 		key,
 		5,
@@ -616,7 +617,7 @@ export async function checkSignupRateLimitByIP(ip: string): Promise<RateLimitRes
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:signup:${ip}`;
+	const key = `ratelimit:signup:${rateLimitSubject(ip)}`;
 	// Toute une classe (jusqu'à 35 élèves) s'inscrit en même temps depuis UNE adresse IP
 	// d'établissement, avec des envois ratés (code de classe mal tapé, nouvel essai) : la
 	// limite par IP est large. L'abus reste borné par la limite par adresse
@@ -752,7 +753,7 @@ export async function checkClassSignupLinkRateLimitByIP(ip: string): Promise<Rat
 		return { allowed: false, message };
 	}
 
-	const key = `ratelimit:signup-link:${ip}`;
+	const key = `ratelimit:signup-link:${rateLimitSubject(ip)}`;
 	const result = await checkRateLimitWithMessage(key, 200, 3600, message, true);
 
 	if (!result.allowed) {
@@ -843,7 +844,7 @@ export async function checkPasswordResetRateLimitByIP(ip: string): Promise<RateL
 	if (!ip) {
 		return { allowed: true }; // Fail open
 	}
-	const key = `ratelimit:pwreset:ip:${ip}`;
+	const key = `ratelimit:pwreset:ip:${rateLimitSubject(ip)}`;
 	const result = await checkRateLimitWithMessage(
 		key,
 		20,
@@ -920,7 +921,7 @@ export async function checkOAuthRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:oauth:${ip}`;
+	const key = `ratelimit:oauth:${rateLimitSubject(ip)}`;
 	const result = await checkRateLimitWithMessage(
 		key,
 		100, // High limit for shared school networks

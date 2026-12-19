@@ -18,6 +18,7 @@ import {
 	setParentEmailsStopped
 } from '#lib/server/carnet/carnet.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 
 // Constantes
 
@@ -30,7 +31,7 @@ const MAX_PER_MINUTE = 30;
 async function guardedToken(event: Pick<RequestEvent, 'params' | 'getClientAddress'>) {
 	const parsed = carnetTokenSchema.safeParse(event.params.token);
 	if (!parsed.success) throw error(404, INVALID_CARNET_LINK);
-	await rateLimit(`carnet:${event.getClientAddress()}`, MAX_PER_MINUTE, 60_000);
+	await rateLimit(`carnet:${rateLimitSubject(event.getClientAddress())}`, MAX_PER_MINUTE, 60_000);
 	return parsed.data;
 }
 

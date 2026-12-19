@@ -17,6 +17,7 @@ import type { Actions, PageServerLoad, RequestEvent } from './$types';
 import { carnetTokenSchema, refuseParentContact } from '#lib/server/carnet/carnet.ts';
 import { confirmContactAndSendLink } from '#lib/server/carnet/envois.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 
 // Constantes
 
@@ -29,7 +30,11 @@ const MAX_PER_MINUTE = 10;
 async function guardedToken(event: Pick<RequestEvent, 'params' | 'getClientAddress'>) {
 	const parsed = carnetTokenSchema.safeParse(event.params.token);
 	if (!parsed.success) return null;
-	await rateLimit(`carnet-confirm:${event.getClientAddress()}`, MAX_PER_MINUTE, 60_000);
+	await rateLimit(
+		`carnet-confirm:${rateLimitSubject(event.getClientAddress())}`,
+		MAX_PER_MINUTE,
+		60_000
+	);
 	return parsed.data;
 }
 
