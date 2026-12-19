@@ -68,7 +68,7 @@ describe('enregistrerReussite', () => {
 			{ service: client, studentId: ELEVE, schoolId: ECOLE, maintenant: MAINTENANT },
 			{ partie, rayees: solution(partie) }
 		);
-		expect(r).toEqual({ gidouilles: 1, compte_du_jour_nouveau: null });
+		expect(r).toEqual({ recompense: 'versee', compte_du_jour_nouveau: null });
 		expect(rpc).toHaveBeenCalledWith(
 			'record_game_reward',
 			expect.objectContaining({
@@ -88,7 +88,7 @@ describe('enregistrerReussite', () => {
 			{ service: client, studentId: ELEVE, schoolId: ECOLE, maintenant: MAINTENANT },
 			{ partie, rayees: solution(partie) }
 		);
-		expect(r).toEqual({ gidouilles: 1, compte_du_jour_nouveau: true });
+		expect(r).toEqual({ recompense: 'versee', compte_du_jour_nouveau: true });
 		expect(upsert).toHaveBeenCalledWith(
 			{ student_id: ELEVE, played_on: '2026-12-19' },
 			{ onConflict: 'student_id,played_on', ignoreDuplicates: true }
@@ -102,7 +102,7 @@ describe('enregistrerReussite', () => {
 			{ service: client, studentId: ELEVE, schoolId: ECOLE, maintenant: MAINTENANT },
 			{ partie, rayees: solution(partie) }
 		);
-		expect(r).toEqual({ gidouilles: 0, compte_du_jour_nouveau: false });
+		expect(r).toEqual({ recompense: 'deja_gagnee', compte_du_jour_nouveau: false });
 	});
 
 	it('Compte d’hier rendu après minuit : refusé, rien d’écrit', async () => {
@@ -150,7 +150,7 @@ describe('enregistrerReussite', () => {
 			{ service: client, studentId: ELEVE, schoolId: null, maintenant: MAINTENANT },
 			{ partie, rayees: solution(partie) }
 		);
-		expect(r.gidouilles).toBeNull();
+		expect(r.recompense).toBe('sans_ecole');
 		expect(rpc).not.toHaveBeenCalled();
 	});
 
@@ -161,6 +161,6 @@ describe('enregistrerReussite', () => {
 			{ service: client, studentId: ELEVE, schoolId: ECOLE, maintenant: MAINTENANT },
 			{ partie, rayees: solution(partie) }
 		);
-		expect(r.gidouilles).toBeNull();
+		expect(r.recompense).toBe('echec');
 	});
 });

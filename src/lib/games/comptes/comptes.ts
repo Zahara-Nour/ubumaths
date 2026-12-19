@@ -141,7 +141,11 @@ export function graineDuJour(date: string): number | null {
 	return Number(date.replaceAll('-', ''));
 }
 
-/** La date du jour à Paris, `AAAA-MM-JJ` : le Compte du jour change à minuit, heure de Paris */
+/**
+ * La date du jour à Paris, `AAAA-MM-JJ` : le Compte du jour change à minuit, heure de Paris.
+ * La gidouille du jour, elle, se compte dans le fuseau de l'école (`credit_daily_game_reward`) :
+ * pour une école hors de l'heure de Paris, les deux jours peuvent différer autour de minuit.
+ */
 export function dateDuJour(maintenant: Date = new Date()): string {
 	// fr-CA écrit les dates en AAAA-MM-JJ
 	return new Intl.DateTimeFormat('fr-CA', {

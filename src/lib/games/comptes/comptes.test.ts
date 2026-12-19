@@ -81,6 +81,10 @@ describe('registre libre', () => {
 		expect(grilleDe({ kind: 'libre', graine: 1.5 })).toBeNull();
 		expect(grilleDe({ kind: 'libre', graine: 2 ** 31 })).toBeNull();
 	});
+
+	it('la plus grande graine admise donne une grille', () => {
+		expect(grilleDe({ kind: 'libre', graine: 2_147_483_647 })).not.toBeNull();
+	});
 });
 
 describe('Compte du jour', () => {
@@ -103,6 +107,13 @@ describe('Compte du jour', () => {
 		expect(dateDuJour(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');
 		expect(dateDuJour(new Date('2026-07-14T21:30:00Z'))).toBe('2026-07-14');
 		expect(dateDuJour(new Date('2026-07-14T22:30:00Z'))).toBe('2026-07-15');
+		// Changements d'heure : 29 mars et 25 octobre 2026
+		expect(dateDuJour(new Date('2026-03-28T23:30:00Z'))).toBe('2026-03-29');
+		expect(dateDuJour(new Date('2026-03-29T21:30:00Z'))).toBe('2026-03-29');
+		expect(dateDuJour(new Date('2026-03-29T22:30:00Z'))).toBe('2026-03-30');
+		expect(dateDuJour(new Date('2026-10-24T22:30:00Z'))).toBe('2026-10-25');
+		expect(dateDuJour(new Date('2026-10-25T22:30:00Z'))).toBe('2026-10-25');
+		expect(dateDuJour(new Date('2026-10-25T23:30:00Z'))).toBe('2026-10-26');
 	});
 });
 

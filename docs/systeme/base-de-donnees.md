@@ -1247,7 +1247,10 @@ du journal et du message de fin de semaine). `comptes_daily_wins` garde les Comp
 réussis (élève, `played_on` = date de Paris, une ligne par jour) : lisible par **l'élève seul**
 (policy SELECT sur `auth.uid()`), écrite par le serveur seul (client service, aucune policy
 d'écriture, `authenticated` en SELECT seul, `anon` sans droit), cascade depuis `profiles`, dans
-l'export RGPD. Test : `tests/integration/comptes-mere-ubu.test.ts`.
+l'export RGPD. La même migration ferme une course de `credit_daily_game_reward` (tous les jeux) :
+verrou consultatif par élève, jeu et jour avant de chercher la première victoire du jour. Le
+classement se lit, comme celui des énigmes, par tout compte connecté de l'école (prof compris).
+Test : `tests/integration/comptes-mere-ubu.test.ts`.
 `student_last_visits` (migration `20261021210000`) garde le jour UTC du dernier passage de l'élève
 (dernière page vue hors API, `studentPresenceHandle`) et, depuis la migration `20261022100000`, le
 jour du retour à fêter (`welcome_back_on`), pour le Palotin triste après une longue absence. Lisible

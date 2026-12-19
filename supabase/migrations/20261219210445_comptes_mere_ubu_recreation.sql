@@ -21,11 +21,16 @@
 --     réussi ce mois-ci, le prénom et leur nombre (rang, prénom, nombre, `is_me` : ni
 --     identifiant ni date) ;
 --   - personne d'une autre école ; anon : rien ; ni prof ni admin de plus que pour les
---     énigmes (aucune policy de lecture pour eux).
+--     énigmes : aucune policy de lecture de la table pour eux ; le classement, comme
+--     `riddle_school_leaderboard`, se lit par tout compte connecté rattaché à l'école
+--     (`my_school()`), prof compris.
 -- Prouvé par tests/integration/comptes-mere-ubu.test.ts.
 --
--- Additive : une table neuve, une fonction neuve, trois fonctions réécrites (une ligne de
--- plus chacune), deux contraintes CHECK élargies ; aucune donnée touchée.
+-- Correctif en passant : course sur la « première victoire du jour » de
+-- `credit_daily_game_reward` (tous les jeux), fermée par un verrou consultatif.
+--
+-- Additive : une table neuve, une fonction neuve, trois fonctions réécrites, deux
+-- contraintes CHECK élargies ; aucune donnée touchée.
 --
 -- Rollback :
 --   1. DROP FUNCTION public.comptes_school_leaderboard(integer);
@@ -51,7 +56,9 @@ ALTER TABLE public.weekly_best_rewards
   ADD CONSTRAINT weekly_best_rewards_best_reward_game_type_check
     CHECK (best_reward_game_type = ANY (ARRAY['minesweeper', 'riddle', '2048', 'mathemo', 'comptes']));
 
--- Copie de 20261218233308, liste blanche élargie à `comptes` (seul changement)
+-- Copie de 20261218233308 ; deux changements : liste blanche élargie à `comptes`, et un
+-- verrou par élève, jeu et jour contre la course sur la première victoire du jour (vaut
+-- pour tous les jeux : démineur, énigmes, 2048, Mathémo)
 CREATE OR REPLACE FUNCTION public.credit_daily_game_reward(
   p_student_id uuid,
   p_game_type text,
@@ -118,6 +125,15 @@ BEGIN
   SELECT w.week_start, w.week_end
   INTO v_week_start, v_week_end
   FROM calculate_week_boundaries(v_game_date, COALESCE(v_first_day, 1)) w;
+
+  -- Un appel à la fois par élève, jeu et jour : sans lui, des appels simultanés lisaient
+  -- tous « aucune victoire aujourd'hui » (le FOR UPDATE ci-dessous ne verrouille rien
+  -- quand aucune ligne n'existe encore) et versaient chacun leur gidouille (audit du
+  -- 2026-12-19 : 12 appels simultanés, 12 gidouilles). Verrou relâché à la fin de la
+  -- transaction.
+  PERFORM pg_advisory_xact_lock(
+    hashtextextended(p_student_id::text || ':' || p_game_type || ':' || v_game_date::text, 0)
+  );
 
   -- Première victoire du jour POUR CE JEU ? (verrou sur les lignes du jour)
   SELECT NOT EXISTS (

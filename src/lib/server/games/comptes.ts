@@ -39,9 +39,17 @@ export interface ComptesDeps {
 	maintenant?: Date;
 }
 
+/**
+ * Ce qu'il est advenu de la gidouille du jour :
+ * - `versee` : première grille réussie du jour, 1 gidouille ;
+ * - `deja_gagnee` : la gidouille du jour des Comptes est déjà gagnée ;
+ * - `sans_ecole` : élève sans école, pas de fuseau pour compter le jour, rien versé ;
+ * - `echec` : la récompense n'a pas pu s'écrire (la grille reste réussie ; renvoyer est sûr)
+ */
+export type ComptesRecompense = 'versee' | 'deja_gagnee' | 'sans_ecole' | 'echec';
+
 export interface ComptesResultat {
-	/** Gidouille du jour versée (0 ou 1) ; null si rien n'a été versé ni compté */
-	gidouilles: number | null;
+	recompense: ComptesRecompense;
 	/** Compte du jour : réussi pour la première fois (true), déjà réussi (false) ; null hors Compte du jour */
 	compte_du_jour_nouveau: boolean | null;
 }
@@ -89,7 +97,7 @@ export async function enregistrerReussite(
 	}
 
 	if (deps.schoolId === null) {
-		return { gidouilles: null, compte_du_jour_nouveau: compteDuJourNouveau };
+		return { recompense: 'sans_ecole', compte_du_jour_nouveau: compteDuJourNouveau };
 	}
 
 	const { data: recompense, error: erreurRecompense } = await deps.service.rpc(
@@ -103,13 +111,14 @@ export async function enregistrerReussite(
 		}
 	);
 	if (erreurRecompense) {
-		// La grille reste réussie ; la page dit « Gidouille non enregistrée »
+		// La grille reste réussie ; la page dit « Gidouille non enregistrée » et propose de
+		// renvoyer (le Compte du jour est déjà gardé, sans doublon possible)
 		logger.error('Récompense des Comptes non enregistrée :', erreurRecompense);
-		return { gidouilles: null, compte_du_jour_nouveau: compteDuJourNouveau };
+		return { recompense: 'echec', compte_du_jour_nouveau: compteDuJourNouveau };
 	}
 	const versee = Array.isArray(recompense) ? recompense[0]?.actual_reward : undefined;
 	return {
-		gidouilles: typeof versee === 'number' ? versee : 0,
+		recompense: typeof versee === 'number' && versee > 0 ? 'versee' : 'deja_gagnee',
 		compte_du_jour_nouveau: compteDuJourNouveau
 	};
 }

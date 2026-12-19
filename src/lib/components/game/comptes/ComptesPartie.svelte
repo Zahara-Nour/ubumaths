@@ -33,19 +33,24 @@
 		titre: string;
 		/** Élève avec consentement : la réussite part au serveur */
 		envoyer: boolean;
+		/** Grille juste dans le navigateur (avancement de la campagne) */
 		onreussite?: () => void;
-		/** Le Compte rendu était celui d'hier (409) */
+		/** Réussite enregistrée par le serveur (Compte du jour gardé) */
+		onenregistre?: () => void;
+		/** Le Compte rendu était celui d'hier (409) : la page l'annonce et charge celui du jour */
 		onperime?: () => void;
 	}
+
+	/** Réponse du serveur : ce qu'il est advenu de la gidouille du jour */
+	type Recompense = 'versee' | 'deja_gagnee' | 'sans_ecole';
 
 	type Envoi =
 		| { etat: 'aucun' }
 		| { etat: 'en-cours' }
-		| { etat: 'fait'; gidouilles: number | null }
-		| { etat: 'perime' }
+		| { etat: 'fait'; recompense: Recompense }
 		| { etat: 'echec' };
 
-	let { partie, titre, envoyer, onreussite, onperime }: Props = $props();
+	let { partie, titre, envoyer, onreussite, onenregistre, onperime }: Props = $props();
 
 	// =========================================================================
 	// Variables
@@ -97,7 +102,7 @@
 				body: JSON.stringify({ partie, rayees })
 			});
 			if (reponse.status === 409) {
-				envoi = { etat: 'perime' };
+				envoi = { etat: 'aucun' };
 				onperime?.();
 				return;
 			}
@@ -106,14 +111,14 @@
 				return;
 			}
 			const data: unknown = await reponse.json();
-			const gidouilles =
-				typeof data === 'object' &&
-				data !== null &&
-				'gidouilles' in data &&
-				typeof data.gidouilles === 'number'
-					? data.gidouilles
-					: null;
-			envoi = { etat: 'fait', gidouilles };
+			const recompense =
+				typeof data === 'object' && data !== null && 'recompense' in data ? data.recompense : null;
+			// La réussite est gardée même si la gidouille ne l'est pas (`echec` : renvoyer est sûr)
+			onenregistre?.();
+			envoi =
+				recompense === 'versee' || recompense === 'deja_gagnee' || recompense === 'sans_ecole'
+					? { etat: 'fait', recompense }
+					: { etat: 'echec' };
 		} catch {
 			envoi = { etat: 'echec' };
 		}
@@ -161,12 +166,14 @@
 				</p>
 				{#if envoi.etat === 'en-cours'}
 					<p class="text-muted-foreground">Mère Ubu vérifie les comptes…</p>
-				{:else if envoi.etat === 'fait' && envoi.gidouilles === 1}
+				{:else if envoi.etat === 'fait' && envoi.recompense === 'versee'}
 					<p class="text-foreground">+1 gidouille : ta première grille du jour.</p>
-				{:else if envoi.etat === 'fait' && envoi.gidouilles === 0}
+				{:else if envoi.etat === 'fait' && envoi.recompense === 'deja_gagnee'}
 					<p class="text-muted-foreground">Ta gidouille du jour est déjà gagnée.</p>
-				{:else if envoi.etat === 'perime'}
-					<p class="text-foreground">Ce Compte était celui d’hier : voici celui du jour.</p>
+				{:else if envoi.etat === 'fait' && envoi.recompense === 'sans_ecole'}
+					<p class="text-muted-foreground">
+						Les gidouilles se gagnent quand tu es inscrit dans une école.
+					</p>
 				{:else if envoi.etat === 'echec'}
 					<p class="text-destructive">Gidouille non enregistrée, réessaie plus tard.</p>
 					<Button variant="outline" size="sm" onclick={envoyerReussite}>Réessayer</Button>

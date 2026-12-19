@@ -139,6 +139,8 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Game milestone awards (student_achievements RLS only allows service_role inserts)
 	'/api/games/2048/scores',
 	'/api/games/mathemo/scores',
+	// Comptes de Mère Ubu : Comptes du jour et récompense, après rejugement de la grille
+	'/api/games/comptes',
 	// Cartes VIP (Q131-Q137) : attribution, défausse, restitution, verrous et
 	// traduction d'instances réservés au serveur, appelés APRÈS les contrôles
 	// des routes (exchange, choose, marché)

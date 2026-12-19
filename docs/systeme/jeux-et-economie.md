@@ -480,7 +480,11 @@ _Vérifié le 2026-12-19._
 
 ### Gidouilles : sources et plafonds
 
-1. **Une gidouille par jour et par type de jeu.** `record_game_reward` (baseline) n'accepte que
+1. **Une gidouille par jour et par type de jeu.** Depuis `20261219210445`, un verrou consultatif par élève, jeu et jour
+   (`pg_advisory_xact_lock`) sérialise les appels : avant, des appels simultanés lisaient tous
+   « pas encore de victoire aujourd'hui » et versaient chacun leur gidouille (audit du
+   2026-12-19 : 12 appels, 12 gidouilles ; preuve `tests/integration/comptes-mere-ubu.test.ts`).
+   `record_game_reward` (baseline) n'accepte que
    `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
@@ -510,7 +514,11 @@ _Vérifié le 2026-12-19._
    - **Comptes de Mère Ubu** : `valeurDe` (`src/lib/games/comptes/comptes.ts`), fixe par
      partie : registres 1 à 3 → 1, 4 à 6 → 2, 7 à 9 → 4, 10 à 12 → 5, 13 à 15 et libre → 6,
      Compte du jour → 4. Versée seulement si la grille, retirée de sa graine par le serveur, est
-     juste avec les cases envoyées.
+     juste avec les cases envoyées. Route bornée à 20 grilles par minute et par élève
+     (`rateLimit`). Limite connue : l'avancement de la campagne vit dans le navigateur, le
+     serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
+     calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
+     bonus de la semaine).
    - **Mathémo** : `calculateMathemoTheoreticalReward`, base selon la longueur du mot
      (0,5 jusqu'à 4 lettres … 6 au-delà de 12) × efficacité (1,5 au 1ᵉʳ essai → 0,8 au dernier), bornée par `REWARD_MATHEMO_MIN` / `REWARD_MATHEMO_MAX`
      (0,3 / 8).

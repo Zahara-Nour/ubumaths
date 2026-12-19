@@ -49,14 +49,17 @@
 	let partie = $state<Partie>({ kind: 'registre', numero: 1 });
 	/** Change à chaque nouvelle grille, même partie : recrée la grille ({#key}) */
 	let tour = $state(0);
-	/** Compte du jour réussi pendant cette visite */
-	let compteReussiIci = $state(false);
+	/** Date du Compte du jour réussi (enregistré par le serveur) pendant cette visite */
+	let compteReussiLe = $state<string | null>(null);
+	/** Date du Compte rendu après minuit (409) : on annonce celui du jour */
+	let perimeLe = $state<string | null>(null);
 
 	let profile = $derived(page.data.profile);
 	let estEleve = $derived(profile?.role === 'student');
 	let peutGagner = $derived(estEleve && profile !== null && hasValidConsent(profile));
 	let compteDuJour = $derived<Partie>({ kind: 'jour', date: data.date });
-	let compteReussi = $derived(data.compteDuJourReussi || compteReussiIci);
+	let compteReussi = $derived(data.compteDuJourReussi || compteReussiLe === data.date);
+	let perime = $derived(perimeLe !== null && perimeLe !== data.date);
 	/** Le registre suivant est ouvert (ou c'est le registre libre qui suit) */
 	let suivantOuvert = $derived(
 		partie.kind !== 'registre' ||
@@ -109,6 +112,7 @@
 	}
 
 	async function comptePerime() {
+		perimeLe = data.date;
 		await invalidateAll();
 	}
 </script>
@@ -252,6 +256,11 @@
 				<p class="text-sm text-muted-foreground">
 					La même grille pour toute l’école, une nouvelle chaque jour.
 				</p>
+				{#if perime}
+					<p class="font-medium" role="status">
+						Ce Compte était celui d’hier : voici celui du jour.
+					</p>
+				{/if}
 				{#if compteReussi}
 					<p class="font-medium">Compte du jour réussi. Tu peux le rejouer.</p>
 				{/if}
@@ -260,7 +269,7 @@
 						partie={compteDuJour}
 						titre="Compte du jour"
 						envoyer={true}
-						onreussite={() => (compteReussiIci = true)}
+						onenregistre={() => (compteReussiLe = data.date)}
 						onperime={comptePerime}
 					/>
 				{/key}

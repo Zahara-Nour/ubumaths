@@ -11,9 +11,10 @@
  * (`#lib/server/games/comptes.ts`) avant de garder le Compte du jour et de verser la
  * gidouille du jour.
  *
- * RÉPONSE : `{ gidouilles, compte_du_jour_nouveau }`.
+ * RÉPONSE : `{ recompense: 'versee' | 'deja_gagnee' | 'sans_ecole' | 'echec',
+ * compte_du_jour_nouveau }`.
  *
- * ERREURS : 400 (corps invalide, `{ error: 'grille_inconnue' | 'grille_fausse' }`), 401, 403,
+ * ERREURS : 429 (plus de 20 grilles par minute), 400 (corps invalide, `{ error: 'grille_inconnue' | 'grille_fausse' }`), 401, 403,
  * 409 (`{ error: 'compte_perime' }` : le Compte d'hier rendu après minuit), 500.
  */
 
@@ -21,6 +22,7 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { requireConsent } from '#lib/server/middleware/consent.ts';
+import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
 	comptesReussiteResponseSchema,
@@ -35,6 +37,9 @@ const logger = createServerLogger('api/games/comptes/+server');
 export const POST: RequestHandler = async ({ request, locals }) => {
 	const { user, profile } = await requireRole(locals, 'student');
 	requireConsent(profile, 'play_games');
+	// Une grille se résout en quelques secondes au mieux : 20 par minute laisse jouer et
+	// borne les rejeux d'un même corps (chacun écrit une ligne de daily_game_rewards)
+	await rateLimit(`comptes:${user.id}`, 20, 60_000);
 
 	let body: unknown;
 	try {

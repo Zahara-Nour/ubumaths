@@ -25,9 +25,12 @@ import {
 	createServiceRoleClient
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
-import { getPostgresClient } from '../helpers/database/postgres-client';
+import { connectPostgresClient, getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { enregistrerReussite } from '#lib/server/games/comptes.ts';
+import { dateDuJour, grilleDe, type GrilleComptes } from '#lib/games/comptes/comptes.ts';
+import { casesRayees } from '#lib/ubumark/utils/rayer-answer.ts';
 
 // ============================================================================
 // TYPES
@@ -161,6 +164,108 @@ describe('Comptes de Mère Ubu : récompense du jour', () => {
 		expect(data?.[0]).toMatchObject({ is_first_win: true, actual_reward: 1 });
 	});
 
+	it('des envois simultanés ne versent qu’une gidouille par jour (course mesurée par l’audit)', async () => {
+		const pg = await getPostgresClient();
+		const autre = await eleve(schoolId);
+		try {
+			// Douze connexions distinctes, appels lancés ensemble : de vraies transactions
+			// simultanées (par l'API, la file de connexions les sérialise et masque la course)
+			const connexions = await Promise.all(
+				Array.from({ length: 12 }, () => connectPostgresClient())
+			);
+			try {
+				await Promise.all(
+					connexions.map((c) =>
+						c.query(
+							`select * from credit_daily_game_reward($1, 'comptes', gen_random_uuid(), 1, $2)`,
+							[autre.id, schoolId]
+						)
+					)
+				);
+			} finally {
+				await Promise.all(connexions.map((c) => c.end()));
+			}
+			const { rows } = await pg.query<{ premieres: number; gidouilles: number }>(
+				`select (select count(*) from daily_game_rewards
+				          where student_id = $1 and is_first_win_of_day)::int as premieres,
+				        (select gidouilles from profiles where id = $1)::int as gidouilles`,
+				[autre.id]
+			);
+			expect(rows[0].premieres).toBe(1);
+			expect(rows[0].gidouilles).toBe(1);
+		} finally {
+			for (const table of ['daily_game_rewards', 'weekly_best_rewards', 'gidouilles_activity']) {
+				await pg.query(`delete from ${table} where student_id = $1`, [autre.id]);
+			}
+		}
+	});
+
+	it('Compte du jour réussi deux fois : gardé une fois, une seule gidouille (vrai client service)', async () => {
+		const pg = await getPostgresClient();
+		const joueur = await eleve(schoolId);
+		const date = dateDuJour();
+		const partie = { kind: 'jour', date } as const;
+		const rayees = casesRayees((grilleDe(partie) as GrilleComptes).rayees);
+		const deps = { service: createServiceRoleClient(), studentId: joueur.id, schoolId };
+		try {
+			expect(await enregistrerReussite(deps, { partie, rayees })).toEqual({
+				recompense: 'versee',
+				compte_du_jour_nouveau: true
+			});
+			expect(await enregistrerReussite(deps, { partie, rayees })).toEqual({
+				recompense: 'deja_gagnee',
+				compte_du_jour_nouveau: false
+			});
+			const { rows } = await pg.query<{ n: number }>(
+				`select count(*)::int as n from comptes_daily_wins where student_id = $1`,
+				[joueur.id]
+			);
+			expect(rows[0].n).toBe(1);
+		} finally {
+			await pg.query('delete from comptes_daily_wins where student_id = $1', [joueur.id]);
+			for (const table of ['daily_game_rewards', 'weekly_best_rewards', 'gidouilles_activity']) {
+				await pg.query(`delete from ${table} where student_id = $1`, [joueur.id]);
+			}
+		}
+	});
+
+	it('récompense impossible (école inconnue) : le Compte du jour reste gardé, échec annoncé', async () => {
+		const pg = await getPostgresClient();
+		const joueur = await eleve(schoolId);
+		const partie = { kind: 'jour', date: dateDuJour() } as const;
+		const rayees = casesRayees((grilleDe(partie) as GrilleComptes).rayees);
+		try {
+			const r = await enregistrerReussite(
+				{
+					service: createServiceRoleClient(),
+					studentId: joueur.id,
+					schoolId: '00000000-0000-4000-8000-00000000dead'
+				},
+				{ partie, rayees }
+			);
+			expect(r).toEqual({ recompense: 'echec', compte_du_jour_nouveau: true });
+			const { rows } = await pg.query<{ n: number }>(
+				`select count(*)::int as n from comptes_daily_wins where student_id = $1`,
+				[joueur.id]
+			);
+			expect(rows[0].n).toBe(1);
+		} finally {
+			await pg.query('delete from comptes_daily_wins where student_id = $1', [joueur.id]);
+		}
+	});
+
+	it('un élève n’appelle pas lui-même la récompense des Comptes', async () => {
+		const client = await clientFor(e.email);
+		const { error } = await client.rpc('record_game_reward', {
+			p_student_id: e.id,
+			p_game_type: 'comptes',
+			p_game_id: crypto.randomUUID(),
+			p_theoretical_reward: 6,
+			p_school_id: schoolId
+		});
+		expect(error?.code).toBe('42501');
+	});
+
 	it('libellés du journal : récompense du jour et de la semaine', async () => {
 		const pg = await getPostgresClient();
 		const { rows } = await pg.query<{ jour: string; semaine: string }>(
@@ -232,6 +337,29 @@ describe('Comptes du jour réussis et classement de l’école', () => {
 			[a1.id]
 		);
 		expect(rows).toHaveLength(0);
+	});
+
+	it('un élève ne modifie ni n’efface sa ligne ; anon ne lit rien', async () => {
+		const client = await clientFor(a1.email);
+		await client
+			.from(TABLE as never)
+			.update({ played_on: '2020-01-02' } as never)
+			.eq('student_id', a1.id);
+		await client
+			.from(TABLE as never)
+			.delete()
+			.eq('student_id', a1.id);
+		const pg = await getPostgresClient();
+		const { rows } = await pg.query<{ n: number }>(
+			`select count(*)::int as n from ${TABLE} where student_id = $1
+			   and played_on = (now() at time zone 'Europe/Paris')::date`,
+			[a1.id]
+		);
+		expect(rows[0].n).toBe(1);
+		const { data } = await anonClient()
+			.from(TABLE as never)
+			.select('student_id');
+		expect(data ?? []).toEqual([]);
 	});
 
 	it('classement : les élèves de son école qui ont réussi ce mois-ci', async () => {

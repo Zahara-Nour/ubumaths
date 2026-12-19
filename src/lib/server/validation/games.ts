@@ -240,8 +240,8 @@ export type ComptesReussite = z.infer<typeof comptesReussiteSchema>;
 
 /** Réponse de POST /api/games/comptes */
 export const comptesReussiteResponseSchema = z.object({
-	/** Gidouille du jour versée par cette grille (0 ou 1), null si rien n'a été enregistré */
-	gidouilles: z.number().nullable(),
+	/** Ce qu'il est advenu de la gidouille du jour (`ComptesRecompense`) */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']),
 	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
 	compte_du_jour_nouveau: z.boolean().nullable()
 });
