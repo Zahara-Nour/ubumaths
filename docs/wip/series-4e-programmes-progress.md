@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : lot écrit, PR #4335 ouverte (non mergée : ids et rangement à y ajouter)._
+_Mis à jour le 2026-12-19 : PR #4335 mergée, `db:migrate` attendu._
 
-- **État** : phase 0 validée ; lot écrit dans le worktree (12 neufs, erreurs prévues de 7 publiés), simulations prod
-  vertes, essai local fait ; PR #4335 ouverte · **Prochaine action** : quand David a créé les brouillons, commiter
-  les ids sur la branche, `migration-rangement.ts --nom 4_series_programmes`, la PR, puis `pr:merger` ·
-  **En attente de David** : `create-questions --publier` et `update-published-questions --lot
-programmes-erreurs-4 --publier`, depuis le worktree · **Pièges** : ne pas lancer `pr:merger` avant les ids (il
-  retire le worktree) · **Worktree / branche** : `../ubumaths-wt-series-4e-programmes`,
-  `feat/series-4e-programmes`.
+- **État** : 12 brouillons créés en prod (ids dans `scripts/questions/4e-series-programmes/`), 7 publiés complétés
+  (erreurs prévues, `update-published-questions --lot programmes-erreurs-4` lancé par David) ; PR #4335 mergée, avec
+  la migration `20261219205813_questions_4_series_programmes_rangement_tags.sql` · **Prochaine action** : après le
+  `db:migrate`, vérifier le rangement en prod, demander la relecture des 12 brouillons, puis la publication
+  (`publier-lot.ts`) et le fichier des séries (worktree `series-4e-programmes-fichier`) · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal (seule migration en attente, vérifié) · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -150,3 +150,5 @@ ajouter ? ») ; rangement : tout sous « Généralités sur les fonctions ».
   `questions/series-4e-programmes.py` et `-erreurs.py` (sur la branche) ; 12 neufs et 7 publiés complétés, specs
   vertes, aucune erreur prévue ne tombe sur la bonne réponse (tous les tirages) ; simulations prod : 12 à créer,
   7 à modifier ; essai local : 12 brouillons, aperçus sans erreur. PR #4335.
+- 2026-12-19 : brouillons créés et 7 publiés complétés par David ; ids et migration de rangement (test
+  d'intégration vert) ajoutés à la PR #4335, mergée. Seule migration en attente en prod : la nôtre.
