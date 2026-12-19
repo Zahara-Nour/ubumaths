@@ -27,13 +27,19 @@ describe('DuelChallenge', () => {
 		const navigate = vi.fn();
 		await render(DuelChallenge, {
 			player: { role: 'student', hasSchool: true, canPlay: true },
+			pack: 'fractions',
 			navigate
 		});
 		await page.getByRole('button', { name: 'Défier un camarade' }).click();
 		await vi.waitFor(() =>
 			expect(navigate).toHaveBeenCalledWith(`/games/polonais-masque/duel/${ID}`)
 		);
-		expect(fetchMock).toHaveBeenCalledWith('/api/games/polonais-masque/duel', { method: 'POST' });
+		// Le pack choisi dans « Choisis tes cartes » part avec le défi (D29)
+		expect(fetchMock).toHaveBeenCalledWith('/api/games/polonais-masque/duel', {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ pack: 'fractions' })
+		});
 	});
 
 	it('sans consentement parental (D24) : bouton grisé, message dessous', async () => {
@@ -71,6 +77,7 @@ describe('DuelList (D20)', () => {
 					duels: [
 						{
 							duelId: ID,
+							pack: 'fractions',
 							status: 'playing',
 							opponentFirstName: 'Tom',
 							myTurn: true,
@@ -85,6 +92,7 @@ describe('DuelList (D20)', () => {
 		await expect.element(page.getByRole('heading', { name: 'Tes défis en cours' })).toBeVisible();
 		await expect.element(page.getByText('Contre Tom', { exact: true })).toBeVisible();
 		await expect.element(page.getByText('À toi de jouer')).toBeVisible();
+		await expect.element(page.getByText('Les fractions')).toBeVisible();
 		await expect
 			.element(page.getByRole('link', { name: /Reprendre/ }))
 			.toHaveAttribute('href', `/games/polonais-masque/duel/${ID}`);

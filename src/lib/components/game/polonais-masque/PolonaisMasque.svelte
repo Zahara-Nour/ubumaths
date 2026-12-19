@@ -47,7 +47,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 
 	interface Props {
 		/** Sous le choix de l'adversaire : « Défier un camarade » (duel, lot 3c) */
-		challenge?: Snippet;
+		/** « Défier un camarade », avec le pack choisi (lot 4c) */
+		challenge?: Snippet<[PackId]>;
 	}
 
 	// ============================================================================
@@ -318,7 +319,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					</button>
 				{/each}
 			</div>
-			{@render challenge?.()}
+			{@render challenge?.(packChoice)}
 		</section>
 	{:else}
 		<div class="space-y-4">

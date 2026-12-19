@@ -522,7 +522,7 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			const liste = await listMyDuels(actors(lea));
 			expect(liste).toHaveLength(1);
 			expect(Object.keys(liste[0]).sort()).toEqual(
-				['duelId', 'status', 'opponentFirstName', 'myTurn', 'expiresAt', 'deadline'].sort()
+				['duelId', 'pack', 'status', 'opponentFirstName', 'myTurn', 'expiresAt', 'deadline'].sort()
 			);
 		});
 	});
@@ -828,7 +828,7 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 				version: vue.version
 			});
 			expect(fin.status).toBe('finished');
-			expect(fin.end).toMatchObject({ winner: 1, reason: 'found', opponentSecret: secretTom });
+			expect(fin.end).toMatchObject({ winner: 1, reason: 'found', opponentSecret: secretLea });
 		});
 
 		it('une question des entiers est refusée dans une partie de fractions', async () => {

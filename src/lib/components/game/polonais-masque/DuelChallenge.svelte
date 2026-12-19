@@ -1,23 +1,27 @@
 <!--
 @component
 Le Polonais masqué : « Défier un camarade » (lot 3c, docs/wip/qui-est-ce-progress.md).
-Un élève d'une école crée l'invitation (ou retrouve la sienne) et part sur la page du duel.
+Un élève d'une école crée l'invitation (ou retrouve la sienne) avec le pack choisi au-dessus
+(« Choisis tes cartes », lot 4c) et part sur la page du duel.
 Sans consentement parental, le bouton est grisé avec le message (D24). Un visiteur est invité
 à se connecter ; un prof, un admin ou un élève sans école ne voient rien.
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import { DEFAULT_PACK, type PackId } from '#lib/games/polonais-masque/pack-id.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 
 	interface Props {
 		/** null : visiteur sans compte */
 		player: { role: string; hasSchool: boolean; canPlay: boolean } | null;
+		/** Le pack choisi dans « Choisis tes cartes » (D29) */
+		pack?: PackId;
 		/** Navigation (injectée par les tests) */
 		navigate?: (href: string) => unknown;
 	}
 
-	let { player, navigate = goto }: Props = $props();
+	let { player, pack = DEFAULT_PACK, navigate = goto }: Props = $props();
 
 	const CONSENT = 'Consentement parental requis pour jouer aux jeux. Voir avec l’enseignant.';
 	const UNAVAILABLE = 'Le serveur ne répond pas. Réessaie dans un instant.';
@@ -29,7 +33,11 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 		if (sending || !player?.canPlay) return;
 		sending = true;
 		try {
-			const response = await fetch('/api/games/polonais-masque/duel', { method: 'POST' });
+			const response = await fetch('/api/games/polonais-masque/duel', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ pack })
+			});
 			const body = (await response.json().catch(() => ({}))) as {
 				duelId?: unknown;
 				error?: unknown;

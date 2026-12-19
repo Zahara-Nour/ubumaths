@@ -13,10 +13,12 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
+		cardLabel,
+		PACKS,
 		questionFromKey,
 		questionKey,
+		questionsOf,
 		questionText,
-		QUESTIONS_2_99,
 		type TrapMark
 	} from '#lib/games/polonais-masque/index.ts';
 	import {
@@ -29,6 +31,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	} from '#lib/games/polonais-masque/duel-display.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { DuelView, InvitationView } from '#lib/server/polonais-masque/duel.ts';
+	import CardFace from './CardFace.svelte';
 	import CardGrid from './CardGrid.svelte';
 	import EndReport from './EndReport.svelte';
 
@@ -65,11 +68,6 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	const CONSENT = 'Consentement parental requis pour jouer aux jeux. Voir avec l’enseignant.';
 	const UNAVAILABLE = 'Le serveur ne répond pas. Réessaie dans un instant.';
 
-	const QUESTION_ITEMS = QUESTIONS_2_99.map((question) => ({
-		value: questionKey(question),
-		label: questionText(question)
-	}));
-
 	// ============================================================================
 	// Variables
 	// ============================================================================
@@ -103,6 +101,14 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	let lastLateRefresh = 0;
 
 	const view = $derived(current.kind === 'duel' ? current : null);
+	/** Le pack de la partie (lot 4c) : questions, cartes lues, « Nouveau défi » */
+	const pack = $derived(current.pack);
+	const questionItems = $derived(
+		questionsOf(pack).map((question) => ({
+			value: questionKey(question),
+			label: questionText(question)
+		}))
+	);
 	/** Le créateur attend encore, mais son lien a expiré (D13) */
 	const invitationExpired = $derived(
 		view?.status === 'waiting' &&
@@ -120,7 +126,10 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	const myCorrection = $derived(view ? answerCorrection(view) : '');
 	const theirCorrection = $derived(view ? askerCorrection(view) : '');
 	const guessItems = $derived(
-		(view?.grid ?? []).map((card) => ({ value: String(card), label: `Est-ce ${card} ?` }))
+		(view?.grid ?? []).map((card) => ({
+			value: String(card),
+			label: `Est-ce ${cardLabel(pack, card)} ?`
+		}))
 	);
 
 	/** La seule phrase lue par le lecteur d'écran à chaque changement */
@@ -354,7 +363,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	}
 
 	function handleAsk() {
-		if (questionChoice === undefined || !questionFromKey(questionChoice)) return;
+		if (questionChoice === undefined || !questionFromKey(questionChoice, pack)) return;
 		void play({ type: 'ask', question: questionChoice });
 	}
 
@@ -367,7 +376,12 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		if (sending) return;
 		sending = true;
 		try {
-			const response = await fetch(API, { method: 'POST' });
+			// Le nouveau défi garde le pack de la partie
+			const response = await fetch(API, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ pack })
+			});
 			if (response.ok) {
 				const { duelId } = (await response.json()) as { duelId: string };
 				failure = null;
@@ -482,6 +496,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	{:else if current.kind === 'invitation'}
 		<section class="space-y-3 rounded-lg border border-border p-4">
 			<h2 class="text-xl font-semibold" tabindex="-1">{current.creatorFirstName} te défie</h2>
+			<p class="font-medium">Cartes : {PACKS[pack].title}</p>
 			<p class="text-muted-foreground">
 				Chacun cache un nombre parmi les mêmes 24 : le premier qui démasque celui de l’autre gagne.
 			</p>
@@ -510,6 +525,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	{:else if view !== null && view.status === 'waiting'}
 		<section class="space-y-3 rounded-lg border border-border p-4">
 			<h2 class="text-xl font-semibold" tabindex="-1">En attente d’un camarade</h2>
+			<p class="font-medium">Cartes : {PACKS[pack].title}</p>
 			<p>Envoie ce lien à un camarade de ton école. La partie commence dès qu’il accepte.</p>
 			<div class="flex flex-col gap-2 sm:flex-row">
 				<input
@@ -543,7 +559,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				Ton Polonais :
 				<strong
 					class="ml-1 rounded bg-primary px-2 py-0.5 text-lg text-primary-foreground tabular-nums"
-					>{view.mySecret}</strong
+					><CardFace {pack} card={view.mySecret} /></strong
 				>
 			</p>
 			<p class="text-sm text-muted-foreground">Contre {name}</p>
@@ -576,11 +592,11 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				<div class="flex flex-col gap-2 sm:flex-row">
 					<div class="min-w-0 sm:flex-1">
 						<MySelect
-							items={QUESTION_ITEMS}
+							items={questionItems}
 							bind:value={questionChoice}
 							placeholder="Choisis une question"
 							triggerAriaLabel={questionChoice
-								? `Question choisie : ${QUESTION_ITEMS.find((i) => i.value === questionChoice)?.label}`
+								? `Question choisie : ${questionItems.find((i) => i.value === questionChoice)?.label}`
 								: 'Choisis une question'}
 						/>
 					</div>
@@ -598,7 +614,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 							bind:value={guessChoice}
 							placeholder="Est-ce … ?"
 							triggerAriaLabel={guessChoice
-								? `Est-ce ${guessChoice} ?`
+								? `Est-ce ${cardLabel(pack, Number(guessChoice))} ?`
 								: 'Est-ce … ? Choisis le nombre à démasquer'}
 						/>
 					</div>
@@ -624,7 +640,9 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				<h2 class="font-semibold" tabindex="-1">{name} te demande :</h2>
 				<p class="text-lg">
 					{questionText(view.pendingQuestion)}
-					<span class="text-sm text-muted-foreground">(ton nombre : {view.mySecret})</span>
+					<span class="text-sm text-muted-foreground"
+						>(ton nombre : <CardFace {pack} card={view.mySecret} />)</span
+					>
 				</p>
 				<div class="flex gap-2">
 					<Button
@@ -648,6 +666,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		</section>
 
 		<CardGrid
+			{pack}
 			grid={view.grid}
 			{trapped}
 			revealed={view.end?.opponentSecret ?? null}
@@ -657,6 +676,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 
 		{#if view.end}
 			<EndReport
+				{pack}
 				wrongTraps={view.end.wrongTraps}
 				wrongAnswers={wrongAnswersOf(view)}
 				mySecret={view.mySecret}
