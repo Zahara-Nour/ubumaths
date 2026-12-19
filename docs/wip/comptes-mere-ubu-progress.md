@@ -8,13 +8,15 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 1 codée, PR en préparation._
+_Mis à jour le 2026-12-19 : étape 1 mergée (#4333)._
 
-- **État** : étape 1 (défis écartés du Czar et du Grand Prix) codée et testée sur
-  `feat/comptes-mere-ubu-jeux-de-classe` · **Prochaine action** : `code-reviewer`, PR, merge ;
-  puis étape 2 (Descente) · **En attente de David** : rien · **Pièges** : un défi = une **case**
-  du bloc (`blank.construire`) ; un bloc montré sans geste (« Où regarde le robot ? », QCM) reste
-  dans les jeux · **Worktree / branche** : `ubumaths-wt-comptes-mere-ubu-jeux-de-classe`.
+- **État** : étape 1 faite (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore
+  en prod) · **Prochaine action** : étape 2, relevé de la Descente (pas encore ouverte : comment
+  elle tirera ses questions, un défi y a-t-il sa place, l'élève y joue seul), puis question à
+  David · **En attente de David** : le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+  un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
+  `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
+  branche** : aucun.
 
 ## Les étapes (David, 2026-12-19 : « oui »)
 
@@ -59,4 +61,5 @@ défis ») : corrigé (`skippedOthers`, test). Suite possible (non faite) : gris
 
 ## Historique
 
+- 2026-12-19 : étape 1 mergée (#4333).
 - 2026-12-19 : rouvert après la clôture (#4324).
