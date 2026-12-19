@@ -52,7 +52,7 @@
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
- *          programmes-erreurs-4
+ *          programmes-erreurs-4, proportionnalite-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1490,6 +1490,12 @@ const FRACTIONS_ERREURS_5: readonly string[] = [
 	'79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd' // 5 « Additionner ou soustraire » (simplifier d'abord)
 ];
 
+const PROPORTIONNALITE_ERREURS_5: readonly string[] = [
+	'950cfa36-7eb8-44ba-9912-21c5e42d3bd9', // 5 « Calculer 1 % d'une quantité »
+	'ade95ae4-5374-4bb3-b31b-02b61e3c1ccc', // 5 « Exprimer une proportion en pourcentage »
+	'8a3191ce-0c5a-488e-ad3f-d59d97cd6245' // 5 « Déterminer le coefficient de proportionnalité » (valeur entière)
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1816,6 +1822,10 @@ const LOTS: Record<string, Lot> = {
 	'fractions-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_5
+	},
+	'proportionnalite-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-proportionnalite-erreurs',
+		cibles: PROPORTIONNALITE_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',
