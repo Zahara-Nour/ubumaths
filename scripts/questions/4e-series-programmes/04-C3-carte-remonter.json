@@ -1,0 +1,34 @@
+{
+	"id": "df27b508-93ac-4866-bb10-edf2455841dd",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-061"
+	},
+	"title": "Cours : remonter un programme de calcul (carte)",
+	"description": "Carte de cours : remonter un programme, ordre inverse, opération réciproque, vérification",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment retrouve-t-on le nombre de départ d'un programme de calcul, quand on connaît le résultat ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part du résultat et on **défait les étapes dans l'ordre inverse** : la dernière d'abord.",
+					"Chaque étape se défait par l'**opération réciproque** : ajouter $5$ se défait en soustrayant $5$ ; multiplier par $3$ se défait en divisant par $3$ (et inversement).",
+					"Exemple : « multiplier par $3$, puis ajouter $5$ » donne $26$. On soustrait $5$ : $21$ ; on divise par $3$ : $7$. Le nombre de départ est $7$.",
+					"On vérifie en appliquant le programme au nombre trouvé : $7 \\times 3 + 5 = 26$."
+				]
+			},
+			"hint": "Quelle est la dernière étape du programme ?"
+		}
+	],
+	"testSpecs": []
+}

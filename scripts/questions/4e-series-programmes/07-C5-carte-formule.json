@@ -1,0 +1,35 @@
+{
+	"id": "b7d93332-8926-448c-9762-bd092c165226",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-062"
+	},
+	"title": "Cours : une formule qui relie deux grandeurs (carte)",
+	"description": "Carte de cours : formule, notation P(n), part fixe ajoutée, part par unité multipliée, diminution soustraite, passer par un exemple",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une formule comme $P(n) = 8n + 2$, et comment l'écrit-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand une grandeur dépend d'une autre, une **formule** donne l'une **en fonction** de l'autre.",
+					"$P(n)$ se lit « $P$ de $n$ » : c'est la valeur de $P$ pour $n$. $P(3)$ est le prix de $3$ places ; ce n'est pas $P \\times 3$.",
+					"Une somme payée **une seule fois** s'ajoute ; une somme payée **pour chaque** unité se multiplie par le nombre d'unités : $8~\\unit{€}$ la place et $2~\\unit{€}$ de frais donnent $P(n) = 8n + 2$.",
+					"Une quantité qui **diminue** se soustrait : une cuve de $200$ litres qui perd $5$ litres par minute contient $V(t) = 200 - 5t$ litres.",
+					"Pour trouver la formule, on écrit le calcul pour un nombre précis ($10$ places : $8 \\times 10 + 2$), puis on remplace ce nombre par la lettre."
+				]
+			},
+			"hint": "Que coûtent $10$ places à $8~\\unit{€}$, avec $2~\\unit{€}$ de frais ?"
+		}
+	],
+	"testSpecs": []
+}

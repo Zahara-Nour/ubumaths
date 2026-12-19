@@ -1,0 +1,929 @@
+{
+	"id": "5e4f9ecf-54c1-4096-8b01-e24ff6cfd496",
+	"title": "Tableau de valeurs à partir d'une formule",
+	"description": "Compléter un tableau de valeurs à partir d'une formule donnée : aire d'un carré, distance de freinage, périmètre d'un rectangle",
+	"grades": ["5"],
+	"level": 11,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*1}}",
+							"message": "Le carré de c, c'est c × c, pas c × 2.",
+							"label": "c × 2 au lieu de c × c"
+						},
+						{
+							"answer": "{{eval:4*1}}",
+							"message": "Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.",
+							"label": "Périmètre au lieu de l'aire"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c2*c2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c2!=2|{{eval:2*c2}}|{{eval:4*c2}}}}",
+							"message": "{{if:c2!=2|Le carré de c, c'est c × c, pas c × 2.|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.}}",
+							"label": "c × 2 au lieu de c × c"
+						},
+						{
+							"answer": "{{if:c2!=4|{{eval:4*c2}}|{{eval:2*c2}}}}",
+							"message": "{{if:c2!=4|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.|Le carré de c, c'est c × c, pas c × 2.}}",
+							"label": "Périmètre au lieu de l'aire"
+						},
+						{
+							"answer": "{{c2}}",
+							"message": "Tu as recopié le côté : l'aire est c × c.",
+							"label": "Côté recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c3*c3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c3!=2|{{eval:2*c3}}|{{eval:4*c3}}}}",
+							"message": "{{if:c3!=2|Le carré de c, c'est c × c, pas c × 2.|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.}}",
+							"label": "c × 2 au lieu de c × c"
+						},
+						{
+							"answer": "{{if:c3!=4|{{eval:4*c3}}|{{eval:2*c3}}}}",
+							"message": "{{if:c3!=4|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.|Le carré de c, c'est c × c, pas c × 2.}}",
+							"label": "Périmètre au lieu de l'aire"
+						},
+						{
+							"answer": "{{c3}}",
+							"message": "Tu as recopié le côté : l'aire est c × c.",
+							"label": "Côté recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c4*c4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c4!=2|{{eval:2*c4}}|{{eval:4*c4}}}}",
+							"message": "{{if:c4!=2|Le carré de c, c'est c × c, pas c × 2.|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.}}",
+							"label": "c × 2 au lieu de c × c"
+						},
+						{
+							"answer": "{{if:c4!=4|{{eval:4*c4}}|{{eval:2*c4}}}}",
+							"message": "{{if:c4!=4|Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c.|Le carré de c, c'est c × c, pas c × 2.}}",
+							"label": "Périmètre au lieu de l'aire"
+						},
+						{
+							"answer": "{{c4}}",
+							"message": "Tu as recopié le côté : l'aire est c × c.",
+							"label": "Côté recopié"
+						}
+					]
+				}
+			],
+			"statement": "L'aire $\\mathcal{A}$ d'un carré de côté $c$ (en cm) est donnée par la formule $\\mathcal{A} = c \\times c$ (en cm²).\n\n| Côté $c$ (cm) | $1$ | ${{c2}}$ | ${{c3}}$ | ${{c4}}$ |\n|---|---|---|---|---|\n| Aire $\\mathcal{A}$ (cm²) | $?$ | $?$ | $?$ | $?$ |\n\nComplète le tableau.",
+			"variables": [
+				{
+					"name": "c2",
+					"expression": "2..4"
+				},
+				{
+					"name": "c3",
+					"expression": "5..7"
+				},
+				{
+					"name": "c4",
+					"expression": "8..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $c$ par chaque valeur du tableau dans la formule $\\mathcal{A} = c \\times c$.",
+					"$1 \\times 1 = \\textcolor{{{color:primary.0}}}{1}$ ; ${{c2}} \\times {{c2}} = \\textcolor{{{color:primary.0}}}{{{eval:c2*c2}}}$ ; ${{c3}} \\times {{c3}} = \\textcolor{{{color:primary.0}}}{{{eval:c3*c3}}}$ ; ${{c4}} \\times {{c4}} = \\textcolor{{{color:primary.0}}}{{{eval:c4*c4}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w1*w1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*w1*w1}}",
+							"message": "Tu as oublié de diviser par 100 : d = v × v ÷ 100.",
+							"label": "Division par 100 oubliée"
+						},
+						{
+							"answer": "{{eval:10*w1*w1}}",
+							"message": "On divise v × v par 100, pas par 10.",
+							"label": "Divisé par 10 au lieu de 100"
+						},
+						{
+							"answer": "{{eval:2*w1/10}}",
+							"message": "v × v, c'est v multiplié par lui-même, pas v × 2.",
+							"label": "v × 2 au lieu de v × v"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:w2*w2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*w2*w2}}",
+							"message": "Tu as oublié de diviser par 100 : d = v × v ÷ 100.",
+							"label": "Division par 100 oubliée"
+						},
+						{
+							"answer": "{{eval:10*w2*w2}}",
+							"message": "On divise v × v par 100, pas par 10.",
+							"label": "Divisé par 10 au lieu de 100"
+						},
+						{
+							"answer": "{{eval:2*w2/10}}",
+							"message": "v × v, c'est v multiplié par lui-même, pas v × 2.",
+							"label": "v × 2 au lieu de v × v"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:w3*w3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*w3*w3}}",
+							"message": "Tu as oublié de diviser par 100 : d = v × v ÷ 100.",
+							"label": "Division par 100 oubliée"
+						},
+						{
+							"answer": "{{eval:10*w3*w3}}",
+							"message": "On divise v × v par 100, pas par 10.",
+							"label": "Divisé par 10 au lieu de 100"
+						},
+						{
+							"answer": "{{eval:2*w3/10}}",
+							"message": "v × v, c'est v multiplié par lui-même, pas v × 2.",
+							"label": "v × 2 au lieu de v × v"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:w4*w4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*w4*w4}}",
+							"message": "Tu as oublié de diviser par 100 : d = v × v ÷ 100.",
+							"label": "Division par 100 oubliée"
+						},
+						{
+							"answer": "{{eval:10*w4*w4}}",
+							"message": "On divise v × v par 100, pas par 10.",
+							"label": "Divisé par 10 au lieu de 100"
+						},
+						{
+							"answer": "{{eval:2*w4/10}}",
+							"message": "v × v, c'est v multiplié par lui-même, pas v × 2.",
+							"label": "v × 2 au lieu de v × v"
+						}
+					]
+				}
+			],
+			"statement": "Sur route mouillée, la distance de freinage $d$ (en m) d'une voiture qui roule à $v$ km/h vaut environ $d = v \\times v \\div 100$.\n\n| Vitesse $v$ (km/h) | ${{eval:10*w1}}$ | ${{eval:10*w2}}$ | ${{eval:10*w3}}$ | ${{eval:10*w4}}$ |\n|---|---|---|---|---|\n| Distance $d$ (m) | $?$ | $?$ | $?$ | $?$ |\n\nComplète le tableau.",
+			"variables": [
+				{
+					"name": "w1",
+					"expression": "2..3"
+				},
+				{
+					"name": "w2",
+					"expression": "4..5"
+				},
+				{
+					"name": "w3",
+					"expression": "6..7"
+				},
+				{
+					"name": "w4",
+					"expression": "8..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $v$ par chaque vitesse : d'abord $v \\times v$, puis on divise par $100$.",
+					"Pour $v = {{eval:10*w1}}$ : ${{eval:10*w1}} \\times {{eval:10*w1}} = {{eval:100*w1*w1}}$, et ${{eval:100*w1*w1}} \\div 100 = \\textcolor{{{color:primary.0}}}{{{eval:w1*w1}}}$ m.",
+					"De même : $\\textcolor{{{color:primary.0}}}{{{eval:w2*w2}}}$, $\\textcolor{{{color:primary.0}}}{{{eval:w3*w3}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:w4*w4}}}$ m."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(l1+3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*l1+3}}",
+							"message": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:l1+3}}",
+							"message": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs.",
+							"label": "Multiplication par 2 oubliée"
+						},
+						{
+							"answer": "{{eval:6*l1}}",
+							"message": "La formule ajoute 3 à L, elle ne multiplie pas L par 3.",
+							"label": "Produit au lieu de somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*(l2+3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*l2+3}}",
+							"message": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:l2+3}}",
+							"message": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs.",
+							"label": "Multiplication par 2 oubliée"
+						},
+						{
+							"answer": "{{eval:6*l2}}",
+							"message": "La formule ajoute 3 à L, elle ne multiplie pas L par 3.",
+							"label": "Produit au lieu de somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*(l3+3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*l3+3}}",
+							"message": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:l3+3}}",
+							"message": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs.",
+							"label": "Multiplication par 2 oubliée"
+						},
+						{
+							"answer": "{{eval:6*l3}}",
+							"message": "La formule ajoute 3 à L, elle ne multiplie pas L par 3.",
+							"label": "Produit au lieu de somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*(l4+3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*l4+3}}",
+							"message": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:l4+3}}",
+							"message": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs.",
+							"label": "Multiplication par 2 oubliée"
+						},
+						{
+							"answer": "{{eval:6*l4}}",
+							"message": "La formule ajoute 3 à L, elle ne multiplie pas L par 3.",
+							"label": "Produit au lieu de somme"
+						}
+					]
+				}
+			],
+			"statement": "Le périmètre $P$ (en cm) d'un rectangle de largeur $3$ cm et de longueur $L$ (en cm) est donné par la formule $P = 2 \\times (L + 3)$.\n\n| Longueur $L$ (cm) | ${{l1}}$ | ${{l2}}$ | ${{l3}}$ | ${{l4}}$ |\n|---|---|---|---|---|\n| Périmètre $P$ (cm) | $?$ | $?$ | $?$ | $?$ |\n\nComplète le tableau.",
+			"variables": [
+				{
+					"name": "l1",
+					"expression": "4..5"
+				},
+				{
+					"name": "l2",
+					"expression": "6..8"
+				},
+				{
+					"name": "l3",
+					"expression": "9..12"
+				},
+				{
+					"name": "l4",
+					"expression": "15..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $L$ par chaque longueur, et on calcule d'abord la parenthèse.",
+					"Pour $L = {{l1}}$ : $2 \\times ({{l1}} + 3) = 2 \\times {{eval:l1+3}} = \\textcolor{{{color:primary.0}}}{{{eval:2*(l1+3)}}}$.",
+					"De même : $\\textcolor{{{color:primary.0}}}{{{eval:2*(l2+3)}}}$, $\\textcolor{{{color:primary.0}}}{{{eval:2*(l3+3)}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:2*(l4+3)}}}$ cm."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1", "9", "36", "100"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"description": "Carré : 1, 3, 6, 10 → 1, 9, 36, 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "6", "12", "20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"description": "Erreur : c × 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9", "25", "49", "81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"w1": "3",
+				"w2": "5",
+				"w3": "7",
+				"w4": "9"
+			},
+			"description": "Freinage : 30, 50, 70, 90 → 9, 25, 49, 81",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,6", "1", "1,4", "1,8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"w1": "3",
+				"w2": "5",
+				"w3": "7",
+				"w4": "9"
+			},
+			"description": "Erreur : v × 2 ÷ 100",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["16", "20", "26", "42"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l1": "5",
+				"l2": "7",
+				"l3": "10",
+				"l4": "18"
+			},
+			"description": "Rectangle : 5, 7, 10, 18 → 16, 20, 26, 42",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["13", "17", "23", "39"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l1": "5",
+				"l2": "7",
+				"l3": "10",
+				"l4": "18"
+			},
+			"description": "Erreur : 2 × L + 3 (parenthèse oubliée)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : c × 2 au lieu de c × c (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["2", "9", "36", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de c, c'est c × c, pas c × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre au lieu de l'aire (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["4", "9", "36", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : c × 2 au lieu de c × c (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "6", "36", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de c, c'est c × c, pas c × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre au lieu de l'aire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "12", "36", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : côté recopié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "3", "36", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le côté : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : c × 2 au lieu de c × c (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "12", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de c, c'est c × c, pas c × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre au lieu de l'aire (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "24", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : côté recopié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "6", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le côté : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : c × 2 au lieu de c × c (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "36", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de c, c'est c × c, pas c × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre au lieu de l'aire (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "36", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre du carré (4 × c) : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : côté recopié (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"c2": "3",
+				"c3": "6",
+				"c4": "10"
+			},
+			"answers": ["1", "9", "36", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le côté : l'aire est c × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : division par 100 oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["400", "16", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 100 : d = v × v ÷ 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["40", "16", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise v × v par 100, pas par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × 2 au lieu de v × v (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["0,4", "16", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "v × v, c'est v multiplié par lui-même, pas v × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : division par 100 oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "1600", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 100 : d = v × v ÷ 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "160", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise v × v par 100, pas par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × 2 au lieu de v × v (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "0,8", "36", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "v × v, c'est v multiplié par lui-même, pas v × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : division par 100 oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "3600", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 100 : d = v × v ÷ 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100 (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "360", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise v × v par 100, pas par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × 2 au lieu de v × v (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "1,2", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "v × v, c'est v multiplié par lui-même, pas v × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : division par 100 oubliée (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "36", "6400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 100 : d = v × v ÷ 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100 (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "36", "640"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise v × v par 100, pas par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × 2 au lieu de v × v (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w1": "2",
+				"w2": "4",
+				"w3": "6",
+				"w4": "8"
+			},
+			"answers": ["4", "16", "36", "1,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "v × v, c'est v multiplié par lui-même, pas v × 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["11", "18", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplication par 2 oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["7", "18", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu de somme (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["24", "18", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule ajoute 3 à L, elle ne multiplie pas L par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "15", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplication par 2 oubliée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "9", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu de somme (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "36", "24", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule ajoute 3 à L, elle ne multiplie pas L par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "21", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplication par 2 oubliée (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "12", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu de somme (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "54", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule ajoute 3 à L, elle ne multiplie pas L par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "24", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : on multiplie par 2 toute la somme L + 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplication par 2 oubliée (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "24", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par 2 : le périmètre compte deux longueurs et deux largeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu de somme (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"l1": "4",
+				"l2": "6",
+				"l3": "9",
+				"l4": "15"
+			},
+			"answers": ["14", "18", "24", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule ajoute 3 à L, elle ne multiplie pas L par 3."
+			}
+		}
+	]
+}

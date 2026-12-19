@@ -1,0 +1,35 @@
+{
+	"id": "2a739ed3-6723-47bf-bad8-ad191f868a18",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-064"
+	},
+	"title": "Cours : formule, tableau et graphique (carte)",
+	"description": "Carte de cours : formule, tableau et graphique, axes, sens d'un point, placer et lire",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment une formule, un tableau de valeurs et un graphique décrivent-ils une grandeur qui dépend d'une autre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Ce sont trois façons de dire comment une grandeur dépend d'une autre, par exemple le prix $P(n)$ en fonction du nombre $n$ de places.",
+					"La **formule** permet de calculer la valeur pour n'importe quel $n$ ; le **tableau** donne quelques valeurs calculées.",
+					"Sur le **graphique**, la grandeur de départ ($n$) se lit sur l'axe **horizontal**, la grandeur qui en dépend ($P(n)$) sur l'axe **vertical**.",
+					"Le point de coordonnées $(3 ; P(3))$ veut dire « pour $3$ places, le prix est $P(3)$ ».",
+					"Pour placer un point, on calcule d'abord la valeur avec la formule ; pour lire une valeur, on part de l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical."
+				]
+			},
+			"hint": "Sur quel axe se lit le nombre de places ?"
+		}
+	],
+	"testSpecs": []
+}

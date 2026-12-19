@@ -1,0 +1,449 @@
+{
+	"id": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+	"title": "Programme de calcul et lettre",
+	"description": "Appliquer un programme de calcul à plusieurs étapes à une lettre : écrire l'expression obtenue en fonction de x, puis la développer et la réduire",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}({{a}}x+{{b}})",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x+{{b}}\\times{{c}}",
+							"message": "Il manque des parenthèses : la multiplication par {{c}} porte sur tout le résultat, pas seulement sur {{b}}.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:a*c}}x+{{b}}",
+							"message": "La dernière étape multiplie tout le résultat : {{b}} aussi est multiplié par {{c}}.",
+							"label": "Un seul terme multiplié"
+						},
+						{
+							"answer": "{{c}}\\times{{a}}(x+{{b}})",
+							"message": "Respecte l'ordre des étapes : on multiplie x par {{a}} d'abord, puis on ajoute {{b}}.",
+							"label": "Étapes dans le désordre"
+						}
+					]
+				}
+			],
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre $x$ ;\n- le multiplier par ${{a}}$ ;\n- ajouter ${{b}}$ ;\n- multiplier le résultat par ${{c}}$.\n\nÉcris le résultat en fonction de $x$.\n\nRésultat : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Programme de calcul et lettre.** On part de $x$ et on écrit chaque étape comme une expression ; une multiplication qui suit une addition demande des **parenthèses**.",
+					"$x$ → ${{a}}x$ → ${{a}}x + {{b}}$ → ${{c}}({{a}}x + {{b}})$",
+					"Résultat : $\\textcolor{{{color:primary.0}}}{{{c}}({{a}}x + {{b}})}$, qu'on peut aussi écrire ${{eval:a*c}}x + {{eval:b*c}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "sum",
+					"expectedAnswer": "{{eval:a*c}}x+{{eval:b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c}}x+{{b}}",
+							"message": "En développant, multiplie aussi {{b}} par {{c}}.",
+							"label": "Un seul terme multiplié"
+						},
+						{
+							"answer": "{{a}}x+{{eval:b*c}}",
+							"message": "La multiplication par {{c}} porte sur tout le résultat : {{a}}x aussi est multiplié par {{c}}.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{a}}x+{{b}}",
+							"message": "Tu as oublié la dernière étape : multiplier le résultat par {{c}}.",
+							"label": "Dernière étape oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre $x$ ;\n- le multiplier par ${{a}}$ ;\n- ajouter ${{b}}$ ;\n- multiplier le résultat par ${{c}}$.\n\nÉcris le résultat en fonction de $x$, sous forme **développée et réduite**.\n\nRésultat : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Programme de calcul et lettre.** On part de $x$ et on écrit chaque étape comme une expression ; une multiplication qui suit une addition demande des **parenthèses**.",
+					"$x$ → ${{a}}x$ → ${{a}}x + {{b}}$ → ${{c}}({{a}}x + {{b}})$",
+					"On développe (distributivité) :",
+					"$${{c}}({{a}}x + {{b}}) = {{c}} \\times {{a}}x + {{c}} \\times {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a*c}}x + {{eval:b*c}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre $x$ ;\n- le multiplier par ${{a}}$ ;\n- ajouter ${{b}}$ ;\n- multiplier le résultat par ${{c}}$.\n\nQuelle expression donne le résultat quand on choisit le nombre $x$ ?\n\n```choix\n- ${{c}}({{a}}x + {{b}})$\n- ${{eval:c*a}}x + {{b}}$\n- ${{a}}x + {{eval:b*c}}$\n- ${{a}}(x + {{b}}) \\times {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Programme de calcul et lettre.** On part de $x$ et on écrit chaque étape comme une expression ; une multiplication qui suit une addition demande des **parenthèses**.",
+					"$x$ → ${{a}}x$ → ${{a}}x + {{b}}$ → ${{c}}({{a}}x + {{b}})$",
+					"La dernière étape multiplie **tout** le résultat ${{a}}x + {{b}}$ par ${{c}}$ : $\\textcolor{{{color:primary.0}}}{{{c}}({{a}}x + {{b}})}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "sum",
+					"expectedAnswer": "{{eval:b-1}}x+{{eval:a*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}x+{{eval:a*b}}",
+							"message": "Tu as oublié la dernière étape : soustraire le nombre choisi, x.",
+							"label": "Dernière étape oubliée"
+						},
+						{
+							"answer": "{{eval:b-1}}x+{{a}}",
+							"message": "La multiplication par {{b}} porte sur tout le résultat : {{a}} aussi est multiplié par {{b}}.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{b}}x+{{eval:a*b-1}}",
+							"message": "La dernière étape soustrait le nombre choisi, x, et non 1.",
+							"label": "1 soustrait au lieu de x"
+						}
+					]
+				}
+			],
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre $x$ ;\n- ajouter ${{a}}$ ;\n- multiplier le résultat par ${{b}}$ ;\n- soustraire le nombre choisi au départ.\n\nÉcris le résultat en fonction de $x$, sous forme **développée et réduite**.\n\nRésultat : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Programme de calcul et lettre.** On part de $x$ et on écrit chaque étape comme une expression ; une multiplication qui suit une addition demande des **parenthèses**.",
+					"$x$ → $x + {{a}}$ → ${{b}}(x + {{a}})$ → ${{b}}(x + {{a}}) - x$",
+					"$${{b}}(x + {{a}}) - x = {{b}}x + {{eval:a*b}} - x = \\textcolor{{{color:primary.0}}}{{{eval:b-1}}x + {{eval:a*b}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3(2x+5)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "3(2x + 5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6x+15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Développée : 6x + 15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6x+5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Erreur : 6x + 5 (parenthèses oubliées)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6x+15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "6x + 15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3(2x+5)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Forme refusée : 3(2x + 5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6x+5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Erreur : 6x + 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "c(ax + b)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Erreur : cax + b",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2x+12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"description": "3(x + 4) − x = 2x + 12",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2x+4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"description": "Erreur : 2x + 4 (a × b oublié)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3x+12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"description": "Erreur : 3x + 12",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2x+5\\times3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : la multiplication par 3 porte sur tout le résultat, pas seulement sur 5."
+			}
+		},
+		{
+			"description": "Erreur prévue : un seul terme multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["6x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière étape multiplie tout le résultat : 5 aussi est multiplié par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : étapes dans le désordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["3\\times2(x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Respecte l'ordre des étapes : on multiplie x par 2 d'abord, puis on ajoute 5."
+			}
+		},
+		{
+			"description": "Erreur prévue : un seul terme multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["6x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant, multiplie aussi 5 par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2x+15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication par 3 porte sur tout le résultat : 2x aussi est multiplié par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : dernière étape oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : multiplier le résultat par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : dernière étape oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["4x+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : soustraire le nombre choisi, x."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["3x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication par 4 porte sur tout le résultat : 2 aussi est multiplié par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 soustrait au lieu de x",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["4x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière étape soustrait le nombre choisi, x, et non 1."
+			}
+		}
+	]
+}
