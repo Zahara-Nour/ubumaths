@@ -2,15 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : L199 (1) corrigé (garde « encore en brouillon ») ; L199 (2) faux, clos sans code ;
-  L199 (3) tranché (option 1, avertissement réécrit) ; C69 corrigé. Branche poussée, PR à ouvrir
-  après la revue.
-- **Prochaine action** : revue `code-reviewer`, PR, `pnpm pr:merger`, puis clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : `tests/helpers/database/migration-rollback.ts` refuse tout contrôle de transaction
-  dans un rollback en commentaire (un `commit;` validerait la transaction du test).
-- **Worktree** : `../ubumaths-wt-ecarts-migrations-rangement`, branche
-  `fix/ecarts-migrations-rangement`.
+- **État** : lot fini, #4330 mergée le 2026-12-19 ; L199 et C69 barrés au registre. Rien à
+  migrer (commentaires seuls dans deux migrations déjà jouées).
 
 ## Vérification des écarts (2026-12-19)
 
