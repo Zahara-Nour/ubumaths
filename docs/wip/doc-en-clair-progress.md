@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot ubumark (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,9 @@ _Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct s
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran). ·
-  **Prochaine action** : restent 8 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2). ·
+  **Prochaine action** : restent 6 docs de `systeme/` sans « En clair », toutes techniques
+  (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -31,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot architecture-generale (commit direct s
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1166,4 +1167,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   au plus une fois par jour, compte approuvé seulement) et 2 précisions (« +1 » / « −1 » ; `/dev` :
   le prof est envoyé vers l'élévation, `/aide-ecriture` « Accès réservé au professeur »). Le reste exact.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot ubumark — `ubumark.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-ubumark`, doc choisie par Claude après le « go » de David (la
+  notation qu'il écrit, la plus utile des 7 techniques restantes). « En clair » : la notation
+  (formules en deux notations, grandeurs, couleurs, lexique, encadrés), les blocs qui dessinent
+  rangés par niveau à titre indicatif, les gestes de réponse, le paramétrage des modèles, écran et
+  PDF, bloc mal écrit, affichage restreint ; où l'écrire et l'apprendre (`/aide-ecriture/blocs`,
+  `/demo/blocs`, `pnpm check:ubumark`) ; décisions (ADR 0004, 0017, 0033, 0042, 0044, énoncé masqué
+  en évaluation notée) ; améliorations (V322, QCM à option geste, boîte à moustaches, `ranger` en
+  liste, tests PDF).
+- Captures : `/demo/blocs` (vitrine, public) et la zone « Essayer » de `/aide-ecriture/blocs/horloge`
+  (prof ; `zone=` avec `:text-is`, que Playwright accepte).
+- Confronté au code par un agent Sonnet : 5 corrections reprises (ADR 0044 ne tranche pas les
+  lettres de fonction, il les met dans la version ; écran et PDF ne partagent la scène que pour la
+  plupart des blocs ; `ranger` refusé seulement dans une liste ; `check:ubumark` ne couvre qu'une
+  douzaine de blocs ; le QCM n'a pas de fiche d'aide, lois et simulations dans celle des
+  statistiques) et 2 précisions (affichage restreint : formules douteuses en texte ; blocs sans
+  valeur à cacher non masqués). Exemple ` ```horloge ` : `heure: 10 h 25` (`10:25` refusé).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, images, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
