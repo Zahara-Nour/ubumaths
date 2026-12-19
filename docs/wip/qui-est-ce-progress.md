@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4289 (lot 1 mergé)._
+_Mis à jour le 2026-12-19, lot 2 en PR (branche `feat/qui-est-ce-solo`)._
 
-- **État** : lot 1 mergé (#4289) : la logique du jeu est dans `src/lib/games/polonais-masque/`, sans page ni table. Les décisions du lot 2 (D9 à D11) sont validées.
-- **Prochaine action** : lot 2, la page solo contre l'ordinateur (voir « Lot 2 — plan »). Nouveau worktree `../ubumaths-wt-qui-est-ce`, branche `feat/qui-est-ce-solo`.
-- **En attente de David** : rien pour le lot 2.
-- **Pièges** : l'arbitre fait confiance à son appelant (pas de Zod), ce qui est sans risque tant que tout tourne dans le navigateur. Le Zod arrive avec l'API au lot 3. L'ancienne branche `origin/claude/guess-who-math-game-hOQCl` ne se merge pas.
-- **Worktree / branche** : aucun (celui du lot 1 est retiré).
+- **État** : lot 2 fait. La page solo `/games/polonais-masque` est au catalogue : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Les revues code et accessibilité sont faites et leurs suites corrigées. La PR attend la CI.
+- **Prochaine action** : merger la PR du lot 2 une fois verte, puis le lot 3 (le duel par lien, même école) à partir de sa phase 0 : tables, RLS (D8), API avec Zod.
+- **En attente de David** : les trois choix de la section « Lot 2 — fait » (correction affichée, compteur de l'ordinateur, bilan revu à la visite suivante).
+- **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`).
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce`, `feat/qui-est-ce-solo`.
 
 ---
 
@@ -127,3 +127,14 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
 3. La partie est gardée dans `localStorage`. Une partie illisible est ignorée, et une neuve démarre.
 4. Une entrée dans le catalogue des jeux et dans le plan du site.
 5. Le rendu est vérifié à l'écran par la session (`pnpm voir`, téléphone et ordinateur). Revue par `code-reviewer` (Sonnet) et `accessibility-tester` sur la grille.
+
+## Lot 2 — fait (2026-12-19)
+
+- **Logique** : `computerMove` reçoit un niveau. Le Galopin pose une question au hasard parmi celles qui coupent ; sur 30 graines, il finit toujours, plus lentement que le Czar (test). `solo.ts` enchaîne les coups : l'élève est le joueur 0 et commence, l'ordinateur répond aussitôt, et il passe ses cartes à la trappe puis finit son tour dès que l'élève a répondu. `storage.ts` relit la sauvegarde par Zod. Il refuse alors les cartes hors 2-99, les questions hors de la liste, les vraies réponses fausses et tout couple tour/phase sans action possible. Une sauvegarde refusée ramène au choix de l'adversaire.
+- **Écran** : `src/lib/components/game/polonais-masque/` (`PolonaisMasque`, `CardGrid`, `EndReport`). Un nombre touché passe à la trappe, et touché à nouveau il en sort (bouton bascule). L'ordinateur « réfléchit » 0,9 s. Un bouton permet d'abandonner. En fin de partie, la grille devient du texte : ★ marque le Polonais et ✗ les nombres passés trop tôt. Le bilan dit pourquoi chaque nombre restait possible, et liste les réponses fausses de l'élève.
+- **Accessibilité (audit)** : une zone d'annonce ne lit que la phrase utile. Le focus va au titre du panneau quand le bouton touché disparaît. Il n'y a plus de texte rouge (contraste) : le rouge ne colore que les bordures. Point non repris : la bordure des cartes est peu contrastée (1,3:1), mais c'est le nombre écrit qui identifie la carte.
+- **Vu à l'écran** : partie entière jouée par un script Playwright, sur téléphone (393 px) et sur ordinateur (1440 px), sans erreur de console. La reprise après rechargement retrouve la trappe.
+- **Choix faits seul, à confirmer par David** :
+  1. Après une réponse fausse de l'élève, la correction (« Tu as répondu oui, mais 7 n'est pas pair. Le Galopin rejoue. ») reste affichée jusqu'à sa réponse suivante, au-dessus de la nouvelle question de l'ordinateur. Sinon, elle disparaîtrait au bout de 0,9 s.
+  2. Le bandeau dit « Il reste N nombres au Galopin » : l'élève voit où en est l'ordinateur.
+  3. Une partie finie reste gardée : à la visite suivante, l'élève revoit le bilan, avec « Rejouer » et « Changer d'adversaire ».
