@@ -1173,6 +1173,7 @@
 									isCorrect: inputStates[caseIndex + 1]?.isCorrect ?? null,
 									disabled: effectiveDisabled,
 									onChange: (value) => handleInputChange(caseIndex + 1, value),
+									onIncomplete: (incomplete) => markIncomplete(caseIndex + 1, incomplete),
 									onSubmit: submitOrFocusFirstEmpty,
 									minDigits: digitGrouping()
 								}

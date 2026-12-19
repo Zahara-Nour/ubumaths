@@ -137,6 +137,11 @@ describe('keepBlankLines : blocs gardés entiers', () => {
 		expect(keepBlankLines(md)).toBe('- Le prix vaut {{blank:0}} €\n  après la remise.');
 	});
 
+	it('L202 — ligne sans retrait après la liste : un paragraphe à part, retiré', () => {
+		const md = 'Complète :\n- a = {{blank:0}}\n- b = {{blank:1}}\nAttention : pas de calculatrice.';
+		expect(keepBlankLines(md)).toBe('- a = {{blank:0}}\n- b = {{blank:1}}');
+	});
+
 	it('L202 — sous-élément à case : son parent gardé, ses frères sans case retirés', () => {
 		const md = '- Dans le triangle ABC :\n  - AB = 3 cm\n  - BC = {{blank:0}} cm\n- Autre.';
 		expect(keepBlankLines(md)).toBe('- Dans le triangle ABC :\n  - BC = {{blank:0}} cm');

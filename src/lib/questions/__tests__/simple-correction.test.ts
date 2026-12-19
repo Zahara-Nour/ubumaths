@@ -488,6 +488,19 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 		expect(line(r, 'empty').text).toBe(EMPTY_ANSWER_TEXT);
 	});
 
+	it('E113 — division euclidienne laissée vide : « Tu n’as rien répondu. » une seule fois', () => {
+		const inst = {
+			...equalsInstance,
+			statement: 'Pose.\n\n```operation\ncalcul: 618 ÷ 3\n```' as ResolvedMarkdown,
+			blanks: [
+				{ expectedAnswer: '206', operation: true } as InstanceBlank,
+				{ expectedAnswer: '0', operation: true } as InstanceBlank
+			]
+		};
+		const r = buildSimpleCorrection(inst, answer(['', '']));
+		expect(r.lines.map((l) => l.kind)).toEqual(['expected-only', 'expected-only', 'empty']);
+	});
+
 	it('case graphique : réponse marquée « texte »', () => {
 		const inst = {
 			...equalsInstance,

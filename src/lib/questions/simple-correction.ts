@@ -609,8 +609,17 @@ function markdownUnits(lines: readonly string[]): MarkdownUnit[] {
 			}
 		} else if (item) {
 			listIndent = item[1].length;
-			// Lignes de suite : non vides, jusqu'au prochain morceau
-			while (i + 1 < lines.length && lines[i + 1].trim() !== '' && !startsUnit(lines, i + 1)) i++;
+			// Lignes de suite : en retrait jusqu'au texte de l'élément (ubumark n'a pas de
+			// suite « paresseuse » : une ligne sans retrait est un paragraphe à part)
+			const content = item[0].length;
+			while (
+				i + 1 < lines.length &&
+				lines[i + 1].trim() !== '' &&
+				(lines[i + 1].match(/^\s*/)?.[0].length ?? 0) >= content &&
+				!startsUnit(lines, i + 1)
+			) {
+				i++;
+			}
 		}
 		const to = Math.min(i, lines.length - 1);
 		units.push(listIndent === undefined ? { from, to } : { from, to, listIndent });
@@ -1290,9 +1299,23 @@ function build(
 	answer: StudentAnswer | undefined,
 	given: DetailedVerdict | undefined
 ): SimpleCorrection {
-	const result = buildAnswers(instance, answer, given);
+	const result = singleEmptyLine(buildAnswers(instance, answer, given));
 	const work = workFigureLines(instance, answer);
 	return work.length === 0 ? result : { ...result, lines: [...result.lines, ...work] };
+}
+
+/**
+ * Rien répondu du tout : « Tu n'as rien répondu. » une seule fois, à la fin (énoncé
+ * et cases hors du texte le diraient chacun) ; une réponse en partie : une par case
+ */
+function singleEmptyLine(result: SimpleCorrection): SimpleCorrection {
+	if (result.status !== 'empty') return result;
+	const isEmptyAnswer = (l: SimpleCorrectionLine) =>
+		l.kind === 'empty' && l.text === EMPTY_ANSWER_TEXT;
+	const count = result.lines.filter(isEmptyAnswer).length;
+	if (count < 2) return result;
+	const lines = result.lines.filter((l) => !isEmptyAnswer(l));
+	return { ...result, lines: [...lines, { kind: 'empty', text: EMPTY_ANSWER_TEXT }] };
 }
 
 /**
