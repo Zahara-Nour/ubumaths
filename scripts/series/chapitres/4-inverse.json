@@ -1,0 +1,509 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Diviser par une fraction : l'inverse",
+		"id": "b2e6aae7-5556-4825-bfb4-0649622e9d8b"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["5", "6"],
+	"series": [
+		{
+			"title": "4e · Inverse d'un nombre · Cours",
+			"series_type": "course",
+			"notion": "inverse",
+			"notion_node_id": "c3aa972a-deb8-48a7-897b-7bfde628714a",
+			"group_name": "Inverse d'un nombre",
+			"part_name": "L'inverse et la division",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : l'inverse d'un nombre",
+					"templateId": "cc4196f2-9b1d-4f3d-83cb-7b08ab79ccb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'inverse d'un nombre",
+					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : l'inverse d'un nombre, vrai ou faux",
+					"templateId": "f9c0b7ed-18ab-4185-a366-0d91491fd7a3",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Inverse d'un nombre · Méthodes",
+			"series_type": "methods",
+			"notion": "inverse",
+			"notion_node_id": "c3aa972a-deb8-48a7-897b-7bfde628714a",
+			"group_name": "Inverse d'un nombre",
+			"part_name": "L'inverse et la division",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver l'inverse d'un nombre, que faire ?",
+					"templateId": "3750edf5-5ad2-458c-b448-f7004151dc5f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Inverse d'un nombre · Applications",
+			"series_type": "applications",
+			"notion": "inverse",
+			"notion_node_id": "c3aa972a-deb8-48a7-897b-7bfde628714a",
+			"group_name": "Inverse d'un nombre",
+			"part_name": "L'inverse et la division",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "L'inverse d'un nombre",
+					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer l'inverse d'un nombre",
+					"templateId": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Inverse d'un nombre négatif",
+					"templateId": "f01928a5-f336-40e0-ae92-73ad763befd8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Diviser des fractions · Cours",
+			"series_type": "course",
+			"notion": "division",
+			"notion_node_id": "90a65a19-c21b-4851-8ed8-b68a83cf6012",
+			"group_name": "Diviser des fractions",
+			"part_name": "L'inverse et la division",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : diviser par une fraction",
+					"templateId": "7b55b571-9b4c-49a7-85db-a7fcd43f4da3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : diviser des fractions, vrai ou faux",
+					"templateId": "57d07fd9-3379-4111-bd86-fa052dabd536",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Diviser des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "division",
+			"notion_node_id": "90a65a19-c21b-4851-8ed8-b68a83cf6012",
+			"group_name": "Diviser des fractions",
+			"part_name": "L'inverse et la division",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : diviser par une fraction, que faire ?",
+					"templateId": "88a3bb60-eff4-413c-a766-7e724e084f91",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Diviser des fractions · Applications",
+			"series_type": "applications",
+			"notion": "division",
+			"notion_node_id": "90a65a19-c21b-4851-8ed8-b68a83cf6012",
+			"group_name": "Diviser des fractions",
+			"part_name": "L'inverse et la division",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "30a906e7-b128-437c-9cc8-55361a50db36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "2cefbf89-44a7-406b-83e2-e9d7f793c08e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "3527eaae-8a99-47fe-b7a3-8746b1c940f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "9c8d35a9-bc07-48e6-b58e-5cf86a43b776",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "a395f569-1fa7-4d07-a85d-5c2a45edde3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser des fractions avec des signes",
+					"templateId": "fe74cce1-3e5a-45a9-85b2-19abcf35e196",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · L'inverse et la division · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"part_name": "L'inverse et la division",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "L'inverse d'un nombre",
+					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer l'inverse d'un nombre",
+					"templateId": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "30a906e7-b128-437c-9cc8-55361a50db36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "2cefbf89-44a7-406b-83e2-e9d7f793c08e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "a395f569-1fa7-4d07-a85d-5c2a45edde3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "3527eaae-8a99-47fe-b7a3-8746b1c940f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'inverse d'un nombre, vrai ou faux",
+					"templateId": "f9c0b7ed-18ab-4185-a366-0d91491fd7a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver l'inverse d'un nombre, que faire ?",
+					"templateId": "3750edf5-5ad2-458c-b448-f7004151dc5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inverse d'un nombre négatif",
+					"templateId": "f01928a5-f336-40e0-ae92-73ad763befd8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : diviser des fractions, vrai ou faux",
+					"templateId": "57d07fd9-3379-4111-bd86-fa052dabd536",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : diviser par une fraction, que faire ?",
+					"templateId": "88a3bb60-eff4-413c-a766-7e724e084f91",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser des fractions avec des signes",
+					"templateId": "fe74cce1-3e5a-45a9-85b2-19abcf35e196",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculs avec des fractions · Cours",
+			"series_type": "course",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Calculs avec des fractions",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : calculer une expression avec des fractions",
+					"templateId": "71e65466-8eac-49a7-bdd6-9ecfeb54ac33",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : priorités avec des fractions, vrai ou faux",
+					"templateId": "74104be2-bae6-4b39-b199-b4f2d54016bb",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculs avec des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Calculs avec des fractions",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : expression avec des fractions, par où commencer ?",
+					"templateId": "b26f2413-d682-44ec-a175-f3cc874a44ab",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculs avec des fractions · Applications",
+			"series_type": "applications",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Calculs avec des fractions",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Enchaîner des calculs de fractions",
+					"templateId": "a270c7aa-6760-443e-bc1f-647486c33565",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Expression avec une division de fractions",
+					"templateId": "fe9bd8f6-abfb-4af4-ac9f-689aee861dfb",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Problèmes avec des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes avec des fractions",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle opération pour un problème de fractions",
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Méthode : prendre une fraction du reste",
+					"templateId": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : la fraction qui reste pour « les autres »",
+					"templateId": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "4e · Problèmes avec des fractions · Problèmes",
+			"series_type": "problems",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes avec des fractions",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "05818fa0-8135-4b5f-8a0c-df283c52b10f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "93998734-cf93-4db1-b437-ef073f8611de",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Ce qui reste de la tarte",
+					"templateId": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer et résoudre avec des fractions · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"part_name": "Calculer et résoudre avec des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Enchaîner des calculs de fractions",
+					"templateId": "a270c7aa-6760-443e-bc1f-647486c33565",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Méthode : quelle opération pour un problème de fractions",
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Méthode : prendre une fraction du reste",
+					"templateId": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : la fraction qui reste pour « les autres »",
+					"templateId": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "05818fa0-8135-4b5f-8a0c-df283c52b10f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "93998734-cf93-4db1-b437-ef073f8611de",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Ce qui reste de la tarte",
+					"templateId": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : priorités avec des fractions, vrai ou faux",
+					"templateId": "74104be2-bae6-4b39-b199-b4f2d54016bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : expression avec des fractions, par où commencer ?",
+					"templateId": "b26f2413-d682-44ec-a175-f3cc874a44ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Expression avec une division de fractions",
+					"templateId": "fe9bd8f6-abfb-4af4-ac9f-689aee861dfb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Additionner et soustraire des fractions",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : additionner et soustraire des fractions",
+					"templateId": "eff1e5f7-a9cd-4366-8fac-30d796247756",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "71ee6212-6739-4b1c-adf9-358cfda13cea",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "ae988cc8-040a-4cff-9080-b99a05d7acfa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "e100ea6c-c52e-4f35-aec5-df72768d2041",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "2af592ca-d9a9-4539-8d2d-80729a51a5e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "176e619d-52e2-45d5-8a9d-6b015f7a865e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}
