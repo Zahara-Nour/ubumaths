@@ -8,18 +8,18 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : V298 mergé (#4275). Numéros de projection tirés au hasard + lignes rangées par
-  numéro : PR #4279 ouverte (revues code + sécurité faites, vu dans Chrome), `pr:merger` lancé.
-  V299 : décidé par David (tableau « Décisions de David après #4275 »), rien codé.
-- **Prochaine action** : vérifier que #4279 est mergée (`gh pr view 4279`) ; sinon
-  `pnpm pr:merger 4279`. Puis V299 sur une branche neuve `fix/ecarts-analytique-v299`
-  (worktree `../ubumaths-wt-ecarts-analytique`), tests de rendu d'abord, libellés du tableau,
-  vous et Bataillon partout. Ensuite clore le lot (skill `prendre-lot` § 7).
+- **État** : V298 fini (#4275 et #4279 mergées : aucun nom en projection, numéros tirés au
+  hasard, lignes rangées par numéro). V299 : décidé par David (tableau « Décisions de David après
+  #4275 »), rien codé.
+- **Prochaine action** : V299 sur une branche neuve `fix/ecarts-analytique-v299`, worktree
+  `../ubumaths-wt-ecarts-analytique` depuis `origin/main` ; tests de rendu d'abord, libellés du
+  tableau, vous et Bataillon partout. Puis barrer V298 et V299 au registre et clore le lot
+  (skill `prendre-lot` § 7).
 - **En attente de David** : rien.
 - **Pièges** : test de page `analytics/__tests__/projection-page.svelte.test.ts` (props `as never`,
   `Math.random` fixé) ; en local, Surveillance et Top des observables sont vides ; V299 touche
   aussi `students/[studentId]/+page.svelte` (« l'Galopin », « Réessaie »).
-- **Worktree** : retiré par `pr:merger` après le merge de #4279 ; en recréer un depuis `origin/main`.
+- **Worktree** : aucun (retiré après #4279).
 
 ## Écarts du lot
 
