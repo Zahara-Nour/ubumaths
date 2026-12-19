@@ -186,7 +186,7 @@ Ensuite : export, `update-published-questions.ts` en simulation, lancé par Davi
 
 - **0b491d0e** écart de températures : v0 ($-a$, $b$ → $a + b$) : $b - a$ (signe de $-a$ oublié), $-(a + b)$ ; v1
   ($-a$, $-b$ → $a - b$) : $a + b$ (distances ajoutées), $-(a - b)$ ; v2 (décimaux, comme v0). 2 par case.
-  **Défaut relevé** : v1 tire $a$ de 3 à 20 et $b$ de 1 à 19 sans contrainte, donc l'écart attendu $a - b$ est négatif
+  **Défaut relevé (faux : la variation a déjà `conditions: ["b<a"]`)** : v1 tire $a$ de 3 à 20 et $b$ de 1 à 19 sans contrainte, donc l'écart attendu $a - b$ est négatif
   ou nul quand $b \geqslant a$ (lu sur 600 tirages). Correction proposée dans le même lot : $b$ de 1 à $a - 1$.
 - **1b866448** réécrire en addition : v0 $(-a) - (-b)$ → $-a + (-b)$ (signe du nombre soustrait gardé), $a + b$ ; v1
   $a - (-b)$ → $a + (-b)$, $-a + b$ ; v2 $a - b$ → $a + b$, $-a + b$ ; v3 $(-a) - b$ → $-a + b$, $a + (-b)$. 2 par
@@ -216,3 +216,15 @@ v1) : oui ? Recommandation : oui.
 ### Réponse de David (2026-12-19)
 
 « oui » : les deux phases 0 validées telles quelles, avec la correction du tirage de 0b491d0e v1.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs-erreurs.py`, instantané
+  `scripts/questions/5e-series-relatifs-calculs-publies/` → `scripts/questions/5e-series-relatifs-calculs-erreurs/` :
+  12 modèles, **67** erreurs prévues, une spec `incorrect` par erreur ; lot `relatifs-calculs-erreurs-5`.
+- **0b491d0e v1 laissé tel quel** : le « défaut » de la phase 0 n'existe pas, la variation porte déjà
+  `conditions: ["b<a"]` en prod (mon résumé des variations n'affichait pas les conditions ; relu le 2026-12-19).
+- Vérifié : tous les tirages parcourus (1 163 351), gardes `{{if}}` sur 1b866448, 31144f5f, 347eb0d0, 469f1c9d,
+  abc5d417, d5d1f676 (doublon inerte d'une autre erreur de la case) ; `question:specs` 12/12 code 0, plus aucun
+  « aucune erreur prévue » (rejoué par la session) ; seuls `expectedErrors` et les specs ajoutées changent ;
+  simulation `update-published-questions` : 12 cibles, 67 specs rouges sur le contenu actuel, vertes sur le nouveau.
