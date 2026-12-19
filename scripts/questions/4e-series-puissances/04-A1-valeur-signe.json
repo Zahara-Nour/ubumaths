@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "4-015"
+	},
+	"title": "Valeur et signe d'une puissance",
+	"description": "Valeur et signe d'une puissance : a^n (a^n ≤ 625) ; (−a)^n, n de 3 à 5 ; erreurs prévues : base × exposant, un facteur de moins, base et exposant échangés, signe faux",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{a}}^{ {{n}} } = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a^n<=625", "a^n>4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n}}",
+							"message": "Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à la base.",
+							"label": "base × exposant"
+						},
+						{
+							"answer": "{{if:a*n==a^(n-1)|{{eval:a*n}}|{{eval:a^(n-1)}}}}",
+							"message": "{{if:a*n==a^(n-1)|Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à la base.|Il te manque un facteur : l'exposant donne le nombre de facteurs du produit.}}",
+							"label": "un facteur de moins"
+						},
+						{
+							"answer": "{{if:n^a==a^n|{{eval:a^(n+1)}}|{{eval:n^a}}}}",
+							"message": "{{if:n^a==a^n|Il y a un facteur de trop : l'exposant donne le nombre de facteurs du produit.|Tu as échangé la base et l'exposant : la base est le nombre répété, l'exposant compte ses facteurs.}}",
+							"label": "base et exposant échangés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à ${{a}}$.",
+					"${{a}}^{ {{n}} } = {{a}}{{if:n>=2| \\times {{a}}|}}{{if:n>=3| \\times {{a}}|}}{{if:n>=4| \\times {{a}}|}}{{if:n>=5| \\times {{a}}|}} = {{eval:a^n}}$"
+				]
+			},
+			"hint": "Écris ${{a}}^{ {{n}} }$ comme un produit, puis calcule-le de proche en proche."
+		},
+		{
+			"statement": "$$(-{{a}})^{ {{n}} } = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-a)^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-((-a)^n)}}",
+							"message": "Le signe est faux : avec un exposant pair le résultat est positif, avec un exposant impair il est négatif.",
+							"label": "signe faux"
+						},
+						{
+							"answer": "{{eval:-a*n}}",
+							"message": "Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à $-a$, pas un produit par lui.",
+							"label": "base × exposant"
+						},
+						{
+							"answer": "{{if:n==a^2|{{eval:-a*n}}|{{eval:(-a)^(n-1)}}}}",
+							"message": "{{if:n==a^2|Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à $-a$, pas un produit par lui.|Il te manque un facteur : l'exposant donne le nombre de facteurs du produit.}}",
+							"label": "un facteur de moins"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{a}})^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $-{{a}}$ : la valeur absolue est ${{a}}^{ {{n}} } = {{eval:a^n}}$.",
+					"L'exposant ${{n}}$ est {{if:mod(n,2)==0|pair : le résultat est positif|impair : le résultat est négatif}}. $(-{{a}})^{ {{n}} } = {{eval:(-a)^n}}$."
+				]
+			},
+			"hint": "Calcule d'abord ${{a}}^{ {{n}} }$, puis cherche le signe : combien y a-t-il de facteurs négatifs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 81",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : base × exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à la base."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il te manque un facteur : l'exposant donne le nombre de facteurs du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : base et exposant échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la base et l'exposant : la base est le nombre répété, l'exposant compte ses facteurs."
+			}
+		},
+		{
+			"description": "Réponse juste : 16",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : garde : 4² = 2⁴, un facteur de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un facteur de trop : l'exposant donne le nombre de facteurs du produit."
+			}
+		},
+		{
+			"description": "Réponse juste : -32",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["-32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est faux : avec un exposant pair le résultat est positif, avec un exposant impair il est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : base × exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par l'exposant : l'exposant compte les facteurs égaux à $-a$, pas un produit par lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de moins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il te manque un facteur : l'exposant donne le nombre de facteurs du produit."
+			}
+		},
+		{
+			"description": "Réponse juste : 81",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["-81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe est faux : avec un exposant pair le résultat est positif, avec un exposant impair il est négatif."
+			}
+		}
+	]
+}

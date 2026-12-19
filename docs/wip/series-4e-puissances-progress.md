@@ -4,10 +4,12 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée (9 neufs, 10 publiés à compléter) ·
-  **Prochaine action** : après le « oui », worktree `series-4e-puissances`, générateur du lot · **En attente de
-  David** : validation de la phase 0 · **Pièges** : `dfe8ca79` (bloc trous)
-  pas dessiné par la page à cocher, le voir dans l'aperçu · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot écrit (9 neufs `scripts/questions/4e-series-puissances/`, erreurs prévues des 10 publiés, lot
+  `puissances-erreurs-4`) ; fichier des séries essayé en local ; PR du lot ouverte · **Prochaine action** : merger la
+  PR du lot, ouvrir le worktree `series-4e-puissances-rangement`, demander à David `create-questions --publier` et
+  `update-published-questions --lot puissances-erreurs-4 --publier` · **En attente de David** : rien avant le merge ·
+  **Pièges** : le générateur des erreurs écrit avec l'indentation Python (`pnpm format` après une relance) ·
+  **Worktree / branche** : `ubumaths-wt-series-4e-puissances`, `feat/series-4e-puissances`.
 
 ---
 
@@ -71,7 +73,7 @@ valeur et signe d'une puissance, A2 a × aⁿ et trois facteurs). Bilans : 11 et
 « oui » : découpage et composition validés ; **1. oui** (`niveauxPreparation: ["5"]`) ; **2. oui**
 (`niveauxAcceptes: ["3"]`) ; **3. oui** (erreurs prévues des 10 publiés, même lot) ; **4. oui** (A1, A2).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-19)
+## Lot des modèles : phase 0 (proposée et validée le 2026-12-19)
 
 9 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (4-015 →
 « définition » ; 4-016 → « produit de puissances » ; chaque point est sur ce nœud, lu en base). C3 et C4 (puissances de 10) portent 4-015 : rangés sous « définition », la série gardant la notion « puissances de 10 ». Titres libres en prod
@@ -162,3 +164,19 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   cocher).
 - 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
   neufs libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.
+- 2026-12-19 : phase 0 validée (« oui »).
+- 2026-12-19 : lot écrit. 9 modèles neufs ([`questions/series-4e-puissances.py`](questions/series-4e-puissances.py),
+  dossier `scripts/questions/4e-series-puissances/`) : specs vertes ; erreurs prévues de A1, A2 vérifiées sur 56
+  tirages (gardes « doublon inerte » : A1 v0 quand a × n = aⁿ⁻¹, 2 × 4 et 3 × 3 ; A1 v1 pour (−2)⁴ ; A2 v1 sans le
+  tirage 3, 3, 3) ; M1 v0, v1 à exposant pair seulement (avec un impair, un piège donnerait le bon résultat) ; M2 v2
+  sur les couples 4 × 25, 5 × 20, 20 × 5, 25 × 4 ; simulation contre la prod : 9 à créer, 0 homonyme ; essai local
+  (copie) : 9 brouillons, aperçu admin de A1, A2, M1, C1 sur petit téléphone, 0 erreur de console. Erreurs prévues des
+  10 publiés ([`questions/series-4e-puissances-erreurs.py`](questions/series-4e-puissances-erreurs.py), lot
+  `puissances-erreurs-4`, par un agent `pedagogy-expert`) : 89 erreurs, 729 tirages, 17 gardes, specs vertes ; seuls
+  `expectedErrors` et les specs ajoutées changent ; simulation d'`update-published-questions` : 10 cibles. Écart à la
+  phase 0 : `27d0361f` et `de2cd6a1`, la 3e erreur « bases multipliées » ne s'écrit pas dans une case d'exposant :
+  remplacée par « exposants soustraits » (|b − c|, confusion avec le quotient). Fichier des séries
+  ([`questions/series-4e-puissances-fichier.py`](questions/series-4e-puissances-fichier.py)) : 12 séries, 84 items
+  (81 questions + 3 cartes) ; essai local (modèle « Puissances 4e (essai) », chapitre dans « 6B West Bay ») : 12
+  enregistrées, rattachées, publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de
+  partie), 0 erreur de console.

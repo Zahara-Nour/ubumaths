@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "4-015"
+	},
+	"title": "Cours : la définition d'une puissance, vrai ou faux",
+	"description": "Vrai ou faux : a^n = a × n (faux) ; (−a)^n, n pair, est positif (vrai) ; −a² = a² (faux) ; a^0 = 0 (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}^{ {{n}} } = {{a}} \\times {{n}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à ${{a}}$ : ${{a}}^{ {{n}} } = {{eval:a^n}}$.",
+					"${{a}} \\times {{n}} = {{eval:a*n}}$ : ce n'est pas le même nombre."
+				]
+			},
+			"hint": "Écris ${{a}}^{ {{n}} }$ comme un produit."
+		},
+		{
+			"statement": "$(-{{a}})^{ {{n}} }$ est un nombre positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-{{a}})^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $-{{a}}$.",
+					"L'exposant ${{n}}$ est pair : les facteurs négatifs se regroupent par deux, et chaque paire donne un produit positif. $(-{{a}})^{ {{n}} } = {{eval:a^n}}$."
+				]
+			},
+			"hint": "Compte les facteurs négatifs du produit."
+		},
+		{
+			"statement": "$-{{a}}^2 = {{eval:a*a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : $-{{a}}^2 = -({{a}} \\times {{a}})$.",
+					"Donc $-{{a}}^2 = -{{eval:a*a}}$. C'est $(-{{a}})^2$ qui vaut ${{eval:a*a}}$."
+				]
+			},
+			"hint": "Sur quoi porte l'exposant quand il n'y a pas de parenthèses ?"
+		},
+		{
+			"statement": "${{a}}^0 = 0$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Par convention, la puissance d'exposant $0$ d'un nombre non nul vaut $1$ : ${{a}}^0 = 1$."
+				]
+			},
+			"hint": "Que vaut un nombre non nul à la puissance $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "4-016"
+	},
+	"title": "Carte : multiplier des puissances",
+	"description": "Carte de cours : a^m × a^n = a^(m+n), a × a^n, a^n × b^n = (ab)^n, aucune règle pour une somme ni pour bases et exposants différents",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrire $a^m \\times a^n$ et $a^n \\times b^n$ sous la forme d'une seule puissance ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Même base** : on ajoute les exposants. $a^m \\times a^n = a^{m+n}$, car on compte les facteurs : $2^3 \\times 2^2 = (2 \\times 2 \\times 2) \\times (2 \\times 2) = 2^5$.",
+					"Un facteur sans exposant a l'exposant $1$ : $a \\times a^n = a^{n+1}$.",
+					"**Même exposant** : on multiplie les bases. $a^n \\times b^n = (a \\times b)^n$ : $2^3 \\times 5^3 = 10^3 = 1\\,000$.",
+					"**Aucune règle** pour une somme $a^m + a^n$, ni pour $a^m \\times b^n$ quand bases et exposants diffèrent : on calcule chaque puissance. $2^3 + 2^4 = 8 + 16 = 24$, ce n'est pas $2^7$."
+				]
+			},
+			"hint": "Écris $2^3 \\times 2^2$ comme un produit de $2$ : combien de facteurs ?"
+		}
+	],
+	"testSpecs": []
+}

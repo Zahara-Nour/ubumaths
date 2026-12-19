@@ -1,0 +1,147 @@
+{
+	"id": "de2cd6a1-dd65-41d7-a9ed-92da94178572",
+	"title": "Multiplier $2$ puissances de $10$.",
+	"description": "Exposants positifs",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b*c!=b+c && b!=1 && c!=1|{{eval:b*c}}|{{if:b>=c|{{b}}|{{c}}}}}}",
+							"message": "{{if:b*c!=b+c && b!=1 && c!=1|Tu as multiplié les exposants : pour multiplier deux puissances de $10$, on additionne les exposants.|Tu as gardé le plus grand exposant : pour multiplier deux puissances de $10$, on additionne les exposants.}}",
+							"label": "Exposants multipliés"
+						},
+						{
+							"answer": "{{if:b>=c|{{b}}|{{c}}}}",
+							"message": "Tu as gardé le plus grand exposant : pour multiplier deux puissances de $10$, on additionne les exposants.",
+							"label": "Plus grand exposant"
+						},
+						{
+							"answer": "{{if:b>=c|{{eval:b-c}}|{{eval:c-b}}}}",
+							"message": "Tu as soustrait les exposants : on les soustrait pour diviser deux puissances de $10$ ; pour les multiplier, on les additionne.",
+							"label": "Exposants soustraits"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie en écrivant sous la forme d'une seule puissance de $10$.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "10^b*10^c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{aligned} 10^{{{b}}} \\times 10^{{{c}}} &= 10^{{{b}}+{{c}}} \\\\ &= 10^{{{eval:b+c}}} \\end{aligned}$$"
+				]
+			},
+			"answerFormats": {
+				"expression1": "10^?"
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "7",
+				"c": "9"
+			},
+			"description": "10^7×10^9 : exposant 16",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "9",
+				"c": "1"
+			},
+			"description": "exposant 9 fois 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "7",
+				"c": "9"
+			},
+			"description": "exposants multipliés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10^{16}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "7",
+				"c": "9"
+			},
+			"description": "puissance entière tapée dans la case exposant",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : pour multiplier deux puissances de $10$, on additionne les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : plus grand exposant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le plus grand exposant : pour multiplier deux puissances de $10$, on additionne les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les exposants : on les soustrait pour diviser deux puissances de $10$ ; pour les multiplier, on les additionne."
+			}
+		}
+	]
+}

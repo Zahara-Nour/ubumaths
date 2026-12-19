@@ -1,0 +1,104 @@
+{
+	"id": "27d0361f-e935-4443-b631-f69d523928ea",
+	"title": "Multiplier $2$ puissances d'un même nombre.",
+	"description": "Exposants positifs",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"brackets": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c}}"
+				}
+			],
+			"statement": "Calcule en écrivant le résultat sous la forme d'une puissance.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "a|b|c|x|y|2|3|4|5|6|7|8|9|10"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "expression1",
+					"expression": "a^b*a^c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{aligned} {{a}}^{{{b}}} \\times {{a}}^{{{c}}} &= {{a}}^{{{b}}+{{c}}} \\\\ &= {{a}}^{{{eval:b+c}}} \\end{aligned}$$"
+				]
+			},
+			"answerFormats": {
+				"expression1": "{{a}}^?"
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "6^5×6^4 : exposant 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "c|c",
+				"b": "2",
+				"c": "4"
+			},
+			"description": "lettre c : c^2×c^4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "exposants multipliés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6^9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "puissance entière dans la case",
+			"variationIndex": 0
+		}
+	]
+}
