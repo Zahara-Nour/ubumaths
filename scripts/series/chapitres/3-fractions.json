@@ -615,6 +615,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : simplifier une fraction",
+					"templateId": "5084cdd6-b8f2-438c-a516-8d770e20adc1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Compléter une égalité de fractions",
 					"templateId": "5aa1d44c-074a-45d6-a03c-d4532b233b0a",
 					"quantity": 2,
