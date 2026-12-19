@@ -2,7 +2,8 @@
 @component
 Tableau de la bataille en cours : plaine enneigée et palais de glace, le Czar,
 sa barre de vie, le sablier, la phrase du Czar en bas. Sous 25 % de PV, il est
-furieux (ciel d'orage, neige plus forte, barre rayée). Chaque coup juste fait
+furieux (ciel d'orage, éclairs, neige plus forte, barre rayée). Sur les
+15 dernières secondes, le sablier pulse. Chaque coup juste fait
 trembler le Czar et jaillir un « −1 » ou une étoile (`booms`). Aucun nom, aucune
 erreur montrée (décision de David du 2026-12-13).
 -->
@@ -10,6 +11,7 @@ erreur montrée (décision de David du 2026-12-13).
 	import { clockLabel, hpFraction, isFurious, type Boom } from '#lib/czar/display.ts';
 	import CzarFigure from './CzarFigure.svelte';
 	import Hourglass from './Hourglass.svelte';
+	import { TICK_FROM_SECONDS } from '#lib/czar/czar-sounds.ts';
 
 	interface Props {
 		hp: number;
@@ -27,6 +29,8 @@ erreur montrée (décision de David du 2026-12-13).
 
 	const uid = $props.id();
 	const furious = $derived(isFurious(hp, maxHp));
+	/** Dernières secondes : le sablier pulse (comme le tic-tac du son) */
+	const urgent = $derived(secondsLeft > 0 && secondsLeft <= TICK_FROM_SECONDS);
 	const TREES = [40, 110, 170, 1380, 1450, 1530];
 </script>
 
@@ -75,10 +79,24 @@ erreur montrée (décision de David du 2026-12-13).
 		/>
 	</svg>
 	<div class="cz-snow z-[1]"></div>
+	{#if furious}
+		<!-- Éclairs : un au passage furieux (même moment que le tonnerre), puis de temps en temps -->
+		<div class="cz-lightning pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
+			<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" class="h-full w-full">
+				<path
+					d="M1290 0 L1250 150 L1300 160 L1230 330 L1280 335 L1190 520"
+					fill="none"
+					stroke="#fffbe0"
+					stroke-width="16"
+					stroke-linejoin="round"
+				/>
+			</svg>
+		</div>
+	{/if}
 
 	<!-- Sablier -->
-	<div class="absolute top-[3%] left-[3%] z-[3] w-[16%] text-center">
-		<div class="mx-auto w-full max-w-[90px]">
+	<div class="absolute top-[3%] left-[3%] z-[3] w-[16%] text-center" class:cz-urgent={urgent}>
+		<div class="cz-hourglass mx-auto w-full max-w-[90px]">
 			<Hourglass fraction={durationSeconds > 0 ? secondsLeft / durationSeconds : 0} />
 		</div>
 		<div
@@ -218,11 +236,51 @@ erreur montrée (décision de David du 2026-12-13).
 			opacity: 1;
 		}
 	}
+	/* Éclair : flash au premier instant (passage furieux), puis deux fois par cycle */
+	.cz-lightning {
+		opacity: 0;
+		background: #fffbe066;
+		filter: drop-shadow(0 0 14px #fff6a8) drop-shadow(0 0 4px #ffffff);
+		animation: cz-lightning 7s linear infinite;
+	}
+	@keyframes cz-lightning {
+		0%,
+		3%,
+		55%,
+		57.5% {
+			opacity: 1;
+		}
+		1.5%,
+		56.2% {
+			opacity: 0.3;
+		}
+		5%,
+		53%,
+		60%,
+		to {
+			opacity: 0;
+		}
+	}
+	.cz-urgent .cz-hourglass {
+		animation: cz-pulse 1s ease-in-out infinite;
+	}
+	.cz-urgent [role='timer'] {
+		color: #c0392b;
+	}
+	@keyframes cz-pulse {
+		50% {
+			transform: scale(1.12);
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.cz-shake,
 		.cz-boom,
-		.cz-countdown {
+		.cz-countdown,
+		.cz-urgent .cz-hourglass {
 			animation: none;
+		}
+		.cz-lightning {
+			display: none;
 		}
 		.cz-boom {
 			display: none;

@@ -16,6 +16,11 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
  * au tableau. Puis l'arrêt par le prof (« Le Czar a tenu bon ») et le lancement
  * depuis le panier (« Ma série »), abandonné.
  *
+ * Ambiance sonore (chantier czar-son) : un espion posé sur Web Audio relève ce que
+ * joue le tableau (boucliers, tambours, cor, fond, coups, tonnerre, fracas,
+ * clameur, fanfare, ricanement), reconnu à la durée de son fichier ; puis le
+ * bouton « Son », commun avec le Grand Prix.
+ *
  * Décor, base LOCALE seulement : une classe « Czar verifs » (eleve26, eleve27), un
  * modèle publié (copie figée de `tests/fixtures`), une série du prof.
  * Captures : `.captures/verifs/czar/`.
@@ -32,6 +37,31 @@ const PHONE = { width: 390, height: 844 };
 const BOARD = { width: 1440, height: 900 };
 const SHOTS = resolve('.captures/verifs/czar');
 
+/** Durée (s) de chaque fichier joué (static/sounds/czar, clameur et fanfare du Grand Prix) */
+const SOUND_DURATIONS = {
+	clink: 0.6,
+	hit: 0.5,
+	drum: 1.4,
+	star: 1.6,
+	roll: 1.71,
+	laugh: 2.4,
+	growl: 2.59,
+	fall: 2.8,
+	horn: 4.36,
+	thunder: 6,
+	drums: 7.27,
+	fanfare: 8.4,
+	roar: 9.9,
+	wind: 26
+};
+
+// Types
+interface PlayedSound {
+	kind: 'osc' | 'buffer';
+	duration: number;
+	loop: boolean;
+}
+
 // Variables
 /** Contextes ouverts par le test en cours, fermés dans son `finally` (pages abonnées au temps réel) */
 const contexts: BrowserContext[] = [];
@@ -40,6 +70,35 @@ test.describe.configure({ mode: 'serial' });
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
 
 // Functions
+/** Relève chaque son joué par la page (oscillateur ou fichier), dans `window.__playedSounds` */
+function spyOnSounds(): void {
+	const played: PlayedSound[] = [];
+	(window as unknown as { __playedSounds: PlayedSound[] }).__playedSounds = played;
+	const bufferStart = AudioBufferSourceNode.prototype.start;
+	AudioBufferSourceNode.prototype.start = function (...args: Parameters<typeof bufferStart>) {
+		played.push({ kind: 'buffer', duration: this.buffer?.duration ?? 0, loop: this.loop });
+		return bufferStart.apply(this, args);
+	};
+	const oscillatorStart = OscillatorNode.prototype.start;
+	OscillatorNode.prototype.start = function (...args: Parameters<typeof oscillatorStart>) {
+		played.push({ kind: 'osc', duration: 0, loop: false });
+		return oscillatorStart.apply(this, args);
+	};
+}
+
+async function playedSounds(page: Page): Promise<string[]> {
+	const played = await page.evaluate(
+		() => (window as unknown as { __playedSounds?: PlayedSound[] }).__playedSounds ?? []
+	);
+	return played.map((p) => {
+		if (p.kind === 'osc') return 'tick';
+		const name = Object.entries(SOUND_DURATIONS).find(
+			([, seconds]) => Math.abs(seconds - p.duration) < 0.04
+		)?.[0];
+		return `${name ?? `?${p.duration.toFixed(2)}`}${p.loop ? ' (boucle)' : ''}`;
+	});
+}
+
 async function shoot(page: Page, name: string): Promise<void> {
 	mkdirSync(SHOTS, { recursive: true });
 	await page.screenshot({ path: join(SHOTS, `${name}.png`) });
@@ -123,6 +182,7 @@ async function phone(browser: Browser, email: string): Promise<Page> {
 async function teacherBoard(browser: Browser): Promise<Page> {
 	const context = await browser.newContext({ viewport: BOARD });
 	contexts.push(context);
+	await context.addInitScript(spyOnSounds);
 	const page = await context.newPage();
 	await login(page, TEACHER.email, TEACHER.password);
 	return page;
@@ -224,9 +284,14 @@ test('une bataille entière : lancement, attente, départ, erreur, signalement, 
 			(await prof.locator('section[aria-label="Tableau de la bataille"]').innerText()) ?? '';
 		expect(lobbyText).not.toMatch(/eleve2[67]/);
 
-		// 3. Départ
+		// 3. Départ : trois tambours, le cor sur « En garde ! », puis le fond (vent, tambours)
+		await expect(prof.getByRole('button', { name: 'Son', exact: true })).toBeVisible();
 		await prof.getByRole('button', { name: 'Lancer la bataille' }).click();
 		await expect(prof.getByText('6 / 6 PV')).toBeVisible();
+		await expect
+			.poll(() => playedSounds(prof), { timeout: 8_000 })
+			.toEqual(expect.arrayContaining(['drum', 'horn', 'wind (boucle)', 'drums (boucle)']));
+		expect((await playedSounds(prof)).filter((s) => s === 'drum')).toHaveLength(3);
 		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible();
 		await shoot(a, '04-eleve-question');
 
@@ -270,14 +335,34 @@ test('une bataille entière : lancement, attente, départ, erreur, signalement, 
 		await answerRight(a, battleId, studentIds[0], 2);
 		await answerRight(b, battleId, studentIds[1], 3);
 		await expect(prof.getByText('1 / 6 PV')).toBeVisible();
+		// Furieux : les éclairs passent dans le ciel d'orage
+		await expect(prof.locator('.cz-lightning')).toHaveCount(1);
+		await prof.locator('section[aria-label="Tableau de la bataille"]').screenshot({
+			path: join(SHOTS, '06a-tableau-eclair.png')
+		});
 		await prof.waitForTimeout(800);
 		await shoot(prof, '06-tableau-furieux');
+		// Des coups (filtrés : 5 coups rapides, moins de sons), le tonnerre et le grognement à 1 PV
+		const hits = (await playedSounds(prof)).filter((s) => s === 'hit' || s === 'star');
+		expect(hits.length).toBeGreaterThan(0);
+		expect(await playedSounds(prof)).toEqual(expect.arrayContaining(['thunder', 'growl']));
 		await answerRight(b, battleId, studentIds[1], 1);
 
 		// 6. Victoire, questions difficiles
 		await expect(prof.getByText('Victoire !')).toBeVisible();
 		await expect(prof.getByText('6 coups portés par 2 Galopins')).toBeVisible();
+		// Le Czar tombe, les flocons dorés tombent
+		await expect(prof.locator('.cz-fall')).toHaveCount(1);
+		await expect(prof.locator('.cz-gold-flake')).toHaveCount(28);
+		await prof.waitForTimeout(1500);
 		await shoot(prof, '07-tableau-victoire');
+		// Victoire : fracas, clameur, fanfare, une seule fois ; jamais le ricanement
+		await expect
+			.poll(() => playedSounds(prof), { timeout: 5_000 })
+			.toEqual(expect.arrayContaining(['fall', 'roar', 'fanfare']));
+		const atVictory = await playedSounds(prof);
+		expect(atVictory.filter((s) => s === 'fall')).toHaveLength(1);
+		expect(atVictory).not.toContain('laugh');
 		await prof.getByRole('button', { name: 'Revenir sur les questions difficiles' }).click();
 		// Question 1 : A faux, B juste
 		await expect(prof.getByText('1 juste sur 2')).toBeVisible();
@@ -324,6 +409,24 @@ test('arrêtée par le prof : « Le Czar a tenu bon », jamais « perdu »', asy
 		await expect(prof.getByText('Il ne restait que 2 PV sur 3 !')).toBeVisible();
 		await expect(prof.getByText(/perdu/i)).toHaveCount(0);
 		await shoot(prof, '10-tableau-arret');
+		// Défaite : ni chute ni flocons dorés
+		await expect(prof.locator('.cz-gold-flake')).toHaveCount(0);
+		await expect(prof.locator('.cz-fall')).toHaveCount(0);
+		// Le Czar ricane, une fois ; ni fracas ni fanfare
+		await expect.poll(() => playedSounds(prof), { timeout: 5_000 }).toContain('laugh');
+		const atStop = await playedSounds(prof);
+		expect(atStop.filter((s) => s === 'laugh')).toHaveLength(1);
+		expect(atStop).not.toContain('fanfare');
+
+		// Son coupé : retenu après rechargement (même réglage que le Grand Prix)
+		await prof.getByRole('button', { name: 'Son', exact: true }).click();
+		await expect(prof.getByRole('button', { name: 'Son coupé' })).toBeVisible();
+		await prof.reload();
+		await expect(prof.getByRole('button', { name: 'Son coupé' })).toBeVisible();
+		const stored = await prof.evaluate(() => localStorage.getItem('grand-prix-son'));
+		expect(stored).toBe('off');
+		await prof.getByRole('button', { name: 'Son coupé' }).click();
+		await expect(prof.getByRole('button', { name: 'Son', exact: true })).toBeVisible();
 		await expect(a.getByText('Le Czar a tenu bon')).toBeVisible();
 		await shoot(a, '11-eleve-arret');
 
@@ -332,6 +435,53 @@ test('arrêtée par le prof : « Le Czar a tenu bon », jamais « perdu »', asy
 			[battleId]
 		);
 		expect(battle).toEqual({ status: 'finished', outcome: 'defeat' });
+	} finally {
+		await cleanDecor();
+		releaseLock(LOCK);
+	}
+});
+
+test('sablier vide : tic-tac et sablier qui pulse à la fin, puis le Czar ricane', async ({
+	browser
+}) => {
+	test.setTimeout(LOCK_WAIT_MAX_MS + 120_000);
+	assertLocalServerEnv();
+	await acquireLock(LOCK);
+	try {
+		const { studentIds } = await prepareDecor();
+		const prof = await teacherBoard(browser);
+		const { battleId, code } = await launchFromSeries(prof);
+		const a = await phone(browser, STUDENTS[0]);
+		await joinByQr(a, code);
+		await expect(prof.getByText('1 Galopin prêt')).toBeVisible();
+		await prof.getByRole('button', { name: 'Lancer la bataille' }).click();
+		await expect(prof.getByText('3 / 3 PV')).toBeVisible();
+		await answerRight(a, battleId, studentIds[0], 1);
+
+		// Plus que 10 s au sablier ; le tableau relu les prend
+		await sql(`update czar_battles set ends_at = now() + interval '10 seconds' where id = $1`, [
+			battleId
+		]);
+		await prof.reload();
+		await expect(prof.getByText('2 / 3 PV')).toBeVisible();
+		// Page rechargée : le premier clic rend le son
+		await prof.getByRole('heading', { name: /Bataille contre le Czar/ }).click();
+		await expect(prof.locator('.cz-urgent')).toHaveCount(1);
+		await expect
+			.poll(async () => (await playedSounds(prof)).filter((s) => s === 'tick').length, {
+				timeout: 8_000
+			})
+			.toBeGreaterThanOrEqual(3);
+		await prof.locator('section[aria-label="Tableau de la bataille"]').screenshot({
+			path: join(SHOTS, '10a-tableau-sablier-pulse.png')
+		});
+
+		// Sablier vide : la relecture termine la bataille, le Czar ricane (une fois)
+		await expect(prof.getByText('Le Czar a tenu bon')).toBeVisible({ timeout: 20_000 });
+		await expect(prof.getByText('Il ne restait que 2 PV sur 3 !')).toBeVisible();
+		await expect.poll(() => playedSounds(prof), { timeout: 5_000 }).toContain('laugh');
+		const atEnd = await playedSounds(prof);
+		expect(atEnd.filter((s) => s === 'laugh')).toHaveLength(1);
 	} finally {
 		await cleanDecor();
 		releaseLock(LOCK);

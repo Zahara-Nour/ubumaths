@@ -3,7 +3,8 @@
 Tableau de fin de bataille. Victoire : le Czar vaincu, temps et coups portés.
 Défaite : jamais un écran d'échec, ce qui manquait (« Il ne restait que 14 PV
 sur 130 ! ») ; le Czar lève son sablier vide (ADR 0056, point 5). Puis le retour
-sur les questions difficiles, ou une nouvelle bataille.
+sur les questions difficiles, ou une nouvelle bataille. Victoire : le Czar
+bascule et tombe, des flocons dorés tombent (rien si moins d'animations demandées).
 -->
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -35,15 +36,39 @@ sur les questions difficiles, ou une nouvelle bataille.
 	}: Props = $props();
 
 	const victory = $derived(result === 'victory');
+	/** Flocons dorés de la victoire : position, retard et durée de chute, fixés au rendu */
+	const FLAKES = Array.from({ length: 28 }, (_, i) => ({
+		id: i,
+		left: (i * 37) % 100,
+		delay: (i * 0.23) % 3,
+		duration: 3.5 + ((i * 7) % 5) * 0.5,
+		size: 6 + ((i * 5) % 4) * 3
+	}));
 </script>
 
+{#if victory}
+	<div class="pointer-events-none absolute inset-0 z-[5] overflow-hidden" aria-hidden="true">
+		{#each FLAKES as flake (flake.id)}
+			<span
+				class="cz-gold-flake"
+				style:left="{flake.left}%"
+				style:width="{flake.size}px"
+				style:height="{flake.size}px"
+				style:animation-delay="{flake.delay}s"
+				style:animation-duration="{flake.duration}s"
+			></span>
+		{/each}
+	</div>
+{/if}
 <div
 	class="grid h-full items-center gap-[3%] overflow-y-auto p-[4%] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] {victory
 		? 'cz-snowfield bg-[radial-gradient(circle_at_30%_40%,#ffffff,#d8edf6_70%)]'
 		: 'bg-[linear-gradient(#4b6b80,#9fb9c8)] text-white'}"
 >
 	<div class="flex h-48 min-h-0 items-end justify-center md:h-full">
-		<CzarFigure mood={victory ? 'beaten' : 'proud'} />
+		<div class="h-full" class:cz-fall={victory}>
+			<CzarFigure mood={victory ? 'beaten' : 'proud'} />
+		</div>
 	</div>
 	<div class="space-y-3">
 		<h2 class="cz-display text-[clamp(30px,5vw,64px)]">
@@ -78,3 +103,54 @@ sur les questions difficiles, ou une nouvelle bataille.
 		</div>
 	</div>
 </div>
+
+<style>
+	/* Le Czar bascule et tombe (même moment que le fracas) */
+	.cz-fall {
+		transform-origin: 50% 100%;
+		animation: cz-fall 1.1s cubic-bezier(0.5, 0, 0.75, 0) both;
+	}
+	@keyframes cz-fall {
+		from {
+			transform: rotate(0);
+		}
+		70% {
+			transform: rotate(-14deg) translateY(2%);
+		}
+		85% {
+			transform: rotate(-11deg) translateY(1%);
+		}
+		to {
+			transform: rotate(-12deg) translateY(2%);
+		}
+	}
+	.cz-gold-flake {
+		position: absolute;
+		top: -5%;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 35%, #fff6c8, #e9b43a 60%, #b8860b);
+		box-shadow: 0 0 6px #f5d37a;
+		animation-name: cz-gold-fall;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+	@keyframes cz-gold-fall {
+		from {
+			transform: translate(0, 0) rotate(0);
+		}
+		50% {
+			transform: translate(18px, 55vh) rotate(180deg);
+		}
+		to {
+			transform: translate(-6px, 110vh) rotate(360deg);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cz-fall {
+			animation: none;
+		}
+		.cz-gold-flake {
+			display: none;
+		}
+	}
+</style>

@@ -84,6 +84,12 @@ export function isFurious(hp: number | null, maxHp: number | null): boolean {
 	return hpFraction(hp, maxHp) < FURIOUS_BELOW;
 }
 
+/** Dernière poignée : il reste des PV, mais moins de 8 % */
+export function isLastBreath(hp: number | null, maxHp: number | null): boolean {
+	if (hp === null || hp <= 0) return false;
+	return hpFraction(hp, maxHp) < LAST_BREATH_BELOW;
+}
+
 /** Humeur à dessiner selon l'état de la bataille */
 export function moodOf(
 	status: CzarStatus,
@@ -109,7 +115,7 @@ export function lineAfterHit(
 	if (after <= 0) return null;
 	if (!isFurious(before, maxHp) && isFurious(after, maxHp)) return CZAR_LINES.furious;
 	if (roll >= 0.15) return null;
-	if (hpFraction(after, maxHp) < LAST_BREATH_BELOW) return CZAR_LINES.lastBreath;
+	if (isLastBreath(after, maxHp)) return CZAR_LINES.lastBreath;
 	const hits = CZAR_LINES.hits;
 	return hits[Math.floor((roll / 0.15) * hits.length) % hits.length];
 }
