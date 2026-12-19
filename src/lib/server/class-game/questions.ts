@@ -64,10 +64,16 @@ export interface DrawnGameQuestion {
 	instance: QuestionInstance;
 }
 
-/** Questions de la partie, et les blocs de défi écartés (pour dire au prof pourquoi rien ne part) */
+/** Questions de la partie, et ce qui a été écarté (pour dire au prof pourquoi rien ne part) */
 export interface GameDraw {
 	questions: DrawnGameQuestion[];
+	/** Blocs de défi des questions écartées */
 	skippedChallenges: BuildKind[];
+	/**
+	 * Une question écartée pour une autre raison : carte de cours, case Python, modèle absent,
+	 * génération en échec, geste qui livrerait la réponse
+	 */
+	skippedOthers: boolean;
 }
 
 // Constantes
@@ -174,10 +180,13 @@ export function challengeKindsOf(instance: QuestionInstance): BuildKind[] {
 	return [...kinds];
 }
 
-/** Refus du lancement quand rien ne part : défis seuls, ou aucune question à corriger */
-export function noQuestionMessage(skippedChallenges: readonly BuildKind[]): string {
-	if (skippedChallenges.length === 0) return NO_QUESTION;
-	const names = skippedChallenges.map(buildKindName).join(', ');
+/**
+ * Refus du lancement quand rien ne part : « que des défis » seulement si rien d'autre n'a été
+ * écarté (un défi et une carte de cours : message ordinaire)
+ */
+export function noQuestionMessage(draw: Omit<GameDraw, 'questions'>): string {
+	if (draw.skippedChallenges.length === 0 || draw.skippedOthers) return NO_QUESTION;
+	const names = draw.skippedChallenges.map(buildKindName).join(', ');
 	return `Cette série n'a que des défis (${names}), trop longs pour un jeu de classe : choisis une autre série`;
 }
 
@@ -198,6 +207,10 @@ export function drawGameQuestions(
 ): GameDraw {
 	const questions: DrawnGameQuestion[] = [];
 	const skipped = new Set<BuildKind>();
+	let skippedOthers = false;
+	// Questions d'un tour complet : un tour plus court a perdu des lignes en amont (carte de
+	// cours, case Python, modèle absent, génération en échec)
+	const roundSize = items.reduce((total, item) => total + item.quantity, 0);
 	for (let round = 0; round < bounds.maxRounds && questions.length < bounds.min; round++) {
 		const draws = drawSeriesQuestions(items, templates, {
 			excludeCourseCards: true,
@@ -207,10 +220,15 @@ export function drawGameQuestions(
 			onGenerationFailure: (templateId, failures) =>
 				logger.error(`${bounds.logLabel} Génération impossible :`, templateId, failures)
 		});
+		// Premier tour seulement : ensuite, un modèle à court de questions neuves raccourcit sa ligne
+		if (round === 0 && draws.length < roundSize) skippedOthers = true;
 		const usable = draws.filter((draw) => {
 			const challenges = challengeKindsOf(draw.instance);
 			for (const kind of challenges) skipped.add(kind);
-			return challenges.length === 0 && gestureAnswerLeaks(draw.instance).length === 0;
+			if (challenges.length > 0) return false;
+			if (gestureAnswerLeaks(draw.instance).length === 0) return true;
+			skippedOthers = true;
+			return false;
 		});
 		if (usable.length === 0) break;
 		// Tour mélangé : chaque ligne y figure, mais pas dans l'ordre de la série
@@ -219,7 +237,7 @@ export function drawGameQuestions(
 			questions.push({ templateId: draw.template.id, seed: draw.seed, instance: draw.instance });
 		}
 	}
-	return { questions, skippedChallenges: [...skipped] };
+	return { questions, skippedChallenges: [...skipped], skippedOthers };
 }
 
 /**

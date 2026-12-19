@@ -42,11 +42,11 @@ import type { SeriesItem } from '#lib/validation/series.ts';
 import {
 	cryptoRandomInt,
 	drawGameQuestions,
-	noQuestionMessage,
 	gradeGameAnswer,
 	joinCode,
 	loadPublishedTemplates,
 	missedGameQuestion,
+	noQuestionMessage,
 	readComposition,
 	recordGameAnswer,
 	storedInstanceWithoutSeed,
@@ -448,8 +448,9 @@ export async function launchBattle(
 		[...new Set(items.map((item) => item.templateId))],
 		ERRORS
 	);
-	const { questions, skippedChallenges } = drawBattleQuestions(items, templates, randomInt);
-	if (questions.length === 0) throw new CzarError(409, noQuestionMessage(skippedChallenges));
+	const draw = drawBattleQuestions(items, templates, randomInt);
+	const { questions } = draw;
+	if (questions.length === 0) throw new CzarError(409, noQuestionMessage(draw));
 
 	let battleId: string | null = null;
 	let code = '';

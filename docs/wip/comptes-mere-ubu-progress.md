@@ -53,7 +53,8 @@ restent (peuvent être courts).
 Prix ; docs `bataille-czar.md`, `grand-prix.md`. Sonde sur les 4 575 modèles publiés : tous les
 modèles à geste de défi détectés (rayer 6/6, tortue 11/11, motif 3/3, labyrinthe 3/4, robot 5/7) ;
 les 3 non détectés montrent le bloc sans geste (30 à 60 s) et restent, comme voulu.
-Suite possible (non faite) : griser la carte du jeu côté prof pour un panier de défis seuls
+`code-reviewer` : un finding retenu (défi + carte de cours → le message disait « que des
+défis ») : corrigé (`skippedOthers`, test). Suite possible (non faite) : griser la carte du jeu côté prof pour un panier de défis seuls
 (`classGameDisabledReason`), comme pour les cartes de cours.
 
 ## Historique

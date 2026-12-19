@@ -33,11 +33,11 @@ import type { SeriesItem } from '#lib/validation/series.ts';
 import {
 	cryptoRandomInt,
 	drawGameQuestions,
-	noQuestionMessage,
 	gradeGameAnswer,
 	joinCode,
 	loadPublishedTemplates,
 	missedGameQuestion,
+	noQuestionMessage,
 	readComposition,
 	recordGameAnswer,
 	storedInstanceWithoutSeed,
@@ -486,8 +486,9 @@ export async function launchRace(actors: RaceActors, input: LaunchInput): Promis
 		[...new Set(items.map((item) => item.templateId))],
 		ERRORS
 	);
-	const { questions, skippedChallenges } = drawRaceQuestions(items, templates, randomInt);
-	if (questions.length === 0) throw new GrandPrixError(409, noQuestionMessage(skippedChallenges));
+	const draw = drawRaceQuestions(items, templates, randomInt);
+	const { questions } = draw;
+	if (questions.length === 0) throw new GrandPrixError(409, noQuestionMessage(draw));
 
 	const teamCount = input.format === 'solo' ? MAX_SOLO_RIDERS : input.teamCount;
 	let raceId: string | null = null;

@@ -233,13 +233,30 @@ describe('défis écartés du tirage', () => {
 			logLabel: '[test]'
 		});
 		expect(tirage.questions).toEqual([]);
-		expect(noQuestionMessage(tirage.skippedChallenges)).toBe(
+		expect(tirage.skippedOthers).toBe(false);
+		expect(noQuestionMessage(tirage)).toBe(
 			"Cette série n'a que des défis (grille à rayer), trop longs pour un jeu de classe : choisis une autre série"
 		);
 	});
 
 	it('une série sans défi garde le message ordinaire', () => {
-		expect(noQuestionMessage([])).toBe("Cette série n'a pas de question à corriger");
+		expect(noQuestionMessage({ skippedChallenges: [], skippedOthers: true })).toBe(
+			"Cette série n'a pas de question à corriger"
+		);
+	});
+
+	it('un défi et une ligne écartée pour une autre raison : message ordinaire', () => {
+		// A n'est pas dans les modèles publiés lus : sa ligne saute, comme une carte de cours
+		const tirage = drawGameQuestions([ligne(D), ligne(A)], [D], cryptoRandomInt, {
+			min: 6,
+			max: 6,
+			maxRounds: 3,
+			logLabel: '[test]'
+		});
+		expect(tirage.questions).toEqual([]);
+		expect(tirage.skippedChallenges).toEqual(['rayer']);
+		expect(tirage.skippedOthers).toBe(true);
+		expect(noQuestionMessage(tirage)).toBe("Cette série n'a pas de question à corriger");
 	});
 
 	it('les blocs de défi : rayer, labyrinthe, tortue, motif, robot ; pas les autres gestes', () => {
