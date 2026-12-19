@@ -770,6 +770,15 @@ export async function markExerciseAsComplete(
 	}
 }
 
+/** Marquage « complété » par l'élève (POST /api/exercises/[id]/complete) */
+export async function completeExerciseForStudent(
+	supabase: TypedSupabaseClient,
+	exerciseId: string,
+	studentId: string
+): Promise<{ data: ExerciseCompletion | null; error: string | null }> {
+	return markExerciseAsComplete(supabase, exerciseId, studentId);
+}
+
 /**
  * Unmark an exercise as completed
  *

@@ -8,18 +8,21 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, ouverture du lot._
+_Mis à jour le 2026-12-19, avant /clear (aucune PR encore)._
 
-- **État** : lot pris (L193, V285, L198, V291, V292). Les cinq écarts sont vérifiés dans le code
-  (L193, V285, L198 confirmés) ou à l'écran (V291, V292, voir le journal).
-- **Prochaine action** : réponses de David aux phases 0 (V285, L198, V291, V292), puis tests
-  rouges et corrections. L193 sans décision : migration (unicité) + upsert.
-- **En attente de David** : phases 0 de V285, L198, V291, V292.
-- **Pièges en cours** : L193 et V285 touchent `exercise_completions` (migration :
-  `security-auditor`, tests d'intégration). Six lots en parallèle : `git pull` peut échouer
-  (« Cannot rebase onto multiple branches », `FETCH_HEAD` écrit en même temps) ; `git fetch` suffit.
+- **État** : V291 et V292 corrigés, vus à l'écran, commités (2a68189567). V285 : test
+  d'intégration `tests/integration/exercice-complete-compte-affectation.test.ts` écrit ;
+  `completeExerciseForStudent` n'est encore qu'un relais vers `markExerciseAsComplete` (souche
+  pour le rouge).
+- **Prochaine action** : lancer le test (doit être ROUGE sur 3 cas), puis implémenter :
+  `markExerciseAsComplete(…, assignmentId)` + `completeExerciseForStudent` retrouve l'affectation
+  (`exercise_assignments` actives + `pickStudentAssignment`) ; la route `/complete` l'appelle.
+- **En attente de David** : V285 (élève qui a fini AVANT l'affectation : compte ?) ; L193
+  (comptage des doublons en prod) ; L198 ((a) confirmation qui nomme les fiches, ou (b) refus).
+- **Pièges en cours** : pile de test partagée (exit 2 = attendre). `git pull` du dépôt principal :
+  « Cannot rebase onto multiple branches » quand six sessions fetchent ensemble ; `git fetch` suffit.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-exercices-2` · `fix/ecarts-exercices-2` ·
-  serveur de dev sur 5176.
+  serveur de dev à relancer sur 5176.
 
 ## Journal
 
@@ -42,3 +45,20 @@ _Mis à jour le 2026-12-19, ouverture du lot._
   d'infobulle).
 - Prod non lue : le MCP Supabase demande un jeton. Doublons existants de (exercise_id,
   student_id) inconnus : question à David (phase 0 de L193).
+
+### 2026-12-19 : phase 0
+
+David : « je suis tes propositions » (réponse aux propositions faites, pas aux questions ouvertes).
+
+- **V285** validé : quand l'élève coche, son marquage est rattaché à l'affectation qui le
+  concerne. Choix de Claude (sécurité) : le serveur la retrouve (`pickStudentAssignment`, comme
+  la page), l'élève ne la donne pas ; la base accepte tout `assignment_id` sur sa propre ligne.
+  **Ouvert** : un élève qui a fini l'exercice AVANT qu'il soit donné compte-t-il ? En attendant,
+  rien ne change pour ces marquages anciens.
+- **V291** validé : bouton sous le titre sur téléphone ; niveaux et catégorie en libellés.
+- **V292** validé : colonne « Actions » visible (collée à droite, le reste défile) ; « trouvées » ;
+  bouton d'infobulle sans bouton imbriqué.
+- **L193** : **ouvert**, comptage des doublons en prod demandé à David avant la migration.
+- **L198** : **ouvert**, (a) la confirmation nomme les fiches en préparation, ou (b) refus.
+
+V291 et V292 corrigés et vus à l'écran (`pnpm voir`, iPhone élève ; ordi prof : 0 erreur de console).
