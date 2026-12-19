@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : lot mergé (#4321) ; 9 brouillons créés en prod, 10 publiés complétés (erreurs prévues) ; migration de
-  rangement prête (PR de rangement) · **Prochaine action** : merger la PR de rangement, `db:migrate` par David (pousse
-  aussi `20261219183851_polonais_duel_pack_fractions`, additive), puis relecture des 9 brouillons · **En attente de
-  David** : `db:migrate` après le merge · **Pièges** : le générateur des erreurs écrit avec l'indentation Python
-  (`pnpm format` après une relance) · **Worktree / branche** : `ubumaths-wt-series-4e-puissances-rangement`,
-  `feat/series-4e-puissances-rangement`.
+- **État** : 9 brouillons créés et rangés en prod (#4323, `db:migrate` passé) ; 10 publiés complétés · **Prochaine
+  action** : après la relecture, simulation de `publier-lot`, publication par David, puis le fichier des séries
+  (générateur prêt, essayé en local) dans un worktree `series-4e-puissances-fichier` · **En attente de David** :
+  relecture des 9 brouillons dans `/dev/modeles?noeud=4&statut=draft` · **Pièges** : le générateur des erreurs écrit
+  avec l'indentation Python (`pnpm format` après une relance) · **Worktree / branche** : aucun.
 
 ---
 
@@ -186,3 +185,6 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   `20261219191146_questions_4_series_puissances_rangement_tags.sql` : test vert avec (914), 5 échecs sans.
   `security-auditor` : aucun finding ; en attente en prod avec elle : `20261219183851_polonais_duel_pack_fractions`
   (#4320, élargit une contrainte CHECK, additive).
+- 2026-12-19 : #4323 mergée ; `db push --dry-run` : seule notre migration (celle du duel polonais déjà poussée).
+  `db:migrate` de David ; rangement vérifié en prod (9 nœuds, 9 points, toujours en brouillon). Relecture demandée
+  (les 9 sont les seuls brouillons de 4e).
