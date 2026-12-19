@@ -4,13 +4,17 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : PR du lot (#4325) mergée. Worktree de rangement ouvert ; simulation `create-questions` : 21 à créer.
-- **Prochaine action** : après la création des brouillons par David, vérifier les ids dans les fichiers du worktree de
-  rangement, puis `migration-rangement.ts --nom 5_series_fractions`, test rouge sans elle, `security-auditor`, PR.
-- **En attente de David** : création des 21 brouillons en prod (commande donnée dans la conversation).
-- **Pièges** : `7abb09ef` a ses variables hors de l'export, il n'est pas cassé. Erreurs prévues : spec du message
-  résolue avec les nombres du tirage (`{{a}}` dans le message).
-- **Worktree** : `../ubumaths-wt-series-5e-fractions-rangement` (branche `feat/series-5e-fractions-rangement`).
+- **État** : lot (#4325) et rangement + fichier des séries (#4327) mergés. 21 brouillons créés en prod. Migration
+  `20261219193808_questions_5_series_fractions_rangement_tags` sur `main` (test rouge sans, audit sans bloquant ;
+  `db push --dry-run` : elle seule).
+- **Prochaine action** : après `db:migrate`, vérifier le rangement en prod ; relecture des 21 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft` ; puis `publier-lot` et `update-published-questions --lot fractions-erreurs-5`
+  par David ; puis `creer-series-chapitre --publier` (fichier `scripts/series/chapitres/5-fractions.json`, essai local
+  avant) dans un worktree `series-5e-fractions-fichier`.
+- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal.
+- **Pièges** : simulation des séries avant publication = 39 refus « pas publié (draft) », attendus. `eae76a51` ×2 sur
+  sa seule variation 1 (composition validée), accepté par l'appli.
+- **Worktree** : aucun (les deux retirés par `pr:merger`).
 
 ---
 
@@ -212,3 +216,12 @@ Phase 0 du lot : oui ? Recommandation : oui.
   par script). Simulation : 4 cibles, specs vertes.
 - Essai local : 21 brouillons créés en base locale, page à cocher sans accolade ni `undefined`, aperçu admin de M2,
   A2, A4, P3 (`pnpm voir`) : rendu juste, 0 erreur de console.
+
+## Rangement et fichier des séries (2026-12-19)
+
+- 21 brouillons créés en prod par David. Migration de rangement générée (21 rangés : 5-025 sous « ordre » ; 5-026, 5-123,
+  5-027 sous « addition et soustraction »). Test `migrations-rangement-tags` vert avec, rouge sans (4 échecs, corps
+  neutralisé puis remis). `security-auditor` : aucun bloquant (non bloquants : statut `draft` non vérifié par la
+  migration, verrou de table le temps de l'UPDATE, comme les lots déjà passés). PR #4327 mergée.
+- Fichier des séries : générateur `docs/wip/questions/series-5e-fractions-fichier.py` → 15 séries (14 + Préparation),
+  104 items. Simulation : seulement les refus « pas publié » des 21 brouillons.
