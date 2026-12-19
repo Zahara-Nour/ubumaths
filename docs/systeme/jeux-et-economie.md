@@ -80,8 +80,13 @@ ses statistiques.
 d'abord son pack : **les entiers de 2 à 99** (questions « pair ? », « multiple de 3 ? », « chiffre
 des unités 7 ? »…) ou **les fractions** (dénominateur de 2 à 10, valeur jusqu'à 3, affichées avec
 une barre ; questions « plus grande que 1 ? », « égale à un entier ? », « dénominateur 4 ? »,
-« peut-on la simplifier ? »…). Une grille de fractions n'a jamais deux fractions de même valeur, ni
-deux cartes qu'aucune question ne départage. L'élève cherche le Polonais en posant des questions de
+« peut-on la simplifier ? »…) ou **les figures** (triangles, quadrilatères, polygones jusqu'à 12
+côtés, dessinés et codés : petit carré sur chaque angle droit, traits sur les côtés de même
+longueur ; questions « 4 côtés ? », « un angle droit ? », « un axe de symétrie ? », « est-ce un
+losange ? »…). Une figure se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure
+K ? ») : son nom n'apparaît qu'aux corrections et en fin de partie, pour ne pas souffler les
+réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
+même valeur. Les figures ne se jouent encore que contre l'ordinateur. L'élève cherche le Polonais en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -89,7 +94,7 @@ partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. 
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
 lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
-fractions » sur l'invitation) ; un élève qui a déjà une invitation ouverte la retrouve, avec son
+fractions » sur l'invitation), sauf les figures (pas encore de duel) ; un élève qui a déjà une invitation ouverte la retrouve, avec son
 pack. Le camarade l'ouvre et accepte, et la partie se joue en
 direct, chacun sur son écran. Chaque élève voit son Polonais, sa trappe, les questions et les
 réponses, jamais le Polonais de l'autre avant la fin. Un joueur qui ne joue pas pendant
@@ -344,7 +349,12 @@ _Vérifié le 2026-12-19._
 Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Partie solo contre
 l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même école (lots 3b et 3c).
 
-- `src/lib/games/polonais-masque/` — logique pure, sans écran : questions du pack 2-99
+- `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
+  et `DUEL_PACK_IDS`, les packs du duel, sans les figures ; `packs.ts` : titre, `PACK_WORDS` pour
+  accorder « nombre » / « figure », `cardName` « la figure K » pendant la partie, `cardReveal` avec
+  le nom en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` : catalogue et
+  questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les sommets ;
+  `figure-drawing.ts` : le dessin codé, des mêmes calculs que les réponses), questions du pack 2-99
   (`questions.ts`, avec `questionFact` pour les phrases de correction et `questionKey`), tirage
   (`grid.ts`), arbitre en fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus,
   jamais d'exception ; `wrongTraps` pour le bilan), ordinateur (`computer.ts`, niveaux `galopin`
@@ -352,13 +362,15 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
   sauvegarde (`storage.ts`).
 - `src/lib/components/game/polonais-masque/` — `PolonaisMasque.svelte` (choix de l'adversaire,
   panneau du tour, minuterie de l'ordinateur), `CardGrid.svelte` (grille, boutons bascule de la
-  trappe), `EndReport.svelte` (bilan).
+  trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure en SVG avec sa lettre),
+  `EndReport.svelte` (bilan).
 - Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
   (Polonais dans la grille et distincts, questions de la liste seulement, phase cohérente) ; une
   sauvegarde illisible est ignorée et l'élève revient au choix de l'adversaire.
 - L'arbitre fait confiance à son appelant : l'API du duel borne les entrées par Zod
   (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste d'un
-  pack ; une carte va de 0 à 161 ; le pack d'un défi est `{ pack }`, les entiers par défaut ; le
+  pack du duel ; une carte va de 0 à 161 ; le pack d'un défi est `{ pack }`, les entiers par
+  défaut, jamais les figures ; le
   joueur n'est jamais reçu, il se déduit de la session ; trappe de 24 cartes au plus).
 - **Duel, le serveur** — `src/lib/server/polonais-masque/duel.ts` : créer (une invitation d'une
   heure ; l'élève qui en a déjà une la retrouve), lire, rejoindre, jouer, trappe, « Tes défis en
