@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
+_Mis à jour le 2026-12-19, après #4295 (lot 3a mergé, `db:migrate` fait)._
 
-- **État** : lots 1 et 2 mergés. La page solo `/games/polonais-masque` est au catalogue, sans compte : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Rien n'est en prod tant que David ne lance pas `deploy:prod`.
-- **Prochaine action** : lot 3a, la base du duel (trois tables, RLS, canal fermé `polonais:<id>`, effacement à 30 jours), tests d'intégration d'abord. Décisions D12 à D19.
+- **État** : lots 1, 2 et 3a mergés. La base du duel (#4295) est en prod (`db:migrate` du 2026-12-19, vérifiée : RLS, policies, droits) ; aucune route ne l'écrit encore. Le jeu solo n'est en prod qu'après un `deploy:prod` de David.
+- **Prochaine action** : phase 0 courte du lot 3b (API, canal, page de duel, purge branchée), à partir de la liste « Pour le lot 3b » de la section « Lot 3a — fait ». Rien ne se code avant la validation de David.
 - **En attente de David** : rien.
 - **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
-- **Worktree / branche** : aucun (celui du lot 2 est retiré).
+- **Worktree / branche** : aucun (celui du lot 3a est retiré).
 
 ---
 
@@ -188,3 +188,42 @@ Toutes les recommandations de la phase 0 sont validées (« je valide ») :
 - **D19 — Parties solo en base : plus tard**, avec les gidouilles.
 - **Découpage** : lot 3a (la base) puis lot 3b (API, canal, page).
 - **Lot 2 confirmé** : correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin » en solo, bilan revu à la visite suivante.
+
+## Lot 3a — fait (2026-12-19)
+
+- **Migration** `20261219143731_polonais_duel_base.sql` : `polonais_duels` (partie, `version`, invitation 1 h, `last_move_at`), `polonais_duel_players` (joueur et trappe), `polonais_duel_secrets` (service_role seul). RLS : un joueur lit sa partie et sa ligne ; prof et admin lisent tout sauf les Polonais. Aucune écriture client. Canal fermé `polonais:<id>`, reçu par les deux joueurs, émis par le serveur seul.
+- **Garde** à l'arrivée d'un joueur : élève, même école, invitation ouverte avec son créateur, une invitation à la fois, 3 parties en cours pour l'élève et pour le créateur. L'arrivée du joueur 1 démarre la partie dans la même transaction. Élève, partie, place et école figés ensuite.
+- **Fonctions** (service_role) : `polonais_duels_settle(ids)` (5 min sans coup : perd celui qui devait jouer) et `polonais_duels_purge()` (finies depuis 30 jours, invitations expirées).
+- **Tests** : `tests/integration/polonais-duel-base.test.ts`, 25 verts, rouges sans la migration ; une mutation (départ différé, créateur non compté) rougit les 3 tests de la limite.
+- **Revues** : `security-auditor` sans bloquant ; `code-reviewer` a trouvé la limite de 3 contournable (corrigé) et un test du perdant trop faible (6 cas tour × phase désormais).
+
+### Pour le lot 3b (relevé par les revues)
+
+- Appeler `polonais_duels_settle([id])` avant toute lecture ou tout coup, et recontrôler `last_move_at` et `version` dans le `where` du coup. Chaque coup remet `last_move_at` à maintenant ; la trappe, non (D12).
+- L'API vérifie l'école **avant** de rendre quoi que ce soit (pas de prénom à un élève d'une autre école), avec le même message pour « absente » et « autre école ». Traduire `23505` (place prise) en « Cette partie a déjà deux joueurs ».
+- Zod : question parmi les 35, joueur 0 ou 1, UUID. Jamais le Polonais de l'autre avant la fin : test d'API qui vérifie l'**absence** de la clé.
+- Valider côté serveur la grille (24 cartes distinctes du pack) et les deux Polonais (distincts, dans la grille) : la base ne le vérifie pas.
+- `Outcome.reason` de `referee.ts` ne connaît que `found` et `wrong_guess` : traiter `timeout` et `resigned` à part.
+- Diffuser en `private: true`, un numéro de version seulement.
+- Brancher `polonais_duels_purge()` sur l'effacement nocturne, avec son test, dans la PR de la première écriture.
+- Élève sans consentement parental = lecture seule (`jeux-et-economie.md`) : l'API refuse de créer, rejoindre ou jouer.
+
+## Lot 3b — phase 0 (2026-12-19, en attente de David)
+
+Les droits sont posés au lot 3a, et D12 à D19 tranchent les règles. Il reste ce que voit l'élève et le découpage.
+
+### Comportements proposés
+
+- **Nominal** : Léa, connectée, ouvre le Polonais masqué. Sous le choix « Galopin / Czar », elle a un bouton « Défier un camarade ». Il crée l'invitation et l'amène sur `/games/polonais-masque/duel/<id>` : « En attente d'un camarade », lien et « Copier ». Tom (même école) ouvre le lien : « Léa te défie », « Accepter ». La partie démarre, Léa commence. Chaque coup passe par l'API. Le serveur annonce « version N » sur le canal fermé, et la page de l'autre relit la partie. Une réponse fausse est corrigée chez les deux (D3). À la fin, chacun voit les deux Polonais et **son** bilan.
+- **Trappe** : chaque carte touchée est enregistrée par l'API. Ce n'est pas un coup : pas de `version`, pas d'annonce, `last_move_at` inchangé (D12).
+- **Limite** : invitation expirée (1 h) → « Ce défi a expiré » et « Nouveau défi ». Une deuxième invitation ou une quatrième partie en cours est refusée avec un message (D13). Un élève sans école, un compte prof ou admin et un visiteur sans compte ne voient pas le bouton. Le visiteur lit « Connecte-toi pour défier un camarade ». Un rechargement retrouve la partie.
+- **Erreur** : lien d'une autre école ou partie inconnue → le même message, sans prénom. Place prise (`23505`) → « Cette partie a déjà deux joueurs ». Coup hors tour ou version périmée → refusé, la page relit. Élève sans consentement parental → lecture seule : ni créer, ni rejoindre, ni jouer.
+- **Abandon** : un bouton « Abandonner » donne la partie à l'autre (`resigned`). Après 5 min sans coup, celui qui devait jouer perd (`timeout`, D12).
+- **Purge** : un nouveau cron Vercel nocturne `/api/cron/polonais-duels` appelle `polonais_duels_purge()` (D15), avec son test.
+
+### Questions à David
+
+- **M1 — Mes défis en cours** : sans liste, un élève qui ferme l'onglet perd l'accès à sa partie (il lui faut le lien). Je propose une petite liste « Tes défis en cours » sur la page du jeu, avec au plus 3 parties et l'invitation ouverte.
+- **M2 — Les 5 minutes se voient-elles ?** Exemple : Léa attend que Tom joue. (a) Rien ne s'affiche, et au bout de 5 min la page de Léa dit « Tom n'a pas joué : tu gagnes ». (b) Un compte à rebours est affiché chez les deux à partir de 1 min restante (« Tom a encore 0:45 pour jouer »). Je recommande (b) : Tom ne perd pas sans avoir été prévenu. Dans les deux cas, la page de celui qui attend relit la partie toutes les 30 s, puisque le délai ne se vérifie qu'à la lecture.
+- **M3 — Après la partie** : (a) « Nouveau défi », un nouveau lien à renvoyer ; (b) « Revanche », proposée au même camarade sans nouveau lien. Je recommande (a) au lot 3b, et (b) plus tard si les élèves la réclament.
+- **M4 — Découpage** : le lot est gros (environ 8 routes, l'annonceur, le cron, la page). Je propose **3b**, l'API, l'annonceur et la purge, avec des tests d'API qui vérifient l'**absence** du Polonais de l'autre. Puis **3c**, la page de duel, le bouton et la liste, avec le rendu vérifié à deux comptes. Les deux passent par `code-reviewer` + `security-auditor`.
