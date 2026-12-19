@@ -2,13 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4299 (lot 3b mergé, `db:migrate` fait)._
+_Mis à jour le 2026-12-19, PR #4303 (lot 3c) ouverte, CI en cours (`pnpm pr:merger 4303` lancé)._
 
-- **État** : lots 1, 2, 3a et 3b mergés. Le serveur du duel est sur `main`. La purge de nuit est en prod (`db:migrate` du 2026-12-19, vérifiée : étape 6 de `run_cleanup_all`, droits inchangés). Aucune page n'appelle encore l'API. Le jeu solo et l'API ne sont en prod qu'après un `deploy:prod` de David.
-- **Prochaine action** : lot 3c (D24 à D26 validées) : worktree `ubumaths-wt-qui-est-ce-3c`, tests d'abord, rendu à deux comptes.
-- **En attente de David** : rien (phase 0 du lot 3c validée : D24 à D26).
-- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Une question s'envoie par sa **clé**. Le joueur n'est jamais envoyé. La page relit la partie à chaque `moved` et toutes les 30 s en attendant (D21). Erreur 409 `stale` → relire, pas d'alerte.
-- **Worktree / branche** : aucun (celui du lot 3b est retiré).
+- **État** : lots 1 à 3b mergés. Le lot 3c (page de duel, « Défier un camarade », « Tes défis en cours ») est dans la PR #4303 : revues faites, rendu vu à deux comptes. Le bilan est dans la section « Lot 3c — fait » de la branche. Rien n'est en prod avant un `deploy:prod` de David.
+- **Prochaine action** : vérifier que #4303 est `MERGED` (sinon relancer `pnpm pr:merger 4303`), puis réécrire ce bloc. Ensuite, lot suivant à proposer à David : page « Parties de mes élèves » du prof (D18), packs suivants (D6), gidouilles (D7, D19).
+- **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. L'écart V332 (connexion par identifiant sans `redirectTo`) est au registre.
+- **Pièges** :
+  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
+  - la trappe part en file, un envoi à la fois ;
+  - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
+  - un `render` sans `await` est bloqué par le hook avant envoi.
+- **Worktree / branche** : `ubumaths-wt-qui-est-ce-3c`, `feat/polonais-duel-page` (retirés par `pr:merger` au merge).
 
 ---
 
