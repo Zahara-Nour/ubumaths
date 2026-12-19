@@ -1,23 +1,17 @@
 ---
 title: Lot d'écarts correction-simple
 date: 2026-12-19
-status: revue en cours
+status: clos
 ---
 
 # Lot `correction-simple` (E113, L201, L202)
 
 ## Reprendre ici
 
-- **État** : L201, L202, E113 codés et commités ; tests verts (serveur, client relancés seuls,
-  `check:incremental`, cliquet) ; `e2e/verifs/operations.spec.ts` #1748 vert sur ordi-chrome,
-  capture vue (« Ta réponse : incomplète »). Revue `code-reviewer` (opus) lancée.
-- **Prochaine action** : traiter la revue, push, PR, `pnpm pr:merger`, puis clore le lot (registre
-  barré, « Pris par » = fait, journal archivé).
-- **En attente de David** : rien.
-- **Pièges** : la marque « incomplète » ne vit que dans `StudentAnswer.incomplete` (verso juste
-  après Valider) ; division euclidienne et « placer » non branchés. Tests client : sous charge
-  (load ~10), des délais dépassés ; relancer seuls.
-- **Worktree** : `../ubumaths-wt-ecarts-correction-simple`, branche `fix/ecarts-correction-simple`.
+- **État** : lot clos. PR #4277 mergée le 2026-12-19 ; E113, L201, L202 barrés au registre.
+- **Reste** : rien. Revue opus : findings 1 à 3 corrigés dans la PR ; 4 (verso revu plus tard :
+  « Tu n'as rien répondu. » pour une grille commencée) = conséquence voulue du choix (ii) ; 5
+  (L201 : ubumark rend ces lignes en un paragraphe) écrit dans `docs/systeme/questions.md`.
 
 ## Constats (2026-12-19)
 
