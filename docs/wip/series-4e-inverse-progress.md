@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-19 : phase 0 du lot validée._
 
-- **État** : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée ·
-  **Prochaine action** : après la validation de la phase 0, worktree `series-4e-inverse`, lot
-  `scripts/questions/4e-series-inverse/` + erreurs prévues (`inverse-erreurs-4`) · **En attente de David** :
-  validation de la phase 0 · **Pièges** : titres « Enchaîner des calculs » et
+- **État** : découpage, composition et phase 0 du lot validés (« oui ») ; rien d'écrit hors du journal ·
+  **Prochaine action** : ouvrir le worktree `series-4e-inverse` (branche `feat/series-4e-inverse`), écrire le lot
+  `scripts/questions/4e-series-inverse/` (12 modèles, générateur `docs/wip/questions/series-4e-inverse.py`, sur le
+  modèle de `series-4e-fractions.py`) et le lot d'erreurs `inverse-erreurs-4` (10 publiés, modèle
+  `series-4e-fractions-erreurs.py`) · **En attente de David** : rien · **Pièges** : titres « Enchaîner des calculs » et
   « Diviser » déjà pris au chapitre 1 (groupes renommés) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -69,7 +70,7 @@ modèles publiés retenus).
 « oui » : découpage et composition validés ; **1. oui** (`niveauxPreparation: ["5", "6"]`) ; **2. oui**
 (`niveauxAcceptes: ["3"]`) ; **3. oui** (erreurs prévues des 10 publiés, même lot) ; **4. oui** (A1, A2, A3).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-19)
+## Lot des modèles : phase 0 (proposée et validée le 2026-12-19)
 
 12 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point
 (4-010, 4-011 → « inverse » ; 4-012 → « division » ; 4-013 → « Fractions : calculs » ; chaque point est sur ce nœud,
@@ -192,3 +193,4 @@ A3.
   cocher).
 - 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
   neufs vérifiés libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.
+- 2026-12-19 : phase 0 validée (« oui »).
