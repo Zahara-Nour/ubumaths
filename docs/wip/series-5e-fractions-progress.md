@@ -4,14 +4,13 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : phase 0 validée (« oui »). Lot écrit et vérifié dans le worktree : 21 modèles neufs + erreurs prévues
-  des 4 publiés (lot `fractions-erreurs-5`). PR du lot ouverte (branche `feat/series-5e-fractions`).
-- **Prochaine action** : merger la PR du lot ; worktree `series-5e-fractions-rangement` ; David crée les brouillons
-  (`create-questions --publier`) ; migration de rangement `5_series_fractions`.
-- **En attente de David** : rien pour l'instant (brouillons en prod après le merge).
+- **État** : PR du lot (#4325) mergée. Worktree de rangement ouvert ; simulation `create-questions` : 21 à créer.
+- **Prochaine action** : après la création des brouillons par David, vérifier les ids dans les fichiers du worktree de
+  rangement, puis `migration-rangement.ts --nom 5_series_fractions`, test rouge sans elle, `security-auditor`, PR.
+- **En attente de David** : création des 21 brouillons en prod (commande donnée dans la conversation).
 - **Pièges** : `7abb09ef` a ses variables hors de l'export, il n'est pas cassé. Erreurs prévues : spec du message
   résolue avec les nombres du tirage (`{{a}}` dans le message).
-- **Worktree** : `../ubumaths-wt-series-5e-fractions` (lot).
+- **Worktree** : `../ubumaths-wt-series-5e-fractions-rangement` (branche `feat/series-5e-fractions-rangement`).
 
 ---
 

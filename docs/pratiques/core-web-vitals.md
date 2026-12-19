@@ -18,6 +18,58 @@ verifie: 2026-12-08
 > s'appelle `chiphre`). **La source est désormais notre table `web_vital_samples`** (décision du
 > 2026-11-21).
 
+## En clair
+
+### Ce que ça fait
+
+Les « Core Web Vitals » sont les mesures de Google sur la vitesse ressentie d'une page : combien
+de temps avant de voir quelque chose, avant que le gros du contenu soit là, combien de temps une
+page met à réagir à un clic, et si la page saute pendant qu'elle se charge. Google s'en sert pour
+classer les sites ; les élèves, eux, le sentent sur un vieux téléphone ou la Wi-Fi du collège.
+
+Chiphre mesure ces chiffres **chez les vrais visiteurs** : à chaque visite, le navigateur envoie
+ses mesures au serveur, avec le nom de la page et le type d'appareil, sans rien qui désigne le
+visiteur. Elles sont gardées 90 jours. Le 1er de chaque mois, une tâche automatique fait le bilan
+des 28 derniers jours et le publie dans une issue GitHub, page par page, en vert, orange ou rouge.
+
+Exemple : le 2026-10-11, le premier diagnostic a montré que un quart des visiteurs attendaient 3,4 s
+ou plus avant de voir le premier contenu de l'accueil, alors que le serveur répondait en 0,5 s. Le temps se
+perdait dans le navigateur, à télécharger des fichiers inutiles d'abord. Corrigé par #1073.
+
+### Comment s'en servir
+
+**Claude** : lire l'issue du mois ; une page n'est « à regarder » que si un indicateur est rouge
+sur au moins 10 mesures. Pour la diagnostiquer, séparer d'abord serveur (réponse lente) et
+navigateur (réponse rapide, affichage lent), puis mesurer avant et après le correctif dans des
+conditions de réseau lent.
+
+**David** : rien à faire chaque mois. Il intervient seulement si le jeton du relevé doit changer :
+il vit chez Vercel et chez GitHub, et changer un réglage de la prod est un geste que Claude ne
+fait jamais.
+
+### Les décisions et pourquoi
+
+- **Nos propres mesures plutôt que celles de Vercel** (2026-11-21) : le détail par indicateur y
+  est devenu payant. La table de Chiphre donne la même chose, gratuitement.
+- **Des mesures réelles, pas celles du Mac** : un test sur le Mac mini mesure une machine rapide
+  sur un bon réseau, pas un élève dans le bus.
+- **Ni visiteur, ni navigateur, ni pages d'admin dans les mesures** : il s'agit d'enfants ; on
+  garde le strict nécessaire pour savoir quelle page est lente.
+- **Le bilan mensuel ne touche pas la base** : GitHub appelle une route du site qui ne rend que
+  des chiffres calculés, par jours entiers, avec un jeton qui n'ouvre qu'elle. GitHub ne détient
+  aucune clé de la base.
+- **Pas de conclusion sur moins de 10 mesures** : sur une page peu visitée, une seule visite lente
+  suffirait à la faire passer au rouge.
+
+### Ce qu'on pourrait améliorer
+
+- **Les démarrages à froid du serveur** restent sans remède sur l'offre gratuite de Vercel : la
+  première visite après un temps calme est plus lente.
+- **La mise en page de base charge d'emblée** la barre latérale, les panneaux et les squelettes de
+  chargement, même quand la page n'en montre pas.
+- **Les scripts de mesure en labo de #1073 n'ont pas été gardés** : il faudra les réécrire au
+  prochain diagnostic.
+
 ## Les vraies mesures : notre table
 
 Le navigateur de chaque visiteur envoie ses mesures (LCP, FCP, TTFB, INP, CLS) à

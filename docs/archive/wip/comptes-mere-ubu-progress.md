@@ -1,8 +1,11 @@
 # Chantier `comptes-mere-ubu` : grille de nombres à rayer (outil n° 126)
 
-Né de [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md) (piste 1, « Les Comptes de Mère
+Né de [jeux-mathematiques-idees.md](../../wip/jeux-mathematiques-idees.md) (piste 1, « Les Comptes de Mère
 Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Ligne n° 126 de
-[outils-manquants.md](outils-manquants.md).
+[outils-manquants.md](../../wip/outils-manquants.md).
+
+> **Clos le 2026-12-19** : bloc ` ```rayer ` (#4304), 6 modèles (#4309), rangement (#4319), publiés.
+> Le durable est dans `docs/systeme/ubumark.md` (grille à rayer).
 
 ## Reprendre ici
 

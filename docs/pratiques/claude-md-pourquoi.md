@@ -6,6 +6,52 @@ verifie: 2026-12-08
 
 > [CLAUDE.md](../../CLAUDE.md) ne garde que les règles : il est rechargé à chaque session et par chaque agent (~12 k tokens avant l'allègement du 2026-10-19). Ici : les mesures, les incidents et les raisons qui les justifient, repris tels quels de l'ancienne version. Ils ne s'appliquent pas moins ; ils se lisent quand on doute d'une règle ou qu'on veut la changer.
 
+## En clair
+
+### Ce que ça fait
+
+`CLAUDE.md` est le règlement que Claude relit au début de chaque session, et chaque agent qu'il
+lance aussi. Plus il est long, plus chaque session coûte cher et plus les règles importantes se
+noient. Il ne garde donc que les règles, en une ligne chacune : « un seul gros process à la fois »,
+« un changement de doc va directement sur `main` », « jamais de `DROP` sans chercher qui s'en
+sert »…
+
+Cette doc-ci garde **le pourquoi** : la mesure, l'incident daté ou la décision de David qui a fait
+naître chaque règle. Elle ne se recharge pas à chaque session ; on l'ouvre quand une règle semble
+absurde ou gênante.
+
+Exemple : `CLAUDE.md` dit « jamais `npx tsc --noEmit` ». Sans raison, la règle a l'air d'une
+manie. Ici, on lit que la commande meurt en 45 secondes, faute de mémoire dans Node et non dans le
+Mac, et qu'elle donne en plus de fausses erreurs : ajouter de la RAM n'y changerait rien.
+
+### Comment s'en servir
+
+**Claude** : avant de contourner une règle de `CLAUDE.md`, ou de proposer de la changer, lire ici
+d'où elle vient. Quand une règle naît ou change, écrire la ligne dans `CLAUDE.md` et le récit
+ici, sous le même titre, avec sa date.
+
+**David** : rien à faire au quotidien. Quand une règle lui semble ralentir le travail, cette page
+dit ce qu'elle protège, et donc ce qu'il accepterait de risquer en l'enlevant.
+
+### Les décisions et pourquoi
+
+- **Les règles d'un côté, les raisons de l'autre** (allègement du 2026-10-19) : `CLAUDE.md`
+  pesait alors environ 12 000 tokens, rechargés par chaque session et chaque agent. Les récits
+  d'incidents en occupaient une bonne part sans servir à chaque fois.
+- **Les récits gardés tels quels, avec leur date** : une mesure ou un incident raconte ce qui s'est
+  passé ce jour-là ; le réécrire au présent le ferait passer pour un fait actuel. Quand le code
+  change, on revérifie les commandes et les scripts cités, pas les récits.
+- **Une règle ne vaut pas moins parce que sa raison est ailleurs** : l'en-tête le rappelle, pour
+  qu'aucune session ne prenne l'absence d'explication pour une permission.
+
+### Ce qu'on pourrait améliorer
+
+- **Rien ne relie une règle à son récit** : `CLAUDE.md` renvoie à cette page en tête, mais pas
+  règle par règle ; seul le titre de section est commun. Une règle ajoutée à
+  `CLAUDE.md` sans récit ici passe inaperçue.
+- **Certains chiffres vieillissent** (nombre de commentaires en français, durées mesurées en
+  septembre) : ils sont datés, mais personne ne les remesure.
+
 ## Contexte
 
 - Commentaires en français, identifiants en anglais : tranché le 2026-09-12 — le dépôt comptait alors ~4700 lignes de commentaires français dans 713 fichiers (chiffre daté, non revérifié le 2026-12-08).

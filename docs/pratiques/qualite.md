@@ -6,6 +6,55 @@ verifie: 2026-12-08
 
 Référence synthétique pour Claude : **linting/checks**, **validation Zod**, **tests**. Détail : [docs/pratiques/tests.md](tests.md) · règles condensées dans [CLAUDE.md](../../CLAUDE.md).
 
+## En clair
+
+### Ce que ça fait
+
+Avant d'atteindre le site, chaque changement de code passe par une série de relecteurs
+automatiques. Certains vérifient la forme (mise en page du code, erreurs grossières), d'autres le
+sens (les types : une fonction qui attend un nombre ne reçoit pas un texte). Les plus rapides
+tournent à chaque commit, en deux secondes ; les plus lents tournent dans la CI, et une PR rouge ne
+se merge pas.
+
+L'autre pilier est la **validation des entrées**. Le serveur ne croit rien de ce que lui envoie
+un navigateur : chaque demande est d'abord comparée à une description stricte de ce qui est permis
+(un « schéma Zod »), avec des bornes. Ce qui n'y correspond pas est refusé, avant tout traitement.
+
+Exemple : supposons qu'une page envoie au serveur la réponse d'un élève. Le serveur vérifie que l'identifiant de la
+question a la bonne forme, que la réponse n'est pas un texte de plusieurs mégaoctets et que la
+liste des réponses n'en compte pas dix mille. Une demande trafiquée reçoit un refus poli, au lieu
+de faire tomber le serveur ou d'écrire n'importe quoi en base.
+
+### Comment s'en servir
+
+**Claude** : valider toute entrée d'une route avec un schéma borné, rangé par domaine dans
+`src/lib/server/validation/` ; lancer `pnpm check:incremental` (0 erreur) et `pnpm lint:fast`
+avant de pousser ; laisser les hooks faire le reste, sans jamais les contourner.
+
+**David** : rien à faire. Une CI rouge sur une PR n'est pas à lui de la réparer ; elle bloque le
+merge jusqu'à correction.
+
+### Les décisions et pourquoi
+
+- **Zod sur toute entrée, imposé par le lint** : une règle maison fait échouer la CI sur toute
+  route de `src/routes/api/` qui lit une entrée sans la valider. Une règle écrite seulement dans
+  `CLAUDE.md` s'oublie ; une règle vérifiée ne s'oublie pas.
+- **Toujours des bornes** (longueur, taille des listes, forme des identifiants) : un champ sans
+  limite permet d'envoyer un texte énorme et d'occuper le serveur. Le site est public et sert des
+  mineurs.
+- **Refuser proprement plutôt que planter** : un refus « 400 » avec un message en français, jamais
+  une erreur brute qui ferait croire à une panne.
+- **Des relecteurs rapides au commit, les lents en CI** : le lint complet prend environ 9 minutes
+  sur le Mac ; le lancer à chaque commit ralentirait tout le monde. Le lint rapide (2,5 s) rejoue
+  les mêmes règles bloquantes, ce qui suffit à éviter presque toutes les surprises en CI.
+
+### Ce qu'on pourrait améliorer
+
+- **72 exceptions d'accessibilité** sont tues dans les composants Svelte (au 2026-12-08) : une
+  dette connue, suivie dans [warning-svelte.md](warning-svelte.md).
+- **La règle Zod ne surveille que `src/routes/api/`** : une action de formulaire ou un chargement
+  de page qui lit une entrée échappe à la vérification automatique.
+
 ---
 
 ## Linting & checks

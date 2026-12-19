@@ -2,7 +2,7 @@
 	Rayer.svelte
 	============
 
-	Bloc ```rayer (chantier `comptes-mere-ubu`, journal `docs/wip/comptes-mere-ubu-progress.md`).
+	Bloc ```rayer (chantier `comptes-mere-ubu`, journal `docs/archive/wip/comptes-mere-ubu-progress.md`).
 	Sans `rayer:` : la grille seule (`solution: oui` : les bonnes cases rayées). Avec
 	`rayer: oui` : l'élève raye des nombres.
 
