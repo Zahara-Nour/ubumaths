@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot conformite-fin et #4317 (D61 clos)._
+_Mis à jour le 2026-12-19, après le lot signaler (premier de `pratiques/`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,10 @@ _Mis à jour le 2026-12-19, après le lot conformite-fin et #4317 (D61 clos)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran). ·
-  **Prochaine action** : `docs/systeme/` fini, `conformite/` compris ; passer à `pratiques/`
-  (34 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures). ·
+  **Prochaine action** : `docs/systeme/` fini ; `pratiques/` commencé, au tour d'une doc suivante
+  (33 docs sans « En clair » : `grep -L '^## En clair' docs/pratiques/*.md`). Pour `pratiques/`,
+  David et Claude nommés à la troisième personne, comme dans `pnpm-math`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -32,7 +33,7 @@ _Mis à jour le 2026-12-19, après le lot conformite-fin et #4317 (D61 clos)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-signaler`, `-conformite-fin`, `-rgpd`, `-audit-trail`, `-registre-traitements`, `-consentement`, `-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1486,3 +1487,23 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   politique de confidentialité (§ 6.2, une phrase) ; D61 clos. Constat élargi : le compilateur
   principal (`$typst`) charge aussi les paquets, donc tout PDF à figure, courbe, tableau de
   variations, arbre ou axe gradué. En prod au prochain `deploy:prod`.
+
+## Lot signaler — `pratiques/signaler-depuis-la-page.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-signaler`, « go » de David, doc choisie par Claude. Premier
+  lot de `pratiques/`. « En clair » : le bouton du serveur de dev, ce qu'emporte un retour (page,
+  écran, compte fictif, 50 dernières erreurs), pas d'image (Safari), `pnpm voir` à la place ;
+  distinction avec « Signaler un problème » des tableaux de bord (prod, vers l'admin) ; gestes
+  (David : signaler, puis « regarde mon retour » ; Claude : `pnpm retours`, `2`, `--liste`) ;
+  décisions du 2026-11-22 (absent du build et garde de CI, refus hors base locale, bouclage
+  seulement, case en haut, 200 retours) ; améliorations (pas d'image, erreurs depuis le
+  chargement, dossier du serveur regardé, gêne des tests automatiques vue au tri de la nuit).
+- Titre `## Utilisation` ajouté au-dessus du bloc de commandes de l'introduction.
+- Capture : aucune (bouton `data-hors-capture`, case ouverte par un clic, qu'une capture ne fait
+  pas).
+- Confronté au code : `SignalerButton.svelte` (libellés, annonce, `isLocalSupabaseUrl`),
+  `scripts/retours/` (`MAX_FILES` 200, `LIST_LENGTH` 10, refus du middleware), `feedback.ts`
+  (50 erreurs, 2 000 caractères), layout racine (`import.meta.env.DEV`), étape « Bouton signaler
+  absent du build » de `quality.yml`. Rien de faux dans la partie technique.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).
