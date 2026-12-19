@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4315 (lots 4a + 4b, fractions en solo, mergés)._
+_Mis à jour le 2026-12-19, lot 4c en cours._
 
-- **État** : lots 1 à 3c mergés. Lot 4 (fractions, D27 à D29) : 4a logique et 4b solo mergés (#4315). Rien en prod avant un `deploy:prod` de David.
-- **Prochaine action** : lot 4c, le duel avec le pack (migration additive `pack`, API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix). Écrire d'abord la question d'accès (aucun accès nouveau) et les tests d'intégration.
+- **État** : lots 1 à 4b mergés. Lot 4c (duel avec le pack) en cours sur `feat/qui-est-ce-duel-pack`. Rien en prod avant un `deploy:prod` de David.
+- **Prochaine action** : finir 4c (serveur et Zod faits, tests d'intégration à passer ; puis `DuelChallenge` avec le pack choisi, `DuelBoard` avec `CardFace` et les questions du pack, rendu à deux comptes, revues `code-reviewer` + `security-auditor`).
 - **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332, T51.
 - **Pièges** :
-  - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) — la garde `min(2).max(99)` du duel devra suivre le pack ;
+  - la colonne `pack` existait déjà (lot 3a) : la migration 4c élargit seulement la contrainte ; en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ;
+  - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
   - un `render` sans `await` est bloqué par le hook avant envoi.
-- **Worktree / branche** : aucun (retirés au merge de #4315) ; 4c sur un worktree neuf.
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-duel-pack`, `feat/qui-est-ce-duel-pack`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -349,3 +350,10 @@ David m'a laissé choisir le lot suivant (« choisis pour moi ») : le pack des 
 - **Vocabulaire gardé** : « Il reste 12 nombres », « le bon nombre »… valent pour les fractions (une fraction est un nombre) ; rien n'a été changé.
 - **Revues** (`code-reviewer` ×2) : rien de bloquant. Deux assertions de `storage.test.ts` ne testaient pas la garde du pack : corrigées, rouges sans la garde. Le barré d'une fraction à la trappe, douté par la revue, est bien visible au rendu.
 - **Vu à l'écran** (iPhone, Chromium, `localhost:5179`) : choix du pack, grille, question, trappe, question de l'ordinateur, fin perdue avec le bilan ; console sans erreur.
+
+## Lot 4c — en cours (2026-12-19)
+
+- **Constat** : la colonne `pack` existe depuis le lot 3a (`default 'integers_2_99'`, contrainte à une valeur). Migration `20261219183851_polonais_duel_pack_fractions.sql` : la contrainte accepte aussi `fractions`. Ni table, ni policy, ni fonction : aucun accès nouveau (D29).
+- **Serveur** : `createDuel(actors, pack)` ; grille, questions, trappe et devinette relues et vérifiées avec le pack de la partie ; `pack` dans la vue, l'invitation et la liste. Route POST : corps `{ pack }` facultatif (Zod), vide = entiers.
+- **Défaut trouvé par les tests** : la route bornait la clé de question à 20 caractères ; `frac_greater_than:1/2` en a 21. Borne à 30.
+- **Choix à signaler à David** : un élève qui a déjà une invitation ouverte la retrouve, avec son pack d'origine, même s'il en a choisi un autre (une invitation à la fois, D13). La page du défi affiche le pack.

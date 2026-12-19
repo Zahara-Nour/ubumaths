@@ -3,7 +3,8 @@
  * consentement parental) : l'ensemble des cartes passées à la trappe, tel que
  * l'écran le montre. Ce n'est pas un coup : ni version, ni annonce, ni délai.
  *
- * Corps (Zod) : { cards } (24 au plus, sans doublon, de 2 à 99).
+ * Corps (Zod) : { cards } (24 au plus, sans doublon, cartes de l'un des packs ;
+ * le serveur les vérifie dans la grille de la partie).
  * Réponse : la vue du joueur (DuelView).
  * Erreurs : 400 (carte hors de la grille), 403, 404, 409 (pas commencée,
  * finie), 429.

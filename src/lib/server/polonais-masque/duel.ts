@@ -3,7 +3,11 @@
  * =================================================================================
  *
  * Décisions de David du 2026-12-19 : docs/wip/qui-est-ce-progress.md (D3 à D5,
- * D8, D12 à D17, D20 à D23). Base : `20261219143731_polonais_duel_base.sql`.
+ * D8, D12 à D17, D20 à D23, D29). Base : `20261219143731_polonais_duel_base.sql`.
+ *
+ * PACKS (lot 4c, D29) : une partie porte son pack, choisi à la création. Grille,
+ * questions, trappe et devinette se vérifient avec le pack de la PARTIE, lu en
+ * base, jamais avec ce que le client envoie.
  *
  * - CRÉER (élève d'une école, consentement) : une invitation d'une heure ; un
  *   élève qui en a déjà une ouverte la retrouve.
@@ -36,6 +40,7 @@ import type { Database } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import { hasValidConsent } from '#lib/utils/consent.ts';
 import { drawGrid, drawSecrets, GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
+import { DEFAULT_PACK, isPackCard, type PackId } from '#lib/games/polonais-masque/packs.ts';
 import {
 	questionFromKey,
 	questionKey,
@@ -95,6 +100,7 @@ export interface DuelEnd {
 export interface DuelView {
 	kind: 'duel';
 	duelId: string;
+	pack: PackId;
 	status: DuelStatus;
 	version: number;
 	grid: number[];
@@ -119,6 +125,7 @@ export interface DuelView {
 export interface InvitationView {
 	kind: 'invitation';
 	duelId: string;
+	pack: PackId;
 	creatorFirstName: string;
 	expiresAt: string;
 }
@@ -126,6 +133,7 @@ export interface InvitationView {
 /** Une ligne de « Tes défis en cours » (D20) */
 export interface DuelSummary {
 	duelId: string;
+	pack: PackId;
 	status: 'waiting' | 'playing';
 	opponentFirstName: string | null;
 	myTurn: boolean;
@@ -153,6 +161,7 @@ export class DuelError extends Error {
 
 interface Loaded {
 	duel: DuelRow;
+	pack: PackId;
 	grid: number[];
 	exchanges: Exchange[];
 	pendingQuestion: Question | null;
@@ -185,45 +194,63 @@ const MESSAGES = {
 } as const;
 
 const playerSchema = z.union([z.literal(0), z.literal(1)]);
-const cardSchema = z.number().int().min(2).max(99);
 
-/** Une question lue en base : ramenée à celle de la liste du pack, sinon refusée */
-const storedQuestionSchema = z.unknown().transform((value, ctx): Question => {
-	const question =
-		typeof value === 'object' && value !== null && 'kind' in value
-			? questionFromKey(String(questionKey(value as Question)))
-			: undefined;
-	if (!question) {
-		ctx.addIssue({ code: 'custom', message: 'question hors de la liste' });
-		return z.NEVER;
-	}
-	return question;
-});
+/** Le pack en base (identifiant SQL) et dans le code (`PackId`) */
+const DB_PACKS = {
+	'entiers-2-99': 'integers_2_99',
+	fractions: 'fractions'
+} as const satisfies Record<PackId, string>;
 
-const storedGridSchema = z
-	.array(cardSchema)
-	.length(GRID_SIZE)
-	.refine((grid) => new Set(grid).size === grid.length, 'cartes en double');
+const storedPackSchema = z
+	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions])
+	.transform((value): PackId => (value === DB_PACKS.fractions ? 'fractions' : 'entiers-2-99'));
 
-const storedExchangesSchema = z
-	.array(
-		z.object({
-			asker: playerSchema,
-			question: storedQuestionSchema,
-			given: z.boolean(),
-			truth: z.boolean()
-		})
-	)
-	.max(MAX_EXCHANGES);
+/** Les lectures de la base, pour le pack de la partie */
+function storedSchemas(pack: PackId) {
+	const card = z
+		.number()
+		.int()
+		.refine((value) => isPackCard(pack, value), 'carte hors du pack');
 
-const storedTrapSchema = z
-	.array(
-		z.object({
-			card: cardSchema,
-			afterExchange: z.number().int().min(0).max(MAX_EXCHANGES).nullable()
-		})
-	)
-	.max(GRID_SIZE);
+	/** Une question lue en base : ramenée à celle de la liste du pack, sinon refusée */
+	const question = z.unknown().transform((value, ctx): Question => {
+		const listed =
+			typeof value === 'object' && value !== null && 'kind' in value
+				? questionFromKey(String(questionKey(value as Question)), pack)
+				: undefined;
+		if (!listed) {
+			ctx.addIssue({ code: 'custom', message: 'question hors de la liste' });
+			return z.NEVER;
+		}
+		return listed;
+	});
+
+	return {
+		question,
+		grid: z
+			.array(card)
+			.length(GRID_SIZE)
+			.refine((grid) => new Set(grid).size === grid.length, 'cartes en double'),
+		exchanges: z
+			.array(
+				z.object({
+					asker: playerSchema,
+					question,
+					given: z.boolean(),
+					truth: z.boolean()
+				})
+			)
+			.max(MAX_EXCHANGES),
+		trap: z
+			.array(
+				z.object({
+					card,
+					afterExchange: z.number().int().min(0).max(MAX_EXCHANGES).nullable()
+				})
+			)
+			.max(GRID_SIZE)
+	};
+}
 
 // Functions
 function other(player: PlayerIndex): PlayerIndex {
@@ -313,18 +340,21 @@ async function load(actors: DuelActors, duelId: string): Promise<Loaded | null> 
 		.select('player, student_id, trap')
 		.eq('duel_id', duelId);
 	if (playersError) throw new Error(`[polonais] joueurs illisibles : ${playersError.message}`);
+	const pack = parseStored(storedPackSchema, duel.pack, 'pack');
+	const stored = storedSchemas(pack);
 	return {
 		duel,
-		grid: parseStored(storedGridSchema, duel.grid, 'grille'),
-		exchanges: parseStored(storedExchangesSchema, duel.exchanges, 'échanges'),
+		pack,
+		grid: parseStored(stored.grid, duel.grid, 'grille'),
+		exchanges: parseStored(stored.exchanges, duel.exchanges, 'échanges'),
 		pendingQuestion:
 			duel.pending_question === null
 				? null
-				: parseStored(storedQuestionSchema, duel.pending_question, 'question'),
+				: parseStored(stored.question, duel.pending_question, 'question'),
 		players: (players ?? []).map((p) => ({
 			player: parseStored(playerSchema, p.player, 'place'),
 			studentId: p.student_id,
-			trap: parseStored(storedTrapSchema, p.trap, 'trappe')
+			trap: parseStored(stored.trap, p.trap, 'trappe')
 		}))
 	};
 }
@@ -346,7 +376,7 @@ async function readSecrets(actors: DuelActors, duelId: string): Promise<[number,
 /** L'état de l'arbitre, rebâti depuis la base (grille et Polonais revérifiés) */
 function gameState(loaded: Loaded, secrets: [number, number]): GameState {
 	// newGame refuse des Polonais hors de la grille ou égaux : la base ne le vérifie pas
-	const base = newGame(loaded.grid, secrets);
+	const base = newGame(loaded.grid, secrets, loaded.pack);
 	const trapOf = (player: PlayerIndex) =>
 		loaded.players.find((p) => p.player === player)?.trap ?? [];
 	const { duel } = loaded;
@@ -394,6 +424,7 @@ async function view(actors: DuelActors, loaded: Loaded, me: PlayerIndex): Promis
 	return {
 		kind: 'duel',
 		duelId: duel.id,
+		pack: loaded.pack,
 		status,
 		version: duel.version,
 		grid: [...state.grid],
@@ -482,11 +513,13 @@ function notBefore(now: Date, iso: string | null): string {
 }
 
 /**
- * Créer une invitation (D13 : une heure, une à la fois). Un élève qui en a déjà
- * une ouverte la retrouve.
+ * Créer une invitation (D13 : une heure, une à la fois) avec le pack choisi
+ * (D29). Un élève qui en a déjà une ouverte la retrouve, avec SON pack : la page
+ * du défi le dit.
  */
 export async function createDuel(
-	actors: DuelActors
+	actors: DuelActors,
+	pack: PackId = DEFAULT_PACK
 ): Promise<{ duelId: string; existing: boolean }> {
 	const schoolId = requireStudentOfSchool(await readProfile(actors), true);
 
@@ -495,12 +528,12 @@ export async function createDuel(
 	await settleDuelsOf(actors, [actors.userId]);
 
 	const random = actors.random ?? cryptoRandom;
-	const grid = drawGrid(random);
+	const grid = drawGrid(random, pack);
 	const secrets = drawSecrets(grid, random);
 
 	const { data: duel, error } = await actors.service
 		.from('polonais_duels')
-		.insert({ school_id: schoolId, grid })
+		.insert({ school_id: schoolId, grid, pack: DB_PACKS[pack] })
 		.select('id')
 		.single();
 	if (error || !duel) throw new Error(`[polonais] partie non créée : ${error?.message}`);
@@ -569,6 +602,7 @@ export async function readDuel(
 	return {
 		kind: 'invitation',
 		duelId,
+		pack: loaded.pack,
 		creatorFirstName: await firstNameOf(actors, creator.studentId),
 		expiresAt: loaded.duel.expires_at
 	};
@@ -674,8 +708,9 @@ export async function playMove(
 			finished_at: at
 		};
 	} else {
-		if (move.type === 'ask' && !questionFromKey(questionKey(move.question))) {
-			// Une question de la liste du pack seulement (D5), même si la route l'a vérifié
+		if (move.type === 'ask' && !questionFromKey(questionKey(move.question), loaded.pack)) {
+			// Une question de la liste du pack DE LA PARTIE seulement (D5, D29) : la route
+			// accepte celles de tous les packs, faute de connaître la partie
 			throw new DuelError(400, 'Question inconnue.', { code: 'unknown_question' });
 		}
 		// Au-delà, la partie deviendrait illisible (bornes de lecture)
@@ -683,7 +718,7 @@ export async function playMove(
 			throw new DuelError(409, MESSAGES.tooLong, { code: 'too_long' });
 		}
 		const state = gameState(loaded, await readSecrets(actors, duelId));
-		const result = applyMove(state, me, move);
+		const result = applyMove(state, me, move, loaded.pack);
 		if (!result.ok) throw refusal(result);
 		const next = result.state;
 		update = {
@@ -727,12 +762,13 @@ export async function playMove(
 function applyMove(
 	state: GameState,
 	me: PlayerIndex,
-	move: Exclude<DuelMove, { type: 'resign' }>
+	move: Exclude<DuelMove, { type: 'resign' }>,
+	pack: PackId
 ): MoveResult {
 	switch (move.type) {
 		case 'ask': {
 			// Toujours la question de la liste, jamais l'objet reçu
-			const listed = questionFromKey(questionKey(move.question));
+			const listed = questionFromKey(questionKey(move.question), pack);
 			return listed ? ask(state, me, listed) : { ok: false, error: 'wrong_phase' };
 		}
 		case 'answer':
@@ -838,6 +874,7 @@ export async function listMyDuels(actors: DuelActors): Promise<DuelSummary[]> {
 		const toPlay = duel.phase === 'answering' ? other(turn) : turn;
 		summaries.push({
 			duelId: duel.id,
+			pack: parseStored(storedPackSchema, duel.pack, 'pack'),
 			status: duel.status === 'playing' ? 'playing' : 'waiting',
 			opponentFirstName: opponent ? await firstNameOf(actors, opponent.student_id) : null,
 			myTurn: duel.status === 'playing' && toPlay === me,

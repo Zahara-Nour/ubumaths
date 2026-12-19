@@ -24,6 +24,8 @@
  *   7. Le Polonais de l'autre n'est JAMAIS rendu avant la fin (clé absente).
  *   8. Mes défis en cours (D20).
  *   9. Effacement de nuit : `run_cleanup_all()` appelle `polonais_duels_purge()`.
+ *  10. Packs (lot 4c, D29) : une partie porte son pack ; grille, questions,
+ *      trappe et devinette suivent le pack de la PARTIE, jamais celui du client.
  *
  * @vitest-environment node
  */
@@ -45,7 +47,12 @@ import {
 	type DuelView
 } from '#lib/server/polonais-masque/duel.ts';
 import type { DuelAnnouncer } from '#lib/server/polonais-masque/announce.ts';
-import { questionFromKey, type Question } from '#lib/games/polonais-masque/questions.ts';
+import {
+	answerQuestion,
+	questionFromKey,
+	type Question
+} from '#lib/games/polonais-masque/questions.ts';
+import { isFractionCard } from '#lib/games/polonais-masque/fractions.ts';
 
 // ============================================================================
 // TYPES
@@ -85,6 +92,7 @@ function actors(userId: string, now?: () => Date): DuelActors {
 const CLES_VUE = [
 	'kind',
 	'duelId',
+	'pack',
 	'status',
 	'version',
 	'grid',
@@ -254,6 +262,7 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			expect(vue).toEqual({
 				kind: 'invitation',
 				duelId,
+				pack: 'entiers-2-99',
 				creatorFirstName: 'Léa',
 				expiresAt: expect.any(String)
 			});
@@ -736,6 +745,128 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			});
 			expect((await listMyDuels(actors(tom)))[0]).toMatchObject({ myTurn: false });
 			expect(await listMyDuels(actors(zoe))).toEqual([]);
+		});
+	});
+
+	// ===========================================================================
+	// 10. Packs (lot 4c)
+	// ===========================================================================
+
+	describe('packs', () => {
+		/** Partie de fractions en cours entre Léa (0) et Tom (1). */
+		async function duelDeFractions(): Promise<{ duelId: string; vue: DuelView }> {
+			await oublier(lea, tom);
+			const { duelId } = await createDuel(actors(lea), 'fractions');
+			const vue = await joinDuel(actors(tom), duelId);
+			return { duelId, vue };
+		}
+
+		it('sans pack choisi : les entiers de 2 à 99, comme les parties d’avant les packs', async () => {
+			await oublier(lea);
+			const { duelId } = await createDuel(actors(lea));
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(vue.pack).toBe('entiers-2-99');
+			const { data } = await service
+				.from('polonais_duels')
+				.select('pack')
+				.eq('id', duelId)
+				.single();
+			expect(data?.pack).toBe('integers_2_99');
+		});
+
+		it('une invitation de fractions : grille du pack, pack lu par l’invité et dans la liste', async () => {
+			await oublier(lea);
+			const { duelId } = await createDuel(actors(lea), 'fractions');
+			const { data } = await service
+				.from('polonais_duels')
+				.select('pack')
+				.eq('id', duelId)
+				.single();
+			expect(data?.pack).toBe('fractions');
+
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(vue.pack).toBe('fractions');
+			expect(vue.grid).toHaveLength(24);
+			expect(vue.grid.every(isFractionCard)).toBe(true);
+			expect(vue.grid).toContain(vue.mySecret);
+
+			expect(await readDuel(actors(tom), duelId)).toMatchObject({
+				kind: 'invitation',
+				pack: 'fractions'
+			});
+			expect((await listMyDuels(actors(lea)))[0]).toMatchObject({ duelId, pack: 'fractions' });
+		});
+
+		it('une partie de fractions se joue jusqu’au bout : question, trappe, devinette', async () => {
+			const { duelId, vue: depart } = await duelDeFractions();
+			expect(depart.pack).toBe('fractions');
+			const entier = questionFromKey('frac_integer', 'fractions') as Question;
+
+			let vue = await playMove(actors(lea), duelId, {
+				type: 'ask',
+				question: entier,
+				version: depart.version
+			});
+			const secretTom = await secretDe(duelId, 1);
+			vue = await playMove(actors(tom), duelId, {
+				type: 'answer',
+				value: answerQuestion(secretTom, entier),
+				version: vue.version
+			});
+			expect(vue.exchanges[0].question).toEqual(entier);
+
+			// Trappe : une carte de fractions de la grille, autre que le Polonais de Tom
+			const carte = depart.grid.find((c) => c !== secretTom) as number;
+			const apresTrappe = await setTrap(actors(lea), duelId, [carte]);
+			expect(apresTrappe.trap.map((m) => m.card)).toEqual([carte]);
+
+			vue = await playMove(actors(lea), duelId, { type: 'end_turn', version: vue.version });
+			const secretLea = await secretDe(duelId, 0);
+			const fin = await playMove(actors(tom), duelId, {
+				type: 'guess',
+				card: secretLea,
+				version: vue.version
+			});
+			expect(fin.status).toBe('finished');
+			expect(fin.end).toMatchObject({ winner: 1, reason: 'found', opponentSecret: secretTom });
+		});
+
+		it('une question des entiers est refusée dans une partie de fractions', async () => {
+			const { duelId, vue } = await duelDeFractions();
+			const e = await erreur(
+				playMove(actors(lea), duelId, { type: 'ask', question: PAIR, version: vue.version })
+			);
+			expect(e.status).toBe(400);
+			expect(e.details).toMatchObject({ code: 'unknown_question' });
+		});
+
+		it('une question des fractions est refusée dans une partie des entiers', async () => {
+			const duelId = await duelEnCours();
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			const e = await erreur(
+				playMove(actors(lea), duelId, {
+					type: 'ask',
+					question: questionFromKey('frac_integer', 'fractions') as Question,
+					version: vue.version
+				})
+			);
+			expect(e.status).toBe(400);
+			expect(e.details).toMatchObject({ code: 'unknown_question' });
+		});
+
+		it('une carte hors de la grille de fractions est refusée, à la trappe comme en devinette', async () => {
+			const { duelId, vue } = await duelDeFractions();
+			const dehors = Array.from({ length: 162 }, (_, i) => i).find((c) => !vue.grid.includes(c));
+			expect(dehors).toBeDefined();
+			expect((await erreur(setTrap(actors(lea), duelId, [dehors as number]))).status).toBe(400);
+			const e = await erreur(
+				playMove(actors(lea), duelId, {
+					type: 'guess',
+					card: dehors as number,
+					version: vue.version
+				})
+			);
+			expect(e.status).toBe(400);
 		});
 	});
 
