@@ -10,11 +10,19 @@
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
+	import { formatGradeShort } from '#lib/utils/grades.ts';
+	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	// svelte-ignore state_referenced_locally
 	const initialData = data;
+
+	// Libellés lisibles (V291) : jamais le code brut (`1_SPE`, `tache_complexe`)
+	const categoryLabel = $derived(
+		EXERCISE_CATEGORIES.find((c) => c.value === data.exercise.category)?.label ?? 'Non catégorisé'
+	);
+	const gradeLabels = $derived((data.exercise.grades ?? []).map(formatGradeShort).join(', '));
 
 	// State
 	let showSolution = $state(false);
@@ -133,8 +141,9 @@
 	<!-- Exercise Display -->
 	<Card.Root>
 		<Card.Header>
-			<div class="flex items-start justify-between">
-				<div class="flex-1">
+			<!-- Sur téléphone, le bouton passe sous le titre (V291) -->
+			<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+				<div class="min-w-0 flex-1">
 					<Card.Title class="text-2xl"
 						><h1 class="text-2xl! leading-none!">
 							{data.exercise.title || lore.learning.exercise}
@@ -151,18 +160,16 @@
 
 					<!-- Exercise metadata -->
 					<div class="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-						<span class="capitalize"
-							>{data.exercise.category?.replace('_', ' ') || 'Non catégorisé'}</span
-						>
+						<span>{categoryLabel}</span>
 
-						{#if data.exercise.grades && data.exercise.grades.length > 0}
-							<span>Niveaux: {data.exercise.grades.join(', ')}</span>
+						{#if gradeLabels}
+							<span>Niveaux : {gradeLabels}</span>
 						{/if}
 					</div>
 				</div>
 
 				<!-- Completion toggle (requires consent) -->
-				<div class="flex gap-2">
+				<div class="flex shrink-0 gap-2">
 					<ConsentButton
 						variant={isCompleted ? 'default' : 'outline'}
 						onclick={toggleCompletion}

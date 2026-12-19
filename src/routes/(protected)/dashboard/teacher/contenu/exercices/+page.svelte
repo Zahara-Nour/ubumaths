@@ -363,7 +363,7 @@
 				Chargement...
 			{:else}
 				{pagination.total}
-				{lore.learning.exercise}{pagination.total > 1 ? 's' : ''} trouvé{pagination.total > 1
+				{lore.learning.exercise}{pagination.total > 1 ? 's' : ''} trouvée{pagination.total > 1
 					? 's'
 					: ''}
 			{/if}
@@ -442,7 +442,8 @@
 								{/if}
 							</button>
 						</Table.Head>
-						<Table.Head class="text-right">Actions</Table.Head>
+						<!-- Colonne collée à droite : visible même quand le tableau défile (V292) -->
+						<Table.Head class="sticky right-0 bg-card text-right">Actions</Table.Head>
 					</Table.Row>
 				</Table.Header>
 				<Table.Body>
@@ -528,20 +529,26 @@
 								<Table.Cell class="text-sm text-muted-foreground">
 									{formatDate(exercise.updated_at)}
 								</Table.Cell>
-								<Table.Cell class="text-right">
+								<Table.Cell class="sticky right-0 bg-card text-right">
 									<Tooltip.Provider>
 										<div class="flex justify-end gap-1">
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														onclick={() => openPreview(exercise)}
-														class="h-8 w-8"
-													>
-														<Eye class="h-4 w-4" />
-														<span class="sr-only">Prévisualiser</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															onclick={(event: MouseEvent) => {
+																if (typeof props.onclick === 'function') props.onclick(event);
+																openPreview(exercise);
+															}}
+															class="h-8 w-8"
+														>
+															<Eye class="h-4 w-4" />
+															<span class="sr-only">Prévisualiser</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Prévisualiser</p>
@@ -549,15 +556,18 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														href="/dashboard/teacher/contenu/exercices/{exercise.id}/assign"
-														class="h-8 w-8"
-													>
-														<Send class="h-4 w-4" />
-														<span class="sr-only">Assigner</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															href="/dashboard/teacher/contenu/exercices/{exercise.id}/assign"
+															class="h-8 w-8"
+														>
+															<Send class="h-4 w-4" />
+															<span class="sr-only">Assigner</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Assigner</p>
@@ -565,15 +575,18 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														href="/dashboard/teacher/contenu/exercices/{exercise.id}"
-														class="h-8 w-8"
-													>
-														<Pencil class="h-4 w-4" />
-														<span class="sr-only">Modifier</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															href="/dashboard/teacher/contenu/exercices/{exercise.id}"
+															class="h-8 w-8"
+														>
+															<Pencil class="h-4 w-4" />
+															<span class="sr-only">Modifier</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Modifier</p>
@@ -581,24 +594,29 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														onclick={() =>
-															openDeleteDialog({
-																id: exercise.id,
-																title: exercise.title || '(Sans titre)'
-															})}
-														disabled={deletingId === exercise.id}
-														class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
-													>
-														{#if deletingId === exercise.id}
-															<Loader2 class="h-4 w-4 animate-spin" />
-														{:else}
-															<Trash2 class="h-4 w-4" />
-														{/if}
-														<span class="sr-only">{lore.actions.delete}</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															onclick={(event: MouseEvent) => {
+																if (typeof props.onclick === 'function') props.onclick(event);
+																openDeleteDialog({
+																	id: exercise.id,
+																	title: exercise.title || '(Sans titre)'
+																});
+															}}
+															disabled={deletingId === exercise.id}
+															class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+														>
+															{#if deletingId === exercise.id}
+																<Loader2 class="h-4 w-4 animate-spin" />
+															{:else}
+																<Trash2 class="h-4 w-4" />
+															{/if}
+															<span class="sr-only">{lore.actions.delete}</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>{lore.actions.delete}</p>
