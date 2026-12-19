@@ -590,6 +590,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : multiple, diviseur, divisible",
+					"templateId": "66a5e797-1693-4abc-838c-74cc1d4cc80a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : critères de divisibilité par 3 et par 9",
+					"templateId": "08b91440-6996-492b-85e8-1b0907b879ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Multiples et diviseurs",
 					"templateId": "faf57d3b-a954-4a3e-bd80-5ce4f5ee908c",
 					"quantity": 2,
