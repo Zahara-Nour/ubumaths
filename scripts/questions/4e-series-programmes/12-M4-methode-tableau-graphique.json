@@ -1,0 +1,242 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-063"
+	},
+	"title": "Méthode : passer d'une formule à un tableau ou un graphique",
+	"description": "Choisir sans calculer : placer un point, lire une valeur, remplir un tableau de valeurs",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le prix, en euros, de $n$ places est $P(n) = {{a}}n + {{b}}$.\n\nPour placer sur le graphique le point qui correspond à ${{k}}$ places, on…\n\n```choix\n- calcule $P({{k}})$, puis on place le point d'abscisse ${{k}}$ et d'ordonnée $P({{k}})$\n- calcule $P({{k}})$, puis on place le point d'abscisse $P({{k}})$ et d'ordonnée ${{k}}$\n- place le point de coordonnées $({{k}} ; {{k}})$\n- calcule $P({{k}})$, puis on le place sur l'axe vertical, en face de $0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de places se lit sur l'axe horizontal (abscisse ${{k}}$), le prix sur l'axe vertical (ordonnée $P({{k}})$, calculé par la formule).",
+					"Échanger les coordonnées, ou ne pas calculer le prix, place un autre point ; en face de $0$, le point dirait le prix de $0$ place."
+				]
+			},
+			"hint": "Sur quel axe se lit le nombre de places ?"
+		},
+		{
+			"statement": "Un graphique représente le volume d'eau d'une cuve, en litres, en fonction du temps, en minutes.\n\nPour lire le volume au bout de ${{k}}$ minutes, on…\n\n```choix\n- part de ${{k}}$ sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical\n- part de ${{k}}$ sur l'axe vertical, puis on lit sur l'axe horizontal\n- lit le volume au départ, sur l'axe vertical\n- lit la plus grande valeur de la courbe\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le temps se lit sur l'axe horizontal : on part de ${{k}}$, on rejoint la courbe, et on lit le volume en face, sur l'axe vertical.",
+					"Partir de l'axe vertical échange les grandeurs ; le volume au départ et la plus grande valeur ne sont pas le volume au bout de ${{k}}$ minutes."
+				]
+			},
+			"hint": "Sur quel axe se lit le temps ?"
+		},
+		{
+			"statement": "La location d'un vélo coûte $P(h) = {{a}}h + {{b}}$ euros pour $h$ heures.\n\nPour compléter le tableau de valeurs pour $h = 1$, $3$ et $6$, on…\n\n```choix\n- remplace $h$ par chaque valeur du tableau dans la formule\n- ajoute ${{a}}$ d'une case à l'autre, en partant de ${{eval:a+b}}$\n- multiplie la première valeur, ${{eval:a+b}}$, par $h$\n- écrit ${{a}}$ et ${{b}}$ dans les cases\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque case se calcule par la formule : $P(1) = {{eval:a+b}}$, $P(3) = {{eval:3*a+b}}$, $P(6) = {{eval:6*a+b}}$.",
+					"Ajouter ${{a}}$ d'une case à l'autre ne marche que si $h$ augmente de $1$ ; ici il saute de $1$ à $3$, puis à $6$. Multiplier la première valeur oublie que ${{b}}$ ne se paie qu'une fois."
+				]
+			},
+			"hint": "Que vaut $P(3)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Calculer, puis (k ; P(k))",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (k ; k)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : en face de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Depuis l'axe horizontal",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : depuis l'axe vertical",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : volume au départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus grande valeur",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Remplacer h",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier la première valeur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : recopier a et b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

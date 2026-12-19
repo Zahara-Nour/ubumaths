@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-062"
+	},
+	"title": "Méthode : écrire une formule à partir d'une situation",
+	"description": "Choisir sans calculer : passer par un exemple, frais ajoutés une fois, quantité qui diminue soustraite",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une place de concert coûte ${{a}}~\\unit{€}$, et on paie ${{b}}~\\unit{€}$ de frais une seule fois.\n\nPour trouver la formule du prix $P(n)$ de $n$ places, on peut d'abord…\n\n```choix\n- calculer le prix de $10$ places, puis remplacer $10$ par $n$ dans le calcul\n- additionner tous les nombres de l'énoncé\n- multiplier chaque nombre de l'énoncé par $n$\n- essayer des formules au hasard\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..45"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul pour $10$ places est ${{a}} \\times 10 + {{b}}$ : en remplaçant $10$ par $n$, on obtient $P(n) = {{a}}n + {{b}}$.",
+					"Additionner ou tout multiplier par $n$ ne tient pas compte de ce qui est payé une fois ou par place ; essayer au hasard ne dit pas pourquoi la formule est juste."
+				]
+			},
+			"hint": "Que coûteraient $10$ places ?"
+		},
+		{
+			"statement": "Une place de concert coûte ${{a}}~\\unit{€}$, et on paie ${{b}}~\\unit{€}$ de frais une seule fois.\n\nDans la formule du prix $P(n)$ de $n$ places, les ${{b}}~\\unit{€}$ de frais…\n\n```choix\n- s'ajoutent une seule fois, sans être multipliés par $n$\n- sont multipliés par $n$\n- se soustraient\n- ne comptent pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..45"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les frais se paient une fois, quel que soit le nombre de places : $P(n) = {{a}}n + {{b}}$.",
+					"Multipliés par $n$, on les paierait à chaque place ; ils s'ajoutent au prix, ils ne s'en soustraient pas."
+				]
+			},
+			"hint": "Combien de fois paie-t-on les frais ?"
+		},
+		{
+			"statement": "Une cuve contient ${{v}}$ litres d'eau et perd ${{a}}$ litres par minute.\n\nDans la formule du volume $V(t)$ d'eau au bout de $t$ minutes, ${{a}}t$…\n\n```choix\n- se soustrait du volume de départ : $V(t) = {{v}} - {{a}}t$\n- s'ajoute au volume de départ\n- multiplie le volume de départ\n- remplace le volume de départ\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10..30"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $t$ minutes, la cuve a perdu ${{a}}t$ litres : on les retire des ${{v}}$ litres du départ.",
+					"Ajouter ferait monter le volume ; multiplier ou remplacer le volume de départ ne tient pas compte de ce qui reste."
+				]
+			},
+			"hint": "Le volume augmente-t-il ou diminue-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Passer par 10 places",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout additionner",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout multiplier par n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au hasard",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Frais ajoutés une fois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : frais multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : frais soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : frais oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Soustrait du volume",
+			"variationIndex": 2,
+			"variables": {
+				"k": "20",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"k": "20",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplie",
+			"variationIndex": 2,
+			"variables": {
+				"k": "20",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : remplace",
+			"variationIndex": 2,
+			"variables": {
+				"k": "20",
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

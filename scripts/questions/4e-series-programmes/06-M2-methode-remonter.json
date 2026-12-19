@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-061"
+	},
+	"title": "Méthode : quel calcul pour remonter un programme ?",
+	"description": "Choisir sans calculer le calcul qui remonte un programme à deux ou trois étapes",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un programme multiplie le nombre choisi par ${{a}}$, puis ajoute ${{b}}$. On obtient ${{r}}$.\n\nLe nombre choisi s'obtient par le calcul…\n\n```choix\n- $({{r}} - {{b}}) \\div {{a}}$\n- ${{r}} \\div {{a}} - {{b}}$\n- $({{r}} + {{b}}) \\div {{a}}$\n- $({{r}} - {{b}}) \\times {{a}}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				},
+				{
+					"name": "r",
+					"expression": "eval:a*s+b"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait d'abord la dernière étape : on soustrait ${{b}}$. Puis on défait la multiplication : on divise par ${{a}}$. Le calcul est $({{r}} - {{b}}) \\div {{a}}$.",
+					"${{r}} \\div {{a}} - {{b}}$ défait les étapes dans l'ordre ; $({{r}} + {{b}}) \\div {{a}}$ ajoute au lieu de soustraire ; $({{r}} - {{b}}) \\times {{a}}$ multiplie au lieu de diviser."
+				]
+			},
+			"hint": "Quelle étape défait-on en premier ?"
+		},
+		{
+			"statement": "Un programme ajoute ${{a}}$ au nombre choisi, multiplie le résultat par ${{b}}$, puis soustrait ${{c}}$. On obtient ${{r}}$.\n\nLe nombre choisi s'obtient par le calcul…\n\n```choix\n- $({{r}} + {{c}}) \\div {{b}} - {{a}}$\n- $({{r}} - {{c}}) \\div {{b}} - {{a}}$\n- $({{r}} + {{c}}) \\times {{b}} - {{a}}$\n- ${{r}} \\div {{b}} + {{c}} - {{a}}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				},
+				{
+					"name": "r",
+					"expression": "eval:b*(s+a)-c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait les étapes de la dernière à la première : on ajoute ${{c}}$, on divise par ${{b}}$, puis on soustrait ${{a}}$.",
+					"$({{r}} - {{c}}) \\div {{b}} - {{a}}$ soustrait ${{c}}$ au lieu de l'ajouter ; $({{r}} + {{c}}) \\times {{b}} - {{a}}$ multiplie au lieu de diviser ; ${{r}} \\div {{b}} + {{c}} - {{a}}$ défait la multiplication avant la soustraction."
+				]
+			},
+			"hint": "Quelle est la dernière étape du programme ?"
+		},
+		{
+			"statement": "Un programme divise le nombre choisi par ${{a}}$, puis soustrait ${{b}}$. On obtient ${{r}}$.\n\nLe nombre choisi s'obtient par le calcul…\n\n```choix\n- $({{r}} + {{b}}) \\times {{a}}$\n- ${{r}} \\times {{a}} + {{b}}$\n- $({{r}} - {{b}}) \\times {{a}}$\n- $({{r}} + {{b}}) \\div {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait d'abord la soustraction : on ajoute ${{b}}$. Puis on défait la division : on multiplie par ${{a}}$. Le calcul est $({{r}} + {{b}}) \\times {{a}}$.",
+					"${{r}} \\times {{a}} + {{b}}$ défait les étapes dans l'ordre ; $({{r}} - {{b}}) \\times {{a}}$ soustrait au lieu d'ajouter ; $({{r}} + {{b}}) \\div {{a}}$ divise au lieu de multiplier."
+				]
+			},
+			"hint": "Quelle opération défait une division ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(r − b) ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : addition au lieu de soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(r + c) ÷ b − a",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraction au lieu d'addition",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre des étapes",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(r + b) × a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraction au lieu d'addition",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division au lieu de multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

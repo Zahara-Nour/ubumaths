@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-061"
+	},
+	"title": "Cours : vrai ou faux pour remonter un programme de calcul",
+	"description": "Vrai ou faux : opération réciproque d'une multiplication, d'une soustraction ; ordre inverse des étapes",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour défaire l'étape « multiplier par ${{a}}$ », on soustrait ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le contraire de « multiplier par ${{a}}$ », c'est « diviser par ${{a}}$ ».",
+					"Soustraire ${{a}}$ défait l'étape « ajouter ${{a}}$ »."
+				]
+			},
+			"hint": "Quelle opération défait une multiplication ?"
+		},
+		{
+			"statement": "Pour remonter un programme de calcul, on défait d'abord sa première étape.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On part du résultat : la dernière étape faite est la première à défaire.",
+					"On remonte les étapes dans l'ordre inverse, de la dernière à la première."
+				]
+			},
+			"hint": "Par quel bout part-on quand on connaît le résultat ?"
+		},
+		{
+			"statement": "Pour défaire l'étape « soustraire ${{a}}$ », on ajoute ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ajouter ${{a}}$ annule une soustraction de ${{a}}$ : c'est l'opération réciproque."
+				]
+			},
+			"hint": "Que faut-il faire pour revenir au nombre d'avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

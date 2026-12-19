@@ -1,0 +1,274 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-060"
+	},
+	"title": "Méthode : traduire un programme de calcul",
+	"description": "Choisir sans calculer : écrire le résultat avec parenthèses, l'ordre des étapes sur un nombre négatif, comparer deux programmes",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre $x$ ;\n- le multiplier par ${{a}}$ ;\n- ajouter ${{b}}$ ;\n- multiplier le résultat par ${{c}}$.\n\nPour écrire le résultat en fonction de $x$, on écrit…\n\n```choix\n- $({{a}}x + {{b}}) \\times {{c}}$\n- ${{a}}x + {{b}} \\times {{c}}$\n- ${{a}}x + {{b}} + {{c}}$\n- ${{a}} \\times {{b}} \\times {{c}} \\times x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dernière étape multiplie tout le résultat ${{a}}x + {{b}}$ : on l'écrit entre parenthèses, $({{a}}x + {{b}}) \\times {{c}}$.",
+					"${{a}}x + {{b}} \\times {{c}}$ ne multiplierait que ${{b}}$ ; ${{a}}x + {{b}} + {{c}}$ ajoute au lieu de multiplier ; ${{a}} \\times {{b}} \\times {{c}} \\times x$ multiplie à l'étape où il faut ajouter."
+				]
+			},
+			"hint": "Sur quoi porte la dernière étape ?"
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- ajouter ${{a}}$ ;\n- élever le résultat au carré.\n\nPour l'appliquer au nombre $-{{k}}$, on calcule…\n\n```choix\n- $(-{{k}} + {{a}})^2$\n- $-{{k}} + {{a}}^2$\n- $(-{{k}})^2 + {{a}}$\n- $-({{k}} + {{a}})^2$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a!=k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute d'abord ${{a}}$ au nombre $-{{k}}$, puis on élève tout le résultat au carré : $(-{{k}} + {{a}})^2$.",
+					"$-{{k}} + {{a}}^2$ n'élève au carré que ${{a}}$ ; $(-{{k}})^2 + {{a}}$ fait les étapes dans le désordre ; $-({{k}} + {{a}})^2$ change le nombre de départ."
+				]
+			},
+			"hint": "Quelle étape vient en premier ?"
+		},
+		{
+			"statement": "**Programme A** : choisir un nombre ; le multiplier par ${{a}}$ ; ajouter ${{b}}$.\n\n**Programme B** : choisir un nombre ; ajouter ${{c}}$ ; multiplier le résultat par ${{d}}$.\n\nPour savoir lequel donne le plus grand résultat quand on choisit ${{n}}$, on…\n\n```choix\n- applique chacun des deux programmes à ${{n}}$, puis on compare les deux résultats\n- compare les nombres écrits dans les étapes des deux programmes\n- choisit le programme qui a la plus grande multiplication\n- applique le programme A à ${{n}}$, puis le programme B au résultat de A\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque programme s'applique au nombre choisi, ${{n}}$ : on calcule les deux résultats, puis on les compare.",
+					"Les nombres des étapes ne suffisent pas : le résultat dépend aussi du nombre choisi et de l'ordre des étapes. Enchaîner A puis B, c'est un autre programme."
+				]
+			},
+			"hint": "À quel nombre applique-t-on chaque programme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Parenthèses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : addition au lieu de produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Somme puis carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : seul a au carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étapes dans le désordre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre changé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Appliquer les deux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombres des étapes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus grande multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : programmes enchaînés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "5",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

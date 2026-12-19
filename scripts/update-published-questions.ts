@@ -51,7 +51,8 @@
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
- *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5
+ *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
+ *          programmes-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1371,6 +1372,18 @@ const PUISSANCES_ERREURS_4: readonly string[] = [
 	'de2cd6a1-dd65-41d7-a9ed-92da94178572' // 4 « Multiplier $2$ puissances de $10$. »
 ];
 
+/** Chantier `series-4e-programmes` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Programmes de calcul » (4e, Préparation de 5e comprise) ; rien d'autre ne change */
+const PROGRAMMES_ERREURS_4: readonly string[] = [
+	'15dd2a0f-2dc0-45af-974e-e58af07f468a', // 4 « Programme de calcul et lettre »
+	'20cb9b55-7ce1-4872-87e9-f2f82904b41b', // 4 « Manipuler une variable »
+	'2cc9db57-609f-4b07-9749-3ca403d9d2a3', // 5 « Écrire une formule reliant deux grandeurs »
+	'5e4f9ecf-54c1-4096-8b01-e24ff6cfd496', // 5 « Tableau de valeurs à partir d'une formule »
+	'bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb', // 4 « Remonter un programme de calcul »
+	'cb545bd7-befe-4bec-94f2-1fe37328b73b', // 4 « Produire une formule »
+	'edcc194a-bf2a-45ea-a20f-dd1d06713cdc' // 4 « Appliquer un programme de calcul »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1759,6 +1772,10 @@ const LOTS: Record<string, Lot> = {
 	'puissances-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-puissances-erreurs',
 		cibles: PUISSANCES_ERREURS_4
+	},
+	'programmes-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-programmes-erreurs',
+		cibles: PROGRAMMES_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "4-060"
+	},
+	"title": "Cours : appliquer un programme de calcul (carte)",
+	"description": "Carte de cours : étapes dans l'ordre, sur le résultat précédent ; parenthèses quand une étape porte sur tout le résultat ; nombre négatif entre parenthèses ; lettre → expression",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment applique-t-on un programme de calcul à un nombre, ou à une lettre $x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On fait les étapes **dans l'ordre**, chacune sur le **résultat** de l'étape précédente.",
+					"Une étape comme « multiplier le résultat par $3$ » porte sur **tout** le résultat : on l'écrit entre parenthèses.",
+					"Avec $x$ : « multiplier par $2$, ajouter $5$, multiplier le résultat par $3$ » donne $(2x + 5) \\times 3$, et non $2x + 5 \\times 3$.",
+					"Un nombre négatif s'écrit entre parenthèses : $(-4) \\times 2$, $(-3)^2$.",
+					"Appliqué à un nombre, le programme donne un nombre ; appliqué à une lettre, il donne une **expression**, qui donne le résultat pour n'importe quel nombre de départ."
+				]
+			},
+			"hint": "Applique « multiplier par $2$, ajouter $5$ » au nombre $4$."
+		}
+	],
+	"testSpecs": []
+}
