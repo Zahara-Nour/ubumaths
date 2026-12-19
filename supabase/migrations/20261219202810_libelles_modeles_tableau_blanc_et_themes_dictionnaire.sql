@@ -14,8 +14,9 @@
 --
 -- Question d'accès : personne ne gagne ni ne perd de lecture ; seuls des noms changent.
 --
--- Rollback (il remet les anciens noms ; les versions gardées par le trigger restent). Bloc
--- éprouvé par le test d'intégration, à jouer dans une transaction :
+-- Rollback (il remet les anciens noms ; les versions gardées par le trigger restent). Il vise
+-- tout nom accentué, même posé à la main avant ou après la migration : réversible, pas exact au
+-- doublon près. Bloc éprouvé par le test d'intégration, à jouer dans une transaction :
 -- ROLLBACK:BEGIN
 -- update public.whiteboard_templates t set name = v.old_name
 --   from (values
@@ -45,14 +46,26 @@ from (
 ) as v (old_name, new_name)
 where t.is_system and t.name = v.old_name;
 
+-- ⚠️ Sans doublon : une entrée qui portait déjà les deux écritures (`operations` et
+-- `opérations`, ajoutée à la main par le prof) aurait deux fois le même thème, et la page de
+-- l'entrée (`{#each tags as tag (tag)}`) planterait. On garde la première place de chaque thème.
 update public.dictionary_entries
-set tags = array_replace(
-	array_replace(
-		array_replace(tags, 'operations', 'opérations'),
-		'calcul-littéral',
-		'calcul littéral'
-	),
-	'racines-carrees',
-	'racines carrées'
+set tags = (
+	select array_agg(s.tag order by s.first_place)
+	from (
+		select u.tag, min(u.place) as first_place
+		from unnest(
+			array_replace(
+				array_replace(
+					array_replace(tags, 'operations', 'opérations'),
+					'calcul-littéral',
+					'calcul littéral'
+				),
+				'racines-carrees',
+				'racines carrées'
+			)
+		) with ordinality as u (tag, place)
+		group by u.tag
+	) as s
 )
 where tags && array['operations', 'calcul-littéral', 'racines-carrees'];

@@ -25,6 +25,8 @@ interface Etat {
 	systeme: string[];
 	prof: string[];
 	themes: string[];
+	/** Les thèmes de l'entrée qui portait déjà les deux écritures. */
+	doublon: string[];
 }
 
 // ============================================================================
@@ -50,6 +52,7 @@ const NOUVEAUX_NOMS = [
 const ANCIENS_THEMES = ['operations', 'calcul-littéral', 'racines-carrees'];
 const NOUVEAUX_THEMES = ['opérations', 'calcul littéral', 'racines carrées'];
 const PAGE = JSON.stringify({ elements: [] });
+const DOUBLON = `itest-libelles-doublon-${Date.now().toString(36)}`;
 
 // ============================================================================
 // FUNCTIONS
@@ -64,7 +67,12 @@ async function lireEtat(pg: Client): Promise<Etat> {
 	const themes = await pg.query<{ tag: string }>(
 		`select distinct unnest(tags) as tag from public.dictionary_entries order by tag`
 	);
+	const doublon = await pg.query<{ tags: string[] }>(
+		`select tags from public.dictionary_entries where term = $1`,
+		[DOUBLON]
+	);
 	return {
+		doublon: doublon.rows[0]?.tags ?? [],
 		systeme: modeles.rows.filter((r) => r.is_system).map((r) => r.name),
 		prof: modeles.rows.filter((r) => !r.is_system).map((r) => r.name),
 		themes: themes.rows.map((r) => r.tag)
@@ -102,6 +110,12 @@ describe('Libellés en base (migration 20261219202810)', () => {
 			 values ('Papier pointe', 'grids', $1::jsonb, false)`,
 			[PAGE]
 		);
+		// Une entrée à laquelle le prof aurait déjà ajouté la forme accentuée
+		await pg.query(
+			`insert into public.dictionary_entries (position, term, grade, tags)
+			 values (100500, $1, '6', array['operations', 'géométrie', 'opérations'])`,
+			[DOUBLON]
+		);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
 		apres = await lireEtat(pg);
 		await pg.query(extractRollback(MIGRATION));
@@ -128,6 +142,10 @@ describe('Libellés en base (migration 20261219202810)', () => {
 	it('les thèmes deviennent lisibles', () => {
 		for (const theme of ANCIENS_THEMES) expect(apres.themes).not.toContain(theme);
 		for (const theme of NOUVEAUX_THEMES) expect(apres.themes).toContain(theme);
+	});
+
+	it('un thème déjà présent sous ses deux écritures n’est pas doublé', () => {
+		expect(apres.doublon).toEqual(['opérations', 'géométrie']);
 	});
 
 	it('le rollback documenté remet les anciens noms', () => {
