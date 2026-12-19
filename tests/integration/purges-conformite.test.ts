@@ -58,6 +58,10 @@ const VALEURS = { firstname: 'zz-prenom-fictif', email: 'zz-fictif@test.local' }
 const IP = '192.0.2.10';
 const NAVIGATEUR = 'zz-navigateur-fictif';
 
+/** Bucket des captures des signalements ; en-tête PNG (le bucket n'accepte que des images). */
+const CAPTURES = 'bug-report-screenshots';
+const IMAGE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
 // ============================================================================
 // HELPERS
 // ============================================================================
@@ -233,6 +237,8 @@ describe('purges de conformité (D48, D50, D51)', () => {
 		let sonProfilParLeProf: string;
 		let sonExercice: string;
 		let ligneDeLAutre: string;
+		let saCompletion: string;
+		let saMaitrise: string;
 
 		beforeAll(async () => {
 			eleve = (await TestData.profile().withRole('student').create()).id;
@@ -246,6 +252,25 @@ describe('purges de conformité (D48, D50, D51)', () => {
 				completed_at: '2026-01-01'
 			});
 			ligneDeLAutre = await ligneAudit(autre, 'profiles', autre);
+			// Ses lignes d'exercices dont l'audit ne nomme QUE la ligne (modification sans
+			// student_id dans le diff) : seul record_id les rattache à lui.
+			const pg = await getPostgresClient();
+			const exercice = await TestData.exercise(teacherId).create();
+			const completion = await pg.query<{ id: string }>(
+				`insert into exercise_completions (exercise_id, student_id) values ($1, $2) returning id`,
+				[exercice.id, eleve]
+			);
+			const maitrise = await pg.query<{ id: string }>(
+				`insert into student_exercise_mastery (exercise_id, student_id) values ($1, $2)
+				 returning id`,
+				[exercice.id, eleve]
+			);
+			saCompletion = await ligneAudit(teacherId, 'exercise_completions', completion.rows[0].id, {
+				completed_at: '2026-01-01'
+			});
+			saMaitrise = await ligneAudit(teacherId, 'student_exercise_mastery', maitrise.rows[0].id, {
+				status: 'mastered'
+			});
 
 			const { error: rpcError } = await service.rpc('delete_user_account', { p_user_id: eleve });
 			expect(rpcError).toBeNull();
@@ -259,7 +284,9 @@ describe('purges de conformité (D48, D50, D51)', () => {
 			for (const [id, auteur, table, cible] of [
 				[parLui, null, 'exercise_completions', null],
 				[sonProfilParLeProf, teacherId, 'profiles', eleve],
-				[sonExercice, null, 'exercise_completions', null]
+				[sonExercice, null, 'exercise_completions', null],
+				[saCompletion, teacherId, 'exercise_completions', null],
+				[saMaitrise, teacherId, 'student_exercise_mastery', null]
 			] as const) {
 				const ligne = await lireAudit(id);
 				expect(ligne, id).toBeDefined();
@@ -306,6 +333,8 @@ describe('purges de conformité (D48, D50, D51)', () => {
 		let sansFichiers: string;
 		let listeVide: string;
 		let traceRecente: string;
+		let sansCleDeFichiers: string;
+		let echecAvecFichiers: string;
 
 		beforeAll(async () => {
 			passageRecent = await passage('200 days');
@@ -321,6 +350,15 @@ describe('purges de conformité (D48, D50, D51)', () => {
 				false
 			);
 			traceRecente = await traceSuppression('1 month', 'completed', chemins, true);
+			// Résultat de nettoyage sans liste de fichiers lisible : on ne sait pas ce qui reste.
+			sansCleDeFichiers = await traceSuppression(
+				'2 years',
+				'completed',
+				{ messages_deleted: 1 },
+				false
+			);
+			// Suppression en échec qui porte des fichiers : gardée (écart L217 du registre).
+			echecAvecFichiers = await traceSuppression('2 years', 'failed', chemins, false);
 
 			const pg = await getPostgresClient();
 			await pg.query('select public.run_cleanup_expired_data()');
@@ -353,6 +391,14 @@ describe('purges de conformité (D48, D50, D51)', () => {
 			expect(await existe('public.account_deletion_audit', fichiersARetirer)).toBe(true);
 		});
 
+		it('trace de plus d’un an au résultat sans liste de fichiers : gardée', async () => {
+			expect(await existe('public.account_deletion_audit', sansCleDeFichiers)).toBe(true);
+		});
+
+		it('suppression en échec de plus d’un an, avec fichiers : gardée', async () => {
+			expect(await existe('public.account_deletion_audit', echecAvecFichiers)).toBe(true);
+		});
+
 		it('trace récente : gardée', async () => {
 			expect(await existe('public.account_deletion_audit', traceRecente)).toBe(true);
 		});
@@ -379,29 +425,68 @@ describe('purges de conformité (D48, D50, D51)', () => {
 		let nonTraite366: string;
 		let traite89: string;
 		let rouvert: string;
+		let auteur: string;
+		const deposes: string[] = [];
 
 		beforeAll(async () => {
-			const auteur = (await TestData.profile().withRole('student').create()).id;
+			auteur = (await TestData.profile().withRole('student').create()).id;
 			traite91 = await signalement(auteur, 'resolved', '120 days', '91 days');
 			nonTraite366 = await signalement(auteur, 'pending', '366 days', null);
 			traite89 = await signalement(auteur, 'wont_fix', '120 days', '89 days');
 			// Rouvert : la date de traitement est effacée, le compteur repart.
 			rouvert = await signalement(auteur, 'pending', '200 days', null);
+			// Dossier du signalement expiré : capture actuelle, ancienne capture restée, et un
+			// fichier dans le dossier d'un autre signalement (jamais rendu avec celui-ci).
+			for (const chemin of [
+				`${auteur}/${traite91}/actuelle.png`,
+				`${auteur}/${traite91}/ancienne.png`,
+				`${auteur}/${rouvert}/autre.png`
+			]) {
+				const { error } = await service.storage
+					.from(CAPTURES)
+					.upload(chemin, IMAGE, { contentType: 'image/png', upsert: true });
+				if (error) throw new Error(`dépôt de ${chemin} impossible : ${error.message}`);
+				deposes.push(chemin);
+			}
+		});
+
+		afterAll(async () => {
+			await service.storage.from(CAPTURES).remove(deposes);
 		});
 
 		it('le serveur liste les signalements expirés, et eux seuls', async () => {
-			const { rows, code } = await enTantQue<{ id: string; screenshot_path: string | null }>(
-				'service_role',
-				null,
-				'select * from public.list_expired_bug_reports(100)'
-			);
+			const { rows, code } = await enTantQue<{
+				id: string;
+				screenshot_path: string | null;
+				storage_paths: string[];
+			}>('service_role', null, 'select * from public.list_expired_bug_reports(100)');
 			expect(code).toBeNull();
 			const ids = rows.map((r) => r.id);
 			expect(ids).toContain(traite91);
 			expect(ids).toContain(nonTraite366);
 			expect(ids).not.toContain(traite89);
 			expect(ids).not.toContain(rouvert);
-			expect(Object.keys(rows[0]).sort()).toEqual(['id', 'screenshot_path', 'user_id']);
+			expect(Object.keys(rows[0]).sort()).toEqual([
+				'id',
+				'screenshot_path',
+				'storage_paths',
+				'user_id'
+			]);
+		});
+
+		it('rend tous les fichiers du dossier du signalement, et ceux-là seuls', async () => {
+			const { rows, code } = await enTantQue<{ id: string; storage_paths: string[] }>(
+				'service_role',
+				null,
+				'select * from public.list_expired_bug_reports(100)'
+			);
+			expect(code).toBeNull();
+			const ligne = rows.find((r) => r.id === traite91);
+			expect(ligne?.storage_paths).toEqual([
+				`${auteur}/${traite91}/actuelle.png`,
+				`${auteur}/${traite91}/ancienne.png`
+			]);
+			expect(rows.find((r) => r.id === nonTraite366)?.storage_paths).toEqual([]);
 		});
 
 		it('la liste est bornée', async () => {

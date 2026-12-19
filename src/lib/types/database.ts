@@ -18095,6 +18095,7 @@ export type Database = {
 				Returns: {
 					id: string;
 					screenshot_path: string;
+					storage_paths: string[];
 					user_id: string;
 				}[];
 			};

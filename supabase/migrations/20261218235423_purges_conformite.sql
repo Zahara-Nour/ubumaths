@@ -12,8 +12,9 @@
 --         fichiers ne sont pas encore retirés du stockage ;
 --   D48 — signalement effacé 90 jours après son traitement, 1 an au plus après son
 --         envoi. Le SQL ne peut pas effacer le stockage (protect_objects_delete) : la
---         fonction ne fait que LISTER ; la tâche planifiée du site
---         (src/routes/api/cron/bug-reports-retention) retire la capture puis la ligne.
+--         fonction ne fait que LISTER (signalements et fichiers de leur dossier) ; la
+--         tâche planifiée du site (src/routes/api/cron/bug-reports-retention) retire les
+--         fichiers puis la ligne.
 --
 -- Qui pourra lire quoi, qu'il ne pouvait pas lire avant : PERSONNE.
 --   list_expired_bug_reports est exécutable par le serveur (service_role) seul.
@@ -120,7 +121,7 @@ COMMENT ON FUNCTION public.cleanup_account_deletion_audit() IS
 -- ----------------------------------------------------------------------------
 
 CREATE OR REPLACE FUNCTION public.list_expired_bug_reports(p_limit integer DEFAULT 100)
-RETURNS TABLE (id uuid, user_id uuid, screenshot_path text)
+RETURNS TABLE (id uuid, user_id uuid, screenshot_path text, storage_paths text[])
 LANGUAGE sql
 STABLE
 SECURITY INVOKER
@@ -128,7 +129,21 @@ SET search_path = public, pg_temp
 AS $$
 	-- Traité (resolved_at posé par « résolu », « ne sera pas corrigé », « doublon » ;
 	-- effacé à la réouverture) depuis plus de 90 jours, ou envoyé il y a plus d'un an.
-	SELECT b.id, b.user_id, b.screenshot_path
+	-- storage_paths : TOUS les fichiers du dossier <auteur>/<rapport>/ du bucket des
+	-- captures, lus dans storage.objects, pas seulement screenshot_path : une ancienne
+	-- capture dont le retrait « au mieux » a échoué (api/bug-reports/[reportId]/screenshot)
+	-- ou un fichier déposé par l'élève par l'API du stockage (écart T34) y restent. Même
+	-- règle de dossier que delete_user_account (20261128162608). SECURITY INVOKER : seul
+	-- le serveur l'exécute, et service_role lit storage.objects (BYPASSRLS + droits de
+	-- Supabase sur le schéma storage) ; aucun droit de plus n'est prêté à quiconque.
+	SELECT b.id, b.user_id, b.screenshot_path,
+		coalesce((
+			SELECT array_agg(o.name ORDER BY o.name)
+			FROM storage.objects o
+			WHERE o.bucket_id = 'bug-report-screenshots'
+			  AND (storage.foldername(o.name))[1] = b.user_id::text
+			  AND (storage.foldername(o.name))[2] = b.id::text
+		), '{}'::text[])
 	FROM bug_reports b
 	WHERE b.resolved_at < now() - interval '90 days'
 	   OR b.created_at < now() - interval '1 year'
@@ -138,8 +153,9 @@ $$;
 
 COMMENT ON FUNCTION public.list_expired_bug_reports(integer) IS
 	'D48 (2026-12-19) : signalements à effacer (traités depuis plus de 90 jours, ou envoyés '
-	'il y a plus d''un an), 1000 au plus. Serveur seul. L''effacement (capture puis ligne) '
-	'est fait par src/lib/server/bug-reports-retention.ts.';
+	'il y a plus d''un an), 1000 au plus, avec tous les fichiers de leur dossier '
+	'<auteur>/<rapport>/ du bucket bug-report-screenshots. Serveur seul. L''effacement '
+	'(fichiers puis ligne) est fait par src/lib/server/bug-reports-retention.ts.';
 
 REVOKE EXECUTE ON FUNCTION public.list_expired_bug_reports(integer) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.list_expired_bug_reports(integer) TO service_role;
@@ -568,6 +584,10 @@ BEGIN
 	--    de auth.admin.deleteUser ensuite) sont des DELETE, que audit_trigger_func
 	--    écrit déjà sans valeurs (20260902107000), avec l'auteur de l'appel (aucun
 	--    pour le serveur) et jamais d'IP ni de navigateur.
+	--    Limites acceptées : le vidage a lieu ici, dans le RPC, AVANT auth.admin.deleteUser
+	--    (route de suppression, run_retention_c11) ; si deleteUser échoue ensuite, le compte
+	--    reste mais son journal est déjà vidé. Une ligne écrite par l'élève entre ce RPC et
+	--    deleteUser (session encore ouverte) n'est pas vidée (écart L218 du registre).
 	UPDATE audit_logs
 	SET old_values = NULL, new_values = NULL, ip_address = NULL, user_agent = NULL
 	WHERE (user_id = p_user_id
