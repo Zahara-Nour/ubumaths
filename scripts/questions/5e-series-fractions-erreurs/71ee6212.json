@@ -43,9 +43,9 @@
 							"message": "Tu as changé le dénominateur d'une fraction sans changer son numérateur : on les multiplie tous les deux par le même nombre."
 						},
 						{
-							"label": "produit",
-							"answer": "\\frac{{{eval:a*b}}}{{{eval:c*c*d}}}",
-							"message": "Tu as multiplié les deux fractions : ici on les additionne."
+							"label": "mauvaise fraction multipliée (ou dénominateur gardé)",
+							"answer": "{{if:a==b|\\frac{{{eval:a*d+b}}}{{{eval:c}}}|\\frac{{{eval:a+b*d}}}{{{eval:c*d}}}}}",
+							"message": "{{if:a==b|Tu as multiplié le numérateur de $\\frac{{{a}}}{{{c}}}$ par ${{d}}$, mais gardé son dénominateur : on multiplie les deux par le même nombre.|Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change dont on multiplie aussi le numérateur.}}"
 						}
 					]
 				}
@@ -80,9 +80,9 @@
 							"message": "Tu as changé le dénominateur d'une fraction sans changer son numérateur : on les multiplie tous les deux par le même nombre."
 						},
 						{
-							"label": "produit",
-							"answer": "\\frac{{{eval:a*b}}}{{{eval:c*c*d}}}",
-							"message": "Tu as multiplié les deux fractions : ici on les additionne."
+							"label": "mauvaise fraction multipliée (ou dénominateur gardé)",
+							"answer": "{{if:a==b|\\frac{{{eval:a*d+b}}}{{{eval:c}}}|\\frac{{{eval:a+b*d}}}{{{eval:c*d}}}}}",
+							"message": "{{if:a==b|Tu as multiplié le numérateur de $\\frac{{{a}}}{{{c}}}$ par ${{d}}$, mais gardé son dénominateur : on multiplie les deux par le même nombre.|Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change dont on multiplie aussi le numérateur.}}"
 						}
 					]
 				}
@@ -205,7 +205,7 @@
 			}
 		},
 		{
-			"description": "Erreur prévue : produit",
+			"description": "Erreur prévue : mauvaise fraction multipliée (ou dénominateur gardé)",
 			"variationIndex": 0,
 			"variables": {
 				"a": "2",
@@ -213,10 +213,10 @@
 				"c": "5",
 				"d": "5"
 			},
-			"answers": ["\\frac{12}{125}"],
+			"answers": ["\\frac{32}{25}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as multiplié les deux fractions : ici on les additionne."
+				"expectedErrorMessage": "Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change dont on multiplie aussi le numérateur."
 			}
 		},
 		{
@@ -250,7 +250,7 @@
 			}
 		},
 		{
-			"description": "Erreur prévue : produit",
+			"description": "Erreur prévue : mauvaise fraction multipliée (ou dénominateur gardé)",
 			"variationIndex": 1,
 			"variables": {
 				"a": "9",
@@ -258,10 +258,10 @@
 				"c": "7",
 				"d": "7"
 			},
-			"answers": ["\\frac{81}{343}"],
+			"answers": ["\\frac{72}{7}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as multiplié les deux fractions : ici on les additionne."
+				"expectedErrorMessage": "Tu as multiplié le numérateur de $\\frac{9}{7}$ par $7$, mais gardé son dénominateur : on multiplie les deux par le même nombre."
 			}
 		}
 	]

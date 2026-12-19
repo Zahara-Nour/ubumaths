@@ -41,10 +41,10 @@ M_TOUT_MOINS = (r"Tu as soustrait les numérateurs entre eux et les dénominateu
                 r" deux fractions avec le même dénominateur.")
 M_NUM = (r"Tu as changé le dénominateur d'une fraction sans changer son numérateur : on les multiplie tous les"
          r" deux par le même nombre.")
-M_PRODUIT = r"Tu as multiplié les deux fractions : ici on les additionne."
-M_AJOUT = r"Tu as additionné les deux fractions : ici on les soustrait."
-M_DEN_GARDE = (r"Tu as changé le numérateur de la première fraction, mais gardé son dénominateur : il faut"
-               r" multiplier les deux.")
+M_MAUVAISE = (r"Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change"
+              r" dont on multiplie aussi le numérateur.")
+M_DEN_GARDE = (r"Tu as multiplié le numérateur de $\frac{{{a}}}{{{c}}}$ par ${{d}}$, mais gardé son dénominateur :"
+               r" on multiplie les deux par le même nombre.")
 M_ENTIER_NUM = (r"Tu as ajouté l'entier au numérateur seulement : écris d'abord l'entier comme une fraction de même"
                 r" dénominateur.")
 M_ENTIER_UN = (r"Tu as écrit l'entier sur $1$, puis additionné numérateurs et dénominateurs : écris d'abord"
@@ -63,10 +63,12 @@ COLL_176 = '(b*c-b-a*c)*(b*c-b-c)==0'
 COLL_79 = '(a+b*d)*c*d==(a+b)*(c+c*d)'
 ERREURS = {
     '71ee6212': [[E(F('a+b', 'c+c*d'), M_TOUT, 'tout additionné'), E(F('a+b', 'c*d'), M_NUM, 'numérateur inchangé'),
-                  E(F('a*b', 'c*c*d'), M_PRODUIT, 'produit')]] * 2,
+                  E('{{if:a==b|' + F('a*d+b', 'c') + '|' + F('a+b*d', 'c*d') + '}}',
+                    '{{if:a==b|' + M_DEN_GARDE + '|' + M_MAUVAISE + '}}', 'mauvaise fraction multipliée (ou dénominateur gardé)')]] * 2,
     'e100ea6c': [[E(F('a-b', 'c*d-c'), M_TOUT_MOINS, 'tout soustrait'),
-                  E(F('a*d-b', 'c'), M_DEN_GARDE, 'dénominateur gardé'),
-                  E(F('a*d+b', 'c*d'), M_AJOUT, 'additionné')]],
+                  E('{{if:a==b|' + F('a-b*d', 'c*d') + '|' + F('a-b', 'c*d') + '}}',
+                    '{{if:a==b|' + M_MAUVAISE + '|' + M_NUM + '}}', 'numérateur inchangé (ou mauvaise fraction)'),
+                  E(F('a*d-b', 'c'), M_DEN_GARDE, 'dénominateur gardé')]],
     '176e619d': [[E(F('b+c', 'a'), M_ENTIER_NUM, 'entier ajouté au numérateur'),
                   E(F('b+c', 'a+1'), M_ENTIER_UN, 'entier sur 1, tout additionné'),
                   E('{{if:' + COLL_176 + '|' + F('b+c', 'a+c') + '|' + F('b*c', 'a') + '}}',
@@ -183,7 +185,7 @@ def main():
                 sortie['testSpecs'].append({
                     'description': 'Erreur prévue : ' + e['label'], 'variationIndex': vi, 'variables': base,
                     'answers': [ecrit(e['answer'], env)],
-                    'expected': {'status': 'incorrect', 'expectedErrorMessage': si(e['message'], env)}})
+                    'expected': {'status': 'incorrect', 'expectedErrorMessage': ecrit(e['message'], env)}})
             print(f'  {id8} v{vi} : {n} tirages vérifiés')
         with open(os.path.join(SORTIE, id8 + '.json'), 'w', encoding='utf-8') as f:
             json.dump(sortie, f, ensure_ascii=False, indent='\t')
