@@ -1,0 +1,380 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Écrire deux fractions avec un dénominateur commun donné",
+	"description": "Écrire a/b et c/d avec le dénominateur m donné (dénominateurs de 6 à 15 ; premiers entre eux) ; erreurs prévues : ajouter au lieu de multiplier, facteur de l'autre fraction, numérateur inchangé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} = \\frac{?}{{{m}}} \\qquad \\frac{{{c}}}{{{d}}} = \\frac{?}{{{m}}}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "6..15"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..15"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)>1",
+				"mod(d,b)!=0",
+				"mod(b,d)!=0",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"m<=60",
+				"a+m-b!=a*m/d",
+				"c+m-d!=c*m/b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+m-b}}",
+							"message": "Tu as ajouté ${{eval:m-b}}$ en haut et en bas : il faut **multiplier** le numérateur et le dénominateur par le même nombre.",
+							"label": "ajouter au lieu de multiplier"
+						},
+						{
+							"answer": "{{eval:a*m/d}}",
+							"message": "Tu as multiplié par ${{eval:m/d}}$, le nombre de l'autre fraction : ici il faut multiplier par ${{eval:m/b}}$.",
+							"label": "facteur de l'autre fraction"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as gardé le numérateur : quand on multiplie le dénominateur, on multiplie aussi le numérateur.",
+							"label": "numérateur inchangé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m-d}}",
+							"message": "Tu as ajouté ${{eval:m-d}}$ en haut et en bas : il faut **multiplier** le numérateur et le dénominateur par le même nombre.",
+							"label": "ajouter au lieu de multiplier"
+						},
+						{
+							"answer": "{{eval:c*m/b}}",
+							"message": "Tu as multiplié par ${{eval:m/b}}$, le nombre de l'autre fraction : ici il faut multiplier par ${{eval:m/d}}$.",
+							"label": "facteur de l'autre fraction"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Tu as gardé le numérateur : quand on multiplie le dénominateur, on multiplie aussi le numérateur.",
+							"label": "numérateur inchangé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}} = {{b}} \\times {{eval:m/b}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{a}} \\times {{eval:m/b}}}{{{b}} \\times {{eval:m/b}}} = \\frac{\\textcolor{{{color:primary.0}}}{ {{eval:a*m/b}} }}{{{m}}}$.",
+					"${{m}} = {{d}} \\times {{eval:m/d}}$ : $\\frac{{{c}}}{{{d}}} = \\frac{{{c}} \\times {{eval:m/d}}}{{{d}} \\times {{eval:m/d}}} = \\frac{\\textcolor{{{color:primary.0}}}{ {{eval:c*m/d}} }}{{{m}}}$."
+				]
+			},
+			"hint": "Par combien faut-il multiplier ${{b}}$ pour obtenir ${{m}}$ ? Et ${{d}}$ ?"
+		},
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} = \\frac{?}{{{m}}} \\qquad \\frac{{{c}}}{{{d}}} = \\frac{?}{{{m}}}$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"m<=63",
+				"a+m-b!=a*m/d",
+				"c+m-d!=c*m/b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+m-b}}",
+							"message": "Tu as ajouté ${{eval:m-b}}$ en haut et en bas : il faut **multiplier** le numérateur et le dénominateur par le même nombre.",
+							"label": "ajouter au lieu de multiplier"
+						},
+						{
+							"answer": "{{eval:a*m/d}}",
+							"message": "Tu as multiplié par ${{eval:m/d}}$, le nombre de l'autre fraction : ici il faut multiplier par ${{eval:m/b}}$.",
+							"label": "facteur de l'autre fraction"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as gardé le numérateur : quand on multiplie le dénominateur, on multiplie aussi le numérateur.",
+							"label": "numérateur inchangé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*m/d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m-d}}",
+							"message": "Tu as ajouté ${{eval:m-d}}$ en haut et en bas : il faut **multiplier** le numérateur et le dénominateur par le même nombre.",
+							"label": "ajouter au lieu de multiplier"
+						},
+						{
+							"answer": "{{eval:c*m/b}}",
+							"message": "Tu as multiplié par ${{eval:m/b}}$, le nombre de l'autre fraction : ici il faut multiplier par ${{eval:m/d}}$.",
+							"label": "facteur de l'autre fraction"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Tu as gardé le numérateur : quand on multiplie le dénominateur, on multiplie aussi le numérateur.",
+							"label": "numérateur inchangé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}} = {{b}} \\times {{eval:m/b}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{a}} \\times {{eval:m/b}}}{{{b}} \\times {{eval:m/b}}} = \\frac{\\textcolor{{{color:primary.0}}}{ {{eval:a*m/b}} }}{{{m}}}$.",
+					"${{m}} = {{d}} \\times {{eval:m/d}}$ : $\\frac{{{c}}}{{{d}}} = \\frac{{{c}} \\times {{eval:m/d}}}{{{d}} \\times {{eval:m/d}}} = \\frac{\\textcolor{{{color:primary.0}}}{ {{eval:c*m/d}} }}{{{m}}}$."
+				]
+			},
+			"hint": "Par combien faut-il multiplier ${{b}}$ pour obtenir ${{m}}$ ? Et ${{d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 20 ; 9",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["20", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : ajouter au lieu de multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["23", "9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur de l'autre fraction",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["15", "9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["5", "9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : ajouter au lieu de multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["20", "19"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur de l'autre fraction",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["20", "12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["20", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 21 ; 8",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["21", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : ajouter au lieu de multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["27", "8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur de l'autre fraction",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["12", "8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur inchangé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3", "8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : ajouter au lieu de multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["21", "23"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur de l'autre fraction",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["21", "14"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur inchangé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "7",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["21", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

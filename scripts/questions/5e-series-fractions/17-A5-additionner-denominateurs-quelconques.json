@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-026"
+	},
+	"title": "Additionner deux fractions de dénominateurs quelconques",
+	"description": "Somme de deux fractions de dénominateurs quelconques (premiers entre eux ; pgcd > 1), résultat irréductible ; erreurs prévues : tout additionné, numérateurs inchangés, produit",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"mod(a*m/b+c*m/d,m)!=0",
+				"(a+c)*b*d!=a*c*m"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b+c*m/d)/gcd(a*m/b+c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b+c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a+c}}}{{{eval:b+d}}}",
+							"message": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout additionné"
+						},
+						{
+							"answer": "\\frac{{{eval:a+c}}}{{{eval:m}}}",
+							"message": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre.",
+							"label": "numérateurs inchangés"
+						},
+						{
+							"answer": "\\frac{{{eval:a*c}}}{{{eval:b*d}}}",
+							"message": "Tu as multiplié les deux fractions : ici on les additionne.",
+							"label": "produit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} + \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b+c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b+c*m/d,m)>1|\\frac{{{eval:a*m/b+c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b+c*m/d)/gcd(a*m/b+c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b+c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "Écris les deux fractions avec le dénominateur ${{m}}$."
+		},
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)>1",
+				"mod(d,b)!=0",
+				"mod(b,d)!=0",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"mod(a*m/b+c*m/d,m)!=0",
+				"(a+c)*b*d!=a*c*m"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b+c*m/d)/gcd(a*m/b+c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b+c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a+c}}}{{{eval:b+d}}}",
+							"message": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout additionné"
+						},
+						{
+							"answer": "\\frac{{{eval:a+c}}}{{{eval:m}}}",
+							"message": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre.",
+							"label": "numérateurs inchangés"
+						},
+						{
+							"answer": "\\frac{{{eval:a*c}}}{{{eval:b*d}}}",
+							"message": "Tu as multiplié les deux fractions : ici on les additionne.",
+							"label": "produit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} + \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b+c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b+c*m/d,m)>1|\\frac{{{eval:a*m/b+c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b+c*m/d)/gcd(a*m/b+c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b+c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "Cherche le plus petit dénominateur commun à ${{b}}$ et ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{13}{20}",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateurs inchangés",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{2}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux fractions : ici on les additionne."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{29}{24}",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{29}{24}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout additionné",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{8}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateurs inchangés",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{8}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6",
+				"d": "8",
+				"a": "5",
+				"c": "3"
+			},
+			"answers": ["\\frac{15}{48}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux fractions : ici on les additionne."
+			}
+		}
+	]
+}

@@ -1,0 +1,280 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-123"
+	},
+	"title": "Soustraire deux fractions de dénominateurs quelconques",
+	"description": "Différence de deux fractions de dénominateurs quelconques (premiers entre eux ; pgcd > 1), résultat irréductible ; erreurs prévues : tout soustrait, numérateurs inchangés, addition",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = ?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:d+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"b>d",
+				"a*m/b-c*m/d!=a-c",
+				"(a-c)*m!=(a*m/b-c*m/d)*(b-d)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:b-d}}}",
+							"message": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout soustrait"
+						},
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:m}}}",
+							"message": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre.",
+							"label": "numérateurs inchangés"
+						},
+						{
+							"answer": "\\frac{{{eval:a*m/b+c*m/d}}}{{{eval:m}}}",
+							"message": "Tu as additionné les deux fractions : ici on les soustrait.",
+							"label": "additionné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} - \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b-c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b-c*m/d,m)>1|\\frac{{{eval:a*m/b-c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "Écris les deux fractions avec le dénominateur ${{m}}$."
+		},
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = ?$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "{{eval:u+1}}..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g*v"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(u,v)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"b>d",
+				"a*m/b-c*m/d!=a-c",
+				"(a-c)*m!=(a*m/b-c*m/d)*(b-d)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:b-d}}}",
+							"message": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout soustrait"
+						},
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:m}}}",
+							"message": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre.",
+							"label": "numérateurs inchangés"
+						},
+						{
+							"answer": "\\frac{{{eval:a*m/b+c*m/d}}}{{{eval:m}}}",
+							"message": "Tu as additionné les deux fractions : ici on les soustrait.",
+							"label": "additionné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} - \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b-c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b-c*m/d,m)>1|\\frac{{{eval:a*m/b-c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "Cherche le plus petit dénominateur commun à ${{b}}$ et ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{5}{12}",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["\\frac{2}{1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateurs inchangés",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["\\frac{2}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : additionné",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["\\frac{13}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux fractions : ici on les soustrait."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{17}{24}",
+			"variationIndex": 1,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "7",
+				"c": "1"
+			},
+			"answers": ["\\frac{17}{24}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "7",
+				"c": "1"
+			},
+			"answers": ["\\frac{6}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateurs inchangés",
+			"variationIndex": 1,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "7",
+				"c": "1"
+			},
+			"answers": ["\\frac{6}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé les dénominateurs sans multiplier les numérateurs : on multiplie le numérateur **et** le dénominateur par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : additionné",
+			"variationIndex": 1,
+			"variables": {
+				"g": "2",
+				"u": "3",
+				"v": "4",
+				"a": "7",
+				"c": "1"
+			},
+			"answers": ["\\frac{25}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux fractions : ici on les soustrait."
+			}
+		}
+	]
+}

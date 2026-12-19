@@ -1,0 +1,143 @@
+{
+	"id": "79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd",
+	"title": "Additionner ou soustraire",
+	"description": "Dénominateur multiple de l'autre, nombres positifs, simplification initiale",
+	"grades": ["5"],
+	"level": 5,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(a),cd(b)"
+			},
+			{
+				"name": "d",
+				"expression": "2..9!cd(b),cd(c)"
+			}
+		],
+		"conditions": ["gcd(a+b,c)=1"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a+b}}}{{{c}}}"
+				}
+			],
+			"statement": "Calcule en simplifiant d'abord une des $2$ fractions.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{a}}/{{c}}+{{eval:b*d}}/{{eval:c*d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} + \\dfrac{{{eval:b*d}}}{{{eval:c*d}}} &= \\dfrac{{{a}}}{{{c}}} + \\dfrac{{{eval:b*d}}\\textcolor{{{color:primary.1}}}{\\div {{d}}}}{{{eval:c*d}}\\textcolor{{{color:primary.1}}}{\\div {{d}}}} \\\\ &= \\dfrac{{{a}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} + \\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} \\\\ &= \\dfrac{{{a}}+{{b}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a+b}}}{{{c}}}"
+				}
+			],
+			"statement": "Calcule en simplifiant d'abord une des $2$ fractions.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:b*d}}/{{eval:c*d}}+{{a}}/{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{eval:b*d}}}{{{eval:c*d}}} + \\dfrac{{{a}}}{{{c}}} &= \\dfrac{{{eval:b*d}}\\textcolor{{{color:primary.1}}}{\\div {{d}}}}{{{eval:c*d}}\\textcolor{{{color:primary.1}}}{\\div {{d}}}} + \\dfrac{{{a}}}{{{c}}} \\\\ &= \\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} + \\dfrac{{{a}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} \\\\ &= \\dfrac{{{b}}+{{a}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{14}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{98}{35}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "v1 sans simplifier d’abord",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{50}{40}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "v1 addition terme à terme",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{18}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "7",
+				"d": "4"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{5}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "7",
+				"d": "2"
+			},
+			"description": "v2 bornes basses",
+			"variationIndex": 1
+		}
+	]
+}

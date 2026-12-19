@@ -1,0 +1,99 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Méthode : les étapes pour mettre deux fractions au même dénominateur",
+	"description": "Étapes à ranger : multiple commun, facteur de chaque dénominateur, multiplier, écrire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$ avec un même dénominateur, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Chercher un multiple commun à ${{b}}$ et ${{d}}$.\n- Trouver par combien multiplier chaque dénominateur pour l'obtenir.\n- Multiplier le numérateur et le dénominateur de chaque fraction par ce nombre.\n- Écrire les deux fractions avec ce dénominateur commun.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"correction": {
+				"steps": [
+					"${{m}}$ est dans la table de ${{b}}$ et dans celle de ${{d}}$.",
+					"${{m}} = {{b}} \\times {{eval:m/b}} = {{d}} \\times {{eval:m/d}}$.",
+					"$\\frac{{{a}}}{{{b}}} = \\frac{{{a}} \\times {{eval:m/b}}}{{{b}} \\times {{eval:m/b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{c}} \\times {{eval:m/d}}}{{{d}} \\times {{eval:m/d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$."
+				]
+			},
+			"hint": "Que faut-il connaître avant de multiplier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5",
+				"m": "12"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Comparer deux fractions de dénominateurs quelconques",
+	"description": "Signe entre deux fractions de dénominateurs quelconques (premiers entre eux ; pgcd > 1), jamais égales, numérateurs et dénominateurs dans le même sens",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète avec le signe qui convient.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} \\ldots \\frac{{{c}}}{{{d}}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:sign(a*d-c*b)+1"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a!=c",
+				"(a-c)*(b-d)>0",
+				"a*d!=c*b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$ : on compare ${{eval:a*m/b}}$ et ${{eval:c*m/d}}$.",
+					"$$\\frac{{{a}}}{{{b}}} \\textcolor{{{color:primary.0}}}{ {{if:r==0|<|>}} } \\frac{{{c}}}{{{d}}}$$"
+				]
+			},
+			"hint": "Écris les deux fractions avec un même dénominateur."
+		},
+		{
+			"statement": "$$\\frac{{{a}}}{{{b}}} \\ldots \\frac{{{c}}}{{{d}}}$$\n\n```choix\nmelanger: non\n- $<$\n- $=$\n- $>$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "g",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "{{eval:u+1}}..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:g*u"
+				},
+				{
+					"name": "q",
+					"expression": "eval:g*v"
+				},
+				{
+					"name": "b",
+					"expression": "eval:s*p+(1-s)*q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:s*q+(1-s)*p"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:sign(a*d-c*b)+1"
+				}
+			],
+			"conditions": [
+				"gcd(u,v)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a!=c",
+				"(a-c)*(b-d)>0",
+				"a*d!=c*b",
+				"m<=40"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$.",
+					"$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$ : on compare ${{eval:a*m/b}}$ et ${{eval:c*m/d}}$.",
+					"$$\\frac{{{a}}}{{{b}}} \\textcolor{{{color:primary.0}}}{ {{if:r==0|<|>}} } \\frac{{{c}}}{{{d}}}$$"
+				]
+			},
+			"hint": "Écris les deux fractions avec un même dénominateur, le plus petit possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2/5 < 3/7",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "7",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2/5 > 3/7",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "7",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2/5 = 3/7",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "7",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "5/6 > 7/9",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"g": "3",
+				"u": "2",
+				"v": "3",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5/6 < 7/9 (plus grand numérateur)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"g": "3",
+				"u": "2",
+				"v": "3",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

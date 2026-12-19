@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-026"
+	},
+	"title": "Cours : vrai ou faux sur les sommes de fractions de dénominateurs quelconques",
+	"description": "Vrai ou faux : on n'ajoute pas les dénominateurs ; écrire au même dénominateur ; on ne soustrait pas les dénominateurs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a+c}}}{{{eval:b+d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(b,d)==1", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On n'ajoute pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
+					"$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}} + \\frac{{{eval:c*b}}}{{{eval:b*d}}} = \\frac{{{eval:a*d+c*b}}}{{{eval:b*d}}}$."
+				]
+			},
+			"hint": "Que vaut $\\frac{1}{2} + \\frac{1}{2}$ ? Et $\\frac{1+1}{2+2}$ ?"
+		},
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}} + \\frac{{{eval:c*b}}}{{{eval:b*d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(b,d)==1", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On a écrit les deux fractions avec le dénominateur ${{eval:b*d}}$, en multipliant numérateur et dénominateur par le même nombre : ${{d}}$ pour la première, ${{b}}$ pour la seconde."
+				]
+			},
+			"hint": "$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}}$ ? Par combien a-t-on multiplié ?"
+		},
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a-c}}}{{{eval:b-d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:d+1}}..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+1}}..{{eval:b-1}}"
+				}
+			],
+			"conditions": [
+				"gcd(b,d)==1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"(a*d-c*b)*(b-d)!=(a-c)*b*d"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne soustrait pas les dénominateurs : on écrit d'abord les deux fractions avec un même dénominateur.",
+					"$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*d}}}{{{eval:b*d}}} - \\frac{{{eval:c*b}}}{{{eval:b*d}}} = \\frac{{{eval:a*d-c*b}}}{{{eval:b*d}}}$."
+				]
+			},
+			"hint": "Que vaut $\\frac{3}{4} - \\frac{1}{2}$ ? Et $\\frac{3-1}{4-2}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4",
+				"b": "5",
+				"c": "1",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4",
+				"b": "5",
+				"c": "1",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

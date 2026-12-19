@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Le plus petit dénominateur commun de deux fractions",
+	"description": "Plus petit dénominateur commun de 1/b et 1/d (pgcd > 1 sans multiple ; premiers entre eux) ; erreurs prévues : produit, somme, le plus grand, son double",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le plus petit dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$ est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*d}}",
+							"message": "${{eval:b*d}}$ est bien un dénominateur commun, mais il y en a un plus petit : parcours la table de ${{d}}$.",
+							"label": "produit"
+						},
+						{
+							"answer": "{{eval:b+d}}",
+							"message": "Tu as additionné les dénominateurs : ${{eval:b+d}}$ n'est pas dans la table de ${{d}}$.",
+							"label": "somme"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "${{d}}$ n'est pas dans la table de ${{b}}$ : ce n'est pas un dénominateur commun.",
+							"label": "le plus grand"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On parcourt la table de ${{d}}$ : ${{d}}$ ; ${{eval:2*d}}$ ; ${{eval:3*d}}$…",
+					"Le premier nombre qui est aussi dans la table de ${{b}}$ est ${{m}}$ : ${{m}} = {{b}} \\times {{eval:m/b}} = {{d}} \\times {{eval:m/d}}$.",
+					"Le plus petit dénominateur commun est $\\textcolor{{{color:primary.0}}}{ {{m}} }$."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ jusqu'à un nombre qui est aussi dans celle de ${{b}}$."
+		},
+		{
+			"statement": "Le plus petit dénominateur commun à $\\frac{1}{{{b}}}$ et $\\frac{1}{{{d}}}$ est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..11"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+d}}",
+							"message": "Tu as additionné les dénominateurs : ${{eval:b+d}}$ n'est pas dans la table de ${{d}}$.",
+							"label": "somme"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "${{d}}$ n'est pas dans la table de ${{b}}$ : ce n'est pas un dénominateur commun.",
+							"label": "le plus grand"
+						},
+						{
+							"answer": "{{eval:2*d}}",
+							"message": "${{eval:2*d}}$ n'est pas dans la table de ${{b}}$ : continue à parcourir la table de ${{d}}$.",
+							"label": "double du plus grand"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On parcourt la table de ${{d}}$ : ${{d}}$ ; ${{eval:2*d}}$ ; ${{eval:3*d}}$…",
+					"Le premier nombre qui est aussi dans la table de ${{b}}$ est ${{m}}$ : ${{m}} = {{b}} \\times {{eval:m/b}} = {{d}} \\times {{eval:m/d}}$.",
+					"Le plus petit dénominateur commun est $\\textcolor{{{color:primary.0}}}{ {{m}} }$."
+				]
+			},
+			"hint": "Parcours la table de ${{d}}$ jusqu'à un nombre qui est aussi dans celle de ${{b}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$24$ est bien un dénominateur commun, mais il y en a un plus petit : parcours la table de $6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les dénominateurs : $10$ n'est pas dans la table de $6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6$ n'est pas dans la table de $4$ : ce n'est pas un dénominateur commun."
+			}
+		},
+		{
+			"description": "Réponse juste : 15",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les dénominateurs : $8$ n'est pas dans la table de $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : le plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ n'est pas dans la table de $3$ : ce n'est pas un dénominateur commun."
+			}
+		},
+		{
+			"description": "Erreur prévue : double du plus grand",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$10$ n'est pas dans la table de $3$ : continue à parcourir la table de $5$."
+			}
+		}
+	]
+}

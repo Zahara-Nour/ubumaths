@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Problème : qui en a le plus ?",
+	"description": "Problème de comparaison : qui a lu le plus, quelle bouteille contient le plus (dénominateurs quelconques, options nommées)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ana a lu les $\\frac{{{a}}}{{{b}}}$ de son livre. Hugo a lu les $\\frac{{{c}}}{{{d}}}$ du même livre. Qui en a lu le plus ?\n\n```choix\nmelanger: non\n- Ana\n- Hugo\n- Autant l'un que l'autre\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"b!=d",
+				"a!=c",
+				"(a-c)*(b-d)>0",
+				"a*d!=c*b",
+				"m<=36"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*d>c*b|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$. $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$.",
+					"${{eval:a*m/b}} {{if:a*d>c*b|>|<}} {{eval:c*m/d}}$, donc $\\frac{{{a}}}{{{b}}} {{if:a*d>c*b|>|<}} \\frac{{{c}}}{{{d}}}$.",
+					"C'est {{if:a*d>c*b|Ana|Hugo}} qui en a lu le plus."
+				]
+			},
+			"hint": "Écris les deux fractions avec un même dénominateur."
+		},
+		{
+			"statement": "Deux bouteilles identiques sont remplies d'eau : la bleue aux $\\frac{{{a}}}{{{b}}}$, la verte aux $\\frac{{{c}}}{{{d}}}$. Laquelle contient le plus d'eau ?\n\n```choix\nmelanger: non\n- La bleue\n- La verte\n- Elles en contiennent autant\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"b!=d",
+				"a!=c",
+				"(a-c)*(b-d)>0",
+				"a*d!=c*b",
+				"m<=36"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*d>c*b|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dénominateur commun : ${{m}}$. $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$.",
+					"${{eval:a*m/b}} {{if:a*d>c*b|>|<}} {{eval:c*m/d}}$, donc $\\frac{{{a}}}{{{b}}} {{if:a*d>c*b|>|<}} \\frac{{{c}}}{{{d}}}$.",
+					"C'est la {{if:a*d>c*b|bleue|verte}} qui contient le plus d'eau."
+				]
+			},
+			"hint": "Écris les deux fractions avec un même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Ana (3/4 > 2/3)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "3",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Hugo",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "3",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "3",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La verte (5/8 < 2/3)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"d": "3",
+				"a": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la bleue (plus grand numérateur)",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"d": "3",
+				"a": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

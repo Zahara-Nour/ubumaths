@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-026"
+	},
+	"title": "Méthode : la première étape d'une somme de fractions",
+	"description": "Choix : la première étape d'une somme ou d'une différence (même dénominateur) ; pièges : tout ajouter, le dénominateur de l'autre, multiplier",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$, que fais-tu d'abord ?\n\n```choix\n- J'écris les deux fractions avec le dénominateur ${{m}}$.\n- J'additionne les numérateurs entre eux et les dénominateurs entre eux.\n- J'écris $\\frac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$.\n- Je multiplie les deux fractions.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut ajouter (ou soustraire) que des fractions de même dénominateur.",
+					"${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : on écrit d'abord les deux fractions avec ce dénominateur.",
+					"${{d}}$ n'est pas dans la table de ${{b}}$ : on ne peut pas écrire $\\frac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$."
+				]
+			},
+			"hint": "Peut-on ajouter des fractions de dénominateurs différents ?"
+		},
+		{
+			"statement": "Pour calculer $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$, que fais-tu d'abord ?\n\n```choix\n- J'écris les deux fractions avec le dénominateur ${{m}}$.\n- Je soustrais les numérateurs entre eux et les dénominateurs entre eux.\n- J'écris $\\frac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$.\n- Je multiplie les deux fractions.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)==1", "gcd(a,b)==1", "gcd(c,d)==1", "a*d>c*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut ajouter (ou soustraire) que des fractions de même dénominateur.",
+					"${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : on écrit d'abord les deux fractions avec ce dénominateur.",
+					"${{d}}$ n'est pas dans la table de ${{b}}$ : on ne peut pas écrire $\\frac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$."
+				]
+			},
+			"hint": "Peut-on soustraire des fractions de dénominateurs différents ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur de l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur de l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

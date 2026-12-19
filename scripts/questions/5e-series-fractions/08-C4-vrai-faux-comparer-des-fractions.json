@@ -1,0 +1,175 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "5-025"
+	},
+	"title": "Cours : vrai ou faux pour comparer des fractions",
+	"description": "Vrai ou faux : le plus grand numérateur ne suffit pas ; un multiple commun sert de dénominateur commun ; a/b = ka/kb",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "De deux fractions, la plus grande est toujours celle qui a le plus grand numérateur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{3}{8}$ a un plus grand numérateur que $\\frac{2}{3}$, mais $\\frac{3}{8} = \\frac{9}{24}$ et $\\frac{2}{3} = \\frac{16}{24}$ : $\\frac{3}{8} < \\frac{2}{3}$.",
+					"Les numérateurs ne suffisent que si les dénominateurs sont égaux."
+				]
+			},
+			"hint": "Essaie avec $\\frac{3}{8}$ et $\\frac{2}{3}$."
+		},
+		{
+			"statement": "Pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$, on peut les écrire toutes les deux avec le dénominateur ${{m}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$."
+				]
+			},
+			"hint": "${{m}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?"
+		},
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:k*a}}}{{{eval:k*b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On a multiplié le numérateur et le dénominateur par le même nombre, ${{k}}$ : les deux fractions sont égales."
+				]
+			},
+			"hint": "Par quoi passe-t-on de ${{b}}$ à ${{eval:k*b}}$ ? et de ${{a}}$ à ${{eval:k*a}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"d": "6",
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

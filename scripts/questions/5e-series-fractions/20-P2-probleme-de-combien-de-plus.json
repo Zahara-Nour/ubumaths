@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "5-027"
+	},
+	"title": "Problème : de combien de plus ?",
+	"description": "Écart entre deux parts (avance sur un trajet, eau utilisée), résultat irréductible ; erreurs prévues : tout soustrait, addition, 1 − c/d",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Paul a parcouru les $\\frac{{{a}}}{{{b}}}$ d'un trajet. Léa a parcouru {{if:c==1||les }}$\\frac{{{c}}}{{{d}}}$ du même trajet.\n\nPaul a une avance de $?$ du trajet sur Léa.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:d+1}}..10"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"m<=40",
+				"mod(b,d)!=0",
+				"(a-c)*d!=(d-c)*(b-d)",
+				"(a-c)*m!=(a*m/b-c*m/d)*(b-d)",
+				"(a*m/b-c*m/d)*d!=(d-c)*m"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:b-d}}}",
+							"message": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout soustrait"
+						},
+						{
+							"answer": "\\frac{{{eval:a*m/b+c*m/d}}}{{{eval:m}}}",
+							"message": "Tu as additionné les deux fractions : l'écart entre deux parts est une soustraction.",
+							"label": "additionné"
+						},
+						{
+							"answer": "\\frac{{{eval:d-c}}}{{{eval:d}}}",
+							"message": "$1 - \\frac{{{c}}}{{{d}}}$, c'est la part qui reste : on cherche l'écart entre les deux parts.",
+							"label": "1 − c/d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche l'écart : $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$.",
+					"Dénominateur commun : ${{m}}$. $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} - \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b-c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b-c*m/d,m)>1|\\frac{{{eval:a*m/b-c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "L'avance, c'est l'écart entre les deux parts."
+		},
+		{
+			"statement": "Un réservoir était rempli aux $\\frac{{{a}}}{{{b}}}$ de sa capacité. Après l'arrosage du jardin, il est rempli {{if:c==1|au|aux}} $\\frac{{{c}}}{{{d}}}$ de sa capacité.\n\nL'arrosage a utilisé $?$ de la capacité du réservoir.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:d+1}}..10"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"a*d>c*b",
+				"m<=40",
+				"mod(b,d)!=0",
+				"(a-c)*d!=(d-c)*(b-d)",
+				"(a-c)*m!=(a*m/b-c*m/d)*(b-d)",
+				"(a*m/b-c*m/d)*d!=(d-c)*m"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a-c}}}{{{eval:b-d}}}",
+							"message": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur.",
+							"label": "tout soustrait"
+						},
+						{
+							"answer": "\\frac{{{eval:a*m/b+c*m/d}}}{{{eval:m}}}",
+							"message": "Tu as additionné les deux fractions : l'écart entre deux parts est une soustraction.",
+							"label": "additionné"
+						},
+						{
+							"answer": "\\frac{{{eval:d-c}}}{{{eval:d}}}",
+							"message": "$1 - \\frac{{{c}}}{{{d}}}$, c'est la part qui reste : on cherche l'écart entre les deux parts.",
+							"label": "1 − c/d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche l'écart : $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}$.",
+					"Dénominateur commun : ${{m}}$. $\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = \\frac{{{eval:a*m/b}}}{{{m}}} - \\frac{{{eval:c*m/d}}}{{{m}}} = \\frac{{{eval:a*m/b-c*m/d}}}{{{m}}}$.",
+					"$$\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}} = {{if:gcd(a*m/b-c*m/d,m)>1|\\frac{{{eval:a*m/b-c*m/d}}}{{{m}}} = |}}\\textcolor{{{color:primary.0}}}{\\frac{{{eval:(a*m/b-c*m/d)/gcd(a*m/b-c*m/d,m)}}}{{{eval:(m)/gcd(a*m/b-c*m/d,m)}}}}$$"
+				]
+			},
+			"hint": "L'eau utilisée, c'est l'écart entre avant et après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{1}{12}",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : additionné",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["\\frac{17}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux fractions : l'écart entre deux parts est une soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 − c/d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"b": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - \\frac{2}{3}$, c'est la part qui reste : on cherche l'écart entre les deux parts."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{7}{12}",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4",
+				"b": "6",
+				"a": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : tout soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4",
+				"b": "6",
+				"a": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{4}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec un même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : additionné",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4",
+				"b": "6",
+				"a": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{13}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux fractions : l'écart entre deux parts est une soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 − c/d",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4",
+				"b": "6",
+				"a": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 - \\frac{1}{4}$, c'est la part qui reste : on cherche l'écart entre les deux parts."
+			}
+		}
+	]
+}
