@@ -7,6 +7,10 @@ describe('foldForSearch — pendant de public.search_fold (L222)', () => {
 		expect(foldForSearch('ÇA, NOËL, où, Ÿ')).toBe('ca, noel, ou, y');
 	});
 
+	it('garde ^, ` et · : « x^2 » reste « x^2 »', () => {
+		expect(foldForSearch('Dériver x^2 · `a`')).toBe('deriver x^2 · `a`');
+	});
+
 	it('déplie œ et æ', () => {
 		expect(foldForSearch('Cœur et ÆTHER')).toBe('coeur et aether');
 	});

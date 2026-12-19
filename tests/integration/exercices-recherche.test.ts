@@ -86,6 +86,7 @@ beforeAll(async () => {
 	await exercice('Théorème de Pythagore', 'Manuel Sésamath 4e');
 	await exercice('Fractions et pourcentages');
 	await exercice('Réduction de 100 %');
+	await exercice('Dériver x^2');
 });
 
 afterAll(async () => {
@@ -114,6 +115,10 @@ describe('L222 — recherche de la banque d’exercices', () => {
 	it('« % » est cherché tel quel, pas comme joker', async () => {
 		expect(await titresDuProf('100 %')).toEqual(['Réduction de 100 %']);
 		expect(await titresDuProf('%')).toEqual(['Réduction de 100 %']);
+	});
+
+	it('« x^2 » trouve « Dériver x^2 »', async () => {
+		expect(await titresDuProf('x^2')).toEqual(['Dériver x^2']);
 	});
 
 	it('aucun résultat : liste vide, pas d’erreur', async () => {

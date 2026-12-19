@@ -13,12 +13,15 @@
 
 /** Pendant TypeScript de `public.search_fold` : minuscules, sans accents, œ → oe, æ → ae */
 export function foldForSearch(text: string): string {
-	return text
-		.normalize('NFD')
-		.replace(/\p{Diacritic}/gu, '')
-		.toLowerCase()
-		.replaceAll('œ', 'oe')
-		.replaceAll('æ', 'ae');
+	return (
+		text
+			.normalize('NFD')
+			// Marques combinantes seulement : `\p{Diacritic}` retirerait aussi `^`, `` ` ``, `¨`, `·`
+			.replace(/[\u0300-\u036f]/g, '')
+			.toLowerCase()
+			.replaceAll('œ', 'oe')
+			.replaceAll('æ', 'ae')
+	);
 }
 
 /**
