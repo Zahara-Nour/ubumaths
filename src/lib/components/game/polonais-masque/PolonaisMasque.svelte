@@ -9,15 +9,19 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
+		cardLabel,
 		COMPUTER,
 		computerPlays,
+		DEFAULT_PACK,
 		newSoloGame,
 		parseSoloSave,
 		questionFact,
 		questionFromKey,
 		questionKey,
+		questionsOf,
 		questionText,
-		QUESTIONS_2_99,
+		PACK_IDS,
+		PACKS,
 		serializeSoloSave,
 		SOLO_STORAGE_KEY,
 		STUDENT,
@@ -30,8 +34,10 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		wrongTraps,
 		type ComputerLevel,
 		type GameState,
-		type MoveResult
+		type MoveResult,
+		type PackId
 	} from '#lib/games/polonais-masque/index.ts';
+	import CardFace from './CardFace.svelte';
 	import CardGrid from './CardGrid.svelte';
 	import EndReport from './EndReport.svelte';
 
@@ -74,11 +80,6 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		}
 	];
 
-	const QUESTION_ITEMS = QUESTIONS_2_99.map((question) => ({
-		value: questionKey(question),
-		label: questionText(question)
-	}));
-
 	// ============================================================================
 	// Variables
 	// ============================================================================
@@ -89,6 +90,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	let loaded = $state(false);
 	let root = $state<HTMLElement | undefined>(undefined);
 	let level = $state<ComputerLevel | null>(null);
+	/** Le pack choisi pour la prochaine partie (D29) ; une partie en cours garde le sien. */
+	let packChoice = $state<PackId>(DEFAULT_PACK);
 	let game = $state<GameState | null>(null);
 	let thinking = $state(false);
 	let questionChoice = $state<string | undefined>(undefined);
@@ -99,6 +102,13 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const opponent = $derived(opponentLevel?.name ?? '');
 	const opponentThe = $derived(opponentLevel?.the ?? '');
 	const opponentTo = $derived(opponentLevel?.to ?? '');
+	const pack = $derived(game?.pack ?? packChoice);
+	const questionItems = $derived(
+		questionsOf(pack).map((question) => ({
+			value: questionKey(question),
+			label: questionText(question)
+		}))
+	);
 	const trapped = $derived(new Set(game?.trap[STUDENT].map((m) => m.card) ?? []));
 	const finished = $derived(game?.phase === 'finished');
 	const wrongTrapList = $derived(game && finished ? wrongTraps(game, STUDENT) : []);
@@ -106,7 +116,10 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const lastExchange = $derived(game?.exchanges.at(-1) ?? null);
 	const computerLeft = $derived(game ? game.grid.length - game.trap[COMPUTER].length : 0);
 	const guessItems = $derived(
-		(game?.grid ?? []).map((card) => ({ value: String(card), label: `Est-ce ${card} ?` }))
+		(game?.grid ?? []).map((card) => ({
+			value: String(card),
+			label: `Est-ce ${cardLabel(pack, card)} ?`
+		}))
 	);
 	/** La dernière réponse de l'élève était fausse : l'ordinateur rejoue (D3). */
 	const studentWasWrong = $derived(
@@ -123,12 +136,12 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	);
 	const outcomeText = $derived.by(() => {
 		if (game === null || game.outcome === null) return '';
-		const hidden = game.secrets[COMPUTER];
+		const hidden = cardLabel(game.pack, game.secrets[COMPUTER]);
 		if (game.outcome.winner === STUDENT) return `Tu as démasqué le Polonais : c'était ${hidden}.`;
 		if (game.outcome.reason === 'wrong_guess') {
 			return `Ce n'était pas le bon nombre : le Polonais était ${hidden}.`;
 		}
-		return `${opponent} a démasqué ton Polonais, ${game.secrets[STUDENT]}. Le sien était ${hidden}.`;
+		return `${opponent} a démasqué ton Polonais, ${cardLabel(game.pack, game.secrets[STUDENT])}. Le sien était ${hidden}.`;
 	});
 	/** La seule phrase lue par le lecteur d'écran à chaque changement de tour. */
 	const announcement = $derived.by(() => {
@@ -205,11 +218,12 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		level = chosen;
 		questionChoice = undefined;
 		guessChoice = undefined;
-		apply({ ok: true, state: newSoloGame(Math.random) });
+		apply({ ok: true, state: newSoloGame(Math.random, game?.pack ?? packChoice) });
 	}
 
 	function backToLevels() {
 		stopComputer();
+		if (game !== null) packChoice = game.pack;
 		game = null;
 		level = null;
 		try {
@@ -222,7 +236,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 
 	function handleAsk() {
 		if (game === null || questionChoice === undefined) return;
-		const question = questionFromKey(questionChoice);
+		const question = questionFromKey(questionChoice, game.pack);
 		if (question === undefined) return;
 		if (apply(studentAsks(game, question))) questionChoice = undefined;
 	}
@@ -279,7 +293,17 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		<p class="text-muted-foreground">Chargement de la partie…</p>
 	{:else if game === null || level === null}
 		<section class="space-y-4" aria-labelledby="choix-adversaire">
-			<h2 id="choix-adversaire" class="text-xl font-semibold" tabindex="-1">
+			<h2 id="choix-cartes" class="text-xl font-semibold">Choisis tes cartes</h2>
+			<div class="flex flex-wrap gap-2" role="group" aria-labelledby="choix-cartes">
+				{#each PACK_IDS as id (id)}
+					<Button
+						variant={packChoice === id ? 'default' : 'outline'}
+						aria-pressed={packChoice === id}
+						onclick={() => (packChoice = id)}>{PACKS[id].title}</Button
+					>
+				{/each}
+			</div>
+			<h2 id="choix-adversaire" class="pt-2 text-xl font-semibold" tabindex="-1">
 				Choisis ton adversaire
 			</h2>
 			<div class="grid gap-4 sm:grid-cols-2">
@@ -304,8 +328,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 				<p>
 					Ton Polonais :
 					<strong
-						class="ml-1 rounded bg-primary px-2 py-0.5 text-lg text-primary-foreground tabular-nums"
-						>{game.secrets[STUDENT]}</strong
+						class="ml-1 inline-flex items-center rounded bg-primary px-2 py-1 align-middle text-lg text-primary-foreground tabular-nums"
+						><CardFace pack={game.pack} card={game.secrets[STUDENT]} /></strong
 					>
 				</p>
 				<p class="text-sm text-muted-foreground">
@@ -334,11 +358,11 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					<div class="flex flex-col gap-2 sm:flex-row">
 						<div class="min-w-0 sm:flex-1">
 							<MySelect
-								items={QUESTION_ITEMS}
+								items={questionItems}
 								bind:value={questionChoice}
 								placeholder="Choisis une question"
 								triggerAriaLabel={questionChoice
-									? `Question choisie : ${QUESTION_ITEMS.find((i) => i.value === questionChoice)?.label}`
+									? `Question choisie : ${questionItems.find((i) => i.value === questionChoice)?.label}`
 									: 'Choisis une question'}
 							/>
 						</div>
@@ -354,7 +378,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 								bind:value={guessChoice}
 								placeholder="Est-ce … ?"
 								triggerAriaLabel={guessChoice
-									? `Est-ce ${guessChoice} ?`
+									? `Est-ce ${cardLabel(game.pack, Number(guessChoice))} ?`
 									: 'Est-ce … ? Choisis le nombre à démasquer'}
 							/>
 						</div>
@@ -373,7 +397,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					<h2 class="font-semibold" tabindex="-1">{opponent} te demande :</h2>
 					<p class="text-lg">
 						{questionText(game.pendingQuestion)}
-						<span class="text-sm text-muted-foreground">(ton nombre : {game.secrets[STUDENT]})</span
+						<span class="text-sm text-muted-foreground"
+							>(ton nombre : <CardFace pack={game.pack} card={game.secrets[STUDENT]} />)</span
 						>
 					</p>
 					<div class="flex gap-2">
@@ -390,6 +415,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 			</section>
 
 			<CardGrid
+				pack={game.pack}
 				grid={game.grid}
 				{trapped}
 				revealed={finished ? game.secrets[COMPUTER] : null}
@@ -399,6 +425,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 
 			{#if finished}
 				<EndReport
+					pack={game.pack}
 					wrongTraps={wrongTrapList}
 					wrongAnswers={game.exchanges.filter((e) => e.asker === COMPUTER && e.given !== e.truth)}
 					mySecret={game.secrets[STUDENT]}

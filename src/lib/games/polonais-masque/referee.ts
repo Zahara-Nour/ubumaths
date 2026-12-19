@@ -12,6 +12,7 @@
  * de la partie (c'est son tableau de recherche, cela ne change rien pour l'autre).
  */
 
+import { DEFAULT_PACK, type PackId } from './pack-id.ts';
 import { answerQuestion, type Question } from './questions.ts';
 
 // ============================================================================
@@ -41,6 +42,8 @@ export interface Outcome {
 }
 
 export interface GameState {
+	/** Le pack des cartes : il dit comment lire un numéro de carte, et quelles questions poser. */
+	pack: PackId;
 	grid: readonly number[];
 	/** secrets[p] : le Polonais du joueur p, que l'autre cherche. */
 	secrets: readonly [number, number];
@@ -81,13 +84,18 @@ function accept(state: GameState): MoveResult {
 	return { ok: true, state };
 }
 
-export function newGame(grid: readonly number[], secrets: readonly [number, number]): GameState {
+export function newGame(
+	grid: readonly number[],
+	secrets: readonly [number, number],
+	pack: PackId = DEFAULT_PACK
+): GameState {
 	const [a, b] = secrets;
 	if (!grid.includes(a) || !grid.includes(b)) {
 		throw new Error('Les deux Polonais doivent être des cartes de la grille.');
 	}
 	if (a === b) throw new Error('Les deux Polonais doivent être différents.');
 	return {
+		pack,
 		grid: [...grid],
 		secrets: [a, b],
 		turn: 0,

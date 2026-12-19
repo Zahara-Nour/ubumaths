@@ -5,13 +5,17 @@ trappe, un second l'en sort. En fin de partie, la grille est figée : le Polonai
 montré, et les cartes passées à la trappe trop tôt sont marquées.
 -->
 <script lang="ts">
+	import { DEFAULT_PACK, type PackId } from '#lib/games/polonais-masque/index.ts';
 	import { cn } from '#lib/utils.ts';
+	import CardFace from './CardFace.svelte';
 
 	// ============================================================================
 	// Types
 	// ============================================================================
 
 	interface Props {
+		/** Le pack de la partie : il dit comment montrer une carte. */
+		pack?: PackId;
 		grid: readonly number[];
 		trapped: ReadonlySet<number>;
 		/** Fin de partie : le Polonais cherché, montré ; null pendant la partie. */
@@ -21,7 +25,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 		ontoggle: (card: number) => void;
 	}
 
-	let { grid, trapped, revealed, wrong, ontoggle }: Props = $props();
+	let { pack = DEFAULT_PACK, grid, trapped, revealed, wrong, ontoggle }: Props = $props();
 
 	const finished = $derived(revealed !== null);
 
@@ -57,7 +61,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 						wrong.has(card) && 'border-solid border-destructive text-foreground'
 					)}
 				>
-					{card}
+					<CardFace {pack} {card} />
 					{#if card === revealed}
 						<span class="absolute top-0.5 right-1.5 text-sm no-underline" aria-hidden="true">★</span
 						>
@@ -84,7 +88,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 					aria-pressed={isTrapped}
 					onclick={() => ontoggle(card)}
 				>
-					{card}
+					<CardFace {pack} {card} />
 				</button>
 			{/if}
 		</li>

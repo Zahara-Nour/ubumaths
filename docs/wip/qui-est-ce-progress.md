@@ -2,20 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4303 (lot 3c mergé)._
+_Mis à jour le 2026-12-19, PR des lots 4a + 4b (fractions en solo) ouverte._
 
-- **État** : lots 1 à 3c mergés (logique, page solo, droits et serveur du duel, page de duel, « Défier un camarade », « Tes défis en cours »). Rien n'est en prod avant un `deploy:prod` de David. Bilans : sections « Lot … — fait ».
-- **Prochaine action** : proposer à David le lot suivant, au choix : page « Parties de mes élèves » du prof (D18), packs suivants (D6 : fractions, puis familles à affichage propre), gidouilles avec parties solo en base (D7, D19). Puis phase 0 du lot choisi.
-- **En attente de David** : le choix du lot suivant. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332 (connexion par identifiant sans `redirectTo`), T51 (test de la liste blanche trop long en CI).
+- **État** : lots 1 à 3c mergés. Lot 4 (fractions, D27 à D29) : 4a logique et 4b solo faits, en une PR sur `feat/qui-est-ce-fractions`. Rien en prod avant un `deploy:prod` de David.
+- **Prochaine action** : PR mergée → lot 4c, le duel avec le pack (migration additive `pack`, API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix). Écrire d'abord la question d'accès (aucun accès nouveau) et les tests d'intégration.
+- **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332, T51.
 - **Pièges** :
+  - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) — la garde `min(2).max(99)` du duel devra suivre le pack ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
-  - un `render` sans `await` est bloqué par le hook avant envoi ;
-  - toute page publique neuve : `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; un test qui rend une page lisant `page.data` doit fournir `data` à son faux `$app/state`.
-- **Worktree / branche** : aucun (retirés au merge de #4303).
-
----
+  - un `render` sans `await` est bloqué par le hook avant envoi.
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-fractions`, `feat/qui-est-ce-fractions`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -320,3 +318,34 @@ Les recommandations sont validées (« je valide ») :
 - **Non repris** : la correction d'une réponse fausse reste affichée au-dessus de la question suivante, comme en solo (confirmé par David au lot 3).
 - **Vu à l'écran** : partie entière jouée par Playwright, eleve01 sur téléphone et eleve02 sur ordinateur, sans erreur de console. On y voit le départ par le canal, la liste, la réponse fausse corrigée chez les deux, la trappe, la fin avec la raison et le bilan, et le bouton grisé sans consentement (délai de grâce d'eleve04 avancé puis remis). « Partager » n'est pas vu, faute de menu de partage dans le navigateur sans écran : ligne dans `verifications-manuelles.md`.
 - **Écart V332** (registre) : la connexion par identifiant ignore `redirectTo`, donc un élève non connecté qui ouvre un lien de défi arrive sur son tableau de bord.
+
+## Lot 4 — le pack des fractions : décisions (David, 2026-12-19)
+
+David m'a laissé choisir le lot suivant (« choisis pour moi ») : le pack des fractions, parce qu'il apporte du contenu aux élèves, qu'il ne touche pas aux données et qu'il crée le mécanisme « plusieurs packs » que les packs suivants demanderont. Proposition et recommandations validées (« je valide ») :
+
+- **D27 — Cartes** : 24 fractions simples, de dénominateur 2 à 10 et plus petites que 3 (1/2, 3/4, 5/3, 7/10, 6/2…). Jamais deux fractions de même valeur dans une grille (pas 1/2 et 2/4 ensemble).
+- **D28 — Questions**, dans une liste : plus grande que 1/2, que 1, que 2 ; égale à un nombre entier ; entre 1 et 2 ; dénominateur 2, 3, 4, 5 ou 10 ; numérateur pair ; peut-on la simplifier. Niveau 6e, et CM2 pour la comparaison à 1. Les fractions s'affichent avec une barre horizontale.
+- **D29 — En solo ET en duel** : chaque partie enregistrée porte son pack (colonne ajoutée, additive ; les parties existantes sont du pack 2-99). Une carte est rangée par son numéro dans la liste des cartes du pack. Aucun accès nouveau.
+- Cas limites validés : « plus grande que 3 » n'est pas dans la liste (ne coupe rien) ; 4/2 est à la fois entier et simplifiable ; une réponse fausse à « peut-on simplifier 6/8 ? » est corrigée comme pour les entiers.
+
+### Choix de réalisation (à signaler à David)
+
+- « Entre 1 et 2 » est écrit « **Est-elle plus grande que 1 et plus petite que 2 ?** », pour qu'on ne se demande pas si 1 et 2 comptent.
+- Le tirage refuse aussi deux cartes que **aucune** question ne départage (3/7 et 1/9 répondent pareil à tout) : on peut toujours finir par une question, jamais forcé de deviner à pile ou face.
+- Pack 2-99 : une carte garde sa valeur pour numéro (rien ne change pour les parties existantes) ; pack fractions : numéro = rang dans la liste des fractions possibles.
+
+### Découpage
+
+- **4a — la logique** (sans écran ni base) : la notion de pack, le pack des fractions (cartes, questions, tirage), l'arbitre et l'ordinateur qui passent par le pack. Tests d'abord. `code-reviewer` (Sonnet).
+- **4b — le solo** : choix du pack avant la partie, cartes en fractions à barre, sauvegarde du navigateur avec son pack. Rendu vérifié.
+- **4c — le duel** : migration (colonne `pack`), API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix du pack. Tests d'intégration, `code-reviewer` + `security-auditor`.
+
+## Lots 4a et 4b — faits (2026-12-19)
+
+- **Logique** (`src/lib/games/polonais-masque/`) : `pack-id.ts` et `packs.ts` (titre, `cardLabel`, `isPackCard`), `fractions.ts` (162 cartes, 12 questions, tirage). `GameState.pack` ; `newGame`, `drawGrid`, `questionFromKey`, `newSoloGame` prennent le pack, les entiers par défaut (le serveur de duel ne change pas avant 4c). L'ordinateur pose les questions du pack de la partie.
+- **Écart à la proposition** : valeur **jusqu'à 3 compris** (et non « plus petite que 3 »), pour garder 6/2 et 9/3, cités en exemple à David.
+- **Sauvegarde du navigateur** : une sauvegarde d'avant les packs est une partie des entiers ; cartes et questions hors du pack de la partie → sauvegarde ignorée.
+- **Écran solo** : « Choisis tes cartes » au-dessus de « Choisis ton adversaire » ; `CardFace.svelte` montre une fraction avec sa barre (lue « 3/4 ») dans la grille, le Polonais, le rappel et le bilan. « Rejouer » garde le pack.
+- **Vocabulaire gardé** : « Il reste 12 nombres », « le bon nombre »… valent pour les fractions (une fraction est un nombre) ; rien n'a été changé.
+- **Revues** (`code-reviewer` ×2) : rien de bloquant. Deux assertions de `storage.test.ts` ne testaient pas la garde du pack : corrigées, rouges sans la garde. Le barré d'une fraction à la trappe, douté par la revue, est bien visible au rendu.
+- **Vu à l'écran** (iPhone, Chromium, `localhost:5179`) : choix du pack, grille, question, trappe, question de l'ordinateur, fin perdue avec le bilan ; console sans erreur.

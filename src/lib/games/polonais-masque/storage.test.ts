@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { drawGrid, drawSecrets } from './grid.ts';
 import { ask, answer, newGame, trap, type GameState, type MoveResult } from './referee.ts';
 import { parseSoloSave, serializeSoloSave, type SoloSave } from './storage.ts';
 
@@ -83,5 +84,47 @@ describe('sauvegarde de la partie solo', () => {
 				]
 			})
 		).toBeNull();
+	});
+
+	it('une partie de fractions se relit avec son pack', () => {
+		const grid = drawGrid(() => 0.37, 'fractions');
+		let state = newGame(
+			grid,
+			drawSecrets(grid, () => 0.5),
+			'fractions'
+		);
+		state = ok(ask(state, 0, { kind: 'frac_simplifiable' }));
+		state = ok(answer(state, 1, false));
+		const save: SoloSave = { version: 1, level: 'czar', state };
+		expect(parseSoloSave(serializeSoloSave(save))).toEqual(save);
+	});
+
+	it('une sauvegarde d’avant les packs est une partie des entiers de 2 à 99', () => {
+		const { pack: _pack, ...old } = midGame();
+		const parsed = parseSoloSave(JSON.stringify({ version: 1, level: 'czar', state: old }));
+		expect(parsed?.state.pack).toBe('entiers-2-99');
+		expect(parsed?.state.grid).toEqual(GRID);
+	});
+
+	it('une partie de fractions incohérente est ignorée', () => {
+		const grid = drawGrid(() => 0.37, 'fractions');
+		const state = newGame(
+			grid,
+			drawSecrets(grid, () => 0.5),
+			'fractions'
+		);
+		const bad = (patch: Partial<Record<keyof GameState, unknown>>) =>
+			parseSoloSave(JSON.stringify({ version: 1, level: 'czar', state: { ...state, ...patch } }));
+		expect(bad({})).not.toBeNull();
+		// question du pack des entiers dans une partie de fractions
+		expect(bad({ phase: 'answering', turn: 1, pendingQuestion: { kind: 'even' } })).toBeNull();
+		// carte hors de la liste des fractions, à la place d'une carte qui n'est pas un Polonais :
+		// seule la garde du pack la refuse (la grille reste cohérente avec les Polonais)
+		const replaced = grid.find((c) => !state.secrets.includes(c)) ?? -1;
+		const outside = grid.map((c) => (c === replaced ? 162 : c));
+		expect(bad({ grid: outside })).toBeNull();
+		expect(bad({ grid: outside, trap: [[{ card: 162, afterExchange: null }], []] })).toBeNull();
+		// pack inconnu
+		expect(bad({ pack: 'polyedres' })).toBeNull();
 	});
 });
