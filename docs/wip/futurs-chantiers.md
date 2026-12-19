@@ -82,7 +82,7 @@
 
 - **Préparations de 2de à compléter** (2026-12-17) : le chantier `seconde` est clos, mais son tableau
   « Préparations à revoir » attend des Cours du collège (règle des signes, moyenne pondérée, fréquence,
-  inverse d'un nombre, multiples et critères, résolution d'équation). À relire à chaque chapitre de 4e ou
+  multiples et critères, résolution d'équation). À relire à chaque chapitre de 4e ou
   de 5e fait par `/series-chapitre`. Journal : [seconde](../archive/wip/seconde-progress.md).
 - **Programmes Python à écrire** (2026-12-01) : 1re et Tle techno n'ont que des modèles « lire »
   alors que le programme demande « écrire » ; Tle complémentaires : points 284 et 317 sans modèle

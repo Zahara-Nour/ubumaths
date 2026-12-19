@@ -469,6 +469,10 @@ Pièges propres à ces modèles :
   laisser traîner. Préparation avec une carte de cours de quantité 0 dans la composition : le générateur du fichier
   écrit `q or 1` (Symétrie centrale de 5e, 2026-12-19).
 
+- Erreurs prévues d'un modèle publié tiré par `2..9!cd(a),cd(b)` : `!cd(x)` exclut les nombres qui ont un diviseur
+  commun avec x (tirage premier avec x, `random-parser.ts`). Énumérer les tirages ainsi : un sur-ensemble (tout 2..9)
+  donne des centaines de fausses collisions et des gardes inutiles (Inverse de 4e, 2026-12-19).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
