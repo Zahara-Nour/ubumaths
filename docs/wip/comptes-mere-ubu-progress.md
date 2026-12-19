@@ -8,12 +8,11 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 1 mergée (#4333)._
+_Mis à jour le 2026-12-19 : étape 2, relevé de la Descente fait, question posée à David._
 
 - **État** : étape 1 faite (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore
-  en prod) · **Prochaine action** : étape 2, relevé de la Descente (pas encore ouverte : comment
-  elle tirera ses questions, un défi y a-t-il sa place, l'élève y joue seul), puis question à
-  David · **En attente de David** : le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+  en prod) · **Prochaine action** : selon la réponse de David à la question de l'étape 2 (§ Étape 2)
+  · **En attente de David** : question de l'étape 2 (défi dans la Descente ?) ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
   un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
   `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
   branche** : aucun.
@@ -58,6 +57,22 @@ les 3 non détectés montrent le bloc sans geste (30 à 60 s) et restent, comme 
 `code-reviewer` : un finding retenu (défi + carte de cours → le message disait « que des
 défis ») : corrigé (`skippedOthers`, test). Suite possible (non faite) : griser la carte du jeu côté prof pour un panier de défis seuls
 (`classGameDisabledReason`), comme pour les cartes de cours.
+
+## Étape 2 : Descente
+
+**Relevé (2026-12-19).** Le défi **n'y passe pas**, et rien n'est à coder pour l'en écarter. Le
+combat ne prend que des questions courtes (règle de David du 2026-11-18 : une case ou un QCM, pas
+de chrono, rythme du combat), par **liste blanche** de blocs (`ALLOWED_FENCES` de
+`src/lib/descente/combat-templates.ts` : `choix`, `courbe`, `figure`, `python`, `solide`) : tout
+autre bloc, connu ou futur, écarte le modèle, deux fois (`isCombatTemplate` à l'apparition des
+Bêtes, `isCombatInstance` au tirage, qui refuse aussi `blank.construire`). `rayer`, et demain les
+Épures et les Péages, en sont donc exclus d'office, même les 3 modèles qui montrent la grille
+sans geste. `CHALLENGE_KINDS` n'y sert pas. La Descente n'est pas ouverte (étape 4 à faire).
+
+**Écart avec la décision du 2026-12-19** ([jeux-mathematiques-idees.md](jeux-mathematiques-idees.md) :
+« un coup possible dans la Descente ») → question posée à David : 1 laisser les défis hors du
+combat et corriger la phrase (reco) ; 2 un coup à part « défi », qui fait beaucoup de dégâts,
+après l'ouverture de la Descente (futur chantier) ; 3 défi réservé à la grosse Bête.
 
 ## Historique
 
