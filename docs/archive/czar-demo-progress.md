@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : tout codé, revue `code-reviewer` faite (aucun bloquant ; plafond du pas de temps de
-  la démo et garde de double montage du son appliqués). PR en cours d'ouverture puis de merge.
-- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` ; après le merge, arrêter
-  le serveur 5176 et `pnpm lien --stop`, puis verser le journal (chantier clos).
+- **État** : chantier clos le 2026-12-19 : PR #4298 mergée, worktree retiré, journal archivé.
+  Doc durable : `docs/systeme/bataille-czar.md` § Démonstration sans élèves.
+- **Prochaine action** : aucune. La page arrive en prod au prochain `pnpm deploy:prod` (demandé
+  par David seulement).
 - **En attente de David** : rien.
 - **Pièges** : le vrai tableau (`src/routes/(protected)/dashboard/teacher/czar/[id]/+page.svelte`)
   ne doit pas changer de comportement : rejouer `e2e/verifs/czar.spec.ts` par son chemin
