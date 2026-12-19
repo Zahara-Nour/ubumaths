@@ -520,6 +520,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : additionner deux nombres relatifs",
+					"templateId": "ad0e2fb7-e96f-4938-ab98-bd543fa7f883",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : soustraire un nombre relatif",
+					"templateId": "681e2bdc-b69d-452f-be52-1f17f80c97fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : parenthèses et écriture simplifiée",
+					"templateId": "8beb9169-b6fa-4ddb-80bd-65fd6bff8a72",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une somme",
 					"templateId": "32469cec-a95f-4a47-9672-870707027eba",
 					"quantity": 2,
@@ -554,6 +572,12 @@
 			"title": "4e · Préparation · Priorités opératoires",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : les priorités opératoires",
+					"templateId": "6342c1a4-5182-4fff-a002-8a199960a27c",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Enchaîner des opérations",
 					"templateId": "8e571049-5485-4812-bdbd-3ae0b2b0942b",
