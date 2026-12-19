@@ -6,14 +6,18 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : phase 0 écrite, en attente de David._
+_Mis à jour le 2026-12-19 : phase 0 validée par David, PR 1 à commencer._
 
-- **État** : phase 0 écrite (comportements + 4 questions), **rien de codé** · **Prochaine
-  action** : réponses de David aux questions Q1 à Q4, puis PR 1 (tests rouges d'abord) ·
-  **En attente de David** : Q1 à Q4 ci-dessous · **Pièges** : modèle à suivre = le bloc
-  `labyrinthe` (tirage par graine, solution unique, juge, écran, corrigé, PDF ; journal
-  [labyrinthe](../archive/wip/labyrinthe/labyrinthe-progress.md)) ; figer le tirage par un test
-  « golden » · **Worktree / branche** : `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
+- **État** : phase 0 **validée** (Q1 à Q4, recos suivies), rien de codé · **Prochaine action** :
+  PR 1, le bloc ` ```rayer ` : tests rouges d'abord (moteur : tirage et solution unique ; parseur ;
+  juge), puis le code, branché là où le labyrinthe l'est (générateur, juge, copie corrigée, série,
+  éditeur riche, catalogue `block-catalog/rayer.ts`, PDF Typst) ; rendu vu par `pnpm voir --petit` ;
+  revue `code-reviewer` en `model: opus` (correction des réponses) · **En attente de David** :
+  rien · **Pièges** : suivre le labyrinthe pas à pas (journal
+  [labyrinthe](../archive/wip/labyrinthe/labyrinthe-progress.md) § PR 1 : graine posée par le
+  générateur, test « golden » qui fige le tirage, `expectedAnswerLatex` = une réponse juste) ;
+  aucun retour en direct sur les totaux (Q3) · **Worktree / branche** :
+  `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
 
 ## Décisions de David (2026-12-19)
 
@@ -70,7 +74,7 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
 **Erreurs d'auteur** (message dans l'éditeur, comme les autres blocs) : grille hors bornes,
 `nombres:` inconnu ou bornes à l'envers, `rayer:` dans un item de liste ou une case à choix.
 
-## Questions
+## Questions (validées le 2026-12-19 : recos suivies)
 
 - **Q1 — Le nom du bloc.** Reco : ` ```rayer ` (le geste de l'élève, court), « Grille à rayer »
   dans le catalogue du prof. Autre choix : ` ```comptes `.
@@ -94,4 +98,5 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
 
 ## Historique
 
-- 2026-12-19 : chantier ouvert ; phase 0 écrite.
+- 2026-12-19 : chantier ouvert ; phase 0 écrite puis validée (Q1 `rayer`, Q2 entiers, relatifs,
+  décimaux à un chiffre, Q3 pas de totaux en direct, Q4 PR 1 bloc, PR 2 modèles, jeu plus tard).
