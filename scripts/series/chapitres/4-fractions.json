@@ -6,8 +6,10 @@
 	"grade": "4",
 	"niveauxAcceptes": ["3", "6"],
 	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "cc52138f-7a04-4ba5-be68-aece6cf80f25",
 			"title": "4e · Simplifier une fraction · Cours",
 			"series_type": "course",
 			"notion": "simplification",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "d5b30ca1-da2b-4ffb-855a-66dab35a20b7",
 			"title": "4e · Simplifier une fraction · Méthodes",
 			"series_type": "methods",
 			"notion": "simplification",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "209cc0d2-cff0-421a-9845-e3b4e0056301",
 			"title": "4e · Simplifier une fraction · Applications",
 			"series_type": "applications",
 			"notion": "simplification",
@@ -85,6 +89,7 @@
 			]
 		},
 		{
+			"id": "a2e1bc0c-abcd-493e-aaef-24dc3a6f9a88",
 			"title": "4e · Nombre rationnel et opposé · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -121,6 +126,7 @@
 			]
 		},
 		{
+			"id": "a0e729e2-494b-4ec5-9966-f8e7c4cc0485",
 			"title": "4e · Nombre rationnel et opposé · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -153,6 +159,7 @@
 			]
 		},
 		{
+			"id": "b4e146b7-0f57-48ab-9514-1038a360bdf7",
 			"title": "4e · Simplifier et écrire un rationnel · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : sens et écritures",
@@ -235,6 +242,7 @@
 			]
 		},
 		{
+			"id": "8da4273b-61ff-494b-8e33-75e11372b9e2",
 			"title": "4e · Multiplier des fractions · Cours",
 			"series_type": "course",
 			"notion": "multiplication",
@@ -258,6 +266,7 @@
 			]
 		},
 		{
+			"id": "bc2532ec-2428-4ad5-8f57-94c8ee8b5dec",
 			"title": "4e · Multiplier des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "multiplication",
@@ -275,6 +284,7 @@
 			]
 		},
 		{
+			"id": "46aff383-e4fa-4149-bf93-6d7fd4280e38",
 			"title": "4e · Multiplier des fractions · Applications",
 			"series_type": "applications",
 			"notion": "multiplication",
@@ -319,6 +329,7 @@
 			]
 		},
 		{
+			"id": "c87cd20b-0d4a-4184-9739-dc56f6501809",
 			"title": "4e · Fraction d'une fraction · Cours",
 			"series_type": "course",
 			"notion": "fraction d'une quantité",
@@ -355,6 +366,7 @@
 			]
 		},
 		{
+			"id": "b4227e0c-e95b-49c9-ba46-3b020ccf9980",
 			"title": "4e · Fraction d'une fraction · Méthodes",
 			"series_type": "methods",
 			"notion": "fraction d'une quantité",
@@ -372,6 +384,7 @@
 			]
 		},
 		{
+			"id": "9b4eb607-78c6-4d90-8bea-8da1077e6c64",
 			"title": "4e · Fraction d'une fraction · Applications",
 			"series_type": "applications",
 			"notion": "fraction d'une quantité",
@@ -404,6 +417,7 @@
 			]
 		},
 		{
+			"id": "d4b35153-ea8f-46e6-a62f-e9b16bc2118c",
 			"title": "4e · Fraction d'une fraction · Problèmes",
 			"series_type": "problems",
 			"notion": "fraction d'une quantité",
@@ -436,6 +450,7 @@
 			]
 		},
 		{
+			"id": "27c7fa52-2df8-4c04-bf71-5de7cd667d60",
 			"title": "4e · Multiplier des fractions · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : calculs",
@@ -524,6 +539,7 @@
 			]
 		},
 		{
+			"id": "d2c8b688-79f1-457d-8772-0f520bb60355",
 			"title": "4e · Préparation · Fractions de 6e : quotient et fraction d'un nombre",
 			"section": "Préparation",
 			"items": [
