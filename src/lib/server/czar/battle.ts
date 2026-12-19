@@ -42,6 +42,7 @@ import type { SeriesItem } from '#lib/validation/series.ts';
 import {
 	cryptoRandomInt,
 	drawGameQuestions,
+	noQuestionMessage,
 	gradeGameAnswer,
 	joinCode,
 	loadPublishedTemplates,
@@ -49,7 +50,7 @@ import {
 	readComposition,
 	recordGameAnswer,
 	storedInstanceWithoutSeed,
-	type DrawnGameQuestion,
+	type GameDraw,
 	type GameErrors,
 	type MissedGameQuestion
 } from '#lib/server/class-game/questions.ts';
@@ -218,7 +219,6 @@ interface FunctionResult {
 // Constantes
 const UNAVAILABLE = 'La bataille est indisponible, réessayer dans un instant';
 const NOT_FOUND = 'Bataille introuvable';
-const NO_QUESTION = "Cette série n'a pas de question à corriger";
 const GRAND_PRIX_OPEN = 'Cette classe a un Grand Prix en cours : le finir avant la bataille';
 const CODE_ATTEMPTS = 8;
 const LOG = '[czar]';
@@ -346,7 +346,7 @@ export function drawBattleQuestions(
 	items: readonly SeriesItem[],
 	templates: readonly QuestionTemplate[],
 	randomInt: (max: number) => number
-): DrawnGameQuestion[] {
+): GameDraw {
 	return drawGameQuestions(items, templates, randomInt, {
 		min: MIN_CZAR_QUESTIONS,
 		max: MAX_CZAR_QUESTIONS,
@@ -448,8 +448,8 @@ export async function launchBattle(
 		[...new Set(items.map((item) => item.templateId))],
 		ERRORS
 	);
-	const questions = drawBattleQuestions(items, templates, randomInt);
-	if (questions.length === 0) throw new CzarError(409, NO_QUESTION);
+	const { questions, skippedChallenges } = drawBattleQuestions(items, templates, randomInt);
+	if (questions.length === 0) throw new CzarError(409, noQuestionMessage(skippedChallenges));
 
 	let battleId: string | null = null;
 	let code = '';

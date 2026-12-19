@@ -20,7 +20,13 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import type { QuestionInstance, QuestionTemplate, ValidationStatus } from '#lib/questions/types.ts';
+import {
+	buildKindName,
+	type BuildKind,
+	type QuestionInstance,
+	type QuestionTemplate,
+	type ValidationStatus
+} from '#lib/questions/types.ts';
 import { drawSeriesQuestions, MAX_QUESTION_SEED } from '#lib/questions/series-items.ts';
 import { gestureAnswerLeaks } from '#lib/questions/public-question.ts';
 import { gradeQuestion, isKnownForSrs } from '#lib/questions/grading.ts';
@@ -33,7 +39,7 @@ import { parseStoredSeries } from '#lib/server/series-lines.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import type { ServerTraceColumns } from '#lib/server/evaluation-trace.ts';
 import { recordSeriesReviews } from '#lib/server/srs/record-series-reviews.ts';
-import { JOIN_CODE_ALPHABET, JOIN_CODE_LENGTH } from '#lib/class-game/rules.ts';
+import { CHALLENGE_KINDS, JOIN_CODE_ALPHABET, JOIN_CODE_LENGTH } from '#lib/class-game/rules.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/class-game/questions');
@@ -57,6 +63,15 @@ export interface DrawnGameQuestion {
 	seed: number;
 	instance: QuestionInstance;
 }
+
+/** Questions de la partie, et les blocs de défi écartés (pour dire au prof pourquoi rien ne part) */
+export interface GameDraw {
+	questions: DrawnGameQuestion[];
+	skippedChallenges: BuildKind[];
+}
+
+// Constantes
+const NO_QUESTION = "Cette série n'a pas de question à corriger";
 
 /** Ce que l'élève voit après une erreur : la correction de SA question */
 export interface MissedGameQuestion {
@@ -150,13 +165,29 @@ function shuffled<T>(values: readonly T[], randomInt: (max: number) => number): 
 	return result;
 }
 
+/** Blocs de défi dont la question a une case (`CHALLENGE_KINDS`), sans doublon */
+export function challengeKindsOf(instance: QuestionInstance): BuildKind[] {
+	const kinds = new Set<BuildKind>();
+	for (const blank of instance.blanks ?? []) {
+		if (blank.construire && CHALLENGE_KINDS.has(blank.construire)) kinds.add(blank.construire);
+	}
+	return [...kinds];
+}
+
+/** Refus du lancement quand rien ne part : défis seuls, ou aucune question à corriger */
+export function noQuestionMessage(skippedChallenges: readonly BuildKind[]): string {
+	if (skippedChallenges.length === 0) return NO_QUESTION;
+	const names = skippedChallenges.map(buildKindName).join(', ');
+	return `Cette série n'a que des défis (${names}), trop longs pour un jeu de classe : choisis une autre série`;
+}
+
 /**
  * Questions de la partie : tours successifs de la série (graines neuves à
  * chaque tour), jusqu'à `min`, au plus `max`. Chaque tour est mélangé : il
  * contient toutes les questions de la série, dans un ordre tiré au hasard, pour
  * qu'une partie relancée ne reprenne pas le même enchaînement. Mêmes questions
  * pour tous, dans le même ordre. Cartes de cours, cases Python (jugées dans le navigateur
- * seulement) et gestes qui livreraient la réponse sont écartés. Au plus
+ * seulement), gestes qui livreraient la réponse et défis (`CHALLENGE_KINDS`) sont écartés. Au plus
  * `maxRounds` tours (série d'une seule question : `maxRounds` questions).
  */
 export function drawGameQuestions(
@@ -164,8 +195,9 @@ export function drawGameQuestions(
 	templates: readonly QuestionTemplate[],
 	randomInt: (max: number) => number,
 	bounds: { min: number; max: number; maxRounds: number; logLabel: string }
-): DrawnGameQuestion[] {
+): GameDraw {
 	const questions: DrawnGameQuestion[] = [];
+	const skipped = new Set<BuildKind>();
 	for (let round = 0; round < bounds.maxRounds && questions.length < bounds.min; round++) {
 		const draws = drawSeriesQuestions(items, templates, {
 			excludeCourseCards: true,
@@ -175,7 +207,11 @@ export function drawGameQuestions(
 			onGenerationFailure: (templateId, failures) =>
 				logger.error(`${bounds.logLabel} Génération impossible :`, templateId, failures)
 		});
-		const usable = draws.filter((draw) => gestureAnswerLeaks(draw.instance).length === 0);
+		const usable = draws.filter((draw) => {
+			const challenges = challengeKindsOf(draw.instance);
+			for (const kind of challenges) skipped.add(kind);
+			return challenges.length === 0 && gestureAnswerLeaks(draw.instance).length === 0;
+		});
 		if (usable.length === 0) break;
 		// Tour mélangé : chaque ligne y figure, mais pas dans l'ordre de la série
 		for (const draw of shuffled(usable, randomInt)) {
@@ -183,7 +219,7 @@ export function drawGameQuestions(
 			questions.push({ templateId: draw.template.id, seed: draw.seed, instance: draw.instance });
 		}
 	}
-	return questions;
+	return { questions, skippedChallenges: [...skipped] };
 }
 
 /**
