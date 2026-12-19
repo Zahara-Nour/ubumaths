@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261219154814_questions_4_series_inverse_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cc4196f2-9b1d-4f3d-83cb-7b08ab79ccb9",
+			"title": "Carte : l'inverse d'un nombre",
+			"fichier": "01-C1-carte-inverse.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "inverse",
+			"points": ["4-010"]
+		},
+		{
+			"id": "f9c0b7ed-18ab-4185-a366-0d91491fd7a3",
+			"title": "Cours : l'inverse d'un nombre, vrai ou faux",
+			"fichier": "02-C2-vrai-faux-inverse.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "inverse",
+			"points": ["4-010"]
+		},
+		{
+			"id": "3750edf5-5ad2-458c-b448-f7004151dc5f",
+			"title": "Méthode : trouver l'inverse d'un nombre, que faire ?",
+			"fichier": "03-M1-methode-inverse.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "inverse",
+			"points": ["4-011"]
+		},
+		{
+			"id": "f01928a5-f336-40e0-ae92-73ad763befd8",
+			"title": "Inverse d'un nombre négatif",
+			"fichier": "04-A1-inverse-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "inverse",
+			"points": ["4-011"]
+		},
+		{
+			"id": "7b55b571-9b4c-49a7-85db-a7fcd43f4da3",
+			"title": "Carte : diviser par une fraction",
+			"fichier": "05-C3-carte-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "division",
+			"points": ["4-012"]
+		},
+		{
+			"id": "57d07fd9-3379-4111-bd86-fa052dabd536",
+			"title": "Cours : diviser des fractions, vrai ou faux",
+			"fichier": "06-C4-vrai-faux-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "division",
+			"points": ["4-012"]
+		},
+		{
+			"id": "88a3bb60-eff4-413c-a766-7e724e084f91",
+			"title": "Méthode : diviser par une fraction, que faire ?",
+			"fichier": "07-M2-methode-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "division",
+			"points": ["4-012"]
+		},
+		{
+			"id": "fe74cce1-3e5a-45a9-85b2-19abcf35e196",
+			"title": "Diviser des fractions avec des signes",
+			"fichier": "08-A2-diviser-signes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "division",
+			"points": ["4-012"]
+		},
+		{
+			"id": "71e65466-8eac-49a7-bdd6-9ecfeb54ac33",
+			"title": "Carte : calculer une expression avec des fractions",
+			"fichier": "09-C5-carte-expression.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["4-013"]
+		},
+		{
+			"id": "74104be2-bae6-4b39-b199-b4f2d54016bb",
+			"title": "Cours : priorités avec des fractions, vrai ou faux",
+			"fichier": "10-C6-vrai-faux-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["4-013"]
+		},
+		{
+			"id": "b26f2413-d682-44ec-a175-f3cc874a44ab",
+			"title": "Méthode : expression avec des fractions, par où commencer ?",
+			"fichier": "11-M3-methode-expression.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["4-013"]
+		},
+		{
+			"id": "fe9bd8f6-abfb-4af4-ac9f-689aee861dfb",
+			"title": "Expression avec une division de fractions",
+			"fichier": "12-A3-expression-division.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["4-013"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
