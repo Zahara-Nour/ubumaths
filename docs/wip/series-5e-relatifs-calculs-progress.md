@@ -154,9 +154,9 @@ ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
 17. M7 « Méthode : repérer les termes d'une somme algébrique », choix simple, 2 var. (« Dans $a - b + c - d$, les termes
     sont… ») : $a$, $-b$, $c$, $-d$ ; pièges : $a$, $b$, $c$, $d$ ; $a$, $-b$, $-c$, $-d$ ; on ne peut pas le dire sans
     parenthèses. (5-023)
-18. M8 « Méthode : les étapes pour enchaîner additions et soustractions », 4 étapes à ranger (lire la somme $a + (-b)
-    - c + (-d)$ ; ajouter les termes positifs ; ajouter les termes négatifs ; additionner les deux résultats), 2 var.
-      (5-023)
+18. M8 « Méthode : les étapes pour enchaîner additions et soustractions », 4 étapes à ranger (lire la somme
+    $a + (-b) + c + (-d)$ ; ajouter les termes positifs ; ajouter les termes négatifs ; additionner les deux
+    résultats), 2 var. (5-023)
 19. A5 « Enchaîner additions et soustractions de décimaux relatifs », `Calcule.`, 3 var. : $x - y + z$ ; $-x + n - y$ ;
     $n - (-x) + y$ (décimaux tirés). Erreurs prévues : calcul de droite à gauche (ex. $x - (y + z)$) ; un signe perdu ;
     opposé de la réponse. (5-023)
