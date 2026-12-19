@@ -26,7 +26,7 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 	let sending = $state(false);
 
 	async function challenge() {
-		if (sending) return;
+		if (sending || !player?.canPlay) return;
 		sending = true;
 		try {
 			const response = await fetch('/api/games/polonais-masque/duel', { method: 'POST' });
@@ -49,17 +49,22 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 
 {#if player === null}
 	<p class="text-sm">
-		<a class="text-primary underline-offset-4 hover:underline" href={LOGIN}
+		<a class="inline-block py-2 text-primary underline-offset-4 hover:underline" href={LOGIN}
 			>Connecte-toi pour défier un camarade</a
 		>
 	</p>
 {:else if player.role === 'student' && player.hasSchool}
 	<div class="space-y-1">
-		<Button variant="outline" onclick={challenge} disabled={sending || !player.canPlay}
-			>Défier un camarade</Button
+		<!-- D24 : grisé mais atteignable, pour que la raison soit lue -->
+		<Button
+			variant="outline"
+			onclick={challenge}
+			disabled={sending}
+			aria-disabled={!player.canPlay}
+			aria-describedby={player.canPlay ? undefined : 'defi-consentement'}>Défier un camarade</Button
 		>
 		{#if !player.canPlay}
-			<p class="text-sm text-muted-foreground">{CONSENT}</p>
+			<p id="defi-consentement" class="text-sm text-muted-foreground">{CONSENT}</p>
 		{/if}
 	</div>
 {/if}

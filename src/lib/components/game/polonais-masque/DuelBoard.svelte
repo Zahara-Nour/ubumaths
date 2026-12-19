@@ -84,14 +84,31 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	let questionChoice = $state<string | undefined>(undefined);
 	let guessChoice = $state<string | undefined>(undefined);
 	let confirmResign = $state(false);
+	let resignButton = $state<HTMLElement | null>(null);
+	let keepPlayingButton = $state<HTMLElement | null>(null);
 	let now = $state(new Date());
 	let link = $state('');
 	let canShare = $state(false);
-	/** Chaque envoi de trappe a un numéro : seule la réponse du dernier compte */
-	let trapRequest = 0;
+	/** Trappe touchée, pas encore envoyée (null : rien en attente) */
+	let trapPending: number[] | null = null;
+	/** Un seul envoi de trappe à la fois : le serveur les reçoit dans l'ordre */
+	let trapSending = false;
+	/** Change à chaque toucher : une lecture partie avant ne remplace pas la trappe affichée */
+	let trapEdits = 0;
+	/** Horloge du serveur moins celle de l'appareil (en-tête `Date` des réponses) */
+	let clockOffset = 0;
+	/** Dernier palier du compte à rebours annoncé (60, 30, 10 s) */
+	let countdownStage = $state<number | null>(null);
+	let countdownAnnouncement = $state('');
 	let lastLateRefresh = 0;
 
 	const view = $derived(current.kind === 'duel' ? current : null);
+	/** Le créateur attend encore, mais son lien a expiré (D13) */
+	const invitationExpired = $derived(
+		view?.status === 'waiting' &&
+			view.expiresAt !== null &&
+			Date.parse(view.expiresAt) <= now.getTime()
+	);
 	const name = $derived(view?.opponentFirstName ?? 'Ton camarade');
 	const trapped = $derived(new Set(view?.trap.map((m) => m.card) ?? []));
 	const finished = $derived(view?.status === 'finished');
@@ -118,7 +135,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			return `${name} te demande : ${questionText(view.pendingQuestion)}`;
 		}
 		if (myMove && view.phase === 'trapping' && lastExchange) {
-			return `${name} répond : ${yesNo(lastExchange.truth)}.`;
+			return `${name} répond ${yesNo(lastExchange.truth)} à « ${questionText(lastExchange.question)} ». ${theirCorrection}`.trim();
 		}
 		return `${myCorrection} ${name} réfléchit.`.trim();
 	});
@@ -131,16 +148,36 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		return value ? 'oui' : 'non';
 	}
 
-	/** Une vue plus ancienne que celle affichée (réponse en retard) est ignorée */
-	function show(next: DuelView | InvitationView) {
-		if (next.kind === 'duel' && current.kind === 'duel' && next.version < current.version) return;
+	/**
+	 * Affiche une vue rendue par le serveur. Ignorée si elle est plus ancienne que celle
+	 * affichée (réponse en retard), ou si c'est l'invitation d'une partie déjà rejointe.
+	 * `editsAtStart` : le compteur de trappe au départ de la requête ; si l'élève a touché la
+	 * trappe depuis, ou si un envoi est en cours, la trappe affichée est gardée.
+	 */
+	function show(received: DuelView | InvitationView, editsAtStart: number) {
+		if (received.kind === 'invitation' && current.kind === 'duel') return;
+		if (received.kind === 'duel' && current.kind === 'duel' && received.version < current.version) {
+			return;
+		}
+		const keepTrap =
+			received.kind === 'duel' &&
+			current.kind === 'duel' &&
+			(editsAtStart !== trapEdits || trapSending || trapPending !== null);
+		const next: DuelView | InvitationView =
+			keepTrap && received.kind === 'duel' && current.kind === 'duel'
+				? { ...received, trap: current.trap }
+				: received;
 		const wasMyMove = myMove;
+		// Relecture identique (sondage, retour d'onglet) : rien ne bouge, le focus non plus
+		const changed =
+			next.kind !== current.kind ||
+			(next.kind === 'duel' && current.kind === 'duel' && next.version !== current.version);
 		current = next;
 		if (next.kind === 'duel' && isMyMove(next) !== wasMyMove) {
 			questionChoice = undefined;
 			guessChoice = undefined;
 		}
-		void tick().then(focusPanelIfLost);
+		if (changed) void tick().then(focusPanelIfLost);
 	}
 
 	/** Le bouton touché a disparu : le focus va au titre du panneau (clavier, lecteur d'écran) */
@@ -162,16 +199,26 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		}
 	}
 
+	function readClock(response: Response) {
+		const date = response.headers.get('date');
+		const server = date ? Date.parse(date) : NaN;
+		if (!Number.isNaN(server)) clockOffset = server - Date.now();
+	}
+
 	async function refresh() {
 		if (failure) return;
+		const edits = trapEdits;
 		const response = await fetch(`${API}/${current.duelId}`);
+		readClock(response);
 		if (response.ok) {
-			show((await response.json()) as DuelView | InvitationView);
+			const body = (await response.json().catch(() => null)) as DuelView | InvitationView | null;
+			if (body) show(body, edits);
 			return;
 		}
 		// Invitation prise, expirée, ou introuvable : rien d'autre à faire sur cette page
 		if ([404, 409, 410].includes(response.status) && current.kind === 'invitation') {
 			failure = { message: (await errorOf(response)).message, canRetry: response.status === 410 };
+			void tick().then(focusPanelIfLost);
 		}
 	}
 
@@ -181,35 +228,43 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		try {
 			const response = await fetch(`${API}/${current.duelId}/join`, { method: 'POST' });
 			if (response.ok) {
-				show((await response.json()) as DuelView);
+				show((await response.json()) as DuelView, trapEdits);
 				return;
 			}
 			const { message, code } = await errorOf(response);
 			if (response.status === 409 && code === 'too_many_duels') toaster.error(message);
-			else failure = { message, canRetry: response.status === 410 };
+			else {
+				failure = { message, canRetry: response.status === 410 };
+				void tick().then(focusPanelIfLost);
+			}
 		} catch {
 			toaster.error(UNAVAILABLE);
 		} finally {
 			sending = false;
+			void tick().then(focusPanelIfLost);
 		}
 	}
 
 	async function play(move: Move) {
 		if (sending || view === null) return;
 		sending = true;
+		const edits = trapEdits;
 		try {
 			const response = await fetch(`${API}/${view.duelId}/move`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({ ...move, version: view.version })
 			});
+			readClock(response);
 			if (response.ok) {
-				show((await response.json()) as DuelView);
+				show((await response.json()) as DuelView, edits);
 				return;
 			}
 			const { message, code } = await errorOf(response);
-			// La partie a bougé, ou ce n'est plus le moment : la page relit, sans alerte
+			// La partie a bougé, ou ce n'est plus le moment : la page relit, sans alerte…
 			if (response.status === 409 && code !== 'too_long') {
+				// …sauf pour l'abandon, qui doit savoir qu'il n'a pas eu lieu
+				if (move.type === 'resign') toaster.error('La partie a bougé : tu n’as pas abandonné.');
 				await refresh();
 				return;
 			}
@@ -218,11 +273,12 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			toaster.error(UNAVAILABLE);
 		} finally {
 			sending = false;
+			void tick().then(focusPanelIfLost);
 		}
 	}
 
 	/** D26 : la trappe se touche à tout moment de la partie, même au tour de l'autre */
-	async function toggle(card: number) {
+	function toggle(card: number) {
 		if (view === null || view.status !== 'playing') return;
 		const cards = trapped.has(card)
 			? view.trap.filter((m) => m.card !== card).map((m) => m.card)
@@ -232,24 +288,69 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			(c) => view.trap.find((m) => m.card === c) ?? { card: c, afterExchange: null }
 		);
 		current = { ...view, trap: optimistic };
-		const request = ++trapRequest;
+		trapEdits++;
+		trapPending = cards;
+		if (!trapSending) void sendTrap();
+	}
+
+	/** Envoie la trappe, un envoi à la fois ; un toucher pendant l'envoi part juste après */
+	async function sendTrap() {
+		trapSending = true;
 		try {
-			const response = await fetch(`${API}/${view.duelId}/trap`, {
-				method: 'PUT',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ cards })
-			});
-			if (request !== trapRequest) return;
-			if (response.ok) {
+			while (trapPending !== null && current.kind === 'duel') {
+				const cards = trapPending;
+				const edits = trapEdits;
+				trapPending = null;
+				const response = await fetch(`${API}/${current.duelId}/trap`, {
+					method: 'PUT',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ cards })
+				});
+				if (!response.ok) {
+					toaster.error((await errorOf(response)).message);
+					// La trappe du serveur fait foi : plus rien en attente, puis relecture
+					trapPending = null;
+					trapSending = false;
+					await refresh();
+					return;
+				}
 				const fresh = (await response.json()) as DuelView;
-				if (current.kind === 'duel' && fresh.version >= current.version) current = fresh;
-				return;
+				// Rien touché depuis cet envoi : la trappe datée par le serveur remplace l'optimiste
+				if (
+					edits === trapEdits &&
+					trapPending === null &&
+					current.kind === 'duel' &&
+					fresh.version >= current.version
+				) {
+					current = fresh;
+				}
 			}
-			toaster.error((await errorOf(response)).message);
-			await refresh();
 		} catch {
 			toaster.error(UNAVAILABLE);
+		} finally {
+			trapSending = false;
 		}
+	}
+
+	function announceCountdown() {
+		const left = view?.deadline ? Date.parse(view.deadline) - now.getTime() : Infinity;
+		const stage = [10_000, 30_000, 60_000].find((limit) => left <= limit && left > 0) ?? null;
+		if (stage === countdownStage) return;
+		countdownStage = stage;
+		if (stage !== null && countdown) countdownAnnouncement = countdown;
+	}
+
+	/** Abandon en deux temps : le focus va au choix le plus sûr, puis revient */
+	async function askResign() {
+		confirmResign = true;
+		await tick();
+		keepPlayingButton?.focus();
+	}
+
+	async function keepPlaying() {
+		confirmResign = false;
+		await tick();
+		resignButton?.focus();
 	}
 
 	function handleAsk() {
@@ -278,6 +379,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			toaster.error(UNAVAILABLE);
 		} finally {
 			sending = false;
+			void tick().then(focusPanelIfLost);
 		}
 	}
 
@@ -334,12 +436,13 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		window.addEventListener('online', onOnline);
 
 		const poll = setInterval(() => {
-			if (!finished && !failure && document.visibilityState === 'visible') {
+			if (!finished && !failure && !invitationExpired && document.visibilityState === 'visible') {
 				refresh().catch(() => {});
 			}
 		}, POLL_MS);
 		const clock = setInterval(() => {
-			now = new Date();
+			now = new Date(Date.now() + clockOffset);
+			announceCountdown();
 			// 5 minutes passées : seule une lecture constate la fin (D12)
 			if (
 				view?.status === 'playing' &&
@@ -363,6 +466,8 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 
 <div bind:this={root} class="space-y-4">
 	<p role="status" class="sr-only">{announcement}</p>
+	<!-- D21 : le compte à rebours n'est lu qu'à 60, 30 et 10 s, jamais chaque seconde -->
+	<p role="status" class="sr-only">{countdownAnnouncement}</p>
 
 	{#if failure}
 		<section class="space-y-3 rounded-lg border border-border p-4">
@@ -380,10 +485,27 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			<p class="text-muted-foreground">
 				Chacun cache un nombre parmi les mêmes 24 : le premier qui démasque celui de l’autre gagne.
 			</p>
-			<Button onclick={accept} disabled={sending || !canPlay}>Accepter</Button>
+			<!-- D24 : grisé mais atteignable, pour que la raison soit lue -->
+			<Button
+				onclick={accept}
+				disabled={sending}
+				aria-disabled={!canPlay}
+				aria-describedby={canPlay ? undefined : 'duel-consentement'}>Accepter</Button
+			>
 			{#if !canPlay}
-				<p class="text-sm text-muted-foreground">{CONSENT}</p>
+				<p id="duel-consentement" class="text-sm text-muted-foreground">{CONSENT}</p>
 			{/if}
+		</section>
+	{:else if invitationExpired}
+		<section class="space-y-3 rounded-lg border border-border p-4">
+			<h2 class="font-semibold" tabindex="-1">Ce défi a expiré.</h2>
+			<p class="text-muted-foreground">Personne ne l’a accepté dans l’heure.</p>
+			<div class="flex flex-wrap gap-2">
+				{#if canPlay}
+					<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>
+				{/if}
+				<Button variant="outline" href="/games/polonais-masque">Retour au jeu</Button>
+			</div>
 		</section>
 	{:else if view !== null && view.status === 'waiting'}
 		<section class="space-y-3 rounded-lg border border-border p-4">
@@ -428,7 +550,10 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		</div>
 
 		{#if countdown}
-			<p class="rounded-md border-l-4 border-primary bg-primary/10 p-2 font-medium tabular-nums">
+			<p
+				role="timer"
+				class="rounded-md border-l-4 border-primary bg-primary/10 p-2 font-medium tabular-nums"
+			>
 				{countdown}
 			</p>
 		{/if}
@@ -558,8 +683,12 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 
 		{#if !finished}
 			{#if confirmResign}
-				<div class="flex flex-wrap items-center gap-2">
-					<p class="text-sm">Abandonner donne la partie à {name}.</p>
+				<div
+					class="flex flex-wrap items-center gap-2"
+					role="group"
+					aria-labelledby="duel-abandon-question"
+				>
+					<p id="duel-abandon-question" class="text-sm">Abandonner donne la partie à {name}.</p>
 					<Button
 						variant="destructive"
 						size="sm"
@@ -568,12 +697,12 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 							void play({ type: 'resign' });
 						}}>Oui, abandonner</Button
 					>
-					<Button variant="ghost" size="sm" onclick={() => (confirmResign = false)}
+					<Button variant="ghost" size="sm" bind:ref={keepPlayingButton} onclick={keepPlaying}
 						>Continuer la partie</Button
 					>
 				</div>
 			{:else}
-				<Button variant="ghost" size="sm" onclick={() => (confirmResign = true)}
+				<Button variant="ghost" size="sm" bind:ref={resignButton} onclick={askResign}
 					>Abandonner la partie</Button
 				>
 			{/if}

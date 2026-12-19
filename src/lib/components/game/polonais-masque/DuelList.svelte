@@ -42,10 +42,12 @@ est vide. Pour un élève seulement (`enabled`).
 				<li class="flex flex-wrap items-center justify-between gap-2">
 					<span>
 						<span class="font-medium">{text.who}</span>
-						<span class="text-sm text-muted-foreground">· {text.state}</span>
+						<span class="text-sm text-muted-foreground"
+							><span aria-hidden="true">· </span>{text.state}</span
+						>
 					</span>
 					<a
-						class="text-sm text-primary underline-offset-4 hover:underline"
+						class="inline-block py-2 text-sm text-primary underline-offset-4 hover:underline"
 						href="/games/polonais-masque/duel/{duel.duelId}"
 						>Reprendre<span class="sr-only"> : {text.who}</span></a
 					>

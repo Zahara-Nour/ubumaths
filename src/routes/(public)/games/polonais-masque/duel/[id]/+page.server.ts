@@ -1,7 +1,8 @@
 /**
  * Le Polonais masqué, page d'un duel (lot 3c, docs/wip/qui-est-ce-progress.md).
  *
- * Visiteur → connexion, puis retour au lien. Un compte qui n'est pas élève lit
+ * Visiteur → connexion (`redirectTo` ; la connexion par identifiant ne le suit pas
+ * encore : écart V332). Un compte qui n'est pas élève, ou pas approuvé, lit
  * « Seuls les élèves jouent en duel. ». Un élève reçoit ce que rend le serveur
  * du duel (lot 3b) : sa partie, ou l'invitation d'un camarade de son école ;
  * sinon le refus du serveur (même message pour une partie inconnue et pour une
@@ -19,7 +20,9 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 	if (!user || !profile) {
 		throw redirect(303, `/auth/login?redirectTo=${encodeURIComponent(url.pathname)}`);
 	}
-	if (profile.role !== 'student') {
+	// Compte non approuvé : l'API lui répond 403 (accountStatusHandle) ; la page, hors du
+	// groupe (protected), le refuse elle-même, sans lire la partie
+	if (profile.role !== 'student' || profile.status !== 'approved') {
 		return { failure: { message: 'Seuls les élèves jouent en duel.', canRetry: false } };
 	}
 	const id = duelIdOf(params);

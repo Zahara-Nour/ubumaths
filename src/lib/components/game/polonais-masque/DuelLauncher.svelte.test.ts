@@ -38,7 +38,9 @@ describe('DuelChallenge', () => {
 
 	it('sans consentement parental (D24) : bouton grisé, message dessous', async () => {
 		render(DuelChallenge, { player: { role: 'student', hasSchool: true, canPlay: false } });
-		await expect.element(page.getByRole('button', { name: 'Défier un camarade' })).toBeDisabled();
+		await expect
+			.element(page.getByRole('button', { name: 'Défier un camarade' }))
+			.toHaveAttribute('aria-disabled', 'true');
 		await expect.element(page.getByText(/Consentement parental requis/)).toBeVisible();
 	});
 

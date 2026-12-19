@@ -96,7 +96,8 @@ export function wrongAnswersOf(view: DuelView): Exchange[] {
 
 /**
  * Ma dernière réponse était fausse (D3) : corrigée par le fait sur MON Polonais,
- * affichée tant qu'aucun autre échange n'a suivi (comme en solo).
+ * affichée jusqu'à ma réponse suivante, donc encore au-dessus de la question
+ * suivante de l'autre (comme en solo, choix confirmé par David au lot 3).
  */
 export function answerCorrection(view: DuelView): string {
 	const last = view.exchanges.at(-1);

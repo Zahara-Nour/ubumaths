@@ -128,7 +128,9 @@ describe('DuelBoard — invitation', () => {
 			},
 			{ canPlay: false }
 		);
-		await expect.element(page.getByRole('button', { name: 'Accepter' })).toBeDisabled();
+		await expect
+			.element(page.getByRole('button', { name: 'Accepter' }))
+			.toHaveAttribute('aria-disabled', 'true');
 		await expect.element(page.getByText(/Consentement parental requis/)).toBeVisible();
 	});
 });
@@ -248,11 +250,125 @@ describe('DuelBoard — partie', () => {
 		board(duel());
 		await page.getByRole('button', { name: 'Abandonner la partie' }).click();
 		expect(calls).toHaveLength(0);
+		// le focus va au choix le plus sûr, et la question nomme le groupe
+		await expect.element(page.getByRole('button', { name: 'Continuer la partie' })).toHaveFocus();
+		await expect
+			.element(page.getByRole('group', { name: 'Abandonner donne la partie à Tom.' }))
+			.toBeVisible();
 		await page.getByRole('button', { name: 'Oui, abandonner' }).click();
 		await expect
 			.element(page.getByText('Tu as abandonné. Le Polonais de Tom était 42.', { exact: true }))
 			.toBeVisible();
 		expect(calls[0].body).toEqual({ type: 'resign', version: 4 });
+	});
+});
+
+describe('DuelBoard — concurrence', () => {
+	/** Faux serveur à réponses retenues : chaque appel attend qu'on le libère */
+	function heldServer() {
+		const calls: { url: string; method: string; body: unknown; release: (r: Response) => void }[] =
+			[];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(
+				(url: string, init?: RequestInit) =>
+					new Promise<Response>((resolve) => {
+						calls.push({
+							url,
+							method: init?.method ?? 'GET',
+							body: init?.body ? JSON.parse(String(init.body)) : null,
+							release: resolve
+						});
+					})
+			)
+		);
+		return calls;
+	}
+
+	it('deux touchers rapprochés : un envoi à la fois, le second porte les deux cartes', async () => {
+		const calls = heldServer();
+		board(duel({ turn: 1 }));
+		await page.getByRole('button', { name: '3', exact: true }).click();
+		await page.getByRole('button', { name: '7', exact: true }).click();
+		await vi.waitFor(() => expect(calls).toHaveLength(1));
+		expect(calls[0].body).toEqual({ cards: [3] });
+		calls[0].release(reply(duel({ turn: 1, trap: [{ card: 3, afterExchange: null }] })));
+		await vi.waitFor(() => expect(calls).toHaveLength(2));
+		expect(calls[1].body).toEqual({ cards: [3, 7] });
+		calls[1].release(
+			reply(
+				duel({
+					turn: 1,
+					trap: [
+						{ card: 3, afterExchange: null },
+						{ card: 7, afterExchange: null }
+					]
+				})
+			)
+		);
+		await expect
+			.element(page.getByRole('button', { name: '7', exact: true }))
+			.toHaveAttribute('aria-pressed', 'true');
+		await expect
+			.element(page.getByRole('button', { name: '3', exact: true }))
+			.toHaveAttribute('aria-pressed', 'true');
+	});
+
+	it('une relecture partie avant un toucher n’efface pas la carte touchée', async () => {
+		const calls = heldServer();
+		const { announce } = board(duel({ turn: 1 }));
+		announce(5);
+		await vi.waitFor(() => expect(calls).toHaveLength(1));
+		await page.getByRole('button', { name: '3', exact: true }).click();
+		await vi.waitFor(() => expect(calls).toHaveLength(2));
+		calls[1].release(reply(duel({ turn: 1, trap: [{ card: 3, afterExchange: null }] })));
+		// la relecture, partie avant le toucher, revient après, sans la carte 3
+		calls[0].release(reply(duel({ turn: 1 })));
+		await new Promise((r) => setTimeout(r, 100));
+		await expect
+			.element(page.getByRole('button', { name: '3', exact: true }))
+			.toHaveAttribute('aria-pressed', 'true');
+	});
+
+	it('après « Accepter », une vieille relecture de l’invitation ne la fait pas revenir', async () => {
+		const calls = heldServer();
+		board({
+			kind: 'invitation',
+			duelId: ID,
+			creatorFirstName: 'Léa',
+			expiresAt: new Date(Date.now() + 3_600_000).toISOString()
+		});
+		document.dispatchEvent(new Event('visibilitychange'));
+		await vi.waitFor(() => expect(calls).toHaveLength(1));
+		await page.getByRole('button', { name: 'Accepter' }).click();
+		await vi.waitFor(() => expect(calls).toHaveLength(2));
+		calls[1].release(reply(duel({ me: 1, opponentFirstName: 'Léa' })));
+		await expect.element(page.getByRole('heading', { name: /Léa réfléchit/ })).toBeVisible();
+		calls[0].release(
+			reply({
+				kind: 'invitation',
+				duelId: ID,
+				creatorFirstName: 'Léa',
+				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
+			})
+		);
+		await new Promise((r) => setTimeout(r, 100));
+		await expect.element(page.getByRole('heading', { name: /Léa réfléchit/ })).toBeVisible();
+	});
+
+	it('le créateur dont l’invitation a expiré : « Ce défi a expiré » et « Nouveau défi »', async () => {
+		server();
+		board(
+			duel({
+				status: 'waiting',
+				version: 0,
+				opponentFirstName: null,
+				deadline: null,
+				expiresAt: new Date(Date.now() - 1000).toISOString()
+			})
+		);
+		await expect.element(page.getByRole('heading', { name: 'Ce défi a expiré.' })).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'Nouveau défi' })).toBeVisible();
 	});
 });
 

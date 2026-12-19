@@ -14,6 +14,8 @@
 
 	let { data }: { data: PageData } = $props();
 
+	const UNAVAILABLE = 'Le serveur ne répond pas. Réessaie dans un instant.';
+
 	let sending = $state(false);
 
 	async function newChallenge() {
@@ -26,7 +28,9 @@
 				await goto(`/games/polonais-masque/duel/${body.duelId}`);
 				return;
 			}
-			toaster.error(body.error ?? 'Le serveur ne répond pas. Réessaie dans un instant.');
+			toaster.error(body.error ?? UNAVAILABLE);
+		} catch {
+			toaster.error(UNAVAILABLE);
 		} finally {
 			sending = false;
 		}
