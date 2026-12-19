@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot violation-de-donnees (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot aipd-dpia (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,9 +11,9 @@ _Mis à jour le 2026-12-19, après le lot violation-de-donnees (commit direct su
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran). ·
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1). ·
   **Prochaine action** : `docs/systeme/*.md` fini (`base-de-donnees-tables` est générée : pas
-  d'« En clair ») ; restent les 7 de `systeme/conformite/`
+  d'« En clair ») ; restent les 6 de `systeme/conformite/`
   (`grep -L '^## En clair' docs/systeme/conformite/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot violation-de-donnees (commit direct su
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-aipd`, `-violation`, `-utilitaires`, `-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1326,3 +1326,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   technique** : la capture d'un signalement exporté expire en **24 h**, plus en 7 jours.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
   replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot aipd-dpia — `conformite/aipd-dpia.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-aipd`, « go » de David. « En clair » : pourquoi l'analyse
+  d'impact est obligatoire (mineurs + suivi du niveau), brouillon v0.5 non signé ; les six
+  questions (données, lieux, durées, droits et consentement, protections, quatre risques) ; plan
+  d'action et validation ; la politique de confidentialité comme version courte pour les familles ;
+  gestes (David : relire, noter, signer ; revue à chaque nouveauté et tous les 3 ans ; Claude : ligne
+  d'historique quand la confidentialité change) ; décisions (Paris, mono-professeur, classements
+  d'école, pas de date de naissance, 30 jours glissants, le chat marque sans bloquer) ;
+  améliorations (T15, T14, T49, plan d'action, tuteur IA en pause et T13, T19, volume).
+- Capture : `aipd-protection-des-mineurs.webp` (`/legal/confidentialite`, sans compte, format
+  ordinateur, partie 5), regardée. Au téléphone la partie dépasse l'écran et l'en-tête collant
+  couvre son titre : format `ordi`.
+- Écart neuf : **T49** (analyse de risque du carnet de liaison et des invitations de cours
+  particulier absente de l'AIPD).
+- Confronté au code par la session : règle du consentement (tout sauf 1re/terminale, 30 jours,
+  dispense par l'âge en 2nde), purges (5 ans, 3 ans, 30 j, 60 j, signalements 90 j / 1 an),
+  suppression réservée aux élèves et 1 par 24 h, session 30 jours, marketplace et amitiés en
+  service, tuteur en pause (Groq inactif). Rien à corriger dans la partie technique.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
