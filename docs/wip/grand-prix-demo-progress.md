@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : chantier ouvert le 2026-12-19 ; phase 0 **proposée, pas validée** ; rien codé.
-- **Prochaine action** : tableau relu le 2026-12-19, phase 0 reposée au propre (§ Phase 0
-  corrigée) ; attendre la réponse de David, puis tests du simulateur.
-- **En attente de David** : validation de la phase 0 (les 6 points).
+- **État** : phase 0 **validée par David le 2026-12-19** (recommandations : erreur = ralentit
+  seulement ; arrêt sans confirmation, pas d'« Abandonner », chrono ×4 ; durées 1 min 30 /
+  2 min 30 / 4 min ; individuelle 8 élèves par défaut). Simulateur, module partagé et page codés.
+- **Prochaine action** : vérifier à l'écran (démo + vrai tableau), e2e de la démo, revue, PR.
+- **En attente de David** : rien.
 - **Pièges** : modèle = chantier `czar-demo` ([journal](../archive/czar-demo-progress.md), doc
   `docs/systeme/bataille-czar.md` § Démonstration sans élèves) : simulateur pur, son du tableau
   dans un module partagé, le vrai tableau ne change pas de comportement (rejouer
@@ -50,4 +51,9 @@ Où : `/dev/grand-prix-demo` (mise au point), rien en base, aucun compte d'élè
 
 ## Fait
 
-(rien encore)
+- `src/lib/grand-prix/demo.ts` (pur, 13 tests) : arrivées (écurie la moins remplie / couloir
+  libre, comme `grand_prix_join`), foulées selon l'issue, gagnant au temps de la longueur.
+- `src/lib/grand-prix/race-board-show.svelte.ts` (8 tests) : commentaire, compte à rebours,
+  galop, foule, son, fête — sortis du vrai tableau, communs avec la démo.
+- `RacePodium` : prop `actions` (« Rejouer » de la démo). Page `/dev/grand-prix-demo`, lien
+  dans `/dev`.
