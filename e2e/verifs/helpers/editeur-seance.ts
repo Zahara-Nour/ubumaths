@@ -8,8 +8,8 @@ import { expect, type Page } from '@playwright/test';
  *
  * Nuits des 2026-12-12, 13 et 14 : `Entrée` en fin de texte ne crée aucune ligne pendant
  * dix secondes (Chrome, Android), jamais reproduit seul, ni sous processeur ralenti. En cas
- * d'échec, le message dit l'état de l'éditeur (focus, sélection, dernière ligne) pour que la
- * nuit suivante montre pourquoi.
+ * d'échec, le message dit l'état de l'éditeur (focus, sélection, dernière ligne) et ce que
+ * sont devenus les derniers `Entrée` (`watchEnter`) pour que la nuit suivante montre pourquoi.
  */
 
 /** Éditeur du texte de la séance : le premier de la page. */
@@ -35,6 +35,43 @@ function editorState(el: Element): string {
 	});
 }
 
+/**
+ * Pose, une fois, des écouteurs qui notent ce que devient chaque `Entrée` dans l'éditeur
+ * (E107) : `keydown` empêché ou non (et par qui : avant ou après ProseMirror), puis
+ * `beforeinput` / `input` du navigateur. Lu par `enterTrace` pour le message d'échec.
+ */
+function watchEnter(el: Element): void {
+	const w = window as unknown as { __enterLog?: string[] };
+	if (w.__enterLog) return;
+	const log: string[] = [];
+	w.__enterLog = log;
+	const note = (line: string) => {
+		log.push(`${Math.round(performance.now())} ${line}`);
+		if (log.length > 40) log.shift();
+	};
+	// Capture sur la fenêtre : avant tout le monde ; bulle sur la fenêtre : après tout le monde
+	window.addEventListener(
+		'keydown',
+		(e) => {
+			if (e.key === 'Enter') note(`keydown(capture) empêché=${e.defaultPrevented}`);
+		},
+		true
+	);
+	window.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter') note(`keydown(fin) empêché=${e.defaultPrevented}`);
+	});
+	el.addEventListener('beforeinput', (e) => {
+		const ie = e as InputEvent;
+		note(`beforeinput ${ie.inputType}`);
+		setTimeout(() => note(`beforeinput ${ie.inputType} empêché=${ie.defaultPrevented}`));
+	});
+	el.addEventListener('input', (e) => note(`input ${(e as InputEvent).inputType}`));
+}
+
+function enterTrace(): string {
+	return ((window as unknown as { __enterLog?: string[] }).__enterLog ?? []).slice(-8).join(' | ');
+}
+
 /** Nouvelle ligne vide à la fin du texte de la séance. */
 export async function newLineAtEnd(page: Page): Promise<void> {
 	const editor = lessonEditor(page);
@@ -42,6 +79,7 @@ export async function newLineAtEnd(page: Page): Promise<void> {
 	// raccourcis « fin du document » et le clic ne la donnent pas sûrement). Le
 	// texte chargé peut être remis en place juste après l'ouverture : recommencer
 	// tant que la dernière ligne n'est pas une ligne vide.
+	await editor.evaluate(watchEnter);
 	await expect(async () => {
 		await editor.click();
 		await page.keyboard.press('ControlOrMeta+a');
@@ -55,6 +93,9 @@ export async function newLineAtEnd(page: Page): Promise<void> {
 			(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
 		);
 		const state = after ? '' : await editor.evaluate(editorState);
-		expect(after, `ligne vide à la fin après Entrée ; éditeur : ${state}`).toBe(true);
+		const trace = after ? '' : await page.evaluate(enterTrace);
+		expect(after, `ligne vide à la fin après Entrée ; éditeur : ${state} ; Entrée : ${trace}`).toBe(
+			true
+		);
 	}).toPass({ timeout: 10_000 });
 }
