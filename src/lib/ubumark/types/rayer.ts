@@ -3,7 +3,7 @@
  * =====================
  *
  * Grille de nombres à rayer (chantier `comptes-mere-ubu`, journal
- * `docs/wip/comptes-mere-ubu-progress.md`, outil n° 126). Au bout de chaque ligne et sous chaque
+ * `docs/archive/wip/comptes-mere-ubu-progress.md`, outil n° 126). Au bout de chaque ligne et sous chaque
  * colonne, un total ; l'élève raye des nombres jusqu'à ce que chaque ligne et chaque colonne,
  * sans ses cases rayées, donne son total.
  *
