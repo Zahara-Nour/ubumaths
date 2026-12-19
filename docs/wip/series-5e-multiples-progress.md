@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, migration de rangement prête._
+_Mis à jour le 2026-12-19, brouillons rangés en prod, relecture demandée._
 
-- **État** : PR du lot #4293 mergée ; 17 brouillons créés en prod (David) ; migration de rangement écrite, testée,
-  auditée, PR ouverte · **Prochaine action** : PR mergée → `db:migrate` par David, vérifier le rangement en prod, puis
-  relecture des brouillons dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge · **Pièges en
-  cours** : 0 chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-5e-multiples-rangement`,
-  `feat/series-5e-multiples-rangement`.
+- **État** : 17 brouillons créés et rangés en prod (vérifié) · **Prochaine action** : à la réponse de David sur la
+  relecture, `publier-lot` (simulation, puis `--publier` par David), puis fichier des séries (worktree
+  `series-5e-multiples-fichier`) · **En attente de David** : relecture des 17 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  aucun (worktrees du lot et du rangement retirés par `pr:merger`).
 
 ---
 
@@ -183,3 +183,7 @@ des seuls admin et prof).
     `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, à l'identique).
 - `security-auditor` : aucun finding bloquant (même gabarit que la migration des relatifs, 17 ids seulement, gardes
   tout ou rien, rollback gardé). Question d'accès : personne ne lit rien de neuf, personne ne perd d'accès.
+- #4297 mergée (16:02 UTC). `db push --dry-run` : notre migration et `20261219154814_questions_4_series_inverse` (session
+  4e, prête d'après son journal). `db:migrate` lancé par David : les deux appliquées. Vérifié en prod : 17 brouillons
+  rangés (multiples et diviseurs 11, tag 5-009 ; critères de divisibilité 6, tags 5-010 et 5-119). Seuls brouillons de
+  5e en prod : les nôtres.
