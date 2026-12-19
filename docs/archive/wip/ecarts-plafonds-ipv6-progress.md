@@ -1,19 +1,19 @@
 ---
 title: Lot d'écarts plafonds-ipv6 (L152)
 date: 2026-12-08
-status: PR ouverte
+status: archivé (fait, #4280)
 ---
 
 # Lot `plafonds-ipv6` : L152
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, avant toute PR._
+_Mis à jour le 2026-12-19, après #4280. Lot fini, journal archivé._
 
-- **État** : code, tests, doc et revues faits (aucun bloquant) ; PR ouverte, CI en cours.
-- **Prochaine action** : merge ; puis L152 « en attente de David (deploy:prod) » au registre et
-  dans « Attend David » de `ecarts-lots.md` ; inscrire au registre le compteur par /48 (revue).
-- **En attente de David** : `deploy:prod` après le merge.
+- **État** : #4280 mergée ; L152 en attente du `deploy:prod` (« Attend David » de
+  `ecarts-lots.md`). Reste de l'audit inscrit : L224, lot `plafonds-ipv6-2` (phase 0).
+- **Prochaine action** : aucune dans ce lot.
+- **En attente de David** : `deploy:prod`, puis une session barre L152.
 - **Pièges en cours** : l'adresse gardée comme preuve (consentement parental, suppression de
   compte) reste l'adresse exacte, ne pas y brancher l'utilitaire. Pas de migration.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6` · `fix/ecarts-plafonds-ipv6`.
