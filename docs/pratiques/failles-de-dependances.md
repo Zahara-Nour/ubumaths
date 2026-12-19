@@ -15,6 +15,54 @@ Pourquoi les 3 jours tiennent même devant un avis critique : une version piég�
 retirée en quelques heures, et une publication « de sécurité, urgente » est justement ce qu'un
 attaquant imite. L'urgence ne fait pas sauter la lecture.
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre s'appuie sur des centaines de bibliothèques écrites par d'autres (les « dépendances »).
+Quand une faille est découverte dans l'une d'elles, un avis de sécurité est publié, et la
+vérification de sécurité de la CI devient rouge : toutes les PR sont bloquées.
+
+Deux protections se heurtent alors. La CI exige qu'on corrige la faille ; mais Chiphre refuse
+d'installer toute version publiée depuis moins de 3 jours, parce qu'une version piégée est
+presque toujours repérée et retirée dans ce délai. Or le correctif est souvent tout neuf. Cette
+doc dit comment s'en sortir sans affaiblir ni l'une ni l'autre.
+
+Exemple : le 1er décembre 2026, une faille critique visait `cross-spawn`. Elle ne touchait que
+Windows, alors que le site tourne sous Linux : pas exploitable chez nous. L'avis a été mis de côté
+pour un jour, avec sa raison et sa date de fin, le temps que le correctif ait 3 jours ; les PR sont
+redevenues vertes, et le correctif est entré à son heure.
+
+### Comment s'en servir
+
+**Claude** : trier d'abord, en trois questions (le système visé est-il le nôtre ? le paquet sert-il
+le site ou seulement les outils ? une donnée d'élève ou de visiteur l'atteint-elle ?). Pas
+exploitable : mettre l'avis de côté, avec raison et date, dans une petite PR qui débloque les
+autres ; puis installer le correctif à la date dite. Exploitable : prévenir David avant d'agir.
+
+**David** : trancher quand la faille touche la prod, et relire les montées de version majeure que
+propose la PR automatique du lundi. Le reste se fait sans lui.
+
+### Les décisions et pourquoi
+
+- **Les 3 jours tiennent même devant un avis critique** : une publication « urgente, de
+  sécurité » est justement ce qu'un attaquant imite. L'urgence ne dispense pas de lire.
+- **On met de côté un avis précis, jamais tout un paquet**, et toujours avec une date de fin : une
+  exception sans date devient permanente sans que personne l'ait décidé.
+- **Si la faille est exploitable, se protéger d'abord sans version neuve** : couper la fonction
+  touchée, revenir à une version ancienne saine, ou recopier le correctif lu ligne à ligne.
+  Installer une version de moins de 3 jours reste le tout dernier recours, et seulement après en
+  avoir lu les changements.
+- **Une PR automatique chaque lundi** (tâche de nuit) relève les versions minimales des paquets
+  touchés et se merge seule, sauf montée majeure. Elle ne remplace pas le tri.
+
+### Ce qu'on pourrait améliorer
+
+- **Une exception datée ne s'efface pas seule** : rien n'alerte quand sa date est passée. Seule la
+  relecture du fichier la retrouve.
+- **Le tri reste à la main** : aucun outil ne dit d'avance si le code touché reçoit une donnée
+  d'élève.
+
 ## 1. Trier (5 minutes, avant tout changement)
 
 La faille est-elle **exploitable chez nous** ? Trois questions, réponses écrites dans la PR :
