@@ -1,0 +1,88 @@
+{
+	"migration": "supabase/migrations/20261219191146_questions_4_series_puissances_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7f0b4870-0309-40b9-8bf1-e47190d70733",
+			"title": "Carte : la définition d'une puissance",
+			"fichier": "01-C1-carte-definition.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "42101394-336a-4d4d-801a-33199ff38c33",
+			"title": "Cours : la définition d'une puissance, vrai ou faux",
+			"fichier": "02-C2-vrai-faux-definition.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "9a5c9d14-acc0-4fbf-9533-c0c600eca042",
+			"title": "Méthode : calculer une puissance, par où commencer ?",
+			"fichier": "03-M1-methode-calculer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "745b874b-7e47-4fde-b53a-5e4540d7d3ea",
+			"title": "Valeur et signe d'une puissance",
+			"fichier": "04-A1-valeur-signe.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "26faa0a5-18d1-485c-bd31-c2f95065b6a3",
+			"title": "Carte : les puissances de 10",
+			"fichier": "05-C3-carte-puissances-de-10.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "0139ff9d-22b8-444c-ac2e-9bbd3aed630b",
+			"title": "Cours : les puissances de 10, vrai ou faux",
+			"fichier": "06-C4-vrai-faux-puissances-de-10.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["4-015"]
+		},
+		{
+			"id": "383a034e-e2eb-4122-a70d-d4970d28d914",
+			"title": "Carte : multiplier des puissances",
+			"fichier": "07-C5-carte-multiplier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["4-016"]
+		},
+		{
+			"id": "9d851d5d-92c4-4d31-8fbf-679109fcc044",
+			"title": "Méthode : multiplier des puissances, que faire ?",
+			"fichier": "08-M2-methode-multiplier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["4-016"]
+		},
+		{
+			"id": "138995d7-cf57-45e8-8f16-d11dc2d45a2b",
+			"title": "Écrire un produit de puissances sous une seule puissance",
+			"fichier": "09-A2-une-seule-puissance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["4-016"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
