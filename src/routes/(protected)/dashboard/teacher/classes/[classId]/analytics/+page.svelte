@@ -75,7 +75,13 @@
 	}
 
 	function toggleAnonymized() {
-		if (!anonymized) numbers = projectionNumbers(data.students.map((s) => s.id));
+		if (!anonymized) {
+			numbers = projectionNumbers(data.students.map((s) => s.id));
+			// Le choix par défaut est le premier par ordre alphabétique : en projection, on
+			// passe au Galopin 1, sinon son numéro dirait qui est le premier de la liste
+			const first = sortByProjection(data.students, (s) => s.id, numbers)[0];
+			if (first) selectedStudentId = first.id;
+		}
 		anonymized = !anonymized;
 	}
 

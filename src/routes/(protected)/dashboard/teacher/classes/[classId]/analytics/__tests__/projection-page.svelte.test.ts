@@ -96,8 +96,9 @@ describe('Page analytique — mode projection (V298)', () => {
 		expect(gridRows()).toEqual([`${G} 1 : À remédier`, `${G} 2 : Acquise`]);
 		// L'export affiche les vrais noms : plus de bouton en projection
 		expect(document.querySelector('a[href="/dashboard/teacher/competences/export"]')).toBeNull();
-		// Liste « Choisir un Galopin » : Alice, choisie par défaut, est le numéro 2
-		await expect.element(page.getByRole('combobox').first()).toHaveTextContent(`${G} 2`);
+		// Liste « Choisir un Galopin » : passée au Galopin 1 (le choix par défaut, premier par
+		// ordre alphabétique, dirait sinon qui est Alice)
+		await expect.element(page.getByRole('combobox').first()).toHaveTextContent(`${G} 1`);
 
 		await userEvent.click(page.getByRole('button', { name: 'Voir' }));
 		await expect.element(page.getByRole('dialog')).toHaveTextContent(`${G} 1`);
