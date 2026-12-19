@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261219154914_questions_5_series_multiples_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "66a5e797-1693-4abc-838c-74cc1d4cc80a",
+			"title": "Cours : multiple, diviseur, divisible",
+			"fichier": "01-C1-cours-carte-multiple-diviseur.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "b1d0472c-b4cc-4c07-b379-6db1a48b393a",
+			"title": "Cours : vrai ou faux, multiple de ou diviseur de ?",
+			"fichier": "02-C2-vrai-faux-multiple-ou-diviseur.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "c05f73ee-4ac2-474c-8014-71db02d37ab6",
+			"title": "Méthode : savoir si un nombre en divise un autre",
+			"fichier": "03-M1-methode-savoir-si-un-nombre-divise.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "4f7df9fc-a725-4297-929c-1488fa04b724",
+			"title": "Méthode : prouver qu'un nombre n'est pas un multiple",
+			"fichier": "04-M2-methode-prouver-pas-multiple.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "cd896868-a7fa-4b15-85fc-55b569de6666",
+			"title": "Écrire un multiple comme un produit",
+			"fichier": "05-A1-ecrire-un-multiple-comme-produit.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "138cc6f8-0e40-41b5-af77-124f25a1895a",
+			"title": "Le multiple juste avant, le multiple juste après",
+			"fichier": "06-A2-multiple-juste-avant-juste-apres.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "8cf8128d-56c7-4430-85bf-3a11506cd1a2",
+			"title": "Méthode : les étapes pour écrire tous les diviseurs",
+			"fichier": "07-M3-methode-etapes-tous-les-diviseurs.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "967a9f5b-d319-4b36-bfdc-2a87ea099d2a",
+			"title": "Méthode : trouver un multiple commun",
+			"fichier": "08-M4-methode-trouver-multiple-commun.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "815f1426-2dd0-43b0-b095-0bbe145eb735",
+			"title": "Combien de diviseurs ?",
+			"fichier": "09-A3-combien-de-diviseurs.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "57519bba-20e1-4245-acdb-92d49ea396dd",
+			"title": "Problème : partager sans reste",
+			"fichier": "10-P1-probleme-partager-sans-reste.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "80eeb48a-6d66-479e-b8fe-c6da59baff27",
+			"title": "Problème : quand se retrouvent-ils ?",
+			"fichier": "11-P2-probleme-quand-se-retrouvent-ils.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "multiples et diviseurs",
+			"points": ["5-009"]
+		},
+		{
+			"id": "08b91440-6996-492b-85e8-1b0907b879ae",
+			"title": "Cours : critères de divisibilité par 3 et par 9",
+			"fichier": "12-C3-cours-carte-criteres-3-et-9.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-010"]
+		},
+		{
+			"id": "bf4f020c-d4d3-4315-9aa4-a4fd1a1abe67",
+			"title": "Cours : vrai ou faux sur les critères par 3 et par 9",
+			"fichier": "13-C4-vrai-faux-criteres-3-et-9.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-119"]
+		},
+		{
+			"id": "3dcfdeca-abc1-440d-9587-ade09ced94e2",
+			"title": "Méthode : quel critère de divisibilité regarder ?",
+			"fichier": "14-M5-methode-quel-critere-regarder.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-010"]
+		},
+		{
+			"id": "ed3523ac-d8a3-4f32-bdfd-6920dab08881",
+			"title": "Méthode : les étapes du critère par 3 ou par 9",
+			"fichier": "15-M6-methode-etapes-critere-3-ou-9.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-119"]
+		},
+		{
+			"id": "895f8f40-e30a-4693-85b0-38eba4cc9094",
+			"title": "Le chiffre manquant pour être divisible",
+			"fichier": "16-A4-chiffre-manquant-divisible.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-119"]
+		},
+		{
+			"id": "3d0ef077-13a4-4a7e-8f94-43619063317e",
+			"title": "Par quels nombres est-il divisible ?",
+			"fichier": "17-A5-par-quels-nombres-divisible.json",
+			"branche": "Arithmétique",
+			"notion": "Divisibilité",
+			"sousNotion": "critères de divisibilité",
+			"points": ["5-010"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
