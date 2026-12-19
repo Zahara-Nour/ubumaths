@@ -452,7 +452,9 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 	it('les fonctions de la base sont réservées au serveur', async () => {
 		for (const [nom, cl] of [
 			['Léa', lea],
-			['prof', prof]
+			['prof', prof],
+			['admin', admin],
+			['anon', anon]
 		] as const) {
 			const settle = await cl.rpc('polonais_duels_settle', { p_duel_ids: [duelId] });
 			expect(settle.error?.code, `${nom} settle`).toBe('42501');
@@ -499,8 +501,65 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 		const tard = await service
 			.from('polonais_duel_players')
 			.insert({ duel_id: duelId, player: 1, student_id: spectateurId });
-		expect(tard.error).not.toBeNull();
-		await service.from('polonais_duels').delete().eq('id', expiree);
+		expect(tard.error?.message).toContain('polonais_invitation_closed');
+		// Invitation sans créateur (créateur effacé entre-temps) : personne ne la rejoint seul
+		const orpheline = await partie(ecoleId);
+		const seul = await joueur(orpheline, 1, tomId);
+		expect(seul.error?.message).toContain('polonais_invitation_closed');
+		// Partie inconnue : même message, sans dire si elle existe
+		const inconnue = await joueur('00000000-0000-4000-8000-000000000000', 1, tomId);
+		expect(inconnue.error?.message).toContain('polonais_invitation_closed');
+		await service.from('polonais_duels').delete().in('id', [expiree, orpheline]);
+	});
+
+	it('rejoindre démarre la partie, dans la même transaction', async () => {
+		const a = (await eleve(ecoleId)).id;
+		const b = (await eleve(ecoleId)).id;
+		const id = await partie(ecoleId);
+		expect((await joueur(id, 0, a)).error).toBeNull();
+		expect((await lire(id)).status).toBe('waiting');
+		expect((await joueur(id, 1, b)).error).toBeNull();
+		const d = await lire(id);
+		expect(d.status).toBe('playing');
+		expect(d.started_at).not.toBeNull();
+		expect(d.last_move_at).not.toBeNull();
+		expect(d.version).toBe(1);
+		await service.from('polonais_duels').delete().eq('id', id);
+		await service.from('profiles').delete().in('id', [a, b]);
+	});
+
+	it('élève, partie, place et école ne changent plus, même par le serveur', async () => {
+		const changements: [string, PromiseLike<{ error: { message: string } | null }>][] = [
+			[
+				'élève',
+				service
+					.from('polonais_duel_players')
+					.update({ student_id: spectateurId })
+					.eq('duel_id', duelId)
+					.eq('player', 1)
+			],
+			[
+				'place',
+				service
+					.from('polonais_duel_players')
+					.update({ player: 1 })
+					.eq('duel_id', duelId)
+					.eq('player', 0)
+			],
+			['école', service.from('polonais_duels').update({ school_id: autreEcoleId }).eq('id', duelId)]
+		];
+		for (const [nom, requete] of changements) {
+			const { error } = await requete;
+			expect(error?.message, nom).toContain('polonais_identity_frozen');
+		}
+		// Témoin : la trappe, elle, se modifie
+		const trappe = await service
+			.from('polonais_duel_players')
+			.update({ trap: [{ card: 97, afterExchange: null }] })
+			.eq('duel_id', duelId)
+			.eq('player', 1)
+			.select('player');
+		expect(trappe.data).toHaveLength(1);
 	});
 
 	it('une seule invitation ouverte à la fois par élève (D13)', async () => {
@@ -550,50 +609,130 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 		await service.from('profiles').delete().in('id', adversaires);
 	});
 
+	it('quatre invitations rejointes en même temps : trois passent, pas quatre (D13)', async () => {
+		const joueurB = (await eleve(ecoleId)).id;
+		const createurs = [
+			(await eleve(ecoleId)).id,
+			(await eleve(ecoleId)).id,
+			(await eleve(ecoleId)).id,
+			(await eleve(ecoleId)).id
+		];
+		const invitations: string[] = [];
+		for (const c of createurs) {
+			const id = await partie(ecoleId);
+			expect((await joueur(id, 0, c)).error).toBeNull();
+			invitations.push(id);
+		}
+		const resultats = await Promise.all(invitations.map((id) => joueur(id, 1, joueurB)));
+		const refus = resultats.filter((r) => r.error);
+		expect(refus).toHaveLength(1);
+		expect(refus[0].error?.message).toContain('polonais_too_many_duels');
+		const enCours = await service
+			.from('polonais_duels')
+			.select('id')
+			.in('id', invitations)
+			.eq('status', 'playing');
+		expect(enCours.data).toHaveLength(3);
+		await service.from('polonais_duels').delete().in('id', invitations);
+		await service
+			.from('profiles')
+			.delete()
+			.in('id', [joueurB, ...createurs]);
+	});
+
+	it('le créateur déjà à 3 parties en cours : personne ne rejoint son invitation (D13)', async () => {
+		const createur = (await eleve(ecoleId)).id;
+		const invite = (await eleve(ecoleId)).id;
+		const autres = [
+			(await eleve(ecoleId)).id,
+			(await eleve(ecoleId)).id,
+			(await eleve(ecoleId)).id
+		];
+		// Il ouvre son invitation, puis rejoint trois parties d'autres élèves
+		const invitation = await partie(ecoleId);
+		expect((await joueur(invitation, 0, createur)).error).toBeNull();
+		const parties: string[] = [];
+		for (const autre of autres) parties.push(await partieEnCours(autre, createur));
+		const { error } = await joueur(invitation, 1, invite);
+		expect(error?.code).toBe('23P01');
+		expect(error?.message).toContain('polonais_too_many_duels');
+		expect((await lire(invitation)).status).toBe('waiting');
+		await service
+			.from('polonais_duels')
+			.delete()
+			.in('id', [invitation, ...parties]);
+		await service
+			.from('profiles')
+			.delete()
+			.in('id', [createur, invite, ...autres]);
+	});
+
 	// ===========================================================================
 	// 7. Délai de 5 minutes (D12)
 	// ===========================================================================
 
-	it('sans coup depuis 5 min, la partie est finie et l’autre gagne', async () => {
+	it('sans coup depuis 5 min, la partie est finie et gagne celui qui ne devait pas jouer', async () => {
+		// [phase, tour, gagnant attendu] : en réponse, c'est l'autre que le
+		// questionneur qui doit jouer ; sinon, le questionneur (referee.ts).
+		const cas: ['asking' | 'answering' | 'trapping', 0 | 1, 0 | 1][] = [
+			['asking', 0, 1],
+			['asking', 1, 0],
+			['answering', 0, 0],
+			['answering', 1, 1],
+			['trapping', 0, 1],
+			['trapping', 1, 0]
+		];
+		const eleves: string[] = [];
+		const ids: string[] = [];
+		for (const [phase, turn] of cas) {
+			const a = (await eleve(ecoleId)).id;
+			const b = (await eleve(ecoleId)).id;
+			eleves.push(a, b);
+			const id = await partieEnCours(a, b);
+			ids.push(id);
+			await dernierCoup(id, 6, {
+				phase,
+				turn,
+				pending_question: phase === 'answering' ? { kind: 'even' } : null
+			});
+		}
+		// Partie encore vivante : 4 min
 		const a = (await eleve(ecoleId)).id;
 		const b = (await eleve(ecoleId)).id;
-		// Au tour de 0 de poser une question : 0 ne joue pas, 1 gagne
-		const poser = await partieEnCours(a, b);
-		// Phase de réponse : c'est 1 qui doit répondre, il ne le fait pas, 0 gagne
-		const repondre = await partieEnCours(a, b);
-		// Partie encore vivante : 4 min
+		eleves.push(a, b);
 		const vivante = await partieEnCours(a, b);
-		await dernierCoup(poser, 6);
-		await dernierCoup(repondre, 7, { phase: 'answering', pending_question: { kind: 'even' } });
 		await dernierCoup(vivante, 4);
 
 		const { data, error } = await service.rpc('polonais_duels_settle', {
-			p_duel_ids: [poser, repondre, vivante]
+			p_duel_ids: [...ids, vivante]
 		});
 		expect(error).toBeNull();
-		expect(data).toBe(2);
+		expect(data).toBe(cas.length);
 
-		const p = await lire(poser);
-		expect(p).toMatchObject({
-			status: 'finished',
-			phase: 'finished',
-			winner: 1,
-			end_reason: 'timeout'
-		});
-		expect(p.pending_question).toBeNull();
-		expect(new Date(p.finished_at as string).getTime()).toBe(
-			new Date(p.last_move_at as string).getTime() + 5 * 60_000
-		);
-		const r = await lire(repondre);
-		expect(r).toMatchObject({ status: 'finished', winner: 0, end_reason: 'timeout' });
-		expect(r.pending_question).toBeNull();
+		for (const [i, [phase, turn, gagnant]] of cas.entries()) {
+			const d = await lire(ids[i]);
+			const nom = `${phase}, tour ${turn}`;
+			expect(d, nom).toMatchObject({
+				status: 'finished',
+				phase: 'finished',
+				winner: gagnant,
+				end_reason: 'timeout'
+			});
+			expect(d.pending_question, nom).toBeNull();
+			expect(new Date(d.finished_at as string).getTime(), nom).toBe(
+				new Date(d.last_move_at as string).getTime() + 5 * 60_000
+			);
+		}
 		expect((await lire(vivante)).status).toBe('playing');
 
 		// Rejouée, elle ne change rien
-		expect((await service.rpc('polonais_duels_settle', { p_duel_ids: [poser] })).data).toBe(0);
+		expect((await service.rpc('polonais_duels_settle', { p_duel_ids: ids })).data).toBe(0);
 
-		await service.from('polonais_duels').delete().in('id', [poser, repondre, vivante]);
-		await service.from('profiles').delete().in('id', [a, b]);
+		await service
+			.from('polonais_duels')
+			.delete()
+			.in('id', [...ids, vivante]);
+		await service.from('profiles').delete().in('id', eleves);
 	});
 
 	// ===========================================================================
@@ -679,6 +818,26 @@ describe('Polonais masqué : la base du duel et son canal privé', { timeout: 12
 			.from('polonais_duel_players')
 			.insert({ duel_id: duelId, player: 2, student_id: spectateurId });
 		expect(joueur2.error?.code).toBe('23514');
+	});
+
+	it('effacer le compte d’un joueur emporte sa ligne et sa trappe (RGPD)', async () => {
+		const a = await eleve(ecoleId);
+		const b = (await eleve(ecoleId)).id;
+		const id = await partieEnCours(a.id, b);
+		await service
+			.from('polonais_duel_players')
+			.update({ trap: [{ card: 3, afterExchange: null }] })
+			.eq('duel_id', id)
+			.eq('player', 0);
+		const { error } = await service.auth.admin.deleteUser(a.id);
+		expect(error).toBeNull();
+		const restes = await service
+			.from('polonais_duel_players')
+			.select('player, student_id')
+			.eq('duel_id', id);
+		expect(restes.data).toEqual([{ player: 1, student_id: b }]);
+		await service.from('polonais_duels').delete().eq('id', id);
+		await service.from('profiles').delete().eq('id', b);
 	});
 
 	it('supprimer la partie emporte joueurs et Polonais', async () => {

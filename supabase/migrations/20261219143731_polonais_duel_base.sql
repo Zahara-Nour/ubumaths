@@ -33,9 +33,13 @@
 --   · la partie attend son second joueur et l'invitation n'a pas expiré
 --     (`polonais_invitation_closed`) ;
 --   · le créateur n'a pas déjà une invitation ouverte (`polonais_one_invitation`,
---     D13) et l'élève n'a pas déjà 3 parties en cours (`polonais_too_many_duels`,
---     D13). Avant de compter, les parties de l'élève sans coup depuis 5 minutes
---     sont terminées (D12). Verrou consultatif par élève.
+--     D13), et ni l'élève ni, quand il rejoint, le créateur n'ont déjà 3 parties
+--     en cours (`polonais_too_many_duels`, D13). Avant de compter, leurs parties
+--     sans coup depuis 5 minutes sont terminées (D12). Verrou consultatif par
+--     élève, pris dans l'ordre des identifiants.
+--   L'arrivée du joueur 1 démarre la partie dans la même transaction
+--   (`polonais_duel_start_on_join`). Élève, partie, place et école ne changent
+--   plus ensuite (`polonais_duel_identity_frozen`, même pour le serveur).
 --   Messages sans accent : PostgREST rend le code à coup sûr.
 --
 -- ── DÉLAI DE 5 MINUTES (D12) ─────────────────────────────────────────────────
@@ -62,6 +66,11 @@
 --   begin;
 --   drop policy if exists "polonais_realtime_receive" on realtime.messages;
 --   drop function if exists public.polonais_duels_purge();
+--   drop trigger if exists polonais_duel_identity_frozen on public.polonais_duels;
+--   drop trigger if exists polonais_duel_identity_frozen on public.polonais_duel_players;
+--   drop function if exists public.polonais_duel_identity_frozen();
+--   drop trigger if exists polonais_duel_start_on_join on public.polonais_duel_players;
+--   drop function if exists public.polonais_duel_start_on_join();
 --   drop trigger if exists polonais_duel_player_guard on public.polonais_duel_players;
 --   drop function if exists public.polonais_duel_player_guard();
 --   drop function if exists public.polonais_duels_settle(uuid[]);
@@ -250,6 +259,15 @@ as $$
 declare
 	v_count integer;
 begin
+	-- Verrous pris dans l'ordre des identifiants : deux appels concurrents ne
+	-- s'attendent pas l'un l'autre en croix.
+	perform 1 from public.polonais_duels d
+	where d.id = any (p_duel_ids)
+		and d.status = 'playing'
+		and d.last_move_at + interval '5 minutes' < clock_timestamp()
+	order by d.id
+	for update;
+
 	update public.polonais_duels d
 	set status = 'finished',
 		phase = 'finished',
@@ -285,29 +303,44 @@ declare
 	v_duel public.polonais_duels%rowtype;
 	v_role text;
 	v_school uuid;
+	v_creator uuid;
+	v_counted uuid[];
+	v_student uuid;
 	v_mine uuid[];
 begin
-	perform pg_advisory_xact_lock(hashtextextended('polonais:' || new.student_id::text, 0));
+	select * into v_duel from public.polonais_duels d where d.id = new.duel_id for update;
+	-- Partie absente ou fermée : un seul message (l'API ne dit pas si elle existe)
+	if not found or v_duel.status <> 'waiting' or v_duel.expires_at <= clock_timestamp() then
+		raise exception 'polonais_invitation_closed' using errcode = '23514';
+	end if;
 
 	select p.role::text, p.school_id into v_role, v_school
 	from public.profiles p where p.id = new.student_id;
 	if v_role is distinct from 'student' then
 		raise exception 'polonais_not_student' using errcode = '23514';
 	end if;
-
-	select * into v_duel from public.polonais_duels d where d.id = new.duel_id for update;
 	if v_school is null or v_school is distinct from v_duel.school_id then
 		raise exception 'polonais_other_school' using errcode = '23514';
 	end if;
-	if v_duel.status <> 'waiting' or v_duel.expires_at <= clock_timestamp() then
-		raise exception 'polonais_invitation_closed' using errcode = '23514';
+
+	if new.player = 1 then
+		select p.student_id into v_creator
+		from public.polonais_duel_players p where p.duel_id = new.duel_id and p.player = 0;
+		if v_creator is null then
+			raise exception 'polonais_invitation_closed' using errcode = '23514';
+		end if;
+		-- Rejoindre démarre la partie : le créateur compte aussi (D13)
+		v_counted := array[new.student_id, v_creator];
+	else
+		v_counted := array[new.student_id];
 	end if;
 
-	-- Les parties de l'élève : celles sans coup depuis 5 minutes ne comptent plus
-	select coalesce(array_agg(p.duel_id), '{}') into v_mine
-	from public.polonais_duel_players p where p.student_id = new.student_id;
-	perform public.polonais_duels_settle(v_mine);
+	-- Verrous consultatifs par élève, dans l'ordre : pas d'attente en croix
+	for v_student in select unnest(v_counted) order by 1 loop
+		perform pg_advisory_xact_lock(hashtextextended('polonais:' || v_student::text, 0));
+	end loop;
 
+	-- Une seule invitation ouverte à la fois (D13)
 	if new.player = 0 and exists (
 		select 1 from public.polonais_duels d
 		join public.polonais_duel_players p on p.duel_id = d.id and p.player = 0
@@ -318,25 +351,96 @@ begin
 		raise exception 'polonais_one_invitation' using errcode = '23P01';
 	end if;
 
-	if (
-		select count(*) from public.polonais_duels d
-		where d.id = any (v_mine) and d.status = 'playing'
-	) >= 3 then
-		raise exception 'polonais_too_many_duels' using errcode = '23P01';
-	end if;
+	-- Au plus 3 parties en cours, pour chacun des élèves comptés (D13) ; les
+	-- parties sans coup depuis 5 minutes sont d'abord terminées (D12).
+	foreach v_student in array v_counted loop
+		select coalesce(array_agg(p.duel_id), '{}') into v_mine
+		from public.polonais_duel_players p where p.student_id = v_student;
+		perform public.polonais_duels_settle(v_mine);
+		if (
+			select count(*) from public.polonais_duels d
+			where d.id = any (v_mine) and d.status = 'playing'
+		) >= 3 then
+			raise exception 'polonais_too_many_duels' using errcode = '23P01';
+		end if;
+	end loop;
 
 	return new;
 end;
 $$;
 
 comment on function public.polonais_duel_player_guard() is
-	'Le Polonais masqué : un joueur n''entre que s''il est élève, de l''école de la partie (ADR 0002), dans une invitation ouverte, sans autre invitation ouverte s''il crée, et avec moins de 3 parties en cours (D13).';
+	'Le Polonais masqué : un joueur n''entre que s''il est élève, de l''école de la partie (ADR 0002), dans une invitation ouverte (et, pour le joueur 1, dont le créateur est là), sans autre invitation ouverte s''il crée, et si ni lui ni, quand il rejoint, le créateur n''ont déjà 3 parties en cours (D13).';
 
 revoke all on function public.polonais_duel_player_guard() from public, anon, authenticated;
 
 create trigger polonais_duel_player_guard
 	before insert on public.polonais_duel_players
 	for each row execute function public.polonais_duel_player_guard();
+
+-- Rejoindre démarre la partie, dans la même transaction : jamais de partie à
+-- deux joueurs encore « en attente », que la limite de 3 ne compterait pas.
+create function public.polonais_duel_start_on_join()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+	if new.player = 1 then
+		update public.polonais_duels
+		set status = 'playing',
+			started_at = clock_timestamp(),
+			last_move_at = clock_timestamp(),
+			version = version + 1
+		where id = new.duel_id and status = 'waiting';
+	end if;
+	return null;
+end;
+$$;
+
+comment on function public.polonais_duel_start_on_join() is
+	'Le Polonais masqué : l''arrivée du joueur 1 fait passer la partie « en cours » dans la même transaction (D13 tenue même en cas d''invitations rejointes en même temps).';
+
+revoke all on function public.polonais_duel_start_on_join() from public, anon, authenticated;
+
+create trigger polonais_duel_start_on_join
+	after insert on public.polonais_duel_players
+	for each row execute function public.polonais_duel_start_on_join();
+
+-- Qui joue, dans quelle partie, de quelle école : fixé une fois pour toutes.
+-- La garde ne regarde que l'insertion ; même le serveur ne contourne pas
+-- l'école par une mise à jour.
+create function public.polonais_duel_identity_frozen()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+	if tg_table_name = 'polonais_duel_players' then
+		if new.duel_id is distinct from old.duel_id
+			or new.player is distinct from old.player
+			or new.student_id is distinct from old.student_id then
+			raise exception 'polonais_identity_frozen' using errcode = '23514';
+		end if;
+	elsif new.school_id is distinct from old.school_id then
+		raise exception 'polonais_identity_frozen' using errcode = '23514';
+	end if;
+	return new;
+end;
+$$;
+
+comment on function public.polonais_duel_identity_frozen() is
+	'Le Polonais masqué : une ligne de joueur ne change ni de partie, ni de place, ni d''élève ; une partie ne change pas d''école.';
+
+revoke all on function public.polonais_duel_identity_frozen() from public, anon, authenticated;
+
+create trigger polonais_duel_identity_frozen
+	before update on public.polonais_duel_players
+	for each row execute function public.polonais_duel_identity_frozen();
+
+create trigger polonais_duel_identity_frozen
+	before update on public.polonais_duels
+	for each row execute function public.polonais_duel_identity_frozen();
 
 -- ============================================================================
 -- 7. Effacement (D15)
