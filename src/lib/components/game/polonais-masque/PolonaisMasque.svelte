@@ -293,10 +293,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		<p class="text-muted-foreground">Chargement de la partie…</p>
 	{:else if game === null || level === null}
 		<section class="space-y-4" aria-labelledby="choix-adversaire">
-			<h2 id="choix-adversaire" class="text-xl font-semibold" tabindex="-1">
-				Choisis ton adversaire
-			</h2>
-			<div class="flex flex-wrap gap-2" role="group" aria-label="Tes cartes">
+			<h2 id="choix-cartes" class="text-xl font-semibold">Choisis tes cartes</h2>
+			<div class="flex flex-wrap gap-2" role="group" aria-labelledby="choix-cartes">
 				{#each PACK_IDS as id (id)}
 					<Button
 						variant={packChoice === id ? 'default' : 'outline'}
@@ -305,6 +303,9 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					>
 				{/each}
 			</div>
+			<h2 id="choix-adversaire" class="pt-2 text-xl font-semibold" tabindex="-1">
+				Choisis ton adversaire
+			</h2>
 			<div class="grid gap-4 sm:grid-cols-2">
 				{#each LEVELS as choice (choice.value)}
 					<button
@@ -327,7 +328,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 				<p>
 					Ton Polonais :
 					<strong
-						class="ml-1 rounded bg-primary px-2 py-0.5 text-lg text-primary-foreground tabular-nums"
+						class="ml-1 inline-flex items-center rounded bg-primary px-2 py-1 align-middle text-lg text-primary-foreground tabular-nums"
 						><CardFace pack={game.pack} card={game.secrets[STUDENT]} /></strong
 					>
 				</p>
