@@ -216,3 +216,5 @@ A3.
 inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cases avec erreurs prévues, toujours
   publiés). Migration `20261219154814_questions_4_series_inverse_rangement_tags.sql` : test vert avec
   (893), 4 échecs sans.
+- 2026-12-19 : `security-auditor` : aucun finding bloquant (12 ids seuls, aucun objet de sécurité, gardes mesurées en
+  prod, seule migration en attente). PR de rangement ouverte.
