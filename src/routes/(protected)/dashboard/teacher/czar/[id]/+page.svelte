@@ -5,11 +5,14 @@
 	Czar, sa barre de vie et le sablier, mis à jour par les annonces du serveur
 	(canal privé). À la fin : victoire ou ce qui manquait, puis questions
 	difficiles. Jamais un prénom, jamais une erreur montrée. Phase 0 de la PR 4
-	validée par David le 2026-12-13 (docs/wip/boss-progress.md).
+	validée par David le 2026-12-13 (docs/wip/boss-progress.md). Ambiance sonore
+	(tambours, coups, tonnerre, tic-tac, fanfare ou ricanement) : czar-sounds.ts,
+	czar-audio.ts ; même réglage « Son » que le Grand Prix (docs/archive/czar-son-progress.md).
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { Volume2, VolumeX } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -29,6 +32,14 @@
 		type Boom
 	} from '#lib/czar/display.ts';
 	import { openCzarChannel } from '#lib/czar/czar-channel.ts';
+	import { createCzarAudio, type CzarAudio } from '#lib/czar/czar-audio.ts';
+	import { ambienceOf, createCzarSoundDirector } from '#lib/czar/czar-sounds.ts';
+	// Un seul réglage « Son » pour les deux jeux du tableau (phase 0 du 2026-12-19)
+	import {
+		browserStorage,
+		readSoundEnabled,
+		writeSoundEnabled
+	} from '#lib/grand-prix/race-sounds.ts';
 	import { CZAR_GRACE_SECONDS, type CzarResult } from '#lib/czar/rules.ts';
 	import type { CzarBoard } from '#lib/server/czar/battle.ts';
 	import type { PageData } from './$types';
@@ -41,6 +52,9 @@
 	const BOOM_MS = 900;
 	/** Coups montrés en même temps, au plus (toute une classe qui répond juste) */
 	const MAX_BOOMS = 12;
+	/** Fin constatée par la relecture : elle ne sonne que si elle vient d'arriver */
+	const RECENT_FINISH_MS = 15_000;
+	const soundDirector = createCzarSoundDirector();
 
 	let { data }: { data: PageData } = $props();
 
@@ -65,6 +79,9 @@
 	/** Fin du sablier déjà relue (une fois par seconde au plus) */
 	let lastEndRefresh = 0;
 	let boardElement = $state<HTMLElement>();
+	/** Son du tableau : actif par défaut, réglage retenu (localStorage) */
+	let soundEnabled = $state(true);
+	let audio: CzarAudio | null = null;
 	/** Minuteurs d'animation, annulés au démontage */
 	const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -105,7 +122,10 @@
 		board.endsAt = endsAt;
 		board.startedAt = new Date().toISOString();
 		line = CZAR_LINES.start;
+		// « 3 » tout de suite : le fond ne démarre pas avant le compte à rebours
+		countdown = COUNTDOWN[0];
 		playCountdown();
+		audio?.play(soundDirector.start());
 	}
 
 	function onHit(hp: number) {
@@ -113,6 +133,7 @@
 		// Annonces dans le désordre : les PV ne remontent jamais
 		if (hp >= board.hp) return;
 		const said = lineAfterHit(board.hp, hp, board.maxHp, Math.random());
+		const before = board.hp;
 		board.hp = hp;
 		if (said) line = said;
 		shake += 1;
@@ -123,6 +144,8 @@
 			star: Math.random() < 0.5
 		};
 		booms = [...booms, boom].slice(-MAX_BOOMS);
+		audio?.play(soundDirector.hit(boom.star, Date.now()));
+		audio?.play(soundDirector.threshold(before, hp, board.maxHp));
 		later(() => (booms = booms.filter((b) => b.id !== boom.id)), BOOM_MS);
 	}
 
@@ -135,8 +158,20 @@
 		countdown = null;
 		confirming = null;
 		booms = [];
+		soundFinish(result);
 		// Heure de fin du serveur (durée de la victoire) : l'horloge du PC projeté peut dériver
 		refresh().catch(() => {});
+	}
+
+	/** Fin de la bataille : les sons en attente (compte à rebours) se taisent, puis la fin sonne */
+	function soundFinish(result: CzarResult) {
+		audio?.cancelPending();
+		audio?.play(soundDirector.finish(result));
+	}
+
+	/** Fin toute récente : une page rouverte longtemps après la fin ne ricane pas */
+	function justFinished(finishedAt: string | null): boolean {
+		return finishedAt !== null && Date.now() - Date.parse(finishedAt) < RECENT_FINISH_MS;
 	}
 
 	/** Relit la bataille (page revenue au premier plan, annonce perdue, sablier vide) */
@@ -157,6 +192,9 @@
 		if (CZAR_STATUS_RANK[fresh.status] < CZAR_STATUS_RANK[board.status]) return;
 		const startedHere = board.status === 'lobby' && fresh.status === 'running';
 		const wasFurious = board.status === 'running' ? isFurious(board.hp, board.maxHp) : null;
+		// Sablier vide : la relecture termine la bataille, sans forcément d'annonce
+		const finishedHere = board.status === 'running' && fresh.status === 'finished';
+		const hpBefore = board.status === 'running' ? board.hp : null;
 		board = {
 			...fresh,
 			fighterCount: Math.max(fresh.fighterCount, board.fighterCount),
@@ -169,6 +207,16 @@
 		if (startedHere) line = CZAR_LINES.start;
 		// Seuil des 25 % franchi pendant une annonce perdue : la phrase suit quand même
 		else if (wasFurious === false && isFurious(board.hp, board.maxHp)) line = CZAR_LINES.furious;
+		if (finishedHere && board.result && justFinished(board.finishedAt)) soundFinish(board.result);
+		else if (
+			board.status === 'running' &&
+			hpBefore !== null &&
+			board.hp !== null &&
+			board.maxHp !== null &&
+			board.hp < hpBefore
+		) {
+			audio?.play(soundDirector.threshold(hpBefore, board.hp, board.maxHp));
+		}
 	}
 
 	async function post(path: string, method: 'POST' | 'DELETE' = 'POST'): Promise<unknown> {
@@ -187,7 +235,15 @@
 		}
 	}
 
+	function toggleSound() {
+		soundEnabled = !soundEnabled;
+		writeSoundEnabled(browserStorage(), soundEnabled);
+		audio?.unlock();
+		audio?.setEnabled(soundEnabled);
+	}
+
 	async function start() {
+		audio?.unlock();
 		const body = await post('/start');
 		if (
 			body &&
@@ -235,6 +291,10 @@
 
 	function tick() {
 		now = Date.now();
+		// Tic-tac des dernières secondes, après le compte à rebours
+		if (board.status === 'running' && board.endsAt && countdown === null && !abandoned) {
+			audio?.play(soundDirector.clock(secondsLeft(board.endsAt, now)));
+		}
 		// Sablier vide : le serveur termine la bataille à la relecture (+ 2 s de tolérance)
 		if (
 			board.status === 'running' &&
@@ -247,11 +307,39 @@
 		}
 	}
 
+	function onFighterJoined(count: number) {
+		if (count > board.fighterCount) audio?.play(soundDirector.joined(Date.now()));
+		board.fighterCount = Math.max(board.fighterCount, count);
+	}
+
+	// Fond de vent et de tambours : pendant la bataille, sur le champ de bataille
+	const ambience = $derived(
+		abandoned || view !== 'battle'
+			? 'off'
+			: ambienceOf(board.status, board.hp, board.maxHp, countdown)
+	);
+	$effect(() => {
+		const value = ambience;
+		audio?.setAmbience(value);
+	});
+	// Bataille abandonnée pendant le compte à rebours : les sons en attente se taisent
+	$effect(() => {
+		if (abandoned) audio?.cancelPending();
+	});
+
 	onMount(() => {
+		soundEnabled = readSoundEnabled(browserStorage());
+		audio = createCzarAudio();
+		audio.setEnabled(soundEnabled);
+		audio.setAmbience(ambience);
+		// Page rechargée en pleine bataille : le premier clic, quel qu'il soit, rend le son
+		const unlockAudio = () => audio?.unlock();
+		window.addEventListener('pointerdown', unlockAudio);
+		window.addEventListener('keydown', unlockAudio);
 		let leave: (() => void) | null = null;
 		let closed = false;
 		openCzarChannel(page.data.supabase, data.userId, board.battleId, {
-			fighter_joined: (p) => (board.fighterCount = Math.max(board.fighterCount, p.fighterCount)),
+			fighter_joined: (p) => onFighterJoined(p.fighterCount),
 			started: (p) => applyStart(p.maxHp, p.endsAt),
 			hit: (p) => onHit(p.hp),
 			finished: (p) => applyFinish(p.result, p.hp),
@@ -288,6 +376,10 @@
 			timers.clear();
 			document.removeEventListener('visibilitychange', onVisible);
 			window.removeEventListener('online', onOnline);
+			window.removeEventListener('pointerdown', unlockAudio);
+			window.removeEventListener('keydown', unlockAudio);
+			audio?.dispose();
+			audio = null;
 		};
 	});
 </script>
@@ -308,6 +400,18 @@
 				{/if}
 			</span>
 		</h1>
+		<Button
+			variant="outline"
+			aria-pressed={soundEnabled}
+			title={soundEnabled ? 'Couper le son' : 'Activer le son'}
+			onclick={toggleSound}
+		>
+			{#if soundEnabled}
+				<Volume2 class="size-4" aria-hidden="true" /> Son
+			{:else}
+				<VolumeX class="size-4" aria-hidden="true" /> Son coupé
+			{/if}
+		</Button>
 		<Button variant="outline" onclick={toggleFullscreen}>Plein écran</Button>
 		{#if board.status === 'running'}
 			{#if confirming === 'stop'}

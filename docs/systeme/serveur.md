@@ -21,6 +21,159 @@ verifie: 2026-12-09
 >
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Le **serveur**, c'est la partie de Chiphre qui tourne chez Vercel et pas dans le navigateur : il
+reçoit chaque demande (ouvrir une page, enregistrer une réponse, acheter un avatar), vérifie
+qu'elle est permise, va chercher ou écrire dans la base, et répond. Il compte environ **360
+guichets** (une adresse sous `/api/` chacun) et une soixantaine de pages qui reçoivent des
+formulaires. Tout ce que ces guichets ont en commun vit au même endroit, pour que chacun suive les
+mêmes règles.
+
+**Avant même le guichet, chaque demande passe une série de contrôles**, dans cet ordre :
+
+- si le site est **en maintenance**, tout le monde reçoit une page d'attente (la spirale de π), sauf
+  David qui a la clé de passage ;
+- on **reconnaît la personne connectée** ; si la base ou le serveur des comptes ne répond pas, on
+  affiche « Le serveur est lent » au lieu de la déconnecter ;
+- les **anciennes adresses** sont redirigées vers les nouvelles ;
+- un compte **pas encore approuvé** n'a accès à aucun guichet et ne peut rien envoyer (il garde
+  la déconnexion, l'export et la suppression de son compte) ; un compte qui a un **mot de passe
+  provisoire** (celui que le prof donne à un élève qui a oublié le sien) est envoyé le changer
+  avant toute autre chose ;
+- la **première visite du jour** d'un élève est notée (pour le « tu m'as manqué » de son Palotin) ;
+- le **mode administration** du prof est vérifié, et les espaces réservés (`/dev` pour l'admin,
+  l'aide à l'écriture pour le prof) sont fermés aux autres ;
+- une écriture qui **ne vient pas du site lui-même** (un formulaire posé sur un autre site) est
+  refusée ;
+- la réponse repart avec ses **protections** (pas de mise en cache d'une page personnelle, pas de
+  script venu d'ailleurs), et une **erreur imprévue** ou une **demande de plus de 3 secondes** est
+  notée pour l'admin.
+
+**Puis chaque guichet fait la même chose, toujours dans le même ordre** : qui es-tu ? → ta demande
+est-elle bien formée (un nombre là où on attend un nombre, un texte pas trop long) ? → en as-tu le
+droit (ce prof est-il celui de cette classe, les parents de cet élève ont-ils donné leur accord) ?
+→ lire ou écrire dans la base avec **les droits de la personne**, pas plus → répondre, ou expliquer
+le refus **en français**.
+
+**Les droits de la personne d'abord.** Le serveur lit et écrit avec le compte de celui qui demande ;
+la base ne lui laisse voir que ce qu'il a le droit de voir
+([base-de-donnees.md](base-de-donnees.md)). Quand il faut vraiment passer outre (corriger une
+évaluation notée, ouvrir un lien de partage du cours), le serveur utilise une clé spéciale, et
+chaque endroit qui s'en sert est inscrit sur une liste, avec sa raison.
+
+**Des plafonds contre les abus.** Certains guichets limitent le nombre de demandes :
+
+| Quoi                                       | Plafond                                                       |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| se connecter, depuis un même réseau        | 100 essais en 15 minutes (une classe entière, au lycée)       |
+| se connecter, avec une même adresse e-mail | 3 échecs de suite en 15 minutes (une réussite remet à zéro)   |
+| créer un compte, depuis un même réseau     | 100 par heure (35 élèves qui s'inscrivent, erreurs comprises) |
+| créer un compte, avec une même adresse     | 3 par heure                                                   |
+| un parent qui inscrit ses enfants          | 5 comptes en 24 heures                                        |
+| lancer une tâche à la main (admin)         | une fois par minute et par tâche                              |
+
+D'autres plafonds protègent la suppression et l'export d'un compte, les signalements, la
+recherche, le tuteur IA, les évaluations. Ils sont comptés **dans la base**, pas dans la mémoire
+d'un serveur : Vercel fait tourner plusieurs serveurs à la fois, et chacun aurait son propre
+compte.
+
+**Des erreurs lisibles, et rien de technique qui s'échappe.** Un refus dit en français ce qui ne va
+pas (« Entrée invalide : … » par défaut, un message écrit exprès quand il y en a un). Une panne ne
+montre jamais le message brut de la base ou de Google : l'élève lit « Une erreur est survenue »,
+le détail part dans le journal du serveur et dans la page des erreurs de l'admin.
+
+**Des journaux qui ne gardent pas les élèves.** Le journal du serveur (lu par Vercel) masque
+automatiquement les adresses e-mail où qu'elles soient, les adresses IP, les mots de passe, les
+codes reçus par e-mail et les jetons des liens ; les noms des personnes sont masqués quand ils sont
+rangés dans un champ « nom », « prénom », « pseudo »… (pas un nom écrit dans une phrase) ; un
+identifiant n'y apparaît que par ses 8 premiers caractères.
+
+**Des tâches qui tournent toutes seules.** Certaines choses se font sans que personne ne clique
+(heures de Paris en hiver, une heure de plus en été) :
+
+| Quand                                 | Quoi                                                                                                       |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| chaque nuit, 1 h 05                   | choisir l'énigme du jour, si le prof n'en a pas programmé                                                  |
+| chaque nuit, 3 h                      | grand ménage : données périmées, courses du Grand Prix et batailles contre le Czar finies                  |
+| chaque nuit, 4 h 30                   | effacer les invitations de cours particulier finies depuis 30 jours                                        |
+| chaque jour, 17 h                     | carnet de liaison : liens manquants, courriels aux parents, message du trimestre                           |
+| chaque jour, 18 h (heure de l'école)  | résumé de la veille, envoyé aux élèves des classes qui avaient cours ce jour-là                            |
+| le jour des récompenses, l'après-midi | 1 gidouille aux élèves sans avertissement de la semaine ; bonus des meilleurs scores de jeux de la semaine |
+| le dimanche, 2 h 30                   | recalculer les temps de référence du Démineur                                                              |
+| le dimanche, 4 h                      | effacer les données personnelles arrivées au bout de leur durée de conservation (RGPD)                     |
+| le dimanche, 5 h et 5 h 15            | retirer les fichiers des comptes supprimés ; effacer les vieux signalements de bug                         |
+| toutes les 10 minutes                 | marché : annuler les échanges restés bloqués                                                               |
+
+Chaque passage est noté (réussi, échoué, partiel, durée) et se lit sur la page des tâches
+planifiées de l'administration (« CRON Jobs » dans la barre, titrée « Monitoring CRON Jobs »).
+
+<!-- capture: /dashboard/admin/cron compte=admin -->
+
+![La page des tâches planifiées de l'admin : quatre compteurs (passages des 7 derniers jours, réussis, échoués, durée moyenne), les filtres Job, Statut et Période, puis la liste des passages, chacun avec « Details » et un bouton pour le relancer](images/serveur-taches-planifiees.webp)
+
+### Comment s'en servir
+
+**L'élève et le prof** ne voient le serveur qu'à travers ses refus : un message en français qui
+dit quoi corriger (« Trop de tentatives. Réessayer dans quelques minutes. », « Entrée invalide »),
+ou, en cas de panne, un message neutre.
+
+**L'admin** suit les tâches sur la page « CRON Jobs » de sa barre :
+filtrer par tâche, statut et période puis « Appliquer » ; « Details » ouvre un passage ; le bouton
+▷ relance une tâche tout de suite, après avoir tapé le mot `LANCER`. Les erreurs imprévues et les
+demandes lentes sont sur la page « Monitoring des Erreurs » (`/dashboard/admin/errors`), qui n'a
+pas d'entrée dans la barre.
+
+**David** met le site en maintenance par `pnpm maintenance:on` (et l'en sort par
+`pnpm maintenance:off`) ; il garde l'accès au site par sa clé de passage. Il ne règle rien d'autre.
+
+**Claude**, pour un nouveau guichet, reprend les briques communes (contrôle d'identité, schéma de
+vérification de la demande, message d'erreur assaini, plafond) au lieu de les réécrire, et
+n'utilise la clé spéciale qu'en l'inscrivant sur la liste avec sa raison.
+
+### Les décisions et pourquoi
+
+- **Les règles d'accès dans la base, le serveur en plus** : le serveur vérifie, mais la base refuse
+  aussi d'elle-même ; un guichet mal écrit ne peut pas montrer à un élève ce que la base lui
+  refuse.
+- **La clé spéciale sur liste, avec sa raison** : chaque usage est un trou volontaire dans la
+  protection de la base ; la liste dit lequel et pourquoi (évaluation notée corrigée par le serveur,
+  ADR 0015 ; lien de partage du cours, ADR 0025 ; carnet de liaison, ADR 0040 ; Grand Prix,
+  ADR 0052 ; Bataille contre le Czar, ADR 0056…).
+- **Plafonds comptés dans la base, plus en mémoire** (2026-11-03) : un compteur en mémoire se
+  remettait à zéro à chaque nouveau serveur lancé par Vercel.
+- **Plafonds de connexion larges par réseau, serrés par adresse e-mail** : une classe entière se
+  connecte depuis le même réseau du lycée ; c'est l'adresse attaquée qui doit être protégée.
+- **Une adresse IPv6 comptée par bloc** (2026-12-19, en attente de mise en production) : un abonné
+  IPv6 peut changer d'adresse à volonté dans son bloc et contournait le plafond.
+- **Quelques plafonds fermés en cas de panne, les autres ouverts** : si la base des compteurs ne
+  répond pas, on laisse passer une connexion ou une recherche, mais pas une élévation admin, une
+  inscription par le parent ou par le lien d'une classe, ni une invitation de cours particulier.
+- **Aucun message technique vers l'utilisateur** : il ne l'aiderait pas, et il peut nommer des
+  tables ou des colonnes.
+- **Journaux masqués** (données de mineurs) : le masquage marche par liste, chaque forme masquée a
+  son test ; plus aucun `console.log` dans le code serveur, une garde le vérifie.
+- **Tâches planifiées déclenchées par un secret seul** : avant, un en-tête que n'importe qui pouvait
+  envoyer suffisait à lancer une tâche.
+- **Messages de vérification en français** (Zod) : sans réglage, ils sortaient en anglais.
+
+### Ce qu'on pourrait améliorer
+
+- **La page des tâches planifiées** est en franglais et sans accents (« Monitoring CRON Jobs »,
+  « Succes », « Echecs », « Reinitialiser »), et montre le nom anglais des tâches (« Cleanup All »)
+  (V329) ; la barre de l'admin dit « CRON Jobs » (V303).
+- **Les plafonds par adresse IPv6** : un attaquant qui dispose d'un très grand bloc d'adresses
+  (offert par certains tunnels gratuits) tourne encore sur des milliers de compteurs ; un second
+  compteur, plus large, est proposé (L224).
+- **La liste de la clé spéciale** n'est contrôlée qu'en développement : en production, un oubli ne
+  se voit pas.
+- **Les messages de vérification restent en anglais dans le navigateur** : seul le serveur est
+  réglé en français.
+- **Une partie du travail planifié (pg_cron) est programmée hors du dépôt** : la liste ci-dessus a
+  été lue en production, pas dans le code.
+
 ## À quoi ça sert
 
 `src/routes/api/` compte **359 endpoints** (`+server.ts` ; 365 sous `src/routes/`, plan du site compris) et `src/routes/` **56 fichiers `+page.server.ts` avec des actions** (recompté le 2026-12-08). La logique qu'ils partagent vit dans `src/lib/server/` : **161 entrées** à plat (31 dossiers, 130 fichiers ; recompté le 2026-12-08). Ce fichier donne (1) les conventions qu'un endpoint suit, avec le fichier qui les implémente, (2) l'index des modules, (3) les tâches planifiées, (4) les écarts connus.

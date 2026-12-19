@@ -14,7 +14,8 @@ couvre:
   - 'src/lib/components/czar/**'
   - 'src/routes/(protected)/czar/**'
   - 'src/routes/(protected)/dashboard/teacher/czar/**'
-verifie: 2026-12-15
+  - 'static/sounds/czar/**'
+verifie: 2026-12-19
 ---
 
 # La Bataille contre le Czar — toute la classe contre un monstre
@@ -53,7 +54,16 @@ avec d'autres nombres et un ordre mélangé à chaque tour), qui reprennent au d
 vide, la barre de vie, un « −1 » ou une étoile à chaque coup juste, et les phrases du Czar en bas
 (« Par Saint Georges ! En garde, Galopinski ! », « Le Czar vacille ! »). Sous un quart de ses
 points de vie, **le Czar est furieux** : ciel d'orage, barre rayée, « Le Czar est furieux ! Tenez
-bon, il faiblit. ». Les erreurs n'apparaissent jamais au tableau.
+bon, il faiblit. », et des éclairs passent dans le ciel. Sur les 15 dernières secondes, le
+sablier pulse et le temps passe au rouge. Les erreurs n'apparaissent jamais au tableau.
+
+**Le tableau fait du bruit** (les appareils des élèves restent muets) : un « tchink » quand un
+bouclier arrive, trois coups de tambour au 3-2-1 et un cor de guerre sur « En garde ! », un fond de
+vent et de tambours lents pendant la bataille, un coup sourd (ou un tintement pour une étoile) à
+chaque coup juste. Quand le Czar devient furieux : un coup de tonnerre, il grogne, le vent forcit et
+les tambours accélèrent. Un roulement de tambour pour sa dernière poignée de PV, un tic-tac sur les
+15 dernières secondes. À la victoire, le Czar **bascule et tombe** dans un fracas, sous la clameur,
+la fanfare et des **flocons dorés** ; si le sablier se vide, **le Czar ricane**.
 
 **À la fin** :
 
@@ -97,7 +107,10 @@ elle : elle se fait en classe, à la fin de la bataille.
 3. Le tableau s'ouvre : l'adresse `chiph.re/czar`, le **code** à 4 signes, un **QR code**, et un
    bouclier par élève qui arrive. « Plein écran » met le tableau seul à l'écran. **« Lancer la
    bataille »** dès qu'un élève a rejoint : les PV sont fixés et le sablier part (« 3, 2, 1, En
-   garde ! » s'affiche par-dessus).
+   garde ! » s'affiche par-dessus). Le bouton **« Son »** coupe ou rend l'ambiance sonore ; le
+   choix est retenu sur cet ordinateur, **le même que pour le Grand Prix**. Le navigateur ne joue
+   rien avant un premier clic sur la page : les « tchink » de l'attente ne s'entendent qu'après
+   un clic (« Plein écran », par exemple).
 4. Pendant la bataille : **« Arrêter la bataille »** fait comme si le sablier était vide (défaite
    s'il reste des PV au Czar, puis le retour sur les questions) ; **« Abandonner »** efface la
    bataille, sans bilan ni retour sur les questions (les réponses déjà données restent dans le suivi
@@ -180,6 +193,11 @@ Décidé par David le 2026-12-13 (ADR 0056 et phases 0 du chantier `boss`) :
 - **La tuile est au tableau de bord de l'élève seulement**, pas sur la page des jeux : la bataille
   ne se joue qu'avec le prof.
 - **Une seule partie ouverte par classe**, Grand Prix et Bataille confondus.
+- **Le son** (2026-12-19, chantier `czar-son`) : au tableau seulement, comme au Grand Prix ;
+  **un seul réglage « Son »** pour les deux jeux (le prof coupe le son pour sa salle, pas pour un
+  jeu) ; tic-tac sur 15 s seulement, pour le suspense sans stresser ; **le Czar ricane quand le
+  sablier se vide** : la règle « jamais un écran d'échec » porte sur ce qui est affiché, pas sur
+  le son ; aucune voix qu'on comprend (des mineurs dans la salle).
 - **Des tables à part du Grand Prix** : le Grand Prix est en prod, il ne doit pas changer pour un
   autre jeu. Le code qui tire et corrige les questions est partagé entre les deux.
 
@@ -281,6 +299,38 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
   fin : issue de la classe et son bilan (coups, erreurs), visible de lui seul. Ni barre de vie ni
   rang. Relecture à `endsAt` + 2 s : la fin au sablier vide n'est annoncée que si quelqu'un relit.
 
+## Ambiance sonore et effets
+
+Phase 0 validée par David le 2026-12-19 (chantier `czar-son`, sur le modèle de
+[grand-prix.md § Ambiance sonore](grand-prix.md#ambiance-sonore)). Sur le **tableau projeté
+seulement**. Ce qui sonne et quand : `src/lib/czar/czar-sounds.ts` (pur, testé) ; le lecteur Web
+Audio : `czar-audio.ts`.
+
+| Moment                                  | Son                                                                                        |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Un bouclier arrive                      | « tchink », au plus un toutes les `CLINK_GAP_MS` (400 ms)                                  |
+| Départ                                  | 3 coups de tambour au rythme du 3-2-1 (`COUNTDOWN_STEP_MS`), cor sur « En garde ! »        |
+| Bataille (après le 3-2-1)               | fond en boucle : vent et tambours lents ; furieux : plus fort, tambours × 1,3              |
+| Coup juste                              | coup sourd, ou tintement pour une étoile ; au plus un toutes les `HIT_GAP_MS` (300 ms)     |
+| Passage sous 25 % (furieux)             | tonnerre et grognement, une fois (aussi par une relecture qui rattrape une annonce perdue) |
+| Passage sous 8 % (dernière poignée)     | roulement de tambour, une fois (après le tonnerre si les deux tombent ensemble)            |
+| 15 dernières secondes                   | tic-tac synthétisé, un par seconde (`TICK_FROM_SECONDS`)                                   |
+| Victoire                                | fracas, clameur, fanfare (clameur et fanfare du Grand Prix)                                |
+| Sablier vide, « Arrêter » avec des PV   | ricanement du Czar                                                                         |
+| Abandon, questions difficiles à l'écran | silence                                                                                    |
+
+- La fin ne sonne **qu'une fois**, qu'elle arrive par l'annonce `finished`, par « Arrêter », ou
+  par la **relecture** qui constate le sablier vide (ce chemin-là n'a pas toujours d'annonce).
+- **Fichiers** : `static/sounds/czar/*.m4a` (AAC mono 64 kbit/s, 500 Ko en tout), chargés à
+  l'ouverture du tableau ; sources, auteurs et licence CC0 dans `CREDITS.txt` du même dossier.
+- **Déblocage, onglet caché, son coupé, sans Web Audio** : comme au Grand Prix.
+- **Réglage** : la clé `grand-prix-son` du Grand Prix (`readSoundEnabled`, `writeSoundEnabled` de
+  `src/lib/grand-prix/race-sounds.ts`) : un seul réglage pour les deux jeux.
+- **Effets à l'écran** (`CzarBattlefield`, `CzarEnd`) : éclairs (`.cz-lightning`, un flash à
+  l'entrée en furie puis de temps en temps), sablier qui pulse et temps en rouge sur les 15
+  dernières secondes (`.cz-urgent`), Czar qui bascule (`.cz-fall`) et 28 flocons dorés
+  (`.cz-gold-flake`) à la victoire. Rien de tout ça si le système demande moins d'animations.
+
 ## Annonces
 
 `src/lib/server/czar/announce.ts` (annonceur commun `src/lib/server/class-game/announce.ts`,
@@ -312,5 +362,7 @@ l'élève plus son bilan : écrans « introuvable », comme après « Abandonner
 `czar-parcours.test.ts` (module serveur de bout en bout, une seule partie par classe dans les deux
 sens, double envoi simultané, sablier vide), `czar-effacement.test.ts` (effacement nocturne) ;
 unitaires `src/lib/server/czar/__tests__/`. À l'écran, chaque nuit : `e2e/verifs/czar.spec.ts`
-(bataille entière jusqu'à la victoire, arrêt par le prof, lancement depuis le panier puis abandon ;
-classe « Czar verifs », eleve26 et eleve27, verrou `eleves-26-27`).
+(bataille entière jusqu'à la victoire, arrêt par le prof, sablier vide, lancement depuis le panier
+puis abandon ; classe « Czar verifs », eleve26 et eleve27, verrou `eleves-26-27`). Un espion posé
+sur Web Audio y relève les sons joués, reconnus à la durée de leur fichier (`SOUND_DURATIONS` : un
+fichier son remplacé change cette table) ; unitaires des sons : `src/lib/czar/__tests__/czar-sounds.test.ts`.
