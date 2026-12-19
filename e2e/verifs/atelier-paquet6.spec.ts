@@ -237,8 +237,8 @@ test('#2553 — silhouette de l’atelier pendant le chargement, rien ne saute �
 	for (const tab of ['Graphe', 'Géométrie', 'Données']) {
 		await expect(outline.locator('.onglets').getByText(tab, { exact: true })).toBeVisible();
 	}
-	// Barre d'outils en blocs gris : 5 + 3, aucun bouton
-	await expect(outline.locator('.barre .bloc.outil')).toHaveCount(8);
+	// Barre d'outils en blocs gris : 5 + 4 (Plein écran, 9d9ff37e32), aucun bouton
+	await expect(outline.locator('.barre .bloc.outil')).toHaveCount(9);
 	// Rien n'est cliquable : ni bouton ni lien, et les parties visibles sont inertes
 	await expect(outline.locator('button, a, input')).toHaveCount(0);
 	for (const part of ['.panneau', '.barre', '.onglets']) {

@@ -1274,9 +1274,19 @@ test.describe('Base locale — compte admin, lecture seule', () => {
 	});
 
 	test('#3011 : Signalements de bug — 10', async () => {
+		// Lus en base : le seed en écrit 10 (3 en attente), le décor des captures de la doc en
+		// ajoute deux (a256ace3e9, `captures-de-la-doc.md`), absents d'une base neuve
+		const [rapports] = await sql<{ total: string; attente: string }>(
+			`select count(*) as total, count(*) filter (where status = 'pending') as attente from bug_reports`
+		);
+		expect(Number(rapports.total), 'signalements en base').toBeGreaterThanOrEqual(10);
 		await check(
 			'/dashboard/admin/bug-reports',
-			['Rapports de bugs', /Total 10 rapports/, /En attente 3/],
+			[
+				'Rapports de bugs',
+				new RegExp(`Total ${rapports.total} rapports`),
+				new RegExp(`En attente ${rapports.attente}`)
+			],
 			'signalements de bug'
 		);
 	});
