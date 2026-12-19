@@ -1,0 +1,323 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-032"
+	},
+	"title": "Rayon, périmètre et aire de l'image par une translation",
+	"description": "Rayon de l'image d'un cercle, périmètre de l'image d'un triangle, aire de l'image d'un rectangle par une translation",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cercle de centre $O$ a pour rayon ${{r}}~\\unit{cm}$. Par une translation, son centre $O$ vient en $O'$, avec $OO' = {{d}}~\\unit{cm}$.\n\nLe rayon du cercle image mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["d!=r", "d!=2*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"label": "diamètre",
+							"answer": "{{eval:2*r}}",
+							"message": "Tu as donné le diamètre : une translation conserve les longueurs, le rayon ne change pas."
+						},
+						{
+							"label": "rayon + glissement",
+							"answer": "{{eval:r+d}}",
+							"message": "Le cercle glisse sans grandir : la longueur du glissement ne s'ajoute pas au rayon."
+						},
+						{
+							"label": "glissement",
+							"answer": "{{d}}",
+							"message": "Tu as donné la longueur du glissement : le rayon du cercle image est celui du cercle de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation **conserve les longueurs** : le cercle image a le même rayon.",
+					"Le rayon du cercle image mesure ${{r}}~\\unit{cm}$ ; la longueur $OO'$ ne sert pas."
+				]
+			},
+			"hint": "Le cercle se déforme-t-il en glissant ?"
+		},
+		{
+			"statement": "Un triangle a des côtés de ${{a}}~\\unit{cm}$, ${{b}}~\\unit{cm}$ et ${{c}}~\\unit{cm}$. On le fait glisser de ${{d}}~\\unit{cm}$ par une translation.\n\nLe périmètre du triangle image mesure $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "4..20"
+				}
+			],
+			"conditions": ["a<b+c", "b<a+c", "c<a+b", "a<=b", "b<=c", "d!=a+b", "d!=a+b+c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b+c}}",
+					"expectedErrors": [
+						{
+							"label": "deux côtés",
+							"answer": "{{eval:a+b}}",
+							"message": "Le périmètre est la somme des trois côtés : tu en as oublié un."
+						},
+						{
+							"label": "glissement ajouté",
+							"answer": "{{eval:a+b+c+d}}",
+							"message": "Le triangle glisse sans grandir : la longueur du glissement ne s'ajoute pas au périmètre."
+						},
+						{
+							"label": "glissement",
+							"answer": "{{d}}",
+							"message": "Tu as donné la longueur du glissement : le périmètre de l'image est celui du triangle de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation **conserve les longueurs** : les côtés du triangle image mesurent ${{a}}~\\unit{cm}$, ${{b}}~\\unit{cm}$ et ${{c}}~\\unit{cm}$.",
+					"Son périmètre : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Que deviennent les côtés du triangle ?"
+		},
+		{
+			"statement": "Un rectangle mesure ${{lo}}~\\unit{cm}$ sur ${{la}}~\\unit{cm}$. On le fait glisser de ${{d}}~\\unit{cm}$ par une translation.\n\nL'aire du rectangle image mesure $?~\\unit{cm^2}$.",
+			"variables": [
+				{
+					"name": "lo",
+					"expression": "3..12"
+				},
+				{
+					"name": "la",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["la<lo", "lo*la!=2*(lo+la)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:lo*la}}",
+					"expectedErrors": [
+						{
+							"label": "périmètre",
+							"answer": "{{eval:2*(lo+la)}}",
+							"message": "Tu as calculé le périmètre : l'aire du rectangle, c'est longueur fois largeur."
+						},
+						{
+							"label": "aire doublée",
+							"answer": "{{eval:2*lo*la}}",
+							"message": "Le rectangle image ne s'ajoute pas au premier : une translation conserve l'aire."
+						},
+						{
+							"label": "somme des côtés",
+							"answer": "{{eval:lo+la}}",
+							"message": "L'aire du rectangle, c'est longueur fois largeur, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation **conserve les aires** : le rectangle image a la même aire.",
+					"Aire : ${{lo}} \\times {{la}} = {{eval:lo*la}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Le rectangle se déforme-t-il en glissant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"d": "9"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"d": "9"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le diamètre : une translation conserve les longueurs, le rayon ne change pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : rayon + glissement",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"d": "9"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cercle glisse sans grandir : la longueur du glissement ne s'ajoute pas au rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : glissement",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"d": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur du glissement : le rayon du cercle image est celui du cercle de départ."
+			}
+		},
+		{
+			"description": "Juste : 15",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : deux côtés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre est la somme des trois côtés : tu en as oublié un."
+			}
+		},
+		{
+			"description": "Erreur prévue : glissement ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle glisse sans grandir : la longueur du glissement ne s'ajoute pas au périmètre."
+			}
+		},
+		{
+			"description": "Erreur prévue : glissement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur du glissement : le périmètre de l'image est celui du triangle de départ."
+			}
+		},
+		{
+			"description": "Juste : 24",
+			"variationIndex": 2,
+			"variables": {
+				"lo": "6",
+				"la": "4",
+				"d": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre",
+			"variationIndex": 2,
+			"variables": {
+				"lo": "6",
+				"la": "4",
+				"d": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire du rectangle, c'est longueur fois largeur."
+			}
+		},
+		{
+			"description": "Erreur prévue : aire doublée",
+			"variationIndex": 2,
+			"variables": {
+				"lo": "6",
+				"la": "4",
+				"d": "5"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rectangle image ne s'ajoute pas au premier : une translation conserve l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des côtés",
+			"variationIndex": 2,
+			"variables": {
+				"lo": "6",
+				"la": "4",
+				"d": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du rectangle, c'est longueur fois largeur, pas leur somme."
+			}
+		}
+	]
+}

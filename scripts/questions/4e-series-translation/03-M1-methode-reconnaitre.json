@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-030"
+	},
+	"title": "Méthode : reconnaître une translation",
+	"description": "Choix de la démarche : reconnaître une translation (même déplacement), une symétrie axiale (figure retournée), un demi-tour (tête en bas)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si la figure $G$ est l'image de la figure $F$ par une translation, on vérifie que…\n\n```choix\n- $G$ a glissé sans tourner ni se retourner : chaque point a fait le même déplacement.\n- $F$ et $G$ ont la même forme.\n- $F$ et $G$ ont la même aire.\n- $G$ est plus loin que $F$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation fait faire à **chaque point le même déplacement** : la figure glisse, sans tourner ni se retourner.",
+					"La même forme et la même aire ne suffisent pas : une figure retournée (symétrie axiale) ou tête en bas (demi-tour) les garde aussi."
+				]
+			},
+			"hint": "Qu'est-ce qui distingue une translation d'une symétrie ?"
+		},
+		{
+			"statement": "Par quelle transformation passe-t-on de la figure $F$ à la figure $G$ ?\n\n```figure\nfenetre: 0 ; 18 ; 0 ; 7\ngrille: 1\ndescription: Quadrillage : la figure F et la figure G.\n---\nF0 = point(2, 2, visible=faux)\nF1 = point(4, 2, visible=faux)\nF2 = point(4, 3, visible=faux)\nF3 = point(3, 3, visible=faux)\nF4 = point(3, 5, visible=faux)\nF5 = point(2, 5, visible=faux)\npolygone(F0, F1, F2, F3, F4, F5, remplissage=\"bleu\")\nG0 = point(16, 2, visible=faux)\nG1 = point(14, 2, visible=faux)\nG2 = point(14, 3, visible=faux)\nG3 = point(15, 3, visible=faux)\nG4 = point(15, 5, visible=faux)\nG5 = point(16, 5, visible=faux)\npolygone(G0, G1, G2, G3, G4, G5, remplissage=\"rouge\")\ntexte(2.5, 4, \"F\")\ntexte(15.5, 4, \"G\")\n```\n\n```choix\n- une symétrie axiale\n- une translation\n- un demi-tour\n- aucune de ces transformations\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G$ est $F$ **retournée**, comme dans un miroir : c'est une symétrie axiale (l'axe est vertical, à mi-chemin).",
+					"Une translation ne retourne pas la figure ; un demi-tour la mettrait tête en bas."
+				]
+			},
+			"hint": "Compare le pied du L : est-il du même côté dans $F$ et dans $G$ ?"
+		},
+		{
+			"statement": "Par quelle transformation passe-t-on de la figure $F$ à la figure $G$ ?\n\n```figure\nfenetre: 0 ; 18 ; 0 ; 7\ngrille: 1\ndescription: Quadrillage : la figure F et la figure G.\n---\nF0 = point(2, 2, visible=faux)\nF1 = point(4, 2, visible=faux)\nF2 = point(4, 3, visible=faux)\nF3 = point(3, 3, visible=faux)\nF4 = point(3, 5, visible=faux)\nF5 = point(2, 5, visible=faux)\npolygone(F0, F1, F2, F3, F4, F5, remplissage=\"bleu\")\nG0 = point(16, 5, visible=faux)\nG1 = point(14, 5, visible=faux)\nG2 = point(14, 4, visible=faux)\nG3 = point(15, 4, visible=faux)\nG4 = point(15, 2, visible=faux)\nG5 = point(16, 2, visible=faux)\npolygone(G0, G1, G2, G3, G4, G5, remplissage=\"rouge\")\ntexte(2.5, 4, \"F\")\ntexte(15.5, 3, \"G\")\n```\n\n```choix\n- un demi-tour (une symétrie centrale)\n- une translation\n- une symétrie axiale\n- aucune de ces transformations\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G$ est $F$ **tête en bas**, sans être retournée : c'est un demi-tour.",
+					"Une translation garde la figure dans le même sens ; une symétrie axiale la retourne comme dans un miroir."
+				]
+			},
+			"hint": "Tourne ta feuille d'un demi-tour : que devient $F$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même déplacement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même forme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même aire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus loin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "symétrie axiale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : translation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : demi-tour",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "demi-tour",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : translation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrie axiale",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

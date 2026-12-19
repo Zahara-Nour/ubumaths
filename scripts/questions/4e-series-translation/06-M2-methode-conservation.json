@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-032"
+	},
+	"title": "Méthode : une longueur ou un angle par translation",
+	"description": "Choix de la démarche : une longueur, un angle par une translation (conservation) ; repérer l'image d'un segment",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$. On connaît la longueur $AB$ et on cherche $DE$. On…\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF, par la translation qui transforme A en D.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\nvecteur(A, D, trait=\"tirets\")\n```\n\n```choix\n- utilise que la translation conserve les longueurs : $DE = AB$.\n- mesure $DE$ sur la figure.\n- prend $DE = AD$, la longueur du glissement.\n- ne peut pas savoir sans autre donnée.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[DE]$ est l'image de $[AB]$, et une translation **conserve les longueurs** : $DE = AB$.",
+					"Une mesure sur la figure n'est pas une preuve ; $AD$ est la longueur du glissement, pas celle d'un côté."
+				]
+			},
+			"hint": "De quel segment $[DE]$ est-il l'image ?"
+		},
+		{
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$. On connaît l'angle $\\widehat{ABC}$ et on cherche $\\widehat{DEF}$. On…\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF, par la translation qui transforme A en D.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\nvecteur(A, D, trait=\"tirets\")\n```\n\n```choix\n- utilise que la translation conserve les angles : $\\widehat{DEF} = \\widehat{ABC}$.\n- calcule $180^\\circ - \\widehat{ABC}$.\n- prend $\\widehat{DEF} = \\widehat{BAC}$.\n- ne peut pas savoir sans autre donnée.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{DEF}$ est l'image de $\\widehat{ABC}$ (les sommets dans le même ordre), et une translation **conserve les angles**.",
+					"$180^\\circ - \\widehat{ABC}$ serait le supplémentaire ; $\\widehat{BAC}$ a pour image $\\widehat{EDF}$, pas $\\widehat{DEF}$."
+				]
+			},
+			"hint": "Quel est l'angle de sommet $B$ dans le triangle $ABC$ ? Son image a pour sommet…"
+		},
+		{
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$. Quel segment est l'image du segment $[BC]$ ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF, par la translation qui transforme A en D.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\nvecteur(A, D, trait=\"tirets\")\n```\n\n```choix\n- $[EF]$\n- $[DE]$\n- $[DF]$\n- $[BE]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les images se lisent dans le même ordre : $A \\to D$, $B \\to E$, $C \\to F$.",
+					"L'image de $[BC]$ est donc $[EF]$ ; $[BE]$ joint un point à son image, c'est une flèche du glissement."
+				]
+			},
+			"hint": "Quelle est l'image de $B$ ? Celle de $C$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "DE = AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : DE = AD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "angle conservé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : supplémentaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BAC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "[EF]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [DE]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [DF]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [BE]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

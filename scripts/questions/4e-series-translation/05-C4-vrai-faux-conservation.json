@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-032"
+	},
+	"title": "Cours : ce que conserve une translation, vrai ou faux",
+	"description": "Vrai ou faux : rayon de l'image d'un cercle ; image du milieu ; aire de l'image (faux si plus grande)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'image d'un cercle de rayon ${{r}}~\\unit{cm}$ par une translation est un cercle de rayon ${{r}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une translation conserve les longueurs : le rayon ne change pas.",
+					"Le centre du cercle image est l'image du centre."
+				]
+			},
+			"hint": "Le cercle grandit-il en glissant ?"
+		},
+		{
+			"statement": "Si $M$ est le milieu de $[AB]$, son image $M'$ par une translation est le milieu de $[A'B']$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une translation conserve les longueurs : $A'M' = AM$ et $M'B' = MB$.",
+					"Comme $AM = MB$, on a $A'M' = M'B'$ : $M'$ est le milieu de $[A'B']$."
+				]
+			},
+			"hint": "Compare $A'M'$ et $M'B'$."
+		},
+		{
+			"statement": "L'image par une translation d'un triangle d'aire ${{s}}~\\unit{cm^2}$ peut avoir une aire plus grande que ${{s}}~\\unit{cm^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "6..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une translation conserve les aires : le triangle image a une aire de ${{s}}~\\unit{cm^2}$, ni plus ni moins."
+				]
+			},
+			"hint": "La figure se déforme-t-elle en glissant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-19 : lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés (« Oui », questions 1 à 4 : oui) ; phase 0 du lot proposée (9 modèles)
-  · **Prochaine action** : à la validation de la phase 0, worktree `series-4e-translation`, lot
-  `scripts/questions/4e-series-translation/` · **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal
-  sur `main`).
+- **État** : phase 0 validée (« oui ») ; lot de 9 modèles écrit (`scripts/questions/4e-series-translation/`), specs
+  vertes, simulation contre la prod : 9 à créer ; essai local vu à l'écran · **Prochaine action** : merger la PR du
+  lot, worktree de rangement, `create-questions --publier` par David, migration de rangement · **En attente de
+  David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-4e-translation`, `feat/series-4e-translation`.
 
 ---
 
@@ -148,3 +149,10 @@ Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 ho
 - 2026-12-19 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher).
 - 2026-12-19 : découpage et composition validés (« Oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée.
+- 2026-12-19 : phase 0 validée (« oui »). Lot écrit
+  ([`questions/series-4e-translation.py`](questions/series-4e-translation.py), dossier
+  `scripts/questions/4e-series-translation/`) : 9 modèles, 66 specs vertes, aucun avertissement ; erreurs prévues de A1 et
+  A2 sur les 1 275 tirages : aucune n'égale la réponse, aucune paire ne coïncide ; simulation contre la prod : 9 à créer,
+  0 homonyme ; essai local (copie) : 9 brouillons, aperçu admin de C1, C3, M1, M2, A1, T1 à 390 px, 0 erreur de console.
+  Écarts à la phase 0 : T1 sans `niveau: 4e` (blocs de base, lever et baisser le stylo y sont) ; variables du rectangle
+  d'A2 `lo`, `la`.

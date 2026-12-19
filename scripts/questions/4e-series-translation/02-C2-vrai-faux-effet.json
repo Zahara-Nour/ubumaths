@@ -1,0 +1,124 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-030"
+	},
+	"title": "Cours : effet d'une translation, vrai ou faux",
+	"description": "Vrai ou faux : une translation fait tourner (faux) ; flèches de même direction, sens, longueur ; même orientation",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une translation peut faire tourner une figure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une translation fait seulement **glisser** la figure : elle ne la fait ni tourner ni retourner.",
+					"Une figure qui a tourné est l'image par une autre transformation (un demi-tour, par exemple)."
+				]
+			},
+			"hint": "Pense au mot « glisser »."
+		},
+		{
+			"statement": "Les flèches qui vont de chaque point d'une figure à son image par une translation ont toutes la même direction, le même sens et la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque point fait **le même déplacement**, celui de $A$ à $B$ : les flèches sont parallèles, de même sens et de même longueur."
+				]
+			},
+			"hint": "Le déplacement de $A$ à $B$ change-t-il d'un point à l'autre ?"
+		},
+		{
+			"statement": "Une figure et son image par une translation ont la même orientation : on passe de l'une à l'autre sans la retourner.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La figure glisse sans tourner ni se retourner : elle garde son orientation.",
+					"C'est ce qui la distingue de son image par une symétrie axiale, qui est retournée."
+				]
+			},
+			"hint": "Une figure qui glisse sur la table se retourne-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
