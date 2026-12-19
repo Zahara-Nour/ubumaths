@@ -6,8 +6,10 @@
 	"grade": "4",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "69608bbd-5ca6-4834-81b7-3e7563e308a1",
 			"title": "4e · Appliquer un programme de calcul · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "a8be18d4-0f62-4124-a269-7ef47238bc4b",
 			"title": "4e · Appliquer un programme de calcul · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "e77ff812-177f-4de9-89f3-8a8f0bdc1d39",
 			"title": "4e · Appliquer un programme de calcul · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -73,6 +77,7 @@
 			]
 		},
 		{
+			"id": "a1bd9201-7872-4070-b72a-e76d01f1c263",
 			"title": "4e · Remonter un programme de calcul · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -96,6 +101,7 @@
 			]
 		},
 		{
+			"id": "ff877e34-34b1-4f10-b0aa-a4e88378308e",
 			"title": "4e · Remonter un programme de calcul · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -120,6 +126,7 @@
 			]
 		},
 		{
+			"id": "042bf487-d2b6-41c6-b800-10a0c87bdcfb",
 			"title": "4e · Remonter un programme de calcul · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -138,6 +145,7 @@
 			]
 		},
 		{
+			"id": "32f000da-5e76-4523-8344-a87b5421249e",
 			"title": "4e · Programmer avec une variable · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "variables et affectation",
@@ -177,6 +185,7 @@
 			]
 		},
 		{
+			"id": "1794b913-c7d0-4500-bd8d-b126effa13d4",
 			"title": "4e · Programmes de calcul · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -232,6 +241,7 @@
 			]
 		},
 		{
+			"id": "b94dbf69-1105-4217-b2c1-0dd5d6f4514f",
 			"title": "4e · Écrire une formule · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -255,6 +265,7 @@
 			]
 		},
 		{
+			"id": "bf0df498-2362-4007-99d9-b746fb756ea5",
 			"title": "4e · Écrire une formule · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -272,6 +283,7 @@
 			]
 		},
 		{
+			"id": "5f570cbe-9636-46c2-baa7-f925ecb0219c",
 			"title": "4e · Écrire une formule · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -290,6 +302,7 @@
 			]
 		},
 		{
+			"id": "cc95ff3e-b985-456f-b5a0-e4d4c7cf1ed7",
 			"title": "4e · Formule, tableau et graphique · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -313,6 +326,7 @@
 			]
 		},
 		{
+			"id": "50255036-5f47-4077-af8d-e7feba18e411",
 			"title": "4e · Formule, tableau et graphique · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -330,6 +344,7 @@
 			]
 		},
 		{
+			"id": "ed3289d7-9f9d-43a0-8b96-85e466fdfe90",
 			"title": "4e · Formule, tableau et graphique · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -355,6 +370,7 @@
 			]
 		},
 		{
+			"id": "cdae0dfe-2f33-471b-8dd8-c09c10388228",
 			"title": "4e · Relier deux grandeurs · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -410,6 +426,7 @@
 			]
 		},
 		{
+			"id": "328a9eae-3bcf-4d0e-aae9-514bfe8b88b0",
 			"title": "4e · Préparation · Programmes de calcul et formules de 5e",
 			"section": "Préparation",
 			"items": [
