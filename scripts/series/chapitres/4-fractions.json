@@ -5,7 +5,7 @@
 	},
 	"grade": "4",
 	"niveauxAcceptes": ["3", "6"],
-	"niveauxPreparation": ["6"],
+	"niveauxPreparation": ["6", "5"],
 	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
@@ -552,6 +552,12 @@
 				{
 					"modele": "Cours : prendre une fraction d'un nombre",
 					"templateId": "9c28439b-9a44-4c0f-862a-d5b3509b235a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le dénominateur commun de deux fractions",
+					"templateId": "629a0a85-1ca3-4e52-8b35-a4a7da7cf272",
 					"quantity": 1,
 					"delay": 0
 				},
