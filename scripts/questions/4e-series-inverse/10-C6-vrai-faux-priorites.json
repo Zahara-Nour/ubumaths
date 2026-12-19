@@ -1,0 +1,235 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "4-013"
+	},
+	"title": "Cours : priorités avec des fractions, vrai ou faux",
+	"description": "Vrai ou faux : a/b + c/d × f/g, l'addition d'abord (faux) ; (a/b + c/b) × f/g, la parenthèse d'abord ; a/b − c/d ÷ f/g, même dénominateur d'abord (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{f}}}{{{g}}}$, on commence par l'addition.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "gcd(f,g)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La multiplication passe avant l'addition, avec des fractions comme avec des entiers.",
+					"On calcule d'abord $\\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{f}}}{{{g}}}$."
+				]
+			},
+			"hint": "Quelles sont les priorités opératoires ?"
+		},
+		{
+			"statement": "Pour calculer $\\left(\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{b}}}\\right) \\times \\dfrac{{{f}}}{{{g}}}$, on calcule d'abord la parenthèse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,b)==1", "gcd(f,g)==1", "a!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ce qui est entre parenthèses se calcule en premier : $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a+c}}}{{{b}}}$."
+				]
+			},
+			"hint": "Quelles sont les priorités opératoires ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}}$, on met d'abord les trois fractions au même dénominateur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "gcd(f,g)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La division passe avant la soustraction : on calcule d'abord $\\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}}$, sans dénominateur commun.",
+					"Le même dénominateur ne sert qu'à la soustraction, à la fin."
+				]
+			},
+			"hint": "Le même dénominateur sert-il pour une division ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

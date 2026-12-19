@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > inverse",
+		"point": "4-011"
+	},
+	"title": "Inverse d'un nombre négatif",
+	"description": "Inverse d'un nombre négatif : −n, −a/b, −x décimal ; erreurs prévues : signe oublié, opposé, nombre recopié",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'inverse de $-{{n}}$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{1}{{{n}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{{{n}}}",
+							"message": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "opposé"
+						},
+						{
+							"answer": "-{{n}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "nombre recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{n}} = -\\dfrac{{{n}}}{1}$ : on renverse la fraction et on garde le signe.",
+					"$-{{n}} \\times \\left(-\\dfrac{1}{{{n}}}\\right) = 1$, donc l'inverse de $-{{n}}$ est $-\\dfrac{1}{{{n}}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplier $-{{n}}$ pour obtenir $1$ ? Pense au signe."
+		},
+		{
+			"statement": "L'inverse de $-\\dfrac{{{a}}}{{{b}}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{{{b}}}{{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{b}}}{{{a}}}",
+							"message": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "\\frac{{{a}}}{{{b}}}",
+							"message": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "opposé"
+						},
+						{
+							"answer": "-\\frac{{{a}}}{{{b}}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "nombre recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On renverse la fraction et on garde le signe.",
+					"$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\left(-\\dfrac{{{b}}}{{{a}}}\\right) = 1$, donc l'inverse de $-\\dfrac{{{a}}}{{{b}}}$ est $-\\dfrac{{{b}}}{{{a}}}$."
+				]
+			},
+			"hint": "Renverse la fraction. Quel signe garde-t-elle ?"
+		},
+		{
+			"statement": "L'inverse de $-{{x}}$ est $?$.",
+			"variables": [
+				{
+					"name": "C",
+					"expression": "50|25|20|40|80|125|250"
+				},
+				{
+					"name": "x",
+					"expression": "eval:C/100;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(-100),C)==0|{{eval:(-100)/(C)}}|{{if:(-100)<0|-|}}\\frac{{{eval:abs(-100)/gcd(abs(-100),C)}}}{{{eval:(C)/gcd(abs(-100),C)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:mod(abs(100),C)==0|{{eval:(100)/(C)}}|{{if:(100)<0|-|}}\\frac{{{eval:abs(100)/gcd(abs(100),C)}}}{{{eval:(C)/gcd(abs(100),C)}}}}}",
+							"message": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "{{x}}",
+							"message": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "opposé"
+						},
+						{
+							"answer": "-{{x}}",
+							"message": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$.",
+							"label": "nombre recopié"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $-{{x}}$ en fraction : $-{{x}} = -\\dfrac{{{C}}}{100}$.",
+					"On renverse la fraction et on garde le signe : l'inverse est $-\\dfrac{100}{{{C}}} = {{if:mod(abs(-100),C)==0|{{eval:(-100)/(C)}}|{{if:(-100)<0|-|}}\\frac{{{eval:abs(-100)/gcd(abs(-100),C)}}}{{{eval:(C)/gcd(abs(-100),C)}}}}}$."
+				]
+			},
+			"hint": "Écris d'abord $-{{x}}$ sous la forme d'une fraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -\\frac{1}{7}",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["-\\frac{1}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Réponse juste : -\\frac{5}{2}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Réponse juste : -\\frac{5}{2}",
+			"variationIndex": 2,
+			"variables": {
+				"C": "40",
+				"x": "0.4"
+			},
+			"answers": ["-\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"C": "40",
+				"x": "0.4"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : un nombre et son inverse ont le même signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé",
+			"variationIndex": 2,
+			"variables": {
+				"C": "40",
+				"x": "0.4"
+			},
+			"answers": ["0,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 2,
+			"variables": {
+				"C": "40",
+				"x": "0.4"
+			},
+			"answers": ["-0,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son inverse est le nombre qui, multiplié par lui, donne $1$."
+			}
+		},
+		{
+			"description": "Réponse juste en décimal : -2,5",
+			"variationIndex": 2,
+			"variables": {
+				"C": "40",
+				"x": "0.4"
+			},
+			"answers": ["-2,5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

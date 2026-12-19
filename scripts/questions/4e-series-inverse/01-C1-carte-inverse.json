@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > inverse",
+		"point": "4-010"
+	},
+	"title": "Carte : l'inverse d'un nombre",
+	"description": "Carte de cours : nombres inverses (produit égal à 1), notation 1/a, inverse de a/b, 0 sans inverse, inverse et opposé, même signe",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand deux nombres sont-ils inverses ? Comment trouve-t-on l'inverse d'un nombre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux nombres sont **inverses** quand leur **produit vaut $1$** : $4 \\times 0{,}25 = 1$, donc $4$ et $0{,}25$ sont inverses.",
+					"L'inverse d'un nombre $a$ non nul se note $\\dfrac{1}{a}$.",
+					"L'inverse de $\\dfrac{a}{b}$ est $\\dfrac{b}{a}$ : on **renverse** la fraction. $\\dfrac{2}{3} \\times \\dfrac{3}{2} = 1$.",
+					"$0$ n'a **pas d'inverse** : aucun nombre multiplié par $0$ ne donne $1$.",
+					"Ne pas confondre **inverse** et **opposé** : l'opposé de $4$ est $-4$, son inverse est $\\dfrac{1}{4} = 0{,}25$.",
+					"Un nombre et son inverse ont le **même signe** : l'inverse de $-\\dfrac{2}{3}$ est $-\\dfrac{3}{2}$."
+				]
+			},
+			"hint": "Pense à $4$ : par quel nombre le multiplier pour obtenir $1$ ?"
+		}
+	],
+	"testSpecs": []
+}
