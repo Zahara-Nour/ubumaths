@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 2 en PR (branche `feat/qui-est-ce-solo`)._
+_Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
 
-- **État** : lot 2 fait. La page solo `/games/polonais-masque` est au catalogue : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Les revues code et accessibilité sont faites et leurs suites corrigées. La PR attend la CI.
-- **Prochaine action** : merger la PR du lot 2 une fois verte, puis le lot 3 (le duel par lien, même école) à partir de sa phase 0 : tables, RLS (D8), API avec Zod.
-- **En attente de David** : les trois choix de la section « Lot 2 — fait » (correction affichée, compteur de l'ordinateur, bilan revu à la visite suivante).
-- **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`).
-- **Worktree / branche** : `../ubumaths-wt-qui-est-ce`, `feat/qui-est-ce-solo`.
+- **État** : lots 1 et 2 mergés. La page solo `/games/polonais-masque` est au catalogue, sans compte : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Rien n'est en prod tant que David ne lance pas `deploy:prod`.
+- **Prochaine action** : la phase 0 du lot 3, le duel par lien entre élèves d'une même école (D2, D8). Elle comprend la question d'accès, les tables avec le secret rangé à part, la RLS, l'API avec Zod et le temps réel. Rien ne se code avant la validation de David.
+- **En attente de David** : les trois choix d'ergonomie de la section « Lot 2 — fait » (correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin », bilan revu à la visite suivante).
+- **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
+- **Worktree / branche** : aucun (celui du lot 2 est retiré).
 
 ---
 
