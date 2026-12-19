@@ -30,6 +30,60 @@ bonne réponse, il est jugé juste et aucun message n'est perdu (`expected-error
 restent tels quels (David, 2026-12-19, lot `modeles-erreurs-prevues`). Pour un modèle **neuf**,
 l'éviter à l'écriture reste la règle, puisque ça ne coûte rien.
 
+## En clair
+
+### Ce que ça fait
+
+Le registre est **la liste de tous les défauts connus du site qui ne sont pas encore corrigés** :
+un bug que voit un élève, un bug qui ne s'est pas encore montré, du code qui ne sert plus, un
+commentaire devenu faux, une décision qui attend David. Un seul fichier, une ligne par défaut, et
+chaque ligne dit comment **vérifier que le défaut est toujours là**. Le 2026-12-19, il compte
+163 écarts ouverts et 578 fermés.
+
+Exemple : la ligne V34 dit que le nombre complexe x + iy s'affiche à l'envers (iy + x). Sa preuve
+est un petit test qui attend le bon affichage : il échoue tant que le défaut existe. Le jour où
+quelqu'un corrige l'affichage, le test réussit ; la tâche de nuit le voit et barre la ligne
+d'elle-même.
+
+### Comment s'en servir
+
+**David** :
+
+- tape `/prendre-lot` pour qu'une session corrige un paquet d'écarts, ou `pnpm ecarts lancer`
+  pour en ouvrir plusieurs à la fois (jusqu'à 6 lots en même temps), sans rien faire d'autre ;
+- tranche les écarts D (décisions produit) et fait les gestes dont certains écarts dépendent
+  (secret dans Vercel, mise en prod) ; ces gestes sont dans `verifications-manuelles.md`.
+
+**Claude** :
+
+- inscrit tout défaut qu'il voit et ne corrige pas tout de suite, par `pnpm ecarts ajouter`,
+  avant la fin de sa session : un journal de chantier finit aux archives, le registre reste ;
+- ne donne jamais un numéro à la main et ajoute depuis le dépôt principal à jour, pour que deux
+  sessions ne prennent pas le même numéro ;
+- ne liste aucun écart dans une doc de `docs/systeme/` : elle renvoie au registre.
+
+### Les décisions et pourquoi
+
+- **Une seule liste** (David, 2026-11-24) : avant, les défauts étaient éparpillés dans les
+  journaux et les docs, et se perdaient à l'archivage.
+- **Une preuve par ligne** : on sait à tout moment si un défaut est encore vrai, sans relire le
+  code. Une ligne n'est jamais fermée sur une preuve qui ne marche plus.
+- **« Clos » = disparu pour les utilisateurs** (David, 2026-11-29) : une correction mergée qui
+  attend encore un geste de David reste ouverte.
+- **Barré, jamais effacé** : on garde la trace de ce qui a été corrigé, et un numéro n'est jamais
+  réutilisé.
+- **Un fichier à part pour la répartition** (`ecarts-lots.md`, David, 2026-12-04) : le registre
+  dit quels défauts existent, l'autre fichier dit quelle session s'en occupe.
+
+### Ce qu'on pourrait améliorer
+
+- **Les preuves « à la main »** (décisions, papiers RGPD) ne se vérifient jamais seules : il faut
+  penser à les fermer.
+- **Les « Points non vérifiés »** restés dans quelques docs système attendent encore d'être
+  rangés : au registre, en « À savoir », ou supprimés.
+- **Une preuve par commande peut être verte à tort** si elle est mal écrite (un fichier renommé
+  fait disparaître le mot cherché) : la doc donne la bonne façon, rien ne la vérifie.
+
 ## Vue d'ensemble
 
 Il y a **une liste** (le registre) et **plusieurs chantiers** qui travaillent dessus. Un chantier
