@@ -9,6 +9,55 @@ verifie: 2026-12-08
 
 Référence synthétique pour Claude : **Svelte 5 runes**, **TypeScript**, **SvelteKit patterns**, **organisation du code**. Règles non négociables dans [CLAUDE.md](../../CLAUDE.md). Tests/Zod : [quality-standards.md](qualite.md).
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc est l'aide-mémoire de Claude pour **écrire le code des pages** du site : la façon
+d'écrire un composant (Svelte 5), les types (TypeScript), l'ordre des parties d'un fichier, la
+connexion à la base, les messages qui s'affichent, et les pièges du passage à la version 3 de
+SvelteKit (2026-11-18). Elle n'a pas d'écran à elle : elle décrit comment le code est écrit,
+pas ce que voit l'élève.
+
+Exemple : sur une page dont l'adresse porte un choix (la classe et la semaine du cahier de
+texte, par exemple), enregistrer un formulaire faisait perdre ce choix, effacé de l'adresse. Un
+relevé de tous les formulaires (2026-11-20) a trouvé 5 pages touchées ;
+elles passent désormais par un outil qui garde la page telle quelle.
+
+### Comment s'en servir
+
+**David** : rien à faire au quotidien ; la doc sert quand une session explique pourquoi elle
+écrit le code d'une certaine façon.
+
+**Claude** :
+
+- écrit les composants avec la seule syntaxe de Svelte 5 (jamais l'ancienne), sans jamais le type `any` ;
+- range chaque fichier dans le même ordre (imports, types, constantes, variables, fonctions) ;
+- prend la connexion à la base de la requête en cours, jamais une connexion globale ;
+- envoie un formulaire par l'outil du projet (`#lib/utils/enhance.ts`), qui garde la saisie et
+  affiche « Connexion perdue » quand le réseau coupe, au lieu d'une page d'erreur.
+
+### Les décisions et pourquoi
+
+- **Une seule façon d'écrire un composant** : deux syntaxes mêlées rendent le code plus dur à
+  relire, et l'ancienne disparaîtra.
+- **Pas de connexion globale à la base** : créée une fois pour tout le site, elle ne saurait
+  pas quel compte est connecté ; celle de la requête porte le compte, donc ses droits.
+- **Formulaires : l'outil du projet plutôt que celui de SvelteKit** (garde automatique dans le
+  code) : un élève dans le métro ne perd plus sa réponse sur une coupure.
+- **Deux fonctions de SvelteKit gardées malgré leur fin annoncée** (`pushState`,
+  `replaceState`) : leur remplaçant affichait une barre de chargement à chaque lettre tapée dans
+  la recherche du catalogue.
+
+### Ce qu'on pourrait améliorer
+
+- **Quatre points du passage à SvelteKit 3 ne sont pas vérifiés** dans le code (marqués « non
+  vérifié » plus bas).
+- **Une page mêle encore l'ancienne et la nouvelle fonction de rechargement** (le cours d'une
+  classe).
+- **Le titre et quelques liens** portent encore des noms anglais d'anciennes docs
+  (« Best Practices », `quality-standards.md`).
+
 ---
 
 ## Svelte 5 Runes
