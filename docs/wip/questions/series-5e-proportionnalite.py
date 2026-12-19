@@ -965,7 +965,8 @@ ajouter('28-P5-augmentation-pourcentage', modele(
             [E('5', E_RECOPIE, 'pourcentage recopié'),
              E('{{eval:N/5}}', r"Tu as divisé par $5$ : $5~\%$, c'est $5$ sur $100$, soit ${{N}} \div 20$.",
                'divisé par 5'),
-             E('{{eval:N/10}}', r"Tu as calculé $10~\%$ : $5~\%$, c'en est la moitié.", '10 %')])],
+             E('{{eval:N*5}}', r"Tu as multiplié par $5$ sans diviser par $100$ : $5~\%$ de ${{N}}$, c'est"
+               r" ${{N}} \times 5 \div 100$.", 'sans ÷ 100')])],
     [], "Augmentation de 10 % (abonnement) et de 5 % (loyer) : montant puis nouveau prix ; erreurs prévues :"
     " pourcentage recopié, ÷ p, sans ÷ 100, réduction, augmentation seule", delay=60))
 

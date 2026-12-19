@@ -61,9 +61,9 @@ ERREURS = {
     'ade95ae4': [[[E('{{n}}', M_VOIX, 'nombre recopié'), E('{{eval:n/t;d}}', M_SANS_100, 'sans × 100'),
                    E('{{eval:t-n}}', M_RESTE, 'le reste')]]] * 3,
     '8a3191ce': [[[E(r'\frac{1}{{{c}}}', M_INVERSE, 'coefficient inversé'),
-                   E('{{if:a*c-a==c|{{eval:a*c}}|{{eval:a*c-a}}}}', '{{if:a*c-a==c|' + M_RECOPIE + '|' + M_DIFF + '}}',
-                     'différence (ou nombre recopié)'),
-                   E(r'\frac{{{b}}}{{{a}}}', M_COLONNES, 'quotient de deux colonnes')]]],
+                   E('{{eval:a*c}}', M_RECOPIE, 'nombre recopié'),
+                   E(r'{{if:a*c-a==c|\frac{{{b}}}{{{a}}}|{{eval:a*c-a}}}}',
+                     '{{if:a*c-a==c|' + M_COLONNES + '|' + M_DIFF + '}}', 'différence (ou quotient de deux colonnes)')]]],
 }
 
 

@@ -18,14 +18,14 @@
 							"message": "Tu as divisé dans le mauvais sens : le coefficient multiplie les nombres de la première ligne pour donner ceux de la deuxième."
 						},
 						{
-							"label": "différence (ou nombre recopié)",
-							"answer": "{{if:a*c-a==c|{{eval:a*c}}|{{eval:a*c-a}}}}",
-							"message": "{{if:a*c-a==c|Tu as recopié un nombre du tableau : le coefficient est le quotient de deux nombres l'un sous l'autre.|Tu as calculé une différence : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant.}}"
+							"label": "nombre recopié",
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as recopié un nombre du tableau : le coefficient est le quotient de deux nombres l'un sous l'autre."
 						},
 						{
-							"label": "quotient de deux colonnes",
-							"answer": "\\frac{{{b}}}{{{a}}}",
-							"message": "Tu as divisé deux nombres de la même ligne : le coefficient fait passer d'une **ligne** à l'autre, dans une même colonne."
+							"label": "différence (ou quotient de deux colonnes)",
+							"answer": "{{if:a*c-a==c|\\frac{{{b}}}{{{a}}}|{{eval:a*c-a}}}}",
+							"message": "{{if:a*c-a==c|Tu as divisé deux nombres de la même ligne : le coefficient fait passer d'une **ligne** à l'autre, dans une même colonne.|Tu as calculé une différence : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant.}}"
 						}
 					]
 				}
@@ -107,7 +107,21 @@
 			}
 		},
 		{
-			"description": "Erreur prévue : différence (ou nombre recopié)",
+			"description": "Erreur prévue : nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un nombre du tableau : le coefficient est le quotient de deux nombres l'un sous l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : différence (ou quotient de deux colonnes)",
 			"variationIndex": 0,
 			"variables": {
 				"a": "7",
@@ -118,20 +132,6 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as calculé une différence : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant."
-			}
-		},
-		{
-			"description": "Erreur prévue : quotient de deux colonnes",
-			"variationIndex": 0,
-			"variables": {
-				"a": "7",
-				"b": "9",
-				"c": "9"
-			},
-			"answers": ["\\frac{9}{7}"],
-			"expected": {
-				"status": "incorrect",
-				"expectedErrorMessage": "Tu as divisé deux nombres de la même ligne : le coefficient fait passer d'une **ligne** à l'autre, dans une même colonne."
 			}
 		}
 	]

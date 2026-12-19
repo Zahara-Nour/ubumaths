@@ -102,9 +102,9 @@
 							"label": "divisé par 5"
 						},
 						{
-							"answer": "{{eval:N/10}}",
-							"message": "Tu as calculé $10~\\%$ : $5~\\%$, c'en est la moitié.",
-							"label": "10 %"
+							"answer": "{{eval:N*5}}",
+							"message": "Tu as multiplié par $5$ sans diviser par $100$ : $5~\\%$ de ${{N}}$, c'est ${{N}} \\times 5 \\div 100$.",
+							"label": "sans ÷ 100"
 						}
 					]
 				},
@@ -250,12 +250,12 @@
 			}
 		},
 		{
-			"description": "Erreur prévue : 10 %",
+			"description": "Erreur prévue : sans ÷ 100",
 			"variationIndex": 1,
 			"variables": {
 				"k": "30"
 			},
-			"answers": ["60", "630"],
+			"answers": ["3\\,000", "630"],
 			"expected": {
 				"status": "incorrect"
 			}
