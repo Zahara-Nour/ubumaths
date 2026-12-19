@@ -4,6 +4,8 @@
  */
 
 export * from './computer.ts';
+export * from './figure-geometry.ts';
+export * from './figures.ts';
 export * from './fractions.ts';
 export * from './grid.ts';
 export * from './packs.ts';
