@@ -1,23 +1,20 @@
 ---
 title: Lot d'écarts exercices-2
 date: 2026-12-19
-status: en cours
+status: fini
 ---
 
 # Lot d'écarts `exercices-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le merge de #4283._
+_Mis à jour le 2026-12-19, lot fini et archivé._
 
-- **État** : lot fini. #4278 (V285, V291, V292, L198) en prod ; V285 clos. #4283 (L193, sans
-  migration : unicité déjà en base) mergée, L193 « en attente de David » jusqu'au `deploy:prod`.
-  Hors lot inscrits : L222, L223, L225 (`view_count` lire-puis-écrire).
-- **Prochaine action** : aucune dans ce lot ; au prochain `deploy:prod`, barrer L193 puis
-  verser le journal (archive).
-- **En attente de David** : `deploy:prod` pour L193.
-- **Pièges** : pile de test partagée (exit 2 = attendre).
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : lot fini, tout en prod (0.158.0 : #4278 ; 0.159.0 : #4283). V285, V291, V292, L198,
+  L193 clos. Hors lot inscrits : L222, L223, L225.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree / branche** : aucun.
 
 ## Journal
 
