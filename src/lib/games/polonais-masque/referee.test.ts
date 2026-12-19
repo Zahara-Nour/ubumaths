@@ -136,7 +136,7 @@ describe('la trappe (D4)', () => {
 
 describe('candidates et wrongTraps', () => {
 	function afterMultipleOf3(): GameState {
-		let s = ok(ask(start(), 0, MULTIPLE_OF_3));
+		const s = ok(ask(start(), 0, MULTIPLE_OF_3));
 		return ok(answer(s, 1, true));
 	}
 
