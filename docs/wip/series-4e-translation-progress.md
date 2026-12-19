@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : lot écrit, PR ouverte._
+_Mis à jour le 2026-12-19 : brouillons créés, migration de rangement en PR._
 
-- **État** : phase 0 validée (« oui ») ; lot de 9 modèles écrit (`scripts/questions/4e-series-translation/`), specs
-  vertes, simulation contre la prod : 9 à créer ; essai local vu à l'écran · **Prochaine action** : merger la PR du
-  lot, worktree de rangement, `create-questions --publier` par David, migration de rangement · **En attente de
-  David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-4e-translation`, `feat/series-4e-translation`.
+- **État** : 9 brouillons créés en prod par David (C1 `c3c1afa8` … T1 `a32c8fee`) ; migration de rangement
+  `20261219102339_questions_4_series_translation_rangement_tags.sql` (PR #4286) · **Prochaine action** : merger #4286,
+  `db:migrate` par David, rangement vérifié en prod, puis relecture des brouillons dans `/dev/modeles` · **En attente de
+  David** : `db:migrate` après le merge · **Pièges en cours** : branche locale `feat/series-4e-translation` laissée
+  (dépôt principal occupé par une autre session, en retard) · **Worktree / branche** :
+  `../ubumaths-wt-series-4e-translation-rangement`, `feat/series-4e-translation-rangement`.
 
 ---
 
@@ -156,3 +157,9 @@ Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 ho
   0 homonyme ; essai local (copie) : 9 brouillons, aperçu admin de C1, C3, M1, M2, A1, T1 à 390 px, 0 erreur de console.
   Écarts à la phase 0 : T1 sans `niveau: 4e` (blocs de base, lever et baisser le stylo y sont) ; variables du rectangle
   d'A2 `lo`, `la`.
+- 2026-12-19 : #4284 mergée. Worktree de rangement ouvert, simulation rejouée (9 à créer). 9 brouillons créés par David
+  (`create-questions --publier`), relus en prod (draft, grades 4). Migration
+  `20261219102339_questions_4_series_translation_rangement_tags.sql` : test vert avec (883), 5 échecs sans.
+  `security-auditor` : aucun finding bloquant (additive, 9 ids, aucun accès ouvert). PR #4286. Générateur du fichier
+  des séries prêt ([`questions/series-4e-translation-fichier.py`](questions/series-4e-translation-fichier.py)) : essayé
+  sur les ids locaux, 13 séries, 72 items (67 questions + 5 cartes).
