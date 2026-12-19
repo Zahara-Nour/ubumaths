@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L192 codé, revu (`code-reviewer`, `security-auditor` : aucun bloquant, points appliqués), tests verts ; PR à ouvrir. E107 : relevé d'Entrée ajouté au helper, 5 passes Android vertes (pas reproduit).
-- **Prochaine action** : PR L192 + relevé E107, CI, merge, `db:migrate` depuis le dépôt principal. Puis E107 : attendre un rouge de nuit avec le relevé (« Entrée : … » dans le message).
-- **En attente de David** : rien.
-- **Pièges** : E107 ne se reproduit qu'en suite des tests du cahier (jamais seul) ; WebKit interdit dans `test:verifs`. Une correction de L192 en base = migration (question d'accès d'abord).
-- **Worktree** : `../ubumaths-wt-ecarts-cahier-2`, branche `fix/ecarts-cahier-2`.
+- **État** : L192 fini, #4274 mergée le 2026-12-19, barré au registre. E107 ouvert : relevé d'Entrée dans `newLineAtEnd` (même PR), cinq passes Android vertes, pas reproduit.
+- **Prochaine action** : E107, attendre un rouge de nuit de `cahier-*` avec « Entrée : … » dans le message, puis lire où Entrée se perd (`keydown` empêché ? pas de `beforeinput` ?).
+- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal (migration `20261219061129`, additive : deux fonctions ; refusée à la session par le classifieur, écriture en prod). Sans elle, les raccourcis « Ajouter au cahier de texte » échouent en prod dès le prochain `deploy:prod`.
+- **Pièges** : E107 ne se reproduit qu'en suite (jamais seul) ; WebKit interdit dans `test:verifs`. L'éditeur de séance écrit sans vérification (hors lot, noté en doc).
+- **Worktree** : retiré par `pr:merger` ; en reprendre un neuf (`fix/ecarts-cahier-2`) pour E107.
 
 ## L192 : deux ajouts simultanés, le premier perdu
 
