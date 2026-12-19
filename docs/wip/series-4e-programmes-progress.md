@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-19 : lot écrit, PR #4335 ouverte (non mergée : ids et rangement à y ajouter)._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée · **Prochaine action** : à la
-  validation de la phase 0, worktree `series-4e-programmes`, générateur du lot, simulation, essai local · **En
-  attente de David** : phase 0, et deux confirmations (erreurs prévues des 5e ; nœud de rangement) · **Pièges** :
-  les six points de fonctions sont sur le même nœud (« Généralités sur les fonctions ») · **Worktree / branche** :
-  aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit dans le worktree (12 neufs, erreurs prévues de 7 publiés), simulations prod
+  vertes, essai local fait ; PR #4335 ouverte · **Prochaine action** : quand David a créé les brouillons, commiter
+  les ids sur la branche, `migration-rangement.ts --nom 4_series_programmes`, la PR, puis `pr:merger` ·
+  **En attente de David** : `create-questions --publier` et `update-published-questions --lot
+programmes-erreurs-4 --publier`, depuis le worktree · **Pièges** : ne pas lancer `pr:merger` avant les ids (il
+  retire le worktree) · **Worktree / branche** : `../ubumaths-wt-series-4e-programmes`,
+  `feat/series-4e-programmes`.
 
 ---
 
@@ -126,7 +128,12 @@ David), trois par case, chacune vérifiée sur tous les tirages (aucune égale �
 
 `20cb9b55` v2 (compteur au dé) reste sans erreur prévue : écartée de la série.
 
-### Reposées à David avec la phase 0
+### Réponse de David (2026-12-19)
+
+« oui » : phase 0 validée ; erreurs prévues des deux modèles de 5e **comprises** (réponse « oui » à « faut-il les
+ajouter ? ») ; rangement : tout sous « Généralités sur les fonctions ».
+
+### Reposées à David avec la phase 0 (tranchées ci-dessus)
 
 - Erreurs prévues des deux modèles de 5e de la Préparation (`2cc9db57`, `5e4f9ecf`) dans ce lot ? Recommandation :
   non (chantier des séries de 5e).
@@ -139,3 +146,7 @@ David), trois par case, chacune vérifiée sur tous les tirages (aucune égale �
   cocher). Journal d'année : chapitre 5 coché (12 séries), chapitre 6 en cours.
 - 2026-12-19 : composition validée (« oui ») ; phase 0 du lot proposée (12 neufs, 8 variations de publiés à
   compléter).
+- 2026-12-19 : phase 0 validée (5e comprise). Worktree `series-4e-programmes` ; générateurs
+  `questions/series-4e-programmes.py` et `-erreurs.py` (sur la branche) ; 12 neufs et 7 publiés complétés, specs
+  vertes, aucune erreur prévue ne tombe sur la bonne réponse (tous les tirages) ; simulations prod : 12 à créer,
+  7 à modifier ; essai local : 12 brouillons, aperçus sans erreur. PR #4335.
