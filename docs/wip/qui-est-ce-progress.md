@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
 
 - **État** : lots 1 et 2 mergés. La page solo `/games/polonais-masque` est au catalogue, sans compte : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Rien n'est en prod tant que David ne lance pas `deploy:prod`.
-- **Prochaine action** : la phase 0 du lot 3 est écrite (section « Lot 3 — phase 0 ») ; une fois validée, lot 3a (la base). Le lot 3 porte sur le duel par lien entre élèves d'une même école (D2, D8). Elle comprend la question d'accès, les tables avec le secret rangé à part, la RLS, l'API avec Zod et le temps réel. Rien ne se code avant la validation de David.
-- **En attente de David** : les questions L1 à L8 et le découpage 3a/3b de la section « Lot 3 — phase 0 », puis les trois choix d'ergonomie de la section « Lot 2 — fait » (correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin », bilan revu à la visite suivante).
+- **Prochaine action** : lot 3a, la base du duel (trois tables, RLS, canal fermé `polonais:<id>`, effacement à 30 jours), tests d'intégration d'abord. Décisions D12 à D19.
+- **En attente de David** : rien.
 - **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
 - **Worktree / branche** : aucun (celui du lot 2 est retiré).
 
@@ -173,3 +173,18 @@ Modèle suivi : la Bataille contre le Czar (ADR 0056, `20261213113628_czar_base.
 
 - **Lot 3a — la base** : migration (trois tables, RLS, policy de réception du canal, rollback en commentaire), `pnpm db:types`, tests d'intégration RLS d'abord (rouges sans la migration). Revue `code-reviewer` + `security-auditor`. `db:migrate` au merge (additive).
 - **Lot 3b — l'API et la page** : routes `src/routes/api/games/polonais-masque/duel/…` avec Zod, annonceur, page `(protected)/games/polonais-masque/duel/[id]`, rendu vérifié à deux comptes. Même revue.
+
+## Décisions du lot 3 (David, 2026-12-19)
+
+Toutes les recommandations de la phase 0 sont validées (« je valide ») :
+
+- **D12 — En direct** : si celui dont c'est le tour ne joue pas pendant **5 minutes**, la partie est abandonnée et l'autre gagne. Le délai se vérifie quand quelqu'un relit la partie (pas de tâche de fond).
+- **D13 — Invitations** : une invitation vit **1 heure** ; **une** invitation ouverte à la fois par élève ; au plus **3 parties en cours**.
+- **D14 — Lien seul**, pas de code à dicter au lot 3.
+- **D15 — Parties finies effacées au bout de 30 jours**, la nuit.
+- **D16 — Le prof voit les Polonais seulement une fois la partie finie** ; la table des secrets n'a aucune policy.
+- **D17 — Pas de compteur de l'adversaire en duel.**
+- **D18 — Lot 3 : le droit de lecture du prof seulement** (testé) ; sa page « Parties de mes élèves » dans un lot suivant.
+- **D19 — Parties solo en base : plus tard**, avec les gidouilles.
+- **Découpage** : lot 3a (la base) puis lot 3b (API, canal, page).
+- **Lot 2 confirmé** : correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin » en solo, bilan revu à la visite suivante.
