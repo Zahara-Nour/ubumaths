@@ -57,6 +57,7 @@ function stubFetch() {
 							students_concerned: [
 								{ student_id: 's2', display_name: 'Bob Dupont', badge: 'a_remedier' }
 							],
+							students_total: 2,
 							remediate_pct: 50
 						}
 					]
