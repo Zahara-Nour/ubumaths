@@ -8,7 +8,9 @@ import {
 	deleteExercise,
 	EXERCISE_NOT_DELETED,
 	ExerciseInWorksheetError,
-	exerciseInWorksheetMessage
+	exerciseInWorksheetMessage,
+	worksheetsLosingExercise,
+	worksheetsLosingExerciseMessage
 } from '#lib/server/exercises.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -124,6 +126,25 @@ export const load: PageServerLoad = async ({ locals, url }) => {
  * Actions for exercise management
  */
 export const actions: Actions = {
+	/**
+	 * Avant la confirmation de suppression : fiches qui perdront l'exercice (L198)
+	 */
+	deletePreview: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+
+		const formData = await request.formData();
+		const parsed = exerciseIdSchema.safeParse(formData.get('exercise_id'));
+		if (!parsed.success) {
+			return fail(400, { message: "ID de l'exercice manquant ou invalide" });
+		}
+
+		const { data, error } = await worksheetsLosingExercise(locals.supabase, parsed.data);
+		if (error || !data) {
+			return fail(500, { message: 'Impossible de vérifier les fiches qui la contiennent' });
+		}
+		return { warning: worksheetsLosingExerciseMessage(data) };
+	},
+
 	/**
 	 * Delete an exercise
 	 */

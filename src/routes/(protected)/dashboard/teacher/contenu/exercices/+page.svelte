@@ -57,6 +57,8 @@
 	let deletingId = $state<string | null>(null);
 	let deleteDialogOpen = $state(false);
 	let exerciseToDelete = $state<{ id: string; title: string } | null>(null);
+	/** Fiches qui perdront l'exercice, nommées dans la confirmation (L198) */
+	let deleteWarning = $state('');
 
 	// Export/Import state
 	let selectedExercises = new SvelteSet<string>();
@@ -96,7 +98,18 @@
 	/**
 	 * Open delete confirmation dialog
 	 */
-	function openDeleteDialog(exercise: { id: string; title: string }) {
+	async function openDeleteDialog(exercise: { id: string; title: string }) {
+		// L198 : la confirmation nomme les fiches qui perdront l'exercice
+		deletingId = exercise.id;
+		const formData = new FormData();
+		formData.append('exercise_id', exercise.id);
+		const outcome = await submitAction<{ warning: string }>('?/deletePreview', formData);
+		deletingId = null;
+		if (!outcome.ok) {
+			toaster.error(outcome.message);
+			return;
+		}
+		deleteWarning = outcome.data?.warning ?? '';
 		exerciseToDelete = exercise;
 		deleteDialogOpen = true;
 	}
@@ -665,7 +678,7 @@
 <ConfirmDialog
 	bind:open={deleteDialogOpen}
 	title="Supprimer cette {lore.learning.exercise} ?"
-	description={`Vous allez supprimer la ${lore.learning.exercise} "${exerciseToDelete?.title || ''}". Cette action est irréversible.`}
+	description={`Vous allez supprimer la ${lore.learning.exercise} "${exerciseToDelete?.title || ''}". ${deleteWarning ? `${deleteWarning} ` : ''}Cette action est irréversible.`}
 	confirmLabel={lore.actions.delete}
 	variant="destructive"
 	onConfirm={handleDelete}

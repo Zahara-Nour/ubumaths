@@ -20,10 +20,11 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 vi.mock('#lib/server/exercises.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/exercises.ts')>()),
 	getTeacherExercises: vi.fn(),
-	deleteExercise: vi.fn()
+	deleteExercise: vi.fn(),
+	worksheetsLosingExercise: vi.fn()
 }));
 
-const { deleteExercise, EXERCISE_NOT_DELETED, ExerciseInWorksheetError } =
+const { deleteExercise, EXERCISE_NOT_DELETED, ExerciseInWorksheetError, worksheetsLosingExercise } =
 	await import('#lib/server/exercises.ts');
 const { actions } = await import('../+page.server');
 
@@ -105,5 +106,38 @@ describe('action delete', () => {
 
 		expect(result).toMatchObject({ status: 400 });
 		expect(deleteExercise).not.toHaveBeenCalled();
+	});
+});
+
+describe('action deletePreview (L198)', () => {
+	it('fiche au brouillon → la phrase la nomme', async () => {
+		vi.mocked(worksheetsLosingExercise).mockResolvedValue({
+			data: { drafts: ['Fractions'], preparing: [] },
+			error: null
+		});
+
+		const result = await (actions.deletePreview as DeleteAction)(deleteEvent(EXERCISE_ID));
+
+		expect(result).toEqual({
+			warning: 'Elle sera aussi retirée de la fiche au brouillon « Fractions ».'
+		});
+	});
+
+	it('lecture en échec → 500, la confirmation ne s’ouvre pas', async () => {
+		vi.mocked(worksheetsLosingExercise).mockResolvedValue({
+			data: null,
+			error: new Error('boom')
+		});
+
+		const result = await (actions.deletePreview as DeleteAction)(deleteEvent(EXERCISE_ID));
+
+		expect(result).toMatchObject({ status: 500 });
+	});
+
+	it('identifiant non UUID → 400 sans appel à la base', async () => {
+		const result = await (actions.deletePreview as DeleteAction)(deleteEvent('pas-un-uuid'));
+
+		expect(result).toMatchObject({ status: 400 });
+		expect(worksheetsLosingExercise).not.toHaveBeenCalled();
 	});
 });
