@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
 
 - **État** : lots 1 et 2 mergés. La page solo `/games/polonais-masque` est au catalogue, sans compte : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Rien n'est en prod tant que David ne lance pas `deploy:prod`.
-- **Prochaine action** : la phase 0 du lot 3, le duel par lien entre élèves d'une même école (D2, D8). Elle comprend la question d'accès, les tables avec le secret rangé à part, la RLS, l'API avec Zod et le temps réel. Rien ne se code avant la validation de David.
-- **En attente de David** : les trois choix d'ergonomie de la section « Lot 2 — fait » (correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin », bilan revu à la visite suivante).
+- **Prochaine action** : la phase 0 du lot 3 est écrite (section « Lot 3 — phase 0 ») ; une fois validée, lot 3a (la base). Le lot 3 porte sur le duel par lien entre élèves d'une même école (D2, D8). Elle comprend la question d'accès, les tables avec le secret rangé à part, la RLS, l'API avec Zod et le temps réel. Rien ne se code avant la validation de David.
+- **En attente de David** : les questions L1 à L8 et le découpage 3a/3b de la section « Lot 3 — phase 0 », puis les trois choix d'ergonomie de la section « Lot 2 — fait » (correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin », bilan revu à la visite suivante).
 - **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
 - **Worktree / branche** : aucun (celui du lot 2 est retiré).
 
