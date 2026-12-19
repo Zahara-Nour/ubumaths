@@ -200,6 +200,8 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 
 		await expect(prof.getByText('2 cavaliers en selle')).toBeVisible();
 		await shoot(prof, '05-tableau-attente');
+		// Un élève arrive : sabots au pas au tableau
+		await expect.poll(() => playedSounds(prof), { timeout: 5_000 }).toContain('arrival');
 		// Jamais un identifiant ni une adresse d'élève au tableau
 		const lobbyText =
 			(await prof.locator('section[aria-label="Tableau de la course"]').innerText()) ?? '';

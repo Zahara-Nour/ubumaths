@@ -31,6 +31,7 @@ export interface RaceAudio {
 // Constantes
 const BASE_PATH = '/sounds/grand-prix';
 const FILES: Record<FileSound, string> = {
+	arrival: 'arrivee.m4a',
 	start: 'depart.m4a',
 	hooves: 'sabots.m4a',
 	cheer: 'hourra.m4a',
@@ -40,6 +41,7 @@ const FILES: Record<FileSound, string> = {
 };
 /** Volumes relatifs (fichiers normalisés à la même crête) */
 const GAINS: Record<FileSound, number> = {
+	arrival: 0.5,
 	start: 0.7,
 	hooves: 0.35,
 	cheer: 0.8,

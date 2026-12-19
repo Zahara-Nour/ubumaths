@@ -69,6 +69,10 @@ test('démonstration du Grand Prix : écuries, individuelle serrée, arrêt, san
 		// Attente : 25 cavaliers dans 4 écuries, un code qui ne peut pas être celui d'une vraie course
 		await fillLobby(page, 25);
 		await expect(page.getByRole('img', { name: 'Code D E M O' })).toBeVisible();
+		// Sabots au pas à l'arrivée, espacés : bien moins de 25 bruits pour 25 élèves en 6 s
+		const arrivals = (await playedSounds(page)).filter((s) => s === 'arrival').length;
+		expect(arrivals).toBeGreaterThan(1);
+		expect(arrivals).toBeLessThanOrEqual(6);
 		for (const team of ['Sandomir', 'Sinusborg', 'Turingrad', 'Lobatchevsk']) {
 			await expect(page.getByText(new RegExp(`· ${team}$`))).toBeVisible();
 		}

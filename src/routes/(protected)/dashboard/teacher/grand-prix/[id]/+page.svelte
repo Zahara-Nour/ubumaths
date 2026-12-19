@@ -5,9 +5,9 @@
 	jour par les annonces du serveur (canal privé). À l'arrivée : photo-finish,
 	podium, questions difficiles. Jamais un prénom. Phase 0 de la PR 3 validée
 	par David le 2026-12-10 (docs/wip/course-chevaux-progress.md). Ambiance sonore
-	(bips, sabots, hourras, fond de foule, clameur), foule des tribunes, commentaire
-	et fête de l'arrivée : race-board-show.svelte.ts, commun avec la démonstration
-	(/dev/grand-prix-demo).
+	(sabots au pas à l'arrivée d'un élève, bips, sabots, hourras, fond de foule,
+	clameur), foule des tribunes, commentaire et fête de l'arrivée :
+	race-board-show.svelte.ts, commun avec la démonstration (/dev/grand-prix-demo).
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
@@ -74,6 +74,7 @@
 	function onJoined(payload: RaceEvents['rider_joined']) {
 		if (board.riders.some((r) => r.raceName === payload.raceName)) return;
 		board.riders = [...board.riders, { teamIndex: payload.teamIndex, raceName: payload.raceName }];
+		if (board.status === 'lobby' && !abandoned) show.joined();
 	}
 
 	function applyStart(teams: Array<{ teamIndex: number; finishLine: number }>) {
@@ -127,6 +128,10 @@
 		const fresh = (await response.json()) as RaceBoard;
 		// Réponse en retard (une annonce est arrivée entre-temps) : ne jamais reculer
 		if (STATUS_RANK[fresh.status] < STATUS_RANK[board.status]) return;
+		// Cavaliers arrivés sans annonce reçue : un seul bruit d'arrivée pour eux tous
+		const newcomers = fresh.riders.some(
+			(f) => !board.riders.some((r) => r.raceName === f.raceName)
+		);
 		const riders = [
 			...fresh.riders,
 			...board.riders.filter((r) => !fresh.riders.some((f) => f.raceName === r.raceName))
@@ -145,6 +150,7 @@
 		};
 		// Départ manqué (annonce perdue, page rechargée) : la foule arrive avec la relecture
 		if (board.status === 'running' && !show.hasCrowd) resetCrowd();
+		if (newcomers && board.status === 'lobby' && !abandoned) show.joined();
 	}
 
 	async function post(path: string, method: 'POST' | 'DELETE' = 'POST'): Promise<unknown> {

@@ -172,6 +172,14 @@ describe('Grand Prix : mise en scène du tableau (commune au vrai tableau et à 
 		expect(show.commentary).toBe(START_COMMENTARY);
 	});
 
+	it('un élève arrive dans la salle d’attente : sabots au pas, espacés', () => {
+		const { show, audio } = setup();
+		show.joined();
+		show.joined();
+		// L'horloge du décor avance de 5 s à chaque lecture : le second passe aussi
+		expect(audio.played.filter((c) => c.sound === 'arrival')).toHaveLength(2);
+	});
+
 	it('fond de foule retenu avant le montage, appliqué au lecteur', () => {
 		const audio = fakeAudio();
 		const show = new RaceBoardShow({ createAudio: () => audio, storage: () => null });
