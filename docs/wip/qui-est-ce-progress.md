@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, phase 0 validée par David, rien codé._
+_Mis à jour le 2026-12-19, lot 1 codé (logique), PR en cours._
 
-- **État** : phase 0 **validée** (décisions D1 à D8 ci-dessous) ; nom inscrit dans CONTEXT.md.
-- **Prochaine action** : lot 1, la logique du jeu sans écran ni base (tests d'abord).
-- **En attente de David** : rien pour le lot 1. Questions ouvertes pour plus tard : voir « À trancher avant le lot 2 ».
+- **État** : phase 0 **validée** (D1 à D8) ; nom inscrit dans CONTEXT.md ; lot 1 codé dans `src/lib/games/polonais-masque/` (39 tests verts).
+- **Prochaine action** : merger la PR du lot 1, puis lot 2 (page solo) une fois tranchées les questions « À trancher avant le lot 2 ».
+- **En attente de David** : les questions « À trancher avant le lot 2 », et le choix des questions du pack (premier exclu, voir « Lot 1 »).
 - **Pièges** : l'ancienne branche `origin/claude/guess-who-math-game-hOQCl` ne se merge pas. On n'y reprend que des idées et la logique maths (relue), jamais ses migrations ni ses policies.
 - **Worktree / branche** : `../ubumaths-wt-qui-est-ce` · `feat/qui-est-ce`.
 
@@ -101,3 +101,14 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
 
 - La page solo est-elle **ouverte sans compte** (comme 2048), ou réservée aux élèves connectés ? Si on veut que le prof voie aussi les parties solo (D8), il faut un compte et une table dès le lot 2.
 - Où le jeu apparaît-il : dans le catalogue des jeux, dans une page de Patatovie, ou aux deux endroits ?
+
+## Lot 1 — la logique (2026-12-19)
+
+- `questions.ts` : 35 questions du pack 2-99, choisies dans une liste. Elles portent sur : pair ; multiple de 3, 4, 5, 9 ou 10 ; plus grand que 10, 20… 90 ; chiffre des unités ; chiffre des dizaines. Toutes coupent la plage 2-99 (test).
+- **Choix à faire valider par David** : « premier » est **exclu**, parce que c'est une notion de 5e et que le pack vise le CM2 et la 6e. « Multiple de 2 » n'y est pas, puisque « pair » le dit déjà. Le mot retenu est « multiple de », pas « divisible par ».
+- `grid.ts` : 24 entiers distincts rangés dans l'ordre croissant, et deux Polonais différents. Le hasard est injecté pour que les tests soient rejouables.
+- `referee.ts` : l'arbitre, en fonctions pures (`ask`, `answer`, `endTurn`, `guess`, `trap`, `untrap`), plus `candidates` et `wrongTraps` (le bilan de fin, D4). Un coup refusé rend une erreur (`not_your_turn`, `wrong_phase`, `not_in_grid`, `game_over`) et ne lève jamais d'exception. La trappe se modifie à tout moment : c'est le tableau de recherche du joueur.
+- `computer.ts` : l'ordinateur. Il répond juste et coupe ses cartes possibles au plus près de la moitié, en tirant au hasard entre les meilleures questions. Il devine quand il ne lui reste qu'une carte. Deux ordinateurs finissent toujours une partie, en moins de 16 tours (test sur 30 graines).
+- **Pour le lot 2** : l'ordinateur joue « parfait », il trouve en 5 ou 6 questions. Un élève de CM2 risque de perdre à chaque fois. Faut-il un niveau « débutant » (une question au hasard parmi celles qui coupent) ?
+- **Bilan de fin (précisé après la revue)** : une carte est passée « à tort » si elle était encore possible **au moment** où elle est passée à la trappe, avec les réponses reçues jusque-là. Une carte passée au hasard avant la question qui l'élimine compte donc comme une erreur. Le bilan rend toutes les réponses connues à ce moment, pas seulement la dernière, pour que l'écran puisse dire pourquoi la carte restait possible.
+- **Pour le lot 3** (relevé par la revue) : le Zod de l'API devra borner la question aux 35 de la liste (D5) et le joueur à 0 ou 1. L'arbitre ne le vérifie pas : il fait confiance à son appelant.

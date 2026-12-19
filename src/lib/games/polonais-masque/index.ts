@@ -1,0 +1,9 @@
+/**
+ * Le Polonais masqué : jeu de devinette par élimination (CONTEXT.md).
+ * Chantier : docs/wip/qui-est-ce-progress.md.
+ */
+
+export * from './computer.ts';
+export * from './grid.ts';
+export * from './questions.ts';
+export * from './referee.ts';
