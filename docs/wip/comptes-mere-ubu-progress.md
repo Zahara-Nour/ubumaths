@@ -6,15 +6,17 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : phase 0 de la PR 2 (les modèles) écrite, en attente de David._
+_Mis à jour le 2026-12-19 : PR des 6 modèles ouverte (fichiers seuls)._
 
-- **État** : bloc ` ```rayer ` sur `main` (#4304), pas encore en prod ; phase 0 des modèles
-  ci-dessous (§ PR 2) · **Prochaine action** : après validation, script du lot → JSON dans
-  `scripts/questions/rayer-modeles/`, simulation, essai en base locale, PR des fichiers ·
-  **En attente de David** : la phase 0 de la PR 2 (Q5 à Q8) · **Pièges** : tirage figé (test
-  « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale ; modèles en brouillon tant que
-  le bloc n'est pas en prod · **Worktree / branche** : `ubumaths-wt-comptes-mere-ubu-modeles`,
-  `feat/comptes-mere-ubu-modeles`.
+- **État** : 6 modèles écrits (`scripts/questions/rayer-modeles/`), simulation verte, joués en
+  base locale ; PR des fichiers ouverte · **Prochaine action** : la merger (CI verte) ; ensuite
+  rien en prod avant le `deploy:prod` qui livre le bloc (David) ; puis David lance
+  `create-questions --publier` (`--dir` = chemin absolu d'un worktree neuf), migration nœud + tag
+  (`migration-rangement.ts`), relecture `/dev/modeles`, publication · **En attente de David** :
+  le `deploy:prod` · **Pièges** : tirage figé (golden) ; specs à graine fixe :
+  `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot ; carte en miroir sous WebKit =
+  écart connu (lot `verifs-webkit-miroir`) · **Worktree / branche** :
+  `ubumaths-wt-comptes-mere-ubu-modeles`, `feat/comptes-mere-ubu-modeles`.
 
 ## Décisions de David (2026-12-19)
 
@@ -119,7 +121,7 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
   Corrigé : le nom accessible d'une grille dessinée dit ses cases rayées, « Ta grille » ne remplace
   plus la description.
 
-## PR 2 : les modèles — phase 0 (2026-12-19, en attente)
+## PR 2 : les modèles — phase 0 (validée le 2026-12-19 : « je valide », recos suivies)
 
 **Relevé (prod, lecture seule).**
 
@@ -173,6 +175,18 @@ total. » puis le bloc avec `rayer: oui`. Chaque élève a sa grille (graine par
   pour la grande (4 colonnes au plus sur téléphone avec des totaux comme 31,4). D'accord ?
 - **Q8 — Niveaux.** Reco : à la suite des niveaux déjà pris par point (6-114 : 6 et 7 ;
   5-019 : 3 et 4 ; entiers : 1 et 2). D'accord ?
+
+## PR 2 : écriture
+
+- Décisions : Q5 entiers en 6e seulement, sans point ; Q6 deux paliers par sorte (6 modèles) ;
+  Q7 décimaux 0,1 à 5 puis 0,1 à 9,9 ; Q8 niveaux 1-2 (entiers), 6-7 (6-114), 3-4 (5-019).
+- Script `docs/wip/questions/lot-rayer.py` → `scripts/questions/rayer-modeles/` (champ
+  `rangement` déjà posé). Specs : juste, puis deux grilles à une case oubliée ; réponses calculées
+  à graine fixe par `scripts/questions/labyrinthe-chemins.ts`, étendu aux grilles à rayer.
+- `create-questions` en simulation : 6 verts (39 specs). Créés en base **locale** depuis une
+  copie (ids locaux hors du dépôt), joués dans l'aperçu admin (iPhone SE, WebKit et Chromium) :
+  grilles 5 × 5 de relatifs et 4 × 4 de décimaux tiennent ; juste → « Juste » ; une case oubliée
+  → « Faux », ligne et colonne en rouge, grille juste et calculs ligne par ligne.
 
 ## Historique
 

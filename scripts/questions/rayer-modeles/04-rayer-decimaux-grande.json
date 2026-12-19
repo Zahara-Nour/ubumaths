@@ -1,0 +1,56 @@
+{
+	"title": "Grille à rayer : des décimaux (grande grille)",
+	"description": "Rayer des décimaux de 0,1 à 9,9 pour que chaque ligne et chaque colonne donne son total (grille 4 × 4)",
+	"grades": ["6"],
+	"level": 7,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Raye des nombres pour que chaque ligne et chaque colonne donne son total.\n\n```rayer\ngrille: 4 x 4\nnombres: décimaux de 0,1 à 9,9\nrayer: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On additionne tous les nombres d’une ligne et on compare avec son total : l’écart, c’est ce qu’il faut rayer dans cette ligne.",
+					"**Un exemple.** La ligne $1{,}2$, $0{,}7$, $2{,}5$ doit donner $3{,}7$. Toute la ligne fait $1{,}2 + 0{,}7 + 2{,}5 = 4{,}4$ : il faut rayer $4{,}4 - 3{,}7 = 0{,}7$, donc le $0{,}7$.",
+					"**Le contrôle.** Une case rayée compte à la fois pour sa ligne et pour sa colonne : chaque choix se vérifie sur la colonne avant de passer à la ligne suivante."
+				]
+			},
+			"hint": "Additionne toute une ligne : l’écart avec son total, c’est ce qu’il faut rayer. Commence par la ligne où l’écart est le plus petit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Grille 4 x 4 : la bonne grille",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 1,2 2,3 4,4"]
+		},
+		{
+			"description": "Grille 4 x 4 : une case oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 1,2 2,3"]
+		},
+		{
+			"description": "Grille 4 x 4 : une autre case oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,2 2,3 4,4"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	}
+}
