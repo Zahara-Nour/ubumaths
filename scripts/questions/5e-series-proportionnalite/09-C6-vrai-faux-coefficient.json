@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Cours : vrai ou faux sur le coefficient de proportionnalité",
+	"description": "Vrai ou faux : vitesse moyenne = distance ÷ durée ; prix au kilo (piège : multiplier) ; échelle 1/(100n)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une voiture parcourt ${{eval:v*t}}~\\unit{km}$ en ${{t}}~\\unit{h}$ : sa vitesse moyenne est de ${{v}}~\\unit{km/h}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "8..18"
+				},
+				{
+					"name": "v",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "t",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:v*t}} \\div {{t}} = {{v}}$ : elle parcourt en moyenne ${{v}}~\\unit{km}$ en une heure."
+				]
+			},
+			"hint": "Combien de kilomètres en une heure ?"
+		},
+		{
+			"statement": "${{m}}~\\unit{kg}$ de pommes coûtent ${{eval:m*p}}~\\unit{€}$ : le prix au kilo est de ${{eval:m*m*p}}~\\unit{€}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On a multiplié au lieu de diviser : le prix d'un kilo est ${{eval:m*p}} \\div {{m}} = {{p}}~\\unit{€}$."
+				]
+			},
+			"hint": "Un kilo coûte-t-il plus ou moins cher que ${{m}}~\\unit{kg}$ ?"
+		},
+		{
+			"statement": "Sur un plan à l'échelle $\\frac{1}{{{eval:100*n}}}$, $1~\\unit{cm}$ représente ${{n}}~\\unit{m}$ en vrai.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1~\\unit{cm}$ représente ${{eval:100*n}}~\\unit{cm}$, c'est-à-dire ${{n}}~\\unit{m}$."
+				]
+			},
+			"hint": "Combien de centimètres dans un mètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"w": "12",
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"w": "12",
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

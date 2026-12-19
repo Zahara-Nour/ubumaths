@@ -1,0 +1,99 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-085"
+	},
+	"title": "Méthode : le calcul d'un prix après une réduction",
+	"description": "Choix : prix après une réduction de p % (N − p % de N) ; pièges : N − p, la réduction seule, une augmentation",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un jean coûte ${{N}}~\\unit{€}$. Il est soldé de ${{p}}~\\%$. Quel calcul donne le prix payé ?\n\n```choix\n- ${{N}} - ({{p}}~\\%$ de ${{N}})$\n- ${{N}} - {{p}}$\n- ${{p}}~\\%$ de ${{N}}$\n- ${{N}} + ({{p}}~\\%$ de ${{N}})$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10|20|25|30|40"
+				},
+				{
+					"name": "c",
+					"expression": "4..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:10*c"
+				}
+			],
+			"conditions": ["mod(N*p,100)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La réduction est ${{p}}~\\%$ du prix : ${{p}}~\\%$ de ${{N}}$, c'est ${{eval:N*p/100}}~\\unit{€}$.",
+					"On l'enlève au prix : ${{N}} - {{eval:N*p/100}} = {{eval:N-N*p/100}}~\\unit{€}$.",
+					"Enlever ${{p}}~\\unit{€}$ confond le pourcentage et le montant ; ${{p}}~\\%$ de ${{N}}$ seul, c'est la réduction, pas le prix payé."
+				]
+			},
+			"hint": "La réduction, est-ce ${{p}}~\\unit{€}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "N − p % de N",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : N − p",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p % de N",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N + p % de N",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Méthode : simplifier avant d'écrire un pourcentage",
+	"description": "Choix : simplifier d'abord quand le total ne divise pas 100 (12 sur 48 ; 21 sur 35)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{n}}$ sur ${{t}}$ en pourcentage, que fais-tu d'abord ?\n\n```choix\n- Je simplifie $\\frac{{{n}}}{{{t}}}$ en $\\frac{{{a}}}{{{b}}}$.\n- Je calcule ${{t}} - {{n}}$.\n- J'écris ${{n}}~\\%$.\n- Je divise ${{n}}$ par $100$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100*a/b"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(100,t)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}$ ne divise pas $100$ : on simplifie d'abord, $\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}}$.",
+					"Puis $\\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$."
+				]
+			},
+			"hint": "Peut-on écrire $\\frac{{{n}}}{{{t}}}$ directement sur $100$ ?"
+		},
+		{
+			"statement": "Pour écrire ${{n}}$ sur ${{t}}$ en pourcentage, que fais-tu d'abord ?\n\n```choix\n- Je simplifie $\\frac{{{n}}}{{{t}}}$ en $\\frac{{{a}}}{{{b}}}$.\n- Je calcule ${{t}} - {{n}}$.\n- J'écris ${{n}}~\\%$.\n- Je divise ${{n}}$ par $100$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100*a/b"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(100,t)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{t}}$ ne divise pas $100$ : on simplifie d'abord, $\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}}$.",
+					"Puis $\\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$."
+				]
+			},
+			"hint": "Peut-on écrire $\\frac{{{n}}}{{{t}}}$ directement sur $100$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "simplifier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n %",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "simplifier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n %",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 100",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Cours : vrai ou faux sur une proportion en pourcentage",
+	"description": "Vrai ou faux : n sur t n'est pas n % ; simplifier puis écrire sur 100",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}$ élèves sur ${{t}}$, c'est ${{n}}~\\%$ des élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100*a/b"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(100,t)!=0", "n!=p"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$, pas ${{n}}~\\%$.",
+					"${{n}}~\\%$, ce serait ${{n}}$ sur $100$."
+				]
+			},
+			"hint": "${{n}}~\\%$, c'est ${{n}}$ sur combien ?"
+		},
+		{
+			"statement": "${{n}}$ sur ${{t}}$, c'est $\\frac{{{a}}}{{{b}}}$, donc ${{p}}~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100*a/b"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(100,t)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}}$ (on divise par ${{k}}$), et $\\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$ : c'est ${{p}}~\\%$."
+				]
+			},
+			"hint": "Simplifie $\\frac{{{n}}}{{{t}}}$, puis écris la fraction sur $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

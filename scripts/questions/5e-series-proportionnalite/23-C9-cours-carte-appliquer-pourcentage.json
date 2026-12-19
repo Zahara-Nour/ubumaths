@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-140"
+	},
+	"title": "Cours : appliquer un pourcentage quelconque",
+	"description": "Carte de cours : p % de N = N × p ÷ 100 ; 1 %, 10 %, 50 %, 25 % de tête ; 7 % de 300 ; 25 % de 48",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $7~\\%$ de $300$ ? Et $25~\\%$ de $48$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Prendre $p~\\%$ d'une quantité $N$, c'est la multiplier par $\\frac{p}{100}$ : $N \\times p \\div 100$.",
+					"De tête : $1~\\%$, c'est $\\div 100$ ; $10~\\%$, c'est $\\div 10$ ; $50~\\%$, c'est $\\div 2$ ; $25~\\%$, c'est $\\div 4$.",
+					"$7~\\%$ de $300$ : $1~\\%$ de $300$, c'est $3$, donc $7~\\%$, c'est $7 \\times 3 = 21$.",
+					"$25~\\%$ de $48$, c'est $48 \\div 4 = 12$."
+				]
+			},
+			"hint": "Que vaut $1~\\%$ de $300$ ?"
+		}
+	],
+	"testSpecs": []
+}

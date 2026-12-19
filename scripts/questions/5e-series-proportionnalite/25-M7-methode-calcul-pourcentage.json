@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-140"
+	},
+	"title": "Méthode : le calcul de p % d'une quantité",
+	"description": "Choix : le calcul de p % de N (N × p ÷ 100) ; pièges : N ÷ p, N − p, N × p",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{p}}~\\%$ de ${{N}}$, quel calcul fais-tu ?\n\n```choix\n- ${{N}} \\times {{p}} \\div 100$\n- ${{N}} \\div {{p}}$\n- ${{N}} - {{p}}$\n- ${{N}} \\times {{p}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:100*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times \\frac{{{p}}}{100}$, soit ${{N}} \\times {{p}} \\div 100 = {{eval:N*p/100}}$.",
+					"Diviser par ${{p}}$, soustraire ${{p}}$ ou multiplier sans diviser par $100$ ne donne pas ${{p}}~\\%$."
+				]
+			},
+			"hint": "${{p}}~\\%$, c'est ${{p}}$ sur combien ?"
+		},
+		{
+			"statement": "Pour calculer ${{p}}~\\%$ de ${{N}}$, quel calcul fais-tu ?\n\n```choix\n- ${{N}} \\times {{p}} \\div 100$\n- ${{N}} \\div {{p}}$\n- ${{N}} - {{p}}$\n- ${{N}} \\times {{p}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "15|35|45|65"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times \\frac{{{p}}}{100}$, soit ${{N}} \\times {{p}} \\div 100 = {{eval:N*p/100}}$.",
+					"Diviser par ${{p}}$, soustraire ${{p}}$ ou multiplier sans diviser par $100$ ne donne pas ${{p}}~\\%$."
+				]
+			},
+			"hint": "${{p}}~\\%$, c'est ${{p}}$ sur combien ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "N × p ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : N ÷ p",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N − p",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N × p",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "N × p ÷ 100",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : N ÷ p",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N − p",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N × p",
+			"variationIndex": 1,
+			"variables": {
+				"p": "35",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Méthode : quel quotient donne le coefficient",
+	"description": "Choix : le quotient qui donne le coefficient (prix ÷ masse ; distance ÷ durée)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{m}}~\\unit{kg}$ de tomates coûtent ${{eval:m*p}}~\\unit{€}$. Quel calcul donne le prix d'un kilo, le coefficient de proportionnalité ?\n\n```choix\n- ${{eval:m*p}} \\div {{m}}$\n- ${{m}} \\div {{eval:m*p}}$\n- ${{eval:m*p}} - {{m}}$\n- ${{eval:m*p}} \\times {{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix d'un kilo, c'est le prix **divisé par** la masse : ${{eval:m*p}} \\div {{m}} = {{p}}$.",
+					"Diviser la masse par le prix donnerait des kilos par euro, pas des euros par kilo."
+				]
+			},
+			"hint": "Le prix d'un kilo est-il plus petit ou plus grand que ${{eval:m*p}}~\\unit{€}$ ?"
+		},
+		{
+			"statement": "Un cycliste parcourt ${{eval:v*t}}~\\unit{km}$ en ${{t}}~\\unit{h}$. Quel calcul donne sa vitesse moyenne en $\\unit{km/h}$ ?\n\n```choix\n- ${{eval:v*t}} \\div {{t}}$\n- ${{t}} \\div {{eval:v*t}}$\n- ${{eval:v*t}} \\times {{t}}$\n- ${{eval:v*t}} - {{t}}$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "12..25"
+				},
+				{
+					"name": "t",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une vitesse en $\\unit{km/h}$, ce sont des kilomètres **par** heure : distance $\\div$ durée.",
+					"${{eval:v*t}} \\div {{t}} = {{v}}~\\unit{km/h}$."
+				]
+			},
+			"hint": "Combien de kilomètres en une heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "prix ÷ masse",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : masse ÷ prix",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "distance ÷ durée",
+			"variationIndex": 1,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : durée ÷ distance",
+			"variationIndex": 1,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

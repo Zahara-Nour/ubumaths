@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-141"
+	},
+	"title": "Cours : proportionnalité et graphique",
+	"description": "Carte de cours : colonne → point ; proportionnalité ↔ points alignés avec l'origine ; droite qui ne passe pas par l'origine → non",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Laquelle de ces droites représente une situation de proportionnalité ? Comment le reconnaît-on ?\n\n```courbe\nx: -0.5 ; 5\ny: -1 ; 12\ngrille: 1 ; 1\nf1(x) = 2*x   bleu   nom=d_1\nf2(x) = x + 3   rouge   nom=d_2\ntaille: moyenne\ndescription: Deux droites : d1 passe par l'origine, d2 coupe l'axe des ordonnées en 3.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Chaque colonne du tableau donne un point : le nombre de la 1re ligne en **abscisse**, celui de la 2e en **ordonnée**.",
+					"Une situation de proportionnalité est représentée par des points **alignés avec l'origine** du repère.",
+					"$d_1$ (prix au kilo, $2~\\unit{€}$ le kilo) passe par l'origine : proportionnalité.",
+					"$d_2$ (prix fixe de $3~\\unit{€}$, puis $1~\\unit{€}$ par kilomètre) est une droite, mais elle ne passe pas par l'origine : **pas** de proportionnalité. Des points non alignés non plus."
+				]
+			},
+			"hint": "Regarde où chaque droite coupe l'axe des ordonnées."
+		}
+	],
+	"testSpecs": []
+}

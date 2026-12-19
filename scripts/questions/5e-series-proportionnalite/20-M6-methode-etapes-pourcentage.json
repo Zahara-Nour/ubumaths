@@ -1,0 +1,95 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Méthode : les étapes pour écrire une proportion en pourcentage",
+	"description": "Étapes à ranger : fraction, simplifier, dénominateur 100, pourcentage",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{n}}$ sur ${{t}}$ en pourcentage, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire la fraction $\\frac{{{n}}}{{{t}}}$.\n- La simplifier : $\\frac{{{a}}}{{{b}}}$.\n- L'écrire avec le dénominateur $100$ : $\\frac{{{p}}}{100}$.\n- Lire le pourcentage : ${{p}}~\\%$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*k"
+				},
+				{
+					"name": "t",
+					"expression": "eval:b*k"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100*a/b"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(100,t)!=0"],
+			"correction": {
+				"steps": [
+					"$\\frac{{{n}}}{{{t}}} = \\frac{{{a}}}{{{b}}} = \\frac{{{p}}}{100}$, c'est ${{p}}~\\%$."
+				]
+			},
+			"hint": "Par quoi commence-t-on : la fraction ou le pourcentage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1",
+				"k": "12"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

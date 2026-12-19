@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Cours : exprimer une proportion quelconque en pourcentage",
+	"description": "Carte de cours : a sur b = a/b ; simplifier puis écrire sur 100 ; 12 sur 48 = 25 % ; élection",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$12$ élèves sur $48$ font du judo. Quel pourcentage des élèves cela représente-t-il ? Comment le trouve-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ sur $b$, c'est la fraction $\\frac{a}{b}$.",
+					"Pour l'écrire en pourcentage, on l'écrit avec le dénominateur $100$, au besoin après l'avoir **simplifiée**.",
+					"$12$ sur $48$ : $\\frac{12}{48} = \\frac{1}{4} = \\frac{25}{100}$, c'est $25~\\%$.",
+					"Élection : $6$ voix sur $24$, c'est aussi $\\frac{1}{4}$, donc $25~\\%$ des voix."
+				]
+			},
+			"hint": "$48$ ne divise pas $100$ : que peux-tu faire d'abord avec $\\frac{12}{48}$ ?"
+		}
+	],
+	"testSpecs": []
+}

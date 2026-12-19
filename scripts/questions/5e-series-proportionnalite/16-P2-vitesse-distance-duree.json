@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Problème : vitesse moyenne, distance et durée",
+	"description": "Vitesse moyenne : distance en t h ; durée pour d km ; erreurs prévues : division ou multiplication à l'envers, addition, soustraction, une heure de trop",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cycliste roule à la vitesse moyenne de ${{v}}~\\unit{km/h}$ pendant ${{t}}~\\unit{h}$.\n\nIl parcourt $?~\\unit{km}$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "12..25"
+				},
+				{
+					"name": "t",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*t}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{v}}}{{{t}}}",
+							"message": "Tu as divisé : en ${{t}}~\\unit{h}$, il parcourt ${{t}}$ fois plus qu'en une heure.",
+							"label": "divisé"
+						},
+						{
+							"answer": "{{eval:v+t}}",
+							"message": "Tu as ajouté la durée : on multiplie la vitesse par la durée.",
+							"label": "addition"
+						},
+						{
+							"answer": "{{eval:v*(t+1)}}",
+							"message": "Tu as compté une heure de trop : ${{v}} \\times {{t}}$.",
+							"label": "une heure de trop"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, il parcourt ${{v}}~\\unit{km}$ ; en ${{t}}~\\unit{h}$, ${{t}}$ fois plus.",
+					"${{v}} \\times {{t}} = \\textcolor{{{color:primary.0}}}{ {{eval:v*t}} }$ : il parcourt ${{eval:v*t}}~\\unit{km}$."
+				]
+			},
+			"hint": "Que parcourt-il en une heure ?"
+		},
+		{
+			"statement": "Un car roule à la vitesse moyenne de ${{v}}~\\unit{km/h}$. Il parcourt ${{d}}~\\unit{km}$.\n\nLe trajet dure $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "4..7"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*w"
+				},
+				{
+					"name": "t",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v*t"
+				}
+			],
+			"conditions": ["w*w*t<100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*v}}",
+							"message": "Tu as multiplié : on cherche combien de fois ${{v}}~\\unit{km}$ dans ${{d}}~\\unit{km}$, on divise.",
+							"label": "multiplié"
+						},
+						{
+							"answer": "\\frac{{{v}}}{{{d}}}",
+							"message": "Tu as divisé dans le mauvais sens : la durée, c'est la distance divisée par la vitesse.",
+							"label": "quotient inversé"
+						},
+						{
+							"answer": "{{eval:d-v}}",
+							"message": "Tu as soustrait la vitesse : on divise la distance par la vitesse.",
+							"label": "soustraction"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, il parcourt ${{v}}~\\unit{km}$ : on cherche combien de fois ${{v}}~\\unit{km}$ dans ${{d}}~\\unit{km}$.",
+					"${{d}} \\div {{v}} = \\textcolor{{{color:primary.0}}}{ {{t}} }$ : le trajet dure ${{t}}~\\unit{h}$."
+				]
+			},
+			"hint": "Que parcourt-il en une heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 45",
+			"variationIndex": 0,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé",
+			"variationIndex": 0,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["\\frac{15}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : en $3~\\unit{h}$, il parcourt $3$ fois plus qu'en une heure."
+			}
+		},
+		{
+			"description": "Erreur prévue : addition",
+			"variationIndex": 0,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la durée : on multiplie la vitesse par la durée."
+			}
+		},
+		{
+			"description": "Erreur prévue : une heure de trop",
+			"variationIndex": 0,
+			"variables": {
+				"v": "15",
+				"t": "3"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une heure de trop : $15 \\times 3$."
+			}
+		},
+		{
+			"description": "Réponse juste : 2",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"t": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"t": "2"
+			},
+			"answers": ["5\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on cherche combien de fois $50~\\unit{km}$ dans $100~\\unit{km}$, on divise."
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{50}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : la durée, c'est la distance divisée par la vitesse."
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"w": "5",
+				"t": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait la vitesse : on divise la distance par la vitesse."
+			}
+		}
+	]
+}
