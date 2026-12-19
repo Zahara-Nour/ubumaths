@@ -23,6 +23,75 @@ _Vérifié le 2026-12-08._
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment écrire une **grandeur** (un nombre avec son unité : 3 cm, 90 km/h,
+2 h 30 min) dans un énoncé, une correction, un modèle de question ou l'Atelier, pour que Chiphre
+la comprenne : il peut alors la calculer, la convertir, l'afficher proprement à l'écran comme
+dans le PDF, et corriger la réponse d'un élève qui la tape.
+
+La règle de base : l'unité se met **entre crochets, collée au nombre**, `3[cm]`. Sans crochets,
+`12 km` serait lu comme 12 fois k fois m. Une seule exception, l'Atelier, où taper « 5 km »
+avec une espace suffit.
+
+Exemple : dans un modèle, `{{eval:10[km]/1[h]}}` s'affiche « 10 km/h » ; `5[m]+3[s]` est refusé
+avec « On ne peut pas ajouter une longueur et une durée. »
+
+### Comment s'en servir
+
+**David** (en écrivant un énoncé, une fiche, une valeur de l'Atelier) :
+
+- met l'unité entre crochets après le nombre ; dans l'Atelier, une espace suffit ;
+- écrit le singulier sans s'inquiéter : `6[semaine]` s'affiche « 6 semaines » ;
+- lit le message quand une écriture est refusée : il dit presque toujours comment la réécrire
+  (par exemple `kg/(m.s)` au lieu de `kg/m.s`).
+
+**Claude** (en écrivant des modèles de questions) :
+
+- suit les mêmes règles, et vérifie l'affichage écran et PDF d'une grandeur neuve ;
+- dans un blanc qui attend une unité, laisse l'élève taper comme il le fait au clavier
+  (« 5 km », « 90 km/h ») : la correction le comprend, et le clavier virtuel propose les unités
+  de la grandeur attendue.
+
+L'élève, lui, n'a rien à apprendre : il tape le nombre puis l'unité.
+
+### Les décisions et pourquoi
+
+- **Une unité se déclare, elle ne se devine pas** : deviner ferait de chaque lettre collée à un
+  nombre une unité possible (`5m` : 5 mètres ou 5 fois m ?).
+- **Pas d'espace dans une unité** (2026-09-24) : `m s` devenait `ms`, la milliseconde, sans un
+  mot d'erreur. Il faut écrire `m.s^-1`. Pour la même raison, un élève qui tape « 5 m s » obtient
+  5 millisecondes et un message, jamais une réinterprétation silencieuse.
+- **`kg/m.s` est refusé** : l'usage le lit kg/(m·s), l'ancienne règle le lisait autrement.
+  Plutôt que choisir en silence, Chiphre demande les parenthèses.
+- **`3[m]^2` est refusé** : on y lisait 9 m² quand l'auteur voulait presque toujours 3 m².
+- **L'unité porte sur tout le nombre qui la précède** (2026-10-20) : `1/2[m]` est un demi-mètre,
+  plus « 1 divisé par 2 mètres ».
+- **Toute espace entre deux chiffres est ignorée** (David, 2026-10-20) : `12 500[m]` vaut
+  12 500 m, mais `2 1/2` vaut 21/2, jamais un nombre mixte.
+- **Le signe fait partie de la température** (David, 2026-10-20) : −20 °C − 5 °C est un écart ;
+  additionner deux températures est refusé.
+- **Dans l'Atelier, « 5 km » est une grandeur** (David, 2026-10-11) : c'est l'écriture naturelle
+  d'un élève ou d'un prof qui explore ; collé (`5km`), c'est un produit, et une aide le signale.
+- **« Ko » accepté pour le kilo-octet** (2026-10-18) : c'est l'écriture courante des élèves.
+- **Un nom d'unité écrit en entier s'accorde** (2026-12-01) : « 3 ans », « 1 an » ; les symboles
+  (`h`, `min`) ne bougent jamais.
+- **L'écriture interne est traduite juste avant l'affichage** : ni l'écran ni le PDF ne
+  connaissent la commande d'unité de LaTeX ; le PDF a sa propre traduction, sinon `km/h` y
+  deviendrait une fraction.
+
+### Ce qu'on pourrait améliorer
+
+- **La page de démonstration du champ de saisie** (`/dev/champ-math`) affiche les unités à sa
+  façon (fond vert, autre police), pas comme le reste du site.
+- **`3[s^(-1)]` n'est pas refusé** alors que l'exposant entre parenthèses l'est partout
+  ailleurs : il est lu comme un calcul (3 fois s puissance −1), sans message.
+- **« année » ne s'écrit pas en unité** : la lettre accentuée est refusée ; il faut écrire `an`.
+- **Deux crochets qui se suivent (`[[`) ouvrent toujours une matrice** : il faut une espace
+  entre eux pour un crochet de calcul dans un autre.
+
 ## 1. Où écrire l'unité
 
 | Contexte              | Écriture                 | Remarque                                                                                          |
