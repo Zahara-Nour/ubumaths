@@ -223,7 +223,7 @@ Phase 0 du lot : oui ? Recommandation : oui.
   message et de la correction sont écrits en texte (`{{a}}00\,000`), `{{eval}}` omettant l'espace des milliers.
 - **Écarts à la phase 0** (à dire à David avant la relecture) :
   - P3 : tableau **vertical** (une ligne par candidat), l'horizontal à 4 noms débordait sur iPhone ; totaux 20, 25, 50
-    (v0) et 24 (v1) ; 40 retiré (pourcentages en ,5 déjà donnés par 24).
+    (v0) et 24 (v1) : le total 40 de la phase 0 n'est pas tiré (à rajouter si David le veut).
   - A3 v1 (coefficient décimal), case « valeur multipliée » : « x ÷ k » remplacé par « virgule oubliée » (x × 15 au lieu
     de x × 1,5) : x ÷ 1,5 n'est pas un décimal.
   - A5 : « N × p » remplacé par « divisé par 10 » : N × p dépasse 10 000 (forme non optimale).
