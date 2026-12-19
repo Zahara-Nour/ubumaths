@@ -750,6 +750,8 @@ interface BlankView {
 	student: string | null;
 	/** Réponse telle que saisie, jamais rendue (jeton d'une case de tableau de signes) */
 	typed: string;
+	/** Case vide mais commencée (opération posée à trou, E113) : « incomplète » */
+	incomplete: boolean;
 	status: ValidationStatus | null;
 	remarks: string[];
 	/** Case « figure » : texte du bloc et réponse brute (la figure la dessine, rien n'est rendu) */
@@ -885,6 +887,7 @@ function blankViews(
 				rulesDecide: rulesDecide(blank),
 				student,
 				typed,
+				incomplete: student === null && (answer?.incomplete?.includes(index) ?? false),
 				status: detail?.status ?? null,
 				remarks: detail ? blankRemarks(instance, detail) : [],
 				...(blank.construction && {
@@ -1206,6 +1209,20 @@ function signTableLines(
 	return [line, ...(withAnswer ? remarkLines(cells) : [])];
 }
 
+/** Réponse d'une case commencée mais incomplète (E113, David, 2026-12-19) */
+export const INCOMPLETE_ANSWER_TEXT = 'incomplète';
+
+/**
+ * Case hors du texte de l'énoncé (opération posée, case graphique…) : la réponse
+ * attendue, puis « Ta réponse : … » ; laissée vide, « Tu n'as rien répondu. » à la
+ * place, comme les autres cases (E113)
+ */
+function expectedOnlyLines(view: BlankView, withAnswer: boolean): SimpleCorrectionLine[] {
+	const line = expectedOnlyLine(view, withAnswer && (view.student !== null || view.incomplete));
+	if (!withAnswer || view.student !== null || view.incomplete) return [line];
+	return [line, { kind: 'empty', text: EMPTY_ANSWER_TEXT }];
+}
+
 function expectedOnlyLine(view: BlankView, withAnswer: boolean): SimpleCorrectionLine {
 	return {
 		kind: 'expected-only',
@@ -1215,8 +1232,9 @@ function expectedOnlyLine(view: BlankView, withAnswer: boolean): SimpleCorrectio
 		// R7 : la réponse montrée n'est qu'un exemple (case `rulesSuffice` non réussie)
 		possible: isOnlyPossible(view),
 		...(withAnswer && {
-			studentAnswer: view.student ?? '',
-			studentContext: view.context === 'math' && !view.graphical ? 'math' : 'text',
+			studentAnswer: view.incomplete ? INCOMPLETE_ANSWER_TEXT : (view.student ?? ''),
+			studentContext:
+				view.context === 'math' && !view.graphical && !view.incomplete ? 'math' : 'text',
 			studentStatus: toExpectedStatus(view.status ?? 'empty')
 		})
 	};
@@ -1366,7 +1384,7 @@ function buildAnswers(
 	const apart = [
 		...builds,
 		...outside.flatMap((v) =>
-			v.figure || v.build ? [] : [expectedOnlyLine(v, verdict !== undefined)]
+			v.figure || v.build ? [] : expectedOnlyLines(v, verdict !== undefined)
 		)
 	];
 	const choiceCases = choiceViews.flatMap((v) => choiceCaseOf(instance, v.index, verdict) ?? []);

@@ -2398,6 +2398,11 @@ d'énoncé. Banc d'essai : `/dev/correction-simple`. Spécification d'origine R1
 Réponse attendue seule (R8, R10, opération posée) : `studentContext` dit comment écrire la réponse
 de l'élève, `math` (LaTeX neutralisé, rendu en formule : `224{,}41`, `\text{(nombre mal placé)}` de
 l'outil 119) ou `text` (case graphique ou texte, écrite telle quelle) ; écart V280, 2026-12-10.
+Case laissée vide : « Tu n'as rien répondu. » à la place de « Ta réponse : …… ». Opération posée
+commencée mais incomplète (`_ _ , _ 1 5`) : sa valeur reste vide et jugée vide, mais la grille le
+signale (`onIncomplete` → `FillBlanksInput.incompleteCases` → `StudentAnswer.incomplete`, jamais
+enregistré) et le verso montré juste après « Valider » dit « Ta réponse : incomplète » ; revue
+plus tard (résultats, évaluation), « Tu n'as rien répondu. » (écart E113, David, 2026-12-19).
 
 Cadre de la solution (`colorLatex(…, boxed)` de `simple-correction-markdown.ts`) : coins arrondis,
 couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`

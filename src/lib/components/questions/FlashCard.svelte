@@ -185,6 +185,8 @@
 	// Type-specific state
 	let fillBlankValues = $state<string[]>([]);
 	let fillBlankValuesLatex = $state<string[]>([]);
+	/** Cases commencées mais incomplètes (opération posée, E113) : pour le verso seulement */
+	let fillBlankIncomplete = $state<number[]>([]);
 	let blankValidationResults = $state<(boolean | null)[]>([]);
 	let blankUnoptimalResults = $state<boolean[]>([]);
 	let blankFeedback = $state<(string | undefined)[]>([]);
@@ -306,6 +308,7 @@
 
 	$effect(() => {
 		if (getQuestionType(instance) === 'fill_in_blanks' && instance.blanks) {
+			fillBlankIncomplete = [];
 			// Réponse enregistrée : ses valeurs dans les cases, colorées comme après « Valider »
 			if (recordedAnswer?.values) {
 				const values = instance.blanks.map((_, i) => recordedAnswer.values?.[i] ?? '');
@@ -391,7 +394,11 @@
 		// Réponse telle que le validateur l'a lue, pour le résultat attendu du verso
 		submitted = {
 			instance,
-			answer: { values: [...fillBlankValues], latex: [...fillBlankValuesLatex] }
+			answer: {
+				values: [...fillBlankValues],
+				latex: [...fillBlankValuesLatex],
+				...(fillBlankIncomplete.length > 0 && { incomplete: [...fillBlankIncomplete] })
+			}
 		};
 		isCorrect = validationResult.isCorrect;
 		blankFeedback = validationResult.blankFeedback ?? [];
@@ -513,6 +520,7 @@
 										expressions={instance.expressions}
 										bind:values={fillBlankValues}
 										bind:valuesLatex={fillBlankValuesLatex}
+										bind:incompleteCases={fillBlankIncomplete}
 										disabled={!interactive || isInputDisabled}
 										flashMode={!interactive && !recordedAnswer}
 										{centerBlanks}

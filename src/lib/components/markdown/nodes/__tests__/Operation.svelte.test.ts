@@ -192,6 +192,7 @@ describe('Operation — saisie (case d’une question)', () => {
 		isCorrect: boolean | null;
 		disabled: boolean;
 		onChange: (value: string) => void;
+		onIncomplete?: (incomplete: boolean) => void;
 		onSubmit?: () => void;
 	};
 
@@ -230,6 +231,24 @@ describe('Operation — saisie (case d’une question)', () => {
 		await userEvent.keyboard('8');
 		expect(document.activeElement).toBe(cells()[0]);
 		expect(changes.at(-1)).toBe('82');
+	});
+
+	it('E113 — grille commencée à trou : valeur vide, dite incomplète ; complétée, plus', async () => {
+		const incomplete: boolean[] = [];
+		const { cells, changes } = await renderAnswer(['calcul: 45 + 37'], {
+			onIncomplete: (value: boolean) => incomplete.push(value)
+		});
+		await userEvent.click(cells()[2]);
+		await userEvent.keyboard('2');
+		expect(incomplete.at(-1)).toBe(false);
+		await userEvent.click(cells()[0]);
+		await userEvent.keyboard('1');
+		expect(changes.at(-1)).toBe('');
+		expect(incomplete.at(-1)).toBe(true);
+		await userEvent.click(cells()[1]);
+		await userEvent.keyboard('8');
+		expect(changes.at(-1)).toBe('182');
+		expect(incomplete.at(-1)).toBe(false);
 	});
 
 	it('corriger une case pleine, curseur avant le chiffre : le nouveau chiffre remplace (revue #1726)', async () => {
