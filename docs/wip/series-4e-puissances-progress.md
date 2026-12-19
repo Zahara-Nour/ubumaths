@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : inventaire fait ; découpage et composition proposés (page unique) · **Prochaine action** : attendre
-  la validation 1 + 2 et les réponses aux questions 1 à 4, puis la phase 0 du lot · **En attente de David** :
-  validation de la page https://claude.ai/artifact/WVnrCHeNv5WAqEW2kJdkV7 · **Pièges** : `dfe8ca79` (bloc trous)
+- **État** : découpage et composition validés ; phase 0 du lot proposée (9 neufs, 10 publiés à compléter) ·
+  **Prochaine action** : après le « oui », worktree `series-4e-puissances`, générateur du lot · **En attente de
+  David** : validation de la phase 0 · **Pièges** : `dfe8ca79` (bloc trous)
   pas dessiné par la page à cocher, le voir dans l'aperçu · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -66,7 +66,99 @@ valeur et signe d'une puissance, A2 a × aⁿ et trois facteurs). Bilans : 11 et
 4. Deux Applications neuves (A1 valeur et signe de aⁿ, A2 a × aⁿ et trois facteurs), que l'existant ne tire jamais ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-19)
+
+« oui » : découpage et composition validés ; **1. oui** (`niveauxPreparation: ["5"]`) ; **2. oui**
+(`niveauxAcceptes: ["3"]`) ; **3. oui** (erreurs prévues des 10 publiés, même lot) ; **4. oui** (A1, A2).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+9 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (4-015 →
+« définition » ; 4-016 → « produit de puissances » ; chaque point est sur ce nœud, lu en base). C3 et C4 (puissances de 10) portent 4-015 : rangés sous « définition », la série gardant la notion « puissances de 10 ». Titres libres en prod
+(vérifié). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 2 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **Applications** = saisie.
+Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Nombres tirés partout où la phrase le
+permet. Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix =
+phrase à trou ; Applications : consigne commune en `exerciseInstruction` (`Calcule.`, `Écris sous la forme d'une
+seule puissance.`), l'énoncé ne garde que la formule ; `$$…$$` seulement en fin de phrase.
+
+Erreurs prévues : 3 par case des Applications neuves (cartes, vrai/faux et choix n'en prennent pas : le piège de
+chaque option va dans la correction), vérifiées sur tous les tirages par script : aucune n'égale la bonne réponse,
+deux d'une même case ne coïncident pas (sinon garde `{{if}}`).
+
+**A. Définition d'une puissance · Cours** (4-015)
+
+1. C1 « Carte : la définition d'une puissance » : aⁿ = a × … × a (n facteurs, n ≥ 1) ; base, exposant ; a¹ = a,
+   a⁰ = 1 (a ≠ 0) ; « au carré », « au cube » ; aⁿ ≠ a × n (2⁵ = 32, 2 × 5 = 10) ; (−3)² = 9 mais −3² = −9 ;
+   base négative : exposant pair → positif, impair → négatif.
+2. C2 « Cours : la définition d'une puissance, vrai ou faux », 4 var. : aⁿ = a × n (faux) ; (−a)ⁿ, n pair, est
+   positif (vrai) ; −a² = a² (faux) ; a⁰ = 0 (faux : 1). ×4
+
+**B. Définition d'une puissance · Méthodes** (4-015)
+
+1. M1 « Méthode : calculer une puissance, par où commencer ? », 3 var. : (−a)ⁿ → multiplier −a n fois par
+   lui-même (pièges : aⁿ puis un signe moins ; −a × n ; n × n × … ) ; −aⁿ → aⁿ, puis l'opposé (pièges : (−a) × … ×
+   (−a) ; −a × n ; a × n puis l'opposé) ; k × aⁿ → aⁿ d'abord, puis × k (pièges : (k × a)ⁿ ; k × a × n ; k × a + n). ×3
+
+**C. Définition d'une puissance · Applications** (4-015) — A1 « Valeur et signe d'une puissance », `Calcule.`
+
+- v0 aⁿ (a de 2 à 5, n de 2 à 5, aⁿ ≤ 625) ; erreurs : a × n, aⁿ⁻¹ (un facteur de moins), nᵃ (base et exposant
+  échangés ; garde quand nᵃ = aⁿ, 2⁴ = 4² : aⁿ⁺¹) ;
+- v1 (−a)ⁿ (a de 2 à 5, n de 3 à 5) ; erreurs : le résultat au signe contraire, −a × n, (−a)ⁿ⁻¹. ×2
+
+**D. Puissances de 10 · Cours** (4-015)
+
+1. C3 « Carte : les puissances de 10 » : 10ⁿ = 1 suivi de n zéros ; 10¹ = 10 ; 10⁰ = 1 ; k × 10ⁿ = k suivi de n
+   zéros (7 × 10⁴ = 70 000) ; 10ⁿ ≠ 10 × n.
+2. C4 « Cours : les puissances de 10, vrai ou faux », 3 var. : 10ⁿ = 10 × n (faux) ; 10⁶ = un million (vrai) ;
+   10⁰ = 0 (faux). ×3
+
+**E. Produit de puissances · Cours** (4-016)
+
+1. C5 « Carte : multiplier des puissances » : aᵐ × aⁿ = aᵐ⁺ⁿ (2³ × 2² = 2⁵, on compte les facteurs) ;
+   aⁿ × bⁿ = (a × b)ⁿ (2³ × 5³ = 10³) ; a × aⁿ = aⁿ⁺¹ ; aucune règle pour aᵐ + aⁿ, ni pour aᵐ × bⁿ (bases et exposants
+   différents) : on calcule chaque puissance. Point 4-016 (le modèle n'en porte qu'un ; 4-017 est sur le même nœud).
+
+**F. Produit de puissances · Méthodes** (4-016)
+
+1. M2 « Méthode : multiplier des puissances, que faire ? », 3 var. : aᵐ × aⁿ → ajouter les exposants (pièges :
+   les multiplier ; multiplier les bases et ajouter les exposants ; impossible, les exposants diffèrent) ; a × aⁿ →
+   écrire a = a¹, puis ajouter (pièges : garder aⁿ ; écrire n × a ; multiplier 1 et n) ; (a × b)ⁿ → calculer a × b,
+   puis la puissance (pièges : a × bⁿ ; aⁿ × b ; a × b × n). ×3
+
+**G. Produit de puissances · Applications** (4-016) — A2 « Écrire un produit de puissances sous une seule
+puissance », `Écris sous la forme d'une seule puissance.`, base nombre (2 à 9) ou lettre
+
+- v0 a × aⁿ (ou aⁿ × a) ; erreurs : aⁿ (le facteur sans exposant oublié), (a²)ⁿ (bases multipliées : 9ⁿ pour 3 ;
+  a²ⁿ pour une lettre) ; 2 erreurs seulement : aucune troisième erreur d'élève réelle (raison gardée ici) ;
+- v1 aᵐ × aⁿ × aᵖ (exposants de 2 à 5) ; erreurs : aᵐⁿᵖ (exposants multipliés), aᵐ⁺ⁿ (un facteur oublié), bases
+  multipliées (27ᵐ⁺ⁿ⁺ᵖ pour 3 ; a³⁽ᵐ⁺ⁿ⁺ᵖ⁾ pour une lettre). ×2
+
+**N. Publiés repris, erreurs prévues ajoutées** (`export-question-templates.ts` puis
+`update-published-questions.ts` lancé par David ; seuls `expectedErrors` et les specs changent ; 3 par case,
+vérifiées sur les tirages, gardes `{{if}}` si une erreur égale la réponse) :
+
+- `3fe98dd9` v0–v5 (aⁿ → produit) : a × n ; n − 1 facteurs ; n + 1 facteurs (v6, v7 en ont déjà).
+- `d9f2003b` v0–v5 (produit → aⁿ) : n × a ; aⁿ⁻¹ ; aⁿ⁺¹.
+- `9f660581` v0 ((−a)²) : −a² (résultat négatif), 2 × (−a), 2a ; v1 (−a²) : a², −2a, 2a.
+- `2d8e7948` (10ᵃ en décimal, a de 0 à 5) : 10 × a, un zéro de trop, un zéro de moins (gardes pour a = 0).
+- `ac0e5b62` (b × 10ᵃ en entier) : un zéro de trop, un zéro de moins, b × 10 × a (gardes pour a = 0, 1).
+- `ae8ad17a` (entier → b × 10ᵃ) : b × 10ᵃ⁺¹ (exposant = nombre de chiffres), b × 10ᵃ⁻¹, 10ᵃ (b oublié).
+- `27d0361f` (aᵇ × aᶜ) : aᵇᶜ (exposants multipliés), (a²)ᵇ⁺ᶜ (bases multipliées), a^max(b, c).
+- `de2cd6a1` (10ᵇ × 10ᶜ) : 10ᵇᶜ, 100ᵇ⁺ᶜ (bases multipliées), 20ᵇ⁺ᶜ (bases ajoutées).
+- `2e9b26b0` v0 ((a × b)ⁿ = a^? × b^?, chaque case) : 1, 2n, n² (garde n = 2 : n + 1) ; v1 (aⁿ × bⁿ) : (ab)²ⁿ,
+  (a + b)ⁿ — 2 seulement, pas de troisième erreur réelle ; v2 (2ⁿ × 5ⁿ) : la valeur de 10²ⁿ, 7ⁿ, 10 × n ; v3 : choix.
+- `0fe6015f` v0 (bactéries : exposant | valeur) : n + 1, n − 1, 2 | 2 × n, n², 2ⁿ⁺¹ ; v1 (message) : n + 1, n − 1, 3 |
+  3 × n, n³, 3ⁿ⁺¹ ; v2 (cadenas) : 10, k + 1, k − 1 | 10 × k, 9ᵏ, 10ᵏ⁻¹ ; v3 (volume) : k + 3, k, k³ (garde k = 1) ;
+  v4 : choix.
+
+Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1, A1, C4 ; partie 2 → M2, A2.
+
 ## Journal
 
 - 2026-12-19 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher).
+- 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
+  neufs libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.

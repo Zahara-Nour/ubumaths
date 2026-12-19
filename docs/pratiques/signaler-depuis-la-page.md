@@ -12,6 +12,77 @@ verifie: 2026-12-08
 > dans le worktree du serveur qu'il regardait. Le retour dit la page, l'écran, le compte et les
 > erreurs de console ; pour l'image, refaire la page avec la commande `pnpm voir` qu'il propose.
 
+## En clair
+
+### Ce que ça fait
+
+Quand David essaie une page en cours de travail (sur l'iPhone par le lien du tailnet, ou sur le
+MacBook), il peut dire à Claude ce qui ne va pas **depuis la page elle-même**, sans copier
+d'adresse ni faire de capture d'écran. Un petit bouton « Signaler », en bas à gauche, ouvre une
+case en haut de l'écran : « Que se passe-t-il sur cette page ? ». On écrit une phrase, ou rien, et
+on appuie sur « Envoyer ».
+
+Le retour arrive sur le Mac mini, dans le dossier de la session qui a lancé ce serveur. Il emporte
+ce que David n'a pas à décrire :
+
+- l'adresse de la page ;
+- la taille de l'écran et le navigateur ;
+- le compte connecté (toujours un compte fictif : la base est locale), ou « visiteur » ;
+- les erreurs que la page a rencontrées en coulisse depuis son chargement (les 50 dernières), avec
+  leur heure. Elles partent même si la note est vide.
+
+Il n'y a **pas d'image** de l'écran : Safari ne sait pas se photographier. À la place, Claude refait
+la même page, au même format et avec le même compte, par `pnpm voir` : le retour propose la
+commande toute prête.
+
+Ce bouton n'existe **que sur les serveurs de travail**. Élèves et profs ne le voient jamais : il
+n'est même pas dans le site en prod. À ne pas confondre avec le bouton « Signaler un problème » des
+tableaux de bord, qui existe en prod et envoie un signalement à l'admin
+([surveillance-des-erreurs.md](../systeme/surveillance-des-erreurs.md)).
+
+### Comment s'en servir
+
+**David** :
+
+1. Sur la page qui pose problème, appuyer sur « Signaler ». La case annonce ce qui partira (« le
+   compte connecté et 2 erreurs de console »).
+2. Écrire ce qu'il voit, ou rien, puis « Envoyer ». L'annonce « Retour envoyé » confirme.
+3. Dire « regarde mon retour » à la session qui lui a donné le lien.
+
+**Claude** : `pnpm retours` dans le dossier du serveur que David regardait. Il lit le dernier retour
+(l'avant-dernier : `pnpm retours 2` ; les dix derniers d'un coup : `pnpm retours --liste`), puis
+refait la page avec la commande `pnpm voir` proposée.
+
+### Les décisions et pourquoi
+
+Mis en place le 2026-11-22, avec `pnpm voir` et `pnpm lien`, pour que David puisse tester à
+distance :
+
+- **Absent du site en prod**, par construction : le bouton n'est chargé que sur le serveur de
+  travail, et une vérification automatique, à chaque modification du code, contrôle qu'il n'en
+  reste aucune trace dans le site construit.
+- **Retours refusés si le serveur vise la vraie base** (le bouton disparaît alors) : un retour porte
+  l'adresse du compte connecté, qui ne doit jamais être celle d'un vrai élève.
+- **Seuls le lien du tailnet, le tunnel du MacBook et le Mac mini lui-même peuvent déposer un
+  retour** ; ni un autre appareil du réseau de la maison, ni un autre site ouvert dans le même
+  navigateur : Claude lit la note comme un message de David, personne d'autre ne doit pouvoir en
+  écrire une.
+- **La case s'ouvre en haut** : en bas, le clavier de l'iPhone la cacherait.
+- **Les 200 derniers retours sont gardés**, les plus anciens effacés.
+
+### Ce qu'on pourrait améliorer
+
+- **Pas d'image** : Claude refait la page, mais pas l'état exact de l'écran (une fenêtre ouverte,
+  un défilement, une réponse tapée) ; à décrire dans la note.
+- Les erreurs comptent **depuis le chargement de la page**, pas depuis l'écran en cours : après
+  quelques clics, celles d'un écran précédent se mêlent aux autres (l'heure aide à trier).
+- Le retour arrive **dans le dossier du serveur regardé** : sans dire quelle session a donné le
+  lien, il faut le chercher.
+- Le bouton peut **gêner les tests automatiques** qui cliquent près de lui sur un petit écran (vu
+  au tri de la tâche de nuit, décembre 2026).
+
+## Utilisation
+
 ```bash
 pnpm retours            # le dernier retour de CE worktree
 pnpm retours 2          # l'avant-dernier
