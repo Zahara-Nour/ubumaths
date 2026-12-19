@@ -14,6 +14,70 @@ verifie: 2026-12-08
 
 # Tokens de couleur CSS
 
+## En clair
+
+### Ce que ça fait
+
+Les couleurs du site (fond, texte, bordures, boutons, courbes du grapheur, couleurs des figures)
+ne sont pas écrites en dur dans chaque page : elles portent un nom (« couleur du texte
+secondaire », « couleur de bordure »), et un seul fichier, `src/app.css`, donne à chaque nom sa
+teinte en thème clair et en thème sombre. Quand l'élève passe en sombre, tout bascule d'un coup.
+
+Cette page dit comment appeler ces couleurs sans se tromper. Le piège : un nom mal écrit ne
+provoque aucune erreur ; le navigateur ignore la ligne et l'élément perd sa couleur, son fond, ou
+disparaît.
+
+Exemple : dans le diagramme en escalier des suites, la droite y = x était appelée avec un ancien
+nom de couleur, supprimé du site depuis. Le navigateur l'a ignorée et la droite n'était plus
+tracée du tout ; sans elle, l'escalier ne se lit plus. Aucun test ne l'a vu, puisque la droite
+était bien dans la page, simplement invisible.
+
+### Comment s'en servir
+
+**David** n'a rien à faire au quotidien. Il intervient quand un contraste est en jeu : c'est lui
+qui a fixé, en octobre 2026, les teintes plus foncées du texte secondaire et de l'anneau de focus
+en thème clair.
+
+**Claude**, quand il écrit une couleur :
+
+- utilise une classe Tailwind (`text-muted-foreground`, `bg-card`) ou le nom complet
+  `var(--color-…)`, jamais l'ancienne écriture `hsl(var(--…))` ;
+- pour du sombre, écrit `.dark`, qui suit le bouton clair/sombre du site, jamais un réglage qui
+  suit l'ordinateur ;
+- pour une figure, se sert de la palette des 12 couleurs nommées (`rouge`, `bleu`…), qui a sa
+  version pour l'écran et sa version pour le PDF ;
+- vérifie qu'une couleur se voit en la mesurant dans la page affichée, pas en lisant le code.
+
+### Les décisions et pourquoi
+
+- **Un seul fichier de couleurs, chaque nom a sa teinte claire et sombre** : changer une teinte
+  change tout le site, et le thème sombre ne se règle pas page par page.
+- **Les anciens noms ont été supprimés le 2025-10-11** : depuis, toute page qui s'en servait
+  perdait des couleurs en silence (87 fonds sur 88 relevés réellement absents : boutons
+  « retourner » des cartes, fonds des réponses d'exercice, anneau de focus des messages…). La
+  dette a été soldée le 2026-10-04.
+- **Contrastes du thème clair relevés** (décisions D16 et D17 de David, 2026-10-12) : le texte
+  secondaire et l'anneau de focus étaient trop pâles pour les normes d'accessibilité ; un test lit
+  les teintes et vérifie le contraste.
+- **Le sombre suit le choix de l'élève, pas celui de son ordinateur** : avant la correction
+  (#684), un élève dont l'ordinateur est en clair mais qui choisit sombre voyait des pastilles
+  claires sur fond sombre.
+- **4 couleurs de courbes, puis les mêmes en pointillés** dans le grapheur : huit couleurs
+  différentes ne restent pas distinctes pour un élève daltonien, une fois le contraste exigé.
+- **Les noms de couleurs des figures sont un contrat avec le contenu** : un professeur a pu écrire
+  `red` ou `rouge` dans un exercice enregistré ; les deux restent acceptés pour toujours.
+- **Deux gardes automatiques** : un test fait échouer tout fichier qui appelle une couleur
+  inexistante, et une garde de la CI refuse le retour de l'ancienne écriture.
+
+### Ce qu'on pourrait améliorer
+
+- **L'élagage des couleurs non utilisées par Tailwind** a été mesuré sur la version 4.2.2, pas
+  sur la 4.3.5 actuelle.
+- **La garde de la CI compte encore par fichier** (cliquet) alors que la dette est à zéro : une
+  interdiction pure et simple serait plus simple.
+- **Le passage clair/sombre mixte** (ordinateur clair, choix sombre, et l'inverse) se teste à la
+  main : aucun test du dépôt ne le rejoue.
+
 ## Le problème
 
 Le projet est en **Tailwind 4**. `src/app.css` définit des **couleurs complètes**
