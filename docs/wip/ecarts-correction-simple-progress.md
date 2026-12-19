@@ -1,21 +1,22 @@
 ---
 title: Lot d'écarts correction-simple
 date: 2026-12-19
-status: phase 0, attend David
+status: revue en cours
 ---
 
 # Lot `correction-simple` (E113, L201, L202)
 
 ## Reprendre ici
 
-- **État** : L201 et L202 corrigés et commités (`fbc811371b`, tests verts). E113 : rien codé.
-- **Prochaine action** : réponse de David sur E113 (questions 1 bis et 2 ci-dessous), puis tests
-  rouges, code, revue `code-reviewer` (opus), PR.
-- **En attente de David** : 1 bis (où ranger la marque « commencée ») et 2 (« Tu n'as rien
-  répondu. » sur une case hors du texte), reposée faute de recommandation explicite.
-- **Pièges** : une opération posée incomplète rend la valeur `''` (`readOperationAnswer`),
-  exactement comme une grille vide ; les chiffres tapés ne sont plus nulle part après Valider. La
-  valeur d'une case est enregistrée et relue partout (juge, résultats du prof, évaluations).
+- **État** : L201, L202, E113 codés et commités ; tests verts (serveur, client relancés seuls,
+  `check:incremental`, cliquet) ; `e2e/verifs/operations.spec.ts` #1748 vert sur ordi-chrome,
+  capture vue (« Ta réponse : incomplète »). Revue `code-reviewer` (opus) lancée.
+- **Prochaine action** : traiter la revue, push, PR, `pnpm pr:merger`, puis clore le lot (registre
+  barré, « Pris par » = fait, journal archivé).
+- **En attente de David** : rien.
+- **Pièges** : la marque « incomplète » ne vit que dans `StudentAnswer.incomplete` (verso juste
+  après Valider) ; division euclidienne et « placer » non branchés. Tests client : sous charge
+  (load ~10), des délais dépassés ; relancer seuls.
 - **Worktree** : `../ubumaths-wt-ecarts-correction-simple`, branche `fix/ecarts-correction-simple`.
 
 ## Constats (2026-12-19)
@@ -43,3 +44,6 @@ status: phase 0, attend David
 - En codant (a) : la marque « commencée » doit vivre dans la valeur de la case, qui est
   enregistrée et relue partout (juge, statistiques, résultats du prof, évaluations, cartes). Plus
   gros qu'annoncé : question 1 bis posée.
+- 2026-12-19, « je te suis » : 1 bis → (ii), la marque à côté de la valeur, verso juste après
+  Valider seulement ; question 2 → oui, « Tu n'as rien répondu. » pour une case hors du texte
+  laissée vide.
