@@ -50,7 +50,7 @@ heure: 10 h 25
 ```
 ````
 
-dessine une horloge à aiguilles qui marque 10 h 25. Il y en a une quarantaine, décrits dans 34
+dessine une horloge à aiguilles qui marque 10 h 25. Il y en a une quarantaine, décrits dans 35
 fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
 
 - **lycée** : tableau de variations ou de signes, arbre de probabilités, cercle trigonométrique,
@@ -61,8 +61,8 @@ fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
   moustaches, effectifs…), schéma en barres, solides et patrons, assemblages de cubes,
   programmes Scratch ou tortue, programme de calcul, Python, tableur ;
 - **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
-  parts égales, robot sur un quadrillage, labyrinthe de nombres, échiquier, motif à continuer,
-  engrenages, Yohaku ;
+  parts égales, robot sur un quadrillage, labyrinthe de nombres, grille à rayer, échiquier, motif
+  à continuer, engrenages, Yohaku ;
 - **pour répondre** : un QCM (bloc `choix`), des étiquettes à ranger, à associer, un texte à
   trous, un QR code.
 
@@ -590,6 +590,7 @@ code, Q64).
 - `calcul` — Nœud (`type`) : `calcul` · Parseur (`src/lib/ubumark/parser/`) : `calcul-parser.ts` · Rendu écran : `CalculProgramme.svelte` (éditeur `blockly/CalculEditeur.svelte`, chargé à la demande ; corrigé `CalculCorrige.svelte`) · Générateur PDF : `calcul-typst.ts`
 - `robot` — Nœud (`type`) : `robot` · Parseur (`src/lib/ubumark/parser/`) : `robot-parser.ts` · Rendu écran : `RobotCode.svelte` (dessin `RobotQuadrillage.svelte` ; corrigé `RobotCorrige.svelte`) · Générateur PDF : `robot-typst.ts`
 - `labyrinthe` — Nœud (`type`) : `labyrinthe` · Parseur (`src/lib/ubumark/parser/`) : `labyrinthe-parser.ts` · Rendu écran : `Labyrinthe.svelte` (grille `LabyrintheGrille.svelte` ; corrigé `LabyrintheCorrige.svelte`) · Générateur PDF : `labyrinthe-typst.ts`
+- `rayer` — Nœud (`type`) : `rayer` · Parseur (`src/lib/ubumark/parser/`) : `rayer-parser.ts` · Rendu écran : `Rayer.svelte` (grille `RayerGrille.svelte` ; corrigé `RayerCorrige.svelte`) · Générateur PDF : `rayer-typst.ts`
 - `yohaku` — Nœud (`type`) : `yohaku` · Parseur (`src/lib/ubumark/parser/`) : `yohaku-parser.ts` · Rendu écran : `Yohaku.svelte` (grille `YohakuGrille.svelte` ; corrigé `YohakuCorrige.svelte`) · Générateur PDF : `yohaku-typst.ts`
 - `tableur` — Nœud (`type`) : `tableur` · Parseur (`src/lib/ubumark/parser/`) : `tableur-parser.ts` · Rendu écran : `Tableur.svelte` (feuille `TableurGrille.svelte` ; corrigé `TableurCorrige.svelte`) · Générateur PDF : `tableur-typst.ts`
 - `echiquier` — Nœud (`type`) : `echiquier` · Parseur (`src/lib/ubumark/parser/`) : `echiquier-parser.ts` · Rendu écran : `Echiquier.svelte` (tableau `EchiquierTableau.svelte` ; corrigé `EchiquierCorrige.svelte`) · Générateur PDF : `echiquier-typst.ts`
@@ -2161,6 +2162,76 @@ sorties ; cases à la largeur du plus long nombre, réduites (texte compris) pou
 `solution: oui` : les cases du chemin teintées, leurs nombres en gras. Bloc en erreur : cadre
 « Labyrinthe indisponible ». Fiche du catalogue : `block-catalog/labyrinthe.ts`.
 
+**Grille à rayer** (outil n° 126, chantier [comptes-mere-ubu](../wip/comptes-mere-ubu-progress.md),
+PR 1 : bloc, juge, écran, PDF) — `src/lib/ubumark/__tests__/rayer/` (`rayer-moteur`, `rayer-parser`,
+`rayer-typst`), `questions/generator/__tests__/generation-rayer.test.ts`,
+`components/markdown/nodes/__tests__/Rayer.svelte.test.ts` :
+
+````text
+```rayer
+grille: 4 x 4
+nombres: relatifs de -9 à 9
+rayer: oui
+```
+````
+
+Une grille de nombres, le total de chaque ligne à sa droite, celui de chaque colonne en dessous ;
+l'élève raye des nombres jusqu'à ce que chaque ligne et chaque colonne, sans ses nombres rayés, donne
+son total. `grille:` (obligatoire, 3 à 6 colonnes, 3 à 6 lignes). `nombres:` (`lireNombres`, défaut
+`entiers`) : `entiers` (1 à 9 ; bornes `de a à b`, 1 à 99), `relatifs` (−9 à 9 ; un négatif et un
+positif, −99 à 99), `décimaux` (0,1 à 9,9 ; un chiffre après la virgule, 0,1 à 99,9) ; jamais 0
+(rayer un 0 ne changerait rien : deux solutions), jamais un entier pour les décimaux ; au moins
+5 nombres possibles (`RAYER_MIN_VALEURS`). `rayer: oui` : une question (`findGrillesARayer`,
+`caseIndex` posé par le générateur). `solution: oui` : la grille déjà rayée, sans question (refusé
+avec `rayer: oui`). `graine: N` : posée par le générateur (`avecGrainesRayer`, chaînée après
+`avecGraines` du labyrinthe : sans bloc à rayer, aucun tirage de plus) ; sans elle, tirée du texte du
+bloc (hors `case:`). Refus : clé inconnue ou en double, `nombres:` inconnus, bornes à l'envers, hors
+limites ou trop proches, `case:` sans `rayer: oui`, bloc non fermé, **grille trop large pour un
+téléphone** (`colonnesSurTelephone` : d'après `plusLongTexte`, le plus long des nombres et des totaux
+possibles ; colonne des totaux comprise, mêmes seuils que le labyrinthe : 6 colonnes jusqu'à
+3 caractères, 4 de 4 à 6, 3 au-delà ; mesuré à 375 px le 2026-12-19 : 6 × 6 d'entiers de 10 à 99,
+261 px ; 6 × 6 de relatifs, 251 px ; 4 colonnes de décimaux, 236 px, sous les 273 px de la carte).
+
+Moteur (`utils/rayer-moteur.ts`) : nombres et totaux en entiers d'unités de l'échelle (10 pour les
+décimaux : 4,5 → 45), sans erreur d'arrondi. `tirerGrille(colonnes, lignes, nombres, graine)` tire
+les nombres, puis les cases à rayer (entre un quart et la moitié ; chaque ligne et chaque colonne en
+garde une), calcule les totaux, et recommence (300 grilles au plus, sinon `null` → erreur d'auteur
+« élargis les bornes ») tant que `compterSolutions` ne trouve pas une seule façon de rayer.
+`compterSolutions` : pour chaque ligne, les masques de cases gardées qui donnent son total (une ligne
+toute rayée compte si son total est 0), puis parcours ligne par ligne, élagué par ce que les lignes
+restantes peuvent encore ajouter à chaque colonne ; arrêt à la limite (2). Mesuré : au pire 1 grille
+sur 7 a une seule solution (relatifs de −3 à 3 en 6 × 6) ; plus de 9 sur 10 avec les bornes par
+défaut. Test « golden » : le tirage de trois graines est figé (seule la graine est gardée dans
+l'énoncé, le juge lit la grille de la réponse attendue). `ecrireValeur` : signe moins typographique,
+virgule, jamais « ,0 ».
+
+Réponse (`utils/rayer-answer.ts`) : les cases rayées, `ligne,colonne` séparées d'une espace, dans
+l'ordre de lecture (`ecrireRayees`) ; '' = rien de rayé. Attendu = JSON `{echelle, valeurs, lignes,
+colonnes, rayees}` (les totaux et la solution). Juge (`rayerAnswerVerdict`) : il suit les **totaux**,
+pas la solution (la grille tirée n'en a qu'une) : juste si chaque ligne et chaque colonne, sans ses
+cases rayées, donne son total ; faux, il rend les lignes et colonnes fausses et le message (« La 1re
+ligne et la 2e colonne ne donnent pas leur total. ») ; rien de rayé, case hors grille, attendue
+illisible : faux sans message. `expectedAnswerLatex` = la solution (`rayerSolutionAnswer`).
+`calculDeLigne` : « −3 + 5 + 4 = 6 », négatifs entre parenthèses après le premier terme. Copie
+corrigée vide : « Tu n'as rayé aucune case. » (`EMPTY_RAYER_TEXT`). Dans un item de liste ou un choix :
+nœud lu, sans case, signalé. Éditeur riche : bloc de code `rayer`, texte gardé.
+
+Écran (`Rayer.svelte`, dessin `RayerGrille.svelte`) : sans `rayer:`, la grille seule (`solution:
+oui` : les bonnes cases rayées). À rayer : toucher une case la raye (`aria-pressed`), la retoucher la
+remet ; « Tout remettre » ; état lu : « Touche un nombre pour le rayer. », « N cases rayées. ».
+**Aucun total ne s'allume pendant qu'il cherche** (phase 0, Q3 : l'appli ne calcule pas à sa place).
+Case rayée : grisée, trait fin **en diagonale**, jamais horizontal (il se confondrait avec le signe
+moins d'un relatif). Clavier : un seul arrêt de tabulation, flèches, Entrée ou Espace. Après la
+validation : verrouillée (cases restées boutons, `aria-disabled`), cadre vert ou rouge, totaux des
+lignes et colonnes fausses en rouge. Corrigé (`RayerCorrige.svelte`, par `BuildAnswer` kind `rayer`) :
+la grille de l'élève et le message, puis « La grille juste » ; dessous, le calcul de chaque ligne.
+
+PDF (`rayer-typst.ts`) : la grille (`#grid` de `box`), totaux en gras ; cases à la largeur du plus
+long nombre ou total, réduites pour tenir dans 8,5 cm avec la colonne des totaux ; `solution: oui` :
+les cases à rayer grisées et barrées en diagonale. Série d'automatismes (`grillesARayerAFiger`) :
+l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par
+grille. Bloc en erreur : cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/rayer.ts`.
+
 **Grille jugée par ses contraintes, Yohaku** (outil n° 56, chantier [outil-yohaku](../archive/wip/outil-yohaku-progress.md))
 — `src/lib/ubumark/__tests__/yohaku/` (`yohaku-parser`, `yohaku-typst`),
 `questions/generator/__tests__/generation-yohaku.test.ts`,
@@ -2211,7 +2282,7 @@ remplissages sont justes. ». PDF (`yohaku-typst.ts`, `generateYohakuTypst`) : l
 les totaux, cases à remplir vides ; `solution: oui` y écrit la solution. Bloc en erreur : « Grille
 indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 **Formule de tableur** (outil n° 105, chantier [outil-formule-tableur](../archive/wip/outil-formule-tableur-progress.md))
 — `src/lib/ubumark/__tests__/tableur/` (`tableur-parser`, `tableur-answer`, `tableur-typst`),
