@@ -24,6 +24,12 @@ des défauts. Une vérification qui échoue produit un écart, qui entre ici. Un
 tout de suite n'y va pas non plus : elle entre ici comme écart **E**, preuve « à la main », pour
 qu'un lot la prenne (David, 2026-12-17 ; E114 à E119).
 
+N'y va pas non plus **une erreur prévue d'un modèle publié qui vaut la bonne réponse sur certains
+tirages** (exemple : « (a n)² au lieu de a n² » quand a = 1) : l'élève qui fait l'erreur y trouve la
+bonne réponse, il est jugé juste et aucun message n'est perdu (`expected-errors.ts`). Les tirages
+restent tels quels (David, 2026-12-19, lot `modeles-erreurs-prevues`). Pour un modèle **neuf**,
+l'éviter à l'écriture reste la règle, puisque ça ne coûte rien.
+
 ## Vue d'ensemble
 
 Il y a **une liste** (le registre) et **plusieurs chantiers** qui travaillent dessus. Un chantier
