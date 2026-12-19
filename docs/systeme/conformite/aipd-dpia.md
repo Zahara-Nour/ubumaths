@@ -17,6 +17,111 @@ verifie: 2026-12-08
 > confronté (pg_cron et RLS lus en prod, en lecture seule) ; contrats, sauvegardes et estimations de
 > risque sont marqués « non vérifié ».
 
+## En clair
+
+### Ce que ça fait
+
+Cette page est l'**analyse d'impact** de Chiphre (« AIPD » en français, « DPIA » en anglais) :
+l'étude que la loi (article 35 du RGPD) exige avant de traiter des données à risque. Ce n'est pas
+un écran de l'appli, c'est un dossier que David garde et qu'il peut montrer à la CNIL si elle le
+demande. Elle est obligatoire pour Chiphre parce que deux critères sont réunis : les utilisateurs
+sont **mineurs** (du CP à la terminale), et l'appli **suit le niveau** de chacun (maîtrise,
+progression, parcours), ce que la loi appelle du profilage. Elle est encore **en brouillon**
+(version 0.5, commencée le 2026-06-15, plan d'action revu le 2026-11-03) : personne ne l'a signée.
+
+Elle répond, dans l'ordre que recommande la CNIL, à six questions :
+
+- **Quelles données ?** Le prénom, le nom et l'avatar ; l'adresse e-mail et le mot de passe
+  (jamais gardé en clair) ; les réponses, scores et progrès ; les messages, échanges de cartes et
+  tableaux blancs ; les amis et la présence ; les gidouilles, cartes et succès. Chiphre ne demande
+  **ni date de naissance, ni genre, ni adresse, ni téléphone** : seulement, à un élève de Seconde,
+  s'il a 15 ans ou plus.
+- **Où vont-elles ?** La base et le site tournent **à Paris**. Partent ailleurs : la connexion avec
+  Google (États-Unis, sous clauses contractuelles) et les courriels, envoyés par un prestataire
+  français.
+- **Combien de temps ?** Un compte élève sans activité depuis **5 ans** est effacé avec son
+  travail ; les messages au bout de **3 ans** ; les erreurs du site au bout de **30 jours** ; la
+  trace des modifications au bout de **60 jours** ; un signalement de bug et sa capture **90 jours
+  après son traitement**, un an au plus. Une purge passe chaque semaine.
+- **Quels droits, et comment ?** L'élève télécharge toutes ses données (un fichier), ou supprime
+  son compte lui-même (une demande par jour au plus ; ce bouton est réservé aux élèves). Les autres
+  demandes vont à contact@chiph.re. Le **consentement parental** : tout élève qui n'est pas en 1re
+  ou en terminale a besoin de l'accord d'un parent ; il a **30 jours** pour l'obtenir, puis son
+  compte passe en lecture seule. L'élève de Seconde qui répond « 15 ans ou plus » en est dispensé.
+- **Quelles protections ?** Chaque table de la base a ses règles d'accès (235 sur 235, comptées en
+  prod le 2026-12-08) : un élève ne voit rien d'un élève d'une autre école. Une session dure 30
+  jours au plus. Un formulaire envoyé depuis un autre site est refusé. Les messages du chat sont
+  comparés à une liste de mots, et ceux qui en contiennent sont **marqués** pour le prof (ils
+  partent quand même) ; un élève peut **signaler** un message. Les modifications de la base sont
+  tracées (pas les lectures).
+- **Quels risques restent ?** Quatre, chacun noté en gravité et en vraisemblance (de
+  « négligeable » à « maximale ») : quelqu'un lit ce qu'il ne devrait pas ; quelqu'un modifie des
+  données ; des données disparaissent ; et, propre aux mineurs, un **contact inapproprié** entre
+  élèves (harcèlement, informations personnelles). Ces notes sont une première estimation, à
+  valider par David.
+
+Elle finit par un **plan d'action** (ce qui reste à faire, avec qui et quand) et un cadre de
+**validation** à signer.
+
+Les familles ne lisent pas ce dossier : elles lisent la **politique de confidentialité**, page
+publique du site, qui en est la version courte. Chaque changement de cette page est noté dans
+l'historique de l'analyse d'impact.
+
+<!-- capture: /legal/confidentialite format=ordi zone="section:nth-of-type(5)" -->
+
+![La partie « Protection des mineurs » de la politique de confidentialité : âge des utilisateurs (accord des parents sous 15 ans) et mesures de protection (minimisation, messagerie modérée, pas de publicité ni de profilage commercial, transparence envers l’élève, élève majeur)](images/aipd-protection-des-mineurs.webp)
+
+### Comment s'en servir
+
+- **David** : la relire, valider (ou corriger) les notes de risque, puis remplir le cadre de
+  validation à la fin : qui est responsable, s'il y a un délégué à la protection des données, et
+  une des trois décisions (« validé », « validé sous réserve du plan d'action », « à revoir »),
+  datée et signée. Trancher les lignes ouvertes du plan d'action (voir plus bas).
+- **À chaque nouveauté qui touche des données personnelles** (nouvelle fonction, nouveau
+  prestataire, incident, nouvel usage d'une donnée), et au moins tous les 3 ans : la revoir, et
+  ajouter une ligne à son historique.
+- **Claude** : quand la politique de confidentialité change, ajouter la ligne d'historique dans
+  la même PR (c'est cette page que la garde de la doc désigne).
+- **Prof, élève, parent** : ne la voient pas. Ils ont la politique de confidentialité, les
+  mentions légales, et pour l'élève, l'export et la suppression de son compte.
+
+### Les décisions et pourquoi
+
+- **Hébergement en France** (2026-06-15) : base à Paris, site à Paris. Les données d'élèves
+  restent dans l'Union européenne.
+- **Un seul professeur, qui voit tous les élèves** (2026-06-16) : la classe n'est plus une
+  frontière pour le prof, puisqu'il n'y a pas d'autre prof à cloisonner et qu'il avait déjà tout en
+  tant qu'admin. Entre élèves, la frontière reste **l'école**.
+- **Classements de jeux limités à l'école** (2026-06-16) : l'ancien classement public mélangeait
+  des mineurs de toutes les écoles. Il est remplacé par des classements de classe, de niveau ou
+  d'école, qui ne montrent que le prénom et l'avatar, et seulement à un élève connecté.
+- **Pas de date de naissance** : une seule question d'âge, et seulement en Seconde (le seul
+  niveau où l'âge change la règle). Le champ « genre » a été supprimé.
+- **30 jours pour l'accord du parent**, comptés depuis le moment où l'élève y est soumis (création
+  du compte, passage à un niveau soumis, retour en classe d'un ancien compte) : tranché le
+  2026-11-03, à la place d'une date fixe pour tous.
+- **Le chat marque, il ne bloque pas** : un mot de la liste n'empêche pas l'envoi ; le prof voit
+  les messages marqués et ceux qu'un élève signale.
+
+### Ce qu'on pourrait améliorer
+
+- **La finir et la signer** (écart T15) : responsable, délégué et point de vue des familles sont
+  encore « à compléter » ; l'identité du responsable manque aussi sur les mentions légales (T14).
+- **Le carnet de liaison n'est pas analysé** : il traite des données de parents (adresses, journal
+  des courriels envoyés) depuis novembre 2026, et l'historique note que son analyse de risque
+  « reste à intégrer » (T49). Même chose pour les invitations de cours particulier.
+- **Plan d'action** : confirmer la base légale de chaque traitement ; trancher la durée des
+  journaux (30 jours aujourd'hui, ou un an comme le demande la loi sur l'économie numérique pour
+  identifier un auteur) ; ranger les preuves d'acceptation des contrats des prestataires ;
+  valider la procédure en cas de [violation de données](violation-de-donnees.md).
+- **Le tuteur IA** envoie les messages à un prestataire aux États-Unis : il est en pause depuis le
+  2026-11-03, mais s'il reprend, ce transfert devra entrer dans l'analyse (contrat encore à
+  vérifier, T13).
+- **Les sauvegardes n'ont jamais été essayées** (T19) : le risque « disparition de données »
+  compte sur elles sans preuve qu'une restauration marche.
+- **Le volume** (traitement « à grande échelle » ou non) et la vraisemblance du risque propre aux
+  mineurs restent à évaluer.
+
 |                               |                                                                                     |
 | ----------------------------- | ----------------------------------------------------------------------------------- |
 | **Responsable de traitement** | [À COMPLÉTER — voir registre]                                                       |

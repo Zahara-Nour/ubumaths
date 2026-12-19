@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V329 · L225 · M80 · C71 · D59 · T48 · E119
+Derniers numéros : V329 · L225 · M80 · C71 · D59 · T49 · E119
 
 ## Écarts
 
@@ -738,3 +738,4 @@ Derniers numéros : V329 · L225 · M80 · C71 · D59 · T48 · E119
 - V327 · bug visible · pnpm math · pnpm math écrit en anglais la réponse de .simplifier (« .s (x+1)^2-x^2 » → « Simplified: 2x+1 »), là où l'Atelier écrit la formule seule (2x+1) ; les tests de math-terminal attendent « Simplified: … », même famille que V326. Vu au lot pnpm-math de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
 - V328 · bug visible · conduite · après « d = 5 km », la ligne « d en m » répond « edmn » (« en » lu comme e×n, produit de lettres) au lieu de convertir d en mètres ou de dire d'écrire « .convertir m » ; vu dans pnpm math, qui passe par la même conduite que l'Atelier (runInput). Vu au lot pnpm-math de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
 - V329 · bug visible · tâches planifiées · Page admin des tâches planifiées (/dashboard/admin/cron, +page.svelte) en franglais et sans accents : titre « Monitoring CRON Jobs », « Suivi des taches planifiees et declenchement manuel », « Succes », « Echecs », « Periode », « Reinitialiser », « Executions », « Rafraichir », « Auto-refresh (2 min) », « Details de l'execution », « Le job sera execute immediatement » ; noms des tâches affichés en anglais mis en majuscules (« Cleanup All »). Relevé par le chantier doc-en-clair (lot serveur), 2026-12-19 · preuve : à la main · à faire
+- T49 · RGPD · conformite · AIPD (docs/systeme/conformite/aipd-dpia.md) : l'analyse de risque du carnet de liaison (données des parents, traitement T9 du registre, depuis 2026-11) et des invitations de cours particulier n'y est pas intégrée ; son historique du 17 novembre le note « reste à intégrer ». Relevé par le lot aipd de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
