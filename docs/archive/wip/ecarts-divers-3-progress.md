@@ -1,24 +1,17 @@
 ---
 title: Lot d'écarts divers-3
 date: 2026-12-19
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `divers-3`
 
 ## Reprendre ici
 
-- **État** : les 7 écarts corrigés sur la branche ; revues `code-reviewer` (Opus) et
-  `security-auditor` faites, findings traités ; tests, typecheck, cliquet, lint, doc verts ; rendu vu
-  (`pnpm voir`). PR à ouvrir puis `pnpm pr:merger`.
-- **Prochaine action** : après le merge, `pnpm db:migrate` depuis le dépôt principal (migration
-  `20261218233308`, additive ; conditions remplies : accès tranché par David, intégration rouge
-  sans la migration, audit sans bloquant). Puis clore le lot (registre, « Pris par », archive).
-- **En attente de David** : rien.
-- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente (vérifier la liste avant) ;
-  le prof élevé n'a de `locals.adminSupabase` que sur les chemins listés dans
-  `ADMIN_WRITE_API_PREFIXES` (`src/lib/server/adminElevation.ts`).
-- **Worktree** : `../ubumaths-wt-ecarts-divers-3`, branche `fix/ecarts-divers-3`.
+- **État** : lot clos le 2026-12-19. PR #4266 mergée, migration `20261218233308` appliquée en
+  prod, les sept lignes barrées au registre. Les élèves verront les changements au prochain
+  `deploy:prod` (geste de David).
+- **Suites** : L216 (concurrence de la gidouille du jour) au registre, à ranger.
 
 ## Écarts
 
@@ -57,3 +50,4 @@ status: en cours
   validation ; unité du badge. Concurrence du plafond du jour (ancien défaut) → L216 au registre.
 - 2026-12-19 : vu à l'écran, la liste des validations disait encore « N gidouilles si validé » →
   « vaut N gidouilles pour le record de la semaine ».
+- 2026-12-19 : #4266 mergée ; `db:migrate` (une seule migration en attente, la nôtre) ; lot clos.
