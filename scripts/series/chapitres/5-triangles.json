@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6"],
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "362d68ae-e10f-4fc5-a62f-4cb9eba5d2b0",
 			"title": "5e · Somme des angles d’un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -44,6 +46,7 @@
 			]
 		},
 		{
+			"id": "00e4e752-7f55-4747-917c-c0d817af9d1f",
 			"title": "5e · Somme des angles d’un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -79,6 +82,7 @@
 			]
 		},
 		{
+			"id": "3888aef6-56a9-48d1-828b-df6c650ca9f4",
 			"title": "5e · Somme des angles d’un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -103,6 +107,7 @@
 			]
 		},
 		{
+			"id": "8c3bf124-deb8-43ca-a58f-831fb9b3ca55",
 			"title": "5e · Somme des angles d’un triangle · Problèmes",
 			"series_type": "problems",
 			"notion": "triangles",
@@ -132,6 +137,7 @@
 			]
 		},
 		{
+			"id": "39f962e0-bb3e-458b-8863-5b2df3089c87",
 			"title": "5e · Démontrer la somme des angles · Démonstrations",
 			"series_type": "proofs",
 			"notion": "triangles",
@@ -161,6 +167,7 @@
 			]
 		},
 		{
+			"id": "5d87f90c-7b41-4a84-bd91-675d0ee58b62",
 			"title": "5e · Construire un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -191,6 +198,7 @@
 			]
 		},
 		{
+			"id": "691bfbbe-0a10-4708-9800-ea28e03b965d",
 			"title": "5e · Construire un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -220,6 +228,7 @@
 			]
 		},
 		{
+			"id": "a8b980aa-906b-4e24-a58e-1669fc360af0",
 			"title": "5e · Construire un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -238,6 +247,7 @@
 			]
 		},
 		{
+			"id": "2c11da2c-102d-43dd-bd98-0fd92f1d0e64",
 			"title": "5e · Tracer un triangle avec un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "triangles",
@@ -267,6 +277,7 @@
 			]
 		},
 		{
+			"id": "ab76ffe2-a8e7-435b-bd7c-8758bb47d6ed",
 			"title": "5e · Les angles d’un triangle · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -335,6 +346,7 @@
 			]
 		},
 		{
+			"id": "01dc8646-88df-48be-a286-eae2bb775a4d",
 			"title": "5e · Hauteurs d’un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -358,6 +370,7 @@
 			]
 		},
 		{
+			"id": "840790fb-7505-431f-8ce3-47871cc0ee94",
 			"title": "5e · Hauteurs d’un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -381,6 +394,7 @@
 			]
 		},
 		{
+			"id": "219c50c2-f9f8-45c1-ac5a-bbe525494a29",
 			"title": "5e · Hauteurs d’un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -410,6 +424,7 @@
 			]
 		},
 		{
+			"id": "973b81a8-19c7-41a0-8f06-c26dae04028a",
 			"title": "5e · Médianes d’un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -433,6 +448,7 @@
 			]
 		},
 		{
+			"id": "638be0ad-84e7-46fe-b711-f491ef6a62a7",
 			"title": "5e · Médianes d’un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -450,6 +466,7 @@
 			]
 		},
 		{
+			"id": "564fad45-aa3a-441f-b7dd-9e7dbca9f4cf",
 			"title": "5e · Médianes d’un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -479,6 +496,7 @@
 			]
 		},
 		{
+			"id": "d729f576-b9e0-4b0d-8691-02811b79c075",
 			"title": "5e · Triangles particuliers · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -502,6 +520,7 @@
 			]
 		},
 		{
+			"id": "51d4017b-3d98-4c9d-8efa-b472676298f4",
 			"title": "5e · Triangles particuliers · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -519,6 +538,7 @@
 			]
 		},
 		{
+			"id": "ef013caa-fe13-4e13-b1e0-775e40521be2",
 			"title": "5e · Triangles particuliers · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -542,6 +562,7 @@
 			]
 		},
 		{
+			"id": "f6e4c49b-d83d-433a-a627-0fc84e261da6",
 			"title": "5e · Triangles particuliers · Problèmes",
 			"series_type": "problems",
 			"notion": "triangles",
@@ -565,6 +586,7 @@
 			]
 		},
 		{
+			"id": "0979fb00-bba1-44bd-97c5-8d35077c0d80",
 			"title": "5e · Hauteurs, médianes et cercle circonscrit · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -648,6 +670,7 @@
 			]
 		},
 		{
+			"id": "9ab01487-00a1-41ea-a35b-0a3bc2042c5b",
 			"title": "5e · Aire d’un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangle quelconque",
@@ -671,6 +694,7 @@
 			]
 		},
 		{
+			"id": "0af3a102-911b-4e90-9064-a5924e386067",
 			"title": "5e · Aire d’un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangle quelconque",
@@ -694,6 +718,7 @@
 			]
 		},
 		{
+			"id": "3965b912-e01d-4804-bf8b-c51a1a901b23",
 			"title": "5e · Aire d’un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangle quelconque",
@@ -741,6 +766,7 @@
 			]
 		},
 		{
+			"id": "11000704-60ed-4f30-b79c-4102ce389151",
 			"title": "5e · Aire d’un triangle · Problèmes",
 			"series_type": "problems",
 			"notion": "triangle quelconque",
@@ -764,6 +790,7 @@
 			]
 		},
 		{
+			"id": "3c7b78aa-47ea-4603-a4df-0ee3331cb260",
 			"title": "5e · Une médiane partage l’aire en deux · Démonstrations",
 			"series_type": "proofs",
 			"notion": "triangles",
@@ -787,6 +814,7 @@
 			]
 		},
 		{
+			"id": "f53b091e-fce3-4efe-acf1-5116c7123c91",
 			"title": "5e · L’aire d’un triangle · Bilan",
 			"series_type": "review",
 			"notion": "triangle quelconque",
@@ -846,6 +874,7 @@
 			]
 		},
 		{
+			"id": "c2caece6-9629-4957-8e3b-0bc7140b5c49",
 			"title": "5e · Préparation · Médiatrice, milieu, perpendiculaire et aire du rectangle en 6e",
 			"section": "Préparation",
 			"items": [
