@@ -21,5 +21,7 @@ normalisés, mis en mono et réencodés en AAC 64 kbit/s.
                https://freesound.org/s/678541/
   sabots.m4a   « Horse Galopp Race Pferderennen 02 », taddeo67
                https://freesound.org/s/392237/
+  arrivee.m4a  « SFX - Horse - Walk », MrFizzywig (sabots au pas, bruités avec des tasses ;
+               vérifié le 2026-12-19) https://freesound.org/s/581833/
 
 Les bips du compte à rebours sont synthétisés par le navigateur (Web Audio).

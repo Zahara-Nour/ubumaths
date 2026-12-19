@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : chantier ouvert le 2026-12-19. Hennissement refusé par David (« je préfère un ding
-  de départ CC0 ») ; cinq dings CC0 envoyés à l'écoute, puis (à sa demande) trois sons « hippiques » courts (6 à 8), puis trois sonneries électriques (9 à 11) ; phase 0 proposée ; rien codé.
-- **Prochaine action** : attendre le choix du ding et la validation de la phase 0, puis tests du
-  chef d'orchestre (`race-sounds.ts`), fichier `static/sounds/grand-prix/arrivee.m4a`,
-  branchement dans `race-board-show.svelte.ts` (vrai tableau et démo).
-- **En attente de David** : quel son (1 à 11) ; phase 0 ci-dessous.
+- **État** : phase 0 validée par David le 2026-12-19 (« je te suis » : son 6, sabots au pas ;
+  1,5 s d'écart ; son coupé = rien ; démo aussi). Codé, testé, vérifié à l'écran.
+- **Prochaine action** : revue, PR, merge à la CI verte, puis archiver ce journal.
+- **En attente de David** : rien.
 - **Pièges** : le son vit dans le module commun `race-board-show.svelte.ts` (vrai tableau et
   `/dev/grand-prix-demo`). Espion des sons des tests à l'écran : `e2e/verifs/helpers/sons-grand-prix.ts`
   reconnaît un son à la durée de son fichier (durée à ajouter). `test:verifs` : `--project=ordi-chrome`.
@@ -53,7 +51,7 @@ la rue).
 
 Pas pris : 333696 « Thin bell ding 1 » (déjà l'étoile du Czar).
 
-## Phase 0 (proposée)
+## Phase 0 (validée le 2026-12-19, son 6)
 
 1. **Quand** : un cavalier de plus dans la salle d'attente (annonce ou relecture), au tableau
    projeté seulement ; rien pour les cavaliers déjà là à l'ouverture de la page.
@@ -64,4 +62,10 @@ Pas pris : 333696 « Thin bell ding 1 » (déjà l'étoile du Czar).
 
 ## Fait
 
-(rien encore)
+- `static/sounds/grand-prix/arrivee.m4a` (son 6), `CREDITS.txt`.
+- `race-sounds.ts` : `joined()`, `ARRIVAL_GAP_MS` (+2 tests) ; `race-audio.ts` : fichier, gain 0,5 ;
+  `race-board-show.svelte.ts` : `joined()` (+1 test).
+- Vrai tableau : annonce `rider_joined` en attente, et cavaliers découverts par une relecture (un
+  seul son). Démo : chaque arrivée.
+- À l'écran : `grand-prix.spec.ts` (le son est joué, sans clic sur le tableau après le
+  lancement), `grand-prix-demo.spec.ts` (2 à 6 sons pour 25 élèves en 6 s) : verts.

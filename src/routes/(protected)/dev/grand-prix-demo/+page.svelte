@@ -188,6 +188,7 @@
 			for (const join of joinPlan) {
 				if (join.atMs > from && join.atMs <= joinElapsedMs) {
 					riders = [...riders, { teamIndex: join.teamIndex, raceName: join.raceName }];
+					show.joined();
 				}
 			}
 			if (riders.length >= joinPlan.length) joining = false;

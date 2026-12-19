@@ -351,20 +351,22 @@ prof réessayait en vain d'arrêter une course.
 
 ## Ambiance sonore
 
-Phase 0 validée par David le 2026-12-18 (chantier `grand-prix-son`). Sur le **tableau projeté
-seulement**. Ce qui sonne et quand : `src/lib/grand-prix/race-sounds.ts` (pur, testé) ; le
+Phase 0 validée par David le 2026-12-18 (chantier `grand-prix-son`) ; son d'arrivée le 2026-12-19
+(chantier `grand-prix-son-arrivee` : hennissement et « ding » écartés par David). Sur le
+**tableau projeté seulement**. Ce qui sonne et quand : `src/lib/grand-prix/race-sounds.ts` (pur, testé) ; le
 lecteur Web Audio : `race-audio.ts`.
 
-| Moment                                  | Son                                                                                          |
-| --------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Départ                                  | 3 bips synthétisés au rythme du 3-2-1 (`COUNTDOWN_STEP_MS`), trompette sur « Partez ! »      |
-| Course                                  | fond de foule en boucle (fondu à l'entrée et à la sortie), tant que la piste est affichée    |
-| Foulée                                  | extrait de 0,9 s des sabots, pris au hasard ; au plus un toutes les `HOOVES_GAP_MS` (350 ms) |
-| Prise de tête, dernière ligne droite    | hourra, au plus un toutes les `CHEER_GAP_MS` (2,5 s)                                         |
-| Arrivée avec un gagnant                 | clameur et fanfare, une seule fois même si l'arrivée est annoncée deux fois                  |
-| Course arrêtée sans gagnant, abandonnée | silence                                                                                      |
+| Moment                                  | Son                                                                                                                                                                                                                                          |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arrivée d'un élève (salle d'attente)    | sabots au pas (1 s) ; au plus un toutes les `ARRIVAL_GAP_MS` (1,5 s) : 30 élèves qui scannent ensemble ne font pas une bouillie ; aussi pour des cavaliers découverts par une relecture (un seul son) ; rien pour ceux déjà là à l'ouverture |
+| Départ                                  | 3 bips synthétisés au rythme du 3-2-1 (`COUNTDOWN_STEP_MS`), trompette sur « Partez ! »                                                                                                                                                      |
+| Course                                  | fond de foule en boucle (fondu à l'entrée et à la sortie), tant que la piste est affichée                                                                                                                                                    |
+| Foulée                                  | extrait de 0,9 s des sabots, pris au hasard ; au plus un toutes les `HOOVES_GAP_MS` (350 ms)                                                                                                                                                 |
+| Prise de tête, dernière ligne droite    | hourra, au plus un toutes les `CHEER_GAP_MS` (2,5 s)                                                                                                                                                                                         |
+| Arrivée avec un gagnant                 | clameur et fanfare, une seule fois même si l'arrivée est annoncée deux fois                                                                                                                                                                  |
+| Course arrêtée sans gagnant, abandonnée | silence                                                                                                                                                                                                                                      |
 
-- **Fichiers** : `static/sounds/grand-prix/*.m4a` (AAC mono 64 kbit/s, 480 Ko en tout), chargés à
+- **Fichiers** : `static/sounds/grand-prix/*.m4a` (AAC mono 64 kbit/s, 490 Ko en tout), chargés à
   l'ouverture du tableau ; sources, auteurs et licence CC0 dans `CREDITS.txt` du même dossier.
 - **Déblocage** : un navigateur ne joue rien avant un geste. Le clic sur « Donner le départ », le
   bouton « Son » ou n'importe quel clic ou touche de la page débloque le son (utile après un

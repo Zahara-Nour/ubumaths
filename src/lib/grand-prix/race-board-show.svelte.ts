@@ -146,6 +146,11 @@ export class RaceBoardShow {
 		this.crowd = this.#crowdDirector.scene();
 	}
 
+	/** Un élève arrive dans la salle d'attente (sabots au pas, espacés) */
+	joined(): void {
+		this.#audio?.play(this.#sounds.joined(this.#now()));
+	}
+
 	/**
 	 * Départ : commentaire, foule debout, « 3, 2, 1, Partez ! » et ses bips. Le
 	 * compte à rebours s'arrête si la course n'est plus en cours (`isRunning`).

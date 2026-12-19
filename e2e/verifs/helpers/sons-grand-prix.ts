@@ -17,7 +17,15 @@ interface PlayedSound {
 
 // Constantes
 /** Durée (s) de chaque fichier de static/sounds/grand-prix : l'espion reconnaît le son par elle */
-const SOUND_DURATIONS = { start: 5.3, fanfare: 8.4, cheer: 3.1, roar: 9.9, crowd: 24, hooves: 6.4 };
+const SOUND_DURATIONS = {
+	arrival: 1.0,
+	start: 5.3,
+	fanfare: 8.4,
+	cheer: 3.1,
+	roar: 9.9,
+	crowd: 24,
+	hooves: 6.4
+};
 
 // Functions
 /** Relève chaque son joué par la page (oscillateur ou fichier), dans `window.__playedSounds` */

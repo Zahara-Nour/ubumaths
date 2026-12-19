@@ -10,11 +10,12 @@
  *
  * Par écuries, 30 élèves font avancer les chevaux plusieurs fois par seconde :
  * un son par foulée serait une bouillie. D'où les intervalles minimaux entre
- * deux sabots, et entre deux hourras.
+ * deux sabots, entre deux hourras, et entre deux arrivées dans la salle
+ * d'attente (sabots au pas, phase 0 du 2026-12-19, docs/wip/grand-prix-son-arrivee-progress.md).
  */
 
 // Types
-export type RaceSound = 'beep' | 'start' | 'hooves' | 'cheer' | 'roar' | 'fanfare';
+export type RaceSound = 'beep' | 'arrival' | 'start' | 'hooves' | 'cheer' | 'roar' | 'fanfare';
 
 /** Un son à jouer, après un délai (compte à rebours) */
 export interface SoundCue {
@@ -23,6 +24,8 @@ export interface SoundCue {
 }
 
 export interface SoundDirector {
+	/** Un élève arrive dans la salle d'attente : sabots au pas */
+	joined(nowMs: number): SoundCue[];
 	/** Départ : bips du compte à rebours, trompette sur « Partez ! » */
 	start(): SoundCue[];
 	/** Un cheval avance */
@@ -40,6 +43,8 @@ type PreferenceStorage = Pick<Storage, 'getItem' | 'setItem'>;
 export const COUNTDOWN_STEP_MS = 900;
 /** Au plus un bruit de sabots par intervalle */
 export const HOOVES_GAP_MS = 350;
+/** Au plus un bruit d'arrivée par intervalle : 30 élèves qui scannent ensemble */
+export const ARRIVAL_GAP_MS = 1500;
 /** Au plus un hourra par intervalle */
 export const CHEER_GAP_MS = 2500;
 const PREFERENCE_KEY = 'grand-prix-son';
@@ -48,8 +53,14 @@ const PREFERENCE_KEY = 'grand-prix-son';
 export function createSoundDirector(): SoundDirector {
 	let lastHooves = Number.NEGATIVE_INFINITY;
 	let lastCheer = Number.NEGATIVE_INFINITY;
+	let lastArrival = Number.NEGATIVE_INFINITY;
 
 	return {
+		joined(nowMs) {
+			if (nowMs - lastArrival < ARRIVAL_GAP_MS) return [];
+			lastArrival = nowMs;
+			return [{ sound: 'arrival', delayMs: 0 }];
+		},
 		start: () => [
 			{ sound: 'beep', delayMs: 0 },
 			{ sound: 'beep', delayMs: COUNTDOWN_STEP_MS },
