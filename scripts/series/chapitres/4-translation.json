@@ -1,0 +1,437 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire glisser une figure : la translation",
+		"id": "4d905b7d-ceaa-4317-a5b4-90860f5b98c9"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "6629b1fd-e87b-40a6-9055-1a193fc7df7e",
+			"title": "4e · Effet d'une translation · Cours",
+			"series_type": "course",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Effet d'une translation",
+			"part_name": "Translation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : la translation, faire glisser une figure",
+					"templateId": "c3c1afa8-4b0d-494e-b6aa-d4f4946212cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : effet d'une translation, vrai ou faux",
+					"templateId": "7fef154e-7a78-491f-9114-02e28f203a0a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "22a1e14a-6295-4aa6-824b-6dfd37f63fb3",
+			"title": "4e · Effet d'une translation · Méthodes",
+			"series_type": "methods",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Effet d'une translation",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : translation, quelle démarche ?",
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : reconnaître une translation",
+					"templateId": "5cc5aa3b-18a0-4ecb-8af1-31c0cd85b129",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "57426f22-62a5-40be-a655-1a0e42d84447",
+			"title": "4e · Effet d'une translation · Applications",
+			"series_type": "applications",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Effet d'une translation",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Effet d'une translation",
+					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Image d'un point par une translation dans un repère",
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "d7114250-055b-434c-9ef7-114a51550ad7",
+			"title": "4e · Effet d'une translation · Problèmes",
+			"series_type": "problems",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Effet d'une translation",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : translations dans un pavage",
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : un courant qui déplace les bateaux",
+					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "b5279802-c3bc-40a1-a39b-2915d1788791",
+			"title": "4e · Translation et parallélogramme · Cours",
+			"series_type": "course",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translation et parallélogramme",
+			"part_name": "Translation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la translation et le parallélogramme",
+					"templateId": "6dd778e0-81b8-444f-a1ac-a94699c06570",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "a8337e1a-aca0-4af4-be10-8d8e2c931472",
+			"title": "4e · Translation et parallélogramme · Méthodes",
+			"series_type": "methods",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translation et parallélogramme",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : translation, quelle démarche ?",
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "7b70f2e8-de79-4eb9-9675-c07550642e15",
+			"title": "4e · Translation et parallélogramme · Applications",
+			"series_type": "applications",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translation et parallélogramme",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Translation et parallélogramme",
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "fedf572a-bf04-4bb8-a817-aa46fd81898c",
+			"title": "4e · Ce que conserve une translation · Cours",
+			"series_type": "course",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Ce que conserve une translation",
+			"part_name": "Translation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : ce que conserve une translation",
+					"templateId": "3c8ac986-70f7-4c4b-b92c-1396a9ce8769",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : ce que conserve une translation, vrai ou faux",
+					"templateId": "57aa8a27-a355-46b6-9965-72a871d6e714",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "45daca15-86d0-4a59-bc07-cb72c9d92a11",
+			"title": "4e · Ce que conserve une translation · Méthodes",
+			"series_type": "methods",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Ce que conserve une translation",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une longueur ou un angle par translation",
+					"templateId": "115afed6-1e8d-4827-903e-a22e5f33bdfe",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "62cee7eb-fe4f-43ba-ac54-3b4dba9eca5c",
+			"title": "4e · Ce que conserve une translation · Applications",
+			"series_type": "applications",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Ce que conserve une translation",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Angle image par une translation",
+					"templateId": "8b30506f-59b5-4113-9863-879b8f18d678",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Rayon, périmètre et aire de l'image par une translation",
+					"templateId": "c06a09ce-30ed-489d-80ba-2ef973e6486f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1738a017-f326-4e08-a615-30a0ca09180c",
+			"title": "4e · Translater un tracé · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translater un tracé",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Translater un tracé de la tortue",
+					"templateId": "a32c8fee-ff8c-4f6d-a1bf-16d88067c283",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1afbf836-71a1-4df9-bd66-736b19756c63",
+			"title": "4e · Translation · Bilan",
+			"series_type": "review",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"part_name": "Translation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Effet d'une translation",
+					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Image d'un point par une translation dans un repère",
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : translations dans un pavage",
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : un courant qui déplace les bateaux",
+					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : translation, quelle démarche ?",
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Translation et parallélogramme",
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Cours : effet d'une translation, vrai ou faux",
+					"templateId": "7fef154e-7a78-491f-9114-02e28f203a0a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : reconnaître une translation",
+					"templateId": "5cc5aa3b-18a0-4ecb-8af1-31c0cd85b129",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ce que conserve une translation, vrai ou faux",
+					"templateId": "57aa8a27-a355-46b6-9965-72a871d6e714",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une longueur ou un angle par translation",
+					"templateId": "115afed6-1e8d-4827-903e-a22e5f33bdfe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Angle image par une translation",
+					"templateId": "8b30506f-59b5-4113-9863-879b8f18d678",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Rayon, périmètre et aire de l'image par une translation",
+					"templateId": "c06a09ce-30ed-489d-80ba-2ef973e6486f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "43a67819-5050-435b-90ed-54cc22f68a4c",
+			"title": "4e · Préparation · Demi-tour, parallélogramme et angles de 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : le symétrique d'un point par rapport à un point",
+					"templateId": "0cbc5ab7-140d-4270-a434-66bdfa7d3856",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définir le parallélogramme",
+					"templateId": "9920615f-cf91-46f6-a2ae-1daf52fd5f90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Côtés opposés et diagonales d'un parallélogramme",
+					"templateId": "95bea43b-c956-47f0-b66b-31c93a79fde6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Est-ce un parallélogramme ?",
+					"templateId": "b23f88b2-db8a-4934-90c4-438c5a3c6bb9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : angles alternes-internes et correspondants",
+					"templateId": "56bd9e26-0dac-4cf5-a38d-5445b534e237",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des angles alternes-internes ou correspondants",
+					"templateId": "aac77fdb-a502-41a2-9937-0d7042129cab",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

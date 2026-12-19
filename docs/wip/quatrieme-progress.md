@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : chapitre 2 (fractions) fait._
+_Mis à jour le 2026-12-19 : chapitre 3 (translation) fait._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries) et 2 (fractions, 15 séries) faits · **Prochaine action** : `/series-chapitre 4`, chapitre 3
-  (translation) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries) et 3 (translation, 13 séries) faits · **Prochaine action** : `/series-chapitre 4`,
+  chapitre 4 (inverse et division) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -166,7 +166,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | --- | ----------------------------- | ------- | --------------------------- |
 | 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
 | 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
-| 3   | Translation                   | à faire | `series-4e-translation`     |
+| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
 | 4   | Inverse et division           | à faire | `series-4e-inverse`         |
 | 5   | Puissances                    | à faire | `series-4e-puissances`      |
 | 6   | Programmes de calcul          | à faire | `series-4e-programmes`      |
@@ -186,3 +186,9 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1 · Relatifs (`4-relatifs.json`)                  | 5e : « Additionner et soustraire des relatifs » (6), « Priorités opératoires » (2) ; seulement des Applications | quand la 5e aura des Cours des relatifs et des priorités (chantiers `series-5e-relatifs`, `series-5e-priorites`) : les ajouter en tête     |
 | 2 · Multiplier des fractions (`4-fractions.json`) | 6e : « Fractions de 6e : quotient et fraction d'un nombre » (2 cartes de Cours de 6e en tête, 6 questions)      | quand la 5e aura ses séries des fractions (égalité de fractions, aucun modèle de 5e publié ; chantier `series-5e-fractions`) : les ajouter |
+| 3 · Translation (`4-translation.json`)            | 5e : « Demi-tour, parallélogramme et angles de 5e » (2 cartes de Cours de 5e en tête, 6 questions)              | aucune carte de Cours de 5e sur le parallélogramme (comme en 3e, chapitre des vecteurs) : en ajouter une en tête quand elle existera       |
+
+## Remarques pour les chapitres suivants
+
+- `d43fda5a` (« Modifier un programme avec condition », 4-069, 4e, publié) a été laissé hors du chapitre 3 (sans lien avec
+  la translation ; David, 2026-12-19) : le reprendre dans la série Algorithmes du chapitre 6 (programmes de calcul).

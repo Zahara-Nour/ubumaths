@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : rangement en prod, relecture demandée._
+_Mis à jour le 2026-12-19 : chapitre clos._
 
-- **État** : 9 brouillons rangés et tagués en prod (`db:migrate` par David, vérifié) · **Prochaine action** : relecture
-  de David dans `/dev/modeles?noeud=4&statut=draft` (seuls nos 9 brouillons de 4e), puis `publier-lot --publier` par
-  David, puis le fichier des séries (worktree `series-4e-translation-fichier`, générateur
-  `questions/series-4e-translation-fichier.py`) · **En attente de David** : la relecture · **Pièges en cours** : aucun
-  · **Worktree / branche** : aucun.
+- **État** : chapitre clos ; 13 séries en prod (12 typées + 1 de Préparation), rattachées au modèle, fichier
+  `scripts/series/chapitres/4-translation.json` · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -36,7 +34,7 @@ _Mis à jour le 2026-12-19 : rangement en prod, relecture demandée._
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-4e-translation-composition.py`](questions/series-4e-translation-composition.py).
+Données : [`questions/series-4e-translation-composition.py`](../../wip/questions/series-4e-translation-composition.py).
 Page unique : https://claude.ai/artifact/6JCFBMsVPvYHDAHNa1KEEo (découpage et composition en tête, puis les 15
 modèles publiés retenus).
 
@@ -81,7 +79,7 @@ d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et
 Formes : **Cours** = 2 cartes (`courseCard`, chacune un modèle à part) et 2 vrai/faux, `intent: "course"` ;
 **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **Algorithme** = bloc tortue, `intent: "algorithm"`.
 Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Énoncés
-([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux en affirmation ; consignes communes en
+([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : vrai/faux en affirmation ; consignes communes en
 `exerciseInstruction` ; `$$…$$` seulement en fin de phrase ; figures sur quadrillage, vues à 390 px.
 
 Erreurs prévues : 3 par case sur A1 et A2 (cases numériques), vérifiées sur tous les tirages (aucune n'égale la
@@ -150,7 +148,7 @@ Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 ho
   cocher).
 - 2026-12-19 : découpage et composition validés (« Oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée.
 - 2026-12-19 : phase 0 validée (« oui »). Lot écrit
-  ([`questions/series-4e-translation.py`](questions/series-4e-translation.py), dossier
+  ([`questions/series-4e-translation.py`](../../wip/questions/series-4e-translation.py), dossier
   `scripts/questions/4e-series-translation/`) : 9 modèles, 66 specs vertes, aucun avertissement ; erreurs prévues de A1 et
   A2 sur les 1 275 tirages : aucune n'égale la réponse, aucune paire ne coïncide ; simulation contre la prod : 9 à créer,
   0 homonyme ; essai local (copie) : 9 brouillons, aperçu admin de C1, C3, M1, M2, A1, T1 à 390 px, 0 erreur de console.
@@ -160,7 +158,13 @@ Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 ho
   (`create-questions --publier`), relus en prod (draft, grades 4). Migration
   `20261219102339_questions_4_series_translation_rangement_tags.sql` : test vert avec (883), 5 échecs sans.
   `security-auditor` : aucun finding bloquant (additive, 9 ids, aucun accès ouvert). PR #4286. Générateur du fichier
-  des séries prêt ([`questions/series-4e-translation-fichier.py`](questions/series-4e-translation-fichier.py)) : essayé
+  des séries prêt ([`questions/series-4e-translation-fichier.py`](../../wip/questions/series-4e-translation-fichier.py)) : essayé
   sur les ids locaux, 13 séries, 72 items (67 questions + 5 cartes).
 - 2026-12-19 : #4286 mergée ; `db:migrate` par David (seule la migration du rangement, simulée juste avant) ; rangement
   vérifié en prod (8 sous « Translations », T1 sous « Variables et instructions », un point chacun). Relecture demandée.
+- 2026-12-19 : relecture : « je valide ». 9/9 publiés par David (`publier-lot --publier`, statut relu). Fichier des séries
+  (`scripts/series/chapitres/4-translation.json`) : 13 séries, 72 items (67 questions + 5 cartes) ; essai local (modèle
+  « Translation 4e (essai) », chapitre dans « 6B West Bay », 8 modèles pris par leur titre) : 13 enregistrées,
+  rattachées, publiées, relance vide, page du prof vue (Préparation, 4 groupes, bilan en fin de bloc), 0 erreur de
+  console. Simulation contre la prod : 13 prêtes, 0 refus. `--publier` par David : 13 enregistrées, 13 rattachées, 0
+  chapitre lié. Vérifié en prod : 13 rattachements, 12 typées avec notion et partie, 1 en Préparation. Chapitre clos.
