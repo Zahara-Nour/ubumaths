@@ -294,6 +294,10 @@ async function checkAddressRateLimit(
 		message,
 		failClosed
 	);
+	if (!wideResult.allowed) {
+		// `maskKey` ne garde que le dernier groupe : dire ici que le refus vient du /48
+		logger.warn('Address rate limit exceeded by /48 prefix', { prefix });
+	}
 	return { key: wideResult.allowed ? key : wideKey, result: wideResult };
 }
 

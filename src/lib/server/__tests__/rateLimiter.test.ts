@@ -621,7 +621,7 @@ describe('Rate Limiter (Database-backed)', () => {
 		});
 
 		it('l’inscription (100 par /64) bloque le /48 au 1 001e essai', async () => {
-			for (let i = 0; i < 1000; i++) {
+			for (let i = 0; i < SIGNUP_IP_LIMIT * 10; i++) {
 				const result = await checkSignupRateLimitByIP(`2001:db8:1:${i.toString(16)}::1`);
 				expect(result.allowed).toBe(true);
 			}

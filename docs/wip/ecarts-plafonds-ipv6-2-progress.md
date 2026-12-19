@@ -1,22 +1,22 @@
 ---
 title: Lot d'écarts plafonds-ipv6-2 (L224)
 date: 2026-12-19
-status: phase 0, en attente de David
+status: en cours
 ---
 
 # Lot `plafonds-ipv6-2` : L224
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, ouverture du lot._
+_Mis à jour le 2026-12-19, revues faites, PR ouverte._
 
-- **État** : écart relu dans le code, vrai. Phase 0 écrite (ci-dessous), rien codé.
-- **Prochaine action** : réponses de David à Q1 et Q2, puis tests rouges dans
-  `src/lib/server/__tests__/` et un second compteur /48 dans les `check…ByIP` retenus.
-- **En attente de David** : Q1 (quels plafonds), Q2 (seuil du compteur /48).
-- **Pièges** : l'adresse gardée comme preuve (consentement, suppression, CGU) reste exacte ;
-  ne toucher qu'aux compteurs. Pas de migration (les clés sont libres). Revue sécurité
-  obligatoire : `code-reviewer` + `security-auditor`.
+- **État** : Q1 et Q2 validées (« oui »). Correctif commité sur la branche : `checkAddressRateLimit`
+  dans `rateLimiter.ts`, `wideRateLimitSubject` dans `rate-limit-subject.ts`, doc `serveur.md`.
+  Tests verts (144), `check:incremental` 0 erreur, cliquet tenu.
+- **Prochaine action** : CI verte → merge (`pnpm pr:merger`), puis clore le lot (étape 7).
+- **En attente de David** : avis sur le blocage possible de l'élévation par un /48 (§ Revues).
+- **Pièges** : l'adresse gardée comme preuve reste exacte. Pas de migration (clés libres).
+  Rien à voir à l'écran (serveur seul).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6-2` · `fix/ecarts-plafonds-ipv6-2`.
 
 ## L'écart
@@ -73,3 +73,23 @@ Blockly sans compte.
 - **Q2 — seuil /48 ?** Proposition : 10 fois le seuil /64 (connexion 1 000 / 15 min, inscription
   1 000 / h, lien de classe 2 000 / h, mot de passe oublié 200 / h, élévation 50 / 15 min).
   Un attaquant avec un /48 passe ainsi de 6,5 millions d'inscriptions par heure à 1 000.
+
+## Fait (2026-12-19)
+
+- **Q1, Q2** : David, « oui » → les six `check…ByIP`, seuil /48 = 10 × seuil /64.
+- Tests rouges vus avant le correctif (15 rouges dans `rateLimiter.test.ts`, bloc L224), verts
+  après. Tests L152 ajustés pour ne compter que les clés /64.
+- `checkAddressRateLimit` : /64 d'abord ; le /48 (`<préfixe>/48:<a:b:c>`) n'est compté que si
+  le /64 laisse passer ; même `failClosed`. IPv4 : clés inchangées, aucun compteur /48.
+- Doc : `docs/systeme/serveur.md` § 1.5.
+
+## Revues (2026-12-19)
+
+- **Code (Sonnet)** : aucun bloquant ; clés /64 et IPv4 inchangées, `!ip` et `failClosed`
+  préservés. Corrigé : un refus du /48 est journalisé comme tel (`maskKey` ne garde que le
+  dernier groupe) ; le test « 1 001e essai » lit `SIGNUP_IP_LIMIT`.
+- **Sécurité (Opus)** : aucun bloquant. Point soumis à David : l'élévation admin (50 / 15 min
+  par /48, fermée en panne) peut être bloquée 15 min par un voisin du même /48 mobile qui
+  obtient au moins 10 /64 ; cible non choisie, coûteux, jugé acceptable. Parade si besoin :
+  pas de /48 pour l'élévation. Le reste (plusieurs /48, formes d'adresse rares, journaux)
+  raisonnable à laisser.
