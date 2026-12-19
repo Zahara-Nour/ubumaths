@@ -6,6 +6,79 @@ verifie: 2026-12-08
 
 # Rédiger une correction (mode A) — style maison et couleurs
 
+Comment s'écrit la correction d'un modèle de question : style maison, trois couleurs, et l'outil
+`scripts/corrections/` qui en rédige en série.
+
+---
+
+## En clair
+
+### Ce que ça fait
+
+Après avoir répondu, l'élève voit la correction de la question. Elle est écrite une fois pour
+tout le modèle, avec des trous où viennent se placer les nombres tirés au hasard : la même
+correction sert pour `26 + 5`, `47 + 8` ou `13 + 9`. Cette page fixe la manière de l'écrire, pour
+que toutes les corrections du site se ressemblent : le calcul ligne à ligne, signe « = » sous signe
+« = » ; l'explication en phrases, à part ; trois couleurs au plus, chacune avec un rôle fixe.
+
+- **orange** : ce qu'on transforme (le nombre qu'on décompose, le signe qu'on regarde) ;
+- **bleu** : l'étape intermédiaire (la dizaine atteinte, « même signe ») ;
+- **vert** : ce qu'on conclut (le signe du résultat, le bon choix d'un QCM).
+
+La réponse finale reste en noir.
+
+Exemple : pour `26 + 5`, la correction dit « On complète 26 à la dizaine : il manque 4 pour
+arriver à 30. On décompose donc 5 en 4 + 1. », puis aligne `26 + 5 = 26 + 4 + 1 = 30 + 1 = 31`.
+Le 5 et ses morceaux 4 et 1 sont en orange, le 30 en bleu, le 31 en noir.
+
+Pour les modèles qui n'avaient pas de correction, un outil en rédige par familles entières : il lit
+les modèles en prod sans les modifier, écrit une proposition pour chacun, la vérifie sur tous les
+tirages possibles, montre trois exemples rendus, puis l'enregistre seulement si on le lui demande.
+
+### Comment s'en servir
+
+**L'élève** : rien à faire, il lit la correction. La couleur ne lui dit jamais seule ce qu'il faut
+regarder : le texte le dit aussi (« le terme qu'on transforme »), parce qu'une fiche imprimée en
+noir et blanc perd les couleurs.
+
+**David** : il peut retoucher une correction proposée dans l'éditeur du modèle ; c'est lui qui donne
+le feu vert avant qu'un lot de corrections soit écrit en prod.
+
+**Claude** : suivre le style et les couleurs de cette page pour toute correction écrite à la main ;
+pour une famille de modèles, passer par l'outil (proposer, vérifier, montrer l'aperçu) et
+n'enregistrer en prod qu'après le feu vert de David.
+
+### Les décisions et pourquoi
+
+- **Trois couleurs, chacune un rôle** (2026-09-29, lot pilote) : une couleur garde le même sens
+  dans les phrases et dans le calcul d'une même correction, et d'une correction à l'autre.
+- **Jamais la couleur seule** : une fiche imprimée en noir et blanc la perd.
+- **Couleur dans les phrases par un nom, pas par un code de formule** (décision de David du
+  2026-11-20) : le code des formules, placé dans une phrase, s'affichait tel quel à l'élève
+  (« C'est \textcolor{#FF5722}{le cône}. ») ; 648 passages de ce genre ont été corrigés en Seconde.
+  Une garde le refuse désormais.
+- **Le texte est écrit une fois, pas calculé à chaque affichage** (décision de David du
+  2026-09-30) : le moteur qui calcule des étapes ne connaît pas le calcul réfléchi (pour `83 + 9`,
+  il écrit « On additionne 83 et 9 ») et un rappel de règle se rédige, il ne se calcule pas. Le
+  texte écrit reste aussi retouchable à la main.
+- **Vérifié sur tous les tirages, pas sur quelques-uns** : une correction juste pour `26 + 5` peut
+  afficher `+ -3` ou une égalité fausse pour un autre tirage. L'outil essaie toutes les
+  combinaisons quand il y en a au plus 20 000, sinon 5 000 au hasard.
+- **Un lot s'écrit en entier ou pas du tout** : un modèle mis de côté en silence passerait
+  inaperçu ; une seule proposition pas prête fait refuser tout le lot.
+
+### Ce qu'on pourrait améliorer
+
+- **Deux styles coexistent** : les corrections écrites (bloc aligné, trois couleurs) et celles que
+  calcule le moteur (deux lignes, surlignage bleu). Le choix de 2026-09-30 nomme ce qui ferait
+  passer le calcul réfléchi dans le moteur : corrections adaptées au niveau, nouveaux modèles de
+  calcul réfléchi fréquents, envie d'un rendu unique.
+- **Un nouveau modèle de calcul réfléchi n'a pas de correction tant qu'on ne relance pas l'outil.**
+- **Les pièges du moteur relevés le 2026-09-29 n'ont pas été rejoués depuis** : certains sont
+  peut-être corrigés.
+
+## Style maison
+
 Une correction en mode A est une liste `correction.steps` de chaînes markdown, rendues dans l'ordre.
 Style relevé sur les 176 corrections relues (`data/relecture/**/*.json` ; nombre du relevé, non revérifié le 2026-12-08) :
 
