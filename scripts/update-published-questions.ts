@@ -51,7 +51,7 @@
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
- *          triangles-erreurs-5
+ *          triangles-erreurs-5, ecarts-modeles-contenu
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1434,6 +1434,16 @@ const SYMETRIE_ERREURS_5: readonly string[] = [
 	'ddf4a07c-1a2b-43a9-9a31-83e797e0efbd' // 5 « Les angles de l'équerre »
 ];
 
+/** Lot d'écarts `ecarts-modeles-contenu` : contenu de modèles publiés corrigé en place ; V297 (`\textcolor`
+ *  hors `$` dans la correction des variations 2 et 3 de `ec2ccb2b`), C70 (case `<…>` non reconnue dans le
+ *  bloc scratch de `ee0bb30c`, remplacée par la case vide `<>`), V293 (`496f958d` : forme `(…)eˣ` exigée
+ *  par un motif, −(3x−1)eˣ n'est plus juste ; trois erreurs prévues par variation) ; rien d'autre ne change */
+const ECARTS_MODELES_CONTENU: readonly string[] = [
+	'496f958d-4733-45a2-be3c-243dc9f7dd66', // 1_SPE « Dériver un produit de fonction affine et d'exponentielle » (V293)
+	'ec2ccb2b-2b2e-49f2-b1b6-fbca9f6f4e77', // 1_SPE « Cours : comparer la dispersion de deux lois » (V297)
+	'ee0bb30c-5d44-4edb-9c64-6244751b0976' // 3 « Balayage : la condition d'arrêt de la boucle » (C70)
+];
+
 const TRIANGLES_ERREURS_5: readonly string[] = [
 	'6bf0a792-4b71-4117-af9d-1fcbce1ca65c', // 5 « Le troisième angle d'un triangle »
 	'0b7c4059-9ab3-48f0-86a8-1731ac53965b', // 5 « Cercle circonscrit d'un triangle particulier »
@@ -1721,6 +1731,10 @@ const LOTS: Record<string, Lot> = {
 	'inverse-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-inverse-erreurs',
 		cibles: INVERSE_ERREURS_4
+	},
+	'ecarts-modeles-contenu': {
+		dossier: 'scripts/questions/ecarts-modeles-contenu',
+		cibles: ECARTS_MODELES_CONTENU
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
