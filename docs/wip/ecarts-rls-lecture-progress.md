@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (2026-12-19) ; migration, tests et revues faits. Une seule PR.
-- **Prochaine action** : PR, `pr:merger`, puis
-  `db:migrate` (additive : accès retiré, aucune donnée), barrer T45, L205, L204.
-- **En attente de David** : rien.
-- **Pièges** : MCP Supabase prod refusé (jeton absent) : mesures sur les données réelles à faire.
-  `student-progression.ts` : `trainable` lit `question_template_points` sans filtre de statut.
-- **Worktree** : `../ubumaths-wt-ecarts-rls-lecture`, branche `fix/ecarts-rls-lecture`.
+- **État** : PR #4276 mergée (2026-12-19) ; worktree et branche retirés. Migration
+  `20261219060937` **pas encore en prod**.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, quand plus aucune autre
+  migration n'attend (lister d'abord, voir Pièges) ; puis barrer T45, L205, L204 au registre,
+  « Pris par » `fait (#4276, …)`, archiver ce journal.
+- **En attente de David** : feu vert pour pousser aussi `20261219061129` (lot `cahier-2`) ou
+  attendre que sa session la migre.
+- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente ; lister par
+  `pnpm exec supabase migration list --linked 2>/dev/null | grep '^{' | jq -r '.migrations[] | select(.remote=="" or .remote==null) | .local'`.
+  Les 4 conditions de CLAUDE.md sont réunies pour `20261219060937`.
 
 ## Constat (vérifié dans les migrations, 2026-12-19)
 
