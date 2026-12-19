@@ -1,0 +1,447 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Suivre et remonter un calcul : les programmes de calcul",
+		"id": "b95ee0da-4949-457f-9464-247fb935ad2e"
+	},
+	"grade": "4",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["5"],
+	"series": [
+		{
+			"title": "4e · Appliquer un programme de calcul · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Appliquer un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : appliquer un programme de calcul (carte)",
+					"templateId": "b51c5017-4ee0-49fd-8613-cb2458902f7f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'application d'un programme de calcul",
+					"templateId": "640789d4-3871-4cd3-b640-0d0146d40fbd",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Appliquer un programme de calcul · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Appliquer un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : traduire un programme de calcul",
+					"templateId": "e75e03f3-2c1d-4405-a772-24ca601cab18",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Appliquer un programme de calcul · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Appliquer un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Appliquer un programme de calcul",
+					"templateId": "edcc194a-bf2a-45ea-a20f-dd1d06713cdc",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Programme de calcul et lettre",
+					"templateId": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Remonter un programme de calcul · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Remonter un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : remonter un programme de calcul (carte)",
+					"templateId": "df27b508-93ac-4866-bb10-edf2455841dd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour remonter un programme de calcul",
+					"templateId": "b1fb554f-ee24-42ba-a9a6-f2f68f324af4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Remonter un programme de calcul · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Remonter un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Remonter un programme de calcul",
+					"templateId": "bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Méthode : quel calcul pour remonter un programme ?",
+					"templateId": "3578f8fa-448a-4835-8f38-6e20baef2551",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Remonter un programme de calcul · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Remonter un programme de calcul",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Remonter un programme de calcul",
+					"templateId": "bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				}
+			]
+		},
+		{
+			"title": "4e · Programmer avec une variable · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "variables et affectation",
+			"notion_node_id": "151ff8c9-578e-4031-9ce9-ec65ce077e26",
+			"group_name": "Programmer avec une variable",
+			"part_name": "Programmes de calcul",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Manipuler une variable",
+					"templateId": "20cb9b55-7ce1-4872-87e9-f2f82904b41b",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Utiliser une variable",
+					"templateId": "01109f75-71fd-4d1f-b093-844c896f1984",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Spirale avec une variable",
+					"templateId": "25991652-9717-4890-bf23-68ee672a913b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Modifier un programme avec condition",
+					"templateId": "d43fda5a-4526-4ae8-b628-293ff7292899",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"title": "4e · Programmes de calcul · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"part_name": "Programmes de calcul",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Appliquer un programme de calcul",
+					"templateId": "edcc194a-bf2a-45ea-a20f-dd1d06713cdc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Programme de calcul et lettre",
+					"templateId": "15dd2a0f-2dc0-45af-974e-e58af07f468a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Remonter un programme de calcul",
+					"templateId": "bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'application d'un programme de calcul",
+					"templateId": "640789d4-3871-4cd3-b640-0d0146d40fbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : traduire un programme de calcul",
+					"templateId": "e75e03f3-2c1d-4405-a772-24ca601cab18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour remonter un programme de calcul",
+					"templateId": "b1fb554f-ee24-42ba-a9a6-f2f68f324af4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour remonter un programme ?",
+					"templateId": "3578f8fa-448a-4835-8f38-6e20baef2551",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Écrire une formule · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Écrire une formule",
+			"part_name": "Relier deux grandeurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : une formule qui relie deux grandeurs (carte)",
+					"templateId": "b7d93332-8926-448c-9762-bd092c165226",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une formule P(n)",
+					"templateId": "3c733c7f-7515-4e03-9ff9-cbf7a50c926e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Écrire une formule · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Écrire une formule",
+			"part_name": "Relier deux grandeurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : écrire une formule à partir d'une situation",
+					"templateId": "2c7c2bc1-7130-4aa5-8591-4e80c0b1621b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Écrire une formule · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Écrire une formule",
+			"part_name": "Relier deux grandeurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produire une formule",
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"quantity": 7,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"title": "4e · Formule, tableau et graphique · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule, tableau et graphique",
+			"part_name": "Relier deux grandeurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule, tableau et graphique (carte)",
+					"templateId": "2a739ed3-6723-47bf-bad8-ad191f868a18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur formule, tableau et graphique",
+					"templateId": "c1f7b7ab-0def-43f9-9d40-a4aa89e2a4f7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Formule, tableau et graphique · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule, tableau et graphique",
+			"part_name": "Relier deux grandeurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : passer d'une formule à un tableau ou un graphique",
+					"templateId": "7be3e611-e075-40a9-9347-899d8a29b752",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Formule, tableau et graphique · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule, tableau et graphique",
+			"part_name": "Relier deux grandeurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une grandeur par un graphique",
+					"templateId": "46ca97e7-278a-43ce-ada2-f237b8febd33",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Formule, tableau et graphique",
+					"templateId": "e678f1d0-9b29-4829-a3fa-96420eb9cff2",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"title": "4e · Relier deux grandeurs · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"part_name": "Relier deux grandeurs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Produire une formule",
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Représenter une grandeur par un graphique",
+					"templateId": "46ca97e7-278a-43ce-ada2-f237b8febd33",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Formule, tableau et graphique",
+					"templateId": "e678f1d0-9b29-4829-a3fa-96420eb9cff2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une formule P(n)",
+					"templateId": "3c733c7f-7515-4e03-9ff9-cbf7a50c926e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire une formule à partir d'une situation",
+					"templateId": "2c7c2bc1-7130-4aa5-8591-4e80c0b1621b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur formule, tableau et graphique",
+					"templateId": "c1f7b7ab-0def-43f9-9d40-a4aa89e2a4f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : passer d'une formule à un tableau ou un graphique",
+					"templateId": "7be3e611-e075-40a9-9347-899d8a29b752",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Programmes de calcul et formules de 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Que représente cette formule ?",
+					"templateId": "eca43ba8-85bd-4a8e-8434-67490428e3ee",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Traduire un programme de calcul",
+					"templateId": "091c2784-a53e-4535-9a26-f5fdb9703ab9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Écrire une formule reliant deux grandeurs",
+					"templateId": "2cc9db57-609f-4b07-9749-3ca403d9d2a3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Tableau de valeurs à partir d'une formule",
+					"templateId": "5e4f9ecf-54c1-4096-8b01-e24ff6cfd496",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		}
+	]
+}
