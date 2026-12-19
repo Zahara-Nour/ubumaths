@@ -8,15 +8,14 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 3, phase 0 écrite, en attente de sa validation._
+_Mis à jour le 2026-12-19 : étape 3, phase 0 et question d'accès validées, PR en cours._
 
 - **État** : étapes 1 (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore en
   prod) et 2 (défis hors de la Descente, rien à coder) faites · **Prochaine action** : étape 3,
-  après validation de la phase 0 : worktree, tests rouges, migration (§ Étape 3) · **En attente de
-  David** : validation de la phase 0 de l'étape 3 et réponse à la question d'accès ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+  tests rouges, migration, route, page (§ Étape 3) · **En attente de David** : le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
   un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
   `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
-  branche** : aucun.
+  branche** : `ubumaths-wt-comptes-mere-ubu-recreation`, `feat/comptes-mere-ubu-recreation`.
 
 ## Les étapes (David, 2026-12-19 : « oui »)
 
@@ -148,6 +147,9 @@ _Compendium._ Ligne 🟡 à la fiche de Mère Ubu, « Quand elle intervient » :
 (Arène des Polonais) ».
 
 _Hors périmètre._ Ni travail compté (Q1), ni chrono, ni duel, ni aide payante.
+
+**David : « oui » (phase 0 et question d'accès, 2026-12-19).** Choix de Claude à l'écriture : le classement ne rend ni `student_id` ni
+autre colonne que rang, prénom, nombre, `is_me` (plus strict que celui des énigmes).
 
 ## Historique
 
