@@ -10,7 +10,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import AnalyticsModal from './AnalyticsModal.svelte';
-	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
+	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 
 	interface StudentRef {
 		student_id: string;
@@ -47,7 +47,10 @@
 	let modalRow = $state<TopRow | null>(null);
 	// Dérivée de la ligne ouverte : basculer la projection renomme aussi la fenêtre
 	const modalStudents = $derived(
-		(modalRow?.students_concerned ?? []).map((s, idx) => ({
+		(anonymized
+			? sortByProjection(modalRow?.students_concerned ?? [], (s) => s.student_id, projectionNumbers)
+			: (modalRow?.students_concerned ?? [])
+		).map((s, idx) => ({
 			student_id: s.student_id,
 			display_name: anonymized
 				? projectionName(projectionNumbers, s.student_id, idx)

@@ -110,7 +110,7 @@ describe('AntiFraudFlagsList', () => {
 	it('V298 : projection, numéros de la page, confirmation sur le bon élève', async () => {
 		mockFetch(sampleFlags);
 		const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
-		await render(AntiFraudFlagsList, {
+		const { container } = await render(AntiFraudFlagsList, {
 			classId: 'class-1',
 			anonymized: true,
 			projectionNumbers: new Map([
@@ -119,7 +119,12 @@ describe('AntiFraudFlagsList', () => {
 			])
 		});
 		await expect.element(page.getByText(`${lore.entities.student} 5`)).toBeVisible();
-		await userEvent.click(page.getByText('Marquer comme OK').nth(1));
+		// Lignes rangées par numéro : Bob (3) avant Alice (5)
+		const names = [...container.querySelectorAll('li span.font-medium')]
+			.map((e) => e.textContent ?? '')
+			.filter((t) => t.startsWith(lore.entities.student));
+		expect(names).toEqual([`${lore.entities.student} 3`, `${lore.entities.student} 5`]);
+		await userEvent.click(page.getByText('Marquer comme OK').nth(0));
 		expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining(`${lore.entities.student} 3`));
 		confirmSpy.mockRestore();
 	});

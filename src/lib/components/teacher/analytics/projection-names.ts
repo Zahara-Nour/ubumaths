@@ -2,17 +2,42 @@
  * Noms du mode projection de l'analytique d'une classe (écart V298).
  *
  * Un même élève porte le même numéro dans tous les blocs de la page : la page
- * numérote une seule fois sa liste d'élèves (membres actifs triés par nom) et
- * passe ces numéros à chaque bloc (décision de David du 2026-12-19, option A).
+ * tire une seule fois les numéros (décision de David du 2026-12-19, option A)
+ * et les passe à chaque bloc. Les numéros sont tirés au hasard à chaque
+ * activation de la projection, et chaque bloc range ses lignes par numéro :
+ * dans l'ordre alphabétique, la classe devinait qui est qui (David, 2026-12-19).
  */
 
 import { lore } from '#lib/config/lore.ts';
 
-/** Numéro de chaque élève, à partir de 1, dans l'ordre de la liste de la page */
+/** Numéro de chaque élève de la page, de 1 à n */
 export type ProjectionNumbers = ReadonlyMap<string, number>;
 
-export function projectionNumbers(studentIds: readonly string[]): ProjectionNumbers {
-	return new Map(studentIds.map((id, i) => [id, i + 1]));
+/** Numéros tirés au hasard (mélange de Fisher-Yates) ; `random` remplaçable pour les tests */
+export function projectionNumbers(
+	studentIds: readonly string[],
+	random: () => number = Math.random
+): ProjectionNumbers {
+	const order = [...studentIds];
+	for (let i = order.length - 1; i > 0; i--) {
+		const j = Math.floor(random() * (i + 1));
+		[order[i], order[j]] = [order[j], order[i]];
+	}
+	return new Map(order.map((id, i) => [id, i + 1]));
+}
+
+/**
+ * Copie de `items` rangée par numéro de projection ; élèves sans numéro à la
+ * fin, dans leur ordre. Sans numéros : copie dans l'ordre d'origine.
+ */
+export function sortByProjection<T>(
+	items: readonly T[],
+	idOf: (item: T) => string,
+	numbers: ProjectionNumbers | undefined
+): T[] {
+	if (!numbers) return [...items];
+	const rank = (item: T) => numbers.get(idOf(item)) ?? Number.POSITIVE_INFINITY;
+	return [...items].sort((a, b) => rank(a) - rank(b));
 }
 
 /**

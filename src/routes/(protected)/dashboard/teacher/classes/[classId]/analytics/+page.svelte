@@ -27,7 +27,9 @@
 	import TopObservablesToConsolidate from '#lib/components/teacher/analytics/TopObservablesToConsolidate.svelte';
 	import {
 		projectionName,
-		projectionNumbers
+		projectionNumbers,
+		sortByProjection,
+		type ProjectionNumbers
 	} from '#lib/components/teacher/analytics/projection-names.ts';
 	import AntiFraudFlagsList from '#lib/components/teacher/anti-fraud/AntiFraudFlagsList.svelte';
 	import AntiFraudFilters from '#lib/components/teacher/anti-fraud/AntiFraudFilters.svelte';
@@ -49,12 +51,15 @@
 	let selectedBranchId = $state<string>(data.branches[0]?.id ?? '');
 
 	// Mode projection : un même numéro pour un même élève dans tous les blocs (V298)
-	const numbers = $derived(projectionNumbers(data.students.map((s) => s.id)));
+	// Tirés au hasard à chaque activation de la projection (David, 2026-12-19)
+	let numbers = $state<ProjectionNumbers>(new Map());
 	const studentItems = $derived(
-		data.students.map((s, idx) => ({
-			value: s.id,
-			label: anonymized ? projectionName(numbers, s.id, idx) : s.display_name
-		}))
+		(anonymized ? sortByProjection(data.students, (s) => s.id, numbers) : data.students).map(
+			(s, idx) => ({
+				value: s.id,
+				label: anonymized ? projectionName(numbers, s.id, idx) : s.display_name
+			})
+		)
 	);
 	const branchItems = $derived(data.branches.map((b) => ({ value: b.id, label: b.name })));
 	const selectedBranchName = $derived(
@@ -70,6 +75,7 @@
 	}
 
 	function toggleAnonymized() {
+		if (!anonymized) numbers = projectionNumbers(data.students.map((s) => s.id));
 		anonymized = !anonymized;
 	}
 
