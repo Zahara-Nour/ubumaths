@@ -297,3 +297,25 @@ Les recommandations sont validées (« je valide ») :
 - **D24 — Consentement manquant** : le bouton « Défier un camarade » est grisé, avec le message dessous. La page connaît donc le consentement dès le chargement.
 - **D25 — « Partager »** : sur téléphone, le menu de partage du téléphone (`navigator.share`) s'ajoute à « Copier ». Sur ordinateur, seul « Copier » reste.
 - **D26 — Trappe pendant le tour de l'autre** : permise. Poser une question ne l'est pas.
+
+## Lot 3c — fait (2026-12-19)
+
+- **Écran** :
+  - `DuelBoard.svelte` : invitation, attente avec le lien, partie, fin ;
+  - `DuelChallenge.svelte` : « Défier un camarade », grisé par `aria-disabled` et relié à son message (D24) ;
+  - `DuelList.svelte` : « Tes défis en cours » ;
+  - la page `src/routes/(public)/games/polonais-masque/duel/[id]/` ;
+  - les textes en fonctions pures, dans `duel-display.ts` ;
+  - le canal `duel-channel.ts`.
+- **Trouvé au rendu à deux comptes** : le canal ouvert sur l'invitation était refusé par la policy, et l'invité ne voyait jamais les coups de l'autre. Le canal s'ouvre désormais une fois l'élève joueur (test).
+- **Revues** (`code-reviewer`, `security-auditor`, `accessibility-tester`), sans point bloquant. Corrigé, avec des tests rouges sur l'ancien code :
+  - la trappe part en file, un envoi à la fois ; une relecture partie avant un toucher garde la trappe affichée ;
+  - une vieille invitation ne revient pas après « Accepter » ;
+  - un abandon refusé (409) est signalé ;
+  - l'invitation expirée du créateur affiche « Ce défi a expiré » ;
+  - l'horloge suit celle du serveur (en-tête `Date`) ;
+  - la page refuse un compte non approuvé, comme l'API (tests du `load`) ;
+  - accessibilité : le focus n'est plus repris à chaque relecture, il est géré pour l'abandon et les échecs ; le compte à rebours est lu à 60, 30 et 10 s ; la question et la correction sont annoncées ; les cibles « Reprendre » sont plus grandes.
+- **Non repris** : la correction d'une réponse fausse reste affichée au-dessus de la question suivante, comme en solo (confirmé par David au lot 3).
+- **Vu à l'écran** : partie entière jouée par Playwright, eleve01 sur téléphone et eleve02 sur ordinateur, sans erreur de console. On y voit le départ par le canal, la liste, la réponse fausse corrigée chez les deux, la trappe, la fin avec la raison et le bilan, et le bouton grisé sans consentement (délai de grâce d'eleve04 avancé puis remis). « Partager » n'est pas vu, faute de menu de partage dans le navigateur sans écran : ligne dans `verifications-manuelles.md`.
+- **Écart V332** (registre) : la connexion par identifiant ignore `redirectTo`, donc un élève non connecté qui ouvre un lien de défi arrive sur son tableau de bord.

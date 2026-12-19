@@ -4,7 +4,7 @@ Le Polonais masqué, partie solo contre l'ordinateur (lot 2, docs/wip/qui-est-ce
 Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un rechargement.
 -->
 <script lang="ts">
-	import { onDestroy, onMount, tick } from 'svelte';
+	import { onDestroy, onMount, tick, type Snippet } from 'svelte';
 
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -34,6 +34,15 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	} from '#lib/games/polonais-masque/index.ts';
 	import CardGrid from './CardGrid.svelte';
 	import EndReport from './EndReport.svelte';
+
+	// ============================================================================
+	// Types
+	// ============================================================================
+
+	interface Props {
+		/** Sous le choix de l'adversaire : « Défier un camarade » (duel, lot 3c) */
+		challenge?: Snippet;
+	}
 
 	// ============================================================================
 	// Constantes
@@ -73,6 +82,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	// ============================================================================
 	// Variables
 	// ============================================================================
+
+	let { challenge }: Props = $props();
 
 	/** Faux tant que la sauvegarde n'est pas lue : rien à toucher avant (un clic l'écraserait). */
 	let loaded = $state(false);
@@ -283,6 +294,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					</button>
 				{/each}
 			</div>
+			{@render challenge?.()}
 		</section>
 	{:else}
 		<div class="space-y-4">
