@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4329 (lot 5a mergé)._
+_Mis à jour le 2026-12-19, après #4334 (lot 5b mergé)._
 
-- **État** : lots 1 à 4 mergés ; lot 5 (pack des figures) : 5a, la logique, mergé (#4329). Rien n'est encore proposé à l'élève.
-- **Prochaine action** : lot 5b, le solo. `figures` dans `PACK_IDS` (sans l'offrir au duel avant 5c : `DB_PACKS` et « Défier un camarade »), figure dessinée en SVG et codée (D30), lettre A à X sur chaque carte et « Est-ce la figure K ? » (D34), nom dans les corrections et le bilan. Rendu vérifié à l'écran. Puis 5c (duel : migration de la contrainte, API).
-- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
+- **État** : lots 1 à 4 mergés ; lot 5 (figures) : 5a logique (#4329) et 5b solo (#4334) mergés. Les figures se jouent en solo contre l'ordinateur (pas en prod avant un `deploy:prod`).
+- **Prochaine action** : lot 5c, le duel des figures. Migration : `figures` dans `polonais_duels_pack_check` ; `figures` dans `DUEL_PACK_IDS` et `DB_PACKS` ; `DuelBoard` et `duel-display.ts` passent de `cardLabel` (qui donne le NOM) à `cardName` / `cardReveal` (lettre, D34). Tests d'intégration, `code-reviewer` + `security-auditor`.
+- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51. Le chapô de la page (« parmi 24 nombres ») et sa description SEO parlent encore de nombres : à changer ?
 - **Pièges** :
-  - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ; un pack neuf = valeur de plus dans `polonais_duels_pack_check` + `DB_PACKS` ;
-  - carte = valeur (2-99), rang dans `FRACTION_CARDS` (fractions), rang dans `FIGURE_CARDS` (figures) ;
-  - la lettre d'une figure dépend de sa place dans la grille, pas de la carte : `cardLabel(pack, card)` ne suffit plus en 5b ;
+  - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ; un pack neuf = valeur de plus dans `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
+  - carte = valeur (2-99), rang dans `FRACTION_CARDS` (fractions), rang dans `FIGURE_CARDS` (figures) ; lettre d'une figure = place dans la grille (`figureLetter`) ;
   - figures : 28 profils pour 24 cartes ; une figure ajoutée ou retouchée peut faire tomber le tirage (test « assez de figures ») ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4329).
+- **Worktree / branche** : aucun (retirés au merge de #4334).
 
 ## Ce qu'on reprend de l'ancienne branche
 
