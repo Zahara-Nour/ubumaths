@@ -1,0 +1,259 @@
+{
+	"migration": "supabase/migrations/20261219224734_questions_5_series_proportionnalite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2f031150-8033-4912-a964-190e90ee3eb8",
+			"title": "Cours : reconnaître la proportionnalité avec les quotients",
+			"fichier": "01-C1-cours-carte-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-090"]
+		},
+		{
+			"id": "d98b6e2e-1d94-47ff-9dac-3ca35eadbfea",
+			"title": "Cours : vrai ou faux sur les quotients d'un tableau",
+			"fichier": "02-C2-vrai-faux-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-090"]
+		},
+		{
+			"id": "05de4733-b8de-4af5-8247-49416cf569a6",
+			"title": "Méthode : les étapes pour tester un tableau avec les quotients",
+			"fichier": "03-M1-methode-etapes-quotients.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-090"]
+		},
+		{
+			"id": "a3422df8-36be-4dc7-9442-60865d0d796e",
+			"title": "Cours : proportionnalité et graphique",
+			"fichier": "04-C3-cours-carte-graphique.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-141"]
+		},
+		{
+			"id": "18f9ad8a-ab1f-40e2-b540-f23935c72bd5",
+			"title": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+			"fichier": "05-C4-vrai-faux-graphique.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-141"]
+		},
+		{
+			"id": "498651cb-1a43-4242-8430-4664d5a96709",
+			"title": "Méthode : lire ou placer les points d'une proportionnalité",
+			"fichier": "06-M2-methode-graphique.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["5-141"]
+		},
+		{
+			"id": "b93aef10-213a-42f7-8d16-9d9bd3fce276",
+			"title": "Lire un graphique de proportionnalité pour compléter un tableau",
+			"fichier": "07-A1-lire-graphique-tableau.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["5-089"]
+		},
+		{
+			"id": "8658f28c-d3d5-4424-9c9a-60a06833af3d",
+			"title": "Cours : le coefficient de proportionnalité",
+			"fichier": "08-C5-cours-carte-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "90b8c9be-2270-4eb8-bd2e-457f99192181",
+			"title": "Cours : vrai ou faux sur le coefficient de proportionnalité",
+			"fichier": "09-C6-vrai-faux-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "d8186547-cd4d-4478-913f-d6e3ea8a68f7",
+			"title": "Méthode : multiplier ou diviser par le coefficient",
+			"fichier": "10-M3-methode-multiplier-diviser.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "3d33654c-44ac-4a30-9073-98903f4cc160",
+			"title": "Méthode : quel quotient donne le coefficient",
+			"fichier": "11-M4-methode-quotient-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "961e9745-b01f-416d-9c5d-bf467ab4705e",
+			"title": "Calculer une vitesse moyenne en km/h",
+			"fichier": "12-A2-vitesse-moyenne.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "a1096194-777d-405b-8729-c8649847fc92",
+			"title": "Compléter un tableau avec le coefficient de proportionnalité",
+			"fichier": "13-A3-tableau-coefficient.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "2894bb41-a1a3-495f-a4c7-f01be738f3f3",
+			"title": "Trouver l'échelle d'un plan ou d'une carte",
+			"fichier": "14-A4-echelle.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "ae994710-45a4-4f8c-98b7-cac8d702c9b3",
+			"title": "Problème : quelle offre est la moins chère ?",
+			"fichier": "15-P1-offre-moins-chere.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "b9cd5fca-8742-4ede-823a-88e994c667ff",
+			"title": "Problème : vitesse moyenne, distance et durée",
+			"fichier": "16-P2-vitesse-distance-duree.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "coefficient de proportionnalité",
+			"points": ["5-088"]
+		},
+		{
+			"id": "60f64b55-6ceb-4d9e-9b67-b0649270795b",
+			"title": "Cours : exprimer une proportion quelconque en pourcentage",
+			"fichier": "17-C7-cours-carte-proportion-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "1f60f725-8fe8-4d41-a8c1-f2c93225e545",
+			"title": "Cours : vrai ou faux sur une proportion en pourcentage",
+			"fichier": "18-C8-vrai-faux-proportion-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "e51b91df-7727-41d6-a851-bb1aafc6c829",
+			"title": "Méthode : simplifier avant d'écrire un pourcentage",
+			"fichier": "19-M5-methode-simplifier-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "2a560ca0-5707-4513-9e26-6d39c1064f4f",
+			"title": "Méthode : les étapes pour écrire une proportion en pourcentage",
+			"fichier": "20-M6-methode-etapes-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "46ee9412-4662-4599-9698-57948cde5a13",
+			"title": "Problème : les pourcentages d'une élection",
+			"fichier": "21-P3-pourcentages-election.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "f1ea69cf-d9ad-4bfa-ad37-19becceb44c6",
+			"title": "Problème : quelle classe a la plus grande proportion ?",
+			"fichier": "22-P4-plus-grande-proportion.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-086"]
+		},
+		{
+			"id": "ad17d4e6-68d0-4bf0-861c-8feb65ccffed",
+			"title": "Cours : appliquer un pourcentage quelconque",
+			"fichier": "23-C9-cours-carte-appliquer-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-140"]
+		},
+		{
+			"id": "011711ba-cba7-423d-b495-370ff81b1528",
+			"title": "Cours : vrai ou faux sur le pourcentage d'une quantité",
+			"fichier": "24-C10-vrai-faux-pourcentage-quantite.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-140"]
+		},
+		{
+			"id": "e0d8749b-bdfa-4dc7-ac64-a195274617e0",
+			"title": "Méthode : le calcul de p % d'une quantité",
+			"fichier": "25-M7-methode-calcul-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-140"]
+		},
+		{
+			"id": "15cd89e2-6632-46b8-82bf-eaf9ac89efba",
+			"title": "Méthode : le calcul d'un prix après une réduction",
+			"fichier": "26-M8-methode-prix-reduction.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-085"]
+		},
+		{
+			"id": "dfc918af-fb5d-46f9-ae7e-d9e431758008",
+			"title": "Appliquer un pourcentage quelconque",
+			"fichier": "27-A5-appliquer-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-140"]
+		},
+		{
+			"id": "5a6e1af9-7528-416e-852d-93c977b6b7fb",
+			"title": "Problème : une augmentation en pourcentage",
+			"fichier": "28-P5-augmentation-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["5-085"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

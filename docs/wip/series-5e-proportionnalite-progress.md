@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot écrit sur la branche._
+_Mis à jour le 2026-12-19, brouillons créés, migration de rangement en PR._
 
-- **État** : phase 0 validée ; lot écrit et vert sur `feat/series-5e-proportionnalite` (28 modèles neufs, erreurs
-  prévues de 3 publiés, lot `proportionnalite-erreurs-5`). Simulations contre la prod vertes ; essai local fait.
-- **Prochaine action** : PR du lot, CI, merge ; puis brouillons créés en prod par David, migration de rangement.
-- **En attente de David** : rien avant le merge.
-- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point. Dépôt principal
-  occupé par une autre session (index) : journal tenu sur la branche du lot jusqu'au merge.
-- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite` (branche `feat/series-5e-proportionnalite`).
+- **État** : 28 brouillons créés en prod par David (ids commités) ; erreurs prévues des 3 publiés écrites en prod
+  (`proportionnalite-erreurs-5 --publier`, 3 relus conformes) ; migration `20261219224734_…_rangement_tags.sql` écrite,
+  test d'intégration vert, `security-auditor` sans finding bloquant.
+- **Prochaine action** : PR de la migration, merge, `db:migrate` par David ; puis relecture des 28 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft`, `publier-lot --publier` par David ; puis le fichier des séries.
+- **En attente de David** : `db:migrate` après le merge ; dire les écarts à la phase 0 (section « Lot écrit »).
+- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
+- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite-rangement` (retiré au merge).
 
 ---
 
@@ -230,3 +231,13 @@ Phase 0 du lot : oui ? Recommandation : oui.
   - P5 v0 (10 %) : « N ÷ p » est la bonne réponse (N ÷ 10) → remplacé par « 1 % » (N ÷ 100).
   - 950cfa36 v2 case 2 : « p + q ÷ 100 » gardé par `{{if}}` (égal à la réponse pour p = c = 2) → « divisé par 10 ».
   - 8a3191ce : « a·c − a » gardé par `{{if}}` (égal à c pour a = c = 2) → « b ÷ a » (quotient de deux colonnes).
+
+## Brouillons et rangement (2026-12-19)
+
+- `create-questions --publier` lancé par David : 28 créés en brouillon, ids écrits dans les fichiers.
+- `update-published-questions --lot proportionnalite-erreurs-5 --publier` lancé par David : 950cfa36, ade95ae4,
+  8a3191ce modifiés, relus conformes, toujours publiés.
+- Migration `supabase/migrations/20261219224734_questions_5_series_proportionnalite_rangement_tags.sql` (4 nœuds,
+  points du phase 0). Question d'accès : personne ne lit rien de neuf (brouillons). Test
+  `migrations-rangement-tags.test.ts` vert ; `security-auditor` (Opus) : aucun finding bloquant (un seul faible :
+  trigger `updated_at` éteint le temps de l'UPDATE, comme la migration sœur des Fractions).
