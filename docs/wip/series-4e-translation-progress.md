@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : brouillons créés, migration de rangement en PR._
+_Mis à jour le 2026-12-19 : rangement en prod, relecture demandée._
 
-- **État** : 9 brouillons créés en prod par David (C1 `c3c1afa8` … T1 `a32c8fee`) ; migration de rangement
-  `20261219102339_questions_4_series_translation_rangement_tags.sql` (PR #4286) · **Prochaine action** : merger #4286,
-  `db:migrate` par David, rangement vérifié en prod, puis relecture des brouillons dans `/dev/modeles` · **En attente de
-  David** : `db:migrate` après le merge · **Pièges en cours** : branche locale `feat/series-4e-translation` laissée
-  (dépôt principal occupé par une autre session, en retard) · **Worktree / branche** :
-  `../ubumaths-wt-series-4e-translation-rangement`, `feat/series-4e-translation-rangement`.
+- **État** : 9 brouillons rangés et tagués en prod (`db:migrate` par David, vérifié) · **Prochaine action** : relecture
+  de David dans `/dev/modeles?noeud=4&statut=draft` (seuls nos 9 brouillons de 4e), puis `publier-lot --publier` par
+  David, puis le fichier des séries (worktree `series-4e-translation-fichier`, générateur
+  `questions/series-4e-translation-fichier.py`) · **En attente de David** : la relecture · **Pièges en cours** : aucun
+  · **Worktree / branche** : aucun.
 
 ---
 
@@ -163,3 +162,5 @@ Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 ho
   `security-auditor` : aucun finding bloquant (additive, 9 ids, aucun accès ouvert). PR #4286. Générateur du fichier
   des séries prêt ([`questions/series-4e-translation-fichier.py`](questions/series-4e-translation-fichier.py)) : essayé
   sur les ids locaux, 13 séries, 72 items (67 questions + 5 cartes).
+- 2026-12-19 : #4286 mergée ; `db:migrate` par David (seule la migration du rangement, simulée juste avant) ; rangement
+  vérifié en prod (8 sous « Translations », T1 sous « Variables et instructions », un point chacun). Relecture demandée.
