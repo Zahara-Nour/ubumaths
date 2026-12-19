@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : 21 brouillons rangés et tagués en prod (`db:migrate` du 2026-12-19) ; erreurs prévues des 12 publiés
-  appliquées · **Prochaine action** : après la relecture de David, `publier-lot --publier` (David), puis le fichier
-  des séries (worktree `series-5e-relatifs-calculs-fichier`) · **En attente de David** : relecture des 21 brouillons
-  dans `/dev/modeles?noeud=5&statut=draft` (seuls brouillons de 5e en prod) · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : aucun (PR #4281 et #4285 mergées).
+- **État** : 21 modèles publiés (`publier-lot --publier`, David) ; 17 séries écrites en prod et rattachées au modèle
+  (`creer-series-chapitre --publier`, David), vérifiées ; fichier avec ids sur la branche · **Prochaine action** :
+  PR du fichier, merge, puis clôture (journal archivé) · **En attente de David** : Préparation de 4e (ch. 1,
+  Relatifs) à compléter avec les Cours de 5e ? · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `ubumaths-wt-series-5e-relatifs-calculs-fichier`, `feat/series-5e-relatifs-calculs-fichier`.
 
 ---
 
@@ -261,3 +261,24 @@ v1) : oui ? Recommandation : oui.
   Relatifs : calculs 2), tags 5-018 à 5-024.
 - `update-published --lot relatifs-calculs-erreurs-5 --publier` (David) : 12/12 ; simulation relancée : 12
   « identique ».
+
+## Fichier des séries (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs-fichier.py` → `scripts/series/chapitres/5-relatifs-calculs.json` :
+  17 séries (16 typées + Préparation), 121 items (108 questions + 3 cartes dans le bloc, 9 + 1 carte en Préparation).
+  Ids des 24 modèles repris et des 4 nœuds lus en prod (lecture seule) : tous publiés. Carte e5f7989a : `quantity: 1`.
+- Simulation contre la prod : 17 « à créer », 0 chapitre lié ; 34 refus, tous « pas publié (draft) » sur les 21
+  brouillons (aucun refus de niveau).
+- Essai local : copie du lot sans ids (scratchpad) créée en local (21 modèles, publiés en SQL, base locale seulement) ;
+  modèle « Relatifs : calculs 5e (essai) » (`5e5e0000-…-0031`, prof local) lié à un chapitre de 6B West Bay
+  (`…-0032`), Préparation du modèle `…-0033`. 17 enregistrées, 17 rattachées, 17 publications ; relance : 0 écrit.
+  Capture prof (`pnpm voir`, ordi) : deux parties, six groupes, bilans en fin de partie, Préparation dans sa section,
+  0 erreur de console (seconde « Préparation » vide, semée par trigger, comme aux relatifs). Piège : le script refuse
+  une copie dont le chemin contient `scripts/series/chapitres/`, même hors du dépôt.
+
+- Relecture des 21 brouillons validée par David (« Je valide », aucun avis en base) ; `publier-lot --publier` (David) :
+  21/21 publiés. Simulation relancée : 17 séries prêtes, 0 refus.
+- `creer-series-chapitre --publier` (David) : 17 enregistrées, 17 rattachées, 0 publication (0 chapitre lié) ; ids et
+  `base` écrits dans le fichier du worktree (dépôt principal propre). Vérifié en prod : 17 `chapter_series` du modèle,
+  17 séries distinctes, parties « Additionner et soustraire » et « Enchaîner les calculs », seule la Préparation sans
+  notion ni partie (en section).
