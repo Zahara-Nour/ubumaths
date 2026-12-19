@@ -8,11 +8,12 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 3, relevé fait, questions de phase 0 posées à David._
+_Mis à jour le 2026-12-19 : étape 3, phase 0 écrite, en attente de sa validation._
 
 - **État** : étapes 1 (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore en
   prod) et 2 (défis hors de la Descente, rien à coder) faites · **Prochaine action** : étape 3,
-  écrire la phase 0 d'après les réponses (§ Étape 3) · **En attente de David** : Q1 à Q5 de l'étape 3 ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+  après validation de la phase 0 : worktree, tests rouges, migration (§ Étape 3) · **En attente de
+  David** : validation de la phase 0 de l'étape 3 et réponse à la question d'accès ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
   un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
   `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
   branche** : aucun.
@@ -94,7 +95,59 @@ tiré d'une **graine** (`tirerGrille`), une seule solution garantie, juge sur le
 gains et classement connecté) · Q3 campagne : suite de grilles de plus en plus dures, avancement
 dans le navigateur (reco) ou en base · Q4 Compte du jour : la même grille pour tous, classement de
 l'école au nombre de Comptes du jour réussis dans le mois, sans temps (reco) · Q5 gidouilles :
-type `comptes` dans la liste blanche, victoire revérifiée par le serveur (reco).
+type `comptes` dans la liste blanche, victoire revérifiée par le serveur (reco). **David : « je te
+suis » → les cinq recos.**
+
+**Phase 0 (écrite le 2026-12-19, à valider).**
+
+_Où._ Carte « Les Comptes de Mère Ubu » au catalogue « Jeux », page `/games/comptes` (publique).
+Deux entrées : « Campagne » et « Compte du jour ». Décor : Mère Ubu a trouvé des écritures
+falsifiées dans les registres d'Empoche-les-Bains ; règle et grille jamais déguisées (« Raye les
+nombres en trop : chaque ligne et chaque colonne doit donner son total »). Grille = le bloc `rayer`
+existant (`RayerGrille`, juge `rayerAnswerVerdict`), rien de neuf à dessiner.
+
+_Campagne._ 15 registres à graine fixe (les mêmes pour tous), du plus simple au plus dur : 1–3 :
+3 × 3 entiers de 1 à 9 ; 4–6 : 4 × 4 entiers de 1 à 9 ; 7–9 : 5 × 5 entiers de 1 à 20 ; 10–12 : 4 × 4
+décimaux ; 13–15 : 5 × 5 relatifs de −9 à 9 ; ensuite « Registre libre » : une grille neuve à
+chaque partie (5 × 5 relatifs). Le registre suivant s'ouvre quand le précédent est réussi ; tout
+registre réussi se rejoue. Avancement **dans le navigateur** (Q3) : sur un autre appareil, on repart
+du registre 1.
+
+_Compte du jour._ Élève connecté seulement. Une grille 5 × 5 d'entiers de 1 à 9, la même pour tous,
+tirée de la date (Paris). Réussi : « Compte du jour réussi », puis rejouable sans gain de plus.
+Classement de l'école : élèves de **son école**, prénom seul, nombre de Comptes du jour réussis
+**dans le mois** ; jamais de temps ni de série de jours.
+
+_Gains (Q5)._ Grille réussie par un élève connecté : le navigateur envoie la grille (registre n°,
+graine du registre libre, ou date) et les cases rayées ; le serveur **retire la grille de la graine et
+la rejuge**. Juste : `record_game_reward` type `comptes` (1 gidouille à la première réussite du jour,
+campagne ou Compte du jour confondus), valeur pour le bonus de la semaine : 1 / 2 / 4 / 5 / 6 par
+palier de registres, 6 pour le registre libre, 4 pour le Compte du jour.
+
+_Limites._ Sans compte : campagne jouable, « Connecte-toi pour gagner des gidouilles et jouer le
+Compte du jour ». Sans consentement parental : campagne jouable, ni gain ni Compte du jour
+(« Consentement parental requis pour cette action »). Un prof ou un parent connecté : joue, ne
+gagne rien. Grille réussie deux fois le même jour : la 2e ne rapporte rien. Compte du jour commencé
+la veille et validé après minuit : « Ce Compte était celui d'hier : voici celui du jour », rien
+d'enregistré. Solutions des registres fixes copiables entre élèves : gain plafonné à 1 par jour,
+accepté.
+
+_Erreurs._ Grille fausse : le message du juge (« La 1re ligne et la 2e colonne ne donnent pas leur
+total. »), rien de perdu, on continue. Envoi forgé (cases qui ne résolvent pas, registre inconnu,
+graine hors bornes) : 400, rien versé. Serveur en panne : la réussite reste affichée,
+« Gidouille non enregistrée, réessaie plus tard ».
+
+_Base (question d'accès)._ Nouveau : le type `comptes` dans la liste blanche ; une table des Comptes
+du jour réussis (élève, date), écrite par le serveur seul ; le classement par une fonction bornée à
+l'école. **Qui pourra lire quoi, qu'il ne pouvait pas lire avant ?** Un élève : le prénom et le
+nombre de Comptes du jour réussis ce mois des élèves de son école (comme pour les énigmes) ; ses
+propres lignes. Personne d'une autre école ; ni prof ni admin de plus que ce qu'ils voient des
+énigmes. Export RGPD : la table ajoutée à `GET /api/account/export`.
+
+_Compendium._ Ligne 🟡 à la fiche de Mère Ubu, « Quand elle intervient » : « Les Comptes de Mère Ubu
+(Arène des Polonais) ».
+
+_Hors périmètre._ Ni travail compté (Q1), ni chrono, ni duel, ni aide payante.
 
 ## Historique
 
