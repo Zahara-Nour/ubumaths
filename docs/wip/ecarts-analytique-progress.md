@@ -8,14 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : lot pris (V298, V299), worktree ouvert. V298 vérifié dans le code : les cinq fuites
-  de noms en mode projection sont réelles. Phase 0 de V298 posée à David, rien codé.
-- **Prochaine action** : selon la réponse de David, tests rouges puis correction de V298 ;
-  ensuite phase 0 de V299 (libellés et jargon).
-- **En attente de David** : réponse à la phase 0 de V298 (ci-dessous).
-- **Pièges** : chaque bloc numérote les élèves anonymes dans son propre ordre (« Galopin 3 » de
-  la grille points ≠ « Galopin 3 » de la grille compétences) ; données d'élèves → revue
-  `code-reviewer` + `security-auditor`.
+- **État** : V298 corrigé sur la branche (numéro commun à la page, fenêtres, onglet Erreurs,
+  Surveillance, export masqué en projection), vu à l'écran dans Chrome, revues code + sécurité
+  faites, PR ouverte. V299 : phase 0 posée à David (tableau de libellés, vous, Bataillon).
+- **Prochaine action** : merger la PR V298 quand la CI est verte ; puis V299 selon la réponse.
+- **En attente de David** : (1) phase 0 de V299 ; (2) ordre des numéros en projection
+  (alphabétique, donc devinable, ou tiré au hasard) — finding de l'audit sécurité.
+- **Pièges** : la page de test vit dans `analytics/__tests__/projection-page.svelte.test.ts` ;
+  en local, Surveillance et Top des observables sont vides (couverts par les tests seulement).
 - **Worktree** : `../ubumaths-wt-ecarts-analytique`, branche `fix/ecarts-analytique`.
 
 ## Écarts du lot
@@ -51,3 +51,11 @@ même que celle des API.
 Défaut de Claude, non tranché par David : l'onglet « Erreurs » de la fenêtre du Top des points
 (sixième fuite, absente du registre) n'affiche en projection que le nombre d'élèves, pas de
 numéro (les groupes d'erreurs n'ont que des noms, pas d'identifiants).
+
+## Revues de V298 (2026-12-19)
+
+- `code-reviewer` : aucune fuite ; demandé un test de page (fait : rouge sans le branchement,
+  vérifié par mutation) ; repli de la Surveillance sans numéros → « Galopin ? » (fait).
+- `security-auditor` : aucun bloquant. Bouton « Exporter les compétences » visible en projection
+  → masqué (fait). Numéros dans l'ordre alphabétique, donc devinables par la classe (déjà vrai
+  avant, l'option A l'étend) → question posée à David.

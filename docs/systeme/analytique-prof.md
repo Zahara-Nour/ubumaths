@@ -113,7 +113,7 @@ données se chargent à l'ouverture ; « Actualiser » les relit sans quitter la
 - **Avant de projeter la page en classe**, « Mode projection » remplace les noms par « Galopin 1 »,
   « Galopin 2 »… partout sur la page : grilles, survol des cases, liste du « Détail par Galopin »,
   fenêtres « Voir », Surveillance. Un même élève garde le même numéro d'un bloc à l'autre (dans
-  l'ordre alphabétique de la classe). Les liens vers les suivis disparaissent, et l'onglet
+  l'ordre alphabétique de la classe). Les liens vers les suivis et le bouton « Exporter les compétences » (sa page montre les noms) disparaissent, et l'onglet
   « Erreurs » d'une fenêtre « Voir » dit seulement combien d'élèves ont répondu ainsi.
   « Afficher les noms » les remet.
 - « Exporter les compétences » ouvre la page qui prépare le fichier pour l'ENT (voir sa doc).
