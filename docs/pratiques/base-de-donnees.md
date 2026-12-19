@@ -10,6 +10,79 @@ verifie: 2026-12-08
 
 Référence synthétique pour Claude : **workflow migrations**, **règle des types**, **RLS mono-professeur**, **tests d'intégration**. Détail schéma : [docs/systeme/base-de-donnees.md](../systeme/base-de-donnees.md) · règles condensées dans [CLAUDE.md](../../CLAUDE.md).
 
+## En clair
+
+### Ce que ça fait
+
+Tout ce que Chiphre retient (comptes, classes, modèles de questions, résultats des élèves) vit
+dans une base de données Postgres, louée chez Supabase et hébergée à Paris. Cette doc dit
+**comment la faire évoluer sans casser le site en ligne**, ni ouvrir aux élèves ce qu'ils ne
+doivent pas voir.
+
+Une base ne se modifie jamais à la main. Chaque changement (une table neuve, une colonne de plus,
+une règle d'accès) s'écrit dans une **migration** : un petit fichier daté, gardé dans le dépôt,
+que l'on joue d'abord sur une base d'essai, puis sur la vraie. Il y en a plus d'un millier, et
+n'importe quelle base vide se remet dans l'état de la prod en les rejouant dans l'ordre.
+
+Chaque table porte aussi ses **règles d'accès** (la « RLS ») : qui a le droit de lire ou d'écrire
+chaque ligne. Le principe : le professeur voit le travail de tous les élèves, en classe ou non ;
+un élève ne voit que le sien ; les jeux et l'entraide ne mélangent jamais deux écoles ; un
+visiteur non connecté n'a droit à rien, sauf ce qu'une page publique demande expressément.
+
+Exemple : supposons qu'on veuille noter le temps passé sur une série. Claude écrit une migration
+qui ajoute une colonne et dit qui peut la lire. Il la teste sur la base d'essai avec de faux
+élèves connectés. Une fois la PR mergée, il joue la migration sur la prod (`pnpm db:migrate`),
+avant la mise en ligne du code qui s'en sert.
+
+### Comment s'en servir
+
+**Claude** : avant d'écrire une migration, poser à David la question d'accès en français (« qui
+pourra lire quoi, qu'il ne pouvait pas lire avant ? »). Puis écrire la migration, la tester
+(`pnpm test:integration`), régénérer les types (`pnpm db:types`) et les commiter dans la même PR
+que le code. Après le merge, la jouer en prod aux conditions de `CLAUDE.md`. S'arrêter et
+expliquer à David tout ce qui efface une donnée.
+
+**David** : trancher la question d'accès. Il n'a pas à lire le SQL : « explique-moi cette
+migration » lui donne qui gagne quel accès et ce qui casserait si elle était fausse. Les
+migrations qui effacent attendent son accord, et ne se jouent qu'après la mise en ligne du code
+qui n'en a plus besoin.
+
+### Les décisions et pourquoi
+
+- **Hébergée en Europe (Paris)** : la base porte des données d'élèves mineurs (RGPD). Elle a été
+  déplacée des États-Unis vers Paris, ce qui l'a aussi rapprochée des serveurs du site.
+- **Jamais de changement par le tableau de bord de Supabase** : un geste à la main ne laisse pas
+  de trace, ne se relit pas et ne se rejoue pas sur une autre base.
+- **Les migrations datées à la seconde réelle** (`pnpm migration:horodatage`) : deux chantiers
+  menés en parallèle avaient pris le même numéro rond, le 2026-10-13 puis le 2026-11-01.
+- **Ajouter avant, retirer après** : une colonne neuve arrive en prod avant le code qui la lit ;
+  une colonne retirée ne part qu'une fois en ligne le code qui ne la lit plus. Sinon, le site
+  casse pendant la mise en ligne.
+- **Les types du code tirés des migrations de la branche, pas de la prod** : chaque PR porte
+  ensemble sa migration et le code qui s'en sert. Avant chaque mise en ligne, `pnpm deploy:prod`
+  vérifie que la prod est bien la base que le dépôt décrit.
+- **Un seul professeur** : la classe sert à ranger les élèves, pas à les séparer. La vraie
+  frontière est l'école, pour la sécurité des enfants.
+- **Rien au visiteur non connecté par défaut** (depuis le 2026-10-01) : avant, seules les règles
+  d'accès le séparaient des tables ; un oubli aurait suffi à lui en ouvrir une.
+- **Des tests avec de vrais comptes connectés** : un test sans compte a déjà laissé partir en
+  prod une fonction cassée. Elle refusait tout appel sans compte, donc le test passait sans
+  jamais exécuter sa vraie requête.
+- **Toutes les lignes, page par page** (`readAllRows`) : Supabase rend 1 000 lignes au plus par
+  demande, sans prévenir. Le 2026-11-04, les pages ne voyaient que 1 000 des 1 912 modèles
+  publiés, et des séries perdaient des catégories.
+
+### Ce qu'on pourrait améliorer
+
+- **Une règle d'accès qui refuse ne se voit pas** : elle rend une liste vide, sans erreur. Seuls
+  les tests et la vigilance la repèrent ([rls-echecs-silencieux.md](rls-echecs-silencieux.md)).
+- **D'anciennes lectures « de tout » recopiées à la main** subsistent à côté de `readAllRows` :
+  justes, mais à ranger lors d'un ménage.
+- **La vérification des types ne compare pas les règles d'accès** : une règle changée à la main
+  en prod passerait inaperçue.
+- **Deux PR de migration vertes chacune peuvent, ensemble, laisser des types faux** sur `main` :
+  seule la PR de migration suivante le révèle.
+
 ---
 
 ## Infra (EU / RGPD)
