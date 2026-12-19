@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture demandée._
+_Mis à jour le 2026-12-19 : relecture validée, publication attendue ; fichier des séries prêt et essayé._
 
-- **État** : 12 brouillons créés et rangés en prod (`db:migrate` de David ; nœud et point vérifiés), 7 publiés
-  complétés · **Prochaine action** : à la validation, `publier-lot.ts --dir scripts/questions/4e-series-programmes`
-  (simulation, puis `--publier` par David depuis le dépôt principal), puis le fichier des séries (worktree
-  `series-4e-programmes-fichier`, générateur `questions/series-4e-programmes-fichier.py`) · **En attente de David** :
-  relecture des 12 brouillons dans `/dev/modeles?noeud=4&statut=draft` (ce sont les seuls brouillons de 4e) ·
-  **Worktree / branche** : aucun.
+- **État** : David a validé la relecture des 12 brouillons ; simulation `publier-lot` : 12 passent. Fichier des
+  séries `scripts/series/chapitres/4-programmes.json` (16 séries, 91 items dont 4 cartes) écrit et commité sur la
+  branche `feat/series-4e-programmes-fichier` ; essai local fait (modèle « Programmes de calcul 4e (essai) »,
+  `4e4e0000-…-0006`, chapitre `…-0007` : 16 séries enregistrées, rattachées, publiées ; relance sans écriture ;
+  capture côté prof sans erreur) · **Prochaine action** : quand les 12 sont publiés, simulation contre la prod, puis
+  `--publier` par David, vérification, PR, merge · **En attente de David** : `publier-lot.ts --dir
+scripts/questions/4e-series-programmes --publier` depuis le dépôt principal · **Worktree / branche** :
+  `../ubumaths-wt-series-4e-programmes-fichier`, `feat/series-4e-programmes-fichier`.
 
 ---
 
@@ -153,3 +155,5 @@ ajouter ? ») ; rangement : tout sous « Généralités sur les fonctions ».
   d'intégration vert) ajoutés à la PR #4335, mergée. Seule migration en attente en prod : la nôtre.
 - 2026-12-19 : `db:migrate` par David ; 12 modèles rangés sous « Généralités sur les fonctions » avec leur point
   (vérifié en prod) ; relecture demandée.
+- 2026-12-19 : relecture validée (« je valide ») ; simulation de publication verte ; fichier des séries généré
+  (`questions/series-4e-programmes-fichier.py`) et essayé en local.
