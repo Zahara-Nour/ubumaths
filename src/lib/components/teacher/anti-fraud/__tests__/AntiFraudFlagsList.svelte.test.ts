@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { lore } from '#lib/config/lore.ts';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import AntiFraudFlagsList from '../AntiFraudFlagsList.svelte';
 
 const sampleFlags = {
@@ -105,5 +105,32 @@ describe('AntiFraudFlagsList', () => {
 		} as Response);
 		await render(AntiFraudFlagsList, { classId: 'class-1' });
 		await expect.element(page.getByText(/Forbidden/)).toBeVisible();
+	});
+
+	it('V298 : projection, numéros de la page, confirmation sur le bon élève', async () => {
+		mockFetch(sampleFlags);
+		const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+		await render(AntiFraudFlagsList, {
+			classId: 'class-1',
+			anonymized: true,
+			projectionNumbers: new Map([
+				['s1', 5],
+				['s2', 3]
+			])
+		});
+		await expect.element(page.getByText(`${lore.entities.student} 5`)).toBeVisible();
+		await userEvent.click(page.getByText('Marquer comme OK').nth(1));
+		expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining(`${lore.entities.student} 3`));
+		confirmSpy.mockRestore();
+	});
+
+	it('V298 : projection sans numéros de page, la confirmation suit la ligne', async () => {
+		mockFetch(sampleFlags);
+		const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+		await render(AntiFraudFlagsList, { classId: 'class-1', anonymized: true });
+		await expect.element(page.getByText(`${lore.entities.student} 2`)).toBeVisible();
+		await userEvent.click(page.getByText('Marquer comme OK').nth(1));
+		expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining(`${lore.entities.student} 2`));
+		confirmSpy.mockRestore();
 	});
 });

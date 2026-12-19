@@ -14,6 +14,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import PointDetailsModal from './PointDetailsModal.svelte';
+	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
 
 	interface StudentRef {
 		student_id: string;
@@ -30,10 +31,13 @@
 
 	interface Props {
 		classId: string;
+		/** Mode projection : la fenêtre « Voir » ne nomme personne (V298) */
+		anonymized?: boolean;
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let rows = $state<TopRow[]>([]);
 	let loading = $state(false);
@@ -42,7 +46,17 @@
 	let modalOpen = $state(false);
 	let modalTitle = $state('');
 	let modalPointId = $state('');
-	let modalStudents = $state<{ student_id: string; display_name: string; caption?: string }[]>([]);
+	let modalRow = $state<TopRow | null>(null);
+	// Dérivée de la ligne ouverte : basculer la projection renomme aussi la fenêtre
+	const modalStudents = $derived(
+		(modalRow?.students_concerned ?? []).map((s, idx) => ({
+			student_id: s.student_id,
+			display_name: anonymized
+				? projectionName(projectionNumbers, s.student_id, idx)
+				: s.display_name,
+			caption: badgeLabel(s.badge)
+		}))
+	);
 
 	async function load() {
 		loading = true;
@@ -74,11 +88,7 @@
 	function openModal(row: TopRow) {
 		modalTitle = row.point_name;
 		modalPointId = row.point_id;
-		modalStudents = row.students_concerned.map((s) => ({
-			student_id: s.student_id,
-			display_name: s.display_name,
-			caption: badgeLabel(s.badge)
-		}));
+		modalRow = row;
 		modalOpen = true;
 	}
 
@@ -157,5 +167,6 @@
 		pointId={modalPointId}
 		title={modalTitle}
 		students={modalStudents}
+		{anonymized}
 	/>
 {/key}

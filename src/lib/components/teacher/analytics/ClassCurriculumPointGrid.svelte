@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
 	import { ArrowUpDown } from '@lucide/svelte';
 	import { badgeMeta } from './curriculum-point-badge-meta';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -38,10 +39,12 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<GridData | null>(null);
 	let loading = $state(false);
@@ -86,7 +89,7 @@
 	});
 
 	function displayName(s: ClassStudent, idx: number): string {
-		return anonymized ? `${lore.entities.student} ${idx + 1}` : s.display_name;
+		return anonymized ? projectionName(projectionNumbers, s.id, idx) : s.display_name;
 	}
 </script>
 
@@ -180,7 +183,7 @@
 									{@const meta = badgeMeta(badge)}
 									<td
 										class="px-1 py-2 text-center {meta.color}"
-										title={`${student.display_name} — ${toPlainText(point.name)} : ${meta.label}`}
+										title={`${displayName(student, idx)} — ${toPlainText(point.name)} : ${meta.label}`}
 									>
 										<meta.icon class="mx-auto h-4 w-4" aria-label={meta.label} />
 									</td>
