@@ -8,14 +8,14 @@ status: phase 0, attend David
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David le 2026-12-19 (trois questions, ci-dessous). Rien codé.
-- **Prochaine action** : sa réponse reçue → tests rouges dans
-  `src/lib/questions/__tests__/simple-correction-lignes.test.ts` (L201, L202) et
-  `simple-correction.test.ts` (E113), puis correction, revue `code-reviewer` (opus : correction
-  des réponses), PR.
-- **En attente de David** : les questions 1 à 3 de la phase 0.
+- **État** : L201 et L202 corrigés et commités (`fbc811371b`, tests verts). E113 : rien codé.
+- **Prochaine action** : réponse de David sur E113 (questions 1 bis et 2 ci-dessous), puis tests
+  rouges, code, revue `code-reviewer` (opus), PR.
+- **En attente de David** : 1 bis (où ranger la marque « commencée ») et 2 (« Tu n'as rien
+  répondu. » sur une case hors du texte), reposée faute de recommandation explicite.
 - **Pièges** : une opération posée incomplète rend la valeur `''` (`readOperationAnswer`),
-  exactement comme une grille vide ; les chiffres tapés ne sont plus nulle part après Valider.
+  exactement comme une grille vide ; les chiffres tapés ne sont plus nulle part après Valider. La
+  valeur d'une case est enregistrée et relue partout (juge, résultats du prof, évaluations).
 - **Worktree** : `../ubumaths-wt-ecarts-correction-simple`, branche `fix/ecarts-correction-simple`.
 
 ## Constats (2026-12-19)
@@ -34,3 +34,12 @@ status: phase 0, attend David
 1. E113 : que montrer pour une grille commencée mais incomplète ?
 2. E113 : et pour une grille laissée vide (ligne « Ta réponse : …… » aujourd'hui) ?
 3. L202 : sous-élément à case d'une liste, que garder de son parent ?
+
+## Réponses de David (2026-12-19)
+
+- « je suis tes recos » : question 1 → (a) « Ta réponse : incomplète » ; question 3 → (a) la
+  ligne à case et ses parents de liste. La question 2 n'avait pas de recommandation écrite :
+  reposée.
+- En codant (a) : la marque « commencée » doit vivre dans la valeur de la case, qui est
+  enregistrée et relue partout (juge, statistiques, résultats du prof, évaluations, cartes). Plus
+  gros qu'annoncé : question 1 bis posée.
