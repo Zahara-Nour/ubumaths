@@ -1,0 +1,83 @@
+{
+	"id": "ee0bb30c-5d44-4edb-9c64-6244751b0976",
+	"title": "Balayage : la condition d'arrêt de la boucle",
+	"description": "Condition d'arrêt du balayage de √a (pièges : x > a, x × x = a qui ne s'arrête pas, x > √a)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"hint": "Le programme doit s'arrêter dans tous les cas, sans connaître $\\sqrt{a}$ à l'avance.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On veut un programme qui essaie $x=0$, $1$, $2$… et s'arrête au premier entier $x$ dont le carré dépasse ${{a}}$ :\n\n```scratch\nmettre [x v] à (0)\nrépéter jusqu'à ce que <>\najouter (1) à [x v]\nfin\ndire ((x) - (1))\n```\n\nLa condition à écrire dans « répéter jusqu'à ce que » est :\n\n```choix\n- $x\\times x>{{a}}$\n- $x>{{a}}$\n- $x\\times x={{a}}$\n- $x>\\sqrt{ {{a}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a"],
+			"correction": {
+				"steps": [
+					"On compare le **carré** de $x$ au nombre : $\\textcolor{{{color:primary.0}}}{x\\times x>{{a}} }$.",
+					"$x>{{a}}$ va bien trop loin ; $x\\times x={{a}}$ n'arrive jamais, car ${{a}}$ n'est pas un carré : la boucle ne s'arrêterait pas ; $x>\\sqrt{ {{a}} }$ suppose $\\sqrt{ {{a}} }$ déjà connu."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "x × x > a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "Erreur : x > a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "Erreur : x × x = a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "Erreur : x > √a",
+			"variationIndex": 0
+		}
+	]
+}
