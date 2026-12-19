@@ -106,7 +106,7 @@ de séances de l'année l'ont travaillé, et ce qui n'a pas encore été vu.
 
 ### Comment s'en servir
 
-**Le prof — le cahier de textes** (entrée « Cahier de textes ») :
+**Le prof — le cahier de textes** (entrée « Cahier de texte ») :
 
 1. Choisir la classe ; la semaine s'affiche, avec les jours où la classe a cours (« Cours prévu »)
    tirés de son emploi du temps, vacances exclues. Cliquer un jour ouvre sa séance.
@@ -163,7 +163,7 @@ faire.
 - « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs à
   cocher (« Objectifs du chapitre »), « Réviser ce chapitre » quand des questions du chapitre sont
   à revoir (en flash-cards, en mode saisie ou en QCM, au choix), et ses tuiles « Je vérifie que j'ai compris ».
-- « Cahier de textes » : les séances publiées de la semaine et les « Prochains travaux à rendre ».
+- « Cahier de texte » : les séances publiées de la semaine et les « Prochains travaux à rendre ».
 - « Mon travail » : tous ses travaux, rangés par « En retard », « Cette semaine », « Plus tard »,
   « Sans échéance », « Fait cette semaine », avec la case « Fait » ou l'avancement (« 2 / 5 modèles
   faits »).
@@ -208,10 +208,6 @@ faire.
 - **Copier une séance vers une autre classe du même niveau** : voulu, pas encore fait.
 - « Avancement » ne se met pas à jour quand une ressource déjà citée reçoit ses points ; il faut
   réenregistrer la séance.
-- Libellés : le menu dit « Cahier de textes », la page « Cahier de Texte », le lien public
-  « Cahier de texte » ; le menu dit « Mes cours », la page « Gestion des cours » ; le tableau
-  « Progression des eleves » d'un chapitre est écrit sans accents (« Eleve », « Complete ») ; un
-  espace manque dans « Seconde Locale- 2nde » sous la semaine du cahier (V289).
 - « Voir comme un élève » existe pour un modèle, pas pour le chapitre d'une classe.
 - Les exercices Blocs n'apparaissent pas dans le lien du cours ; les exercices Python n'entrent
   pas dans les chapitres.

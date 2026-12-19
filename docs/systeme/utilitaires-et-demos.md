@@ -134,7 +134,7 @@ les erreurs fréquentes et une zone « Essayer » ; le cercle trigonométrique. 
 
 **La mise au point** (`/dev`) sert à l'admin (page titrée « Pages de dev ») : une trentaine de pages (revue des modèles de
 questions, carte d'une question, correction, polices des formules, essais de PDF, droits de la
-base, erreurs…). Le lien « Debug » du menu de l'admin y mène.
+base, erreurs…). Le lien « Débogage » du menu de l'admin y mène.
 
 <!-- capture: /dev compte=admin -->
 
@@ -158,7 +158,7 @@ répondre aux questions, manipuler une figure, retourner une carte. Rien n'est e
 **Le prof** ouvre l'aide à l'écriture quand il écrit un cours ou un exercice : il copie un exemple,
 le modifie dans « Essayer » et voit tout de suite le rendu, ou le message qui dit ce qui ne va pas.
 
-**L'admin** ouvre « Debug » dans son menu. Un prof y entre aussi, une fois passé en mode
+**L'admin** ouvre « Débogage » dans son menu. Un prof y entre aussi, une fois passé en mode
 administration ; sinon il est envoyé vers la page qui le lui propose.
 
 **David** ne règle rien ici. Il relit les modèles de questions dans `/dev/modeles`.
@@ -226,7 +226,7 @@ journal dans `docs/archive/wip/demo-debug-progress.md`) :
   admet aussi le prof **élevé** (`adminElevationHandle` lit le cookie sous `/dev`) ; un prof non
   élevé est envoyé vers `/dashboard/elevate`.
 - **Accueils** : `/dev` et `/aide-ecriture` listent leurs pages par `PageIndex.svelte`
-  (`DEV_PAGES`, `AIDE_PAGES`) ; le lien « Debug » du menu admin mène à `/dev`. `/demo` est le
+  (`DEV_PAGES`, `AIDE_PAGES`) ; le lien « Débogage » du menu admin mène à `/dev`. `/demo` est le
   carrefour de la vitrine (plus bas).
 - **Plus rien sous `/dashboard/admin/debug/`**. Seule la page de contrôle de la base y est restée,
   devenue `/dashboard/admin/integrite-donnees` (« Intégrité des données »).

@@ -108,7 +108,9 @@ identifiant n'y apparaît que par ses 8 premiers caractères.
 | toutes les 10 minutes                 | marché : annuler les échanges restés bloqués                                                               |
 
 Chaque passage est noté (réussi, échoué, partiel, durée) et se lit sur la page des tâches
-planifiées de l'administration (« CRON Jobs » dans la barre, titrée « Monitoring CRON Jobs »).
+planifiées de l'administration (« Tâches planifiées » dans la barre et en titre ; chaque tâche y
+porte un nom français, table `cronJobLabel` de `src/lib/config/cron-jobs.ts`, le nom technique
+pour une tâche inconnue).
 
 <!-- capture: /dashboard/admin/cron compte=admin -->
 
@@ -120,8 +122,8 @@ planifiées de l'administration (« CRON Jobs » dans la barre, titrée « Monit
 dit quoi corriger (« Trop de tentatives. Réessayer dans quelques minutes. », « Entrée invalide »),
 ou, en cas de panne, un message neutre.
 
-**L'admin** suit les tâches sur la page « CRON Jobs » de sa barre :
-filtrer par tâche, statut et période puis « Appliquer » ; « Details » ouvre un passage ; le bouton
+**L'admin** suit les tâches sur la page « Tâches planifiées » de sa barre :
+filtrer par tâche, statut et période puis « Appliquer » ; « Détails » ouvre un passage ; le bouton
 ▷ relance une tâche tout de suite, après avoir tapé le mot `LANCER`. Les erreurs imprévues et les
 demandes lentes sont sur la page « Monitoring des Erreurs » (`/dashboard/admin/errors`), qui n'a
 pas d'entrée dans la barre.
@@ -161,9 +163,6 @@ n'utilise la clé spéciale qu'en l'inscrivant sur la liste avec sa raison.
 
 ### Ce qu'on pourrait améliorer
 
-- **La page des tâches planifiées** est en franglais et sans accents (« Monitoring CRON Jobs »,
-  « Succes », « Echecs », « Reinitialiser »), et montre le nom anglais des tâches (« Cleanup All »)
-  (V329) ; la barre de l'admin dit « CRON Jobs » (V303).
 - **Les plafonds par adresse IPv6** : un attaquant qui dispose d'un très grand bloc d'adresses
   (offert par certains tunnels gratuits) tourne encore sur des milliers de compteurs ; un second
   compteur, plus large, est proposé (L224).

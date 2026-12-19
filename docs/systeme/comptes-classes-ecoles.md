@@ -104,7 +104,7 @@ particulier. Les détails de l'inscription sont dans la doc de l'identification.
    sont pas touchés).
 2. **« Ouvrir les inscriptions » / « Fermer les inscriptions »** : tant que c'est ouvert, un élève qui
    a le code crée son compte seul et entre dans la classe.
-3. Boutons vers le **« Cahier de Texte »**, l'**« Acquisition »** (ce que la classe sait) et le
+3. Boutons vers le **« Cahier de texte »**, l'**« Acquisition »** (ce que la classe sait) et le
    **« Carnet de liaison »** de la classe.
 4. **« Emploi du Temps »** : un clic sur une case vide pose un créneau « Maths », un clic sur un
    créneau l'ouvre pour le modifier ou le supprimer. Il faut que l'admin ait réglé les heures de

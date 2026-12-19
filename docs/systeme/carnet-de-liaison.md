@@ -86,7 +86,7 @@ partis, ajouter l'adresse d'un parent.
 4. Lien perdu : page « J'ai perdu le lien de mon carnet », bouton « Recevoir un nouveau lien » ; un
    nouveau lien arrive, l'ancien ne marche plus.
 
-**L'admin** — page « CRON Jobs » : « Relancer ce job » lance le passage du jour à la main.
+**L'admin** — page « Tâches planifiées » : « Relancer cette tâche » lance le passage du jour à la main.
 
 ### Les décisions et pourquoi
 
