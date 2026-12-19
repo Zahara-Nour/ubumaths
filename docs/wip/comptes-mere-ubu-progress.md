@@ -8,22 +8,21 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 3 écrite et revue, PR à ouvrir puis merger._
+_Mis à jour le 2026-12-19 : étape 3 mergée (#4338), migration à pousser en prod par David._
 
-- **État** : étapes 1 (#4333) et 2 faites ; étape 3 (récréation) codée sur
-  `feat/comptes-mere-ubu-recreation` : page `/games/comptes`, route `POST /api/games/comptes`,
-  migration `20261219210445` (type `comptes`, `comptes_daily_wins`, classement, verrou contre la
-  course de la gidouille du jour), revues faites et corrigées (§ Étape 3, Écriture).
-- **Prochaine action** : PR, CI verte, merge, puis `db:migrate` depuis `main` (additive, 4
-  conditions tenues), puis étape 4 (page de référence `docs/pratiques/`).
-- **En attente de David** : le `deploy:prod` (#4333 et l'étape 3) ; décision sur la limite
-  « campagne non vérifiée par le serveur » (§ Étape 3, Écriture).
+- **État** : étapes 1 (#4333), 2 et 3 (#4338, récréation `/games/comptes`) faites. Migration
+  `20261219210445` mergée, **pas encore en prod** : `db:migrate` refusé à la session (écriture
+  en prod = David). Seule migration en attente au 2026-12-19.
+- **Prochaine action** : étape 4, la page de référence `docs/pratiques/` tirée de l'essai
+  (un défi = un bloc, puis séries, puis récréation) ; elle sert ensuite aux Épures d'Achras et
+  aux Péages.
+- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (additive, 4
+  conditions tenues) ; puis `pnpm deploy:prod` (livre #4333 et #4338) quand il le veut.
 - **Pièges** : un défi = une **case** du bloc (`CHALLENGE_KINDS`) ; course de
-  `credit_daily_game_reward` prouvable seulement par connexions Postgres simultanées (par l'API,
-  la file la masque) ; base de dev locale migrée AVANT l'ajout du verrou (rejouer la fonction si
-  besoin).
-- **Worktree / branche** : `ubumaths-wt-comptes-mere-ubu-recreation`,
-  `feat/comptes-mere-ubu-recreation` ; serveur de dev sur 5177.
+  `credit_daily_game_reward` prouvable seulement par connexions Postgres simultanées ; garde
+  SECURITY DEFINER : toute fonction neuve appelable par un élève va dans
+  `tests/integration/fixtures/fonctions-definer-verifiees.ts`.
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Les étapes (David, 2026-12-19 : « oui »)
 
@@ -177,6 +176,9 @@ l'élève a ouverts (avancement dans le navigateur, phase 0 Q3) ; la solution d'
 calcule depuis le code de la page : un élève averti peut viser le registre 15 (bonus de semaine 6)
 sans jouer la campagne. Gain borné (1 par jour, 6 par semaine) ; documenté dans
 `jeux-et-economie.md`.
+**Tranché par David le 2026-12-19** : limite gardée telle quelle, rien à changer (gain
+borné, moins large que la confiance faite à 2048 et Mathémo, chaque bonus visible au journal
+des gidouilles).
 
 ## Historique
 
