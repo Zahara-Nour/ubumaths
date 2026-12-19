@@ -1,0 +1,95 @@
+{
+	"id": "91833186-7c2d-41af-8366-70e5fdd5c63d",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-185"
+	},
+	"title": "Méthode : filtrer selon deux critères",
+	"description": "Choix de la démarche du filtre à deux critères : garder les lignes qui vérifient les deux (pièges : un des deux, le premier seulement, le moins cher)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sami cherche un forfait de téléphone qui coûte moins de ${{b}}~\\unit{€}$ par mois **et** qui donne au moins ${{h}}~\\unit{Go}$. Quels forfaits peut-il choisir ?\n\n```choix\n- Ceux qui vérifient les deux critères à la fois.\n- Ceux qui vérifient au moins un des deux critères.\n- Ceux qui coûtent moins de ${{b}}~\\unit{€}$, sans regarder les données.\n- Le moins cher de tous les forfaits.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "15|20|25"
+				},
+				{
+					"name": "h",
+					"expression": "50|60|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« **et** » : un forfait convient seulement s'il vérifie le prix **et** les données.",
+					"On filtre d'abord selon le prix, puis, parmi ceux qui restent, selon les données."
+				]
+			},
+			"hint": "Que veut dire le mot « et » dans la phrase ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux critères",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"h": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un des deux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"h": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le premier seulement",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"h": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le moins cher",
+			"variationIndex": 0,
+			"variables": {
+				"b": "20",
+				"h": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

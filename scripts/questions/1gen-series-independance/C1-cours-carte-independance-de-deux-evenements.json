@@ -1,0 +1,47 @@
+{
+	"id": "137dedc0-d9ee-482c-a00e-9f5050902242",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1GEN-009"
+	},
+	"title": "Cours : l'indépendance de deux évènements (carte)",
+	"description": "Carte de cours : A et B indépendants lorsque P(A ∩ B) = P(A) × P(B) ; si P(A) ≠ 0, P_A(B) = P(B) ; justifier, utiliser ; incompatibles ≠ indépendants",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand dit-on que deux évènements $A$ et $B$ sont indépendants ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux évènements $A$ et $B$ sont **indépendants** lorsque $\\textcolor{{{color:primary.0}}}{P(A\\cap B)=P(A)\\times P(B)}$.",
+					"Si $P(A)\\neq0$, cela revient à $P_A(B)=P(B)$ : savoir que $A$ est réalisé **ne change pas** la probabilité de $B$.",
+					"Pour **justifier** l'indépendance, on compare $P(A\\cap B)$ et $P(A)\\times P(B)$ (ou $P_A(B)$ et $P(B)$). Pour l'**utiliser**, on calcule $P(A\\cap B)=P(A)\\times P(B)$.",
+					"À ne pas confondre : deux évènements **incompatibles** ($A\\cap B=\\varnothing$) de probabilités non nulles ne sont **jamais** indépendants."
+				]
+			},
+			"hint": "Une égalité entre P(A ∩ B) et un produit."
+		},
+		{
+			"statement": "$A$ et $B$ sont indépendants et $P(A)\\neq0$. Que vaut $P_A(B)$ ? Pourquoi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux évènements $A$ et $B$ sont **indépendants** lorsque $\\textcolor{{{color:primary.0}}}{P(A\\cap B)=P(A)\\times P(B)}$.",
+					"Si $P(A)\\neq0$, cela revient à $P_A(B)=P(B)$ : savoir que $A$ est réalisé **ne change pas** la probabilité de $B$.",
+					"Pour **justifier** l'indépendance, on compare $P(A\\cap B)$ et $P(A)\\times P(B)$ (ou $P_A(B)$ et $P(B)$). Pour l'**utiliser**, on calcule $P(A\\cap B)=P(A)\\times P(B)$.",
+					"À ne pas confondre : deux évènements **incompatibles** ($A\\cap B=\\varnothing$) de probabilités non nulles ne sont **jamais** indépendants."
+				]
+			},
+			"hint": "Savoir que A est réalisé ne change rien pour B."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,34 @@
+{
+	"id": "1c2ae50a-1e10-4003-a355-7c37a8d2e801",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-425"
+	},
+	"title": "Cours : comparer deux nombres par une différence ou un rapport",
+	"description": "Carte de cours : a − b > 0 ⇔ a > b ; a/b > 1 ⇔ a > b pour a, b > 0 ; « de plus » ou « fois plus »",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment comparer deux nombres $a$ et $b$ par leur différence ? Par leur rapport ? Que dit chacune de ces comparaisons ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Par la différence : $a-b>0$ équivaut à $a>b$ ; $a-b<0$ équivaut à $a<b$.",
+					"Par le rapport, pour $a>0$ et $b>0$ : $\\dfrac{a}{b}>1$ équivaut à $a>b$ ; $\\dfrac{a}{b}<1$ équivaut à $a<b$.",
+					"La différence dit « **combien de plus** » (variation additive) : $a-b=3$, $a$ vaut $3$ de plus que $b$.",
+					"Le rapport dit « **combien de fois plus** » (variation multiplicative) : $\\dfrac{a}{b}=1{,}2$, $a$ vaut $1{,}2$ fois $b$, il est $20\\,\\%$ plus grand."
+				]
+			},
+			"hint": "Pense au signe d'une différence, et à la position d'un quotient par rapport à 1."
+		}
+	],
+	"testSpecs": []
+}

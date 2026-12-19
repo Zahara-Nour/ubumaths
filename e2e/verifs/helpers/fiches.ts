@@ -209,7 +209,7 @@ export async function teacherPdf(
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('tab', { name: 'PDF' }).click();
 	await chooseOption(page, 'PDF à générer', options.kind ?? 'Fiche');
-	return savePdf(page, 'Telecharger', options.saveAs);
+	return savePdf(page, 'Télécharger', options.saveAs);
 }
 
 /** Ouvre un menu MySelect par son nom accessible (début) et choisit une option. */
@@ -227,7 +227,11 @@ export async function savePdf(
 	buttonName: string | RegExp,
 	saveAs: string
 ): Promise<string> {
-	const button = page.getByRole('button', { name: buttonName });
+	// Nom exact : « Télécharger » est aussi dans « Tout télécharger (.zip) »
+	const button = page.getByRole('button', {
+		name: buttonName,
+		exact: typeof buttonName === 'string'
+	});
 	await expect(button).toBeEnabled({ timeout: 90_000 });
 	const downloadPromise = page.waitForEvent('download', { timeout: 120_000 });
 	await button.click();

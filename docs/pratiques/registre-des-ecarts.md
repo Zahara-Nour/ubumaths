@@ -3,9 +3,12 @@ couvre:
   - 'scripts/ecarts/**'
   - 'scripts/lots/**'
   - 'tests/ecarts/**'
+verifie: 2026-12-08
 ---
 
 # Registre des écarts : `pnpm ecarts`
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 > Un **écart** est un défaut connu et pas encore corrigé : bug, code mort, commentaire faux,
 > décision qui attend. Ils vivent tous dans **un seul fichier**,
@@ -13,9 +16,13 @@ couvre:
 > rejouable**. Décision de David du 2026-11-24 (journal :
 > [ecarts-a-trier-progress.md](../archive/wip/ecarts-a-trier-progress.md)).
 
-Ce qui n'y va pas : les vérifications à faire à l'écran
-([verifications-manuelles.md](../wip/verifications-manuelles.md)) sont des choses à regarder, pas
-des défauts. Une vérification qui échoue produit un écart, qui entre ici.
+Ce qui n'y va pas : les vérifications que **seul David** peut faire (vrai téléphone, imprimante,
+prod connectée, service extérieur, relecture de contenu) vivent dans
+[verifications-manuelles.md](../wip/verifications-manuelles.md) : ce sont des choses à regarder, pas
+des défauts. Une vérification qui échoue produit un écart, qui entre ici. Une vérification qu'une
+**session** peut faire elle-même (en local, `pnpm voir`, Chrome, `pdftoppm`) et qu'elle ne fait pas
+tout de suite n'y va pas non plus : elle entre ici comme écart **E**, preuve « à la main », pour
+qu'un lot la prenne (David, 2026-12-17 ; E114 à E119).
 
 ## Vue d'ensemble
 
@@ -78,6 +85,8 @@ suivre ce renvoi :
 Les anciennes listes (`ecarts-a-trier.md`, sa recollecte) sont dans `docs/archive/wip/` et ne font
 plus foi.
 
+_Vérifié le 2026-12-08._
+
 ## Une ligne
 
 ```
@@ -110,6 +119,8 @@ Une ligne close est barrée et datée, jamais effacée :
 ```
 - ~~L9 · bug latent · PDF · … · à faire~~ · clos le 2026-11-25 (preuve verte)
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Les trois preuves
 
@@ -154,6 +165,8 @@ disparu.
 - **Preuve cassée** : fichier absent, aucun test de ce nom, fichier qui ne se charge pas, commande
   introuvable. Une ligne n'est **jamais** fermée sur une preuve cassée ; elle sort à part dans le
   bilan, à réparer.
+
+_Vérifié le 2026-12-08._
 
 ## Commandes
 
@@ -214,3 +227,5 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
 
 Code : `scripts/ecarts/` (`logique.ts` décide, `index.ts` lance), tests
 `scripts/__tests__/ecarts.test.ts`.
+
+_Vérifié le 2026-12-08._

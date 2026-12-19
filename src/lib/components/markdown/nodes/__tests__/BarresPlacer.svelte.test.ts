@@ -1,6 +1,6 @@
 /**
  * Diagramme en barres à construire à l'écran (chantier
- * `docs/wip/reponses-a-placer-progress.md` § 17, 18)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 17, 18)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

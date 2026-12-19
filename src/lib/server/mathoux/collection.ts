@@ -8,7 +8,7 @@
  *   - `curriculum_points` de ces niveaux (non archivés, rattachés à un nœud),
  *   - `question_template_points` (un point est travaillable s'il est tagué par
  *     au moins un modèle PUBLIÉ : un brouillon ne fait jamais naître un Mathou) ;
- *     la même lecture rapporte la catégorie de chaque modèle publié, d'où le lien
+ *     la même lecture rapporte les modèles publiés de chaque point, d'où le lien
  *     « Faire grandir » (Entraînement sur la notion) sans requête de plus,
  *   - `classification_nodes` (branches et notions non archivées, sous-notions
  *     référencées),
@@ -32,17 +32,19 @@
  * Tout est lu avec le client de L'ÉLÈVE (RLS) : `grade_predecessors` (via la
  * fonction, SECURITY INVOKER) et les trois tables suivantes sont lisibles par
  * tout utilisateur connecté, `student_point_state` et
- * `srs_card_stats` par l'élève lui-même. ⚠️ Un refus RLS rendrait zéro ligne,
+ * `srs_card_stats` par l'élève lui-même (et par son prof, pour la vue du
+ * professeur, depuis 20261021173000). ⚠️ Un refus RLS rendrait zéro ligne,
  * donc une Chatterie vide, sans erreur : le cas suspect (des points, aucun nœud)
  * est tracé. Prouvé en intégration : `tests/integration/mathoux-collection.test.ts`.
  *
- * Coût, en 5 allers-retours : 1 appel (parcours), la mémoire et l'identité
+ * Coût, en 4 allers-retours : 1 appel (parcours), la mémoire et l'identité
  * (`auth.getUser`), en parallèle ; une requête de points PAR
  * NIVEAU en parallèle (chacune sous le plafond de 1 000 lignes de PostgREST, que
  * le parcours entier d'une Terminale dépasserait) ; tags (par lots de 100
  * points, chaque lot lu par pages de 1 000 lignes), branches et notions,
  * sous-notions référencées ; puis, sur les seuls points travaillables, les états
- * et les 2 lectures de `computePointBadges`. Puis l'écriture éventuelle de la
+ * et l'appel unique de `computePointBadges` (`my_point_badges`, en parallèle
+ * des états). Puis l'écriture éventuelle de la
  * mémoire, au client service : 0 requête s'il n'y a rien de nouveau (le cas
  * courant) ; sinon 1 insert groupé pour les naissances (+ 1 relecture si une
  * ligne a été créée entre-temps) et, par Mathou qui grandit, 1 mise à jour
@@ -52,7 +54,10 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import { computePointBadges } from '#lib/server/srs/curriculum-point-badge.ts';
+import {
+	computePointBadges,
+	computeStudentPointBadges
+} from '#lib/server/srs/curriculum-point-badge.ts';
 import { fetchInChunks } from '#lib/server/utils/chunked-in.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
@@ -135,7 +140,7 @@ export async function loadMathouCollectionWithNews(
 	// Identité en parallèle des lectures : vérifiée avant toute écriture
 	const [, { collection, memory }] = await Promise.all([
 		assertSessionStudent(supabase, studentId),
-		computeCollection(supabase, studentId, grade)
+		computeCollection(supabase, studentId, grade, 'student')
 	]);
 
 	// Mémoire : n'écrit que s'il y a du nouveau ; une panne n'empêche pas l'affichage
@@ -183,14 +188,21 @@ export async function readMathouCollection(
 	grade: string | null
 ): Promise<MathouCollection> {
 	if (!grade) return EMPTY_COLLECTION;
-	return (await computeCollection(supabase, studentId, grade)).collection;
+	return (await computeCollection(supabase, studentId, grade, 'teacher')).collection;
 }
 
-/** Le calcul seul, sans écriture : la collection et la mémoire lue. */
+/**
+ * Le calcul seul, sans écriture : la collection et la mémoire lue.
+ *
+ * @param reader `student` : l'élève connecté lit sa Chatterie (badges en une
+ *   demande, `my_point_badges`) ; `teacher` : un prof lit celle d'un élève
+ *   (badges de `studentId`, ancien calcul, sous sa RLS).
+ */
 async function computeCollection(
 	supabase: SB,
 	studentId: string,
-	grade: string
+	grade: string,
+	reader: 'student' | 'teacher'
 ): Promise<{ collection: MathouCollection; memory: Map<string, StoredMathouMemory> }> {
 	// 1. Parcours (le niveau et ses niveaux antérieurs) et mémoire, en parallèle
 	const [grades, memory] = await Promise.all([
@@ -284,7 +296,7 @@ async function computeCollection(
 	const workableIds = workablePoints.map((p) => p.id);
 	const { progress, nappingPointIds } =
 		workableIds.length > 0
-			? await loadProgress(supabase, studentId, workableIds, regimeByPoint)
+			? await loadProgress(supabase, studentId, workableIds, regimeByPoint, reader)
 			: { progress: new Map<string, PointProgress>(), nappingPointIds: new Set<string>() };
 
 	const collection = buildMathouCollection({
@@ -336,7 +348,8 @@ async function loadProgress(
 	supabase: SB,
 	studentId: string,
 	workableIds: string[],
-	regimeByPoint: Map<string, string>
+	regimeByPoint: Map<string, string>,
+	reader: 'student' | 'teacher'
 ): Promise<{ progress: Map<string, PointProgress>; nappingPointIds: Set<string> }> {
 	const [statesResult, badges] = await Promise.all([
 		fetchInChunks(workableIds, (batch) =>
@@ -350,7 +363,9 @@ async function loadProgress(
 		),
 		// Sieste : badge FSRS « à revoir », sur un point de n'importe quel niveau ; une
 		// panne lève (sinon toutes les siestes disparaîtraient en silence)
-		computePointBadges(supabase, studentId, workableIds, { onError: 'throw' })
+		reader === 'student'
+			? computePointBadges(supabase, workableIds, { onError: 'throw' })
+			: computeStudentPointBadges(supabase, studentId, workableIds, { onError: 'throw' })
 	]);
 	if (statesResult.error) throw new Error(`États illisibles : ${statesResult.error.message}`);
 

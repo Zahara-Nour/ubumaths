@@ -1,0 +1,169 @@
+{
+	"id": "78da5ace-9ca8-45d7-9be3-56f3a8f70014",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-054"
+	},
+	"title": "Méthode : placer un symétrique par rapport à un point sur quadrillage",
+	"description": "Choix : refaire le déplacement de A à O à partir de O ; pièges : à partir de A, retour vers A, symétrie par rapport à une droite",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur un quadrillage, pour aller du point $A$ au point $O$, on avance de ${{a}}$ carreaux vers la droite et de ${{b}}$ carreaux vers le haut. Pour placer le symétrique $A'$ de $A$ par rapport à $O$ :\n\n```choix\n- à partir de $O$, j'avance encore de ${{a}}$ carreaux vers la droite et de ${{b}}$ vers le haut\n- à partir de $A$, j'avance de ${{a}}$ carreaux vers la gauche et de ${{b}}$ vers le bas\n- à partir de $O$, j'avance de ${{a}}$ carreaux vers la gauche et de ${{b}}$ vers le bas\n- à partir de $O$, j'avance de ${{a}}$ carreaux vers la droite et de ${{b}}$ vers le bas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de $[AA']$ : pour aller de $O$ à $A'$, on fait **le même déplacement** que pour aller de $A$ à $O$.",
+					"On repart donc de $O$ et on refait ce déplacement, dans le même sens."
+				]
+			},
+			"hint": "Où est $O$ sur le segment $[AA']$ ?"
+		},
+		{
+			"statement": "Sur un quadrillage, pour aller du point $A$ au point $O$, on avance de ${{a}}$ carreaux vers la gauche et de ${{b}}$ carreaux vers le bas. Pour placer le symétrique $A'$ de $A$ par rapport à $O$ :\n\n```choix\n- à partir de $O$, j'avance encore de ${{a}}$ carreaux vers la gauche et de ${{b}}$ vers le bas\n- à partir de $A$, j'avance de ${{a}}$ carreaux vers la droite et de ${{b}}$ vers le haut\n- à partir de $O$, j'avance de ${{a}}$ carreaux vers la droite et de ${{b}}$ vers le haut\n- à partir de $O$, j'avance de ${{a}}$ carreaux vers la gauche et de ${{b}}$ vers le haut\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de $[AA']$ : pour aller de $O$ à $A'$, on fait **le même déplacement** que pour aller de $A$ à $O$.",
+					"On repart donc de $O$ et on refait ce déplacement, dans le même sens."
+				]
+			},
+			"hint": "Où est $O$ sur le segment $[AA']$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même déplacement depuis O",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : depuis A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retour vers A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrie axiale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même déplacement depuis O",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : depuis A",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retour vers A",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrie axiale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

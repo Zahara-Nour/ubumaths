@@ -11,7 +11,14 @@
 import { describe, it, expect } from 'vitest';
 import { chapterHasTemplateContent } from '../chapter-has-template-content';
 
-const VIDE = { documents: 0, checklistItems: 0, exercises: 0, worksheets: 0, series: 0 };
+const VIDE = {
+	documents: 0,
+	checklistItems: 0,
+	exercises: 0,
+	worksheets: 0,
+	series: 0,
+	blockly: 0
+};
 
 describe('chapterHasTemplateContent', () => {
 	it('un chapitre vide ne fait pas un modèle', () => {
@@ -22,7 +29,7 @@ describe('chapterHasTemplateContent', () => {
 		expect(chapterHasTemplateContent({ ...VIDE, series: 1 })).toBe(true);
 	});
 
-	it.each(['documents', 'checklistItems', 'exercises', 'worksheets'] as const)(
+	it.each(['documents', 'checklistItems', 'exercises', 'worksheets', 'blockly'] as const)(
 		'un chapitre avec un élément de type %s fait un modèle',
 		(type) => {
 			expect(chapterHasTemplateContent({ ...VIDE, [type]: 1 })).toBe(true);

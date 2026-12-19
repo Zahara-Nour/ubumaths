@@ -1,0 +1,127 @@
+{
+	"id": "c86a9989-459b-4ab7-901d-c81396dd89f2",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Cours : cosinus, sinus et triangle rectangle",
+	"description": "Choix : pour x dans ]0 ; π/2[, dans le triangle OHM, cos x = OH/OM et sin x = HM/OM.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $x\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$, $M$ le point du cercle trigonométrique associé à $x$ et $H$ son projeté orthogonal sur l'axe des abscisses. Dans le triangle $OHM$ rectangle en $H$ :\n\n$\\cos x=$\n\n```choix\n- $\\dfrac{OH}{OM}$, c'est-à-dire $OH$\n- $\\dfrac{HM}{OM}$\n- $\\dfrac{OH}{HM}$\n- $\\dfrac{OM}{OH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle $\\widehat{HOM}$ mesure $x$ radians. Dans le triangle rectangle $OHM$, $\\cos x=\\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}=\\dfrac{OH}{OM}$.",
+					"Comme $OM=1$, $\\cos x=OH$ : on retrouve l'abscisse de $M$."
+				]
+			},
+			"hint": "Quel est le côté adjacent à l'angle $\\widehat{HOM}$ ? Quelle est l'hypoténuse ?"
+		},
+		{
+			"statement": "Soit $x\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$, $M$ le point du cercle trigonométrique associé à $x$ et $H$ son projeté orthogonal sur l'axe des abscisses. Dans le triangle $OHM$ rectangle en $H$ :\n\n$\\sin x=$\n\n```choix\n- $\\dfrac{HM}{OM}$, c'est-à-dire $HM$\n- $\\dfrac{OH}{OM}$\n- $\\dfrac{HM}{OH}$\n- $\\dfrac{OM}{HM}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle $\\widehat{HOM}$ mesure $x$ radians. Dans le triangle rectangle $OHM$, $\\sin x=\\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}=\\dfrac{HM}{OM}$.",
+					"Comme $OM=1$, $\\sin x=HM$ : on retrouve l'ordonnée de $M$."
+				]
+			},
+			"hint": "Quel est le côté opposé à l'angle $\\widehat{HOM}$ ? Quelle est l'hypoténuse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "course"
+	}
+}

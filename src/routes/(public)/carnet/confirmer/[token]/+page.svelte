@@ -11,7 +11,7 @@
 	élève ; le professeur le voit.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import type { ActionData } from './$types';

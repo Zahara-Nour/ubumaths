@@ -15,7 +15,7 @@
 	import { onMount } from 'svelte';
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
-	// L'instance de l'atelier qui nous contient, ou celle par défaut.
+	// L'instance de l'atelier qui nous contient (aucun repli : grapheur-context.ts).
 	const grapheurStore = useGrapheurStore();
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {

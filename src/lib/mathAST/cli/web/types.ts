@@ -399,6 +399,17 @@ export interface ReplExecutionResult {
 	readonly predictions?: readonly AnswerPrediction[];
 
 	/**
+	 * `.ajustement` sans changement de variable (lois-post-bac, L3e) : les valeurs
+	 * lues, telles qu'écrites en langue interne, et les prévisions tapées — le
+	 * nuage que l'Atelier dessine sous la ligne (aucun dessin sans écran).
+	 */
+	readonly cloud?: {
+		readonly xs: readonly string[];
+		readonly ys: readonly string[];
+		readonly predictions: readonly { readonly axis: 'x' | 'y'; readonly value: string }[];
+	};
+
+	/**
 	 * Une commande de loi (`.binomial X 10 0,3`, PR C8b) : la variable, la ligne de
 	 * tête du bloc ```loi (`X ~ B(10 ; 0,3)`) et la phrase (« X suit B(10 ; 0,3) »).
 	 * Le registre ne retient rien : l'outil garde `head` à côté de ses objets et le

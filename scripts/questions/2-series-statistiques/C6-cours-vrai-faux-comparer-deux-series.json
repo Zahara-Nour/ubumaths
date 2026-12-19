@@ -1,0 +1,192 @@
+{
+	"id": "03618573-7321-49cf-822d-0b9358720a87",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Cours : comparer deux séries, vrai ou faux",
+	"description": "Vrai ou faux : grand écart type ≠ meilleurs résultats, valeur extrême et médiane, écart interquartile ≠ étendue, indicateurs de même nature, même médiane et dispersions différentes",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : la série qui a le plus grand écart type a les meilleurs résultats.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'écart type mesure la $\\textcolor{{{color:primary.0}}}{\\text{dispersion}}$, pas le niveau : pour les résultats, on compare les moyennes ou les médianes."
+				]
+			},
+			"hint": "Position (où sont les valeurs) ou dispersion (à quel point elles s'étalent) : de quoi parle l'affirmation ?"
+		},
+		{
+			"statement": "Vrai ou faux : si on remplace la plus grande valeur d'une série par une valeur beaucoup plus grande, la moyenne change, mais pas la médiane.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme augmente, donc la $\\textcolor{{{color:primary.0}}}{\\text{moyenne aussi}}$ ; la valeur du milieu de la série rangée reste la même : la médiane ne change pas.",
+					"La médiane n'est pas sensible aux valeurs extrêmes."
+				]
+			},
+			"hint": "Position (où sont les valeurs) ou dispersion (à quel point elles s'étalent) : de quoi parle l'affirmation ?"
+		},
+		{
+			"statement": "Vrai ou faux : l'écart interquartile est la différence entre la plus grande et la plus petite valeur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Cette différence est l'$\\textcolor{{{color:primary.0}}}{\\text{étendue}}$. L'écart interquartile est $\\textcolor{{{color:primary.0}}}{Q_3-Q_1}$ : la largeur de la boîte, où se trouve la moitié centrale des valeurs."
+				]
+			},
+			"hint": "Position (où sont les valeurs) ou dispersion (à quel point elles s'étalent) : de quoi parle l'affirmation ?"
+		},
+		{
+			"statement": "Vrai ou faux : pour comparer deux séries, on peut comparer la moyenne de l'une à la médiane de l'autre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On compare des indicateurs $\\textcolor{{{color:primary.0}}}{\\text{de même nature}}$ : les deux moyennes (avec les écarts types), ou les deux médianes (avec les écarts interquartiles)."
+				]
+			},
+			"hint": "Position (où sont les valeurs) ou dispersion (à quel point elles s'étalent) : de quoi parle l'affirmation ?"
+		},
+		{
+			"statement": "Vrai ou faux : deux séries peuvent avoir la même médiane et des dispersions très différentes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$9\\,;10\\,;11$ et $0\\,;10\\,;20$ ont pour médiane $\\textcolor{{{color:primary.0}}}{10}$, mais les valeurs de la seconde sont beaucoup plus étalées."
+				]
+			},
+			"hint": "Position (où sont les valeurs) ou dispersion (à quel point elles s'étalent) : de quoi parle l'affirmation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

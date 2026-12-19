@@ -1,6 +1,6 @@
 /**
  * Le curseur qui relie la loi et sa fonction de répartition (chantier
- * lois-post-bac, PR L1f-b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+ * lois-post-bac, PR L1f-b ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
  * § 6f, validée le 2026-12-06) : les positions où il s'arrête sont calculées
  * avec la scène, chacune avec F(x) et sa phrase « F(1,2) = P(Y ⩽ 1,2) ≈ 0,885 ».
  *

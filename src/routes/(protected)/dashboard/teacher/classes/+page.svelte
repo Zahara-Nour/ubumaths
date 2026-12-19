@@ -55,6 +55,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassStatsCard from '#lib/components/ClassStatsCard.svelte';
+	import ClassGroupsCard from '#lib/components/classes/ClassGroupsCard.svelte';
 	import ClassScheduleGrid from '#lib/components/ClassScheduleGrid.svelte';
 	import ScheduleEntryModal from '#lib/components/ScheduleEntryModal.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
@@ -62,7 +63,9 @@
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import { classSignupPath } from '#lib/utils/class-signup-link.ts';
-	import { enhance } from '$app/forms';
+	import { initialClassTab } from '#lib/utils/initial-class-tab.ts';
+	import { page } from '$app/state';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
 	import { teacherCache } from '#lib/stores/teacherDashboardCache.svelte.ts';
 	import {
@@ -538,7 +541,13 @@
 
 	<!-- Classes Tabs -->
 	{#if data.classes && data.classes.length > 0}
-		<Tabs.Root value={data.classes[0]?.id} class="space-y-6">
+		<Tabs.Root
+			value={initialClassTab(
+				data.classes.map((c) => c.id),
+				page.url.searchParams.get('classe')
+			)}
+			class="space-y-6"
+		>
 			<!-- Tab List -->
 			<Tabs.List class="flex h-auto w-full flex-wrap justify-start gap-1">
 				{#each data.classes as classItem (classItem.id)}
@@ -814,6 +823,16 @@
 							{/if}
 						</Card.Content>
 					</Card.Root>
+
+					<!-- Groupes de la classe (ADR 0054) -->
+					{#if data.classGroupsMap}
+						<ClassGroupsCard
+							classId={classItem.id}
+							className={classItem.name}
+							students={students.map((s) => ({ id: s.id, name: getStudentDisplayName(s) }))}
+							groups={data.classGroupsMap[classItem.id] ?? []}
+						/>
+					{/if}
 				</Tabs.Content>
 			{/each}
 		</Tabs.Root>

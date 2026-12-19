@@ -1,0 +1,182 @@
+{
+	"id": "1b702628-5094-46d9-acb2-152ca78ebd54",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-158"
+	},
+	"title": "Problème : la nuit de sommeil",
+	"description": "Problème : durée d'une nuit, du coucher (20 h 15 à 22 h 55) au lever (6 h 05 à 7 h 50) ; erreurs prévues : coucher − lever, heure de trop, minutes à l'envers, 100, dernier bond oublié",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sami se couche à ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$ et se lève le lendemain à ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$.\n\nSa nuit dure $?~\\unit{h}~?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "20..22"
+				},
+				{
+					"name": "u",
+					"expression": "3..11"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*u"
+				},
+				{
+					"name": "g",
+					"expression": "6..7"
+				},
+				{
+					"name": "j",
+					"expression": "1..10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:5*j"
+				}
+			],
+			"conditions": ["n<m", "m-n!=30", "m-n!=50", "2*m-n!=60"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:23-h+g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h-g}}",
+							"message": "Tu as calculé l'heure du coucher moins celle du lever. La nuit va du coucher au lever, en passant par minuit.",
+							"label": "coucher − lever"
+						},
+						{
+							"answer": "{{eval:24-h+g}}",
+							"message": "Tu as compté une heure de trop : le premier bond, jusqu'à l'heure pile, ne fait que des minutes.",
+							"label": "une heure de trop"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:60-m+n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m-n}}",
+							"message": "Tu as soustrait les minutes à l'envers. Compte jusqu'à l'heure pile, puis ajoute les minutes du lever.",
+							"label": "minutes à l'envers"
+						},
+						{
+							"answer": "{{eval:n+100-m}}",
+							"message": "Une heure fait $60$ min, pas $100$.",
+							"label": "échange de 100"
+						},
+						{
+							"answer": "{{eval:60-m}}",
+							"message": "Tu t'es arrêté à l'heure pile : ajoute aussi les minutes du lever.",
+							"label": "dernier bond oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$ à ${{eval:h+1}}~\\unit{h}$ : ${{eval:60-m}}~\\unit{min}$.",
+					"De ${{eval:h+1}}~\\unit{h}$ à minuit : ${{eval:23-h}}~\\unit{h}$ ; de minuit à ${{g}}~\\unit{h}$ : ${{g}}~\\unit{h}$ ; de ${{g}}~\\unit{h}$ à ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$ : ${{n}}~\\unit{min}$.",
+					"En tout : ${{eval:23-h+g}}~\\unit{h}$ et ${{eval:60-m}} + {{n}} = {{eval:60-m+n}}~\\unit{min}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:23-h+g}}~\\unit{h}~{{eval:60-m+n}}~\\unit{min}}$."
+				]
+			},
+			"hint": "Compte par bonds : jusqu'à l'heure pile, puis jusqu'à minuit, puis jusqu'au lever."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 9, 25",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["9", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé l'heure du coucher moins celle du lever. La nuit va du coucher au lever, en passant par minuit.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["14", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'heure du coucher moins celle du lever. La nuit va du coucher au lever, en passant par minuit."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté une heure de trop : le premier bond, jusqu'à l'heure pile, ne fait que des minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["10", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une heure de trop : le premier bond, jusqu'à l'heure pile, ne fait que des minutes."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as soustrait les minutes à l'envers. Compte jusqu'à l'heure pile, puis ajoute les minutes du lever.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["9", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes à l'envers. Compte jusqu'à l'heure pile, puis ajoute les minutes du lever."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["9", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu t'es arrêté à l'heure pile : ajoute aussi les minutes du lever.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "21",
+				"u": "9",
+				"g": "7",
+				"j": "2"
+			},
+			"answers": ["9", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté à l'heure pile : ajoute aussi les minutes du lever."
+			}
+		}
+	]
+}

@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261215215842_questions_6_series_volumes_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cb29202a-fdc1-4998-899a-b644bf780c49",
+			"title": "Cours : compter les cubes d'un assemblage",
+			"fichier": "A-C1-cours-carte-compter-les-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "e2317b17-2130-427a-8462-0bf5f89e0489",
+			"title": "Vrai ou faux : compter les cubes d'un assemblage",
+			"fichier": "A-C2-vrai-faux-compter-les-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "7ee67c81-4345-4310-9a1b-154b20b30308",
+			"title": "Méthode : compter les cubes d'un assemblage",
+			"fichier": "A-M1-methode-compter-les-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "0d845c87-5c91-4ef5-9599-b1171495ae5b",
+			"title": "Méthode : compléter un assemblage en grand cube",
+			"fichier": "A-M2-methode-completer-en-grand-cube.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "1f82ac03-641c-49fd-b055-05c382f01d7e",
+			"title": "Cours : les vues d'un assemblage de cubes",
+			"fichier": "B-C3-cours-carte-les-vues.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-181"]
+		},
+		{
+			"id": "a6420311-18d1-4157-818c-3d05ad639cfc",
+			"title": "Vrai ou faux : les vues d'un assemblage de cubes",
+			"fichier": "B-C4-vrai-faux-les-vues.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-181"]
+		},
+		{
+			"id": "f1b16f95-4ddc-46f6-80a7-68e9aa95105c",
+			"title": "Méthode : quelle vue regarder ?",
+			"fichier": "B-M3-methode-quelle-vue-regarder.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-181"]
+		},
+		{
+			"id": "97dbd4bb-5732-4910-ab7a-a98fe610b122",
+			"title": "Méthode : retrouver un assemblage d'après deux vues",
+			"fichier": "B-M4-methode-retrouver-d-apres-deux-vues.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-208"]
+		},
+		{
+			"id": "37f5ce57-6636-45c5-9258-fbfac7af6102",
+			"title": "Problème : au plus combien de cubes ?",
+			"fichier": "C-P1-probleme-au-plus-combien-de-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-208"]
+		},
+		{
+			"id": "074f8a7e-3330-439c-9311-c6447bd3021b",
+			"title": "Problème : au moins combien de cubes ?",
+			"fichier": "C-P2-probleme-au-moins-combien-de-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-208"]
+		},
+		{
+			"id": "05a6ced1-d3a8-447b-be4a-8b7f922f1ba8",
+			"title": "Problème : le grand cube peint",
+			"fichier": "C-P3-probleme-le-grand-cube-peint.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "cfa73455-6b3d-4100-91e8-5608dd14846b",
+			"title": "Problème : l'escalier de cubes",
+			"fichier": "C-P4-probleme-l-escalier-de-cubes.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": null,
+			"points": ["6-209"]
+		},
+		{
+			"id": "2bbf37c8-15cc-4c7b-910c-a8f000ce3c32",
+			"title": "Cours : le centimètre cube",
+			"fichier": "D-C5-cours-carte-le-centimetre-cube.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["6-153"]
+		},
+		{
+			"id": "bd5e779b-3d25-481f-b70c-20ee03fd49c6",
+			"title": "Vrai ou faux : le centimètre cube",
+			"fichier": "D-C6-vrai-faux-le-centimetre-cube.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["6-153"]
+		},
+		{
+			"id": "96e8030e-4c8f-4d87-a3de-858859310d6f",
+			"title": "Méthode : trouver le volume d'un assemblage de cubes",
+			"fichier": "E-M5-methode-trouver-un-volume.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": null,
+			"points": ["6-155"]
+		},
+		{
+			"id": "ca63e4af-788d-491a-a0a9-c9d3554877a5",
+			"title": "Problème : ranger des cubes dans une boîte",
+			"fichier": "E-P5-probleme-ranger-des-cubes-dans-une-boite.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": null,
+			"points": ["6-155"]
+		},
+		{
+			"id": "00322414-3a39-4fcb-ab6a-41e349f01e0c",
+			"title": "Problème : la boîte de sucres",
+			"fichier": "E-P6-probleme-la-boite-de-sucres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": null,
+			"points": ["6-155"]
+		},
+		{
+			"id": "f3dea9f3-51a2-46e3-8afa-008deb48c366",
+			"title": "Vrai ou faux : comparer des volumes",
+			"fichier": "F-C7-vrai-faux-comparer-des-volumes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": null,
+			"points": ["6-154"]
+		},
+		{
+			"id": "51fbc503-cc1b-4ea8-ac98-40d575691de8",
+			"title": "Méthode : comparer les volumes de deux assemblages",
+			"fichier": "F-M6-methode-comparer-deux-volumes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": null,
+			"points": ["6-154"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -8,7 +8,7 @@
   asked) and the forced change after a provisional password (PR 3).
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { stayOnPage } from '#lib/utils/enhance-stay-on-page.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';

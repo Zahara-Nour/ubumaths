@@ -43,7 +43,8 @@ import {
 	DatabaseCheck,
 	Cat,
 	NotebookText,
-	UserPlus
+	UserPlus,
+	Puzzle
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 import { lore } from '#lib/config/lore.ts';
@@ -169,6 +170,7 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/series', label: 'Séries', icon: ListOrdered },
 			{ href: '/dashboard/teacher/assessments', label: 'Contrôles en ligne', icon: FileCheck },
 			{ href: '/python-exercises/mine', label: 'Mes exercices Python', icon: Code },
+			{ href: '/blocs/exercices/mes-exercices', label: 'Mes exercices Blocs', icon: Puzzle },
 			{ href: '/dashboard/teacher/figures', label: 'Figures', icon: Shapes },
 			{
 				href: '/dashboard/teacher/gamification',
@@ -229,7 +231,8 @@ export function getNavLinks(
  * Liens de la barre latérale qui restent surlignés au-delà de leur propre adresse,
  * avec les débuts d'adresse qui les allument. Une rubrique l'est sur ses sous-pages ;
  * « Mon travail » l'est aussi sur les listes complètes de fiches et de contrôles,
- * qui s'ouvrent depuis lui et y reviennent (#1121).
+ * qui s'ouvrent depuis lui et y reviennent (#1121), et sur « Mes révisions », qui
+ * n'a pas d'entrée au menu (D54).
  */
 const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/admin/docs': ['/dashboard/admin/docs'],
@@ -241,7 +244,8 @@ const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/student/work': [
 		'/dashboard/student/work',
 		'/dashboard/student/worksheets',
-		'/dashboard/student/assessments'
+		'/dashboard/student/assessments',
+		'/dashboard/revisions'
 	],
 	'/dashboard/bug-reports': ['/dashboard/bug-reports'],
 	// `/messages` renvoie à `/messages/inbox` : toute la messagerie surligne le lien

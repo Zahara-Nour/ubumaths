@@ -1,0 +1,99 @@
+{
+	"id": "922db2c5-be69-46d8-83b3-0bba1bc09271",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Méthode : tableau de signes d'un produit, les étapes",
+	"description": "Ranger : valeurs qui annulent, rangées sur la ligne des x, signe de chaque facteur, 0 sous chaque valeur, règle des signes colonne par colonne ; pour (2x − 6)(x + 1), puis x(−2x + 8)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On dresse le tableau de signes de $A(x)=(2x-6)(x+1)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $2x-6=0$ pour $x=3$ ; $x+1=0$ pour $x=-1$.\n- On place $-1$, puis $3$, sur la ligne des $x$, dans l'ordre croissant.\n- Ligne de $2x-6$ : $-$ avant $3$, $+$ après ; ligne de $x+1$ : $-$ avant $-1$, $+$ après.\n- On complète chaque ligne par un $0$ sous la valeur qui annule son facteur.\n- Ligne de $A(x)$, par la règle des signes, colonne par colonne : $+$, $0$, $-$, $0$, $+$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On cherche les $\\textcolor{{{color:primary.0}}}{\\text{valeurs qui annulent}}$ les facteurs, on les range, on remplit la ligne de chaque facteur (signes et $0$), puis celle du produit.",
+					"```variation\nvariable: x\ndomain: -inf, -1, 3, +inf\n\nsign: 2x-6\n  -inf,-1: -\n  -1,3: -\n  3: z\n  3,+inf: +\n\nsign: x+1\n  -inf,-1: -\n  -1: z\n  -1,3: +\n  3,+inf: +\n\nsign: A(x)\n  -inf,-1: +\n  -1: z\n  -1,3: -\n  3: z\n  3,+inf: +\n```"
+				]
+			},
+			"hint": "Commence par ce qui annule chaque facteur, et finis par la ligne du produit."
+		},
+		{
+			"statement": "On dresse le tableau de signes de $B(x)=x(-2x+8)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Le facteur $x$ s'annule en $0$ ; $-2x+8=0$ pour $x=4$.\n- On place $0$, puis $4$, sur la ligne des $x$, dans l'ordre croissant.\n- Ligne de $x$ : $-$ avant $0$, $+$ après ; ligne de $-2x+8$ : $+$ avant $4$, $-$ après (signe de $-2$ à droite de $4$).\n- On complète chaque ligne par un $0$ sous la valeur qui annule son facteur.\n- Ligne de $B(x)$, par la règle des signes, colonne par colonne : $-$, $0$, $+$, $0$, $-$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Même démarche que pour $(ax+b)(cx+d)$ : le facteur $x$ s'annule en $0$, et son signe est celui de $x$.",
+					"```variation\nvariable: x\ndomain: -inf, 0, 4, +inf\n\nsign: x\n  -inf,0: -\n  0: z\n  0,4: +\n  4,+inf: +\n\nsign: -2x+8\n  -inf,0: +\n  0,4: +\n  4: z\n  4,+inf: -\n\nsign: B(x)\n  -inf,0: -\n  0: z\n  0,4: +\n  4: z\n  4,+inf: -\n```"
+				]
+			},
+			"hint": "Commence par ce qui annule chaque facteur, et finis par la ligne du produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -81,7 +81,10 @@ async function logout(page: Page): Promise<void> {
 	// Avant l'hydratation, le bouton ne fait rien
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Se déconnecter' }).click();
-	await page.waitForURL((url) => !url.pathname.startsWith('/dashboard'));
+	// POST /auth/logout puis 303 vers « / » : attendre l'arrivée, pas le départ du tableau de
+	// bord, sinon la redirection coupe la navigation suivante (iPhone, nuit du 2026-12-14)
+	await page.waitForURL((url) => url.pathname === '/');
+	await page.waitForLoadState('networkidle');
 }
 
 async function workKeys(page: Page): Promise<string[]> {

@@ -21,7 +21,8 @@ import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput } from '#lib/conduite/line.ts';
 import { valueAnswerOf } from '../calcul';
-import { figureSummaryOf, followsOf } from '../card-state';
+import { followsOf } from '../card-state';
+import { constructionSummaryOf } from '../construction';
 import { AtelierFigure, syncFigure } from '../figure-sync';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { isFigureObject } from '../types';
@@ -178,7 +179,10 @@ function snapshot(atelier: Atelier, lines: readonly string[] = FIGURE_LINES): un
 				o.kind === 'value'
 					? valueAnswerOf(atelier, o.name)
 					: isFigureObject(o)
-						? { summary: figureSummaryOf(atelier.memory, o.name), follows: followsOf(atelier, o) }
+						? {
+								summary: constructionSummaryOf(atelier.memory, o.name),
+								follows: followsOf(atelier, o)
+							}
 						: null
 		})),
 		calcul: lines.map((line) => runInput(session, line)),

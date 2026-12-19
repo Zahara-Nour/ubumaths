@@ -1,0 +1,268 @@
+{
+	"id": "27a04986-3c78-42bc-9e47-2d68f0cc3d6c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > multiplication",
+		"point": "4-008"
+	},
+	"title": "Méthode : produit de fractions, par quoi commencer ?",
+	"description": "Choix de la démarche : simplifier avant de multiplier ; le signe d'abord ; un entier n = n/1",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{eval:2*p}}}{{{eval:5*q}}} \\times \\dfrac{{{eval:2*q}}}{{{eval:3*p}}}$ le plus simplement, on…\n\n```choix\n- simplifie avant de multiplier : ${{p}}$ et ${{q}}$ sont des facteurs communs.\n- met d'abord les deux fractions au même dénominateur.\n- multiplie en croix : ${{eval:2*p}} \\times {{eval:3*p}}$ et ${{eval:5*q}} \\times {{eval:2*q}}$.\n- simplifie chaque fraction séparément, puis multiplie.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "7|11|13"
+				},
+				{
+					"name": "q",
+					"expression": "7|11|13"
+				}
+			],
+			"conditions": ["p!=q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*p}} = 2 \\times {{p}}$ et ${{eval:3*p}} = 3 \\times {{p}}$ ; ${{eval:2*q}} = 2 \\times {{q}}$ et ${{eval:5*q}} = 5 \\times {{q}}$.",
+					"On barre ${{p}}$ et ${{q}}$ avant de multiplier : les nombres restent petits.",
+					"Chaque fraction seule est déjà irréductible : c'est entre les deux qu'on simplifie."
+				]
+			},
+			"hint": "Décompose chaque nombre en produit."
+		},
+		{
+			"statement": "Pour calculer $\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\dfrac{{{c}}}{-{{d}}}$, on commence par…\n\n```choix\n- trouver le signe du produit.\n- mettre les deux fractions au même dénominateur.\n- additionner les signes : « − » et « − » donnent « − ».\n- ignorer les signes : un produit de fractions est toujours positif.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres négatifs : le produit est **positif**.",
+					"On multiplie ensuite les nombres sans leur signe : $\\dfrac{{{a}} \\times {{c}}}{{{b}} \\times {{d}}}$."
+				]
+			},
+			"hint": "Combien de signes « − » y a-t-il dans le calcul ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} \\times {{n}}$, on…\n\n```choix\n- écrit ${{n}} = \\dfrac{{{n}}}{1}$ et on multiplie le numérateur par ${{n}}$.\n- multiplie le numérateur et le dénominateur par ${{n}}$.\n- multiplie le dénominateur par ${{n}}$.\n- met ${{n}}$ au dénominateur ${{b}}$, puis on additionne.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(n,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{{{a}}}{{{b}}} \\times {{n}} = \\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{n}}}{1} = \\dfrac{{{a}} \\times {{n}}}{{{b}}}$",
+					"Multiplier le numérateur et le dénominateur par ${{n}}$ ne change pas la valeur : ce n'est pas multiplier par ${{n}}$."
+				]
+			},
+			"hint": "Comment s'écrit ${{n}}$ sous forme de fraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "simplifier avant",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : en croix",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chaque fraction seule",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"q": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : additionner les signes",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ignorer",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = n/1",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les deux par n",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : additionner",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

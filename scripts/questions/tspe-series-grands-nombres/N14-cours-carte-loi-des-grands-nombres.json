@@ -1,0 +1,47 @@
+{
+	"id": "a4c87090-076b-4251-86c5-e08067a68ee4",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > loi des grands nombres",
+		"point": "TSPE-532"
+	},
+	"title": "Cours : la loi des grands nombres (carte)",
+	"description": "Carte de cours : P(|Mₙ − μ| ⩾ δ) tend vers 0, conséquence de l'inégalité de concentration, fréquence et probabilité, ce que la loi ne dit pas",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la loi des grands nombres pour la moyenne $M_n$ d'un échantillon.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M_n$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance $\\mu$. Pour tout réel $\\delta>0$ : $\\displaystyle\\lim_{n\\to+\\infty}P\\big(|M_n-\\mu|\\geqslant\\delta\\big)=0$.",
+					"Elle découle de l'inégalité de concentration : $\\dfrac{V}{n\\delta^2}$ tend vers $0$.",
+					"Pour un événement de probabilité $p$, la **fréquence** observée sur $n$ répétitions indépendantes se rapproche de $p$ quand $n$ grandit.",
+					"Ce n'est pas « $M_n=\\mu$ pour $n$ grand » : un écart reste possible, mais de moins en moins probable."
+				]
+			},
+			"hint": "Une probabilité qui tend vers 0."
+		},
+		{
+			"statement": "On lance une pièce équilibrée un très grand nombre de fois. Que dit la loi des grands nombres de la fréquence de « pile » ? Que ne dit-elle pas ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M_n$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance $\\mu$. Pour tout réel $\\delta>0$ : $\\displaystyle\\lim_{n\\to+\\infty}P\\big(|M_n-\\mu|\\geqslant\\delta\\big)=0$.",
+					"Elle découle de l'inégalité de concentration : $\\dfrac{V}{n\\delta^2}$ tend vers $0$.",
+					"Pour un événement de probabilité $p$, la **fréquence** observée sur $n$ répétitions indépendantes se rapproche de $p$ quand $n$ grandit.",
+					"Ce n'est pas « $M_n=\\mu$ pour $n$ grand » : un écart reste possible, mais de moins en moins probable."
+				]
+			},
+			"hint": "Une fréquence est une moyenne de variables de Bernoulli."
+		}
+	],
+	"testSpecs": []
+}

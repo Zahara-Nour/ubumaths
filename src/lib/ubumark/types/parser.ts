@@ -44,6 +44,24 @@ export interface ParseOptions {
 	 * @default ''
 	 */
 	baseImageUrl?: string;
+
+	/**
+	 * Encadrés d'activité du cahier de texte (`> [!cours]`, `> [!exercices]`…) :
+	 * lus seulement quand l'option est vraie ; sinon citation ordinaire, texte
+	 * intact (décision de David du 2026-12-08 : ces mots ne valent que dans le
+	 * cahier).
+	 * @default false
+	 */
+	activityCallouts?: boolean;
+
+	/**
+	 * Pastilles de points du programme `[[point:…|…]]` (cahier de texte) : lues
+	 * seulement quand l'option est vraie. Sinon le texte tapé reste visible :
+	 * une pastille ne rend rien, et ailleurs (chat) elle cacherait du texte au
+	 * prof qui modère (audit de la PR 3 du chantier `cahier-de-texte`).
+	 * @default false
+	 */
+	curriculumPoints?: boolean;
 }
 
 // ============================================================================

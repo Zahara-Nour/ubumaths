@@ -25,7 +25,8 @@ function nombre(valeur: number) {
 	return { shadow: { type: 'math_number', fields: { NUM: valeur } } } as const;
 }
 
-const TORTUE = {
+/** Catégorie des blocs tortue (la page « Blocs » la reprend). */
+export const TORTUE = {
 	kind: 'category',
 	name: 'Tortue',
 	colour: COULEUR_TORTUE,

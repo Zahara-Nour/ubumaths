@@ -128,7 +128,9 @@ async function call(
 }
 
 function due(person: Person | null, chapterId: string) {
-	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId } } as never));
+	// `url` : la route lit `?mode=qcm` (chantier `revision-qcm`) ; séance ordinaire ici
+	const url = new URL(`http://localhost/api/srs/chapters/${chapterId}/due`);
+	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId }, url } as never));
 }
 
 function submit(person: Person | null, chapterId: string, body: unknown) {
@@ -232,7 +234,7 @@ describe('paquet de révision calculé du chapitre', () => {
 		const { error: templatesError } = await service
 			.from('question_templates')
 			.insert([
-				templateRow(T.course, 1, 'published', { courseQuestion: true }),
+				templateRow(T.course, 1, 'published', { intent: 'course' }),
 				templateRow(T.regular, 2, 'published'),
 				templateRow(T.draft, 1, 'draft'),
 				templateRow(T.other, 2, 'published'),

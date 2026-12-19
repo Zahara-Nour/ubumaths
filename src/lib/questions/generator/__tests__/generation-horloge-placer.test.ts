@@ -1,6 +1,6 @@
 /**
  * Question à horloge à placer (` ```horloge ` + `placer:`, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 13, 14)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14)
  *
  * Même patron que la droite à placer : le bloc compte pour une case ; sa réponse
  * attendue est l'heure de `placer:` sur le cadran de 12, jamais écrite dans le
@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -128,7 +128,7 @@ describe('horloge à placer : la case et sa réponse', () => {
 
 	it('résultat attendu : une ligne « build » horloge, la réponse de l’élève', () => {
 		const instance = generate(template({ statement: `Place 9 h.\n\n${clock('placer: 9 h')}` }));
-		const { lines } = buildExpectedResult(instance, { values: ['20 0'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['20 0'] });
 		const line = lines.find((l) => l.kind === 'build');
 		expect(line).toMatchObject({
 			kind: 'build',

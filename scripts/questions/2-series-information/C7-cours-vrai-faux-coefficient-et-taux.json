@@ -1,0 +1,190 @@
+{
+	"id": "ab45b11e-3deb-4369-b0d8-4041887a9602",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-366"
+	},
+	"title": "Cours : coefficient multiplicateur et taux, vrai ou faux",
+	"description": "Vrai ou faux : + 150 % = × 2,5, baisse de 120 %, × 0,3 ≠ − 30 %, − 20 % = × 0,8, doubler = + 100 %",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : une hausse de $150\\,\\%$ multiplie la grandeur par $2{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$c=1+t=1+1{,}5=\\textcolor{{{color:primary.0}}}{2{,}5}$."]
+			},
+			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
+		},
+		{
+			"statement": "Vrai ou faux : une grandeur positive peut baisser de $120\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le coefficient serait $1-1{,}2=-0{,}2<0$ : la grandeur deviendrait négative.",
+					"Une baisse ne dépasse jamais $100\\,\\%$ (et $-100\\,\\%$, c'est tomber à $0$)."
+				]
+			},
+			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
+		},
+		{
+			"statement": "Vrai ou faux : multiplier une grandeur par $0{,}3$, c'est la faire baisser de $30\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$c=0{,}3$ donne $t=c-1=-0{,}7$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{70\\,\\%}$.",
+					"Baisser de $30\\,\\%$, c'est multiplier par $0{,}7$."
+				]
+			},
+			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
+		},
+		{
+			"statement": "Vrai ou faux : un taux d'évolution de $-20\\,\\%$ correspond au coefficient multiplicateur $0{,}8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$c=1+t=1-0{,}2=\\textcolor{{{color:primary.0}}}{0{,}8}$."]
+			},
+			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
+		},
+		{
+			"statement": "Vrai ou faux : doubler une grandeur, c'est l'augmenter de $200\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Doubler, c'est multiplier par $2$ : $t=2-1=1$, soit une hausse de $\\textcolor{{{color:primary.0}}}{100\\,\\%}$.",
+					"Une hausse de $200\\,\\%$ multiplie par $3$ : elle triple la grandeur."
+				]
+			},
+			"hint": "Le coefficient multiplicateur vaut 1 + t, où t est le taux écrit en nombre décimal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

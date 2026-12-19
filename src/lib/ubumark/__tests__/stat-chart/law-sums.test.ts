@@ -1,6 +1,6 @@
 /**
  * La somme `S = X + Y` du bloc ```loi (chantier lois-post-bac, PR L1e ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 5 ; plafonds tranchés par David le
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 5 ; plafonds tranchés par David le
  * 2026-12-06 : jusqu'à 1 000 valeurs, tableau jusqu'à 12, bâtons jusqu'à 60).
  *
  * Valeurs de référence : SciPy et fractions exactes de Python (venv du chantier) —

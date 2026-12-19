@@ -1,0 +1,34 @@
+{
+	"id": "54d8f5a0-d535-4860-8896-587c358fb019",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > multiplication",
+		"point": "6-136"
+	},
+	"title": "Cours : multiplier une fraction par un entier",
+	"description": "Carte de cours : a/b × n = (a × n)/b, le dénominateur ne change pas, ordre indifférent, 7 × 1/4 = 7 quarts, diviser d'abord quand n est un multiple de b",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $\\dfrac{2}{5} \\times 3$ ? Et $\\dfrac{5}{6} \\times 12$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On multiplie le **numérateur** par l'entier ; le **dénominateur ne change pas** : $\\dfrac{2}{5} \\times 3 = \\dfrac{2 \\times 3}{5} = \\textcolor{{{color:primary.0}}}{\\dfrac{6}{5}}$.",
+					"L'ordre ne compte pas : $3 \\times \\dfrac{2}{5} = \\dfrac{2}{5} \\times 3$.",
+					"$7 \\times \\dfrac{1}{4}$, ce sont $7$ quarts : $\\dfrac{7}{4}$.",
+					"Quand l'entier est un multiple du dénominateur, on peut diviser d'abord : $\\dfrac{5}{6} \\times 12 = 5 \\times (12 \\div 6) = 5 \\times 2 = 10$."
+				]
+			},
+			"hint": "Que deviennent le numérateur et le dénominateur ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -3,6 +3,7 @@
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import {
 		PUBLIC_NAV_ITEMS,
+		groupNavItems,
 		isNavItemActive,
 		navItemsForRole,
 		type NavItem
@@ -18,20 +19,15 @@
 		items?: NavItem[];
 	} = $props();
 
-	// Filter items based on user role, then split by section (serious | fun).
-	// Items without an explicit section default to 'serious' to keep current
-	// behaviour for existing callers.
-	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
-	let visibleItems = $derived(navItemsForRole(items, profile?.role ?? null));
-
-	let seriousItems = $derived(
-		visibleItems.filter((item) => (item.section ?? 'serious') === 'serious')
-	);
-	let funItems = $derived(visibleItems.filter((item) => item.section === 'fun'));
+	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof),
+	// puis rangés par groupe : un trait entre deux groupes (décision de David, 2026-12-09)
+	let groups = $derived(groupNavItems(navItemsForRole(items, profile?.role ?? null)));
+	// Adresses surlignables du menu : le lien le plus précis l'emporte (« Exercices Blocs »)
+	let liensActifs = $derived(groups.flat().map((item) => item.activeHref ?? item.href));
 
 	// Lien surligné : même règle que le tiroir (écart V75)
 	function isActive(href: string): boolean {
-		return isNavItemActive(href, page.url.pathname);
+		return isNavItemActive(href, page.url.pathname, liensActifs);
 	}
 </script>
 
@@ -39,34 +35,34 @@
 	<a
 		href={resolvePath(item.href)}
 		data-sveltekit-preload-data="tap"
-		class="group flex w-16 flex-col items-center gap-1 rounded-lg px-2 py-3 transition-all duration-300 {isActive(
+		class="flex w-22 flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors {isActive(
 			item.activeHref ?? item.href
 		)
 			? 'bg-primary/10 text-primary'
 			: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}"
 		title={item.label}
 	>
-		<item.icon class="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
+		<item.icon class="h-6 w-6" />
 		<span class="text-center text-xs leading-tight font-medium">{item.label}</span>
 	</a>
 {/snippet}
 
-<!-- RAIL SIDEBAR - Vertical icon navigation (Claude AI style) -->
+<!-- RAIL SIDEBAR - Vertical icon navigation -->
+<!-- Largeur : le plus long libellé (« Constructions », ~81 px en text-xs) tient dans son lien
+     de 88 px, à distance du bord de la barre (96 px) ; libellés sur une ligne, jamais renommés -->
 <!-- Fenêtre basse : la barre défile seule ; sinon elle déborde du cadre de la coquille,
      qui se décale tout seul et reste coincé (V228) -->
 <aside
-	class="hidden w-20 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r border-border bg-card/50 shadow-sm md:block dark:bg-card"
+	class="hidden w-24 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r border-border bg-card/50 shadow-sm md:block dark:bg-card"
 >
-	<nav class="flex flex-col items-center gap-1 py-4">
-		{#each seriousItems as item (item.href)}
-			{@render itemLink(item)}
-		{/each}
-
-		{#if funItems.length > 0}
-			<hr class="my-2 w-10 border-t border-border" />
-			{#each funItems as item (item.href)}
+	<nav class="flex flex-col items-center gap-1 py-3" aria-label="Navigation principale">
+		{#each groups as group, index (group[0].href)}
+			{#if index > 0}
+				<hr class="my-1.5 w-10 border-t border-border" />
+			{/if}
+			{#each group as item (item.href)}
 				{@render itemLink(item)}
 			{/each}
-		{/if}
+		{/each}
 	</nav>
 </aside>

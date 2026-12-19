@@ -41,6 +41,10 @@ const cite = (texte: string) => `> ${texte.split('\n').join('\n> ')}`;
 const modeles = new Map(
 	[
 		modele('addition', `Pose et calcule.\n\n${bloc('operation', 'calcul: 347 + 85')}`),
+		modele(
+			'addition-a-placer',
+			`Place les nombres, puis calcule.\n\n${bloc('operation', 'calcul: 1245 + 87', 'placer: oui')}`
+		),
 		modele('division', `Pose et calcule.\n\n${bloc('operation', 'calcul: 87 ÷ 4')}`),
 		modele(
 			'partage',
@@ -91,6 +95,15 @@ describe('buildSerie — opération posée', () => {
 		const corrige = parseOperationContent(corps(s.solution, 'operation'));
 		expect(corrige.errors).toEqual([]);
 		expect(corrige.spec?.cells).toBe('aucune');
+	});
+
+	it('nombres à placer (outil 119) : énoncé à placer ; corrigé bien posé, sans placer:', () => {
+		const s = serie('addition-a-placer');
+		expect(parseOperationContent(corps(s.statement, 'operation')).spec?.placer).toBe(true);
+		const corrige = parseOperationContent(corps(s.solution, 'operation'));
+		expect(corrige.errors).toEqual([]);
+		expect(corrige.spec?.cells).toBe('aucune');
+		expect(corrige.spec?.placer).toBeUndefined();
 	});
 
 	it('division euclidienne : deux cases (quotient et reste), un seul bloc', () => {

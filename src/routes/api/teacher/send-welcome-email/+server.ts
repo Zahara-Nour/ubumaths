@@ -14,7 +14,7 @@
  * Historical note: welcome emails used to be sent through the teacher's Gmail account
  * (better deliverability to same-domain school inboxes). That path was abandoned once the
  * teacher's Google Workspace account no longer existed; the previous Gmail implementation
- * still lives in #lib/server/google/gmail.ts (see git history).
+ * (`#lib/server/google/gmail.ts`) was removed with the gmail.send scope (see git history).
  *
  * SECURITY:
  * - Requires teacher role

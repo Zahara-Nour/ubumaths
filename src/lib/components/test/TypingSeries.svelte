@@ -8,7 +8,8 @@
 	la correction), « Suivante » passe à la question d'après. Le retournement
 	n'est offert qu'après « Valider » : valider à vide montre la réponse.
 	Carte de cours : comme en Flash-cards (retourner, puis « Pas réussi /
-	Réussi »).
+	Réussi »). Visiteur non connecté : rien n'est enregistré, donc un seul
+	bouton « Suivante » ; la carte ne revient pas dans « Revoir ».
 
 	Fin : bilan « k questions réussies sur n » (cartes de cours à part), puis
 	revoir les ratées (sans nouvelle trace), recommencer avec de nouvelles
@@ -39,6 +40,7 @@
 	import MathouNewsCard from '#lib/components/mathoux/MathouNewsCard.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
@@ -160,7 +162,7 @@
 	function handleFlip(isFlipped: boolean) {
 		if (currentIsCourseCard && isFlipped && !revealed) {
 			revealed = true;
-			void focusIn('[data-self-assess="found"]');
+			void focusIn(isLoggedIn ? '[data-self-assess="found"]' : '[data-typing-next]');
 		}
 	}
 
@@ -170,6 +172,20 @@
 		keepAnswer({
 			value: isCorrect ? 'knew' : 'did_not_know',
 			isCorrect,
+			timeSpent: 0,
+			attempts: 1,
+			submittedAt: new Date().toISOString()
+		});
+		goNext();
+	}
+
+	/** Carte de cours, visiteur non connecté : « Suivante », sans auto-évaluation */
+	function handleCourseCardNext() {
+		if (!revealed || !currentIsCourseCard) return;
+		keepAnswer({
+			value: 'seen',
+			// Hors score (carte de cours) ; « réussie » : elle ne revient pas dans « Revoir »
+			isCorrect: true,
 			timeSpent: 0,
 			attempts: 1,
 			submittedAt: new Date().toISOString()
@@ -280,7 +296,11 @@
 		<MathouNewsCard news={mathouNews} />
 	{:else if currentInstance}
 		<!-- Saisie : entraînement seulement, jamais en contrôle → sa page d'origine -->
-		<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
+		<div class="flex items-center gap-2">
+			<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
+			<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+			<EasyReadingToggle />
+		</div>
 		<div class="space-y-2">
 			<p class="text-sm text-muted-foreground" data-testid="typing-position">
 				Question {position + 1} / {round.length}
@@ -307,6 +327,7 @@
 						size="lg"
 						showHint
 						showCalculator
+						centerBlanks
 						onHintOpen={() => (helped = true)}
 						onAnswerSubmit={handleAnswerSubmit}
 					/>
@@ -315,8 +336,15 @@
 		</div>
 
 		{#if currentIsCourseCard}
-			{#if revealed}
+			{#if revealed && isLoggedIn}
 				<SelfAssessButtons onAssess={handleSelfAssessment} keyboard />
+			{:else if revealed}
+				<div class="flex justify-center">
+					<Button size="lg" onclick={handleCourseCardNext} data-typing-next>
+						{position + 1 < round.length ? 'Suivante' : 'Terminer'}
+						<ArrowRight class="ml-2 h-4 w-4" aria-hidden="true" />
+					</Button>
+				</div>
 			{:else}
 				<p class="text-center text-sm text-muted-foreground">
 					Retourne la carte pour voir la réponse.

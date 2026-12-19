@@ -11,18 +11,20 @@ couvre:
   - 'src/routes/(protected)/dashboard/student/marketplace/trade/**'
   - 'src/routes/api/chat/**'
   - 'supabase/migrations/*_realtime_*.sql'
+verifie: 2026-12-10
 ---
 
 # Temps réel (Supabase Realtime)
 
-> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
 Pousser vers le navigateur, sans rechargement : la présence des amis, les notifications, les
 succès débloqués, les messages du chat, l'échange de cartes entre deux élèves (troc) et le
-démineur multijoueur. Tout vit côté client (`src/lib/stores/*.svelte.ts`), jamais en SSR : chaque
-`init` / `createChannel` / `subscribe` sort tôt si `!browser`.
+démineur multijoueur. Tout vit côté client (`src/lib/stores/*.svelte.ts`), jamais en SSR : `init`
+et `subscribe` sortent tôt si `!browser`, `createChannel` lève une erreur (sauf `multiplayerStore`,
+sans garde, appelé seulement depuis une page).
 
 Données d'élèves mineurs : **un signal reçu d'un autre client n'est jamais affiché tel quel**. Le
 chat et le troc passent par des canaux **privés** et relisent la base (sous RLS) à chaque signal.
@@ -64,10 +66,11 @@ quand même. La liste fermée des tables publiées est gardée par
 ## Le registre : `supabaseRealtimeManager`
 
 Singleton qui tient une `Map<string, RealtimeChannel>` et la nature (privé / public) de chaque
-canal. Tous les stores passent par lui, sauf `multiplayerStore`.
+canal. Tous les stores à canal passent par lui, sauf `multiplayerStore` ; `presenceManager` n'a
+pas de canal.
 
 ```ts
-supabaseRealtimeManager.init(supabase, userId); // idempotent, appelé par chaque store
+supabaseRealtimeManager.init(supabase, userId); // appelé par les stores des notifications et des succès ; chat et troc comptent sur l'appel du layout
 const channel = supabaseRealtimeManager.createChannel(name, { private: true }); // ou sans option
 channel.on('broadcast', { event: 'new_message' }, handler);
 await supabase.realtime.setAuth(); // canal privé : jeton AVANT la jonction
@@ -81,8 +84,8 @@ await supabaseRealtimeManager.disconnect(); // tous les canaux
   ce canal a l'autre nature (privé contre public).
 - `subscribeChannel` enveloppe `channel.subscribe` dans une Promise : `SUBSCRIBED` → résolue ;
   `CLOSED`, `CHANNEL_ERROR` (avec la raison du serveur, ex. `Unauthorized…`), `TIMED_OUT` → rejetée.
-- `connectionStatus` (`$state` : `'connected' | 'disconnected' | 'connecting'`), lu via
-  `isConnected`.
+- `connectionStatus` (`$state` : `'connected' | 'disconnected' | 'connecting'`, remis à
+  `'connecting'` à chaque `init`), lu via `isConnected` — que n'utilise aucun code applicatif.
 
 ## Les canaux
 
@@ -93,11 +96,32 @@ await supabaseRealtimeManager.disconnect(); // tous les canaux
 | Chat           | `` `chat-${conversationId}` `` | **privé** | broadcast (signal) + postgres_changes `messages` |
 | Troc           | `` `trade:${tradeId}` ``       | **privé** | broadcast (signaux, chat éphémère, présence)     |
 | Match démineur | `` `match:${matchId}` ``       | public    | postgres_changes (canal direct)                  |
+| Grand Prix     | `` `grand-prix:${raceId}` ``   | **privé** | broadcast, émis par le serveur seul              |
+| Czar           | `` `czar:${battleId}` ``       | **privé** | broadcast, émis par le serveur seul              |
 
 Un canal privé n'est joint que si les policies de `realtime.messages` l'acceptent :
 `chat_realtime_participants_receive` / `_send` (participants de la conversation) et
 `trade_realtime_participants_receive` / `_send` (les deux élèves de l'échange). Un canal public
 n'interroge pas ces policies.
+
+Grand Prix (ADR 0051, 0052) : `grand_prix_realtime_receive` laisse **recevoir** le prof de la
+course et ses cavaliers ; **aucune** policy d'émission : seul le serveur (service_role) y annonce
+l'avancée des écuries, sans prénom ni réponse. Migration
+`supabase/migrations/20261210044659_grand_prix_base.sql`, tests
+`tests/integration/grand-prix-base.test.ts`. Le serveur diffuse par l'API REST de Realtime, clé
+service_role, **toujours** `private: true` (`src/lib/server/grand-prix/announce.ts`) ; annonces :
+`rider_joined` (écurie, nom de course, nombre de cavaliers), `started` (lignes d'arrivée),
+`strides` (foulées d'une écurie), `finished` (vainqueur, classement, arrêt par le prof),
+`abandoned`. Une annonce perdue ne casse rien : la course est en base. Deux écrans l'écoutent par
+`openRaceChannel` (`src/lib/grand-prix/race-channel.ts`, payloads validés par Zod) : le tableau du
+prof et la page du cavalier ; chacun relit l'état par l'API à la jonction et au retour au premier
+plan.
+
+Bataille contre le Czar (ADR 0056) : `czar_realtime_receive` laisse **recevoir** le prof de la
+bataille et ses inscrits ; **aucune** policy d'émission. Migration
+`supabase/migrations/20261213113628_czar_base.sql`, test `tests/integration/czar-base.test.ts`.
+Annonces (nombre d'inscrits, départ, PV restants, fin, signalements, jamais un identifiant
+d'élève) : PR 3 du chantier `boss`.
 
 ## Les stores
 
@@ -119,14 +143,19 @@ battement, marque l'utilisateur hors ligne).
 
 ### `notificationsRealtimeManager`
 
-INSERT / UPDATE sur `notifications`, filtre `user_id=eq.<moi>`. Sur INSERT, il n'utilise pas
-`payload.new` (brut, sans jointures) : il relance `notificationStore.fetchUnread()`. UPDATE : rien
-(l'optimiste est déjà appliqué). `startListening()` / `stopListening()`.
+INSERT sur `notifications`, **sans filtre** : une notification vise une liste d'utilisateurs, une
+classe, un rôle ou tout le monde (`target_*`), ce qu'un filtre `postgres_changes` ne sait pas
+tester ; la RLS de la table décide qui reçoit l'événement (chacun ne reçoit que ce qu'il peut lire,
+`tests/integration/realtime-notifications-client.test.ts`). Il n'utilise pas `payload.new` (brut,
+sans jointures) : il relance `notificationStore.fetchUnread()`. Les UPDATE ne sont pas écoutés
+(la lecture est déjà appliquée de façon optimiste). `startListening()` / `stopListening()`.
 
 ### `achievementsRealtimeManager`
 
 INSERT sur `student_achievements`, filtre `student_id=eq.<moi>`. Valide le payload
-(`isValidPayload`), puis `achievementsStore.showUnlockToast(...)` et `achievementsStore.clearCache()`.
+(`isValidPayload`), retrouve le succès (cache, sinon table `achievements`), puis
+`achievementsStore.showUnlockToast(...)` et `achievementsStore.clearCache()`. C'est le seul
+endroit qui affiche le toast « Succès débloqué ».
 
 ### `chatStore` — signal + relecture
 
@@ -134,10 +163,13 @@ INSERT sur `student_achievements`, filtre `student_id=eq.<moi>`. Valide le paylo
   **puis** broadcast `new_message` portant **l'identifiant seul** (`{ message: { id } }`).
 - **Réception** : `new_message` (broadcast) et INSERT `messages` (postgres_changes, filtre
   `conversation_id=eq.<id>`) mènent au même chemin, `refetchAndDisplayMessage` : relecture de la
-  ligne sous RLS. Zéro ligne (`PGRST116` : id inventé ou masqué) → rien d'affiché ; ligne d'une
-  autre conversation que celle du canal → ignorée. Un id déjà affiché ou en cours de relecture
-  n'est pas relu ; au plus `SIGNAL_REFETCH_LIMIT` = 20 relectures par 10 s et par conversation.
-- `message_reaction` : signal `{ messageId }` → `reloadReactions` relit `message_reactions`.
+  ligne sous RLS. Zéro ligne (`PGRST116` : id inventé ou masqué) → rien d'affiché. Pour le
+  signal broadcast seulement : ligne d'une autre conversation que celle du canal → ignorée ; un id
+  déjà affiché ou en cours de relecture n'est pas relu ; au plus `SIGNAL_REFETCH_LIMIT` = 20
+  relectures par 10 s et par conversation. Un INSERT `postgres_changes` est toujours relu, puis
+  remplace la ligne affichée de même id.
+- `message_reaction` : signal `{ messageId }` → si le message est affiché, `reloadReactions` relit
+  `message_reactions` (rafale regroupée, `REACTION_DEBOUNCE_MS` = 300 ms).
   `message_read` : aucun client ne l'émet ; le handler ne fait que journaliser.
 - Payloads validés par Zod (`broadcastMessagePayloadSchema`, `broadcastReactionPayloadSchema`,
   `broadcastReadReceiptPayloadSchema`) ; les champs en trop sont ignorés.
@@ -169,8 +201,9 @@ endroit ouvre `trade:<id>` ; `destroy()` le ferme.
 - `chat_message` : éphémère (rien en base) ; seul le texte est lu, l'auteur est l'autre élève de
   la ligne d'échange ; `CHAT_MESSAGE_LIMIT` = 20 par 10 s, `MAX_CHAT_MESSAGES` = 200 gardés.
 - `presence` : battement toutes les `PRESENCE_INTERVAL` = 30 s → `partnerOnline` (`$state`) ;
-  suspendu quand l'onglet est caché (`visibilitychange`), déconnexion après `IDLE_TIMEOUT`
-  (10 min d'inactivité).
+  suspendu quand l'onglet est caché (`visibilitychange`). Après `IDLE_TIMEOUT` (10 min
+  d'inactivité) : fenêtre d'avertissement et battement suspendu ; le canal n'est quitté que si
+  l'élève choisit « Quitter ».
 
 Ce que la base garantit sur l'échange (chaque élève n'écrit que sa moitié, participants figés) :
 [jeux-et-economie.md](jeux-et-economie.md#marché).
@@ -184,20 +217,28 @@ cycle de vie lié au match) : son en-tête l'explique, ne pas « corriger ». R�
 
 ## Branchements et cycle de vie
 
-- Notifications : `src/routes/(protected)/dashboard/+layout.svelte` — `onMount` → `init` +
-  `startListening` ; `$effect(() => () => stopListening())`.
+- Notifications : `src/routes/(protected)/dashboard/+layout.svelte` — un `$effect` exécuté une
+  fois (garde `hasInitialized`, profil présent) → `init` + `startListening` ;
+  `$effect(() => () => stopListening())`.
 - Présence amis : `src/routes/(protected)/dashboard/friends/+page.svelte` — `onMount` →
-  `presenceManager.init` (le suivi démarre dans `friendsManager.loadFriendships()`) ; nettoyage →
-  `stopPresenceTracking()`. Plus de bandeau « système de présence » (il ne reflétait que
-  l'abonnement retiré). `presenceManager` est aussi lu
-  par `ChatConversationList`, `NewChatDialog`, `StartFriendTradeModal`.
-- Succès : `src/lib/components/achievements/AchievementNotifications.svelte`.
-- Chat : `src/lib/components/chat/ChatWindow.svelte` et `ChatMessageList.svelte`.
+  `presenceManager.init` **puis** `friendsManager.loadFriendships()` (qui appelle
+  `startPresenceTracking`, sorti tôt si le gestionnaire n'est pas initialisé) ; sans ami accepté,
+  aucun battement de cœur.
+  Nettoyage → `stopPresenceTracking()`, qui vide la carte. `presenceManager` est aussi lu par
+  `ChatConversationList`, `NewChatDialog`, `StartFriendTradeModal` : hors de la page Amis, ils
+  affichent toujours « hors ligne ».
+- Succès : `src/lib/components/achievements/AchievementNotifications.svelte`, monté par
+  `src/routes/(protected)/dashboard/+layout.svelte` pour les **élèves** seulement : `init` +
+  `startListening` au montage, `stopListening` au démontage.
+- Chat : `src/lib/components/chat/ChatWindow.svelte` et `ChatMessageList.svelte`. Le canal
+  `chat-<id>` est quitté en changeant de conversation (`setActiveConversation`) et au démontage
+  de `ChatWindow` (`chatStore.cleanup()`, qui remet l'état à zéro **avant** d'attendre la
+  fermeture des canaux : une fenêtre remontée aussitôt peut réinitialiser le store).
 
 ## Invariants
 
-1. **Toujours nettoyer** au démontage (`$effect(() => () => …)`) : un canal oublié fuit et coûte
-   du quota.
+1. **Toujours nettoyer** au démontage (retour d'`onMount`, `onDestroy` ou `$effect(() => () => …)`) :
+   un canal oublié fuit et coûte du quota.
 2. **Un signal reçu n'est pas une donnée** : tout ce qui vient d'un autre client est validé par
    Zod et, quand une source existe en base, relu sous RLS. Jamais afficher l'expéditeur ou le
    contenu d'un payload.
@@ -215,9 +256,13 @@ cycle de vie lié au match) : son en-tête l'explique, ne pas « corriger ». R�
 - Unitaires : `src/lib/stores/__tests__/` — `supabaseRealtime.svelte.test.ts`,
   `presence.svelte.test.ts`, `achievementsRealtime.test.ts`, `chat.svelte.test.ts`,
   `chat-canal-prive.svelte.test.ts`, `trade-canal-prive.svelte.test.ts`.
+- Composants : `src/lib/components/chat/__tests__/ChatWindow.svelte.test.ts` (canaux fermés au
+  démontage), `src/routes/(protected)/dashboard/friends/__tests__/page.svelte.test.ts` (suivi de
+  présence dès la première visite).
 - Intégration (Supabase local) : `tests/integration/realtime-chat-prive.test.ts`,
   `realtime-chat-client-prive.test.ts`, `realtime-trade-prive.test.ts`,
-  `realtime-trade-client-prive.test.ts`, `realtime-publication.test.ts`. Le refus d'un
+  `realtime-trade-client-prive.test.ts`, `realtime-publication.test.ts`,
+  `realtime-notifications-client.test.ts` (un élève non visé ne reçoit pas la notification). Le refus d'un
   non-participant est ce qui prouve qu'un canal est privé (un canal public livre aussi entre
   participants).
 
@@ -236,7 +281,9 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - Les canaux `match:<id>`, notifications et succès restent publics : ils ne portent que
   des `postgres_changes`, filtrés par la RLS des tables (mesuré le 2026-11-03 : un intrus qui
   rejoint le canal ne reçoit que ce qu'il pourrait déjà lire ; décision de David, écart T2 : pas de
-  passage en privé). **Garde** : `src/lib/stores/__tests__/canaux-publics-garde.test.ts` échoue
+  passage en privé). Sauf un DELETE : ni la RLS ni le filtre ne s'y appliquent, la clé primaire
+  part à tout abonné de la table — un `id` opaque, ou `(match_id, player_id)` pour
+  `minesweeper_multiplayer_game_state` (`20260914140000_republish_realtime_tables.sql`). **Garde** : `src/lib/stores/__tests__/canaux-publics-garde.test.ts` échoue
   si un fichier qui ouvre un canal public utilise `broadcast`, `presence`, `.track()` ou
   `.send()` ; ce canal doit alors passer en privé.
 - Un canal privé déjà joint le reste jusqu'à la reconnexion ou au rafraîchissement du JWT (~1 h).

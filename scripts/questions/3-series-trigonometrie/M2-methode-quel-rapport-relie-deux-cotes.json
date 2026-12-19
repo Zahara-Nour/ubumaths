@@ -1,0 +1,180 @@
+{
+	"id": "999d2751-d7be-42c0-bd1c-b727b942bf6d",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-061"
+	},
+	"title": "Méthode : quel rapport relie ces deux côtés ?",
+	"description": "Choisir le rapport qui relie deux côtés à un angle : cosinus, sinus ou tangente (piège : Pythagore)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Les longueurs $AB$ et $BC$ sont reliées à l'angle $\\widehat{ABC}$ par :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```choix\n- le cosinus de $\\widehat{ABC}$\n- le sinus de $\\widehat{ABC}$\n- la tangente de $\\widehat{ABC}$\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AB]$ est le côté adjacent à $\\widehat{ABC}$ et $[BC]$ l'hypoténuse : c'est $\\textcolor{{{color:primary.0}}}{\\cos\\widehat{ABC}=\\dfrac{AB}{BC}}$.",
+					"Le sinus utiliserait le côté opposé $[AC]$ ; la tangente n'utilise pas l'hypoténuse ; Pythagore relie les trois côtés, sans angle."
+				]
+			},
+			"hint": "Pour chaque côté, demande-toi : hypoténuse, adjacent ou opposé à l'angle $\\widehat{ABC}$ ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Les longueurs $AC$ et $BC$ sont reliées à l'angle $\\widehat{ABC}$ par :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```choix\n- le sinus de $\\widehat{ABC}$\n- le cosinus de $\\widehat{ABC}$\n- la tangente de $\\widehat{ABC}$\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est le côté opposé à $\\widehat{ABC}$ et $[BC]$ l'hypoténuse : c'est $\\textcolor{{{color:primary.0}}}{\\sin\\widehat{ABC}=\\dfrac{AC}{BC}}$.",
+					"Le cosinus utiliserait le côté adjacent $[AB]$ ; la tangente n'utilise pas l'hypoténuse ; Pythagore relie les trois côtés, sans angle."
+				]
+			},
+			"hint": "Pour chaque côté, demande-toi : hypoténuse, adjacent ou opposé à l'angle $\\widehat{ABC}$ ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Les longueurs $AB$ et $AC$ sont reliées à l'angle $\\widehat{ABC}$ par :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```choix\n- la tangente de $\\widehat{ABC}$\n- le cosinus de $\\widehat{ABC}$\n- le sinus de $\\widehat{ABC}$\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AC]$ est le côté opposé à $\\widehat{ABC}$ et $[AB]$ le côté adjacent : c'est $\\textcolor{{{color:primary.0}}}{\\tan\\widehat{ABC}=\\dfrac{AC}{AB}}$.",
+					"Le cosinus et le sinus utilisent l'hypoténuse $[BC]$ ; Pythagore relie les trois côtés, sans angle."
+				]
+			},
+			"hint": "Pour chaque côté, demande-toi : hypoténuse, adjacent ou opposé à l'angle $\\widehat{ABC}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "adjacent et hypoténuse : cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tangente",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "opposé et hypoténuse : sinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tangente",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "opposé et adjacent : tangente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

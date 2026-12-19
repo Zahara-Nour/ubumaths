@@ -1,0 +1,34 @@
+{
+	"id": "7dfd22d7-d253-4ad1-b152-e7d39b98e1b8",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-345"
+	},
+	"title": "Cours : sens de variation d'une fonction",
+	"description": "Carte de cours : croissante, décroissante (pour tous a < b), monotone, tableau de variations (flèches, images aux bornes et aux changements de sens)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifie « $f$ est croissante sur l'intervalle $I$ » ? Et « décroissante » ? Que résume un tableau de variations ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est **croissante** sur $I$ si, pour tous nombres $a$ et $b$ de $I$ : $\\textcolor{{{color:primary.0}}}{a<b\\Rightarrow f(a)\\leqslant f(b)}$. Sa courbe $\\textcolor{{{color:primary.0}}}{\\text{monte}}$ quand on la parcourt de gauche à droite.",
+					"$f$ est **décroissante** sur $I$ si, pour tous $a<b$ de $I$, $\\textcolor{{{color:primary.0}}}{f(a)\\geqslant f(b)}$ : sa courbe descend.",
+					"$f$ est **monotone** sur $I$ si elle est croissante sur tout $I$, ou décroissante sur tout $I$.",
+					"Le **tableau de variations** résume tout : une flèche par intervalle (vers le haut : croissante ; vers le bas : décroissante), avec les images aux bornes et aux changements de sens."
+				]
+			},
+			"hint": "Pense à la courbe parcourue de gauche à droite : que fait-elle quand f est croissante ?"
+		}
+	],
+	"testSpecs": []
+}

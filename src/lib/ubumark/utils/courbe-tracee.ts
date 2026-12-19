@@ -4,7 +4,7 @@
  *
  * L'élève trace la courbe d'une fonction dans un bloc ```courbe
  * (`tracer: courbe y = x^2 - 1 sur [-3 ; 3]`, outil 60, chantier
- * `docs/wip/outil-courbe-gestes-progress.md`) en posant ses points sur les nœuds de
+ * `docs/archive/wip/outil-courbe-gestes-progress.md`) en posant ses points sur les nœuds de
  * la grille ; ils se relient de gauche à droite par une ligne brisée. Un point par
  * abscisse : poser un point sur la verticale d'un autre le remplace.
  *

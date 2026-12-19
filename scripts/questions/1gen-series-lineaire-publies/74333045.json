@@ -1,0 +1,228 @@
+{
+	"id": "74333045-1969-4a61-85d2-6627e2956f3b",
+	"title": "Cours : formule du terme général d'une suite arithmétique",
+	"description": "Compléter uₙ = u₀ + nr, uₙ = u₁ + (n − 1)r, uₙ = uₚ + (n − p)r",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "nr",
+					"expectedErrors": [
+						{
+							"answer": "(n-1)r",
+							"message": "De $u_0$ à $u_n$, on ajoute $n$ fois la raison, pas $n - 1$ fois.",
+							"label": "n − 1 fois la raison"
+						},
+						{
+							"answer": "n+r",
+							"message": "On ajoute $n$ fois la raison : c'est un produit, pas une somme.",
+							"label": "Somme au lieu du produit"
+						},
+						{
+							"answer": "r",
+							"message": "Tu n'as ajouté la raison qu'une fois : de $u_0$ à $u_n$, on l'ajoute $n$ fois.",
+							"label": "Une seule raison"
+						}
+					]
+				}
+			],
+			"statement": "$(u_n)$ est une suite arithmétique de raison $r$. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_0+?$",
+			"variables": [],
+			"correction": {
+				"steps": ["De $u_0$ à $u_n$, on ajoute $n$ fois la raison : $u_n=u_0+nr$."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "(n-1)r",
+					"expectedErrors": [
+						{
+							"answer": "nr",
+							"message": "De $u_1$ à $u_n$, on ajoute $n - 1$ fois la raison, pas $n$ fois.",
+							"label": "n fois la raison"
+						},
+						{
+							"answer": "(n+1)r",
+							"message": "Tu as ajouté la raison $n + 1$ fois : de $u_1$ à $u_n$, il y a $n - 1$ pas.",
+							"label": "n + 1 fois la raison"
+						},
+						{
+							"answer": "r",
+							"message": "Tu n'as ajouté la raison qu'une fois : de $u_1$ à $u_n$, on l'ajoute $n - 1$ fois.",
+							"label": "Une seule raison"
+						}
+					]
+				}
+			],
+			"statement": "$(u_n)$ est une suite arithmétique de raison $r$. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_1+?$",
+			"variables": [],
+			"correction": {
+				"steps": ["De $u_1$ à $u_n$, on ajoute $n-1$ fois la raison : $u_n=u_1+(n-1)r$."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "(n-p)r"
+				}
+			],
+			"statement": "$(u_n)$ est une suite arithmétique de raison $r$, et $p$ un entier naturel. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_p+?$",
+			"variables": [],
+			"correction": {
+				"steps": ["De $u_p$ à $u_n$, on ajoute $n-p$ fois la raison : $u_n=u_p+(n-p)r$."]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["nr"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "nr",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["rn"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "rn",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(n-1)r"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : (n−1)r",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["r"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : r",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(n-1)r"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "(n−1)r",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["nr"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : nr",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(n-p)r"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "(n−p)r",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["nr"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : nr",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : (n − 1)r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(n-1)r"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_0$ à $u_n$, on ajoute $n$ fois la raison, pas $n - 1$ fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n+r"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $n$ fois la raison : c'est un produit, pas une somme."
+			}
+		},
+		{
+			"description": "Erreur prévue : r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["r"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as ajouté la raison qu'une fois : de $u_0$ à $u_n$, on l'ajoute $n$ fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : nr",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["nr"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_1$ à $u_n$, on ajoute $n - 1$ fois la raison, pas $n$ fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : (n + 1)r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(n+1)r"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la raison $n + 1$ fois : de $u_1$ à $u_n$, il y a $n - 1$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["r"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as ajouté la raison qu'une fois : de $u_1$ à $u_n$, on l'ajoute $n - 1$ fois."
+			}
+		}
+	]
+}

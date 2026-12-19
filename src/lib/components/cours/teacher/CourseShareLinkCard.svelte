@@ -13,7 +13,7 @@
 	@module components/cours/teacher/CourseShareLinkCard
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';

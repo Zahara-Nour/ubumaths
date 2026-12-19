@@ -1,0 +1,223 @@
+{
+	"migration": "supabase/migrations/20261214191514_questions_6e_series_pourcentages_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9c28439b-9a44-4c0f-862a-d5b3509b235a",
+			"title": "Cours : prendre une fraction d'un nombre",
+			"fichier": "C1-cours-carte-fraction-d-un-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["6-131"]
+		},
+		{
+			"id": "3dc30826-39dd-441b-a9c3-f10896fea638",
+			"title": "Vrai ou faux : écritures d'un nombre",
+			"fichier": "C10-cours-vrai-faux-ecritures.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "f68cfe27-6a0d-4c01-bd5a-28deeecc3cea",
+			"title": "Cours : appliquer un pourcentage",
+			"fichier": "C11-cours-carte-appliquer-un-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-141"]
+		},
+		{
+			"id": "e862989b-eb2b-4976-bf19-e9d17d2c8ac7",
+			"title": "Vrai ou faux : appliquer un pourcentage",
+			"fichier": "C12-cours-vrai-faux-appliquer-un-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-141"]
+		},
+		{
+			"id": "278487f5-2652-4876-befd-d6441c8eb6cf",
+			"title": "Cours : exprimer une proportion en pourcentage",
+			"fichier": "C13-cours-carte-proportion-en-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-140"]
+		},
+		{
+			"id": "f6b91980-c64d-4d04-99f5-bdd89d68e5a6",
+			"title": "Vrai ou faux : proportion et pourcentage",
+			"fichier": "C14-cours-vrai-faux-proportion.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-140"]
+		},
+		{
+			"id": "b7b0cfb6-4916-48cb-a94f-bdb431d71cd6",
+			"title": "Vrai ou faux : la fraction d'un nombre",
+			"fichier": "C2-cours-vrai-faux-fraction-d-un-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["6-131"]
+		},
+		{
+			"id": "54d8f5a0-d535-4860-8896-587c358fb019",
+			"title": "Cours : multiplier une fraction par un entier",
+			"fichier": "C3-cours-carte-fraction-fois-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-136"]
+		},
+		{
+			"id": "0473bd3d-21e2-4ec2-96b5-1a129a816ecf",
+			"title": "Vrai ou faux : multiplier une fraction par un entier",
+			"fichier": "C4-cours-vrai-faux-fraction-fois-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-136"]
+		},
+		{
+			"id": "eff1e5f7-a9cd-4366-8fac-30d796247756",
+			"title": "Cours : additionner et soustraire des fractions",
+			"fichier": "C5-cours-carte-additionner-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["6-135"]
+		},
+		{
+			"id": "ec3a7e7d-2461-41df-9472-72b0b2b1b4ef",
+			"title": "Vrai ou faux : additionner et soustraire des fractions",
+			"fichier": "C6-cours-vrai-faux-additionner-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["6-135"]
+		},
+		{
+			"id": "52b7b516-54cc-423f-b73b-620a6f25787e",
+			"title": "Cours : un pourcentage",
+			"fichier": "C7-cours-carte-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "définition",
+			"points": ["6-105"]
+		},
+		{
+			"id": "a7e84152-c85f-4a71-be8b-132035dc5ba5",
+			"title": "Vrai ou faux : le sens d'un pourcentage",
+			"fichier": "C8-cours-vrai-faux-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "définition",
+			"points": ["6-105"]
+		},
+		{
+			"id": "2dabb7ca-58a9-47b7-9db2-66829c5854da",
+			"title": "Cours : écriture à virgule, fraction, pourcentage",
+			"fichier": "C9-cours-carte-ecritures-d-un-nombre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "d8ee2108-7e0b-432a-a090-947a1df71398",
+			"title": "Méthode : calculer une fraction d'un nombre de tête",
+			"fichier": "M1-methode-fraction-d-un-nombre-de-tete.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["6-131"]
+		},
+		{
+			"id": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+			"title": "Méthode : exprimer une proportion en pourcentage",
+			"fichier": "M10-methode-proportion-en-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-140"]
+		},
+		{
+			"id": "2c122b51-7806-476c-be83-95b064bfd918",
+			"title": "Méthode : une fraction d'un nombre qui n'est pas un multiple du dénominateur",
+			"fichier": "M2-methode-fraction-d-un-nombre-non-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["6-131"]
+		},
+		{
+			"id": "ed1681f3-0b77-45a5-b3c0-a6c0700411d0",
+			"title": "Méthode : additionner ou soustraire des fractions de dénominateurs différents",
+			"fichier": "M3-methode-meme-denominateur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["6-135"]
+		},
+		{
+			"id": "fabab9f8-943e-4be3-bdcc-bd5f5176fa12",
+			"title": "Méthode : soustraire une fraction d'un entier",
+			"fichier": "M4-methode-entier-moins-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["6-205"]
+		},
+		{
+			"id": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+			"title": "Méthode : quel calcul pour un problème de fractions",
+			"fichier": "M5-methode-quel-calcul-probleme.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["6-137"]
+		},
+		{
+			"id": "8a1aa881-6500-4a57-b3e7-5e1c053356f2",
+			"title": "Méthode : quel énoncé pour un calcul de fractions",
+			"fichier": "M6-methode-quel-enonce-pour-un-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": null,
+			"points": ["6-138"]
+		},
+		{
+			"id": "32913db8-4d0f-4368-8c59-f300339c1967",
+			"title": "Méthode : écrire une fraction en pourcentage",
+			"fichier": "M7-methode-fraction-en-pourcentage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "0a69cccf-67b1-4038-ad66-543595320645",
+			"title": "Méthode : écrire un nombre décimal en pourcentage",
+			"fichier": "M8-methode-decimal-en-pourcentage.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "forme fractionnaire",
+			"points": ["6-106"]
+		},
+		{
+			"id": "da43d9e0-9e55-4661-a65d-9b30ecbf66e2",
+			"title": "Méthode : calculer un pourcentage usuel de tête",
+			"fichier": "M9-methode-pourcentage-de-tete.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["6-141"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -20,7 +20,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, type ExpectedResult } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import { questionTemplateSchema, requiredFormSchema } from '../template-schema';
 import { judgeRequiredForm, requiredFormVerdict } from '../required-form-validator';
@@ -47,7 +47,7 @@ function generate(t: QuestionTemplate, seed = 1): QuestionInstance {
 }
 
 const answer = (values: string[]) => ({ values, latex: values });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 const PERMISES = generate(template([{ expectedAnswer: '84', requiredForm: 'primeFactors' }]));
@@ -172,7 +172,7 @@ describe('facteurs premiers : correcteur', () => {
 			status: 'correct',
 			feedback: undefined
 		});
-		const r = buildExpectedResult(EXIGEES, answer(['2^{2}\\times3\\times7']));
+		const r = buildSimpleCorrection(EXIGEES, answer(['2^{2}\\times3\\times7']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -188,7 +188,7 @@ describe('facteurs premiers : correcteur', () => {
 			status: 'bad_form',
 			feedback: '$4$ et $21$ ne sont pas des nombres premiers.'
 		});
-		expect(remarks(buildExpectedResult(PERMISES, answer(['4\\times21'])))).toEqual([
+		expect(remarks(buildSimpleCorrection(PERMISES, answer(['4\\times21'])))).toEqual([
 			'$4$ et $21$ ne sont pas des nombres premiers.'
 		]);
 	});
@@ -202,7 +202,7 @@ describe('facteurs premiers : correcteur', () => {
 	});
 
 	it('facteur oublié (2 × 3 × 7 = 42) → faux, pas un message de forme', () => {
-		const r = buildExpectedResult(PERMISES, answer(['2\\times3\\times7']));
+		const r = buildSimpleCorrection(PERMISES, answer(['2\\times3\\times7']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).not.toContain(
 			'La réponse doit être écrite comme un produit de facteurs premiers.'
@@ -220,7 +220,7 @@ describe('facteurs premiers : correcteur', () => {
 				}
 			])
 		);
-		expect(remarks(buildExpectedResult(instance, answer(['4\\times21'])))).toEqual([message]);
+		expect(remarks(buildSimpleCorrection(instance, answer(['4\\times21'])))).toEqual([message]);
 	});
 
 	it('réponse attendue écrite décomposée (2² × 3 × 7) : même comportement', () => {
@@ -249,7 +249,7 @@ describe('facteurs premiers : correcteur', () => {
 			)
 		);
 		const values = ['4\\times21', '2\\times2\\times3\\times5'];
-		const r = buildExpectedResult(instance, answer(values));
+		const r = buildSimpleCorrection(instance, answer(values));
 		expect(remarks(r)).toEqual([
 			'$4$ et $21$ ne sont pas des nombres premiers.',
 			'Regroupe les facteurs égaux en puissance : $2^{2} \\times 3 \\times 5$.'

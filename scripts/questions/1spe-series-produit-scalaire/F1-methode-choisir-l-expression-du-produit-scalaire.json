@@ -1,0 +1,229 @@
+{
+	"id": "99cc647a-0d0c-4f85-9f20-dff3f81955f0",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-321"
+	},
+	"title": "Méthode : choisir l'expression du produit scalaire",
+	"description": "Choix de la démarche, sans calcul : pied de hauteur → projection ; coordonnées → xx' + yy' ; deux normes et l'angle → cosinus ; trois côtés → normes.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, $H$ est le pied de la hauteur issue de $C$ ; on connaît $AB$ et $AH$. On veut $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$. Quelle expression du produit scalaire est la plus directe ?\n\n```choix\n- la projection orthogonale\n- les coordonnées : $xx'+yy'$\n- les normes et l'angle : $\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$\n- les normes seules : $\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $C$ sur $(AB)$ est connu : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$, donc $\\pm AB\\times AH$."
+				]
+			},
+			"hint": "Un pied de hauteur est un projeté orthogonal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît $A(2\\,;-1)$, $B(5\\,;3)$ et $C(-1\\,;4)$. On veut $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$. Quelle expression du produit scalaire est la plus directe ?\n\n```choix\n- les coordonnées : $xx'+yy'$\n- la projection orthogonale\n- les normes et l'angle : $\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$\n- les normes seules : $\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées des points donnent celles de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : on calcule $xx'+yy'$."
+				]
+			},
+			"hint": "Quelles données a-t-on : des longueurs, un angle, des coordonnées ?"
+		},
+		{
+			"statement": "On sait que $\\lVert \\vec{u}\\rVert=4$, $\\lVert \\vec{v}\\rVert=3$ et que l'angle $\\left(\\vec{u},\\vec{v}\\right)$ mesure $60^\\circ$. On veut $\\vec{u}\\cdot\\vec{v}$. Quelle expression du produit scalaire est la plus directe ?\n\n```choix\n- les normes et l'angle : $\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$\n- la projection orthogonale\n- les coordonnées : $xx'+yy'$\n- les normes seules : $\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux normes et l'angle qu'ils forment : $\\vec{u}\\cdot\\vec{v}=4\\times3\\times\\cos60^\\circ$."
+				]
+			},
+			"hint": "On connaît un angle : quelle formule l'utilise ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, on connaît seulement $AB=5$, $AC=7$ et $BC=6$. On veut $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$. Quelle expression du produit scalaire est la plus directe ?\n\n```choix\n- les normes seules : $\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$\n- la projection orthogonale\n- les coordonnées : $xx'+yy'$\n- les normes et l'angle : $\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne connaît que les longueurs des trois côtés : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{1}{2}\\left(AB^2+AC^2-BC^2\\right)$."
+				]
+			},
+			"hint": "On n'a ni angle, ni projeté, ni coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

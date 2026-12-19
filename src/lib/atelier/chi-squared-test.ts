@@ -1,7 +1,7 @@
 /**
  * Atelier — les tests du khi-deux de `.test` : adéquation et indépendance
  *
- * Chantier lois-post-bac, PR L2e (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * Chantier lois-post-bac, PR L2e (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`
  * § 1 et § 4). Trois écritures :
  *
  * - `.test adéquation ; L ; X` : les valeurs de la liste L, rangées dans les
@@ -34,12 +34,14 @@ import {
 } from '#lib/statistics/hypothesis-tests.ts';
 import { binomialMassFloat, binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { poissonMass, poissonTails } from '#lib/statistics/poisson.ts';
+import { hypergeometricDistribution, hypergeometricTable } from '#lib/statistics/hypergeometric.ts';
 import { Fraction } from '#lib/statistics/fraction.ts';
 import { formatStatNumber } from '#lib/statistics/format.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import type { LawData } from '#lib/ubumark/types/stat-chart.ts';
 import type { ChiSquaredCell, ChiSquaredTableScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { buildMosaicScene, type MosaicScene } from '#lib/ubumark/utils/mosaic-scene.ts';
 
 // =============================================================================
 // Types
@@ -57,6 +59,8 @@ export interface ChiSquaredWritten {
 	readonly quantities: string;
 	readonly result: ChiSquaredTestResult;
 	readonly table: ChiSquaredTableScene;
+	/** Indépendance (L2f) : la mosaïque du tableau croisé ; absente en adéquation */
+	readonly mosaic?: MosaicScene | null;
 }
 
 /** Une loi discrète prête pour l'adéquation : ses classes et leurs probabilités */
@@ -276,6 +280,19 @@ function discreteLawOf(variable: string, law: LawData, top: number): DiscreteLaw
 			tailFrom: (k) => poissonTails(lambda, k - 1).upper
 		};
 	}
+	if (law.hypergeometric != null) {
+		// L4b-H : une loi finie, ses probabilités exactes (N au plus 1 000)
+		const { population, successes, draws } = law.hypergeometric;
+		const table = hypergeometricTable(hypergeometricDistribution(population, successes, draws));
+		if (table.values.length > MAX_CLASSES) {
+			return `${variable} prend plus de ${MAX_CLASSES} valeurs : ce n’est plus un khi-deux qu’on lit. Regroupe les valeurs en classes.`;
+		}
+		return {
+			values: table.values.map((value) => value.toNumber()),
+			probabilities: table.probabilities.map((p) => p.toNumber()),
+			tailFrom: null
+		};
+	}
 	if (law.uniform !== null) {
 		// Borné avant de lister les valeurs (revue : U(1 ; 10⁹))
 		if (law.uniform.b - law.uniform.a + 1 > MAX_CLASSES) {
@@ -285,7 +302,7 @@ function discreteLawOf(variable: string, law: LawData, top: number): DiscreteLaw
 		return { values, probabilities: values.map(() => 1 / values.length), tailFrom: null };
 	}
 	if (law.density !== null) {
-		return `${variable} suit une loi à densité : l’adéquation se teste ici à une loi discrète (tableau, uniforme, binomiale, géométrique, Poisson).`;
+		return `${variable} suit une loi à densité : l’adéquation se teste ici à une loi discrète (tableau, uniforme, binomiale, hypergéométrique, géométrique, Poisson).`;
 	}
 	if (law.values.length === 0 || law.probabilities.some((p) => p === null)) {
 		return `La loi de ${variable} n’est pas entièrement connue : l’adéquation demande toutes ses probabilités.`;
@@ -597,6 +614,13 @@ export function independenceCommand(
 			legend:
 				'Dans chaque case : l’effectif observé, l’effectif attendu sous H₀ (entre parenthèses) et la contribution (O − E)²/E.',
 			note: result.smallExpected.length > 0 ? SMALL_NOTE : null
-		}
+		},
+		mosaic: buildMosaicScene({
+			rowsName: rows.name,
+			columnsName: columns.name,
+			rowLabels: cross.rowLabels,
+			columnLabels: cross.columnLabels,
+			cells: cross.cells
+		})
 	};
 }

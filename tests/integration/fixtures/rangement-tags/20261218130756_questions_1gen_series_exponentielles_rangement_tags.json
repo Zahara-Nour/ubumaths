@@ -1,0 +1,106 @@
+{
+	"migration": "supabase/migrations/20261218130756_questions_1gen_series_exponentielles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7f919ccc-bd47-4d1d-b813-9c5455686512",
+			"title": "Cours : la fonction x ↦ aˣ, vrai ou faux",
+			"fichier": "C1-cours-la-fonction-x-a-puissance-x-vrai-ou-faux.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-033"]
+		},
+		{
+			"id": "60daa561-ac1b-49ca-a49f-bb455ba27989",
+			"title": "Cours : sens de variation et courbe de x ↦ aˣ",
+			"fichier": "C2-cours-sens-de-variation-et-courbe-de-x-a-puissance-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-034"]
+		},
+		{
+			"id": "39a4089d-b767-4e97-be87-3efee934c20b",
+			"title": "Cours : l'exposant 1/n, vrai ou faux",
+			"fichier": "C3-cours-l-exposant-1-sur-n-vrai-ou-faux.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-036"]
+		},
+		{
+			"id": "62b31d20-b166-45ec-a4c9-b022307fa12a",
+			"title": "Cours : taux d'évolution moyen, vrai ou faux",
+			"fichier": "C4-cours-taux-d-evolution-moyen-vrai-ou-faux.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "taux d'évolution moyen",
+			"points": ["1GEN-037"]
+		},
+		{
+			"id": "0f0ecaf9-2ae3-4ac9-af9b-4f1acd0e3b59",
+			"title": "Cours : croissance exponentielle, discret ou continu",
+			"fichier": "C5-cours-croissance-exponentielle-discret-ou-continu.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "ad60c921-81b1-44d5-9f53-0bc4b6a5ecac",
+			"title": "Carte : la fonction x ↦ aˣ (1re G)",
+			"fichier": "K1-carte-la-fonction-x-a-puissance-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-032"]
+		},
+		{
+			"id": "67cb7665-bbc1-47d0-a47d-f335281a8306",
+			"title": "Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ?",
+			"fichier": "M1-methode-quelle-regle-pour-une-seule-puissance-exposants-reels.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-033"]
+		},
+		{
+			"id": "0105b434-4680-4eef-9185-e19774863bd6",
+			"title": "Méthode : que lire sur la courbe de x ↦ aˣ ?",
+			"fichier": "M2-methode-que-lire-sur-la-courbe-de-x-a-puissance-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "fonctions x ↦ aˣ",
+			"points": ["1GEN-059"]
+		},
+		{
+			"id": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+			"title": "Méthode : quel calcul pour un taux d'évolution moyen ?",
+			"fichier": "M3-methode-quel-calcul-pour-un-taux-d-evolution-moyen.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "taux d'évolution moyen",
+			"points": ["1GEN-040"]
+		},
+		{
+			"id": "bfbe4db5-2bdc-4f5d-aacb-dc113cce0362",
+			"title": "Méthode : suite géométrique ou fonction x ↦ k × aˣ ?",
+			"fichier": "M4-methode-suite-geometrique-ou-fonction-k-a-puissance-x.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-038"]
+		},
+		{
+			"id": "34a48107-64c2-49a5-9880-dd4030852c54",
+			"title": "Méthode : seuil sur la courbe d'une fonction exponentielle (étapes)",
+			"fichier": "M5-methode-seuil-sur-la-courbe-d-une-fonction-exponentielle-etapes.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-060"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,193 @@
+{
+	"id": "6fa04745-58c9-4755-bf4e-ffb7e75beb51",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-473"
+	},
+	"title": "Cours : sens de variation, vrai ou faux",
+	"description": "Vrai ou faux : f croissante donne f(1) ⩽ f(4), deux valeurs ne suffisent pas, flèche vers le bas ≠ négative, croissante sur deux intervalles accolés, un tableau de valeurs ne prouve rien",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si $f$ est croissante sur $[0\\,;5]$, alors $f(1)\\leqslant f(4)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1$ et $4$ sont dans $[0\\,;5]$, avec $1<4$ : comme $f$ y est croissante, $\\textcolor{{{color:primary.0}}}{f(1)\\leqslant f(4)}$."
+				]
+			},
+			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
+		},
+		{
+			"statement": "Vrai ou faux : si $f(0)<f(3)$, alors $f$ est croissante sur $[0\\,;3]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux valeurs $\\textcolor{{{color:primary.0}}}{\\text{ne suffisent pas}}$ : $f$ peut descendre puis remonter entre $0$ et $3$.",
+					"La définition demande $f(a)\\leqslant f(b)$ pour **tous** $a<b$ de l'intervalle."
+				]
+			},
+			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
+		},
+		{
+			"statement": "Vrai ou faux : dans un tableau de variations, une flèche vers le bas signifie que $f$ est négative.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une flèche vers le bas signifie que $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : ses valeurs diminuent, mais elles peuvent rester positives (de $10$ à $3$, par exemple)."
+				]
+			},
+			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
+		},
+		{
+			"statement": "Vrai ou faux : une fonction croissante sur $[0\\,;2]$ et sur $[2\\,;5]$ est croissante sur $[0\\,;5]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La courbe monte jusqu'en $2$, puis continue de monter à partir de $2$ : elle $\\textcolor{{{color:primary.0}}}{\\text{monte sur tout}}$ $[0\\,;5]$."
+				]
+			},
+			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
+		},
+		{
+			"statement": "Vrai ou faux : un tableau de valeurs obtenu avec la calculatrice prouve le sens de variation d'une fonction.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un tableau ne donne que quelques valeurs : il permet de $\\textcolor{{{color:primary.0}}}{\\text{conjecturer}}$ le sens de variation, pas de le prouver.",
+					"Entre deux lignes du tableau, la fonction peut changer de sens."
+				]
+			},
+			"hint": "Reviens à la définition : « pour tous a < b de l'intervalle ». Deux valeurs suffisent-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

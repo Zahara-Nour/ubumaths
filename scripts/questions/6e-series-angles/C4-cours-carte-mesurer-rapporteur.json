@@ -1,0 +1,34 @@
+{
+	"id": "ec819477-f013-4f93-852b-d3df840812d9",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles > mesure en degrés",
+		"point": "6-169"
+	},
+	"title": "Cours : mesurer un angle au rapporteur",
+	"description": "Carte de cours : le degré, placer le rapporteur (centre sur le sommet, 0 sur un côté), lire sur la bonne graduation, estimer d'abord",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment mesure-t-on l'angle $\\widehat{AOB}$ avec un rapporteur ?\n\n```figure\nfenetre: -1 ; 7 ; -1.2 ; 4.6\ngrille: non\ndescription: Un angle AOB de sommet O qui mesure 50 degrés, marqué par un arc.\n---\nO = point(0, 0, etiquette=\"bas\")\nA = point(6, 0, etiquette=\"bas\")\nB = point(O, longueur=5.5, angle=50, etiquette=\"haut\")\ndemidroite(O, A)\ndemidroite(O, B)\nangle(A, O, B, couleur=\"rouge\", arcRadiusPx=40)\nT = point(O, longueur=1.7, angle=25, visible=faux)\ntexte(T, \"50°\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un angle se mesure en **degrés** ($^\\circ$) avec un **rapporteur** : l'angle droit mesure $90^\\circ$, l'angle plat $180^\\circ$.",
+					"On place le **centre** du rapporteur sur le **sommet** $O$ et un $0$ sur le côté $[OA)$. On lit où passe l'autre côté **sur la graduation qui part de ce $0$** : ici $\\textcolor{{{color:primary.0}}}{50^\\circ}$.",
+					"Un rapporteur a deux graduations : on **estime d'abord** (aigu ou obtus ?) pour ne pas lire $130^\\circ$ au lieu de $50^\\circ$.",
+					"La mesure d'un angle ne dépend pas de la longueur de ses côtés."
+				]
+			},
+			"hint": "Où place-t-on le centre du rapporteur ? Et le $0$ ?"
+		}
+	],
+	"testSpecs": []
+}

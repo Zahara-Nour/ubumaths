@@ -77,6 +77,7 @@ describe('la visibilité élève ne dépend pas de l’horloge de Node', () => {
 	let eleveId: string;
 	let eleve: SupabaseClient<Database>;
 	let ficheId: string;
+	let ficheNommeeId: string;
 	let affectationId: string;
 	let notificationId: string;
 
@@ -131,6 +132,25 @@ describe('la visibilité élève ne dépend pas de l’horloge de Node', () => {
 			assignment_id: affectationId,
 			class_id: classe
 		});
+		// « Mon travail » ne montre que les fiches données à l'élève lui-même (ADR
+		// 0053, Q13) : une seconde distribution, nommée, même `available_from` par défaut.
+		ficheNommeeId = await insert('worksheets', {
+			title: 'Fiche tout juste donnée HE',
+			type: 'worksheet',
+			status: 'published',
+			created_by: enseignant.id
+		});
+		const affectationNommee = await insert('worksheet_assignments', {
+			worksheet_id: ficheNommeeId,
+			status: 'active',
+			created_by: enseignant.id
+		});
+		{
+			const { error } = await service
+				.from('worksheet_assignment_students')
+				.insert({ assignment_id: affectationNommee, student_id: eleveId });
+			expect(error).toBeNull();
+		}
 
 		// Expire dans une minute : pas encore expirée pour la base.
 		notificationId = await insert('notifications', {
@@ -151,7 +171,7 @@ describe('la visibilité élève ne dépend pas de l’horloge de Node', () => {
 		await cleanupAllTestData();
 	});
 
-	it('« Mon travail » montre la fiche tout juste distribuée, Node en retard de 2 s', async () => {
+	it('« Mon travail » montre la fiche tout juste donnée, Node en retard de 2 s', async () => {
 		vi.setSystemTime(new Date(Date.now() - DECALAGE_MS));
 		const inbox = await getStudentWorkInbox(eleve as never, eleveId);
 		vi.useRealTimers();
@@ -163,7 +183,7 @@ describe('la visibilité élève ne dépend pas de l’horloge de Node', () => {
 			...inbox.noDeadline,
 			...inbox.doneRecently
 		].map((item) => item.itemId);
-		expect(toutes).toContain(ficheId);
+		expect(toutes).toContain(ficheNommeeId);
 	});
 
 	it('GET /api/student/worksheets la liste, Node en retard de 2 s', async () => {

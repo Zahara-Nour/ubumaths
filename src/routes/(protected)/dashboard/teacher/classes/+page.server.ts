@@ -46,6 +46,19 @@ import { requireRole, requireRoles } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
 import { formDataTransforms } from '#lib/server/validation/common.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	createGroupSchema,
+	renameGroupSchema,
+	deleteGroupSchema,
+	setGroupMembersSchema,
+	loadClassGroups,
+	createClassGroup,
+	renameClassGroup,
+	deleteClassGroup,
+	setClassGroupMembers,
+	type ClassGroup,
+	type GroupWriteResult
+} from '#lib/server/class-groups.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -250,6 +263,15 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 	const registrationOpenById = new Map((regRows ?? []).map((r) => [r.id, r.registration_open]));
 
+	// Groupes de chaque classe (ADR 0054). Enrichissement : illisibles, la carte « Groupes » est
+	// masquée (null) plutôt que montrée vide, et le reste de la page s'affiche.
+	let classGroupsMap: Record<string, ClassGroup[]> | null = null;
+	try {
+		classGroupsMap = await loadClassGroups(supabase, allClassIds);
+	} catch (groupsError) {
+		logger.error('Lecture des groupes impossible :', groupsError);
+	}
+
 	return {
 		classes: classesWithData.map((c) => ({
 			...c,
@@ -258,6 +280,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		unassignedStudents,
 		school,
 		classStudentsMap,
+		classGroupsMap,
 		googleCourses: googleCourses || [],
 		associatedCourseIds: (associatedCourseIds || [])
 			.map((c) => c.google_classroom_course_id)
@@ -633,5 +656,45 @@ export const actions: Actions = {
 		}
 
 		return { success: true };
+	},
+
+	/** Groupes de la classe (ADR 0054) : créer un groupe vide */
+	createGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(createGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await createClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : renommer */
+	renameGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(renameGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await renameClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : supprimer (les élèves rejoignent le reste de la classe) */
+	deleteGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(deleteGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await deleteClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : fixer les élèves d'un groupe (ceux d'un autre groupe en changent) */
+	setGroupMembers: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(setGroupMembersSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await setClassGroupMembers(locals.supabase, validation.data));
 	}
 };
+
+/**
+ * Verdict d'une écriture de groupe → réponse d'action.
+ */
+function groupVerdict<T>(result: GroupWriteResult<T>) {
+	if (!result.ok) return fail(result.status, { message: result.message });
+	return { success: true, ...result.data };
+}

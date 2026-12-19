@@ -1,6 +1,6 @@
 /**
  * Question à escalier à construire (` ```courbe ` + `construire N` sur la ligne d'une
- * suite récurrente, outil 48, `docs/wip/outil-escalier-suite-progress.md`)
+ * suite récurrente, outil 48, `docs/archive/wip/outil-escalier-suite-progress.md`)
  *
  * N cases (une par terme) ; réponse attendue de la case k = `escalier k=… ; u0=… ;
  * marge=… ; f=…`, jamais écrite dans le modèle ; la réponse de l'élève (la chaîne de

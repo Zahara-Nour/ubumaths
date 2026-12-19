@@ -1,0 +1,194 @@
+{
+	"id": "44461dbd-cf6b-4eb7-96f3-87e7efd18977",
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > définition et courbe",
+		"point": "2-335"
+	},
+	"title": "Cours : la fonction inverse, vrai ou faux",
+	"description": "Vrai ou faux : décroissante sur ℝ \\ {0}, 0 < a < b ⇒ 1/a > 1/b, 1/x > 0, inverse de 0, symétrie par rapport à l'origine",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : la fonction inverse est décroissante sur $\\mathbb{R}\\setminus\\{0\\}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $-1<1$ et $\\dfrac{1}{-1}=-1<\\dfrac{1}{1}=1$ : l'ordre est $\\textcolor{{{color:primary.0}}}{\\text{conservé}}$.",
+					"Elle est décroissante sur $\\left]-\\infty\\,;0\\right[$ et sur $\\left]0\\,;+\\infty\\right[$, chacun séparément ; pas sur leur réunion."
+				]
+			},
+			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $0<a<b$, alors $\\dfrac{1}{a}>\\dfrac{1}{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle renverse l'ordre. Par exemple $2<4$ et $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}>\\dfrac{1}{4}}$."
+				]
+			},
+			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
+		},
+		{
+			"statement": "Vrai ou faux : pour tout réel $x$ non nul, $\\dfrac{1}{x}>0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-2}=-0{,}5<0}$.",
+					"$\\dfrac{1}{x}$ a le signe de $x$ : la branche de gauche de l'hyperbole est sous l'axe des abscisses."
+				]
+			},
+			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
+		},
+		{
+			"statement": "Vrai ou faux : l'inverse de $0$ est $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'inverse de $x$ est le nombre $y$ tel que $x\\times y=1$ ; or $0\\times y=0$ pour tout $y$ : $\\textcolor{{{color:primary.0}}}{\\text{0 n'a pas d'inverse}}$.",
+					"On ne divise pas par $0$ : la fonction inverse n'est pas définie en $0$."
+				]
+			},
+			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
+		},
+		{
+			"statement": "Vrai ou faux : la courbe de la fonction inverse est symétrique par rapport à l'origine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour tout $x$ non nul, $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-x}=-\\dfrac{1}{x}}$ : les points $\\left(x\\,;\\dfrac{1}{x}\\right)$ et $\\left(-x\\,;-\\dfrac{1}{x}\\right)$ sont tous deux sur la courbe, symétriques par rapport à l'origine."
+				]
+			},
+			"hint": "Teste l'affirmation sur des nombres négatifs et positifs, ou pense aux deux branches de l'hyperbole."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

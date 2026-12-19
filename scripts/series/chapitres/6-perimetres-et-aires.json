@@ -1,0 +1,987 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire le tour et couvrir : périmètres et aires",
+		"id": "d0300d34-8947-4454-82ea-350ec8423009"
+	},
+	"grade": "6",
+	"niveauxAcceptes": ["CM1"],
+	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "b9fc754f-856d-4bf7-83e0-bfc257756401",
+			"title": "6e · Périmètre du carré et du rectangle · Cours",
+			"series_type": "course",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Périmètre du carré et du rectangle",
+			"part_name": "Périmètres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "La formule du périmètre du carré",
+					"templateId": "c26b4d4c-ce49-4f6b-98ec-0df2f7c4215a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "La formule du périmètre du rectangle",
+					"templateId": "0d55c1de-d67f-472f-97aa-7680fae761b4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : le périmètre d'une figure, du carré et du rectangle",
+					"templateId": "ddba1782-a78a-4fba-b8e3-2da9f800c57c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le périmètre du carré et du rectangle",
+					"templateId": "0390c344-500d-4327-b3f4-124541bec370",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "29406b22-2c97-4af8-9d7c-b0a73fdb2a17",
+			"title": "6e · Périmètre du carré et du rectangle · Méthodes",
+			"series_type": "methods",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Périmètre du carré et du rectangle",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : la même unité avant le périmètre d'un rectangle",
+					"templateId": "a0905ec0-1868-482e-8f13-baf054ce3829",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le côté d'un carré d'après son périmètre",
+					"templateId": "0bbfe33d-4abd-4b1b-975d-16d49fcb1b71",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la largeur d'un rectangle d'après son périmètre",
+					"templateId": "05806bad-c688-4564-a458-70e2f9729de9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "123390bc-806d-4090-9388-15b3dd16e7da",
+			"title": "6e · Périmètre du carré et du rectangle · Applications",
+			"series_type": "applications",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Périmètre du carré et du rectangle",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calcul du périmètre d'un carré.",
+					"templateId": "060086c8-2576-4b6f-a2c1-5994b83530db",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 7, 8]
+				},
+				{
+					"modele": "Calcul du périmètre d'un rectangle.",
+					"templateId": "66f9abbf-6e85-42ff-bf3c-af6d573491c3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 7, 8]
+				},
+				{
+					"modele": "La formule du périmètre du carré",
+					"templateId": "c26b4d4c-ce49-4f6b-98ec-0df2f7c4215a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "La formule du périmètre du rectangle",
+					"templateId": "0d55c1de-d67f-472f-97aa-7680fae761b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Trouver le côté d'un carré connaissant son périmètre.",
+					"templateId": "00e255ee-0b1f-4ace-8097-d744bedfde8d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Problèmes : retrouver un côté connaissant le périmètre",
+					"templateId": "d6633d24-6d18-43e1-9306-e556e777178d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "24ffffe4-4655-43c5-b6cf-421fd2ad5ac6",
+			"title": "6e · Périmètre du disque · Cours",
+			"series_type": "course",
+			"notion": "disque",
+			"notion_node_id": "29609fdb-7291-4f70-9214-07b218a3fe39",
+			"group_name": "Périmètre du disque",
+			"part_name": "Périmètres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Connaître la formule du périmètre d'un disque",
+					"templateId": "ccb4f5e5-3494-4447-9f6a-3bc3b3622eab",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Le périmètre d'un disque est proportionnel à son diamètre",
+					"templateId": "4343af4c-1549-4eb3-8471-8fd3f9233c38",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Cours : le périmètre d'un disque",
+					"templateId": "8cf3a394-9d88-4170-83d3-f8f7a4ce1e4e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3fa9a9d6-3cc6-48bb-9e20-22363a1c3169",
+			"title": "6e · Périmètre du disque · Méthodes",
+			"series_type": "methods",
+			"notion": "disque",
+			"notion_node_id": "29609fdb-7291-4f70-9214-07b218a3fe39",
+			"group_name": "Périmètre du disque",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le périmètre d'un disque d'après son rayon",
+					"templateId": "a530a117-c7ba-45df-8b9b-6862ef81a799",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : périmètre d'un disque, valeur exacte ou approchée",
+					"templateId": "f6d5bf5b-9e70-447b-87b1-8a67c9b8d44a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : périmètre d'un disque plus grand, sans π",
+					"templateId": "4857b9a2-17d5-4590-8b48-51c87448b2b2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4dab8d9e-531b-48da-b456-ce8ec62e6124",
+			"title": "6e · Périmètre du disque · Applications",
+			"series_type": "applications",
+			"notion": "disque",
+			"notion_node_id": "29609fdb-7291-4f70-9214-07b218a3fe39",
+			"group_name": "Périmètre du disque",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer le périmètre d'un disque",
+					"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Le périmètre d'un disque est proportionnel à son diamètre",
+					"templateId": "4343af4c-1549-4eb3-8471-8fd3f9233c38",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "e8861617-6c3b-4f69-ba01-b282f21df4a3",
+			"title": "6e · Périmètres de figures composées · Méthodes",
+			"series_type": "methods",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Périmètres de figures composées",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelles longueurs compter dans un périmètre",
+					"templateId": "924985bb-8e98-45e0-9e3b-ce0a73f52429",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le périmètre d'un demi-disque",
+					"templateId": "23c84073-9596-4585-926d-e0754aa8c13b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7f9c2e99-6243-4b26-8162-28fd3a2a962b",
+			"title": "6e · Périmètres de figures composées · Applications",
+			"series_type": "applications",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Périmètres de figures composées",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Périmètres de figures composées",
+					"templateId": "60f165a8-3aba-4983-95c0-6b92b0cc6257",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Périmètre d'une portion de disque",
+					"templateId": "8ac28cf5-dd60-47af-b7aa-a84044ec42d4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le périmètre d'un disque",
+					"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Comparer des périmètres sans mesurer",
+					"templateId": "84648b3b-b4ae-417e-97cc-e088a985fba8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "09a551fd-f390-426b-8df6-e055b86c0e52",
+			"title": "6e · Problèmes de longueurs · Problèmes",
+			"series_type": "problems",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": "Problèmes de longueurs",
+			"part_name": "Périmètres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes : retrouver un côté connaissant le périmètre",
+					"templateId": "d6633d24-6d18-43e1-9306-e556e777178d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : une clôture avec un portail",
+					"templateId": "a1c519d0-6857-4404-bfd3-df58d711a4ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la distance parcourue par une roue",
+					"templateId": "f2570479-5b1a-451c-b588-e2f94d8d92e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le ruban d'une boîte ronde",
+					"templateId": "d40c5b3a-3d2f-4531-bb27-f32d1ec7aa4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la bordure d'un cadre",
+					"templateId": "e34c33ce-e4c9-4f68-bf2a-0bd37ac10823",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ff0bb9af-06cb-4011-9aca-4f77373a7b64",
+			"title": "6e · Périmètres · Bilan",
+			"series_type": "review",
+			"notion": "Périmètres",
+			"notion_node_id": "390f3077-a13b-4556-9e85-e304a77c71c5",
+			"group_name": null,
+			"part_name": "Périmètres",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calcul du périmètre d'un carré.",
+					"templateId": "060086c8-2576-4b6f-a2c1-5994b83530db",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [7]
+				},
+				{
+					"modele": "Calcul du périmètre d'un rectangle.",
+					"templateId": "66f9abbf-6e85-42ff-bf3c-af6d573491c3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [8]
+				},
+				{
+					"modele": "Trouver le côté d'un carré connaissant son périmètre.",
+					"templateId": "00e255ee-0b1f-4ace-8097-d744bedfde8d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Connaître la formule du périmètre d'un disque",
+					"templateId": "ccb4f5e5-3494-4447-9f6a-3bc3b3622eab",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Calculer le périmètre d'un disque",
+					"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Le périmètre d'un disque est proportionnel à son diamètre",
+					"templateId": "4343af4c-1549-4eb3-8471-8fd3f9233c38",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Périmètres de figures composées",
+					"templateId": "60f165a8-3aba-4983-95c0-6b92b0cc6257",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4, 5]
+				},
+				{
+					"modele": "Périmètre d'une portion de disque",
+					"templateId": "8ac28cf5-dd60-47af-b7aa-a84044ec42d4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer des périmètres sans mesurer",
+					"templateId": "84648b3b-b4ae-417e-97cc-e088a985fba8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Problèmes : retrouver un côté connaissant le périmètre",
+					"templateId": "d6633d24-6d18-43e1-9306-e556e777178d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le périmètre du carré et du rectangle",
+					"templateId": "0390c344-500d-4327-b3f4-124541bec370",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la même unité avant le périmètre d'un rectangle",
+					"templateId": "a0905ec0-1868-482e-8f13-baf054ce3829",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le côté d'un carré d'après son périmètre",
+					"templateId": "0bbfe33d-4abd-4b1b-975d-16d49fcb1b71",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la largeur d'un rectangle d'après son périmètre",
+					"templateId": "05806bad-c688-4564-a458-70e2f9729de9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le périmètre d'un disque d'après son rayon",
+					"templateId": "a530a117-c7ba-45df-8b9b-6862ef81a799",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : périmètre d'un disque, valeur exacte ou approchée",
+					"templateId": "f6d5bf5b-9e70-447b-87b1-8a67c9b8d44a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : périmètre d'un disque plus grand, sans π",
+					"templateId": "4857b9a2-17d5-4590-8b48-51c87448b2b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelles longueurs compter dans un périmètre",
+					"templateId": "924985bb-8e98-45e0-9e3b-ce0a73f52429",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le périmètre d'un demi-disque",
+					"templateId": "23c84073-9596-4585-926d-e0754aa8c13b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une clôture avec un portail",
+					"templateId": "a1c519d0-6857-4404-bfd3-df58d711a4ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la distance parcourue par une roue",
+					"templateId": "f2570479-5b1a-451c-b588-e2f94d8d92e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le ruban d'une boîte ronde",
+					"templateId": "d40c5b3a-3d2f-4531-bb27-f32d1ec7aa4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la bordure d'un cadre",
+					"templateId": "e34c33ce-e4c9-4f68-bf2a-0bd37ac10823",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bfdbe27d-5829-42c8-b5c5-b01ab0f60dca",
+			"title": "6e · Mesurer une aire · Cours",
+			"series_type": "course",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Mesurer une aire",
+			"part_name": "Aires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Les relations entre m², dm² et cm²",
+					"templateId": "57720668-5451-43ed-b965-cbe225a1b257",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : l'aire d'une surface et ses unités",
+					"templateId": "143404e6-f1eb-465c-882e-b532a68ab610",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'une surface",
+					"templateId": "579556df-319f-4fc4-bc83-975d49c81ad1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d1a59ed2-095c-4119-b56c-e9bfcdafdae8",
+			"title": "6e · Mesurer une aire · Applications",
+			"series_type": "applications",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Mesurer une aire",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer des aires sans mesurer",
+					"templateId": "9c9c7081-addb-4c56-a1ed-fb8710dfd892",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Aire en cm² sur un quadrillage",
+					"templateId": "36b7d2e8-5709-4b2e-a015-16406434cbd2",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6b1631c5-a638-45e1-8874-727877880b7c",
+			"title": "6e · Conversions d'aire · Cours",
+			"series_type": "course",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Conversions d'aire",
+			"part_name": "Aires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Les relations entre m², dm² et cm²",
+					"templateId": "57720668-5451-43ed-b965-cbe225a1b257",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Cours : convertir des aires",
+					"templateId": "c2949f9a-bd9d-420f-b23f-c5b901f58800",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les conversions d'aire",
+					"templateId": "2db887a1-c907-4617-9ff5-8d1f441f2640",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "327b48f5-7f4a-4232-952c-b9010b3899a1",
+			"title": "6e · Conversions d'aire · Méthodes",
+			"series_type": "methods",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Conversions d'aire",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : convertir des aires, multiplier ou diviser",
+					"templateId": "f8606374-44e4-4462-a242-95d567f53bc5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des m² en cm²",
+					"templateId": "8f25c7e9-1f67-49ad-8165-e881b62e5f1e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9be870dd-e4fe-4915-99cc-4b78a262334f",
+			"title": "6e · Conversions d'aire · Applications",
+			"series_type": "applications",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Conversions d'aire",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "82748db8-01fe-4c2e-86b6-4ef8c1dde805",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [4, 5, 6, 7]
+				},
+				{
+					"modele": "Les relations entre m², dm² et cm²",
+					"templateId": "57720668-5451-43ed-b965-cbe225a1b257",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Convertir des aires en sautant une unité",
+					"templateId": "c88deb37-e151-459f-9c05-72875f2b3647",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "25845a68-83d9-4c8c-b401-bd95a740aa84",
+			"title": "6e · Aire du carré et du rectangle · Cours",
+			"series_type": "course",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire du carré et du rectangle",
+			"part_name": "Aires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "La formule de l'aire du carré",
+					"templateId": "533bb8d0-4964-42cb-b1c4-340fcfeec547",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "La formule de l'aire du rectangle",
+					"templateId": "6aef6255-ece6-456a-a90f-c249a60a48d6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire du carré et du rectangle",
+					"templateId": "b1be1a3e-c10b-4f68-86b2-2080bc6b24f0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "55158bfb-8dd0-410c-bc51-e9c701eda5a8",
+			"title": "6e · Aire du carré et du rectangle · Méthodes",
+			"series_type": "methods",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire du carré et du rectangle",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : aire ou périmètre ?",
+					"templateId": "ea8de235-3971-44f3-b5b7-bec876ed4f6d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la même unité avant l'aire d'un rectangle",
+					"templateId": "bdf0ad7d-9e1a-4fe6-9d28-ef962a9f0ace",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un côté d'après l'aire",
+					"templateId": "97b3723b-8e87-4014-b5c7-e513bade8f21",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ba8f93c1-bb9f-4589-b7e1-0a173d993981",
+			"title": "6e · Aire du carré et du rectangle · Applications",
+			"series_type": "applications",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire du carré et du rectangle",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un carré.",
+					"templateId": "01e205ed-e30a-402f-8517-fd308a2fb26a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [7, 8]
+				},
+				{
+					"modele": "Calcul de l'aire d'un rectangle.",
+					"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [7, 8, 11]
+				},
+				{
+					"modele": "La formule de l'aire du carré",
+					"templateId": "533bb8d0-4964-42cb-b1c4-340fcfeec547",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "La formule de l'aire du rectangle",
+					"templateId": "6aef6255-ece6-456a-a90f-c249a60a48d6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Aire et périmètre d'un rectangle",
+					"templateId": "7a8294a4-fdfc-4528-a65d-eb6e7da4b85f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Trouver le côté d'un carré connaissant son aire.",
+					"templateId": "9f33998e-af2a-4109-b664-10e5c9469d44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Trouver la largeur d'un rectangle.",
+					"templateId": "059e3fc9-bc87-40b4-a8d8-b37e632fd3db",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "ea469a26-1c24-4a1e-8ce0-531fe4e66d44",
+			"title": "6e · Problèmes d'aires · Problèmes",
+			"series_type": "problems",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Problèmes d'aires",
+			"part_name": "Aires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Rectangles accolés",
+					"templateId": "3e3c05d6-29a2-4d69-93b0-62ddde23b74e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Aire et périmètre d'un rectangle",
+					"templateId": "7a8294a4-fdfc-4528-a65d-eb6e7da4b85f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Calcul de l'aire d'un rectangle.",
+					"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [9, 10]
+				},
+				{
+					"modele": "Problème : carreler une pièce",
+					"templateId": "1bd71084-43ac-49a7-b17d-8ad4329df352",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : peindre un mur",
+					"templateId": "1218c9ff-bc62-41dd-8425-37c17a5bd18a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le prix d'un terrain",
+					"templateId": "2d4dcd19-ab1e-4764-b5a0-3aab6a6c26b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "52a880ed-544c-439a-b3c5-5b623aef2636",
+			"title": "6e · Aires · Bilan",
+			"series_type": "review",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": null,
+			"part_name": "Aires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Comparer des aires sans mesurer",
+					"templateId": "9c9c7081-addb-4c56-a1ed-fb8710dfd892",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Aire en cm² sur un quadrillage",
+					"templateId": "36b7d2e8-5709-4b2e-a015-16406434cbd2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "82748db8-01fe-4c2e-86b6-4ef8c1dde805",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4, 5, 6, 7]
+				},
+				{
+					"modele": "Calcul de l'aire d'un carré.",
+					"templateId": "01e205ed-e30a-402f-8517-fd308a2fb26a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [8]
+				},
+				{
+					"modele": "Calcul de l'aire d'un rectangle.",
+					"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [8, 11]
+				},
+				{
+					"modele": "Aire et périmètre d'un rectangle",
+					"templateId": "7a8294a4-fdfc-4528-a65d-eb6e7da4b85f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Trouver le côté d'un carré connaissant son aire.",
+					"templateId": "9f33998e-af2a-4109-b664-10e5c9469d44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Rectangles accolés",
+					"templateId": "3e3c05d6-29a2-4d69-93b0-62ddde23b74e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'une surface",
+					"templateId": "579556df-319f-4fc4-bc83-975d49c81ad1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les conversions d'aire",
+					"templateId": "2db887a1-c907-4617-9ff5-8d1f441f2640",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des aires, multiplier ou diviser",
+					"templateId": "f8606374-44e4-4462-a242-95d567f53bc5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des m² en cm²",
+					"templateId": "8f25c7e9-1f67-49ad-8165-e881b62e5f1e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des aires en sautant une unité",
+					"templateId": "c88deb37-e151-459f-9c05-72875f2b3647",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire du carré et du rectangle",
+					"templateId": "b1be1a3e-c10b-4f68-86b2-2080bc6b24f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : aire ou périmètre ?",
+					"templateId": "ea8de235-3971-44f3-b5b7-bec876ed4f6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la même unité avant l'aire d'un rectangle",
+					"templateId": "bdf0ad7d-9e1a-4fe6-9d28-ef962a9f0ace",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un côté d'après l'aire",
+					"templateId": "97b3723b-8e87-4014-b5c7-e513bade8f21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : carreler une pièce",
+					"templateId": "1bd71084-43ac-49a7-b17d-8ad4329df352",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : peindre un mur",
+					"templateId": "1218c9ff-bc62-41dd-8425-37c17a5bd18a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le prix d'un terrain",
+					"templateId": "2d4dcd19-ab1e-4764-b5a0-3aab6a6c26b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e7a81e37-6e93-401d-a23f-1e85e25a43df",
+			"title": "6e · Préparation · Périmètres et aires au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Qu'est-ce que le périmètre ?",
+					"templateId": "a43667e9-410c-4a75-8536-590ec613f256",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer le périmètre d'un polygone",
+					"templateId": "3a6017c8-133c-4c1c-a0b9-d49e4cb5aeb0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Relations entre les unités de longueur",
+					"templateId": "da2e705f-ca7b-4715-b0fc-992d440f02b5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3, 4]
+				},
+				{
+					"modele": "Aire en carreaux",
+					"templateId": "31d64c00-144e-4c0f-887f-475be9ac001e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Choisir l'unité d'aire",
+					"templateId": "087df1a4-6e57-4121-930d-e08c744220c4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

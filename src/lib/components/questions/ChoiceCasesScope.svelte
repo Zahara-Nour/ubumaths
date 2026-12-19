@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { ExpectedChoiceCase } from '#lib/questions/expected-result.ts';
+	import type { ExpectedChoiceCase } from '#lib/questions/simple-correction.ts';
 	import { provideChoiceCaseResults } from '#lib/components/markdown/choice-case-results.ts';
 
 	interface Props {

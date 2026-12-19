@@ -1,0 +1,2106 @@
+{
+	"id": "2405ca31-d856-454d-9e1e-682ec371e088",
+	"title": "Tableau croisé d'après des données brutes",
+	"description": "Compter 12 individus selon deux critères et compléter le tableau croisé (cases et totaux)",
+	"grades": ["1_TECHNO"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{oo}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:oo+on}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(on)-(oo)!=0|{{on}}|{{eval:oo+on}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((no)-(oo))*((no)-(on))*((no)-(oo)-(on))!=0|{{no}}|{{eval:oo+on}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{on}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:on+oo}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(oo)-(on)!=0|{{oo}}|{{eval:on+oo}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((nn)-(on))*((nn)-(oo))*((nn)-(on)-(oo))!=0|{{nn}}|{{eval:on+oo}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{no}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:no+nn}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(nn)-(no)!=0|{{nn}}|{{eval:no+nn}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((oo)-(no))*((oo)-(nn))*((oo)-(no)-(nn))!=0|{{oo}}|{{eval:no+nn}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{nn}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:nn+no}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(no)-(nn)!=0|{{no}}|{{eval:nn+no}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((on)-(nn))*((on)-(no))*((on)-(nn)-(no))!=0|{{on}}|{{eval:nn+no}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				}
+			],
+			"statement": "Voici le sexe et le régime de $12$ élèves d'une classe.\n\n| Élève | Sexe | Régime |\n|---|---|---|\n| 1 | {{if:x1 == 1|Fille|Garçon}} | {{if:y1 == 1|Externe|Demi-pensionnaire}} |\n| 2 | {{if:x2 == 1|Fille|Garçon}} | {{if:y2 == 1|Externe|Demi-pensionnaire}} |\n| 3 | {{if:x3 == 1|Fille|Garçon}} | {{if:y3 == 1|Externe|Demi-pensionnaire}} |\n| 4 | {{if:x4 == 1|Fille|Garçon}} | {{if:y4 == 1|Externe|Demi-pensionnaire}} |\n| 5 | {{if:x5 == 1|Fille|Garçon}} | {{if:y5 == 1|Externe|Demi-pensionnaire}} |\n| 6 | {{if:x6 == 1|Fille|Garçon}} | {{if:y6 == 1|Externe|Demi-pensionnaire}} |\n| 7 | {{if:x7 == 1|Fille|Garçon}} | {{if:y7 == 1|Externe|Demi-pensionnaire}} |\n| 8 | {{if:x8 == 1|Fille|Garçon}} | {{if:y8 == 1|Externe|Demi-pensionnaire}} |\n| 9 | {{if:x9 == 1|Fille|Garçon}} | {{if:y9 == 1|Externe|Demi-pensionnaire}} |\n| 10 | {{if:x10 == 1|Fille|Garçon}} | {{if:y10 == 1|Externe|Demi-pensionnaire}} |\n| 11 | {{if:x11 == 1|Fille|Garçon}} | {{if:y11 == 1|Externe|Demi-pensionnaire}} |\n| 12 | {{if:x12 == 1|Fille|Garçon}} | {{if:y12 == 1|Externe|Demi-pensionnaire}} |\n\nOn range ces données dans le tableau croisé ci-dessous.\n\n```tableau-croise\nlignes: Fille ; Garçon\ncolonnes: Externe ; Demi-pensionnaire\nFille = {{oo}} ; {{on}}\nGarçon = {{no}} ; {{nn}}\ncoin: Sexe \\ Régime\nmasquer: Fille/Externe ; Fille/Demi-pensionnaire ; Garçon/Externe ; Garçon/Demi-pensionnaire\n```\n\nComplète les cases cachées.\n\nFilles externes : $?$\n\nFilles demi-pensionnaires : $?$\n\nGarçons externes : $?$\n\nGarçons demi-pensionnaires : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "0|1"
+				},
+				{
+					"name": "y1",
+					"expression": "0|1"
+				},
+				{
+					"name": "x2",
+					"expression": "0|1"
+				},
+				{
+					"name": "y2",
+					"expression": "0|1"
+				},
+				{
+					"name": "x3",
+					"expression": "0|1"
+				},
+				{
+					"name": "y3",
+					"expression": "0|1"
+				},
+				{
+					"name": "x4",
+					"expression": "0|1"
+				},
+				{
+					"name": "y4",
+					"expression": "0|1"
+				},
+				{
+					"name": "x5",
+					"expression": "0|1"
+				},
+				{
+					"name": "y5",
+					"expression": "0|1"
+				},
+				{
+					"name": "x6",
+					"expression": "0|1"
+				},
+				{
+					"name": "y6",
+					"expression": "0|1"
+				},
+				{
+					"name": "x7",
+					"expression": "0|1"
+				},
+				{
+					"name": "y7",
+					"expression": "0|1"
+				},
+				{
+					"name": "x8",
+					"expression": "0|1"
+				},
+				{
+					"name": "y8",
+					"expression": "0|1"
+				},
+				{
+					"name": "x9",
+					"expression": "0|1"
+				},
+				{
+					"name": "y9",
+					"expression": "0|1"
+				},
+				{
+					"name": "x10",
+					"expression": "0|1"
+				},
+				{
+					"name": "y10",
+					"expression": "0|1"
+				},
+				{
+					"name": "x11",
+					"expression": "0|1"
+				},
+				{
+					"name": "y11",
+					"expression": "0|1"
+				},
+				{
+					"name": "x12",
+					"expression": "0|1"
+				},
+				{
+					"name": "y12",
+					"expression": "0|1"
+				},
+				{
+					"name": "oo",
+					"expression": "eval:x1*y1+x2*y2+x3*y3+x4*y4+x5*y5+x6*y6+x7*y7+x8*y8+x9*y9+x10*y10+x11*y11+x12*y12"
+				},
+				{
+					"name": "on",
+					"expression": "eval:x1*(1-y1)+x2*(1-y2)+x3*(1-y3)+x4*(1-y4)+x5*(1-y5)+x6*(1-y6)+x7*(1-y7)+x8*(1-y8)+x9*(1-y9)+x10*(1-y10)+x11*(1-y11)+x12*(1-y12)"
+				},
+				{
+					"name": "no",
+					"expression": "eval:(1-x1)*y1+(1-x2)*y2+(1-x3)*y3+(1-x4)*y4+(1-x5)*y5+(1-x6)*y6+(1-x7)*y7+(1-x8)*y8+(1-x9)*y9+(1-x10)*y10+(1-x11)*y11+(1-x12)*y12"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:(1-x1)*(1-y1)+(1-x2)*(1-y2)+(1-x3)*(1-y3)+(1-x4)*(1-y4)+(1-x5)*(1-y5)+(1-x6)*(1-y6)+(1-x7)*(1-y7)+(1-x8)*(1-y8)+(1-x9)*(1-y9)+(1-x10)*(1-y10)+(1-x11)*(1-y11)+(1-x12)*(1-y12)"
+				}
+			],
+			"conditions": ["oo >= 1", "on >= 1", "no >= 1", "nn >= 1"],
+			"correction": {
+				"steps": [
+					"On compte, ligne par ligne des données, les individus de chaque case ; chaque total est la **somme** de sa ligne ou de sa colonne.",
+					"Filles externes : $\\textcolor{{{color:primary.0}}}{{{oo}}}$ ; Filles demi-pensionnaires : $\\textcolor{{{color:primary.0}}}{{{on}}}$ ; Garçons externes : $\\textcolor{{{color:primary.0}}}{{{no}}}$ ; Garçons demi-pensionnaires : $\\textcolor{{{color:primary.0}}}{{{nn}}}$.",
+					"```tableau-croise\nlignes: Fille ; Garçon\ncolonnes: Externe ; Demi-pensionnaire\nFille = {{oo}} ; {{on}}\nGarçon = {{no}} ; {{nn}}\ncoin: Sexe \\ Régime\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{oo}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:oo+on}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(on)-(oo)!=0|{{on}}|{{eval:oo+on}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((no)-(oo))*((no)-(on))*((no)-(oo)-(on))!=0|{{no}}|{{eval:oo+on}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{nn}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:nn+no}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(no)-(nn)!=0|{{no}}|{{eval:nn+no}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((on)-(nn))*((on)-(no))*((on)-(nn)-(no))!=0|{{on}}|{{eval:nn+no}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:oo+no}}",
+					"expectedErrors": [
+						{
+							"answer": "{{no}}",
+							"message": "Un total de colonne est la somme de toutes les cases de la colonne, pas une seule.",
+							"label": "Une seule case"
+						},
+						{
+							"answer": "{{if:((oo)+(on)-(oo)-(no))*((oo)+(on)-(no))!=0|{{eval:oo+on}}|{{no}}}}",
+							"message": "Tu as donné le total d'une ligne : on demande le total d'une colonne.",
+							"label": "Ligne et colonne confondues"
+						},
+						{
+							"answer": "{{if:(12-2*((oo)+(no)))*(12-(oo)-(no)-(no))*(12-(oo)-(no)-(oo)-(on))!=0|{{eval:12-oo-no}}|{{no}}}}",
+							"message": "Tu as calculé le total de l'autre colonne.",
+							"label": "Complément à 12"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:oo+on}}",
+					"expectedErrors": [
+						{
+							"answer": "{{on}}",
+							"message": "Un total de ligne est la somme de toutes les cases de la ligne, pas une seule.",
+							"label": "Une seule case"
+						},
+						{
+							"answer": "{{if:((oo)+(no)-(oo)-(on))*((oo)+(no)-(on))!=0|{{eval:oo+no}}|{{on}}}}",
+							"message": "Tu as donné le total d'une colonne : on demande le total d'une ligne.",
+							"label": "Ligne et colonne confondues"
+						},
+						{
+							"answer": "{{if:(12-2*((oo)+(on)))*(12-(oo)-(on)-(on))*(12-(oo)-(on)-(oo)-(no))!=0|{{eval:12-oo-on}}|{{on}}}}",
+							"message": "Tu as calculé le total de l'autre ligne.",
+							"label": "Complément à 12"
+						}
+					]
+				}
+			],
+			"statement": "Dans un club, on a relevé pour $12$ adhérents s'ils sont majeurs et s'ils pratiquent la compétition.\n\n| Adhérent | Âge | Compétition |\n|---|---|---|\n| 1 | {{if:x1 == 1|Majeur|Mineur}} | {{if:y1 == 1|Oui|Non}} |\n| 2 | {{if:x2 == 1|Majeur|Mineur}} | {{if:y2 == 1|Oui|Non}} |\n| 3 | {{if:x3 == 1|Majeur|Mineur}} | {{if:y3 == 1|Oui|Non}} |\n| 4 | {{if:x4 == 1|Majeur|Mineur}} | {{if:y4 == 1|Oui|Non}} |\n| 5 | {{if:x5 == 1|Majeur|Mineur}} | {{if:y5 == 1|Oui|Non}} |\n| 6 | {{if:x6 == 1|Majeur|Mineur}} | {{if:y6 == 1|Oui|Non}} |\n| 7 | {{if:x7 == 1|Majeur|Mineur}} | {{if:y7 == 1|Oui|Non}} |\n| 8 | {{if:x8 == 1|Majeur|Mineur}} | {{if:y8 == 1|Oui|Non}} |\n| 9 | {{if:x9 == 1|Majeur|Mineur}} | {{if:y9 == 1|Oui|Non}} |\n| 10 | {{if:x10 == 1|Majeur|Mineur}} | {{if:y10 == 1|Oui|Non}} |\n| 11 | {{if:x11 == 1|Majeur|Mineur}} | {{if:y11 == 1|Oui|Non}} |\n| 12 | {{if:x12 == 1|Majeur|Mineur}} | {{if:y12 == 1|Oui|Non}} |\n\nOn range ces données dans le tableau croisé ci-dessous.\n\n```tableau-croise\nlignes: Majeur ; Mineur\ncolonnes: Oui ; Non\nMajeur = {{oo}} ; {{on}}\nMineur = {{no}} ; {{nn}}\ncoin: Âge \\ Compétition\nmasquer: Majeur/Oui ; Mineur/Non ; Total/Oui ; Majeur/Total\n```\n\nComplète les cases cachées.\n\nMajeurs en compétition : $?$\n\nMineurs hors compétition : $?$\n\nTotal des adhérents en compétition : $?$\n\nTotal des majeurs : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "0|1"
+				},
+				{
+					"name": "y1",
+					"expression": "0|1"
+				},
+				{
+					"name": "x2",
+					"expression": "0|1"
+				},
+				{
+					"name": "y2",
+					"expression": "0|1"
+				},
+				{
+					"name": "x3",
+					"expression": "0|1"
+				},
+				{
+					"name": "y3",
+					"expression": "0|1"
+				},
+				{
+					"name": "x4",
+					"expression": "0|1"
+				},
+				{
+					"name": "y4",
+					"expression": "0|1"
+				},
+				{
+					"name": "x5",
+					"expression": "0|1"
+				},
+				{
+					"name": "y5",
+					"expression": "0|1"
+				},
+				{
+					"name": "x6",
+					"expression": "0|1"
+				},
+				{
+					"name": "y6",
+					"expression": "0|1"
+				},
+				{
+					"name": "x7",
+					"expression": "0|1"
+				},
+				{
+					"name": "y7",
+					"expression": "0|1"
+				},
+				{
+					"name": "x8",
+					"expression": "0|1"
+				},
+				{
+					"name": "y8",
+					"expression": "0|1"
+				},
+				{
+					"name": "x9",
+					"expression": "0|1"
+				},
+				{
+					"name": "y9",
+					"expression": "0|1"
+				},
+				{
+					"name": "x10",
+					"expression": "0|1"
+				},
+				{
+					"name": "y10",
+					"expression": "0|1"
+				},
+				{
+					"name": "x11",
+					"expression": "0|1"
+				},
+				{
+					"name": "y11",
+					"expression": "0|1"
+				},
+				{
+					"name": "x12",
+					"expression": "0|1"
+				},
+				{
+					"name": "y12",
+					"expression": "0|1"
+				},
+				{
+					"name": "oo",
+					"expression": "eval:x1*y1+x2*y2+x3*y3+x4*y4+x5*y5+x6*y6+x7*y7+x8*y8+x9*y9+x10*y10+x11*y11+x12*y12"
+				},
+				{
+					"name": "on",
+					"expression": "eval:x1*(1-y1)+x2*(1-y2)+x3*(1-y3)+x4*(1-y4)+x5*(1-y5)+x6*(1-y6)+x7*(1-y7)+x8*(1-y8)+x9*(1-y9)+x10*(1-y10)+x11*(1-y11)+x12*(1-y12)"
+				},
+				{
+					"name": "no",
+					"expression": "eval:(1-x1)*y1+(1-x2)*y2+(1-x3)*y3+(1-x4)*y4+(1-x5)*y5+(1-x6)*y6+(1-x7)*y7+(1-x8)*y8+(1-x9)*y9+(1-x10)*y10+(1-x11)*y11+(1-x12)*y12"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:(1-x1)*(1-y1)+(1-x2)*(1-y2)+(1-x3)*(1-y3)+(1-x4)*(1-y4)+(1-x5)*(1-y5)+(1-x6)*(1-y6)+(1-x7)*(1-y7)+(1-x8)*(1-y8)+(1-x9)*(1-y9)+(1-x10)*(1-y10)+(1-x11)*(1-y11)+(1-x12)*(1-y12)"
+				}
+			],
+			"conditions": ["oo >= 1", "on >= 1", "no >= 1", "nn >= 1"],
+			"correction": {
+				"steps": [
+					"On compte, ligne par ligne des données, les individus de chaque case ; chaque total est la **somme** de sa ligne ou de sa colonne.",
+					"Majeurs en compétition : $\\textcolor{{{color:primary.0}}}{{{oo}}}$ ; Mineurs hors compétition : $\\textcolor{{{color:primary.0}}}{{{nn}}}$ ; Total des adhérents en compétition : $\\textcolor{{{color:primary.0}}}{{{eval:oo+no}}}$ ; Total des majeurs : $\\textcolor{{{color:primary.0}}}{{{eval:oo+on}}}$.",
+					"```tableau-croise\nlignes: Majeur ; Mineur\ncolonnes: Oui ; Non\nMajeur = {{oo}} ; {{on}}\nMineur = {{no}} ; {{nn}}\ncoin: Âge \\ Compétition\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{on}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:on+oo}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(oo)-(on)!=0|{{oo}}|{{eval:on+oo}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((nn)-(on))*((nn)-(oo))*((nn)-(on)-(oo))!=0|{{nn}}|{{eval:on+oo}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{no}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:no+nn}}",
+							"message": "Tu as donné le total de la ligne : on ne demande qu'une case.",
+							"label": "Total de la ligne"
+						},
+						{
+							"answer": "{{if:(nn)-(no)!=0|{{nn}}|{{eval:no+nn}}}}",
+							"message": "Tu as compté la case voisine sur la même ligne : vérifie la colonne.",
+							"label": "Voisine de la ligne"
+						},
+						{
+							"answer": "{{if:((oo)-(no))*((oo)-(nn))*((oo)-(no)-(nn))!=0|{{oo}}|{{eval:no+nn}}}}",
+							"message": "Tu as compté la case voisine dans la même colonne : vérifie la ligne.",
+							"label": "Voisine de la colonne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:on+nn}}",
+					"expectedErrors": [
+						{
+							"answer": "{{nn}}",
+							"message": "Un total de colonne est la somme de toutes les cases de la colonne, pas une seule.",
+							"label": "Une seule case"
+						},
+						{
+							"answer": "{{if:((no)+(nn)-(on)-(nn))*((no)+(nn)-(nn))!=0|{{eval:no+nn}}|{{nn}}}}",
+							"message": "Tu as donné le total d'une ligne : on demande le total d'une colonne.",
+							"label": "Ligne et colonne confondues"
+						},
+						{
+							"answer": "{{if:(12-2*((on)+(nn)))*(12-(on)-(nn)-(nn))*(12-(on)-(nn)-(no)-(nn))!=0|{{eval:12-on-nn}}|{{nn}}}}",
+							"message": "Tu as calculé le total de l'autre colonne.",
+							"label": "Complément à 12"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:no+nn}}",
+					"expectedErrors": [
+						{
+							"answer": "{{nn}}",
+							"message": "Un total de ligne est la somme de toutes les cases de la ligne, pas une seule.",
+							"label": "Une seule case"
+						},
+						{
+							"answer": "{{if:((on)+(nn)-(no)-(nn))*((on)+(nn)-(nn))!=0|{{eval:on+nn}}|{{nn}}}}",
+							"message": "Tu as donné le total d'une colonne : on demande le total d'une ligne.",
+							"label": "Ligne et colonne confondues"
+						},
+						{
+							"answer": "{{if:(12-2*((no)+(nn)))*(12-(no)-(nn)-(nn))*(12-(no)-(nn)-(on)-(nn))!=0|{{eval:12-no-nn}}|{{nn}}}}",
+							"message": "Tu as calculé le total de l'autre ligne.",
+							"label": "Complément à 12"
+						}
+					]
+				}
+			],
+			"statement": "Un magasin a interrogé $12$ clients : ont-ils payé par carte, et ont-ils acheté un article en promotion ?\n\n| Client | Paiement | Promotion |\n|---|---|---|\n| 1 | {{if:x1 == 1|Carte|Espèces}} | {{if:y1 == 1|Oui|Non}} |\n| 2 | {{if:x2 == 1|Carte|Espèces}} | {{if:y2 == 1|Oui|Non}} |\n| 3 | {{if:x3 == 1|Carte|Espèces}} | {{if:y3 == 1|Oui|Non}} |\n| 4 | {{if:x4 == 1|Carte|Espèces}} | {{if:y4 == 1|Oui|Non}} |\n| 5 | {{if:x5 == 1|Carte|Espèces}} | {{if:y5 == 1|Oui|Non}} |\n| 6 | {{if:x6 == 1|Carte|Espèces}} | {{if:y6 == 1|Oui|Non}} |\n| 7 | {{if:x7 == 1|Carte|Espèces}} | {{if:y7 == 1|Oui|Non}} |\n| 8 | {{if:x8 == 1|Carte|Espèces}} | {{if:y8 == 1|Oui|Non}} |\n| 9 | {{if:x9 == 1|Carte|Espèces}} | {{if:y9 == 1|Oui|Non}} |\n| 10 | {{if:x10 == 1|Carte|Espèces}} | {{if:y10 == 1|Oui|Non}} |\n| 11 | {{if:x11 == 1|Carte|Espèces}} | {{if:y11 == 1|Oui|Non}} |\n| 12 | {{if:x12 == 1|Carte|Espèces}} | {{if:y12 == 1|Oui|Non}} |\n\nOn range ces données dans le tableau croisé ci-dessous.\n\n```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Oui ; Non\nCarte = {{oo}} ; {{on}}\nEspèces = {{no}} ; {{nn}}\ncoin: Paiement \\ Promotion\nmasquer: Carte/Non ; Espèces/Oui ; Total/Non ; Espèces/Total\n```\n\nComplète les cases cachées.\n\nCarte, sans promotion : $?$\n\nEspèces, avec promotion : $?$\n\nTotal sans promotion : $?$\n\nTotal en espèces : $?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "0|1"
+				},
+				{
+					"name": "y1",
+					"expression": "0|1"
+				},
+				{
+					"name": "x2",
+					"expression": "0|1"
+				},
+				{
+					"name": "y2",
+					"expression": "0|1"
+				},
+				{
+					"name": "x3",
+					"expression": "0|1"
+				},
+				{
+					"name": "y3",
+					"expression": "0|1"
+				},
+				{
+					"name": "x4",
+					"expression": "0|1"
+				},
+				{
+					"name": "y4",
+					"expression": "0|1"
+				},
+				{
+					"name": "x5",
+					"expression": "0|1"
+				},
+				{
+					"name": "y5",
+					"expression": "0|1"
+				},
+				{
+					"name": "x6",
+					"expression": "0|1"
+				},
+				{
+					"name": "y6",
+					"expression": "0|1"
+				},
+				{
+					"name": "x7",
+					"expression": "0|1"
+				},
+				{
+					"name": "y7",
+					"expression": "0|1"
+				},
+				{
+					"name": "x8",
+					"expression": "0|1"
+				},
+				{
+					"name": "y8",
+					"expression": "0|1"
+				},
+				{
+					"name": "x9",
+					"expression": "0|1"
+				},
+				{
+					"name": "y9",
+					"expression": "0|1"
+				},
+				{
+					"name": "x10",
+					"expression": "0|1"
+				},
+				{
+					"name": "y10",
+					"expression": "0|1"
+				},
+				{
+					"name": "x11",
+					"expression": "0|1"
+				},
+				{
+					"name": "y11",
+					"expression": "0|1"
+				},
+				{
+					"name": "x12",
+					"expression": "0|1"
+				},
+				{
+					"name": "y12",
+					"expression": "0|1"
+				},
+				{
+					"name": "oo",
+					"expression": "eval:x1*y1+x2*y2+x3*y3+x4*y4+x5*y5+x6*y6+x7*y7+x8*y8+x9*y9+x10*y10+x11*y11+x12*y12"
+				},
+				{
+					"name": "on",
+					"expression": "eval:x1*(1-y1)+x2*(1-y2)+x3*(1-y3)+x4*(1-y4)+x5*(1-y5)+x6*(1-y6)+x7*(1-y7)+x8*(1-y8)+x9*(1-y9)+x10*(1-y10)+x11*(1-y11)+x12*(1-y12)"
+				},
+				{
+					"name": "no",
+					"expression": "eval:(1-x1)*y1+(1-x2)*y2+(1-x3)*y3+(1-x4)*y4+(1-x5)*y5+(1-x6)*y6+(1-x7)*y7+(1-x8)*y8+(1-x9)*y9+(1-x10)*y10+(1-x11)*y11+(1-x12)*y12"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:(1-x1)*(1-y1)+(1-x2)*(1-y2)+(1-x3)*(1-y3)+(1-x4)*(1-y4)+(1-x5)*(1-y5)+(1-x6)*(1-y6)+(1-x7)*(1-y7)+(1-x8)*(1-y8)+(1-x9)*(1-y9)+(1-x10)*(1-y10)+(1-x11)*(1-y11)+(1-x12)*(1-y12)"
+				}
+			],
+			"conditions": ["oo >= 1", "on >= 1", "no >= 1", "nn >= 1"],
+			"correction": {
+				"steps": [
+					"On compte, ligne par ligne des données, les individus de chaque case ; chaque total est la **somme** de sa ligne ou de sa colonne.",
+					"Carte, sans promotion : $\\textcolor{{{color:primary.0}}}{{{on}}}$ ; Espèces, avec promotion : $\\textcolor{{{color:primary.0}}}{{{no}}}$ ; Total sans promotion : $\\textcolor{{{color:primary.0}}}{{{eval:on+nn}}}$ ; Total en espèces : $\\textcolor{{{color:primary.0}}}{{{eval:no+nn}}}$.",
+					"```tableau-croise\nlignes: Carte ; Espèces\ncolonnes: Oui ; Non\nCarte = {{oo}} ; {{on}}\nEspèces = {{no}} ; {{nn}}\ncoin: Paiement \\ Promotion\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4", "3", "2", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Quatre cases",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "4", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Erreur : deux cases échangées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4", "3", "6", "7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Cases et totaux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4", "3", "7", "7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Erreur : total de ligne au lieu de colonne",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "2", "6", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Cases et totaux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2", "3", "6", "5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x1": "1",
+				"x2": "1",
+				"x3": "0",
+				"x4": "1",
+				"x5": "0",
+				"x6": "1",
+				"x7": "1",
+				"x8": "0",
+				"x9": "0",
+				"y1": "1",
+				"y2": "0",
+				"y3": "1",
+				"y4": "1",
+				"y5": "0",
+				"y6": "0",
+				"y7": "1",
+				"y8": "0",
+				"y9": "1",
+				"x10": "1",
+				"x11": "1",
+				"x12": "0",
+				"y10": "1",
+				"y11": "0",
+				"y12": "0"
+			},
+			"description": "Erreur",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : filles externes : total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["3", "2", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes : case voisine de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "2", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes : case voisine de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["4", "2", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles demi-pensionnaires : total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles demi-pensionnaires : case voisine de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "1", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles demi-pensionnaires : case voisine de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons externes : total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "9", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons externes : case voisine de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons externes : case voisine de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons demi-pensionnaires : total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons demi-pensionnaires : case voisine de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons demi-pensionnaires : case voisine de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : majeurs en compétition : total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["3", "5", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : majeurs en compétition : case voisine de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "5", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : majeurs en compétition : case voisine de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["4", "5", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : mineurs hors compétition : total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "9", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : mineurs hors compétition : case voisine de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "4", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : mineurs hors compétition : case voisine de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "2", "5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en compétition : une seule case",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne est la somme de toutes les cases de la colonne, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en compétition : autre total",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total d'une ligne : on demande le total d'une colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en compétition : complément à 12",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le total de l'autre colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des majeurs : une seule case",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de ligne est la somme de toutes les cases de la ligne, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des majeurs : autre total",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total d'une colonne : on demande le total d'une ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des majeurs : complément à 12",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "1",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "5", "5", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le total de l'autre ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : carte sans promotion : total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["3", "3", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : carte sans promotion : case voisine de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["1", "3", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : carte sans promotion : case voisine de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["6", "3", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : espèces avec promotion : total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "9", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total de la ligne : on ne demande qu'une case."
+			}
+		},
+		{
+			"description": "Erreur prévue : espèces avec promotion : case voisine de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "6", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine sur la même ligne : vérifie la colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : espèces avec promotion : case voisine de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "1", "8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la case voisine dans la même colonne : vérifie la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total sans promotion : une seule case",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "6", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de colonne est la somme de toutes les cases de la colonne, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : total sans promotion : autre total",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total d'une ligne : on demande le total d'une colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total sans promotion : complément à 12",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le total de l'autre colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en espèces : une seule case",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "8", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un total de ligne est la somme de toutes les cases de la ligne, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en espèces : autre total",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total d'une colonne : on demande le total d'une ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total en espèces : complément à 12",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"y1": "1",
+				"x2": "1",
+				"y2": "0",
+				"x3": "1",
+				"y3": "0",
+				"x4": "0",
+				"y4": "1",
+				"x5": "0",
+				"y5": "1",
+				"x6": "0",
+				"y6": "1",
+				"x7": "0",
+				"y7": "0",
+				"x8": "0",
+				"y8": "0",
+				"x9": "0",
+				"y9": "0",
+				"x10": "0",
+				"y10": "0",
+				"x11": "0",
+				"y11": "0",
+				"x12": "0",
+				"y12": "0"
+			},
+			"answers": ["2", "3", "8", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le total de l'autre ligne."
+			}
+		}
+	],
+	"options": {
+		"intent": "algorithm"
+	}
+}

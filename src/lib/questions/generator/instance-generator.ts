@@ -40,6 +40,11 @@ import {
 	detectCircularDependencies
 } from '#lib/ubumark/index.ts';
 import { validateTemplate } from '../validators/template-validator';
+import {
+	SHOWN_FUNCTIONS,
+	TEMPLATE_ONLY_FUNCTIONS,
+	unknownFunctionMessage
+} from '#lib/mathAST/parser/custom/tokenizer.ts';
 import { resolveVariables } from './variable-resolver';
 import {
 	resolveMarkdownContent,
@@ -180,6 +185,22 @@ import {
 	isImpossibleExpected
 } from '#lib/questions/impossible-answer.ts';
 
+/** Le nom d'un message « Fonction inconnue » du parseur */
+const UNKNOWN_FUNCTION_NAME = /Fonction inconnue : ([A-Za-z]+)\./;
+
+/**
+ * Message d'erreur d'un modèle : le « Fonction inconnue » du parseur cite aussi les
+ * fonctions que seul un modèle calcule (`factorial`, `binom`, `gcd`, `mod`) ; écart V272.
+ */
+function templateErrorMessage(message: string): string {
+	const name = UNKNOWN_FUNCTION_NAME.exec(message)?.[1];
+	if (name === undefined) return message;
+	return message.replace(
+		unknownFunctionMessage(name),
+		unknownFunctionMessage(name, [...SHOWN_FUNCTIONS, ...TEMPLATE_ONLY_FUNCTIONS])
+	);
+}
+
 // ============================================================================
 // SHARED DEFAULTS MERGING
 // ============================================================================
@@ -214,6 +235,56 @@ function rangerLabelsCollide(
 		);
 		return new Set(resolved).size < resolved.length;
 	});
+}
+
+/**
+ * Les `{{eval:…}}` de premier niveau d'un texte : hors de tout autre marqueur, donc calculés
+ * quel que soit le tirage (un `{{eval:…}}` dans une branche de `{{if:…}}` ne l'est pas toujours).
+ */
+function topLevelEvalMarkers(text: string): string[] {
+	const markers: string[] = [];
+	let depth = 0;
+	let start = -1;
+	for (let i = 0; i < text.length - 1; i++) {
+		if (text.startsWith('{{', i)) {
+			if (depth === 0) start = i;
+			depth++;
+			i++;
+		} else if (text.startsWith('}}', i) && depth > 0) {
+			depth--;
+			i++;
+			if (depth === 0) {
+				const marker = text.slice(start, i + 1);
+				if (/^\{\{\s*eval:/.test(marker)) markers.push(marker);
+			}
+		}
+	}
+	return markers;
+}
+
+/**
+ * Premier `{{eval:…}}` de premier niveau de l'énoncé ou d'une réponse attendue qui ne se
+ * calcule pas avec ce tirage (`factorial(n)`, n négatif) : son message, sinon `undefined`.
+ * Condition implicite, comme une variable incalculable : le tirage est refait (écart L182).
+ * Essai à blanc sur une source jetable, comme `rangerLabelsCollide` : la source de l'instance
+ * n'avance pas, une graine qui réussissait garde son instance. Une faute d'écriture
+ * (`AuthorExpressionError`) n'est pas une affaire de tirage : laissée au calcul ordinaire.
+ */
+function drawBreaksEval(
+	texts: readonly string[],
+	variables: ResolvedVariable[]
+): string | undefined {
+	for (const text of texts) {
+		for (const marker of topLevelEvalMarkers(text)) {
+			try {
+				resolveExpression(marker, variables, createRandomSource(0));
+			} catch (error) {
+				if (error instanceof AuthorExpressionError) continue;
+				return error instanceof Error ? error.message : String(error);
+			}
+		}
+	}
+	return undefined;
 }
 
 /**
@@ -736,6 +807,12 @@ function namesAssignedIn(figureSource: string): Set<string> {
  * ```
  */
 export function generateInstance(template: QuestionTemplate, seed?: number): GenerationResult {
+	const result = generateInstanceUnchecked(template, seed);
+	return result.success ? result : { ...result, errors: result.errors.map(templateErrorMessage) };
+}
+
+/** `generateInstance` sans la réécriture des messages d'erreur */
+function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): GenerationResult {
 	try {
 		// 1. Validate template structure
 		const validationErrors = validateTemplate(template);
@@ -810,6 +887,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 		let candidateWarnings: string[] = [];
 		let retainedWarnings: string[] = [];
 		let robotFallbackWarnings: string[] = [];
+		// Textes dont les `{{eval:…}}` doivent se calculer avec le tirage retenu
+		const evalTexts = [
+			String(resolvedVariation.statement ?? ''),
+			...(resolvedVariation.blanks ?? []).map((blank) => blank.expectedAnswer ?? '')
+		];
 		for (let attempt = 0; attempt <= MAX_CONDITION_RETRIES; attempt++) {
 			// Nouvel essai : la source continue, les tirages sont donc neufs
 			let candidate: ResolvedVariable[];
@@ -830,6 +912,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 			conditionFailures++;
 			// Étiquettes à ranger : deux étiquettes au même texte après tirage, condition implicite
 			if (!evaluateConditions(conditions, candidate)) continue;
+			const evalError = drawBreaksEval(evalTexts, candidate);
+			if (evalError !== undefined) {
+				lastVariableError = evalError;
+				continue;
+			}
 			if (
 				rangerLabelsCollide(
 					resolvedVariation.statement,

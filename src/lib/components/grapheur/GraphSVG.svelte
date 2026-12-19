@@ -16,7 +16,7 @@
 	import type { Snippet } from 'svelte';
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
-	// L'instance de l'atelier qui nous contient, ou celle par défaut.
+	// L'instance de l'atelier qui nous contient (aucun repli : grapheur-context.ts).
 	const grapheurStore = useGrapheurStore();
 	import { createTransformer, type CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import { pinchViewport } from '#lib/grapheur/gestes-fenetre.ts';
@@ -617,7 +617,7 @@
 		const { xMin, xMax, yMin, yMax } = grapheurStore.viewport;
 
 		if (funcs.length === 0) {
-			return `Graphique mathematique vide. Fenetre de x=${xMin} a ${xMax}, y=${yMin} a ${yMax}.`;
+			return `Graphique mathématique vide. Fenêtre de x = ${xMin} à ${xMax}, y = ${yMin} à ${yMax}.`;
 		}
 
 		const descriptions = funcs
@@ -631,7 +631,7 @@
 			})
 			.join(', ');
 
-		return `Graphique mathematique avec ${funcs.length} trace(s): ${descriptions}. Fenetre de x=${xMin} a ${xMax}, y=${yMin} a ${yMax}.`;
+		return `Graphique mathématique avec ${funcs.length} tracé(s) : ${descriptions}. Fenêtre de x = ${xMin} à ${xMax}, y = ${yMin} à ${yMax}.`;
 	});
 </script>
 

@@ -1,0 +1,748 @@
+{
+	"id": "72ac333e-4d40-44d3-bd27-25e8fd775729",
+	"title": "Calcul de l'aire d'un triangle quelconque.",
+	"description": "À partir d'une description",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+		"correction": {
+			"steps": [
+				"L'aire d'un triangle de base ${{c}}$ et de hauteur associée ${{d}}$ est $\\dfrac{{{c}} \\times {{d}}}{2} =$ {{solution:html}}."
+			]
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[mm^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[mm^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[mm^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[mm^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[mm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[mm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[cm^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[cm^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[cm^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[cm^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[cm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[cm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[dm^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[dm^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[dm^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[dm^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[m^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[m^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[m^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[m^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[m]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[m]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[dam^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[dam^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[dam^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[dam^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dam]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dam]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[hm^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[hm^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[hm^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[hm^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[hm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[hm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d/2;[km^2]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b)[km^2]}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:((a+b)/2)[km^2]}}",
+							"message": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+							"label": "Somme divisée par 2"
+						},
+						{
+							"answer": "{{eval:(2*a*b)[km^2]}}",
+							"message": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **triangle** de base ${{c}}$ et de hauteur associée ${{d}}$ ?\n\nL'aire du triangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[km]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[km]"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["31{,}5\\unit{mm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v0 aire juste avec unité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["31{,}5\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v1 aire juste avec unité",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["31{,}5\\unit{dm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v2 aire juste avec unité",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["31{,}5\\unit{m^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v3 aire juste avec unité",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["31{,}5\\unit{dam^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v4 aire juste avec unité",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["31{,}5\\unit{hm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v5 aire juste avec unité",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["31{,}5\\unit{km^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v6 aire juste avec unité",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["63\\unit{mm^2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "oubli de la division par 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["31{,}5\\unit{mm}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "unité de longueur au lieu d'aire",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["31{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "sans unité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}315\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "unité d'aire équivalente",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{mm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{mm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{mm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{dm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{dm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{dm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{m^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{m^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{m^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{dam^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{dam^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{dam^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{hm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{hm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{hm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 6,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["28\\unit{km^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		},
+		{
+			"description": "Erreur prévue : On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2.",
+			"variationIndex": 6,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["\\frac{11}{2}\\unit{km^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les deux longueurs, on ne les additionne pas : l'aire d'un triangle est un produit divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle.",
+			"variationIndex": 6,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"answers": ["56\\unit{km^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par 2, on ne multiplie pas : l'aire d'un triangle est la moitié de celle du rectangle."
+			}
+		}
+	]
+}

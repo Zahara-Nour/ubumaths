@@ -24,6 +24,7 @@ import {
 } from '#lib/questions/series-draw.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import type { ClassroomItem } from '#lib/types/test.ts';
+import { drawOtherViews } from '#lib/questions/series-views.ts';
 import { createRandomSource } from '#lib/utils/random.ts';
 
 // ============================================================================
@@ -49,6 +50,11 @@ interface BuildOptions {
 	 * flash-cards (rien à répondre) : la forme qui répond le demande.
 	 */
 	choiceCases?: boolean;
+	/**
+	 * « En classe », multivue : jusqu'à combien d'autres versions (B, C) tirer pour
+	 * chaque question (`drawOtherViews`). Absent : aucune.
+	 */
+	otherViews?: number;
 }
 
 // ============================================================================
@@ -158,7 +164,16 @@ export function buildSeriesItems(
 	templates: readonly QuestionTemplate[],
 	options: BuildOptions = {}
 ): ClassroomItem[] {
+	const otherViews = options.otherViews;
+	const generate = options.generate ?? ((template, seed) => generateInstance(template, seed));
 	return drawSeriesQuestions(seriesItems, templates, options).map(
-		({ instance, delaySeconds, template }) => ({ instance, delaySeconds, templateId: template.id })
+		({ instance, seed, delaySeconds, template }): ClassroomItem => {
+			const item: ClassroomItem = { instance, delaySeconds, templateId: template.id };
+			if (otherViews === undefined) return item;
+			return {
+				...item,
+				otherViews: drawOtherViews(template, { seed, instance }, otherViews, generate)
+			};
+		}
 	);
 }

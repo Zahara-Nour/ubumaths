@@ -49,10 +49,12 @@ function choiceCaseErrors(
 	// erreurs du bloc restent signalées (sans numéro de case) ; la bonne réponse,
 	// lue par son rang, n'est contrôlée qu'au tirage (générateur, énoncé résolu)
 	const unresolved = variationCasesUnresolved(result);
-	// Cases de blocs ```operation / ```figure-a-completer / ```figure-de-travail, d'un
-	// tableau de signes à compléter : `blanks[]` peut les omettre
+	// Cases de blocs ```operation / à construire / ```figure-a-completer /
+	// ```figure-de-travail, d'un tableau de signes à compléter : `blanks[]` peut les
+	// omettre (mêmes cases que `isBlockCase` du générateur)
 	const blockCases = new Set([
 		...Object.keys(result.operationBlanks ?? {}).map(Number),
+		...Object.keys(result.buildBlanks ?? {}).map(Number),
 		...Object.keys(result.constructionBlanks ?? {}).map(Number),
 		...Object.keys(result.workFigureBlanks ?? {}).map(Number),
 		...Object.keys(result.variationBlanks ?? {}).map(Number)

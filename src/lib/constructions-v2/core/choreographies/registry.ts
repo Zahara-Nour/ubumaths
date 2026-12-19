@@ -24,6 +24,10 @@ import { VOIES_CERCLE_CIRCONSCRIT_EUCLIDE } from './cercle_circonscrit';
 import { VOIES_TRANSPORTE_EUCLIDE } from './transporte';
 import { VOIES_MILIEU_MESURE } from './milieu';
 import { VOIES_TRIANGLE_EQUILATERAL_EUCLIDE } from './triangle_equilateral';
+import { VOIES_POINT_MESURE, VOIES_SEGMENT_MESURE } from './regle-graduee';
+import { VOIES_ARC_MESURE, VOIES_CERCLE_MESURE } from './compas-regle';
+import { VOIES_POINT_EUCLIDE } from './report-compas';
+import { VOIES_DEMIDROITE_MESURE } from './demidroite';
 
 export const REGISTRY: ChoreographyRegistry = {
 	mediatrice: {
@@ -73,6 +77,39 @@ export const REGISTRY: ChoreographyRegistry = {
 		euclide: VOIES_TRIANGLE_EQUILATERAL_EUCLIDE,
 		equerre: undefined,
 		mesure: undefined
+	},
+	// Gestes du lot 2 : chaque voie ne s'applique qu'à la forme qu'elle sait
+	// animer (`longueur=`, `rayon=` fixé, `angle=`) ; sinon aucune sous-étape,
+	// tracé ordinaire (sans erreur).
+	point: {
+		direct: undefined,
+		euclide: VOIES_POINT_EUCLIDE,
+		equerre: undefined,
+		mesure: VOIES_POINT_MESURE
+	},
+	segment: {
+		direct: undefined,
+		euclide: undefined,
+		equerre: undefined,
+		mesure: VOIES_SEGMENT_MESURE
+	},
+	cercle: {
+		direct: undefined,
+		euclide: undefined,
+		equerre: undefined,
+		mesure: VOIES_CERCLE_MESURE
+	},
+	arc: {
+		direct: undefined,
+		euclide: undefined,
+		equerre: undefined,
+		mesure: VOIES_ARC_MESURE
+	},
+	demidroite: {
+		direct: undefined,
+		euclide: undefined,
+		equerre: undefined,
+		mesure: VOIES_DEMIDROITE_MESURE
 	}
 };
 

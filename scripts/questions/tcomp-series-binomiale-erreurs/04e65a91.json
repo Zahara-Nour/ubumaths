@@ -1,0 +1,427 @@
+{
+	"id": "04e65a91-c47e-4aa9-a92f-aa652e03adbb",
+	"title": "Coefficients binomiaux au triangle de Pascal (n ⩽ 10)",
+	"description": "Lire un coefficient dans le triangle ; le calculer en construisant le triangle (n ⩽ 10) ; valeurs particulières et symétrie",
+	"grades": ["T_TECHNO", "T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k-1)}}",
+							"message": "Tu as lu la case de gauche : la première colonne est celle où k vaut 0.",
+							"label": "Colonnes comptées à partir de 1"
+						},
+						{
+							"answer": "{{eval:binom(n-1,k)}}",
+							"message": "Tu as lu la ligne du dessus : la première ligne est celle où n vaut 0.",
+							"label": "Lignes comptées à partir de 1"
+						},
+						{
+							"answer": "{{eval:binom(n,k+1)}}",
+							"message": "Tu as lu la case de droite : repère bien la colonne demandée.",
+							"label": "Case de droite"
+						}
+					]
+				}
+			],
+			"statement": "Voici le triangle de Pascal jusqu'à la ligne $n=8$ ; la case de la ligne $n$ et de la colonne $k$ contient $\\binom{n}{k}$.\n\n| $n$ \\ $k$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |\n|---|---|---|---|---|---|---|---|---|---|\n| $0$ | $1$ |   |   |   |   |   |   |   |   |\n| $1$ | $1$ | $1$ |   |   |   |   |   |   |   |\n| $2$ | $1$ | $2$ | $1$ |   |   |   |   |   |   |\n| $3$ | $1$ | $3$ | $3$ | $1$ |   |   |   |   |   |\n| $4$ | $1$ | $4$ | $6$ | $4$ | $1$ |   |   |   |   |\n| $5$ | $1$ | $5$ | $10$ | $10$ | $5$ | $1$ |   |   |   |\n| $6$ | $1$ | $6$ | $15$ | $20$ | $15$ | $6$ | $1$ |   |   |\n| $7$ | $1$ | $7$ | $21$ | $35$ | $35$ | $21$ | $7$ | $1$ |   |\n| $8$ | $1$ | $8$ | $28$ | $56$ | $70$ | $56$ | $28$ | $8$ | $1$ |\n\nDonne $\\binom{{{n}}}{{{k}}}$.\n\n$\\binom{{{n}}}{{{k}}}=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..8"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On lit la ligne $n={{n}}$, colonne $k={{k}}$ (on compte les colonnes à partir de $0$).",
+					"$\\binom{{{n}}}{{{k}}}=\\textcolor{{{color:primary.0}}}{{{eval:binom(n,k)}}}$ : il y a ${{eval:binom(n,k)}}$ chemins à ${{k}}$ succès dans l'arbre à ${{n}}$ épreuves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n-1,k)}}",
+							"message": "Tu t'es arrêté une ligne trop tôt : la ligne 0 ne contient que 1, compte à partir d'elle.",
+							"label": "Une ligne trop tôt"
+						},
+						{
+							"answer": "{{eval:binom(n+1,k)}}",
+							"message": "Tu es allé une ligne trop loin : la ligne 0 ne contient que 1, compte à partir d'elle.",
+							"label": "Une ligne trop loin"
+						},
+						{
+							"answer": "{{eval:binom(n,k-1)}}",
+							"message": "Tu as pris la case de gauche : dans chaque ligne, la première case correspond à k = 0.",
+							"label": "Case de gauche"
+						}
+					]
+				}
+			],
+			"statement": "En construisant le triangle de Pascal au brouillon, calcule $\\binom{{{n}}}{{{k}}}$.\n\n$\\binom{{{n}}}{{{k}}}=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On construit les lignes une à une : chaque nombre est la somme des deux nombres situés au-dessus, et chaque ligne commence et finit par $1$.",
+					"Ligne $8$ : $1$ ; $8$ ; $28$ ; $56$ ; $70$ ; $56$ ; $28$ ; $8$ ; $1$.",
+					"Ligne $9$ : $1$ ; $9$ ; $36$ ; $84$ ; $126$ ; $126$ ; $84$ ; $36$ ; $9$ ; $1$.",
+					"{{if:n>=10|Ligne $10$ : $1$ ; $10$ ; $45$ ; $120$ ; $210$ ; $252$ ; $210$ ; $120$ ; $45$ ; $10$ ; $1$.|On lit la ligne $9$.}}",
+					"$\\binom{{{n}}}{{{k}}}=\\textcolor{{{color:primary.0}}}{{{eval:binom(n,k)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-k}}",
+							"message": "Tu as recopié le nombre du bas : on demande un nombre de chemins.",
+							"label": "Nombre du bas recopié"
+						},
+						{
+							"answer": "{{eval:2^n-binom(n,k)}}",
+							"message": "Tu as compté les autres chemins : choisir les places des échecs revient à choisir celles des succès.",
+							"label": "Complément à 2ⁿ"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès.",
+							"label": "Aucun succès pris pour aucun chemin"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as compté les chemins à un seul succès : ici, on n'en veut aucun.",
+							"label": "Confusion avec k = 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves.",
+							"label": "Un seul chemin compté"
+						}
+					]
+				}
+			],
+			"statement": "On donne $\\binom{{{n}}}{{{k}}}={{c}}$.\n\nSans calcul, donne les coefficients suivants.\n\n$\\binom{{{n}}}{{{eval:n-k}}}=?$ ; $\\binom{{{n}}}{0}=?$ ; $\\binom{{{n}}}{1}=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "eval:binom(n,k)"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Symétrie : choisir les ${{k}}$ épreuves réussies revient à choisir les ${{eval:n-k}}$ épreuves ratées, donc $\\binom{{{n}}}{{{eval:n-k}}}=\\binom{{{n}}}{{{k}}}=\\textcolor{{{color:primary.0}}}{{{c}}}$ (la ligne du triangle se lit de la même façon dans les deux sens).",
+					"$\\binom{{{n}}}{0}=\\textcolor{{{color:primary.0}}}{1}$ : un seul chemin sans aucun succès.",
+					"$\\binom{{{n}}}{1}=\\textcolor{{{color:primary.0}}}{{{n}}}$ : le succès unique peut être à n'importe laquelle des ${{n}}$ épreuves."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"description": "C(6, 2) = 15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"n": "6"
+			},
+			"description": "Erreur : décalage de colonne, C(6, 3) = 20",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"n": "8"
+			},
+			"description": "C(8, 3) = 56",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["210"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"n": "10"
+			},
+			"description": "C(10, 4) = 210",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["126"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"n": "10"
+			},
+			"description": "Erreur : C(10, 4) lu ligne 9 (126)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"n": "9"
+			},
+			"description": "C(9, 2) = 36",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["21", "1", "7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "21",
+				"k": "2",
+				"n": "7"
+			},
+			"description": "n = 7, k = 2 : 21, 1, 7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["21", "0", "7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "21",
+				"k": "2",
+				"n": "7"
+			},
+			"description": "Erreur : C(n, 0) = 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["120", "1", "10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "120",
+				"k": "3",
+				"n": "10"
+			},
+			"description": "n = 10, k = 3 : 120, 1, 10",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as lu la case de gauche : la première colonne est celle où k vaut 0.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la case de gauche : la première colonne est celle où k vaut 0."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as lu la ligne du dessus : la première ligne est celle où n vaut 0.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la ligne du dessus : la première ligne est celle où n vaut 0."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as lu la case de droite : repère bien la colonne demandée.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "2"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la case de droite : repère bien la colonne demandée."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es arrêté une ligne trop tôt : la ligne 0 ne contient que 1, compte à partir d'elle.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté une ligne trop tôt : la ligne 0 ne contient que 1, compte à partir d'elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu es allé une ligne trop loin : la ligne 0 ne contient que 1, compte à partir d'elle.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["165"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es allé une ligne trop loin : la ligne 0 ne contient que 1, compte à partir d'elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la case de gauche : dans chaque ligne, la première case correspond à k = 0.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la case de gauche : dans chaque ligne, la première case correspond à k = 0."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre du bas : on demande un nombre de chemins.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"k": "2",
+				"c": "21"
+			},
+			"answers": ["5", "1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre du bas : on demande un nombre de chemins."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les autres chemins : choisir les places des échecs revient à choisir celles des succès.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"k": "2",
+				"c": "21"
+			},
+			"answers": ["107", "1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les autres chemins : choisir les places des échecs revient à choisir celles des succès."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"k": "2",
+				"c": "21"
+			},
+			"answers": ["21", "0", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les chemins à un seul succès : ici, on n'en veut aucun.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"k": "2",
+				"c": "21"
+			},
+			"answers": ["21", "7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les chemins à un seul succès : ici, on n'en veut aucun."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves.",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7",
+				"k": "2",
+				"c": "21"
+			},
+			"answers": ["21", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves."
+			}
+		}
+	]
+}

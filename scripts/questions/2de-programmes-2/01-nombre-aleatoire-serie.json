@@ -49,5 +49,8 @@
 			},
 			"hint": "À chaque tour, le nombre `x` remplace `grand` seulement s'il est plus grand."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

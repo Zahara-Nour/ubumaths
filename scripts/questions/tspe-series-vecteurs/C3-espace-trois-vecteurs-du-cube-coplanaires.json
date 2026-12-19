@@ -1,0 +1,150 @@
+{
+	"id": "bd038c3e-e76a-44bb-8152-439a82512fd1",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-330"
+	},
+	"title": "Espace : trois vecteurs du cube sont-ils coplanaires ?",
+	"description": "Sur un cube, trois vecteurs sont-ils coplanaires ? (diagonale de face, grande diagonale, vecteur qui ne part pas de la face : piège)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AD, AC\n```\n\nLes vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AC}$ sont-ils coplanaires ?\n\n```choix\n- Oui : l'un d'eux s'écrit comme combinaison linéaire des deux autres.\n- Non : aucun ne s'écrit comme combinaison linéaire des deux autres.\n- Non : ils ne partent pas tous d'une même face du cube.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la face $ABCD$, $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{AC}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ : les trois vecteurs sont $\\textcolor{{{color:primary.0}}}{\\text{coplanaires}}$."
+				]
+			},
+			"hint": "Essaie d'écrire l'un des vecteurs avec les deux autres, en suivant les arêtes (relation de Chasles)."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AD, AG\n```\n\nLes vecteurs $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AG}$ sont-ils coplanaires ?\n\n```choix\n- Non : aucun ne s'écrit comme combinaison linéaire des deux autres.\n- Oui : l'un d'eux s'écrit comme combinaison linéaire des deux autres.\n- Non : ils ne partent pas tous d'une même face du cube.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ : il faut $\\overrightarrow{AE}$, qui n'est pas dans la direction du plan $(ABD)$.",
+					"Aucun des trois ne s'écrit avec les deux autres : ils ne sont $\\textcolor{{{color:primary.0}}}{\\text{pas coplanaires}}$."
+				]
+			},
+			"hint": "Essaie d'écrire l'un des vecteurs avec les deux autres, en suivant les arêtes (relation de Chasles)."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: EG, AB, AD\n```\n\nLes vecteurs $\\overrightarrow{EG}$, $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ sont-ils coplanaires ?\n\n```choix\n- Oui : l'un d'eux s'écrit comme combinaison linéaire des deux autres.\n- Non : aucun ne s'écrit comme combinaison linéaire des deux autres.\n- Non : ils ne partent pas tous d'une même face du cube.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EG}=\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ ($AEGC$ est un rectangle).",
+					"$\\overrightarrow{EG}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ : les trois vecteurs sont $\\textcolor{{{color:primary.0}}}{\\text{coplanaires}}$, même si $\\overrightarrow{EG}$ n'est pas dans la face $ABCD$. Des vecteurs sont coplanaires quand leurs **représentants** de même origine le sont."
+				]
+			},
+			"hint": "Essaie d'écrire l'un des vecteurs avec les deux autres, en suivant les arêtes (relation de Chasles)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "oui (AC = AB + AD)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas une même face",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas une même face",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "oui (EG = AB + AD)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas une même face",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

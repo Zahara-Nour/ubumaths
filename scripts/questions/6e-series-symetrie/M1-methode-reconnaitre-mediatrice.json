@@ -1,0 +1,74 @@
+{
+	"id": "2d4b2b5a-3429-4975-9461-2d8315e56d93",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-165"
+	},
+	"title": "Méthode : ce qu'il faut vérifier pour reconnaître la médiatrice",
+	"description": "Choix de la démarche : vérifier perpendiculaire ET milieu (pièges : une seule des deux, couper le segment)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si une droite $d$ est la médiatrice du segment $[AB]$, que faut-il vérifier ?\n\n```choix\n- Que $d$ est perpendiculaire à $[AB]$ et qu'elle passe par le milieu de $[AB]$\n- Seulement que $d$ est perpendiculaire à $[AB]$\n- Seulement que $d$ passe par le milieu de $[AB]$\n- Que $d$ coupe le segment $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice est **à la fois** perpendiculaire au segment **et** passe par son milieu : il faut vérifier $\\textcolor{{{color:primary.0}}}{\\text{les deux}}$.",
+					"Une perpendiculaire qui ne passe pas par le milieu, ou une droite qui passe par le milieu sans être perpendiculaire, n'est pas la médiatrice."
+				]
+			},
+			"hint": "La définition de la médiatrice a deux conditions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux conditions",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaire seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coupe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

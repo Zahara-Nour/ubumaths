@@ -1,0 +1,191 @@
+{
+	"id": "5e708250-2148-4649-9368-5197deaffd7b",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Cours : proportions, vrai ou faux",
+	"description": "Vrai ou faux : proportion > 100 %, 0,4 = 4 %, 12 sur 48 = 25 %, le tout à partir de 30 %, 3/8 = 37,5 %",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : une proportion peut dépasser $100\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La partie est contenue dans le tout : $n\\leqslant N$, donc $p=\\dfrac{n}{N}\\leqslant1$, c'est-à-dire $p\\leqslant100\\,\\%$."
+				]
+			},
+			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
+		},
+		{
+			"statement": "Vrai ou faux : $0{,}4=4\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$4\\,\\%=\\dfrac{4}{100}=0{,}04$. Et $0{,}4=\\dfrac{40}{100}=\\textcolor{{{color:primary.0}}}{40\\,\\%}$."
+				]
+			},
+			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
+		},
+		{
+			"statement": "Vrai ou faux : $12$ élèves sur $48$, c'est $25\\,\\%$ des élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{12}{48}=\\dfrac{1}{4}=0{,}25=\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+				]
+			},
+			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
+		},
+		{
+			"statement": "Vrai ou faux : si $30\\,\\%$ des élèves d'un lycée sont $60$ élèves, alors le lycée compte $200$ élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le tout est $N=\\dfrac{n}{p}=\\dfrac{60}{0{,}3}=\\textcolor{{{color:primary.0}}}{200}$ élèves."
+				]
+			},
+			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
+		},
+		{
+			"statement": "Vrai ou faux : $\\dfrac{3}{8}=37{,}5\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{3}{8}=3\\div8=0{,}375=\\dfrac{37{,}5}{100}=\\textcolor{{{color:primary.0}}}{37{,}5\\,\\%}$."
+				]
+			},
+			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

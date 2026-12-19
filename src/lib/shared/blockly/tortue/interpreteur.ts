@@ -16,7 +16,9 @@
 import { arrondir, type Point, type Segment } from './segments';
 import {
 	lirePiles as lirePilesDe,
+	nombreDeTours as nombreDeToursDe,
 	premierBlocInconnu as premierBlocInconnuDe,
+	valeurNombre,
 	type BlocLu,
 	type BlocsConnus
 } from '../lecture';
@@ -210,16 +212,12 @@ export function premierBlocInconnu(
 
 /** Valeur numérique d'une entrée ; une entrée vide vaut 0, comme dans le code généré. */
 export function valeur(bloc: BlocLu | undefined): number {
-	if (!bloc) return 0;
-	const nombre = Number(bloc.champs.NUM);
-	return Number.isFinite(nombre) ? nombre : 0;
+	return bloc ? valeurNombre(bloc) : 0;
 }
 
 /** Nombre de tours d'une répétition : entier inférieur, jamais négatif. */
 export function nombreDeTours(bloc: BlocLu): number {
-	const brut =
-		bloc.type === 'controls_repeat' ? Number(bloc.champs.TIMES) : valeur(bloc.entrees.TIMES);
-	return Number.isFinite(brut) ? Math.max(0, Math.floor(brut)) : 0;
+	return nombreDeToursDe(bloc, valeur);
 }
 
 class TropLoin extends Error {}

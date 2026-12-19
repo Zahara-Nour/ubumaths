@@ -1,0 +1,159 @@
+{
+	"id": "aede73bb-1c2c-4a34-beef-66c55e9dd8bf",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-558"
+	},
+	"title": "Cours : vrai ou faux sur les normes et la polarisation dans l'espace",
+	"description": "Vrai ou faux : Pythagore pris pour une règle générale, norme d'une somme, (u + v)·(u − v), polarisation",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+\\|\\vec{v}\\|^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : il manque le terme $2\\,\\vec{u}\\cdot\\vec{v}$.",
+					"L'égalité n'est vraie que si $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** : c'est le théorème de Pythagore."
+				]
+			},
+			"hint": "Développe le carré de la norme comme un carré scalaire."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\|\\vec{u}+\\vec{v}\\|=\\|\\vec{u}\\|+\\|\\vec{v}\\|$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube d'arête 1, $\\|\\overrightarrow{AB}+\\overrightarrow{AD}\\|=\\|\\overrightarrow{AC}\\|=\\sqrt{2}$, alors que $\\|\\overrightarrow{AB}\\|+\\|\\overrightarrow{AD}\\|=2$.",
+					"En général $\\|\\vec{u}+\\vec{v}\\|\\leqslant\\|\\vec{u}\\|+\\|\\vec{v}\\|$ (inégalité triangulaire), avec égalité seulement pour des vecteurs de même sens."
+				]
+			},
+			"hint": "Développe le carré de la norme comme un carré scalaire."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\left(\\vec{u}+\\vec{v}\\right)\\cdot\\left(\\vec{u}-\\vec{v}\\right)=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On développe : $\\vec{u}\\cdot\\vec{u}-\\vec{u}\\cdot\\vec{v}+\\vec{v}\\cdot\\vec{u}-\\vec{v}\\cdot\\vec{v}=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$, car $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$."
+				]
+			},
+			"hint": "Développe le carré de la norme comme un carré scalaire."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ : on isole $\\vec{u}\\cdot\\vec{v}$. C'est une **formule de polarisation**."
+				]
+			},
+			"hint": "Développe le carré de la norme comme un carré scalaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

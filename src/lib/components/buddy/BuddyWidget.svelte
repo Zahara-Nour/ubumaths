@@ -132,7 +132,7 @@
 	 * coupée.
 	 */
 	async function greetOrAnnounceChatterie(mountedAt: number, afterWelcomeBack: boolean) {
-		const announcement = await fetchChatterieAnnouncement();
+		const announcement = await fetchChatterieAnnouncement(buddy?.student_id);
 		if (!buddy) return;
 		// Après la réplique du retour, sa bulle passe d'abord, et pas de salutation
 		const minDelay = afterWelcomeBack ? 1000 + BUBBLE_DURATION : GREETING_DELAY;
@@ -263,7 +263,7 @@
 
 {#if buddy}
 	<!-- `data-sous-calculatrice` : masqué pendant que la calculatrice d'une question est ouverte -->
-	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice>
+	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice data-hors-capture>
 		<!-- Speech bubble -->
 		<BuddySpeechBubble
 			message={currentMessage}

@@ -14,9 +14,15 @@
 import type { PageServerLoad } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { getStudentWorkInbox } from '#lib/server/student-inbox.ts';
+import { readTodayContext, todayFrom } from '#lib/server/student-today.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const { user } = await requireRole(locals, 'student');
-	const inbox = await getStudentWorkInbox(locals.supabase, user.id);
-	return { inbox };
+	// « Aujourd'hui » (chantier aujourd-hui) : calendriers et révisions lus en même
+	// temps que la boîte, puis rangés à partir des mêmes travaux
+	const [inbox, context] = await Promise.all([
+		getStudentWorkInbox(locals.supabase, user.id),
+		readTodayContext(locals.supabase, user.id)
+	]);
+	return { inbox, today: todayFrom(inbox, context) };
 };

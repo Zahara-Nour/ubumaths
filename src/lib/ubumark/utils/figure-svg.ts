@@ -31,7 +31,8 @@ import {
 	segmentMarkToSVG,
 	segmentToSVG,
 	textToSVG,
-	vectorToSVG
+	vectorToSVG,
+	zoneToSVG
 } from '#lib/geometry-core/rendering/svg-primitives.ts';
 import { isPointElement, isText, isVector } from '#lib/geometry-core/types/elements.ts';
 import {
@@ -88,6 +89,8 @@ export type FigureShape =
 			fill: string | null;
 			fillOpacity: number;
 	  })
+	/** Zone (`zone(...)`) : surface remplie sans bord, dessinée avant les traits */
+	| (ShapeBase & { kind: 'zone'; d: string; fill: string; fillOpacity: number })
 	| (ShapeBase & { kind: 'arrowhead'; points: string })
 	| (ShapeBase & {
 			kind: 'dot';
@@ -386,6 +389,24 @@ export function figureToSvg(
 	const shapes: FigureShape[] = [];
 
 	const fillOf = (fill: string | undefined): string | null => (fill ? screenColor(fill) : null);
+
+	// Passe 0 : zones (`zone(...)`), remplies sans bord, sous tous les traits
+	// (même ordre que `exportToTypst`)
+	for (const el of elements) {
+		if (el.type !== 'zone') continue;
+		const svg = zoneToSVG(el.id, figure, transformer);
+		if (!svg) continue;
+		const sty = resolveStyle(el, figure.defaults);
+		const color = screenColor(sty.color);
+		shapes.push({
+			elementId: el.id,
+			color,
+			kind: 'zone',
+			d: svg.path,
+			fill: fillOf(sty.fillColor) ?? color,
+			fillOpacity: sty.fillOpacity
+		});
+	}
 
 	// Passe 1 : segments, droites, demi-droites, vecteurs
 	for (const el of elements) {

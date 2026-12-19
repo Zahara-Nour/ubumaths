@@ -1,0 +1,127 @@
+{
+	"id": "98c4172a-db95-45ae-84fd-fa7568119fab",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Méthode : quels points pour tracer la droite d'une fonction linéaire ?",
+	"description": "Choisir les deux points de la droite de f(x) = 3x, de f(x) = 2/3 x sans tracer (pièges : coordonnées inversées, (0 ; a), (1 ; 0))",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tracer la droite qui représente la fonction $f(x)=3x$, quels points placer ?\n\n```choix\n- L'origine et le point $(1\\,;\\,3)$\n- L'origine et le point $(0\\,;\\,3)$\n- L'origine et le point $(3\\,;\\,1)$\n- L'origine et le point $(1\\,;\\,0)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passe par l'origine, car $f(0)=0$.",
+					"$f(1)=3$ : le point $(1\\,;\\,3)$ est aussi sur la droite. Deux points suffisent."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre bien choisi : le point $(x\\,;\\,f(x))$ est sur la droite."
+		},
+		{
+			"statement": "Pour tracer la droite qui représente la fonction $f(x)=\\dfrac{2}{3}x$, quels points placer ?\n\n```choix\n- L'origine et le point $(3\\,;\\,2)$\n- L'origine et le point $(2\\,;\\,3)$\n- L'origine et le point $(0\\,;\\,\\dfrac{2}{3})$\n- L'origine et le point $(1\\,;\\,2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passe par l'origine, car $f(0)=0$.",
+					"On choisit $x=3$ pour avoir une image entière : $f(3)=\\dfrac{2}{3}\\times 3=2$, donc le point $(3\\,;\\,2)$."
+				]
+			},
+			"hint": "Calcule l'image d'un nombre bien choisi : le point $(x\\,;\\,f(x))$ est sur la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(1 ; 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (0 ; 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (3 ; 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 ; 0)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(3 ; 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (2 ; 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (0 ; 2/3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 ; 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

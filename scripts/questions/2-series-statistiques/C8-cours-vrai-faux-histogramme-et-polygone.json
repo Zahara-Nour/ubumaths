@@ -1,0 +1,191 @@
+{
+	"id": "7b42334c-bf33-42e9-b8a2-81bafe43eb50",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-480"
+	},
+	"title": "Cours : histogramme et polygone, vrai ou faux",
+	"description": "Vrai ou faux : plus haut rectangle = plus grand effectif, le polygone ne redescend pas, dernier point à 1, fréquence cumulée à la borne supérieure (pas au centre), médiane à 0,5",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : dans un histogramme dont les classes ont la même amplitude, le plus haut rectangle est celui de la classe de plus grand effectif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les classes ont la même largeur : la hauteur est $\\textcolor{{{color:primary.0}}}{\\text{proportionnelle à l'effectif}}$, donc le plus haut rectangle a le plus grand effectif."
+				]
+			},
+			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
+		},
+		{
+			"statement": "Vrai ou faux : le polygone des fréquences cumulées croissantes peut redescendre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ajoute à chaque classe une fréquence positive ou nulle : les fréquences cumulées $\\textcolor{{{color:primary.0}}}{\\text{ne diminuent jamais}}$."
+				]
+			},
+			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
+		},
+		{
+			"statement": "Vrai ou faux : le dernier point du polygone des fréquences cumulées croissantes a pour ordonnée $1$, ou $100\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}À la fin de la dernière classe, on a cumulé $\\textcolor{{{color:primary.0}}}{\\text{toutes les valeurs}}$ : la fréquence cumulée vaut $\\textcolor{{{color:primary.0}}}{1}$."
+				]
+			},
+			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
+		},
+		{
+			"statement": "Vrai ou faux : on place la fréquence cumulée d'une classe au centre de cette classe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On la place à la $\\textcolor{{{color:primary.0}}}{\\text{borne supérieure}}$ de la classe : c'est la proportion des valeurs inférieures à cette borne."
+				]
+			},
+			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
+		},
+		{
+			"statement": "Vrai ou faux : sur le polygone des fréquences cumulées croissantes, la médiane se lit à l'abscisse du point d'ordonnée $0{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La moitié des valeurs est inférieure à l'abscisse du point d'ordonnée $\\textcolor{{{color:primary.0}}}{0{,}5}$ : c'est une estimation de la médiane."
+				]
+			},
+			"hint": "Fréquence cumulée : la proportion des valeurs inférieures à une borne. Que fait-elle quand la borne augmente ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

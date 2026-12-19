@@ -1,0 +1,177 @@
+{
+	"id": "c77e086b-76d4-435d-8992-07d8d4003a30",
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Méthode : combien de parts égales dans un schéma en barres ?",
+	"description": "Choix de la démarche : « n fois plus » avec le total → n + 1 parts égales ; avec l’écart → n − 1 parts (valeurs tirées ; pièges : n, n − 1 ou n + 1, 2 ou 1)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Léa a ${{n}}$ fois plus de timbres que Tom. À eux deux, ils ont ${{T}}$ timbres. Pour trouver le nombre de timbres de Tom, en combien de parts égales faut-il partager le total ?\n\n```choix\n- En ${{eval:n+1}}$ parts égales\n- En ${{n}}$ parts égales\n- En ${{eval:n-1}}$ parts égales\n- En $2$ parts égales\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..7"
+				},
+				{
+					"name": "t",
+					"expression": "5..40"
+				},
+				{
+					"name": "T",
+					"expression": "eval:(n+1)*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tom a **une** part, Léa en a **${{n}}$** : le total fait $\\textcolor{{{color:primary.0}}}{{{n}} + 1 = {{eval:n+1}}}$ parts égales.\n\n```schema-barres\nTom : ?\nLéa : ? ; ? ; ? ; ?{{if:n>4| ; ?|}}{{if:n>5| ; ?|}}{{if:n>6| ; ?|}}\ntotal : {{T}} timbres\n```\n\n",
+					"${{n}}$ parts, c'est seulement la barre de Léa : on oublie celle de Tom. ${{eval:n-1}}$ parts, c'est l'écart entre les deux barres, utile quand on connaît la différence, pas le total. $2$ parts égales, ce serait si Léa et Tom avaient autant."
+				]
+			},
+			"hint": "Dessine la barre de Tom et celle de Léa. Combien de parts égales comptes-tu en tout ?"
+		},
+		{
+			"statement": "Léa a ${{n}}$ fois plus de timbres que Tom, soit ${{D}}$ timbres de plus que lui. Pour trouver le nombre de timbres de Tom, en combien de parts égales faut-il partager l'écart de ${{D}}$ timbres ?\n\n```choix\n- En ${{eval:n-1}}$ parts égales\n- En ${{n}}$ parts égales\n- En ${{eval:n+1}}$ parts égales\n- En $1$ part\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "t",
+					"expression": "5..40"
+				},
+				{
+					"name": "D",
+					"expression": "eval:(n-1)*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La barre de Léa a ${{n}}$ parts, celle de Tom une seule : Léa dépasse Tom de $\\textcolor{{{color:primary.0}}}{{{n}} - 1 = {{eval:n-1}}}$ parts égales, et ces parts font les ${{D}}$ timbres de l'écart.\n\n```schema-barres\nTom : ?\nLéa : ? ; ? ; ?{{if:n>3| ; ?|}}{{if:n>4| ; ?|}}{{if:n>5| ; ?|}}\n```\n\n",
+					"${{n}}$ parts, c'est toute la barre de Léa, pas seulement ce qui dépasse. ${{eval:n+1}}$ parts, c'est le total des deux barres, utile quand on connaît le total. Une seule part, ce serait si Léa avait deux fois plus que Tom."
+				]
+			},
+			"hint": "Dessine les deux barres : combien de parts de la barre de Léa dépassent celle de Tom ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n + 1 parts",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"t": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n parts",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"t": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − 1 parts",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"t": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 parts",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5",
+				"t": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n − 1 parts",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"t": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n parts",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"t": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n + 1 parts",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"t": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 part",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"t": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

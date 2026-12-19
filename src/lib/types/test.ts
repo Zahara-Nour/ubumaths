@@ -68,6 +68,11 @@ export interface ClassroomItem {
 	templateId: string;
 	/** Évaluation : touches d'unités calculées par le serveur (cf. public-question.ts) */
 	unitKeys?: string[];
+	/**
+	 * « En classe », multivue : versions B et C de la question (même modèle,
+	 * autres nombres, `drawOtherViews`). Moins que demandé : question montrée une fois.
+	 */
+	otherViews?: QuestionInstance[];
 }
 
 // ===========================================================================

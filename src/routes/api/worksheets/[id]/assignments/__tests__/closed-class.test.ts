@@ -18,6 +18,12 @@ import { describe, it, expect, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 
+// Fiche ordinaire : la garde des sujets d'évaluation (L190) a son propre test
+vi.mock('#lib/server/journal-assessments.ts', () => ({
+	isUnreleasedAssessmentWorksheet: async () => false,
+	UNRELEASED_ASSESSMENT_REFUSAL: 'sujet pas encore passé'
+}));
+
 const FICHE = '550e8400-e29b-41d4-a716-446655440000';
 const PROF = '550e8400-e29b-41d4-a716-446655440001';
 const VERSION_PRETE = '550e8400-e29b-41d4-a716-446655440009';

@@ -1,0 +1,87 @@
+{
+	"id": "eb816ebf-b7fb-4d11-b19b-5029a7b1a242",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-174"
+	},
+	"title": "Méthode : les angles aigus d'un triangle rectangle",
+	"description": "Choix de la démarche dans un triangle rectangle : l'autre angle aigu, 90 − b (mesure tirée ; pièges : 180 − b, 90 + b, b)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ et $\\widehat{ABC}={{b}}^\\circ$. Comment trouver $\\widehat{ACB}$ ?\n\n```choix\n- Calculer $90^\\circ-{{b}}^\\circ$\n- Calculer $180^\\circ-{{b}}^\\circ$\n- Calculer $90^\\circ+{{b}}^\\circ$\n- Rien : $\\widehat{ACB}={{b}}^\\circ$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..70"
+				}
+			],
+			"conditions": ["b!=45"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle droit fait $90^\\circ$ : les deux angles aigus font $180^\\circ-90^\\circ=90^\\circ$ à eux deux.",
+					"Donc $\\widehat{ACB}=\\textcolor{{{color:primary.0}}}{90^\\circ-{{b}}^\\circ}$. $180^\\circ-{{b}}^\\circ$ oublie l'angle droit."
+				]
+			},
+			"hint": "Que font, ensemble, les deux angles aigus d'un triangle rectangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "90 − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 180 − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 90 + b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b recopié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

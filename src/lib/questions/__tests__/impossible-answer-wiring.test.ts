@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../generator/instance-generator';
 import { questionTemplateSchema, blankSchema, blankDefaultsSchema } from '../template-schema';
 import { gradeQuestion } from '../grading';
-import { buildExpectedResult } from '../expected-result';
+import { buildSimpleCorrection } from '../simple-correction';
 import { asChoiceInstance } from '../choice-from-errors';
 import {
 	validateAnswer,
@@ -266,7 +266,7 @@ describe('validateur : orderIndependent et verdicts par case', () => {
 describe('réponse attendue affichée et correction', () => {
 	it('tirage impossible : la réponse attendue est le texte du bouton', () => {
 		const instance = generated(factorTemplate('blankDefaults', { c: '7' }));
-		const expected = JSON.stringify(buildExpectedResult(instance));
+		const expected = JSON.stringify(buildSimpleCorrection(instance));
 		expect(expected).toContain('\\\\text{pas factorisable}');
 		expect(expected).not.toMatch(/i\s*\\?cdot\s*m|imposs\\/);
 	});
@@ -279,7 +279,7 @@ describe('réponse attendue affichée et correction', () => {
 
 	it('élève qui clique le bouton : correction « juste »', () => {
 		const instance = generated(factorTemplate('blankDefaults', { c: '7' }));
-		const result = buildExpectedResult(instance, { values: [BUTTON], latex: [BUTTON] });
+		const result = buildSimpleCorrection(instance, { values: [BUTTON], latex: [BUTTON] });
 		expect(result.status).toBe('correct');
 	});
 
@@ -287,7 +287,7 @@ describe('réponse attendue affichée et correction', () => {
 		// Tirage factorisable : seule la réponse de l'élève peut dire « pas factorisable »
 		const instance = generated(factorTemplate('blankDefaults', { c: '6' }));
 		const shown = JSON.stringify(
-			buildExpectedResult(instance, { values: [BUTTON], latex: [BUTTON] })
+			buildSimpleCorrection(instance, { values: [BUTTON], latex: [BUTTON] })
 		);
 		expect(shown).not.toContain(JSON.stringify(BUTTON).slice(1, -1));
 		expect(shown).toContain('pas factorisable');
@@ -330,7 +330,7 @@ describe('erreur prévue « impossible » (bouton cliqué à tort)', () => {
 		const verdict = validateAnswerDetailed(instance, { values: [BUTTON], latex: [BUTTON] });
 		expect(verdict.status).toBe('incorrect');
 		expect(
-			JSON.stringify(buildExpectedResult(instance, { values: [BUTTON], latex: [BUTTON] }))
+			JSON.stringify(buildSimpleCorrection(instance, { values: [BUTTON], latex: [BUTTON] }))
 		).toContain('Δ ≥ 0 : il y a des racines.');
 	});
 
@@ -338,7 +338,7 @@ describe('erreur prévue « impossible » (bouton cliqué à tort)', () => {
 		const instance = generated(withButtonError('6'));
 		const answer = '(x+2)(x+3)';
 		expect(
-			JSON.stringify(buildExpectedResult(instance, { values: [answer], latex: [answer] }))
+			JSON.stringify(buildSimpleCorrection(instance, { values: [answer], latex: [answer] }))
 		).not.toContain('Δ ≥ 0');
 	});
 

@@ -1,0 +1,191 @@
+{
+	"id": "617a7e50-f245-497c-afd3-0e26d9c6c0ab",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-426"
+	},
+	"title": "Cours : signe d'un quotient, vrai ou faux",
+	"description": "Vrai ou faux : quotient et produit de même signe, quotient qui n'existe pas en −2, double barre, quotient de deux négatifs, (x − 3)/(x − 3) qui n'existe pas en 3",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\dfrac{x-1}{x+2}$ et $(x-1)(x+2)$ ont le même signe là où le quotient existe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser ou multiplier par $x+2$ suit la $\\textcolor{{{color:primary.0}}}{\\text{même règle des signes}}$ : le quotient et le produit ont le même signe pour $x\\neq -2$."
+				]
+			},
+			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
+		},
+		{
+			"statement": "$\\dfrac{x-1}{x+2}$ est nul pour $x=-2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x=-2$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il est nul pour $x=1$, où le numérateur s'annule."
+				]
+			},
+			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
+		},
+		{
+			"statement": "Dans un tableau de signes, la double barre marque une valeur où le quotient n'existe pas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La double barre marque une $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le dénominateur y est nul."
+				]
+			},
+			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
+		},
+		{
+			"statement": "Un quotient de deux nombres négatifs est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux nombres de même signe donnent un quotient $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $\\dfrac{-6}{-2}=3$."
+				]
+			},
+			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
+		},
+		{
+			"statement": "$\\dfrac{x-3}{x-3}$ vaut $1$ pour tout réel $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x=3$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il vaut $1$ seulement pour $x\\neq 3$."
+				]
+			},
+			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

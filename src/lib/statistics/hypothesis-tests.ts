@@ -2,7 +2,7 @@
  * Statistiques — tests d'hypothèse : une proportion, deux proportions, une
  * moyenne (σ connu, test z), Student à un et deux échantillons (Welch ou
  * variance commune), khi-deux d'adéquation et d'indépendance
- * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md` § 1)
+ * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 1)
  *
  * Ce module calcule seulement : la statistique, la loi qu'elle suit sous H₀,
  * la p-valeur, la valeur critique d'un seuil. Il ne conclut jamais (D2) : la

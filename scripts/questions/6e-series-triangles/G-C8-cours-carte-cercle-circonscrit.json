@@ -1,0 +1,33 @@
+{
+	"id": "5969f1a7-1f27-43d8-b7e5-f5376f5f6f8c",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-178"
+	},
+	"title": "Cours : le cercle circonscrit à un triangle",
+	"description": "Carte de cours : les médiatrices sont concourantes en O, OA = OB = OC, le cercle circonscrit, O peut être hors du triangle",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sait-on des médiatrices d'un triangle ? Qu'est-ce que le cercle circonscrit à un triangle ?\n\n```figure\nfenetre: -1 ; 10 ; -2.5 ; 8.5\ngrille: non\ndescription: Un triangle ABC, les médiatrices de ses trois côtés qui se coupent en O, et le cercle de centre O qui passe par A, B et C.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8, 1.5, etiquette=\"bas-droite\")\nC = point(4, 7, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nm1 = mediatrice(A, B, couleur=\"bleu\")\nm2 = mediatrice(B, C, couleur=\"bleu\")\nm3 = mediatrice(A, C, couleur=\"bleu\")\nO = intersection(m1, m2, etiquette=\"bas-droite\")\ncercle(O, passant=A, couleur=\"rouge\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les **trois médiatrices** d'un triangle se coupent en un même point $O$.",
+					"$O$ est sur la médiatrice de $[AB]$ : $OA=OB$. Il est sur celle de $[BC]$ : $OB=OC$. Donc $\\textcolor{{{color:primary.0}}}{OA=OB=OC}$.",
+					"Le cercle de centre $O$ qui passe par $A$ passe aussi par $B$ et $C$ : c'est le **cercle circonscrit** au triangle. $O$ peut être hors du triangle (triangle à angle obtus)."
+				]
+			},
+			"hint": "Rappelle-toi : un point de la médiatrice d'un segment est à égale distance de ses deux extrémités."
+		}
+	],
+	"testSpecs": []
+}

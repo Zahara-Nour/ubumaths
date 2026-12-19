@@ -1,0 +1,159 @@
+{
+	"id": "8e800740-035a-49dd-a797-2bf0edc267ba",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-559"
+	},
+	"title": "Cours : vrai ou faux sur les droites et plans orthogonaux",
+	"description": "Vrai ou faux : orthogonales sans être sécantes, deux droites sécantes du plan, une seule droite ne suffit pas, orthogonale à toutes les droites du plan",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux droites orthogonales de l'espace sont sécantes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube, $(AB)$ et $(CG)$ sont orthogonales mais n'ont aucun point commun.",
+					"Orthogonales **et** sécantes : on dit **perpendiculaires**."
+				]
+			},
+			"hint": "Pense à un cube : ses arêtes, ses faces."
+		},
+		{
+			"statement": "Une droite orthogonale à deux droites sécantes d'un plan est orthogonale à ce plan.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la caractérisation d'une droite orthogonale à un plan : deux droites **sécantes** du plan suffisent."
+				]
+			},
+			"hint": "Pense à un cube : ses arêtes, ses faces."
+		},
+		{
+			"statement": "Une droite orthogonale à une droite d'un plan est orthogonale à ce plan.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube, $(AF)$ est orthogonale à $(BC)$, droite du plan $(BCG)$, mais elle n'est pas orthogonale à $(BF)$, autre droite de ce plan.",
+					"Il faut **deux droites sécantes** du plan."
+				]
+			},
+			"hint": "Pense à un cube : ses arêtes, ses faces."
+		},
+		{
+			"statement": "Une droite orthogonale à un plan est orthogonale à toutes les droites de ce plan.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Son vecteur directeur est orthogonal à deux vecteurs non colinéaires du plan, donc à toutes leurs combinaisons linéaires : à tout vecteur du plan."
+				]
+			},
+			"hint": "Pense à un cube : ses arêtes, ses faces."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

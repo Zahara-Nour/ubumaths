@@ -152,7 +152,7 @@ describe('case « figure » : tracer', () => {
 		expect(container.querySelector('.droite-juste')).toBeNull();
 	});
 
-	it('verso après « faux » : la figure, sa droite et la bonne en pointillés, la consigne', async () => {
+	it('verso après « faux » : la figure, sa droite et la bonne en pointillés, sans la consigne', async () => {
 		const { container } = await render(FlashCard, {
 			target: mainElement(),
 			props: { instance: instance(), interactive: true }
@@ -173,9 +173,8 @@ describe('case « figure » : tracer', () => {
 		await expect.poll(() => container.querySelector(figure), { timeout: 5000 }).not.toBeNull();
 		const verso = container.querySelector('[data-kind="figure"]')?.closest('.face') as HTMLElement;
 		expect(verso.querySelectorAll('[data-testid="droite-eleve"]')).toHaveLength(1);
-		expect(verso.querySelector('[data-testid="instruction"]')?.textContent).toContain(
-			'Trace la droite qui passe par les points A et B.'
-		);
+		// L'énoncé n'est jamais répété au verso, consigne comprise (carte unique, 3c)
+		expect(verso.textContent).not.toContain('Trace la droite qui passe par les points A et B.');
 		expect(verso.textContent).not.toContain('droite(');
 	});
 

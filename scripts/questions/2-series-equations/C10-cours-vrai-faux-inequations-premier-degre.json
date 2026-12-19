@@ -1,0 +1,193 @@
+{
+	"id": "e7cb67d5-c4a7-4337-9859-47a4b740bccf",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "2-266"
+	},
+	"title": "Cours : inéquations du premier degré, vrai ou faux",
+	"description": "Vrai ou faux : −2x < 6, crochet de [4 ; +∞[, 3x + 1 > 0, une seule solution, « au plus »",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $-2x<6\\Leftrightarrow x<-3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise par $-2$, négatif : le sens $\\textcolor{{{color:primary.0}}}{\\text{change}}$, $\\textcolor{{{color:primary.0}}}{x>-3}$.",
+					"Test : $x=0$ vérifie $-2\\times 0<6$, mais pas $x<-3$."
+				]
+			},
+			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
+		},
+		{
+			"statement": "Vrai ou faux : l'ensemble des solutions de $x\\geqslant 4$ est $\\left[4\\,;\\,+\\infty\\right[$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Inégalité large : $4$ est solution, crochet $\\textcolor{{{color:primary.0}}}{\\text{fermé}}$ en $4$ ; toujours ouvert en $+\\infty$."
+				]
+			},
+			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
+		},
+		{
+			"statement": "Vrai ou faux : l'ensemble des solutions de $3x+1>0$ est $\\left]-\\infty\\,;\\,-\\dfrac{1}{3}\\right[$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3x>-1$, puis on divise par $3$, positif : $x>-\\dfrac{1}{3}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]-\\frac{1}{3}\\,;\\,+\\infty\\right[}$."
+				]
+			},
+			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
+		},
+		{
+			"statement": "Vrai ou faux : une inéquation du premier degré a toujours une seule solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ses solutions forment en général un $\\textcolor{{{color:primary.0}}}{\\text{intervalle}}$ : une infinité de nombres. Par exemple $x>2$ : $3$, $4$, $2{,}5$…"
+				]
+			},
+			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
+		},
+		{
+			"statement": "Vrai ou faux : « le prix est au plus $20$ € » se traduit par $p\\leqslant 20$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« Au plus $20$ » : $20$ ou moins, donc $\\textcolor{{{color:primary.0}}}{p\\leqslant 20}$."
+				]
+			},
+			"hint": "Refais l'étape, ou teste un nombre de l'intervalle proposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

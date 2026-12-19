@@ -1,0 +1,199 @@
+{
+	"id": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+	"title": "Calculer un produit",
+	"description": "Nombres, relatifs, pas de simplification",
+	"grades": ["4"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{{{eval:abs(a*b)}}}{{{eval:abs(c*d)}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±!cd(a),cd(b)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±!cd(a),cd(b)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a}/{c}*{b}/{d}"
+				}
+			],
+			"conditions": ["a*b*c*d<0"],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} \\times \\dfrac{{{b}}}{{{d}}} &= -\\dfrac{{{eval:abs(a)}}}{{{eval:abs(c)}}} \\times \\dfrac{{{eval:abs(b)}}}{{{eval:abs(d)}}} \\\\ &= -\\dfrac{{{eval:abs(a)}} \\times {{eval:abs(b)}}}{{{eval:abs(c)}} \\times {{eval:abs(d)}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:abs(a*b)}}}{{{eval:abs(c*d)}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±!cd(a),cd(b)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±!cd(a),cd(b)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a}/{c}*{b}/{d}"
+				}
+			],
+			"conditions": ["a*b*c*d>0"],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} \\times \\dfrac{{{b}}}{{{d}}} &= \\dfrac{{{eval:abs(a)}}}{{{eval:abs(c)}}} \\times \\dfrac{{{eval:abs(b)}}}{{{eval:abs(d)}}} \\\\ &= \\dfrac{{{eval:abs(a)}} \\times {{eval:abs(b)}}}{{{eval:abs(c)}} \\times {{eval:abs(d)}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-\\frac{24}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-8",
+				"b": "3",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "négatif : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{-24}{25}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "-8",
+				"b": "3",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "négatif : signe dans le numérateur",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{24}{25}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-8",
+				"b": "3",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "négatif : erreur de signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{81}{64}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-9",
+				"c": "8",
+				"d": "8"
+			},
+			"description": "négatif : bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{48}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "positif : quatre négatifs",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{48}{25}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "positif : erreur de signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{-48}{-25}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "-6",
+				"b": "-8",
+				"c": "-5",
+				"d": "-5"
+			},
+			"description": "positif : signes laissés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{45}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "2",
+				"d": "4"
+			},
+			"description": "positif : tous positifs",
+			"variationIndex": 1
+		}
+	]
+}

@@ -112,6 +112,17 @@ describe('Ma série — grand écran (≥ 1 280 px)', () => {
 		await expect.element(column.getByText('×1')).toBeVisible();
 	});
 
+	it('une ligne à 0 répétition reste listée (×0) mais ne compte ni dans le nombre ni dans la durée', async () => {
+		fillSeries();
+		questionCart.decrementQuantity('frac');
+		await render(Page);
+
+		const column = seriesColumn();
+		await expect.element(column.getByText('1 question · environ 1 min 20 · 1 à 0')).toBeVisible();
+		await expect.element(column.getByText('Fractions égales')).toBeVisible();
+		await expect.element(column.getByText('×0')).toBeVisible();
+	});
+
 	it('la colonne est à droite du contenu et reste visible quand on descend', async () => {
 		fillSeries();
 		await page.viewport(1280, 400);
@@ -262,6 +273,16 @@ describe('Ma série — téléphone', () => {
 		const panel = page.getByRole('dialog', { name: 'Ma série' });
 		await expect.element(panel).toBeVisible();
 		await expect.element(panel.getByText('Somme de deux entiers')).toBeVisible();
+	});
+
+	it("barre : les lignes à 0 ne comptent pas, la barre reste tant qu'il y a des lignes", async () => {
+		questionCart.addToCart('frac', 1, 20);
+		questionCart.decrementQuantity('frac');
+		await render(Page);
+
+		await expect
+			.element(page.getByRole('button', { name: /^Ma série · 0 question · 0 s/ }))
+			.toBeVisible();
 	});
 
 	it('retrait depuis le panneau : le focus passe à la croix suivante, puis au message', async () => {

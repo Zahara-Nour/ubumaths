@@ -1,0 +1,252 @@
+{
+	"id": "7f09991f-5544-41c5-bfc3-54e3061ceab8",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-157"
+	},
+	"title": "Méthode : horaire ou durée, que calculer ?",
+	"description": "Choix du calcul : début + durée, fin − début, fin − durée (pièges : les autres calculs)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un train part à ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$. Le trajet dure ${{a}}~\\unit{h}~{{b}}~\\unit{min}$. Pour trouver l'heure d'arrivée, que calcule-t-on ?\n\n```choix\n- L'heure de départ plus la durée\n- L'heure de départ moins la durée\n- La durée moins l'heure de départ\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "7..16"
+				},
+				{
+					"name": "m",
+					"expression": "5..55"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "10..50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le **début** et la **durée** : $\\text{fin} = \\text{début} + \\text{durée}$."
+				]
+			},
+			"hint": "Le train arrive-t-il avant ou après son départ ?"
+		},
+		{
+			"statement": "Un film commence à ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$ et se termine à ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$. Pour trouver sa durée, que calcule-t-on ?\n\n```choix\n- L'heure de fin moins l'heure de début\n- L'heure de début moins l'heure de fin\n- L'heure de début plus l'heure de fin\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "14..18"
+				},
+				{
+					"name": "m",
+					"expression": "5..55"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:h+d"
+				},
+				{
+					"name": "n",
+					"expression": "0..55"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît le **début** et la **fin** : $\\text{durée} = \\text{fin} - \\text{début}$.",
+					"Ajouter deux horaires n'a pas de sens : ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$ plus ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$ ne donne pas une durée."
+				]
+			},
+			"hint": "Que se passe-t-il entre le début et la fin ?"
+		},
+		{
+			"statement": "Un match dure ${{a}}~\\unit{h}~{{b}}~\\unit{min}$ et se termine à ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$. Pour trouver l'heure du coup d'envoi, que calcule-t-on ?\n\n```choix\n- L'heure de fin moins la durée\n- L'heure de fin plus la durée\n- La durée moins l'heure de fin\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "10..50"
+				},
+				{
+					"name": "g",
+					"expression": "16..21"
+				},
+				{
+					"name": "n",
+					"expression": "0..55"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît la **fin** et la **durée** : $\\text{début} = \\text{fin} - \\text{durée}$.",
+					"Le coup d'envoi a lieu **avant** la fin : on recule dans le temps."
+				]
+			},
+			"hint": "Le match commence-t-il avant ou après ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "départ + durée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"m": "40",
+				"a": "1",
+				"b": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : départ − durée",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"m": "40",
+				"a": "1",
+				"b": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : durée − départ",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"m": "40",
+				"a": "1",
+				"b": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "fin − début",
+			"variationIndex": 1,
+			"variables": {
+				"h": "15",
+				"m": "20",
+				"d": "2",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : début − fin",
+			"variationIndex": 1,
+			"variables": {
+				"h": "15",
+				"m": "20",
+				"d": "2",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : début + fin",
+			"variationIndex": 1,
+			"variables": {
+				"h": "15",
+				"m": "20",
+				"d": "2",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "fin − durée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "45",
+				"g": "17",
+				"n": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : fin + durée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "45",
+				"g": "17",
+				"n": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : durée − fin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "45",
+				"g": "17",
+				"n": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

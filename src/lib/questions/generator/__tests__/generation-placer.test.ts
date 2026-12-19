@@ -1,6 +1,6 @@
 /**
  * Question à droite graduée à placer (` ```line ` + `placer:`, phase 0 :
- * `docs/wip/reponses-a-placer-progress.md` § 4, 6)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 4, 6)
  *
  * Même patron que les blocs à construire : le bloc compte pour une case ; sa
  * réponse attendue est la graduation de `placer:`, jamais écrite dans le

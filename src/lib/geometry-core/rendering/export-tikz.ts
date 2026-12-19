@@ -86,6 +86,7 @@ export function exportToTikZ(
 		const sty = resolvePrintStyle(el, figure.defaults);
 		const { def } = hexToTikZColor(sty.color);
 		colorDefs.add(def);
+		if (el.type === 'zone' && sty.fillColor) colorDefs.add(hexToTikZColor(sty.fillColor).def);
 	}
 
 	// Header
@@ -115,6 +116,31 @@ export function exportToTikZ(
 		if (!el.visible || el.type !== 'image' || el.layer !== 'fond') continue;
 		const tikz = imageToTikZ(el, figure);
 		if (tikz) lines.push(tikz);
+	}
+
+	// Pass 0b: zones (`zone(...)`) — remplies, sans bord, sous les traits ;
+	// les morceaux d'arcs en `arc[…]` natif de TikZ
+	for (const el of elements) {
+		if (!el.visible || el.type !== 'zone') continue;
+		const contour = figure.getZoneContour(el.id);
+		if (!contour) continue;
+		const sty = resolvePrintStyle(el, figure.defaults);
+		const fillName = hexToTikZColor(sty.fillColor ?? sty.color).name;
+		const deg = (rad: number) => Math.round(((rad * 180) / Math.PI) * 100) / 100;
+		const parts = [coord(contour.start.x, contour.start.y)];
+		for (const piece of contour.pieces) {
+			if (piece.kind === 'line') {
+				parts.push(`-- ${coord(piece.to.x, piece.to.y)}`);
+			} else {
+				parts.push(
+					`arc[start angle=${deg(piece.startAngle)}, delta angle=${deg(piece.sweep)}, radius=${Math.round(piece.r * 1000) / 1000}]`
+				);
+			}
+		}
+		const opacity = sty.opacity < 1 ? `, opacity=${sty.opacity}` : '';
+		lines.push(
+			`  \\fill[${fillName}, fill opacity=${sty.fillOpacity}${opacity}] ${parts.join(' ')} -- cycle;`
+		);
 	}
 
 	// Render elements by type: lines first, then circles, then marks, then points on top

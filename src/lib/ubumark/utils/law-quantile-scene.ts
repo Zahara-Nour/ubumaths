@@ -1,6 +1,6 @@
 /**
  * Les quantiles d'un bloc ```loi (`P(X ⩽ ?) = 0,95`, chantier lois-post-bac,
- * PR L1c ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 2 et § 6e) :
+ * PR L1c ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2 et § 6e) :
  * chaque loi du bloc vue comme le module statistique la lit (points d'un
  * support discret, ou quantile d'une loi à densité), les lignes de réponse, et
  * ce que le dessin montre (l'aire ou les bâtons de l'événement, la flèche vers
@@ -21,9 +21,18 @@ import { binomialDistribution } from '#lib/statistics/binomial.ts';
 import { binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { geometricProbability } from '#lib/statistics/geometric.ts';
 import { poissonTails } from '#lib/statistics/poisson.ts';
+import {
+	hypergeometricDistribution,
+	hypergeometricMoments,
+	hypergeometricTails
+} from '#lib/statistics/hypergeometric.ts';
 import { normalQuantile, normalQuantileOf, exponentialQuantile } from '#lib/statistics/density.ts';
 import { studentQuantile } from '#lib/statistics/student.ts';
 import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
+import {
+	twoParameterLawOf,
+	twoParameterQuantile
+} from '#lib/statistics/two-parameter-densities.ts';
 import type { Tail, TailPair } from '#lib/statistics/tails.ts';
 import {
 	betweenQuantile,
@@ -229,6 +238,26 @@ function uniformAdapter(uniform: NonNullable<LawData['uniform']>): DiscreteAdapt
 	});
 }
 
+/** H(N ; K ; n) (L4b-H) : P(X ⩽ k) exactes, cumulées une fois, comme la loi binomiale */
+function hypergeometricAdapter(hyper: NonNullable<LawData['hypergeometric']>): DiscreteAdapter {
+	const distribution = hypergeometricDistribution(hyper.population, hyper.successes, hyper.draws);
+	const { lowest, highest, numerators, denominator: den } = distribution;
+	const below: bigint[] = [0n];
+	for (const value of numerators) below.push(below[below.length - 1] + value);
+	const total = below[below.length - 1];
+	const moments = hypergeometricMoments(distribution);
+	return integerAdapter({
+		low: lowest,
+		high: highest,
+		guess: normalGuess(moments.expectation.toNumber(), moments.deviation),
+		floatTails: hypergeometricTails(distribution),
+		exactTails: (k) => {
+			const index = Math.min(Math.max(k - lowest + 1, 0), highest - lowest + 1);
+			return { lower: { num: below[index], den }, upper: { num: total - below[index], den } };
+		}
+	});
+}
+
 /** P(λ) : en flottants */
 function poissonAdapter(poisson: NonNullable<LawData['poisson']>): DiscreteAdapter {
 	const lambda = (Fraction.parse(poisson.lambda) ?? Fraction.ONE).toNumber();
@@ -318,6 +347,16 @@ function densityAdapter(
 				const nu = (Fraction.parse(law.nu) ?? Fraction.ONE).toNumber();
 				return { value: chiSquaredQuantile(nu, tail, level) };
 			}
+			// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) ; Bêta(a ; a) est symétrique : la médiane vaut 1/2
+			case 'fisher':
+			case 'gamma':
+			case 'beta': {
+				const shaped = twoParameterLawOf(law);
+				if (law.family === 'beta' && p.equals(HALF) && shaped.first.equals(shaped.second)) {
+					return { value: 0.5, exact: exactText(HALF, locale) };
+				}
+				return { value: twoParameterQuantile(shaped, tail, level) };
+			}
 			case 'exponential': {
 				const lambda = Fraction.parse(law.lambda) ?? Fraction.ONE;
 				return {
@@ -357,6 +396,7 @@ function adapterOf(law: LawData, locale: ContentLocale): ContinuousAdapter | Dis
 	if (law.binomialFloat != null) return binomialFloatAdapter(law.binomialFloat);
 	if (law.geometric !== null) return geometricAdapter(law.geometric);
 	if (law.poisson != null) return poissonAdapter(law.poisson);
+	if (law.hypergeometric != null) return hypergeometricAdapter(law.hypergeometric);
 	if (law.uniform !== null) return uniformAdapter(law.uniform);
 	if (law.density !== null) return densityAdapter(law.density, locale);
 	return tableAdapter(law, locale);
@@ -369,6 +409,7 @@ function placesOf(law: LawData): number {
 		law.binomialFloat?.places ??
 		law.geometric?.places ??
 		law.poisson?.places ??
+		law.hypergeometric?.places ??
 		law.uniform?.places ??
 		law.density?.places ??
 		3
@@ -382,6 +423,7 @@ export function lawQueryCount(law: LawData): number {
 		law.binomialFloat?.queries.length ??
 		law.geometric?.queries.length ??
 		law.poisson?.queries.length ??
+		law.hypergeometric?.queries.length ??
 		law.uniform?.queries.length ??
 		law.density?.queries.length ??
 		law.tableQueries?.length ??

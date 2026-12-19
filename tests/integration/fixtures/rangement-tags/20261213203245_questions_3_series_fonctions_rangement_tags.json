@@ -1,0 +1,106 @@
+{
+	"migration": "supabase/migrations/20261213203245_questions_3_series_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "5864581f-71bf-4d7a-900f-2ec8985a7add",
+			"title": "Cours : image et antécédents par une fonction",
+			"fichier": "C1-cours-carte-image-et-antecedents.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "2d56e75d-3587-44e4-b8ee-2a34aa2fc103",
+			"title": "Cours : vrai ou faux sur image et antécédents",
+			"fichier": "C2-cours-vrai-faux-image-et-antecedents.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "dc8af72b-326f-4a49-be44-125b442a25a5",
+			"title": "Cours : trois façons de donner une fonction",
+			"fichier": "C3-cours-carte-trois-facons-de-donner-une-fonction.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "effce40d-7011-450d-8167-c69103a4c622",
+			"title": "Cours : vrai ou faux sur la courbe d'une fonction",
+			"fichier": "C4-cours-vrai-faux-courbe-d-une-fonction.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "b723a630-4461-463b-ab17-687dd81188a4",
+			"title": "Bloc personnalisé qui calcule une image",
+			"fichier": "G1-bloc-personnalise-qui-calcule-une-image.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "blocs personnalisés",
+			"points": ["3-050"]
+		},
+		{
+			"id": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+			"title": "Méthode : image ou antécédent, quel calcul ?",
+			"fichier": "M1-methode-image-ou-antecedent.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["3-040"]
+		},
+		{
+			"id": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+			"title": "Méthode : calculer une image, les étapes",
+			"fichier": "M2-methode-calculer-une-image-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
+			"title": "Méthode : lire une image ou des antécédents dans un tableau de valeurs",
+			"fichier": "M3-methode-lire-dans-un-tableau-de-valeurs.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "354e327c-df84-4361-ac80-26483b08f1f7",
+			"title": "Méthode : lire une image ou des antécédents sur une courbe (3e)",
+			"fichier": "M4-methode-lire-sur-une-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "f287422e-eff1-4942-a380-60efd957c076",
+			"title": "Problème : aire d'un rectangle de périmètre fixé",
+			"fichier": "P1-probleme-aire-d-un-rectangle.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		},
+		{
+			"id": "4e2defd2-ad85-444a-8338-52319feee2a9",
+			"title": "Problème : hauteur d'une balle lue sur sa courbe",
+			"fichier": "P2-probleme-hauteur-d-une-balle.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["3-039"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

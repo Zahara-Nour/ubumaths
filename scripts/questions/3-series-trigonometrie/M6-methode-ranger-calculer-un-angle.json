@@ -1,0 +1,60 @@
+{
+	"id": "a79ffbc3-60d7-49eb-a17c-c6924d13bc0a",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Méthode : les étapes pour calculer un angle par la trigonométrie",
+	"description": "Étapes à ranger : côtés repérés, rapport, sa valeur, touche inverse en degrés",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, $AB=3$ cm et $BC=5$ cm. On veut calculer la mesure de l'angle $\\widehat{ABC}$. Remets les étapes dans l'ordre.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```ranger\nsigne: aucun\n- Par rapport à l'angle $\\widehat{ABC}$ : $[AB]$ est le côté adjacent et $[BC]$ l'hypoténuse.\n- Le rapport qui les relie est le cosinus : $\\cos\\widehat{ABC}=\\dfrac{AB}{BC}$.\n- $\\cos\\widehat{ABC}=\\dfrac{3}{5}=0{,}6$.\n- Touche $\\cos^{-1}$, calculatrice en degrés : $\\widehat{ABC}\\approx53^\\circ$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère les côtés, on choisit le rapport, on calcule sa valeur.",
+					"La touche inverse donne l'angle : $\\widehat{ABC}\\approx\\textcolor{{{color:primary.0}}}{53^\\circ}$."
+				]
+			},
+			"hint": "La touche inverse vient en dernier : il faut d'abord la valeur du rapport."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

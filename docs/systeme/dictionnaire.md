@@ -1,7 +1,6 @@
 ---
 couvre:
   - 'src/lib/dictionary/**'
-  - 'src/lib/dictionary/**'
   - 'src/lib/server/dictionary/**'
   - src/lib/components/markdown/lexicon-context.ts
   - src/lib/components/markdown/nodes/LexiconTerm.svelte
@@ -14,14 +13,123 @@ couvre:
   - 'src/routes/(public)/games/mathemo/dictionary-words.ts'
   - 'src/routes/(protected)/dev/mots-cliquables/**'
   - 'supabase/migrations/*_dictionnaire_*.sql'
+verifie: 2026-12-08
 ---
 
 # Dictionnaire, glossaire et mots cliquables
 
-> Vérifié contre le code le 2026-10-10. L'état des lots de données et l'histoire de la reprise en
+> Revérifiée en entier le 2026-12-08 (`verifie:`). L'état des lots de données et l'histoire de la reprise en
 > base sont dans [lexique-progress.md](../wip/lexique-progress.md),
 > [lexique/](../wip/lexique/) et [dictionnaire-en-base-progress.md](../wip/dictionnaire-en-base-progress.md)
 > — cette doc ne les recopie pas.
+
+## En clair
+
+### Ce que ça fait
+
+Le **dictionnaire** rassemble les mots des maths, du CP à la Terminale (675 entrées dans la base
+locale). Chaque mot a **une ou plusieurs définitions, chacune rangée à un niveau**. Par exemple,
+« carré » a deux définitions :
+
+- au CP, « figure qui a 4 côtés de même longueur et 4 coins comme ceux d'une feuille » ;
+- au CE2, « quadrilatère qui a quatre angles droits et quatre côtés de même longueur ».
+
+Un mot qui a deux sens a deux entrées : « carré (géométrie) » et « carré (puissance) ». Une entrée
+peut aussi porter des exemples, une note historique, des synonymes et des thèmes (géométrie,
+fonctions…).
+
+On le lit à trois endroits :
+
+- le **Glossaire** (lien dans la barre de gauche, ouvert à tous, sans compte) : la liste des mots,
+  avec une recherche, un choix de niveau, des thèmes à cocher et les lettres de A à Z. Chaque mot
+  mène à **sa page** (`/glossaire/carre-geometrie`), qui montre toutes ses définitions avec leur
+  niveau. Un verbe comme « additionner » renvoie à « addition » ;
+- les **mots cliquables** des énoncés : un mot du dictionnaire est souligné en pointillés, et un
+  clic ouvre sa **fiche**. Elle ne montre que les définitions que l'élève peut comprendre à son
+  niveau, et propose un lien « Voir dans le glossaire » ;
+- le jeu **Mathémo**, qui y pioche ses mots à deviner.
+
+<!-- capture: /glossaire/carre-geometrie -->
+
+![La page du mot « carré (géométrie) » dans le glossaire, sur téléphone : ses deux définitions, du CP et du CE2](images/dictionnaire-glossaire-carre.webp)
+
+**Dans une question**, les mots ne sont **pas soulignés d'office**, pour ne pas charger l'énoncé.
+Le bouton « Mots du dictionnaire » (un livre ouvert, en haut à droite de la carte) les fait
+apparaître ; le choix vaut pour toutes les cartes et reste retenu sur l'appareil. Masqués, les mots
+restent cliquables à la souris (ils se soulignent au survol), mais pas au doigt.
+
+Seuls les mots **récents** pour l'élève sont soulignés, ceux de son année ou de l'année d'avant :
+« nombre » n'est pas souligné en 3e. Un mot n'est souligné qu'à sa première apparition.
+
+Les mots ne sont **jamais** soulignés :
+
+- dans une **évaluation notée** ;
+- dans une **correction** ou un résultat attendu ;
+- d'office dans une **question de cours**, où la fiche donnerait la réponse : seuls les mots
+  que l'auteur a marqués à la main y sont soulignés ;
+- dans les choix d'un QCM, le chat et les fiches PDF.
+
+Pour le **prof**, les mots soulignés et les définitions viennent de deux niveaux différents. Sur une
+question prévue pour la 4e et la 3e, les mots soulignés sont ceux de la 3e, mais la fiche donne les
+définitions de la 4e, les plus simples.
+
+**Le prof tient le dictionnaire**, dans « Mes contenus », onglet « Dictionnaire ». Il cherche un
+mot, puis peut modifier :
+
+- ses définitions, niveau par niveau, avec un aperçu ;
+- ses synonymes et ses formes conjuguées (« résous » pour « résoudre ») ;
+- son sens ;
+- les filières qui le partagent ;
+- le mot vers lequel il renvoie ;
+- la case « Jamais souligné dans les énoncés ».
+
+Il peut aussi ajouter une entrée, masquer un mot, et relire ses « Versions précédentes ».
+
+Avant chaque enregistrement, Chiphre vérifie que le dictionnaire reste cohérent : par exemple, aucun
+renvoi vers un mot qui n'existe pas. Si ce n'est pas le cas, rien n'est enregistré, et un message
+dit pourquoi. Une modification se voit partout en moins de 5 minutes.
+
+### Comment s'en servir
+
+1. **Élève** : toucher le livre en haut d'une question pour voir les mots du dictionnaire, puis
+   toucher un mot souligné pour lire sa fiche.
+2. **Tout le monde** : ouvrir le Glossaire dans la barre de gauche. Choisir son niveau pour ne
+   garder que les mots déjà rencontrés.
+3. **Prof** : « Mes contenus » → « Dictionnaire » → chercher le mot → modifier → enregistrer.
+4. **Prof qui écrit un énoncé** : une marque dans le texte peut forcer le soulignement d'un mot,
+   préciser le sens d'un mot qui en a deux, ou empêcher le soulignement (voir § Mots cliquables).
+
+### Les décisions et pourquoi
+
+- **Le dictionnaire vit dans la base, et le prof le modifie** (ADR 0022, octobre 2026). C'est du
+  contenu pédagogique : il vient du prof, sans attendre une mise en ligne du site. L'admin le
+  tenait jusqu'au 2026-12-05 (écart D43).
+- **Un mot ne se supprime pas, il se masque** : un renvoi ou un énoncé peut le viser.
+- **Chaque mot a une adresse fixe** (`/glossaire/<mot>`, 2026-10-29). Renommer le mot ne la change
+  pas : un lien trouvé sur Google ne casse jamais. Chaque mot a une page plutôt qu'une fenêtre,
+  pour que Google les trouve.
+- **Une définition par niveau, montrée selon le lecteur** : un élève de CE1 ne lit pas la
+  définition de Seconde.
+- **Mots masqués par défaut sur une carte** (2026-11-17) : soulignés, ils chargeaient l'énoncé.
+- **Seulement les mots récents** : souligner « nombre » en 3e n'aide personne.
+- **Rien dans une évaluation notée ni une correction, rien d'office dans une question de cours** :
+  la fiche donnerait la réponse.
+- **Un mot à deux sens montre ses deux sens** : Chiphre ne devine pas le bon d'après la phrase
+  (David, 2026-11-17).
+- **Dix verbes de consigne ne sont jamais soulignés** (« calcule », « trace », « justifie »…, 2026-11-16) : ils
+  sont partout, et leur fiche n'apprend rien.
+- **Aucune trace des mots consultés** (2026-10-08) : Chiphre ne garde pas qui a ouvert quelle fiche.
+- **L'image d'une fiche vient de Chiphre, jamais d'un autre site** : une image extérieure
+  permettrait de suivre l'élève.
+
+### Ce qu'on pourrait améliorer
+
+- Dans le glossaire, certains thèmes s'affichent sous leur **nom technique** (« operations »,
+  « racines-carrees »). L'étiquette « Niveau : » se coupe aussi sur deux lignes sur ordinateur
+  (V314).
+- Un lecteur d'écran lit les **vecteurs** écrits avec une flèche (\overrightarrow{AB}) sans leurs
+  lettres : il ne dit que la flèche (E88, vu sur la page « représentant (vecteur) » du glossaire).
+- Au **doigt**, un mot masqué n'est pas cliquable : l'élève doit d'abord faire apparaître les mots.
 
 ## À quoi ça sert
 
@@ -34,42 +142,50 @@ cliquable. ⚠️ « lexique » désigne le **lore** (`src/lib/config/lore.ts`, 
 [univers-chiphre.md](univers-chiphre.md)), pas les mots mathématiques — même si le module des mots
 cliquables s'appelle `src/lib/dictionary/` (nom historique du chantier « lexique »).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
-| Fichier                                                               | Rôle                                                                                      |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `src/lib/dictionary/model.ts`                                         | Types (`MathTerm`, `GradedField`, `GradedContent`) et lecture par niveau                  |
-| `src/lib/dictionary/entry-schema.ts`                                  | Zod d'une ligne de `dictionary_entries` → `MathTerm` (`rowToTerm`, `DICTIONARY_COLUMNS`)  |
-| `src/lib/server/dictionary/load.ts`                                   | `loadDictionary` : lecture en base, mémoire, repli ; `isDictionaryEditor`                 |
-| `src/routes/api/dictionnaire/+server.ts`                              | `GET /api/dictionnaire` : les entrées visibles, en JSON, avec cache public                |
-| `src/lib/dictionary/fetch-dictionary.ts`                              | Côté navigateur : `fetchDictionary`, `dictionaryUrl`, `markDictionaryEdited`              |
-| `src/routes/(public)/glossaire/`                                      | Page du glossaire (`+page.server.ts` lit la base, sélecteur de niveau, recherche)         |
-| `src/routes/(public)/glossaire/[slug]/`                               | Page d'un terme : toutes ses définitions avec leur niveau ; renvoi nu → redirection 308   |
-| `src/lib/dictionary/glossary-page.ts`                                 | `termKey`, `pageSlugFor`, `isBareRedirect`, `glossaryDescription` (pages du glossaire)    |
-| `src/lib/server/sitemap-glossary.ts`                                  | `fetchGlossaryPages` : les pages du glossaire du plan du site, lues en anonyme            |
-| `src/routes/(public)/games/mathemo/dictionary-words.ts`               | `playableTerms` : mots jouables réduits à nom / niveau / filières                         |
-| `src/lib/dictionary/linker.ts`                                        | `createLinker` : repérage des mots dans l'AST d'ubumark (`TextNode.terms`)                |
-| `src/lib/dictionary/card.ts`                                          | `lexiconCard`, `findPrincipal` : contenu de la fiche d'un mot                             |
-| `src/lib/dictionary/runtime.ts`, `runtime-store.svelte.ts`            | Chargement à la demande (dictionnaire + repérage) au premier énoncé qui en a besoin       |
-| `src/lib/dictionary/grade.ts`, `reader-grade.ts`                      | Niveau de lecture (`lexiconGrade`, `questionReadingGrades`, `provideReaderGrade`)         |
-| `src/lib/components/markdown/lexicon-context.ts`                      | `provideLexicon`, `provideQuestionLexicon` : qui active les mots cliquables               |
-| `src/lib/components/markdown/LexiconOff.svelte`                       | Coupe les mots dans ce qu'il contient (correction, résultat attendu)                      |
-| `src/lib/components/markdown/nodes/LexiconTerm.svelte`                | Le mot souligné et sa fiche (dialogue accessible)                                         |
-| `src/lib/dictionary/visibility.svelte.ts`, `card-terms.svelte.ts`     | Mots affichés ou masqués sur les cartes (appareil), mots repérés d'une carte              |
-| `src/lib/components/questions/LexiconToggle.svelte`                   | Bouton « Mots du dictionnaire » d'une carte de question                                   |
-| `src/lib/dictionary/consistency.ts`                                   | `checkDictionary`, `newProblems` : règles de cohérence (enregistrement du prof et tests)  |
-| `src/lib/dictionary/admin-draft.ts`                                   | Brouillon d'une entrée sur la page du prof ↔ saisie envoyée au serveur                    |
-| `src/lib/server/dictionary/editor.ts`                                 | `loadEditorDictionary`, `createEntry`, `updateEntry`, `loadVersions`                      |
-| `src/routes/api/teacher/dictionnaire/`                                | `GET`/`POST` (liste, création), `PATCH [id]` (modifier, masquer), `GET [id]/versions`     |
-| `src/routes/(protected)/dashboard/teacher/contenu/dictionnaire/`      | Onglet de « Mes contenus » : recherche, fiche (`EntryEditor.svelte`), masquer, historique |
-| `tests/fixtures/lexique/dictionnaire-reference.ts`                    | `REFERENCE_DICTIONARY` : jeu de référence figé, **tests seulement** (voir Invariants)     |
-| `supabase/migrations/20261012153000_dictionnaire_en_base.sql`         | Tables, trigger d'historique, droits, RLS                                                 |
-| `supabase/migrations/20261013090000_dictionnaire_image_meme_site.sql` | Contrainte : image du site seulement (`//hôte` refusé)                                    |
-| `supabase/migrations/20261015090000_dictionnaire_historique_*.sql`    | Historique écrit par le trigger seul (SECURITY DEFINER gardé, `is_teacher()` depuis D43)  |
-| `supabase/migrations/20261016090300_dictionnaire_mots_lecture.sql`    | Données : les 4 mots de la lecture (copie figée `mots-lecture-2026-10-11.ts`)             |
-| `supabase/migrations/20261030001000_dictionnaire_slug.sql`            | Adresse fixe `slug` de chaque entrée (`/glossaire/<slug>`), posée et figée par trigger    |
+| Fichier                                                                 | Rôle                                                                                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `src/lib/dictionary/model.ts`                                           | Types (`MathTerm`, `GradedField`, `GradedContent`) et lecture par niveau                    |
+| `src/lib/dictionary/entry-schema.ts`                                    | Zod d'une ligne de `dictionary_entries` → `MathTerm` (`rowToTerm`, `DICTIONARY_COLUMNS`)    |
+| `src/lib/server/dictionary/load.ts`                                     | `loadDictionary` : lecture en base, mémoire, repli ; `isDictionaryEditor`                   |
+| `src/routes/api/dictionnaire/+server.ts`                                | `GET /api/dictionnaire` : les entrées visibles, en JSON, avec cache public                  |
+| `src/lib/dictionary/fetch-dictionary.ts`                                | Côté navigateur : `fetchDictionary`, `dictionaryUrl`, `markDictionaryEdited`                |
+| `src/routes/(public)/glossaire/`                                        | Page du glossaire (`+page.server.ts` lit la base, sélecteur de niveau, recherche)           |
+| `src/routes/(public)/glossaire/[slug]/`                                 | Page d'un terme : toutes ses définitions avec leur niveau ; renvoi nu → redirection 308     |
+| `src/lib/dictionary/glossary-page.ts`                                   | `termKey`, `pageSlugFor`, `isBareRedirect`, `glossaryDescription` (pages du glossaire)      |
+| `src/lib/server/sitemap-glossary.ts`                                    | `fetchGlossaryPages` : les pages du glossaire du plan du site, lues en anonyme              |
+| `src/routes/(public)/games/mathemo/dictionary-words.ts`                 | `playableTerms` : mots jouables réduits à nom / niveau / filières                           |
+| `src/lib/dictionary/linker.ts`                                          | `createLinker` : repérage des mots dans l'AST d'ubumark (`TextNode.terms`)                  |
+| `src/lib/dictionary/card.ts`                                            | `lexiconCard`, `findPrincipal` : contenu de la fiche d'un mot                               |
+| `src/lib/dictionary/runtime.ts`, `runtime-store.svelte.ts`              | Chargement à la demande (dictionnaire + repérage) au premier énoncé qui en a besoin         |
+| `src/lib/dictionary/grade.ts`, `reader-grade.ts`                        | Niveau de lecture (`lexiconGrade`, `questionReadingGrades`, `provideReaderGrade`)           |
+| `src/lib/components/markdown/lexicon-context.ts`                        | `provideLexicon`, `provideQuestionLexicon` : qui active les mots cliquables                 |
+| `src/lib/components/markdown/LexiconOff.svelte`                         | Coupe les mots dans ce qu'il contient (correction, résultat attendu)                        |
+| `src/lib/components/markdown/nodes/LexiconTerm.svelte`                  | Le mot souligné et sa fiche (dialogue accessible)                                           |
+| `src/lib/dictionary/visibility.svelte.ts`, `card-terms.svelte.ts`       | Mots affichés ou masqués sur les cartes (appareil), mots repérés d'une carte                |
+| `src/lib/dictionary/can-hover.svelte.ts`                                | `canHover` : la souris survole-t-elle (`(hover: hover)`) ?                                  |
+| `src/lib/dictionary/parentheses-advice-grade.ts`                        | `needsParenthesesAdvice` : niveaux qui reçoivent le message sur les parenthèses (structure) |
+| `src/lib/components/questions/LexiconToggle.svelte`                     | Bouton « Mots du dictionnaire » d'une carte de question                                     |
+| `src/lib/dictionary/consistency.ts`                                     | `checkDictionary`, `newProblems` : règles de cohérence (enregistrement du prof et tests)    |
+| `src/lib/dictionary/admin-draft.ts`                                     | Brouillon d'une entrée sur la page du prof ↔ saisie envoyée au serveur                      |
+| `src/lib/server/dictionary/editor.ts`                                   | `loadEditorDictionary`, `createEntry`, `updateEntry`, `loadVersions`                        |
+| `src/routes/api/teacher/dictionnaire/`                                  | `GET`/`POST` (liste, création), `PATCH [id]` (modifier, masquer), `GET [id]/versions`       |
+| `src/routes/(protected)/dashboard/teacher/contenu/dictionnaire/`        | Onglet de « Mes contenus » : recherche, fiche (`EntryEditor.svelte`), masquer, historique   |
+| `tests/fixtures/lexique/dictionnaire-reference.ts`                      | `REFERENCE_DICTIONARY` : jeu de référence figé, **tests seulement** (voir Invariants)       |
+| `supabase/migrations/20261012153000_dictionnaire_en_base.sql`           | Tables, trigger d'historique, droits, RLS                                                   |
+| `supabase/migrations/20261013090000_dictionnaire_image_meme_site.sql`   | Contrainte : image du site seulement (`//hôte` refusé)                                      |
+| `supabase/migrations/20261015090000_dictionnaire_historique_*.sql`      | Historique écrit par le trigger seul (SECURITY DEFINER gardé, `is_teacher()` depuis D43)    |
+| `supabase/migrations/20261016090300_dictionnaire_mots_lecture.sql`      | Données : les 4 mots de la lecture (copie figée `mots-lecture-2026-10-11.ts`)               |
+| `supabase/migrations/20261030001000_dictionnaire_slug.sql`              | Adresse fixe `slug` de chaque entrée (`/glossaire/<slug>`), posée et figée par trigger      |
+| `supabase/migrations/20261116205041_dictionnaire_verbes_consigne_*.sql` | Données : 10 verbes de consigne passent à `auto_link = false` (jamais soulignés)            |
+| `supabase/migrations/20261205155549_dictionnaire_au_prof.sql`           | Écart D43 : droits et gardes de l'admin au prof (`is_teacher()`)                            |
 
 Page de test (admin seul) : `/dev/mots-cliquables` (`src/routes/(protected)/dev/mots-cliquables/+page.svelte`, ex-`/demo/mots-cliquables`).
+
+_Vérifié le 2026-12-08._
 
 ## Modèle
 
@@ -88,15 +204,15 @@ principal), `seeAlso` (lien vers une page du Cabinet Noir, liste blanche `SEE_AL
 
 `slug` est l'adresse de la page du terme (`/glossaire/<slug>`, chantier seo) : terme (+ sens), en
 minuscules, sans accents, tirets (`base-puissance`, `ecart-interquartile`). Le trigger
-`dictionary_entries_slug` (droits de l'appelant) la pose à la création, avec un suffixe `-2`, `-3`…
+`dictionary_entries_slug` la pose à la création, avec un suffixe `-2`, `-3`…
 en cas de collision, puis la **fige** : renommer le terme ne la change pas (lien indexé par Google
 jamais cassé, choix de David du 2026-10-29). Personne ne l'écrit, pas même le prof.
 
 `dictionary_entry_versions` garde, à chaque modification, l'entrée **telle qu'elle était avant**
-(trigger `dictionary_entries_keep_version`, droits de l'appelant ; auteur et dates posés par le
-trigger, jamais par l'appelant). Le trigger est `SECURITY DEFINER`, gardé par `is_teacher()` (`is_admin()` avant l'écart D43,
-migration `20261205155549_dictionnaire_au_prof`) :
-personne n'écrit directement dans l'historique.
+(trigger `dictionary_entries_keep_version` ; auteur et dates posés par le trigger, jamais par
+l'appelant). Le trigger est `SECURITY DEFINER`, gardé par `is_teacher()` (`is_admin()` avant l'écart
+D43, migration `20261205155549_dictionnaire_au_prof`) : personne n'écrit directement dans
+l'historique. Le trigger `dictionary_entries_slug` (adresse), lui, tourne avec les droits de l'appelant.
 
 ### Lecture par niveau (`model.ts`)
 
@@ -128,8 +244,7 @@ personne n'écrit directement dans l'historique.
 - `/glossaire/<slug>` : titre d'onglet « terme (sens) : définition (maths) », description = première définition
   en texte brut (≤ 155 caractères), toutes les définitions et tous les exemples **chacun avec son
   niveau** (la page ne suit pas le filtre de niveau de la liste), histoire, synonymes, « Voir
-  aussi », `BackLink` vers `/glossaire`. Un renvoi qui a sa propre définition (« Thalès », 6 en
-  prod) garde sa page, avec « Voir : » le terme cité.
+  aussi », `BackLink` vers `/glossaire`. Un renvoi qui a sa propre définition (« Thalès » ; leur nombre en prod : non vérifié le 2026-12-08) garde sa page, avec « Voir : » le terme cité.
 - Adresse inconnue ou hors format, entrée masquée → 404. Renvoi nu → **308** vers le terme
   cité, en un seul saut (`redirectTargetOf`) : jamais vers un autre renvoi nu ni vers lui-même
   (sinon le renvoi a sa page, avec « Voir : ») ; 404 si le terme cité manque.
@@ -139,7 +254,8 @@ personne n'écrit directement dans l'historique.
 
 - `MarkdownRenderer` lit le niveau posé par `provideLexicon` ; au premier énoncé qui en demande,
   `loadLexiconRuntime` charge ensemble le dictionnaire (`fetchDictionary`) et le module `runtime`
-  (`createLexicon` → `createLinker`). Le texte s'affiche d'abord sans soulignement.
+  (`createLexicon` → `createLinker`). Le texte s'affiche d'abord sans soulignement ; le dictionnaire chargé est relu s'il a plus de 5 minutes
+  (`REFRESH_AFTER_MS`).
 - `createLinker` repère, **première occurrence seulement**, les mots visibles au niveau de lecture
   (mot entier, formes, homonymes) et pose leurs positions dans `TextNode.terms` (`TermRange` :
   `start`, `end`, `ids`). Le nœud texte **n'est pas découpé** et l'AST reçu n'est jamais modifié
@@ -150,7 +266,7 @@ personne n'écrit directement dans l'historique.
   fiche montre les deux sens.
 - Lecture posée par `provideLexicon` (`LexiconReading`) : `grade` (définitions de la fiche),
   `linkGrade` (choix des mots soulignés), `link` (options de `linkDocument`). Un niveau seul vaut
-  pour les deux, sans option (démo, structure, programmes).
+  pour les deux, sans option (démo, structure).
 - Sur une carte (`provideQuestionLexicon`, chantier `mots-cliquables`, 2026-11-17) :
   - **Élève** : son niveau (`readReaderGrade`, posé par le layout racine) pour les deux.
     **Professeur ou visiteur** (`questionReadingGrades`) : soulignement au **plus haut** niveau de
@@ -164,7 +280,7 @@ personne n'écrit directement dans l'historique.
     (`gradeMetBy`, filières comprises) à l'année scolaire du lecteur ou à celle d'avant
     (`schoolYear`). Un nom trop ancien reste dans le motif : il occupe son texte, et l'occurrence
     suivante ne prend pas le relais. `{.def}` force toujours un mot ancien.
-  - **Question de cours** (R4, `isCourseQuestion` : carte de cours ou `options.courseQuestion`) :
+  - **Question de cours** (R4, `isCourseQuestion` : carte de cours, ou intention Cours ou Méthode) :
     aucun mot repéré d'office (`auto: false`, il donnerait la réponse) ; `{.def}` reste possible.
   - **Correction** (R2) : aucun mot. `LexiconOff` entoure le verso de `FlashCard` (résultat
     attendu, énoncé rempli, correction), le résultat attendu et le verso de `CorrectionCard` ;
@@ -180,8 +296,10 @@ personne n'écrit directement dans l'historique.
   (`visibility.svelte.ts`) : choix valable pour toutes les cartes, mémorisé sur l'appareil
   (`chiphre:mots-du-dictionnaire`), masqué si le stockage est illisible. Masqué : à la souris, le
   mot reste cliquable et se souligne au survol ; au doigt (`canHover`, `(hover: hover)`), il reste
-  du texte ; au clavier, `tabindex=-1`. Hors d'une carte (démo, structure, programmes), les mots
+  du texte ; au clavier, `tabindex=-1`. Hors d'une carte (démo, structure), les mots
   restent soulignés.
+
+_Vérifié le 2026-12-08._
 
 ## Invariants
 
@@ -202,6 +320,8 @@ personne n'écrit directement dans l'historique.
   liste blanche (`SEE_ALSO_PATHS`, contrainte `^/chiffrement`).
 - Aucune trace côté serveur des mots consultés (décision du 2026-10-08).
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 - **Corriger / ajouter une entrée** : l'onglet « Dictionnaire » de « Mes contenus »,
@@ -220,6 +340,8 @@ personne n'écrit directement dans l'historique.
   composant en composant.
 - **Nouvelle colonne** : migration additive, puis `pnpm db:types` (même PR),
   `DICTIONARY_COLUMNS` et `dictionaryRowSchema` dans `entry-schema.ts`, `MathTerm` dans `model.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -244,6 +366,8 @@ personne n'écrit directement dans l'historique.
 
 Copies figées des lots validés par David : `tests/fixtures/lexique/` (aucun test ne lit `docs/`).
 
+_Vérifié le 2026-12-08._
+
 ## Décisions
 
 - [ADR 0022](../adr/0022-dictionnaire-en-base-admin.md) — le dictionnaire vit en base, le prof le
@@ -251,6 +375,8 @@ Copies figées des lots validés par David : `tests/fixtures/lexique/` (aucun te
 - Décisions du chantier (repérage mixte, niveau de lecture, contextes, traces) : début de
   [lexique-progress.md](../wip/lexique-progress.md). Spécification des mots cliquables :
   [lot2-mots-cliquables-spec.md](../wip/lexique/lot2-mots-cliquables-spec.md).
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -263,3 +389,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   (`db:reset`) contient la reprise (la référence), puis les entrées ajoutées par migration, chacune
   avec sa copie figée sous `tests/fixtures/lexique/` (2026-10-11 : `mots-lecture-2026-10-11.ts`) ;
   `dictionnaire-lecture.test.ts` et `dictionnaire-en-base.test.ts` comparent la base à cette suite.
+
+_Vérifié le 2026-12-08._

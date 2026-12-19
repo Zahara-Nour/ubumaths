@@ -1,6 +1,6 @@
 /**
  * La somme `S = X + Y` du bloc ```loi (chantier lois-post-bac, PR L1e ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 5) : X et Y, supposées
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 5) : X et Y, supposées
  * indépendantes, écrites sur les deux lignes qui suivent.
  *
  * ```loi
@@ -20,7 +20,9 @@
 
 import { Fraction } from '#lib/statistics/fraction.ts';
 import { binomialDistribution } from '#lib/statistics/binomial.ts';
+import { hypergeometricDistribution, hypergeometricTable } from '#lib/statistics/hypergeometric.ts';
 import { finiteLawSum, type FiniteLaw } from '#lib/statistics/law-sum.ts';
+import { twoParameterMoments } from '#lib/statistics/two-parameter-densities.ts';
 import type { LawData } from '../types/stat-chart';
 
 // =============================================================================
@@ -130,8 +132,16 @@ export function blockNumber(value: Fraction): string {
 	return negative ? `-${shown}` : shown;
 }
 
-/** La loi finie d'une variable, si elle en a une exacte : tableau, B(n ; p) exacte, U(a ; b) */
+/**
+ * La loi finie d'une variable, si elle en a une exacte : tableau, B(n ; p)
+ * exacte, H(N ; K ; n), U(a ; b)
+ */
 function finiteOf(law: LawData): FiniteLaw | null {
+	if (law.hypergeometric != null) {
+		// L4b-H : sans cette branche, H passait pour un tableau sans probabilités (plantage)
+		const { population, successes, draws } = law.hypergeometric;
+		return hypergeometricTable(hypergeometricDistribution(population, successes, draws));
+	}
 	if (law.binomial !== null) {
 		const distribution = binomialDistribution(law.binomial.n, exact(law.binomial.p));
 		return {
@@ -217,6 +227,15 @@ function momentsOf(law: LawData): Moments {
 				const nu = exact(density.nu);
 				return { expectation: nu, variance: nu.mul(new Fraction(2n)) };
 			}
+			// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) : la somme est refusée, E et V dites
+			case 'fisher':
+			case 'gamma':
+			case 'beta':
+				return twoParameterMoments({
+					family: density.family,
+					first: exact(density.first),
+					second: exact(density.second)
+				});
 		}
 	}
 	const finite = finiteOf(law)!;

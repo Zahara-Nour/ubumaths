@@ -1,14 +1,14 @@
 /**
  * Pedagogical Simplify — Pipeline Orchestrator
  *
- * `generatePedagogicalSimplifySteps(node, options)` is the high-level entry
+ * `rewrite(node, options)` is the high-level entry
  * point. Architecture is Option C′ (manual rule-application loop in the
- * spirit of `pedagogical-arithmetic/pipeline.ts`, distinct from the
- * algorithmic `simplify()` orchestrator).
+ * spirit of `pedagogical-arithmetic/pipeline.ts` ; the algorithmic
+ * `simplify()` orchestrator it was opposed to is retired, chantier fusion-moteurs).
  *
  * Two-phase strategy :
  *
- * `developper` stands apart : its result is `expand` (`expand.ts`, chantier
+ * `expanded` stands apart : its result is `expand` (`expand.ts`, chantier
  * normalize-usages — no `normalize`), one `expand` step ; the steps shown to
  * the student are written by `expand-steps.ts`.
  *
@@ -17,10 +17,10 @@
  *    `PedagogicalSimplifyStep` (with `category` from `categorizeRule`).
  *
  * 2. **Phase B**, by intent :
- *    - `reduire` / `auto` — `tidy`, told in steps, then for `auto` the
+ *    - `reduced` / `cleanest` — `tidy`, told in steps, then for `cleanest` the
  *      polynomial fractions and « expand only if shorter » (`reduce-steps.ts`,
  *      chantier simplify-carte § 33 : normalize developed everything) ;
- *    - `factoriser` — content extraction and the ADR 0024 strategies.
+ *    - `factored` — content extraction and the ADR 0024 strategies.
  *
  * Both phases populate `globalBefore` / `globalAfter` with the full
  * expression context at the moment the step fired so the renderer can
@@ -51,6 +51,10 @@ import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
 import { expandIfShorter, simplifyPolynomialFractions, tidyAsSteps } from './reduce-steps';
+import { cancelNonVanishingQuotients } from './nonzero-quotient';
+import { cancelSquareRootDenominators } from './sqrt-denominator';
+import { reduceToSameDenominator } from './same-denominator';
+import { numberCalculationSteps } from './number-calculation';
 import { withImpliedParentheses } from '../tidy';
 import { expand } from './expand';
 import {
@@ -210,7 +214,7 @@ function rejectUnsupported(node: MathNode): void {
 
 /**
  * Build a step factory bound to a per-call ID counter. Each invocation of
- * `generatePedagogicalSimplifySteps` gets its own factory ; module-level
+ * `rewrite` gets its own factory ; module-level
  * state is avoided so concurrent calls (e.g. parallel server requests) do
  * not corrupt each other's IDs.
  */
@@ -426,7 +430,7 @@ export function generateRemarkableValueSteps(
 	options: Pick<PedagogicalSimplifyOptions, 'schoolLevel' | 'enableTrig'>
 ): PedagogicalSimplifyResult {
 	const unchanged = { result: node, steps: [] };
-	const flags = resolveFlags(options.schoolLevel, { ...options, intent: 'reduire' });
+	const flags = resolveFlags(options.schoolLevel, { ...options, toward: 'reduced' });
 	if (!flags.enableTrig) return unchanged;
 	const values = runPatternLoop(
 		node,
@@ -504,15 +508,15 @@ function simplifyLengthRadicals(
  *
  * @example
  * ```ts
- * const { result, steps } = generatePedagogicalSimplifySteps(parseLatex('(x+1)(x-1)'), {
- *   intent: 'developper',
+ * const { result, steps } = rewrite(parseLatex('(x+1)(x-1)'), {
+ *   toward: 'expanded',
  *   schoolLevel: 'college'
  * });
  * // result = x^2 - 1
  * // steps = [{ rule: 'product-to-diff-squares', ... }]
  * ```
  */
-export function generatePedagogicalSimplifySteps(
+export function rewrite(
 	node: MathNode,
 	options: PedagogicalSimplifyOptions
 ): PedagogicalSimplifyResult {
@@ -521,7 +525,7 @@ export function generatePedagogicalSimplifySteps(
 	// Les racines d'une longueur d'abord (`√(9AB²)` → `3AB`), puis l'intention sur le reste
 	const lengths = simplifyLengthRadicals(node, createStepFactory());
 	if (lengths.steps.length > 0) {
-		const rest = generatePedagogicalSimplifySteps(lengths.result, options);
+		const rest = rewrite(lengths.result, options);
 		const steps = [...lengths.steps, ...rest.steps].map((step, index) => ({
 			...step,
 			id: index + 1
@@ -532,14 +536,14 @@ export function generatePedagogicalSimplifySteps(
 	// Développer, et rien d'autre (chantier normalize-usages) : la rédaction
 	// montrée est celle de `writeExpandSteps`, cette étape ne sert qu'à dire
 	// qu'il s'est passé quelque chose
-	if (options.intent === 'developper') {
+	if (options.toward === 'expanded') {
 		const result = expand(node);
 		if (nodesEqual(result, node)) return { result: node, steps: [] };
 		return { result, steps: [createStepFactory()('expand', node, result, node, result)] };
 	}
 
 	const flags = resolveFlags(options.schoolLevel, options);
-	const { rules } = selectRulesForIntent(options.intent, flags);
+	const { rules } = selectRulesForIntent(options.toward, flags);
 	const maxIterations = options.maxIterations ?? DEFAULT_MAX_ITERATIONS;
 
 	const makeStep = createStepFactory();
@@ -562,11 +566,11 @@ export function generatePedagogicalSimplifySteps(
 			};
 		}
 
-		if (options.intent === 'reduire' || options.intent === 'auto') {
+		if (options.toward === 'reduced' || options.toward === 'cleanest') {
 			return runReduce(phaseA, options, makeStep);
 		}
 
-		// Il ne reste que `factoriser` (`developper` est sorti avant la phase A)
+		// Il ne reste que `factored` (`expanded` est sorti avant la phase A)
 		// ⚠️ La mise en facteur du CONTENU — numérique et monôme — s'applique
 		// aux sommes MAXIMALES seulement, et après la phase A.
 		//
@@ -606,13 +610,12 @@ export function generatePedagogicalSimplifySteps(
 		const outcome = runFactoriserStrategies(node, {
 			level: options.schoolLevel,
 			patternStage: (start) => patternStage(start, start === node ? phaseA : undefined),
-			develop: (start) =>
-				generatePedagogicalSimplifySteps(start, { ...options, intent: 'developper' }),
+			develop: (start) => rewrite(start, { ...options, toward: 'expanded' }),
 			makeStep
 		});
 
 		// Couper `normalize` ne veut pas dire ne RIEN mettre au propre.
-		// `factoriser` le coupe à juste titre — il défferait la factorisation
+		// `factored` le coupe à juste titre — il défferait la factorisation
 		// — mais rien ne le remplaçait, et les coefficients restaient bruts :
 		// `(2/4)x + x` rendait `(2/4 + 1)x` au lieu de `(3/2)x`. `tidy` met au
 		// propre sans jamais DÉVELOPPER : c'est tout son contrat. Le rendu du
@@ -628,7 +631,7 @@ export function generatePedagogicalSimplifySteps(
 		);
 		// S3 (2026-10-23) : `tidy` ne simplifie plus par une base qui peut
 		// s'annuler. Une fraction factorisée se simplifie donc en étape, la
-		// condition écrite, comme dans `auto` : `(x+1)(x−1)/(x+1) = x−1`, pour
+		// condition écrite, comme dans `cleanest` : `(x+1)(x−1)/(x+1) = x−1`, pour
 		// x ≠ −1. Ses deux membres sont déjà factorisés, et le reste le reste.
 		const keep = (n: MathNode) => n;
 		const fractions = simplifyPolynomialFractions(factored, keep, keep, makeStep);
@@ -650,11 +653,11 @@ export function generatePedagogicalSimplifySteps(
 }
 
 /**
- * `reduire` et `auto` après la phase A (chantier simplify-carte § 33).
+ * `reduced` et `cleanest` après la phase A (chantier simplify-carte § 33).
  *
- * - `reduire` : `tidy`, qui raconte ses gestes — ni développement ni
+ * - `reduced` : `tidy`, qui raconte ses gestes — ni développement ni
  *   factorisation, `2(x+3)` reste ;
- * - `auto` : puis les fractions de polynômes simplifiées en montrant la
+ * - `cleanest` : puis les fractions de polynômes simplifiées en montrant la
  *   factorisation et la condition (Q4), puis le développement s'il est plus
  *   court, rédigé comme `.développer`. Le résultat n'est jamais factorisé
  *   (ADR 0007) : `x²+2x+1` reste.
@@ -664,11 +667,21 @@ function runReduce(
 	options: PedagogicalSimplifyOptions,
 	makeStep: StepFactory
 ): PedagogicalSimplifyResult {
+	// Un calcul de nombres (outil 122) : quotient de complexes, racine chassée du
+	// dénominateur, réciproques, factorielles. Avant `tidy`, qui rangerait le
+	// dénominateur `√3 + 1` en `1 + √3` : la quantité conjuguée est celle de l'écrit.
+	const numbers =
+		options.toward === 'cleanest'
+			? numberCalculationSteps(phaseA.result, makeStep, {
+					trig: resolveFlags(options.schoolLevel, options).enableTrig
+				})
+			: null;
+	const start = numbers?.result ?? phaseA.result;
 	// `ln(xy) − ln(xy)` : `ln-product` laisse `ln x + ln y − (ln x + ln y)` sans
 	// nœud de parenthèse, et rien ne développait ce `−(…)` (tidy-conditions,
 	// PR D). Les parenthèses écrites, le développement s'en charge.
-	const tidied = tidyAsSteps(withImpliedParentheses(phaseA.result), makeStep);
-	const steps = [...phaseA.steps, ...tidied.steps];
+	const tidied = tidyAsSteps(withImpliedParentheses(start), makeStep);
+	const steps = [...phaseA.steps, ...(numbers?.steps ?? []), ...tidied.steps];
 	let result = tidied.result;
 	let summary: PedagogicalSimplifyStep[] | undefined;
 
@@ -684,23 +697,40 @@ function runReduce(
 		}
 	}
 
-	if (options.intent === 'auto') {
-		const develop = (node: MathNode) =>
-			generatePedagogicalSimplifySteps(node, { ...options, intent: 'developper' }).result;
+	if (options.toward === 'cleanest') {
+		const develop = (node: MathNode) => rewrite(node, { ...options, toward: 'expanded' }).result;
+		// A/A dont A ne s'annule jamais : 1, sans condition (L3, `nonzero-quotient.ts`)
+		const quotients = cancelNonVanishingQuotients(result, makeStep);
+		steps.push(...quotients.steps);
+		result = quotients.result;
 		const fractions = simplifyPolynomialFractions(
 			result,
-			(node) => generatePedagogicalSimplifySteps(node, { ...options, intent: 'factoriser' }).result,
+			(node) => rewrite(node, { ...options, toward: 'factored' }).result,
 			develop,
 			makeStep
 		);
 		steps.push(...fractions.steps);
 		result = fractions.result;
+		// Une racine au dénominateur dont le numérateur a le carré : `x/√x` → `√x`,
+		// pour x > 0 (chantier fusion-moteurs, § 3.15)
+		const roots = cancelSquareRootDenominators(result, makeStep);
+		steps.push(...roots.steps);
+		result = roots.result;
 		// Une fraction simplifiée dans une somme laisse des termes à regrouper :
 		// `(x²−1)/(x+1) + 1` → `x − 1 + 1` → `x`
-		if (fractions.steps.length > 0) {
+		if (fractions.steps.length > 0 || roots.steps.length > 0) {
 			const tidiedAgain = tidyAsSteps(result, makeStep);
 			steps.push(...tidiedAgain.steps);
 			result = tidiedAgain.result;
+		}
+
+		// Une somme de fractions au même dénominateur, si c'est plus court
+		// (`same-denominator.ts`, `.simplifier` seul) ; sinon le développement, s'il l'est
+		const combined =
+			options.sameDenominator === true ? reduceToSameDenominator(result, develop, makeStep) : null;
+		if (combined !== null) {
+			steps.push(...combined.steps);
+			result = combined.result;
 		}
 
 		const expanded = expandIfShorter(result, develop);
@@ -708,7 +738,27 @@ function runReduce(
 			summary = [...steps, ...expanded.summary];
 			steps.push(...expanded.steps);
 			result = expanded.result;
+			// Le développement peut laisser une somme de fractions : `1 − 1/(n+1)
+			// − (1 − 1/n)` → `1/n − 1/(n+1)` (`.simplifier u_{n+1} − u_n`)
+			const after =
+				combined === null && options.sameDenominator === true
+					? reduceToSameDenominator(result, develop, makeStep)
+					: null;
+			if (after !== null) {
+				steps.push(...after.steps);
+				summary.push(...after.steps);
+				result = after.result;
+			}
 		}
+	}
+
+	// Le développement du numérateur d'un quotient de complexes a sa rédaction
+	// résumée : elle remplace la détaillée dans le résumé
+	if (numbers !== null && numbers.summary !== numbers.steps) {
+		const before = phaseA.steps.length;
+		const after = before + numbers.steps.length;
+		const all = summary ?? steps;
+		summary = [...all.slice(0, before), ...numbers.summary, ...all.slice(after)];
 	}
 
 	// Ids renumérotés : les étapes de `.développer` ont leur propre compteur

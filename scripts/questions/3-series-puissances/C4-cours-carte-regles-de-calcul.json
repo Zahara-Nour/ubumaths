@@ -1,0 +1,49 @@
+{
+	"id": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Cours : les règles de calcul sur les puissances",
+	"description": "Carte de cours : produit et quotient de puissances d'un même nombre, produit de puissances de même exposant, pas de règle pour une somme",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrire $a^{m}\\times a^{n}$ et $\\dfrac{a^{m}}{a^{n}}$ sous la forme d'une seule puissance ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un nombre $a\\neq0$ et des entiers relatifs $m$ et $n$ :",
+					"$a^{m}\\times a^{n}=a^{m+n}$ : on **ajoute** les exposants. $2^{5}\\times2^{-3}=2^{2}$.",
+					"$\\dfrac{a^{m}}{a^{n}}=a^{m-n}$ : on **soustrait** les exposants. $\\dfrac{7^{8}}{7^{3}}=7^{5}$.",
+					"$a^{n}\\times b^{n}=(a\\times b)^{n}$ : même exposant, on multiplie les bases. $2^{4}\\times5^{4}=10^{4}$.",
+					"Il n'y a **pas de règle** pour une somme : $2^{3}+2^{4}=8+16=24$, et non $2^{7}$."
+				]
+			},
+			"hint": "Compte les facteurs égaux à $a$."
+		},
+		{
+			"statement": "Que vaut $a^{n}\\times b^{n}$ ? Y a-t-il une règle pour $a^{m}+a^{n}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un nombre $a\\neq0$ et des entiers relatifs $m$ et $n$ :",
+					"$a^{m}\\times a^{n}=a^{m+n}$ : on **ajoute** les exposants. $2^{5}\\times2^{-3}=2^{2}$.",
+					"$\\dfrac{a^{m}}{a^{n}}=a^{m-n}$ : on **soustrait** les exposants. $\\dfrac{7^{8}}{7^{3}}=7^{5}$.",
+					"$a^{n}\\times b^{n}=(a\\times b)^{n}$ : même exposant, on multiplie les bases. $2^{4}\\times5^{4}=10^{4}$.",
+					"Il n'y a **pas de règle** pour une somme : $2^{3}+2^{4}=8+16=24$, et non $2^{7}$."
+				]
+			},
+			"hint": "Écris les produits en entier."
+		}
+	],
+	"testSpecs": []
+}

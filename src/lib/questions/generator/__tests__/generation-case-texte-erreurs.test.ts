@@ -14,7 +14,7 @@ import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../instance-generator';
 import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
-import { buildExpectedResult, type ExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../../simple-correction';
 import { checkTemplate } from '../../review/check-template';
 import { answerErrorKinds } from '../../error-kinds';
 import { validateAnswerDetailed } from '#lib/utils/answer-validator.ts';
@@ -55,7 +55,7 @@ function failure(template: QuestionTemplate): string {
 }
 
 const answer = (values: string[]) => ({ values, latex: values });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 const boule = makeTemplate('Nom du solide plein : [_]', [
@@ -71,7 +71,7 @@ describe('Case texte : message de l’erreur prévue', () => {
 	});
 
 	it('nominal : « sphère » est faux et reçoit son message', () => {
-		const r = buildExpectedResult(generate(boule), answer(['sphère']));
+		const r = buildSimpleCorrection(generate(boule), answer(['sphère']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).toEqual([CREUSE]);
 	});
@@ -79,20 +79,20 @@ describe('Case texte : message de l’erreur prévue', () => {
 	it.each([['Sphère'], ['SPHERE'], ['sphere'], ['sphre'], ['sphère.']])(
 		'Q1 : « %s » reçoit le message de « sphère »',
 		(typed) => {
-			const r = buildExpectedResult(generate(boule), answer([typed]));
+			const r = buildSimpleCorrection(generate(boule), answer([typed]));
 			expect(r.status).toBe('incorrect');
 			expect(remarks(r)).toEqual([CREUSE]);
 		}
 	);
 
 	it('une autre réponse fausse ne reçoit pas le message', () => {
-		const r = buildExpectedResult(generate(boule), answer(['cube']));
+		const r = buildSimpleCorrection(generate(boule), answer(['cube']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).not.toContain(CREUSE);
 	});
 
 	it('la bonne réponse ne reçoit rien', () => {
-		const r = buildExpectedResult(generate(boule), answer(['Boule']));
+		const r = buildSimpleCorrection(generate(boule), answer(['Boule']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -105,10 +105,10 @@ describe('Case texte : message de l’erreur prévue', () => {
 			}
 		]);
 		const instance = generate(cylindre);
-		expect(remarks(buildExpectedResult(instance, answer(['Cone'])))).toEqual([
+		expect(remarks(buildSimpleCorrection(instance, answer(['Cone'])))).toEqual([
 			'Un cône a une seule base.'
 		]);
-		expect(remarks(buildExpectedResult(instance, answer(['cine'])))).not.toContain(
+		expect(remarks(buildSimpleCorrection(instance, answer(['cine'])))).not.toContain(
 			'Un cône a une seule base.'
 		);
 	});
@@ -122,8 +122,8 @@ describe('Case texte : message de l’erreur prévue', () => {
 			}
 		]);
 		const instance = generate(pave);
-		expect(buildExpectedResult(instance, answer(['pavé'])).status).toBe('correct');
-		expect(remarks(buildExpectedResult(instance, answer(['cube'])))).toEqual([
+		expect(buildSimpleCorrection(instance, answer(['pavé'])).status).toBe('correct');
+		expect(remarks(buildSimpleCorrection(instance, answer(['cube'])))).toEqual([
 			'Ses faces ne sont pas toutes carrées.'
 		]);
 	});
@@ -180,7 +180,7 @@ describe('Case texte : erreurs prévues tirées', () => {
 			const blank = instance.blanks?.[0];
 			const error = blank?.expectedAnswer === 'boule' ? 'sphère' : 'pyramide';
 			expect(blank?.expectedErrors?.map((e) => e.answer)).toEqual([error]);
-			const r = buildExpectedResult(instance, answer([error]));
+			const r = buildSimpleCorrection(instance, answer([error]));
 			expect(remarks(r)).toEqual([error === 'sphère' ? 'Creuse.' : 'Base ronde.']);
 			seen.add(error);
 		}

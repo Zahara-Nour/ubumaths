@@ -5,9 +5,11 @@
  * Une simplification n'a lieu que si le domaine ne change pas (ADR 0032, S3) :
  * `x/x`, `(x²−1)/(x+1)`, `ln(x) − ln(x)` restent écrits. Le calcul vient du
  * moteur pédagogique, coupé avant la première étape qui change le domaine ;
- * s'il n'a rien à dire, celui du moteur de calcul, gardé de même.
+ * s'il n'a rien à dire, l'expression reste écrite, sauf un calcul de nombres
+ * (`without-steps.ts`, ADR 0007).
  *
- * C'est la réponse brute de `.simplifier` dans le registre ; l'Atelier y
+ * C'est la réponse brute de `.simplifier` dans le registre
+ * (`simplifyWithCondition`, `under-condition.ts`) ; l'Atelier y
  * ajoute ses étapes et le bouton « Simplifier pour x ≠ 0 »
  * (`atelier/domain-guard.ts`).
  *
@@ -15,10 +17,16 @@
  */
 
 import type { MathNode } from '../types';
-import { domainChange, domainChanges, tidy, type TidyCondition, type TidyOptions } from '../tidy';
+import {
+	domainChange,
+	domainChanges,
+	tidy,
+	withImpliedParentheses,
+	type TidyCondition,
+	type TidyOptions
+} from '../tidy';
 import { stripUnnecessaryBrackets } from '../transforms';
-import { simplify } from '../simplify/simplify';
-import { generatePedagogicalSimplifySteps } from './pipeline';
+import { rewrite } from './pipeline';
 import { finishedUnderCondition } from './finish';
 import type { PedagogicalSimplifyResult } from './types';
 
@@ -54,6 +62,16 @@ export interface SimplifiedKeepingDomain {
 // =============================================================================
 // Constantes
 // =============================================================================
+
+/**
+ * Les étapes qui ne préparent qu'une simplification sous condition : la
+ * factorisation d'une fraction, `x = (√x)²` devant `x/√x`. Elles partent avec
+ * elle : `auto` ne rend jamais une forme qu'il n'a écrite que pour simplifier.
+ */
+const PREPARATION_RULES: ReadonlySet<string> = new Set([
+	'fraction-factorise',
+	'sqrt-write-as-square'
+]);
 
 /** Les règles qui développent un logarithme : `ln(ab) = ln a + ln b`, `ln(a/b)`. */
 const LOG_EXPANSION_RULES: ReadonlySet<string> = new Set(['ln-product', 'ln-quotient']);
@@ -94,9 +112,10 @@ export function keepingDomain(input: MathNode, result: PedagogicalSimplifyResult
 		};
 	}
 	// La factorisation qui n'est là que pour simplifier la fraction part avec
-	// elle : `auto` ne rend jamais une forme factorisée (ADR 0007)
+	// elle : `auto` ne rend jamais une forme factorisée (ADR 0007) ; de même
+	// `x = (√x)²` devant `x/√x`
 	let kept = first;
-	while (kept > 0 && result.steps[kept - 1].rule === 'fraction-factorise') kept--;
+	while (kept > 0 && PREPARATION_RULES.has(result.steps[kept - 1].rule)) kept--;
 	const steps = result.steps.slice(0, kept);
 	const at =
 		result.steps[kept].globalBefore ??
@@ -107,21 +126,14 @@ export function keepingDomain(input: MathNode, result: PedagogicalSimplifyResult
 /**
  * L'expression mise au propre sans changer son domaine : `tidy`, sauf là où il
  * le changerait encore — l'expression lue. Filet : `tidy` garde le domaine
- * (S3, `1/(1/x)` compris depuis tidy-conditions § 4.3).
+ * (S3, `1/(1/x)` compris depuis tidy-conditions § 4.3). Ses termes gardent
+ * l'ordre tapé (`order: 'kept'`, David, 2026-12-13) : rangé par `tidy`,
+ * `1 − 1/(n+1) − (1 − 1/n)` devenait `1 − (1 − 1/n) − 1/(n+1)`.
  */
 export function writtenKeepingDomain(node: MathNode, options?: TidyOptions): MathNode {
-	const tidied = tidy(node, options);
+	const tidied = tidy(node, { order: 'kept', ...options });
 	const lost = domainChange(node, tidied);
 	return lost !== null && lost.length === 0 ? tidied : stripUnnecessaryBrackets(node);
-}
-
-/**
- * Une réponse venue d'ailleurs que le moteur pédagogique : gardée si le
- * domaine ne change pas, sinon l'expression d'origine.
- */
-export function answerKeepingDomain(input: MathNode, answer: MathNode): MathNode {
-	const lost = domainChange(input, answer);
-	return lost !== null && lost.length === 0 ? answer : input;
 }
 
 /**
@@ -133,10 +145,13 @@ export function answerKeepingDomain(input: MathNode, answer: MathNode): MathNode
 export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain | null {
 	let full: PedagogicalSimplifyResult;
 	try {
-		full = generatePedagogicalSimplifySteps(node, {
-			intent: 'auto',
+		// Un arbre fabriqué par la session (`u_{n+1}`, u(n) = 3n − 5) porte
+		// `3·(n+1)` sans nœud de parenthèse : écrites, la rédaction les lit
+		full = rewrite(withImpliedParentheses(node), {
+			toward: 'cleanest',
 			schoolLevel: 'lycee',
-			verbosity: 'detailed'
+			verbosity: 'detailed',
+			sameDenominator: true
 		});
 	} catch {
 		return null;
@@ -153,15 +168,4 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 				? stripUnnecessaryBrackets(node)
 				: writtenKeepingDomain(node);
 	return { full, domain, answer };
-}
-
-/**
- * La réponse brute de `.simplifier` : le moteur pédagogique qui garde le
- * domaine ; à défaut, le moteur de calcul, gardé de même (`ln(x) − ln(x)`
- * reste écrit).
- */
-export function simplifyKeepingDomain(node: MathNode): MathNode {
-	const simplified = simplifiedKeepingDomain(node);
-	if (simplified !== null) return simplified.answer;
-	return answerKeepingDomain(writtenKeepingDomain(node), simplify(node).result);
 }

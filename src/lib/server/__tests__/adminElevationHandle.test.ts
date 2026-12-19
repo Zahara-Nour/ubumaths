@@ -139,7 +139,12 @@ describe('createAdminElevationHandle — sections où l’élévation compte', (
 		'/api/questions/templates/bulk-status',
 		'/api/errors/bulk-resolve',
 		'/api/errors/delete-resolved',
-		'/api/bug-reports/config'
+		'/api/bug-reports/config',
+		// Signalements : le prof élevé a les droits de l'admin sur toutes ces routes (L178)
+		'/api/bug-reports',
+		'/api/bug-reports/33333333-3333-4333-8333-333333333333',
+		'/api/bug-reports/33333333-3333-4333-8333-333333333333/export',
+		'/api/bug-reports/batch'
 	])('%s : route d’écriture admin, un cookie valide donne l’élévation', async (chemin) => {
 		const client = adminClient();
 		const verifyToken = vi.fn().mockResolvedValue({ userId: ADMIN_ID, client });
@@ -158,10 +163,11 @@ describe('createAdminElevationHandle — sections où l’élévation compte', (
 		'/atelier',
 		// voisines des routes admin, hors périmètre (journal d'erreurs : appelé par tous)
 		'/api/errors/log',
-		'/api/bug-reports',
+		'/api/bug-reports-bis',
 		'/api/questions/templates-bis',
-		// liste publique des modèles (anonyme) : vérifier le jeton n'y servirait à rien
-		'/api/questions/templates/all'
+		// listes publiques des modèles (anonymes) : vérifier le jeton n'y servirait à rien
+		'/api/questions/templates/all',
+		'/api/questions/templates/series'
 	])('%s : hors section, le cookie n’est pas lu', async (chemin) => {
 		const verifyToken = vi.fn().mockResolvedValue({ userId: ADMIN_ID, client: adminClient() });
 		const handle = createAdminElevationHandle({ verifyToken: verifyToken as never });

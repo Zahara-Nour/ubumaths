@@ -1,0 +1,180 @@
+{
+	"id": "75d7d754-e136-47d8-b547-3cd8f13ea2e4",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée",
+		"point": "1SPE-437"
+	},
+	"title": "Méthode : choisir un repère pour étudier une figure",
+	"description": "Choix simple : carré → (A ; AB, AD) ; rectangle 4 × 3 → axes (AB), (AD) d'unité 1 (pas orthonormé sinon) ; triangle rectangle en A → origine A, axes sur les côtés de l'angle droit.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un **carré**. Pour étudier la figure dans un repère orthonormé, on choisit :\n\n```choix\n- le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{AD}\\right)$\n- le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{AC}\\right)$\n- le repère $\\left(A\\,;\\overrightarrow{AC},\\overrightarrow{BD}\\right)$\n- le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{BC}\\right)$ avec $B$ pour origine\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ sont orthogonaux et de même norme (le côté du carré) : le repère est orthonormé, et les sommets ont des coordonnées simples.",
+					"$A(0\\,;0)$, $B(1\\,;0)$, $C(1\\,;1)$, $D(0\\,;1)$."
+				]
+			},
+			"hint": "Il faut deux vecteurs orthogonaux et de même norme."
+		},
+		{
+			"statement": "$ABCD$ est un **rectangle** avec $AB=4$ et $AD=3$. Pour étudier la figure dans un repère **orthonormé**, on choisit :\n\n```choix\n- l'origine $A$, l'axe des abscisses $(AB)$, l'axe des ordonnées $(AD)$, et l'unité $1$\n- le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{AD}\\right)$\n- le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{AC}\\right)$\n- l'origine $C$ et l'unité $AB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AD}$ sont orthogonaux mais n'ont pas la même norme ($4$ et $3$) : le repère $\\left(A\\,;\\overrightarrow{AB},\\overrightarrow{AD}\\right)$ n'est pas orthonormé.",
+					"Avec l'unité $1$ sur les axes $(AB)$ et $(AD)$ : $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;3)$, $D(0\\,;3)$."
+				]
+			},
+			"hint": "Les deux vecteurs d'un repère orthonormé ont la même norme."
+		},
+		{
+			"statement": "$ABC$ est un triangle **rectangle en $A$**. Pour étudier la figure dans un repère orthonormé, on prend :\n\n```choix\n- l'origine en $A$, les axes portés par $(AB)$ et $(AC)$\n- l'origine en $B$, les axes portés par $(AB)$ et $(BC)$\n- l'origine au milieu de $[BC]$, les axes portés par $(BC)$ et $(AB)$\n- l'origine en $A$, les axes portés par $(AB)$ et $(BC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les côtés de l'angle droit, $(AB)$ et $(AC)$, sont perpendiculaires : ils font de bons axes.",
+					"Alors $A(0\\,;0)$, $B(AB\\,;0)$ et $C(0\\,;AC)$."
+				]
+			},
+			"hint": "Où sont les deux droites perpendiculaires de la figure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

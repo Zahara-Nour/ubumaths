@@ -1,0 +1,181 @@
+{
+	"id": "b562ee4f-4f3f-4cbe-bad3-64765b6c649c",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Cours : les solutions de y′ = ay + f",
+	"description": "Choix : solutions C e^(ax) + g(x), h − g solution de y′ = ay, exemple y′ = 2y + x avec g(x) = −x/2 − 1/4",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$a$ est un réel, $f$ une fonction, et $g$ une solution particulière de l'équation différentielle $(E) : y'=ay+f$. Les solutions de $(E)$ sont les fonctions :\n\n```choix\n- $x\\mapsto Ce^{ax}+g(x)$, $C\\in\\mathbb{R}$\n- $x\\mapsto Cg(x)$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{ax}$, $C\\in\\mathbb{R}$\n- $x\\mapsto g(x)+C$, $C\\in\\mathbb{R}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de $(E)$ sont les $x\\mapsto Ce^{ax}+g(x)$ : les solutions de $y'=ay$, plus la solution particulière $g$.",
+					"Le piège : $g(x)+C$ ajoute une constante, qui n'est pas solution de $y'=ay$ ; et $Ce^{ax}$ seul oublie $g$, il ne résout que $y'=ay$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay+f$ sont celles de $y'=ay$, plus une solution particulière."
+		},
+		{
+			"statement": "$g$ est une solution particulière de $(E) : y'=ay+f$, et $h$ une fonction dérivable. $h$ est solution de $(E)$ si et seulement si $h-g$ est solution de :\n\n```choix\n- $y'=ay$\n- $y'=ay+f$\n- $y'=f$\n- $y'=ay-f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(h-g)'=h'-g'$ et $g'=ag+f$. Donc $h'=ah+f$ équivaut à $(h-g)'=ah+f-(ag+f)=a(h-g)$ : $h-g$ est solution de $y'=ay$.",
+					"Le piège : garder $f$. Il disparaît dans la différence, puisque $h$ et $g$ ont le même second membre."
+				]
+			},
+			"hint": "Les solutions de $y'=ay+f$ sont celles de $y'=ay$, plus une solution particulière."
+		},
+		{
+			"statement": "La fonction $g$ définie sur $\\mathbb{R}$ par $g(x)=-\\dfrac{1}{2}x-\\dfrac{1}{4}$ est une solution de l'équation différentielle $y'=2y+x$. Les solutions de cette équation sont les fonctions :\n\n```choix\n- $x\\mapsto Ce^{2x}-\\dfrac{1}{2}x-\\dfrac{1}{4}$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{2x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{-2x}-\\dfrac{1}{2}x-\\dfrac{1}{4}$, $C\\in\\mathbb{R}$\n- $x\\mapsto C\\left(-\\dfrac{1}{2}x-\\dfrac{1}{4}\\right)$, $C\\in\\mathbb{R}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $a=2$ : les solutions de $y'=2y$ sont les $x\\mapsto Ce^{2x}$, et on ajoute $g$. Les solutions sont les $x\\mapsto Ce^{2x}-\\dfrac{1}{2}x-\\dfrac{1}{4}$.",
+					"On vérifie $g$ : $g'(x)=-\\dfrac{1}{2}$ et $2g(x)+x=-x-\\dfrac{1}{2}+x=-\\dfrac{1}{2}$.",
+					"Le piège : $Ce^{2x}$ seul résout $y'=2y$, sans le second membre $x$."
+				]
+			},
+			"hint": "Les solutions de $y'=ay+f$ sont celles de $y'=ay$, plus une solution particulière."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C e^(ax) + g",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C g",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C e^(ax) seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : g + C",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "y′ = ay",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : y′ = ay + f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y′ = f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y′ = ay − f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C e^(2x) + g",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C e^(2x) seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C e^(−2x) + g",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C g",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -218,8 +218,8 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 
 	// Sortir les exercices de la section vers « Sans section », APRÈS ceux qui y
 	// sont déjà. `position` redémarre à 1 dans chaque groupe, et l'index unique
-	// `idx_worksheet_exercises_unique_position` met tous les exercices hors
-	// section dans le même groupe : garder leur rang heurtait celui des autres
+	// `worksheet_exercises_unique_position_in_version` met tous les exercices hors
+	// section d'une version dans le même groupe : garder leur rang heurtait celui des autres
 	// (23505), et la suppression échouait.
 	const { data: rows, error: readError } = await locals.supabase
 		.from('worksheet_exercises')

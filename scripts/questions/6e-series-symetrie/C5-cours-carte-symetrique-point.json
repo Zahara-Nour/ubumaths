@@ -1,0 +1,33 @@
+{
+	"id": "d5e7c9f6-c28e-4a23-9d91-927a1a8a5a27",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-179"
+	},
+	"title": "Cours : le symétrique d'un point par rapport à une droite",
+	"description": "Carte de cours : A' symétrique de A par rapport à d quand d est la médiatrice de [AA'] ; un point de d est son propre symétrique",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « $A'$ est le symétrique de $A$ par rapport à la droite $d$ » ?\n\n```figure\nfenetre: -0.5 ; 10.5 ; -0.5 ; 7.5\ngrille: non\ndescription: Une droite d oblique, un point A d'un côté et son symétrique A' de l'autre côté ; le segment [AA'] est perpendiculaire à d et d le coupe en son milieu H (codages).\n---\nD1 = point(0.5, 1, visible=faux)\nD2 = point(9.5, 6, visible=faux)\nd = droite(D1, D2, couleur=\"bleu\", epaisseur=2)\ntexte(9.3, 5.2, \"d\")\nA = point(2.5, 6, etiquette=\"haut\")\nAp = point(5.802, 0.057, etiquette=\"aucune\")\ntexte(Ap, \"A'\", dx=0.25, dy=-0.25)\nH = point(4.151, 3.028, visible=faux)\nsegment(A, Ap, trait=\"tirets\")\nmarque_segment(A, H)\nmarque_segment(H, Ap)\nangle(D2, H, A, marque=\"carre\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$A'$ est le **symétrique** de $A$ par rapport à $d$ quand $d$ est la **médiatrice** du segment $[AA']$.",
+					"Autrement dit : $(AA')$ est **perpendiculaire** à $d$, et $d$ coupe $[AA']$ en son **milieu** $H$.",
+					"Si $A$ est **sur** $d$, son symétrique est $A$ lui-même."
+				]
+			},
+			"hint": "Pense à la médiatrice : perpendiculaire et milieu."
+		}
+	],
+	"testSpecs": []
+}

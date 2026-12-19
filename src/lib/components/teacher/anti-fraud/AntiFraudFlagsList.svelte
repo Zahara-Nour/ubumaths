@@ -13,6 +13,10 @@
 	import FlagDetailsDialog from './FlagDetailsDialog.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { SvelteSet } from 'svelte/reactivity';
+	import {
+		projectionName,
+		type ProjectionNumbers
+	} from '#lib/components/teacher/analytics/projection-names.ts';
 
 	interface FlagListItem {
 		id: string;
@@ -36,6 +40,8 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 		showResolved?: boolean;
 		onResolved?: () => void;
@@ -44,6 +50,7 @@
 	let {
 		classId,
 		anonymized = false,
+		projectionNumbers,
 		refreshNonce = 0,
 		showResolved = false,
 		onResolved
@@ -82,8 +89,16 @@
 		void load();
 	});
 
-	function displayName(flag: FlagListItem, idx: number): string {
-		if (anonymized) return `${lore.entities.student} ${idx + 1}`;
+	/** Nom d'un élève ; en projection, son numéro de page (sinon sa ligne), jamais son nom */
+	function displayName(flag: FlagListItem): string {
+		if (anonymized) {
+			if (projectionNumbers) return projectionName(projectionNumbers, flag.student.id, 0);
+			// Bloc monté seul : la place de la ligne ; drapeau sorti de la liste → sans numéro
+			const idx = data?.flags.findIndex((f) => f.id === flag.id) ?? -1;
+			return idx < 0
+				? `${lore.entities.student} ?`
+				: projectionName(undefined, flag.student.id, idx);
+		}
 		const fn = flag.student.first_name?.trim() ?? '';
 		const ln = flag.student.last_name?.trim() ?? '';
 		const full = `${fn} ${ln}`.trim();
@@ -123,7 +138,7 @@
 
 	async function resolveFlag(flag: FlagListItem) {
 		const confirmed = window.confirm(
-			`Marquer le flag « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag, 0)} comme OK ?`
+			`Marquer le flag « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag)} comme OK ?`
 		);
 		if (!confirmed) return;
 
@@ -179,13 +194,13 @@
 			</p>
 		{:else}
 			<ul class="divide-y divide-border">
-				{#each data.flags as flag, idx (flag.id)}
+				{#each data.flags as flag (flag.id)}
 					{@const SevIcon = severityIcon(flag.severity)}
 					<li class="flex flex-wrap items-center justify-between gap-2 py-3">
 						<div class="min-w-0 flex-1">
 							<div class="flex items-center gap-2">
 								<SevIcon class="h-4 w-4 shrink-0" />
-								<span class="font-medium">{displayName(flag, idx)}</span>
+								<span class="font-medium">{displayName(flag)}</span>
 								<Badge variant={severityVariant(flag.severity)} class="text-xs">
 									{flagTypeLabel(flag.flag_type)}
 								</Badge>
@@ -224,7 +239,7 @@
 	<FlagDetailsDialog
 		bind:open={dialogOpen}
 		flag={selectedFlag}
-		studentName={displayName(selectedFlag, 0)}
+		studentName={displayName(selectedFlag)}
 		onclose={() => (selectedFlag = null)}
 	/>
 {/if}

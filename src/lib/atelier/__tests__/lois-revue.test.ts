@@ -133,7 +133,7 @@ describe('refus pertinents', () => {
 	it('variable sans loi : toutes les commandes de loi, un exemple qui marche', () => {
 		const message = refusal([], 'P(Y ⩽ 3)');
 		expect(message).toBe(
-			'Y n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale Y 0 1'
+			'Y n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .fisher, .gamma, .bêta, .hypergéométrique, .loi), par exemple .normale Y 0 1'
 		);
 		const example = message.slice(message.indexOf('.normale Y'));
 		expect(after([], example).kind).toBe('commande');

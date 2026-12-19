@@ -1,0 +1,363 @@
+{
+	"id": "177d6bb0-9001-4335-b305-87c609d043ae",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-052"
+	},
+	"title": "Axe de symétrie et sommet : vrai ou faux",
+	"description": "Vrai ou faux : l'axe passe par le milieu des racines ; le sommet de ax² + c est (0 ; c) ; f(p) = f(q) donne l'axe x = (p + q)/2 (pièges : x = q − p, (c ; 0))",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La parabole de $f(x)={{a}}(x-{{u}})(x-{{w}})$ a pour axe de symétrie la droite d'équation $x={{eval:(u+w)/2}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+2*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les racines sont ${{u}}$ et ${{w}}$ ; l'axe passe au milieu : $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		},
+		{
+			"statement": "La parabole de $f(x)={{a}}(x-{{u}})(x-{{w}})$ a pour axe de symétrie la droite d'équation $x={{eval:w-u}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+2*k"
+				}
+			],
+			"conditions": ["k != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:w-u}}$ est l'écart entre les racines. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		},
+		{
+			"statement": "Le sommet de la parabole de $f(x)={{a}}x^2+{{c}}$ est le point $(0\\,;{{c}})$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'axe de symétrie est l'axe des ordonnées, $x=0$, et $f(0)={{c}}$ : le sommet est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		},
+		{
+			"statement": "Le sommet de la parabole de $f(x)={{a}}x^2+{{c}}$ est le point $({{c}}\\,;0)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Coordonnées inversées : le sommet est sur l'axe $x=0$, et $f(0)={{c}}$. C'est $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		},
+		{
+			"statement": "Une fonction $f$ du second degré vérifie $f({{u}})=f({{w}})$. L'axe de symétrie de sa parabole est la droite d'équation $x={{eval:(u+w)/2}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+2*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux points de même ordonnée sont symétriques par rapport à l'axe : il passe au milieu, $x=\\dfrac{ {{u}}+{{w}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:(u+w)/2}} }$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		},
+		{
+			"statement": "Une fonction $f$ du second degré vérifie $f({{u}})=f({{w}})$. L'axe de symétrie de sa parabole est la droite d'équation $x={{eval:w-u}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+2*k"
+				}
+			],
+			"conditions": ["k != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:w-u}}$ est l'écart entre ${{u}}$ et ${{w}}$. L'axe passe au $\\textcolor{{{color:primary.0}}}{\\text{milieu}}$ : $x=\\dfrac{ {{u}}+{{w}} }{2}={{eval:(u+w)/2}}$."
+				]
+			},
+			"hint": "L'axe de symétrie passe à mi-chemin de deux points de même ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

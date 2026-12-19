@@ -1,0 +1,160 @@
+{
+	"id": "ec3e3311-403f-4e88-aa8c-f0fbb174eae0",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-412"
+	},
+	"title": "Cours : vrai ou faux sur les points d'inflexion",
+	"description": "Vrai ou faux : f″(a) = 0 suffit ? la courbe traverse sa tangente ; f′ a un extremum ; un point d'inflexion est un extremum de f ?",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est deux fois dérivable sur $\\mathbb{R}$. Si $f''(a)=0$, alors la courbe de $f$ a un point d'inflexion d'abscisse $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $f(x)=x^{4}$ : $f''(x)=12x^{2}$, donc $f''(0)=0$, mais $f''\\geqslant 0$ partout : $f$ est convexe sur $\\mathbb{R}$, sans point d'inflexion.",
+					"Il faut que $f''$ s'annule **en changeant de signe**."
+				]
+			},
+			"hint": "Un point d'inflexion, c'est un changement de convexité."
+		},
+		{
+			"statement": "En un point d'inflexion, la courbe traverse sa tangente.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}D'un côté la courbe est au-dessus de ses tangentes (convexe), de l'autre en dessous (concave) : elle traverse la tangente au point d'inflexion."
+				]
+			},
+			"hint": "Un point d'inflexion, c'est un changement de convexité."
+		},
+		{
+			"statement": "$f$ est deux fois dérivable sur $\\mathbb{R}$. Si la courbe de $f$ a un point d'inflexion d'abscisse $a$, alors $f'$ admet un extremum en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La convexité change en $a$ : $f'$ passe de croissante à décroissante (ou l'inverse).",
+					"Donc $f'$ admet un extremum local en $a$."
+				]
+			},
+			"hint": "Un point d'inflexion, c'est un changement de convexité."
+		},
+		{
+			"statement": "Un point d'inflexion de la courbe de $f$ correspond toujours à un maximum ou un minimum de $f$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $f(x)=x^{3}$, l'origine est un point d'inflexion, mais $f$ est strictement croissante : pas d'extremum.",
+					"C'est $f'$, pas $f$, qui a un extremum."
+				]
+			},
+			"hint": "Un point d'inflexion, c'est un changement de convexité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

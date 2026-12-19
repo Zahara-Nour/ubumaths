@@ -1,0 +1,157 @@
+{
+	"id": "ead812f4-3814-4577-81d1-0b3600fbb904",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-456"
+	},
+	"title": "Cours : vrai ou faux sur la parité et la périodicité de sinus et cosinus",
+	"description": "Vrai ou faux : cos(−x) = cos x, symétrie de la courbe de sin, cos(x + π) = −cos x, tracé sur une période puis translation",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $\\cos\\left(-x\\right)=-\\cos x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les points associés à $x$ et $-x$ ont la **même abscisse** : $\\cos\\left(-x\\right)=\\cos x$. La fonction cosinus est paire. C'est $\\sin\\left(-x\\right)=-\\sin x$."
+				]
+			},
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "La courbe de la fonction sinus est symétrique par rapport à l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est impaire, sa courbe est symétrique par rapport à l'origine."
+				]
+			},
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\cos\\left(x+\\pi\\right)=\\cos x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les points associés à $x$ et $x+\\pi$ sont symétriques par rapport à l'origine : $\\cos\\left(x+\\pi\\right)=-\\cos x$. La période de cosinus est $2\\pi$, pas $\\pi$."
+				]
+			},
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Pour tracer la courbe de sinus sur $\\mathbb{R}$, il suffit de la tracer sur un intervalle de longueur $2\\pi$, puis de la reproduire par translations.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction sinus est $2\\pi$-périodique : sa courbe est inchangée par la translation de vecteur $2\\pi\\,\\vec{\\imath}$."
+				]
+			},
+			"hint": "Sur le cercle, $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -15,8 +15,7 @@ import {
 	updateExercise,
 	deleteExercise,
 	getTeacherExercises,
-	EXERCISE_NOT_DELETED,
-	ExerciseCitedError
+	EXERCISE_NOT_DELETED
 } from '../exercises';
 import type { Database } from '#lib/types/database.ts';
 import type { ExerciseVersionContent } from '#lib/types/database-helpers.ts';
@@ -606,8 +605,8 @@ describe('deleteExercise', () => {
 		expect(result.error?.message).toBe(EXERCISE_NOT_DELETED);
 	});
 
-	// L113 : des séances citent l'exercice → refus de la clé étrangère (23503)
-	it('L113 : exercice cité par une séance → ExerciseCitedError', async () => {
+	// L113 levé avec la table des activités : un refus de la base est rendu tel quel
+	it('refus de la base (23503) : l’erreur est rendue telle quelle', async () => {
 		const mockSupabase = createMockSupabase() as any;
 		mockSupabase.__mockQuery.single.mockResolvedValueOnce({
 			data: { id: 'ex-123', created_by: 'user-123', variations: [] },
@@ -623,7 +622,7 @@ describe('deleteExercise', () => {
 
 		const result = await deleteExercise(mockSupabase, 'ex-123', 'user-123');
 
-		expect(result.error).toBeInstanceOf(ExerciseCitedError);
+		expect(result.error).toMatchObject({ code: '23503' });
 	});
 
 	it('should reject delete from non-owner', async () => {

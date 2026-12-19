@@ -53,5 +53,8 @@
 			},
 			"hint": "Deux conditions à la fois : `and`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

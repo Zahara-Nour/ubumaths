@@ -1,5 +1,5 @@
 /**
- * Trotteuse du bloc ```horloge (chantier `docs/wip/cercle-trotteuse-progress.md`
+ * Trotteuse du bloc ```horloge (chantier `docs/archive/wip/cercle-trotteuse-progress.md`
  * § 3, 6) : lire et placer des secondes (CM2-082, 083, 084, 153).
  */
 

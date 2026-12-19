@@ -571,7 +571,9 @@ test('cartes valeur, suite, liste (lot 4a) — curseur, bornes, escalier, liste,
 	await options.focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('menuitem', { name: 'Statistiques', exact: true })).toBeFocused();
-	for (let press = 0; press < 3; press++) await page.keyboard.press('ArrowDown');
+	// Statistiques, Diagramme en bâtons, Histogramme (4c08b50aef, L3b), Diagramme en points
+	// (fe299623d7, L3c), Ouvrir dans Python, puis « Avec une autre liste »
+	for (let press = 0; press < 5; press++) await page.keyboard.press('ArrowDown');
 	await expect(page.getByRole('menuitem', { name: 'Avec une autre liste' })).toBeFocused();
 	await page.keyboard.press('ArrowRight');
 	await expect(page.getByRole('menuitem', { name: 'Statistiques avec effectifs M' })).toBeFocused();

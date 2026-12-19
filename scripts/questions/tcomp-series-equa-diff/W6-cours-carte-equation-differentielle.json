@@ -1,0 +1,49 @@
+{
+	"id": "7acb2bab-15f3-4fbe-b97c-c6042c880a8b",
+	"rangement": {
+		"noeud": "Équations différentielles > Généralités > notion de solution",
+		"point": "TCOMP-245"
+	},
+	"title": "Carte : équation différentielle et solution",
+	"description": "Carte de cours : inconnue fonction, solution dérivable qui vérifie l'égalité pour tout x, infinité de solutions, une seule avec une condition initiale, exemple e^(2x)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une équation différentielle ? Qu'appelle-t-on une solution ? Combien y en a-t-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **équation différentielle** est une égalité entre une fonction inconnue $y$, sa dérivée $y'$ et la variable : par exemple $y'=2y$ ou $y'=3x^2$. L'inconnue est une **fonction**, pas un nombre.",
+					"Une **solution** sur un intervalle $I$ est une fonction $f$ dérivable sur $I$ qui vérifie l'égalité **pour tout $x$ de $I$** : pour $y'=2y$, il faut $f'(x)=2f(x)$ pour tout $x$.",
+					"Pour vérifier qu'une fonction est solution : on calcule $f'(x)$, puis on compare avec le second membre, pour tout $x$.",
+					"Une équation différentielle a en général **une infinité** de solutions ; une **condition initiale** ($f(0)=1$ par exemple) en désigne une seule.",
+					"Exemple : $f(x)=e^{2x}$ est solution de $y'=2y$, car $f'(x)=2e^{2x}=2f(x)$ pour tout $x$."
+				]
+			},
+			"hint": "L'inconnue n'est pas un nombre."
+		},
+		{
+			"statement": "Comment vérifier que $f(x)=e^{2x}$ est solution de $y'=2y$ ? En existe-t-il d'autres ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **équation différentielle** est une égalité entre une fonction inconnue $y$, sa dérivée $y'$ et la variable : par exemple $y'=2y$ ou $y'=3x^2$. L'inconnue est une **fonction**, pas un nombre.",
+					"Une **solution** sur un intervalle $I$ est une fonction $f$ dérivable sur $I$ qui vérifie l'égalité **pour tout $x$ de $I$** : pour $y'=2y$, il faut $f'(x)=2f(x)$ pour tout $x$.",
+					"Pour vérifier qu'une fonction est solution : on calcule $f'(x)$, puis on compare avec le second membre, pour tout $x$.",
+					"Une équation différentielle a en général **une infinité** de solutions ; une **condition initiale** ($f(0)=1$ par exemple) en désigne une seule.",
+					"Exemple : $f(x)=e^{2x}$ est solution de $y'=2y$, car $f'(x)=2e^{2x}=2f(x)$ pour tout $x$."
+				]
+			},
+			"hint": "Calcule f′(x), puis compare avec 2f(x)."
+		}
+	],
+	"testSpecs": []
+}

@@ -9,13 +9,10 @@
 	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
 	import type { Component } from 'svelte';
-	import type { PageData } from './$types';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-
-	let { data }: { data: PageData } = $props();
 
 	let EditorComponent = $state<Component | null>(null);
 
@@ -63,13 +60,6 @@ montre(M)
 		...savedScripts.map((s) => ({
 			value: `saved:${s.id}`,
 			label: s.name
-		})),
-		...(data.fixtures.length > 0
-			? [{ value: '---fixtures---', label: '── Exemples XML ──', disabled: true }]
-			: []),
-		...data.fixtures.map((f) => ({
-			value: `fixture:${f.filename}`,
-			label: `${f.filename}`
 		}))
 	]);
 
@@ -99,13 +89,6 @@ montre(M)
 			if (found) {
 				script = found.dsl_script;
 				scriptName = found.name;
-			}
-		} else if (value.startsWith('fixture:')) {
-			const filename = value.slice(8);
-			const fixture = data.fixtures.find((f) => f.filename === filename);
-			if (fixture) {
-				script = fixture.dsl;
-				scriptName = '';
 			}
 		}
 	}

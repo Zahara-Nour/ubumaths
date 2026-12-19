@@ -1,0 +1,128 @@
+{
+	"id": "a81e7d0e-c454-4728-86a2-27a2ce557200",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-178"
+	},
+	"title": "Problème : à égale distance de trois maisons",
+	"description": "Problème : un puits ou une antenne à égale distance de trois points, au point commun des médiatrices (pièges : milieu du plus long côté, bissectrices, l'un des points)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "{{if:k==0|On veut creuser un puits à la même distance des trois maisons $M$, $N$ et $R$.|On veut placer une antenne à la même distance des trois villages $M$, $N$ et $R$.}}\n\n```figure\nfenetre: -1 ; 10 ; -1 ; 8\ngrille: non\ndescription: Trois points M, N et R, qui ne sont pas alignés : trois {{if:k==0|maisons|villages}} vus de dessus.\n---\nM = point(1, 1.5, etiquette=\"bas-gauche\")\nN = point(8.5, 1, etiquette=\"bas-droite\")\nR = point(4, 7, etiquette=\"haut\")\npolygone(M, N, R, couleur=\"gris\")\n```\n\nOù faut-il {{if:k==0|creuser le puits|placer l'antenne}} ?\n\n```choix\n- Au point où se coupent les médiatrices du triangle $MNR$\n- Au milieu du plus long côté du triangle $MNR$\n- Au point où se coupent les bissectrices des angles du triangle $MNR$\n- {{if:k==0|Devant l'une des trois maisons|Dans l'un des trois villages}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un point à la même distance de $M$ et de $N$ est sur la **médiatrice** de $[MN]$. Il doit aussi être sur celle de $[NR]$.",
+					"C'est le $\\textcolor{{{color:primary.0}}}{\\text{point commun des médiatrices}}$, centre du cercle circonscrit à $MNR$. Le milieu d'un côté est loin du troisième point ; les bissectrices partagent des angles, pas des distances."
+				]
+			},
+			"hint": "Où sont les points à la même distance de $M$ et de $N$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "médiatrices",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : milieu du plus long côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bissectrices",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une maison",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "médiatrices (villages)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bissectrices",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un village",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

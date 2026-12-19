@@ -1,0 +1,234 @@
+{
+	"id": "b280b04b-a216-4ee7-b757-02db1592698d",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-254"
+	},
+	"title": "Méthode : quelle forme d'un trinôme utiliser ?",
+	"description": "Choix : racines et signe → factorisée ; sommet et extremum → canonique ; f(0) → développée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît les trois formes d'une fonction $f$ du second degré : développée $ax^2+bx+c$, canonique $a(x-\\alpha)^2+\\beta$, factorisée $a(x-x_1)(x-x_2)$.\n\nPour résoudre l'équation $f(x)=0$, quelle forme est la plus adaptée ?\n\n```choix\n- la forme factorisée\n- la forme développée\n- la forme canonique\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la forme factorisée, $f(x)=0$ est une équation produit nul : $x=x_1$ ou $x=x_2$."
+				]
+			},
+			"hint": "Quelle forme donne une équation produit nul ?"
+		},
+		{
+			"statement": "On connaît les trois formes d'une fonction $f$ du second degré : développée $ax^2+bx+c$, canonique $a(x-\\alpha)^2+\\beta$, factorisée $a(x-x_1)(x-x_2)$.\n\nPour trouver les coordonnées du sommet de la parabole, quelle forme est la plus adaptée ?\n\n```choix\n- la forme canonique\n- la forme développée\n- la forme factorisée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme canonique $a(x-\\alpha)^2+\\beta$ donne directement le sommet $S(\\alpha\\,;\\beta)$."
+				]
+			},
+			"hint": "Dans quelle forme $\\alpha$ et $\\beta$ apparaissent-ils ?"
+		},
+		{
+			"statement": "On connaît les trois formes d'une fonction $f$ du second degré : développée $ax^2+bx+c$, canonique $a(x-\\alpha)^2+\\beta$, factorisée $a(x-x_1)(x-x_2)$.\n\nPour calculer $f(0)$, quelle forme est la plus adaptée ?\n\n```choix\n- la forme développée\n- la forme canonique\n- la forme factorisée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Avec la forme développée, $f(0)=c$ : aucun calcul."]
+			},
+			"hint": "Dans quelle forme le terme constant se lit-il directement ?"
+		},
+		{
+			"statement": "On connaît les trois formes d'une fonction $f$ du second degré : développée $ax^2+bx+c$, canonique $a(x-\\alpha)^2+\\beta$, factorisée $a(x-x_1)(x-x_2)$.\n\nPour trouver l'extremum de $f$ sur $\\mathbb{R}$ (maximum ou minimum), quelle forme est la plus adaptée ?\n\n```choix\n- la forme canonique\n- la forme développée\n- la forme factorisée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la forme canonique, $a(x-\\alpha)^2$ est du signe de $a$ et nul en $\\alpha$ : l'extremum est $\\beta$, atteint en $x=\\alpha$."
+				]
+			},
+			"hint": "L'extremum est atteint au sommet de la parabole."
+		},
+		{
+			"statement": "On connaît les trois formes d'une fonction $f$ du second degré : développée $ax^2+bx+c$, canonique $a(x-\\alpha)^2+\\beta$, factorisée $a(x-x_1)(x-x_2)$.\n\nPour dresser le tableau de signes de $f(x)$, quelle forme est la plus adaptée ?\n\n```choix\n- la forme factorisée\n- la forme développée\n- la forme canonique\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la forme factorisée, on étudie le signe de chaque facteur, comme pour un produit."
+				]
+			},
+			"hint": "Le signe d'un produit se lit sur le signe de ses facteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

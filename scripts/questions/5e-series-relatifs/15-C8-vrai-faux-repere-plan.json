@@ -1,0 +1,215 @@
+{
+	"id": "cc52eca7-442a-4379-befd-914703f2c783",
+	"rangement": {
+		"noeud": "Géométrie > Repérage et déplacements > coordonnées dans le plan",
+		"point": "5-047"
+	},
+	"title": "Cours : vrai ou faux sur le repère du plan",
+	"description": "Vrai ou faux : A(a ; −b) sous l'axe des abscisses, B(0 ; b) sur l'axe des abscisses (faux), abscisse lue sur l'axe vertical (faux), C(−a ; b) à gauche de l'axe des ordonnées",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le point $A({{a}}\\,;\\,-{{b}})$ est en dessous de l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'ordonnée de $A$ est négative.",
+					"Une ordonnée négative place le point en dessous de l'axe des abscisses."
+				]
+			},
+			"hint": "Quelle coordonnée dit « au-dessus » ou « en dessous » ?"
+		},
+		{
+			"statement": "Le point $B(0\\,;\\,{{b}})$ est sur l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'abscisse de $B$ est nulle : $B$ est sur l'axe des **ordonnées**.",
+					"Un point de l'axe des abscisses a une **ordonnée** nulle."
+				]
+			},
+			"hint": "Laquelle des deux coordonnées est nulle ?"
+		},
+		{
+			"statement": "Dans $A({{a}}\\,;\\,{{b}})$, le nombre ${{a}}$ se lit sur l'axe vertical.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La première coordonnée est l'abscisse : elle se lit sur l'axe **horizontal**.",
+					"${{b}}$, l'ordonnée, se lit sur l'axe vertical."
+				]
+			},
+			"hint": "Quelle coordonnée écrit-on en premier ?"
+		},
+		{
+			"statement": "Le point $C(-{{a}}\\,;\\,{{b}})$ est à gauche de l'axe des ordonnées.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'abscisse de $C$ est négative.",
+					"Une abscisse négative place le point à gauche de l'axe des ordonnées."
+				]
+			},
+			"hint": "Quelle coordonnée dit « à gauche » ou « à droite » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

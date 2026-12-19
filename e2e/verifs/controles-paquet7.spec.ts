@@ -873,11 +873,14 @@ test.describe('#2626 — Erreurs d’une question', () => {
 		await expect(group.getByTestId('instruction')).toContainText(
 			'Combien font ces deux nombres additionnés'
 		);
-		const line = group.locator('[data-testid="expected-result"] [data-status="incorrect"]');
+		const line = group.locator('[data-testid="simple-correction"] [data-status="incorrect"]');
 		await expect(line).toHaveCount(1);
 		await expect(line.locator('[data-status-label]')).toHaveText('faux');
 		await expect(line.locator('math-span')).toContainText(/\\neq\}\}\s*\\textcolor\{[^}]*\}\{5\}/);
-		await expect(line.locator('math-span')).toContainText(/\{7\}\}\\end\{aligned\}/);
+		// La bonne réponse 7 en fin de bloc, dans son cadre mesuré (b6cf22a95e, 2026-12-09)
+		await expect(line.locator('math-span')).toContainText(
+			/\\class\{cadre-mesure\}\{\\hspace\{6px\}7\\hspace\{6px\}\}\}\\end\{aligned\}/
+		);
 		// La copie partielle (s25, « 14/2 ») est un second groupe à part, au verdict « ½ point »
 		const partialGroup = panel.locator('div.space-y-2', { hasText: students[4].name });
 		await expect(partialGroup.getByTestId('global-verdict')).toHaveText('½ point');
@@ -921,9 +924,9 @@ test.describe('#2626 — Erreurs d’une question', () => {
 			students[0].name
 		);
 		await expect(panel).not.toContainText(students[1].name);
-		await expect(panel.locator('[data-testid="expected-result"]')).toContainText(
-			'Quelle est la valeur de'
-		);
+		// L'énoncé au-dessus des choix, hors de la correction simple, réduite aux lignes à case
+		// depuis dfc37bb222 (chantier corrections-modeles)
+		await expect(panel).toContainText('Quelle est la valeur de');
 		// Les trois choix dans leurs libellés rendus : le coché à tort, la bonne réponse, le neutre
 		const choices = panel.locator('ul.choice-list > li');
 		await expect(choices).toHaveCount(3);

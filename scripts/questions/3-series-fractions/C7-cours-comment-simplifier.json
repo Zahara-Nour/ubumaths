@@ -1,0 +1,127 @@
+{
+	"id": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Cours : la bonne façon de simplifier une fraction",
+	"description": "Simplifier une fraction : diviser les deux termes par un diviseur commun (pièges : soustraire, un seul terme, un nombre qui ne divise pas)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour simplifier $\\dfrac{12}{18}$, on peut…\n\n```choix\n- diviser $12$ et $18$ par $6$\n- soustraire $6$ à $12$ et à $18$\n- diviser seulement $12$ par $6$\n- diviser $12$ et $18$ par $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$6$ divise $12$ et $18$ : $\\dfrac{12}{18}=\\dfrac{12\\div6}{18\\div6}=\\dfrac{2}{3}$.",
+					"Soustraire change la fraction : $\\dfrac{6}{12}\\neq\\dfrac{12}{18}$. Et $4$ ne divise pas $18$."
+				]
+			},
+			"hint": "Une fraction ne change pas quand on multiplie ou divise ses deux termes par un même nombre."
+		},
+		{
+			"statement": "Pour simplifier $\\dfrac{15}{25}$, on peut…\n\n```choix\n- diviser $15$ et $25$ par $5$\n- soustraire $5$ à $15$ et à $25$\n- diviser seulement $25$ par $5$\n- diviser $15$ et $25$ par $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$5$ divise $15$ et $25$ : $\\dfrac{15}{25}=\\dfrac{15\\div5}{25\\div5}=\\dfrac{3}{5}$.",
+					"Soustraire change la fraction : $\\dfrac{10}{20}\\neq\\dfrac{15}{25}$. Et $3$ ne divise pas $25$."
+				]
+			},
+			"hint": "Une fraction ne change pas quand on multiplie ou divise ses deux termes par un même nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par 6",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateur seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

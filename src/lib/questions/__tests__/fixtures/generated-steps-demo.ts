@@ -517,7 +517,7 @@ export const integrateDefiniteDemo: QuestionTemplate = {
 /**
  * Demo question : « Développe et réduis $(x+{{a}})(x-{{a}})$. » for collège.
  *
- * Mode B declares a `simplify` correction with `intent: 'developper'`. Les
+ * Mode B declares a `simplify` correction with `intent: 'expanded'`. Les
  * étapes sont celles de `.développer` dans l'atelier (`explainExpansion`,
  * option B du 2026-10-14) : l'identité (a + b)(a − b) = a² − b² avec a et b
  * nommés (`expand-identity`), puis chaque terme calculé (`expand-compute`).
@@ -536,7 +536,7 @@ export const simplifyDistributionDemo: QuestionTemplate = {
 				generatedSteps: {
 					kind: 'simplify',
 					expression: '(x+{{a}})(x-{{a}})',
-					intent: 'developper',
+					intent: 'expanded',
 					options: { schoolLevel: 'auto' }
 				}
 			}
@@ -549,7 +549,7 @@ export const simplifyDistributionDemo: QuestionTemplate = {
 /**
  * Demo question : « Simplifie $\\sin^2(x) + \\cos^2(x)$. » for lycée 1ère.
  *
- * Mode B declares a `simplify` correction with `intent: 'reduire'`. The
+ * Mode B declares a `simplify` correction with `intent: 'reduced'`. The
  * pipeline applies the Pythagorean identity in a single step.
  */
 export const simplifyTrigDemo: QuestionTemplate = {
@@ -572,7 +572,7 @@ export const simplifyTrigDemo: QuestionTemplate = {
 					// `power: 2`, the form the pythagorean pattern matches. The
 					// statement above uses LaTeX `\sin^2(x)` for the human view.
 					expression: 'sin^2(x) + cos^2(x)',
-					intent: 'reduire',
+					intent: 'reduced',
 					options: { schoolLevel: 'auto' }
 				}
 			}

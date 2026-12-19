@@ -1,0 +1,160 @@
+{
+	"id": "b81aab0e-20dc-4c86-b949-b531c2e329cb",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-157"
+	},
+	"title": "Vrai ou faux : horaires et durées",
+	"description": "Vrai ou faux : durée par bonds, horaire ou durée, passage de minuit, horaire de fin",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "De $9~\\unit{h}~40$ à $11~\\unit{h}~15$, il s'écoule $1~\\unit{h}~35~\\unit{min}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Par bonds : de $9~\\unit{h}~40$ à $10~\\unit{h}$, $20~\\unit{min}$ ; de $10~\\unit{h}$ à $11~\\unit{h}$, $1~\\unit{h}$ ; de $11~\\unit{h}$ à $11~\\unit{h}~15$, $15~\\unit{min}$.",
+					"En tout : $1~\\unit{h}~35~\\unit{min}$."
+				]
+			},
+			"hint": "Compte d'abord jusqu'à l'heure pile."
+		},
+		{
+			"statement": "Dans la phrase « le train part à $14~\\unit{h}~30$ », $14~\\unit{h}~30$ est une durée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$14~\\unit{h}~30$ dit **quand** le train part : c'est un **horaire**.",
+					"Une durée dit combien de temps dure quelque chose, comme le trajet."
+				]
+			},
+			"hint": "Ce nombre dit-il « quand » ou « combien de temps » ?"
+		},
+		{
+			"statement": "De $23~\\unit{h}$ à $1~\\unit{h}$ du matin, il s'écoule $22$ heures.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}De $23~\\unit{h}$ à minuit, $1~\\unit{h}$ ; de minuit à $1~\\unit{h}$, $1~\\unit{h}$.",
+					"Il s'écoule $2~\\unit{h}$. $23 - 1 = 22$ compte à l'envers, de $1~\\unit{h}$ à $23~\\unit{h}$."
+				]
+			},
+			"hint": "Passe par minuit."
+		},
+		{
+			"statement": "Un film de $1~\\unit{h}~50~\\unit{min}$ commence à $20~\\unit{h}~30$ : il se termine à $22~\\unit{h}~20$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$20~\\unit{h}~30 + 1~\\unit{h} = 21~\\unit{h}~30$, puis $21~\\unit{h}~30 + 50~\\unit{min} = 22~\\unit{h}~20$ ($30 + 50 = 80~\\unit{min}$, soit $1~\\unit{h}~20~\\unit{min}$)."
+				]
+			},
+			"hint": "Ajoute d'abord l'heure, puis les minutes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

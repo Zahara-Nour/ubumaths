@@ -1,0 +1,45 @@
+{
+	"id": "4be65e20-b3d5-4282-8f10-4755d78d2ea3",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TSPE-403"
+	},
+	"title": "Cours : limites des fonctions de référence",
+	"description": "Carte de cours : limites des puissances, des inverses de puissances, de la racine carrée et de l'exponentielle",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne les limites de $x^n$ et de $\\dfrac{1}{x^n}$ en $+\\infty$ et en $-\\infty$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $n\\geqslant1$ entier : $\\displaystyle\\lim_{x\\to+\\infty}x^n=+\\infty$ ; $\\displaystyle\\lim_{x\\to-\\infty}x^n=+\\infty$ si $n$ est pair, $-\\infty$ si $n$ est impair.",
+					"$\\displaystyle\\lim_{x\\to\\pm\\infty}\\dfrac{1}{x^n}=0$ ; $\\displaystyle\\lim_{\\substack{x\\to0\\\\x>0}}\\dfrac{1}{x^n}=+\\infty$ ; à gauche de $0$ : $+\\infty$ si $n$ est pair, $-\\infty$ si $n$ est impair.",
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x}=+\\infty$ ; $\\displaystyle\\lim_{x\\to+\\infty}\\mathrm{e}^x=+\\infty$ et $\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=0$."
+				]
+			},
+			"hint": "La parité de $n$ compte en $-\\infty$."
+		},
+		{
+			"statement": "Donne les limites de $\\sqrt{x}$ en $+\\infty$, de $\\mathrm{e}^x$ en $+\\infty$ et en $-\\infty$, de $\\dfrac{1}{x}$ en $0$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $n\\geqslant1$ entier : $\\displaystyle\\lim_{x\\to+\\infty}x^n=+\\infty$ ; $\\displaystyle\\lim_{x\\to-\\infty}x^n=+\\infty$ si $n$ est pair, $-\\infty$ si $n$ est impair.",
+					"$\\displaystyle\\lim_{x\\to\\pm\\infty}\\dfrac{1}{x^n}=0$ ; $\\displaystyle\\lim_{\\substack{x\\to0\\\\x>0}}\\dfrac{1}{x^n}=+\\infty$ ; à gauche de $0$ : $+\\infty$ si $n$ est pair, $-\\infty$ si $n$ est impair.",
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\sqrt{x}=+\\infty$ ; $\\displaystyle\\lim_{x\\to+\\infty}\\mathrm{e}^x=+\\infty$ et $\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^x=0$."
+				]
+			},
+			"hint": "Imagine la courbe de chaque fonction."
+		}
+	],
+	"testSpecs": []
+}

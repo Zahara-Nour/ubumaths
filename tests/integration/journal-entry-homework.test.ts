@@ -29,6 +29,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { getUpcomingHomework } from '#lib/server/journal.ts';
+import { resolveShareToken } from '#lib/server/journal-share-tokens.ts';
 import type { Database } from '#lib/types/database.ts';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
@@ -466,7 +467,7 @@ describe('travaux à faire d’une séance', () => {
 		expect((data as TravailLu[]).map((t) => t.content)).toEqual(['Exercices 12 à 15']);
 	});
 
-	it('un élève ne lit PAS le travail d’un brouillon', async () => {
+	it('un élève ne lit PAS en direct le travail d’un brouillon', async () => {
 		await poserTravaux(BROUILLON_ID, [{ content: 'Travail non publié', due_date: jour(3) }]);
 
 		const { data, error } = await loose(eleve)
@@ -476,7 +477,9 @@ describe('travaux à faire d’une séance', () => {
 
 		// La RLS filtre, elle ne refuse pas : la requête aboutit sur zéro ligne.
 		// Exiger `error === null` distingue ce silence-là de « la table n'existe
-		// pas », qui rendrait ce test vert sans rien prouver.
+		// pas », qui rendrait ce test vert sans rien prouver. Le travail d'un
+		// brouillon passé arrive à l'élève par `get_my_journal_homework` seulement
+		// (ADR 0053, tests de mon-travail-cahier).
 		expect(error).toBeNull();
 		expect(data).toEqual([]);
 	});
@@ -592,9 +595,35 @@ describe('travaux à faire d’une séance', () => {
 		expect(seance?.homework).toEqual([]);
 	});
 
+	// Audit de la PR 3 du chantier cahier-de-texte : une pastille est invisible,
+	// et ABSENTE du markdown qu'un visiteur reçoit (retirée par le serveur).
+	it('le lien de partage ne transmet aucune pastille de point', async () => {
+		const point = '11111111-1111-4111-8111-111111111111';
+		await poserTravaux(PUBLIEE_ID, [
+			{ content: `Exercices 12 à 15 [[point:${point}|Repère du prof]]`, due_date: jour(3) },
+			{ content: `[[point:${point}|Seulement une pastille]]`, due_date: jour(4) }
+		]);
+
+		const cahier = await resolveShareToken(anonClient() as never, SHARE_TOKEN);
+		const seance = cahier?.entries.find((e) => e.id === PUBLIEE_ID);
+		expect(seance?.homework.map((t) => t.content)).toEqual(['Exercices 12 à 15']);
+		expect(JSON.stringify(cahier)).not.toMatch(/\[\[point:/);
+	});
+
 	// ========================================================================
 	// « Travail à venir » de la vue élève
 	// ========================================================================
+
+	it('la vue élève ne reçoit aucune pastille, ni un travail qui n’en était fait que', async () => {
+		const point = '11111111-1111-4111-8111-111111111111';
+		await poserTravaux(PUBLIEE_ID, [
+			{ content: `Exercices 12 à 15 [[point:${point}|Repère du prof]]`, due_date: jour(3) },
+			{ content: `[[point:${point}|Seulement une pastille]]`, due_date: jour(4) }
+		]);
+
+		const { data } = await getUpcomingHomework(eleve, eleveId);
+		expect(data.map((h) => h.homeworkContent)).toEqual(['Exercices 12 à 15']);
+	});
 
 	it('la vue élève reçoit chaque travail séparément, trié par échéance', async () => {
 		// Le cas qui motive la fonctionnalité, vu du côté de l'élève : deux
@@ -639,12 +668,14 @@ describe('travaux à faire d’une séance', () => {
 		expect(data.map((h) => h.homeworkContent)).toEqual(['Dans la fenêtre']);
 	});
 
-	it('ne remonte pas le travail d’un brouillon', async () => {
+	it('remonte le travail d’un brouillon passé, sans lien vers la séance (ADR 0053)', async () => {
 		await poserTravaux(BROUILLON_ID, [{ content: 'Travail non publié', due_date: jour(3) }]);
 
 		const { data } = await getUpcomingHomework(eleve, eleveId);
 
-		expect(data).toEqual([]);
+		expect(data.map((h) => [h.homeworkContent, h.entryPublished])).toEqual([
+			['Travail non publié', false]
+		]);
 	});
 
 	it('ne remonte pas le travail d’une autre classe', async () => {

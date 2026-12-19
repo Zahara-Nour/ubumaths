@@ -1,0 +1,45 @@
+{
+	"id": "2985426d-9ee3-426d-a79e-a3f7c8889bb7",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale",
+		"point": "TCOMP-289"
+	},
+	"title": "Cours : la loi binomiale B(n ; p) (complémentaires)",
+	"description": "Carte de cours : X ~ B(n ; p) compte les succès, P(X = k) = (n k) p^k (1 − p)^(n − k), E(X) = np, σ(X) = √(np(1 − p))",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que compte une variable aléatoire de loi binomiale $\\mathcal{B}(n\\,;p)$ ? Que vaut $P(X=k)$ ? Son espérance, son écart type ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On répète $n$ fois, de façon identique et indépendante, une épreuve de Bernoulli de succès $p$ (un schéma de Bernoulli). Le **nombre de succès** $X$ suit la **loi binomiale $\\mathcal{B}(n\\,;p)$** : il prend les valeurs $0$, $1$, …, $n$.",
+					"Pour $k$ de $0$ à $n$ : $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$ ($\\dbinom{n}{k}$ chemins, chacun de probabilité $p^k(1-p)^{n-k}$).",
+					"Espérance : $E(X)=np$. Écart type : $\\sigma(X)=\\sqrt{np(1-p)}$."
+				]
+			},
+			"hint": "Elle compte des succès."
+		},
+		{
+			"statement": "Pourquoi $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$ quand $X$ suit la loi $\\mathcal{B}(n\\,;p)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On répète $n$ fois, de façon identique et indépendante, une épreuve de Bernoulli de succès $p$ (un schéma de Bernoulli). Le **nombre de succès** $X$ suit la **loi binomiale $\\mathcal{B}(n\\,;p)$** : il prend les valeurs $0$, $1$, …, $n$.",
+					"Pour $k$ de $0$ à $n$ : $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$ ($\\dbinom{n}{k}$ chemins, chacun de probabilité $p^k(1-p)^{n-k}$).",
+					"Espérance : $E(X)=np$. Écart type : $\\sigma(X)=\\sqrt{np(1-p)}$."
+				]
+			},
+			"hint": "Compte les chemins à $k$ succès, puis la probabilité d'un de ces chemins."
+		}
+	],
+	"testSpecs": []
+}

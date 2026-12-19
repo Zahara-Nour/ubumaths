@@ -1,6 +1,6 @@
 /**
  * Courbe à tracer point par point à l'écran (outil 60,
- * `docs/wip/outil-courbe-gestes-progress.md`)
+ * `docs/archive/wip/outil-courbe-gestes-progress.md`)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

@@ -1,0 +1,166 @@
+{
+	"id": "ea0131d3-c782-4bba-87d4-1b063de2149b",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Cours : croissance linéaire, vrai ou faux",
+	"description": "Vrai ou faux : même quantité ajoutée à pas constant = croissance linéaire ; doubler n'en est pas une ; points alignés ; + r par an donne + 10r en 10 ans",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une quantité à laquelle on ajoute la même valeur à chaque étape (chaque mois, chaque année…) suit une croissance linéaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : même quantité $\\textcolor{{{color:primary.0}}}{\\text{ajoutée}}$ à pas constant. Elle se modélise par une suite arithmétique $u(n)=u(0)+nr$."
+				]
+			},
+			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
+		},
+		{
+			"statement": "Une population qui double chaque année suit une croissance linéaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Doubler, c'est $\\textcolor{{{color:primary.0}}}{\\text{multiplier}}$ par $2$ : la quantité ajoutée grandit chaque année ($100$, $200$, $400$, …). Ce n'est pas une croissance linéaire."
+				]
+			},
+			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
+		},
+		{
+			"statement": "Les points qui représentent une croissance linéaire sont alignés.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ajoute la même quantité à chaque pas : d'un point au suivant, on monte toujours autant. Les points sont $\\textcolor{{{color:primary.0}}}{\\text{alignés}}$, sur une droite."
+				]
+			},
+			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
+		},
+		{
+			"statement": "Une quantité qui augmente de ${{r}}$ par an suit une croissance linéaire ; en $10$ ans, elle augmente de ${{eval:10*r}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ajoute ${{r}}$ chaque année : en $10$ ans, $10\\times {{r}}=\\textcolor{{{color:primary.0}}}{{{eval:10*r}}}$."
+				]
+			},
+			"hint": "Une croissance linéaire, c'est ajouter toujours la même quantité, à pas constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

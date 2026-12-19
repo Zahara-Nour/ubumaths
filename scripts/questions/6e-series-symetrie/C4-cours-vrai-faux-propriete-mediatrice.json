@@ -1,0 +1,125 @@
+{
+	"id": "cfe8b716-99eb-4b94-860d-1632fff6e875",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	},
+	"title": "Cours : vrai ou faux sur la propriété de la médiatrice",
+	"description": "Vrai ou faux : MA = MB ne donne pas le milieu, tout point de la médiatrice est équidistant, un point plus près de A n'y est pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $MA=MB$, alors $M$ est le milieu du segment $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$MA=MB$ dit que $M$ est **sur la médiatrice** de $[AB]$, pas forcément sur le segment.",
+					"Le milieu est un seul de ces points : celui qui est aussi sur $[AB]$."
+				]
+			},
+			"hint": "Un point à la même distance de $A$ et de $B$ est-il forcément sur le segment ?"
+		},
+		{
+			"statement": "Tout point de la médiatrice de $[AB]$ est à la même distance de $A$ et de $B$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la propriété de la médiatrice : si $M$ est sur la médiatrice de $[AB]$, alors $MA=MB$."
+				]
+			},
+			"hint": "Relis la propriété de la médiatrice."
+		},
+		{
+			"statement": "Un point plus près de $A$ que de $B$ peut être sur la médiatrice de $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un point de la médiatrice est **à la même distance** de $A$ et de $B$.",
+					"Un point plus près de $A$ est du côté de $A$, il n'est pas sur la médiatrice."
+				]
+			},
+			"hint": "Que vaut $MA$ comparé à $MB$ pour un point de la médiatrice ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

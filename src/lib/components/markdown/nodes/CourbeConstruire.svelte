@@ -3,7 +3,7 @@
 	====================================================================
 
 	L'élève construit u₁…u_N d'une suite récurrente u(n+1) = f(u(n)) (outil 48,
-	`docs/wip/outil-escalier-suite-progress.md`). Le repère montre la courbe de f, la
+	`docs/archive/wip/outil-escalier-suite-progress.md`). Le repère montre la courbe de f, la
 	droite y = x et u₀ marqué sur l'axe des abscisses ; jamais les termes suivants
 	(ils sont la réponse) avant la correction.
 

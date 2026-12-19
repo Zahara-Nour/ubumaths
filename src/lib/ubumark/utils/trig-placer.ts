@@ -3,7 +3,7 @@
  * ===============================================================================
  *
  * L'élève pose des points nommés sur le cercle d'un bloc ```trig
- * (`placer: M = 2*pi/3 ; N = -pi/4`, chantier `docs/wip/cercle-trotteuse-progress.md`
+ * (`placer: M = 2*pi/3 ; N = -pi/4`, chantier `docs/archive/wip/cercle-trotteuse-progress.md`
  * § 4 et § 6). Un point se pose toujours sur un CRAN (aimant) : un multiple de
  * π/12, 24 crans par tour, qui couvrent π/6, π/4, π/3 et leurs associés.
  *

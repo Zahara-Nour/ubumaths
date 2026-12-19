@@ -3,11 +3,12 @@ couvre:
   - src/lib/atelier/commands.ts
   - src/lib/mathAST/cli/core/law-commands.ts
   - src/lib/mathAST/cli/core/variable-argument.ts
+verifie: 2026-12-08
 ---
 
 # Syntaxe des commandes de Calcul (atelier)
 
-> **Référence en service** (proposée et validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées. Liste complète validée le 2026-10-08 (incohérences corrigées : `.ajustement`, mots-clés sans accent).
+> **Référence en service** (validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Revérifiée en entier le 2026-12-08 (`verifie:`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées.
 
 ## Pourquoi cette syntaxe (avant le 2026-10-08)
 
@@ -25,7 +26,9 @@ La virgule est le séparateur décimal (#880) ; `;` sert déjà à choisir la va
 est traduite en point avant d'entrer dans une commande : le registre ne lit que le point
 ([ADR 0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md)).
 
-## Principe proposé : des mots-clés français
+_Vérifié le 2026-12-08._
+
+## Principe : des mots-clés français
 
 L'expression s'arrête au **premier mot-clé**. Un mot-clé est un mot entier, entouré d'espaces, jamais une lettre seule (pas de conflit avec une variable `a`, `t`…).
 
@@ -76,9 +79,12 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
   asymptote). Limite que le moteur ne sait pas calculer (arctan en +∞) : asymptote approchée,
   dite « (approchée) », `y ≈ 1,5708`. `dans` ne borne que les verticales ; sans `dans`, une
   infinité de verticales s'écrit en famille (`x = π/2 + kπ, k ∈ ℤ`). Lettre libre : refus « Le
-  résultat dépend de a… ». Calcul : `mathAST/analysis/asymptotes.ts`. _Vérifié le 2026-12-04._
+  résultat dépend de a… » au registre ; l'Atelier (et `pnpm math`) répond à la place « Je n'ai pas
+  su lire cette expression… », comme pour `.tangente a x^2 en 1` (constaté le 2026-12-08 : la
+  conduite ne laisse passer ce refus que pour `.résoudre` et `.intégrer`). Calcul :
+  `mathAST/analysis/asymptotes.ts`.
 - **`.intégrer f de A à B`** sans primitive connue (`e^(-x^2)`), bornes numériques : valeur
-  approchée `≈ 0,7468` (même approximation que l'aire de la vue Graphe ; PR C10b-3) ; avec une
+  approchée `≈ 0,746824 (numérique)` (même approximation que l'aire de la vue Graphe ; PR C10b-3) ; avec une
   lettre libre, refus inchangé. Pôle entre les bornes : refus, le même mot pour mot partout.
 - `; VAR` après un intervalle à la française (`dans [0 ; +∞[ ; t`) : lu malgré les crochets
   déséquilibrés (`splitVariableArgument`, PR C10b-3).
@@ -117,12 +123,16 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
   (ou `pour x >= 0`) ; la réponse dit la formule et ses deux ensembles, départ → arrivée
   (`√x, [0 ; +∞[ → [0 ; +∞[`), sans `f⁻¹` quand la fonction n'a pas été nommée (même calcul des
   deux côtés, `cli/core/reciprocal-answer.ts`) ; « sur » sans intervalle, une équation : refus.
+  `avec x > 0` et `dans [0;+∞[` se lisent comme `sur` (V154) ; une condition sur une autre
+  lettre que la variable est refusée.
 - **`en`** (`.limite`, 2026-10-14) : un point (`en 1`, `en x=1` toléré, `en 0,5`), un côté
   (`en 0+`, `en 0^+`, `en 0 à droite` ; `-`, `à gauche`), ou l'infini (`+∞`, `+inf`, `-∞`, `-inf` ;
   `∞` ou `inf` seul = +∞). La réponse est une formule, `\lim\limits_{x\to 1}… = 2` (le registre, lui,
   rend la valeur seule, `2` : même calcul, `cli/core/limit-answer.ts`, 2026-11-30) ; une équation
   ou une inéquation est refusée (« On cherche la limite d'une expression, pas d'une équation. ») ;
-  `avec` / `dans` ne sont pas lus (écart V153) ; une fonction
+  `avec` / `dans` fixent le côté (V153 : `en 0 avec x > 0` = `en 0+` ; une condition qui laisse
+  les deux côtés donne la limite ordinaire, qui n'en laisse aucun ou porte sur une autre lettre
+  est refusée) ; une fonction
   de l'atelier garde son nom (`.limite f en +∞` → `\lim f(x) = …` ; `f`, `f'` ou `f(<sa lettre>)` ;
   `f(t)`, `f(2x)` se calculent comme une expression ; si f a un ensemble choisi, `f(2x+1)` est étudiée là où 2x + 1 y est, une expression non affine (`f(x^2)`) est refusée), une suite s'écrit `u_n` et n'a de limite qu'en +∞ ; sans côté, deux limites
   latérales différentes → « Pas de limite en 0 : à gauche −∞, à droite +∞ », une fonction définie
@@ -146,7 +156,7 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
   les mots-clés aussi en majuscule (`Quand`, `Pas`) ; T doit être un nom.
   Le pas est obligatoire (pas de pas par défaut : le refus donne un exemple complet). `dans X ; Y`,
   facultatif et en dernier, nomme les deux listes (décision de David du 2026-10-19). La commande lit des NOMS (ce qui varie, les
-  points d'une mesure) : elle sort avec les commandes de données (`SIMULATIONS`, `calcul.ts`),
+  points d'une mesure) : elle sort avec les commandes de données (`SIMULATIONS`, `conduite/line.ts`),
   avant la substitution des noms, donc hors de `COMMAND_KEYWORDS` / `COMMAND_LABELS` (lecture du
   moteur, que `.relever` n'emprunte pas — même choix que `.tabuler`). Détail :
   [atelier.md](atelier.md), « `.relever` en détail ».
@@ -155,9 +165,13 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
   (`.évaluer cos(60°)*x en x=2` → 1). Les commandes de données gardent leurs modalités telles quelles.
 - **Variable** : voir la question 1 ci-dessous.
 
+_Vérifié le 2026-12-08._
+
 ### Commandes de probabilités et de statistiques
 
-Leurs arguments sont des **noms d'objets et des nombres**, jamais des expressions : l'espace n'y est pas ambigu. **Proposition : inchangées** (`.binomiale X 10 0,3`, `.poisson X 3`, `.student T 10`, `.khideux K 4` — lois post-bac, PR L1b —, `.approcher X par N` — `N`, `P` ou le nom d'une variable aléatoire déjà définie, PR L1d —, la somme `S = X + Y` de deux variables aléatoires déjà définies, écrite comme une définition — PR L1e —, `.simuler L M 100`, `.comparer L M`, `.loi X 1 ; 2 : 0,5 ; 0,5` — valeurs puis probabilités séparées par « : », K12b de la calculatrice, puis les questions éventuelles, `; P(X ⩾ 2)`, K12c…). Seul l'argument « événement » (`P(X ⩽ 3)`, ou le quantile `P(X ⩽ ?) = 0,95` depuis la PR L1c) est une expression, déjà délimitée par `P(…)`. Une loi se déclare aussi par l'écriture du cours, `X ~ B(10 ; 0,5)` ou `X suit B(10 ; 0,5)` (la réponse de la console), lue comme sa commande (`lawDeclarationOf`, outil 117, 2026-12-07) ; `N(μ ; σ²)` y donne la variance.
+Leurs arguments sont des **noms d'objets et des nombres**, jamais des expressions : l'espace n'y est pas ambigu. **Inchangées** (`.binomiale X 10 0,3`, `.poisson X 3`, `.student T 10`, `.khideux K 4` — lois post-bac, PR L1b —, `.fisher F 3 20`, `.gamma G 2 3` (forme k, intensité λ), `.bêta Y 2 5` (ou `.beta`) — PR L4b —, `.hypergéométrique X 32 4 5` (ou `.hypergeometrique` ; N individus, K succès, n tirages sans remise ; déclaration `X ~ H(32 ; 4 ; 5)`) — PR L4b-H —, `.approcher X par N` — `N`, `P`, `B` (une loi hypergéométrique par B(n ; K/N), PR L4b-H) ou le nom d'une variable aléatoire déjà définie, PR L1d —, la somme `S = X + Y` de deux variables aléatoires déjà définies, écrite comme une définition — PR L1e —, `.simuler L M 100`, `.comparer L M` — jusqu'à 5 listes, `.comparer A B C D E`, PR L3d —, `.loi X 1 ; 2 : 0,5 ; 0,5` — valeurs puis probabilités séparées par « : », K12b de la calculatrice, puis les questions éventuelles, `; P(X ⩾ 2)`, K12c…). Seul l'argument « événement » (`P(X ⩽ 3)`, ou le quantile `P(X ⩽ ?) = 0,95` depuis la PR L1c) est une expression, déjà délimitée par `P(…)`. Une loi se déclare aussi par l'écriture du cours, `X ~ B(10 ; 0,5)` ou `X suit B(10 ; 0,5)` (la réponse de la console), lue comme sa commande (`lawDeclarationOf`, outil 117, 2026-12-07) ; `N(μ ; σ²)` y donne la variance ; `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)` (`\Gamma` du clavier mathématique compris), `Y ~ Bêta(2 ; 5)` aussi (PR L4b) — jamais `B(2 ; 5)` pour la loi bêta : c'est la binomiale.
+
+_Vérifié le 2026-12-08._
 
 ### Commandes sans argument
 
@@ -170,27 +184,33 @@ de `registre-reference`, 2026-12-05) ;
 `.exporter` télécharge l'historique en JSON, comme le bouton, et refuse un argument (détail :
 [atelier.md](atelier.md#export-et-rejeu-de-lhistorique)).
 
+_Vérifié le 2026-12-08._
+
 ## Transition
 
 - L'ancienne écriture reste acceptée **quand elle est sans ambiguïté** (`.intégrer x^2 0 1`, `.taylor sin(x) 5 0`).
 - Quand elle est ambiguë, l'atelier **ne devine plus** : il propose la nouvelle forme dans son message.
 - `; t` reste accepté comme synonyme de `pour t`.
-- Les historiques exportés (JSON/ubumark) restent rejouables : ils passent par la même lecture.
-- Aide et autocomplétion de Calcul : les mots-clés y sont proposés.
+- Les historiques exportés en JSON restent rejouables : ils passent par la même lecture (l'export ubumark se lit, il ne se rejoue pas).
+- L'aide de Calcul rappelle les mots-clés en pied (`help.ts`) ; sous le champ, le modèle de la commande en cours d'écriture est son exemple (`commandBeingWritten`), mots-clés compris. L'autocomplétion ne propose que fonctions et lettres grecques (`completion.ts`).
 
-## Questions à trancher
+_Vérifié le 2026-12-08._
+
+## Questions tranchées (2026-10-08)
 
 1. **La variable est-elle nécessaire ?** (`.dériver f pour t`, `.résoudre sin(t)=0 pour t`)
-   Proposition : **non, quand il n'y a qu'un choix possible** :
+   Décision : **non, quand il n'y a qu'un choix possible** :
    - une fonction de l'atelier se dérive par rapport à **sa propre lettre** (`f(t) = t²` → `.dériver f` dérive en t, #905) ;
    - une expression qui ne contient **qu'une seule lettre** (`sin(t)=0`) se résout ou se dérive par rapport à elle ;
    - `pour VAR` n'est exigé que s'il y a **plusieurs lettres et pas de x** (`a t^2` : a ou t ?) ; avec un x présent, x reste la variable par défaut (règle #888).
    - `e` n'est jamais une variable (constante d'Euler) : `; e` et `pour e` sont refusés avec « e est la constante d'Euler, pas une variable » (`chosenVariable`, `variable-argument.ts`, 2026-10-10) ; `e_1` reste une variable indicée. De même pour `i`, l'unité imaginaire (2026-10-11) : `; i` et `pour i` sont refusés avec « i est l'unité imaginaire, pas une variable » (`reservedLetterMessage`, `common/reserved-letters.ts`) ; `i_1` reste une variable indicée.
-     Cela assouplit la règle « x par défaut » de #888 (aujourd'hui `.résoudre sin(t)=0` sans `; t` affiche une indication).
-2. Mot-clé pour `.évaluer` : `en` (« en x = 3 ») ou `pour` (« pour x = 3 ») ? Proposition : les deux.
-3. Probabilités / statistiques inchangées : d'accord ?
+     Cela assouplit la règle « x par défaut » de #888.
+2. Mot-clé pour `.évaluer` : `en` (« en x = 3 ») ET `pour` (« pour x = 3 »).
+3. Probabilités / statistiques inchangées.
 
-## Compléments validés (2026-10-08)
+_Vérifié le 2026-12-08._
+
+## Compléments
 
 ### Ordre libre des mots-clés
 
@@ -202,6 +222,8 @@ Après l'expression, les mots-clés se placent dans n'importe quel ordre ; seule
 - `.résoudre x^2=a dans [0;1]` (a sans valeur) : refusé, « Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier. » — on ne sait pas si la solution est dans l'intervalle (2026-11-29).
 - Un intervalle mal écrit est refusé en citant la ligne tapée : `dans [-3,3]` → « Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « [-3,3] ». »
 
+_Vérifié le 2026-12-08._
+
 ### Sans accents
 
 Les **noms de commandes** s'écrivent déjà sans accent (`.deriver`, `.resoudre`, `.integrer`, `.evaluer`, `.equivalent`, `.geometrique`… : les accents sont retirés avant la recherche). Les **mots-clés** aussi :
@@ -209,20 +231,58 @@ Les **noms de commandes** s'écrivent déjà sans accent (`.deriver`, `.resoudre
 - `à` s'écrit aussi `a` : `.integrer x de 0 a 1`. Pas de conflit avec une variable `a` : une borne est **un seul bloc sans espace** (`1/2`, `\pi`, `a`), donc `de 0 a a` se lit sans ambiguïté (de 0 à a), et `de a a b` aussi (de a à b).
 - Autres mots-clés : déjà sans accent (`de`, `en`, `pour`, `ordre`, `dans`, `et`).
 
+_Vérifié le 2026-12-08._
+
 ### `.ajustement` : la virgule est décimale
 
-`.ajustement 1,2,3,4,5,6 : 12,15,19,22,27,30 ; x = 8` séparait les valeurs par des virgules, alors que la virgule est le séparateur décimal (`1,5`). Nouvelle écriture, alignée sur `.stats` et `.évaluer` :
+Les valeurs se séparent par `;` (la virgule est le séparateur décimal, `1,5`), comme `.stats` et `.évaluer` :
 
 `.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30 en x = 8`
 
-(ancienne écriture acceptée tant qu'elle est sans ambiguïté : aucune valeur décimale.)
+(l'ancienne écriture, valeurs séparées par des virgules, reste acceptée tant qu'elle est sans ambiguïté : aucune valeur décimale.)
+
+_Vérifié le 2026-12-08._
 
 ### `.test` (lois post-bac, PR L2b à L2e)
 
 L'élève écrit **l'hypothèse alternative H₁** avec son signe (Q-L2-1 du lot 2) : `≠` bilatéral, `>` ou `<` unilatéral ; H₀ s'en déduit, toujours « = ». Les données suivent après un `;` : `.test p > 0,5 ; 58 sur 100` (une proportion ; p₀ peut être une fraction, `1/6`), `.test p1 ≠ p2 ; 58 sur 100 ; 45 sur 110` (deux proportions), `.test μ ≠ 12 ; L ; σ = 1,2` ou `.test μ < 12 ; moyenne 11,6 ; n 30 ; σ = 1,2` (une moyenne, σ connu : test z), `.test μ ≠ 12 ; L` ou `.test μ < 12 ; moyenne 11,6 ; s 1,1 ; n 30` (une moyenne, σ inconnu : Student, T(n − 1) ; s et σ ensemble sont refusés), `.test μ1 ≠ μ2 ; L ; M` (deux moyennes : test de Welch par défaut, ν non entier écrit « ν ≈ 14,6 » ; `; variances égales` pour la variance commune, T(n₁ + n₂ − 2)), `.test μ1 ≠ μ2 ; L ; M ; apparié` (Student sur les différences d = L − M, ligne par ligne, écrites jusqu'à 20 ; lignes incomplètes écartées et dites). Le seuil est facultatif et s'écrit n'importe où : `au seuil 5 %`, `au seuil de 1 %`, `au seuil 0,05`, `au risque 5 %`. Sans symboles : `!=` et `<>` pour `≠`, `mu`, `sigma`, `p_1`, `p₁`. `⩾`, `>=`… sont refusés (H₀ est toujours « = »). Sans accents : `apparie`, `variances egales`.
 
-Le khi-deux (PR L2e) s'écrit par un mot au lieu de H₁ : `.test adéquation ; L ; X` (les valeurs de la liste L rangées dans les valeurs de la loi retenue de X : tableau, uniforme, binomiale, géométrique, Poisson ; les valeurs au-delà de la plus grande observée sont réunies dans la dernière classe, « 4 et plus » ; une loi à densité est refusée), `.test adéquation ; O ; 1/4 ; 1/2 ; 1/4` (O les effectifs observés, une probabilité par classe, de somme 1 ; `25 %` se lit aussi), `.test indépendance ; L ; M` (deux listes de mots, le tableau croisé de `.croiser`, lignes incomplètes écartées et dites). Statistique χ² = Σ (O − E)²/E, loi χ²(k − 1) ou χ²((r − 1)(c − 1)), toujours la queue droite (le titre ne dit pas de côté). Un effectif attendu sous 5 : le test se fait, l'avertissement en tête nomme les effectifs (Q-L2-4). Sous la réponse, dans l'Atelier : le tableau observé / attendu / contributions (plus grande contribution en gras, astérisque sous 5), puis le dessin de χ²(ν). Sous `.croiser L M`, le bouton « Tester l'indépendance » écrit `.test indépendance ; L ; M` et la joue. Sans accents : `adequation`, `independance`.
+Le khi-deux (PR L2e) s'écrit par un mot au lieu de H₁ : `.test adéquation ; L ; X` (les valeurs de la liste L rangées dans les valeurs de la loi retenue de X : tableau, uniforme, binomiale, géométrique, Poisson ; les valeurs au-delà de la plus grande observée sont réunies dans la dernière classe, « 4 et plus » ; une loi à densité est refusée), `.test adéquation ; O ; 1/4 ; 1/2 ; 1/4` (O les effectifs observés, une probabilité par classe, de somme 1 ; `25 %` se lit aussi), `.test indépendance ; L ; M` (deux listes de mots, le tableau croisé de `.croiser`, lignes incomplètes écartées et dites). Statistique χ² = Σ (O − E)²/E, loi χ²(k − 1) ou χ²((r − 1)(c − 1)), toujours la queue droite (le titre ne dit pas de côté). Un effectif attendu sous 5 : le test se fait, l'avertissement en tête nomme les effectifs (Q-L2-4). Sous la réponse, dans l'Atelier : le tableau observé / attendu / contributions (plus grande contribution en gras, astérisque sous 5), puis le dessin de χ²(ν). Sous `.croiser L M`, le bouton « Tester l'indépendance » écrit `.test indépendance ; L ; M` et la joue ; le bouton « Mosaïque » (PR L2f) montre ou replie le diagramme en mosaïque du tableau (une colonne par modalité de M, de largeur proportionnelle à son effectif, découpée selon les fréquences conditionnelles de L), dessiné d'office sous un test d'indépendance. Sans accents : `adequation`, `independance`.
+
+_Vérifié le 2026-12-08._
+
+### `.confiance` (lois post-bac, PR L2g)
+
+Le paramètre, puis les données après un `;`, lues comme celles de `.test` : `.confiance p ; 58 sur 100` (une proportion : f ± z √(f(1 − f)/n), Q-L2-5 ; bornes ramenées dans [0 ; 1] avec la mention ; conditions n ⩾ 30, n f ⩾ 5, n(1 − f) ⩾ 5 rappelées, non remplies dites en tête ; f = 0 ou f = 1 refusés, l'intervalle serait un point), `.confiance μ ; L` ou `.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30` (σ inconnu : x̄ ± t s/√n, t quantile de T(n − 1) écrit), `.confiance μ ; L ; σ = 1,2` (σ connu : x̄ ± z σ/√n). Le niveau est facultatif (95 % par défaut) et peut être n'importe quelle partie : `95 %`, `niveau 99 %`, `au niveau de 90 %`, `0,9` ; un nombre seul n'est un niveau qu'entre 0 et 1 (`12` reste une donnée, refusée). Les bornes s'écrivent arrondies vers l'extérieur, à deux chiffres significatifs de la marge, zéros gardés (`[12,10 ; 12,42]`). La lecture parle des intervalles (« 95 % des intervalles construits ainsi contiennent p »), jamais de la probabilité que p soit dedans. Texte seul, le même dans `pnpm math` (`atelier/confidence-command.ts`). Sans symboles : `mu`, `sigma`.
+
+**Cent intervalles** (PR L2h, phase 0 § 6) : la vraie valeur écrite à la place des données tire des échantillons et dessine leurs intervalles l'un sous l'autre, la vraie valeur en trait vertical, ceux qui la manquent en rouge, plus épais (par-dessus, jamais sous 1,5 px). `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois` (aussi `p = 30 %`, `n = 50`) : échantillons de Bernoulli, f ± z √(f(1 − f)/n) ; refus si n ⩾ 30, n p ⩾ 5 ou n(1 − p) ⩾ 5 manque (conditions dites). `.confiance X ; n 50 ; 100 fois` : échantillons de la loi retenue de X (tableau, binomiale, géométrique, Poisson, uniforme, uniforme à densité, exponentielle, normale ; Student, khi-deux et somme refusés, `atelier/law-draw.ts`), intervalles de Student x̄ ± t s/√n, μ = E(X) écrit ; n ⩾ 30 sauf pour une loi normale. 100 intervalles sans `… fois`, de 10 à 1000 ; n ⩽ 1000 ; au-delà de 200, des traits fins sans espace. La réponse : en-tête avec la graine (comme `.échantillons`), la formule, la phrase « 94 intervalles sur 100 contiennent p = 0,3 (on en attend 95 % en moyenne). », reprise sous le dessin. Le bouton « Retirer » écrit la même ligne, jouée avec une autre graine (le tirage d'avant reste dans l'historique). `.confiance p ; n 50 ; 100 fois` (sans la vraie valeur) et `.confiance μ = 3 ; …` sont refusés avec la bonne écriture. Dessin dans l'Atelier seul ; `pnpm math` en a le texte.
+
+_Vérifié le 2026-12-08._
+
+### `.classes` (lois post-bac, PR L3b)
+
+Regrouper une liste de nombres en classes : `.classes L pas 5` (largeur 5, la première classe au multiple de 5 au-dessous du minimum), `.classes L pas 5 de 0` (début écrit), `.classes L : 0 ; 5 ; 10 ; 20` (bornes écrites, classes inégales), `.classes L` (les classes de départ de l'histogramme de la carte : largeur 1, 2 ou 5 × 10ᵏ, au plus 12 classes). Nombres à la virgule décimale, `-10` ou `−10`. Réponse : « L regroupée en 8 classes de largeur 5, de 150 à 190 (40 valeurs) », puis une ligne par classe, « [150 ; 155[ : effectif 2 ; fréquence 0,05 » (au millième), « ; densité 0,4 » en plus quand les largeurs diffèrent ; la dernière classe s'écrit `[185 ; 190]` quand le maximum tombe sur sa borne. Dessous, dans l'Atelier, l'histogramme (hauteur = densité, en carreaux, dès que les largeurs diffèrent, comme le bloc). Refus : liste de mots, pas nul ou négatif, bornes non croissantes, valeurs hors des classes (« 3 valeurs sont hors des classes : 2, 25, 31. »), plus de 50 classes (« prends un pas plus grand »). Texte seul, le même dans `pnpm math` (`atelier/classes-command.ts`). Sous la carte d'une liste, l'action « Histogramme » dessine les classes de départ avec deux curseurs, largeur et début de la première classe, qui ne changent que le dessin ; « Écrire » pose la ligne `.classes L pas 2 de 10` correspondante dans la console.
+
+_Vérifié le 2026-12-08._
+
+### `.centrer` et `.tirer` (lois post-bac, PR L3h)
+
+`.centrer L` crée la liste `Z` (le nom libre suivant si `Z` est pris) : z = (x − x̄) / σ, au millième ; `.centrer L avec s` divise par s (n − 1), `avec σ` dit le défaut. Réponse : « L centrée réduite → Z : z = (x − x̄) / σ, au millième », puis « moyenne x̄ = 5 ; écart type σ = 2 (division par n) » (`≈` quand la valeur ne tombe pas au millième). Une case vide de L reste vide dans Z (les deux listes restent appariées par ligne). Refus : liste de mots, écart type nul (« Toutes les valeurs de K sont égales… »), `avec s` sur une seule valeur.
+
+`.tirer L 5` crée une liste de 5 individus tirés **sans remise** ; `.tirer L 5 avec remise` pour l'autre (`sans remise` dit le défaut). Réponse : « 5 individus tirés au hasard sans remise dans L (graine 42) → M ». Les entrées sont recopiées telles que tapées (`1/3`, les mots d'une liste qualitative). Refus : nombre absent, nul ou décimal ; plus que l'effectif sans remise (« L n'a que 8 individus : … ou écris .tirer L 10 avec remise. ») ; plus de 200 individus ; case vide ou illisible dans L (comme `.filtrer`).
+
+Les deux servent aussi `pnpm math`, la liste créée écrite sous le texte (`Z = −1,5 ; …`) (`atelier/center-draw.ts`).
+
+_Vérifié le 2026-12-08._
+
+### `.échantillons` (théorème central limite, lois post-bac, PR L3g)
+
+Deux écritures : `.échantillons L M 50 100` (valeurs L, probabilités M, N échantillons, taille n) et `.échantillons X 1000 30` (la loi retenue de X, tirée comme par `.confiance X` : Student, khi-deux, Fisher, gamma, bêta et somme refusés ; H(N ; K ; n) tirée par ses probabilités exactes, PR L4b-H ; une variable sans loi : « X n’a pas de loi : écris d’abord sa loi … »). Trois mots dont le premier n'est pas une liste : la loi retenue ; deux listes et un seul nombre : l'usage, qui dit les deux écritures. N et n de 1 à 1000. Sous l'histogramme, dans l'Atelier seul : « Courbe N(μ ; σ²/n) », le curseur n, « Revenir » et « Écrire » (qui ajoute la même commande au n du curseur) ; voir [statistiques.md](statistiques.md).
+
+_Vérifié le 2026-12-08._
 
 ### `.filtrer`
 
 `.filtrer L = fille et M = oui` garde son `et` logique : pas d'expression mathématique, donc pas de conflit avec le `et` de `.équivalent`.
+
+_Vérifié le 2026-12-08._

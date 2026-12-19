@@ -1147,6 +1147,114 @@ describe('diagramme d’une liste', () => {
 		expect(live()).toBe('Diagramme de L retiré.');
 	});
 
+	// lois-post-bac, L3b (phase 0 du lot 3 § 3) : l'histogramme réglable
+	it('« Histogramme » : classes de départ, curseurs, annonce', async () => {
+		const atelier = new Atelier();
+		atelier.create({
+			kind: 'list',
+			name: 'L',
+			definition: '151 ; 152 ; 155 ; 163 ; 170 ; 177 ; 182 ; 188'
+		});
+		const { container } = await render(AtelierContainer, { atelier, ephemeral: true });
+		await settle();
+		const live = () => container.querySelector('[data-annonce]')?.textContent?.trim();
+
+		await clickAction(container, 'Histogramme');
+		await settle();
+		await new Promise((r) => setTimeout(r, 50));
+
+		expect(container.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Données');
+		expect(live()).toBe('Histogramme de L affiché dans l’onglet Données.');
+		const chart = chartOf(container, 'L');
+		// Largeur 5, de 150 à 190 : 8 classes
+		expect(chart?.querySelectorAll('.stat-rectangle').length).toBe(8);
+		const thumbs = [...(chart?.querySelectorAll('[role="slider"]') ?? [])];
+		expect(thumbs.map((t) => t.getAttribute('aria-label'))).toEqual([
+			'Largeur des classes de L',
+			'Début de la première classe de L'
+		]);
+		expect(thumbs[0].getAttribute('aria-valuetext')).toBe('largeur 5');
+		expect(chart?.querySelector('code')?.textContent).toBe('.classes L pas 5 de 150');
+	});
+
+	it('le curseur de largeur ne change que le dessin ; « Écrire » pose la ligne', async () => {
+		const atelier = new Atelier();
+		atelier.create({
+			kind: 'list',
+			name: 'L',
+			definition: '151 ; 152 ; 155 ; 163 ; 170 ; 177 ; 182 ; 188'
+		});
+		atelier.toggleChart('L', null, 'histogramme');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+		const width = chart?.querySelector('[role="slider"]') as HTMLElement;
+
+		// Une flèche à droite : largeur 6, début au multiple de 6 au-dessous de 151
+		width.focus();
+		await userEvent.keyboard('{ArrowRight}');
+		await settle();
+		expect(width.getAttribute('aria-valuetext')).toBe('largeur 6');
+		expect(chart?.querySelector('code')?.textContent).toBe('.classes L pas 6 de 150');
+		expect(chart?.querySelector('[role="status"]')?.textContent).toBe('');
+
+		await page.getByRole('button', { name: 'Écrire', exact: true }).click();
+		await settle();
+		expect(chart?.querySelector('[role="status"]')?.textContent).toBe('Écrit dans la console.');
+	});
+
+	// lois-post-bac, L3c (phase 0 du lot 3 § 4) : le diagramme en points
+	it('« Diagramme en points » : un point par individu, moyenne et médiane sous l’axe', async () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'list', name: 'L', definition: '12 ; 15 ; 9 ; 15 ; 20 ; 15 ; 9' });
+		const { container } = await render(AtelierContainer, { atelier, ephemeral: true });
+		await settle();
+		const live = () => container.querySelector('[data-annonce]')?.textContent?.trim();
+
+		await clickAction(container, 'Diagramme en points');
+		await settle();
+		await new Promise((r) => setTimeout(r, 50));
+
+		expect(container.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Données');
+		expect(live()).toBe('Diagramme en points de L affiché dans l’onglet Données.');
+		const chart = chartOf(container, 'L');
+		expect(chart?.querySelectorAll('circle.point').length).toBe(7);
+		// La colonne de 15 : trois points, empilés (même abscisse, ordonnées distinctes)
+		const fifteen = [...(chart?.querySelectorAll('circle.point[data-valeur="15"]') ?? [])];
+		expect(new Set(fifteen.map((c) => c.getAttribute('cx'))).size).toBe(1);
+		expect(new Set(fifteen.map((c) => c.getAttribute('cy'))).size).toBe(3);
+		expect(chart?.querySelector('[data-repere="moyenne"]')?.textContent).toBe('moyenne ≈ 13,57');
+		expect(chart?.querySelector('[data-repere="médiane"]')?.textContent).toBe('médiane = 15');
+		expect(chart?.querySelector('svg')?.getAttribute('aria-label')).toBe(
+			'Diagramme en points de L : 7 individus, de 9 à 20 ; moyenne ≈ 13,57 ; médiane = 15.'
+		);
+	});
+
+	it('une moyenne décimale exacte s’écrit « = » (revue)', async () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'list', name: 'L', definition: '12,1 ; 12,15 ; 12,1 ; 12,3 ; 11,95' });
+		atelier.toggleChart('L', null, 'points');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+
+		expect(chart?.querySelector('[data-repere="moyenne"]')?.textContent).toBe('moyenne = 12,12');
+	});
+
+	it('trop d’individus : la carte le dit et propose l’histogramme', async () => {
+		const atelier = new Atelier();
+		const values = Array.from({ length: 120 }, (_, i) => 150 + (i % 30)).join(' ; ');
+		atelier.create({ kind: 'list', name: 'L', definition: values });
+		atelier.toggleChart('L', null, 'points');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+
+		expect(chart?.textContent).toContain(
+			'Trop d’individus pour un diagramme en points (100 au plus) : 120 ici. Prends l’histogramme.'
+		);
+		await page.getByRole('button', { name: 'Voir l’histogramme', exact: true }).click();
+		await settle();
+		expect(atelier.chartOf('L')).toEqual({ partner: null, kind: 'histogramme' });
+	});
+
 	it('le diagramme nomme sa liste, et la partenaire des effectifs', async () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'list', name: 'L', definition: '2 ; 3' });

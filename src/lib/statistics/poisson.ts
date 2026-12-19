@@ -1,11 +1,12 @@
 /**
  * Statistiques — loi de Poisson P(λ) (chantier lois-post-bac, PR L1a ;
- * phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 1 à 3)
+ * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 à 3)
  *
  * Flottants : e^(−λ) λᵏ / k! est irrationnel, comme l'exponentielle ; arrondi
  * une seule fois à l'affichage. P(X ⩽ k) = Q(k + 1, λ) et P(X > k) =
  * P(k + 1, λ) (gamma incomplète régularisée) : les queues lointaines gardent
- * leur précision relative, λ jusqu'à `POISSON_MAX_LAMBDA`.
+ * leur précision relative, λ jusqu'à
+ * 10⁶ (la borne du parseur, `POST_BAC_MAX_PARAMETER`).
  *
  * ⚠️ Pas d'import `#lib` dans ce module (cf. v1) : chemins relatifs.
  *
@@ -15,13 +16,6 @@
 import { gammaRegularized, poissonDensityRaw } from './special-functions';
 import { betweenTails, discreteQuantile, type Tail, type TailPair } from './tails';
 import { normalQuantile } from './density';
-
-// =============================================================================
-// Constantes
-// =============================================================================
-
-/** λ au plus (phase 0, § 1) */
-export const POISSON_MAX_LAMBDA = 1_000_000;
 
 // =============================================================================
 // Fonctions

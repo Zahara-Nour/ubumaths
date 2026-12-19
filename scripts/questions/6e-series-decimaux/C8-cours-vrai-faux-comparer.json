@@ -1,0 +1,144 @@
+{
+	"id": "85bd1a70-98ea-49cc-991f-d17a3f5fb9a6",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Cours : vrai ou faux sur la comparaison des décimaux",
+	"description": "Vrai ou faux : partie décimale lue comme un entier, zéro à droite, nombre de chiffres (contre-exemple tiré)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$3.15>3.9$ car $15>9$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Parties entières égales ; dixièmes : $1<9$. Donc $\\textcolor{{{color:primary.0}}}{3.15<3.9}$ : on ne compare pas les parties décimales comme des entiers."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes."
+		},
+		{
+			"statement": "$2.5=2.50$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2.50$, c'est $2$ unités, $5$ dixièmes et $0$ centième : le même nombre que $2.5$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes."
+		},
+		{
+			"statement": "De deux nombres décimaux, celui qui s'écrit avec le plus de chiffres est le plus grand.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : ${{a}}.{{b}}{{c}}$ a plus de chiffres que ${{a}}.{{eval:b+1}}$, mais ses dixièmes sont plus petits (${{b}}<{{eval:b+1}}$) : $\\textcolor{{{color:primary.0}}}{{{a}}.{{b}}{{c}}<{{a}}.{{eval:b+1}}}$."
+				]
+			},
+			"hint": "Compare les parties entières, puis les dixièmes, puis les centièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

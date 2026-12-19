@@ -12,7 +12,9 @@
 	 * - Toggle visibility
 	 */
 
-	import { deserialize, enhance } from '$app/forms';
+	import { deserialize } from '$app/forms';
+
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { dndzone, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { flip } from 'svelte/animate';
 	import { invalidateAll, refreshAll } from '$app/navigation';
@@ -44,6 +46,7 @@
 		Dumbbell,
 		FileStack,
 		Layers,
+		Puzzle,
 		Copy
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
@@ -685,6 +688,16 @@
 										: ''}</span
 								>
 							</div>
+							{#if selectedTemplate.blocklyCount > 0}
+								<div class="flex items-center gap-2">
+									<Puzzle class="h-4 w-4 text-muted-foreground" />
+									<span
+										>{selectedTemplate.blocklyCount} exercice{selectedTemplate.blocklyCount > 1
+											? 's'
+											: ''} Blocs</span
+									>
+								</div>
+							{/if}
 						</div>
 
 						{#if selectedTemplate.grades.length > 0}

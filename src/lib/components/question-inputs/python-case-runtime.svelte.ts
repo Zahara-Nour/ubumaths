@@ -6,9 +6,8 @@
  * la page, créé à la première case montée. Chargé à la demande par la case (import
  * dynamique) : une page sans case Python ne télécharge ni l'exécuteur ni Pyodide.
  *
- * Boucle sans fin : le délai du fil principal rend la main, mais le worker reste bloqué dans
- * la boucle ; il est alors détruit et remplacé (Pyodide se recharge, depuis le cache du
- * navigateur).
+ * Boucle sans fin : au délai du fil principal, l'exécuteur arrête son worker et en relance
+ * un neuf (V262 ; Pyodide se recharge, depuis le cache du navigateur).
  *
  * @module components/question-inputs/python-case-runtime
  */
@@ -45,7 +44,7 @@ class SharedPythonCaseRuntime implements PythonCaseRuntime {
 		if (!(await this.#whenReady())) return { juste: false, message: PYTHON_NOT_STARTED };
 		const executor = this.#executor;
 		if (executor === null) return { juste: false, message: PYTHON_NOT_STARTED };
-		return judgePythonCase(code, expected, executor, { onStuck: () => this.#replace() });
+		return judgePythonCase(code, expected, executor);
 	}
 
 	/** Prêt, ou faux après une erreur de chargement ou le délai */
@@ -58,13 +57,6 @@ class SharedPythonCaseRuntime implements PythonCaseRuntime {
 			await new Promise((resolve) => setTimeout(resolve, READY_POLL_MS));
 		}
 		return false;
-	}
-
-	/** Worker bloqué dans une boucle sans fin : détruit, remplacé */
-	#replace(): void {
-		this.#executor?.destroy();
-		this.#executor = null;
-		this.start();
 	}
 }
 

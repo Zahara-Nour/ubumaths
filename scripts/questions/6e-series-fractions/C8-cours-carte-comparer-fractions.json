@@ -1,0 +1,47 @@
+{
+	"id": "a913a8ff-1262-4206-957c-7c371451f86a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "6-133"
+	},
+	"title": "Cours : comparer des fractions",
+	"description": "Carte de cours : même dénominateur, même numérateur, comparer à 1, dénominateur commun",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment comparer deux fractions de même dénominateur ? de même numérateur ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Même dénominateur** : la plus grande a le plus grand numérateur. $\\frac{5}{9}<\\textcolor{{{color:primary.0}}}{\\frac{7}{9}}$.",
+					"**Même numérateur** : la plus grande a le plus **petit** dénominateur (les parts sont plus grandes). $\\textcolor{{{color:primary.0}}}{\\frac{3}{5}}>\\frac{3}{7}$.",
+					"**Comparer à $1$** : $\\frac{3}{4}<1<\\frac{7}{5}$.",
+					"**Sinon**, on écrit les deux fractions avec le même dénominateur : $\\frac{2}{3}=\\frac{4}{6}$ et $\\frac{4}{6}<\\frac{5}{6}$."
+				]
+			},
+			"hint": "Pense à la taille des parts et à leur nombre."
+		},
+		{
+			"statement": "Comment comparer $\\frac{2}{3}$ et $\\frac{5}{6}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Même dénominateur** : la plus grande a le plus grand numérateur. $\\frac{5}{9}<\\textcolor{{{color:primary.0}}}{\\frac{7}{9}}$.",
+					"**Même numérateur** : la plus grande a le plus **petit** dénominateur (les parts sont plus grandes). $\\textcolor{{{color:primary.0}}}{\\frac{3}{5}}>\\frac{3}{7}$.",
+					"**Comparer à $1$** : $\\frac{3}{4}<1<\\frac{7}{5}$.",
+					"**Sinon**, on écrit les deux fractions avec le même dénominateur : $\\frac{2}{3}=\\frac{4}{6}$ et $\\frac{4}{6}<\\frac{5}{6}$."
+				]
+			},
+			"hint": "Peut-on écrire $\\frac{2}{3}$ en sixièmes ?"
+		}
+	],
+	"testSpecs": []
+}

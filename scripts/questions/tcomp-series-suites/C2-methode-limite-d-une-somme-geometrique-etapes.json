@@ -1,0 +1,59 @@
+{
+	"id": "ea4f32d0-3e70-48db-8526-66c4d072379d",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-210"
+	},
+	"title": "Méthode : limite d'une somme de termes géométriques (étapes)",
+	"description": "Remettre dans l'ordre le calcul de la limite d'une somme géométrique de raison entre 0 et 1",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$(u_n)$ est une suite géométrique de premier terme $u_0=3$ et de raison $0{,}4$. On cherche la limite de $S_n=u_0+u_1+\\cdots+u_n$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer le premier terme $3$ et la raison $q=0{,}4$.\n- Vérifier que $0\\leqslant q<1$.\n- Écrire $S_n=3\\times\\dfrac{1-0{,}4^{n+1}}{1-0{,}4}$.\n- Comme $0\\leqslant 0{,}4<1$, $0{,}4^{n+1}$ tend vers $0$.\n- Conclure : $S_n$ tend vers $\\dfrac{3}{1-0{,}4}=5$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On identifie la suite, on vérifie que la formule de la limite s'applique, on écrit la somme, puis on passe à la limite."
+				]
+			},
+			"hint": "Avant d'écrire la formule, il faut savoir de quelle suite on additionne les termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

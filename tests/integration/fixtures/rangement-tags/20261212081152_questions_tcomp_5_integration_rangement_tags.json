@@ -1,0 +1,52 @@
+{
+	"migration": "supabase/migrations/20261212081152_questions_tcomp_5_integration_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "399689df-ff37-4c72-8b83-073a6b47c124",
+			"title": "Cours : qu'est-ce qu'une solution d'une équation différentielle ?",
+			"fichier": "01-notion-de-solution.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "notion de solution",
+			"points": ["TCOMP-245"]
+		},
+		{
+			"id": "c537dba8-9413-47c7-86f6-4f4fdd5af0a7",
+			"title": "Cours : la valeur moyenne d'une fonction",
+			"fichier": "02-valeur-moyenne.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TCOMP-268"]
+		},
+		{
+			"id": "3e7d47c6-cd88-4fde-b66c-9e676129de04",
+			"title": "Cours : la valeur moyenne est entre le minimum et le maximum",
+			"fichier": "03-moyenne-entre-min-et-max.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TCOMP-269"]
+		},
+		{
+			"id": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+			"title": "∫ = F(b) − F(a) avec une primitive donnée",
+			"fichier": "04-integrale-par-une-primitive-donnee.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TCOMP-273"]
+		},
+		{
+			"id": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+			"title": "Calculer l'aire sous une courbe",
+			"fichier": "05-aire-sous-une-courbe.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TCOMP-278"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

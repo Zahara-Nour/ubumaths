@@ -1,0 +1,105 @@
+{
+	"id": "ed61b1c5-4a2a-4c59-bab6-52ee2545fd53",
+	"title": "Convertir des durées",
+	"description": "minutes en secondes",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*a}}",
+							"message": "Les durées se comptent par $60$, pas par $100$ : une minute, c'est $60$ s.",
+							"label": "Les durées se comptent par 60, pas par 100"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre de minutes : convertis-le en secondes.",
+							"label": "Tu as recopié le nombre de minutes"
+						},
+						{
+							"answer": "{{eval:10*a}}",
+							"message": "Une minute, c'est $60$ s : multiplie par $60$.",
+							"label": "Une minute, c'est 60 s"
+						}
+					]
+				}
+			],
+			"statement": "Convertis.\n\n${{a}}~\\unit{min} = ?~\\unit{s}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}~\\unit{min} = {{a}} \\times 60~\\unit{s} = {{eval:a*60}}~\\unit{s}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["480"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "facteur 100",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les durées se comptent par $60$, pas par $100$ : une minute, c'est $60$ s.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les durées se comptent par $60$, pas par $100$ : une minute, c'est $60$ s."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre de minutes : convertis-le en secondes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de minutes : convertis-le en secondes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une minute, c'est $60$ s : multiplie par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une minute, c'est $60$ s : multiplie par $60$."
+			}
+		}
+	]
+}

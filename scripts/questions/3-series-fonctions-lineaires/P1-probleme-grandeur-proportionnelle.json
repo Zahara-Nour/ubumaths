@@ -1,0 +1,368 @@
+{
+	"id": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Problème : une grandeur proportionnelle, image et antécédent",
+	"description": "Robinet (V(x) = dx) ou imprimerie (P(x) = 0,15x) : une image puis un antécédent en contexte (erreurs : somme, quotient, donnée recopiée ; image de la valeur, différence, quotient renversé, virgule)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un robinet débite ${{d}}$ L d'eau par minute. Le volume d'eau écoulé, en litres, est une fonction linéaire $V$ de la durée $x$, en minutes : $V(x)={{d}}x$.\n\nQuel volume d'eau s'écoule en ${{m}}$ minutes ?\n\n$?$ L\n\nCombien de minutes faut-il pour remplir une cuve de ${{eval:d*t}}$ L ?\n\n$?$ min",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "8..15"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "t",
+					"expression": "4..12"
+				}
+			],
+			"conditions": ["t != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d+m}}",
+							"message": "Tu as additionné : avec une fonction linéaire, on **multiplie** par le coefficient.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:d/m}}",
+							"message": "Tu as divisé : pour une image, on multiplie par le coefficient.",
+							"label": "Quotient"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu as recopié une donnée : calcule l'image avec la formule.",
+							"label": "Débit recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*t*d}}",
+							"message": "Tu as calculé une image : ici, on connaît le résultat et on cherche la durée.",
+							"label": "Image de la valeur"
+						},
+						{
+							"answer": "{{eval:d*t-d}}",
+							"message": "Tu as soustrait : cherche le nombre qui, multiplié par le coefficient, donne la valeur.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:d/(d*t)}}",
+							"message": "Tu as divisé dans le mauvais sens : c'est la valeur qu'on divise par le coefficient.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V({{m}})={{d}}\\times {{m}}=\\textcolor{{{color:primary.0}}}{{{eval:d*m}}}$ : en ${{m}}$ minutes, il s'écoule ${{eval:d*m}}$ L.",
+					"On cherche $x$ tel que ${{d}}x={{eval:d*t}}$ : $x={{eval:d*t}}\\div {{d}}=\\textcolor{{{color:primary.0}}}{{{t}}}$ minutes."
+				]
+			},
+			"hint": "Image : on multiplie par le coefficient. Antécédent : on cherche le nombre qui, multiplié par le coefficient, donne la valeur."
+		},
+		{
+			"statement": "Une imprimerie fait payer ${{eval:p/100;d}}$ € la page. Le prix payé, en euros, est une fonction linéaire $P$ du nombre $x$ de pages : $P(x)={{eval:p/100;d}}x$.\n\nCombien coûtent ${{n}}$ pages ?\n\n$?$ €\n\nCombien de pages peut-on imprimer pour ${{eval:p*q/100;d}}$ € ?\n\n$?$ pages",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12|15|20|25"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "j",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:20*j"
+				}
+			],
+			"conditions": ["2*j != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*n/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*n}}",
+							"message": "Le prix d'une page est en euros : attention à la virgule.",
+							"label": "Virgule oubliée"
+						},
+						{
+							"answer": "{{eval:p/100+n;d}}",
+							"message": "Tu as additionné : avec une fonction linéaire, on **multiplie** par le coefficient.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as recopié une donnée : calcule l'image avec la formule.",
+							"label": "Nombre de pages recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*q*p/10000;d}}",
+							"message": "Tu as calculé une image : ici, on connaît le prix et on cherche le nombre de pages.",
+							"label": "Image de la valeur"
+						},
+						{
+							"answer": "{{eval:p*q/100-p/100;d}}",
+							"message": "Tu as soustrait : cherche le nombre qui, multiplié par le coefficient, donne la valeur.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:q/100;d}}",
+							"message": "Le coefficient est en euros, pas en centimes.",
+							"label": "Divisé par le prix en centimes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{n}})={{eval:p/100;d}}\\times {{n}}=\\textcolor{{{color:primary.0}}}{{{eval:p*n/100;d}}}$ € pour ${{n}}$ pages.",
+					"On cherche $x$ tel que ${{eval:p/100;d}}x={{eval:p*q/100;d}}$ : $x={{eval:p*q/100;d}}\\div {{eval:p/100;d}}=\\textcolor{{{color:primary.0}}}{{{q}}}$ pages."
+				]
+			},
+			"hint": "Image : on multiplie par le coefficient. Antécédent : on cherche le nombre qui, multiplié par le coefficient, donne la valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["48", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : somme",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["16", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : avec une fonction linéaire, on **multiplie** par le coefficient."
+			}
+		},
+		{
+			"description": "v0 : quotient",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : pour une image, on multiplie par le coefficient."
+			}
+		},
+		{
+			"description": "v0 : débit recopié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["12", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une donnée : calcule l'image avec la formule."
+			}
+		},
+		{
+			"description": "v0 : image de la valeur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["48", "1008"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une image : ici, on connaît le résultat et on cherche la durée."
+			}
+		},
+		{
+			"description": "v0 : différence",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["48", "72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche le nombre qui, multiplié par le coefficient, donne la valeur."
+			}
+		},
+		{
+			"description": "v0 : quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12",
+				"m": "4",
+				"t": "7"
+			},
+			"answers": ["48", "\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : c'est la valeur qu'on divise par le coefficient."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["6", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["600", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix d'une page est en euros : attention à la virgule."
+			}
+		},
+		{
+			"description": "v1 : somme",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["40{,}15", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : avec une fonction linéaire, on **multiplie** par le coefficient."
+			}
+		},
+		{
+			"description": "v1 : pages recopiées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["40", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une donnée : calcule l'image avec la formule."
+			}
+		},
+		{
+			"description": "v1 : image de la valeur",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["6", "1{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une image : ici, on connaît le prix et on cherche le nombre de pages."
+			}
+		},
+		{
+			"description": "v1 : différence",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["6", "8{,}85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche le nombre qui, multiplié par le coefficient, donne la valeur."
+			}
+		},
+		{
+			"description": "v1 : divisé par les centimes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "15",
+				"k": "4",
+				"n": "40",
+				"j": "3",
+				"q": "60"
+			},
+			"answers": ["6", "0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est en euros, pas en centimes."
+			}
+		}
+	]
+}

@@ -4,6 +4,7 @@ couvre:
   - src/lib/mathAST/units/plural.ts
   - src/lib/atelier/natural-quantities.ts
   - 'src/lib/questions/units/{validator,quantity-comparison,feedback,parser,operations,composite-duration,types,student-calculation}.ts'
+verifie: 2026-12-08
 ---
 
 # Les grandeurs : lire, calculer, écrire
@@ -12,8 +13,8 @@ couvre:
 > unique** des grandeurs : avant d'écrire du code qui lit, calcule ou écrit une grandeur, on
 > passe par les pièces ci-dessous, jamais par une nouvelle à côté. Écrire une grandeur dans un
 > énoncé (la notation pour l'auteur) : [notation-unites.md](../pratiques/notation-unites.md).
-> Décision : [ADR 0026](../adr/0026-grandeurs-un-contrat-et-l-espace.md). Vérifié contre le code
-> le 2026-10-21 (fin du chantier correction-cases-unite, #1543 → #1574,
+> Décision : [ADR 0026](../adr/0026-grandeurs-un-contrat-et-l-espace.md). Revérifiée en entier le
+> 2026-12-08 (`verifie:`). Vérifié le 2026-10-21 (fin du chantier correction-cases-unite, #1543 → #1574,
 > [journal archivé](../archive/wip/correction-cases-unite-progress.md)) ; unité du résultat (une
 > unité tapée, durées en h-min-s) le 2026-11-03 (chantier registre-reference).
 
@@ -21,10 +22,12 @@ couvre:
 
 Jusqu'en octobre 2026, il y avait trois lecteurs, trois calculateurs et quatre écritures des
 grandeurs, et chaque correction n'en réparait qu'un (117 commits « unités / grandeurs » de mai à
-octobre). Le symptôme le plus visible : Calcul et `/cas` répondaient `10[km]/1[h]` → « 10 m/s »,
+octobre, non vérifié le 2026-12-08). Le symptôme le plus visible : Calcul et `/cas` répondaient `10[km]/1[h]` → « 10 m/s »,
 `90[km/h]*2[h]` → « 180 m » — la valeur était juste, l'étiquette fausse (le coefficient de km/h
 était perdu à l'écriture). Analyse et décisions de David : `docs/archive/wip/grandeurs-analyse.md`
 (2026-10-11) ; correctifs : lots A (#1099), B (#1101), C (#1106), D (ménage, 2026-10-13).
+
+_Vérifié le 2026-12-08._
 
 ## Le circuit
 
@@ -42,13 +45,13 @@ octobre). Le symptôme le plus visible : Calcul et `/cas` répondaient `10[km]/1
 | Atelier : calculs et valeurs                  | **« un nombre, une espace, une unité »** (`5 km`, `10^3 m`) ; collé (`5m`) ou `*` = produit ; crochets toujours acceptés                    | `readNaturalQuantities` (`atelier/natural-quantities.ts`)                                                                 |
 | Atelier : champ MathLive d'une carte (valeur) | la même règle, sur le LaTeX du champ (`2\,h\,30\,\min`, `\frac{1}{2}\,m`)                                                                   | `definitionFromField` (`atelier/mathfield.ts`)                                                                            |
 | Atelier : définitions de fonctions, commandes | jamais d'unité naturelle (`.résoudre 2 a = 4` ne lit pas des ares)                                                                          | —                                                                                                                         |
-| Atelier : le degré, partout                   | `60°`, `a°`, `(30+30)°` = `[°]` ; `60^\circ`, `60\degree` (MathLive) = `\unit{°}` ; `°` seul refusé                                         | `withDegreeUnits`, `strayDegreeRefusal` (`atelier/degrees.ts`)                                                            |
+| Atelier : le degré, partout                   | `60°`, `a°`, `(30+30)°` = `[°]` ; `60^\circ`, `60\degree` (MathLive) = `\unit{°}` ; `°` seul refusé                                         | `withDegreeUnits`, `strayDegreeRefusal` (`mathAST/cli/core/degrees.ts`)                                                   |
 | Case à unité d'une question                   | tout ce qui suit le nombre est l'unité (`5km`, `5 km`, MathLive) ; sinon un calcul lu en arbre (`2×3 m` = (2×3) m, `3m+2m`)                 | `normalizeStudentQuantity` (`questions/units/student-input.ts`), puis `readStudentCalculation` (`student-calculation.ts`) |
 | Case à unité : durée composée                 | « 2 h 15 min », « 1 h 5 min 30 s », « 2 j 5 h », « 6 semaines 3 j », « 3 ans 5 mois »                                                       | `questions/units/composite-duration.ts`                                                                                   |
 
 Règles de la lecture naturelle (décisions de David du 2026-10-11) :
 
-- 18 unités tiennent en une lettre (m, g, t, q, L, l, s, h, j, a, K, N, J, W, V, A, C, F) : c'est
+- 19 unités tiennent en une lettre (m, g, t, q, L, l, s, h, j, a, o, K, N, J, W, V, A, C, F) : c'est
   **l'espace** qui fait l'unité, comme la règle typographique officielle (SI) ;
 - un nom du panneau suivi d'une espace reste lu comme unité (`5 m` avec une valeur `m` = 5 mètres),
   avec une note : « m est aussi un nom du panneau : pour 5 × m, écris 5m. » ;
@@ -73,12 +76,15 @@ Règles de la lecture naturelle (décisions de David du 2026-10-11) :
   2 h 30 min » ; `2*(1 h 30 min)` = 3 h. D'autres grandeurs juxtaposées s'ajoutent toujours :
   `2 m 30 cm` → `(2[m]+30[cm])` = 2,3 m ;
 - `5km` collé reste un produit, avec une note « Pour une grandeur, écris 5 km (avec une espace). »
-  (sauf si toutes ses lettres sont des valeurs du panneau : produit voulu) ;
+  (unité de deux lettres au moins : `5m` reste un produit sans note ; et pas de note si toutes ses
+  lettres sont des valeurs du panneau : produit voulu) ;
 - un refus de dimension où une lettre seule a été lue comme unité (`3 t + 2`) explique la lecture
   (`singleLetterHint`) ;
 - une unité suivie d'une lettre (`3 a b`) ou d'une parenthèse (`2 h(3)`) reste de l'algèbre ;
-- une grandeur combinée à une lettre libre est refusée : « Une grandeur ne se combine pas avec une
-  lettre. » (`conduite/line.ts`).
+- une grandeur dont une lettre seule a été lue comme unité, combinée à une lettre libre, est
+  refusée : « Une grandeur ne se combine pas avec une lettre. » (`naturalReadingRefusal`,
+  `conduite/line.ts` : `2 m + x`) ; une autre grandeur reste écrite telle quelle (`2 km + x` →
+  `2[km]+x`).
 - une **valeur** mal dimensionnée est en erreur dès sa définition, avec le refus de Calcul
   (`b = 3[min] + 2[km]`, ou `d = r + 2[m]` avec `r = 3[s]`) ; ce qui la cite aussi, et elle se
   répare quand la valeur citée change (`#quantityChecks`, `object-memory.ts`, 2026-10-18 — avant,
@@ -95,6 +101,8 @@ lecture que si la saisie n'est QU'une grandeur (`\min\left(2,3\right)` reste la 
 composée est rangée juxtaposée (`2\unit{h}30\unit{min}` ; avant la PR 5, `(2[h]+30[min])`, encore
 relu) et revient dans le champ écrite `2 h 30 min`, sans `+` (`fieldLatexOf`) : elle se relit après retouche (restes du lot C, 2026-10-13), seule ou prise dans
 un calcul (`(1 h + 30 min) × 2`, dont le × reste un × après retouche). Le champ écrit la virgule de l'élève (`2{,}5 km`, pas `2.5`) ; une unité qu'il montre (`\operatorname{\mathrm{m}}`) se relit en unité, même après une puissance (`10^3 m`).
+
+_Vérifié le 2026-12-08._
 
 ### Calculer — `tidy`, une unité tapée
 
@@ -121,7 +129,8 @@ validés un à un le 2026-11-03) :
   (`resolveExpression(…, { durations: 'single' })`), comme une durée
   négative ou un modificateur d'écriture (`;sci`, `;d`, `;+`, `;()`) ; `durations: 'single'`
   demande UNE grandeur (calcul tapé par l'élève) ;
-- un terme à lettre impose son unité à la somme (`x[km]+500[m]` → x km + 0,5 km).
+- un terme à lettre impose son unité à la somme (`x[km]+500[m]` → x km + 0,5 km, dans `tidy` ;
+  Calcul rend la ligne telle quelle, `x[km]+500[m]`).
 
 Le mode `unitChoice: 'school'` (la plus grande unité scolaire où la valeur est ≥ 1) reste une
 option de `tidy` ; plus aucun appelant ne le demande.
@@ -157,6 +166,8 @@ Ce que fait `computeQuantity` en plus de `tidy` :
 ⛔ `evaluateWithUnits` et `.unitmode`/`.mode-unités` sont **retirés** (lot A) : ne pas les
 recréer.
 
+_Vérifié le 2026-12-08._
+
 ### Écrire — depuis l'arbre
 
 - `toLatex` écrit `5~\unit{km}` : la forme que le parseur LaTeX **relit**.
@@ -176,6 +187,8 @@ grandeur à l'antislash du texte perdait l'unité (`5[km]` → « 5 ») et écri
 unités de base **sans le coefficient** (km/h → « m/s ») : ce n'est pas une écriture de grandeur.
 C'est la cause du bug « 10 m/s ».
 
+_Vérifié le 2026-12-08._
+
 ## La correction des cases à unité — un troisième calculateur, rapproché de `tidy`
 
 `questions/units/validator.ts` (`validateQuantityAnswer`) et `quantity-comparison.ts`
@@ -190,7 +203,7 @@ base par les conversions exactes de mathAST (`exactConversion`, coefficient et d
 températures comprises), aucun bruit de flottants toléré — `0,333333333333333` m n'est pas
 `\frac{1}{3}` m. Une unité lisible sans conversion exacte est refusée, jamais jugée en flottants
 (test d'invariant : il n'y en a aucune). Tolérance et arrondi demandés (`precision`) se jugent
-encore en flottants (`convertAffine`) ; aucun modèle publié n'en demande (octobre 2026). L'unité
+encore en flottants (`convertAffine`) ; aucun modèle publié n'en demande (octobre 2026, non vérifié le 2026-12-08). L'unité
 est lue à part (`\unit{…}` + parseur d'unités) : c'est un calculateur hors du circuit ci-dessus,
 mais valeur et égalité suivent désormais `tidy` (rationnels exacts). Le catalogue des unités et les opérations de base viennent de `mathAST/units`
 (`resolveUnit`, conversions) : `questions/units` n'en garde plus de copie depuis le lot D.
@@ -238,7 +251,7 @@ Nombre mal écrit devant l'unité (`36, mm`, `,036 m` : virgule sans décimale o
 Garde-fou : l'oracle `oracle-cases-unite.test.ts` fige le verdict de ~1 700 réponses typiques
 sur les 25 modèles publiés à case à unité (copiés de la production dans
 `tests/fixtures/correction-cases-unite/`). La production ne garde aucune réponse d'élève de
-l'entraînement : l'oracle repose sur les vraies questions, pas sur de vraies réponses.
+l'entraînement (non vérifié le 2026-12-08) : l'oracle repose sur les vraies questions, pas sur de vraies réponses.
 
 Calcul écrit par l'élève (décisions de David du 2026-10-21) : quand le découpage « nombre | unité »
 échoue (`2\times3\,m`, `3m+2m`, `10^{3}\,m`), `readStudentCalculation` (`student-calculation.ts`)
@@ -268,6 +281,8 @@ Le refus de grandeur (« Cette unité ne mesure pas la bonne grandeur. ») n'ajo
 d'unités, écris m·s. » que si les lettres collées de l'élève, lues comme un produit, mesurent la
 grandeur attendue (`5ms` pour des m·s) — décision de David du 2026-10-19.
 
+_Vérifié le 2026-12-08._
+
 ## Tests qui verrouillent le contrat
 
 - `src/lib/mathAST/cli/web/__tests__/grandeurs.test.ts` — les étiquettes justes dans la console
@@ -279,3 +294,5 @@ grandeur attendue (`5ms` pour des m·s) — décision de David du 2026-10-19.
   l'Atelier (les cas validés le 2026-11-03), durées en h-min-s.
 - `src/lib/questions/generator/__tests__/eval-grandeurs.test.ts` — `{{eval}}`.
 - `src/lib/questions/units/__tests__/` — la correction des cases à unité (README du dossier).
+
+_Vérifié le 2026-12-08._

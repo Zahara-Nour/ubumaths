@@ -1,0 +1,540 @@
+{
+	"id": "6fc7ef68-55aa-4bbe-a277-bbb2b3a22f5b",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-383"
+	},
+	"title": "Tableau croisé : compter avec ET, OU, NON",
+	"description": "Tableau croisé sexe × régime : filles OU internes, élèves NON externes, filles NON internes (pièges : case commune comptée deux fois, ET au lieu de OU, une seule colonne, le contraire)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```\n\nLe nombre d'élèves qui sont des filles **ou** des internes est $?$.",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "10..60"
+				},
+				{
+					"name": "f2",
+					"expression": "10..60"
+				},
+				{
+					"name": "f3",
+					"expression": "10..60"
+				},
+				{
+					"name": "g1",
+					"expression": "10..60"
+				},
+				{
+					"name": "g2",
+					"expression": "10..60"
+				},
+				{
+					"name": "g3",
+					"expression": "10..60"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:f1+f2+f3"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:g1+g2+g3"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:f1+g1"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:f2+g2"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:f3+g3"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:tf+tg"
+				}
+			],
+			"conditions": ["g1+g2 != tf+g3", "g1+g2 != tf+t3", "g1+g2 != f3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:tf+g3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:tf+t3}}",
+							"message": "Tu as compté deux fois les filles internes : elles sont dans le total des filles et dans celui des internes.",
+							"label": "Case commune comptée deux fois"
+						},
+						{
+							"answer": "{{eval:f3}}",
+							"message": "Tu as compté les filles internes seulement : « ou » compte aussi les autres filles et les garçons internes.",
+							"label": "ET au lieu de OU"
+						},
+						{
+							"answer": "{{eval:g1+g2}}",
+							"message": "Tu as compté les garçons qui ne sont pas internes : c'est le contraire de ce qu'on cherche.",
+							"label": "Le contraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Filles ou internes » : toutes les filles, et les internes qui ne sont pas des filles, c'est-à-dire les garçons internes.",
+					"${{tf}}+{{g3}}=\\textcolor{{{color:primary.0}}}{ {{eval:tf+g3}} }$, ou ${{tf}}+{{t3}}-{{f3}}$ : on retire les filles internes, $\\textcolor{{{color:primary.0}}}{\\text{comptées deux fois}}$."
+				]
+			},
+			"hint": "« Ou » compte les élèves d'un groupe, de l'autre, ou des deux, une seule fois ; « non » est tout le reste."
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```\n\nLe nombre d'élèves qui ne sont **pas** externes est $?$.",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "10..60"
+				},
+				{
+					"name": "f2",
+					"expression": "10..60"
+				},
+				{
+					"name": "f3",
+					"expression": "10..60"
+				},
+				{
+					"name": "g1",
+					"expression": "10..60"
+				},
+				{
+					"name": "g2",
+					"expression": "10..60"
+				},
+				{
+					"name": "g3",
+					"expression": "10..60"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:f1+f2+f3"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:g1+g2+g3"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:f1+g1"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:f2+g2"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:f3+g3"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:tf+tg"
+				}
+			],
+			"conditions": ["t1 != t2+t3", "t1 != t3", "t1 != nt-f1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t2+t3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t1}}",
+							"message": "Tu as compté les externes : on cherche les élèves qui ne sont pas externes.",
+							"label": "Externes au lieu de non externes"
+						},
+						{
+							"answer": "{{eval:t3}}",
+							"message": "Tu n'as compté que les internes : les élèves non externes sont les demi-pensionnaires et les internes.",
+							"label": "Une seule colonne"
+						},
+						{
+							"answer": "{{eval:nt-f1}}",
+							"message": "Tu as retiré seulement les filles externes : retire aussi les garçons externes.",
+							"label": "Filles externes seulement retirées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les élèves non externes sont $\\textcolor{{{color:primary.0}}}{\\text{tous les autres}}$ : l'effectif total moins les externes.",
+					"${{nt}}-{{t1}}=\\textcolor{{{color:primary.0}}}{ {{eval:t2+t3}} }$, ou ${{t2}}+{{t3}}$ (demi-pensionnaires et internes)."
+				]
+			},
+			"hint": "« Ou » compte les élèves d'un groupe, de l'autre, ou des deux, une seule fois ; « non » est tout le reste."
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```\n\nLe nombre de filles qui ne sont **pas** internes est $?$.",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "10..60"
+				},
+				{
+					"name": "f2",
+					"expression": "10..60"
+				},
+				{
+					"name": "f3",
+					"expression": "10..60"
+				},
+				{
+					"name": "g1",
+					"expression": "10..60"
+				},
+				{
+					"name": "g2",
+					"expression": "10..60"
+				},
+				{
+					"name": "g3",
+					"expression": "10..60"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:f1+f2+f3"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:g1+g2+g3"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:f1+g1"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:f2+g2"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:f3+g3"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:tf+tg"
+				}
+			],
+			"conditions": ["f3 != f1+f2", "f3 != t1+t2", "f3 != f1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f1+f2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f3}}",
+							"message": "Tu as compté les filles internes : on cherche les filles qui ne sont pas internes.",
+							"label": "Internes au lieu de non internes"
+						},
+						{
+							"answer": "{{eval:t1+t2}}",
+							"message": "Tu as compté tous les élèves non internes, garçons compris : on cherche les filles seulement.",
+							"label": "Garçons comptés"
+						},
+						{
+							"answer": "{{eval:f1}}",
+							"message": "Tu n'as compté que les filles externes : ajoute les filles demi-pensionnaires.",
+							"label": "Une seule case"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reste sur la $\\textcolor{{{color:primary.0}}}{\\text{ligne des filles}}$ : toutes les filles moins les filles internes.",
+					"${{tf}}-{{f3}}=\\textcolor{{{color:primary.0}}}{ {{eval:f1+f2}} }$, ou ${{f1}}+{{f2}}$ (externes et demi-pensionnaires)."
+				]
+			},
+			"hint": "« Ou » compte les élèves d'un groupe, de l'autre, ou des deux, une seule fois ; « non » est tout le reste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Filles ou internes : 110 + 20 = 130",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : case commune comptée deux fois (145)",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les filles internes : elles sont dans le total des filles et dans celui des internes."
+			}
+		},
+		{
+			"description": "Erreur : ET au lieu de OU (15)",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les filles internes seulement : « ou » compte aussi les autres filles et les garçons internes."
+			}
+		},
+		{
+			"description": "Erreur : le contraire (80)",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les garçons qui ne sont pas internes : c'est le contraire de ce qu'on cherche."
+			}
+		},
+		{
+			"description": "Non externes : 210 − 75 = 135",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : externes (75)",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les externes : on cherche les élèves qui ne sont pas externes."
+			}
+		},
+		{
+			"description": "Erreur : une seule colonne (35)",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les internes : les élèves non externes sont les demi-pensionnaires et les internes."
+			}
+		},
+		{
+			"description": "Erreur : filles externes seulement retirées (170)",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré seulement les filles externes : retire aussi les garçons externes."
+			}
+		},
+		{
+			"description": "Filles non internes : 110 − 15 = 95",
+			"variationIndex": 2,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : filles internes (15)",
+			"variationIndex": 2,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les filles internes : on cherche les filles qui ne sont pas internes."
+			}
+		},
+		{
+			"description": "Erreur : garçons comptés (175)",
+			"variationIndex": 2,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["175"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les élèves non internes, garçons compris : on cherche les filles seulement."
+			}
+		},
+		{
+			"description": "Erreur : une seule case (40)",
+			"variationIndex": 2,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"tf": "110",
+				"tg": "100",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"nt": "210"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les filles externes : ajoute les filles demi-pensionnaires."
+			}
+		}
+	]
+}

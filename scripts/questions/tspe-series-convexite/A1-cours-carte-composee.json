@@ -1,0 +1,45 @@
+{
+	"id": "6bae4a03-4252-4e0c-b34b-45c3ad351b20",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-408"
+	},
+	"title": "Cours : composée de deux fonctions et sa dérivée",
+	"description": "Carte de cours : composée v∘u, dérivée (v′∘u) × u′, cas g(ax + b), eᵘ, uⁿ, √u",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la composée $v\\circ u$ ? Quelle est sa dérivée ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **composée** $v\\circ u$ est la fonction $x\\mapsto v\\big(u(x)\\big)$ : on applique $u$, puis $v$. En général $v\\circ u\\neq u\\circ v$.",
+					"Si $u$ est dérivable en $x$ et $v$ dérivable en $u(x)$ : $(v\\circ u)'=(v'\\circ u)\\times u'$, c'est-à-dire $(v\\circ u)'(x)=v'\\big(u(x)\\big)\\times u'(x)$.",
+					"Cas usuels : $\\big(g(ax+b)\\big)'=a\\,g'(ax+b)$ ; $\\left(e^{u}\\right)'=u'e^{u}$ ; $\\left(u^{n}\\right)'=n\\,u'u^{n-1}$ ; $\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}$ ($u>0$)."
+				]
+			},
+			"hint": "On applique d'abord $u$."
+		},
+		{
+			"statement": "Donne les dérivées de $e^{u}$, de $u^{n}$ et de $\\sqrt{u}$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **composée** $v\\circ u$ est la fonction $x\\mapsto v\\big(u(x)\\big)$ : on applique $u$, puis $v$. En général $v\\circ u\\neq u\\circ v$.",
+					"Si $u$ est dérivable en $x$ et $v$ dérivable en $u(x)$ : $(v\\circ u)'=(v'\\circ u)\\times u'$, c'est-à-dire $(v\\circ u)'(x)=v'\\big(u(x)\\big)\\times u'(x)$.",
+					"Cas usuels : $\\big(g(ax+b)\\big)'=a\\,g'(ax+b)$ ; $\\left(e^{u}\\right)'=u'e^{u}$ ; $\\left(u^{n}\\right)'=n\\,u'u^{n-1}$ ; $\\left(\\sqrt{u}\\right)'=\\dfrac{u'}{2\\sqrt{u}}$ ($u>0$)."
+				]
+			},
+			"hint": "Chaque formule est un cas de $(v\\circ u)'=(v'\\circ u)\\times u'$."
+		}
+	],
+	"testSpecs": []
+}

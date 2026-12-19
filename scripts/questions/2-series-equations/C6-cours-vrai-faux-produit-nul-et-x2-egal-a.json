@@ -1,0 +1,193 @@
+{
+	"id": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+	"description": "Vrai ou faux : produit nul, x² = 9 (deux solutions), x² = −4, produit égal à 3, diviser par x",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : l'équation $(x-2)(x+5)=0$ a pour solutions $2$ et $-5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x-2=0$ ou $x+5=0$, donc $x=\\textcolor{{{color:primary.0}}}{2}$ ou $x=\\textcolor{{{color:primary.0}}}{-5}$."
+				]
+			},
+			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $x^2=9$ a pour seule solution $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-3)^2=9$ aussi : les solutions sont $\\textcolor{{{color:primary.0}}}{3}$ et $\\textcolor{{{color:primary.0}}}{-3}$."
+				]
+			},
+			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $x^2=-4$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un carré n'est jamais négatif : $x^2=-4$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$."
+				]
+			},
+			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
+		},
+		{
+			"statement": "Vrai ou faux : $(x-1)(x+2)=3\\Leftrightarrow x-1=3\\text{ ou }x+2=3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La règle ne vaut que pour un produit égal à $\\textcolor{{{color:primary.0}}}{\\text{0}}$.",
+					"Ici, il faut développer : $x^2+x-2=3$."
+				]
+			},
+			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
+		},
+		{
+			"statement": "Vrai ou faux : pour résoudre $x^2=5x$, on divise par $x$, et $x=5$ est la seule solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par $x$, c'est supposer $x\\neq 0$ : on perd la solution $\\textcolor{{{color:primary.0}}}{0}$.",
+					"On écrit $x^2-5x=0$, soit $x(x-5)=0$ : $x=0$ ou $x=5$."
+				]
+			},
+			"hint": "Un produit nul : un facteur nul. Un carré : il a deux racines carrées, au signe près."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

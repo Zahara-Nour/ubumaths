@@ -63,5 +63,8 @@
 			},
 			"hint": "Pour passer de $\\left(\\dfrac{1}{ {{d}} }\\right)^n$ au terme suivant, on divise par ${{d}}$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

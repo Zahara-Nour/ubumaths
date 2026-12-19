@@ -11,7 +11,7 @@
 	"delay": 30,
 	"status": "draft",
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	},
 	"shared": {},
 	"variations": [
@@ -32,7 +32,7 @@
 			"hint": "Passe à la limite des deux côtés de $u_{n+1}=f(u_n)$ : $u_{n+1}$ et $u_n$ ont la même limite."
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{u}}$ et $u_{n+1}=0{,}5u_n+{{b}}$. On admet qu\\'elle converge vers un réel $\\ell$. La fonction $x\\mapsto0{,}5x+{{b}}$ est continue sur $\\mathbb{R}$. Quelle équation vérifie $\\ell$ ?\n\n```choix\n- $\\ell=0{,}5\\ell+{{b}}$\n- $0{,}5\\ell+{{b}}=0$\n- $\\ell=0{,}5\\times{{u}}+{{b}}$\n- $\\ell={{b}}$\n```",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{u}}$ et $u_{n+1}=0{,}5u_n+{{b}}$. On admet qu'elle converge vers un réel $\\ell$. La fonction $x\\mapsto0{,}5x+{{b}}$ est continue sur $\\mathbb{R}$. Quelle équation vérifie $\\ell$ ?\n\n```choix\n- $\\ell=0{,}5\\ell+{{b}}$\n- $0{,}5\\ell+{{b}}=0$\n- $\\ell=0{,}5\\times{{u}}+{{b}}$\n- $\\ell={{b}}$\n```",
 			"variables": [
 				{
 					"name": "u",

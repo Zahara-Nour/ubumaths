@@ -1,0 +1,45 @@
+{
+	"id": "37737e58-8804-42e8-af6d-9c232af33696",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TCOMP-302"
+	},
+	"title": "Cours : la formule de Bayes, inverser le conditionnement",
+	"description": "Carte de cours : formule de Bayes P_B(A) = P_A(B) P(A) / P(B), probabilités totales, P_B(A) ≠ P_A(B), exemple du dépistage",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $P_B(A)$ quand on connaît $P(A)$, $P_A(B)$ et $P_{\\overline{A}}(B)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Formule de Bayes** : si $P(A)\\neq0$ et $P(B)\\neq0$, $P_B(A)=\\dfrac{P_A(B)\\times P(A)}{P(B)}$, où $P(B)$ se calcule par la formule des probabilités totales : $P(B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$.",
+					"$P_B(A)$ et $P_A(B)$ ne sont pas égales en général : l'arbre donne $P_A(B)$, la formule de Bayes « retourne » le conditionnement.",
+					"Exemple : un test détecte $99\\,\\%$ des malades ($P_M(T)=0{,}99$), mais si la maladie est rare, la probabilité d'être malade quand le test est positif, $P_T(M)$, peut être faible."
+				]
+			},
+			"hint": "Commence par P(B), puis divise."
+		},
+		{
+			"statement": "Un test de dépistage est positif chez $99\\,\\%$ des malades. La probabilité d'être malade quand le test est positif vaut-elle $0{,}99$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Formule de Bayes** : si $P(A)\\neq0$ et $P(B)\\neq0$, $P_B(A)=\\dfrac{P_A(B)\\times P(A)}{P(B)}$, où $P(B)$ se calcule par la formule des probabilités totales : $P(B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$.",
+					"$P_B(A)$ et $P_A(B)$ ne sont pas égales en général : l'arbre donne $P_A(B)$, la formule de Bayes « retourne » le conditionnement.",
+					"Exemple : un test détecte $99\\,\\%$ des malades ($P_M(T)=0{,}99$), mais si la maladie est rare, la probabilité d'être malade quand le test est positif, $P_T(M)$, peut être faible."
+				]
+			},
+			"hint": "$P_M(T)$ et $P_T(M)$ ne sont pas la même probabilité."
+		}
+	],
+	"testSpecs": []
+}

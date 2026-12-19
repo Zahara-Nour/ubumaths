@@ -51,6 +51,8 @@ Puis `AskUserQuestion` : les blocs **libres** (4 au plus), le premier libre dans
 - On travaille **ligne du BO par ligne** (toutes les références ont déjà un modèle) ; verdicts ✅ renvoi /
   ⚙ point neuf / hors programme (sans point, pour les meilleurs, à proposer sans hésiter) / rien.
 - Un seul niveau par modèle ; les classes suivantes l'atteignent par les renvois des listes.
+- **Énoncés et consignes** : [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md) (consignes
+  communes en `exerciseInstruction`, impératif avec un point, équations `Résous.` et `S = ?` au lycée).
 - **Un seul gros lot** pour tout le bloc (modèles neufs + variations de publiés), jamais un cycle par modèle.
 - Fiche d'automatismes (série figée) : hors chantier ; à la fin, demander à David s'il en veut une.
 

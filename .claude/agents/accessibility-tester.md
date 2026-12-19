@@ -28,7 +28,7 @@ Composants et inventaire : [composants-ui.md](../../docs/pratiques/composants-ui
 
 ## Méthode
 
-Structure (titres, landmarks, labels) → clavier (ordre de tabulation, focus visible, Échap, piège de focus des modales et restauration) → ARIA (préférer le HTML sémantique) → contraste (4,5:1 texte, 3:1 grand texte et éléments d'interface) → contenu dynamique (annonces). Vérifier dans le code, et dans le navigateur si possible (`pnpm dev --port 5175 --strictPort`).
+Structure (titres, landmarks, labels) → clavier (ordre de tabulation, focus visible, Échap, piège de focus des modales et restauration) → ARIA (préférer le HTML sémantique) → contraste (4,5:1 texte, 3:1 grand texte et éléments d'interface) → contenu dynamique (annonces). Vérifier dans le code, et dans le navigateur si possible (`pnpm dev --port 5176 --strictPort`, dans un worktree (port libre à partir de 5176)).
 
 ## Rapport
 

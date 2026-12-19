@@ -5,6 +5,7 @@
 	import { browser } from '$app/env';
 	import ExerciseForm from '#lib/components/exercises/ExerciseForm.svelte';
 	import ExerciseVersionsBar from '#lib/components/exercises/ExerciseVersionsBar.svelte';
+	import AddExerciseToJournalDialog from '#lib/components/journal/AddExerciseToJournalDialog.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -575,7 +576,10 @@
 				Partager
 			</Button>
 
-			<!-- Assignments Quick Access -->
+			<!-- Toute la classe : par le cahier de texte (ADR 0053 ; mon-travail PR 8) -->
+			<AddExerciseToJournalDialog exerciseId={data.exercise.id} />
+
+			<!-- Élèves choisis : « Donner » -->
 			{#if data.assignmentCount > 0}
 				<Card.Root class="w-64">
 					<Card.Content class="p-4">
@@ -583,7 +587,7 @@
 							<div class="flex items-center gap-2">
 								<Users class="h-5 w-5 text-muted-foreground" />
 								<div>
-									<div class="text-sm font-medium">Assignations</div>
+									<div class="text-sm font-medium">Donné à des élèves</div>
 									<div class="text-xs text-muted-foreground">
 										{data.assignmentCount} active{data.assignmentCount > 1 ? 's' : ''}
 									</div>
@@ -605,7 +609,7 @@
 					href="/dashboard/teacher/contenu/exercices/{data.exercise.id}/assign"
 				>
 					<Users class="mr-2 h-4 w-4" />
-					Assigner
+					Donner à des élèves
 				</Button>
 			{/if}
 		</div>

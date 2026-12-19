@@ -1,0 +1,47 @@
+{
+	"id": "afcd7307-a371-4a2c-9b21-0c5c66860adf",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques",
+		"point": "TSPE-453"
+	},
+	"title": "Carte : les fonctions sinus et cosinus",
+	"description": "Carte de cours : cos x et sin x abscisse et ordonnée du point du cercle, valeurs entre −1 et 1, allure des deux courbes et points remarquables",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment définit-on les fonctions $x\\mapsto\\cos x$ et $x\\mapsto\\sin x$ à partir du cercle trigonométrique ? Entre quelles valeurs varient-elles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $M$ est le point du cercle trigonométrique associé à $x$ : $\\cos x$ est son **abscisse** et $\\sin x$ son **ordonnée**. On définit ainsi deux fonctions sur $\\mathbb{R}$ : $x\\mapsto\\cos x$ et $x\\mapsto\\sin x$.",
+					"Pour tout réel $x$ : $-1\\leqslant\\cos x\\leqslant1$, $-1\\leqslant\\sin x\\leqslant1$ et $\\cos^{2}x+\\sin^{2}x=1$.",
+					"Courbe de la fonction cosinus : elle passe par $\\left(0\\,;\\,1\\right)$, $\\left(\\dfrac{\\pi}{2}\\,;\\,0\\right)$ et $\\left(\\pi\\,;\\,-1\\right)$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -1.5 ; 1.5\ngrille: pi/2 ; 0.5\nf(x) = cos(x)   bleu\ntaille: moyenne\ndescription: Courbe de la fonction cosinus entre −2π et 2π.\n```",
+					"Courbe de la fonction sinus : elle passe par $\\left(0\\,;\\,0\\right)$, $\\left(\\dfrac{\\pi}{2}\\,;\\,1\\right)$ et $\\left(\\pi\\,;\\,0\\right)$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -1.5 ; 1.5\ngrille: pi/2 ; 0.5\nf(x) = sin(x)   rouge\ntaille: moyenne\ndescription: Courbe de la fonction sinus entre −2π et 2π.\n```"
+				]
+			},
+			"hint": "Abscisse et ordonnée du point du cercle associé à $x$."
+		},
+		{
+			"statement": "À quoi ressemblent les courbes des fonctions cosinus et sinus ? Par quels points passent-elles en $0$, $\\dfrac{\\pi}{2}$ et $\\pi$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $M$ est le point du cercle trigonométrique associé à $x$ : $\\cos x$ est son **abscisse** et $\\sin x$ son **ordonnée**. On définit ainsi deux fonctions sur $\\mathbb{R}$ : $x\\mapsto\\cos x$ et $x\\mapsto\\sin x$.",
+					"Pour tout réel $x$ : $-1\\leqslant\\cos x\\leqslant1$, $-1\\leqslant\\sin x\\leqslant1$ et $\\cos^{2}x+\\sin^{2}x=1$.",
+					"Courbe de la fonction cosinus : elle passe par $\\left(0\\,;\\,1\\right)$, $\\left(\\dfrac{\\pi}{2}\\,;\\,0\\right)$ et $\\left(\\pi\\,;\\,-1\\right)$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -1.5 ; 1.5\ngrille: pi/2 ; 0.5\nf(x) = cos(x)   bleu\ntaille: moyenne\ndescription: Courbe de la fonction cosinus entre −2π et 2π.\n```",
+					"Courbe de la fonction sinus : elle passe par $\\left(0\\,;\\,0\\right)$, $\\left(\\dfrac{\\pi}{2}\\,;\\,1\\right)$ et $\\left(\\pi\\,;\\,0\\right)$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -1.5 ; 1.5\ngrille: pi/2 ; 0.5\nf(x) = sin(x)   rouge\ntaille: moyenne\ndescription: Courbe de la fonction sinus entre −2π et 2π.\n```"
+				]
+			},
+			"hint": "Lis $\\cos x$ et $\\sin x$ sur le cercle en $0$, $\\dfrac{\\pi}{2}$ et $\\pi$."
+		}
+	],
+	"testSpecs": []
+}

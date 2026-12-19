@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261215043844_questions_tcomp_densite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "845f312e-c5b7-47f9-a26e-9806a521fa3d",
+			"title": "Cours : la loi à densité (carte)",
+			"fichier": "w01-cours-carte-la-loi-a-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-308"]
+		},
+		{
+			"id": "2e344d57-eba3-4b3a-bd17-ab61416cd8eb",
+			"title": "Méthode : loi à densité, quelle démarche ?",
+			"fichier": "w02-methode-loi-a-densite-quelle-demarche.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-314"]
+		},
+		{
+			"id": "720d9824-67cd-4cbe-8d18-8f7ad1bd6d56",
+			"title": "Loi à densité : une probabilité par une intégrale",
+			"fichier": "w03-loi-a-densite-une-probabilite-par-une-integrale.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "densité et aire",
+			"points": ["TCOMP-315"]
+		},
+		{
+			"id": "f5635e02-6e69-40b8-a00e-235ca68e066e",
+			"title": "Cours : la fonction de répartition (carte)",
+			"fichier": "w04-cours-carte-la-fonction-de-repartition.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "fonction de répartition",
+			"points": ["TCOMP-309"]
+		},
+		{
+			"id": "e79af423-a711-4328-9481-94bdedaace17",
+			"title": "Cours : espérance et variance d'une loi à densité (carte)",
+			"fichier": "w05-cours-carte-esperance-et-variance-d-une-loi-a-densite.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-310"]
+		},
+		{
+			"id": "b2e17f9d-1dec-453e-9481-d4238ccf6c8e",
+			"title": "Cours : la loi uniforme sur [a ; b] (carte)",
+			"fichier": "w06-cours-carte-la-loi-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-311"]
+		},
+		{
+			"id": "46865530-787a-4fb4-8b43-9acd1e06d01b",
+			"title": "Cours : la loi uniforme sur [a ; b] (choix)",
+			"fichier": "w07-cours-la-loi-uniforme-choix.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-373"]
+		},
+		{
+			"id": "3d3327df-4f2c-4fca-869b-e7514705b61d",
+			"title": "Problème : temps d'attente et loi uniforme",
+			"fichier": "w08-probleme-temps-d-attente-et-loi-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme continue",
+			"points": ["TCOMP-372"]
+		},
+		{
+			"id": "aaf28d57-e13d-4aa5-92bd-06fea808625e",
+			"title": "Cours : la loi exponentielle (carte)",
+			"fichier": "w09-cours-carte-la-loi-exponentielle.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		},
+		{
+			"id": "b49baba0-ba41-4982-b385-39fdb75626e0",
+			"title": "Cours : la loi exponentielle (choix)",
+			"fichier": "w10-cours-la-loi-exponentielle-choix.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-376"]
+		},
+		{
+			"id": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
+			"title": "Problème : durée de vie et loi exponentielle",
+			"fichier": "w11-probleme-duree-de-vie-et-loi-exponentielle.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-375"]
+		},
+		{
+			"id": "48bbed24-eefe-42a6-8ec6-43719baf128b",
+			"title": "Simuler un lancer de dé avec random()",
+			"fichier": "w12-simuler-un-lancer-de-de-avec-random.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["TCOMP-317"]
+		},
+		{
+			"id": "727bbce8-e5ea-486b-b83c-03e019dd8549",
+			"title": "Simuler une loi exponentielle avec random()",
+			"fichier": "w13-simuler-une-loi-exponentielle-avec-random.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi exponentielle",
+			"points": ["TCOMP-312"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

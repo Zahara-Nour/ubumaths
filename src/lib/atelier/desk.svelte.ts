@@ -251,7 +251,15 @@ function fitSummary(functionName: string, fit: BivariateFit): string {
 }
 
 /** Les actions qui exigent des listes de NOMBRES (Q88) */
-const NUMERIC_ROOTS: ReadonlySet<string> = new Set(['stats', 'law', 'scatter', 'fit', 'simulate']);
+const NUMERIC_ROOTS: ReadonlySet<string> = new Set([
+	'stats',
+	'law',
+	'scatter',
+	'fit',
+	'simulate',
+	'histogram',
+	'dotplot'
+]);
 
 /** Les actions que la vue Calcul sait exécuter, et leur libellé dans l'historique. */
 const PANEL_ACTIONS: Readonly<Record<string, string>> = {
@@ -1350,6 +1358,16 @@ export class CalcDesk {
 		// Liste qualitative (Q88) : diagramme circulaire des modalités, effectifs
 		if (root === 'pie') {
 			this.atelier.toggleChart(name, null, 'circulaire');
+			return 'ok';
+		}
+		// Liste de nombres (lois-post-bac, L3b) : l'histogramme réglable, sous la liste
+		if (root === 'histogram') {
+			this.atelier.toggleChart(name, null, 'histogramme');
+			return 'ok';
+		}
+		// Le diagramme en points (L3c), sous la liste aussi
+		if (root === 'dotplot') {
+			this.atelier.toggleChart(name, null, 'points');
 			return 'ok';
 		}
 		if (root === 'counts') {

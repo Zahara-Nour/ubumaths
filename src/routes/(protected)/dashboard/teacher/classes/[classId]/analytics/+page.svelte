@@ -2,12 +2,12 @@
 	Page conteneur — Analytics prof.
 
 	Onglets :
-	  📘 Connaissances : Widgets A + B + C + D + E
+	  📘 Connaissances : Widgets A + E, taux de réussite, C (régularité),
+	                     puis « Détail par élève » (Widget B : un élève × une branche)
 	  🎯 Compétences  : Widgets F + G
+	  Surveillance    : signalements anti-fraude
 
-	Widgets B et D sont des drill-downs : sélectionnent un élève dans la grille
-	courante. Pour l'instant on les rend visibles par défaut sur le 1er élève
-	disponible — l'interaction "click sur cellule pour focus" sera V2.1.
+	Widget D (histogramme des notes) retiré. Description : docs/systeme/analytique-prof.md.
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
@@ -25,6 +25,10 @@
 	import StudentRetentionCurve from '#lib/components/teacher/analytics/StudentRetentionCurve.svelte';
 	import ClassCompetenceGrid from '#lib/components/teacher/analytics/ClassCompetenceGrid.svelte';
 	import TopObservablesToConsolidate from '#lib/components/teacher/analytics/TopObservablesToConsolidate.svelte';
+	import {
+		projectionName,
+		projectionNumbers
+	} from '#lib/components/teacher/analytics/projection-names.ts';
 	import AntiFraudFlagsList from '#lib/components/teacher/anti-fraud/AntiFraudFlagsList.svelte';
 	import AntiFraudFilters from '#lib/components/teacher/anti-fraud/AntiFraudFilters.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -44,13 +48,20 @@
 	// svelte-ignore state_referenced_locally
 	let selectedBranchId = $state<string>(data.branches[0]?.id ?? '');
 
-	const studentItems = $derived(data.students.map((s) => ({ value: s.id, label: s.display_name })));
+	// Mode projection : un même numéro pour un même élève dans tous les blocs (V298)
+	const numbers = $derived(projectionNumbers(data.students.map((s) => s.id)));
+	const studentItems = $derived(
+		data.students.map((s, idx) => ({
+			value: s.id,
+			label: anonymized ? projectionName(numbers, s.id, idx) : s.display_name
+		}))
+	);
 	const branchItems = $derived(data.branches.map((b) => ({ value: b.id, label: b.name })));
 	const selectedBranchName = $derived(
 		data.branches.find((b) => b.id === selectedBranchId)?.name ?? '?'
 	);
 	const selectedStudentName = $derived(
-		data.students.find((s) => s.id === selectedStudentId)?.display_name ?? '?'
+		studentItems.find((s) => s.value === selectedStudentId)?.label ?? '?'
 	);
 
 	function refresh() {
@@ -85,10 +96,13 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<!-- Export vers l'ENT : action de fin de trimestre, sa place est ici (là où
 				 vivent les données) plutôt que dans le menu principal. -->
-			<Button variant="outline" size="sm" href="/dashboard/teacher/competences/export">
-				<Download class="mr-2 h-4 w-4" />
-				Exporter les compétences
-			</Button>
+			<!-- Pas en projection : la page d'export affiche les vrais noms (V298) -->
+			{#if !anonymized}
+				<Button variant="outline" size="sm" href="/dashboard/teacher/competences/export">
+					<Download class="mr-2 h-4 w-4" />
+					Exporter les compétences
+				</Button>
+			{/if}
 			<Button
 				variant="outline"
 				size="sm"
@@ -130,11 +144,26 @@
 		</Tabs.List>
 
 		<Tabs.Content value="knowledge" class="space-y-6">
-			<ClassCurriculumPointGrid classId={data.classId} {anonymized} {refreshNonce} />
+			<ClassCurriculumPointGrid
+				classId={data.classId}
+				{anonymized}
+				projectionNumbers={numbers}
+				{refreshNonce}
+			/>
 
-			<TopCurriculumPointsToRemediate classId={data.classId} {refreshNonce} />
+			<TopCurriculumPointsToRemediate
+				classId={data.classId}
+				{anonymized}
+				projectionNumbers={numbers}
+				{refreshNonce}
+			/>
 			<ClassSuccessRates classId={data.classId} {refreshNonce} />
-			<ClassRegularityGrid classId={data.classId} {anonymized} {refreshNonce} />
+			<ClassRegularityGrid
+				classId={data.classId}
+				{anonymized}
+				projectionNumbers={numbers}
+				{refreshNonce}
+			/>
 
 			{#if data.students.length > 0}
 				<Card.Root>
@@ -173,9 +202,7 @@
 									<StudentRetentionCurve
 										classId={data.classId}
 										studentId={selectedStudentId}
-										studentName={anonymized
-											? `${lore.entities.student} sélectionné`
-											: selectedStudentName}
+										studentName={selectedStudentName}
 										branchId={selectedBranchId}
 										branchName={selectedBranchName}
 										{refreshNonce}
@@ -197,8 +224,18 @@
 		</Tabs.Content>
 
 		<Tabs.Content value="competence" class="space-y-6">
-			<ClassCompetenceGrid classId={data.classId} {anonymized} {refreshNonce} />
-			<TopObservablesToConsolidate classId={data.classId} {refreshNonce} />
+			<ClassCompetenceGrid
+				classId={data.classId}
+				{anonymized}
+				projectionNumbers={numbers}
+				{refreshNonce}
+			/>
+			<TopObservablesToConsolidate
+				classId={data.classId}
+				{anonymized}
+				projectionNumbers={numbers}
+				{refreshNonce}
+			/>
 		</Tabs.Content>
 
 		<Tabs.Content value="surveillance" class="space-y-6">
@@ -206,6 +243,7 @@
 			<AntiFraudFlagsList
 				classId={data.classId}
 				{anonymized}
+				projectionNumbers={numbers}
 				{refreshNonce}
 				{showResolved}
 				onResolved={refreshUnresolvedCount}

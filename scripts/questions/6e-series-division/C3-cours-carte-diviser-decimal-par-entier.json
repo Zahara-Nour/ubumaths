@@ -1,0 +1,47 @@
+{
+	"id": "9d8abf2a-b78d-4050-bb25-d098fd372e97",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Cours : diviser un nombre décimal par un nombre entier",
+	"description": "Carte de cours : virgule placée au quotient, zéros ajoutés pour continuer, vérification par une multiplication, quotients qui ne s'arrêtent pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment divise-t-on un nombre décimal par un nombre entier, par exemple $9.6\\div4$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On divise **comme pour les entiers** : $9\\div4=2$, reste $1$.",
+					"Quand on abaisse le chiffre des dixièmes, on **place la virgule au quotient** : $16$ dixièmes $\\div\\,4=4$ dixièmes, donc $9.6\\div4=\\textcolor{{{color:primary.0}}}{2.4}$.",
+					"Si le reste n'est pas nul, on **écrit des zéros** après la virgule ($7=7.0=7.00$) et on continue : $7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$.",
+					"On **vérifie** par une multiplication : $4\\times2.4=9.6$. Certains quotients ne s'arrêtent jamais ($10\\div3=3.333\\ldots$) : on en donne une valeur arrondie."
+				]
+			},
+			"hint": "Commence comme pour une division d'entiers."
+		},
+		{
+			"statement": "La division de $7$ par $4$ laisse un reste. Comment continuer ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On divise **comme pour les entiers** : $9\\div4=2$, reste $1$.",
+					"Quand on abaisse le chiffre des dixièmes, on **place la virgule au quotient** : $16$ dixièmes $\\div\\,4=4$ dixièmes, donc $9.6\\div4=\\textcolor{{{color:primary.0}}}{2.4}$.",
+					"Si le reste n'est pas nul, on **écrit des zéros** après la virgule ($7=7.0=7.00$) et on continue : $7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$.",
+					"On **vérifie** par une multiplication : $4\\times2.4=9.6$. Certains quotients ne s'arrêtent jamais ($10\\div3=3.333\\ldots$) : on en donne une valeur arrondie."
+				]
+			},
+			"hint": "Un zéro après la virgule ne change pas un nombre."
+		}
+	],
+	"testSpecs": []
+}

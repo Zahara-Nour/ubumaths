@@ -7,6 +7,9 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { goto } from '$app/navigation';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import LibraryFields from '#lib/constructions-library/LibraryFields.svelte';
+	import { libraryFieldsToBody } from '#lib/constructions-library/library.ts';
 
 	let EditorComponent = $state<Component | null>(null);
 
@@ -18,6 +21,9 @@
 	let title = $state('');
 	let description = $state('');
 	let isPublic = $state(false);
+	let grade = $state('');
+	let groupLabel = $state('');
+	let rank = $state<number | null | undefined>(null);
 	let isSaving = $state(false);
 	let script = $state(`# Nouvelle construction
 A = point(0, 0)
@@ -41,7 +47,8 @@ segment(A, B)
 					description: description.trim() || undefined,
 					format: 'dsl',
 					dsl_script: script,
-					is_public: isPublic
+					is_public: isPublic,
+					...libraryFieldsToBody({ grade, groupLabel, rank })
 				})
 			});
 
@@ -82,9 +89,10 @@ segment(A, B)
 		</div>
 	</div>
 
-	<div class="mb-4 flex items-center gap-2">
-		<input type="checkbox" id="public" bind:checked={isPublic} class="rounded" />
-		<Label for="public">Rendre publique</Label>
+	<LibraryFields bind:grade bind:groupLabel bind:rank />
+
+	<div class="mb-4">
+		<MyCheckbox bind:checked={isPublic} label="Rendre publique" />
 	</div>
 
 	<!-- Script editor -->

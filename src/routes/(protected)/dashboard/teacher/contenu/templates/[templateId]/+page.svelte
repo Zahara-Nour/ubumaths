@@ -17,7 +17,7 @@
 
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import type { PageData, ActionData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -38,6 +38,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import { ChapterAddDialogs, ChapterSectionsEditor } from '#lib/components/cours/teacher/index.ts';
+	import TemplatePointsCard from '#lib/components/cours/teacher/TemplatePointsCard.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		FileText,
@@ -45,6 +46,7 @@
 		BookOpen,
 		ClipboardList,
 		Layers,
+		Puzzle,
 		Upload,
 		Archive,
 		Trash2,
@@ -82,7 +84,8 @@
 		checklistItemCount: data.content.checklistItems.length,
 		exerciseCount: data.content.exercises.length,
 		worksheetCount: data.content.worksheets.length,
-		seriesCount: data.content.series.length
+		seriesCount: data.content.series.length,
+		blocklyCount: data.content.blockly.length
 	});
 
 	const classItems = $derived(
@@ -301,7 +304,7 @@
 				</div>
 			{/if}
 
-			<div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+			<div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
 				<div class="flex items-center gap-2">
 					<FileText class="h-5 w-5 text-muted-foreground" />
 					<div>
@@ -337,6 +340,13 @@
 						<p class="text-xs text-muted-foreground">Séries</p>
 					</div>
 				</div>
+				<div class="flex items-center gap-2">
+					<Puzzle class="h-5 w-5 text-muted-foreground" />
+					<div>
+						<p class="text-2xl font-bold">{contentCounts.blocklyCount}</p>
+						<p class="text-xs text-muted-foreground">Exercices Blocs</p>
+					</div>
+				</div>
 			</div>
 
 			<div class="space-y-1 border-t pt-4 text-sm text-muted-foreground">
@@ -355,6 +365,14 @@
 			</div>
 		</CardContent>
 	</Card>
+
+	<!-- Points du programme que le modèle traite (ADR 0055). -->
+	<TemplatePointsCard
+		templateId={data.template.id}
+		linkedPointIds={data.programme.linkedPointIds}
+		grades={data.programme.grades}
+		otherTemplatesByPoint={data.programme.otherTemplatesByPoint}
+	/>
 
 	<!-- Créer un chapitre lié -->
 	{#if data.template.status === 'published' && data.classes.length > 0}
@@ -394,6 +412,7 @@
 			checklistItems={data.content.checklistItems}
 			worksheets={data.worksheets}
 			chapterSeries={data.series}
+			chapterBlockly={data.blockly}
 			exerciseDetails={data.exerciseDetails}
 			onAdd={(kind, sectionId) => addDialogs?.ouvrirAjout(kind, sectionId)}
 			onEditChecklistItem={(item) => addDialogs?.modifierObjectif(item)}
@@ -411,6 +430,8 @@
 	takenExerciseIds={data.content.exercises.map((e) => e.exerciseId)}
 	takenWorksheetIds={data.content.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.content.series.map((s) => s.seriesId)}
+	availableBlockly={data.availableBlockly}
+	takenBlocklyIds={data.blockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
 

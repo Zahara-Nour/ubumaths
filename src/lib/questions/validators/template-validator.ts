@@ -284,13 +284,13 @@ function parametricPlacementErrors(
 	});
 }
 
-/** Énoncé avec un bloc ```operation à remplir (pas `cases: aucune`) */
+/** Énoncé avec un bloc ```operation à remplir (pas `cases: aucune` ni `cases: termes`) */
 function hasOperationToFill(statement: string): boolean {
 	// En retrait ou cité compris : le générateur dira qu'il doit être au premier niveau
 	const blocks = statement.split(/^\s*>?\s*```operation\s*$/m).slice(1);
 	return blocks.some((rest) => {
 		const body = rest.replace(/^\n/, '').split(/^\s*>?\s*```\s*$|^\s*$/m)[0] ?? '';
-		return !/^\s*cases\s*:\s*aucune\s*$/im.test(body);
+		return !/^\s*cases\s*:\s*(aucune|termes)\s*$/im.test(body);
 	});
 }
 

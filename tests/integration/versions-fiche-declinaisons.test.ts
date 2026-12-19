@@ -73,6 +73,8 @@ const MIGRATION_TETE = 'supabase/migrations/20261204155155_declinaisons_fiche_te
 /** L'ancien membre garde sa version (Q30), après VF013 : son rollback tout en premier, rejouée en dernier */
 const MIGRATION_ANCIEN_MEMBRE =
 	'supabase/migrations/20261204230956_versions_fiche_ancien_membre.sql';
+/** Groupes d'une distribution (ADR 0054), après Q30 : leurs clés visent `worksheet_tracks` */
+const MIGRATION_GROUPES = 'supabase/migrations/20261211125342_groupes_de_la_distribution.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -305,6 +307,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				  where not exists (select 1 from public.worksheets w where w.id = wa.worksheet_id)`
 			);
 			// Une fiche et une affectation d'avant les déclinaisons, faites après le rollback
+			await pg.query(extractRollback(MIGRATION_GROUPES));
 			await pg.query(extractRollback(MIGRATION_ANCIEN_MEMBRE));
 			await pg.query(extractRollback(MIGRATION_TETE));
 			await pg.query(extractRollback(MIGRATION_2B1));
@@ -330,6 +333,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			await pg.query(readFileSync(MIGRATION_2B1, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_TETE, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_ANCIEN_MEMBRE, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_GROUPES, 'utf-8'));
 			const principale = await un<{ id: string; name: string | null }>(
 				'select id, name from public.worksheet_tracks where worksheet_id = $1 and is_main',
 				[fiche.id]

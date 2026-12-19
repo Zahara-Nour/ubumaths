@@ -1,0 +1,180 @@
+{
+	"id": "f3dea9f3-51a2-46e3-8afa-008deb48c366",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes",
+		"point": "6-154"
+	},
+	"title": "Vrai ou faux : comparer des volumes",
+	"description": "Vrai ou faux : le plus haut n'est pas le plus grand, même nombre de cubes = même volume, compter les cubes, cubes de tailles différentes",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les cubes sont tous identiques. L'assemblage le plus haut a le plus grand volume.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{h}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{R}} / {{R}}\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "l",
+					"expression": "3..4"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:l==3|1 1 1|1 1 1 1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}A compte ${{h}}$ cubes ; B compte ${{eval:2*l}}$ cubes.",
+					"Le plus haut n'est pas le plus grand : on compare les volumes en comptant les cubes."
+				]
+			},
+			"hint": "Compte les cubes de chaque assemblage."
+		},
+		{
+			"statement": "Deux assemblages de $8$ cubes identiques ont le même volume, même s'ils n'ont pas la même forme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le volume, c'est la place occupée : $8$ cubes identiques occupent la même place, quelle que soit leur disposition."
+				]
+			},
+			"hint": "Si tu déplaces les cubes, la place qu'ils occupent change-t-elle ?"
+		},
+		{
+			"statement": "Pour comparer les volumes de deux assemblages de cubes identiques, on compte leurs cubes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque cube a le même volume : celui qui a le plus de cubes a le plus grand volume."
+				]
+			},
+			"hint": "Les cubes sont identiques : que suffit-il de comparer ?"
+		},
+		{
+			"statement": "$10$ gros cubes et $10$ petits cubes ont le même volume.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un gros cube occupe plus de place qu'un petit.",
+					"On ne compare en comptant les cubes que si les cubes sont **identiques**."
+				]
+			},
+			"hint": "Un gros cube et un petit cube occupent-ils la même place ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"l": "3",
+				"R": "1 1 1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"l": "3",
+				"R": "1 1 1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

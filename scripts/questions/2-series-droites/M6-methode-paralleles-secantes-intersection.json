@@ -1,0 +1,285 @@
+{
+	"id": "b1176362-b26b-4d9c-867a-f67217e05ef0",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Méthode : parallèles, sécantes, point d'intersection",
+	"description": "Choisir la démarche, sans calculer : comparer les pentes, déterminant des vecteurs directeurs (−b ; a), det(AB, CD), égaler les deux expressions puis calculer y, calculer un point non lisible (pièges : comparer les p, s'arrêter à x, vecteur (a ; c))",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $d$ et $d'$ sont données par leurs équations réduites. Pour savoir si elles sont parallèles, on compare :\n\n```choix\n- leurs pentes\n- leurs ordonnées à l'origine\n- leurs pentes et leurs ordonnées à l'origine, qui doivent être égales\n- les signes de leurs pentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parallèles si et seulement si $\\textcolor{{{color:primary.0}}}{\\text{même pente}}$ ; les ordonnées à l'origine disent seulement si elles sont confondues.",
+					"Des pentes de même signe peuvent être différentes : sécantes."
+				]
+			},
+			"hint": "Regarde sous quelle forme sont données les droites : équations réduites, cartésiennes, points ?"
+		},
+		{
+			"statement": "Les droites $d$ : $ax+by+c=0$ et $d'$ : $a'x+b'y+c'=0$ sont données. Pour savoir si elles sont parallèles, on calcule :\n\n```choix\n- le déterminant de leurs vecteurs directeurs $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$ et $\\begin{pmatrix}-b'\\\\a'\\end{pmatrix}$\n- le déterminant de $\\begin{pmatrix}a\\\\c\\end{pmatrix}$ et $\\begin{pmatrix}a'\\\\c'\\end{pmatrix}$\n- la différence $c-c'$\n- le produit $a\\times a'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parallèles si et seulement si les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$ : $(-b)a'-a(-b')=0$.",
+					"$c$ et $c'$ décalent la droite sans changer sa direction."
+				]
+			},
+			"hint": "Regarde sous quelle forme sont données les droites : équations réduites, cartésiennes, points ?"
+		},
+		{
+			"statement": "On a quatre points $A$, $B$, $C$, $D$. Pour savoir si $(AB)$ et $(CD)$ sont parallèles, on calcule :\n\n```choix\n- $\\det(\\overrightarrow{AB},\\overrightarrow{CD})$\n- $\\det(\\overrightarrow{AB},\\overrightarrow{AC})$\n- les longueurs $AB$ et $CD$\n- les coordonnées du milieu de $[AD]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ dirigent les deux droites : elles sont parallèles si et seulement si $\\textcolor{{{color:primary.0}}}{\\det(\\overrightarrow{AB},\\overrightarrow{CD})=0}$.",
+					"$\\det(\\overrightarrow{AB},\\overrightarrow{AC})$ teste l'alignement de $A$, $B$, $C$ ; des longueurs égales ne donnent pas la direction."
+				]
+			},
+			"hint": "Regarde sous quelle forme sont données les droites : équations réduites, cartésiennes, points ?"
+		},
+		{
+			"statement": "Pour trouver le point d'intersection des droites $y=2x-1$ et $y=-x+5$, on :\n\n```choix\n- résout $2x-1=-x+5$, puis calcule $y$ avec l'une des équations\n- résout $2x-1=-x+5$ ; la solution $x=2$ est le point d'intersection\n- résout $2x-1=0$ et $-x+5=0$\n- compare les ordonnées à l'origine $-1$ et $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $I$ est sur les deux droites : $\\textcolor{{{color:primary.0}}}{2x-1=-x+5}$ donne $x_I=2$, puis $y_I=2\\times 2-1=3$, donc $I(2\\,;3)$.",
+					"$x=2$ n'est que l'abscisse de $I$ ; $2x-1=0$ donne où la droite coupe l'axe des abscisses."
+				]
+			},
+			"hint": "Regarde sous quelle forme sont données les droites : équations réduites, cartésiennes, points ?"
+		},
+		{
+			"statement": "Deux droites tracées se coupent en un point qui ne tombe pas sur un nœud du quadrillage. Pour ses coordonnées exactes, on :\n\n```choix\n- lit les équations réduites des deux droites, puis résout le système par le calcul\n- lit les coordonnées sur le graphique en arrondissant\n- prend le nœud du quadrillage le plus proche\n- ne peut pas les trouver\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La lecture ne donne qu'une valeur approchée. On lit la pente et l'ordonnée à l'origine de chaque droite, puis on $\\textcolor{{{color:primary.0}}}{\\text{calcule}}$ le point d'intersection."
+				]
+			},
+			"hint": "Regarde sous quelle forme sont données les droites : équations réduites, cartésiennes, points ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "pentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées à l'origine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout égal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "det des vecteurs directeurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : avec c",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c − c'",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "det(AB, CD)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : det(AB, AC)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "égaler, puis y",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x seul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racines",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées à l'origine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "calculer par les équations",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nœud voisin",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

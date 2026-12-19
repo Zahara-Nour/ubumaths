@@ -1,0 +1,159 @@
+{
+	"id": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-035"
+	},
+	"title": "Cours : vrai ou faux sur la stabilisation des fréquences",
+	"description": "Vrai ou faux : fluctuation sur peu de lancers, stabilisation, fréquence ≠ probabilité, estimer une probabilité",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur $10$ lancers d'une pièce équilibrée, on obtient forcément $5$ fois Pile.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur peu de lancers, la fréquence **fluctue** : on peut obtenir $3$, $6$ ou $7$ fois Pile.",
+					"La probabilité $\\dfrac{1}{2}$ ne dit rien de sûr sur $10$ lancers."
+				]
+			},
+			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."
+		},
+		{
+			"statement": "En général, plus on répète une expérience, plus la fréquence d'une issue est proche de sa probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la **stabilisation** des fréquences : sur un grand nombre de répétitions, la fréquence se rapproche de la probabilité."
+				]
+			},
+			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."
+		},
+		{
+			"statement": "La fréquence de Pile obtenue sur $10\\,000$ lancers d'une pièce équilibrée est égale à $0{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle en est **proche** (par exemple $0{,}497$), mais pas forcément égale.",
+					"Une fréquence est une estimation de la probabilité."
+				]
+			},
+			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."
+		},
+		{
+			"statement": "Pour estimer la probabilité qu'une punaise tombe pointe en haut, on peut la lancer un grand nombre de fois.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne sait pas calculer cette probabilité : la fréquence observée sur un grand nombre de lancers en donne une **estimation**."
+				]
+			},
+			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

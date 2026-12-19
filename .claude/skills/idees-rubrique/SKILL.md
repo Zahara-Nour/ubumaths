@@ -85,7 +85,7 @@ ignoré par git ; depuis un worktree, on y accède par ce chemin absolu.
 - **Hors programme** : la fiche est gardée, le modèle est rangé **sans point**, si David le veut.
   Pour le Seconde, il l'a voulu le 2026-11-20.
 - Un outil manque ? Le proposer, et l'ajouter à `docs/wip/outils-manquants.md` (jamais une liste à
-  part).
+  part). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 - **Question d'accès** de la migration (en général : personne, on range des modèles).
 - Une question sans réponse n'est pas tranchée. Tout consigner dans le journal.
 
@@ -115,6 +115,11 @@ avant la migration de rangement :
 
 Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lots-de-modeles`).
 
+- **Énoncés au plus court** (règles du 2026-12-15, [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md)) :
+  la phrase à trou remplace la question ; consigne courte à l'impératif avec un point, prise dans la liste
+  fermée des consignes communes et mise en `exerciseInstruction`, l'énoncé ne gardant que la formule
+  (`$$3+5=?$$`) ; équations : `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde. Vaut
+  aussi pour les variations ajoutées à un modèle publié.
 - **Modèles neufs** : script `docs/wip/questions/<sujet>-<x>.py` → `scripts/questions/<sujet>-<x>/`.
   Chaque modèle et chaque variation ajoutée a ses **`testSpecs`** : des réponses justes sous
   plusieurs écritures (acceptées) **et** les erreurs typiques des élèves (refusées), comme dans

@@ -772,9 +772,9 @@ test.describe('#2914 — gras dans une cellule de tableau', () => {
 });
 
 // Chat d'élève : un message d'un tableau avec `**mot**` (rendu restreint). Le message est posé dans une
-// conversation de classe VIDE du seed, avec `eleve10` ajouté comme participant ; message et participation
+// conversation de classe VIDE (« Czar verifs », posée par les vérifications ; l'ancienne « 1SPE ZZ » a disparu au db:neuf du 2026-12-14), avec `eleve10` ajouté comme participant ; message et participation
 // sont retirés en fin de test, et la conversation retrouve sa ligne d'avant.
-const CHAT_CONVERSATION = '0d5a9f41-a55c-44d2-9000-56c1a65d55fe';
+const CHAT_CONVERSATION = '84fbc7fd-491d-4968-855b-0800262d0b7a';
 const ELEVE10_ID = '5eed0000-0000-4000-8000-000000000010';
 
 const cell = (text: string, bold = false) => ({
@@ -891,7 +891,7 @@ test.describe('#2914 — chat élève : tableau avec du gras et un lien tapé', 
 
 		await signIn(page, STUDENT);
 		await gotoSettled(page, '/dashboard/chat');
-		await page.getByRole('button', { name: /1SPE ZZ - Chat de classe/ }).click();
+		await page.getByRole('button', { name: /Czar verifs - Chat de classe/ }).click();
 		const table = page.locator('table').filter({ hasText: 'Brumeval' }).first();
 		await expect(table).toBeVisible({ timeout: 30_000 });
 		const strong = table.locator('td strong, td b').filter({ hasText: 'Brumeval' });

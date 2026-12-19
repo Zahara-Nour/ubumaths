@@ -1,0 +1,34 @@
+{
+	"id": "161459c7-2ddd-4f5d-8534-0e9b245f6285",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-157"
+	},
+	"title": "Cours : horaire et durée",
+	"description": "Carte de cours : horaire et durée ; fin = début + durée, durée = fin − début, début = fin − durée ; compter par bonds ; après minuit",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle différence entre un horaire et une durée ? Un train part à $9~\\unit{h}~40$ et arrive à $11~\\unit{h}~15$ : comment trouver la durée du trajet ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **horaire** dit *quand* : le train part à $9~\\unit{h}~40$. Une **durée** dit *combien de temps* : le trajet dure $1~\\unit{h}~35~\\unit{min}$.",
+					"$$\\begin{align} \\text{fin} &= \\text{début} + \\text{durée} \\\\ \\text{durée} &= \\text{fin} - \\text{début} \\\\ \\text{début} &= \\text{fin} - \\text{durée} \\end{align}$$",
+					"Pour une durée, on peut compter **par bonds** jusqu'à l'heure pile : de $9~\\unit{h}~40$ à $10~\\unit{h}$, $20~\\unit{min}$ ; de $10~\\unit{h}$ à $11~\\unit{h}$, $1~\\unit{h}$ ; de $11~\\unit{h}$ à $11~\\unit{h}~15$, $15~\\unit{min}$ : en tout $1~\\unit{h}~35~\\unit{min}$.",
+					"Après minuit, on repart de $0~\\unit{h}$ : de $23~\\unit{h}$ à $1~\\unit{h}$, il s'écoule $2~\\unit{h}$."
+				]
+			},
+			"hint": "Un horaire se lit sur une horloge ; une durée se mesure avec un chronomètre."
+		}
+	],
+	"testSpecs": []
+}

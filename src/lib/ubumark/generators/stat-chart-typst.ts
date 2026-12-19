@@ -1118,6 +1118,9 @@ function figureTypst(scene: StatChartScene, size: CourbeSize): string {
 			return scatterTypst(scene, size);
 		case 'boite-a-moustaches':
 			return boxPlotTypst(scene, size);
+		case 'intervalles':
+			// Seulement sous une ligne de l'Atelier (L2h), jamais dans un document : sa phrase
+			return `#align(center, text(size: 8pt, style: "italic")${textContent(scene.reading)})`;
 	}
 }
 

@@ -1066,11 +1066,11 @@ export function pickStudentAssignment<T extends AssignmentTarget>(
 /**
  * Check if a student can access an exercise
  *
- * Returns true if:
- * - Student has a direct assignment
- * - Student is in a class with an assignment
- * - Exercise has a public assignment
- * - Exercise is marked as public (is_public = true)
+ * Vrai si :
+ * - une assignation active posée par l'AUTEUR de l'exercice vise l'élève ;
+ * - ou une telle assignation vise une classe dont il est membre actif ;
+ * - ou l'exercice est public (is_public = true).
+ * Une assignation « public » n'ouvre rien (écart L163, 2026-12-13).
  *
  * Uses the student_has_exercise_access() database function.
  *
@@ -1094,16 +1094,28 @@ export async function studentHasAccess(
 	exerciseId: string,
 	studentId: string
 ): Promise<boolean> {
+	try {
+		return await readStudentExerciseAccess(supabase, exerciseId, studentId);
+	} catch (cause) {
+		logger.error('Error checking exercise access:', cause);
+		return false;
+	}
+}
+
+/**
+ * Même question que `studentHasAccess`, mais une panne LÈVE au lieu de répondre « non » :
+ * pour l'appelant qui doit distinguer « pas ouvert » de « illisible » (mon-travail PR 8).
+ */
+export async function readStudentExerciseAccess(
+	supabase: TypedSupabaseClient,
+	exerciseId: string,
+	studentId: string
+): Promise<boolean> {
 	const { data, error } = await callExerciseAccess(supabase, {
 		p_exercise_id: exerciseId,
 		p_student_id: studentId
 	});
-
-	if (error) {
-		logger.error('Error checking exercise access:', error);
-		return false;
-	}
-
+	if (error) throw new Error(String(error?.message ?? error));
 	return data === true;
 }
 

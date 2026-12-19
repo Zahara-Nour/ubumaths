@@ -1,0 +1,47 @@
+{
+	"id": "c65d8590-caea-4a3d-b3b2-49c4769d32b9",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TSPE-547"
+	},
+	"title": "Cours : valeurs, symétrie et relation de Pascal des coefficients binomiaux",
+	"description": "Carte de cours : n parmi 0, 1, 2, symétrie, relation et triangle de Pascal",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que valent $\\dbinom{n}{0}$, $\\dbinom{n}{1}$ et $\\dbinom{n}{2}$ ? Énonce la symétrie et la relation de Pascal.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dbinom{n}{0}=\\dbinom{n}{n}=1$, $\\quad\\dbinom{n}{1}=n$, $\\quad\\dbinom{n}{2}=\\dfrac{n(n-1)}{2}$.",
+					"**Symétrie** : $\\dbinom{n}{k}=\\dbinom{n}{n-k}$.",
+					"**Relation de Pascal** : $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$.",
+					"**Triangle de Pascal** : la ligne $n$ donne $\\dbinom{n}{0},\\ldots,\\dbinom{n}{n}$ ; chaque case est la somme de la case au-dessus et de celle au-dessus à gauche. Lignes $0$ à $4$ : $1$ ; $1\\ 1$ ; $1\\ 2\\ 1$ ; $1\\ 3\\ 3\\ 1$ ; $1\\ 4\\ 6\\ 4\\ 1$."
+				]
+			},
+			"hint": "Combien de parties à $0$, $1$ ou $2$ éléments ? Choisir ce qu'on prend, c'est choisir ce qu'on laisse."
+		},
+		{
+			"statement": "Comment construit-on le triangle de Pascal ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dbinom{n}{0}=\\dbinom{n}{n}=1$, $\\quad\\dbinom{n}{1}=n$, $\\quad\\dbinom{n}{2}=\\dfrac{n(n-1)}{2}$.",
+					"**Symétrie** : $\\dbinom{n}{k}=\\dbinom{n}{n-k}$.",
+					"**Relation de Pascal** : $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$.",
+					"**Triangle de Pascal** : la ligne $n$ donne $\\dbinom{n}{0},\\ldots,\\dbinom{n}{n}$ ; chaque case est la somme de la case au-dessus et de celle au-dessus à gauche. Lignes $0$ à $4$ : $1$ ; $1\\ 1$ ; $1\\ 2\\ 1$ ; $1\\ 3\\ 3\\ 1$ ; $1\\ 4\\ 6\\ 4\\ 1$."
+				]
+			},
+			"hint": "Chaque case se calcule avec deux cases de la ligne du dessus."
+		}
+	],
+	"testSpecs": []
+}

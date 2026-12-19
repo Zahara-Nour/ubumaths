@@ -1,0 +1,195 @@
+{
+	"id": "ad9b0dc4-2ed5-40fc-b648-2afc3502ec49",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > produit",
+		"point": "4-001"
+	},
+	"title": "Cours : signe d'un produit de relatifs, vrai ou faux",
+	"description": "Vrai ou faux : produit de deux négatifs, (−a) × b = a × (−b), trois facteurs négatifs, (−1) × a opposé de a",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le produit de deux nombres négatifs est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux nombres de même signe ont un produit **positif** : $(-2) \\times (-5) = 10$."
+				]
+			},
+			"hint": "Essaie avec $(-2) \\times (-5)$."
+		},
+		{
+			"statement": "$(-{{a}}) \\times {{b}} = {{a}} \\times (-{{b}})$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans les deux produits, un seul facteur est négatif : les deux sont négatifs.",
+					"Les distances à zéro sont les mêmes : $(-{{a}}) \\times {{b}} = {{a}} \\times (-{{b}}) = -{{eval:a*b}}$."
+				]
+			},
+			"hint": "Calcule chaque membre : d'abord son signe, puis sa distance à zéro."
+		},
+		{
+			"statement": "Le produit $(-{{a}}) \\times (-{{b}}) \\times (-{{c}})$ est un nombre positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il y a **trois** facteurs négatifs : un nombre impair, donc le produit est **négatif**.",
+					"$(-{{a}}) \\times (-{{b}}) \\times (-{{c}}) = -{{eval:a*b*c}}$"
+				]
+			},
+			"hint": "Compte les facteurs négatifs."
+		},
+		{
+			"statement": "Pour tout nombre $a$, le produit $(-1) \\times a$ est l'opposé de $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par $-1$ change le signe et garde la distance à zéro : $(-1) \\times 7 = -7$ et $(-1) \\times (-7) = 7$."
+				]
+			},
+			"hint": "Essaie avec $a = 7$, puis avec $a = -7$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

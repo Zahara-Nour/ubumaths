@@ -64,7 +64,7 @@ import {
 	approximationNode,
 	isFloatWriting
 } from '#lib/mathAST/cli/approximation.ts';
-import { simplify } from '#lib/mathAST/simplify/simplify.ts';
+import { reducedUnderCondition } from '#lib/mathAST/pedagogical-simplify/reduced.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
@@ -99,6 +99,9 @@ import {
 import { crossCommand } from '#lib/atelier/cross.ts';
 import { compareCommand } from '#lib/atelier/compare.ts';
 import { testCommand } from '#lib/atelier/test-command.ts';
+import { confidenceCommand } from '#lib/atelier/confidence-command.ts';
+import { classesCommand } from '#lib/atelier/classes-command.ts';
+import { centerCommand, drawCommand } from '#lib/atelier/center-draw.ts';
 import {
 	LAW_COMMAND_NAMES,
 	lawHeadSentence,
@@ -113,7 +116,12 @@ import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
 import { lawCallsIn } from '#lib/mathAST/cli/core/law-calls.ts';
 import { combinationRefusal, readSumLine } from '#lib/ubumark/utils/law-sum.ts';
 import { filterCommand } from '#lib/atelier/filter.ts';
-import type { LawScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type {
+	LawScene,
+	ScatterScene,
+	StatChartScene
+} from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { scatterDragScene } from '#lib/atelier/scatter-drag.ts';
 import { solveSteps, type SolvedSteps } from '#lib/atelier/solve-steps.ts';
 import {
 	readNaturalQuantities,
@@ -181,6 +189,7 @@ import { variationsRendering } from '#lib/atelier/variations-steps.ts';
 import { simplifySteps } from '#lib/atelier/simplify-steps.ts';
 import { factorSteps } from '#lib/atelier/factor-steps.ts';
 import { writtenKeepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
+import { numberCalculationRemark } from '#lib/mathAST/pedagogical-simplify/number-calculation.ts';
 import { guardedAnswer, literalGuarded, type DomainFacts } from '#lib/atelier/domain-guard.ts';
 import {
 	conditionsLeft,
@@ -1291,6 +1300,16 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	// Test d'hypothèse (lois-post-bac, L2b) : lit H₁ et des NOMS de listes ; du texte
 	// seul, servi aussi sans écran (`pnpm math`)
 	test: (atelier, argument) => testCommand(atelier, argument),
+	// Intervalle de confiance (lois-post-bac, L2g) : du texte seul, comme `.test` ; cent
+	// intervalles tirés à graine et dessinés (L2h), comme `.échantillons`
+	confidence: (atelier, argument, seed) => confidenceCommand(atelier, argument, seed),
+	// Regrouper en classes (lois-post-bac, L3b) : lit un NOM de liste ; le tableau en
+	// texte, servi aussi sans écran (`pnpm math`), l'histogramme dessous
+	classes: (atelier, argument) => classesCommand(atelier, argument),
+	// Centrer-réduire, tirer dans une liste (lois-post-bac, L3h) : lisent un NOM de
+	// liste et en créent une ; servies aussi sans écran (`pnpm math`), la liste écrite
+	center: (atelier, argument) => centerCommand(atelier, argument),
+	draw: (atelier, argument, seed) => drawCommand(atelier, argument, seed),
 	// Loi binomiale (Q142) : la scène du bloc ```loi, sans liste créée
 	binomial: lawLine('binomial'),
 	// Lois de maths complémentaires (manche 13, PR c) : même chemin que `.binomiale`
@@ -1305,6 +1324,12 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	poisson: lawLine('poisson'),
 	student: lawLine('student'),
 	chisquared: lawLine('chisquared'),
+	// Lot 4 (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) ; même chemin
+	fisher: lawLine('fisher'),
+	gamma: lawLine('gamma'),
+	beta: lawLine('beta'),
+	// L4b-H : H(N ; K ; n) ; même chemin
+	hypergeometric: lawLine('hypergeometric'),
 	// `.approcher X par N` (L1d) : la loi retenue de X, approchée ; même chemin
 	approximate: lawLine('approximate'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;
@@ -2035,12 +2060,10 @@ function runEngineCommand(
 	// sien, avant les étapes — les valeurs posées sont celles du même moteur
 	// De même pour une intégrale bornée qui dépend du paramètre sans le dire
 	// (`1/x de 1 à a` → ln|a|, faux si a ⩽ 0 ; `1/(x-a) de 0 à 1` ; `x^a de 0 à 1`),
-	// refusée par le registre depuis la PR `.intégrer` (`integral-parameters.ts`)
-	if (
-		(name === 'solve' || name === 'integrate') &&
-		!result.success &&
-		result.error?.code === PARAMETER_DEPENDS
-	) {
+	// refusée par le registre depuis la PR `.intégrer` (`integral-parameters.ts`).
+	// Toute commande dit ce refus (V253, V268) : `.asymptotes a/x`, `.tangente a x^2
+	// en 1` répondaient « Je n'ai pas su lire » (David, 2026-12-18)
+	if (!result.success && result.error?.code === PARAMETER_DEPENDS) {
 		return { kind: 'refus', message: result.error.message, ...notesOf(letterNote) };
 	}
 	// `fromCommand` : pour une commande, `result.ast` porte l'ENTRÉE. Le rendre
@@ -2161,7 +2184,9 @@ function runEngineCommand(
 			result.success && result.answer !== undefined
 				? degreeSignWritten(displayUnitsInLatex(result.answer))
 				: undefined;
-		const simplified = simplifySteps(argument);
+		// L'argument est en langue interne (`readTypedPart` : `binom(10;2)` → `binom(10,2)`) :
+		// relu en saisie d'élève, `10,2` devenait 10,2 (revue de l'outil 122)
+		const simplified = simplifySteps(argument, 'url');
 		if (simplified !== null) {
 			return {
 				kind: 'commande',
@@ -2174,20 +2199,24 @@ function runEngineCommand(
 			};
 		}
 		// Rien à simplifier pour le moteur pédagogique (`2(x+3)`, `ln(x) − ln(x)`) :
-		// le registre a gardé le domaine ; le bouton montre le calcul du moteur
+		// le registre a gardé le domaine ; le bouton montre l'expression réduite
+		// puis simplifiée sous condition, comme le registre (`simplifyWithCondition`)
 		if (answer !== undefined) {
-			const typed = astOf(argument, 'text');
+			const typed = astOf(argument, 'url');
 			const guarded =
 				typed === null
 					? undefined
-					: guardedAnswer(writtenKeepingDomain(typed), simplify(typed).result);
+					: guardedAnswer(writtenKeepingDomain(typed), reducedUnderCondition(typed));
+			// `arcsin(2)`, `(1,5)!` restent écrits : la note dit pourquoi (outil 122)
+			const remark = typed === null ? null : numberCalculationRemark(typed);
 			return {
 				kind: 'commande',
 				input,
 				output: rendered.text,
 				// `cos(20°)`, gardé en degrés depuis que `.simplifier` les lit lui-même
 				latex: answer,
-				...(guarded?.alternative !== undefined && { alternative: guarded.alternative })
+				...(guarded?.alternative !== undefined && { alternative: guarded.alternative }),
+				...(remark !== null && { note: remark })
 			};
 		}
 	}
@@ -2485,13 +2514,41 @@ function runEngineCommand(
 		};
 	}
 
+	// `.ajustement` (lois-post-bac, L3e) : le nuage aux points qu'on déplace, sous la
+	// ligne, à l'écran seulement — `pnpm math` garde le texte
+	const cloud =
+		name === 'linreg' && result.success && session.atelier.screen !== undefined
+			? cloudChart(session.atelier, typedArgument, result.cloud)
+			: null;
 	return {
 		kind: 'commande',
 		input,
 		output: rendered.text,
 		...(rendered.latex && { latex: rendered.latex }),
+		...(cloud !== null && { chart: cloud }),
 		...noted
 	};
+}
+
+/**
+ * Le dessin du nuage de `.ajustement` (L3e), ou null : un changement de variable,
+ * plus de 50 points. Les axes portent les noms des listes de `.ajustement L : M`.
+ */
+function cloudChart(
+	atelier: CalcHolder,
+	typedArgument: string,
+	cloud: ReplExecutionResult['cloud']
+): ScatterScene | null {
+	if (cloud === undefined) return null;
+	const sides = /^\s*([^\s:;]+)\s*:\s*([^\s:;]+)\s*(?:$|;|\s(?:en|pour)\s)/i.exec(typedArgument);
+	const listName = (name: string | undefined) =>
+		name !== undefined && atelier.get(name)?.kind === 'list' ? name : undefined;
+	const x = listName(sides?.[1]);
+	const y = listName(sides?.[2]);
+	return scatterDragScene(cloud, {
+		...(x !== undefined && { x }),
+		...(y !== undefined && { y })
+	});
 }
 
 /**
@@ -2837,8 +2894,9 @@ function withHypotheses(
 		...rest,
 		latex: facts.answer,
 		// Le texte de la ligne (historique, export) suit la réponse affichée :
-		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`
-		...(rest.kind === 'commande' && { output: toCustom(facts.ast) }),
+		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`, et une
+		// ligne de calcul aussi : `x/x avec x ≠ 0` écrivait `x/x` sous `1` (L179)
+		output: toCustom(facts.ast),
 		...(alternative.steps !== undefined && { steps: alternative.steps }),
 		...(alternative.summary !== undefined && { summary: alternative.summary }),
 		...(rest.kind === 'calcul' && { ast: facts.ast })
@@ -3542,7 +3600,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	const guarded = literalKeepingDomain(expanded, result, rendered.ast);
 	const shownLatex = guarded === null ? rendered.latex : toLatex(guarded.shown);
 	const latex = shownLatex ? approximatedLatex(result, shownLatex) : undefined;
-	const steps = typedCalculationSteps(input, input, result, latex);
+	const steps = typedCalculationSteps(input, result, latex);
 	const kept = guarded?.shown ?? result.quantityAst ?? rendered.ast ?? result.ast;
 	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — le registre
 	// le dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
@@ -3609,11 +3667,10 @@ function fullDecimalOf(result: ReplExecutionResult): {
  */
 function typedCalculationSteps(
 	input: string,
-	computed: string,
 	result: ReplExecutionResult,
 	latex: string | undefined
 ): readonly RenderedStep[] | null {
-	if (computed !== input || !result.success || latex === undefined) return null;
+	if (!result.success || latex === undefined) return null;
 	if (result.quantityAst !== undefined || result.exactTooLong !== undefined) return null;
 	if (result.ast === undefined) return null;
 	return calculationSteps(decimalCommaInput(input), result.ast, latex);

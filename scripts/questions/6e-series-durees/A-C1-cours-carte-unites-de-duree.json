@@ -1,0 +1,35 @@
+{
+	"id": "cd620343-4bc1-4acd-b008-3ddb1ba178fd",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > conversions",
+		"point": "6-159"
+	},
+	"title": "Cours : les unités de durée",
+	"description": "Carte de cours : min, h, jour, semaine, année (bissextile), siècle, millénaire ; quart, demie et trois quarts d'heure ; on compte par 60",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Combien de secondes dans une minute ? De minutes dans une heure ? D'heures dans un jour ? De jours dans une année ? D'années dans un siècle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$1~\\unit{min} = 60~\\unit{s}$ ; $1~\\unit{h} = 60~\\unit{min}$ ; $1~\\text{jour} = 24~\\unit{h}$ ; $1~\\text{semaine} = 7~\\text{jours}$.",
+					"Une année compte $365$ jours ; une année **bissextile**, qui revient tous les $4$ ans, en compte $366$.",
+					"$1~\\text{siècle} = 100~\\text{ans}$ ; $1~\\text{millénaire} = 1\\,000~\\text{ans}$.",
+					"Un quart d'heure, c'est $15~\\unit{min}$ ; une demi-heure, $30~\\unit{min}$ ; trois quarts d'heure, $45~\\unit{min}$.",
+					"Les heures, les minutes et les secondes se comptent **par $60$**, jamais par $100$."
+				]
+			},
+			"hint": "Pense à une horloge, puis à un calendrier."
+		}
+	],
+	"testSpecs": []
+}

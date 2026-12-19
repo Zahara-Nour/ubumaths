@@ -1,0 +1,45 @@
+{
+	"id": "353b4748-c1a3-43a7-8578-c63a831a3f33",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TCOMP-226"
+	},
+	"title": "Cours : propriétés algébriques du logarithme (carte)",
+	"description": "Carte de cours : ln(ab) = ln a + ln b, ln(1/a), ln(a/b), ln(aⁿ), ln √a ; ln(a + b) ≠ ln a + ln b",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est l'équation fonctionnelle du logarithme ? Quelles en sont les conséquences ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tous réels $a>0$ et $b>0$ : $\\ln(ab)=\\ln a+\\ln b$ (**équation fonctionnelle**).",
+					"Conséquences : $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$ ; $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$ ; $\\ln\\left(a^{n}\\right)=n\\ln a$ ($n$ entier) ; $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$.",
+					"Attention : $\\ln(a+b)$ n'est **pas** $\\ln a+\\ln b$ (par exemple $\\ln 2=\\ln(1+1)$, mais $\\ln 1+\\ln 1=0$)."
+				]
+			},
+			"hint": "Le logarithme transforme les produits en sommes."
+		},
+		{
+			"statement": "Comment écrire $\\ln\\left(\\dfrac{a}{b}\\right)$, $\\ln\\left(a^{n}\\right)$ et $\\ln\\sqrt{a}$ ? Et $\\ln(a+b)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tous réels $a>0$ et $b>0$ : $\\ln(ab)=\\ln a+\\ln b$ (**équation fonctionnelle**).",
+					"Conséquences : $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$ ; $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$ ; $\\ln\\left(a^{n}\\right)=n\\ln a$ ($n$ entier) ; $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$.",
+					"Attention : $\\ln(a+b)$ n'est **pas** $\\ln a+\\ln b$ (par exemple $\\ln 2=\\ln(1+1)$, mais $\\ln 1+\\ln 1=0$)."
+				]
+			},
+			"hint": "Produit → somme, quotient → différence, puissance → multiplication."
+		}
+	],
+	"testSpecs": []
+}

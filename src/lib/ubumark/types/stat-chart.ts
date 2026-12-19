@@ -19,6 +19,7 @@ import type { CourbeColor, CourbeSize } from './courbe';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 import type { LawIndicator } from '#lib/statistics/format.ts';
 import type { VariableChange } from '#lib/statistics/variable-change.ts';
+import type { TwoParameterFamily } from '#lib/statistics/two-parameter-densities.ts';
 
 // ============================================================================
 // VALEURS
@@ -232,7 +233,12 @@ export interface LawData {
 			/** `T ~ T(ν)`, loi de Student, ν réel > 0 (L1b, Q-L1-2) */
 			| { family: 'student'; nu: string }
 			/** `K ~ χ²(ν)`, loi du khi-deux, ν réel > 0 (L1b) */
-			| { family: 'chi-squared'; nu: string };
+			| { family: 'chi-squared'; nu: string }
+			/**
+			 * `F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)`, `Y ~ Bêta(a ; b)` (L4b) : `first`
+			 * (d₁, k, a) et `second` (d₂, λ, b), réels > 0
+			 */
+			| { family: TwoParameterFamily; first: string; second: string };
 		places: number;
 		queries: DensityQuery[];
 		/** `diagramme: oui` : la courbe de densité */
@@ -241,6 +247,22 @@ export interface LawData {
 		area: DensityQuery | null;
 		/** `répartition: oui` : la fonction de répartition F */
 		cdf: boolean;
+	} | null;
+	/**
+	 * Loi hypergéométrique (`X ~ H(N ; K ; n)`, chantier lois-post-bac, L4b-H) :
+	 * valeurs de max(0, n − (N − K)) à min(n, K), probabilités exactes ; sinon
+	 * null ou absente
+	 */
+	hypergeometric?: {
+		/** N, la taille de la population */
+		population: number;
+		/** K, le nombre de succès dans la population */
+		successes: number;
+		/** n, le nombre de tirages sans remise */
+		draws: number;
+		places: number;
+		queries: QueryInterval[];
+		chart: boolean;
 	} | null;
 	/** Loi uniforme discrète (`X ~ U(a ; b)`, manche 13) : valeurs a à b ; sinon null */
 	uniform: {
@@ -295,12 +317,17 @@ export interface LawApproximation {
 	law:
 		| { family: 'normal'; mu: string; variance: string }
 		| { family: 'poisson'; lambda: string }
+		/** `approximation: B` d'une loi hypergéométrique (L4b-H) : B(n ; K/N) */
+		| { family: 'binomial'; n: number; p: string }
 		| { family: 'student'; nu: string }
 		| { family: 'chi-squared'; nu: string };
 	/** Sa variable (`.approcher T par Z`), sinon null */
 	variable: string | null;
-	/** Paramètres choisis : même espérance et même variance (N), même espérance (P) ; null : écrits */
-	chosen: 'moments' | 'expectation' | null;
+	/**
+	 * Paramètres choisis : même espérance et même variance (N), même espérance
+	 * (P), les mêmes tirages avec remise (B, L4b-H) ; null : écrits
+	 */
+	chosen: 'moments' | 'expectation' | 'with-replacement' | null;
 	/** `diagramme: oui` : les deux lois superposées */
 	drawn: boolean;
 }

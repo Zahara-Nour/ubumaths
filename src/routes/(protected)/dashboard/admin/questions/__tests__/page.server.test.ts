@@ -106,7 +106,7 @@ function fakeQuery(table: Row[]) {
 			return builder;
 		},
 		// Recherche : `title.ilike.*terme*,and(id.gte.<uuid>,id.lte.<uuid>)` (terme hexadécimal)
-		// `or('type.eq.course_card,options->>courseQuestion.eq.true')` : liste de
+		// `or('type.eq.course_card,options->>intent.eq.course')` : liste de
 		// `colonne.eq.valeur`, colonne jsonb lue en texte via `->>`, comme PostgREST
 		or: (expression: string) => {
 			const search = /^title\.ilike\.\*(.*)\*,and\(id\.gte\.([^,]+),id\.lte\.([^)]+)\)$/.exec(
@@ -315,19 +315,21 @@ describe('page admin des modèles — filtres communs aux deux onglets', () => {
 	});
 });
 
-// Q110 b / Q115 : filtre « Questions de cours » = marqueur `options.courseQuestion`
-// OU carte de cours (une carte de cours est toujours une question de cours).
+// Q110 b / Q115 / ADR 0057 : filtre « Questions de cours » = intention Cours ou Méthode
+// OU carte de cours (une carte de cours est toujours une question de cours). L'ancien
+// marqueur `options.courseQuestion` seul ne compte plus (PR 3, R2).
 describe('page admin des modèles — filtre « Questions de cours »', () => {
 	function catalogue(): Row[] {
 		return [
 			...rows(3, 'draft', 'Entiers'),
-			...rows(2, 'draft', 'Polynômes', { options: { courseQuestion: true } }),
+			...rows(2, 'draft', 'Polynômes', { options: { intent: 'method' } }),
 			...rows(1, 'draft', 'Fonctions', {
 				type: 'course_card',
 				options: { courseCard: true }
 			}),
-			...rows(4, 'published', 'Entiers', { options: { courseQuestion: false } }),
-			...rows(5, 'published', 'Polynômes', { options: { courseQuestion: true } })
+			// ancien marqueur seul : plus une question de cours
+			...rows(4, 'published', 'Entiers', { options: { courseQuestion: true } }),
+			...rows(5, 'published', 'Polynômes', { options: { intent: 'course' } })
 		];
 	}
 

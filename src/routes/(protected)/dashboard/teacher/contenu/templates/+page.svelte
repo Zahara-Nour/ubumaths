@@ -26,7 +26,8 @@
 		CheckSquare,
 		BookOpen,
 		ClipboardList,
-		Layers
+		Layers,
+		Puzzle
 	} from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import { goto } from '$app/navigation';
@@ -199,6 +200,12 @@
 								<Layers class="h-4 w-4" />
 								<span>{template.seriesCount} séries</span>
 							</div>
+							{#if template.blocklyCount > 0}
+								<div class="flex items-center gap-1">
+									<Puzzle class="h-4 w-4" />
+									<span>{template.blocklyCount} Blocs</span>
+								</div>
+							{/if}
 						</div>
 
 						<!-- Meta info -->

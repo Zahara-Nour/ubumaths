@@ -1,0 +1,148 @@
+{
+	"id": "9de63787-5de8-45c3-b981-3d72aaa0952e",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-158"
+	},
+	"title": "Problème : la matinée de cours",
+	"description": "Problème : n cours de 55 min et une récréation ; heure de fin (erreurs prévues : minutes non converties, récréation oubliée, cours d'une heure)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les cours commencent à ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$. La matinée compte ${{n}}$ cours de $55~\\unit{min}$ et une récréation de $15~\\unit{min}$.\n\nLa matinée se termine à $?~\\unit{h}~?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "7..8"
+				},
+				{
+					"name": "j",
+					"expression": "0..11"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*j"
+				},
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor((60*h+m+55*n+15)/60)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"message": "Plus de $60$ min : convertis-les en heures avant d'écrire l'heure de fin.",
+							"label": "minutes non converties"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:mod((60*h+m+55*n+15),60)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+55*n+15}}",
+							"message": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+							"label": "minutes non converties"
+						},
+						{
+							"answer": "{{eval:mod((60*h+m+55*n),60)}}",
+							"message": "Tu as oublié la récréation : elle fait partie de la matinée.",
+							"label": "récréation oubliée"
+						},
+						{
+							"answer": "{{eval:mod((m+15),60)}}",
+							"message": "Un cours dure $55$ min, pas une heure : il manque $5$ min à chaque cours.",
+							"label": "cours d'une heure"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Durée de la matinée : ${{n}} \\times 55 + 15 = {{eval:55*n+15}}~\\unit{min}$, soit ${{eval:floor((55*n+15)/60)}}~\\unit{h}~{{eval:mod((55*n+15),60)}}~\\unit{min}$.",
+					"${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}} + {{eval:floor((55*n+15)/60)}}~\\unit{h}~{{eval:mod((55*n+15),60)}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:floor((60*h+m+55*n+15)/60)}}~\\unit{h}~{{eval:mod((60*h+m+55*n+15),60)}}}$."
+				]
+			},
+			"hint": "Calcule d'abord la durée de toute la matinée, en heures et minutes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 11, 55",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"j": "0",
+				"n": "4"
+			},
+			"answers": ["11", "55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Plus de $60$ min : convertis-les en heures avant d'écrire l'heure de fin.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"j": "0",
+				"n": "4"
+			},
+			"answers": ["8", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : convertis-les en heures avant d'écrire l'heure de fin."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"j": "0",
+				"n": "4"
+			},
+			"answers": ["11", "235"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as oublié la récréation : elle fait partie de la matinée.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"j": "0",
+				"n": "4"
+			},
+			"answers": ["11", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la récréation : elle fait partie de la matinée."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Un cours dure $55$ min, pas une heure : il manque $5$ min à chaque cours.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"j": "0",
+				"n": "4"
+			},
+			"answers": ["11", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cours dure $55$ min, pas une heure : il manque $5$ min à chaque cours."
+			}
+		}
+	]
+}

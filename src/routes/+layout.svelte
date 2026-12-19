@@ -247,11 +247,11 @@
 		</main>
 	</div>
 
-	<!-- Pied de page réduit au bouton « Infos et confidentialité » : accueil seulement, dans le
-	     coin inférieur droit (centré, il collait à la dépêche du Shtam) -->
+	<!-- Bouton « Infos et confidentialité » : accueil seulement, icône flottante dans le coin
+	     inférieur droit, sans bande de pied de page (centré, il collait à la dépêche du Shtam) -->
 	{#if infoButtonShown}
-		<footer class="flex justify-end bg-background px-2 py-2">
+		<div class="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30">
 			<InfoPanel />
-		</footer>
+		</div>
 	{/if}
 </div>

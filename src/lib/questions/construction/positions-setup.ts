@@ -16,7 +16,7 @@ import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 import type { Trait } from './instruments';
 import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
-import type { ExpectedCircle, ExpectedLine, ExpectedPoints } from './point';
+import type { ExpectedCircle, SimpleCorrectionLine, ExpectedPoints } from './point';
 import type { FigureCircle, FigureLine, FigureSegment, FigureShapes } from './symmetry';
 import type { Segment } from './polygon';
 import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
@@ -181,7 +181,7 @@ export function expectedPoints(
 	checks: readonly ConstructionCheck[]
 ): ExpectedPoints {
 	const positions = new Map<string, Position>();
-	const lines = new Map<string, ExpectedLine>();
+	const lines = new Map<string, SimpleCorrectionLine>();
 	const circles = new Map<string, ExpectedCircle>();
 	const errors = new Map<string, string>();
 	// Région à colorier (outil n° 82) : ses cercles, sous leurs noms internes
@@ -236,7 +236,7 @@ export function expectedPoints(
 }
 
 /** La droite (entière) que donne l'expression, par deux de ses points ; null sinon */
-function expectedLine(scene: FigureScene): ExpectedLine | null {
+function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
 	const element = scene.figure.getAllElements().find((e) => e.label === EXPECTED_NAME);
 	if (!element || element.type !== 'line') return null;
 	const ends = straightEnds(element);

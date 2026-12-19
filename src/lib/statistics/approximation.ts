@@ -1,6 +1,6 @@
 /**
  * Statistiques — approcher une loi par une autre (chantier lois-post-bac, PR
- * L1d ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 4, Q-L1-5 (a))
+ * L1d ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 4, Q-L1-5 (a))
  *
  * - les paramètres que choisit l'Atelier : la loi normale de même espérance et
  *   même variance, la loi de Poisson de même espérance ;
@@ -17,13 +17,20 @@
  * @module statistics/approximation
  */
 
-import { binomialTailsFloat } from './binomial-float';
+import { binomialMassFloat, binomialTailsFloat } from './binomial-float';
 import { chiSquaredDensity, chiSquaredTails } from './chi-squared';
 import { normalCdf, normalDensity } from './density';
 import { Fraction } from './fraction';
+import { hypergeometricDistribution, hypergeometricTails } from './hypergeometric';
 import type { EventBounds, LawEvent, TailLaw } from './law-events';
 import { poissonMass, poissonTails } from './poisson';
 import { studentDensity, studentTails } from './student';
+import {
+	twoParameterMoments,
+	twoParameterSupport,
+	twoParameterTails,
+	type TwoParameterLaw
+} from './two-parameter-densities';
 
 // =============================================================================
 // Types
@@ -32,6 +39,13 @@ import { studentDensity, studentTails } from './student';
 /** La loi approchée, paramètres en fractions (n et les bornes de U(a ; b) entiers) */
 export type SourceLaw =
 	| { readonly family: 'binomial'; readonly n: number; readonly p: Fraction }
+	/** H(N ; K ; n) (L4b-H) : N individus, dont K succès, n tirages sans remise */
+	| {
+			readonly family: 'hypergeometric';
+			readonly population: number;
+			readonly successes: number;
+			readonly draws: number;
+	  }
 	| { readonly family: 'geometric'; readonly p: Fraction }
 	| { readonly family: 'poisson'; readonly lambda: Fraction }
 	| { readonly family: 'uniform'; readonly a: number; readonly b: number }
@@ -39,11 +53,17 @@ export type SourceLaw =
 	| { readonly family: 'exponential'; readonly lambda: Fraction }
 	| { readonly family: 'normal'; readonly mu: Fraction; readonly variance: Fraction }
 	| { readonly family: 'student'; readonly nu: Fraction }
-	| { readonly family: 'chi-squared'; readonly nu: Fraction };
+	| { readonly family: 'chi-squared'; readonly nu: Fraction }
+	/** F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) : approchées par une loi normale */
+	| TwoParameterLaw;
 
-/** La loi qui approche : normale, de Poisson, de Student ou du khi-deux */
+/**
+ * La loi qui approche : normale, de Poisson, de Student, du khi-deux, ou
+ * binomiale (une loi hypergéométrique seulement, L4b-H)
+ */
 export type ApproximatingLaw =
 	| { readonly family: 'normal'; readonly mu: Fraction; readonly variance: Fraction }
+	| { readonly family: 'binomial'; readonly n: number; readonly p: Fraction }
 	| { readonly family: 'poisson'; readonly lambda: Fraction }
 	| { readonly family: 'student'; readonly nu: Fraction }
 	| { readonly family: 'chi-squared'; readonly nu: Fraction };
@@ -63,10 +83,11 @@ const TWELVE = new Fraction(12n);
 // Fonctions
 // =============================================================================
 
-/** Une loi à valeurs entières (binomiale, géométrique, de Poisson, uniforme discrète) */
+/** Une loi à valeurs entières (binomiale, hypergéométrique, géométrique, de Poisson, uniforme discrète) */
 export function isDiscreteSource(law: SourceLaw): boolean {
 	return (
 		law.family === 'binomial' ||
+		law.family === 'hypergeometric' ||
 		law.family === 'geometric' ||
 		law.family === 'poisson' ||
 		law.family === 'uniform'
@@ -88,6 +109,18 @@ export function sourceMoments(law: SourceLaw): {
 				expectation: n.mul(law.p),
 				variance: n.mul(law.p).mul(Fraction.ONE.sub(law.p))
 			};
+		}
+		case 'hypergeometric': {
+			// E = nK/N, V = n (K/N)(1 − K/N)(N − n)/(N − 1)
+			const share = new Fraction(BigInt(law.successes), BigInt(law.population));
+			const expectation = new Fraction(BigInt(law.draws)).mul(share);
+			const variance =
+				law.population === 1
+					? Fraction.ZERO
+					: expectation
+							.mul(Fraction.ONE.sub(share))
+							.mul(new Fraction(BigInt(law.population - law.draws), BigInt(law.population - 1)));
+			return { expectation, variance };
 		}
 		case 'geometric':
 			return {
@@ -121,6 +154,10 @@ export function sourceMoments(law: SourceLaw): {
 			};
 		case 'chi-squared':
 			return { expectation: law.nu, variance: law.nu.mul(TWO) };
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return twoParameterMoments(law);
 	}
 }
 
@@ -138,9 +175,11 @@ export function chooseNormal(
 	}
 	const { expectation, variance } = sourceMoments(law);
 	if (expectation === null || variance === null) {
+		// T(ν) : pas de variance pour ν ⩽ 2 ; F(d₁ ; d₂) : pour d₂ ⩽ 4 (revue L4b)
+		const bound = law.family === 'fisher' ? 'd₂ ⩽ 4' : 'ν ⩽ 2';
 		return {
 			ok: false,
-			message: `V(${variable}) n’existe pas pour ν ⩽ 2 : écris la loi, par exemple approximation: N(0 ; 1)`
+			message: `V(${variable}) n’existe pas pour ${bound} : écris la loi, par exemple approximation: N(0 ; 1)`
 		};
 	}
 	// B(n ; 0), G(1), U(a ; a) : une seule valeur, pas de loi normale de variance nulle
@@ -174,6 +213,37 @@ export function choosePoisson(
 	return { ok: true, law: { family: 'poisson', lambda: expectation } };
 }
 
+/**
+ * La loi binomiale B(n ; K/N) qui approche H(N ; K ; n) (Q-L4-3 (a)) : les
+ * mêmes tirages faits avec remise, même espérance ; refus pour toute autre loi
+ */
+export function chooseBinomial(
+	law: SourceLaw,
+	variable: string
+): Chosen<Extract<ApproximatingLaw, { family: 'binomial' }>> {
+	if (law.family !== 'hypergeometric') {
+		// Ne proposer que ce qui marche pour cette loi (revue L4b-H) : N refuse une loi
+		// normale, P une loi de Poisson ou à densité
+		const others = [
+			law.family !== 'normal' ? 'N' : null,
+			isDiscreteSource(law) && law.family !== 'poisson' ? 'P' : null
+		].filter((name) => name !== null);
+		const advice = others.length === 0 ? '' : ` : approche ${variable} par ${others.join(' ou ')}`;
+		return {
+			ok: false,
+			message: `B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n)${advice}`
+		};
+	}
+	return {
+		ok: true,
+		law: {
+			family: 'binomial',
+			n: law.draws,
+			p: new Fraction(BigInt(law.successes), BigInt(law.population))
+		}
+	};
+}
+
 /** Une loi à densité approchée par une loi discrète : refusé */
 export const DENSITY_TO_DISCRETE = 'une loi à densité ne s’approche pas par une loi discrète';
 
@@ -188,15 +258,15 @@ function geometricTails(p: number, k: number) {
 /** La loi exacte vue par ses queues, en flottants (pour l'écart, et le dessin) */
 export function sourceTailLaw(law: SourceLaw): TailLaw {
 	switch (law.family) {
-		case 'binomial': {
-			const p = law.p.toNumber();
-			const support =
-				p === 0
-					? { low: 0, high: 0 }
-					: p === 1
-						? { low: law.n, high: law.n }
-						: { low: 0, high: law.n };
-			return { tails: (k) => binomialTailsFloat(law.n, p, k), support, discrete: true };
+		case 'binomial':
+			return approximatingTailLaw(law);
+		case 'hypergeometric': {
+			const distribution = hypergeometricDistribution(law.population, law.successes, law.draws);
+			return {
+				tails: hypergeometricTails(distribution),
+				support: { low: distribution.lowest, high: distribution.highest },
+				discrete: true
+			};
 		}
 		case 'geometric': {
 			const p = law.p.toNumber();
@@ -241,6 +311,14 @@ export function sourceTailLaw(law: SourceLaw): TailLaw {
 				discrete: false
 			};
 		}
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return {
+				tails: twoParameterTails(law),
+				support: twoParameterSupport(law),
+				discrete: false
+			};
 		default:
 			return approximatingTailLaw(law);
 	}
@@ -249,6 +327,16 @@ export function sourceTailLaw(law: SourceLaw): TailLaw {
 /** La loi qui approche, vue par ses queues */
 export function approximatingTailLaw(law: ApproximatingLaw): TailLaw {
 	switch (law.family) {
+		case 'binomial': {
+			const p = law.p.toNumber();
+			const support =
+				p === 0
+					? { low: 0, high: 0 }
+					: p === 1
+						? { low: law.n, high: law.n }
+						: { low: 0, high: law.n };
+			return { tails: (k) => binomialTailsFloat(law.n, p, k), support, discrete: true };
+		}
 		case 'normal': {
 			const mu = law.mu.toNumber();
 			const sigma = Math.sqrt(law.variance.toNumber());
@@ -285,7 +373,7 @@ export function approximatingTailLaw(law: ApproximatingLaw): TailLaw {
 	}
 }
 
-/** La densité de la loi qui approche (la courbe du dessin) ; null pour la loi de Poisson */
+/** La densité de la loi qui approche (la courbe du dessin) ; null pour les lois de Poisson et binomiale */
 export function approximatingDensity(law: ApproximatingLaw): ((x: number) => number) | null {
 	switch (law.family) {
 		case 'normal': {
@@ -302,15 +390,17 @@ export function approximatingDensity(law: ApproximatingLaw): ((x: number) => num
 			return (x) => (x <= 0 ? 0 : chiSquaredDensity(nu, x));
 		}
 		case 'poisson':
+		case 'binomial':
 			return null;
 	}
 }
 
-/** P(Y = k) de la loi de Poisson qui approche (les bâtons hachurés du dessin) */
+/** P(Y = k) de la loi de Poisson ou binomiale qui approche (les bâtons hachurés du dessin) */
 export function approximatingMass(
-	law: Extract<ApproximatingLaw, { family: 'poisson' }>,
+	law: Extract<ApproximatingLaw, { family: 'poisson' | 'binomial' }>,
 	k: number
 ): number {
+	if (law.family === 'binomial') return binomialMassFloat(law.n, law.p.toNumber(), k);
 	return poissonMass(law.lambda.toNumber(), k);
 }
 

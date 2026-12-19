@@ -1,0 +1,765 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Comparer deux séries : moyenne, médiane, dispersion",
+		"id": "ed666574-7068-4e80-bc6e-d5007aea392a"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["3", "4"],
+	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "07412b4a-e648-447c-8775-7f215aced10c",
+			"title": "2nde · Moyenne · Cours",
+			"series_type": "course",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : moyenne, linéarité et ajout d'une valeur",
+					"templateId": "aa37aa1c-48ff-4092-85a0-ef4d2738a7da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : moyenne, vrai ou faux",
+					"templateId": "d751d7b3-f0b5-443f-9446-d922cc616aae",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2a3323db-5b44-4fb2-97b9-83cf6bd902f3",
+			"title": "2nde · Moyenne · Méthodes",
+			"series_type": "methods",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : moyenne, que faire ?",
+					"templateId": "8a679d73-d155-44cd-88b4-9ec9f45c3dff",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "64ee8ac2-38ca-41c1-afce-76a0d8656a22",
+			"title": "2nde · Moyenne · Applications",
+			"series_type": "applications",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Linéarité de la moyenne",
+					"templateId": "ba0925ce-e338-4a87-91f5-270c55329e0b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne après l'ajout ou le retrait d'une valeur",
+					"templateId": "a4de4154-a681-48b9-802a-f5f1b9df6fb9",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec les indicateurs",
+					"templateId": "7bb351d0-be4f-4b90-a70c-471560537518",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "42eee6db-0fb8-4448-8df1-be1be3dd64ac",
+			"title": "2nde · Médiane et quartiles · Cours",
+			"series_type": "course",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Médiane et quartiles",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la médiane d'une série (carte)",
+					"templateId": "2eef19dd-4d22-4153-840e-eb4e9949cf59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les quartiles d'une série (carte)",
+					"templateId": "afacba84-9203-4a6c-99a2-aae77914dd8e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane",
+					"templateId": "f9145921-605d-4da9-af55-b2e22e753a90",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les quartiles",
+					"templateId": "476e70f2-c358-428e-9fcb-6a123588cb91",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Interpréter un quartile",
+					"templateId": "82ba1365-0c8f-4d04-bce2-4c314748e291",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "0f85d0e4-2fe5-4cbb-8f28-7a6bfdbe0131",
+			"title": "2nde · Médiane et quartiles · Méthodes",
+			"series_type": "methods",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Médiane et quartiles",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le rang de la médiane",
+					"templateId": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le rang d'un quartile",
+					"templateId": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la médiane d'un tableau d'effectifs, les étapes",
+					"templateId": "e647533a-93c7-4bc8-94e4-b6278dd3cd7a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5f888c8f-56bb-4931-a113-1777b3081372",
+			"title": "2nde · Médiane et quartiles · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Médiane et quartiles",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Médiane après l'ajout ou le retrait d'une valeur",
+					"templateId": "3c411c3b-354b-4e66-91ce-64c6308860e0",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un quartile",
+					"templateId": "82ba1365-0c8f-4d04-bce2-4c314748e291",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "ca75eed3-38f9-4428-8bd8-d8e552dcbcfd",
+			"title": "2nde · Écart type · Cours",
+			"series_type": "course",
+			"notion": "écart-type",
+			"notion_node_id": "984cf553-c2e1-4a7e-b948-c5525c26c69d",
+			"group_name": "Écart type",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : écart type d'une série",
+					"templateId": "1ddf555c-fd82-4ded-9db6-ee3fb4aedc94",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : écart type, vrai ou faux",
+					"templateId": "3c23ffa2-fbf8-4df3-bd4d-9eb1df4a47aa",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "21a36468-0d39-4a30-84f6-9c07c4ea55d3",
+			"title": "2nde · Écart type · Applications",
+			"series_type": "applications",
+			"notion": "écart-type",
+			"notion_node_id": "984cf553-c2e1-4a7e-b948-c5525c26c69d",
+			"group_name": "Écart type",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Écart type d'une série",
+					"templateId": "ef92701a-a752-42b5-9873-7aa9f2035166",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6355ce4f-802e-4f8a-a0cc-c0e59fd1f59f",
+			"title": "2nde · Moyenne et écart type en Python · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Moyenne et écart type en Python",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire une fonction Python qui renvoie une moyenne",
+					"templateId": "4ce02817-c5b4-4500-9d0c-0bbf7be0a662",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une fonction Python qui renvoie un écart type",
+					"templateId": "f77e86cf-e00f-41e7-a214-2b5ccefecf01",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f34289eb-9f0a-4cf8-8c6c-c5120163488e",
+			"title": "2nde · Comparer deux séries · Cours",
+			"series_type": "course",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : comparer deux séries",
+					"templateId": "2eaa5bf0-5ee4-4345-82a5-9973327947b6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux séries, vrai ou faux",
+					"templateId": "03618573-7321-49cf-822d-0b9358720a87",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9705d945-2d39-4fc5-b6fc-84417f359970",
+			"title": "2nde · Comparer deux séries · Méthodes",
+			"series_type": "methods",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer deux séries, quel couple d'indicateurs ?",
+					"templateId": "0fee9472-6b2c-41f4-a85e-c12c3c8dd28e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7f2cb175-aca8-44cb-a30b-38668287ca57",
+			"title": "2nde · Comparer deux séries · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux séries : moyenne et écart type",
+					"templateId": "893eb3cd-4c8e-4957-b739-844bcb4caaa7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux séries : médiane et écart interquartile",
+					"templateId": "6b2b7055-f935-4481-98b2-f0704be3a0f3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux séries sur leurs boîtes à moustaches",
+					"templateId": "b73677c8-0bb9-4e8d-af79-3a45d30a6a11",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "cc47b6cf-1d25-47d8-b769-01512036dee5",
+			"title": "2nde · Comparer deux séries · Problèmes",
+			"series_type": "problems",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : choisir en comparant deux séries",
+					"templateId": "72351dea-4c77-403a-999a-7646a45e66ab",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e672b56e-4ed4-4a0b-aee5-16763791bc07",
+			"title": "2nde · Indicateurs de position et de dispersion · Bilan",
+			"series_type": "review",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": null,
+			"part_name": "Indicateurs de position et de dispersion",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : moyenne, vrai ou faux",
+					"templateId": "d751d7b3-f0b5-443f-9446-d922cc616aae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : moyenne, que faire ?",
+					"templateId": "8a679d73-d155-44cd-88b4-9ec9f45c3dff",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : écart type, vrai ou faux",
+					"templateId": "3c23ffa2-fbf8-4df3-bd4d-9eb1df4a47aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux séries, vrai ou faux",
+					"templateId": "03618573-7321-49cf-822d-0b9358720a87",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer deux séries, quel couple d'indicateurs ?",
+					"templateId": "0fee9472-6b2c-41f4-a85e-c12c3c8dd28e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : choisir en comparant deux séries",
+					"templateId": "72351dea-4c77-403a-999a-7646a45e66ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Linéarité de la moyenne",
+					"templateId": "ba0925ce-e338-4a87-91f5-270c55329e0b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne après l'ajout ou le retrait d'une valeur",
+					"templateId": "a4de4154-a681-48b9-802a-f5f1b9df6fb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec les indicateurs",
+					"templateId": "7bb351d0-be4f-4b90-a70c-471560537518",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane",
+					"templateId": "f9145921-605d-4da9-af55-b2e22e753a90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Interpréter un quartile",
+					"templateId": "82ba1365-0c8f-4d04-bce2-4c314748e291",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Médiane après l'ajout ou le retrait d'une valeur",
+					"templateId": "3c411c3b-354b-4e66-91ce-64c6308860e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le rang de la médiane",
+					"templateId": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart type d'une série",
+					"templateId": "ef92701a-a752-42b5-9873-7aa9f2035166",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux séries : moyenne et écart type",
+					"templateId": "893eb3cd-4c8e-4957-b739-844bcb4caaa7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux séries : médiane et écart interquartile",
+					"templateId": "6b2b7055-f935-4481-98b2-f0704be3a0f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux séries sur leurs boîtes à moustaches",
+					"templateId": "b73677c8-0bb9-4e8d-af79-3a45d30a6a11",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3986435b-8a3e-4fc1-ba1f-7a7d1c80c785",
+			"title": "2nde · Histogramme et polygone des fréquences cumulées · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Histogramme et polygone des fréquences cumulées",
+			"part_name": "Séries regroupées en classes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : histogramme et polygone des fréquences cumulées",
+					"templateId": "1b5f3049-a29f-4378-88fa-2a1130c4035c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : histogramme et polygone, vrai ou faux",
+					"templateId": "7b42334c-bf33-42e9-b8a2-81bafe43eb50",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7b048306-4c44-4ff0-b216-995a42869e44",
+			"title": "2nde · Histogramme et polygone des fréquences cumulées · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Histogramme et polygone des fréquences cumulées",
+			"part_name": "Séries regroupées en classes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire un histogramme",
+					"templateId": "7ca1d2da-5519-4968-b903-5003ed4b1502",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un polygone des fréquences cumulées",
+					"templateId": "7a56029d-3c3b-4dcd-a7fc-c94912d9d80f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "739d21d4-342c-4492-afc8-154d96065191",
+			"title": "2nde · Moyenne et médiane d'une série en classes · Cours",
+			"series_type": "course",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Moyenne et médiane d'une série en classes",
+			"part_name": "Séries regroupées en classes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : série regroupée en classes, moyenne et médiane",
+					"templateId": "59aeea3b-0fed-4089-9e48-75301e663ce3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : série regroupée en classes, vrai ou faux",
+					"templateId": "6a892098-2587-4a81-87a6-b9d11cf1d635",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "00be8dd0-1ccb-4a68-a135-3a99109d46fd",
+			"title": "2nde · Moyenne et médiane d'une série en classes · Méthodes",
+			"series_type": "methods",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Moyenne et médiane d'une série en classes",
+			"part_name": "Séries regroupées en classes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : série regroupée en classes, que faire ?",
+					"templateId": "87b78c87-c86d-4916-b910-ac24c6edd569",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : estimer la médiane d'une série en classes, ranger les étapes",
+					"templateId": "1e52357e-bb6c-42f3-a200-cbb7d9e8e9e8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c39cd69d-dbc9-4763-8644-a997596c34fb",
+			"title": "2nde · Moyenne et médiane d'une série en classes · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Moyenne et médiane d'une série en classes",
+			"part_name": "Séries regroupées en classes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Moyenne à partir des moyennes des classes",
+					"templateId": "03d8f171-09b1-43e3-987d-1c19f963372b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne d'une série regroupée en classes",
+					"templateId": "90e2e7d8-4c6a-4ce9-b870-79e300381d14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Classe médiane d'une série regroupée en classes",
+					"templateId": "b7c71958-5d88-4828-87d7-5a4964fcb1d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer la médiane d'une série regroupée en classes",
+					"templateId": "8d94fd69-4375-4773-8eef-63f59f05a0ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Série en classes lue sur un histogramme",
+					"templateId": "d1053c70-a028-4b56-880a-98ac47e03902",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5c4e9c5f-ed65-4375-bc85-e7219f512a2f",
+			"title": "2nde · Moyenne et médiane d'une série en classes · Problèmes",
+			"series_type": "problems",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Moyenne et médiane d'une série en classes",
+			"part_name": "Séries regroupées en classes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : comparer deux séries regroupées en classes",
+					"templateId": "983abcaf-0337-4331-9dd9-191255914a32",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "761f6e1f-a3de-4dad-b601-027a0adaf178",
+			"title": "2nde · Séries regroupées en classes · Bilan",
+			"series_type": "review",
+			"notion": "Statistiques",
+			"notion_node_id": "e00fbb8a-3363-4fdf-9881-420651325080",
+			"group_name": null,
+			"part_name": "Séries regroupées en classes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : histogramme et polygone, vrai ou faux",
+					"templateId": "7b42334c-bf33-42e9-b8a2-81bafe43eb50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : série regroupée en classes, vrai ou faux",
+					"templateId": "6a892098-2587-4a81-87a6-b9d11cf1d635",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : série regroupée en classes, que faire ?",
+					"templateId": "87b78c87-c86d-4916-b910-ac24c6edd569",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : estimer la médiane d'une série en classes, ranger les étapes",
+					"templateId": "1e52357e-bb6c-42f3-a200-cbb7d9e8e9e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Série en classes lue sur un histogramme",
+					"templateId": "d1053c70-a028-4b56-880a-98ac47e03902",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux séries regroupées en classes",
+					"templateId": "983abcaf-0337-4331-9dd9-191255914a32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un histogramme",
+					"templateId": "7ca1d2da-5519-4968-b903-5003ed4b1502",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un polygone des fréquences cumulées",
+					"templateId": "7a56029d-3c3b-4dcd-a7fc-c94912d9d80f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne à partir des moyennes des classes",
+					"templateId": "03d8f171-09b1-43e3-987d-1c19f963372b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne d'une série regroupée en classes",
+					"templateId": "90e2e7d8-4c6a-4ce9-b870-79e300381d14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Classe médiane d'une série regroupée en classes",
+					"templateId": "b7c71958-5d88-4828-87d7-5a4964fcb1d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer la médiane d'une série regroupée en classes",
+					"templateId": "8d94fd69-4375-4773-8eef-63f59f05a0ce",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "71fdce08-03f5-48a4-84ad-8be18aefb7ad",
+			"title": "2nde · Préparation · Moyenne, médiane et quartiles (4e, 3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : la boîte à moustaches (carte)",
+					"templateId": "db441365-b5e1-462a-b351-08688b7f34bd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Moyenne pondérée",
+					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Médiane d'une série à effectifs",
+					"templateId": "96992ea8-a78f-433d-90e4-5824ed7afb45",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Effectifs cumulés croissants",
+					"templateId": "6acde723-b599-40ec-99b5-eb22f3c578a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quartiles d'une série à effectifs",
+					"templateId": "acaa7317-3003-4b1a-bde4-ac95bcd3016c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une boîte à moustaches",
+					"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}

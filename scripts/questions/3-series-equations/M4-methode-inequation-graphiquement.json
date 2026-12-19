@@ -1,0 +1,127 @@
+{
+	"id": "13b63bec-bf20-491e-b1c5-fb9b5a3bb410",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-057"
+	},
+	"title": "Méthode : résoudre ax ⩾ b graphiquement",
+	"description": "Choisir ce qu'il faut lire sur le graphique, sans le lire : abscisses des points de D du bon côté de H (pièges : l'autre côté, les ordonnées, le seul point d'intersection)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a tracé la droite $\\mathcal{D}$ d'équation $y=2x$ et l'horizontale $\\mathcal{H}$ d'équation $y=4$.\n\n```courbe\nx: -5 ; 5\ny: -9 ; 9\ngrille: 1 ; 1\nf(x) = (2)*x   bleu   nom=\\mathcal{D}\ng(x) = 4   rouge   pointillé   nom=\\mathcal{H}\ntaille: moyenne\ndescription: Droite D d'équation y = 2x et droite horizontale H d'équation y = 4.\n```\n\nPour résoudre l'inéquation $2x\\geqslant 4$, que faut-il lire ?\n\n```choix\n- Les abscisses des points de $\\mathcal{D}$ situés sur $\\mathcal{H}$ ou au-dessus\n- Les abscisses des points de $\\mathcal{D}$ situés au-dessous de $\\mathcal{H}$\n- Les ordonnées des points de $\\mathcal{D}$ situés au-dessus de $\\mathcal{H}$\n- L'abscisse du seul point d'intersection de $\\mathcal{D}$ et $\\mathcal{H}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2x$ est l'ordonnée du point de $\\mathcal{D}$ d'abscisse $x$ : $2x\\geqslant 4$ veut dire que ce point est sur $\\mathcal{H}$ ou au-dessus.",
+					"On lit les abscisses de ces points : ici $x\\geqslant 2$. Le point d'intersection ne donne que la borne."
+				]
+			},
+			"hint": "Les solutions sont des **abscisses** : celles des points de la droite $\\mathcal{D}$ placés du bon côté de l'horizontale $\\mathcal{H}$."
+		},
+		{
+			"statement": "On a tracé la droite $\\mathcal{D}$ d'équation $y=-2x$ et l'horizontale $\\mathcal{H}$ d'équation $y=4$.\n\n```courbe\nx: -5 ; 5\ny: -9 ; 9\ngrille: 1 ; 1\nf(x) = (-2)*x   bleu   nom=\\mathcal{D}\ng(x) = 4   rouge   pointillé   nom=\\mathcal{H}\ntaille: moyenne\ndescription: Droite D d'équation y = -2x et droite horizontale H d'équation y = 4.\n```\n\nPour résoudre l'inéquation $-2x<4$, que faut-il lire ?\n\n```choix\n- Les abscisses des points de $\\mathcal{D}$ situés strictement au-dessous de $\\mathcal{H}$\n- Les abscisses des points de $\\mathcal{D}$ situés au-dessus de $\\mathcal{H}$\n- Les ordonnées des points de $\\mathcal{D}$ situés au-dessous de $\\mathcal{H}$\n- L'abscisse du seul point d'intersection de $\\mathcal{D}$ et $\\mathcal{H}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-2x<4$ veut dire que le point de $\\mathcal{D}$ d'abscisse $x$ est strictement au-dessous de $\\mathcal{H}$.",
+					"Ces points sont à droite du point d'intersection : $x>-2$. La droite descend, d'où le sens qui change."
+				]
+			},
+			"hint": "Les solutions sont des **abscisses** : celles des points de la droite $\\mathcal{D}$ placés du bon côté de l'horizontale $\\mathcal{H}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "au-dessus ou sur H",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessous",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "strictement au-dessous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection seule",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

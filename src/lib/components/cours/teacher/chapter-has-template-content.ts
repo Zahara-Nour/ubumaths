@@ -12,13 +12,16 @@ export function chapterHasTemplateContent(counts: {
 	exercises: number;
 	worksheets: number;
 	series: number;
+	/** Exercices Blocs (mon-travail PR 5) : ils entrent dans le modèle (Q25). */
+	blockly: number;
 }): boolean {
 	return (
 		counts.documents +
 			counts.checklistItems +
 			counts.exercises +
 			counts.worksheets +
-			counts.series >
+			counts.series +
+			counts.blockly >
 		0
 	);
 }

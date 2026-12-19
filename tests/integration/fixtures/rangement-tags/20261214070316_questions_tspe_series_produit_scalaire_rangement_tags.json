@@ -1,0 +1,214 @@
+{
+	"migration": "supabase/migrations/20261214070316_questions_tspe_series_produit_scalaire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8572446e-978c-4068-9992-c1c2125157a0",
+			"title": "Cours : produit scalaire de deux vecteurs de l'espace et règles de calcul",
+			"fichier": "N01-cours-carte-produit-scalaire-dans-l-espace.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "6857415f-14cd-42bc-acda-26627492ab61",
+			"title": "Cours : vrai ou faux sur les règles de calcul du produit scalaire dans l'espace",
+			"fichier": "N02-cours-vrai-faux-regles-de-calcul.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-555"]
+		},
+		{
+			"id": "3670ab0c-fbe6-4339-bdcf-e13c6d512d1c",
+			"title": "Cours : produit scalaire, norme et distance en base orthonormée de l'espace",
+			"fichier": "N03-cours-carte-coordonnees-en-base-orthonormee.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-344"]
+		},
+		{
+			"id": "ec643732-0829-47dd-8eff-902de1d1304d",
+			"title": "Cours : formules du produit scalaire en base orthonormée de l'espace",
+			"fichier": "N04-cours-formules-en-base-orthonormee.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-345"]
+		},
+		{
+			"id": "66f78256-792e-4a0a-a108-a3baa5d83f40",
+			"title": "Cours : norme d'une somme et formules de polarisation dans l'espace",
+			"fichier": "N05-cours-carte-normes-et-polarisation.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-347"]
+		},
+		{
+			"id": "aede73bb-1c2c-4a34-beef-66c55e9dd8bf",
+			"title": "Cours : vrai ou faux sur les normes et la polarisation dans l'espace",
+			"fichier": "N06-cours-vrai-faux-normes-et-polarisation.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-558"]
+		},
+		{
+			"id": "a684cde0-c0d7-43a1-b3f7-e267171419e4",
+			"title": "Méthode : quelle expression du produit scalaire dans l'espace ?",
+			"fichier": "N07-methode-quelle-expression-du-produit-scalaire.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "a7f56e58-ed03-4a2a-9362-52abfdd57c69",
+			"title": "Cours : droites orthogonales, droite orthogonale à un plan",
+			"fichier": "N08-cours-carte-droites-et-plans-orthogonaux.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-348"]
+		},
+		{
+			"id": "8e800740-035a-49dd-a797-2bf0edc267ba",
+			"title": "Cours : vrai ou faux sur les droites et plans orthogonaux",
+			"fichier": "N09-cours-vrai-faux-droites-et-plans-orthogonaux.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-559"]
+		},
+		{
+			"id": "6d817132-33b8-4d9d-97a3-93b0a857cdbd",
+			"title": "Méthode : montrer une orthogonalité dans l'espace : quelle démarche ?",
+			"fichier": "N10-methode-montrer-une-orthogonalite-quelle-demarche.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-352"]
+		},
+		{
+			"id": "ea68e63e-57ba-4064-978c-cdba5a477997",
+			"title": "Espace : une droite du cube est-elle orthogonale à un plan ?",
+			"fichier": "N11-espace-droite-orthogonale-a-un-plan-dans-un-cube.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "01f39693-fc45-477c-a1ad-e437c0df15b0",
+			"title": "Cours : vecteur normal à un plan, plan défini par un point et un vecteur normal",
+			"fichier": "N12-cours-carte-vecteur-normal-a-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-349"]
+		},
+		{
+			"id": "b20e0d47-9196-4205-86e4-74be8d903662",
+			"title": "Cours : reconnaître un vecteur normal et le plan qu'il définit",
+			"fichier": "N13-cours-vecteur-normal-caracterisations.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-560"]
+		},
+		{
+			"id": "7d44b657-c18f-4369-b27f-24adfd568c81",
+			"title": "Espace : un vecteur est-il normal au plan (ABC) ?",
+			"fichier": "N14-espace-vecteur-normal-a-un-plan-par-les-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-349"]
+		},
+		{
+			"id": "6630dddb-1ebb-4f71-95de-7ae4e8e0c52e",
+			"title": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?",
+			"fichier": "N15-espace-point-d-un-plan-defini-par-un-vecteur-normal.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-560"]
+		},
+		{
+			"id": "cb0d7778-75c0-4cfc-b4ae-a7d48b0a6a0f",
+			"title": "Cours : projeté orthogonal sur une droite, sur un plan, et distance",
+			"fichier": "N16-cours-carte-projete-orthogonal-et-distance.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-350"]
+		},
+		{
+			"id": "d25dadc4-1348-4563-8d9b-89e332ba7513",
+			"title": "Cours : caractériser le projeté orthogonal et la distance à un plan",
+			"fichier": "N17-cours-caracteriser-le-projete-orthogonal.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-561"]
+		},
+		{
+			"id": "fa5d969f-a952-480d-bf82-66f224bee32e",
+			"title": "Méthode : les étapes du calcul d'une distance par le projeté orthogonal",
+			"fichier": "N18-methode-etapes-distance-par-le-projete.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-356"]
+		},
+		{
+			"id": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
+			"title": "Espace : distance d'un point au plan donné par un point et un vecteur normal",
+			"fichier": "N19-espace-distance-d-un-point-a-un-plan-par-le-projete.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-562"]
+		},
+		{
+			"id": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
+			"title": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal",
+			"fichier": "N20-espace-projete-d-un-sommet-du-cube.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-561"]
+		},
+		{
+			"id": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
+			"title": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche",
+			"fichier": "N21-methode-angle-longueur-distance-aire-quelle-demarche.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-354"]
+		},
+		{
+			"id": "3a324bb5-614e-4f4b-b214-0eb17c2d7566",
+			"title": "Problème : la grande diagonale du cube orthogonale au plan (BDE)",
+			"fichier": "N22-probleme-grande-diagonale-orthogonale-au-plan-bde.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "8cde36ca-e959-4e1f-832c-32195428bb2f",
+			"title": "Problème : volume, aire et distance dans le tétraèdre ABDE du cube",
+			"fichier": "N23-probleme-volume-aire-distance-tetraedre-abde.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": null,
+			"points": ["TSPE-625"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

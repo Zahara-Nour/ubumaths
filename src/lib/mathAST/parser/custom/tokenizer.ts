@@ -342,9 +342,19 @@ export const SHOWN_FUNCTIONS: readonly string[] = [
 	'sign'
 ];
 
-/** Le message d'un nom de fonction inconnu, en français. */
-export function unknownFunctionMessage(name: string): string {
-	return `Fonction inconnue : ${name}. Fonctions disponibles : ${SHOWN_FUNCTIONS.join(', ')}. Pour un produit, écris ${name.split('').join('*')}*(…).`;
+/**
+ * Les fonctions qu'un modèle de questions calcule en plus (`{{eval:…}}`), citées par
+ * son message seulement : ni dans le message d'un élève, ni dans la complétion de
+ * l'atelier (écart V272, décision de David du 2026-12-18).
+ */
+export const TEMPLATE_ONLY_FUNCTIONS: readonly string[] = ['factorial', 'binom', 'gcd', 'mod'];
+
+/** Le message d'un nom de fonction inconnu, en français ; `shown` : les fonctions citées. */
+export function unknownFunctionMessage(
+	name: string,
+	shown: readonly string[] = SHOWN_FUNCTIONS
+): string {
+	return `Fonction inconnue : ${name}. Fonctions disponibles : ${shown.join(', ')}. Pour un produit, écris ${name.split('').join('*')}*(…).`;
 }
 
 // =============================================================================

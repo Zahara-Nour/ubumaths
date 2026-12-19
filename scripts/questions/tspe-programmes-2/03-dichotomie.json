@@ -55,5 +55,8 @@
 			},
 			"hint": "Le produit $f(a) \\times f(m)$ est négatif quand $f(a)$ et $f(m)$ sont de signes contraires."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -1,6 +1,6 @@
 /**
  * Les poignées de l'aire (chantier lois-post-bac, PR L1g ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 6g, validée le 2026-12-06) :
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6g, validée le 2026-12-06) :
  * posées par les commandes de loi sur la première probabilité de la ligne,
  * jamais dans un bloc de fiche (Q-L1-6). Le geste : pas rond (un millième de la
  * largeur), aimanté aux entiers, une poignée ne passe pas l'autre ; l'événement

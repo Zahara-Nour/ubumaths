@@ -1,0 +1,34 @@
+{
+	"id": "e5c75a82-6e6d-46f7-9589-905a84a4f8af",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Cours : les trois identités remarquables",
+	"description": "Carte de cours : (a + b)², (a − b)², (a + b)(a − b), lues dans les deux sens, figure du carré de côté a + b",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce les trois identités remarquables.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Carré de côté a + b découpé en un carré de côté a, un carré de côté b et deux rectangles de côtés a et b.\n---\nP0 = point(2, 0.6, visible=faux)\nP1 = point(8, 0.6, visible=faux)\nP2 = point(8, 6.6, visible=faux)\nP3 = point(2, 6.6, visible=faux)\nQ0 = point(5.6, 0.6, visible=faux)\nQ1 = point(5.6, 6.6, visible=faux)\nR0 = point(2, 4.2, visible=faux)\nR1 = point(8, 4.2, visible=faux)\nsegment(P0, P1)\nsegment(P1, P2)\nsegment(P2, P3)\nsegment(P3, P0)\nsegment(Q0, Q1)\nsegment(R0, R1)\ntexte(3.8, 2.4, \"a²\")\ntexte(6.8, 2.4, \"ab\")\ntexte(3.8, 5.4, \"ab\")\ntexte(6.8, 5.4, \"b²\")\ntexte(3.8, 0.25, \"a\")\ntexte(6.8, 0.25, \"b\")\ntexte(1.6, 2.4, \"a\")\ntexte(1.6, 5.4, \"b\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$(a+b)^2=a^2+2ab+b^2$ : la figure le montre, l'aire du grand carré est $a^2+ab+ab+b^2$.",
+					"$(a-b)^2=a^2-2ab+b^2$.",
+					"$(a+b)(a-b)=a^2-b^2$.",
+					"De gauche à droite, on **développe** ; de droite à gauche, on **factorise**."
+				]
+			},
+			"hint": "Regarde les quatre morceaux du grand carré."
+		}
+	],
+	"testSpecs": []
+}

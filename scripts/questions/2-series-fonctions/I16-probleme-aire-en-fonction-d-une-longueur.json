@@ -1,0 +1,307 @@
+{
+	"id": "2067e731-3173-4950-ab5b-e5791c65e8b3",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Problème : une aire en fonction d'une longueur",
+	"description": "Aire d'un rectangle de périmètre fixé, d'une plaque découpée aux coins, d'un triangle dans un carré : expression, valeurs possibles de x, x lu sur la courbe",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un rectangle a un périmètre de $20$ cm. On note $x$ sa largeur, en cm, et $A(x)$ son aire, en cm².\n\n1. Exprime $A(x)$ en fonction de $x$.\n\n$A(x)=?$\n\n2. Quelles valeurs $x$ peut-il prendre ? Donne un intervalle.\n\n$x\\in ?$\n\n3. Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; 11\ny: -1 ; 28\ngrille: 1 ; 4\naxes: x = Largeur (cm) ; y = Aire (cm²)\nf(x) = x*(10-x) sur ]0 ; 10[   bleu\ntaille: grande\ndescription: Courbe en cloche : aire nulle en 0 et en 10, maximale (25 cm²) pour x = 5.\n```\n\nPour quelles valeurs de $x$ l'aire vaut-elle ${{if:m==0|16|24}}$ cm² ?\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x(10-x)",
+					"expectedErrors": [
+						{
+							"answer": "x(20-x)",
+							"message": "La longueur et la largeur ensemble font la moitié du périmètre, pas le périmètre entier.",
+							"label": "Périmètre entier"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]0;10[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[0;10]",
+							"message": "Aux bornes, la figure disparaît : elles sont exclues.",
+							"label": "Bornes comprises"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{if:m==0|2|4}} ; {{if:m==0|8|6}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{if:m==0|2|4}} \\}",
+							"message": "Il y a deux valeurs de x qui conviennent : relis la courbe des deux côtés.",
+							"label": "Une seule valeur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La largeur et la longueur font ensemble la moitié du périmètre, $10$ cm : la longueur vaut $10-x$ et $A(x)=\\textcolor{{{color:primary.0}}}{x(10-x)}$.",
+					"La largeur est positive et plus petite que $10$ (sinon la longueur serait nulle ou négative) : $x\\in\\textcolor{{{color:primary.0}}}{\\left]0\\,;10\\right[}$.",
+					"La droite $y={{if:m==0|16|24}}$ coupe la courbe en deux points : $S=\\textcolor{{{color:primary.0}}}{\\left\\{{{if:m==0|2|4}}\\,;{{if:m==0|8|6}}\\right\\}}$."
+				]
+			},
+			"hint": "Si la largeur vaut $x$, que vaut la longueur ? Pense à la moitié du périmètre."
+		},
+		{
+			"statement": "Dans une plaque carrée de $6$ cm de côté, on découpe un carré de côté $x$ cm à chacun des quatre coins. On note $A(x)$ l'aire de la plaque restante, en cm².\n\n1. Exprime $A(x)$ en fonction de $x$.\n\n$A(x)=?$\n\n2. Quelles valeurs $x$ peut-il prendre ? Donne un intervalle.\n\n$x\\in ?$\n\n3. Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; 4\ny: -1 ; 38\ngrille: 1 ; 4\naxes: x = Côté découpé (cm) ; y = Aire (cm²)\nf(x) = 36-4*x^2 sur ]0 ; 3[   bleu\ntaille: grande\ndescription: Courbe décroissante : 36 cm² pour x = 0, 32 pour x = 1, 20 pour x = 2, 0 pour x = 3.\n```\n\nPour quelles valeurs de $x$ l'aire restante vaut-elle ${{if:m==0|32|20}}$ cm² ?\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "36-4x^2",
+					"expectedErrors": [
+						{
+							"answer": "36-x^2",
+							"message": "On découpe un carré à chacun des quatre coins.",
+							"label": "Un seul carré"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]0;3[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]0;6[",
+							"message": "On découpe un carré à chaque bout d'un côté : il faut 2x plus petit que 6.",
+							"label": "Jusqu'à 6"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{if:m==0|1|2}} \\}",
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plaque a pour aire $36$ cm² ; on retire quatre carrés d'aire $x^2$ : $A(x)=\\textcolor{{{color:primary.0}}}{36-4x^2}$.",
+					"Sur un côté, on découpe deux carrés : $2x<6$, donc $x\\in\\textcolor{{{color:primary.0}}}{\\left]0\\,;3\\right[}$.",
+					"La droite $y={{if:m==0|32|20}}$ coupe la courbe en un seul point : $S=\\textcolor{{{color:primary.0}}}{\\left\\{{{if:m==0|1|2}}\\right\\}}$."
+				]
+			},
+			"hint": "Aire de la plaque, moins l'aire des morceaux découpés : combien y en a-t-il ?"
+		},
+		{
+			"statement": "$ABCD$ est un carré de côté $8$ cm. $M$ est un point du segment $[AB]$, distinct de $A$ et de $B$, et on note $x=AM$, en cm. On note $A(x)$ l'aire du triangle $MBC$, en cm².\n\n1. Exprime $A(x)$ en fonction de $x$.\n\n$A(x)=?$\n\n2. Quelles valeurs $x$ peut-il prendre ? Donne un intervalle.\n\n$x\\in ?$\n\n3. Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 34\ngrille: 1 ; 4\naxes: x = AM (cm) ; y = Aire (cm²)\nf(x) = 4*(8-x) sur ]0 ; 8[   bleu\ntaille: grande\ndescription: Segment de droite décroissant : 32 cm² pour x = 0, 0 pour x = 8.\n```\n\nPour quelles valeurs de $x$ l'aire du triangle vaut-elle ${{if:m==0|20|{{if:m==1|12|24}}}}$ cm² ?\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4(8-x)",
+					"expectedErrors": [
+						{
+							"answer": "8(8-x)",
+							"message": "L'aire d'un triangle rectangle est la moitié du produit des côtés de l'angle droit.",
+							"label": "Moitié oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "]0;8[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[0;8]",
+							"message": "Aux bornes, la figure disparaît : elles sont exclues.",
+							"label": "Bornes comprises"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{if:m==0|3|{{if:m==1|5|2}}}} \\}",
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $MBC$ est rectangle en $B$, avec $MB=8-x$ et $BC=8$ : $A(x)=\\dfrac{(8-x)\\times8}{2}=\\textcolor{{{color:primary.0}}}{4(8-x)}$.",
+					"$M$ est entre $A$ et $B$, sans être en $A$ ni en $B$ : $x\\in\\textcolor{{{color:primary.0}}}{\\left]0\\,;8\\right[}$.",
+					"La droite $y={{if:m==0|20|{{if:m==1|12|24}}}}$ coupe la courbe en un seul point : $S=\\textcolor{{{color:primary.0}}}{\\left\\{{{if:m==0|3|{{if:m==1|5|2}}}}\\right\\}}$."
+				]
+			},
+			"hint": "Le triangle $MBC$ est rectangle en $B$ : quelles sont les longueurs de ses côtés de l'angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Rectangle : k = 16",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["x(10-x)", "]0;10[", "\\{2;8\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rectangle : forme développée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["10x-x^2", "]0;10[", "\\{2;8\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre entier",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["x(20-x)", "]0;10[", "\\{2;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur et la largeur ensemble font la moitié du périmètre, pas le périmètre entier."
+			}
+		},
+		{
+			"description": "Erreur : bornes comprises",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["x(10-x)", "[0;10]", "\\{2;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux bornes, la figure disparaît : elles sont exclues."
+			}
+		},
+		{
+			"description": "Erreur : une seule valeur",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["x(10-x)", "]0;10[", "\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux valeurs de x qui conviennent : relis la courbe des deux côtés."
+			}
+		},
+		{
+			"description": "Rectangle : k = 24",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["x(10-x)", "]0;10[", "\\{4;6\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plaque : k = 32",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["36-4x^2", "]0;3[", "\\{1\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul carré",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["36-x^2", "]0;3[", "\\{1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On découpe un carré à chacun des quatre coins."
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 6",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["36-4x^2", "]0;6[", "\\{1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On découpe un carré à chaque bout d'un côté : il faut 2x plus petit que 6."
+			}
+		},
+		{
+			"description": "Triangle : k = 20",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["4(8-x)", "]0;8[", "\\{3\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Triangle : forme développée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["32-4x", "]0;8[", "\\{3\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moitié oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["8(8-x)", "]0;8[", "\\{3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle rectangle est la moitié du produit des côtés de l'angle droit."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	}
+}

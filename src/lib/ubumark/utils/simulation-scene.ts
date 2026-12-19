@@ -15,6 +15,7 @@ import type { ContentLocale } from '#lib/types/locale.ts';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
 import type { StatChartDatum, StatChartSpec } from '../types/stat-chart';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
+import { normalDensity } from '#lib/statistics/density.ts';
 import { COURBE_PIXEL_WIDTH, formatTick } from './courbe-scene';
 import {
 	STAT_CHART_ASPECT_RATIO,
@@ -37,6 +38,9 @@ const TEXT = {
 	fr: {
 		sampleAxis: 'Moyenne de l’échantillon',
 		countAxis: 'Effectif',
+		densityAxis: 'Densité',
+		normalCurve:
+			'Hauteurs en densité (aire totale 1) ; en rouge, la courbe de la loi normale N(μ ; σ²/n).',
 		samplesDescription: (count: string, classes: string) =>
 			`Histogramme des ${count} moyennes d’échantillons ; en couleur, les classes entre μ − 2σ/√n et μ + 2σ/√n : ${classes}.`,
 		meanTitle: 'Moyenne des tirages selon leur nombre',
@@ -51,6 +55,9 @@ const TEXT = {
 		sampleAxis: 'Sample mean',
 		// Q122 : *frequency* = effectif
 		countAxis: 'Frequency',
+		densityAxis: 'Density',
+		normalCurve:
+			'Heights as densities (total area 1); in red, the curve of the normal law N(μ; σ²/n).',
 		samplesDescription: (count: string, classes: string) =>
 			`Histogram of the ${count} sample means; in colour, the classes between μ − 2σ/√n and μ + 2σ/√n: ${classes}.`,
 		meanTitle: 'Mean of the draws by their number',
@@ -98,7 +105,12 @@ function clean(value: number): number {
 }
 
 /** Graduations de `from` à `to` au pas `step`, multiples du pas */
-function ticksBetween(from: number, to: number, step: number, locale: ContentLocale): SceneTick[] {
+export function ticksBetween(
+	from: number,
+	to: number,
+	step: number,
+	locale: ContentLocale
+): SceneTick[] {
 	const ticks: SceneTick[] = [];
 	for (let k = Math.ceil(from / step - 1e-9); k * step <= to + 1e-9; k++) {
 		const value = clean(k * step);
@@ -194,6 +206,51 @@ export function buildSampleMeansScene(
 			label: rounded(tick.value, locale, decimals)
 		})),
 		rects: scene.rects.map((rect) => ({ ...rect, highlighted: inside(rect.lower, rect.upper) }))
+	};
+}
+
+/** Points de la courbe N(μ ; σ²/n) sur la largeur du cadre */
+const NORMAL_CURVE_POINTS = 200;
+
+/**
+ * L'histogramme des moyennes, ramené à une aire de 1 (hauteur = fréquence /
+ * amplitude), et la courbe de N(μ ; σ²/n) par-dessus (théorème central limite,
+ * lois-post-bac L3g). Le cadre et les classes ne changent pas ; l'axe vertical
+ * devient « Densité ». La courbe est coupée aux bords du cadre.
+ *
+ * @param spread σ/√n, l'écart type de la moyenne
+ */
+export function withNormalCurve(
+	scene: HistogramScene,
+	mu: number,
+	spread: number,
+	locale: ContentLocale
+): HistogramScene {
+	// En mode `axe`, la hauteur d'un rectangle est son effectif
+	const total = scene.rects.reduce((sum, r) => sum + r.height, 0);
+	const rects = scene.rects.map((r) => ({
+		...r,
+		height: r.height / (total * (r.upper - r.lower))
+	}));
+	const points: ScenePoint[] = Array.from({ length: NORMAL_CURVE_POINTS + 1 }, (_, i) => {
+		const x = scene.xMin + ((scene.xMax - scene.xMin) * i) / NORMAL_CURVE_POINTS;
+		return { x, y: normalDensity(mu, spread, x) };
+	});
+
+	const top = Math.max(...rects.map((r) => r.height), ...points.map((p) => p.y));
+	const step =
+		computeGridStep(scene.pixelSize.height / top, { targetPx: TICK_TARGET_PX }).major || top;
+	const ticks = ticksBetween(0, Math.ceil(top / step - 1e-9) * step, step, locale);
+	const yMax = ticks.at(-1)?.value ?? top;
+	return {
+		...scene,
+		rects,
+		yMax,
+		ticks,
+		grid: { ...scene.grid, ys: scene.grid.ys.length > 0 ? ticks.map((t) => t.value) : [] },
+		axisTitles: { ...scene.axisTitles, y: TEXT[locale].densityAxis },
+		description: `${scene.description} ${TEXT[locale].normalCurve}`,
+		densityCurve: { points, color: 'rouge' }
 	};
 }
 

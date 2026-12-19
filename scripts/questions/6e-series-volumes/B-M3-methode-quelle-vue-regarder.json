@@ -1,0 +1,180 @@
+{
+	"id": "f1b16f95-4ddc-46f6-80a7-68e9aa95105c",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-181"
+	},
+	"title": "Méthode : quelle vue regarder ?",
+	"description": "Choix de la vue : cases occupées → dessus ; colonnes → face ; rangées → droite",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut savoir quelles cases du sol sont occupées par une pile. Quelle vue regarde-t-on ?\n\n```choix\n- La vue de dessus.\n- La vue de face.\n- La vue de droite.\n- Le dessin en perspective suffit toujours.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'en haut, on voit un carré par pile : la vue de dessus montre les cases occupées.",
+					"En perspective, une petite pile peut se cacher derrière une grande."
+				]
+			},
+			"hint": "D'où vois-tu toutes les piles, même les petites ?"
+		},
+		{
+			"statement": "On veut connaître, colonne par colonne de gauche à droite, la hauteur de la pile la plus haute. Quelle vue regarde-t-on ?\n\n```choix\n- La vue de face.\n- La vue de dessus.\n- La vue de droite.\n- Le dessin en perspective suffit toujours.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De face, chaque colonne montre sa pile la plus haute.",
+					"La vue de dessus ne montre pas les hauteurs ; la vue de droite montre les rangées, du devant au fond."
+				]
+			},
+			"hint": "Où te places-tu pour voir les colonnes côte à côte ?"
+		},
+		{
+			"statement": "On veut connaître, rangée par rangée du devant au fond, la hauteur de la pile la plus haute. Quelle vue regarde-t-on ?\n\n```choix\n- La vue de droite.\n- La vue de face.\n- La vue de dessus.\n- Le dessin en perspective suffit toujours.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De droite, on voit les rangées côte à côte, le devant à gauche du dessin.",
+					"Chaque rangée montre sa pile la plus haute."
+				]
+			},
+			"hint": "Où te places-tu pour voir les rangées côte à côte ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dessus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : face",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perspective",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "face",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dessus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perspective",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : face",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dessus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perspective",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

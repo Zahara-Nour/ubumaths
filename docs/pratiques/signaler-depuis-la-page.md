@@ -3,6 +3,7 @@ couvre:
   - 'scripts/retours/**'
   - 'src/lib/dev/**'
   - 'src/lib/components/dev/**'
+verifie: 2026-12-08
 ---
 
 # Bouton « Signaler » : envoyer un retour depuis la page (serveur de dev)
@@ -89,3 +90,5 @@ avec sa propre garde de CI, « Comptes fictifs absents du build ».
 - **Corps de plus de 1 Mo**, JSON illisible, champ inconnu ou hors bornes (Zod, objets stricts).
 - Le nom du fichier ne reprend rien de l'entrée ; le compte rendu de `pnpm retours` retire les
   caractères de contrôle du terminal, les caractères invisibles et ceux d'inversion du sens d'écriture.
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

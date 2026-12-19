@@ -1,0 +1,45 @@
+{
+	"id": "1623c603-831b-46a5-a8bd-5bfd90be3d50",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-398"
+	},
+	"title": "Cours : asymptotes parallèles aux axes",
+	"description": "Carte de cours : asymptote horizontale (limite finie en l'infini), asymptote verticale (limite infinie en un point)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle limite donne une asymptote horizontale ? une asymptote verticale ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $\\displaystyle\\lim_{x\\to+\\infty}f(x)=b$ ou $\\displaystyle\\lim_{x\\to-\\infty}f(x)=b$, la droite d'équation $y=b$ est **asymptote horizontale** à la courbe de $f$.",
+					"Si la limite de $f$ en $a$ (à gauche ou à droite) est $+\\infty$ ou $-\\infty$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$.",
+					"Une limite **finie** en l'infini donne une asymptote horizontale ; une limite **infinie** en un point donne une asymptote verticale."
+				]
+			},
+			"hint": "Une asymptote horizontale a une équation $y=\\ldots$, une verticale $x=\\ldots$."
+		},
+		{
+			"statement": "Quelle est l'équation d'une asymptote horizontale ? d'une asymptote verticale ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $\\displaystyle\\lim_{x\\to+\\infty}f(x)=b$ ou $\\displaystyle\\lim_{x\\to-\\infty}f(x)=b$, la droite d'équation $y=b$ est **asymptote horizontale** à la courbe de $f$.",
+					"Si la limite de $f$ en $a$ (à gauche ou à droite) est $+\\infty$ ou $-\\infty$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$.",
+					"Une limite **finie** en l'infini donne une asymptote horizontale ; une limite **infinie** en un point donne une asymptote verticale."
+				]
+			},
+			"hint": "Horizontale : $y$ fixé ; verticale : $x$ fixé."
+		}
+	],
+	"testSpecs": []
+}

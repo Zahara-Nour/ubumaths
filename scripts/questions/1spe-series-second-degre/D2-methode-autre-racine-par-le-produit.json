@@ -1,0 +1,108 @@
+{
+	"id": "a408fd96-d376-47bd-ae76-9adf26b0e343",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > somme et produit des racines",
+		"point": "1SPE-383"
+	},
+	"title": "Méthode : trouver l'autre racine par le produit, étapes",
+	"description": "Ranger : racine évidente 1, produit c/a, autre racine, forme factorisée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut factoriser $f(x)=2x^2-7x+5$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On vérifie que $1$ est racine : $f(1)=2-7+5=0$.\n- On écrit le produit des racines : $1\\times x_2=\\dfrac{c}{a}=\\dfrac{5}{2}$.\n- On en déduit l'autre racine : $x_2=\\dfrac{5}{2}$.\n- On factorise : $f(x)=2(x-1)\\left(x-\\dfrac{5}{2}\\right)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Racine évidente, produit des racines $\\dfrac{c}{a}$, autre racine, puis $f(x)=a(x-x_1)(x-x_2)$."
+				]
+			},
+			"hint": "Commence par la racine qu'on voit sans calcul."
+		},
+		{
+			"statement": "On veut factoriser $f(x)=2x^2-{{eval:c+2}}x+{{c}}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On vérifie que $1$ est racine : $f(1)=2-{{eval:c+2}}+{{c}}=0$.\n- On écrit le produit des racines : $1\\times x_2=\\dfrac{c}{a}=\\dfrac{ {{c}} }{2}$.\n- On en déduit l'autre racine : $x_2=\\dfrac{ {{c}} }{2}$.\n- On factorise : $f(x)=2(x-1)\\left(x-\\dfrac{ {{c}} }{2}\\right)$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3|5|7|9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Racine évidente, produit des racines $\\dfrac{c}{a}$, autre racine, puis $f(x)=a(x-x_1)(x-x_2)$."
+				]
+			},
+			"hint": "Commence par la racine qu'on voit sans calcul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

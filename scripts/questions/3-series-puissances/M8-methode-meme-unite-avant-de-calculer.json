@@ -1,0 +1,127 @@
+{
+	"id": "36de0e53-df3d-4462-ac77-bddf11099af0",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-007"
+	},
+	"title": "Méthode : la même unité avant de calculer",
+	"description": "Avant de calculer : écrire les grandeurs dans la même unité (m et km, Go et Mo)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La lumière parcourt $3\\times10^{5}$ km par seconde. Une sonde est à $6\\times10^{11}$ m de la Terre. On cherche le temps mis par un signal lumineux pour l'atteindre. Avant de calculer, que faut-il faire ?\n\n```choix\n- écrire les deux longueurs dans la même unité\n- diviser tout de suite $6\\times10^{11}$ par $3\\times10^{5}$\n- arrondir les deux nombres\n- ajouter les exposants $11$ et $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une distance est en mètres, l'autre en kilomètres : $6\\times10^{11}$ m $=6\\times10^{8}$ km.",
+					"Alors $\\dfrac{6\\times10^{8}}{3\\times10^{5}}=2\\times10^{3}$ : le signal met $2\\,000$ s."
+				]
+			},
+			"hint": "Les deux grandeurs sont-elles exprimées dans la même unité ?"
+		},
+		{
+			"statement": "Une clé USB a une capacité de $6{,}4\\times10^{1}$ Go. Une vidéo occupe $8\\times10^{2}$ Mo. On cherche le nombre de vidéos qu'on peut y mettre. Avant de calculer, que faut-il faire ?\n\n```choix\n- écrire les deux capacités dans la même unité\n- diviser tout de suite $6{,}4\\times10^{1}$ par $8\\times10^{2}$\n- arrondir les deux nombres\n- soustraire les exposants $2$ et $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une capacité est en gigaoctets, l'autre en mégaoctets : $1$ Go $=10^{3}$ Mo, donc $6{,}4\\times10^{1}$ Go $=6{,}4\\times10^{4}$ Mo.",
+					"Alors $\\dfrac{6{,}4\\times10^{4}}{8\\times10^{2}}=0{,}8\\times10^{2}=80$ vidéos."
+				]
+			},
+			"hint": "Les deux grandeurs sont-elles exprimées dans la même unité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même unité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser tout de suite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même unité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser tout de suite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

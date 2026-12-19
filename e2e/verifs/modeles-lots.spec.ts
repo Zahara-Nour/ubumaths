@@ -75,6 +75,15 @@ async function chooseAndValidate(page: Page, card: Locator, index: number): Prom
 	return ((await card.innerText()) ?? '').replace(/\s+/g, ' ');
 }
 
+/**
+ * Verso : la correction écrite à la place de la réponse (bouton « Correction », carte unique
+ * du chantier corrections-modeles, 1c8ff8af49) ; le bouton devient « Réponse »
+ */
+async function showCorrection(card: Locator): Promise<void> {
+	await card.getByRole('button', { name: 'Correction', exact: true }).click();
+	await expect(card.getByRole('button', { name: 'Réponse', exact: true })).toBeVisible();
+}
+
 async function fieldValue(card: Locator): Promise<string> {
 	return card
 		.locator('math-field')
@@ -163,7 +172,9 @@ test('#1569 — « Reconnaître si un tableau est un tableau de proportionnalit�
 		for (const seed of [1, 2, 3, 4]) {
 			const card = await openQuestion(page, templateId, seed);
 			const result = await chooseAndValidate(page, card, 0);
-			const formulas = await card.locator('math-span').allTextContents();
+			await showCorrection(card);
+			// Le tableau de l'énoncé est une formule seule sur sa ligne (`$$…$$`, `math-div`)
+			const formulas = await card.locator('math-span, math-div').allTextContents();
 			const table = formulas.find((tex) => tex.includes('\\begin{array}'));
 			expect(table, `graine ${seed} : un tableau dans ${JSON.stringify(formulas)}`).toBeTruthy();
 			// Traits verticaux : `{|l|c|c|}`
@@ -272,7 +283,7 @@ for (const [templateId, title] of Object.entries(LOT_A)) {
 			}
 			// Le corrigé : on retourne la carte en validant une réponse vide puis on lit le verso
 			await page.getByRole('button', { name: 'Valider' }).click();
-			await expect(card.getByText('Correction').first()).toBeVisible();
+			await showCorrection(card);
 			const all = ((await card.textContent()) ?? '').replace(/\s+/g, ' ');
 			for (const bad of ['{{', 'NaN', 'undefined', 'Infinity']) {
 				expect(all, `graine ${seed} : « ${bad} » dans le corrigé`).not.toContain(bad);

@@ -1,0 +1,286 @@
+{
+	"id": "912d267f-4bbf-4f33-9812-1da3f077f3b4",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Méthode : comment trouver m ou p ?",
+	"description": "Choisir la démarche, sans calculer : quotient des différences, avancer de 1 sur la droite, coefficient de x, développer d'abord, p = f(0) (pièges : quotient inversé, lire p sur l'axe des abscisses, prendre le premier nombre écrit)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est affine, avec $f(2)=5$ et $f(6)=13$. Comment trouver $m$ ?\n\n```choix\n- $m=\\dfrac{f(6)-f(2)}{6-2}$\n- $m=\\dfrac{6-2}{f(6)-f(2)}$\n- $m=f(6)-f(2)$\n- $m=\\dfrac{f(6)}{6}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m$ est le quotient de la différence des $\\textcolor{{{color:primary.0}}}{\\text{images}}$ par la différence des abscisses : $\\dfrac{13-5}{6-2}=2$.",
+					"Le quotient inversé, ou la seule différence des images, ne donnent pas $m$ ; $\\dfrac{f(6)}{6}$ oublie l'ordonnée à l'origine."
+				]
+			},
+			"hint": "m est un quotient de différences ; p est la valeur de f en 0."
+		},
+		{
+			"statement": "La droite qui représente $f$ est tracée. Comment lire $m$ ?\n\n```choix\n- partir d'un point de la droite, avancer de $1$ vers la droite et compter de combien on monte ou on descend\n- lire où la droite coupe l'axe des ordonnées\n- lire où la droite coupe l'axe des abscisses\n- avancer de $1$ vers la droite et compter de combien on monte, sans tenir compte d'une descente\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente de $1$, $f(x)$ varie de $m$ : on avance de $1$ et on compte la $\\textcolor{{{color:primary.0}}}{\\text{montée}}$ (négative si la droite descend).",
+					"Où la droite coupe l'axe des ordonnées, on lit $p$, pas $m$."
+				]
+			},
+			"hint": "m est un quotient de différences ; p est la valeur de f en 0."
+		},
+		{
+			"statement": "$f(x)=3-2x$. Que vaut $m$ ?\n\n```choix\n- $-2$, le nombre qui multiplie $x$\n- $3$, le premier nombre écrit\n- $2$\n- $-3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=-2x+3$ : le coefficient directeur est le $\\textcolor{{{color:primary.0}}}{\\text{coefficient de x}}$, signe compris : $m=-2$.",
+					"$3$ est l'ordonnée à l'origine ; écrire $2$ oublie le signe."
+				]
+			},
+			"hint": "m est un quotient de différences ; p est la valeur de f en 0."
+		},
+		{
+			"statement": "$f(x)=2(x-3)$. Comment trouver $m$ et $p$ ?\n\n```choix\n- développer d'abord : $f(x)=2x-6$, puis lire les coefficients\n- lire directement $m=2$ et $p=-3$\n- lire directement $m=2$ et $p=3$\n- $f$ n'est pas affine, à cause de la parenthèse\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{développe}}$ pour avoir la forme $mx+p$ : $f(x)=2x-6$, donc $m=2$ et $p=-6$.",
+					"Le $-3$ de la parenthèse est multiplié par $2$ : ce n'est pas $p$."
+				]
+			},
+			"hint": "m est un quotient de différences ; p est la valeur de f en 0."
+		},
+		{
+			"statement": "Comment trouver l'ordonnée à l'origine $p$ d'une fonction affine $f$ ?\n\n```choix\n- calculer $f(0)$, ou lire l'ordonnée du point où la droite coupe l'axe des ordonnées\n- lire l'abscisse du point où la droite coupe l'axe des abscisses\n- calculer $f(1)$\n- calculer $f(1)-f(0)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p=\\textcolor{{{color:primary.0}}}{f(0)}$ : c'est la hauteur où la droite coupe l'axe des ordonnées.",
+					"L'axe des abscisses donne la valeur où $f$ s'annule ; $f(1)-f(0)$ donne $m$."
+				]
+			},
+			"hint": "m est un quotient de différences ; p est la valeur de f en 0."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "quotient des différences",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(6)/6",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "avancer de 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe des ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coefficient de x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier nombre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p = −3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p = 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas affine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(0)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(1)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(1) − f(0)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

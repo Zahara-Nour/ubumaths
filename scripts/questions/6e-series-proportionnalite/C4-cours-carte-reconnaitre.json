@@ -1,0 +1,33 @@
+{
+	"id": "73f8782c-16ff-4252-9a31-fa1fe35a3f43",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "6-190"
+	},
+	"title": "Cours : reconnaître une situation de proportionnalité",
+	"description": "Carte de cours : reconnaître la proportionnalité ; contre-exemples (âge et taille, prise en charge, abonnement, promotion) ; un contre-exemple suffit",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment savoir si deux grandeurs sont proportionnelles ? Donne des exemples de grandeurs qui ne le sont pas.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On se demande : si l'une des grandeurs est multipliée par un nombre, l'autre est-elle multipliée **par le même nombre** ? Si oui, elles sont proportionnelles.",
+					"**Ne sont pas proportionnels** : l'âge et la taille d'un enfant ; le prix d'un taxi avec une prise en charge, ou d'une piscine avec un abonnement ; le prix d'un lot en promotion.",
+					"Pour dire « **non** », **un seul contre-exemple suffit** : à $10$ ans on ne mesure pas deux fois sa taille de $5$ ans."
+				]
+			},
+			"hint": "Pense à un enfant de $5$ ans et au même enfant à $10$ ans."
+		}
+	],
+	"testSpecs": []
+}

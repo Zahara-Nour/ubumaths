@@ -1,0 +1,243 @@
+{
+	"id": "7e52c74a-34ab-4df4-a814-ff1ea4fecc3e",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Méthode : suite arithmétique ou fonction affine ?",
+	"description": "Choisir le modèle d'une situation : suite u(n) = u(0) + nr pour un relevé annuel, fonction affine pour une bougie (continu), départ à u(1) (pièges : r et u(0) échangés, décalage d'un pas, pourcentage)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un club comptait ${{a}}$ adhérents en $2024$ et en gagne ${{r}}$ chaque année. Pour modéliser le nombre d'adhérents en $2024+n$, on choisit :\n\n```choix\n- la suite arithmétique $u(n)={{a}}+{{r}}n$\n- la suite arithmétique $u(n)={{r}}+{{a}}n$\n- la suite arithmétique $u(n)={{a}}+{{r}}(n-1)$\n- la suite $u(n)={{a}}\\times\\left(1+\\dfrac{ {{r}} }{100}\\right)^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "80..150"
+				},
+				{
+					"name": "r",
+					"expression": "6..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre change une fois par an, en ajoutant ${{r}}$ : suite arithmétique de premier terme $u(0)={{a}}$ (en $2024$) et de raison ${{r}}$, $\\textcolor{{{color:primary.0}}}{u(n)={{a}}+{{r}}n}$.",
+					"Pièges : raison et premier terme échangés ; $n-1$ décale d'un an ; le pourcentage décrit une croissance qui multiplie, pas qui ajoute."
+				]
+			},
+			"hint": "Repère la grandeur de départ, ce qu'on ajoute à chaque pas, et si le temps avance par sauts ou en continu."
+		},
+		{
+			"statement": "Une bougie mesure ${{h}}$ cm et raccourcit de ${{eval:v/10;d}}$ cm par heure. Pour modéliser sa hauteur à tout instant $t$ (en heures, pas forcément entier), on choisit :\n\n```choix\n- la fonction affine $h(t)={{h}}-{{eval:v/10;d}}t$\n- la suite $u(n)={{h}}-{{eval:v/10;d}}n$, pour $n$ entier\n- la fonction affine $h(t)={{eval:v/10;d}}-{{h}}t$\n- la fonction affine $h(t)={{h}}+{{eval:v/10;d}}t$\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "15..25"
+				},
+				{
+					"name": "v",
+					"expression": "12|15|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur varie en continu, à vitesse constante : c'est une $\\textcolor{{{color:primary.0}}}{\\text{fonction affine}}$ du temps, de coefficient directeur $-{{eval:v/10;d}}$ et d'ordonnée à l'origine ${{h}}$.",
+					"Une suite ne donnerait la hauteur qu'aux heures entières ; la bougie raccourcit, donc le coefficient est négatif."
+				]
+			},
+			"hint": "Repère la grandeur de départ, ce qu'on ajoute à chaque pas, et si le temps avance par sauts ou en continu."
+		},
+		{
+			"statement": "Un cinéma reçoit ${{a}}$ spectateurs le premier mois, puis ${{r}}$ de plus chaque mois. On note $u(n)$ le nombre de spectateurs du mois $n$, avec $n=1$ pour le premier mois. On choisit :\n\n```choix\n- $u(n)={{a}}+{{r}}(n-1)$\n- $u(n)={{a}}+{{r}}n$\n- $u(n)={{r}}+{{a}}(n-1)$\n- $u(n)={{a}}\\times\\left(1+\\dfrac{ {{r}} }{100}\\right)^{n-1}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "200..400"
+				},
+				{
+					"name": "r",
+					"expression": "15..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier terme est $u(1)={{a}}$ : de $u(1)$ à $u(n)$, il y a $n-1$ pas de ${{r}}$, donc $\\textcolor{{{color:primary.0}}}{u(n)={{a}}+{{r}}(n-1)}$.",
+					"$u(n)={{a}}+{{r}}n$ donnerait $u(1)={{eval:a+r}}$ : un mois de décalage."
+				]
+			},
+			"hint": "Repère la grandeur de départ, ce qu'on ajoute à chaque pas, et si le temps avance par sauts ou en continu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u(n) = a + rn",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"r": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"r": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"r": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"r": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "fonction affine",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"v": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : suite",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"v": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : échangés",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"v": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"h": "20",
+				"v": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u(n) = a + r(n − 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"r": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décalé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"r": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"r": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"r": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

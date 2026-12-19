@@ -1,0 +1,227 @@
+{
+	"id": "465e69b8-04e3-4f1b-98bd-8e1cdd10d647",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-011"
+	},
+	"title": "Cours : vrai ou faux sur l'arbre d'une répétition",
+	"description": "Vrai ou faux : 3 répétitions → 8 chemins, 4 → 16 ; 3 succès en 3 épreuves : p³, pas 3p ; les chemins à un succès ont la même probabilité ; aucun succès en 4 : (1 − p)⁴, pas 1 − p⁴ ; même p à chaque niveau",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On répète $3$ fois, de façon indépendante, une épreuve à deux issues. L'arbre qui la représente compte $8$ chemins.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Chaque niveau double le nombre de chemins : $2\\times2\\times2=\\textcolor{{{color:primary.0}}}{8}$."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		},
+		{
+			"statement": "On répète $4$ fois, de façon indépendante, une épreuve à deux issues. L'arbre qui la représente compte $16$ chemins.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Chaque niveau double le nombre de chemins : $2^4=\\textcolor{{{color:primary.0}}}{16}$."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		},
+		{
+			"statement": "On répète $3$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité d'obtenir $3$ succès est $3p$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Un seul chemin, $S\\,S\\,S$ : on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les probabilités de ses branches, $\\textcolor{{{color:primary.0}}}{p\\times p\\times p=p^3}$.",
+					"$3p$ peut même dépasser $1$ : ce n'est pas une probabilité."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		},
+		{
+			"statement": "On répète $3$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. Les chemins qui comptent exactement un succès ont tous la même probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $S\\,\\overline{S}\\,\\overline{S}$, $\\overline{S}\\,S\\,\\overline{S}$ et $\\overline{S}\\,\\overline{S}\\,S$ ont chacun la probabilité $\\textcolor{{{color:primary.0}}}{p\\,(1-p)^2}$ : l'ordre des facteurs ne change pas le produit."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		},
+		{
+			"statement": "On répète $4$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité de n'obtenir aucun succès est $1-p^4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Aucun succès : un seul chemin, quatre échecs, de probabilité $\\textcolor{{{color:primary.0}}}{(1-p)^4}$.",
+					"$1-p^4$ est la probabilité de ne pas avoir que des succès."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		},
+		{
+			"statement": "Dans l'arbre de la répétition d'une même épreuve, la branche « succès » porte la même probabilité $p$ à chaque niveau.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Les épreuves sont $\\textcolor{{{color:primary.0}}}{\\text{identiques}}$ : le succès a toujours la probabilité $p$ ; elles sont indépendantes : le résultat d'avant ne la change pas."
+				]
+			},
+			"hint": "Dessine l'arbre : deux branches à chaque niveau, p sur le succès, 1 − p sur l'échec."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

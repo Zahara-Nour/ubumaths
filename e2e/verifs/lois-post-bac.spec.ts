@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { calc, cardLocator, openAtelier } from './helpers/atelier';
+import { calc, cardAction, cardLocator, openAtelier } from './helpers/atelier';
 import { nameColumn, openView, setConsole, typeColumn } from './helpers/grille';
 
 /**
@@ -617,7 +617,8 @@ test('le khi-deux : Tester l’indépendance, tableau observé / attendu / contr
 	await expect(table.locator('tbody tr')).toHaveCount(2);
 	await expect(table.locator('.plus-grande')).toHaveCount(1);
 	await expect(table.locator('.asterisque')).toHaveCount(4);
-	await expect(test.locator('figure.stat-figure')).toContainText('p-valeur ≈ 0,058');
+	// Le dessin du test, puis la mosaïque (L2f)
+	await expect(test.locator('figure.stat-figure').first()).toContainText('p-valeur ≈ 0,058');
 	await expect(test.getByRole('button', { name: 'Ouvrir la loi' })).toHaveAttribute(
 		'title',
 		'.khideux K 1 P(K ⩾ 3,6)'
@@ -636,4 +637,527 @@ test('le khi-deux : Tester l’indépendance, tableau observé / attendu / contr
 	await page.setViewportSize({ width: 390, height: 2400 });
 	await test.scrollIntoViewIfNeeded();
 	await test.screenshot({ path: info.outputPath('khi-deux-telephone.png') });
+});
+
+/**
+ * La mosaïque (PR L2f, phase 0 du lot 2 § 5, Q-L2-7) : sous `.croiser L M`, le
+ * bouton « Mosaïque » la montre et la replie ; sous un test d'indépendance, elle
+ * est dessinée d'office, sous le dessin du test.
+ */
+test('la mosaïque : le bouton sous .croiser, d’office sous l’indépendance', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await openView(page, 'Données');
+	await typeColumn(
+		page,
+		'A1',
+		'fille ; garçon ; fille ; garçon ; fille ; fille ; garçon ; garçon ; fille ; garçon ; fille ; fille'.split(
+			' ; '
+		)
+	);
+	await typeColumn(
+		page,
+		'B1',
+		'oui ; non ; oui ; oui ; non ; oui ; non ; non ; oui ; non ; oui ; oui'.split(' ; ')
+	);
+	await nameColumn(page, 'A', 'L');
+	await nameColumn(page, 'B', 'M');
+	await setConsole(page, true);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const cross = await calc(page, '.croiser L M');
+	expect(cross.refused).toBe(false);
+	const button = cross.line.getByRole('button', { name: 'Mosaïque' });
+	await expect(button).toHaveAttribute('aria-pressed', 'false');
+	await expect(cross.line.locator('.mosaique')).toHaveCount(0);
+	await button.click();
+	await expect(button).toHaveAttribute('aria-pressed', 'true');
+	const mosaic = cross.line.locator('.mosaique');
+	await expect(mosaic).toBeVisible();
+	// oui : 7 individus (fille 6, garçon 1) ; non : 5 (fille 1, garçon 4)
+	await expect(mosaic.locator('.stat-categories')).toContainText('oui (7)');
+	await expect(mosaic.locator('.stat-categories')).toContainText('non (5)');
+	await expect(mosaic.locator('.stat-legende-series')).toContainText('fille');
+	await expect(mosaic).toContainText('les découpes seraient à la même hauteur');
+	await expect(mosaic.locator('rect.stat-couche')).toHaveCount(4);
+	await cross.line.screenshot({ path: info.outputPath('mosaique-croiser.png') });
+	await button.click();
+	await expect(cross.line.locator('.mosaique')).toHaveCount(0);
+
+	const test = await calc(page, '.test indépendance ; L ; M');
+	expect(test.refused).toBe(false);
+	await expect(test.line.locator('.mosaique')).toBeVisible();
+	await expect(test.line.locator('.mosaique rect.stat-couche')).toHaveCount(4);
+	await test.line.screenshot({ path: info.outputPath('mosaique-test.png') });
+
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await test.line.scrollIntoViewIfNeeded();
+	await test.line.screenshot({ path: info.outputPath('mosaique-telephone.png') });
+});
+
+/**
+ * `.confiance` (PR L2g, phase 0 du lot 2 § 2) : l’intervalle en texte seul, sans
+ * dessin (les cent intervalles viennent en L2h) ; la borne ramenée dans [0 ; 1]
+ * et l'avertissement en tête se lisent sur téléphone.
+ */
+test('.confiance : l’intervalle d’une proportion et d’une moyenne, en texte', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	const proportion = await calc(page, '.confiance p ; 58 sur 100 ; 95 %');
+	expect(proportion.refused).toBe(false);
+	expect(proportion.text).toContain('[0,483 ; 0,677]');
+	expect(proportion.text).toContain(
+		'Lecture : 95 % des intervalles construits ainsi contiennent p.'
+	);
+	await expect(proportion.line.locator('figure.stat-figure')).toHaveCount(0);
+	await proportion.line.screenshot({ path: info.outputPath('confiance-proportion.png') });
+
+	const mean = await calc(page, '.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30');
+	expect(mean.text).toContain('t ≈ 2,045, quantile de T(29)');
+	expect(mean.text).toContain('[11,18 ; 12,02]');
+
+	const clamped = await calc(page, '.confiance p ; 3 sur 20 ; 99 %');
+	expect(clamped.text).toContain('[0 ; 0,36] (borne ramenée dans [0 ; 1])');
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await clamped.line.scrollIntoViewIfNeeded();
+	await clamped.line.screenshot({ path: info.outputPath('confiance-telephone.png') });
+});
+
+/**
+ * Cent intervalles (PR L2h, phase 0 du lot 2 § 6) : sous `.confiance p = 0,3 ;
+ * n 50 ; 100 fois`, les intervalles l'un sous l'autre, la vraie valeur en trait
+ * vertical, ceux qui la manquent en rouge ; « Retirer » écrit la même ligne,
+ * tirée avec une autre graine. Une moyenne tire dans la loi de X.
+ */
+test('cent intervalles de confiance : ceux qui ratent en rouge, « Retirer »', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const first = await calc(page, '.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois');
+	expect(first.refused).toBe(false);
+	const figure = first.line.locator('figure.intervalles');
+	await expect(figure.locator('.traits line')).toHaveCount(100);
+	const red = await figure.locator('.traits line.rate').count();
+	await expect(figure.locator('figcaption')).toHaveText(
+		`${100 - red} intervalles sur 100 contiennent p = 0,3 (on en attend 95 % en moyenne).`
+	);
+	await expect(figure.locator('.etiquette')).toHaveText('p = 0,3');
+	await figure.scrollIntoViewIfNeeded();
+	await first.line.screenshot({ path: info.outputPath('cent-intervalles.png') });
+
+	// « Retirer » : une nouvelle ligne, une autre graine
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await first.line.getByRole('button', { name: 'Retirer' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	const again = lines.last();
+	await expect(again.locator('figure.intervalles .traits line')).toHaveCount(100);
+	const seedOf = (text: string) => /graine (\d+)/.exec(text)?.[1];
+	expect(seedOf(await again.innerText())).not.toBe(seedOf(await first.line.innerText()));
+
+	const dense = await calc(page, '.confiance p = 0,3 ; n 50 ; 1000 fois');
+	await expect(dense.line.locator('figure.intervalles .traits line')).toHaveCount(1000);
+	await dense.line.scrollIntoViewIfNeeded();
+	await dense.line.screenshot({ path: info.outputPath('mille-intervalles.png') });
+
+	await calc(page, '.binomiale X 20 0,3');
+	const mean = await calc(page, '.confiance X ; n 50 ; 100 fois');
+	expect(mean.text).toContain('μ = E(X) = 6');
+	await expect(mean.line.locator('figure.intervalles .etiquette')).toHaveText('μ = 6');
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await first.line.scrollIntoViewIfNeeded();
+	await first.line.screenshot({ path: info.outputPath('cent-intervalles-telephone.png') });
+});
+
+/**
+ * Indicateurs de D8 (PR L3a, phase 0 du lot 3 § 1 et § 2) : le mode après la
+ * médiane, les quartiles des deux moitiés après Q3 quand ils diffèrent, le
+ * coefficient de variation en dernier ; la covariance après r dans `.ajustement`.
+ */
+test('.stats et .ajustement : mode, deux moitiés, coefficient de variation, covariance', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	const stats = await calc(page, '.stats 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 8');
+	expect(stats.refused).toBe(false);
+	expect(stats.text).toContain('Mode : 8 (2 fois)');
+	expect(stats.text).toContain(
+		'(méthode des deux moitiés, celle de certaines calculatrices : Q1 = 2,5 ; Q3 = 7,5)'
+	);
+	// Le texte lu rend l'espace insécable en espace ordinaire
+	expect(stats.text).toMatch(/Coefficient de variation ≈ 49,59\s% \(σ \/ moyenne\)/);
+	await stats.line.screenshot({ path: info.outputPath('stats-indicateurs.png') });
+
+	const fit = await calc(page, '.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30');
+	expect(fit.text).toContain('Covariance cov(x ; y) = 10,75 (division par n)');
+	await fit.line.screenshot({ path: info.outputPath('ajustement-covariance.png') });
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await stats.line.scrollIntoViewIfNeeded();
+	await stats.line.screenshot({ path: info.outputPath('stats-telephone.png') });
+});
+
+/**
+ * Regrouper en classes (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
+ * écrit le tableau puis l'histogramme ; l'action « Histogramme » de la carte
+ * dessine sous la grille, ses curseurs ne changent que le dessin, « Écrire »
+ * pose la ligne dans la console.
+ */
+test('.classes et l’histogramme réglable de la carte', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(
+		page,
+		'T = 151 ; 152 ; 155 ; 156 ; 158 ; 159 ; 160 ; 160 ; 161 ; 162 ; 163 ; 164 ; 165 ; 165 ; 166 ; 167 ; 168 ; 168 ; 169 ; 170 ; 170 ; 171 ; 172 ; 173 ; 174 ; 175 ; 175 ; 176 ; 177 ; 178 ; 179 ; 180 ; 181 ; 182 ; 183 ; 184 ; 185 ; 186 ; 187 ; 188'
+	);
+	const step = await calc(page, '.classes T pas 5');
+	expect(step.refused).toBe(false);
+	expect(step.text).toContain('T regroupée en 8 classes de largeur 5, de 150 à 190 (40 valeurs)');
+	await expect(step.line.locator('.stat-rectangle')).toHaveCount(8);
+	await step.line.screenshot({ path: info.outputPath('classes-pas.png') });
+
+	const bounds = await calc(page, '.classes T : 150 ; 160 ; 165 ; 170 ; 190');
+	expect(bounds.text).toContain('densité');
+	await bounds.line.screenshot({ path: info.outputPath('classes-bornes.png') });
+
+	const many = await calc(page, '.classes T pas 1');
+	await expect(many.line.locator('.stat-rectangle')).toHaveCount(37);
+	await many.line.screenshot({ path: info.outputPath('classes-37.png') });
+
+	await setConsole(page, false);
+	await cardAction(page, 'T', 'Histogramme');
+	const chart = page.locator('[data-diagramme="T"]');
+	await expect(chart.locator('.stat-rectangle')).toHaveCount(8);
+	await chart.screenshot({ path: info.outputPath('histogramme-carte.png') });
+
+	const width = chart.getByRole('slider', { name: 'Largeur des classes de T' });
+	await width.focus();
+	await page.keyboard.press('ArrowLeft');
+	await page.keyboard.press('ArrowLeft');
+	await page.keyboard.press('ArrowLeft');
+	await expect(width).toHaveAttribute('aria-valuetext', 'largeur 2');
+	await expect(chart.locator('.stat-rectangle')).toHaveCount(19);
+	await expect(chart.locator('code')).toHaveText('.classes T pas 2 de 150');
+	await chart.screenshot({ path: info.outputPath('histogramme-largeur-2.png') });
+
+	await chart.getByRole('button', { name: 'Écrire', exact: true }).click();
+	await expect(chart.getByRole('status')).toHaveText('Écrit dans la console.');
+	await setConsole(page, true);
+	await expect(page.locator('ol.historique > li').last()).toContainText(
+		'T regroupée en 19 classes de largeur 2, de 150 à 188'
+	);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await setConsole(page, false);
+	await openView(page, 'Données');
+	await chart.scrollIntoViewIfNeeded();
+	await chart.screenshot({ path: info.outputPath('histogramme-telephone.png') });
+});
+
+/**
+ * Diagramme en points (PR L3c, phase 0 du lot 3 § 4, Q-L3-4 (a)) : un point par
+ * individu, empilé au-dessus de sa valeur ; moyenne et médiane sous l'axe. Au-delà
+ * de 100 individus, la carte le dit et propose l'histogramme.
+ */
+test('le diagramme en points de la carte', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	await calc(
+		page,
+		'A = 12 ; 15 ; 9 ; 15 ; 20 ; 15 ; 9 ; 11 ; 14 ; 15 ; 13 ; 12 ; 10 ; 16 ; 8 ; 12'
+	);
+	await calc(page, 'B = 12,1 ; 12,15 ; 12,1 ; 12,3 ; 11,95');
+	await setConsole(page, false);
+
+	await cardAction(page, 'A', 'Diagramme en points');
+	const chart = page.locator('[data-diagramme="A"]');
+	await expect(chart.locator('circle.point')).toHaveCount(16);
+	await expect(chart.locator('[data-repere="médiane"]')).toHaveText('médiane = 12,5');
+	await chart.screenshot({ path: info.outputPath('points-carte.png') });
+
+	await cardAction(page, 'B', 'Diagramme en points');
+	const decimals = page.locator('[data-diagramme="B"]');
+	await expect(decimals.locator('circle.point')).toHaveCount(5);
+	await decimals.screenshot({ path: info.outputPath('points-decimales.png') });
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await openView(page, 'Données');
+	await chart.scrollIntoViewIfNeeded();
+	await chart.screenshot({ path: info.outputPath('points-telephone.png') });
+
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await setConsole(page, true);
+	const many = Array.from({ length: 120 }, (_, i) => 150 + (i % 30)).join(' ; ');
+	await calc(page, `C = ${many}`);
+	await setConsole(page, false);
+	await cardAction(page, 'C', 'Diagramme en points');
+	const refused = page.locator('[data-diagramme="C"]');
+	await expect(refused).toContainText('Prends l’histogramme.');
+	await refused.screenshot({ path: info.outputPath('points-trop.png') });
+	await refused.getByRole('button', { name: 'Voir l’histogramme' }).click();
+	await expect(refused.locator('.stat-rectangle').first()).toBeVisible();
+});
+
+/**
+ * Boîtes côte à côte (PR L3d, phase 0 du lot 3 § 5) : `.comparer` garde son
+ * tableau et ajoute dessous une boîte par liste, sur un même axe ; de 2 à 5
+ * listes ; aucune phrase de conclusion (Q112).
+ */
+test('.comparer : le tableau, puis les boîtes sur un même axe', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'A = 12 ; 15 ; 9 ; 14 ; 10 ; 13 ; 11');
+	await calc(page, 'B = 8 ; 17 ; 11 ; 13 ; 16 ; 7 ; 19 ; 5');
+	await calc(page, 'C = 10 ; 10 ; 11 ; 12 ; 10');
+	await calc(page, 'D = 14 ; 14 ; 14');
+	await calc(page, 'E = 2,5 ; 6 ; 9,5 ; 12 ; 20');
+
+	const two = await calc(page, '.comparer A B');
+	expect(two.refused).toBe(false);
+	expect(two.text).toContain('Comparaison de A (7 valeurs) et B (8 valeurs)');
+	const twoFigure = two.line.locator('figure.stat-figure');
+	await expect(twoFigure.locator('table.stat-tableau')).toBeVisible();
+	await expect(twoFigure.locator('.stat-comparaison-boites svg')).toBeVisible();
+	await twoFigure.scrollIntoViewIfNeeded();
+	await twoFigure.screenshot({ path: info.outputPath('comparer-deux.png') });
+
+	const five = await calc(page, '.comparer A B C D E');
+	expect(five.refused).toBe(false);
+	expect(five.text).toContain(
+		'Comparaison de A (7 valeurs), B (8 valeurs), C (5 valeurs), D (3 valeurs) et E (5 valeurs)'
+	);
+	const fiveFigure = five.line.locator('figure.stat-figure');
+	await expect(fiveFigure.locator('table.stat-tableau thead th')).toHaveCount(5);
+	await fiveFigure.scrollIntoViewIfNeeded();
+	await fiveFigure.screenshot({ path: info.outputPath('comparer-cinq.png') });
+
+	const six = await calc(page, '.comparer A B C D E A');
+	expect(six.refused).toBe(true);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await fiveFigure.scrollIntoViewIfNeeded();
+	await fiveFigure.screenshot({ path: info.outputPath('comparer-telephone.png') });
+});
+
+/**
+ * Le nuage aux points qu'on déplace (PR L3e, phase 0 du lot 3 § 6, Q-L3-5) : sous
+ * `.ajustement L : M`, le nuage, sa droite et G ; un point glissé à la souris fait
+ * suivre la droite, G et r ; « Revenir » remet les points, « Écrire » ajoute
+ * `.ajustement` avec les valeurs du dessin. La ligne tapée ne change pas.
+ */
+test('.ajustement : le nuage aux points qu’on déplace', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8');
+	await calc(page, 'M = 2 ; 4 ; 5 ; 7 ; 9 ; 10 ; 12 ; 15');
+
+	const fit = await calc(page, '.ajustement L : M');
+	expect(fit.refused).toBe(false);
+	const answer = await fit.line.locator('.reponse').innerText();
+	const figure = fit.line.locator('figure.stat-figure');
+	await expect(figure.locator('line.stat-droite')).toBeVisible();
+	await expect(fit.line).toContainText('Fais glisser un point : la droite, G et r suivent.');
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('nuage-depart.png') });
+
+	// Le point le plus haut (8 ; 15), glissé vers le bas
+	const top = figure.locator('circle.stat-nuage-prise').nth(7);
+	const box = (await top.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 8 });
+	await page.mouse.up();
+
+	await expect(fit.line).toContainText('Droite des moindres carrés : y =');
+	await expect(fit.line).toContainText('Coefficient de corrélation : r ≈ 0,');
+	expect(await fit.line.locator('.reponse').innerText()).toBe(answer);
+	await fit.line.screenshot({ path: info.outputPath('nuage-glisse.png') });
+
+	// Au clavier : le bouton invisible du point 1, flèche vers le haut
+	await fit.line.getByRole('button', { name: /^Point 1 : \(1 ; 2\)/ }).focus();
+	await page.keyboard.press('ArrowUp');
+	await expect(fit.line.getByRole('button', { name: /^Point 1 : \(1 ; 3\)/ })).toBeAttached();
+
+	await fit.line.getByRole('button', { name: 'Écrire' }).click();
+	const written = page.locator('ol.historique > li').last();
+	await expect(written).toContainText('.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 : 3 ; 4');
+	await expect(written.locator('figure.stat-figure')).toBeVisible();
+
+	await fit.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(fit.line).toContainText('Fais glisser un point');
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('nuage-telephone.png') });
+});
+
+/**
+ * Carrés des écarts et droite à la main (PR L3f, phase 0 du lot 3 § 6, Q-L3-6) ;
+ * clavier du nuage d'un seul arrêt de Tab (décidé le 2026-12-08).
+ */
+test('.ajustement : carrés des écarts, droite à la main, clavier du nuage', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8');
+	await calc(page, 'M = 2 ; 4 ; 5 ; 7 ; 9 ; 10 ; 12 ; 15');
+	const fit = await calc(page, '.ajustement L : M');
+	const figure = fit.line.locator('figure.stat-figure');
+
+	await fit.line.getByRole('button', { name: 'Carrés des écarts' }).click();
+	await expect(figure.locator('rect.stat-carre')).toHaveCount(8);
+	await expect(fit.line).toContainText('Somme des carrés des écarts : S ≈ 1,619');
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('carres-moindres-carres.png') });
+
+	await fit.line.getByRole('button', { name: 'Droite à la main' }).click();
+	await expect(figure.locator('line.stat-droite-main')).toHaveCount(1);
+	await expect(fit.line).toContainText('Somme des carrés, ta droite : S = 132');
+	await fit.line.screenshot({ path: info.outputPath('carres-droite-a-la-main.png') });
+
+	// La seconde poignée, glissée vers le haut à la souris
+	const handle = figure.locator('g.stat-poignee-main circle:not(.stat-poignee-halo)').nth(1);
+	const box = (await handle.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2, box.y - 150, { steps: 8 });
+	await page.mouse.up();
+	await expect(fit.line).toContainText(/Ta droite : y = \d/);
+	await fit.line.screenshot({ path: info.outputPath('carres-poignee-glissee.png') });
+
+	// Clavier : un seul arrêt ; Tab passe au point suivant sans quitter le nuage
+	const stop = fit.line.locator('[data-nuage-points]');
+	await stop.focus();
+	await expect(stop).toHaveAttribute('aria-label', /^Point 1 : \(1 ; 2\)/);
+	await page.keyboard.press('Tab');
+	await expect(stop).toBeFocused();
+	await expect(stop).toHaveAttribute('aria-label', /^Point 2 : \(2 ; 4\)/);
+	await page.keyboard.press('ArrowUp');
+	await expect(fit.line.locator('[data-nuage-annonce]')).toContainText(
+		'Coefficient de corrélation'
+	);
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#atelier-console')).toBeVisible();
+	await page.keyboard.press('Tab');
+	await expect(stop).not.toBeFocused();
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('carres-telephone.png') });
+});
+
+/**
+ * Théorème central limite (PR L3g, phase 0 du lot 3 § 7, Q-L3-7) :
+ * `.échantillons X 1000 30` tire la loi retenue de X ; la courbe N(μ ; σ²/n)
+ * par-dessus l'histogramme (axe « Densité ») ; le curseur n retire les
+ * échantillons (n = 1 : l'exponentielle, très dissymétrique) ; « Revenir »,
+ * « Écrire ».
+ */
+test('.échantillons X : courbe N(μ ; σ²/n), curseur n, Revenir, Écrire', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, '.exponentielle X 0,5');
+	const line = await calc(page, '.échantillons X 1000 30');
+	expect(line.refused).toBe(false);
+	expect(line.text).toContain('μ = E(X) = 2 ; σ ≈ 2 ; 2σ/√n ≈ 0,73');
+	const rects = line.line.locator('rect.stat-rectangle');
+	expect(await rects.count()).toBeGreaterThan(3);
+	await expect(line.line.locator('polyline.stat-densite')).toHaveCount(0);
+
+	// La courbe : l'axe passe en densité
+	const curve = line.line.getByRole('button', { name: 'Courbe N(μ ; σ²/n)' });
+	await curve.click();
+	await expect(curve).toHaveAttribute('aria-pressed', 'true');
+	await expect(line.line.locator('polyline.stat-densite')).toHaveCount(1);
+	await expect(line.line.getByText('Densité', { exact: true })).toBeVisible();
+	await line.line.scrollIntoViewIfNeeded();
+	await line.line.screenshot({ path: info.outputPath('tcl-n30-courbe.png') });
+
+	// Le curseur à n = 1 : l'exponentielle, la phrase suit
+	const thumb = line.line.getByRole('slider', { name: 'Taille n des échantillons' });
+	await thumb.focus();
+	await page.keyboard.press('Home');
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 1');
+	await expect(line.line.locator('[data-moyennes-echantillons] p')).toContainText(
+		/^n = 1 : \d+ échantillons sur 1000/
+	);
+	await line.line.screenshot({ path: info.outputPath('tcl-n1-courbe.png') });
+
+	// n = 100
+	await page.keyboard.press('End');
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 100');
+	await line.line.screenshot({ path: info.outputPath('tcl-n100-courbe.png') });
+
+	// « Écrire » : une nouvelle ligne au n du curseur ; la ligne tapée reste
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await line.line.getByRole('button', { name: 'Écrire' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	await expect(lines.last()).toContainText('.échantillons X 1000 100');
+	expect(line.text).toContain('1000 échantillons de 30 tirages de X');
+
+	// « Revenir » : le n tapé
+	await line.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(thumb).toHaveAttribute('aria-valuetext', 'n = 30');
+	await expect(line.line.getByRole('button', { name: 'Revenir' })).toHaveCount(0);
+
+	// Les deux listes ont le même curseur
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6');
+	await calc(page, 'M = 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6');
+	const die = await calc(page, '.échantillons L M 50 100');
+	await expect(die.line.getByRole('slider', { name: 'Taille n des échantillons' })).toHaveCount(1);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await line.line.scrollIntoViewIfNeeded();
+	await line.line.screenshot({ path: info.outputPath('tcl-telephone.png') });
+});
+
+/**
+ * Centrer-réduire et tirer (PR L3h, phase 0 du lot 3 § 8) : `.centrer T` crée la
+ * carte Z et dit la moyenne et l'écart type ; `.tirer T 3` crée une liste de trois
+ * individus, la graine dans le texte ; trop d'individus sans remise : le refus.
+ */
+test('.centrer et .tirer : deux listes créées, leurs cartes', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	await calc(page, 'T = 2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9');
+	const centered = await calc(page, '.centrer T');
+	expect(centered.refused).toBe(false);
+	expect(centered.text).toContain('T centrée réduite → Z : z = (x − x̄) / σ, au millième');
+	expect(centered.text).toContain('moyenne x̄ = 5 ; écart type σ = 2 (division par n)');
+	await expect(cardLocator(page, 'Z')).toHaveCount(1);
+	await centered.line.screenshot({ path: info.outputPath('centrer.png') });
+
+	const drawn = await calc(page, '.tirer T 3');
+	expect(drawn.refused).toBe(false);
+	expect(drawn.text).toMatch(/3 individus tirés au hasard sans remise dans T \(graine \d+\) → L/);
+	await expect(cardLocator(page, 'L')).toHaveCount(1);
+
+	const refused = await calc(page, '.tirer T 9');
+	expect(refused.refused).toBe(true);
+	await cardLocator(page, 'Z').screenshot({ path: info.outputPath('carte-z.png') });
 });

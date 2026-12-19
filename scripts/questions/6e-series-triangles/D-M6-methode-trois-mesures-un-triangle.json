@@ -1,0 +1,107 @@
+{
+	"id": "e7181cea-50dd-490d-a268-7d03fda5b4f9",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-175"
+	},
+	"title": "Méthode : trois mesures, un triangle ?",
+	"description": "Choix de la démarche : ajouter les trois mesures et comparer à 180 (mesures tirées ; pièges : chacune < 90, chacune < 180, tracer et mesurer)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un triangle peut-il avoir des angles de ${{a}}^\\circ$, ${{b}}^\\circ$ et ${{c}}^\\circ$ ? Que faire pour le savoir ?\n\n```choix\n- Ajouter les trois mesures et comparer la somme à $180^\\circ$\n- Vérifier que chaque mesure est plus petite que $90^\\circ$\n- Vérifier que chaque mesure est plus petite que $180^\\circ$\n- Tracer le triangle et mesurer ses angles\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..80"
+				},
+				{
+					"name": "b",
+					"expression": "30..70"
+				},
+				{
+					"name": "d",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:180-a-b+5*d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois angles d'un triangle font **exactement** $180^\\circ$ : on ajoute les trois mesures et on compare à $\\textcolor{{{color:primary.0}}}{180^\\circ}$.",
+					"Un triangle peut avoir un angle obtus, et trois angles de moins de $180^\\circ$ ne font pas toujours $180^\\circ$. Un tracé n'est pas assez précis pour trancher."
+				]
+			},
+			"hint": "Que sait-on de la somme des angles d'un triangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter et comparer à 180",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"b": "60",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : chaque angle < 90",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"b": "60",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chaque angle < 180",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"b": "60",
+				"d": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tracer et mesurer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"b": "60",
+				"d": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

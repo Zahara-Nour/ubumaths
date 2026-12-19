@@ -13,7 +13,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_GRID_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_GRID_TEXT } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
@@ -144,12 +144,12 @@ describe('grille yohaku : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc ; sans rien écrit, « rien écrit »', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, { values: ['["x+2","x+3","2x+1"]'] }).lines.filter(
-			(l) => l.kind === 'build'
-		);
+		const builds = buildSimpleCorrection(instance, {
+			values: ['["x+2","x+3","2x+1"]']
+		}).lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({ kind: 'build', buildKind: 'yohaku' });
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_GRID_TEXT);
 	});
 });

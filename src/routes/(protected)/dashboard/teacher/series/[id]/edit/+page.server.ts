@@ -22,7 +22,7 @@ import type { TreeNode } from '#lib/questions/classification-tree.ts';
 const logger = createServerLogger('series/edit');
 
 export const load: PageServerLoad = async ({ params, locals }) => {
-	const { user } = await requireRoles(locals, ['teacher', 'admin']);
+	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 	const id = validateUuidParam(params.id);
 
 	try {
@@ -39,6 +39,8 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 			templates,
 			nodes,
 			placementNames,
+			// « Ajouter au cahier de texte » (mon-travail PR 10) : le prof, pour sa propre série
+			canAddToJournal: profile.role === 'teacher' && series.created_by === user.id,
 			durationSignals: durationSignals?.signals ?? null,
 			observedDurations: durationSignals?.observed ?? null
 		};

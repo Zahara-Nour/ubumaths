@@ -1,6 +1,6 @@
 /**
  * Le bouton « Répartition » sous une ligne de loi (chantier lois-post-bac,
- * PR L1f-b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 6f) :
+ * PR L1f-b ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6f) :
  * relâché, la loi seule ; enfoncé, F à côté avec son curseur. `.exponentielle`
  * part enfoncé (F montrée comme avant) ; pas de bouton quand F ne se dessine pas.
  */

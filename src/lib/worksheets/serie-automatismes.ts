@@ -142,6 +142,14 @@ export type Serie = {
 	solution: string;
 };
 
+/**
+ * Forme des choix d'une case choix : `cases` (défaut depuis le 2026-12-17, décision de David)
+ * une case à cocher « ☐ … » par choix, la bonne cochée « ☑ » et en gras au corrigé, sans ligne
+ * « Réponse » ; `lettres` (l'ancienne forme) « **a)** … » et « Réponse : **b)** … » au corrigé.
+ */
+export type FormeChoix = 'lettres' | 'cases';
+export type SerieOptions = { choix?: FormeChoix };
+
 /** Ce qui remplace une case dans l'énoncé figé */
 export const BLANK_TEXT = '……';
 
@@ -300,7 +308,7 @@ function nombre(n: number): string {
 	return texte;
 }
 
-/** Ligne `placer:` d'un bloc (droite graduée ou repère) */
+/** Ligne `placer:` d’un bloc (droite graduée, repère, opération à placer) */
 const PLACER_LINE = /^\s*placer\s*:/i;
 /** Ligne `points:` d'un repère */
 const POINTS_LINE = /^\s*points\s*:/i;
@@ -1096,7 +1104,11 @@ function operationsAPoser(modele: string, texte: string, corrige: boolean) {
 		if (spec === null || errors.length > 0) return errors.map((e) => e.message).join(' ; ');
 		const cases = operationCaseCount(spec);
 		const lignes = corrige
-			? [...corps.filter((ligne) => !CASES_LINE.test(ligne)), 'cases: aucune']
+			? [
+					// `placer:` (outil 119) est refusé avec `cases: aucune` : nombres bien posés
+					...corps.filter((ligne) => !CASES_LINE.test(ligne) && !PLACER_LINE.test(ligne)),
+					'cases: aucune'
+				]
 			: corps;
 		return { cases, lignes: enBloc('operation', lignes) };
 	});
@@ -1324,14 +1336,29 @@ function choixImprime(contenu: string): string {
  * dessous (collé à la lettre, sa fence ne serait plus lue) ; la réponse du corrigé
  * ne redessine pas le bloc.
  */
-function listeDeChoix(contenus: readonly string[], bons: ReadonlySet<number>) {
-	const lettre = (i: number) => `**${String.fromCharCode(97 + i)})**`;
+function listeDeChoix(
+	contenus: readonly string[],
+	bons: ReadonlySet<number>,
+	forme: FormeChoix = 'cases'
+): { liste: string; corrige: string } {
 	const enBloc = (contenu: string) => contenu.trimStart().startsWith('```');
-	const liste = contenus.map((c, i) => `${lettre(i)}${enBloc(c) ? '\n\n' : ' '}${c}`).join('\n\n');
+	const avec = (marque: string, c: string) => `${marque}${enBloc(c) ? '\n\n' : ' '}${c}`;
+	if (forme === 'cases') {
+		// Une case par choix ; au corrigé la bonne cochée, son texte en gras — sauf un bloc, ou un
+		// texte qui a déjà un `*` (« **x** et y » donnerait « ****x** et y** ») : la case cochée suffit
+		const enGras = (c: string) => (enBloc(c) || c.includes('*') ? c : `**${c}**`);
+		const liste = contenus.map((c) => avec('☐', c)).join('\n\n');
+		const corrige = contenus
+			.map((c, i) => (bons.has(i) ? avec('☑', enGras(c)) : avec('☐', c)))
+			.join('\n\n');
+		return { liste, corrige };
+	}
+	const lettre = (i: number) => `**${String.fromCharCode(97 + i)})**`;
+	const liste = contenus.map((c, i) => avec(lettre(i), c)).join('\n\n');
 	const reponses = contenus
 		.map((c, i) => (bons.has(i) ? (enBloc(c) ? lettre(i) : `${lettre(i)} ${c}`) : null))
 		.filter((c): c is string => c !== null);
-	return { liste, reponse: `Réponse : ${reponses.join(' ; ')}` };
+	return { liste, corrige: `${liste}\n\nRéponse : ${reponses.join(' ; ')}` };
 }
 
 /**
@@ -1341,7 +1368,11 @@ function listeDeChoix(contenus: readonly string[], bons: ReadonlySet<number>) {
 type QuestionFigee = Serie & { consigne?: string };
 
 /** Énoncé et corrigé d'une instance, consigne à part */
-function figer(template: QuestionTemplate, instance: QuestionInstance): QuestionFigee {
+function figer(
+	template: QuestionTemplate,
+	instance: QuestionInstance,
+	formeChoix: FormeChoix = 'cases'
+): QuestionFigee {
 	// Formules maison lues avec les fonctions DE CE MODÈLE (cf. en-tête)
 	const fonctions = templateGenericFunctions(template.shared?.genericFunctions);
 	// … et avec le sens de `AB` résolu pour l'instance (longueur ou produit, lot 5 des
@@ -1390,15 +1421,14 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		}
 		const { order } = blank.choice;
 		const bons = new Set(correctChoiceIndexesOf(blank).map((i) => order.indexOf(i)));
-		return listeDeChoix(bloc.choices.map(choixImprime), bons);
+		return listeDeChoix(bloc.choices.map(choixImprime), bons, formeChoix);
 	};
 	const enonceChoix = replaceChoiceBlocks(texte, (bloc) => {
 		casesChoix++;
 		return choixDuBloc(bloc).liste;
 	});
 	const corrigeChoix = replaceChoiceBlocks(texte, (bloc) => {
-		const { liste, reponse } = choixDuBloc(bloc);
-		return `${liste}\n\n${reponse}`;
+		return choixDuBloc(bloc).corrige;
 	});
 
 	// Tableau de signes à compléter : cellules cachées vides à l'énoncé (le PDF les
@@ -1571,8 +1601,13 @@ function enListe(figees: readonly QuestionFigee[], texteDe: (q: QuestionFigee) =
  *
  * @param modeles - Modèles de questions disponibles, par identifiant
  * @param items - (modèle, graine) dans l'ordre de la série
+ * @param options - `choix` : forme des cases choix (`cases` par défaut, ou `lettres`)
  */
-export function buildSerie(modeles: Map<string, QuestionTemplate>, items: SerieItem[]): Serie {
+export function buildSerie(
+	modeles: Map<string, QuestionTemplate>,
+	items: SerieItem[],
+	options: SerieOptions = {}
+): Serie {
 	if (items.length === 0) throw new Error('série vide');
 	const figees = items.map(({ templateId, seed }) => {
 		const template = modeles.get(templateId);
@@ -1583,7 +1618,7 @@ export function buildSerie(modeles: Map<string, QuestionTemplate>, items: SerieI
 				`génération en échec : ${templateId} (graine ${seed}) — ${JSON.stringify(genere.errors)}`
 			);
 		}
-		const serie = figer(template, genere.instance);
+		const serie = figer(template, genere.instance, options.choix);
 		const residu = `${serie.consigne ?? ''}\n${serie.statement}\n${serie.solution}`.match(
 			/\{\{[^}]*\}\}|\\placeholder|<<[^>]*>>/
 		);

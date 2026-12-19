@@ -1,0 +1,177 @@
+{
+	"id": "7e9646e1-c86e-4d30-b63d-2e29f8ecc298",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > égalité de fractions",
+		"point": "6-132"
+	},
+	"title": "Cours : vrai ou faux sur les fractions égales",
+	"description": "Vrai ou faux : ajouter ne donne pas une fraction égale ; simplifier ; un entier en fraction (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}}=\\frac{{{eval:a+1}}}{{{eval:b+1}}}$, car on a ajouté $1$ au numérateur et au dénominateur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(10000,b+1)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ajouter un même nombre ne donne pas une fraction égale.",
+					"$\\frac{{{a}}}{{{b}}}={{eval:a/b;d}}$ et $\\frac{{{eval:a+1}}}{{{eval:b+1}}}={{eval:(a+1)/(b+1);d}}$ : $\\textcolor{{{color:primary.0}}}{\\text{ce ne sont pas les mêmes nombres}}$."
+				]
+			},
+			"hint": "Pour une fraction égale, on multiplie ou on divise le numérateur et le dénominateur par un même nombre."
+		},
+		{
+			"statement": "$\\frac{{{eval:k*a}}}{{{eval:k*b}}}=\\frac{{{a}}}{{{b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise le numérateur et le dénominateur par ${{k}}$ :",
+					"$\\frac{{{eval:k*a}}}{{{eval:k*b}}}=\\frac{{{eval:k*a}}\\div{{k}}}{{{eval:k*b}}\\div{{k}}}=\\textcolor{{{color:primary.0}}}{\\frac{{{a}}}{{{b}}}}$."
+				]
+			},
+			"hint": "Pour une fraction égale, on multiplie ou on divise le numérateur et le dénominateur par un même nombre."
+		},
+		{
+			"statement": "${{n}}=\\frac{{{eval:n*d}}}{{{d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{eval:n*d}}}{{{d}}}={{eval:n*d}}\\div{{d}}=\\textcolor{{{color:primary.0}}}{{{n}}}$.",
+					"On peut aussi écrire ${{n}}=\\frac{{{n}}}{1}=\\frac{{{n}}\\times{{d}}}{1\\times{{d}}}$."
+				]
+			},
+			"hint": "Pour une fraction égale, on multiplie ou on divise le numérateur et le dénominateur par un même nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

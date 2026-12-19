@@ -1,0 +1,194 @@
+{
+	"id": "61ecc488-87ec-475e-a045-6585b73d8d59",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Méthode : choisir les termes à regrouper dans une somme de décimaux",
+	"description": "Choix de la démarche : regrouper les termes dont la somme est un entier (3 et 4 termes, nombres tirés ; pièges : les deux premiers, les deux derniers, paires croisées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}+{{c}}.{{d}}+{{f}}.{{eval:10-b}}$ astucieusement, quels nombres regrouper d'abord ?\n\n```choix\n- ${{a}}.{{b}}$ et ${{f}}.{{eval:10-b}}$\n- ${{a}}.{{b}}$ et ${{c}}.{{d}}$, les deux premiers\n- ${{c}}.{{d}}$ et ${{f}}.{{eval:10-b}}$, les deux derniers\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b!=5", "d!=b", "b+d!=10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}$ dixièmes et ${{eval:10-b}}$ dixièmes font $10$ dixièmes, soit $1$ unité : ${{a}}.{{b}}+{{f}}.{{eval:10-b}}=\\textcolor{{{color:primary.0}}}{{{eval:a+f+1}}}$, un entier.",
+					"Il reste à calculer ${{eval:a+f+1}}+{{c}}.{{d}}={{eval:a+f+1+c}}.{{d}}$."
+				]
+			},
+			"hint": "Cherche deux nombres dont les dixièmes font $10$ dixièmes ensemble."
+		},
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}+{{c}}.{{d}}+{{g}}.{{eval:10-d}}+{{f}}.{{eval:10-b}}$ astucieusement, comment regrouper les nombres ?\n\n```choix\n- ${{a}}.{{b}}$ avec ${{f}}.{{eval:10-b}}$, et ${{c}}.{{d}}$ avec ${{g}}.{{eval:10-d}}$\n- ${{a}}.{{b}}$ avec ${{c}}.{{d}}$, et ${{g}}.{{eval:10-d}}$ avec ${{f}}.{{eval:10-b}}$\n- ${{a}}.{{b}}$ avec ${{g}}.{{eval:10-d}}$, et ${{c}}.{{d}}$ avec ${{f}}.{{eval:10-b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..9"
+				},
+				{
+					"name": "g",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b!=5", "d!=5", "b!=d", "b+d!=10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les nombres dont les dixièmes font $10$ dixièmes ensemble.",
+					"${{a}}.{{b}}+{{f}}.{{eval:10-b}}={{eval:a+f+1}}$ et ${{c}}.{{d}}+{{g}}.{{eval:10-d}}={{eval:c+g+1}}$, donc la somme vaut $\\textcolor{{{color:primary.0}}}{{{eval:a+f+c+g+2}}}$."
+				]
+			},
+			"hint": "Cherche deux nombres dont les dixièmes font $10$ dixièmes ensemble."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux dont la somme est entière",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "8",
+				"f": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les deux premiers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "8",
+				"f": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux derniers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "8",
+				"f": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux paires entières",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "4",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "4",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : paires croisées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "5",
+				"d": "4",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

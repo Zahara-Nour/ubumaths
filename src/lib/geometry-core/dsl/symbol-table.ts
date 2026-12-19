@@ -21,6 +21,7 @@ export type SymbolType =
 	| 'arc'
 	| 'secteur'
 	| 'couronne'
+	| 'zone'
 	| 'courbe'
 	| 'tangente'
 	| 'vecteur'

@@ -1,0 +1,644 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Simplifier pour mieux calculer : les fractions",
+		"id": "87b2f192-2acb-4780-93b8-39d086e98fbe"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4", "5"],
+	"niveauxPreparation": ["4", "5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "2f353a8d-5c8c-457f-9e51-7a8c37934a8f",
+			"title": "3e · Nombres premiers et décomposition · Cours",
+			"series_type": "course",
+			"notion": "Nombres premiers",
+			"notion_node_id": "4f73aa09-f9ab-46ce-9272-7d58131da814",
+			"group_name": "Nombres premiers et décomposition",
+			"part_name": "Nombres premiers",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : qu'est-ce qu'un nombre premier ?",
+					"templateId": "2a76a576-97d9-4c58-af41-1f05705f17e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la décomposition en produit de facteurs premiers",
+					"templateId": "50d8ef8d-6dd3-457c-9b33-5a10727380aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les nombres premiers",
+					"templateId": "5ea75b83-a3d7-45de-b700-c20a705b519c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître une décomposition en facteurs premiers",
+					"templateId": "17511ccd-b412-4ca3-b266-530c71d7b208",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "05bfbce4-d5c1-4f81-b6af-dd544b083e5f",
+			"title": "3e · Nombres premiers et décomposition · Méthodes",
+			"series_type": "methods",
+			"notion": "Nombres premiers",
+			"notion_node_id": "4f73aa09-f9ab-46ce-9272-7d58131da814",
+			"group_name": "Nombres premiers et décomposition",
+			"part_name": "Nombres premiers",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier",
+					"templateId": "2539c3fc-d6ec-4130-8f36-adff5447cb39",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par quoi commencer une décomposition en facteurs premiers",
+					"templateId": "afe95ea0-f236-4a46-b0fe-c385e2633233",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : décomposer 360 par divisions successives",
+					"templateId": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "38698fa9-f1af-4cea-aa80-3f0f5e5fddd6",
+			"title": "3e · Nombres premiers et décomposition · Applications",
+			"series_type": "applications",
+			"notion": "Nombres premiers",
+			"notion_node_id": "4f73aa09-f9ab-46ce-9272-7d58131da814",
+			"group_name": "Nombres premiers et décomposition",
+			"part_name": "Nombres premiers",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître un nombre premier",
+					"templateId": "415db113-8612-4bef-87b7-9006a863e057",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Le labyrinthe des nombres premiers",
+					"templateId": "00f35c55-d3a1-47e1-aada-08908b4e9615",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un chiffre pour que le nombre soit divisible",
+					"templateId": "f7d51551-3e17-4930-87aa-61835ed9692e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Décomposer en facteurs premiers",
+					"templateId": "77ab770d-f591-4ad9-89e9-a03f6b413591",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Décomposer un entier en facteurs premiers, sans aide",
+					"templateId": "1550954d-ed8b-4ffd-b4b7-83ced8ec7dbd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b5ab9328-be7c-4788-9afc-4adc7a4b1377",
+			"title": "3e · Partages et rencontres · Problèmes",
+			"series_type": "problems",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Partages et rencontres",
+			"part_name": "Nombres premiers",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème de partage en lots identiques",
+					"templateId": "49a3d8ad-6467-45d1-8ee6-729241538c05",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Engrenages et évènements qui reviennent ensemble",
+					"templateId": "f4a88e1a-9c84-4a40-ae1d-6095d771a134",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "849422e3-6f42-4193-86dd-44bbf8bfe336",
+			"title": "3e · Nombres premiers · Bilan",
+			"series_type": "review",
+			"notion": "Arithmétique",
+			"notion_node_id": "841b9ac9-0d08-4d54-bffa-d6b9fb2170d8",
+			"group_name": null,
+			"part_name": "Nombres premiers",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître un nombre premier",
+					"templateId": "415db113-8612-4bef-87b7-9006a863e057",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le labyrinthe des nombres premiers",
+					"templateId": "00f35c55-d3a1-47e1-aada-08908b4e9615",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un chiffre pour que le nombre soit divisible",
+					"templateId": "f7d51551-3e17-4930-87aa-61835ed9692e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Décomposer en facteurs premiers",
+					"templateId": "77ab770d-f591-4ad9-89e9-a03f6b413591",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Décomposer un entier en facteurs premiers, sans aide",
+					"templateId": "1550954d-ed8b-4ffd-b4b7-83ced8ec7dbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de partage en lots identiques",
+					"templateId": "49a3d8ad-6467-45d1-8ee6-729241538c05",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Engrenages et évènements qui reviennent ensemble",
+					"templateId": "f4a88e1a-9c84-4a40-ae1d-6095d771a134",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les nombres premiers",
+					"templateId": "5ea75b83-a3d7-45de-b700-c20a705b519c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître une décomposition en facteurs premiers",
+					"templateId": "17511ccd-b412-4ca3-b266-530c71d7b208",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : jusqu'où chercher un diviseur pour savoir si un nombre est premier",
+					"templateId": "2539c3fc-d6ec-4130-8f36-adff5447cb39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par quoi commencer une décomposition en facteurs premiers",
+					"templateId": "afe95ea0-f236-4a46-b0fe-c385e2633233",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : décomposer 360 par divisions successives",
+					"templateId": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "89bf1a5a-3f84-4790-85f6-c8be78e0f5d8",
+			"title": "3e · Fraction irréductible · Cours",
+			"series_type": "course",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Fraction irréductible",
+			"part_name": "Fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : simplifier une fraction, fraction irréductible",
+					"templateId": "2e1902bf-18a8-4c6b-8a1c-922fc165b9fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cette fraction est-elle irréductible ?",
+					"templateId": "37ffa268-c00c-4c29-b8c1-1fd52f01ebfd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la bonne façon de simplifier une fraction",
+					"templateId": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cdb29e0c-78b9-4c79-9d84-4f7e3b4cf6e1",
+			"title": "3e · Fraction irréductible · Méthodes",
+			"series_type": "methods",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Fraction irréductible",
+			"part_name": "Fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : rendre une fraction irréductible avec les décompositions",
+					"templateId": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier qu'une fraction est irréductible",
+					"templateId": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rendre 84/126 irréductible, étape par étape",
+					"templateId": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3dee3717-c714-448b-b6c9-bab96683ef38",
+			"title": "3e · Fraction irréductible · Applications",
+			"series_type": "applications",
+			"notion": "simplification",
+			"notion_node_id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"group_name": "Fraction irréductible",
+			"part_name": "Fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "acbd2280-4fc8-4842-8474-8693975e6019",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "c9d6c5db-e067-4056-9db9-4130485cb16a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des fractions et donner un résultat irréductible",
+					"templateId": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8ba85b5f-949e-4523-adc1-ec116b7728b1",
+			"title": "3e · Calculer avec des fractions · Applications",
+			"series_type": "applications",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Calculer avec des fractions",
+			"part_name": "Fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une addition ou soustraction à trou",
+					"templateId": "86b80159-8395-4546-8d0e-2828693b6d97",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "4bbe387a-6577-437f-8ae5-58619f22c115",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "30a906e7-b128-437c-9cc8-55361a50db36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "a395f569-1fa7-4d07-a85d-5c2a45edde3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "3527eaae-8a99-47fe-b7a3-8746b1c940f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer l'inverse d'un nombre",
+					"templateId": "4115768c-ddd5-4ecd-9436-ae3228dd9eed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner des calculs de fractions",
+					"templateId": "a270c7aa-6760-443e-bc1f-647486c33565",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des fractions et donner un résultat irréductible",
+					"templateId": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c6833543-6cda-4308-8146-40a28e074362",
+			"title": "3e · Problèmes avec des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes avec des fractions",
+			"part_name": "Fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle opération pour un problème de fractions",
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prendre une fraction du reste",
+					"templateId": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la fraction qui reste pour « les autres »",
+					"templateId": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8503ee90-aa8d-4b17-903e-de5107e7e9be",
+			"title": "3e · Problèmes avec des fractions · Problèmes",
+			"series_type": "problems",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes avec des fractions",
+			"part_name": "Fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "93998734-cf93-4db1-b437-ef073f8611de",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Une partie, puis une partie du reste",
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ce qui reste de la tarte",
+					"templateId": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Une partie d'une partie",
+					"templateId": "eede19fb-a23a-4a94-af93-3f3163370155",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "17eb4f11-3060-40fe-ba2c-bf3ec115509b",
+			"title": "3e · Fractions · Bilan",
+			"series_type": "review",
+			"notion": "Nombres et calculs",
+			"notion_node_id": "ba60d71a-751d-42f2-96ab-ef3d1780351e",
+			"group_name": null,
+			"part_name": "Fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "90dca27a-fc58-4821-9648-9cdc406b263f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "c9d6c5db-e067-4056-9db9-4130485cb16a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "f705befd-9b37-45a9-8ee5-1f431e99b884",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "30a906e7-b128-437c-9cc8-55361a50db36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner des calculs de fractions",
+					"templateId": "a270c7aa-6760-443e-bc1f-647486c33565",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec des fractions",
+					"templateId": "93998734-cf93-4db1-b437-ef073f8611de",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une partie, puis une partie du reste",
+					"templateId": "1764d709-57a0-45aa-bd29-c430454e95a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ce qui reste de la tarte",
+					"templateId": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une partie d'une partie",
+					"templateId": "eede19fb-a23a-4a94-af93-3f3163370155",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cette fraction est-elle irréductible ?",
+					"templateId": "37ffa268-c00c-4c29-b8c1-1fd52f01ebfd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la bonne façon de simplifier une fraction",
+					"templateId": "47e9210d-d7b4-4ba2-8e41-dfe7d2924086",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rendre une fraction irréductible avec les décompositions",
+					"templateId": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier qu'une fraction est irréductible",
+					"templateId": "f15363a0-4a14-4e49-99e0-b4b68c8878bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rendre 84/126 irréductible, étape par étape",
+					"templateId": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des fractions et donner un résultat irréductible",
+					"templateId": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle opération pour un problème de fractions",
+					"templateId": "13c81b90-0035-4fa5-9160-76acd583e991",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prendre une fraction du reste",
+					"templateId": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la fraction qui reste pour « les autres »",
+					"templateId": "92d75bb7-6025-46bf-bc75-77cf5b933c18",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c90db1d7-c9d1-42d0-aae3-1638129f942a",
+			"title": "3e · Préparation · Multiples et diviseurs",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Multiples et diviseurs",
+					"templateId": "faf57d3b-a954-4a3e-bd80-5ce4f5ee908c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "e81493f7-38fe-4028-a265-872329534ae3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "9c03423a-38ce-44e3-ab44-20b4e90659b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "23964ef6-1005-4fd9-95bd-07977181166b",
+			"title": "3e · Préparation · Fractions égales",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Carte : simplifier une fraction",
+					"templateId": "5084cdd6-b8f2-438c-a516-8d770e20adc1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "5aa1d44c-074a-45d6-a03c-d4532b233b0a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Mettre deux fractions au même dénominateur",
+					"templateId": "eae76a51-a027-46c8-825e-bd8d5d897025",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier une fraction",
+					"templateId": "d14fe0cf-cbbf-4349-a32d-4fd30de05c7f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

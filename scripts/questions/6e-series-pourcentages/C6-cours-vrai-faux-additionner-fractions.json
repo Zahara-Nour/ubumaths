@@ -1,0 +1,199 @@
+{
+	"id": "ec3a7e7d-2461-41df-9472-72b0b2b1b4ef",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "6-135"
+	},
+	"title": "Vrai ou faux : additionner et soustraire des fractions",
+	"description": "Vrai ou faux : on n'ajoute pas les dénominateurs, réécrire avec le dénominateur multiple, n − c/d (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\dfrac{{{a}}}{{{d}}} + \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:a+c}}}{{{eval:2*d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On garde le dénominateur : $\\dfrac{{{a}}}{{{d}}} + \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a+c}}}{{{d}}}}$.",
+					"${{a}}$ parts plus ${{c}}$ parts de même taille font ${{eval:a+c}}$ parts de cette taille : la taille des parts ne change pas."
+				]
+			},
+			"hint": "Les parts changent-elles de taille quand on les ajoute ?"
+		},
+		{
+			"statement": "$\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:a*m}}}{{{d}}} + \\dfrac{{{c}}}{{{d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}} = \\dfrac{{{a}} \\times {{m}}}{{{b}} \\times {{m}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*m}}}{{{d}}}}$ : on a réécrit $\\dfrac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$."
+				]
+			},
+			"hint": "Par combien multiplie-t-on ${{b}}$ pour obtenir ${{d}}$ ?"
+		},
+		{
+			"statement": "${{n}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:n*d-c}}}{{{d}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{n}} = \\dfrac{{{eval:n*d}}}{{{d}}}$, donc ${{n}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:n*d}}}{{{d}}} - \\dfrac{{{c}}}{{{d}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:n*d-c}}}{{{d}}}}$."
+				]
+			},
+			"hint": "Écris ${{n}}$ avec le dénominateur ${{d}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

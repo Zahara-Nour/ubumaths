@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_CODE_TEXT, EMPTY_TOUCH_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_CODE_TEXT, EMPTY_TOUCH_TEXT } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
@@ -219,7 +219,7 @@ describe('robot à produire : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc, la réponse et son verdict', () => {
 		const instance = generate(template({ statement: robot(...PRODUIRE) }));
-		const builds = buildExpectedResult(instance, { values: ['↑'] }).lines.filter(
+		const builds = buildSimpleCorrection(instance, { values: ['↑'] }).lines.filter(
 			(l) => l.kind === 'build'
 		);
 		expect(builds).toHaveLength(1);
@@ -228,7 +228,7 @@ describe('robot à produire : la case et sa réponse', () => {
 
 	it('copie corrigée sans code : « aucun code »', () => {
 		const instance = generate(template({ statement: robot(...PRODUIRE) }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_CODE_TEXT);
 	});
 });
@@ -282,7 +282,7 @@ describe('robot à exécuter (outil n° 104) : toucher la case d’arrivée', ()
 
 	it('copie corrigée sans réponse : « aucune case touchée »', () => {
 		const instance = generate(template({ statement: robot(...EXECUTER) }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_TOUCH_TEXT);
 	});
 });

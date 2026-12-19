@@ -8,7 +8,8 @@ vi.mock('#lib/utils/logger.ts', () => ({
 vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkLoginRateLimitByIP: vi.fn(async () => ({ allowed: true })),
 	checkLoginRateLimitByEmail: vi.fn(async () => ({ allowed: true })),
-	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true }))
+	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true })),
+	clearLoginRateLimitByEmail: vi.fn(async () => undefined)
 }));
 
 const { actions } = await import('../+page.server');
@@ -53,7 +54,13 @@ describe('/auth/login — identifiant de l’enfant', () => {
 
 	it('rend le même message d’échec unique', async () => {
 		const { res } = await login('noelie42');
-		expect(res).toMatchObject({ status: 400, data: { error: 'Identifiants invalides.' } });
+		expect(res).toMatchObject({
+			status: 400,
+			data: {
+				error:
+					"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail."
+			}
+		});
 	});
 
 	it('réaffiche ce que l’enfant a tapé, pas l’adresse fictive', async () => {

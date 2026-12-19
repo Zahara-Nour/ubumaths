@@ -1,0 +1,411 @@
+{
+	"id": "87a4e46a-a45e-4c7f-b4a9-46ab0e5e0055",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Solution particulière de y′ = ay + f de forme donnée",
+	"description": "Trouver la solution particulière de forme donnée : px + q pour y′ = ay + mx + n ; A e^(kx) pour y′ = ay + e^(kx) ; αx e^(ax) pour y′ = ay + c e^(ax) (a ≠ ±1)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle $(E) : y'={{a}}y{{if:m>0|+}}{{m}}x{{if:n>0|+}}{{n}}$.\n\nOn cherche une solution particulière de $(E)$ de la forme $g(x)=px+q$, où $p$ et $q$ sont des réels.\n\n$p=?$\n\n$q=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:-a*p}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:p-a*q}}"
+				}
+			],
+			"conditions": ["a*q != p", "2*a*q != 3*p", "2*a*q != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/a}}",
+							"message": "Vérifie le signe : les coefficients de $x$ donnent $0=ap+m$, donc $p=-\\dfrac{m}{a}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:-a/m}}",
+							"message": "Tu as inversé la fraction : $ap+m=0$ donne $p=-\\dfrac{m}{a}$.",
+							"label": "Fraction inversée"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Tu as recopié le coefficient de $x$ du second membre. $g'(x)=p$ ne dépend pas de $x$ : le terme en $x$ de $ag(x)+mx+n$ doit s'annuler, $ap+m=0$.",
+							"label": "Coefficient recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-n/a}}",
+							"message": "Tu as oublié $p$ : les termes constants donnent $p=aq+n$, car $g'(x)=p$, pas $0$.",
+							"label": "p oublié"
+						},
+						{
+							"answer": "{{eval:(p+n)/a}}",
+							"message": "Vérifie le signe : $p=aq+n$ donne $aq=p-n$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:(n-p)/a}}",
+							"message": "Vérifie le signe : $p=aq+n$ donne $q=\\dfrac{p-n}{a}$, pas $\\dfrac{n-p}{a}$.",
+							"label": "Signe de la différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)=p$. $g$ est solution si, pour tout $x$, $p={{a}}(px+q){{if:m>0|+}}{{m}}x{{if:n>0|+}}{{n}}$, c'est-à-dire $p={{a}}q{{if:n>0|+}}{{n}}+({{a}}p{{if:m>0|+}}{{m}})x$.",
+					"Le coefficient de $x$ est nul : ${{a}}p{{if:m>0|+}}{{m}}=0$, donc $p=\\textcolor{{{color:primary.0}}}{ {{p}} }$.",
+					"Les termes constants sont égaux : ${{p}}={{a}}q{{if:n>0|+}}{{n}}$, donc $q=\\textcolor{{{color:primary.0}}}{ {{q}} }$.",
+					"Ainsi $g(x)={{p}}x{{if:q>0|+}}{{q}}$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, remplace dans l'équation, puis identifie les coefficients pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle $(E) : y'={{a}}y+e^{{{if:k==1|x}}{{if:k==-1|-x}}{{if:k!=1 && k!=-1|{{k}}x}}}$.\n\nOn cherche une solution particulière de $(E)$ de la forme $g(x)=Ae^{{{if:k==1|x}}{{if:k==-1|-x}}{{if:k!=1 && k!=-1|{{k}}x}}}$, où $A$ est un réel.\n\n$A=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["k != a", "k != -a", "a != 2*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/(k-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(k+a)}}",
+							"message": "Vérifie le signe : $kA=aA+1$ donne $(k-a)A=1$, donc $A=\\dfrac{1}{k-a}$.",
+							"label": "Signe de a"
+						},
+						{
+							"answer": "{{eval:1/(a-k)}}",
+							"message": "Vérifie le signe : $kA=aA+1$ donne $A=\\dfrac{1}{k-a}$, pas $\\dfrac{1}{a-k}$.",
+							"label": "Différence inversée"
+						},
+						{
+							"answer": "{{eval:1/k}}",
+							"message": "Tu as oublié le terme $ay$ : en remplaçant, on obtient $kA=aA+1$, pas $kA=1$.",
+							"label": "Terme ay oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)={{if:k==1|A}}{{if:k==-1|-A}}{{if:k!=1 && k!=-1|{{k}}A}}e^{{{if:k==1|x}}{{if:k==-1|-x}}{{if:k!=1 && k!=-1|{{k}}x}}}$ et ${{a}}g(x)+e^{{{if:k==1|x}}{{if:k==-1|-x}}{{if:k!=1 && k!=-1|{{k}}x}}}=({{a}}A+1)e^{{{if:k==1|x}}{{if:k==-1|-x}}{{if:k!=1 && k!=-1|{{k}}x}}}$.",
+					"L'exponentielle ne s'annule pas : $g$ est solution si ${{if:k==1|A}}{{if:k==-1|-A}}{{if:k!=1 && k!=-1|{{k}}A}}={{a}}A+1$.",
+					"Donc $A=\\dfrac{1}{ {{k}}{{if:a>0|-{{a}}}}{{if:a<0|+{{eval:-a}}}} }=\\textcolor{{{color:primary.0}}}{ {{eval:1/(k-a)}} }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, remplace dans l'équation, puis identifie les coefficients pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle $(E) : y'={{a}}y{{if:c>0|+}}{{c}}e^{ {{a}}x}$.\n\nOn cherche une solution particulière de $(E)$ de la forme $g(x)=\\alpha xe^{ {{a}}x}$, où $\\alpha$ est un réel.\n\n$\\alpha=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/a}}",
+							"message": "Tu as divisé par $a$ : dérive $g$ comme un produit. Les termes en $a\\alpha x$ se simplifient des deux côtés, et il reste $\\alpha=c$.",
+							"label": "Division par a"
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"message": "Vérifie le signe : après simplification, il reste $\\alpha=c$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as multiplié par $a$ : la dérivée de $x\\mapsto\\alpha x$ est $\\alpha$, pas $a\\alpha$. Il reste $\\alpha=c$.",
+							"label": "Multiplication par a"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dérivée d'un produit : $g'(x)={{a}}\\alpha xe^{ {{a}}x}+\\alpha e^{ {{a}}x}$.",
+					"Et ${{a}}g(x){{if:c>0|+}}{{c}}e^{ {{a}}x}={{a}}\\alpha xe^{ {{a}}x}{{if:c>0|+}}{{c}}e^{ {{a}}x}$.",
+					"Les termes en $xe^{ {{a}}x}$ sont les mêmes : il reste $\\alpha e^{ {{a}}x}={{c}}e^{ {{a}}x}$, donc $\\alpha=\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, remplace dans l'équation, puis identifie les coefficients pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : les coefficients de $x$ donnent $0 = a p + m$, donc $p=-\\dfrac{m}{a}$."
+			}
+		},
+		{
+			"description": "p : fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\frac{1}{3}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la fraction : $a p + m = 0$ donne $p=-\\dfrac{m}{a}$."
+			}
+		},
+		{
+			"description": "p : coefficient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["-6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le coefficient de $x$ du second membre. $g'\\left( x \\right) = p$ ne dépend pas de $x$ : le terme en $x$ de $a g\\left( x \\right) + m x + n$ doit s'annuler, $a p + m = 0$."
+			}
+		},
+		{
+			"description": "q : p oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $p$ : les termes constants donnent $p = a q + n$, car $g'\\left( x \\right) = p$, pas $0$."
+			}
+		},
+		{
+			"description": "q : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $p = a q + n$ donne $a q = p - n$."
+			}
+		},
+		{
+			"description": "q : signe de la différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $p = a q + n$ donne $q=\\dfrac{p-n}{a}$, pas $\\dfrac{n-p}{a}$."
+			}
+		},
+		{
+			"description": "Réponses justes (a négatif)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $k A = a A + 1$ donne $\\left( k - a \\right) A = 1$, donc $A=\\dfrac{1}{k-a}$."
+			}
+		},
+		{
+			"description": "Différence inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $k A = a A + 1$ donne $A=\\dfrac{1}{k-a}$, pas $\\dfrac{1}{a-k}$."
+			}
+		},
+		{
+			"description": "Terme ay oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "-1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme $a y$ : en remplaçant, on obtient $k A = a A + 1$, pas $k A = 1$."
+			}
+		},
+		{
+			"description": "Réponse juste (décimale)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"k": "1"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $a$ : dérive $g$ comme un produit. Les termes en $a \\alpha x$ se simplifient des deux côtés, et il reste $\\alpha = c$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : après simplification, il reste $\\alpha = c$."
+			}
+		},
+		{
+			"description": "Multiplication par a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $a$ : la dérivée de $x\\mapsto\\alpha x$ est $\\alpha$, pas $a \\alpha$. Il reste $\\alpha = c$."
+			}
+		}
+	]
+}

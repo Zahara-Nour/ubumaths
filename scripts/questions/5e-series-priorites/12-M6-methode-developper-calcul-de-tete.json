@@ -1,0 +1,161 @@
+{
+	"id": "d3564a29-d3d5-427f-a04e-bba7459c5282",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > distributivité",
+		"point": "5-008"
+	},
+	"title": "Méthode : développer pour calculer de tête",
+	"description": "Choix : développer k × 102 (k × 100 + k × 2) et k × 99 (k × 100 − k) pour calculer de tête ; pièges : k × 100 + 2, k × 10 × 2, k × 100 × 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer de tête ${{k}} \\times {{eval:100+d}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 + {{k}} \\times {{d}}$\n- ${{k}} \\times 100 + {{d}}$\n- ${{k}} \\times 10 \\times {{d}}$\n- ${{k}} \\times 100 \\times {{d}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..29"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:100+d}} = 100 + {{d}}$, donc on multiplie ${{k}}$ par $100$ et par ${{d}}$.",
+					"${{k}} \\times {{eval:100+d}} = {{k}} \\times 100 + {{k}} \\times {{d}}$."
+				]
+			},
+			"hint": "Écris ${{eval:100+d}}$ comme une somme avec $100$."
+		},
+		{
+			"statement": "Pour calculer de tête ${{k}} \\times 99$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 - {{k}}$\n- ${{k}} \\times 100 - 1$\n- ${{k}} \\times 100 + {{k}}$\n- ${{k}} \\times 10 \\times 9$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..29"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$99 = 100 - 1$, donc on multiplie ${{k}}$ par $100$ et par $1$ avant de soustraire.",
+					"${{k}} \\times 99 = {{k}} \\times 100 - {{k}} \\times 1 = {{k}} \\times 100 - {{k}}$."
+				]
+			},
+			"hint": "Écris $99$ comme une différence avec $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "k × 100 + k × d",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k × 100 + d",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × 10 × d",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × 100 × d",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "k × 100 − k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k × 100 − 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × 100 + k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × 10 × 9",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

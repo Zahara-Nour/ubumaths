@@ -1,0 +1,286 @@
+{
+	"id": "1bd91c5b-06af-4dd4-a315-0788c844bb4b",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Méthode : intégration par parties, que poser ?",
+	"description": "Choisir u et v′ sans calculer : x eˣ, ln x, x ln x, x cos x ; et 2x e^(x²), forme u′eᵘ, sans intégration par parties",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x$ par une intégration par parties. Sans calculer, que pose-t-on ?\n\n```choix\n- $u(x)=x$ et $v'(x)=e^{x}$\n- $u(x)=e^{x}$ et $v'(x)=x$\n- $u(x)=xe^{x}$ et $v'(x)=1$\n- aucune intégration par parties : une primitive est $xe^{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x$, $u'(x)=1$ : il reste $\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x$, que l'on sait calculer.",
+					"Le piège : $u(x)=e^{x}$ et $v'(x)=x$ donne $v(x)=\\dfrac{x^2}{2}$, et l'intégrale qui reste, $\\displaystyle\\int\\dfrac{x^2}{2}e^{x}\\,\\mathrm{d}x$, est plus compliquée. Et $xe^{x}$ a pour dérivée $(x+1)e^{x}$, pas $xe^{x}$."
+				]
+			},
+			"hint": "On prend pour $u$ le facteur que la dérivation simplifie, et pour $v'$ celui dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_1^e\\ln(x)\\,\\mathrm{d}x$ par une intégration par parties. Sans calculer, que pose-t-on ?\n\n```choix\n- $u(x)=\\ln(x)$ et $v'(x)=1$\n- $u(x)=1$ et $v'(x)=\\ln(x)$\n- $u(x)=\\ln(x)$ et $v'(x)=\\ln(x)$\n- aucune intégration par parties : une primitive de $\\ln$ est $\\dfrac{1}{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln(x)$ et $v'(x)=1$ : $u'(x)=\\dfrac{1}{x}$, $v(x)=x$, et il reste $\\displaystyle\\int_1^e 1\\,\\mathrm{d}x$.",
+					"Le piège : $v'(x)=\\ln(x)$ demande une primitive de $\\ln$, celle que l'on cherche. Et $\\dfrac{1}{x}$ est la **dérivée** de $\\ln$, pas une primitive."
+				]
+			},
+			"hint": "On prend pour $u$ le facteur que la dérivation simplifie, et pour $v'$ celui dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_1^e x\\ln(x)\\,\\mathrm{d}x$ par une intégration par parties. Sans calculer, que pose-t-on ?\n\n```choix\n- $u(x)=\\ln(x)$ et $v'(x)=x$\n- $u(x)=x$ et $v'(x)=\\ln(x)$\n- $u(x)=x\\ln(x)$ et $v'(x)=1$\n- $u(x)=1$ et $v'(x)=x\\ln(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\ln(x)$ et $v'(x)=x$ : $u'(x)=\\dfrac{1}{x}$, $v(x)=\\dfrac{x^2}{2}$, et il reste $\\displaystyle\\int_1^e\\dfrac{x}{2}\\,\\mathrm{d}x$.",
+					"Le piège : $u(x)=x$ simplifie $x$, mais demande une primitive de $\\ln$. Ici c'est $\\ln$ que la dérivation simplifie."
+				]
+			},
+			"hint": "On prend pour $u$ le facteur que la dérivation simplifie, et pour $v'$ celui dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_0^{\\pi}x\\cos(x)\\,\\mathrm{d}x$ par une intégration par parties. Sans calculer, que pose-t-on ?\n\n```choix\n- $u(x)=x$ et $v'(x)=\\cos(x)$\n- $u(x)=\\cos(x)$ et $v'(x)=x$\n- $u(x)=x$ et $v'(x)=\\sin(x)$\n- $u(x)=x\\cos(x)$ et $v'(x)=1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x$ et $v'(x)=\\cos(x)$ : $u'(x)=1$, $v(x)=\\sin(x)$, et il reste $\\displaystyle\\int_0^{\\pi}\\sin(x)\\,\\mathrm{d}x$.",
+					"Le piège : $v'(x)=\\sin(x)$ ne figure pas dans l'intégrale ; et $u(x)=\\cos(x)$ fait monter la puissance de $x$."
+				]
+			},
+			"hint": "On prend pour $u$ le facteur que la dérivation simplifie, et pour $v'$ celui dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_0^1 2xe^{x^2}\\,\\mathrm{d}x$. Quelle démarche choisir ?\n\n```choix\n- aucune intégration par parties : c'est la forme $u'e^{u}$, de primitive $e^{x^2}$\n- $u(x)=x$ et $v'(x)=2e^{x^2}$\n- $u(x)=e^{x^2}$ et $v'(x)=2x$\n- $u(x)=2x$ et $v'(x)=e^{x^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2$, $u'(x)=2x$ : l'intégrande est $u'e^{u}$, et une primitive est $e^{x^2}$. Donc $\\displaystyle\\int_0^1 2xe^{x^2}\\,\\mathrm{d}x=e-1$.",
+					"Le piège : une intégration par parties demande une primitive de $e^{x^2}$ ou de $2e^{x^2}$, que l'on ne connaît pas. On reconnaît d'abord une forme connue."
+				]
+			},
+			"hint": "On prend pour $u$ le facteur que la dérivation simplifie, et pour $v'$ celui dont on connaît une primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u = x, v′ = eˣ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u = eˣ, v′ = x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x eˣ, v′ = 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive x eˣ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u = ln x, v′ = 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u = 1, v′ = ln x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = v′ = ln x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive 1/x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u = ln x, v′ = x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u = x, v′ = ln x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x ln x, v′ = 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = 1, v′ = x ln x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u = x, v′ = cos x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u = cos x, v′ = x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x, v′ = sin x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = x cos x, v′ = 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "forme u′eᵘ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u = x, v′ = 2e^(x²)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = e^(x²), v′ = 2x",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u = 2x, v′ = e^(x²)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

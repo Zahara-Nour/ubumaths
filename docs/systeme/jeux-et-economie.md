@@ -39,6 +39,7 @@ couvre:
   - 'src/lib/server/avatars/**'
   - 'src/lib/components/avatars/**'
   - 'src/routes/api/student/avatars/**'
+verifie: 2026-12-08
 ---
 
 # Jeux et économie (gidouilles, cartes VIP, marché, classements)
@@ -47,7 +48,181 @@ couvre:
 > huit migrations antérieures au baseline `20260616220000`. Les catalogues de prix, les estimations
 > de revenu et la simulation Monte-Carlo de cette version sont **jetés** : les prix vivent en base
 > (`vip_card_templates`, modifiés en prod), pas dans le code.
-> Vérifié contre le code le 2026-10-10.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+## En clair
+
+### Ce que ça fait
+
+Chiphre motive les élèves par le jeu sans sortir des mathématiques. Tout tourne autour d'une
+monnaie, la **gidouille** :
+
+- on en **gagne** en jouant (démineur, 2048, Mathémo, énigmes), en travaillant (étapes de la
+  Chatterie, révision du jour terminée, victoires dans la Descente de la Vistule), en gagnant un
+  tournoi de démineur, et quand le prof en donne ;
+- on en **dépense** en **cartes VIP** (des privilèges que le prof accorde en classe : « Help ! »,
+  « Trou de mémoire », « Batman & Robin »…), en pouvoirs de jeu (un indice au démineur ; annuler un
+  coup, une bombe ou voir la tuile suivante à 2048 ; une lettre ou les voyelles à Mathémo), en
+  avatars et en décorations pour ses Mathoux.
+
+Chaque gidouille gagnée ou dépensée laisse une ligne au **journal**, avec sa raison : l'élève le
+relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles »), le prof depuis la
+fiche de l'élève.
+
+**Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
+de maths à deviner), Démineur, 2048, et le Grand Prix (la course lancée par le prof en classe, qui
+ne rapporte pas de gidouilles et a sa propre doc). Les quatre jeux se jouent **sans compte** ; il
+faut être connecté pour gagner des gidouilles, entrer au classement et garder ses statistiques.
+Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
+avec un podium payé en gidouilles), des statistiques et des succès.
+
+<!-- capture: /games format=ordi -->
+
+![Le catalogue des jeux, sans compte](images/jeux-catalogue.webp)
+
+**Combien on gagne.** Jouer ne doit pas rapporter plus que travailler :
+
+- la **première victoire du jour** à chaque jeu (énigmes comprises) rapporte **1 gidouille** ;
+  les suivantes, rien ;
+- chaque partie gagnée a une « valeur » (plus haute pour une partie difficile, rapide, sans aide,
+  un long mot trouvé du premier coup, un gros score ; pour une énigme, sa difficulté × 3 au
+  premier essai, × 2 au deuxième, × 1 ensuite) ; en fin de semaine, l'élève reçoit, pour chaque
+  jeu joué, **la valeur de sa meilleure partie** (jusqu'à 8 gidouilles par jeu, 9 pour les
+  énigmes) ;
+- une réponse d'énigme que le prof valide à la main suit la même règle : 1 gidouille si c'est la
+  première énigme gagnée **le jour où l'élève a répondu** (pas celui de la validation), inscrite
+  au journal de l'élève ; sa valeur compte pour le record de la semaine de la réponse (depuis le
+  2026-12-19, L203). Une validation faite après le versement du bonus de cette semaine ne le
+  recalcule pas ;
+- en fin de semaine aussi, **1 gidouille** à chaque élève qui n'a eu, dans la semaine, ni
+  avertissement, ni retrait de gidouilles ou de carte pour avertissement ;
+- quelques succès (premier 2048, 50 parties de Mathémo…) rapportent une fois quelques gidouilles.
+
+**Les cartes VIP.** Chaque carte a une rareté (Commune, Rare, Épique, Légendaire), un prix
+d'achat, un prix de revente, et parfois plusieurs charges. L'élève les **achète** dans la boutique
+du Marché, ou les reçoit du prof (une carte choisie, ou une carte au hasard pour 3 gidouilles prises
+sur son solde). Ses cartes sont dans la « Trappe à Trésors ». Pour se servir d'une carte en classe,
+il **demande son activation** ; le prof approuve ou refuse. Certaines cartes s'activent seules.
+
+<!-- capture: /dashboard/student/marketplace compte=eleve -->
+
+![La boutique du Marché sur le téléphone d'un élève](images/jeux-boutique.webp)
+
+<!-- capture: /dashboard/student/inventory compte=eleve -->
+
+![La « Trappe à Trésors » (page « Mon Inventaire ») sur le téléphone d'un élève : la collection des cartes VIP, celles qu'il n'a pas encore sous cadenas](images/jeux-inventaire.webp)
+
+**Le Marché.** Dans les classes où le prof l'active, le « Marché Polonais » a quatre onglets
+(sur téléphone, des icônes seules) :
+« Boutique » (les cartes VIP à vendre), « Avatars » (des images de profil achetées une fois pour
+toutes), « Annonces » (les élèves mettent leurs cartes en vente ou en échange entre eux) et
+« Activité ». Les échanges n'ont lieu qu'entre élèves de **la même école**, et une carte engagée
+dans un échange est bloquée tant qu'il n'est pas fini. Les avatars s'achètent aussi depuis
+« Mon profil », pour les élèves dont la classe n'a pas de Marché.
+
+**Les énigmes.** Chaque jour, une « Énigme du jour » : celle que le prof a programmée, sinon une
+énigme publiée tirée au sort (pas déjà sortie dans les 30 derniers jours, difficultés en
+alternance). L'élève répond autant de fois qu'il veut ; la réponse est jugée tout de suite, ou
+envoyée au prof quand l'énigme est à validation manuelle (« Réponse envoyée au professeur pour
+validation »). Un classement de l'école montre qui en
+a résolu le plus (prénom seulement).
+
+**Les classements.** La page « Classements » (2048, Mathémo, Démineur) compare l'élève à sa
+classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le bouton
+« Classement(s) » des pages du démineur, de 2048 et de Mathémo.
+
+### Comment s'en servir
+
+**L'élève** :
+
+1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
+2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
+   historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
+   attente du prof.
+3. « Marché Polonais » (si la classe l'a) : « Boutique » → « Acheter » ; « Annonces » →
+   « Nouvelle annonce » pour vendre ou échanger ; « Avatars » pour acheter et porter un avatar.
+4. « Trappe à Trésors » : voir ses cartes, « Demander l'activation » (la carte passe « En attente
+   d'approbation », puis « Activer » une fois approuvée), ou revendre une carte contre des
+   gidouilles.
+5. Page du démineur : « Tournois », « Voir mes statistiques », « Mes succès », « Classements ».
+
+Sans le consentement parental (passée la période de grâce), l'élève est **en lecture seule** : il
+ne lance pas de partie de démineur, ses scores de 2048 et de Mathémo ne comptent pas, il ne répond
+pas aux énigmes, n'achète, ne tire, ne demande ni n'utilise aucune carte, aucun pouvoir, aucun
+avatar, et le Marché lui est fermé (boutons grisés, « Consentement parental requis pour cette
+action »). Il ne reçoit pas non plus les bonus de fin de semaine ; le prof peut toujours lui
+donner des gidouilles à la main.
+
+**Le prof** — entrée « Récompenses » du menu (pastille : demandes d'activation en attente) :
+
+1. « Gidouilles » : un onglet par classe ; par élève, « − » / « + » avec une quantité, « Carte VIP
+   (3 gidouilles) » pour une carte au hasard, « Voir Cartes » pour ses cartes (retirer, approuver,
+   utiliser) ; en mode « Ajouter », offrir une carte choisie ; « − » / « + » pour toute la classe.
+   Aucune raison n'est demandée pour des gidouilles ; seul le bonus (étoile) en demande une.
+2. « Demandes d'activation VIP » : approuver ou rejeter les demandes d'activation, une à une ou en lot.
+3. Onglet du Marché → « Paramètres » : « Activer le marché d'échange » pour la classe, nombre
+   d'annonces par élève, nombre d'échanges par jour ; vues de l'activité, des échanges et des
+   annonces.
+4. Sur l'accueil, les boutons « Help ! », « Trou de mémoire », « Batman & Robin », « Mathémagie »,
+   « Jeu », « Roue de la fortune » : la liste des élèves qui ont cette carte, pour la leur faire
+   utiliser en classe (ou tirer un élève au sort).
+5. « Mes contenus » → « Énigmes » : « Nouvelle énigme » (énoncé, correction, difficulté, mode de
+   réponse), « Énigme du jour » (programmer une date), « Validations » (juger les réponses libres :
+   « Valider (+N gidouilles) » ou « Refuser la réponse », avec un commentaire), « Statistiques ».
+6. Page du démineur → « Gerer les tournois » → « Nouveau tournoi » : nom, description, classes,
+   dates, difficulté, nombre de meilleures parties comptées (le classement se fait sur leur
+   moyenne), places du podium et gidouilles par place.
+
+**L'admin** — « VIP Cards » : crée et règle les modèles de cartes (nom, rareté, image, prix,
+achetable ou non, nombre maximum par élève, charges) et les probabilités de tirage par rareté (60 /
+25 / 12 / 3 % proposés). Les cartes et les prix se changent là, pas dans le code.
+
+**Le parent** : il n'a aucune page de gidouilles, de cartes ou de Marché ; les jeux publics lui
+sont ouverts comme à tous.
+
+### Les décisions et pourquoi
+
+- **Une gidouille par jour et par jeu** : jouer ne doit pas rapporter plus que travailler. Le
+  plafond était d'abord commun à tous les jeux ; il est devenu « par jeu » à l'arrivée de 2048 et
+  de Mathémo.
+- **Le gros des gains vient de la meilleure partie de la semaine** : jouer beaucoup ne sert à
+  rien, jouer bien, si.
+- **Le travail de maths rapporte aussi** (2026-10-24, puis 2026-11-18) : étapes de la Chatterie (20
+  au plus par 24 heures), révision du jour terminée (+2), victoires dans la Descente (4 au plus par
+  24 heures). Les plafonds rendent la triche lente et visible.
+- **Tout gain s'écrit au journal**, avec sa raison, pour que l'élève et le prof sachent d'où vient
+  chaque gidouille.
+- **Les gains et les scores sont décidés par le serveur** (octobre 2026) : un élève pouvait
+  s'attribuer des gidouilles, se déclarer juste à une énigme, voler des cartes dans un échange ou
+  modifier ses cartes en s'adressant directement à la base. Depuis, seul le serveur écrit.
+- **L'école est la frontière** (ADR 0002) : Marché, échanges, classements, tournois, adversaire du
+  démineur à deux, jamais un élève d'une autre école. Les parties et scores de chacun sont privés
+  (2026-10-10) ; les classements ne montrent que le prénom.
+- **Le démineur à deux ne rapporte rien** (2026-10-10) : rien ne vérifie la grille, deux complices
+  pouvaient gagner sans fin. À rouvrir avec un anti-triche.
+- **Les avatars aussi dans « Mon profil »** (2026-11-11) : le Marché n'est ouvert que dans les
+  classes où le prof l'active (37 élèves sur 81 l'avaient alors).
+- **Navadra et Evoland en pause** (2026-10-13) : deux jeux gardés dans le code, hors catalogue, sans
+  travaux.
+- **Les cartes se règlent dans l'appli** : la prod fait foi, pas le code.
+
+### Ce qu'on pourrait améliorer
+
+- Libellés : la page du Marché s'appelle « Marketplace » alors que le menu dit « Marché Polonais »,
+  l'onglet du prof « Marche » et la page « Marché d'échange » ; onglet « Rewards », « Gestion des
+  Recompenses », pages des tournois et des demandes sans accents ; admin en anglais (« VIP
+  Cards »).
+- Le catalogue des jeux n'a aucune présentation sous Trio, Mathémo, Démineur et 2048.
+- Les classements ne s'ouvrent que depuis les pages des jeux, et les tournois que depuis celle
+  du démineur : aucun n'est dans le menu.
+- Les quatre cartes VIP de Mathémo s'affichent sans image (fichiers absents).
+- En prod, aucune énigme du jour : une seule énigme en base, en brouillon (contenu à publier).
+- Dans la liste des tournois du prof, « N participants » compte les parties, pas les élèves.
+- L'échange direct de cartes ne vérifie pas le consentement côté serveur, alors que la vente et
+  l'usage le font (à vérifier).
+- Le démineur à deux n'a aucun lien dans l'interface, et ne rapportera rien tant qu'il n'a pas
+  d'anti-triche.
+- Navadra crédite encore ses gidouilles sans ligne au journal (à reprendre avec le jeu).
 
 ## À quoi ça sert
 
@@ -61,20 +236,22 @@ Le compagnon virtuel (Palotins) a sa propre doc : [buddy-palotins.md](buddy-palo
 tableau des Palotins du prof (`teacher/gamification/buddies`) affiche la Constance Royale en
 semaines tenues d'affilée, telle que l'élève la voit (`displayedConstance`). Il lit chaque classe
 par `fetchClassMembersWithBuddies` (`src/lib/server/buddy-class.ts`) : le Palotin s'embarque à
-travers le profil de l'élève. Embarqué directement depuis `class_members`, PostgREST le résolvait
-vers `profiles` et la page restait vide (« Aucun Bataillon actif ») jusqu'au 2026-11-22 ; preuve
-contre PostgREST : `tests/integration/palotins-vue-prof.test.ts`. L'onglet voisin
+travers le profil de l'élève (embarqué directement depuis `class_members`, PostgREST le résolvait
+vers `profiles` et la page restait vide) ; preuve contre PostgREST : `tests/integration/palotins-vue-prof.test.ts`. L'onglet voisin
 « Mathoux » (`teacher/gamification/mathoux`) montre les Mathoux des élèves par classe : voir
 [mathoux.md § Vue du professeur](mathoux.md#vue-du-professeur).
 Les tables, une par une : [base-de-donnees-tables.md](base-de-donnees-tables.md) (sections
 « Jeux, défis et récompenses » et « Marché »).
+
+_Vérifié le 2026-12-08._
 
 ## Carte du code
 
 ### Les jeux branchés
 
 Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048 ; Navadra
-commenté).
+commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
+lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
 | Jeu                  | Page                                                            | API / logique                                                                                                                         | Gidouilles                                    |
 | -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -87,15 +264,16 @@ commenté).
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
 a pas programmé, est choisie par `src/lib/server/riddle-auto-select.ts` (énigme publiée, absente
-des 30 derniers jours, difficulté tournante) via `src/routes/api/cron/riddle-of-the-day/+server.ts` :
+des 30 derniers jours, difficulté 1 → 2 → 3 tournante, repli sur toute difficulté sinon) via `src/routes/api/cron/riddle-of-the-day/+server.ts` :
 cron Vercel chaque jour à 00:05 UTC, ou bouton admin. Elle écrit avec le client service (la
 policy d'INSERT de `riddle_of_the_day` exige `selected_by = auth.uid()`) et ne remplace jamais
 une énigme choisie à la main. `api/riddles/auto-select-daily` ne garde que le GET de statut.
 
 Énoncé (`riddles.statement`) et correction (`riddle_solutions.correction`) sont écrits en
 **ubumark** par `RiddleForm.svelte` (lu dans chaque éditeur à l'envoi, `getMarkdown()`) et rendus
-par `MarkdownRenderer` partout (carte élève, énigme du jour, pages du prof) — chantier
-cahier-ubumark, 2026-11-08. Avant, le formulaire écrivait du HTML, affiché balises en clair.
+par `MarkdownRenderer` (carte élève, énigme du jour, pages du prof).
+
+_Vérifié le 2026-12-08._
 
 ### Démineur : tournois et multijoueur
 
@@ -115,6 +293,8 @@ cahier-ubumark, 2026-11-08. Avant, le formulaire écrivait du HTML, affiché bal
 - **Temps de référence** par cycle : `minesweeper_reference_times`, lus par
   `get_minesweeper_reference_time`, recalculés par `run_recalculate_minesweeper_ref_times`.
 
+_Vérifié le 2026-12-08._
+
 ### Jeux présents mais pas au catalogue
 
 Navadra et Evoland sont **en pause de développement** (décision de David, 2026-10-13) : gardés
@@ -133,15 +313,17 @@ dans le code, hors catalogue, sans travaux tant qu'ils ne reprennent pas.
 - **Evoland** (moteur d'aventure, `src/lib/games/evoland/`) : page `src/routes/(public)/games/evoland/+page.svelte`,
   aucun lien vers elle ; exclue du plan du site (`src/lib/seo/sitemap-pages.ts`).
 
+_Vérifié le 2026-12-08._
+
 ### Économie
 
 | Rôle                                  | Où                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Récompense de partie (cap journalier) | `record_game_reward` (SQL)                                                                                                                                                                                                                                                                                                   |
 | Bonus hebdomadaires                   | `run_weekly_best_bonuses` → `award_weekly_best_bonuses` ; `run_weekly_rewards` (pg_cron, hors dépôt)                                                                                                                                                                                                                         |
-| Gestes du prof                        | `src/routes/api/teacher/rewards/` (`update-student`, `update-class`, `grant-specific-vip-card`, `use-vip-card`) ; écran `src/routes/(protected)/dashboard/teacher/gamification/rewards/GidouillesTab.svelte`                                                                                                                 |
+| Gestes du prof                        | `src/routes/api/teacher/rewards/` (`update-student`, `update-student-bonus`, `update-class`, `grant-specific-vip-card`, `use-vip-card`) ; écran `src/routes/(protected)/dashboard/teacher/gamification/rewards/GidouillesTab.svelte`                                                                                         |
 | Journal des gains                     | `gidouilles_activity` → trigger `trigger_log_gidouilles_to_events` → `reward_events` ; `src/routes/api/rewards/journal/+server.ts`, `src/lib/server/reward-journal-balance.ts` ; lu par `rewardJournalStore` (fenêtre `StudentJournalModal` de l'accueil élève, page prof `/dashboard/teacher/students/[studentId]/journal`) |
-| Succès (achievements)                 | `src/lib/server/achievements/service.ts`, `process_achievement_event` ; versement `src/lib/server/achievements/credit-gidouilles.ts`                                                                                                                                                                                         |
+| Succès (achievements)                 | `src/lib/server/achievements/service.ts`, `process_achievement_event` ; versement `src/lib/server/achievements/credit-gidouilles.ts` ; toast « Succès débloqué » en direct : [realtime.md](realtime.md)                                                                                                                      |
 | Cartes VIP : boutique, vente          | `src/routes/api/vip-cards/shop/+server.ts`, `purchase/`, `sell/` → `purchase_vip_card`, `sell_vip_card`                                                                                                                                                                                                                      |
 | Cartes VIP : tirages                  | `src/routes/api/rewards/draw-vip-cards/+server.ts` → `draw_multiple_vip_cards` ; prix `VIP_CARD_COST` dans `src/lib/utils/vip-cards.ts`                                                                                                                                                                                      |
 | Cartes VIP : activation par le prof   | `request_vip_card_activation`, `approve_vip_card`, `reject_vip_card`, `use_vip_card` ; onglet `ActivationRequestsTab.svelte`                                                                                                                                                                                                 |
@@ -154,6 +336,8 @@ dans le code, hors catalogue, sans travaux tant qu'ils ne reprennent pas.
 Les cartes possédées vivent dans `profiles.vip_cards` (jsonb), le catalogue dans
 `vip_card_templates`, les probabilités de tirage dans `vip_card_config`, le journal dans
 `vip_cards_activity`.
+
+_Vérifié le 2026-12-08._
 
 ### Classements
 
@@ -172,6 +356,8 @@ déclaré par le navigateur, puisque le jeu tourne côté client.
 
 Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_leaderboard_union_order_by.sql`.
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 ### Gidouilles : sources et plafonds
@@ -185,7 +371,11 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
    `submit_riddle_attempt`, SECURITY DEFINER), refuse l'appel sans identité (`20261016100200`), exige le rôle `student` et une
    récompense théorique entre 0 et 1000. L'EXECUTE est retiré à `authenticated`
    (`20261016100700`) : un élève ne s'attribue plus la gidouille du jour de chaque type sans
-   jouer. La
+   jouer. Depuis `20261218233308` (L203), son corps vit dans `credit_daily_game_reward`, fonction
+   interne qu'aucun rôle d'API n'exécute (pas même le client service) : `record_game_reward` garde
+   la garde de l'appelant et l'appelle, `validate_riddle_attempt` (le prof valide une énigme à la
+   main) l'appelle aussi, pour la première victoire de l'élève sur cette énigme, avec le moment
+   de la réponse (`p_played_at`) : le jour compté est celui de la réponse. La
    date et la semaine sont celles du fuseau et de la `week_config` de l'école
    (`calculate_week_boundaries`).
 2. **La récompense théorique ne sert qu'au bonus hebdomadaire.** Chaque partie gagnée met à jour
@@ -197,18 +387,20 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
      (indices payés en gidouilles) et `0,05 / 0,11 / 0,17` (indices par carte VIP), plafond 0,50.
      Temps de référence par défaut 180 / 600 / 1200 s si la table n'a rien.
    - **Énigmes** : `calculate_riddle_gidouilles` = difficulté × 3 / 2 / 1 (1ᵉʳ, 2ᵉ, 3ᵉ+ essai).
-   - **2048** : `calculate2048TheoreticalReward`, interpolation entre `[1000, 0,5]` et
-     `[50000, 8]` ; rien sous `REWARD_2048_MIN_SCORE` (1000).
-   - **Mathémo** : `calculateMathemoTheoreticalReward`, longueur du mot × efficacité
-     (1,5 au 1ᵉʳ essai → 0,8 au dernier), bornée par `REWARD_MATHEMO_MIN` / `REWARD_MATHEMO_MAX`
+   - **2048** : `calculate2048TheoreticalReward`, interpolation linéaire entre cinq points
+     (`[1000, 0,5]` … `[50000, 8]`, plafond 8) ; rien sous `REWARD_2048_MIN_SCORE` (1000).
+   - **Mathémo** : `calculateMathemoTheoreticalReward`, base selon la longueur du mot
+     (0,5 jusqu'à 4 lettres … 6 au-delà de 12) × efficacité (1,5 au 1ᵉʳ essai → 0,8 au dernier), bornée par `REWARD_MATHEMO_MIN` / `REWARD_MATHEMO_MAX`
      (0,3 / 8).
 3. **Bonus hebdomadaire « meilleur jeu »** : `award_weekly_best_bonuses` verse, pour chaque type
    de jeu joué, la meilleure récompense théorique de la semaine (`weekly_best_game_bonus:<jeu>`
    dans `gidouilles_activity`). `run_weekly_best_bonuses` le déclenche école par école le
-   6ᵉ jour de la semaine scolaire, après 12 h (fuseau de l'école).
+   6ᵉ jour de la semaine scolaire, après 12 h (fuseau de l'école), pour les élèves en accès complet
+   (`has_full_access`).
 4. **Bonus hebdomadaire « sans avertissement »** : `run_weekly_rewards` verse **1** gidouille
    (`weekly_no_warning`, ligne dans `weekly_rewards`) à chaque membre actif d'une classe sans
-   avertissement, retrait de gidouilles ou retrait de carte pour avertissement dans la semaine.
+   avertissement, retrait de gidouilles ou retrait de carte pour avertissement dans la semaine
+   (accès complet seulement, `has_full_access`).
    Serveur seul depuis `supabase/migrations/20261003150000_vip_cartes_verrou.sql`. L'écran admin
    `src/routes/(protected)/dashboard/admin/cron/+page.svelte` peut le relancer. Les crons
    eux-mêmes (pg_cron) ne sont dans aucune migration.
@@ -234,9 +426,11 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
      ordinaire, 3 par grosse Bête, 0 pour le tutoriel, **4 au plus sur 24 heures glissantes**,
      coupé au plafond ; la victoire compte toujours comme travail au-delà. Libellés « Descente :
      victoire contre … », par `record_beast_victory` (`service_role` seul ; voir
-     [base-de-donnees.md](base-de-donnees.md)). Pas encore appelée par le code (chantier `navadra`).
+     [base-de-donnees.md](base-de-donnees.md)). Appelée par `payVictory` (`src/lib/server/descente/combat.ts`) ; voir [descente.md](descente.md).
 8. **Toute écriture de gidouilles passe par `gidouilles_activity`**, d'où le journal
-   (`reward_events`) — sauf Navadra (voir plus haut) et les fonctions citées dans Doutes.
+   (`reward_events`) — sauf Navadra (voir plus haut).
+
+_Vérifié le 2026-12-08._
 
 ### Dépenses
 
@@ -281,13 +475,15 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
   leur fenêtre) et ceux qu'il **possède** (même retirés ou hors fenêtre : toujours portables).
   L'écran est dans l'onglet « Avatars » du Marché **et** dans « Mon profil », parce que le Marché
   n'est ouvert qu'aux classes où le prof l'active (décision de David du 2026-11-11 : 37 élèves
-  sur 81 l'avaient). Réservée aux élèves : prof et admin gardent leur emblème. Après un port,
+  sur 81 l'avaient ; chiffre de prod, non vérifié le 2026-12-08). Réservée aux élèves : prof et admin gardent leur emblème. Après un port,
   la page est rechargée (`refreshAll`) et l'en-tête montre le nouvel avatar. Base, gardes
   et tests : [base-de-donnees.md](base-de-donnees.md) (`tests/integration/boutique-avatars.test.ts`) ;
   routes : `src/routes/api/student/avatars/__tests__/avatars-routes.test.ts`.
 - **Cartes réservées au serveur** : personne ne modifie directement `profiles.vip_cards` (garde
   `guard_profile_reserved_fields`, migration `20261003150000_vip_cartes_verrou.sql`) ; seules les
   fonctions SECURITY DEFINER le font.
+
+_Vérifié le 2026-12-08._
 
 ### Marché
 
@@ -306,6 +502,8 @@ Les RPC de classement unifié sont dans `supabase/migrations/20260616230000_fix_
   `issues[0].message` dans une notification. Zod y parle anglais (`src/lib/zod-locale.ts` ne
   règle que le serveur) : chaque schéma porte ses messages, **messages de type compris** (champ
   vidé → `NaN`). Garde : `src/lib/validation/__tests__/marketplace-messages.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### L'école est la frontière sociale ([ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md))
 
@@ -330,7 +528,7 @@ Tout ce qui met deux élèves en relation est borné par `my_school()` / `same_s
 profils de ses camarades/amis et ses propres tentatives —, mais le classement est **faux** (les
 autres à 0). Correction décidée par David (2026-10-11) : `riddle_school_leaderboard(p_limit)`,
 SECURITY DEFINER bornée à `my_school()`, hors comptes de test, ne rend que prénom, gidouilles
-des énigmes, énigmes réussies, rang et `is_me` (migration `20261015090800`, test
+des énigmes, énigmes réussies, rang, `is_me` et son identifiant (migration `20261015090800`, test
 `tests/integration/classement-enigmes-ecole.test.ts`). La page du classement la lit ; seuls les
 élèves qui ont tenté une énigme apparaissent, sans nom ni photo. La vue `riddle_progress` n'a
 plus de lecteur : fermée à anon et `authenticated` (migration `20261016090200`), pas supprimée.
@@ -378,9 +576,11 @@ validation à la main, jamais la chaîne `"undefined"`) et lit la réponse de l'
 `deserialize` (format SvelteKit `{ type, data }` : lu brut, un enregistrement réussi
 s'affichait en erreur).
 
+_Vérifié le 2026-12-08 (section « L'école est la frontière sociale » entière)._
+
 ## Comment étendre
 
-- **Nouveau jeu qui rapporte** : ajouter son type à la liste blanche de `record_game_reward`
+- **Nouveau jeu qui rapporte** : ajouter son type à la liste blanche de `credit_daily_game_reward`
   (migration), calculer la récompense théorique côté serveur (modèle :
   `src/lib/server/games/reward-2048.ts` + son test), appeler `record_game_reward` depuis la route
   de score **avec le client service**, l'ajouter au libellé de `award_weekly_best_bonuses`. Pour le classement : la liste
@@ -390,6 +590,8 @@ s'affichait en erreur).
   qui prouve qu'un élève d'une autre école est refusé.
 - Toute écriture de gidouilles : `.select()` et vérifier les lignes (la RLS échoue en silence),
   et écrire `gidouilles_activity`.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -411,6 +613,8 @@ s'affichait en erreur).
   `tests/integration/marketplace-trades-garde.test.ts`, `tests/integration/marche-verrou.test.ts`,
   `tests/integration/participants-du-marche.test.ts`.
 
+_Vérifié le 2026-12-08._
+
 ## Décisions
 
 - [ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md) — école = frontière sociale.
@@ -419,11 +623,14 @@ s'affichait en erreur).
 - 2026-10-04 : garde des échanges en base (en-tête de `20261004190000_echanges_garde_base.sql`).
 - Q160 : réparer le multijoueur (`20261003211000_rpc_lot4_multijoueur_vues.sql`).
 
+_Vérifié le 2026-12-08._
+
 ## Doutes (constatés le 2026-10-10, non corrigés)
 
 - **Images de 4 cartes Mathémo absentes** (constaté le 2026-11-22, chantier `seed-complet`) : 4 modèles
   de cartes VIP en prod citent `/images/vip-cards/mathemo-*.webp`, qui n'existe pas dans `static/` →
-  404, en prod comme en local (rien à voir avec le stockage Supabase).
+  404, en prod comme en local (rien à voir avec le stockage Supabase). Le dossier
+  `static/images/vip-cards/` n'existe pas ; les modèles en prod ne sont pas relus ici.
 - ✅ **`gidouilles_history` (corrigé le 2026-10-10, migration `20261014120000_gidouilles_history_e19`)** :
   `finalize_tournament`, `redistribute_tournament_rewards`, `complete_multiplayer_match` et
   `abandon_multiplayer_match` ne plantent plus (tournois : journal dans `gidouilles_activity` ;
@@ -432,8 +639,7 @@ s'affichait en erreur).
   David, 2026-10-10) : sans anti-triche (grille non comparée à la graine, pas de plafond), deux
   complices farmaient sans limite. À rouvrir avec un anti-triche. Mesuré en prod : aucun tournoi
   finalisé depuis le renommage, aucun match joué — personne lésé. Test :
-  `tests/integration/gidouilles-tournois-multijoueur.test.ts`. **Restent** `process_weekly_rewards` et
-  `purchase_shop_item`, sans aucun appelant (ni code, ni cron) : suppression à décider.
+  `tests/integration/gidouilles-tournois-multijoueur.test.ts`.
 - **Lecture seule** (2026-10-10) : `run_weekly_rewards` et `award_weekly_best_bonuses` sautent les
   élèves sans consentement (`has_full_access`) ; le prof peut toujours en donner à la main.
 - ✅ File multijoueur et scores 2048 : bornés / privés le 2026-10-10 (D18, voir « L'école est la
@@ -456,6 +662,4 @@ s'affichait en erreur).
   (à reprendre avec la réécriture). ✅ Les quatre liens morts du hub sont retirés (2026-10-13).
   **Evoland** (en pause) : page sans lien, hors plan du site.
 
----
-
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08 (sauf les chiffres et modèles de prod signalés)._

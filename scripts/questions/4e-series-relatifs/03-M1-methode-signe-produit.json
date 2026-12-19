@@ -1,0 +1,275 @@
+{
+	"id": "6c7b43dd-098b-4617-b9f1-293fae9fc055",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > produit",
+		"point": "4-001"
+	},
+	"title": "Méthode : signe d'un produit de relatifs, par quoi commencer ?",
+	"description": "Choix de la démarche : compter les facteurs négatifs ; un facteur nul donne un produit nul ; le signe d'abord, puis les distances à zéro",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver le signe de $(-{{a}}) \\times {{b}} \\times (-{{c}}) \\times (-{{d}}) \\times {{f}}$, on commence par…\n\n```choix\n- compter les facteurs négatifs.\n- regarder le signe du premier facteur.\n- compter les facteurs positifs.\n- compter tous les signes $-$ et $\\times$ du calcul.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe d'un produit dépend du **nombre de facteurs négatifs** : pair, il est positif ; impair, il est négatif.",
+					"Ici, il y a trois facteurs négatifs : le produit est négatif."
+				]
+			},
+			"hint": "Qu'est-ce qui change le signe d'un produit ?"
+		},
+		{
+			"statement": "Pour trouver le signe de $(-{{a}}) \\times {{b}} \\times 0 \\times (-{{c}})$, on remarque d'abord que…\n\n```choix\n- l'un des facteurs est nul : le produit est nul.\n- il y a deux facteurs négatifs : le produit est positif.\n- le premier facteur est négatif : le produit est négatif.\n- il y a plus de facteurs positifs que de négatifs : le produit est positif.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un produit dont l'un des facteurs est $0$ est égal à $0$ : il n'est ni positif ni négatif au sens strict.",
+					"$(-{{a}}) \\times {{b}} \\times 0 \\times (-{{c}}) = 0$"
+				]
+			},
+			"hint": "Regarde bien chaque facteur."
+		},
+		{
+			"statement": "Pour calculer $(-{{a}}) \\times (-{{b}})$, on commence par…\n\n```choix\n- trouver le signe du produit, puis calculer ${{a}} \\times {{b}}$.\n- calculer ${{a}} \\times {{b}}$, puis écrire un signe $-$ devant.\n- additionner les signes : « moins et moins donnent moins ».\n- calculer $-{{a}} - {{b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux facteurs sont négatifs : de même signe, leur produit est **positif**.",
+					"Puis on multiplie les distances à zéro : $(-{{a}}) \\times (-{{b}}) = {{eval:a*b}}$."
+				]
+			},
+			"hint": "D'abord le signe, ensuite la distance à zéro."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "compter les facteurs négatifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5",
+				"f": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5",
+				"f": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteurs positifs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5",
+				"f": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5",
+				"f": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier négatif",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de positifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le signe puis a × b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe − devant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moins et moins",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

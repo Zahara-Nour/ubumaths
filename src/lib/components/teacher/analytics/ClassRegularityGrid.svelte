@@ -8,6 +8,7 @@
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import RegularityTable from './RegularityTable.svelte';
+	import type { ProjectionNumbers } from './projection-names.ts';
 
 	// Types
 
@@ -30,12 +31,14 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
 	// Variables
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<RegularityGrid | null>(null);
 	let loading = $state(false);
@@ -100,7 +103,12 @@
 				Aucun {lore.entities.student} dans cette classe.
 			</p>
 		{:else}
-			<RegularityTable weeks={data.weeks} students={data.students} {anonymized} />
+			<RegularityTable
+				weeks={data.weeks}
+				students={data.students}
+				{anonymized}
+				{projectionNumbers}
+			/>
 		{/if}
 	</Card.Content>
 </Card.Root>

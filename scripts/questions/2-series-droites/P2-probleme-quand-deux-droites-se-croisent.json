@@ -1,0 +1,365 @@
+{
+	"id": "691d31b1-b620-4598-b087-6a7f407059f6",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Problème : quand deux droites se croisent",
+	"description": "Deux tarifs (nombre d'entrées où ils coûtent autant), deux cyclistes partis à une heure d'écart (instant et distance de la rencontre), deux routes par deux points (carrefour) ; pièges : temps du second, 1 non multiplié, coordonnées échangées, p oublié",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "À la piscine, le tarif A coûte ${{eval:d*n}}$ € d'abonnement par an, puis ${{u1}}$ € par entrée ; le tarif B coûte ${{eval:u1+d}}$ € par entrée, sans abonnement. Le prix de chaque tarif en fonction du nombre d'entrées se représente par une droite.\n\nComplète le nombre d'entrées pour lequel les deux tarifs coûtent autant.\n\n$?$ entrées",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..15"
+				},
+				{
+					"name": "u1",
+					"expression": "4..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*n/(u1+d)}}",
+							"message": "Tu as divisé l'abonnement par le prix d'une entrée sans abonnement : compare plutôt les deux prix par entrée.",
+							"label": "Divisé par le prix B"
+						},
+						{
+							"answer": "{{eval:d*n/u1}}",
+							"message": "Tu as divisé l'abonnement par le prix d'une entrée avec abonnement : c'est l'écart entre les deux prix par entrée qui compte.",
+							"label": "Divisé par le prix A"
+						},
+						{
+							"answer": "{{eval:(u1+d)*n}}",
+							"message": "C'est le prix payé à ce moment-là ; on demande le nombre d'entrées.",
+							"label": "Prix au lieu du nombre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x$ entrées : tarif A, $y={{u1}}x+{{eval:d*n}}$ ; tarif B, $y={{eval:u1+d}}x$.",
+					"Même prix : ${{u1}}x+{{eval:d*n}}={{eval:u1+d}}x$, soit ${{d}}x={{eval:d*n}}$, donc $\\textcolor{{{color:primary.0}}}{x={{n}}}$.",
+					"Pour ${{n}}$ entrées, les deux tarifs coûtent ${{eval:(u1+d)*n}}$ € : c'est le point d'intersection des deux droites."
+				]
+			},
+			"hint": "Écris le prix de chaque tarif pour $x$ entrées, puis cherche $x$ pour qu'ils soient égaux."
+		},
+		{
+			"statement": "Lucie part de la ville à vélo, à ${{v1}}$ km/h. Une heure plus tard, Malik part du même endroit, sur la même route, à ${{v2}}$ km/h. On note $t$ le temps (en h) depuis le départ de Lucie : la distance parcourue par chacun est représentée par une droite.\n\nComplète : Malik rejoint Lucie au bout de $t=?$ h, à $?$ km de la ville.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3..4"
+				},
+				{
+					"name": "d",
+					"expression": "4..6"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:t*d"
+				},
+				{
+					"name": "v1",
+					"expression": "eval:t*d-d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t-1}}",
+							"message": "C'est la durée de Malik, parti une heure plus tard : on demande le temps depuis le départ de Lucie.",
+							"label": "Temps de Malik"
+						},
+						{
+							"answer": "{{eval:1/d}}",
+							"message": "Dans l'équation de Malik, $d={{v2}}(t-1)$ : le $1$ est multiplié par ${{v2}}$.",
+							"label": "1 non multiplié"
+						},
+						{
+							"answer": "{{eval:-t}}",
+							"message": "Un temps négatif ne convient pas : Malik part après Lucie, sa distance est ${{v2}}(t-1)$.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v1*t}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v2*t}}",
+							"message": "Malik n'a pas roulé pendant tout ce temps : il est parti une heure après Lucie.",
+							"label": "Malik roule tout le temps"
+						},
+						{
+							"answer": "{{v1}}",
+							"message": "C'est la distance parcourue par Lucie au départ de Malik ; ils se rejoignent plus loin.",
+							"label": "Distance au départ de Malik"
+						},
+						{
+							"answer": "{{eval:v1*(t-1)}}",
+							"message": "Lucie roule depuis le début : sa distance est ${{v1}}\\times t$, avec $t$ compté depuis son départ.",
+							"label": "Temps de Malik pour Lucie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Lucie : $d={{v1}}t$. Malik, parti une heure plus tard : $d={{v2}}(t-1)$.",
+					"Ils se rejoignent quand ${{v1}}t={{v2}}(t-1)$, soit ${{v1}}t={{v2}}t-{{v2}}$, donc ${{d}}t={{v2}}$ et $\\textcolor{{{color:primary.0}}}{t={{t}}}$ h.",
+					"Distance : ${{v1}}\\times {{t}}=\\textcolor{{{color:primary.0}}}{{{eval:v1*t}}}$ km."
+				]
+			},
+			"hint": "Écris la distance de chacun en fonction de $t$ ; attention, Malik ne roule que depuis $t=1$."
+		},
+		{
+			"statement": "Sur un plan muni d'un repère, une route droite passe par $A({{eval:x0-2}}\\,;{{eval:y0-2*m1}})$ et $B({{eval:x0+1}}\\,;{{eval:y0+m1}})$, une autre par $C({{eval:x0-1}}\\,;{{eval:y0-m2}})$ et $D({{eval:x0+2}}\\,;{{eval:y0+2*m2}})$.\n\nComplète les coordonnées du carrefour $I$ des deux routes.\n\n$$I(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-4..4!0"
+				},
+				{
+					"name": "y0",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "m1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "m2",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:y0-m1*x0"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:y0-m2*x0"
+				}
+			],
+			"conditions": ["m1 != m2", "m1 != 1", "x0 != y0", "p1 != 0", "x0 != -y0", "m1*x0 != -y0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y0}}",
+							"message": "Abscisse et ordonnée sont échangées : $I(x\\,;y)$.",
+							"label": "Coordonnées échangées"
+						},
+						{
+							"answer": "{{eval:-x0}}",
+							"message": "Vérifie le signe : en égalant les deux équations, fais passer les termes en $x$ du même côté.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Abscisse et ordonnée sont échangées : $I(x\\,;y)$.",
+							"label": "Coordonnées échangées"
+						},
+						{
+							"answer": "{{eval:m1*x0}}",
+							"message": "Calcule $y$ avec l'équation complète d'une route, ordonnée à l'origine comprise.",
+							"label": "Ordonnée à l'origine oubliée"
+						},
+						{
+							"answer": "{{eval:-y0}}",
+							"message": "Vérifie le signe : en égalant les deux équations, fais passer les termes en $x$ du même côté.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AB)$ : pente $\\dfrac{ {{eval:3*m1}} }{3}={{m1}}$, équation $y={{m1}}x{{p1;+}}$.",
+					"$(CD)$ : pente $\\dfrac{ {{eval:3*m2}} }{3}={{m2}}$, équation $y={{m2}}x{{p2;+}}$.",
+					"${{m1}}x{{p1;+}}={{m2}}x{{p2;+}}$ donne $\\textcolor{{{color:primary.0}}}{x={{x0}}}$, puis $y={{m1}}\\times({{x0}}){{p1;+}}=\\textcolor{{{color:primary.0}}}{{{y0}}}$ : $I({{x0}}\\,;{{y0}})$."
+				]
+			},
+			"hint": "Trouve l'équation réduite de chaque route, puis égale-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"u1": "4",
+				"d": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : divisé par le prix B",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"u1": "4",
+				"d": "2"
+			},
+			"answers": ["10/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'abonnement par le prix d'une entrée sans abonnement : compare plutôt les deux prix par entrée."
+			}
+		},
+		{
+			"description": "Erreur : divisé par le prix A",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"u1": "4",
+				"d": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'abonnement par le prix d'une entrée avec abonnement : c'est l'écart entre les deux prix par entrée qui compte."
+			}
+		},
+		{
+			"description": "Erreur : prix",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"u1": "4",
+				"d": "2"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix payé à ce moment-là ; on demande le nombre d'entrées."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3",
+				"d": "5",
+				"v2": "15",
+				"v1": "10"
+			},
+			"answers": ["3", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : temps de Malik",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3",
+				"d": "5",
+				"v2": "15",
+				"v1": "10"
+			},
+			"answers": ["2", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée de Malik, parti une heure plus tard : on demande le temps depuis le départ de Lucie."
+			}
+		},
+		{
+			"description": "Erreur : distance de Malik sur tout le temps",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3",
+				"d": "5",
+				"v2": "15",
+				"v1": "10"
+			},
+			"answers": ["3", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Malik n'a pas roulé pendant tout ce temps : il est parti une heure après Lucie."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"m1": "2",
+				"m2": "-1",
+				"p1": "-7",
+				"p2": "-1"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"m1": "2",
+				"m2": "-1",
+				"p1": "-7",
+				"p2": "-1"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Abscisse et ordonnée sont échangées : $I(x\\,;y)$."
+			}
+		},
+		{
+			"description": "Erreur : p oublié",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"m1": "2",
+				"m2": "-1",
+				"p1": "-7",
+				"p2": "-1"
+			},
+			"answers": ["2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $y$ avec l'équation complète d'une route, ordonnée à l'origine comprise."
+			}
+		}
+	]
+}

@@ -5,7 +5,9 @@
  * Endpoint: PATCH /api/admin/users/[id]/status
  *
  * Updates user approval status (approve or reject pending users).
- * Teachers and admins can both approve/reject users.
+ * Teachers approve/reject STUDENT accounts only; every other account is the
+ * admin's (écart T40, décision de David du 2026-12-13 ; la policy
+ * « Teachers and admins can update user status » le tient en base).
  *
  * Security: Teacher OR Admin role required
  * Validation: Zod (updateUserStatusSchema)
@@ -59,7 +61,7 @@ const uuidSchema = z.string().uuid('Identifiant d’utilisateur invalide');
  * Errors:
  *   - 400: Invalid UUID or validation error
  *   - 401: Not authenticated
- *   - 403: Not teacher or admin
+ *   - 403: Not teacher or admin, or a teacher on a non-student account
  *   - 404: User not found
  *   - 500: Server error
  */
@@ -92,7 +94,7 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 		// Check if user exists and get current data
 		const { data: existingUser, error: checkError } = await supabase
 			.from('profiles')
-			.select('id, email, firstname, lastname, status, is_test')
+			.select('id, email, firstname, lastname, status, is_test, role')
 			.eq('id', userId)
 			.maybeSingle();
 
@@ -103,6 +105,14 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 
 		if (!existingUser) {
 			throw error(404, 'Utilisateur introuvable');
+		}
+
+		// T40 : hors admin, seul le compte d'un élève se modifie ici. La base le refuse
+		// aussi (RLS), mais en silence : sans ce refus explicite, la route répondrait
+		// « succès » sans rien avoir écrit.
+		const isAdmin = approverProfile.role === 'admin' || Boolean(locals.adminSupabase);
+		if (!isAdmin && existingUser.role !== 'student') {
+			throw error(403, 'Seul l’administrateur peut modifier ce compte');
 		}
 
 		// is_test est réservé à l'admin : on le refuse clairement ici plutôt que de
@@ -135,14 +145,19 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 		if (is_test !== undefined) updateData.is_test = is_test;
 
 		// Update profile
-		const { error: updateError } = await supabase
+		const { data: updatedRows, error: updateError } = await supabase
 			.from('profiles')
 			.update(updateData)
-			.eq('id', userId);
+			.eq('id', userId)
+			.select('id');
 
 		if (updateError) {
 			logger.error('Error updating user status:', updateError);
 			throw error(500, 'Impossible de modifier le statut du compte');
+		}
+		// Un refus de la RLS rend zéro ligne, sans erreur.
+		if (!updatedRows || updatedRows.length === 0) {
+			throw error(403, 'Modification du compte refusée');
 		}
 
 		// If approving, create notifications

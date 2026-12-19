@@ -337,7 +337,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-334",
@@ -350,7 +350,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-335",
@@ -363,7 +363,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-336",
@@ -376,7 +376,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-337",
@@ -389,7 +389,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-338",
@@ -402,7 +402,7 @@
 			"rubrique": "Analyse > Fonctions : continuité, dérivabilité, limites, représentation graphique",
 			"branche": "Fonctions",
 			"notion": "Limites de fonctions",
-			"sous_notion": "opérations"
+			"sous_notion": "limites usuelles"
 		},
 		{
 			"code": "TCOMP-222",
@@ -1324,8 +1324,8 @@
 			"regime_acquisition": "diversite",
 			"rubrique": "Analyse > Intégration",
 			"branche": "Intégration",
-			"notion": "Intégrale et aire",
-			"sous_notion": "aire algébrique"
+			"notion": "Calcul d'intégrales",
+			"sous_notion": "positivité et inégalités"
 		},
 		{
 			"code": "TCOMP-275",

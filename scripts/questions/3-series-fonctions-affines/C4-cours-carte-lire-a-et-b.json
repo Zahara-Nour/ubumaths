@@ -1,0 +1,35 @@
+{
+	"id": "d4886570-635f-40b1-a0ed-5e781a9c9a30",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Cours : lire a et b sur la droite d'une fonction affine",
+	"description": "Carte de cours : b = ordonnée du point sur l'axe des ordonnées, a = déplacement vertical ÷ déplacement horizontal, signe de a et sens de la droite, exemple f(x) = 2x − 1 tracé",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment lire le **coefficient directeur** $a$ et l'**ordonnée à l'origine** $b$ sur la droite d'une fonction affine $f(x)=ax+b$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$b$ est l'**ordonnée** du point où la droite coupe l'**axe des ordonnées**, car $f(0)=b$.",
+					"$a$ : quand $x$ augmente de $1$, $f(x)$ augmente de $a$. Entre deux points de la droite, $a=\\dfrac{\\text{déplacement vertical}}{\\text{déplacement horizontal}}$.",
+					"Si $a>0$, la droite **monte** ; si $a<0$, elle **descend** ; si $a=0$, elle est horizontale.",
+					"```courbe\nx: -3 ; 3\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 2*x-1   bleu   nom=\\mathcal{D}\npoints: A(0 ; -1), B(1 ; 1)\ntaille: moyenne\ndescription: Droite D qui coupe l'axe des ordonnées en A(0 ; −1) et passe par B(1 ; 1).\n```",
+					"Exemple : la droite coupe l'axe des ordonnées en $A(0\\,;\\,-1)$, donc $b=-1$. De $A$ à $B$, on avance de $1$ et on monte de $2$ : $a=2$. C'est $f(x)=2x-1$."
+				]
+			},
+			"hint": "b : où la droite coupe l'axe vertical. a : de combien on monte quand on avance de 1."
+		}
+	],
+	"testSpecs": []
+}

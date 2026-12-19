@@ -1,0 +1,266 @@
+{
+	"id": "0f182533-6669-43f5-b5d8-3ce9955e9dee",
+	"title": "Trouver l'opposé d'un nombre",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire.",
+							"label": "nombre recopié"
+						},
+						{
+							"answer": "0",
+							"message": "L'opposé n'est pas zéro : c'est le nombre de même distance à zéro, de l'autre côté de zéro.",
+							"label": "zéro"
+						},
+						{
+							"answer": "{{if:a!=1|\\frac{1}{ {{a}} }|{{a}}}}",
+							"message": "{{if:a!=1|Tu as pris l'inverse du nombre (un divisé par le nombre) : l'opposé ne change que le signe.|Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire.}}",
+							"label": "inverse"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'opposé de ce nombre ?\n\n$${{a}}$$\n\nL'opposé de ${{a}}$ est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"message": "Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire.",
+							"label": "nombre recopié"
+						},
+						{
+							"answer": "0",
+							"message": "L'opposé n'est pas zéro : c'est le nombre de même distance à zéro, de l'autre côté de zéro.",
+							"label": "zéro"
+						},
+						{
+							"answer": "{{if:a!=1|-\\frac{1}{ {{a}} }|-{{a}}}}",
+							"message": "{{if:a!=1|Tu as pris l'inverse du nombre (un divisé par le nombre) : l'opposé ne change que le signe.|Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire.}}",
+							"label": "inverse"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'opposé de ce nombre ?\n\n$$-{{a}}$$\n\nL'opposé de $-{{a}}$ est $?$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "opposé d'un positif",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "borne basse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne haute",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "recopie du nombre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1/7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "inverse au lieu d'opposé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "parenthèses inutiles",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "opposé d'un négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne haute (négatif)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "recopie du nombre négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["+7"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["signs"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "signe + superflu",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-(-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["signs"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "-(-7) non simplifié",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue (nombre recopié) : 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue (zéro) : 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé n'est pas zéro : c'est le nombre de même distance à zéro, de l'autre côté de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (inverse) : 0{,}5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse du nombre (un divisé par le nombre) : l'opposé ne change que le signe."
+			}
+		},
+		{
+			"description": "Erreur prévue (nombre recopié) : -1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : son opposé a la même distance à zéro, mais le signe contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue (zéro) : 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé n'est pas zéro : c'est le nombre de même distance à zéro, de l'autre côté de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (inverse) : -0{,}5",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse du nombre (un divisé par le nombre) : l'opposé ne change que le signe."
+			}
+		}
+	]
+}

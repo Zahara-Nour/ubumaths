@@ -1,0 +1,243 @@
+{
+	"id": "51606f52-719f-4804-a7da-aafe812ad029",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-051"
+	},
+	"title": "Cours : sens de variation d'une fonction affine",
+	"description": "Choix : sens de variation de f(x) = mx + p selon le signe de m (p de signe contraire pour piéger) ; une suite arithmétique a le sens de variation de la fonction x ↦ rx + u(0)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)={{m}}x{{p;+}}$ est :\n\n```choix\n- croissante\n- décroissante\n- constante\n- croissante puis décroissante\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "-9..-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur $\\textcolor{{{color:primary.0}}}{m={{m}}}$ est positif : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ sur $\\mathbb{R}$.",
+					"L'ordonnée à l'origine ${{p}}$ ne joue aucun rôle dans le sens de variation : elle dit seulement où la droite coupe l'axe des ordonnées."
+				]
+			},
+			"hint": "Regarde le signe du coefficient de $x$ : c'est lui qui dit si l'on monte ou si l'on descend."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)={{m}}x{{p;+}}$ est :\n\n```choix\n- décroissante\n- croissante\n- constante\n- décroissante puis croissante\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur $\\textcolor{{{color:primary.0}}}{m={{m}}}$ est négatif : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ sur $\\mathbb{R}$.",
+					"L'ordonnée à l'origine ${{p}}$, positive, ne change rien au sens de variation."
+				]
+			},
+			"hint": "Regarde le signe du coefficient de $x$ : c'est lui qui dit si l'on monte ou si l'on descend."
+		},
+		{
+			"statement": "La suite arithmétique $u$ de premier terme $u(0)={{a}}$ et de raison ${{r}}$ a ses points sur la droite d'équation $y={{r}}x+{{a}}$. La suite $u$ est :\n\n```choix\n- décroissante, comme la fonction $x\\mapsto {{r}}x+{{a}}$\n- croissante, car $u(0)$ est positif\n- constante\n- ni croissante ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..20"
+				},
+				{
+					"name": "r",
+					"expression": "-5..-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n)={{a}}+({{r}})n$ : la raison $\\textcolor{{{color:primary.0}}}{r={{r}}}$ est négative, on enlève ${{eval:abs(r)}}$ à chaque étape. La suite est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$.",
+					"C'est le même sens de variation que la fonction affine $x\\mapsto {{r}}x+{{a}}$ : la raison joue le rôle du coefficient directeur, et le signe de $u(0)$ n'y est pour rien."
+				]
+			},
+			"hint": "Le sens de variation d'une suite arithmétique dépend du signe de sa raison, comme celui d'une fonction affine dépend du signe de son coefficient directeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décroissante (p négatif)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non monotone",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante (p positif)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non monotone",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-4",
+				"p": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante (u(0) > 0)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non monotone",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

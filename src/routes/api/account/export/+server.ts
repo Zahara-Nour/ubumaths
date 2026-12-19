@@ -274,7 +274,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			supabase
 				.from('student_buddies')
 				.select(
-					'palotin_type, level, xp, xp_earned_today, last_xp_date, current_streak, longest_streak, last_activity_date, constance_days_this_week, constance_week_start, themes_explored, equipped_skin_id, change_count, created_at, updated_at'
+					'palotin_type, level, xp, xp_earned_today, last_xp_date, current_streak, longest_streak, last_activity_date, constance_days_this_week, constance_week_start, themes_explored, equipped_skin_id, change_count, chosen_at, choice_reminder_dismissed_at, created_at, updated_at'
 				)
 				.eq('student_id', userId)
 				.maybeSingle(),

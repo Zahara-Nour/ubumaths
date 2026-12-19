@@ -342,7 +342,7 @@ async function buildDecor(): Promise<void> {
 	await makeTemplate('carte suites', {
 		type: 'course_card',
 		variations: suites.variations,
-		options: { courseCard: true, courseQuestion: true }
+		options: { courseCard: true, intent: 'course' }
 	});
 	// Modèles de révision : rangés dans un point du programme (le Programme de l'élève ne reçoit que les modèles tagués)
 	const points = await put<{ id: string; code: string }>(
@@ -1054,7 +1054,7 @@ test.describe.serial('#2703 #2705 #2708 #2709 — révisions FSRS-6', () => {
 		)) as string[];
 	}
 
-	/** Lance la séance d'une section du Programme : les modèles que le serveur sert (réponse de `review/due`) */
+	/** Lance la séance d'une section du Programme en flash-cards (#4196 : flash-cards, saisie ou QCM) : les modèles que le serveur sert (réponse de `review/due`) */
 	async function sessionTemplates(page: Page, section: string, states: string): Promise<string[]> {
 		const due = page.waitForResponse(
 			(r) => r.url().includes('/api/srs/review/due') && r.request().method() === 'GET',
@@ -1063,7 +1063,7 @@ test.describe.serial('#2703 #2705 #2708 #2709 — révisions FSRS-6', () => {
 		const link = page
 			.locator('section')
 			.filter({ has: page.getByRole('heading', { name: section, exact: true }) })
-			.getByRole('link', { name: /Lancer une session/ });
+			.getByRole('link', { name: /Lancer en flash-cards/ });
 		await expect(link, `lien de la séance « ${section} »`).toBeVisible();
 		await link.click();
 		const response = await due;
@@ -1184,7 +1184,7 @@ async function questionLabel(scope: Locator): Promise<string> {
 /** Les phrases (remarques) lues sous les réponses d'un bloc de correction */
 async function remarksOf(scope: Locator): Promise<string[]> {
 	// Le résultat attendu (comparaison, remarques) doit être là avant de lire ses remarques
-	await expect(scope.locator('[data-testid="expected-result"]').first()).toBeVisible();
+	await expect(scope.locator('[data-testid="simple-correction"]').first()).toBeVisible();
 	// Le mot « Remarque : » qui précède chaque phrase est un libellé pour les lecteurs d'écran
 	return (await scope.locator('p[data-kind="remark"]').allTextContents()).map((text) =>
 		flat(text).replace(/^Remarque :\s*/, '')
@@ -1228,10 +1228,11 @@ test.describe('#2695 — phrase du type d’erreur', () => {
 			seen.push(label);
 			await typeInto(page, front, ERROR_ANSWERS[label]);
 			await validate(page).click();
-			// La carte se retourne sur CETTE question : sa réponse reste fausse (la note ne change pas)
-			await expect(back).toContainText(`Question ${label} (tirage`);
+			// La carte se retourne sur CETTE question : sa réponse reste fausse (la note ne change pas).
+			// Le verso montre la correction simple (la phrase à trou de D la reprend, ce n'est pas l'énoncé).
+			await expect(back.getByTestId('simple-correction')).toBeVisible();
 			await expect(verdictOf(card)).toHaveText('Faux');
-			await expect(back.getByText('Correction', { exact: true })).toBeVisible();
+			await expect(back.getByTestId('verso-toggle')).toHaveText('Correction');
 			await expect
 				.poll(() => remarksOf(back), { message: `phrases de la question ${label}` })
 				.toEqual(EXPECTED_REMARKS[label]);

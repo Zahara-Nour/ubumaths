@@ -1,7 +1,7 @@
 /**
  * Statistiques — la probabilité d'un événement d'une loi calculée en flottants
  * ET celle de l'événement contraire (chantier lois-post-bac, PR L1b ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 3, Q-L1-4)
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 3, Q-L1-4)
  *
  * Chaque probabilité se calcule par ses queues (`TailPair`) : P(X ⩽ 8) et
  * P(X > 8) pour N(0 ; 1) gardent chacune leurs chiffres, et l'affichage

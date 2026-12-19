@@ -1,0 +1,140 @@
+{
+	"id": "62ffdd2e-dfa7-4f02-83bc-ce88ad743771",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Cours : la valeur d'une puissance d'exposant négatif",
+	"description": "Choisir la valeur de 10⁻ⁿ et de 4⁻² (pièges : nombre négatif, un zéro de trop, base × exposant)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$10^{-{{n}}}$ est égal à :\n\n```choix\n- ${{eval:10^(-n);d}}$\n- $-{{eval:10^n}}$\n- ${{eval:10^(-n-1);d}}$\n- $-{{eval:10*n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{-{{n}}}=\\dfrac{1}{10^{ {{n}} }}=\\dfrac{1}{ {{eval:10^n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:10^(-n);d}} }$.",
+					"Le nombre est positif ; il a ${{n}}$ zéros en comptant celui des unités."
+				]
+			},
+			"hint": "Un exposant négatif donne un inverse : $a^{-n}=\\dfrac{1}{a^n}$."
+		},
+		{
+			"statement": "$4^{-2}$ est égal à :\n\n```choix\n- $\\dfrac{1}{16}$\n- $-16$\n- $-8$\n- $\\dfrac{1}{8}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$4^{-2}=\\dfrac{1}{4^2}=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{16}}$.",
+					"L'exposant ne multiplie pas la base : $4^2=4\\times4=16$, et non $8$."
+				]
+			},
+			"hint": "Un exposant négatif donne un inverse : $a^{-n}=\\dfrac{1}{a^n}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0,0…01",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −10ⁿ",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −10n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1/16",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −16",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −8",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1/8",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

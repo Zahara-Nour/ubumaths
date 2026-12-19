@@ -1,0 +1,123 @@
+{
+	"id": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-228"
+	},
+	"title": "Vrai ou faux : dériver une composée",
+	"description": "Vrai ou faux : (e^(3x))′ ≠ e^(3x), ((2x + 1)²)′ ≠ 2(2x + 1), (e^(x²))′ = 2x e^(x²)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La dérivée de $x\\mapsto\\mathrm{e}^{3x}$ est $x\\mapsto\\mathrm{e}^{3x}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}$ avec $u(x)=3x$, donc la dérivée est $3\\,\\mathrm{e}^{3x}$."
+				]
+			},
+			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto(2x+1)^2$ est $x\\mapsto 2(2x+1)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : $\\left(u^2\\right)'=2u'u$ avec $u'(x)=2$, donc la dérivée est $2\\times2(2x+1)=4(2x+1)$."
+				]
+			},
+			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto\\mathrm{e}^{x^2}$ est $x\\mapsto 2x\\,\\mathrm{e}^{x^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : $u(x)=x^2$, $u'(x)=2x$, et $\\left(\\mathrm{e}^{u}\\right)'=u'\\mathrm{e}^{u}=2x\\,\\mathrm{e}^{x^2}$."
+				]
+			},
+			"hint": "La dérivée de la fonction intérieure apparaît toujours en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

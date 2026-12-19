@@ -178,36 +178,6 @@ export async function getStudentBuddy(
 }
 
 /**
- * Crée le Palotin de l'élève après le quiz de choix (client service).
- * Rend null si l'élève en a déjà un (envoi simultané : violation d'unicité).
- */
-export async function createStudentBuddy(
-	studentId: string,
-	palotinType: PalotinType
-): Promise<BuddyState | null> {
-	const { data, error } = await createServiceRoleClient()
-		.from('student_buddies')
-		.insert({
-			student_id: studentId,
-			palotin_type: palotinType
-		})
-		.select('*');
-
-	if (error) {
-		if (error.code === UNIQUE_VIOLATION) return null;
-		logger.error('❌ [buddy-queries] Error creating student buddy:', error);
-		throw error;
-	}
-
-	const row = data?.[0];
-	if (!row) {
-		// 0 ligne sans erreur : écriture refusée en silence
-		throw new Error('Palotin non créé (0 ligne)');
-	}
-	return toBuddyState(row);
-}
-
-/**
  * Débite `cost` gidouilles, verrou optimiste sur le solde lu (client service).
  * 'insufficient' si le solde ne suffit pas ; 'conflict' si le solde a bougé à
  * chaque essai.
@@ -274,6 +244,103 @@ async function revertPalotinChange(
 }
 
 /**
+ * Note le Palotin choisi (`chosen_at`), sous verrou optimiste, sans toucher au compte des
+ * changements. `null` si la ligne a bougé depuis sa lecture.
+ */
+async function markPalotinChosen(
+	service: ServiceClient,
+	row: StudentBuddy,
+	palotinType: PalotinType
+): Promise<StudentBuddy | null> {
+	const { data, error } = await service
+		.from('student_buddies')
+		.update({ palotin_type: palotinType, chosen_at: new Date().toISOString() })
+		.eq('student_id', row.student_id)
+		.eq('updated_at', row.updated_at)
+		.is('chosen_at', null)
+		.select('*');
+	if (error) {
+		logger.error('❌ [buddy-queries] Error marking palotin chosen:', error);
+		throw error;
+	}
+	return data?.[0] ?? null;
+}
+
+/** Issue du choix du Palotin (quiz, ou bandeau du tableau de bord). */
+export type PalotinChoiceResult =
+	| { status: 'created'; buddy: BuddyState }
+	| { status: 'chosen'; buddy: BuddyState }
+	| { status: 'already' }
+	| { status: 'conflict' };
+
+/**
+ * Choix du Palotin par l'élève (client service, identité de session).
+ *
+ * - pas de ligne (profil antérieur au tirage, ou tirage manqué) : création, notée choisie ;
+ * - Palotin tiré au hasard, pas encore choisi : le choix remplace le tirage, gratuit, sans
+ *   compter comme un changement ; le même Palotin que le tiré est simplement noté choisi ;
+ * - déjà choisi : `already` (l'élève passe par le changement, payant après le premier).
+ */
+export async function chooseStudentPalotin(
+	studentId: string,
+	palotinType: PalotinType
+): Promise<PalotinChoiceResult> {
+	const service = createServiceRoleClient();
+
+	for (let attempt = 0; attempt < MAX_WRITE_ATTEMPTS; attempt++) {
+		const row = await readBuddyRow(service, studentId);
+		if (!row) {
+			const { data, error } = await service
+				.from('student_buddies')
+				.insert({
+					student_id: studentId,
+					palotin_type: palotinType,
+					chosen_at: new Date().toISOString()
+				})
+				.select('*');
+			if (error) {
+				if (error.code === UNIQUE_VIOLATION) continue; // créée entre-temps : relire
+				logger.error('❌ [buddy-queries] Error creating student buddy:', error);
+				throw error;
+			}
+			const created = data?.[0];
+			if (!created) throw new Error('Palotin non créé (0 ligne)');
+			return { status: 'created', buddy: toBuddyState(created) };
+		}
+		if (row.chosen_at !== null) return { status: 'already' };
+
+		const chosen = await markPalotinChosen(service, row, palotinType);
+		if (chosen) return { status: 'chosen', buddy: toBuddyState(chosen) };
+	}
+
+	logger.error('[buddy-queries] Choix du Palotin abandonné : ligne modifiée à chaque essai', {
+		studentId
+	});
+	return { status: 'conflict' };
+}
+
+/**
+ * Ferme le bandeau « choisis ton Palotin » (client service, identité de session). Vrai si
+ * la ligne existe ; une fermeture déjà notée n'est pas réécrite.
+ */
+export async function dismissPalotinChoiceReminder(studentId: string): Promise<boolean> {
+	const service = createServiceRoleClient();
+	const { data, error } = await service
+		.from('student_buddies')
+		.update({ choice_reminder_dismissed_at: new Date().toISOString() })
+		.eq('student_id', studentId)
+		.is('choice_reminder_dismissed_at', null)
+		.select('student_id');
+	if (error) {
+		logger.error('❌ [buddy-queries] Error dismissing palotin reminder:', error);
+		throw error;
+	}
+	if ((data?.length ?? 0) > 0) return true;
+	// 0 ligne : déjà fermé, ou pas de Palotin
+	return (await readBuddyRow(service, studentId)) !== null;
+}
+
+/**
  * Change le Palotin de l'élève (client service, identité de session).
  *
  * Premier changement gratuit, ensuite `PALOTIN_CHANGE_COST` gidouilles ; l'XP
@@ -300,6 +367,14 @@ export async function changeStudentPalotin(
 		const row = await readBuddyRow(service, studentId);
 		if (!row) return { status: 'missing' };
 		if (row.palotin_type === newType) return { status: 'same' };
+
+		// Palotin tiré au hasard, pas encore choisi : ce changement EST le choix, gratuit et
+		// hors du compte des changements (décision de David du 2026-12-08)
+		if (row.chosen_at === null) {
+			const chosen = await markPalotinChosen(service, row, newType);
+			if (!chosen) continue; // ligne modifiée entre-temps : relire
+			return { status: 'changed', buddy: toBuddyState(chosen), cost: 0 };
+		}
 
 		const cost = row.change_count > 0 ? PALOTIN_CHANGE_COST : 0;
 		if (cost > 0) {

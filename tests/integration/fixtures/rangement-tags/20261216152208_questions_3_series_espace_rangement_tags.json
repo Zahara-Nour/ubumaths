@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261216152208_questions_3_series_espace_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "3d996f57-461a-42bf-9028-2c60bccd62fb",
+			"title": "Longueur d'un grand cercle",
+			"fichier": "A1-longueur-d-un-grand-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "56ea5a2b-390d-4203-9fc8-209c266ea8ae",
+			"title": "Aire de la section d'un pavé",
+			"fichier": "A2-aire-de-la-section-d-un-pave.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "33d2af21-b9ce-4b0c-bd6b-de0328f81e28",
+			"title": "Largeur de la section d'un cylindre parallèle à son axe",
+			"fichier": "A3-largeur-de-la-section-d-un-cylindre.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "48e489f0-3f06-4ea5-8517-fd9b2c79d403",
+			"title": "Distance du centre au plan d'une section de boule",
+			"fichier": "A4-distance-du-centre-au-plan-de-section.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "936f5f36-fbf9-440e-be47-c38895b8ea88",
+			"title": "Volume d'une boule en litres ou en cm³",
+			"fichier": "A5-volume-d-une-boule-en-litres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "d9609e00-ebb7-4be1-b5ee-caa505c97774",
+			"title": "Carte : sphère et boule",
+			"fichier": "C1-cours-carte-sphere-et-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-018"]
+		},
+		{
+			"id": "a8ce09fb-84cb-4dda-a7bc-085290ca4d0f",
+			"title": "Cours : vrai ou faux sur la sphère et la boule",
+			"fichier": "C2-cours-vrai-faux-sphere-et-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "propriétés",
+			"points": ["3-019"]
+		},
+		{
+			"id": "9018bbe4-3217-4cfb-bf49-4edaff1b272f",
+			"title": "Carte : sections du pavé et du cylindre",
+			"fichier": "C3-cours-carte-sections-pave-cylindre.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "c727b4b7-e96e-48b1-b5f9-20e9fb1e9f7b",
+			"title": "Cours : vrai ou faux sur les sections du pavé et du cylindre",
+			"fichier": "C4-cours-vrai-faux-sections-pave-cylindre.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "2db8bbd2-871e-4116-8839-3de3023d7199",
+			"title": "Carte : section d'une boule",
+			"fichier": "C5-cours-carte-section-d-une-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "1ab02b1e-0854-42b4-8ba0-411b7d1de80a",
+			"title": "Cours : vrai ou faux sur la section d'une boule",
+			"fichier": "C6-cours-vrai-faux-section-d-une-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "338d8581-573c-42d6-b21e-789d5adbf3cb",
+			"title": "Carte : volume d'une boule",
+			"fichier": "C7-cours-carte-volume-d-une-boule.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "39b74e3b-80a0-415d-8dcb-1ec58a5b5c9f",
+			"title": "Cours : la formule du volume d'une boule",
+			"fichier": "C8-cours-formule-du-volume-d-une-boule.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "6bffab1b-6107-4593-b15f-d3011c28276b",
+			"title": "Méthode : dimensions d'une section de pavé ou de cylindre",
+			"fichier": "M1-methode-dimensions-d-une-section.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "cbf16d31-6d64-4750-8e72-1918ec82fc6c",
+			"title": "Méthode : le triangle rectangle d'une section de boule",
+			"fichier": "M2-methode-le-triangle-d-une-section-de-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "d4ab52f9-7291-4433-93b0-842dfbba45ff",
+			"title": "Méthode : les étapes pour le rayon d'une section de boule",
+			"fichier": "M3-methode-ranger-rayon-section-boule.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+			"title": "Méthode : avant et après la formule du volume d'une boule",
+			"fichier": "M4-methode-avant-et-apres-la-formule.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "e3cd2a18-23dd-4f5b-8286-094a9de9268c",
+			"title": "Problème : le rayon d'un parallèle terrestre",
+			"fichier": "P1-probleme-rayon-d-un-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "5f965c4c-613b-4dfb-9996-55ddd19f68b1",
+			"title": "Problème : la surface de l'eau dans un bol",
+			"fichier": "P2-probleme-surface-de-l-eau-dans-un-bol.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "sections planes",
+			"points": ["3-020"]
+		},
+		{
+			"id": "85da741b-9366-47db-a680-7363af94424d",
+			"title": "Problème : combien de boules de glace ?",
+			"fichier": "P3-probleme-combien-de-boules-de-glace.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		},
+		{
+			"id": "3a22f8b7-639d-423c-b8f7-34857c11eb12",
+			"title": "Problème : l'eau monte dans le verre",
+			"fichier": "P4-probleme-l-eau-monte-dans-le-verre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "boule",
+			"points": ["3-021"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

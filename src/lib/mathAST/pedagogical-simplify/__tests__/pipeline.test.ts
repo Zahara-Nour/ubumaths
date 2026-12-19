@@ -1,7 +1,7 @@
 /**
  * Phase 2 — Pipeline integration tests.
  *
- * Covers `generatePedagogicalSimplifySteps` end-to-end on each intent and
+ * Covers `rewrite` end-to-end on each intent and
  * each pedagogical category, plus V1-out-of-scope rejection and the abort
  * contract.
  */
@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
 import { logical, matrix } from '../../factory';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { PedagogicalSimplifyNotImplemented } from '../types';
 
 const tex = (n: Parameters<typeof toLatex>[0]) =>
@@ -23,7 +23,7 @@ const tex = (n: Parameters<typeof toLatex>[0]) =>
 // developper — distribution
 // =============================================================================
 
-describe('pipeline — developper intent', () => {
+describe('pipeline — toward expanded', () => {
 	// Chantier normalize-usages (2026-10-25) : le résultat vient de `expand`, plus
 	// de `normalize` ; une seule étape `expand` dit qu'il s'est passé quelque
 	// chose — la rédaction montrée est celle de `writeExpandSteps`
@@ -34,8 +34,8 @@ describe('pipeline — developper intent', () => {
 		['(2x+3)(x-1)', '2x^2+x-3'],
 		['2x + 3x', '5x']
 	])('%s → %s, une étape expand', (input, expected) => {
-		const { result, steps } = generatePedagogicalSimplifySteps(parseLatex(input), {
-			intent: 'developper',
+		const { result, steps } = rewrite(parseLatex(input), {
+			toward: 'expanded',
 			schoolLevel: 'college'
 		});
 		expect(tex(result)).toBe(expected);
@@ -44,8 +44,8 @@ describe('pipeline — developper intent', () => {
 
 	it('rien à développer : aucune étape, l’entrée rendue', () => {
 		const node = parseLatex('x^2+2x+1');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'developper',
+		const { result, steps } = rewrite(node, {
+			toward: 'expanded',
 			schoolLevel: 'college'
 		});
 		expect(result).toBe(node);
@@ -57,11 +57,11 @@ describe('pipeline — developper intent', () => {
 // factoriser
 // =============================================================================
 
-describe('pipeline — factoriser intent', () => {
+describe('pipeline — toward factored', () => {
 	it('x²-4 → (x-2)(x+2) via diff-squares-numeric, no normalize (ordre du noyau, ADR 0024)', () => {
 		const node = parseLatex('x^2 - 4');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const { result, steps } = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'college'
 		});
 		expect(tex(result)).toBe('(x-2)(x+2)');
@@ -70,8 +70,8 @@ describe('pipeline — factoriser intent', () => {
 
 	it('x²+2x+1 → (x+1)² via perfect-square-trinomial', () => {
 		const node = parseLatex('x^2 + 2x + 1');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const { result, steps } = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'college'
 		});
 		expect(tex(result)).toBe('(x+1)^2');
@@ -80,8 +80,8 @@ describe('pipeline — factoriser intent', () => {
 
 	it('factoriser does NOT run normalize (would undo the factoring)', () => {
 		const node = parseLatex('x^2 - 4');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const { steps } = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'college'
 		});
 		// No normalize-side rule names should appear (combine-like-terms etc.)
@@ -96,11 +96,11 @@ describe('pipeline — factoriser intent', () => {
 // reduire
 // =============================================================================
 
-describe('pipeline — reduire intent', () => {
+describe('pipeline — toward reduced', () => {
 	it('2x + 3x → 5x via tidy-collect-like-terms', () => {
 		const node = parseLatex('2x + 3x');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result, steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('5x');
@@ -110,8 +110,8 @@ describe('pipeline — reduire intent', () => {
 
 	it('6/8 → 3/4 via simplify-fraction', () => {
 		const node = parseLatex('\\frac{6}{8}');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result, steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('\\dfrac{3}{4}');
@@ -120,8 +120,8 @@ describe('pipeline — reduire intent', () => {
 
 	it('√8 → 2√2 (radical simplification)', () => {
 		const node = parseLatex('\\sqrt{8}');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('2\\sqrt{2}');
@@ -129,8 +129,8 @@ describe('pipeline — reduire intent', () => {
 
 	it('sin²(x) + cos²(x) → 1 via pythagorean (lycee)', () => {
 		const node = parseLatex('\\sin^2(x) + \\cos^2(x)');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('1');
@@ -138,8 +138,8 @@ describe('pipeline — reduire intent', () => {
 
 	it('|-x| → |x| (abs-negation)', () => {
 		const node = parseLatex('|-x|');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('|x|');
@@ -147,8 +147,8 @@ describe('pipeline — reduire intent', () => {
 
 	it('reduire does NOT factorize x²-4 (would be ambiguous)', () => {
 		const node = parseLatex('x^2 - 4');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result, steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('x^2-4');
@@ -158,16 +158,16 @@ describe('pipeline — reduire intent', () => {
 	});
 
 	it('reduire does NOT use the expand-sum-squared *pattern* rule', () => {
-		// Honest V1 limitation : `reduire` delegates to `normalize()` which
+		// Honest V1 limitation : `reduced` delegates to `normalize()` which
 		// canonicalizes polynomials (including expanding `(x+1)²` into
 		// `x²+2x+1`). The pattern rule `expand-sum-squared` is NOT in the
-		// active rule set for `reduire`, but normalize's polynomial pass
+		// active rule set for `reduced`, but normalize's polynomial pass
 		// will still produce the expanded form. This is acceptable because
 		// the expanded form IS a tidied-up canonical form — only the
-		// `factoriser` intent preserves a factored polynomial.
+		// `factored` intent preserves a factored polynomial.
 		const node = parseLatex('(x+1)^2');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(steps.map((s) => s.rule)).not.toContain('expand-sum-squared');
@@ -178,11 +178,11 @@ describe('pipeline — reduire intent', () => {
 // auto
 // =============================================================================
 
-describe('pipeline — auto intent', () => {
+describe('pipeline — toward cleanest', () => {
 	it('√8 → 2√2 (unambiguous radical extraction)', () => {
 		const node = parseLatex('\\sqrt{8}');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'auto',
+		const { result } = rewrite(node, {
+			toward: 'cleanest',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('2\\sqrt{2}');
@@ -190,8 +190,8 @@ describe('pipeline — auto intent', () => {
 
 	it('sin² + cos² → 1 (unambiguous identity)', () => {
 		const node = parseLatex('\\sin^2(x) + \\cos^2(x)');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'auto',
+		const { result } = rewrite(node, {
+			toward: 'cleanest',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('1');
@@ -199,8 +199,8 @@ describe('pipeline — auto intent', () => {
 
 	it('x²-4 stays unfactored under auto (ambiguous)', () => {
 		const node = parseLatex('x^2 - 4');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'auto',
+		const { result } = rewrite(node, {
+			toward: 'cleanest',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('x^2-4');
@@ -214,8 +214,8 @@ describe('pipeline — auto intent', () => {
 describe('pipeline — flag defaults from schoolLevel', () => {
 	it('primaire defaults: trig and log/exp OFF — pythagorean does not fire', () => {
 		const node = parseLatex('\\sin^2(x) + \\cos^2(x)');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'primaire'
 		});
 		// Pythagorean is gated off; the result stays as-is (or trivially sorted).
@@ -224,8 +224,8 @@ describe('pipeline — flag defaults from schoolLevel', () => {
 
 	it('lycee defaults: trig ON — pythagorean fires', () => {
 		const node = parseLatex('\\sin^2(x) + \\cos^2(x)');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('1');
@@ -233,8 +233,8 @@ describe('pipeline — flag defaults from schoolLevel', () => {
 
 	it('explicit enableTrig:false at lycee disables trig identities', () => {
 		const node = parseLatex('\\sin^2(x) + \\cos^2(x)');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee',
 			enableTrig: false
 		});
@@ -249,8 +249,8 @@ describe('pipeline — flag defaults from schoolLevel', () => {
 describe('pipeline — step shape', () => {
 	it('every step has globalBefore, globalAfter, category, description', () => {
 		const node = parseLatex('(x+1)(x-1)');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'developper',
+		const { steps } = rewrite(node, {
+			toward: 'expanded',
 			schoolLevel: 'college'
 		});
 		expect(steps.length).toBeGreaterThan(0);
@@ -266,8 +266,8 @@ describe('pipeline — step shape', () => {
 
 	it('step ids are unique and increasing', () => {
 		const node = parseLatex('(x+1)(x-1)');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'developper',
+		const { steps } = rewrite(node, {
+			toward: 'expanded',
 			schoolLevel: 'college'
 		});
 		const ids = steps.map((s) => s.id);
@@ -278,12 +278,12 @@ describe('pipeline — step shape', () => {
 	});
 
 	it('id counter resets between calls (no carry-over)', () => {
-		const a = generatePedagogicalSimplifySteps(parseLatex('2x+3x'), {
-			intent: 'reduire',
+		const a = rewrite(parseLatex('2x+3x'), {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
-		const b = generatePedagogicalSimplifySteps(parseLatex('6/8'), {
-			intent: 'reduire',
+		const b = rewrite(parseLatex('6/8'), {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(a.steps[0]?.id).toBe(1);
@@ -299,8 +299,8 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 	it('throws on inequations (relation other than =)', () => {
 		const node = parseLatex('x + 1 < 2');
 		expect(() =>
-			generatePedagogicalSimplifySteps(node, {
-				intent: 'reduire',
+			rewrite(node, {
+				toward: 'reduced',
 				schoolLevel: 'lycee'
 			})
 		).toThrow(PedagogicalSimplifyNotImplemented);
@@ -309,8 +309,8 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 	it('does NOT throw on equations (relation === "=")', () => {
 		const node = parseLatex('x + 1 = 2');
 		expect(() =>
-			generatePedagogicalSimplifySteps(node, {
-				intent: 'reduire',
+			rewrite(node, {
+				toward: 'reduced',
 				schoolLevel: 'lycee'
 			})
 		).not.toThrow();
@@ -319,8 +319,8 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 	it('throws on matrix node', () => {
 		const node = matrix([[parseLatex('1'), parseLatex('2')]]);
 		expect(() =>
-			generatePedagogicalSimplifySteps(node, {
-				intent: 'reduire',
+			rewrite(node, {
+				toward: 'reduced',
 				schoolLevel: 'lycee'
 			})
 		).toThrow(PedagogicalSimplifyNotImplemented);
@@ -333,8 +333,8 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 			otherwise: parseLatex('-1')
 		};
 		expect(() =>
-			generatePedagogicalSimplifySteps(node, {
-				intent: 'reduire',
+			rewrite(node, {
+				toward: 'reduced',
 				schoolLevel: 'lycee'
 			})
 		).toThrow(PedagogicalSimplifyNotImplemented);
@@ -343,8 +343,8 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 	it('throws on logical (and/or) node', () => {
 		const node = logical('and', parseLatex('x = 1'), parseLatex('y = 2'));
 		expect(() =>
-			generatePedagogicalSimplifySteps(node, {
-				intent: 'reduire',
+			rewrite(node, {
+				toward: 'reduced',
 				schoolLevel: 'lycee'
 			})
 		).toThrow(PedagogicalSimplifyNotImplemented);
@@ -356,10 +356,10 @@ describe('pipeline — PedagogicalSimplifyNotImplemented', () => {
 // =============================================================================
 
 describe('pipeline — no-op cases', () => {
-	it('returns empty steps when input is already simplified for the intent', () => {
+	it('returns empty steps when input is already in the target form', () => {
 		const node = parseLatex('x');
-		const { result, steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result, steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('x');
@@ -368,8 +368,8 @@ describe('pipeline — no-op cases', () => {
 
 	it('returns input unchanged when no rule matches', () => {
 		const node = parseLatex('y');
-		const { result } = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const { result } = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'lycee'
 		});
 		expect(tex(result)).toBe('y');
@@ -385,8 +385,8 @@ describe('pipeline — abort', () => {
 		const node = parseLatex('2x + 3x');
 		const ctrl = new AbortController();
 		ctrl.abort();
-		const { aborted } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { aborted } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee',
 			signal: ctrl.signal
 		});
@@ -395,8 +395,8 @@ describe('pipeline — abort', () => {
 
 	it('honours timeoutMs=0 (immediate abort)', () => {
 		const node = parseLatex('2x + 3x');
-		const { aborted } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { aborted } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee',
 			timeoutMs: 0
 		});
@@ -405,8 +405,8 @@ describe('pipeline — abort', () => {
 
 	it('completes normally when timeoutMs is generous', () => {
 		const node = parseLatex('2x + 3x');
-		const { result, aborted } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { result, aborted } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee',
 			timeoutMs: 5000
 		});
@@ -422,8 +422,8 @@ describe('pipeline — abort', () => {
 describe('pipeline — step descriptions', () => {
 	it('pattern rule steps get a French pedagogical description (not the generic fallback)', () => {
 		const node = parseLatex('x^2+2x+1');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const { steps } = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'college'
 		});
 		const step = steps.find((s) => s.rule === 'perfect-square-trinomial');
@@ -432,8 +432,8 @@ describe('pipeline — step descriptions', () => {
 	});
 
 	it('developper : l’étape expand a sa description', () => {
-		const { steps } = generatePedagogicalSimplifySteps(parseLatex('2(x+3)'), {
-			intent: 'developper',
+		const { steps } = rewrite(parseLatex('2(x+3)'), {
+			toward: 'expanded',
 			schoolLevel: 'lycee'
 		});
 		expect(steps.map((s) => s.description)).toEqual(['Développement et réduction']);
@@ -441,8 +441,8 @@ describe('pipeline — step descriptions', () => {
 
 	it('tidy-side rule steps carry the tidy descriptions', () => {
 		const node = parseLatex('2x + 3x');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'reduire',
+		const { steps } = rewrite(node, {
+			toward: 'reduced',
 			schoolLevel: 'lycee'
 		});
 		expect(steps.map((s) => s.description)).toEqual(['On regroupe les termes semblables']);

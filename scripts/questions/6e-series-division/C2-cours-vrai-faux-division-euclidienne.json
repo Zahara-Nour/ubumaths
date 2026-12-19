@@ -1,0 +1,195 @@
+{
+	"id": "7048083d-c33b-4275-a1f8-1ec91e961f2d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Cours : vrai ou faux sur la division euclidienne",
+	"description": "Vrai ou faux : le reste n'est pas le quotient, un reste plus grand que le diviseur, reste nul et diviseur (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'égalité ${{N}}=({{d}}\\times{{q}})+{{r}}$ est celle de la division euclidienne de ${{N}}$ par ${{d}}$. Son reste est ${{q}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le reste est le nombre **ajouté** : $\\textcolor{{{color:primary.0}}}{{{r}}}$, plus petit que le diviseur ${{d}}$.",
+					"${{q}}$ est le **quotient**."
+				]
+			},
+			"hint": "Dans $N=(d\\times q)+r$, le reste $r$ est le nombre ajouté, plus petit que le diviseur $d$."
+		},
+		{
+			"statement": "${{N}}=({{d}}\\times{{eval:q-1}})+{{eval:r+d}}$ est l'égalité de la division euclidienne de ${{N}}$ par ${{d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'égalité est juste, mais le reste ${{eval:r+d}}$ est plus grand que le diviseur ${{d}}$ : on peut encore enlever ${{d}}$ une fois.",
+					"La division euclidienne de ${{N}}$ par ${{d}}$ donne ${{N}}=({{d}}\\times\\textcolor{{{color:primary.0}}}{{{q}}})+\\textcolor{{{color:primary.0}}}{{{r}}}$."
+				]
+			},
+			"hint": "Dans $N=(d\\times q)+r$, le reste $r$ est le nombre ajouté, plus petit que le diviseur $d$."
+		},
+		{
+			"statement": "Si le reste de la division euclidienne de ${{N}}$ par ${{d}}$ est $0$, alors ${{d}}$ est un diviseur de ${{N}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "11..30"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le reste est nul : ${{N}}=({{d}}\\times{{q}})+0={{d}}\\times{{q}}$.",
+					"${{N}}$ est dans la table de ${{d}}$ : ${{d}}$ $\\textcolor{{{color:primary.0}}}{\\text{divise}}$ ${{N}}$."
+				]
+			},
+			"hint": "Dans $N=(d\\times q)+r$, le reste $r$ est le nombre ajouté, plus petit que le diviseur $d$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"q": "19",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"d": "5",
+				"q": "19",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"d": "6",
+				"q": "14"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

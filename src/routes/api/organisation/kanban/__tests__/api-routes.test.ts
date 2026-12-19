@@ -10,9 +10,8 @@
  * - POST /api/organisation/kanban/columns/[columnId]/cards
  * - PATCH/DELETE /api/organisation/kanban/cards/[cardId]
  *
- * Auth flow: requireAuth → safeGetSession() + profiles.single()
+ * Auth flow: requireAuth → safeGetSession() + locals.profile (posé par le hook)
  * The 401 message is 'Non autorisé - Authentification requise'.
- * The 403 (profile missing) message is 'Profil utilisateur introuvable'.
  *
  * @module api/organisation/kanban/api-routes.test
  */
@@ -54,15 +53,8 @@ const TEST_IDS = {
 	class: '550e8400-e29b-41d4-a716-446655440040'
 };
 
-// Minimal profile mock returned by requireAuth's profiles.single() call.
-const mockProfile = {
-	id: TEST_IDS.user,
-	role: 'student',
-	firstname: 'Test',
-	lastname: 'User',
-	email: 'user@voltairedoha.com',
-	is_test: false
-};
+// Le profil vient de `locals.profile` (posé par le hook en prod, ici par createMockLocals :
+// même id, rôle `student`) : `requireAuth` ne relit pas `profiles`, aucune réponse à simuler.
 
 const mockBoard = {
 	id: TEST_IDS.board,
@@ -92,18 +84,6 @@ const mockCard = {
 };
 
 // ============================================================================
-// HELPER: mock requireAuth's profile query (always the first `.single()` call)
-// ============================================================================
-
-function mockAuthProfile(supabase: ReturnType<typeof createMockSupabase>, userId = TEST_IDS.user) {
-	// requireAuth calls: safeGetSession (from locals) then profiles.single()
-	supabase._mockChain.single.mockResolvedValueOnce({
-		data: { ...mockProfile, id: userId },
-		error: null
-	});
-}
-
-// ============================================================================
 // POST /api/organisation/kanban/boards
 // ============================================================================
 
@@ -124,7 +104,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should return 400 when title is empty', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: '' });
 
@@ -139,7 +118,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should return 400 when title exceeds 200 characters', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'A'.repeat(201) });
 
@@ -154,7 +132,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should return 400 when JSON is malformed', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// Make request.json() throw to simulate malformed JSON
@@ -174,7 +151,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should return 403 when user is not teacher of the class', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Tableau classe', class_id: TEST_IDS.class });
 
@@ -195,7 +171,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should create a personal board (no class_id) with 201', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Mon tableau perso' });
 
@@ -215,7 +190,6 @@ describe('POST /api/organisation/kanban/boards', () => {
 	it('should create a class board with 201 when user is teacher', async () => {
 		const { POST } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Tableau classe', class_id: TEST_IDS.class });
 
@@ -258,7 +232,6 @@ describe('GET /api/organisation/kanban/boards', () => {
 	it('should return 200 with a list of boards', async () => {
 		const { GET } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// getAccessibleBoards now calls the get_accessible_kanban_boards RPC.
@@ -299,7 +272,6 @@ describe('GET /api/organisation/kanban/boards', () => {
 	it('should return 500 on DB error', async () => {
 		const { GET } = await import('../boards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		mockRpcError(supabase, 'get_accessible_kanban_boards', 'DB crash');
@@ -336,7 +308,6 @@ describe('GET /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 400 when boardId is not a UUID', async () => {
 		const { GET } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		try {
@@ -350,7 +321,6 @@ describe('GET /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 404 when board does not exist (RLS invisible)', async () => {
 		const { GET } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// getBoardWithContent → maybeSingle() returns null
@@ -370,7 +340,6 @@ describe('GET /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 200 with board content (columns pre-sorted by PostgREST)', async () => {
 		const { GET } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// PostgREST now orders by position natively; the handler trusts the
@@ -425,7 +394,6 @@ describe('PATCH /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 400 when boardId is not a UUID', async () => {
 		const { PATCH } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Nouveau titre' }, 'PATCH');
 
@@ -440,7 +408,6 @@ describe('PATCH /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 400 when title is empty or missing', async () => {
 		const { PATCH } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: '' }, 'PATCH');
 
@@ -455,7 +422,6 @@ describe('PATCH /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 404 when board not found (assertBoardOwner)', async () => {
 		const { PATCH } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Renommé' }, 'PATCH');
 
@@ -476,7 +442,6 @@ describe('PATCH /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 403 when user is not the board owner', async () => {
 		const { PATCH } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Renommé' }, 'PATCH');
 
@@ -497,7 +462,6 @@ describe('PATCH /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 200 on successful rename', async () => {
 		const { PATCH } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Titre renommé' }, 'PATCH');
 
@@ -540,7 +504,6 @@ describe('DELETE /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 403 when user is not the board owner', async () => {
 		const { DELETE } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -559,7 +522,6 @@ describe('DELETE /api/organisation/kanban/boards/[boardId]', () => {
 	it('should return 200 on successful delete', async () => {
 		const { DELETE } = await import('../boards/[boardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// assertBoardOwner → owned by user
@@ -601,7 +563,6 @@ describe('POST /api/organisation/kanban/boards/[boardId]/columns', () => {
 	it('should return 400 when boardId is not a UUID', async () => {
 		const { POST } = await import('../boards/[boardId]/columns/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Col', position: 1 });
 
@@ -616,7 +577,6 @@ describe('POST /api/organisation/kanban/boards/[boardId]/columns', () => {
 	it('should return 400 when body is invalid (missing title)', async () => {
 		const { POST } = await import('../boards/[boardId]/columns/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ position: 1 }); // no title
 
@@ -631,7 +591,6 @@ describe('POST /api/organisation/kanban/boards/[boardId]/columns', () => {
 	it('should return 403 when user is not the board owner', async () => {
 		const { POST } = await import('../boards/[boardId]/columns/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Colonne', position: 1 });
 
@@ -651,7 +610,6 @@ describe('POST /api/organisation/kanban/boards/[boardId]/columns', () => {
 	it('should return 201 on successful column creation', async () => {
 		const { POST } = await import('../boards/[boardId]/columns/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Nouvelle colonne', position: 1 });
 
@@ -699,7 +657,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 400 when body has neither title nor position (refine)', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({}, 'PATCH'); // empty body
 
@@ -714,7 +671,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 404 when column not found', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Renommé' }, 'PATCH');
 
@@ -732,7 +688,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 403 when user is not board owner', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Renommé' }, 'PATCH');
 
@@ -759,7 +714,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 200 when renaming only (no position change)', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'En cours' }, 'PATCH');
 
@@ -786,7 +740,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 200 when repositioning only (no title change)', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ position: 2.5 }, 'PATCH');
 
@@ -813,7 +766,6 @@ describe('PATCH /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 200 when renaming and repositioning simultaneously', async () => {
 		const { PATCH } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Terminé', position: 3 }, 'PATCH');
 
@@ -859,7 +811,6 @@ describe('DELETE /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 404 when column not found', async () => {
 		const { DELETE } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		supabase._mockChain.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
@@ -875,7 +826,6 @@ describe('DELETE /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 403 when user is not board owner', async () => {
 		const { DELETE } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -898,7 +848,6 @@ describe('DELETE /api/organisation/kanban/columns/[columnId]', () => {
 	it('should return 200 on successful column deletion', async () => {
 		const { DELETE } = await import('../columns/[columnId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		supabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -940,7 +889,6 @@ describe('POST /api/organisation/kanban/columns/[columnId]/cards', () => {
 	it('should return 404 when column is not accessible (RLS, board invisible)', async () => {
 		const { POST } = await import('../columns/[columnId]/cards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Carte', position: 1 });
 
@@ -958,7 +906,6 @@ describe('POST /api/organisation/kanban/columns/[columnId]/cards', () => {
 	it('should return 201 with description null (omitted)', async () => {
 		const { POST } = await import('../columns/[columnId]/cards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Carte sans description', position: 1 });
 
@@ -989,7 +936,6 @@ describe('POST /api/organisation/kanban/columns/[columnId]/cards', () => {
 	it('should return 201 with description provided', async () => {
 		const { POST } = await import('../columns/[columnId]/cards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({
 			title: 'Carte avec description',
@@ -1020,7 +966,6 @@ describe('POST /api/organisation/kanban/columns/[columnId]/cards', () => {
 	it('should return 201 with a valid ISO due_date', async () => {
 		const { POST } = await import('../columns/[columnId]/cards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const due = '2026-06-12T00:00:00.000Z';
 		const request = createMockRequest({
@@ -1052,7 +997,6 @@ describe('POST /api/organisation/kanban/columns/[columnId]/cards', () => {
 	it('should reject an invalid due_date format', async () => {
 		const { POST } = await import('../columns/[columnId]/cards/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({
 			title: 'Carte',
@@ -1090,7 +1034,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 400 when body has no field at all (refine)', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({}, 'PATCH');
 
@@ -1105,7 +1048,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 400 when column_id is provided without position (refine)', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ column_id: TEST_IDS.column2 }, 'PATCH');
 
@@ -1120,7 +1062,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 404 when card not found', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ title: 'Renommé' }, 'PATCH');
 
@@ -1138,7 +1079,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 400 on cross-board move attempt', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		// Moving to column2, which is on board2 (different from card's current board)
 		const request = createMockRequest({ column_id: TEST_IDS.column2, position: 1 }, 'PATCH');
@@ -1171,7 +1111,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 200 when editing title and description', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest(
 			{ title: 'Nouveau titre', description: 'Nouvelle description' },
@@ -1199,7 +1138,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 200 on intra-board card move', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		// Moving to column2 but same board
 		const request = createMockRequest({ column_id: TEST_IDS.column2, position: 2 }, 'PATCH');
@@ -1234,7 +1172,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 200 when setting due_date to a valid ISO datetime', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const due = '2026-12-31T00:00:00.000Z';
 		const request = createMockRequest({ due_date: due }, 'PATCH');
@@ -1259,7 +1196,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 200 when clearing due_date with explicit null', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ due_date: null }, 'PATCH');
 
@@ -1281,7 +1217,6 @@ describe('PATCH /api/organisation/kanban/cards/[cardId]', () => {
 	it('should reject an invalid due_date format', async () => {
 		const { PATCH } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 		const request = createMockRequest({ due_date: '12-06-2026' }, 'PATCH');
 
@@ -1314,7 +1249,6 @@ describe('DELETE /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 404 when card not found', async () => {
 		const { DELETE } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		supabase._mockChain.maybeSingle.mockResolvedValueOnce({ data: null, error: null });
@@ -1330,7 +1264,6 @@ describe('DELETE /api/organisation/kanban/cards/[cardId]', () => {
 	it('should return 200 on successful card deletion', async () => {
 		const { DELETE } = await import('../cards/[cardId]/+server');
 		const supabase = createMockSupabase();
-		mockAuthProfile(supabase);
 		const locals = createMockLocals(TEST_IDS.user, supabase);
 
 		// getCardColumnId → card exists

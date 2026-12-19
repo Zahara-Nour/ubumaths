@@ -1,0 +1,127 @@
+{
+	"id": "58e55361-f06b-441f-9372-2a4b4ea03483",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
+	"description": "Calculer pⁿ × qⁿ sans calculatrice : regrouper en (p × q)ⁿ",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer $2^{7}\\times5^{7}$ sans calculatrice. Par quoi commencer ?\n\n```choix\n- regrouper : $2^{7}\\times5^{7}=(2\\times5)^{7}=10^{7}$\n- calculer $2^{7}$, puis $5^{7}$, puis multiplier\n- ajouter les exposants : $10^{14}$\n- multiplier les bases et les exposants : $10^{49}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même exposant : on regroupe les facteurs deux par deux, $2\\times5=10$.",
+					"$2^{7}\\times5^{7}=\\textcolor{{{color:primary.0}}}{10^{7}}=10\\,000\\,000$, sans aucun calcul long."
+				]
+			},
+			"hint": "Les deux puissances ont le même exposant."
+		},
+		{
+			"statement": "On veut calculer $4^{3}\\times25^{3}$ sans calculatrice. Par quoi commencer ?\n\n```choix\n- regrouper : $4^{3}\\times25^{3}=(4\\times25)^{3}=100^{3}$\n- calculer $4^{3}$, puis $25^{3}$, puis multiplier\n- ajouter les exposants : $100^{6}$\n- multiplier les bases et les exposants : $100^{9}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même exposant : on regroupe, $4\\times25=100$.",
+					"$4^{3}\\times25^{3}=\\textcolor{{{color:primary.0}}}{100^{3}}=10^{6}=1\\,000\\,000$."
+				]
+			},
+			"hint": "Les deux puissances ont le même exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "regrouper",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer chaque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier tout",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "regrouper",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer chaque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier tout",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

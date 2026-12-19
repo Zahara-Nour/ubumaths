@@ -1,0 +1,387 @@
+{
+	"id": "e4e65a69-2710-45d1-9592-1edd100d9067",
+	"title": "Calculer une valeur de a^x (exposant non entier)",
+	"description": "À la calculatrice : f(x) = aˣ, placement sur une fraction d'année, désintégration radioactive",
+	"grades": ["1_GEN", "T_TECHNO"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedAnswer": "{{eval:round(100*a^x)/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(a*x))/100;a2}}",
+							"message": "Tu as multiplié la base par l'exposant : une puissance n'est pas un produit, calcule-la avec la touche de puissance.",
+							"label": "Produit au lieu de puissance"
+						},
+						{
+							"answer": "{{if:a != x|{{eval:round(100*(x^a))/100;a2}}|{{eval:round(100*(a*x))/100;a2}}}}",
+							"message": "Tu as échangé la base et l'exposant : dans $f$, la variable est en exposant.",
+							"label": "Base et exposant échangés"
+						},
+						{
+							"answer": "{{if:a*x != a^(floor(x))|{{eval:round(100*(a^(floor(x))))/100;a2}}|{{eval:round(100*(a*x))/100;a2}}}}",
+							"message": "Tu as gardé seulement la partie entière de l'exposant : il n'est pas entier, calcule la puissance avec la touche de puissance.",
+							"label": "Exposant entier"
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction $f$ définie sur $[0\\,;+\\infty[$ par $f(x)={{a}}^x$.\n\nCalcule $f({{x}})$, arrondi au centième.\n\n$f({{x}})\\approx ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.5|2|3|0.5|0.8"
+				},
+				{
+					"name": "x",
+					"expression": "0.5|1.5|2.5|3.2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x}}$ : $f({{x}})={{a}}^{ {{x}} }$. L'exposant n'est pas entier : on calcule à la calculatrice, avec la touche de puissance.",
+					"$f({{x}})\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(100*a^x)/100;a2}}}$ (et non ${{a}}\\times{{x}}$ : la puissance n'est pas un produit)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedAnswer": "{{eval:round(100*c*(1+t/100)^x)/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(c*(1+x*t/100)))/100;a2}}",
+							"message": "Tu as calculé des intérêts simples : à intérêts composés, remplace $x$ dans $V(x)$ et calcule la puissance à la calculatrice.",
+							"label": "Intérêts simples"
+						},
+						{
+							"answer": "{{eval:round(100*(c*(1+t/100)^(floor(x))))/100;a2}}",
+							"message": "Tu as gardé seulement les années entières : remplace $x$ par sa valeur, fraction d'année comprise, dans $V(x)$.",
+							"label": "Années entières"
+						},
+						{
+							"answer": "{{eval:round(100*(c*(1+t/100)^x-c))/100;a2}}",
+							"message": "Tu as donné les intérêts seuls : on demande la valeur du placement, capital compris.",
+							"label": "Intérêts seuls"
+						}
+					]
+				}
+			],
+			"statement": "Un capital de ${{c}}~\\unit{€}$ est placé à ${{t}}~\\%$ par an, à intérêts composés. Sa valeur, en euros, au bout de $x$ années (fraction d'année comprise) est $V(x)={{c}}\\times{{eval:1+t/100;d}}^x$.\n\nCalcule la valeur du placement au bout de ${{x}}$ années, arrondie au centime.\n\n$V({{x}})\\approx ?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1000|2000|5000"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "x",
+					"expression": "1.5|2.5|3.5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x}}$ : $V({{x}})={{c}}\\times{{eval:1+t/100;d}}^{ {{x}} }$.",
+					"À la calculatrice : $V({{x}})\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(100*c*(1+t/100)^x)/100;a2}}}$ €. Les intérêts sont composés : on n'ajoute pas ${{t}}~\\%$ du capital de départ par année, on multiplie par ${{eval:1+t/100;d}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					},
+					"expectedAnswer": "{{eval:round(n*0.5^x)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(n*0.5^(floor(x)))}}",
+							"message": "Tu as compté seulement les demi-vies entières : remplace $x$ par sa valeur dans $N(x)$.",
+							"label": "Demi-vies entières"
+						},
+						{
+							"answer": "{{eval:round(n-n*0.5^x)}}",
+							"message": "Tu as donné le nombre de noyaux désintégrés : on demande le nombre de noyaux qui restent.",
+							"label": "Noyaux désintégrés"
+						},
+						{
+							"answer": "{{if:x != 0.5|{{eval:round(n/(2*x))}}|{{eval:round(n*0.5^(floor(x)))}}}}",
+							"message": "Tu as divisé par $2x$ : à chaque demi-vie, le nombre de noyaux est multiplié par $0{,}5$, c'est une puissance.",
+							"label": "Division par 2x"
+						}
+					]
+				}
+			],
+			"statement": "Un échantillon contient ${{n}}$ noyaux radioactifs. Au bout de $x$ demi-vies, il en reste $N(x)={{n}}\\times0{,}5^x$.\n\nCombien en reste-t-il au bout de ${{x}}$ demi-vies ? Arrondis à l'unité.\n\n$N({{x}})\\approx ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1000|8000"
+				},
+				{
+					"name": "x",
+					"expression": "0.5|1.5|2.5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{x}}$ : $N({{x}})={{n}}\\times0{,}5^{ {{x}} }$.",
+					"À la calculatrice : $N({{x}})\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(n*0.5^x)}}}$ noyaux."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2,83"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"description": "2^1,5 ≈ 2,83",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"description": "Erreur : 2 × 1,5 = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5,66"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"description": "Erreur : 2^2,5 ≈ 5,66 (exposant + 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,57"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.8",
+				"x": "2.5"
+			},
+			"description": "0,8^2,5 ≈ 0,57",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1030,15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "1.5"
+			},
+			"description": "1000 × 1,02^1,5 ≈ 1030,15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1030"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "1.5"
+			},
+			"description": "Erreur : intérêts simples 1030",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1530"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "1.5"
+			},
+			"description": "Erreur : 1000 × 1,02 × 1,5 = 1530",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["354"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "1000",
+				"x": "1.5"
+			},
+			"description": "1000 × 0,5^1,5 ≈ 354",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["750"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "1000",
+				"x": "1.5"
+			},
+			"description": "Erreur : 1000 × 0,5 × 1,5 = 750",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : a × x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["3{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par l'exposant : une puissance n'est pas un produit, calcule-la avec la touche de puissance."
+			}
+		},
+		{
+			"description": "Erreur prévue : x^a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["2{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la base et l'exposant : dans $f$, la variable est en exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : a^⌊x⌋",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"x": "1.5"
+			},
+			"answers": ["2{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement la partie entière de l'exposant : il n'est pas entier, calcule la puissance avec la touche de puissance."
+			}
+		},
+		{
+			"description": "Erreur prévue : intérêts simples",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "2.5"
+			},
+			"answers": ["1\\,050{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé des intérêts simples : à intérêts composés, remplace $x$ dans $V \\left( x \\right)$ et calcule la puissance à la calculatrice."
+			}
+		},
+		{
+			"description": "Erreur prévue : années entières",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "2.5"
+			},
+			"answers": ["1\\,040{,}40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement les années entières : remplace $x$ par sa valeur, fraction d'année comprise, dans $V \\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : intérêts seuls",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"t": "2",
+				"x": "2.5"
+			},
+			"answers": ["50{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les intérêts seuls : on demande la valeur du placement, capital compris."
+			}
+		},
+		{
+			"description": "Erreur prévue : demi-vies entières",
+			"variationIndex": 2,
+			"variables": {
+				"n": "1000",
+				"x": "1.5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les demi-vies entières : remplace $x$ par sa valeur dans $N \\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : noyaux désintégrés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "1000",
+				"x": "1.5"
+			},
+			"answers": ["646"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de noyaux désintégrés : on demande le nombre de noyaux qui restent."
+			}
+		},
+		{
+			"description": "Erreur prévue : n ÷ (2x)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "1000",
+				"x": "1.5"
+			},
+			"answers": ["333"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $2 x$ : à chaque demi-vie, le nombre de noyaux est multiplié par $0{,}5$, c'est une puissance."
+			}
+		}
+	]
+}

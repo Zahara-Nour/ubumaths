@@ -1,0 +1,51 @@
+{
+	"id": "28a3d016-c2a3-4766-a807-3d1f1fac8aac",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-252"
+	},
+	"title": "Carte : primitives des formes 2uu′, u′eᵘ, u′/u",
+	"description": "Carte de cours : 2uu′ → u², u′eᵘ → eᵘ, u′/u → ln u si u > 0, ajuster un facteur constant",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les primitives de $2u'u$, de $u'e^{u}$ et de $\\dfrac{u'}{u}$ ? À quelle condition la dernière est-elle valable ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ est une fonction dérivable sur un intervalle $I$. Une primitive de :",
+					"$2u'u$ est $u^2$, car $(u^2)'=2u'u$ ;",
+					"$u'e^{u}$ est $e^{u}$, car $(e^{u})'=u'e^{u}$ ;",
+					"$\\dfrac{u'}{u}$ est $\\ln u$, **si $u>0$ sur $I$**, car $(\\ln u)'=\\dfrac{u'}{u}$.",
+					"Ajuster un facteur constant : $xe^{x^2}=\\dfrac{1}{2}\\times2xe^{x^2}$, avec $u=x^2$ et $u'=2x$. Une primitive est donc $\\dfrac{1}{2}e^{x^2}$.",
+					"On vérifie toujours en dérivant le résultat."
+				]
+			},
+			"hint": "Dérive u², exp(u) et ln u."
+		},
+		{
+			"statement": "Comment trouver une primitive de $xe^{x^2}$, qui n'est pas exactement de la forme $u'e^{u}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ est une fonction dérivable sur un intervalle $I$. Une primitive de :",
+					"$2u'u$ est $u^2$, car $(u^2)'=2u'u$ ;",
+					"$u'e^{u}$ est $e^{u}$, car $(e^{u})'=u'e^{u}$ ;",
+					"$\\dfrac{u'}{u}$ est $\\ln u$, **si $u>0$ sur $I$**, car $(\\ln u)'=\\dfrac{u'}{u}$.",
+					"Ajuster un facteur constant : $xe^{x^2}=\\dfrac{1}{2}\\times2xe^{x^2}$, avec $u=x^2$ et $u'=2x$. Une primitive est donc $\\dfrac{1}{2}e^{x^2}$.",
+					"On vérifie toujours en dérivant le résultat."
+				]
+			},
+			"hint": "Compare x avec la dérivée de x²."
+		}
+	],
+	"testSpecs": []
+}

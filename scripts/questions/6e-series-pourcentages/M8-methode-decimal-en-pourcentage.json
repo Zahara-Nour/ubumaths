@@ -1,0 +1,87 @@
+{
+	"id": "0a69cccf-67b1-4038-ad66-543595320645",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > forme fractionnaire",
+		"point": "6-106"
+	},
+	"title": "Méthode : écrire un nombre décimal en pourcentage",
+	"description": "Choix de la démarche : multiplier par 100 (pièges : ÷ 100, % ajouté, × 10), nombre tiré",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire $0{,}{{n}}$ en pourcentage, que fait-on ?\n\n```choix\n- On le multiplie par $100$\n- On le divise par $100$\n- On écrit $\\%$ juste après lui\n- On le multiplie par $10$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(n,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}{{n}} = \\dfrac{{{n}}}{100}$, ce sont ${{n}}$ centièmes : on multiplie par $\\textcolor{{{color:primary.0}}}{100}$, $0{,}{{n}} = {{n}}\\,\\%$.",
+					"Diviser ou multiplier par $10$ donne un autre nombre ; écrire $0{,}{{n}}\\,\\%$, c'est $100$ fois plus petit."
+				]
+			},
+			"hint": "Combien de centièmes dans $0{,}{{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× 100",
+			"variationIndex": 0,
+			"variables": {
+				"n": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"n": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : % après",
+			"variationIndex": 0,
+			"variables": {
+				"n": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 10",
+			"variationIndex": 0,
+			"variables": {
+				"n": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

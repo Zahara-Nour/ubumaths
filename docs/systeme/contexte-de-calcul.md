@@ -15,6 +15,72 @@ verifie: 2026-12-08
 > calculateurs). Détail fichier par fichier : [mathast/README.md](mathast/README.md) (lignes
 > `calculation-context.ts`, `context-*.ts`, `definition-line.ts`).
 
+## En clair
+
+### Ce que ça fait
+
+Le **registre des commandes**, c'est la partie de Chiphre qui calcule : il reçoit une ligne
+(`f(3)`, `.résoudre x^2 = 4`, `3 km en m`) et rend une réponse. L'Atelier, la calculatrice et
+`pnpm math` s'en servent tous les trois.
+
+Cette doc dit une seule règle : **le registre ne retient rien**. Il calcule, il répond, il oublie.
+Ce qu'il faut savoir pour calculer lui est donné à chaque ligne, dans un **contexte de calcul** :
+
+- les objets déjà définis : valeurs (`a = 2`), fonctions, suites et leurs premiers termes, listes,
+  lois de probabilité, fonctions par morceaux ou définies « sur » un intervalle ;
+- les noms déjà pris, et ce qu'ils désignent ;
+- les réglages : mode exact ou décimal, degrés ou radians, pleine précision ;
+- la dernière réponse, que reprennent par exemple `.arbre` ou `.convertir m` tapés seuls.
+
+C'est la **mémoire de l'outil** (celle de l'Atelier, de la calculatrice, de `pnpm math`) qui
+fabrique ce contexte. Quand une ligne change quelque chose (`f(x) = 2x + 3` définit f, `u(0) = 3`
+pose un premier terme, `.mode décimal` change le mode), le registre ne le range pas : il **dit** ce
+que la ligne change, et c'est l'outil qui le range dans sa mémoire.
+
+Sans contexte (un test, les questions que pose le Grapheur), le registre calcule sur un **contexte
+vide** : aucun objet, mode exact, pas de dernière réponse.
+
+Pas d'image ici : le contexte de calcul n'a pas d'écran. On le voit à l'œuvre dans
+[l'Atelier](atelier.md) et la [calculatrice](calculatrice.md), par la [conduite](conduite.md).
+
+### Comment s'en servir
+
+**L'élève, le prof** : rien à faire, ils tapent dans l'Atelier ou la calculatrice.
+
+**Une écriture refusée** : `a := 2`, `b <- 5` ou `f(x) := x^2` ne définissent rien. Partout, la
+réponse est la phrase de l'Atelier : « Pour définir « a », écris a = 2. » Pour `b <- 5`, elle
+ajoute que, pour comparer, il faut laisser une espace (`b < -5`).
+
+**Pendant le travail sur Chiphre** : `pnpm math` a sa propre mémoire, comme l'Atelier, et passe
+par la même [conduite](conduite.md). Une suite de lignes y donne donc les mêmes réponses que dans
+l'Atelier. Un test qui enchaîne plusieurs lignes passe lui aussi par une mémoire, comme la console.
+
+### Les décisions et pourquoi
+
+- **Trois étages : le calcul, la mémoire des objets, les outils** (ADR 0048, 2026-12-01). Avant,
+  il y avait deux mémoires : celle de l'Atelier, et un « sac » de valeurs que le registre gardait
+  pour lui. L'Atelier recopiait ses objets dans ce sac, et les deux divergeaient : `a = 2`
+  répondait « faux » au registre, et `b <- 5` tapé dans l'Atelier posait une valeur invisible
+  (`b + 1` répondait 6 sans aucune carte). Critère de David : « le résultat le plus propre et le
+  plus maintenable, quelle que soit la quantité de travail demandée ».
+- **Le sac est retiré** (2026-12-05, David : « je valide »). Avec lui, le registre a perdu ses
+  commandes (`.def`, `.let`, `.undef`, `.clear`, `.vars`, `.fns`…) et les écritures `:=` et `<-`.
+  Ces commandes n'ont pas été gardées comme d'autres façons de faire la même chose, parce que les
+  gestes existaient déjà (`f(x) = …`, `a = 2`, `.supprimer f`, `.objets`). Dans `pnpm math`,
+  `.def` ou `.clear` répondent par le geste à faire (« un objet se définit en l'écrivant »,
+  « un objet se supprime par son nom ») ; `.vars` et `.fns` y listent encore les objets, comme
+  `.valeurs` et `.fonctions`.
+- **Une seule écriture définit : `a = 2`** (2026-12-02). Deux écritures pour la même chose, c'était
+  deux comportements à tenir d'accord.
+- **C'est gardé par des tests** : deux appels du même registre ne se passent rien, et plus aucun
+  code ne lit un état caché du registre.
+
+### Ce qu'on pourrait améliorer
+
+- Rien de connu : les ADR n'annoncent rien sur ce point, et le registre des écarts n'a aucun écart
+  ouvert sur la zone. Les deux derniers (V165, V203) décrivaient des défauts disparus avec le
+  retrait du sac ; ils ont été clos le 2026-12-18.
+
 ## Trois étages
 
 | Étage                  | Code                                      | Ce qu'il fait                                                                  |

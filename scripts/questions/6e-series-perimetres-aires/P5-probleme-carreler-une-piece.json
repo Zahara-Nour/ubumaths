@@ -1,0 +1,113 @@
+{
+	"id": "1bd71084-43ac-49a7-b17d-8ad4329df352",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-201"
+	},
+	"title": "Problème : carreler une pièce",
+	"description": "Problème : nombre de dalles de 50 cm pour une pièce de L m sur l m, 4 dalles par m² ; erreurs prévues : aire seule, périmètre, 2 dalles par m²",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut carreler le sol d'une pièce rectangulaire de ${{L}}~\\unit{m}$ sur ${{l}}~\\unit{m}$ avec des dalles carrées de $50~\\unit{cm}$ de côté. Combien de dalles faut-il ?\n\n$$?~\\text{dalles}$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "3..8"
+				},
+				{
+					"name": "l",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["l<L", "(L-2)*(l-2)!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*L*l}}",
+					"expectedErrors": [
+						{
+							"label": "Aire seule",
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as trouvé l'aire de la pièce en m². Une dalle est plus petite que 1 m² : combien de dalles faut-il pour couvrir 1 m² ?"
+						},
+						{
+							"label": "Périmètre au lieu de l'aire",
+							"answer": "{{eval:8*(L+l)}}",
+							"message": "Tu as utilisé le périmètre de la pièce. Les dalles couvrent tout le sol : il faut son aire."
+						},
+						{
+							"label": "2 dalles par m²",
+							"answer": "{{eval:2*L*l}}",
+							"message": "Une dalle de 50 cm de côté : il en faut 2 sur la longueur de 1 m et 2 sur la largeur, donc 4 pour couvrir 1 m², pas 2."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du sol : ${{L}}\\times{{l}}={{eval:L*l}}~\\unit{m^2}$.",
+					"Un carré de $1~\\unit{m}$ de côté se couvre avec $2$ rangées de $2$ dalles de $50~\\unit{cm}$ : $4$ dalles par $\\unit{m^2}$.",
+					"${{eval:L*l}}\\times4=\\textcolor{{{color:primary.0}}}{{{eval:4*L*l}}}$ : il faut ${{eval:4*L*l}}$ dalles."
+				]
+			},
+			"hint": "Commence par l'aire du sol. Combien de dalles de $50~\\unit{cm}$ de côté couvrent un carré de $1~\\unit{m}$ de côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 60",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"l": "3"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as trouvé l'aire de la pièce en m². Une dalle est plus petite que 1 m² : combien de dalles faut-il pour couvrir 1 m² ?",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"l": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé l'aire de la pièce en m². Une dalle est plus petite que 1 m² : combien de dalles faut-il pour couvrir 1 m² ?"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as utilisé le périmètre de la pièce. Les dalles couvrent tout le sol : il faut son aire.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"l": "3"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le périmètre de la pièce. Les dalles couvrent tout le sol : il faut son aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une dalle de 50 cm de côté : il en faut 2 sur la longueur de 1 m et 2 sur la largeur, donc 4 pour couvrir 1 m², pas 2.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"l": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dalle de 50 cm de côté : il en faut 2 sur la longueur de 1 m et 2 sur la largeur, donc 4 pour couvrir 1 m², pas 2."
+			}
+		}
+	]
+}

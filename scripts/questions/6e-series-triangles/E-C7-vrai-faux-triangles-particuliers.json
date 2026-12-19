@@ -1,0 +1,134 @@
+{
+	"id": "2e553b44-1887-4bd7-a725-7f17458a3a23",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-174"
+	},
+	"title": "Vrai ou faux : les angles des triangles particuliers",
+	"description": "Vrai ou faux : angles à la base d'un isocèle (sommet tiré), pas d'angle droit dans un équilatéral, l'angle au sommet n'est pas un angle à la base",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est isocèle en ${{if:k==0|A|{{if:k==1|B|C}}}}$. Alors les angles $\\widehat{ {{if:k==0|ABC|{{if:k==1|BAC|CAB}}}} }$ et $\\widehat{ {{if:k==0|ACB|{{if:k==1|BCA|CBA}}}} }$ ont la même mesure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un triangle isocèle, les deux angles **à la base** sont égaux : ce sont les angles des deux autres sommets que ${{if:k==0|A|{{if:k==1|B|C}}}}$."
+				]
+			},
+			"hint": "Quels sont les angles à la base d'un triangle isocèle ?"
+		},
+		{
+			"statement": "Un triangle équilatéral peut avoir un angle droit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les trois angles d'un triangle équilatéral sont égaux : $180^\\circ\\div3=60^\\circ$ chacun.",
+					"Aucun ne mesure $90^\\circ$."
+				]
+			},
+			"hint": "Combien mesure chaque angle d'un triangle équilatéral ?"
+		},
+		{
+			"statement": "Dans un triangle isocèle en $A$, $\\widehat{BAC}=\\widehat{ABC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ce sont les angles **à la base**, en $B$ et en $C$, qui sont égaux : $\\widehat{ABC}=\\widehat{ACB}$.",
+					"L'angle au sommet $\\widehat{BAC}$ n'est en général pas égal aux deux autres."
+				]
+			},
+			"hint": "Où sont les angles égaux d'un triangle isocèle en $A$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

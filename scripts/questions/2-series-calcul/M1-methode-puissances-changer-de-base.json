@@ -1,0 +1,233 @@
+{
+	"id": "206df04e-0c24-4938-be2a-079889e04cf5",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Méthode : changer de base, factoriser une puissance",
+	"description": "Choisir la démarche : écrire 8 et 4 en puissances de 2, même exposant pour comparer, factoriser par 3ⁿ, 2ᵖ + 2ᵖ = 2 × 2ᵖ (pièges : multiplier les bases, ajouter les exposants d'une somme, calculatrice)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n$, on veut écrire $8^n\\times4^{n+1}$ sous la forme d'une puissance de $2$. Par quoi commencer ?\n\n```choix\n- écrire $8=2^3$ et $4=2^2$, puis appliquer les règles de calcul\n- multiplier les bases : $8\\times4=32$\n- ajouter les exposants : $n+(n+1)=2n+1$\n- calculer $8^n$ et $4^{n+1}$ à la calculatrice\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les règles ne s'appliquent qu'à des puissances **d'un même nombre** : on écrit d'abord tout en puissances de $2$.",
+					"$8^n\\times4^{n+1}=\\left(2^3\\right)^n\\times\\left(2^2\\right)^{n+1}=2^{3n}\\times2^{2n+2}=\\textcolor{{{color:primary.0}}}{2^{5n+2}}$."
+				]
+			},
+			"hint": "Les règles de calcul ne valent que pour des produits et des quotients de puissances d'un même nombre. Que faut-il faire apparaître d'abord ?"
+		},
+		{
+			"statement": "On veut comparer $2^{30}$ et $3^{20}$ sans calculatrice. Par quoi commencer ?\n\n```choix\n- les écrire avec le même exposant : $2^{30}=\\left(2^3\\right)^{10}$ et $3^{20}=\\left(3^2\\right)^{10}$\n- comparer les exposants : $30>20$, donc $2^{30}>3^{20}$\n- comparer les bases : $2<3$, donc $2^{30}<3^{20}$\n- calculer $30\\times2$ et $20\\times3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ni les bases ni les exposants seuls ne suffisent : on se ramène au même exposant.",
+					"$2^{30}=8^{10}$ et $3^{20}=9^{10}$ ; comme $8<9$, $\\textcolor{{{color:primary.0}}}{2^{30}<3^{20}}$."
+				]
+			},
+			"hint": "Les règles de calcul ne valent que pour des produits et des quotients de puissances d'un même nombre. Que faut-il faire apparaître d'abord ?"
+		},
+		{
+			"statement": "Pour tout entier $n$, on veut écrire $3^{n+2}-3^n$ sous la forme $k\\times3^n$. Par quoi commencer ?\n\n```choix\n- écrire $3^{n+2}=3^2\\times3^n$, puis factoriser par $3^n$\n- soustraire les exposants : $3^{(n+2)-n}=3^2$\n- soustraire les bases : $(3-3)^n=0$\n- remplacer $n$ par $1$ et calculer\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de règle pour une **différence** de puissances : on fait apparaître un facteur commun.",
+					"$3^{n+2}-3^n=9\\times3^n-1\\times3^n=\\textcolor{{{color:primary.0}}}{8\\times3^n}$."
+				]
+			},
+			"hint": "Les règles de calcul ne valent que pour des produits et des quotients de puissances d'un même nombre. Que faut-il faire apparaître d'abord ?"
+		},
+		{
+			"statement": "Pour tout entier $p$, on veut écrire $2^p+2^p$ sous la forme d'une seule puissance de $2$. Par quoi commencer ?\n\n```choix\n- remarquer que $2^p+2^p=2\\times2^p$\n- ajouter les exposants : $2^{p+p}=2^{2p}$\n- ajouter les bases : $4^p$\n- dire que c'est impossible : il n'y a pas de règle pour une somme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ajouter deux fois le même nombre, c'est le multiplier par $2$.",
+					"$2^p+2^p=2^1\\times2^p=\\textcolor{{{color:primary.0}}}{2^{p+1}}$."
+				]
+			},
+			"hint": "Les règles de calcul ne valent que pour des produits et des quotients de puissances d'un même nombre. Que faut-il faire apparaître d'abord ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "changer de base",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier les bases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter les exposants",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même exposant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exposants seuls",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases seules",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser par 3ⁿ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire les exposants",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire les bases",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une valeur de n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 × 2ᵖ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter les exposants",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter les bases",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

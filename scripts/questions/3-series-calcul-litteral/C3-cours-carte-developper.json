@@ -1,0 +1,34 @@
+{
+	"id": "2c1401ae-7418-4a63-9264-bba3e775083d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Cours : développer une expression",
+	"description": "Carte de cours : développer = produit → somme, k(a + b), (a + b)(c + d) et ses quatre produits, signe − devant un produit",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire **développer** une expression ? Comment développe-t-on $k(a+b)$ et $(a+b)(c+d)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Développer**, c'est transformer un **produit** en **somme**.",
+					"Simple distributivité : $k(a+b)=ka+kb$.",
+					"Double distributivité : $(a+b)(c+d)=ac+ad+bc+bd$. Chaque terme de la première parenthèse multiplie chaque terme de la seconde : **quatre produits**.",
+					"Un signe « $-$ » devant un produit : on développe le produit **entre parenthèses**, puis on enlève les parenthèses en changeant tous les signes. Exemple : $5-(x+1)(x+2)=5-(x^2+3x+2)=-x^2-3x+3$."
+				]
+			},
+			"hint": "Pense aux flèches qui relient chaque terme de la première parenthèse à chaque terme de la seconde."
+		}
+	],
+	"testSpecs": []
+}

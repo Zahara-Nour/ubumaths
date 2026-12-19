@@ -1,7 +1,7 @@
 /**
  * Tests d'hypothèse et intervalles de confiance face aux valeurs de référence
  * (mpmath à 50 chiffres, contre-vérifiées par SciPy)
- * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`).
+ * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md`).
  *
  * Référence : `tests/fixtures/lois/tests-reference.json`, produit par
  * `scripts/lois/valeurs-tests.py`. Écart relatif toléré : 1e-10, p-valeurs

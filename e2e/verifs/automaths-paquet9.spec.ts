@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page, type Route } from '@playwright/t
 import { formatSeriesDuration, seriesTotalSeconds } from '../../src/lib/questions/series-summary';
 import { assertLocalServerEnv, sql } from './helpers/carnet';
 import { expectNoHorizontalOverflow, shoot } from './helpers/pages';
+import { startCart } from './helpers/panier';
 
 /**
  * `/automaths` — vue « Programme », « Ma série », questions différentes — paquet 9 du tri
@@ -503,7 +504,7 @@ test.describe('#2875 — tuiles « Ajouter » / « Dans ma série » et page dé
 		await page.waitForLoadState('networkidle');
 		await expect(page.getByRole('heading', { level: 1, name: 'Ma série' })).toBeVisible();
 		await expect(page).toHaveTitle(/Ma série/);
-		await page.getByRole('button', { name: /Commencer un test/ }).click();
+		await startCart(page);
 		await page.getByRole('dialog').getByText('Saisie', { exact: true }).click();
 		const card = page.getByTestId('typing-card');
 		await card.locator('.flip-card-front').waitFor({ timeout: 60_000 });
@@ -648,7 +649,7 @@ test.describe('#2954 #2955 — « Ce modèle n’a que N questions différentes 
 		await shoot(page, `${SHOTS}-2955-cinq`, projectName());
 
 		// Lancer la série (forme Saisie) : les 5 questions sont différentes
-		await page.getByRole('button', { name: /Commencer un test/ }).click();
+		await startCart(page);
 		await page.getByRole('dialog').getByText('Saisie', { exact: true }).click();
 		const card = page.getByTestId('typing-card');
 		const seen: string[] = [];

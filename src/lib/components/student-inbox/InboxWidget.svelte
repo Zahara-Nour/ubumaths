@@ -2,7 +2,8 @@
 	InboxWidget
 	===========
 	Home-dashboard widget that surfaces the most-urgent work items for a student.
-	Shows up to `maxItems` items drawn first from `inbox.late`, then `inbox.thisWeek`.
+	Shows up to `maxItems` items drawn first from `inbox.late`, then `inbox.thisWeek`,
+	then the cahier de texte lines of `inbox.noDeadline` (source `homework` only).
 
 	The widget intentionally shows only urgent items (late + this week). Students who
 	only have later/noDeadline items get a calm "nothing urgent" message to avoid
@@ -24,8 +25,17 @@
 
 	let { inbox, maxItems = 5 }: Props = $props();
 
-	// Late items take priority; fill remaining slots from this week
-	const urgentItems = $derived([...inbox.late, ...inbox.thisWeek].slice(0, maxItems));
+	// Late items take priority; fill remaining slots from this week, then from
+	// the cahier de texte lines without a deadline (classe sans emploi du temps,
+	// 3 sur 4) — sinon elles n'apparaîtraient jamais à l'accueil. Les autres
+	// sources sans échéance restent hors de l'encadré.
+	const urgentItems = $derived(
+		[
+			...inbox.late,
+			...inbox.thisWeek,
+			...inbox.noDeadline.filter((item) => item.source === 'homework')
+		].slice(0, maxItems)
+	);
 
 	const totalCount = $derived(
 		inbox.late.length +

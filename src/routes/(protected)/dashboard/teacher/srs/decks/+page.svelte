@@ -38,6 +38,8 @@
 	interface Props {
 		data: {
 			decks: (Deck & {
+				/** Attributions faites par le prof (L200) ; `isAssigned` = copie d'élève, lecture seule */
+				assignmentCount: number;
 				stats: { total_cards: number; active_cards: number; suspended_cards: number };
 			})[];
 		};
@@ -48,7 +50,7 @@
 	// Derived state
 	const officialDecks = $derived(data.decks.filter((d) => d.deckType === 'official'));
 	const personalDecks = $derived(data.decks.filter((d) => d.deckType === 'personal'));
-	const assignedDecks = $derived(data.decks.filter((d) => d.isAssigned));
+	const assignedDecks = $derived(data.decks.filter((d) => d.assignmentCount > 0));
 
 	const totalDecks = $derived(data.decks.length);
 	const totalCards = $derived(
@@ -79,8 +81,12 @@
 	/**
 	 * Delete deck
 	 */
-	async function deleteDeck(deckId: string, deckName: string) {
-		if (!confirm(`Êtes-vous sûr de vouloir supprimer le deck "${deckName}" ?`)) {
+	async function deleteDeck(deckId: string, deckName: string, assignmentCount: number) {
+		const warning =
+			assignmentCount > 0
+				? `\n\nLes ${lore.entities.student}s gardent leur copie ; seule la liste des attributions sera effacée.`
+				: '';
+		if (!confirm(`Êtes-vous sûr de vouloir supprimer le deck "${deckName}" ?${warning}`)) {
 			return;
 		}
 
@@ -196,8 +202,8 @@
 						<Card.Root class="relative transition-all duration-200 hover:shadow-lg">
 							<Card.Header>
 								<div class="flex items-start justify-between gap-3">
-									<div class="flex-1">
-										<Card.Title class="mb-2 flex items-center gap-2">
+									<div class="min-w-0 flex-1">
+										<Card.Title class="mb-2 flex flex-wrap items-center gap-2">
 											{deck.name}
 
 											{#if deck.deckType === 'official'}
@@ -210,6 +216,11 @@
 											{#if deck.isAssigned}
 												<Badge variant="outline" class="gap-1">
 													<Lock class="h-3 w-3" />
+													Attribué
+												</Badge>
+											{:else if deck.assignmentCount > 0}
+												<Badge variant="outline" class="gap-1">
+													<Users class="h-3 w-3" />
 													Attribué
 												</Badge>
 											{/if}
@@ -230,7 +241,7 @@
 											{/snippet}
 										</DropdownMenu.Trigger>
 										<DropdownMenu.Content align="end">
-											{#if deck.isAssigned}
+											{#if deck.assignmentCount > 0}
 												<DropdownMenu.Item
 													onclick={() =>
 														goto(`/dashboard/teacher/srs/decks/${deck.id}/assignments`)}
@@ -244,7 +255,7 @@
 
 											<DropdownMenu.Item onclick={() => assignDeck(deck.id)}>
 												<Send class="mr-2 h-4 w-4" />
-												{deck.isAssigned ? 'Attribuer à nouveau' : 'Attribuer'}
+												{deck.assignmentCount > 0 ? 'Attribuer à nouveau' : 'Attribuer'}
 											</DropdownMenu.Item>
 
 											{#if !deck.isAssigned}
@@ -256,7 +267,7 @@
 												<DropdownMenu.Separator />
 
 												<DropdownMenu.Item
-													onclick={() => deleteDeck(deck.id, deck.name)}
+													onclick={() => deleteDeck(deck.id, deck.name, deck.assignmentCount)}
 													class="text-destructive focus:text-destructive"
 												>
 													<Trash2 class="mr-2 h-4 w-4" />

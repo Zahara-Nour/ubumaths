@@ -53,10 +53,12 @@ export interface TrackRefused {
 export type TrackWriteResult = { ok: true } | TrackRefused;
 export type TrackCreateResult = { ok: true; track: WorksheetTrackSummary } | TrackRefused;
 
-interface AssignmentRow {
+export interface AssignmentRow {
 	worksheet_track_id: string;
 	worksheet_assignment_classes: { classes: { name: string } | null }[] | null;
 	worksheet_assignment_students: { id: string }[] | null;
+	/** Groupes de la distribution (ADR 0054) : chacun sa déclinaison ; lus par le prof seul (RLS) */
+	worksheet_assignment_groups: { worksheet_track_id: string; name: string }[] | null;
 }
 
 // ============================================================================
@@ -112,21 +114,42 @@ async function readAssignmentsByTrack(
 	const { data, error: readError } = await supabase
 		.from('worksheet_assignments')
 		.select(
-			'worksheet_track_id, worksheet_assignment_classes(classes(name)), worksheet_assignment_students(id)'
+			'worksheet_track_id, worksheet_assignment_classes(classes(name)), worksheet_assignment_students(id), worksheet_assignment_groups(worksheet_track_id, name)'
 		)
 		.eq('worksheet_id', worksheetId)
 		.order('created_at');
 	if (readError) throw new Error(`Affectations illisibles : ${readError.message}`);
+	return assignmentsByTrackFrom((data ?? []) as AssignmentRow[]);
+}
 
+/**
+ * Les distributions nommées, par déclinaison employée : celle de la distribution (le reste de la
+ * classe), et celles de ses groupes (ADR 0054), « 4eA (groupe Soutien) ».
+ */
+export function assignmentsByTrackFrom(rows: readonly AssignmentRow[]): Map<string, string[]> {
 	const byTrack = new Map<string, string[]>();
-	for (const row of (data ?? []) as AssignmentRow[]) {
+	const add = (trackId: string, label: string): void => {
+		byTrack.set(trackId, [...(byTrack.get(trackId) ?? []), label]);
+	};
+	for (const row of rows) {
 		const classNames = (row.worksheet_assignment_classes ?? [])
 			.map((c) => c.classes?.name)
 			.filter((name): name is string => typeof name === 'string')
 			.sort((a, b) => a.localeCompare(b, 'fr'));
-		const list = byTrack.get(row.worksheet_track_id) ?? [];
-		list.push(assignmentLabel(classNames, (row.worksheet_assignment_students ?? []).length));
-		byTrack.set(row.worksheet_track_id, list);
+		const label = assignmentLabel(classNames, (row.worksheet_assignment_students ?? []).length);
+		add(row.worksheet_track_id, label);
+		// Les groupes sur une autre déclinaison que le reste : la distribution y figure aussi
+		const groupsByTrack = new Map<string, string[]>();
+		for (const group of row.worksheet_assignment_groups ?? []) {
+			if (group.worksheet_track_id === row.worksheet_track_id) continue;
+			groupsByTrack.set(group.worksheet_track_id, [
+				...(groupsByTrack.get(group.worksheet_track_id) ?? []),
+				group.name
+			]);
+		}
+		for (const [trackId, names] of groupsByTrack) {
+			add(trackId, `${label} (${names.length > 1 ? 'groupes' : 'groupe'} ${names.join(', ')})`);
+		}
 	}
 	return byTrack;
 }

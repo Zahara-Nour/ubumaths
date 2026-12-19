@@ -1,0 +1,114 @@
+{
+	"id": "043bcf7b-b2a0-458c-a32a-ce19bbf61ba0",
+	"title": "Vrai ou faux : signe du discriminant et solutions",
+	"description": "Vrai ou faux : Δ < 0 aucune solution ; a et c de signes contraires deux solutions ; Δ = 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que vaut $\\sqrt{\\Delta}$ si $\\Delta<0$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $\\Delta<0$, l'équation $ax^2+bx+c=0$ n'a aucune solution réelle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : si $\\Delta<0$, la fonction ne s'annule pas ; la parabole ne coupe pas l'axe des abscisses."
+				]
+			}
+		},
+		{
+			"hint": "Quel est le signe de $-4ac$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $a$ et $c$ sont de signes contraires, l'équation $ax^2+bx+c=0$ a deux solutions distinctes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"correction": {
+				"steps": ["{{solution:html}}Vrai : $ac<0$, donc $-4ac>0$ et $\\Delta=b^2-4ac>0$."]
+			}
+		},
+		{
+			"hint": "Que donne la formule des solutions quand $\\Delta=0$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si $\\Delta=0$, l'équation $ax^2+bx+c=0$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : si $\\Delta=0$, elle a une seule solution, $x_0=-\\dfrac{b}{2a}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

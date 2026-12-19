@@ -1,0 +1,45 @@
+{
+	"id": "c359ce23-16b9-4e01-bb29-e0244416cb78",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Cours : limite d'une fonction en un point, à gauche et à droite",
+	"description": "Carte de cours : limite en un point, à gauche et à droite, asymptote verticale",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifie $\\displaystyle\\lim_{\\substack{x\\to a\\\\x>a}}f(x)=+\\infty$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to a}f(x)=+\\infty$ signifie que $f(x)$ est aussi grand qu'on veut dès que $x$ est assez proche de $a$. De même pour $-\\infty$, ou pour une limite finie $\\ell$.",
+					"**À droite** : $x\\to a$ avec $x>a$ ; **à gauche** : $x\\to a$ avec $x<a$. On écrit aussi $\\displaystyle\\lim_{\\substack{x\\to a\\\\x>a}}f(x)$.",
+					"Si la limite de $f$ en $a$ (à droite ou à gauche) est $+\\infty$ ou $-\\infty$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$."
+				]
+			},
+			"hint": "Lis « $x$ tend vers $a$ avec $x>a$ » : de quel côté de $a$ est $x$ ?"
+		},
+		{
+			"statement": "La limite de $f$ en $a$ est infinie. Que peut-on dire de sa courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to a}f(x)=+\\infty$ signifie que $f(x)$ est aussi grand qu'on veut dès que $x$ est assez proche de $a$. De même pour $-\\infty$, ou pour une limite finie $\\ell$.",
+					"**À droite** : $x\\to a$ avec $x>a$ ; **à gauche** : $x\\to a$ avec $x<a$. On écrit aussi $\\displaystyle\\lim_{\\substack{x\\to a\\\\x>a}}f(x)$.",
+					"Si la limite de $f$ en $a$ (à droite ou à gauche) est $+\\infty$ ou $-\\infty$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$."
+				]
+			},
+			"hint": "Pense à une droite verticale."
+		}
+	],
+	"testSpecs": []
+}

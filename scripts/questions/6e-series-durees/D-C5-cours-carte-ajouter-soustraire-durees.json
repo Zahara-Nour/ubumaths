@@ -1,0 +1,34 @@
+{
+	"id": "bf1fdf99-6982-434b-917f-8b6fece31f3e",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-206"
+	},
+	"title": "Cours : ajouter et soustraire des durées",
+	"description": "Carte de cours : additionner, retenue de 60 min, soustraire en échangeant 1 h contre 60 min",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $1~\\unit{h}~40~\\unit{min} + 2~\\unit{h}~35~\\unit{min}$ ? Et $5~\\unit{h}~10~\\unit{min} - 2~\\unit{h}~40~\\unit{min}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On ajoute les heures aux heures, les minutes aux minutes.",
+					"$60~\\unit{min}$ ou plus : on les échange contre $1~\\unit{h}$ de plus. $$\\begin{align} 1~\\unit{h}~40~\\unit{min} + 2~\\unit{h}~35~\\unit{min} &= 3~\\unit{h}~75~\\unit{min} \\\\ &= 4~\\unit{h}~15~\\unit{min} \\end{align}$$",
+					"Pour soustraire, si les minutes ne suffisent pas, on échange $1~\\unit{h}$ contre $60~\\unit{min}$. $$\\begin{align} 5~\\unit{h}~10~\\unit{min} - 2~\\unit{h}~40~\\unit{min} &= 4~\\unit{h}~70~\\unit{min} - 2~\\unit{h}~40~\\unit{min} \\\\ &= 2~\\unit{h}~30~\\unit{min} \\end{align}$$",
+					"Une heure vaut $60~\\unit{min}$, jamais $100$."
+				]
+			},
+			"hint": "Les heures avec les heures, les minutes avec les minutes ; et une heure, combien de minutes ?"
+		}
+	],
+	"testSpecs": []
+}

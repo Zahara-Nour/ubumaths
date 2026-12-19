@@ -123,8 +123,10 @@ export async function ensureProgrammeDeck(supabase: SB, userId: string): Promise
  * 20261003100000, aucun compte connecté ne peut insérer dans un paquet
  * `is_auto_managed` (le paquet Programme est rempli par le serveur seul).
  *
- * Idempotence : utilise l'index UNIQUE `uq_srs_cards_deck_template` (migration
- * L3 2026-06-10) — un INSERT en double est silencieusement ignoré.
+ * Idempotence : la fonction en base `srs_ensure_programme_card` (réservée au
+ * serveur) pose la carte seulement si elle manque (`on conflict do nothing` sur
+ * l'index UNIQUE partiel `uq_srs_cards_deck_template`, que l'upsert de l'API ne
+ * sait pas viser). Une carte déjà là ne coûte plus une insertion en échec.
  */
 export async function ensureProgrammeDeckCard(
 	supabase: SB,
@@ -133,27 +135,23 @@ export async function ensureProgrammeDeckCard(
 ): Promise<void> {
 	const deckId = await ensureProgrammeDeck(supabase, userId);
 
+	// La fonction pose la carte seulement si elle manque (vrai) et ne fait rien
+	// sinon (faux) : plus d'insertion en échec à chaque réponse sur un modèle déjà vu.
 	const service = createServiceRoleClient();
-	const { data: inserted, error: insertErr } = await service
-		.from('srs_cards')
-		.insert({
-			deck_id: deckId,
-			card_type: 'template',
-			template_id: templateId
-		})
-		.select('id');
+	const { data: inserted, error: insertErr } = await service.rpc('srs_ensure_programme_card', {
+		p_deck_id: deckId,
+		p_template_id: templateId
+	});
 
 	if (insertErr) {
-		// Code 23505 = unique violation : carte déjà présente, no-op.
-		if (insertErr.code === '23505') return;
 		logger.error('[programme-deck] Card insert failed:', insertErr);
 		throw insertErr;
 	}
 
-	// Un refus silencieux rendrait zéro ligne sans erreur
-	// (cf. docs/pratiques/rls-echecs-silencieux.md) : on le rend visible.
-	if (!inserted || inserted.length !== 1) {
-		const message = `[programme-deck] Carte non écrite : ${inserted?.length ?? 0} ligne(s) rendue(s)`;
+	// Ni vrai ni faux : la fonction n'a pas répondu, la carte n'est peut-être pas
+	// écrite (cf. docs/pratiques/rls-echecs-silencieux.md) : on le rend visible.
+	if (typeof inserted !== 'boolean') {
+		const message = '[programme-deck] Carte non écrite : la fonction en base n’a rien rendu';
 		logger.error(message, { deckId, templateId });
 		throw new Error(message);
 	}

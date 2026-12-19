@@ -1,0 +1,34 @@
+{
+	"id": "0bac8c02-eb7f-446a-a6a0-004512eccb26",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Cours : factoriser une expression",
+	"description": "Carte de cours : factoriser = somme → produit, ka + kb = k(a + b), facteur commun entre parenthèses, (x + 3)² = (x + 3)(x + 3), (x + 3) = (x + 3) × 1",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire **factoriser** une expression ? Comment factorise-t-on $ka+kb$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Factoriser**, c'est transformer une **somme** en **produit**.",
+					"On repère un **facteur commun** $k$ : $ka+kb=k(a+b)$.",
+					"Le facteur commun peut être une parenthèse : $(x+3)(2x-1)+(x+3)(x+5)=(x+3)\\left[(2x-1)+(x+5)\\right]=(x+3)(3x+4)$.",
+					"Pour le voir, on peut écrire $(x+3)^2=(x+3)(x+3)$ et $(x+3)=(x+3)\\times 1$."
+				]
+			},
+			"hint": "Cherche ce qui multiplie chacun des termes de la somme."
+		}
+	],
+	"testSpecs": []
+}

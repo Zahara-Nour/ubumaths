@@ -44,5 +44,8 @@
 			},
 			"hint": "Fais comme pour lister toutes les paires `[a, b]` avec $a < b$, et garde seulement les bonnes."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

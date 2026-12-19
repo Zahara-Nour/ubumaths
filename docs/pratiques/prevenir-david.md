@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'scripts/prevenir/**'
+verifie: 2026-12-08
 ---
 
 # Prévenir David : `pnpm prevenir`
@@ -60,3 +61,5 @@ poste de David, hors dépôt) : ne pas la doubler.
 
 `scripts/__tests__/prevenir.test.ts` : la logique, et la commande lancée contre un faux serveur
 ntfy local (aucun envoi réel).
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

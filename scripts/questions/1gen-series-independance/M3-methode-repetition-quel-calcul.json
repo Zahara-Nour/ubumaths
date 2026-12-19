@@ -1,0 +1,325 @@
+{
+	"id": "55f98836-2a12-47d2-be71-7d9d1e1f03f2",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-046"
+	},
+	"title": "Méthode : répétition d'une épreuve, quel calcul ?",
+	"description": "n ⩽ 4 répétitions, quel calcul, sans le faire : que des succès p^n ; aucun (1 − p)^n ; au moins un 1 − (1 − p)^n ; exactement un en 3 : 3p(1 − p)² ; exactement deux : 3p²(1 − p) (pièges : np, 1 − p^n, un seul chemin)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On répète ${{n}}$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité de n'obtenir que des succès est :\n\n```choix\n- $p^{ {{n}} }$\n- ${{n}}p$\n- $1-p^{ {{n}} }$\n- $(1-p)^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul chemin, ${{n}}$ succès : on multiplie ${{n}}$ fois $p$, $\\textcolor{{{color:primary.0}}}{p^{ {{n}} }}$.",
+					"${{n}}p$ additionne au lieu de multiplier ; $(1-p)^{ {{n}} }$ est la probabilité de n'avoir aucun succès."
+				]
+			},
+			"hint": "Écris les chemins qui conviennent, puis multiplie le long de chaque chemin."
+		},
+		{
+			"statement": "On répète ${{n}}$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité de n'obtenir aucun succès est :\n\n```choix\n- $(1-p)^{ {{n}} }$\n- $1-p^{ {{n}} }$\n- ${{n}}(1-p)$\n- $p^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul chemin, ${{n}}$ échecs de probabilité $1-p$ : $\\textcolor{{{color:primary.0}}}{(1-p)^{ {{n}} }}$.",
+					"$1-p^{ {{n}} }$ est la probabilité de ne pas avoir que des succès."
+				]
+			},
+			"hint": "Écris les chemins qui conviennent, puis multiplie le long de chaque chemin."
+		},
+		{
+			"statement": "On répète ${{n}}$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité d'obtenir au moins un succès est :\n\n```choix\n- $1-(1-p)^{ {{n}} }$\n- ${{n}}p$\n- $1-p^{ {{n}} }$\n- $(1-p)^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un succès » est « aucun succès », de probabilité $(1-p)^{ {{n}} }$ : $\\textcolor{{{color:primary.0}}}{1-(1-p)^{ {{n}} }}$.",
+					"${{n}}p$ ajoute des probabilités d'évènements qui ne sont pas incompatibles, et peut dépasser $1$."
+				]
+			},
+			"hint": "Écris les chemins qui conviennent, puis multiplie le long de chaque chemin."
+		},
+		{
+			"statement": "On répète $3$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité d'obtenir exactement un succès est :\n\n```choix\n- $3p(1-p)^2$\n- $p(1-p)^2$\n- $3p$\n- $p^2(1-p)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois chemins : $S\\,\\overline{S}\\,\\overline{S}$, $\\overline{S}\\,S\\,\\overline{S}$, $\\overline{S}\\,\\overline{S}\\,S$, chacun de probabilité $p(1-p)^2$ : $\\textcolor{{{color:primary.0}}}{3p(1-p)^2}$.",
+					"$p(1-p)^2$ n'en compte qu'un ; $p^2(1-p)$ est un chemin à deux succès."
+				]
+			},
+			"hint": "Écris les chemins qui conviennent, puis multiplie le long de chaque chemin."
+		},
+		{
+			"statement": "On répète $3$ fois, de façon indépendante, une épreuve dont le succès a la probabilité $p$. La probabilité d'obtenir exactement deux succès est :\n\n```choix\n- $3p^2(1-p)$\n- $p^2(1-p)$\n- $3p^2$\n- $2p(1-p)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois chemins : $S\\,S\\,\\overline{S}$, $S\\,\\overline{S}\\,S$, $\\overline{S}\\,S\\,S$, chacun de probabilité $p^2(1-p)$ : $\\textcolor{{{color:primary.0}}}{3p^2(1-p)}$.",
+					"$p^2(1-p)$ n'en compte qu'un ; $3p^2$ oublie l'échec."
+				]
+			},
+			"hint": "Écris les chemins qui conviennent, puis multiplie le long de chaque chemin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "p^n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : np",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − p^n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 − p)^n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(1 − p)^n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 − p^n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n(1 − p)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p^n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 − (1 − p)^n",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : np",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − p^n",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 − p)^n",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3p(1 − p)²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un chemin",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3p",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux succès",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3p²(1 − p)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un chemin",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3p²",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2p(1 − p)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

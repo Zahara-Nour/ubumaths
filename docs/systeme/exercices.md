@@ -23,6 +23,169 @@ verifie: 2026-12-08
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Un **exercice** est un exercice **rédigé par le prof**, comme dans un manuel : un énoncé, une
+solution détaillée, et autour, si le prof le veut, les réponses seules, des aides et des ressources
+(vidéo, lien, GeoGebra…). À l'écran, il s'appelle une **Corvée**. Ce n'est pas un modèle de
+question : l'élève n'y tape pas de réponse, et rien n'est corrigé par la machine.
+
+Un exercice sert surtout à remplir les **fiches** ([fiches-et-pdf](fiches-et-pdf.md)), mais il vit
+aussi seul : le prof le donne à des élèves, le cite dans le cahier de texte ou un chapitre, le
+partage par un lien, ou le rend public.
+
+Ce qu'un exercice peut porter :
+
+- **Plusieurs niveaux de guidage** : la même situation rédigée « Guidée » (en petites questions),
+  « Intermédiaire » ou « Autonome » (une seule question ouverte), ou sous un nom choisi par le prof,
+  dix au plus. Le niveau que reçoit un élève se choisit en distribuant la fiche. Chaque niveau peut
+  avoir sa version anglaise, imprimée dans les fiches en anglais.
+- **Des valeurs tirées** : un exercice écrit avec des variables change de nombres d'une copie à
+  l'autre. Selon l'exercice, toute la classe a les mêmes nombres, chaque élève les siens, ou l'élève
+  en tire de nouveaux quand il veut (« Nouveau problème »).
+- **Des versions** : version 1, 2, 3… Le prof retouche un exercice après l'avoir testé en classe
+  sans changer les fiches déjà données : chaque fiche garde la version qu'elle a prise. Hors des
+  fiches, c'est toujours la plus récente qui s'affiche.
+- **Des notions** : le prof range l'exercice sur une ou plusieurs notions du programme (une
+  principale, marquée d'une étoile), puis coche les points du programme qu'il travaille. Un
+  exercice peut rester hors programme : la liste le marque « Non rangée ».
+- **Sa visibilité** : un exercice est **privé** (seuls les élèves à qui on l'a donné, et ceux qui
+  ont un lien de partage, l'ouvrent) ou **public** (tout le monde, par son adresse). Un exercice
+  public peut en plus être **affiché sur Google**.
+
+<!-- capture: /dashboard/teacher/contenu/exercices compte=prof -->
+
+![La « Banque de Corvées » du prof : filtres, exercices non rangés, catégories et niveaux](images/exercice-liste.webp)
+
+### Comment s'en servir
+
+**Le prof — écrire un exercice** (menu « Mes contenus », onglet « Corvées », page « Banque de
+Corvées ») :
+
+1. « Nouvelle Corvée ». En haut, « Import LaTeX » reprend un exercice écrit en LaTeX (l'énoncé, et
+   la solution si le fichier la sépare).
+2. Carte « Metadonnees » : titre (et « Titre en anglais »), source, catégorie (Automatisme,
+   Application, Adaptation, Recherche, Tâche complexe, Situation-problème, Challenge, Mission,
+   Synthèse), thème, tags, niveaux, et les cases « Corvée publique » et « Afficher sur Google ».
+3. Carte « Niveaux de guidage » : un onglet par niveau (« Guidée » d'abord) ; « + » en ajoute un
+   vide, l'icône de copie duplique celui qui est affiché. Dans chaque niveau : « Énoncé »,
+   « Solution », « Réponses (sans détail) » (imprimées dans le PDF « Réponses » des fiches), les
+   variables et les « Aides (hints) », en français et en anglais.
+4. Plus bas, repliées : « Variables partagees » (communes à tous les niveaux), « Ressources
+   complementaires », « Fonctions generiques ».
+5. « Créer la Corvée », puis « Mettre à jour » à chaque retouche (ou Ctrl+S).
+
+**Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
+
+- **La barre des versions**, au-dessus du formulaire : quelle version on regarde, combien de fiches
+  l'utilisent, et lesquelles (« Utilisée par : … »). « Mettre à jour » modifie la version affichée,
+  sur place. Pour une vraie retouche sans toucher les fiches déjà données : « Nouvelle version »
+  (avec une note : « question b) reformulée après le test en 2de 3 »). « Supprimer » une version
+  n'est permis que si aucune fiche ne l'utilise et qu'il en reste une autre.
+- **« Notions »** et **« Points de programme »** : ranger l'exercice, puis cocher ses points (ils se
+  cochent ensuite tout seuls dans le cahier de texte quand on cite l'exercice).
+- En haut : voir le JSON ou le Markdown, **« Télécharger en PDF »** (avec ou sans correction).
+- **« Partager »** : pour un exercice public, son lien et un QR code ; pour tout exercice, des
+  **liens de partage** qui l'ouvrent sans compte, pour 7, 30 ou 90 jours, ou sans fin (utiles
+  surtout pour un exercice privé). La fenêtre dit combien de fois chaque lien a servi, et permet de
+  le révoquer.
+- **« Ajouter au cahier de texte »** : la façon de donner l'exercice **à toute une classe**. On
+  choisit la classe, la séance, le jour où le rendre (« Pour le ») et, au besoin, un « Texte en
+  plus » (« questions 1 et 2 seulement »). L'exercice devient un travail à faire de cette séance et
+  arrive dans « Mon travail » de chaque élève avec son échéance, grâce à la case « L'ouvrir à la
+  classe », cochée d'office.
+- **« Donner à des élèves »** : le donner à quelques élèves choisis, avec une échéance et une note
+  pour eux. La page liste aussi ce qui est déjà donné, avec, pour chaque envoi, combien d'élèves
+  l'ont ouvert et fini.
+
+<!-- capture: /dashboard/teacher/contenu/exercices/47730c10-fad8-4b5e-956c-f1ddb54f496e compte=prof zone="section[aria-label^='Versions']" -->
+
+![La barre des versions d'un exercice : version affichée, nombre de fiches, « Nouvelle version », et les fiches qui l'utilisent](images/exercice-versions.webp)
+
+Dans la liste : filtres (recherche, catégorie, niveau, « Seulement les Corvées rangées sur aucune
+notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
+pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
+copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
+c'est refusé s'il est dans une fiche qui n'est plus au brouillon, et le refus nomme les fiches.
+
+**L'élève.** Il trouve l'exercice dans « Mon travail » (étiquette « Corvée », bouton
+« Travailler »), ou dans un chapitre de son cours. La page montre la note du prof et l'échéance,
+l'exercice, et le bouton « Afficher la solution ». Quand il a fini : « Marquer comme complété ».
+Dans une fiche, il ne passe pas par cette page : il ouvre l'exercice depuis la fiche
+([fiches-et-pdf](fiches-et-pdf.md)).
+
+<!-- capture: /dashboard/student/exercises/47730c10-fad8-4b5e-956c-f1ddb54f496e compte=eleve -->
+
+![Un exercice donné à l'élève, sur son téléphone : note du prof, échéance, titre et tags de l'exercice](images/exercice-eleve.webp)
+
+**Sans compte.** Un exercice public, ou ouvert par un lien de partage, a sa page sur le site : un
+curseur passe d'un niveau de guidage à l'autre (s'il y en a plusieurs), « Régénérer » tire d'autres
+nombres (exercice à valeurs tirées), et l'on peut afficher la solution ou télécharger le PDF, avec
+ou sans solution.
+
+<!-- capture: /exercice/fonctions-yxv7w7jx format=telephone -->
+
+![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
+
+**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices (avec
+toutes leurs versions) et les restaurer.
+
+### Les décisions et pourquoi
+
+- **Un exercice n'est pas un modèle de question** : l'un est rédigé et lu, l'autre tiré et corrigé
+  par la machine. Deux outils, deux éditeurs ([questions](questions.md)).
+- **Des versions, un historique** (2026-11-25, ADR 0044) : David retouche ses exercices après les
+  avoir testés en classe, et veut garder l'ancienne rédaction là où elle sert. Avant, retoucher un
+  exercice le changeait dans toutes les fiches, déjà données comprises ; 64 exercices étaient dans
+  deux ou trois fiches. Écarté : des versions côte à côte pour des publics différents (c'est le
+  rôle des niveaux de guidage et des déclinaisons de fiche).
+- **Ouvrir n'est pas donner** (2026-12-10, ADR 0053) : toute la classe reçoit un travail par le
+  cahier de texte, qui fait foi pour « Mon travail ». La page « Donner » ne vise donc plus que des
+  élèves choisis ; ses onglets « Classes » et « Rendre public » ont disparu.
+- **Un exercice donné n'ouvre l'accès que si c'est son auteur qui l'a donné**, et à un élève encore
+  dans la classe (2026-11-26, étendu le 2026-12-13) ; l'élève qui quitte une classe perd les
+  exercices de cette classe.
+- **Un lien de partage n'ouvre que son exercice, à sa propre adresse** : avant septembre 2026, une
+  règle de la base laissait lire tout exercice qui avait un lien, même sans le lien (relevé par un
+  audit de sécurité).
+- **Chaque prof ne voit que ses propres exercices** (depuis juin 2026), et les exercices publics.
+- **Un exercice peut rester hors programme** (2026-11-24) : 100 exercices n'étaient rangés nulle
+  part ; l'écran de rangement est arrivé ensuite, sans rendre le rangement obligatoire.
+- **« Afficher sur Google » exige « public »** : un exercice privé n'est jamais montré aux moteurs
+  de recherche, ni une page ouverte par un lien de partage.
+- **Plus de liste « Mes exercices » chez l'élève** (2026-11-26) : il arrive à un exercice par
+  « Mon travail » ou par son cours.
+
+### Ce qu'on pourrait améliorer
+
+- **Le vocabulaire** : l'écran dit « Corvée », mais aussi « exercice » dans plusieurs textes ;
+  « Donner », « Assigner », « assignation » pour le même geste ; « Galopins » et « élèves » sur la
+  même page ; « Solution » et « correction » ; « Aides (hints) » ; « Theme » au lieu de notion ;
+  « Complété » chez l'élève, « terminé » chez le prof. Tutoiement et vouvoiement mêlés, beaucoup de
+  textes sans accents (« Metadonnees », « Variables partagees »…), des mots anglais sur la page
+  publique (« Rookie / Scout / Boss », « Seed »), et « Token invalide » quand un lien de partage
+  ne marche plus.
+- **Le mode des valeurs tirées** (mêmes nombres pour tous, par élève, ou à la demande) ne se règle
+  pas à l'écran.
+- **La solution est toujours visible pour l'élève** sur la page d'un exercice donné hors fiche
+  (« Afficher la solution ») : rien ne permet au prof de la cacher jusqu'à une date, comme dans
+  les fiches.
+- La page « Donner » peut compter trop peu d'élèves qui ont fini (« 0/N terminé ») : relevé au
+  registre, à confirmer.
+- Supprimer un exercice qui est dans une fiche encore au brouillon le retire de la fiche sans le
+  dire.
+- Deux « Marquer comme complété » au même instant peuvent bloquer les suivants.
+- Deux ajouts au cahier de texte lancés en même temps sur la même séance : l'un peut disparaître.
+- Sur téléphone, le bouton « Marquer comme complété » sort coupé de la carte, et le niveau
+  s'affiche en code (« 1_SPE »).
+- Dans la liste, la colonne des actions est coupée à droite sur un écran d'ordinateur ordinaire.
+- Révoquer un lien de partage se fait sans confirmation ; l'import LaTeX sur un niveau déjà
+  rempli demande confirmation par une fenêtre du navigateur, pas par celle de l'appli.
+- Le titre anglais ne suit pas un exercice exporté puis réimporté.
+- Google ne reçoit pas de description enrichie des exercices publics (niveau, titre).
+
 ## À quoi ça sert
 
 Un **exercice** (table `exercises`) est un exercice **rédigé** en ubumark par le professeur :
@@ -78,27 +241,34 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   actif et non expiré, met à jour `last_accessed_at` et incrémente `access_count` (depuis
   20261016100900 ; la page `[id]` affiche ce nombre d'accès).
 - **Accès élève hors fiche** : `student_has_exercise_access(p_exercise_id, p_student_id)`
-  (dernière version : 20261003230000) = exercice public, ou affectation active directe, à une
-  classe dont l'adhésion est **active** (20260912150000 : l'élève archivé perd les exercices de
-  la classe quittée), ou `public`. Garde d'appelant : son propre compte, ou prof/admin.
-  ⚠️ Cette surcharge répond à la route d'accès ; c'est l'autre, `(id)`, qui garde la **lecture**
-  de la ligne. Elles s'accordent sur l'élève désigné et la classe, pas sur `public` (cette
-  surcharge dit oui, la lecture reste fermée : décision de David du 2026-11-26). L'onglet
-  « Rendre public » de la page d'affectation est retiré : la page n'assigne plus qu'à des élèves
-  ou à des classes ; une ancienne affectation `public` reste listée et supprimable. L'API ne
+  (dernière version : 20261213092758) = exercice public, ou affectation active **posée par
+  l'auteur de l'exercice**, à l'élève ou à une classe dont l'adhésion est **active**
+  (20260912150000 : l'élève archivé perd les exercices de la classe quittée). Une affectation
+  `public` n'ouvre rien (écart L163, 2026-12-13). Garde d'appelant : son propre compte, ou
+  prof/admin. Cette surcharge répond à la route d'accès et garde l'écriture de
+  `exercise_completions` (les deux policies d'insert, dont celle de l'élève qui recopiait
+  l'ancienne règle en dur jusqu'au 2026-12-13, et celles d'update) ; c'est l'autre, `(id)`, qui garde la **lecture** de la ligne. Les deux
+  suivent la même règle d'affectation (décision de David du 2026-11-26, étendue le 2026-12-13).
+  L'onglet
+  « Rendre public » de la page d'affectation est retiré ; l'onglet « Classes » aussi (mon-travail
+  PR 8, Q36) : la page « Donner » n'assigne plus qu'à des élèves choisis. Toute la classe passe par
+  le cahier de texte (« Ajouter au cahier de texte » sur la page de l'exercice) ou la publication
+  dans un chapitre, qui créent l'affectation à la classe sans date (`openExerciseToClass`,
+  [cours-et-chapitres.md](cours-et-chapitres.md)). Les affectations à une classe ou `public` déjà
+  posées restent listées et supprimables ; l'API accepte encore `classes` (utilisée par aucun écran). L'API ne
   crée plus d'affectation `public` (retiré le 2026-11-26) : ni `make_public` dans l'envoi groupé,
   ni `assigned_to_type: 'public'` dans l'envoi d'une seule affectation (400).
   ⚠️ La fonction a deux surcharges, que le générateur de types saute : l'appel passe par
   `callExerciseAccess` (`exercise-assignments.ts`), seul contournement de typage du module.
+  `studentHasAccess` répond « non » sur panne ; `readStudentExerciseAccess` lève (« Mon travail »
+  distingue « pas encore ouvert » de « illisible », mon-travail PR 8).
 - **Maîtrise** : l'élève lit et écrit ses lignes ; le prof (et l'admin) **lit** celles des élèves
   de ses classes (`is_teacher_of_student`, migration 20261012120000).
 - **API** : `requireRole(locals, 'teacher')` sur l'écriture et le partage, puis contrôle
   `created_by === user.id` dans le code (`updateExercise`, `deleteExercise`, partage) en plus de
   la RLS. `deleteExercise` relit la ligne supprimée (`.select('id')`) : 0 ligne (refus RLS
   silencieux) → `EXERCISE_NOT_DELETED`, que la route `DELETE /api/exercises/[id]` et l'action de
-  formulaire rendent en 403, jamais en succès. Exercice cité par une séance du cahier de texte
-  (clé en NO ACTION, `23503`, L113) → `ExerciseCitedError` : l'action rend un 409 qui compte les
-  séances (« retirez-le d'abord de ces séances »). Exercice cité par une version prête d'une fiche
+  formulaire rendent en 403, jamais en succès. Exercice cité par une version prête d'une fiche
   publiée (refus de la base `VF014`, L144) → `ExerciseInWorksheetError` : l'action et l'API rendent
   un 409 qui nomme les fiches de l'auteur (« il ne peut plus être supprimé ») ; détail dans
   [base-de-donnees.md](base-de-donnees.md). Routes élève : `requireAuth` ; « terminé » exige
@@ -115,12 +285,12 @@ depuis l'écart D43 : le prof l'écrit, plus l'admin) ; libellés français depu
 redirige (308) vers l'onglet Modèles de chapitres. Le hub n'a pas de garde à lui : celle de `dashboard/teacher/+layout.server.ts`
 (prof seul, 403 sinon) s'applique, et certains onglets en ajoutent une.
 
-| Page (`dashboard/teacher/contenu/exercices/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; `?non_rangees=1` ne garde que les exercices sans notion, chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                           |
-| `new/`                                        | `ExerciseForm` → `POST /api/exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `[id]/`                                       | Édition d'**une version** (ADR 0044, détail plus bas) (`ExerciseForm` → `PUT /api/exercises/[id]` avec `version_id`), énoncé et correction rendus, JSON, PDF (Typst, `generateExerciseTypst`), liens de partage, **notions** (ajouter, retirer, étoile = principale ; la première ajoutée l'est, retirer la principale passe l'étoile à la suivante ; retirer une notion dont dépend un point coché est refusé en nommant le point), points du programme (par niveau de l'exercice, ceux de ses notions ; non rangé → aucun, l'écran le dit). Réservée à l'auteur (403 sinon). |
-| `[id]/assign/`                                | Affectation à des élèves, des classes, ou publique (`POST/GET /api/exercises/[id]/assign`, suppression par `/api/exercises/assignments/[assignmentId]`).                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Page (`dashboard/teacher/contenu/exercices/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; `?non_rangees=1` ne garde que les exercices sans notion, chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                                                                                                                                               |
+| `new/`                                        | `ExerciseForm` → `POST /api/exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `[id]/`                                       | Édition d'**une version** (ADR 0044, détail plus bas) (`ExerciseForm` → `PUT /api/exercises/[id]` avec `version_id`), énoncé et correction rendus, JSON, PDF (Typst, `generateExerciseTypst`), liens de partage, **notions** (ajouter, retirer, étoile = principale ; la première ajoutée l'est, retirer la principale passe l'étoile à la suivante ; retirer une notion dont dépend un point coché est refusé en nommant le point), points du programme (par niveau de l'exercice, ceux de ses notions ; non rangé → aucun, l'écran le dit). Boutons « Ajouter au cahier de texte » (`AddExerciseToJournalDialog`, mon-travail PR 8) et « Donner à des élèves ». Réservée à l'auteur (403 sinon). |
+| `[id]/assign/`                                | « Donner » à des élèves choisis (`POST/GET /api/exercises/[id]/assign`, suppression par `/api/exercises/assignments/[assignmentId]`) ; liste toutes les affectations, classes comprises.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 **Versions dans la page `[id]/`** (ADR 0044, PR 2 du chantier `versions-exercices`) :
 `ExerciseVersionsBar.svelte` au-dessus du formulaire. La page ouvre `?version=<numéro>`, sinon,

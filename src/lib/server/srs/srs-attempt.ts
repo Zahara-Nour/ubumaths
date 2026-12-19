@@ -13,7 +13,8 @@
  *
  * Coup de pouce ouvert (idée 5 du chantier `idees-format`) : la note reçue est
  * déjà ramenée à « Difficile » par l'appelant (`helpedGrade`) ; la trace dit
- * « avec indice » (`with_help`).
+ * « avec indice » (`with_help`). Question répondue en QCM (chantier `revision-qcm`) :
+ * note ramenée de même, trace « répondu en QCM » (`answered_as_choice`).
  *
  * Toutes les traces sont gardées, même quand la planification FSRS ne retient
  * que le meilleur résultat du jour (ADR 0016).
@@ -36,7 +37,8 @@ export async function recordSrsReviewAttempt(
 	studentId: string,
 	templateId: string,
 	grade: Grade,
-	withHelp = false
+	withHelp = false,
+	answeredAsChoice = false
 ): Promise<boolean> {
 	const { error } = await supabase.from('skill_attempts').insert({
 		student_id: studentId,
@@ -45,7 +47,8 @@ export async function recordSrsReviewAttempt(
 		grade,
 		source: 'student_self',
 		place: 'review',
-		with_help: withHelp
+		with_help: withHelp,
+		answered_as_choice: answeredAsChoice
 	});
 	if (error) {
 		logger.error('[srs] skill_attempts INSERT failed:', error);

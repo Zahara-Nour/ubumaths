@@ -1,0 +1,352 @@
+{
+	"id": "98c3f740-1fae-440f-a5d1-142a85029a36",
+	"title": "Évolution à accroissement constant",
+	"description": "Évolutions successives à accroissement constant = suite arithmétique : prévoir une valeur, retrouver l'accroissement entre deux années éloignées, rangs de sièges (premier terme u₁)",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+9*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)+8*(r)}}",
+							"message": "Il te manque une année : de $2021$ à $2030$, il y a $9$ ans.",
+							"label": "Une année de moins"
+						},
+						{
+							"answer": "{{eval:(a)+10*(r)}}",
+							"message": "Tu as compté une année de trop : de $2021$ à $2030$, il y a $9$ ans.",
+							"label": "Une année de trop"
+						},
+						{
+							"answer": "{{eval:9*(r)}}",
+							"message": "Tu as oublié le nombre d'adhérents de départ.",
+							"label": "Départ oublié"
+						}
+					]
+				}
+			],
+			"statement": "Le tableau donne le nombre d'adhérents d'un club de sport.\n\n| Année | 2021 | 2022 | 2023 | 2024 |\n| --- | --- | --- | --- | --- |\n| Adhérents | ${{eval:a}}$ | ${{eval:a+r}}$ | ${{eval:a+2*r}}$ | ${{eval:a+3*r}}$ |\n\nOn suppose que le nombre d'adhérents continue d'évoluer de la même façon.\n\nCombien le club comptera-t-il d'adhérents en 2030 ?\n\n$?$ adhérents",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "300..900"
+				},
+				{
+					"name": "r",
+					"expression": "12..48"
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'une année à l'autre, le nombre d'adhérents augmente toujours de ${{eval:r}}$ : l'accroissement est **constant**. Le nombre d'adhérents $n$ années après 2021 est le terme $u_n$ d'une suite arithmétique de premier terme $u_0={{eval:a}}$ et de raison $r={{eval:r}}$.",
+					"2030 correspond à $n=2030-2021=9$ : $u_9=u_0+9r={{eval:a}}+9\\times{{eval:r}}$.",
+					"$$u_9=\\textcolor{{{color:primary.0}}}{{{eval:a+9*r}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*(r)}}",
+							"message": "Tu as donné la variation totale : divise-la par le nombre d'années.",
+							"label": "Variation totale"
+						},
+						{
+							"answer": "{{eval:-(r)}}",
+							"message": "Vérifie le signe : fais la production de $2027$ moins celle de $2022$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:5*(r)/6}}",
+							"message": "De $2022$ à $2027$, il y a $5$ ans d'écart, pas $6$.",
+							"label": "Six années comptées"
+						}
+					]
+				}
+			],
+			"statement": "Une usine produisait ${{eval:a}}$ tonnes de papier en 2022 et ${{eval:a+5*r}}$ tonnes en 2027. Sa production a varié chaque année de la même quantité.\n\nDe combien de tonnes a-t-elle varié chaque année (nombre négatif pour une baisse) ?\n\n$?$ tonnes par an",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "800..1500"
+				},
+				{
+					"name": "r",
+					"expression": "5..40;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La production varie chaque année de la même quantité $r$ : c'est une suite arithmétique de raison $r$.",
+					"De 2022 à 2027, il y a $5$ ans : ${{eval:a+5*r}}={{eval:a}}+5r$, donc $5r={{eval:5*r}}$.",
+					"$$r=\\textcolor{{{color:primary.0}}}{{{eval:r}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+(k-1)*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)+(k)*(r)}}",
+							"message": "Tu as ajouté ${{r}}$ sièges une fois de trop : du rang $1$ au rang ${{k}}$, il y a ${{eval:k-1}}$ pas.",
+							"label": "Une raison de trop"
+						},
+						{
+							"answer": "{{eval:((k)-1)*(r)}}",
+							"message": "Tu as oublié les ${{a}}$ sièges du premier rang.",
+							"label": "Premier rang oublié"
+						},
+						{
+							"answer": "{{eval:(a)*(k)}}",
+							"message": "Les rangs n'ont pas tous ${{a}}$ sièges : chacun en compte ${{r}}$ de plus que le précédent.",
+							"label": "Tous les rangs égaux"
+						}
+					]
+				}
+			],
+			"statement": "Dans une salle de spectacle, le premier rang compte ${{eval:a}}$ sièges et chaque rang compte ${{eval:r}}$ sièges de plus que le précédent.\n\nCombien de sièges compte le rang numéro ${{eval:k}}$ ?\n\n$?$ sièges",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..18"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "k",
+					"expression": "10..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de sièges du rang $n$ est le terme $u_n$ d'une suite arithmétique de premier terme $u_1={{eval:a}}$ et de raison ${{eval:r}}$.",
+					"Du rang $1$ au rang ${{eval:k}}$, on ajoute ${{eval:k-1}}$ fois la raison : $u_{{{eval:k}}}=u_1+{{eval:k-1}}\\times{{eval:r}}$.",
+					"$$u_{{{eval:k}}}=\\textcolor{{{color:primary.0}}}{{{eval:a+(k-1)*r}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["680"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"description": "2030 : a + 9r",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["660"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"description": "Erreur : a + 8r",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"description": "Baisse : r = −12",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"description": "Erreur : signe oublié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-60"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"description": "Erreur : écart total",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["54"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"k": "15",
+				"r": "3"
+			},
+			"description": "Rang 15 : 12 + 14 × 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["57"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"k": "15",
+				"r": "3"
+			},
+			"description": "Erreur : 12 + 15 × 3",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : a + 8r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["660"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il te manque une année : de $2021$ à $2030$, il y a $9$ ans."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + 10r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une année de trop : de $2021$ à $2030$, il y a $9$ ans."
+			}
+		},
+		{
+			"description": "Erreur prévue : 9r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "500",
+				"r": "20"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre d'adhérents de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : 5r",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"answers": ["-60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variation totale : divise-la par le nombre d'années."
+			}
+		},
+		{
+			"description": "Erreur prévue : −r",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : fais la production de $2027$ moins celle de $2022$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 5r/6",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1000",
+				"r": "-12"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $2022$ à $2027$, il y a $5$ ans d'écart, pas $6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + kr",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "3",
+				"k": "15"
+			},
+			"answers": ["57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $3$ sièges une fois de trop : du rang $1$ au rang $15$, il y a $14$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : (k − 1)r",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "3",
+				"k": "15"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les $12$ sièges du premier rang."
+			}
+		},
+		{
+			"description": "Erreur prévue : ak",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"r": "3",
+				"k": "15"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les rangs n'ont pas tous $12$ sièges : chacun en compte $3$ de plus que le précédent."
+			}
+		}
+	]
+}

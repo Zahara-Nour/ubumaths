@@ -63,7 +63,8 @@ async function insert(table: string, row: Record<string, unknown>): Promise<void
 describe('accès élève à une fiche selon la voie de distribution', () => {
 	let worksheetId: string;
 	let exerciseId: string;
-	let assignmentId: string;
+	/** Une distribution par classe, plus une pour l'élève nommé (une classe OU des élèves). */
+	let assignmentIds: string[];
 
 	/** Un élève par voie, plus un témoin sans aucune distribution. */
 	let viaLegacy: SupabaseClient<Database>;
@@ -111,31 +112,37 @@ describe('accès élève à une fiche selon la voie de distribution', () => {
 			position: 1
 		});
 
-		// Une SEULE affectation, exactement comme l'API en crée : la jonction porte
-		// les deux classes, plus un élève nommé.
-		const { data: assignment, error: aError } = await service
-			.from('worksheet_assignments')
-			.insert({
-				worksheet_id: worksheetId,
-				...(await testAssignmentVersion(worksheetId)),
-				status: 'active',
-				created_by: teacher.id
-			})
-			.select('id')
-			.single();
-		if (aError) throw new Error(`affectation : ${aError.message}`);
-		assignmentId = assignment.id;
+		// Trois distributions, comme l'API en crée : une par classe, et une pour l'élève
+		// nommé (une distribution vise UNE classe OU des élèves choisis, ADR 0054).
+		async function distribuer(): Promise<string> {
+			const { data: assignment, error: aError } = await service
+				.from('worksheet_assignments')
+				.insert({
+					worksheet_id: worksheetId,
+					...(await testAssignmentVersion(worksheetId)),
+					status: 'active',
+					created_by: teacher.id
+				})
+				.select('id')
+				.single();
+			if (aError) throw new Error(`affectation : ${aError.message}`);
+			return assignment.id;
+		}
+		const distributionA = await distribuer();
+		const distributionB = await distribuer();
+		const distributionNominale = await distribuer();
+		assignmentIds = [distributionA, distributionB, distributionNominale];
 
 		await insert('worksheet_assignment_classes', {
-			assignment_id: assignmentId,
+			assignment_id: distributionA,
 			class_id: classA.id
 		});
 		await insert('worksheet_assignment_classes', {
-			assignment_id: assignmentId,
+			assignment_id: distributionB,
 			class_id: classB.id
 		});
 		await insert('worksheet_assignment_students', {
-			assignment_id: assignmentId,
+			assignment_id: distributionNominale,
 			student_id: sIndividual.id
 		});
 
@@ -185,14 +192,17 @@ describe('accès élève à une fiche selon la voie de distribution', () => {
 		const { error } = await service
 			.from('worksheet_assignments')
 			.update({ status: 'cancelled' })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(error).toBeNull();
 
 		expect(await canRead(viaLegacy)).toBe(false);
 		expect(await canRead(viaJunction)).toBe(false);
 		expect(await canRead(viaIndividual)).toBe(false);
 
-		await service.from('worksheet_assignments').update({ status: 'active' }).eq('id', assignmentId);
+		await service
+			.from('worksheet_assignments')
+			.update({ status: 'active' })
+			.in('id', assignmentIds);
 	});
 
 	it('une affectation datée dans le futur reste fermée', async () => {
@@ -200,7 +210,7 @@ describe('accès élève à une fiche selon la voie de distribution', () => {
 		const { error } = await service
 			.from('worksheet_assignments')
 			.update({ available_from: tomorrow })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(error).toBeNull();
 
 		expect(await canRead(viaJunction)).toBe(false);
@@ -209,7 +219,7 @@ describe('accès élève à une fiche selon la voie de distribution', () => {
 		await service
 			.from('worksheet_assignments')
 			.update({ available_from: null })
-			.eq('id', assignmentId);
+			.in('id', assignmentIds);
 		expect(await canRead(viaJunction)).toBe(true);
 	});
 });

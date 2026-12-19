@@ -12,8 +12,8 @@ couvre:
   - 'src/lib/server/validation/{evaluations,tests,parody-evaluations,chapter-series}.ts'
   - 'src/lib/types/{evaluation,evaluation-attempt,evaluation-breakdown,duration-signals,test,skills}.ts'
   - src/lib/validation/series-type.ts
-  - 'src/lib/utils/{test-launch,test-score,duration-signals}.ts'
-verifie: 2026-12-08
+  - 'src/lib/utils/{test-launch,test-score,duration-signals,browser-fullscreen}.ts'
+verifie: 2026-12-13
 ---
 
 # Séries, contrôles, observations
@@ -25,6 +25,188 @@ verifie: 2026-12-08
 > alors « tâches d'évaluation », observables), [progression-eleve-progress.md](../archive/wip/progression-eleve-progress.md).
 > Ils décrivent l'histoire, pas le code actuel.
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+## En clair
+
+### Ce que ça fait
+
+Cette partie de l'appli fait travailler les élèves sur des **séries de questions** et note les
+**contrôles en ligne**. Elle tient aussi les **observations** de compétences et les **presques
+évaluations**. Le mot « évaluation » seul n'est plus employé : il désignait quatre choses
+différentes.
+
+**Une série** est une liste de modèles de questions : tel modèle, tant de questions, tant de
+secondes par question. Elle n'enregistre pas des questions toutes faites : à chaque lancement, les
+nombres sont tirés à neuf. Dans une même série, une question ne revient jamais deux fois, et les
+variations d'un modèle sont réparties à parts égales (10 questions sur 3 variations : 4 + 3 + 3).
+Le prof peut choisir quelles variations entrent dans la série, et en faire poser certaines « en
+QCM » : l'élève choisit alors parmi la bonne réponse et les erreurs prévues par l'auteur du modèle.
+
+Une série se joue sous **cinq formes** :
+
+| Forme                  | À quoi elle sert                                                                          | Ce qui est retenu                         |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **En classe**          | Projeter les questions une à une devant la classe, avec un chrono par question.           | Rien.                                     |
+| **Flash-cards**        | L'élève retourne chaque carte et dit lui-même s'il avait trouvé. Sans chrono.             | Chaque réponse, pour ses révisions.       |
+| **Saisie**             | L'élève tape sa réponse, la carte se retourne pour le corriger. Sans chrono.              | Chaque réponse ; points pour son Palotin. |
+| **Contrôle blanc**     | Une question à la fois, chacune chronométrée ; score sur 10. Pour préparer un contrôle.   | Chaque réponse ; points pour son Palotin. |
+| **Course aux nombres** | Toutes les questions à l'écran, un seul temps pour tout (5 min proposées) ; score sur 10. | Chaque réponse ; points pour son Palotin. |
+
+« Retenu » veut dire : pour un élève connecté, chaque réponse nourrit ses révisions (la révision
+espacée) et le suivi du prof. Un visiteur sans compte peut jouer une série : rien n'est gardé. Dans
+ces formes libres, c'est le navigateur de l'élève qui corrige.
+
+<!-- capture: /automaths/test?modeles=%255B%257B%2522templateId%2522%253A%25220e39dbfb-cd2c-4d78-b070-7bdc1d7a62cc%2522%252C%2522quantity%2522%253A10%252C%2522delay%2522%253A20%257D%255D&mode=display compte=prof zone=".series-fullscreen .max-w-2xl" -->
+
+![La page d'attente d'une série « En classe » : réglages, touches du clavier, « C'est parti ! »](images/serie-en-classe.webp)
+
+**Un contrôle** est une série donnée à des élèves et **noté sur 20 par le serveur**, jamais par le
+navigateur : la bonne réponse ne quitte pas le serveur tant que l'élève compose. Il se passe sous
+la forme Contrôle blanc ou Course aux nombres. Chaque question vaut 1 point, ½ point si la réponse
+est juste mais pas sous la forme attendue, 0 sinon. Le prof en voit ensuite les résultats, question
+par question et notion par notion, avec les erreurs des élèves regroupées.
+
+**Une observation** est une séance où le prof coche, élève par élève, ce qu'il a vu réussir
+(les **observables** d'une compétence mathématique : chercher, modéliser, représenter, raisonner,
+calculer, communiquer). Un observable est acquis après au moins 2 réussites, et plus de réussites
+que d'échecs. Le niveau de la compétence en découle (Insuffisante, Fragile, Satisfaisante, Très
+bonne maîtrise) ; il reste « Insuffisante » tant que l'élève n'a pas été observé dans 2 séances, et
+ne dépasse pas « Satisfaisante » avant 3.
+
+**Les presques évaluations** sont des PDF parodiques déposés par le prof, que tout le monde peut
+lire, même sans compte (entrée « Zygomatics » du menu du site).
+
+### Comment s'en servir
+
+**Le prof — préparer une série.** Remplir le panier (« Ma série ») depuis le catalogue des
+questions, régler le nombre de questions et la durée de chacune, puis « Enregistrer comme série ».
+On peut lui donner une notion et un type (Cours, Méthodes, Applications, Bilan…) : ils servent au
+bloc « Je vérifie que j'ai compris » d'un chapitre. Sous la durée d'une question, deux aides
+peuvent apparaître quand assez d'élèves l'ont faite :
+
+- « Durée sans doute trop courte » : plus de la moitié des élèves (5 au moins) n'ont rien répondu
+  dans le temps donné ;
+- « Durée observée : 35 s » avec un bouton « Appliquer » : le temps dans lequel 80 % des élèves ont
+  répondu. Rien ne change sans ce clic.
+
+**Le prof — « Mes séries »** (entrée « Séries » du menu) : chercher une série, filtrer par niveau,
+puis pour chacune :
+
+- **« Lancer »** : choisir la forme. En classe, une page d'attente permet de régler le plein écran,
+  la correction après chaque question, la **multivue** (2 ou 3 versions de la même question côte à
+  côte, une par rangée d'élèves), la pause à la fin du temps et le son. Pendant la série : Espace
+  met en pause, les flèches changent de question, −5 s / +5 s changent la durée des questions du
+  modèle.
+- **« Partager : lien et QR code »** : un lien vers la série, avec ou sans forme imposée. Avec une
+  forme, la case « Mêmes nombres pour tous » donne à tous ceux qui ouvrent le lien les mêmes
+  questions dans le même ordre.
+- **« Créer un contrôle »**, **« Modifier »**, **« Dupliquer »**, **« Supprimer »**. Une série
+  qu'un élève a commencée dans un contrôle est **verrouillée** : on ne peut plus la modifier, il
+  faut la dupliquer.
+
+**Le prof — un contrôle** (entrée « Contrôles en ligne », onglets « Brouillons », « Publiées »,
+« Archivées ») :
+
+1. Depuis « Mes séries », « Créer un contrôle » : choisir la forme (Contrôle blanc, ou Course aux
+   nombres avec son temps limite, 7 min par défaut), une date limite et un nombre de tentatives
+   (facultatifs), mélanger ou non l'ordre des questions ; « Suivant », puis « Enregistrer en
+   brouillon » ou « Publier ». Les cartes de cours et les questions de programme Python n'entrent
+   pas dans un contrôle (la page le dit).
+2. Un brouillon se modifie ; un contrôle publié ne se modifie plus.
+3. **« Assigner »** : des classes entières et/ou des élèves précis de ses classes. Un élève qui a
+   déjà le contrôle n'est pas compté deux fois. Les élèves reçoivent une notification. On peut aussi
+   le donner par le cahier de texte (« Ajouter au cahier de texte », puis « Le donner à la
+   classe »).
+4. **« Résultats »** : chaque élève avec sa meilleure note, ses tentatives et son statut ; la
+   moyenne, la plus basse et la plus haute des meilleures notes ; le bilan par question et par
+   notion (juste, partiel, faux, sans réponse). Une question se déplie sur ses erreurs : réponses
+   identiques regroupées avec les noms des élèves, type d'erreur reconnu (« Erreur de signe »…) ou
+   erreur prévue par l'auteur.
+5. **« Archiver »** : les élèves gardent leur note mais ne peuvent plus composer.
+   « Désarchiver » le remet parmi les publiés.
+
+<!-- capture: /dashboard/teacher/assessments/new?series=e56e750e-5101-425d-a1be-1e5e0d99e939 compte=prof zone=".container.max-w-4xl" -->
+
+![La création d'un contrôle depuis une série : forme, date limite, tentatives, ordre des questions](images/controle-nouveau.webp)
+
+**Le prof — une observation** (entrée « Observations ») : « Nouvelle observation » (nom, niveau,
+classe, date), « Créer et déclarer le périmètre », cocher les observables à observer, « Enregistrer
+le périmètre ». En séance, « Saisir en séance » : une grille élèves × observables, cocher ce qui est
+réussi, « Enregistrer la saisie ». Ce qui n'est pas coché compte comme un échec. Le prof lit ensuite
+les niveaux dans son suivi des élèves, et peut les exporter vers l'ENT (« Export des compétences »).
+
+**Le prof — le mode test.** L'interrupteur « Mode Test » en haut des pages du prof bascule entre les
+vrais élèves et les élèves de test : classes, résultats des contrôles, énigmes, paquets de
+révisions. Jamais les deux ensemble.
+
+**L'élève — un contrôle.** Il le trouve dans « Mon travail » (et tous ses contrôles sous « Tous mes
+contrôles », onglets « À faire », « Terminées », « Expirées »). Une page d'attente annonce le titre,
+la forme, le nombre de questions et la durée ; rien ne démarre avant « C'est parti ! ». À l'envoi, il
+reçoit aussitôt sa note et la correction. À savoir :
+
+- une tentative compte **dès qu'elle commence**, même abandonnée ;
+- une tentative commencée se **reprend** (« Reprendre »), mêmes questions, même après la date
+  limite, sans compter une tentative de plus ; mais les réponses déjà tapées sont perdues ;
+- en Course aux nombres, le temps continue de courir pendant qu'il est parti ; une copie envoyée
+  plus de 30 s après la fin vaut 0.
+
+**L'élève — en entraînement** : il joue les séries données par le prof (lien, QR code, chapitre de
+son cours) ou celles du travail libre. Flash-cards et Saisie offrent un « Coup de pouce » quand la
+question a un indice. Sa page de compétence lui montre son niveau, les observables validés et ce
+qui manque pour le niveau suivant.
+
+**Le prof — les presques évaluations** : page « Les presques évaluations » de son espace, « Ajouter
+une parodie d'évaluation » (PDF de 10 Mo au plus, titre, niveaux, thèmes) ; il modifie et supprime
+les siennes.
+
+### Les décisions et pourquoi
+
+- **Séries libres corrigées par le navigateur** (2026-09-28, ADR 0001) : leurs résultats sont un
+  outil pour l'élève, jamais une note ; s'il fallait noter, il faudrait corriger sur le serveur.
+- **Contrôle corrigé par le serveur** (2026-09-30, ADR 0015) : dès qu'il y a une note, la bonne
+  réponse ne doit jamais arriver dans le navigateur de l'élève ; tout verdict envoyé par le
+  navigateur est ignoré.
+- **Une série enregistre des modèles, pas des questions** (2026-11-04, ADR 0035) : chaque passage
+  donne de nouveaux nombres ; les anciennes séries par « catégorie » ont été converties.
+- **Les questions d'une tentative sont figées à son démarrage** : un modèle modifié ensuite ne change
+  ni la reprise ni la correction d'une copie.
+- **Barème et tentatives** (2026-09-30) : 1, ½ ou 0 point par question, note sur 20 au demi-point ;
+  une tentative compte dès son démarrage ; s'il y en a plusieurs, la **meilleure** note compte ; une
+  tentative commencée avant la date limite peut finir après ; on reprend la même tentative, sans les
+  réponses déjà tapées.
+- **Série verrouillée** dès qu'un élève a commencé un contrôle qui l'utilise ; pour la changer, on
+  la duplique. C'est la base de données qui tient le verrou, pas seulement l'écran.
+- **Pas de cartes de cours dans une forme qui note** (contrôle, Contrôle blanc, Course ; précisé le
+  2026-11-09) : une carte de cours ne se corrige pas.
+- **Les compétences seulement** : le suivi par « capacités » (famille A) a été abandonné (ADR 0008).
+- **Mode test** : un prof ne voit jamais vrais élèves et élèves de test mélangés.
+- **Assigner à des élèves précis** et **archiver** un contrôle (décidés le 2026-11-24, faits le
+  2026-12-05).
+- **Une réponse perdue par une coupure réseau n'est pas renvoyée** (2026-11-11) : elle a pu être
+  enregistrée quand même, et l'envoyer deux fois compterait deux révisions ; mieux vaut en perdre une.
+- **Course aux nombres : 5 min proposées en entraînement, 7 min pour un contrôle** : voulu.
+
+### Ce qu'on pourrait améliorer
+
+- La page de dépôt des presques évaluations n'a **aucun lien** dans le menu du prof : on n'y arrive
+  qu'en tapant son adresse.
+- Le prof n'a pas de bouton pour **essayer son contrôle comme un élève** ; il peut lancer la série
+  en Contrôle blanc depuis « Mes séries ».
+- **Supprimer une assignation** se confirme par la fenêtre du navigateur, pas par une fenêtre de
+  l'appli.
+- Quelques libellés à reprendre : onglets « Publiées » / « Archivées » au féminin alors que la carte
+  dit « Archivé » ; majuscules en trop (« Assignations Actuelles », « Détails des Résultats »,
+  « En Attente ») ; « Étudiants » dans l'interrupteur du mode test, là où le reste dit « élèves ».
+- Un élève **nommé** dans un contrôle le garde s'il quitte sa classe : le prof doit retirer
+  l'assignation à la main.
+- Les élèves **sans classe** ne peuvent pas recevoir de contrôle.
+- La marque « Durée sans doute trop courte » ne se calcule pas pour une **Course aux nombres** (un
+  seul chrono pour tout), ni pour un modèle présent deux fois avec deux durées différentes.
+- Deux « Ajouter au cahier de texte » lancés en même temps sur la même séance : l'un des deux peut
+  disparaître sans message.
+- La page « Nouveau contrôle » écrit le niveau de la série en code (« T_SPE ») au lieu de son nom.
+- La fenêtre de choix de la forme dépasse un écran bas (elle défile).
+- Ni le dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
 
 ## À quoi ça sert
 
@@ -50,26 +232,26 @@ par les séances dans [srs.md](srs.md).
 
 ## Carte du code
 
-| Fichier                                           | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/types/test.ts`                           | `TestMode` (`display` en classe, `flash`, `typing` saisie, `interactive` contrôle blanc, `course`), `ClassroomItem`, `TestResult`.                                                                                                                                                                                                                                                                                                                   |
-| `src/lib/utils/test-launch.ts`                    | `resolveTestLaunch` : que faire d'une URL `/automaths/test?…` (assignation, panier, démarrage, erreur).                                                                                                                                                                                                                                                                                                                                              |
-| `src/lib/utils/test-score.ts`                     | `computeTestScore` : score sur 10 d'une séance libre, cartes de cours hors score.                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/lib/components/test/`                        | Une forme = un composant : `ClassroomSeries`, `FlashSeries`, `TypingSeries`, `TestInteractive`, `TestCourse` ; `TestResults`, `EvaluationResults`, `TestTimer`, `TestModeDialog`.                                                                                                                                                                                                                                                                    |
-| `src/lib/components/series/`                      | `SaveSeriesDialog` (panier → série), `SeriesPlacementFields` (type de série, notion, nom du groupe et partie, dans `SaveSeriesDialog` et l'éditeur de série), `SeriesLinkShare` (lien de série, avec ou sans forme ; son QR par lien court, [qr-codes.md](qr-codes.md)), `MySeriesPreview` / `MySeriesDock` (aperçu du panier dans le catalogue, [questions.md](questions.md)). À l'écran, le panier s'appelle « Ma série » (« Retour à ma série »). |
-| `src/lib/types/evaluation.ts`                     | `EvaluationForm`, bornes de la course (`COURSE_TIME_LIMIT_*`), statuts, `getStudentStatus`, `formatGrade`.                                                                                                                                                                                                                                                                                                                                           |
-| `src/lib/types/evaluation-attempt.ts`             | Ce qu'échangent navigateur et serveur : `EvaluationStartResponse`, `EvaluationSubmitResponse`, `CorrectedQuestion`.                                                                                                                                                                                                                                                                                                                                  |
-| `src/lib/server/series.ts`                        | CRUD des séries, rangement (notion, type, groupe, partie) compris, `listPlacementNames` ; traduit le verrou de la base (`SERIES_LOCKED_SQLSTATE` = `UBS01`).                                                                                                                                                                                                                                                                                         |
-| `src/lib/server/evaluations.ts`                   | Contrôles : création, réglages, statut, assignation, destinataires, résultats, statistiques.                                                                                                                                                                                                                                                                                                                                                         |
-| `src/lib/server/evaluation-breakdown.ts`          | Bilan d'un contrôle par question et par notion (`getEvaluationBreakdown`, calcul pur `computeEvaluationBreakdown`) ; types dans `src/lib/types/evaluation-breakdown.ts`.                                                                                                                                                                                                                                                                             |
-| `src/lib/server/evaluation-attempts.ts`           | `startEvaluationAttempt`, `readEvaluationOverview` (page d'attente), `submitEvaluationAttempt`, `readSubmittedCopy` (ADR 0015).                                                                                                                                                                                                                                                                                                                      |
-| `src/lib/server/grading-budget.ts`                | Budget de temps de la correction d'un envoi → [questions.md](questions.md).                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/server/chapter-series.ts`                | Série rattachée à un chapitre de « Mon cours » (forme Flash-cards, Saisie ou Contrôle blanc, sans note), avec son type et le nom de sa notion.                                                                                                                                                                                                                                                                                                       |
-| `src/lib/server/validation/evaluations.ts`        | Zod : `createSeriesSchema`, `evaluationSettingsSchema`, `submitAttemptSchema`, `assignEvaluationSchema`, `assignTargetsFieldSchema`…                                                                                                                                                                                                                                                                                                                 |
-| `src/lib/server/validation/tests.ts`              | `validateSaveTest` : corps de `POST /api/tests/save` (fin de série, gain du Palotin).                                                                                                                                                                                                                                                                                                                                                                |
-| `src/lib/types/skills.ts`                         | Types famille B : `MathCompetenceCode`, `SubdimensionLetter`, `SkillAttemptCode` (`plus`/`minus`), `isCompetenceObserved` ; aussi `notionLevel` (niveau d'une notion, progression élève).                                                                                                                                                                                                                                                            |
-| `src/lib/server/test-mode.ts`                     | Mode test du prof : `getTeacherTestMode` / `setTeacherTestMode`. Enregistré sur le compte (`user_preferences`) ; l'interrupteur de l'en-tête (`TestModeToggle`) reçoit cette valeur du layout du tableau de bord, jamais du navigateur.                                                                                                                                                                                                              |
-| `src/lib/server/validation/parody-evaluations.ts` | Zod du dépôt de presques évaluations (PDF ≤ 10 Mo, `MAX_FILE_SIZE_BYTES`).                                                                                                                                                                                                                                                                                                                                                                           |
+| Fichier                                           | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/types/test.ts`                           | `TestMode` (`display` en classe, `flash`, `typing` saisie, `interactive` contrôle blanc, `course`), `ClassroomItem`, `TestResult`.                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/utils/test-launch.ts`                    | `resolveTestLaunch` : que faire d'une URL `/automaths/test?…` (assignation, panier, démarrage, erreur).                                                                                                                                                                                                                                                                                                                                                                                 |
+| `src/lib/utils/test-score.ts`                     | `computeTestScore` : score sur 10 d'une séance libre, cartes de cours hors score.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `src/lib/components/test/`                        | Une forme = un composant : `ClassroomSeries`, `FlashSeries`, `TypingSeries`, `TestInteractive`, `TestCourse` ; `TestResults`, `EvaluationResults`, `TestTimer`, `TestModeDialog` (sa carte « Grand Prix », prop `onGrandPrix`, n'apparaît que pour le prof, sur « Mes séries » et dans le panier, comme la carte « Bataille contre le Czar », prop `onCzar` ; `classGameDisabledReason` les rend indisponibles : [grand-prix.md](grand-prix.md), [bataille-czar.md](bataille-czar.md)). |
+| `src/lib/components/series/`                      | `SaveSeriesDialog` (panier → série), `SeriesPlacementFields` (type de série, notion, nom du groupe et partie, dans `SaveSeriesDialog` et l'éditeur de série), `SeriesLinkShare` (lien de série, avec ou sans forme ; son QR par lien court, [qr-codes.md](qr-codes.md)), `MySeriesPreview` / `MySeriesDock` (aperçu du panier dans le catalogue, [questions.md](questions.md)). À l'écran, le panier s'appelle « Ma série » (« Retour à ma série »).                                    |
+| `src/lib/types/evaluation.ts`                     | `EvaluationForm`, bornes de la course (`COURSE_TIME_LIMIT_*`), statuts, `getStudentStatus`, `formatGrade`.                                                                                                                                                                                                                                                                                                                                                                              |
+| `src/lib/types/evaluation-attempt.ts`             | Ce qu'échangent navigateur et serveur : `EvaluationStartResponse`, `EvaluationSubmitResponse`, `CorrectedQuestion`.                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/server/series.ts`                        | CRUD des séries, rangement (notion, type, groupe, partie) compris, `listPlacementNames` ; traduit le verrou de la base (`SERIES_LOCKED_SQLSTATE` = `UBS01`).                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/server/evaluations.ts`                   | Contrôles : création, réglages, statut, assignation, destinataires, résultats, statistiques.                                                                                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/server/evaluation-breakdown.ts`          | Bilan d'un contrôle par question et par notion (`getEvaluationBreakdown`, calcul pur `computeEvaluationBreakdown`) ; types dans `src/lib/types/evaluation-breakdown.ts`.                                                                                                                                                                                                                                                                                                                |
+| `src/lib/server/evaluation-attempts.ts`           | `startEvaluationAttempt`, `readEvaluationOverview` (page d'attente), `submitEvaluationAttempt`, `readSubmittedCopy` (ADR 0015).                                                                                                                                                                                                                                                                                                                                                         |
+| `src/lib/server/grading-budget.ts`                | Budget de temps de la correction d'un envoi → [questions.md](questions.md).                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/chapter-series.ts`                | Série rattachée à un chapitre de « Mon cours » (forme Flash-cards, Saisie ou Contrôle blanc, sans note), avec son type et le nom de sa notion.                                                                                                                                                                                                                                                                                                                                          |
+| `src/lib/server/validation/evaluations.ts`        | Zod : `createSeriesSchema`, `evaluationSettingsSchema`, `submitAttemptSchema`, `assignEvaluationSchema`, `assignTargetsFieldSchema`…                                                                                                                                                                                                                                                                                                                                                    |
+| `src/lib/server/validation/tests.ts`              | `validateSaveTest` : corps de `POST /api/tests/save` (fin de série, gain du Palotin).                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/lib/types/skills.ts`                         | Types famille B : `MathCompetenceCode`, `SubdimensionLetter`, `SkillAttemptCode` (`plus`/`minus`), `isCompetenceObserved` ; aussi `notionLevel` (niveau d'une notion, progression élève).                                                                                                                                                                                                                                                                                               |
+| `src/lib/server/test-mode.ts`                     | Mode test du prof : `getTeacherTestMode` / `setTeacherTestMode`. Enregistré sur le compte (`user_preferences`) ; l'interrupteur de l'en-tête (`TestModeToggle`) reçoit cette valeur du layout du tableau de bord, jamais du navigateur.                                                                                                                                                                                                                                                 |
+| `src/lib/server/validation/parody-evaluations.ts` | Zod du dépôt de presques évaluations (PDF ≤ 10 Mo, `MAX_FILE_SIZE_BYTES`).                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 Hors sujet mais rangés ici par la couverture : `src/lib/types/grades.ts`, `src/lib/utils/grades.ts` et
 `src/lib/server/validation/grades.ts` décrivent les **niveaux scolaires** (`GradeCode` : `6`, `1_SPE`…),
@@ -77,23 +259,23 @@ pas des notes.
 
 ### Routes
 
-| Route                                                                                  | Qui           | Quoi                                                                                                                                                                                                       |
-| -------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/automaths/test` (couverte par [questions.md](questions.md))                          | tous          | Page unique qui joue toutes les formes, libres ou contrôle.                                                                                                                                                |
-| `POST /api/series`                                                                     | prof, admin   | Enregistrer le panier comme série. Liste et édition : `/dashboard/teacher/series`.                                                                                                                         |
-| `GET /api/series/duration-signals?templates=<uuid,…>`                                  | prof, admin   | `{ signals, observed }` : durées sans doute trop courtes et durées observées des modèles du panier (1 à 100 UUID, Zod) ; des comptes, aucun nom.                                                           |
-| `POST /api/tests/save`                                                                 | connecté      | Fin d'une série **libre** : gain du Palotin seulement, rien d'écrit. Refuse un contrôle.                                                                                                                   |
-| `/dashboard/teacher/assessments` (+ `new`, `[id]/edit`, `[id]/assign`, `[id]/results`) | prof, admin   | Créer depuis une série, régler (brouillon seulement), publier, assigner (classes et/ou élèves), archiver / désarchiver, résultats.                                                                         |
-| `/dashboard/student/assessments` (+ `[id]/results`)                                    | élève         | Ses contrôles ; ses tentatives (`[id]` = identifiant de l'**assignation**). S'ouvre depuis « Mon travail » (« Tous mes contrôles »), y revient (`BackLink`).                                               |
-| `GET /api/evaluations/assignments/[id]`                                                | élève, prof   | Page d'attente, lecture seule : titre, forme, questions, durée, reprise ; mêmes refus que `start`. 30 appels/min.                                                                                          |
-| `POST /api/evaluations/assignments/[id]/start`                                         | élève, prof   | Démarrer / reprendre (élève) ou aperçu (propriétaire, admin). 20 appels/min.                                                                                                                               |
-| `POST /api/evaluations/attempts/[id]/submit`                                           | élève         | Envoyer la copie, recevoir la note et la correction. 10 appels/min.                                                                                                                                        |
-| `/dashboard/teacher/evaluation-tasks` (+ `new`, `[id]`, `[id]/saisie`)                 | prof          | Observations famille B : périmètre, saisie en séance.                                                                                                                                                      |
-| `/dashboard/student/competences/[code]`                                                | élève         | Détail d'une compétence mathématique (la liste redirige vers `progression`).                                                                                                                               |
-| `/presques-evaluations` · `/dashboard/teacher/presques-evaluations`                    | public · prof | Lecture publique · dépôt, édition, suppression.                                                                                                                                                            |
-| `POST /api/test-mode`                                                                  | prof          | Basculer le mode test.                                                                                                                                                                                     |
-| `/dashboard/student/work`                                                              | élève         | Boîte « travail à faire » (`getStudentWorkInbox`, quatre systèmes d'assignation) ; seule entrée vers les listes complètes des fiches et des contrôles ; écran vide : un seul bouton, les exercices Python. |
-| `/dashboard/student/reports`, `GET /api/student/reports`                               | élève         | Ses signalements d'erreur de fiche (RPC `get_my_error_reports`) ; numéro de l'exercice dans sa copie, `null` si la fiche lui est illisible ([fiches-et-pdf.md](fiches-et-pdf.md)).                         |
+| Route                                                                                  | Qui           | Quoi                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/automaths/test` (couverte par [questions.md](questions.md))                          | tous          | Page unique qui joue toutes les formes, libres ou contrôle.                                                                                                                                                                                                            |
+| `POST /api/series`                                                                     | prof, admin   | Enregistrer le panier comme série. Liste et édition : `/dashboard/teacher/series`.                                                                                                                                                                                     |
+| `GET /api/series/duration-signals?templates=<uuid,…>`                                  | prof, admin   | `{ signals, observed }` : durées sans doute trop courtes et durées observées des modèles du panier (1 à 100 UUID, Zod) ; des comptes, aucun nom.                                                                                                                       |
+| `POST /api/tests/save`                                                                 | connecté      | Fin d'une série **libre** : gain du Palotin seulement, rien d'écrit. Refuse un contrôle.                                                                                                                                                                               |
+| `/dashboard/teacher/assessments` (+ `new`, `[id]/edit`, `[id]/assign`, `[id]/results`) | prof, admin   | Créer depuis une série, régler (brouillon seulement), publier, assigner (classes et/ou élèves), archiver / désarchiver, résultats.                                                                                                                                     |
+| `/dashboard/student/assessments` (+ `[id]/results`)                                    | élève         | Ses contrôles ; ses tentatives (`[id]` = identifiant de l'**assignation**). S'ouvre depuis « Mon travail » (« Tous mes contrôles »), y revient (`BackLink`).                                                                                                           |
+| `GET /api/evaluations/assignments/[id]`                                                | élève, prof   | Page d'attente, lecture seule : titre, forme, questions, durée, reprise ; mêmes refus que `start`. 30 appels/min.                                                                                                                                                      |
+| `POST /api/evaluations/assignments/[id]/start`                                         | élève, prof   | Démarrer / reprendre (élève) ou aperçu (propriétaire, admin). 20 appels/min.                                                                                                                                                                                           |
+| `POST /api/evaluations/attempts/[id]/submit`                                           | élève         | Envoyer la copie, recevoir la note et la correction. 10 appels/min.                                                                                                                                                                                                    |
+| `/dashboard/teacher/evaluation-tasks` (+ `new`, `[id]`, `[id]/saisie`)                 | prof          | Observations famille B : périmètre, saisie en séance.                                                                                                                                                                                                                  |
+| `/dashboard/student/competences/[code]`                                                | élève         | Détail d'une compétence mathématique (la liste redirige vers `progression`).                                                                                                                                                                                           |
+| `/presques-evaluations` · `/dashboard/teacher/presques-evaluations`                    | public · prof | Lecture publique · dépôt, édition, suppression.                                                                                                                                                                                                                        |
+| `POST /api/test-mode`                                                                  | prof          | Basculer le mode test.                                                                                                                                                                                                                                                 |
+| `/dashboard/student/work`                                                              | élève         | Boîte « travail à faire » (`getStudentWorkInbox`, quatre systèmes d'assignation), avec l'encadré « Aujourd'hui » en tête (`getStudentToday`) ; seule entrée vers les listes complètes des fiches et des contrôles ; écran vide : un seul bouton, les exercices Python. |
+| `/dashboard/student/reports`, `GET /api/student/reports`                               | élève         | Ses signalements d'erreur de fiche (RPC `get_my_error_reports`) ; numéro de l'exercice dans sa copie, `null` si la fiche lui est illisible ([fiches-et-pdf.md](fiches-et-pdf.md)).                                                                                     |
 
 ## Les formes d'une série
 
@@ -175,6 +357,20 @@ chantier `automaths-arbre`.
 | Contrôle blanc (`interactive`) | `TestInteractive` | **non**             | Par question ; à 0, ce qui est saisi est validé, rien = faux ; pas de chrono global                             | Navigateur (ADR 0001), score sur 10 (`computeTestScore`)                                                        | Trace `auto` par question, SRS, XP en fin |
 | Course aux nombres (`course`)  | `TestCourse`      | **non**             | Global, toutes les questions à l'écran ; 1 à 60 min (5 min proposées)                                           | Navigateur, score sur 10                                                                                        | Comme le Contrôle blanc                   |
 
+**Plein écran** (chantier `panier-test-ux`, décision 3) : la page `test` pose, pour toutes les formes
+(contrôle compris), un calque fixe par-dessus l'en-tête et le menu du site (`.series-fullscreen`,
+z-index 50 comme l'Atelier en plein écran ; la série défile dedans, marges de l'encoche respectées).
+Le plein écran du navigateur (`src/lib/utils/browser-fullscreen.ts`) n'est demandé que dans un clic :
+« Commencer » du panier (toutes les formes sauf En classe, qui a le sien), « C'est parti ! » du
+Contrôle blanc, de la Course et d'un contrôle ; quitter la page en sort. Un lien ouvert directement
+n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. Les cases de réponse
+sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
+[questions.md](questions.md)). L'en-tête étant couvert, chaque forme offre son propre bouton
+« Lecture facilitée » (`EasyReadingToggle`) à côté de « Quitter », écran de lancement compris
+(écart E103). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
+carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+_Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
+
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
 « Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice
 ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » pour la révision espacée
@@ -182,6 +378,8 @@ ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » po
 nombres ni en contrôle.
 
 **En classe : page d'attente et réglages** (chantier `diaporama-reglages`). La forme s'ouvre sur une page d'attente (`SeriesStartScreen`, cadre commun prévu pour les autres formes) : résumé (« 10 questions · environ 4 min »), réglages, indications clavier, bouton « C'est parti ! » (geste qui débloque le son et le plein écran). Les réglages (`classroomSettings`, gardés dans le navigateur sous `classroomSettings`, rien en base) se changent aussi pendant la série (⚙, diaporama en pause tant que le panneau est ouvert) : plein écran au lancement (allumé par défaut), correction après chaque question (verso de la carte, 5 à 60 s, 10 s par défaut ; une diapositive de correction suit chaque question, cartes de cours comprises), pause à la fin du temps (`holdOnExpire` du Deck : Espace passe à la suite), son entre deux questions (`src/lib/utils/chime.ts`, Web Audio, pas pour une correction). Changer la correction en cours de route remonte le Deck sur la question affichée. Pièges : un `onkeydown` Svelte est délégué à la racine, donc pour arrêter une touche avant le `Deck` (panneau ⚙ ouvert), il faut un écouteur natif (action `settingsPanel`) ; `Slide` prend son index par ordre de montage (`claimNextH`), donc changer la liste des diapositives oblige à remonter le `Deck`.
+
+**En classe : multivue** (chantier `multivue`, idée 2 du chantier `inspiration`, phase 0 validée le 2026-12-10). Réglage « Multivue : 1 / 2 / 3 » (`views` de `classroomSettings`, 1 par défaut) : chaque diapositive montre 2 ou 3 cases côte à côte, lettres A / B / C en tête (pas la couleur seule), la même question avec d'autres nombres, une version par rangée d'élèves. La page tire d'avance deux autres versions de chaque question en forme En classe (`otherViews` de `buildSeriesItems`, `drawOtherViews` de `src/lib/questions/series-views.ts` : même modèle, même variation, jamais un doublon, graines tirées de celle de la question A, donc « Mêmes nombres pour tous » redonne aussi B et C) ; le réglage change donc pendant la série sans retirage ni remontage du `Deck` (même nombre de diapositives). Question sans assez de versions (carte de cours, question sans tirage, modèle presque vide) : une seule fois, pleine largeur, sans lettre (= pour toute la classe). La correction après chaque question est coupée de la même façon ; grilles de fin : une ligne par question, ses versions côte à côte. Texte des cases : `--font-scale` 1,6 (2 vues) ou 1,3 (3 vues), au lieu de 2.
 
 **Contrôle blanc et Course aux nombres : page d'attente** (même chantier, PR 2a). En entraînement libre, ces deux formes s'ouvrent aussi sur `SeriesStartScreen`, sans réglages ni indications : « 10 questions · environ 4 min » (somme des chronos, Contrôle blanc) ou « 20 questions · 5 min » (temps imparti exact, Course aux nombres ; il reste choisi dans la fenêtre de choix de la forme ou porté par le lien). Rien ne démarre avant « C'est parti ! » : chrono, durée tracée et temps passé partent du clic (le composant prévient la page par `onStart`, qui y remet `startTime` : la durée de série envoyée à `/api/tests/save` part aussi du clic). « Recommencer » ramène à la page d'attente (composant remonté, ou remise à zéro sur place pour une course sans `onRestart`). Résumé : `src/lib/components/test/series-summary.ts`, commun aux trois formes. Contrôle assigné (PR 2b) : la page `automaths/test` lit d'abord `GET /api/evaluations/assignments/[id]` (lecture seule, aucune séance créée) et affiche `SeriesStartScreen` : titre du contrôle, puis « Course aux nombres · 15 questions · 10 min » ou « Contrôle blanc · 10 questions · environ 4 min » (`evaluationSummary`) ; tentative déjà commencée → « Tu reprends ton contrôle : il te reste 6 min » (Course) ou « … : 10 questions, réponses à retaper » (Contrôle blanc), bouton « Reprendre ». Un refus (date limite, tentatives épuisées, non destinataire) s'affiche dès cette page. Le clic seul appelle `POST …/start` (bouton désactivé pendant l'appel : pas de double démarrage ; un échec revient à la page d'attente avec un message, le bouton réessaie) ; le chrono d'une Course part donc du clic. Les composants `TestInteractive` / `TestCourse` n'ont pas de page d'attente en contrôle. Flash-cards et Saisie, sans chrono : pas de page d'attente.
 
@@ -210,7 +408,9 @@ Pas de confirmation en Contrôle blanc libre ni dans l'aperçu du prof. « En cl
 en contrôle) quittent vers le panier. Les boutons de l'écran de fin gardent `onBack`. Une série lancée par le
 **travail libre** (`?depuis=travail-libre`, chantier `travail-libre`) : Saisie, Flash-cards et Contrôle blanc
 quittent vers `/automaths`, et le bouton de fin dit « Choisir un autre thème » au lieu de « Retour à ma série »
-(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`).
+(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`). Une série lancée depuis **« Mes séries »**
+du prof (`?depuis=series`, chantier `series-tuiles`) : toutes les formes, « En classe » et Course aux nombres
+comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « Retour à mes séries ».
 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
@@ -218,7 +418,9 @@ sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesT
 (voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi » du premier tour
 (lieu `flash_cards`, « Revoir » n'écrit rien). Saisie (PR 5) : à « Valider » du premier tour (lieu
 `typing`, réponse et verdict par case, **aucune durée** : N11) ; carte de cours au clic « Réussi / Pas
-réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien. La
+réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien.
+Visiteur non connecté (rien n'est enregistré) : la carte de cours retournée n'offre qu'un bouton
+« Suivante », et elle ne revient pas dans « Revoir » (décision de David du 2026-12-15). La
 carte ne se retourne qu'après « Valider » (`FlashCard` `flipOnSubmit`, `flippable` faux avant) : valider
 à vide montre la réponse. `FlashCard` n'envoie plus de trace elle-même. Contrôle blanc : à « Valider » ou au chrono écoulé
 (lieu `mock_test`, durée de réponse depuis l'affichage, plafonnée à la durée de la question, fin
@@ -291,6 +493,17 @@ classes, une pour les élèves nommés. Les élèves sans classe ne sont pas pro
 d'insertion exige une inscription). Un élève **nommé** qui quitte ensuite sa classe garde le contrôle
 (l'assignation le nomme, elle ne passe pas par la classe), publié comme archivé ; le prof retire
 l'assignation s'il ne doit plus l'avoir.
+
+**Cahier de texte** (mon-travail PR 6, ADR 0053) : un contrôle se cite dans une séance par
+`[[assessment:<id de l'évaluation>|titre]]`. Le bouton « Ajouter au cahier de texte » de sa carte
+(`EvaluationCard`, contrôle **publié** seulement) écrit la ligne (séance, échéance, « Le donner à la
+classe » : `assignEvaluation` en dernier, tout ou rien) ; l'éditeur de séance propose « Le donner à
+la classe » sous la ligne d'un contrôle publié pas encore donné (`give-assessment`, idempotent, prévient
+les élèves comme `[id]/assign`). Un contrôle donné à la classe **reste** dans « Mon travail » ; la ligne
+qui ne fait que le citer n'y a pas de carte à part, sauf si le contrôle n'a pas de date limite (la ligne
+garde alors sa carte et sa date). **Unicité** (`20261213203607`) : un contrôle ne se donne qu'une fois à
+une classe et qu'une fois à un élève (index uniques partiels) ; un doublon → `assignEvaluation` lève 409
+« déjà donné », que « Le donner à la classe » et le raccourci lisent comme « déjà donné ». Détail : [cours-et-chapitres.md](cours-et-chapitres.md).
 
 **Archiver** (D22, 2026-12-05) : bouton « Archiver » sur un contrôle **publié** seulement
 (`setEvaluationStatus(…, 'archived', 'published')`), « Désarchiver » le remet parmi les publiés ;
@@ -366,6 +579,8 @@ d'attente).
    écoulé → la durée allouée) **déclarées par la page** (`endReason`, `timeSpent`, envoyés même pour
    une question vide) ; fin absente (laissée par « Terminer », ancien onglet) → ni durée ni fin. Ni
    graine (D18), ni réponse ni verdict par case (dans `test_answers`). Copie en retard : aucune trace.
+   Le type commun `ServerTraceColumns` sert aussi au Grand Prix (lieu `grand_prix`) et à la Bataille
+   contre le Czar (lieu `czar`), sans durée.
 
 `EvaluationResults` affiche la réponse telle quelle : rien n'est recalculé dans le navigateur.
 
@@ -459,7 +674,9 @@ tirage comptant, **durées allouées confondues** :
 `evaluation-question-errors.ts`, route `…/assessments/[id]/results/question-errors?template=<uuid>`) :
 chaque ligne « par question » du bilan se déplie ; les erreurs sont lues au premier dépliage. Le panneau est `QuestionErrorsPanel.svelte`, partagé avec l'onglet « Erreurs » du widget E de
 l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi les traces de séries
-(verdict par case fourni : `computeQuestionErrors` ne recalcule que les réponses sans verdict).
+(verdict par case fourni : `computeQuestionErrors` ne recalcule que les réponses sans verdict). En mode
+projection de l'analytique, le panneau reçoit `hideNames` : chaque groupe dit combien d'élèves ont
+répondu ainsi, sans les nommer.
 
 - **Mêmes copies que le bilan** (`bestCopies`, copies avec réponses tous modèles confondus), mêmes gardes
   que la page (rôle, auteur du contrôle, mode test), client du prof sous la RLS existante.
@@ -475,7 +692,9 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
 - **Types d'erreur** (chantier `type-erreur`, PR 2 ; `answerErrorKinds` dans
   `src/lib/questions/error-kinds.ts`, moteur `guessErrorKind` de mathAST) : chaque case **fausse** d'un
   groupe porte son type quand il est reconnu (erreur de signe, puissance de 10 avec son facteur, inverse,
-  double, moitié, carré oublié, carré en trop), étiquette sous la liste des noms (« Case 2 : … » sur une
+  double, moitié, carré oublié, carré en trop ; sur une expression, moteur `guessExpressionErrorKind`,
+  chantier `erreurs-expressions` : terme oublié, signe d'un terme, signe dans une parenthèse, nombre en
+  facteur, exposant, quotient renversé, et la réponse opposée qui compte avec « Erreur de signe »), étiquette sous la liste des noms (« Case 2 : … » sur une
   question à plusieurs cases). La question compte les cases fausses par type, chaque élève d'un groupe
   compté une fois, d'un énoncé tiré à l'autre : « Types d'erreur : Erreur de signe : 4 · Non reconnue : 6 »,
   ligne montrée seulement si un type au moins est reconnu. Pas de type : mauvaise forme (bonne valeur),
@@ -499,6 +718,17 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
   compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
   les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
   comme dans la remarque de l'élève (`remarkSegments`).
+- **Lecture des erreurs par l'admin, hors du site** (chantier `erreurs-expressions`, lot 1) :
+  `pnpm tsx scripts/erreurs-expressions/lire-erreurs-des-traces.ts --out <fichier.json> [--expressions]`,
+  en lecture seule, écrit par modèle les cases fausses des séries ratées (`skill_attempts`, énoncé
+  rejoué de la graine, verdict par case stocké) et des réponses fausses de contrôle (`test_answers`,
+  énoncé figé, verdict recalculé) : attendu du tirage, réponse tapée, mois, type déjà reconnu. Aucun
+  identifiant d'élève, de trace ni de copie n'est lu. Illisibles : trace sans graine, en QCM ou
+  antérieure à la modification du modèle ; ancienne réponse de série libre, dont l'énoncé stocké n'a
+  pas ses cases. Une trace ne garde que juste ou faux par case : une mauvaise forme y compte fausse.
+  En contrôle, seules les cases au statut « faux » comptent, et toute réponse tapée est lue (copie
+  refaite ou non comptée au bilan comprise : un relevé d'erreurs, pas une note).
+  Le fichier porte des réponses d'élèves : le script refuse un `--out` dans le dépôt.
 
 ## Les observations (compétences, famille B)
 

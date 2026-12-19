@@ -11,8 +11,8 @@
  * - Fail-open on database errors (prevents DoS from DB issues)
  *
  * CONFIGURATION:
- * - Login attempts: 5 per 15 minutes per IP
- * - Login attempts: 3 per 15 minutes per email (stricter)
+ * - Login attempts: 100 per 15 minutes per IP (shared school networks)
+ * - Login attempts: 3 per 15 minutes per email (stricter), reset on success
  * - Signup attempts: 3 per hour per IP
  * - OAuth attempts: 100 per 15 minutes per IP (high limit for shared school networks)
  * - Chatbot requests: 5 per 15 minutes per user
@@ -55,14 +55,16 @@ const logger = createServerLogger('rateLimiter');
  * - Critical fix for timeout issues (was creating client per request)
  *
  * **Why Service Role?**
- * - The `rate_limits` table has RLS enabled with policies that allow all operations
- * - However, the table grants are restricted to `service_role` only
+ * - The `rate_limits` table has RLS enabled; its policies are `TO service_role` only
+ *   and anon/authenticated have no grant (20260902095000_security_rate_limits_table.sql)
  * - Using the anon client (from `locals.supabase`) causes permission errors
  * - Service role bypasses RLS and has full table access
  *
  * **Security**:
  * - Rate limiting is a server-side system operation (not user-initiated)
- * - No user data or PII is stored in rate_limits table (only counters)
+ * - rate_limits keys contain personal data: IP addresses and emails
+ *   (e.g. `ratelimit:login:ip:<ip>`, `ratelimit:login:email:<email>`), next to a counter
+ *   and an expiry date
  * - Table is never exposed to client-side code
  *
  * **Performance**:
@@ -302,16 +304,22 @@ function maskKey(key: string): string {
 // PUBLIC API
 // ============================================================================
 
+/** Connexions par IP et par 15 minutes : une classe entière se connecte depuis le réseau de l'établissement. */
+export const LOGIN_IP_LIMIT = 100;
+
 /**
  * Check login rate limit by IP address
  *
  * Prevents brute force attacks by limiting login attempts from a single IP address.
  * This is the first line of defense - checked before email-based rate limiting.
  *
- * **Rate Limit**: 5 attempts per 15 minutes per IP
+ * **Rate Limit**: 100 attempts per 15 minutes per IP
  *
  * **Security Considerations**:
- * - Shared IPs (schools, offices): Multiple users behind NAT may hit this limit
+ * - Shared IPs (schools, offices): a whole class, its teacher and the class next door log in
+ *   from ONE school IP. The former cap (5) locked out a teacher in front of a class
+ *   (2026-12-11). 100 lets two classes through; guessing a password stays bounded by the
+ *   per-email limit (3 per 15 min, {@link checkLoginRateLimitByEmail}).
  * - VPN/Proxy: Attackers can bypass by rotating IPs, hence email-based limit is also used
  * - Fail-open: If database is unavailable, allows requests (prevents DoS)
  *
@@ -357,7 +365,7 @@ export async function checkLoginRateLimitByIP(ip: string): Promise<RateLimitResu
 	const key = `ratelimit:login:ip:${ip}`;
 	const result = await checkRateLimitWithMessage(
 		key,
-		5,
+		LOGIN_IP_LIMIT,
 		900, // 15 minutes
 		'Trop de tentatives de connexion. Réessayer dans 15 minutes.'
 	);
@@ -450,9 +458,32 @@ export async function checkLoginRateLimitByEmail(email: string): Promise<RateLim
 }
 
 /**
+ * Remet à zéro le compteur de connexion d'une adresse, après une connexion réussie.
+ *
+ * Ainsi seuls les échecs CONSÉCUTIFS comptent : un élève qui se connecte plusieurs fois sans
+ * se tromper n'est jamais bloqué (2026-12-11 : des élèves l'étaient au 4e essai en 15 min).
+ * Trois échecs de suite bloquent toujours l'adresse 15 min. Le compteur par IP n'est pas
+ * touché. Ne lève jamais : la connexion a déjà réussi, une panne ne doit pas la faire échouer.
+ */
+export async function clearLoginRateLimitByEmail(email: string): Promise<void> {
+	if (!email) return;
+	const key = `ratelimit:login:email:${email.toLowerCase().trim()}`;
+	try {
+		const { error } = await getServiceRoleClient()
+			.from('rate_limits')
+			.delete()
+			.eq('key', key)
+			.select('key');
+		if (error) logger.error('Login rate limit reset failed', { email: maskKey(key) });
+	} catch (error) {
+		logger.error('Login rate limit reset error:', error);
+	}
+}
+
+/**
  * Check admin-elevation rate limit by IP address
  *
- * Mirrors {@link checkLoginRateLimitByIP} (same 5 / 15 min threshold) but uses a
+ * Mirrors {@link checkLoginRateLimitByIP} (threshold kept at 5 / 15 min) but uses a
  * DISTINCT bucket (`ratelimit:elevate:ip:*`) so that failed admin-elevation
  * attempts never consume the `/auth/login` budget. Sharing the login bucket
  * would let a fat-fingered admin password lock the admin out of the real login
@@ -532,6 +563,9 @@ export async function checkElevationRateLimitByEmail(email: string): Promise<Rat
 	return result;
 }
 
+/** Inscriptions permises par adresse IP et par heure (classe de 35 élèves et ses essais ratés). */
+export const SIGNUP_IP_LIMIT = 100;
+
 /**
  * Check signup rate limit by IP address
  *
@@ -583,12 +617,13 @@ export async function checkSignupRateLimitByIP(ip: string): Promise<RateLimitRes
 	}
 
 	const key = `ratelimit:signup:${ip}`;
-	// A whole class typically self-registers together from ONE shared school IP, so the
-	// per-IP cap is generous (a class-sized burst). Abuse is bounded further by the
-	// per-email limit (checkSignupRateLimitByEmail) and by GoTrue's native signup limit.
+	// Toute une classe (jusqu'à 35 élèves) s'inscrit en même temps depuis UNE adresse IP
+	// d'établissement, avec des envois ratés (code de classe mal tapé, nouvel essai) : la
+	// limite par IP est large. L'abus reste borné par la limite par adresse
+	// (checkSignupRateLimitByEmail) et par celle de GoTrue.
 	const result = await checkRateLimitWithMessage(
 		key,
-		40,
+		SIGNUP_IP_LIMIT,
 		3600, // 1 hour
 		"Trop d'inscriptions depuis ce réseau. Réessayer dans 1 heure."
 	);

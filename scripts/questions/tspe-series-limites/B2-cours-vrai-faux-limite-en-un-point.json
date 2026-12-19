@@ -1,0 +1,124 @@
+{
+	"id": "8862e724-c3fb-4ef6-8b86-337560844428",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Cours : vrai ou faux sur la limite en un point",
+	"description": "Vrai ou faux : limite à droite, limites à gauche et à droite différentes, fonction inverse en 0",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« $x\\to 2$ avec $x>2$ » se lit « $x$ tend vers $2$ par la droite ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les nombres $x>2$ sont à droite de $2$ sur la droite des réels : $2{,}1$ ; $2{,}01$ ; $2{,}001$…"
+				]
+			},
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$."
+		},
+		{
+			"statement": "Si $f$ a pour limite $+\\infty$ à droite en $a$ et $-\\infty$ à gauche en $a$, alors $f$ a une limite en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux limites sont différentes : $f$ n'a pas de limite en $a$. On donne alors la limite à gauche et la limite à droite."
+				]
+			},
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$."
+		},
+		{
+			"statement": "La fonction inverse $x\\mapsto\\dfrac{1}{x}$ a une limite en $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}À droite, $\\dfrac{1}{x}$ tend vers $+\\infty$ ; à gauche, vers $-\\infty$.",
+					"Les deux limites sont différentes : il n'y a pas de limite en $0$, mais une asymptote verticale $x=0$."
+				]
+			},
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

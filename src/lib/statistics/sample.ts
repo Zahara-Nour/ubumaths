@@ -1,7 +1,7 @@
 /**
  * Statistiques — un échantillon résumé pour l'inférence : effectif, moyenne et
  * écart type d'échantillon s (division par n − 1)
- * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md` § 7)
+ * (chantier lois-post-bac, PR L2a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot2.md` § 7)
  *
  * σ (division par n) reste l'écart type du programme et de `.stats` (`describe.ts`) ;
  * s est celui des tests de Student et des intervalles de confiance (décision D1).

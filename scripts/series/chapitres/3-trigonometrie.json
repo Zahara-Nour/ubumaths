@@ -1,0 +1,412 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Relier angles et longueurs : la trigonométrie",
+		"id": "79ca9a2d-f16c-4677-926a-4f0f1ef474fd"
+	},
+	"grade": "3",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["4", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "39c6a335-25ab-4d06-9b62-6d36b368d880",
+			"title": "3e · Cosinus, sinus et tangente · Cours",
+			"series_type": "course",
+			"notion": "Trigonométrie du triangle rectangle",
+			"notion_node_id": "8809d4ee-ab67-4036-b312-868a4e848110",
+			"group_name": "Cosinus, sinus et tangente",
+			"part_name": "Trigonométrie",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : cosinus, sinus et tangente dans le triangle rectangle",
+					"templateId": "1044ba78-db92-45f5-9af9-6bcb36f8708d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : hypoténuse, côté adjacent, côté opposé",
+					"templateId": "a8802c98-df94-4df1-8b36-f87e607c7ad1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+					"templateId": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "250ae8db-fc05-4038-9369-bbe719a7f36d",
+			"title": "3e · Cosinus, sinus et tangente · Méthodes",
+			"series_type": "methods",
+			"notion": "Trigonométrie du triangle rectangle",
+			"notion_node_id": "8809d4ee-ab67-4036-b312-868a4e848110",
+			"group_name": "Cosinus, sinus et tangente",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour écrire le cosinus d'un angle",
+					"templateId": "3cbce98e-705d-4087-a5fd-109d383a48a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel rapport relie ces deux côtés ?",
+					"templateId": "999d2751-d7be-42c0-bd1c-b727b942bf6d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6e5d1c5c-c5df-4e10-870d-e090d68e5298",
+			"title": "3e · Cosinus, sinus et tangente · Applications",
+			"series_type": "applications",
+			"notion": "Trigonométrie du triangle rectangle",
+			"notion_node_id": "8809d4ee-ab67-4036-b312-868a4e848110",
+			"group_name": "Cosinus, sinus et tangente",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Écrire cos, sin ou tan d'un angle",
+					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "81e2680c-50f2-4b23-9466-c1d3bbd6066b",
+			"title": "3e · Longueur d'un côté · Méthodes",
+			"series_type": "methods",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
+			"group_name": "Longueur d'un côté",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : Pythagore ou trigonométrie ?",
+					"templateId": "a81d1cdc-866c-446a-8f49-9ea6a1b0ff29",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour calculer une longueur par la trigonométrie",
+					"templateId": "7b3c989e-2d96-4008-9335-3c111db1b44e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quel calcul donne la longueur ? (trigonométrie)",
+					"templateId": "1e018c93-0969-475d-a7b4-f2d4b0e8b5a2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7e39a78d-1977-4385-8136-781448f1db1e",
+			"title": "3e · Longueur d'un côté · Applications",
+			"series_type": "applications",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
+			"group_name": "Longueur d'un côté",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur ou un angle (trigonométrie)",
+					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [4, 5, 6]
+				},
+				{
+					"modele": "Résoudre une équation trigonométrique",
+					"templateId": "4484919e-9328-4b84-9a3b-5b6ecede23ae",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "7b46a4f7-0d6d-4342-9d4b-3d7127b304d0",
+			"title": "3e · Longueur d'un côté · Problèmes",
+			"series_type": "problems",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
+			"group_name": "Longueur d'un côté",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes concrets de trigonométrie",
+					"templateId": "2fd12448-b61c-4345-86f1-3df7a8222464",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Problème : l'échelle et le toboggan",
+					"templateId": "1338d0cc-c70f-4543-9879-d6a86c1612a5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a9f6c9c6-cecf-4a39-ac73-fc98f02c3139",
+			"title": "3e · Mesure d'un angle · Cours",
+			"series_type": "course",
+			"notion": "calcul d'angles",
+			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
+			"group_name": "Mesure d'un angle",
+			"part_name": "Trigonométrie",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : calculer un angle avec la calculatrice",
+					"templateId": "9e4abbae-0083-420f-9ff9-e8b63882d8e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le calcul d'un angle",
+					"templateId": "2e48a11b-3c35-4206-95ad-8453ed0272d3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8ecd1537-69aa-487a-962a-979d39e60c6e",
+			"title": "3e · Mesure d'un angle · Méthodes",
+			"series_type": "methods",
+			"notion": "calcul d'angles",
+			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
+			"group_name": "Mesure d'un angle",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : de la valeur du cosinus à l'angle",
+					"templateId": "158b4daf-fc13-4687-9c16-18f201c68b55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour calculer un angle par la trigonométrie",
+					"templateId": "a79ffbc3-60d7-49eb-a17c-c6924d13bc0a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "11cf0eb8-14a3-462d-afc2-52806c9bd27d",
+			"title": "3e · Mesure d'un angle · Applications",
+			"series_type": "applications",
+			"notion": "calcul d'angles",
+			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
+			"group_name": "Mesure d'un angle",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur ou un angle (trigonométrie)",
+					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [7, 8]
+				},
+				{
+					"modele": "Résoudre une équation trigonométrique",
+					"templateId": "4484919e-9328-4b84-9a3b-5b6ecede23ae",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "a4949ac2-f0d6-4c23-9aa9-32aae5322872",
+			"title": "3e · Mesure d'un angle · Problèmes",
+			"series_type": "problems",
+			"notion": "calcul d'angles",
+			"notion_node_id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
+			"group_name": "Mesure d'un angle",
+			"part_name": "Trigonométrie",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Deux triangles rectangles accolés : tous les angles",
+					"templateId": "ed662be1-4a51-4453-93d8-377df181d52d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes concrets de trigonométrie",
+					"templateId": "2fd12448-b61c-4345-86f1-3df7a8222464",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4, 5]
+				},
+				{
+					"modele": "Problème : pente d'une route et rampe d'accès",
+					"templateId": "4e11c2b2-944c-48f6-b4f8-0686bfba5db8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "27242f3c-8649-440b-af43-c04067550eeb",
+			"title": "3e · Trigonométrie · Bilan",
+			"series_type": "review",
+			"notion": "Trigonométrie du triangle rectangle",
+			"notion_node_id": "8809d4ee-ab67-4036-b312-868a4e848110",
+			"group_name": null,
+			"part_name": "Trigonométrie",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Écrire cos, sin ou tan d'un angle",
+					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Quel calcul donne la longueur ? (trigonométrie)",
+					"templateId": "1e018c93-0969-475d-a7b4-f2d4b0e8b5a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une longueur ou un angle (trigonométrie)",
+					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4, 5, 6, 7, 8]
+				},
+				{
+					"modele": "Résoudre une équation trigonométrique",
+					"templateId": "4484919e-9328-4b84-9a3b-5b6ecede23ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes concrets de trigonométrie",
+					"templateId": "2fd12448-b61c-4345-86f1-3df7a8222464",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 4, 5]
+				},
+				{
+					"modele": "Deux triangles rectangles accolés : tous les angles",
+					"templateId": "ed662be1-4a51-4453-93d8-377df181d52d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : hypoténuse, côté adjacent, côté opposé",
+					"templateId": "a8802c98-df94-4df1-8b36-f87e607c7ad1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+					"templateId": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel rapport relie ces deux côtés ?",
+					"templateId": "999d2751-d7be-42c0-bd1c-b727b942bf6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : Pythagore ou trigonométrie ?",
+					"templateId": "a81d1cdc-866c-446a-8f49-9ea6a1b0ff29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'échelle et le toboggan",
+					"templateId": "1338d0cc-c70f-4543-9879-d6a86c1612a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le calcul d'un angle",
+					"templateId": "2e48a11b-3c35-4206-95ad-8453ed0272d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : de la valeur du cosinus à l'angle",
+					"templateId": "158b4daf-fc13-4687-9c16-18f201c68b55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : pente d'une route et rampe d'accès",
+					"templateId": "4e11c2b2-944c-48f6-b4f8-0686bfba5db8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "52851532-5348-42e4-a20d-e57116354ce0",
+			"title": "3e · Préparation · Le triangle rectangle",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 3, 4]
+				},
+				{
+					"modele": "La somme des angles d'un triangle",
+					"templateId": "4e98c2d6-fa1b-4458-861c-2cd64d97f52e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "c87d209f-8319-4f81-943c-a1ffe35097b3",
+			"title": "3e · Préparation · Calculer avec un quotient",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Arrondir un nombre décimal",
+					"templateId": "e75cb1a3-56f6-4498-b6bf-06e852b3252d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				}
+			]
+		}
+	]
+}

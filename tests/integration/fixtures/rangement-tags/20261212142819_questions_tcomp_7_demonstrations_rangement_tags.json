@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261212142819_questions_tcomp_7_demonstrations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "02f4f4db-3bb3-4ef2-8cee-8d8396f73db2",
+			"title": "Démontrer l'espérance d'une loi de Bernoulli",
+			"fichier": "01-demontrer-esperance-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-304"]
+		},
+		{
+			"id": "582bece8-95e8-49d4-858c-dff1ce21d7b6",
+			"title": "Démontrer l'écart type d'une loi de Bernoulli",
+			"fichier": "02-demontrer-ecart-type-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-369"]
+		},
+		{
+			"id": "f311cebd-3a97-450b-979c-4553ae88ea90",
+			"title": "Démontrer l'espérance de la loi uniforme sur {1, …, n}",
+			"fichier": "03-demontrer-esperance-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-305"]
+		},
+		{
+			"id": "fb3803b5-04f2-4486-9018-d8ff3d80a9dc",
+			"title": "Démontrer l'espérance de la loi binomiale (n ⩽ 3)",
+			"fichier": "04-demontrer-esperance-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TCOMP-306"]
+		},
+		{
+			"id": "d3b10d41-5fa7-4b2c-8856-9bb34b4cb24e",
+			"title": "Démontrer que la loi géométrique est sans mémoire",
+			"fichier": "05-demontrer-absence-memoire-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-307"]
+		},
+		{
+			"id": "582f94b1-b49b-470d-a9ee-00f658ad271d",
+			"title": "Démontrer la droite des moindres carrés",
+			"fichier": "06-demontrer-droite-moindres-carres.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-329"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

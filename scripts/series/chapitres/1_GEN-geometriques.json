@@ -1,0 +1,738 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Évoluer au même taux : les suites géométriques",
+		"id": "c26b9e6b-1987-47a0-bb5f-8656d2a41e23"
+	},
+	"grade": "1_GEN",
+	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "T_TECHNO", "2"],
+	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "8eff8c43-a4c0-4999-b8c9-c1d5e24bad00",
+			"title": "1ère G · Géométriques · Définition et sens de variation · Cours",
+			"series_type": "course",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite géométrique",
+					"templateId": "20ecab00-054c-4b8a-a68e-55755edafc03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une suite géométrique",
+					"templateId": "28d1c03e-add8-46d1-affe-87ae04598041",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le sens de variation d'une suite géométrique",
+					"templateId": "93f113af-e4a5-4344-869d-94187669f345",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "9529fbce-8f92-4bac-a04a-bc292bcacca9",
+			"title": "1ère G · Géométriques · Définition et sens de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?",
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas géométrique",
+					"templateId": "e5bcf304-ea9f-4add-971f-21678964a97b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : trouver la raison d'une suite géométrique, quel calcul ?",
+					"templateId": "e8ca3f03-0b0a-4a03-80e8-9620c32d966c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c2c73292-210a-4b82-b290-1b35ed5d54d9",
+			"title": "1ère G · Géométriques · Définition et sens de variation · Applications",
+			"series_type": "applications",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer la raison d'une suite géométrique à termes positifs",
+					"templateId": "0b5c3db6-cb37-40fc-8247-12e3ace03a46",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique",
+					"templateId": "569e0140-d5da-440f-a4c3-07bae4e6b30b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution à taux constant",
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à termes positifs",
+					"templateId": "dfa271c2-c587-4e6f-b694-0c2c10eece85",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "95d0fd17-4721-41b6-abfc-9600e61a27f5",
+			"title": "1ère G · Géométriques · Terme de rang n · Cours",
+			"series_type": "course",
+			"notion": "terme général",
+			"notion_node_id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : terme général d'une suite géométrique (carte)",
+					"templateId": "f39405e8-e6e7-41c2-8ee0-0cdc7e4affe4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+					"templateId": "bce85a8f-b47b-4f16-ad84-13c83e9a0f1b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "47af1eb2-dc3f-4d13-9138-58ce15860638",
+			"title": "1ère G · Géométriques · Terme de rang n · Méthodes",
+			"series_type": "methods",
+			"notion": "terme général",
+			"notion_node_id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un terme de rang donné (suite géométrique) ?",
+					"templateId": "a516b799-48fe-4e66-a239-854cde36ea35",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1bd6b40d-0bcc-4b00-b0d3-4ca446865698",
+			"title": "1ère G · Géométriques · Terme de rang n · Applications",
+			"series_type": "applications",
+			"notion": "terme général",
+			"notion_node_id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Terme général d'une suite géométrique à termes positifs",
+					"templateId": "c4887e49-2337-4ac7-a2c9-369434868b65",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique (forme explicite)",
+					"templateId": "f15045ec-2ecd-41b5-8196-077bf3d7b3a1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique (récurrence)",
+					"templateId": "e0f3ac2f-3f35-44e6-ac10-4058e12b1481",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a5683833-f1d9-4495-ae4a-303543b76be9",
+			"title": "1ère G · Géométriques · Représentation graphique des termes · Cours",
+			"series_type": "course",
+			"notion": "représentation graphique",
+			"notion_node_id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"group_name": "Représentation graphique des termes",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : représentation graphique d'une suite géométrique",
+					"templateId": "fa7c6a04-0996-4f2d-ade7-9946d175e767",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "de2e5d1a-9d46-41f0-b7a3-50b680fdb073",
+			"title": "1ère G · Géométriques · Représentation graphique des termes · Applications",
+			"series_type": "applications",
+			"notion": "représentation graphique",
+			"notion_node_id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"group_name": "Représentation graphique des termes",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer les premiers termes d'une suite géométrique",
+					"templateId": "13388e8f-e662-4f28-97b6-934afaeead31",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur le nuage de points d'une suite géométrique",
+					"templateId": "e8f08a19-b417-4183-9cd3-fab7f3810211",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique ou géométrique sur un nuage de points",
+					"templateId": "d2067413-da43-42bb-a24c-642d2a3cc5e8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une formule à un nuage de points",
+					"templateId": "4f8f420a-c93b-4d99-8fe2-acfac2d38cbe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "81f04df7-1c51-42a0-8863-26e2da8a1ddd",
+			"title": "1ère G · Suites géométriques · Bilan",
+			"series_type": "review",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": null,
+			"part_name": "Suites géométriques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : sens de variation d'une suite géométrique",
+					"templateId": "28d1c03e-add8-46d1-affe-87ae04598041",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite géométrique à termes positifs",
+					"templateId": "0b5c3db6-cb37-40fc-8247-12e3ace03a46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique",
+					"templateId": "569e0140-d5da-440f-a4c3-07bae4e6b30b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution à taux constant",
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+					"templateId": "bce85a8f-b47b-4f16-ad84-13c83e9a0f1b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique à termes positifs",
+					"templateId": "c4887e49-2337-4ac7-a2c9-369434868b65",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique (forme explicite)",
+					"templateId": "f15045ec-2ecd-41b5-8196-077bf3d7b3a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique (récurrence)",
+					"templateId": "e0f3ac2f-3f35-44e6-ac10-4058e12b1481",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer les premiers termes d'une suite géométrique",
+					"templateId": "13388e8f-e662-4f28-97b6-934afaeead31",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur le nuage de points d'une suite géométrique",
+					"templateId": "e8f08a19-b417-4183-9cd3-fab7f3810211",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique ou géométrique sur un nuage de points",
+					"templateId": "d2067413-da43-42bb-a24c-642d2a3cc5e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la raison d'une suite géométrique, quel calcul ?",
+					"templateId": "e8ca3f03-0b0a-4a03-80e8-9620c32d966c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un terme de rang donné (suite géométrique) ?",
+					"templateId": "a516b799-48fe-4e66-a239-854cde36ea35",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représentation graphique d'une suite géométrique",
+					"templateId": "fa7c6a04-0996-4f2d-ade7-9946d175e767",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à termes positifs",
+					"templateId": "dfa271c2-c587-4e6f-b694-0c2c10eece85",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bd651e79-c164-4cfa-957e-d22b4b572aec",
+			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Cours",
+			"series_type": "course",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : accroissement constant, taux constant",
+					"templateId": "01c36f90-5c4b-4ea4-9fb0-d2de97122c2f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Cours : arithmétique ou géométrique ? (situation)",
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance exponentielle, vrai ou faux",
+					"templateId": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "84425c6c-503c-4cb7-b69f-d7f9498c3405",
+			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Méthodes",
+			"series_type": "methods",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?",
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : évolution à taux fixe, suite géométrique, étapes",
+					"templateId": "6473806d-671a-4a3b-a226-dc5315c96340",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : suite arithmétique ou suite géométrique, quelle raison ?",
+					"templateId": "cb9595d5-eca1-43cd-98b3-51092bebefd4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fd39ad02-3fc3-4314-995e-89821a1b32f2",
+			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Problèmes",
+			"series_type": "problems",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Évolution en pourcentage et suite géométrique",
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts composés",
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle",
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : motifs, rumeur et épidémie",
+					"templateId": "ed2a560d-323b-4ec6-ac88-0120b1e17d4b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dbaf2b0e-d1fd-4883-b6e7-d36cce9d556a",
+			"title": "1ère G · Croissance exponentielle · Seuil · Méthodes",
+			"series_type": "methods",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : seuil d'une suite géométrique (étapes)",
+					"templateId": "8ece36da-2394-4717-bf3d-d1ca9126378e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8bf40aa4-e59e-4172-8bc7-321c80e77d27",
+			"title": "1ère G · Croissance exponentielle · Seuil · Applications",
+			"series_type": "applications",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Seuil d'une suite géométrique par les termes successifs",
+					"templateId": "d626833d-bf02-4da4-8480-b3b8b0da6924",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "012d5cca-25a7-4046-a133-396445e2d4a2",
+			"title": "1ère G · Croissance exponentielle · Seuil · Problèmes",
+			"series_type": "problems",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, par le calcul",
+					"templateId": "7314d829-b61a-4bf8-8a6a-0df9770bb60c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Rang à partir duquel une suite dépasse une autre",
+					"templateId": "92120570-1a05-4caa-a0da-5e4d3e20e897",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "7b270ef4-8683-4eba-9f3d-165ea75e3b27",
+			"title": "1ère G · Modéliser une croissance exponentielle · Bilan",
+			"series_type": "review",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": null,
+			"part_name": "Modéliser une croissance exponentielle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Cours : arithmétique ou géométrique ? (situation)",
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?",
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Reconnaître une évolution exponentielle",
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Évolution en pourcentage et suite géométrique",
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle",
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, par le calcul",
+					"templateId": "7314d829-b61a-4bf8-8a6a-0df9770bb60c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance exponentielle, vrai ou faux",
+					"templateId": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite arithmétique ou suite géométrique, quelle raison ?",
+					"templateId": "cb9595d5-eca1-43cd-98b3-51092bebefd4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : motifs, rumeur et épidémie",
+					"templateId": "ed2a560d-323b-4ec6-ac88-0120b1e17d4b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : seuil d'une suite géométrique (étapes)",
+					"templateId": "8ece36da-2394-4717-bf3d-d1ca9126378e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite géométrique par les termes successifs",
+					"templateId": "d626833d-bf02-4da4-8480-b3b8b0da6924",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e6481fb1-ffe5-4c12-b4f4-53b05e8d0c9b",
+			"title": "1ère G · Préparation · Évolutions en pourcentage",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : évolution d'une grandeur, variation absolue, coefficient, taux",
+					"templateId": "c42c5055-0ad4-476a-96e2-ed284f15bbf4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur et taux, vrai ou faux",
+					"templateId": "ab45b11e-3deb-4369-b0d8-4041887a9602",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer une évolution en pourcentage",
+					"templateId": "c4372fd8-eb9d-4d62-a01a-7ab7618eed4b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Coefficient multiplicateur d'une évolution répétée",
+					"templateId": "8b59ca4b-9a09-49df-a10c-4f3772176d46",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : évolutions successives, vrai ou faux",
+					"templateId": "8f3f3640-e068-4737-9b7a-395b9c8f05c4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Composer deux évolutions successives",
+					"templateId": "36abc642-aa7a-44a2-8597-4246fc62069c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 4]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,35 @@
+{
+	"id": "143404e6-f1eb-465c-882e-b532a68ab610",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "6-150"
+	},
+	"title": "Cours : l'aire d'une surface et ses unités",
+	"description": "Carte de cours : l'aire, place occupée ; comparer en superposant, en découpant et recollant ; cm², dm², m² ; compter les carreaux ; même aire, périmètres différents",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que l'aire d'une surface ? Comment la mesurer ? Les figures A et B ont-elles la même aire ? Le même périmètre ?\n\n```figure\nfenetre: 0 ; 15 ; 0 ; 5\ngrille: 1\ndescription: Un quadrillage de carreaux de 1 cm. La figure A est un rectangle de 4 carreaux sur 2 ; la figure B est une bande de 8 carreaux sur 1. Chacune couvre 8 carreaux.\n---\na1 = point(1, 1, visible=faux)\na2 = point(5, 1, visible=faux)\na3 = point(5, 3, visible=faux)\na4 = point(1, 3, visible=faux)\npolygone(a1, a2, a3, a4, couleur=\"bleu\", remplissage=\"bleu\")\ntexte(3, 3.6, \"A\")\nb1 = point(6, 2, visible=faux)\nb2 = point(14, 2, visible=faux)\nb3 = point(14, 3, visible=faux)\nb4 = point(6, 3, visible=faux)\npolygone(b1, b2, b3, b4, couleur=\"rouge\", remplissage=\"rouge\")\ntexte(10, 3.6, \"B\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**aire** d'une surface mesure la **place qu'elle occupe**.",
+					"Pour comparer deux aires sans mesurer, on **superpose** les surfaces, ou on **découpe et recolle** l'une sur l'autre.",
+					"On mesure une aire avec une **unité d'aire** : $1~\\unit{cm^2}$ est l'aire d'un carré de $1~\\unit{cm}$ de côté ; de même $1~\\unit{dm^2}$ et $1~\\unit{m^2}$.",
+					"Sur un quadrillage de $1~\\unit{cm}$, on **compte les carreaux** : A et B couvrent chacune $8$ carreaux, leur aire est $\\textcolor{{{color:primary.0}}}{8~\\unit{cm^2}}$.",
+					"Mais le périmètre de A est $12~\\unit{cm}$, celui de B $18~\\unit{cm}$ : l'aire et le périmètre **ne varient pas ensemble**."
+				]
+			},
+			"hint": "Compte les carreaux de chaque figure, puis les côtés de carreau de son contour."
+		}
+	],
+	"testSpecs": []
+}

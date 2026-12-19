@@ -8,6 +8,8 @@
 	- boîte de réception (InboxWidget, data.inbox)
 	- carte de progression (notions du programme, compétences observées : data.progression)
 	- accès aux énigmes (data.riddlesSolved)
+	- accès au Grand Prix (/grand-prix : rejoindre la course lancée par le prof, par son code)
+	- accès à la bataille contre le Czar (/czar : rejoindre la bataille lancée par le prof, par son code)
 	- récompenses et avertissements de la période courante (RewardsBlock, lus dans
 	  studentCache), accès aux révisions
 
@@ -23,6 +25,7 @@
 	// import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
 	import RewardsBlock from '#lib/components/RewardsBlock.svelte';
+	import PalotinChoiceReminder from '#lib/components/buddy/PalotinChoiceReminder.svelte';
 	import InboxWidget from '#lib/components/student-inbox/InboxWidget.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -33,7 +36,9 @@
 		Circle,
 		LifeBuoy,
 		ChevronRight,
-		Puzzle
+		Puzzle,
+		Flag,
+		Shield
 	} from '@lucide/svelte';
 	// import { Button } from '#lib/components/ui/button/index.ts';
 	// import { formatDeadline, isDeadlinePassed, isDeadlineSoon } from '#lib/utils/dates.ts';
@@ -67,6 +72,9 @@
 </script>
 
 <div class="space-y-6">
+	<!-- Palotin tiré au hasard à l'inscription : invitation à choisir le sien (refermable) -->
+	<PalotinChoiceReminder />
+
 	<!-- WORK INBOX WIDGET: urgent assignments (late + this week) -->
 	{#if data.inbox}
 		<InboxWidget inbox={data.inbox} maxItems={5} />
@@ -190,6 +198,43 @@
 						Découvre les énigmes
 					{/if}
 				</span>
+				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
+			</Card.Content>
+		</Card.Root>
+	</a>
+
+	<!--
+		TUILE « GRAND PRIX » : rejoindre la course lancée par le prof, avec le code
+		affiché au tableau. Toujours visible : la page dit elle-même si le code est
+		inconnu ou la course déjà partie.
+	-->
+	<a
+		href="/grand-prix"
+		class="group block rounded-xl focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-none"
+	>
+		<Card.Root class="transition-colors group-hover:bg-accent/50">
+			<Card.Content class="flex items-center gap-2 p-4">
+				<Flag class="h-5 w-5 text-primary" />
+				<h3 class="shrink-0 font-semibold whitespace-nowrap">Grand Prix</h3>
+				<span class="text-sm text-muted-foreground">Rejoindre la course</span>
+				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
+			</Card.Content>
+		</Card.Root>
+	</a>
+
+	<!--
+		TUILE « BATAILLE CONTRE LE CZAR » : rejoindre la bataille lancée par le prof,
+		avec le code affiché au tableau (ADR 0056 ; pas sur la page « Jeux » : Q1 de la PR 4).
+	-->
+	<a
+		href="/czar"
+		class="group block rounded-xl focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-none"
+	>
+		<Card.Root class="transition-colors group-hover:bg-accent/50">
+			<Card.Content class="flex items-center gap-2 p-4">
+				<Shield class="h-5 w-5 shrink-0 text-primary" />
+				<h3 class="shrink-0 font-semibold whitespace-nowrap">Bataille contre le Czar</h3>
+				<span class="truncate text-sm text-muted-foreground">Rejoindre</span>
 				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
 			</Card.Content>
 		</Card.Root>

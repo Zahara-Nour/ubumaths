@@ -1,0 +1,553 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Faire un demi-tour : la symétrie centrale",
+		"id": "c1265c44-be1d-4490-830d-7f29c7c9dfe7"
+	},
+	"grade": "5",
+	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "5afc7294-60eb-4ad3-8c7a-d41863569494",
+			"title": "5e · Le symétrique d’un point · Cours",
+			"series_type": "course",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Le symétrique d’un point",
+			"part_name": "La symétrie centrale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Définir la symétrie centrale",
+					"templateId": "017b381a-9ecf-451d-a4b5-3713260102ed",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le symétrique d'un point par rapport à un point",
+					"templateId": "0cbc5ab7-140d-4270-a434-66bdfa7d3856",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la symétrie centrale",
+					"templateId": "6a9d5b04-bb64-4f45-a916-e9ec916ae452",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "73cf938c-e80e-4081-901f-3f8474f7d0d0",
+			"title": "5e · Le symétrique d’un point · Méthodes",
+			"series_type": "methods",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Le symétrique d’un point",
+			"part_name": "La symétrie centrale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour construire le symétrique d'un point par rapport à un point",
+					"templateId": "ac42642f-9fa1-4037-a06a-2c2cf8a7c0f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer un symétrique par rapport à un point sur quadrillage",
+					"templateId": "78da5ace-9ca8-45d7-9be3-56f3a8f70014",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "35794127-7f5c-4bc9-981c-855369b1dbf9",
+			"title": "5e · Le symétrique d’un point · Applications",
+			"series_type": "applications",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Le symétrique d’un point",
+			"part_name": "La symétrie centrale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire le symétrique par rapport à un point",
+					"templateId": "0d4760f8-5fe1-40de-bb88-ace85b268625",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Définir la symétrie centrale",
+					"templateId": "017b381a-9ecf-451d-a4b5-3713260102ed",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Longueurs et milieu dans une symétrie centrale",
+					"templateId": "e55c0aff-3f4f-40de-85a3-0c054a77eb05",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e6e4c02d-fdf9-4959-b127-b2b815219d71",
+			"title": "5e · Ce que conserve la symétrie centrale · Cours",
+			"series_type": "course",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Ce que conserve la symétrie centrale",
+			"part_name": "La symétrie centrale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Propriétés de la symétrie centrale",
+					"templateId": "b05fcd29-73ce-4b7f-8223-109ce7fd48a2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : ce que conserve la symétrie centrale",
+					"templateId": "999870f6-58f3-4f88-8279-1106d7f95269",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ce que conserve la symétrie centrale",
+					"templateId": "ca92e52c-90c1-489f-8661-97e1b48f3db0",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "48defe68-ef50-41a3-a138-a64d9620a00d",
+			"title": "5e · Ce que conserve la symétrie centrale · Méthodes",
+			"series_type": "methods",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Ce que conserve la symétrie centrale",
+			"part_name": "La symétrie centrale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une longueur ou un angle par symétrie centrale",
+					"templateId": "eb9517dd-dd0d-4e74-a91e-917648df8459",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire le symétrique d'une figure par rapport à un point",
+					"templateId": "2f7804b1-8eec-4f28-ab82-8e5bd06ce670",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae0188bd-f65d-4a37-a029-c4f817fce2a6",
+			"title": "5e · Ce que conserve la symétrie centrale · Applications",
+			"series_type": "applications",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Ce que conserve la symétrie centrale",
+			"part_name": "La symétrie centrale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Propriétés de la symétrie centrale",
+					"templateId": "b05fcd29-73ce-4b7f-8223-109ce7fd48a2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Rayon, périmètre et aire de l'image par une symétrie centrale",
+					"templateId": "1d08a237-b33a-498b-9dad-e27602c7b984",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "90db3d9d-fb57-46ae-b429-4c0f47176bf1",
+			"title": "5e · Centre de symétrie d’une figure · Problèmes",
+			"series_type": "problems",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": "Centre de symétrie d’une figure",
+			"part_name": "La symétrie centrale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une figure qui a un centre de symétrie",
+					"templateId": "7c620842-9d4f-4dc9-afa4-3667d1a90bc5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7f1a452a-ed74-4213-80d6-4a744019addb",
+			"title": "5e · La symétrie centrale · Bilan",
+			"series_type": "review",
+			"notion": "Symétrie centrale",
+			"notion_node_id": "cf45bf17-a4f0-490f-8ef9-a80e3f5fbb1e",
+			"group_name": null,
+			"part_name": "La symétrie centrale",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Définir la symétrie centrale",
+					"templateId": "017b381a-9ecf-451d-a4b5-3713260102ed",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Construire le symétrique par rapport à un point",
+					"templateId": "0d4760f8-5fe1-40de-bb88-ace85b268625",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Propriétés de la symétrie centrale",
+					"templateId": "b05fcd29-73ce-4b7f-8223-109ce7fd48a2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la symétrie centrale",
+					"templateId": "6a9d5b04-bb64-4f45-a916-e9ec916ae452",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire le symétrique d'un point par rapport à un point",
+					"templateId": "ac42642f-9fa1-4037-a06a-2c2cf8a7c0f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer un symétrique par rapport à un point sur quadrillage",
+					"templateId": "78da5ace-9ca8-45d7-9be3-56f3a8f70014",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Longueurs et milieu dans une symétrie centrale",
+					"templateId": "e55c0aff-3f4f-40de-85a3-0c054a77eb05",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ce que conserve la symétrie centrale",
+					"templateId": "ca92e52c-90c1-489f-8661-97e1b48f3db0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une longueur ou un angle par symétrie centrale",
+					"templateId": "eb9517dd-dd0d-4e74-a91e-917648df8459",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Rayon, périmètre et aire de l'image par une symétrie centrale",
+					"templateId": "1d08a237-b33a-498b-9dad-e27602c7b984",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une figure qui a un centre de symétrie",
+					"templateId": "7c620842-9d4f-4dc9-afa4-3667d1a90bc5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "62095ceb-16e3-48fe-b7aa-e18510958e9d",
+			"title": "5e · Les angles de l’équerre · Cours",
+			"series_type": "course",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Les angles de l’équerre",
+			"part_name": "Angles et parallèles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Les angles de l'équerre",
+					"templateId": "ddf4a07c-1a2b-43a9-9a31-83e797e0efbd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : les angles de l'équerre",
+					"templateId": "e341defc-2fbe-417c-90db-1f5b19394d24",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4e3eaefa-0ae6-496f-a441-cf11a833d70d",
+			"title": "5e · Les angles de l’équerre · Applications",
+			"series_type": "applications",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Les angles de l’équerre",
+			"part_name": "Angles et parallèles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Les angles de l'équerre",
+					"templateId": "ddf4a07c-1a2b-43a9-9a31-83e797e0efbd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Accoler deux angles d'équerre",
+					"templateId": "5a75f9dd-f6d5-4987-86ea-7717a339c660",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6bd01d1c-9bf0-4581-8695-371ad2ff8526",
+			"title": "5e · Angles alternes-internes et correspondants · Cours",
+			"series_type": "course",
+			"notion": "perpendiculaires et parallèles",
+			"notion_node_id": "98347c35-969c-47a9-8645-3cad75d32a33",
+			"group_name": "Angles alternes-internes et correspondants",
+			"part_name": "Angles et parallèles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : angles alternes-internes et correspondants",
+					"templateId": "56bd9e26-0dac-4cf5-a38d-5445b534e237",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les angles alternes-internes et correspondants",
+					"templateId": "a2c43c3f-a5d9-4be5-87d1-9278c263852c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "701fa101-4ff7-422b-b671-430f5b578df0",
+			"title": "5e · Angles alternes-internes et correspondants · Méthodes",
+			"series_type": "methods",
+			"notion": "perpendiculaires et parallèles",
+			"notion_node_id": "98347c35-969c-47a9-8645-3cad75d32a33",
+			"group_name": "Angles alternes-internes et correspondants",
+			"part_name": "Angles et parallèles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si deux droites sont parallèles",
+					"templateId": "1fb48163-7fce-449d-b84f-6041882bf4ee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété des angles et des parallèles utiliser",
+					"templateId": "5009dfc3-4e82-4b4c-8bff-a94555243b56",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5e794ea0-703d-4358-a4db-8f8deac98e8c",
+			"title": "5e · Angles alternes-internes et correspondants · Applications",
+			"series_type": "applications",
+			"notion": "perpendiculaires et parallèles",
+			"notion_node_id": "98347c35-969c-47a9-8645-3cad75d32a33",
+			"group_name": "Angles alternes-internes et correspondants",
+			"part_name": "Angles et parallèles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître des angles alternes-internes ou correspondants",
+					"templateId": "aac77fdb-a502-41a2-9937-0d7042129cab",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Angles et droites parallèles",
+					"templateId": "a69eb7f7-599b-4962-9751-5be7b8cd850d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Un angle supplémentaire d'un angle alterne-interne ou correspondant",
+					"templateId": "d2c30278-267d-42eb-84e1-cd5ea211eae0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2bcb0793-d614-42ac-b733-11ba71083e5d",
+			"title": "5e · Angles alternes-internes et correspondants · Problèmes",
+			"series_type": "problems",
+			"notion": "perpendiculaires et parallèles",
+			"notion_node_id": "98347c35-969c-47a9-8645-3cad75d32a33",
+			"group_name": "Angles alternes-internes et correspondants",
+			"part_name": "Angles et parallèles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : des droites parallèles en situation",
+					"templateId": "503d17bb-9d97-4f5f-a1a9-01a4317d7b43",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "11ad68fd-aea5-43ec-a1d7-fc10c40c8431",
+			"title": "5e · Angles et parallèles · Bilan",
+			"series_type": "review",
+			"notion": "perpendiculaires et parallèles",
+			"notion_node_id": "98347c35-969c-47a9-8645-3cad75d32a33",
+			"group_name": null,
+			"part_name": "Angles et parallèles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Les angles de l'équerre",
+					"templateId": "ddf4a07c-1a2b-43a9-9a31-83e797e0efbd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des angles alternes-internes ou correspondants",
+					"templateId": "aac77fdb-a502-41a2-9937-0d7042129cab",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Angles et droites parallèles",
+					"templateId": "a69eb7f7-599b-4962-9751-5be7b8cd850d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Accoler deux angles d'équerre",
+					"templateId": "5a75f9dd-f6d5-4987-86ea-7717a339c660",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les angles alternes-internes et correspondants",
+					"templateId": "a2c43c3f-a5d9-4be5-87d1-9278c263852c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si deux droites sont parallèles",
+					"templateId": "1fb48163-7fce-449d-b84f-6041882bf4ee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété des angles et des parallèles utiliser",
+					"templateId": "5009dfc3-4e82-4b4c-8bff-a94555243b56",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un angle supplémentaire d'un angle alterne-interne ou correspondant",
+					"templateId": "d2c30278-267d-42eb-84e1-cd5ea211eae0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : des droites parallèles en situation",
+					"templateId": "503d17bb-9d97-4f5f-a1a9-01a4317d7b43",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "425aca2d-d48a-4bce-b595-e178f7b7005a",
+			"title": "5e · Préparation · Symétrie axiale et angles en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : le symétrique d'un point par rapport à une droite",
+					"templateId": "d5e7c9f6-c28e-4a23-9d91-927a1a8a5a27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le symétrique d'un point",
+					"templateId": "4855cf55-aba0-4351-8444-d6d39e13f4d6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le symétrique d'un point par rapport à une droite",
+					"templateId": "9e83ea34-494f-4fd5-b270-8e5f3d087d1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : ce que conserve la symétrie axiale",
+					"templateId": "ec5f54a1-4fcb-440d-846c-18a41f2490fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Propriétés de la symétrie axiale",
+					"templateId": "e9b966de-109a-4238-baaf-5b6782c72b5c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Méthode : une longueur ou un angle par symétrie",
+					"templateId": "a12524c2-1317-48a3-aea3-4d99152da793",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : angles adjacents, opposés par le sommet, supplémentaires",
+					"templateId": "9afeabba-805f-42f3-9c91-13ddab87d4b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le vocabulaire des angles",
+					"templateId": "c8741112-74d0-47e5-8131-e31eec8cf93f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Méthode : quel calcul pour l'angle qui reste dans un angle droit ou plat",
+					"templateId": "816e2b9a-44fb-4016-8704-a90e5d143ad9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}

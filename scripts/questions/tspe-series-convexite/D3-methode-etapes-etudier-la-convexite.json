@@ -1,0 +1,97 @@
+{
+	"id": "11c4907f-f86b-4fad-b5eb-0354568f9814",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-586"
+	},
+	"title": "Méthode : les étapes pour étudier la convexité",
+	"description": "Étapes à ranger pour étudier la convexité de x³ − 6x² + 5 et de (x + 1)eˣ : f′, f″, signe, conclusion, point d'inflexion",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut étudier la convexité de $f(x)=x^{3}-6x^{2}+5$ sur $\\mathbb{R}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule $f'(x)=3x^{2}-12x$.\n- On calcule $f''(x)=6x-12$.\n- On étudie le signe de $f''(x)$ : négatif pour $x<2$, positif pour $x>2$.\n- On conclut : $f$ est concave sur $]-\\infty\\,;2]$ et convexe sur $[2\\,;+\\infty[$.\n- $f''$ s'annule en changeant de signe en $2$ : le point d'abscisse $2$ est un point d'inflexion.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f'$, puis $f''$, puis le signe de $f''$ ; on conclut intervalle par intervalle ; un changement de signe de $f''$ donne un point d'inflexion."
+				]
+			},
+			"hint": "Pour la convexité, il faut le signe de $f''$ : il faut donc d'abord $f'$."
+		},
+		{
+			"statement": "On veut étudier la convexité de $f(x)=(x+1)e^{x}$ sur $\\mathbb{R}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule $f'(x)=(x+2)e^{x}$.\n- On calcule $f''(x)=(x+3)e^{x}$.\n- $e^{x}>0$, donc $f''(x)$ a le signe de $x+3$.\n- On conclut : $f$ est concave sur $]-\\infty\\,;-3]$ et convexe sur $[-3\\,;+\\infty[$.\n- $f''$ s'annule en changeant de signe en $-3$ : le point d'abscisse $-3$ est un point d'inflexion.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f'$, puis $f''$, puis le signe de $f''$ ; on conclut intervalle par intervalle ; un changement de signe de $f''$ donne un point d'inflexion."
+				]
+			},
+			"hint": "Pour la convexité, il faut le signe de $f''$ : il faut donc d'abord $f'$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

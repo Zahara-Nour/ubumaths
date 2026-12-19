@@ -197,6 +197,7 @@ describe('D27 — triangle_equilateral @euclide : visibilité finale', () => {
 describe('D27 — hors du lot', () => {
 	it('cercle(O, 3) @euclide reste une erreur', () => {
 		const exec = load(['O = point(0, 0)', 'c = cercle(O, 3) @euclide']);
-		expect(exec.loadError?.message).toMatch(/n.a pas de chorégraphie/i);
+		// `cercle` a une voie `@mesure` (compas ouvert sur la règle), pas `@euclide`.
+		expect(exec.loadError?.message).toMatch(/@euclide. non disponible pour .cercle/i);
 	});
 });

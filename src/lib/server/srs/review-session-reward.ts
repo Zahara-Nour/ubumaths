@@ -25,6 +25,7 @@
  * - Une séance déjà marquée aujourd'hui → rien, sans autre lecture.
  * - Plafond du jour déjà atteint ou élève sans Palotin → la séance est réclamée
  *   quand même, pour les gidouilles (décision de David, 2026-10-24) ; pas d'XP.
+ *   Au plafond, le Palotin rendu dit « panse pleine » (XP nulle, V269).
  * - Réclamation conditionnelle (`completed_at is null`) vérifiée par
  *   `.select()` : de deux envois simultanés sur un paquet, un seul la marque.
  * - Deux paquets réclamés au même instant : chacun voit l'autre, AUCUN forfait
@@ -127,7 +128,7 @@ async function releaseClaim(userId: string, claimedIds: string[]): Promise<void>
 
 /** Ce que la séance du jour a rapporté : l'XP du Palotin (s'il y a lieu) et les gidouilles. */
 export interface ReviewSessionReward {
-	/** Forfait du Palotin ; null sans Palotin, plafond du jour atteint ou crédit en échec. */
+	/** Forfait du Palotin (XP nulle et panse pleine au plafond) ; null sans Palotin ou crédit en échec. */
 	buddyXp: BuddyXpFromExerciseResult | null;
 	/** Gidouilles versées (`REVIEW_DAY_GIDOUILLES`, 0 si le crédit a échoué). */
 	gidouilles: number;
@@ -200,8 +201,10 @@ export async function rewardFinishedReviewSession(
 		if (creditError) logger.error('Gidouilles de la révision non versées :', creditError);
 		const gidouilles = creditError ? 0 : REVIEW_DAY_GIDOUILLES;
 
-		// 7. Rien de donné → relâcher la réclamation (un nouvel essai reste possible)
-		if (!buddyXp && gidouilles === 0) {
+		// 7. Rien de donné → relâcher la réclamation (un nouvel essai reste possible).
+		//    Une panse pleine (XP nulle) n'est pas un don.
+		const xpGiven = (buddyXp?.xpResult.xp_gained ?? 0) > 0;
+		if (!xpGiven && gidouilles === 0) {
 			await releaseClaim(userId, claimedIds);
 			return null;
 		}
@@ -212,7 +215,11 @@ export async function rewardFinishedReviewSession(
 	}
 }
 
-/** Forfait du Palotin ; null sans Palotin, plafond du jour atteint, crédit nul ou en échec. */
+/**
+ * Forfait du Palotin ; null sans Palotin, crédit nul ou en échec. Plafond du jour
+ * atteint : XP nulle et `daily_cap_reached`, pour que la fin de révision dise
+ * « Sa panse est pleine » comme après un test (V269).
+ */
 async function reviewBuddyXp(
 	supabase: SB,
 	userId: string
@@ -222,11 +229,30 @@ async function reviewBuddyXp(
 		if (!buddy) return null;
 		const today = new Date().toISOString().split('T')[0];
 		const earnedToday = buddy.last_xp_date === today ? buddy.xp_earned_today : 0;
-		if (earnedToday >= DAILY_XP_CAP) return null;
+		if (earnedToday >= DAILY_XP_CAP) return fullBelly(buddy.xp, buddy.level, buddy.current_streak);
 		const result = await addBuddyXpFromReviewSession(supabase, userId);
-		return result && result.xpResult.xp_gained > 0 ? result : null;
+		if (!result) return null;
+		const { xp_gained, daily_cap_reached } = result.xpResult;
+		return xp_gained > 0 || daily_cap_reached ? result : null;
 	} catch (creditError) {
 		logger.error('Forfait de révision non crédité :', creditError);
 		return null;
 	}
+}
+
+/** Panse pleine : aucune XP, Palotin et Constance inchangés. */
+function fullBelly(xp: number, level: number, streak: number): BuddyXpFromExerciseResult {
+	return {
+		xpResult: {
+			xp_gained: 0,
+			new_xp: xp,
+			new_level: level,
+			leveled_up: false,
+			daily_cap_reached: true
+		},
+		streakUpdated: false,
+		newStreak: streak,
+		streakBonusXp: 0,
+		isNewTheme: false
+	};
 }

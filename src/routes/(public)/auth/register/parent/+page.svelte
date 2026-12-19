@@ -6,7 +6,7 @@
   consentement. L'adresse du parent n'est qu'un contact.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { resolve } from '$app/paths';
 	import type { ActionData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';

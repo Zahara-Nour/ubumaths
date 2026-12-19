@@ -12,6 +12,83 @@ verifie: 2026-12-08
 > conduite est le passage commun du troisième étage. Avant ce chantier, elle vivait dans
 > `src/lib/atelier/calcul.ts`.
 
+## En clair
+
+### Ce que ça fait
+
+La conduite n'est pas une page : c'est le passage par lequel va **chaque ligne tapée** dans un outil
+de calcul. Ces outils sont au nombre de trois : l'**Atelier**, la **calculatrice** (l'application
+Calculs, et les cases des applications Fonctions, Tableau et Statistiques) et **`pnpm math`**, le
+calcul en ligne de commande qui sert à vérifier une réponse pendant le travail sur Chiphre.
+
+Pour chaque ligne, la conduite décide ce qu'elle est et la traite dans le même ordre, quel que soit
+l'outil :
+
+- **une définition** (`f(x) = 2x + 3`, `a = 2`, `u(0) = 3`, un point `A = (1 ; 2)`) : lue, puis
+  rangée dans la mémoire de l'outil ;
+- **un calcul** (`f(3)`, `3 km en m`) : calculé, puis écrit à la française (virgule, degrés, `=`
+  ou `≈` selon que la valeur est exacte ou approchée) ;
+- **une commande** (`.résoudre`, `.dériver`, une loi de probabilité…) : confiée au registre des
+  commandes ;
+- **un refus**, avec une phrase qui dit pourquoi. Par exemple, `f'(x) = 3x` quand f existe déjà
+  ne définit rien, puisque f′ est la dérivée de f : la conduite le dit, au lieu de répondre
+  « faux ».
+
+Le résultat : **la même ligne reçoit la même réponse partout**. Ce qu'un élève voit dans la
+calculatrice est ce qu'il verrait dans l'Atelier, et ce qu'on vérifie avec `pnpm math`.
+
+Elle sait aussi faire **un essai sans rien changer**. Avant de ranger une définition, la
+calculatrice lui demande ce que ferait la ligne : si elle remplace un nom déjà gardé, l'élève voit
+« Remplacer f ? » et choisit « Remplacer f » ou « Annuler ».
+
+Certaines commandes travaillent sur l'écran de l'Atelier (ses cartes, son graphe, la carte de la
+réciproque) : ailleurs, elles répondent « seulement dans l'Atelier ».
+
+Pas d'image ici : la conduite n'a pas d'écran à elle. On la voit à l'œuvre dans
+[l'Atelier](atelier.md) et la [calculatrice](calculatrice.md).
+
+### Comment s'en servir
+
+Personne ne s'en sert directement : l'élève et le prof tapent dans l'Atelier ou la calculatrice,
+la conduite fait le reste. Pendant le travail sur Chiphre, `pnpm math` passe par elle : une réponse
+vérifiée là est celle que l'élève recevra.
+
+### Les décisions et pourquoi
+
+- **Un seul passage pour les trois outils** (chantier `conduite-commune`, 2026-12-05). Avant, la
+  conduite vivait dans l'Atelier et la calculatrice appelait le registre directement. La même
+  ligne y recevait une autre réponse : `f'(x) = 3x` jugé « faux », un point `A = (0;0)` refusé
+  comme une liste, `3 km en m` lu comme un produit de lettres. David a tranché le 2026-12-05 : la
+  calculatrice passe par la conduite.
+- **Trois étages** (ADR 0048, 2026-12-01) : le calcul (le registre, qui ne retient rien), la
+  mémoire des objets (qui range et relie), les outils (chacun sa mémoire et son écran). La
+  conduite est la porte commune du troisième étage. Critère de David : « le résultat le plus
+  propre et le plus maintenable, quelle que soit la quantité de travail demandée ».
+- **Ce que chaque outil garde pour lui.** La calculatrice refuse ses propres cas **avant** la
+  conduite (un 31e nom gardé, la géométrie, ce que son préréglage interdit) et habille la réponse
+  **après** (7 chiffres significatifs). Les questions qu'une de ses applications pose elle-même
+  (tangente, tableau de valeurs, résumé statistique) vont au registre directement, comme le graphe
+  de l'Atelier : une même question n'a qu'un chemin (2026-12-06).
+- **L'essai sans rien changer est garanti, pas seulement promis** : pendant l'essai, tout geste
+  qui rangerait quelque chose arrête la conduite. Une nouvelle façon de ranger doit être ajoutée à
+  cette garde.
+
+### Ce qu'on pourrait améliorer
+
+- **Un refus perdu en route** : pour `.asymptotes a/x` ou `.tangente a x^2 en 1`, le registre
+  répond « Le résultat dépend de a… », mais l'Atelier et `pnpm math` affichent « Je n'ai pas su
+  lire cette expression… » (V268, V253). La conduite ne transmet ce refus que pour résoudre et
+  intégrer.
+- **Dans l'Atelier, l'essai sans rien changer ne distingue pas les commandes** : il répond
+  toujours « à lancer pour de vrai ». Seule la calculatrice s'en sert, et elle n'est pas
+  concernée.
+- **Un rangement laissé pour plus tard** : une quarantaine de modules dont la conduite se sert
+  sont restés dans le dossier de l'Atelier. Les déplacer ne changerait aucune réponse (proposé au
+  chantier, « si David le veut »).
+- **Un peu de code mort** dans la conduite (M75), sans effet visible.
+
+## Le principe
+
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
 même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
 Calculs de la calculatrice, puis en B2 les cases de ses autres applications (les questions qu'elles
@@ -23,7 +100,7 @@ définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur
 
 - `line.ts` — `runInput(session, ligne, provenance)` rend un `CalcResult` (`vide`, `definition`,
   `calcul`, `commande`, `refus`) ; `runAction` (les boutons d'une carte, qui disent ce que dit la
-  commande tapée) ; sous une hypothèse de signe (`avec x > 0`), la ligne calculée est celle où |u| est remplacé par u ou −u (`lineUnderSigns`, V151, 2026-12-07) ; `promote` (« Garder ») ; `runReciprocal` ; `previewInput` (ci-dessous).
+  commande tapée) ; sous une hypothèse de signe (`avec x > 0`), la ligne calculée est celle où |u| est remplacé par u ou −u (`lineUnderSigns`, V151, 2026-12-07) ; sous une hypothèse appliquée, le texte de la ligne (`output`) suit la réponse affichée, calcul comme commande (`x/x avec x ≠ 0` → `1`, L179, `withHypotheses`) ; le refus `PARAMETER_DEPENDS` du registre s'affiche pour toute commande (`.asymptotes a/x`, `.tangente a x^2 en 1` → « Le résultat dépend de a… », V253, V268) ; `promote` (« Garder ») ; `runReciprocal` ; `previewInput` (ci-dessous).
   Elle s'appuie sur les modules de `src/lib/atelier/` (lecture, étapes, grille, listes), qui sont
   restés à leur place : aucun ne dépend de Svelte.
 - `holder.ts` — `CalcHolder`, un type seul : ce que la conduite demande à l'outil (sa mémoire des
@@ -56,12 +133,19 @@ montrée par la carte d'une mesure).
   arrondi pour les lois binomiale et géométrique, et la loi d'un tableau, `.loi`, K12b), et
   `.résoudre` ses solutions rangées (`solutionQuantities`, K9a de la calculatrice ; d'un système
   2 × 2, K9b, le couple : `solution1` pour la première inconnue, `solution2` pour la seconde — la
-  conduite n'y devine aucune lettre, le registre lit les deux inconnues). La
+  conduite n'y devine aucune lettre, le registre lit les deux inconnues). `.ajustement` (`linreg`) sans changement de variable reçoit du registre les valeurs lues
+  (`cloud`) : à l'écran seulement, `cloudChart` pose sous la ligne le nuage aux points qu'on
+  déplace (lois post-bac, PR L3e, `atelier/scatter-drag.ts`, 50 points au plus, axes nommés comme
+  les listes de `.ajustement L : M`) ; `pnpm math` garde le texte. La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
-  (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
+  (lois post-bac, PR L1b), `.fisher`, `.gamma` et `.bêta` (PR L4b), `.hypergéométrique` (PR L4b-H), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle
-  sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`) : du texte seul, hors de
-  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math`. Une loi
+  sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`), `.confiance` (PR L2g,
+  `atelier/confidence-command.ts`), `.classes` (PR L3b, `atelier/classes-command.ts`, un
+  histogramme sous le texte), `.centrer` et `.tirer` (PR L3h, `atelier/center-draw.ts`, une liste
+  créée, écrite sous le texte sans écran) : du texte seul, hors de
+  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math` ; `.confiance` reçoit la graine (cent
+  intervalles tirés, PR L2h) et ajoute un dessin que seul l'Atelier montre. Une loi
   déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
   2026-12-07) est lue dans `computeInput` par `lawDeclarationOf` et passe par `runCommand` sous
   la forme de sa commande (`declaredLawLine`, `.binomiale X 10 0,5`) ; `X = B(10 ; 0,5)` y est

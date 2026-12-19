@@ -11,7 +11,15 @@
  */
 
 export type WorkSource =
-	'assessment' | 'exercise' | 'worksheet' | 'python' | 'python_notebook' | 'python_file';
+	| 'assessment'
+	| 'exercise'
+	| 'worksheet'
+	| 'python'
+	| 'python_notebook'
+	| 'python_file'
+	| 'blockly'
+	/** Travail à faire du cahier de texte, coché « Fait » par l'élève (ADR 0053). */
+	| 'homework';
 
 export type WorkStatus = 'todo' | 'done';
 
@@ -22,7 +30,7 @@ export type WorkStatus = 'todo' | 'done';
  */
 export interface WorkItem {
 	source: WorkSource;
-	/** Source item id (evaluation.id, exercise.id, worksheet.id, python_exercise.id, python_notebook.id, python_file.id). */
+	/** Source item id (evaluation.id, exercise.id, worksheet.id, python_exercise.id, python_notebook.id, python_file.id, blockly_exercise.id). */
 	itemId: string;
 	/** Row id in the corresponding *_assignments table. */
 	assignmentId: string;
@@ -68,6 +76,142 @@ export interface WorkItem {
 	href: string;
 	/** ISO timestamp; used as secondary sort key. */
 	assignedAt: string;
+	/**
+	 * Travail du cahier de texte seulement : le texte de la ligne, en ubumark,
+	 * prêt à lire (pastilles et sujets cachés retirés). La carte le rend au lieu
+	 * d'un titre ; `href` est vide (la carte n'est pas un lien, elle porte la
+	 * case « Fait »).
+	 */
+	content?: string;
+	/**
+	 * Travail du cahier de texte qui cite des fiches (ADR 0053, « Fiche citée »).
+	 * Absent pour une ligne sans fiche citée.
+	 */
+	citedWorksheets?: HomeworkCitedWorksheets;
+	/**
+	 * Travail du cahier de texte qui cite des exercices Blocs (mon-travail PR 4).
+	 * Absent pour une ligne sans exercice Blocs cité.
+	 */
+	citedBlocks?: HomeworkCitedBlocks;
+	/**
+	 * Travail du cahier de texte qui cite des contrôles (mon-travail PR 6).
+	 * Absent pour une ligne sans contrôle cité.
+	 */
+	citedAssessments?: HomeworkCitedAssessments;
+	/**
+	 * Travail du cahier de texte qui cite des exercices (mon-travail PR 8).
+	 * Absent pour une ligne sans exercice cité.
+	 */
+	citedExercises?: HomeworkCitedExercises;
+	/**
+	 * Travail du cahier de texte qui cite des exercices Python (mon-travail PR 9).
+	 * Absent pour une ligne sans exercice Python cité.
+	 */
+	citedPython?: HomeworkCitedPython;
+	/**
+	 * Travail du cahier de texte qui cite des séries (mon-travail PR 10).
+	 * Absent pour une ligne sans série citée.
+	 */
+	citedSeries?: HomeworkCitedSeries;
+	/**
+	 * Travail du cahier de texte qui cite des constructions (mon-travail PR 11).
+	 * Absent pour une ligne sans construction citée.
+	 */
+	citedConstructions?: HomeworkCitedConstructions;
+	/**
+	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
+	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
+	 */
+	homeworkAutomatic?: boolean;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices Blocs qu'il cite. */
+export interface HomeworkCitedBlocks {
+	/** La ligne ne fait que citer (fiches, Blocs) : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas encore ouvert. */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas encore ouvert à l'élève (point 9). */
+	notOpen: boolean;
+	/** Exercices réussis / exercices cités. */
+	solved: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des contrôles qu'il cite. */
+export interface HomeworkCitedAssessments {
+	/** La ligne ne fait que citer (fiches, Blocs, contrôles) : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque contrôle cité (id d'évaluation en minuscules) ; `null` : pas encore donné. */
+	links: Record<string, string | null>;
+	/** Un contrôle cité au moins n'est pas encore donné à l'élève. */
+	notGiven: boolean;
+	/** Contrôles terminés (au moins une tentative envoyée) / contrôles cités. */
+	done: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices qu'il cite. */
+export interface HomeworkCitedExercises {
+	/** La ligne ne fait que citer (fiches, Blocs, contrôles, exercices) : « fait » automatique. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas encore ouvert. */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas encore ouvert à l'élève. */
+	notOpen: boolean;
+	/** Exercices marqués « complétés » / exercices cités. */
+	done: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices Python qu'il cite (mon-travail PR 9). */
+export interface HomeworkCitedPython {
+	/** La ligne ne fait que citer des contenus suivis : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas ouvert à l'élève (Q40). */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas ouvert à l'élève. */
+	notOpen: boolean;
+	/** Exercices réussis (un essai juste, Q39) / exercices cités. */
+	solved: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des séries qu'il cite (mon-travail PR 10). */
+export interface HomeworkCitedSeries {
+	/** « Fait » automatique, pas de case (faux quand une série citée est introuvable). */
+	automatic: boolean;
+	/** Une série citée au moins est introuvable : l'élève coche lui-même. */
+	missing: boolean;
+	/** Modèles réussis depuis la séance (Q43) / modèles des séries citées. */
+	mastered: number;
+	total: number;
+}
+
+/**
+ * Ce que la carte d'un travail à faire sait des constructions qu'il cite (mon-travail PR 11).
+ * Aucun suivi : la ligne garde la coche de l'élève.
+ */
+export interface HomeworkCitedConstructions {
+	/** Où mène chaque construction citée (id en minuscules) ; `null` : pas publiée. */
+	links: Record<string, string | null>;
+	/** Une construction citée au moins n'est pas disponible (brouillon ou effacée). */
+	notOpen: boolean;
+}
+
+/** Ce que la carte d'un travail à faire sait des fiches qu'il cite. */
+export interface HomeworkCitedWorksheets {
+	/**
+	 * La ligne ne fait que citer des fiches : « fait » automatique, pas de case
+	 * à cocher (point 4). Sinon : l'élève coche, la carte montre l'avancement.
+	 */
+	automatic: boolean;
+	/** Où mène chaque fiche citée (id en minuscules) ; `null` : pas encore ouverte. */
+	links: Record<string, string | null>;
+	/** Une fiche citée au moins n'est pas encore ouverte à l'élève (point 10). */
+	notOpen: boolean;
+	/** Exercices positionnés / demandés, fiches ouvertes réunies. */
+	progress: { done: number; total: number };
 }
 
 /**

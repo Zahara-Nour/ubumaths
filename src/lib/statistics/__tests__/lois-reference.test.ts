@@ -3,7 +3,7 @@
  * quantiles de toutes les lois à densité, face aux valeurs de référence
  * (mpmath à 50 chiffres, contre-vérifiées par SciPy)
  * (chantier lois-post-bac, PR L1a ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 2 et 3).
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2 et 3).
  *
  * Référence : `tests/fixtures/lois/scipy-reference.json`, produit par
  * `scripts/lois/valeurs-de-reference.py` (mpmath et SciPy dans un venv hors du

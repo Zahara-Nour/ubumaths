@@ -1,0 +1,35 @@
+{
+	"id": "dc8af72b-326f-4a49-be44-125b442a25a5",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Cours : trois façons de donner une fonction",
+	"description": "Carte de cours : formule, tableau de valeurs, courbe ; point (x ; f(x)) ; lire une image, des antécédents sur une courbe",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les trois façons de donner une fonction $f$ ? Comment lit-on une image et des antécédents sur une courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Par une **formule** : $f(x)=\\ldots$ ; on calcule une image en remplaçant $x$.",
+					"Par un **tableau de valeurs** : une ligne pour $x$, une ligne pour $f(x)$.",
+					"Par une **courbe** : la courbe représentative de $f$ est formée des points de coordonnées $(x\\,;\\,f(x))$. Le point $A(a\\,;\\,b)$ est sur la courbe si et seulement si $f(a)=b$.",
+					"Lire l'**image** de $a$ : partir de $a$ sur l'axe des abscisses, aller verticalement jusqu'à la courbe, lire l'ordonnée.",
+					"Lire les **antécédents** de $b$ : partir de $b$ sur l'axe des ordonnées, aller horizontalement, lire l'abscisse de **chaque** point rencontré."
+				]
+			},
+			"hint": "Formule, tableau, courbe : trois écritures de la même fonction."
+		}
+	],
+	"testSpecs": []
+}

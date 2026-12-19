@@ -40,7 +40,10 @@ const STUDENTS = {
 	noLevel: 'eleve18@local.test',
 	/** 1re générale le temps des vérifications (#1589) */
 	general: 'eleve19@local.test',
-	/** 6e (son niveau d'origine) */
+	/**
+	 * Niveau de sa classe du décor (decks), mis en 6e le temps de « Ma progression » (#1589) :
+	 * sa classe change à chaque db:neuf (en 2nde depuis celui du 2026-12-14)
+	 */
 	sixth: 'eleve20@local.test'
 } as const;
 const CLASS_NAME = 'Verifs2 5e';
@@ -55,7 +58,12 @@ const DATES = {
 	question: '2026-12-10'
 };
 const ADDITION_5E = '71ee6212-6739-4b1c-adf9-358cfda13cea';
-const UNRANKED_TEMPLATE = 'ca7436ae-72f2-4f8c-9489-22642ee71570';
+/**
+ * Un modèle sans nœud : lu en base (la copie de la prod change ; l'ancien ca7436ae n'existe plus
+ * depuis la remise à neuf du 2026-12-14). Les modèles « ZZ … verifs » sont ceux des vérifications.
+ */
+const UNRANKED_TEMPLATE_SQL = `select id from question_templates
+	where classification_node_id is null and title not like '%verifs%' order by title limit 1`;
 const COMPLETER_UNE_SOMME = '372d4f79-d0d9-4016-bd07-56fd782b5b95';
 const SHOTS = '.captures/verifs/programme';
 
@@ -80,6 +88,8 @@ let equationPoint: PointRow;
 const originalGrades = new Map<string, string | null>();
 let originalTags: { template_id: string; point_id: string }[] = [];
 const archivedByUs: string[] = [];
+/** Élèves dont ce passage a posé la déclaration d'âge (retirée par l'`afterAll`) */
+let agesDeclaredByUs: string[] = [];
 
 /** Un point actif de 5e : sous la sous-notion (`sub`) ou seul dans sa notion (`lone`) */
 async function pickPoints(): Promise<void> {
@@ -128,14 +138,31 @@ test.beforeAll(async () => {
 	await cleanup();
 	await pickPoints();
 	for (const email of Object.values(STUDENTS)) {
+		// Niveau d'origine = celui de sa classe du décor (db:seed-riche), pas le niveau lu : un
+		// passage interrompu, ou deux projets joués en même temps, laissaient le niveau posé ici,
+		// relu ensuite comme « d'origine » (E19 resté en 1re générale, nuit du 2026-12-12)
 		const rows = await sql<{ grade: string | null }>(
-			`select grade from profiles where email = $1`,
+			`select coalesce(
+			          (select c.grade from class_members m join classes c on c.id = m.class_id
+			            where m.student_id = p.id order by c.name limit 1),
+			          p.grade) as grade
+			   from profiles p where p.email = $1`,
 			[email]
 		);
 		if (rows.length !== 1)
 			throw new Error(`Profil local ${email} absent : base remplie par db:seed-riche ?`);
 		originalGrades.set(email, rows[0].grade);
 	}
+	// La question « As-tu 15 ans ou plus ? » (lycée soumis au consentement, sans déclaration)
+	// couvre la page : eleve20 est en 2nde depuis le db:neuf du 2026-12-14. On pose une
+	// déclaration à qui n'en a pas, retirée par l'`afterAll`
+	agesDeclaredByUs = (
+		await sql<{ email: string }>(
+			`update profiles set age_declaration = '15_plus', age_declared_at = now()
+			  where email = any($1) and age_declaration is null returning email`,
+			[Object.values(STUDENTS)]
+		)
+	).map((row) => row.email);
 	originalTags = await sql<{ template_id: string; point_id: string }>(
 		`select template_id, point_id from question_template_points where template_id = $1`,
 		[ADDITION_5E]
@@ -167,6 +194,10 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
+	await sql(
+		`update profiles set age_declaration = null, age_declared_at = null where email = any($1)`,
+		[agesDeclaredByUs]
+	);
 	for (const [email, grade] of originalGrades) {
 		await sql(`update profiles set grade = $2 where email = $1`, [email, grade]);
 	}
@@ -215,14 +246,6 @@ async function coveredRows(date: string, pointId: string) {
 		`select source from journal_entry_points where entry_id = $1 and point_id = $2`,
 		[await entryId(date), pointId]
 	);
-}
-
-/** Les rangs du cahier de texte : ouvre la branche puis la notion du « Programme travaillé » */
-async function openCahierNotion(page: Page, point: PointRow): Promise<void> {
-	await page.getByRole('button', { name: new RegExp(`^${escapeRegExp(point.branch)}`) }).click();
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(point.notion)}\\s*\\(\\d+/\\d+\\)`) })
-		.click();
 }
 
 function cahierUrl(date: string): string {
@@ -358,7 +381,9 @@ test('#1577 — admin : un modèle rangé montre « Points de programme » (un m
 	);
 
 	// Un modèle sans nœud
-	await open(page, `/dashboard/admin/questions/${UNRANKED_TEMPLATE}/edit`);
+	const [unranked] = await sql<{ id: string }>(UNRANKED_TEMPLATE_SQL);
+	expect(unranked, 'un modèle sans nœud dans la base locale').toBeDefined();
+	await open(page, `/dashboard/admin/questions/${unranked.id}/edit`);
 	await expect(card).toContainText("Rangez d'abord ce modèle", { timeout: 30_000 });
 });
 
@@ -387,24 +412,23 @@ test('#1577 — prof, cahier de texte : une séance qui cite une série dont une
 	// ne cite plus une question seule : elle cite la série travaillée qui la contient.
 	expect(await coveredRows(DATES.question, equationPoint.id)).toHaveLength(0);
 	await open(page, cahierUrl(DATES.question));
-	const seriesPicker = page.getByRole('combobox', { name: /^Série travaillée/ });
-	await seriesPicker.click();
-	await page.getByRole('option', { name: SERIES_TITLE, exact: true }).click();
-	await page.locator('div.flex.gap-2', { has: seriesPicker }).getByRole('button').click();
+	// La série se cite dans le texte de la séance (`[[serie:`), puis « Enregistrer »
+	// (chantier cahier-de-texte, PR 6 : plus de menu « Série travaillée »).
+	const editor = page.locator('.ProseMirror').first();
+	await editor.click();
+	await page.keyboard.press('ControlOrMeta+End');
+	await page.keyboard.press('Enter');
+	await page.keyboard.type('[[serie:Verifs2');
+	await page.getByRole('listbox').last().getByRole('option', { name: SERIES_TITLE }).click();
+	await page.getByRole('button', { name: 'Enregistrer' }).click();
 	await expect
 		.poll(async () => (await coveredRows(DATES.question, equationPoint.id)).map((r) => r.source))
 		.toEqual(['auto']);
-	// À l'écran : le point est coché, signalé « (auto) »
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(equationPoint.branch)}`) })
-		.click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(equationPoint.notion)}\\s*\\(\\d+/\\d+\\)`)
-		})
-		.click();
-	await expect(checkboxOf(page, equationPoint)).toBeChecked();
-	await expect(page.getByText('(auto)')).toBeVisible();
+	// À l'écran : le bilan « Programme travaillé » montre le point, apporté par la série
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(
+		bilan.locator('li', { hasText: equationPoint.name }).filter({ hasText: SERIES_TITLE })
+	).toBeVisible();
 	await page.screenshot({ path: `${SHOTS}/1577-cahier-auto.png`, fullPage: true });
 });
 
@@ -412,65 +436,32 @@ test('#1577 — prof, cahier de texte : une séance qui cite une série dont une
 // #1581 — bascule B2
 // ============================================================================
 
-test('#1581 — cahier de texte : « Programme travaillé » en branches > notions, sous-notion en étiquette ; cocher, recharger, compteur de la branche à 1 ; décocher → 0', async ({
+test('#1581 — cahier de texte : une pastille du point dans la séance, le bilan « Programme travaillé » le montre et la couverture est enregistrée (lecture seule)', async ({
 	page
 }) => {
 	test.setTimeout(120_000);
+	// Cases à cocher retirées le 2026-12-08 (f91b38efce) : le texte fait foi, une pastille `[[point:`
+	// compte (source « manual »). Le point sert ensuite à l'Avancement (test suivant). Le retrait d'une
+	// pastille est couvert par src/lib/server/__tests__/curriculum-coverage-pastilles.test.ts.
+	const id = await entryId(DATES.journal);
+	await sql(
+		`update class_journal_entries set lesson_content = coalesce(lesson_content, '') || $2
+		 where id = $1 and position($2 in coalesce(lesson_content, '')) = 0`,
+		[id, `\n\n[[point:${subPoint.id}|${subPoint.name}]]`]
+	);
 	await login(page, TEACHER.email, TEACHER.password);
 	await open(page, cahierUrl(DATES.journal));
 	await expect(page.getByText('Programme travaillé')).toBeVisible();
-
-	const branchButton = page.getByRole('button', {
-		name: new RegExp(`^${escapeRegExp(subPoint.branch)}`)
-	});
-	await expect(branchButton).toBeVisible();
-	// Branche sans compteur : rien de coché
-	await expect(branchButton).toHaveText(subPoint.branch);
-	await openCahierNotion(page, subPoint);
-	// Le ratio de la notion : 0 point coché sur le total de la notion
-	await expect(
-		page.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(subPoint.notion)}\\s*\\(0/${subPoint.total}\\)`)
-		})
-	).toBeVisible();
-	// La sous-notion est une étiquette à côté du point
-	const box = checkboxOf(page, subPoint);
-	await expect(box).toBeVisible();
-	await expect(
-		page
-			.locator('div.checkbox-wrapper', { has: box })
-			.getByText(subPoint.sub as string, { exact: true })
-	).toBeVisible();
-
-	await box.click();
-	await expect(box).toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(1);
-	// Enregistrer la séance, recharger : toujours coché, compteur de la branche à 1
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(bilan.locator('li', { hasText: subPoint.name })).toBeVisible();
+	await expect(bilan.getByRole('checkbox')).toHaveCount(0);
+	// Enregistrer : la couverture est recalculée d'après le texte
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
 	await page.waitForLoadState('networkidle');
-	await open(page, cahierUrl(DATES.journal));
-	await expect(
-		page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) })
-	).toContainText('1');
-	await page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) }).click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(subPoint.notion)}\\s*\\(1/${subPoint.total}\\)`)
-		})
-		.click();
-	await expect(checkboxOf(page, subPoint)).toBeChecked();
-	await page.screenshot({ path: `${SHOTS}/1581-cahier-coche.png`, fullPage: true });
-
-	// Décocher : le compteur disparaît, la base est vide
-	await checkboxOf(page, subPoint).click();
-	await expect(checkboxOf(page, subPoint)).not.toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(0);
-	await expect(
-		page.getByRole('button', { name: new RegExp(`^${escapeRegExp(subPoint.branch)}`) })
-	).toHaveText(subPoint.branch);
-	// Recocher pour la suite (Avancement)
-	await checkboxOf(page, subPoint).click();
-	await expect.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).length).toBe(1);
+	await expect
+		.poll(async () => (await coveredRows(DATES.journal, subPoint.id)).map((r) => r.source))
+		.toEqual(['manual']);
+	await page.screenshot({ path: `${SHOTS}/1581-cahier-pastille.png`, fullPage: true });
 });
 
 test('#1581 — Avancement de la même classe : même arbre, le point compté une seule fois', async ({
@@ -568,62 +559,16 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 // #1583 — bascule B3
 // ============================================================================
 
-test('#1583 — point de 5e archivé déjà coché : « archivé » au cahier, décochable, pas recochable ; « archivé » à l’Avancement sans compter dans « vus / total » ; notion sans autre point : pas de ratio ; exercice tagué sur ce point : pas coché automatiquement', async ({
+test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le texte, absent du bilan, plus compté à l’enregistrement ; « archivé » à l’Avancement sans compter dans « vus / total » ; notion sans autre point : pas de ratio ; exercice cité tagué sur ce point : pas compté', async ({
 	page
 }) => {
 	test.setTimeout(180_000);
+	// Cases à cocher retirées le 2026-12-08 (f91b38efce) : le texte fait foi. « Décochable, pas
+	// recochable » devient : la pastille d'un point archivé reste, marquée « archivé », et ne compte
+	// plus à l'enregistrement (B3, curriculum-coverage.ts). `[[point:` ne propose pas un point
+	// archivé : src/lib/curriculum/__tests__/point-catalog.test.ts. Les exercices se citent dans le
+	// texte (`[[exercise:`), plus par la liste « du système ».
 	await login(page, TEACHER.email, TEACHER.password);
-	// Une séance où le point seul de sa notion est déjà coché, puis archivé
-	const entry = await entryId(DATES.archived);
-	await sql(
-		`insert into journal_entry_points (entry_id, point_id, source) values ($1, $2, 'manual')`,
-		[entry, lonePoint.id]
-	);
-	await sql(`update curriculum_points set archived_at = now() where id = $1`, [lonePoint.id]);
-	archivedByUs.push(lonePoint.id);
-
-	await open(page, cahierUrl(DATES.archived));
-	await page
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
-		.click();
-	await page
-		.getByRole('button', {
-			name: new RegExp(`^${escapeRegExp(lonePoint.notion)}\\s*\\(\\d+/\\d+\\)`)
-		})
-		.click();
-	const box = checkboxOf(page, lonePoint);
-	await expect(box).toBeChecked();
-	await expect(page.locator('div.checkbox-wrapper', { has: box })).toContainText('archivé');
-	await page.screenshot({ path: `${SHOTS}/1583-cahier-archive.png`, fullPage: true });
-
-	// Avancement : « archivé », notion sans ratio (son seul point est archivé)
-	const advancement = await page.context().newPage();
-	await open(advancement, `/dashboard/teacher/avancement?class=${classId}`);
-	await advancement
-		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
-		.click();
-	const notionButton = advancement.getByRole('button', {
-		name: new RegExp(`^${escapeRegExp(lonePoint.notion)}`)
-	});
-	await expect(notionButton).toBeVisible();
-	await expect(notionButton).not.toContainText(/\d+\/\d+/);
-	await notionButton.click();
-	await expect(
-		advancement.locator('div.flex.items-center.gap-2', { hasText: lonePoint.name }).last()
-	).toContainText('archivé');
-	await advancement.screenshot({ path: `${SHOTS}/1583-avancement-archive.png`, fullPage: true });
-	await advancement.close();
-
-	// Décocher : permis ; recocher : refusé (rien en base, la case revient décochée)
-	await box.click();
-	await expect(box).not.toBeChecked();
-	await expect.poll(async () => (await coveredRows(DATES.archived, lonePoint.id)).length).toBe(0);
-	await box.click();
-	await page.waitForTimeout(1500);
-	expect(await coveredRows(DATES.archived, lonePoint.id)).toHaveLength(0);
-	await expect(box).not.toBeChecked();
-
-	// Un exercice tagué sur ce point (archivé) et un autre sur 5-045 (actif) : seul le second allume son point
 	const make = async (title: string, nodeId: string, pointId: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
@@ -647,27 +592,77 @@ test('#1583 — point de 5e archivé déjà coché : « archivé » au cahier, d
 			rows[0].id,
 			pointId
 		]);
+		return rows[0].id;
 	};
-	await make('Verifs2 exercice du point archivé', lonePoint.node_id, lonePoint.id);
-	await make('Verifs2 exercice du point actif', equationPoint.node_id, equationPoint.id);
+	// Un exercice tagué sur le point qui sera archivé, un autre sur 5-045 (actif)
+	const archivedExercise = await make(
+		'Verifs2 exercice du point archivé',
+		lonePoint.node_id,
+		lonePoint.id
+	);
+	const activeExercise = await make(
+		'Verifs2 exercice du point actif',
+		equationPoint.node_id,
+		equationPoint.id
+	);
+	// Une séance qui cite le point seul de sa notion (déjà compté), puis le point est archivé
+	const entry = await entryId(DATES.archived);
+	await sql(
+		`update class_journal_entries set lesson_content = coalesce(lesson_content, '') || $2 where id = $1`,
+		[
+			entry,
+			`\n\n[[point:${lonePoint.id}|${lonePoint.name}]]` +
+				`\n\n[[exercise:${archivedExercise}|Verifs2 exercice du point archivé]]` +
+				`\n\n[[exercise:${activeExercise}|Verifs2 exercice du point actif]]`
+		]
+	);
+	await sql(
+		`insert into journal_entry_points (entry_id, point_id, source) values ($1, $2, 'manual')`,
+		[entry, lonePoint.id]
+	);
+	await sql(`update curriculum_points set archived_at = now() where id = $1`, [lonePoint.id]);
+	archivedByUs.push(lonePoint.id);
+
+	// Cahier : la pastille reste, marquée « archivé » ; le bilan ne la compte pas
 	await open(page, cahierUrl(DATES.archived));
-	for (const title of ['Verifs2 exercice du point actif', 'Verifs2 exercice du point archivé']) {
-		await page
-			.getByRole('combobox', { name: /du système/ })
-			.first()
-			.click();
-		await page.getByRole('listbox').getByRole('option', { name: title }).click();
-		await page
-			.locator('div.flex.gap-2', { has: page.getByRole('combobox', { name: /du système/ }) })
-			.first()
-			.getByRole('button')
-			.click();
-		await expect(page.locator('li', { hasText: title })).toBeVisible();
-	}
+	const pastille = page
+		.locator('.ProseMirror')
+		.first()
+		.locator(`.curriculum-point[data-point-id="${lonePoint.id}"]`);
+	await expect(pastille).toHaveCount(1);
+	await expect(pastille).toContainText('archivé');
+	const bilan = page.locator('[data-slot="card"]', { hasText: 'Programme travaillé' });
+	await expect(bilan).toBeVisible();
+	await expect(bilan.locator('li', { hasText: lonePoint.name })).toHaveCount(0);
+	await page.screenshot({ path: `${SHOTS}/1583-cahier-archive.png`, fullPage: true });
+
+	// Avancement : « archivé », notion sans ratio (son seul point est archivé)
+	const advancement = await page.context().newPage();
+	await open(advancement, `/dashboard/teacher/avancement?class=${classId}`);
+	await advancement
+		.getByRole('button', { name: new RegExp(`^${escapeRegExp(lonePoint.branch)}`) })
+		.click();
+	const notionButton = advancement.getByRole('button', {
+		name: new RegExp(`^${escapeRegExp(lonePoint.notion)}`)
+	});
+	await expect(notionButton).toBeVisible();
+	await expect(notionButton).not.toContainText(/\d+\/\d+/);
+	await notionButton.click();
+	await expect(
+		advancement.locator('div.flex.items-center.gap-2', { hasText: lonePoint.name }).last()
+	).toContainText('archivé');
+	await advancement.screenshot({ path: `${SHOTS}/1583-avancement-archive.png`, fullPage: true });
+	await advancement.close();
+
+	// Enregistrer : le point archivé ne compte plus (ni par sa pastille, ni par son exercice) ;
+	// l'exercice du point actif l'apporte
+	await page.getByRole('button', { name: 'Enregistrer' }).click();
+	await page.waitForLoadState('networkidle');
 	await expect
 		.poll(async () => (await coveredRows(DATES.archived, equationPoint.id)).map((r) => r.source))
 		.toEqual(['auto']);
 	expect(await coveredRows(DATES.archived, lonePoint.id)).toHaveLength(0);
+	await expect(pastille).toContainText('archivé');
 });
 
 // ============================================================================
@@ -679,6 +674,35 @@ test('#1589 — élève de 6e : « Ce que je sais faire » par branche > notion,
 	baseURL
 }) => {
 	test.setTimeout(120_000);
+	await asSixth(() => progressionOfSixth(browser, baseURL));
+});
+
+/**
+ * L'élève « 6e » en 6e le temps de `run` seulement : son niveau d'origine (sa classe du décor)
+ * nourrit le deck « Programme » (#1577, #1589)
+ */
+async function asSixth(run: () => Promise<void>): Promise<void> {
+	await sql(`update profiles set grade = '6' where email = $1`, [STUDENTS.sixth]);
+	try {
+		await run();
+	} finally {
+		await sql(`update profiles set grade = $2 where email = $1`, [
+			STUDENTS.sixth,
+			originalGrades.get(STUDENTS.sixth) ?? null
+		]);
+		// Changer de niveau efface la déclaration d'âge (trigger du consentement) : reposée
+		const declared = await sql<{ email: string }>(
+			`update profiles set age_declaration = '15_plus', age_declared_at = now()
+			  where email = $1 and age_declaration is null returning email`,
+			[STUDENTS.sixth]
+		);
+		if (declared.length > 0 && !agesDeclaredByUs.includes(STUDENTS.sixth)) {
+			agesDeclaredByUs.push(STUDENTS.sixth);
+		}
+	}
+}
+
+async function progressionOfSixth(browser: Browser, baseURL: string | undefined): Promise<void> {
 	const student = await studentPage(browser, baseURL, STUDENTS.sixth);
 	await open(student, '/dashboard/student/progression');
 	await expect(student.getByRole('tab', { name: 'Ce que je sais faire' })).toBeVisible();
@@ -725,7 +749,7 @@ test('#1589 — élève de 6e : « Ce que je sais faire » par branche > notion,
 	await student.goto('/dashboard/student/objectifs/00000000-0000-4000-8000-000000000000');
 	await student.waitForURL(/\/dashboard\/student\/progression\?onglet=objectifs/);
 	await student.context().close();
-});
+}
 
 test('#1589 — notion : un point sans modèle tagué dit « Pas encore d’entraînement ici », une sous-notion est nommée', async ({
 	browser,
@@ -741,11 +765,13 @@ test('#1589 — notion : un point sans modèle tagué dit « Pas encore d’entr
 		  order by cp.code limit 1`
 	);
 	expect(untrainable, 'un point de 6e sans modèle publié, sous une sous-notion').toHaveLength(1);
-	const student = await studentPage(browser, baseURL, STUDENTS.sixth);
-	await open(student, `/dashboard/student/notions/${untrainable[0].notion_id}`);
-	await expect(student.getByText("Pas encore d'entraînement ici").first()).toBeVisible();
-	await expect(student.getByText(untrainable[0].sub).first()).toBeVisible();
-	await student.context().close();
+	await asSixth(async () => {
+		const student = await studentPage(browser, baseURL, STUDENTS.sixth);
+		await open(student, `/dashboard/student/notions/${untrainable[0].notion_id}`);
+		await expect(student.getByText("Pas encore d'entraînement ici").first()).toBeVisible();
+		await expect(student.getByText(untrainable[0].sub).first()).toBeVisible();
+		await student.context().close();
+	});
 });
 
 test('#1589 — élève de 1re générale : le programme de son niveau ; élève sans niveau : « Ton niveau n’est pas renseigné »', async ({

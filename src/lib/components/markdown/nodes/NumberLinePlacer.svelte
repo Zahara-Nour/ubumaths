@@ -3,7 +3,7 @@
 	================================================================
 
 	L'élève pose SES points sur des graduations (CP-008 ; chantier
-	`docs/wip/reponses-a-placer-progress.md` § 4, 6, 10).
+	`docs/archive/wip/reponses-a-placer-progress.md` § 4, 6, 10).
 
 	- Toucher la droite pose le point actif sur la graduation la plus proche
 	  (aimant) ; le glisser le déplace ; retoucher ailleurs le repose.

@@ -1,0 +1,127 @@
+{
+	"id": "5009dfc3-4e82-4b4c-8bff-a94555243b56",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > perpendiculaires et parallèles",
+		"point": "5-057"
+	},
+	"title": "Méthode : quelle propriété des angles et des parallèles utiliser",
+	"description": "Choix : la propriété directe pour trouver un angle, la réciproque pour prouver le parallélisme ; pièges : l'autre propriété, la symétrie centrale",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On sait que $(d)$ et $(d')$ sont parallèles, et on cherche la mesure d'un angle alterne-interne. La propriété à utiliser :\n\n```choix\n- si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes ont la même mesure\n- si deux angles alternes-internes ont la même mesure, alors les droites sont parallèles\n- la symétrie centrale conserve les angles\n- deux angles alternes-internes sont toujours supplémentaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On **sait** que les droites sont parallèles, on **cherche** un angle : la propriété part des parallèles et conclut sur les angles.",
+					"La réciproque fait l'inverse : elle part des angles pour prouver le parallélisme."
+				]
+			},
+			"hint": "Qu'est-ce qu'on sait ? Qu'est-ce qu'on cherche ?"
+		},
+		{
+			"statement": "On sait que deux angles alternes-internes ont la même mesure, et on veut prouver que $(d)$ et $(d')$ sont parallèles. La propriété à utiliser :\n\n```choix\n- si deux angles alternes-internes ont la même mesure, alors les droites sont parallèles\n- si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes ont la même mesure\n- la symétrie centrale conserve les angles\n- deux droites qui ne se coupent pas sur la figure sont parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On **sait** que deux angles sont égaux, on **veut prouver** le parallélisme : c'est la réciproque, qui part des angles et conclut sur les droites.",
+					"Des droites qui ne se coupent pas sur la figure peuvent se couper plus loin."
+				]
+			},
+			"hint": "Qu'est-ce qu'on sait ? Qu'est-ce qu'on veut prouver ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "propriété directe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : supplémentaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : directe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de point commun sur la figure",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

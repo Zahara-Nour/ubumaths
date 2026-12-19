@@ -1,0 +1,161 @@
+{
+	"id": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-044"
+	},
+	"title": "Cours : vrai ou faux sur la droite d'une fonction affine",
+	"description": "Vrai ou faux : la représentation est une droite (vrai), toute droite est celle d'une fonction affine (faux, verticale), f(x) = 4 horizontale (vrai), 2x + 3 passe par l'origine (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La représentation graphique d'une fonction affine est une droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $f(x)=ax+b$, les points $(x\\,;\\,ax+b)$ sont tous alignés.",
+					"La représentation graphique est une droite."
+				]
+			},
+			"hint": "La droite d'une fonction affine $f(x)=ax+b$ passe par le point $(0\\,;\\,b)$ ; quand $x$ augmente de $1$, $f(x)$ change de $a$."
+		},
+		{
+			"statement": "Toute droite du repère représente une fonction affine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une droite parallèle à l'axe des ordonnées (verticale) ne représente pas une fonction : un même $x$ y a plusieurs points.",
+					"Les autres droites, oui : elles représentent chacune une fonction affine."
+				]
+			},
+			"hint": "La droite d'une fonction affine $f(x)=ax+b$ passe par le point $(0\\,;\\,b)$ ; quand $x$ augmente de $1$, $f(x)$ change de $a$."
+		},
+		{
+			"statement": "La droite qui représente la fonction $f(x)=4$ est parallèle à l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Tous les points ont pour ordonnée $4$ : la droite est horizontale.",
+					"C'est une fonction affine avec $a=0$ : une fonction constante."
+				]
+			},
+			"hint": "La droite d'une fonction affine $f(x)=ax+b$ passe par le point $(0\\,;\\,b)$ ; quand $x$ augmente de $1$, $f(x)$ change de $a$."
+		},
+		{
+			"statement": "La droite qui représente la fonction $f(x)=2x+3$ passe par l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)=2\\times 0+3=3$ : la droite passe par $(0\\,;\\,3)$, pas par $(0\\,;\\,0)$.",
+					"Seules les droites des fonctions linéaires ($b=0$) passent par l'origine."
+				]
+			},
+			"hint": "La droite d'une fonction affine $f(x)=ax+b$ passe par le point $(0\\,;\\,b)$ ; quand $x$ augmente de $1$, $f(x)$ change de $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

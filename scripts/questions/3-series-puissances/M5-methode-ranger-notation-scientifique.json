@@ -1,0 +1,60 @@
+{
+	"id": "75d8ec92-4f34-480b-85ce-163d5f7e6eae",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Méthode : écrire 0,036 × 10⁵ en notation scientifique, étape par étape",
+	"description": "Étapes à ranger : 0,036 = 3,6 × 10⁻², ajouter les exposants, 3,6 × 10³",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $0{,}036\\times10^{5}$ en notation scientifique. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $0{,}036=3{,}6\\times10^{-2}$\n- $0{,}036\\times10^{5}=3{,}6\\times10^{-2}\\times10^{5}=3{,}6\\times10^{-2+5}$\n- $0{,}036\\times10^{5}=3{,}6\\times10^{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit d'abord $0{,}036$ en notation scientifique.",
+					"Puis on ajoute les exposants : $0{,}036\\times10^{5}=\\textcolor{{{color:primary.0}}}{3{,}6\\times10^{3}}$."
+				]
+			},
+			"hint": "Le nombre devant $10^{5}$ n'est pas entre $1$ et $10$ : commence par lui."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

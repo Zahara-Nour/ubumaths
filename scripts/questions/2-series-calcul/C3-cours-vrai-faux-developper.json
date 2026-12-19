@@ -1,0 +1,196 @@
+{
+	"id": "2aa118c4-51f6-4ec6-a74b-1886bbb1feef",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Cours : vrai ou faux sur les identités et les puissances d'une expression",
+	"description": "Vrai ou faux : (a + b)² ≠ a² + b², (a − b)² = (b − a)², −(x + 2)², (2x)³ = 8x³, six termes dans (a + b + c)²",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous réels $a$ et $b$ : $(a+b)^2=a^2+b^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(a+b)^2=a^2+2ab+b^2$ : il manque le double produit $2ab$.",
+					"Contre-exemple : $(1+1)^2=4$, mais $1^2+1^2=2$."
+				]
+			},
+			"hint": "Développe, ou essaie avec des nombres simples ($a=1$, $b=1$, $x=1$)."
+		},
+		{
+			"statement": "Pour tous réels $a$ et $b$ : $(a-b)^2=(b-a)^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$b-a=-(a-b)$, et un nombre et son opposé ont le même carré.",
+					"Les deux valent $a^2-2ab+b^2$."
+				]
+			},
+			"hint": "Développe, ou essaie avec des nombres simples ($a=1$, $b=1$, $x=1$)."
+		},
+		{
+			"statement": "Pour tout réel $x$ : $-(x+2)^2=-x^2-4x-4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(x+2)^2=x^2+4x+4$, puis le signe $-$ change le signe de chaque terme.",
+					"$-(x+2)^2=-\\left(x^2+4x+4\\right)=-x^2-4x-4$."
+				]
+			},
+			"hint": "Développe, ou essaie avec des nombres simples ($a=1$, $b=1$, $x=1$)."
+		},
+		{
+			"statement": "Pour tout réel $x$ : $(2x)^3=6x^3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(2x)^3=2^3\\times x^3=8x^3$ : on élève **chaque facteur** au cube.",
+					"Contre-exemple : $x=1$ donne $(2\\times1)^3=8$, et non $6$."
+				]
+			},
+			"hint": "Développe, ou essaie avec des nombres simples ($a=1$, $b=1$, $x=1$)."
+		},
+		{
+			"statement": "Une fois développé et réduit, $(a+b+c)^2$ a six termes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc$.",
+					"Trois carrés et trois doubles produits : six termes."
+				]
+			},
+			"hint": "Développe, ou essaie avec des nombres simples ($a=1$, $b=1$, $x=1$)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

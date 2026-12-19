@@ -1,0 +1,193 @@
+{
+	"id": "62b31d20-b166-45ec-a4c9-b022307fa12a",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > taux d'évolution moyen",
+		"point": "1GEN-037"
+	},
+	"title": "Cours : taux d'évolution moyen, vrai ou faux",
+	"description": "Vrai/faux : (1 + t)ⁿ = coefficient global (vrai) ; moyenne des taux (faux) ; +10 % puis −10 % → taux moyen nul (faux) ; +21 % en 2 ans → 10 % par an (vrai) ; +50 % en 5 ans → 10 % par an (faux)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grandeur subit $n$ évolutions successives de coefficient global $C$. Son taux d'évolution moyen $t$ vérifie $(1+t)^n=C$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Le taux moyen est le taux qui, appliqué $n$ fois, donne la même évolution : $\\textcolor{{{color:primary.0}}}{(1+t)^n=C}$, donc $t=C^{\\frac{1}{n}}-1$."
+				]
+			},
+			"hint": "Le taux moyen t, appliqué n fois, donne la même évolution globale : (1 + t)ⁿ = coefficient global."
+		},
+		{
+			"statement": "Le taux d'évolution moyen de plusieurs évolutions successives est la moyenne de leurs taux.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Les évolutions se $\\textcolor{{{color:primary.0}}}{\\text{multiplient}}$, elles ne s'ajoutent pas : le taux moyen se calcule avec le coefficient global, $t=C^{\\frac{1}{n}}-1$."
+				]
+			},
+			"hint": "Le taux moyen t, appliqué n fois, donne la même évolution globale : (1 + t)ⁿ = coefficient global."
+		},
+		{
+			"statement": "Un prix augmente de $10\\,\\%$ puis baisse de $10\\,\\%$. Le taux d'évolution moyen de ces deux évolutions est nul.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Coefficient global : $1{,}1\\times0{,}9=0{,}99$, une baisse de $1\\,\\%$.",
+					"Taux moyen : $0{,}99^{\\frac{1}{2}}-1\\approx\\textcolor{{{color:primary.0}}}{-0{,}5\\,\\%}$, pas $0$."
+				]
+			},
+			"hint": "Le taux moyen t, appliqué n fois, donne la même évolution globale : (1 + t)ⁿ = coefficient global."
+		},
+		{
+			"statement": "Une population augmente de $21\\,\\%$ en $2$ ans. Son taux d'évolution annuel moyen est $10\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $1{,}21^{\\frac{1}{2}}=1{,}1$ : le taux annuel moyen est $\\textcolor{{{color:primary.0}}}{10\\,\\%}$ ($1{,}1\\times1{,}1=1{,}21$)."
+				]
+			},
+			"hint": "Le taux moyen t, appliqué n fois, donne la même évolution globale : (1 + t)ⁿ = coefficient global."
+		},
+		{
+			"statement": "Un prix augmente de $50\\,\\%$ en $5$ ans. Son taux d'évolution annuel moyen est $10\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $1{,}5^{\\frac{1}{5}}\\approx1{,}0845$ : le taux annuel moyen est d'environ $\\textcolor{{{color:primary.0}}}{8{,}45\\,\\%}$.",
+					"$10\\,\\%$ par an pendant $5$ ans donnerait $1{,}1^5\\approx1{,}61$, soit $+61\\,\\%$."
+				]
+			},
+			"hint": "Le taux moyen t, appliqué n fois, donne la même évolution globale : (1 + t)ⁿ = coefficient global."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

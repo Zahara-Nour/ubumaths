@@ -35,6 +35,9 @@ export const READING_MS_PER_CHAR = 60;
 /** Pause de lecture maximale après une sous-étape, en ms. */
 export const MAX_READING_PAUSE = 4000;
 
+/** Durée minimale du déplacement d'un instrument à vitesse 1, en ms (divisée par `@vitesse`). */
+export const MIN_MOVE_DURATION = 600;
+
 /** Fixed duration of ease-in / ease-out ramp for instrument movement, in ms. */
 export const INSTRUMENT_RAMP_MS = 300;
 

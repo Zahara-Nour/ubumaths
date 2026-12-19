@@ -1,0 +1,201 @@
+{
+	"id": "a516b799-48fe-4e66-a239-854cde36ea35",
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1GEN-029"
+	},
+	"title": "Méthode : quel calcul pour un terme de rang donné (suite géométrique) ?",
+	"description": "Choisir le calcul, sans le faire : u(0) × q^20, u(1) × q^19, récurrence → forme explicite (pièges : 20q, + 20q, (u(0) × q)^20, une puissance de trop)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ est une suite géométrique : on connaît $u(0)$ et sa raison $q$. Pour obtenir $u(20)$, on calcule :\n\n```choix\n- $u(0)\\times q^{20}$\n- $u(0)\\times 20q$\n- $u(0)+20q$\n- $\\left(u(0)\\times q\\right)^{20}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(0)$ à $u(20)$, on multiplie $20$ fois par $q$ : $\\textcolor{{{color:primary.0}}}{u(20)=u(0)\\times q^{20}}$.",
+					"$20q$ et $u(0)+20q$ ajoutent au lieu de multiplier (c'est le calcul d'une suite arithmétique) ; seule la raison est à la puissance $20$, pas $u(0)$."
+				]
+			},
+			"hint": "Compte combien de fois on multiplie par la raison entre le terme connu et le terme cherché."
+		},
+		{
+			"statement": "$u$ est une suite géométrique : on connaît $u(1)$ et sa raison $q$. Pour obtenir $u(20)$, on calcule :\n\n```choix\n- $u(1)\\times q^{19}$\n- $u(1)\\times q^{20}$\n- $u(1)\\times 19q$\n- $u(1)+19q$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(1)$ à $u(20)$, on multiplie $20-1=19$ fois par $q$ : $\\textcolor{{{color:primary.0}}}{u(20)=u(1)\\times q^{19}}$.",
+					"$u(1)\\times q^{20}$ donne $u(21)$ : une multiplication de trop."
+				]
+			},
+			"hint": "Compte combien de fois on multiplie par la raison entre le terme connu et le terme cherché."
+		},
+		{
+			"statement": "La suite $u$ est définie par $u(0)={{a}}$ et, pour tout entier naturel $n$, par $u(n+1)={{q}}\\times u(n)$. Pour obtenir $u(20)$, on calcule :\n\n```choix\n- ${{a}}\\times{{q}}^{20}$\n- ${{a}}+20\\times{{q}}$\n- ${{a}}\\times20\\times{{q}}$\n- $\\left({{a}}\\times{{q}}\\right)^{20}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie chaque terme par ${{q}}$ : $u$ est géométrique de premier terme ${{a}}$ et de raison ${{q}}$, donc $u(n)={{a}}\\times{{q}}^n$ et $\\textcolor{{{color:primary.0}}}{u(20)={{a}}\\times{{q}}^{20}}$.",
+					"Pas besoin de calculer les vingt termes un par un : la forme explicite donne $u(20)$ directement."
+				]
+			},
+			"hint": "Compte combien de fois on multiplie par la raison entre le terme connu et le terme cherché."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u(0) × q^20",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u(0) × 20q",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u(0) + 20q",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (u(0) × q)^20",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u(1) × q^19",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u(1) × q^20",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u(1) × 19q",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u(1) + 19q",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a × q^20",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a + 20q",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × 20 × q",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a × q)^20",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

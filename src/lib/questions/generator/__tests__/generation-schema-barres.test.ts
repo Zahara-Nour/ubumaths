@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseSchemaBarresContent } from '#lib/ubumark/parser/schema-barres-parser.ts';
@@ -160,7 +160,7 @@ describe('schéma à compléter : les cases et leurs réponses', () => {
 
 	it('copie corrigée : une ligne pour le schéma, ses réponses rang par rang', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, { values: ['12', '80'] }).lines.filter(
+		const builds = buildSimpleCorrection(instance, { values: ['12', '80'] }).lines.filter(
 			(l) => l.kind === 'build'
 		);
 		expect(builds).toHaveLength(1);

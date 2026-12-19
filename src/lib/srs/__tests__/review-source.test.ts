@@ -41,6 +41,13 @@ describe('dueUrl', () => {
 	it('chapitre : route du paquet calculé', () => {
 		expect(dueUrl(chapter)).toBe('/api/srs/chapters/c1/due');
 	});
+
+	it('séance en QCM (chantier `revision-qcm`) : `mode=qcm`, paquet et chapitre', () => {
+		expect(dueUrl({ kind: 'deck', deckId: 'd1' }, true)).toBe(
+			'/api/srs/review/due?deck_id=d1&mode=qcm'
+		);
+		expect(dueUrl(chapter, true)).toBe('/api/srs/chapters/c1/due?mode=qcm');
+	});
 });
 
 describe('submitRequest', () => {
@@ -67,6 +74,19 @@ describe('submitRequest', () => {
 
 	it('sans indice : pas de clé', () => {
 		expect(submitRequest(deck, card, 3, 12).body).not.toHaveProperty('withHelp');
+	});
+
+	it('question répondue en QCM : answeredAsChoice dans le corps (paquet et chapitre)', () => {
+		const qcm: SessionCard = {
+			...card,
+			instance: {
+				...instance,
+				blanks: [{ type: 'choice', expectedAnswer: '0', fromExpectedErrors: true }]
+			} as unknown as QuestionInstance
+		};
+		expect(submitRequest(deck, qcm, 3, 12).body).toMatchObject({ answeredAsChoice: true });
+		expect(submitRequest(chapter, qcm, 3, 12).body).toMatchObject({ answeredAsChoice: true });
+		expect(submitRequest(deck, card, 3, 12).body).not.toHaveProperty('answeredAsChoice');
 	});
 });
 

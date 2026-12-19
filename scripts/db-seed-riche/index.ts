@@ -421,7 +421,7 @@ async function genererSuivi(
 			   join public.question_templates t on t.id = p.template_id
 			   join public.curriculum_points cp on cp.id = p.point_id
 			  where t.status = 'published' and t.type <> 'course_card'
-			    and coalesce(t.options->>'courseQuestion', '') <> 'true'
+			    and coalesce(t.options->>'intent', '') not in ('course', 'method')
 			    and cp.grade = $1 and cp.archived_at is null`;
 		const niveau = [niveaux.get(k.id) ?? null];
 		const parPaires = await ids(
@@ -462,6 +462,7 @@ async function genererSuivi(
 	for (const a of activite.plan.assignations) {
 		assignations.push({
 			id: a.id,
+			worksheetId: a.worksheet_id,
 			classe:
 				activite.plan.assignationsClasses.find((x) => x.assignment_id === a.id)?.class_id ?? '',
 			exercicesDeFiche: await ids(

@@ -1,0 +1,193 @@
+{
+	"id": "10e7dfde-ad18-4a69-8d1c-c1a7e01573df",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : la fréquence affichée par une simulation",
+	"description": "Lire la fréquence que dit un programme Scratch de simulation et la probabilité dont elle est proche : le 6 d'un dé, la somme 7 de deux dés",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nsi <(nombre aléatoire entre (1) et (6)) = [6]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{6}",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "Le programme divise le compteur par le nombre de lancers : il dit une fréquence, pas $6$.",
+							"label": "La face cherchée"
+						},
+						{
+							"answer": "\\frac{1}{2}",
+							"message": "« Le $6$ sort ou ne sort pas » ne fait pas une chance sur deux : le dé a six faces de même chance.",
+							"label": "Sort ou ne sort pas"
+						},
+						{
+							"answer": "\\frac{5}{6}",
+							"message": "Le compteur augmente quand le dé donne $6$ : c'est la fréquence du $6$, pas celle de « ne pas obtenir $6$ ».",
+							"label": "Évènement contraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme lance un dé {{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}} fois et compte les $6$ : il dit la **fréquence** du $6$.",
+					"Sur un grand nombre de lancers, elle est proche de la probabilité d'obtenir $6$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{6} }$."
+				]
+			},
+			"hint": "Que compte la variable « compteur » ? Par quoi est-elle divisée ?"
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter ({{if:k==0|1000|{{if:k==1|5000|10000}}}}) fois\nmettre [a v] à (nombre aléatoire entre (1) et (6))\nmettre [b v] à (nombre aléatoire entre (1) et (6))\nsi <((a) + (b)) = [7]> alors\najouter (1) à [compteur v]\nfin\nfin\ndire ((compteur) / ({{if:k==0|1000|{{if:k==1|5000|10000}}}}))\n```\n\nLe nombre que dit ce programme est proche d'une probabilité. Cette probabilité est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{6}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{11}",
+							"message": "Il y a onze sommes possibles, mais elles n'ont pas la même chance : compte les issues dans le tableau des $36$ couples.",
+							"label": "Onze sommes"
+						},
+						{
+							"answer": "\\frac{7}{36}",
+							"message": "Le $7$ est la somme cherchée, pas le nombre de couples qui la donnent.",
+							"label": "Sept couples"
+						},
+						{
+							"answer": "\\frac{1}{36}",
+							"message": "Plusieurs couples donnent $7$ : $(1;6)$, $(2;5)$, $(3;4)$, $(4;3)$, $(5;2)$, $(6;1)$.",
+							"label": "Un seul couple"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme lance deux dés {{if:k==0|1\\,000|{{if:k==1|5\\,000|10\\,000}}}} fois et compte les sommes égales à $7$ : il dit la **fréquence** de la somme $7$.",
+					"Sur les $36$ couples de même chance, $6$ donnent $7$ : la probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{6}{36}=\\dfrac{1}{6} }$."
+				]
+			},
+			"hint": "Fais le tableau des $36$ couples et compte ceux dont la somme vaut $7$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 1/6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme divise le compteur par le nombre de lancers : il dit une fréquence, pas $6$."
+			}
+		},
+		{
+			"description": "Erreur : 1/2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Le $6$ sort ou ne sort pas » ne fait pas une chance sur deux : le dé a six faces de même chance."
+			}
+		},
+		{
+			"description": "Erreur : 5/6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le compteur augmente quand le dé donne $6$ : c'est la fréquence du $6$, pas celle de « ne pas obtenir $6$ »."
+			}
+		},
+		{
+			"description": "v1 : 1/6",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/11",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a onze sommes possibles, mais elles n'ont pas la même chance : compte les issues dans le tableau des $36$ couples."
+			}
+		},
+		{
+			"description": "Erreur : 7/36",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{7}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $7$ est la somme cherchée, pas le nombre de couples qui la donnent."
+			}
+		},
+		{
+			"description": "Erreur : 1/36",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{1}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples donnent $7$ : $(1;6)$, $(2;5)$, $(3;4)$, $(4;3)$, $(5;2)$, $(6;1)$."
+			}
+		}
+	],
+	"options": {
+		"intent": "algorithm"
+	}
+}

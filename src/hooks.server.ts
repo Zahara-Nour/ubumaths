@@ -13,12 +13,12 @@ import { sequence } from '@sveltejs/kit/hooks';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { logError, getUserContext } from '#lib/server/errorMonitoring.ts';
 import { dev } from '$app/env';
-import { redirect } from '@sveltejs/kit';
 import { initEnv } from '#lib/server/env.ts';
-import { getUserProfile } from '#lib/server/auth.ts';
+import { userProfileHandle } from '#lib/server/userProfileHandle.ts';
 import { enforcePrivacy } from '#lib/server/private-response.ts';
 import { referrerPolicyFor } from '#lib/server/referrer-policy.ts';
 import { csrfHandle } from '#lib/server/csrfHandle.ts';
+import { createSlowRequestGate, type SlowRequestDecision } from '#lib/server/slowRequestGate.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('hooks.server');
@@ -71,97 +71,8 @@ const requestIdHandle: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
-/**
- * User & Profile Loading Handle
- * Loads authenticated user and their profile into locals for all routes
- *
- * PERFORMANCE:
- * - Runs after Supabase handle (requires locals.safeGetSession)
- * - Only fetches profile if user is authenticated
- * - Makes user and profile available to all layouts without parent() calls
- *
- * USAGE IN LAYOUTS:
- * - Access via locals.user and locals.profile instead of await parent()
- */
-const userProfileHandle: Handle = async ({ event, resolve }) => {
-	// Get user from Supabase session
-	const { user } = await event.locals.safeGetSession();
-	event.locals.user = user;
-
-	// Fetch profile for authenticated users
-	if (user) {
-		try {
-			event.locals.profile = await getUserProfile(event.locals.supabase, user.id);
-
-			// If profile fetch succeeded but returned null (profile doesn't exist)
-			// Sign out and redirect - this prevents "Unexpected token '<'" errors
-			// during client-side navigation when pages try to redirect with HTML response
-			if (!event.locals.profile) {
-				logger.error('[userProfileHandle] Profile not found for authenticated user:', user.id);
-
-				// Log to error_logs table for admin visibility
-				try {
-					await logError(event.locals.supabase, {
-						error_type: 'server_load',
-						severity: 'error',
-						message: `[profile_not_found] Profile not found for authenticated user`,
-						url: event.url.pathname,
-						user_agent: event.request.headers.get('user-agent') ?? undefined,
-						user_id: user.id,
-						context: {
-							request_id: event.locals.requestId || 'unknown'
-						}
-					});
-				} catch (logErr) {
-					logger.error('[userProfileHandle] Failed to log error:', logErr);
-				}
-
-				// Sign out and redirect to login
-				await event.locals.supabase.auth.signOut();
-				throw redirect(303, '/auth/login?error=' + encodeURIComponent('Profil non trouvé'));
-			}
-		} catch (err) {
-			// Re-throw redirects (from the profile null check above)
-			if (err && typeof err === 'object' && 'status' in err && 'location' in err) {
-				throw err;
-			}
-
-			// Log the error
-			const errorMessage = err instanceof Error ? err.message : String(err);
-			logger.error('[userProfileHandle] Failed to fetch profile for user:', user.id, errorMessage);
-
-			// Log to error_logs table for admin visibility
-			try {
-				await logError(event.locals.supabase, {
-					error_type: 'server_load',
-					severity: 'error',
-					message: `[profile_fetch_error] Failed to fetch profile: ${errorMessage}`,
-					url: event.url.pathname,
-					user_agent: event.request.headers.get('user-agent') ?? undefined,
-					user_id: user.id,
-					stack_trace: err instanceof Error ? err.stack : undefined,
-					context: {
-						request_id: event.locals.requestId || 'unknown'
-					}
-				});
-			} catch (logErr) {
-				logger.error('[userProfileHandle] Failed to log error:', logErr);
-			}
-
-			// Sign out and redirect to login - this prevents "Unexpected token '<'" errors
-			// during client-side navigation when downstream pages would redirect with HTML
-			await event.locals.supabase.auth.signOut();
-			throw redirect(
-				303,
-				'/auth/login?error=' + encodeURIComponent('Erreur de chargement du profil')
-			);
-		}
-	} else {
-		event.locals.profile = null;
-	}
-
-	return resolve(event);
-};
+/** Au plus une ligne « Slow request » toutes les 10 s par serveur (base lente, 2026-12-11) */
+const slowRequestGate = createSlowRequestGate();
 
 /**
  * Error monitoring handle
@@ -186,7 +97,11 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 			event.url.pathname.endsWith('.svg');
 
 		// Log slow requests (> 3 seconds) - but non-blocking
-		if (responseTime > 3000 && !isStaticAsset) {
+		// Base lente : une écriture par requête lente l'aggravait ; les autres sont comptées
+		const slowDecision: SlowRequestDecision =
+			responseTime > 3000 && !isStaticAsset ? slowRequestGate(Date.now()) : { write: false };
+		if (slowDecision.write) {
+			const skippedBefore = slowDecision.skippedBefore;
 			// Fire-and-forget to prevent blocking the response
 			// Use Promise without awaiting to avoid slowing down the response
 			Promise.resolve().then(async () => {
@@ -217,7 +132,11 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 						response_time: responseTime,
 						status_code: response.status,
 						...(userContext as Record<string, unknown>),
-						context: { request_id: event.locals.requestId || 'unknown' },
+						context: {
+							request_id: event.locals.requestId || 'unknown',
+							// Requêtes lentes non écrites depuis la ligne précédente
+							skipped_since_last: skippedBefore
+						},
 						tags: ['slow_request']
 					});
 				} catch (error) {
@@ -289,7 +208,6 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
  *
  * External resources allowed:
  * - Supabase: *.supabase.co (backend, auth, realtime) ; images : NOTRE projet seulement
- * - Google Fonts: fonts.googleapis.com, fonts.gstatic.com
  * - CDNs: cdn.jsdelivr.net (Pyodide, Typst), cdn.plot.ly (Plotly), unpkg.com (Swagger)
  * - Google APIs: googleapis.com (OAuth, Classroom API)
  */
@@ -312,11 +230,11 @@ const securityHeadersHandle: Handle = async ({ event, resolve }) => {
 			'https://va.vercel-scripts.com'
 		].join(' '),
 
-		// Styles: self + inline (Tailwind) + Google Fonts
-		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+		// Styles: self + inline (Tailwind)
+		"style-src 'self' 'unsafe-inline'",
 
-		// Fonts: self + Google Fonts
-		"font-src 'self' https://fonts.gstatic.com",
+		// Fonts: self seulement (polices servies par Chiphre, plus de Google Fonts : écart D49)
+		"font-src 'self'",
 
 		// Images: self + data URIs (base64 matplotlib plots) + blob + Supabase storage + Google profile pics + Blockly media + Picsum (test) + YouTube thumbnails + Unsplash (demo) + Giphy (demo)
 		`img-src 'self' data: blob: ${supabaseCspSource(PUBLIC_SUPABASE_URL)} https://*.googleusercontent.com https://unpkg.com https://picsum.photos https://fastly.picsum.photos https://i.ytimg.com https://images.unsplash.com https://i.giphy.com`,

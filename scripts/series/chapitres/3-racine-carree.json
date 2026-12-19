@@ -1,0 +1,429 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre x² = a : racine carrée et fonction carré",
+		"id": "4cdc72a5-0938-48ea-93f0-d570232dfb8b"
+	},
+	"grade": "3",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "cfafbbe9-ee7b-4987-b6d1-c9e44b9b04ff",
+			"title": "3e · Résoudre x² = a · Cours",
+			"series_type": "course",
+			"notion": "x² = a",
+			"notion_node_id": "56e495a5-ffa7-4a4e-a950-b59d7acbfb15",
+			"group_name": "Résoudre x² = a",
+			"part_name": "Équation x² = a",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : l'équation x² = a",
+					"templateId": "1e08c2d2-5402-460d-b8ed-b94f54c9ec6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'équation x² = a",
+					"templateId": "88362fd6-d88c-4632-8c2a-d92a26fde302",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : combien de solutions pour x² = a ?",
+					"templateId": "f60a19d4-298c-4a78-847d-8506c4d9612e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "05683737-9783-4f23-b27c-30116826d33f",
+			"title": "3e · Résoudre x² = a · Méthodes",
+			"series_type": "methods",
+			"notion": "x² = a",
+			"notion_node_id": "56e495a5-ffa7-4a4e-a950-b59d7acbfb15",
+			"group_name": "Résoudre x² = a",
+			"part_name": "Équation x² = a",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : par quoi commencer pour résoudre une équation avec x² ?",
+					"templateId": "f398f591-9919-473e-bf25-01055a6b6138",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour résoudre une équation avec x²",
+					"templateId": "3ba04fe9-6ebc-46fa-ba20-96254d15d742",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3daa40f6-2d78-45ed-b6a1-dead9f618598",
+			"title": "3e · Résoudre x² = a · Applications",
+			"series_type": "applications",
+			"notion": "x² = a",
+			"notion_node_id": "56e495a5-ffa7-4a4e-a950-b59d7acbfb15",
+			"group_name": "Résoudre x² = a",
+			"part_name": "Équation x² = a",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre x² = a",
+					"templateId": "3806ee3d-efc7-4f7d-ba23-966101aff103",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "52a3f3fc-7388-4cb2-b562-6053bd065442",
+			"title": "3e · Racine carrée en situation · Méthodes",
+			"series_type": "methods",
+			"notion": "techniques de calcul",
+			"notion_node_id": "3a66f13e-8bcd-4388-9eca-3a9fb794c7e1",
+			"group_name": "Racine carrée en situation",
+			"part_name": "Équation x² = a",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul donne la longueur ?",
+					"templateId": "ec7a6b9d-7d6b-4b98-9e44-e1fb02f82e7e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "55a494f2-89b1-42d8-8115-88d2d1f3709b",
+			"title": "3e · Racine carrée en situation · Problèmes",
+			"series_type": "problems",
+			"notion": "techniques de calcul",
+			"notion_node_id": "3a66f13e-8bcd-4388-9eca-3a9fb794c7e1",
+			"group_name": "Racine carrée en situation",
+			"part_name": "Équation x² = a",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec la racine carrée",
+					"templateId": "70449b92-5917-4aa1-97db-2ae9774ce8e7",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Agrandir une aire",
+					"templateId": "d9eb247d-70e3-49f2-b96a-1f5686cb7e66",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Échelle contre un mur",
+					"templateId": "b14419e7-d24f-4e82-a564-a48723b2dd24",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Une droite et un cercle",
+					"templateId": "9fa43ab4-12a1-49f4-8ecc-f44383c073c4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Problème : la chute d'un objet et le périmètre d'un carré",
+					"templateId": "88052bb9-4f38-475a-9bb6-9096a025d05c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "12b483aa-1728-4525-bd6f-61f9be4394be",
+			"title": "3e · Équation x² = a · Bilan",
+			"series_type": "review",
+			"notion": "x² = a",
+			"notion_node_id": "56e495a5-ffa7-4a4e-a950-b59d7acbfb15",
+			"group_name": null,
+			"part_name": "Équation x² = a",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Résoudre x² = a",
+					"templateId": "3806ee3d-efc7-4f7d-ba23-966101aff103",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3, 4]
+				},
+				{
+					"modele": "Problèmes avec la racine carrée",
+					"templateId": "70449b92-5917-4aa1-97db-2ae9774ce8e7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Agrandir une aire",
+					"templateId": "d9eb247d-70e3-49f2-b96a-1f5686cb7e66",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Échelle contre un mur",
+					"templateId": "b14419e7-d24f-4e82-a564-a48723b2dd24",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'équation x² = a",
+					"templateId": "88362fd6-d88c-4632-8c2a-d92a26fde302",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : combien de solutions pour x² = a ?",
+					"templateId": "f60a19d4-298c-4a78-847d-8506c4d9612e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par quoi commencer pour résoudre une équation avec x² ?",
+					"templateId": "f398f591-9919-473e-bf25-01055a6b6138",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul donne la longueur ?",
+					"templateId": "ec7a6b9d-7d6b-4b98-9e44-e1fb02f82e7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la chute d'un objet et le périmètre d'un carré",
+					"templateId": "88052bb9-4f38-475a-9bb6-9096a025d05c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1de9b8b8-2447-4d67-9c1e-f99010a224ff",
+			"title": "3e · La fonction carré · Cours",
+			"series_type": "course",
+			"notion": "définition et courbe",
+			"notion_node_id": "9f59bc2b-0a83-479d-b925-f17908e0cd79",
+			"group_name": "La fonction carré",
+			"part_name": "Fonction carré",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : la fonction carré",
+					"templateId": "53a974d3-4072-4625-866b-c70e5d2a47cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction carré en 3e, vrai ou faux",
+					"templateId": "30483b6a-6df4-4c0f-a676-78ff02e71490",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b7bf840a-b474-4f39-9b9d-30eb64a41258",
+			"title": "3e · La fonction carré · Applications",
+			"series_type": "applications",
+			"notion": "définition et courbe",
+			"notion_node_id": "9f59bc2b-0a83-479d-b925-f17908e0cd79",
+			"group_name": "La fonction carré",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "La courbe de la fonction carré",
+					"templateId": "7407f328-e770-49da-8bc8-38cdf6081b6d",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "83815925-3399-46d6-9fc7-ae48c2c26827",
+			"title": "3e · Résoudre graphiquement · Méthodes",
+			"series_type": "methods",
+			"notion": "x² = k, x² < k",
+			"notion_node_id": "b43e40ab-8f4c-448e-a92a-89144d6d8577",
+			"group_name": "Résoudre graphiquement",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre x² = a avec la courbe",
+					"templateId": "ed48ea34-ea47-4292-a4d8-6ab31dd70676",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be3305ea-abcb-4a00-b3c6-4879602ff1b5",
+			"title": "3e · Résoudre graphiquement · Applications",
+			"series_type": "applications",
+			"notion": "x² = k, x² < k",
+			"notion_node_id": "b43e40ab-8f4c-448e-a92a-89144d6d8577",
+			"group_name": "Résoudre graphiquement",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre x² = a graphiquement",
+					"templateId": "8cb2cdfd-d905-4e37-bff4-cceeb774fdc9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Valeurs approchées des solutions de x² = a sur la courbe",
+					"templateId": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d4108140-65b6-439e-966f-4b4b135d0edc",
+			"title": "3e · Fonction carré · Bilan",
+			"series_type": "review",
+			"notion": "Fonction carré",
+			"notion_node_id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+			"group_name": null,
+			"part_name": "Fonction carré",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "La courbe de la fonction carré",
+					"templateId": "7407f328-e770-49da-8bc8-38cdf6081b6d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Résoudre x² = a graphiquement",
+					"templateId": "8cb2cdfd-d905-4e37-bff4-cceeb774fdc9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : la fonction carré en 3e, vrai ou faux",
+					"templateId": "30483b6a-6df4-4c0f-a676-78ff02e71490",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre x² = a avec la courbe",
+					"templateId": "ed48ea34-ea47-4292-a4d8-6ab31dd70676",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeurs approchées des solutions de x² = a sur la courbe",
+					"templateId": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9966a49c-649f-497a-aa36-c42587caaeab",
+			"title": "3e · Approcher une racine carrée · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "boucle non bornée",
+			"notion_node_id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+			"group_name": "Approcher une racine carrée",
+			"part_name": "Boucle conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Boucle « répéter jusqu'à ce que »",
+					"templateId": "4ce8eb3c-e00a-4a26-adf7-d4f215b8cc3b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Boucle « répéter jusqu'à » en blocs",
+					"templateId": "ee87b7b1-5c23-465d-b506-d00d18bfc96b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Approcher une racine carrée par balayage",
+					"templateId": "0e696da4-eb55-4a3a-9df2-84a853c59525",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Balayage : la condition d'arrêt de la boucle",
+					"templateId": "ee0bb30c-5d44-4edb-9c64-6244751b0976",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "619e5223-d264-4f40-bab8-5fca03929626",
+			"title": "3e · Préparation · Carrés et racines carrées",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Connaître les carrés",
+					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Trouver une racine carrée",
+					"templateId": "99f5a54a-6ff7-4d8a-abc3-5a942147e0f0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carré d'une racine",
+					"templateId": "ce6c3465-9f48-4a95-a0eb-457e54e9095b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Existence d'une racine carrée",
+					"templateId": "ee4e4979-12cf-46c6-b631-ac148b1df005",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2, 3, 5]
+				},
+				{
+					"modele": "Encadrer une racine carrée",
+					"templateId": "207d451a-7aba-4824-8bf0-8c70a33a8ad0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}

@@ -19,22 +19,87 @@
  */
 
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
-import type { QuestionTemplate, QuestionInstance } from '#lib/questions/types.ts';
+import { asChoiceInstance, mayBeChoice } from '#lib/questions/choice-from-errors.ts';
+import { seedForVariation } from '#lib/questions/series-draw.ts';
+import { randomIndex, type RandomSource } from '#lib/utils/random.ts';
+import type { GenerationResult, QuestionTemplate, QuestionInstance } from '#lib/questions/types.ts';
+
+// Types
+
+/** Réglages du tirage d'une carte */
+export interface SRSGenerationOptions {
+	/** Séance en QCM (chantier `revision-qcm`) : la question en QCM quand elle le peut */
+	asChoice?: boolean;
+	/** Source du hasard (tests) ; par défaut `Math.random` */
+	random?: RandomSource;
+}
+
+// Constantes
+
+/** Graines tirées de 0 à cette borne (exclue), comme avant le QCM */
+const SEED_RANGE = 1000000;
+
+/** Tirages essayés pour obtenir un QCM avant de garder la question en saisie */
+const MAX_CHOICE_DRAWS = 5;
 
 /**
  * Generate instance for SRS review
  *
  * Uses a random seed to create variety at each review.
  *
+ * Séance en QCM (`asChoice`, chantier `revision-qcm`, phase 0 validée par
+ * David le 2026-12-17) : Q3, on tire une variation qui peut se poser en QCM
+ * (`mayBeChoice`), puis la question tirée devient un QCM (`asChoiceInstance`,
+ * comme en série) ; Q2, aucune variation possible ou aucun tirage utilisable
+ * → la question reste en saisie.
+ *
  * @param template - Question template
  * @returns Instance generation result
  */
-export function generateSRSInstance(template: QuestionTemplate) {
-	// Generate random seed (0 to 1,000,000)
-	const randomSeed = Math.floor(Math.random() * 1000000);
+export function generateSRSInstance(
+	template: QuestionTemplate,
+	options: SRSGenerationOptions = {}
+): GenerationResult {
+	const random = options.random ?? Math.random;
+	if (options.asChoice) return generateChoiceInstance(template, random);
+	return generateInstance(template, randomSeed(random));
+}
 
-	// Use existing instance generator
-	return generateInstance(template, randomSeed);
+/** Graine d'un tirage */
+function randomSeed(random: RandomSource): number {
+	return Math.floor(random() * SEED_RANGE);
+}
+
+/**
+ * Question en QCM si possible : variation tirée parmi celles qui le peuvent ;
+ * tirage qui ne donne pas de QCM (erreurs prévues égales à la bonne réponse sur
+ * ces nombres…) → on retire, puis on garde la première question tirée, en saisie ;
+ * aucune génération réussie → tirage ordinaire, toutes variations confondues.
+ */
+function generateChoiceInstance(
+	template: QuestionTemplate,
+	random: RandomSource
+): GenerationResult {
+	const eligible = (template.variations ?? []).flatMap((variation, index) =>
+		mayBeChoice(variation) ? [index] : []
+	);
+	if (eligible.length === 0) return generateInstance(template, randomSeed(random));
+
+	let typed: GenerationResult | null = null;
+	for (let draw = 0; draw < MAX_CHOICE_DRAWS; draw++) {
+		const variationIndex = eligible[randomIndex(eligible.length, random)];
+		const seed = seedForVariation(template, variationIndex, random) ?? randomSeed(random);
+		const result = generateInstance(template, seed);
+		if (!result.success) {
+			typed ??= result;
+			continue;
+		}
+		const choice = asChoiceInstance(result.instance, seed);
+		if (choice) return { ...result, instance: choice };
+		if (!typed?.success) typed = result;
+	}
+	// Aucun tirage réussi : un tirage ordinaire, sur toutes les variations
+	return typed?.success ? typed : generateInstance(template, randomSeed(random));
 }
 
 /**

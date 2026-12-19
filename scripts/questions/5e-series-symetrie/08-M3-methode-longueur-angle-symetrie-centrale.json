@@ -1,0 +1,153 @@
+{
+	"id": "eb9517dd-dd0d-4e74-a91e-917648df8459",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-055"
+	},
+	"title": "Méthode : une longueur ou un angle par symétrie centrale",
+	"description": "Choix : utiliser la conservation des longueurs ou des angles ; pièges : mesurer, doubler, 180 − l'angle, impossible",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le segment $[A'B']$ est le symétrique du segment $[AB]$ par rapport au point $O$, et $AB = {{a}}$ cm. Pour trouver $A'B'$ :\n\n```choix\n- $A'B' = AB$, car la symétrie centrale conserve les longueurs\n- je la mesure sur la figure\n- je calcule $2 \\times AB$\n- on ne peut pas la trouver sans la figure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale **conserve les longueurs** : pas besoin de mesurer ni de calculer.",
+					"$A'B' = AB = {{a}}$ cm."
+				]
+			},
+			"hint": "Que conserve la symétrie centrale ?"
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est le symétrique du triangle $ABC$ par rapport au point $O$, et $\\widehat{ABC} = {{g}}^\\circ$. Pour trouver $\\widehat{A'B'C'}$ :\n\n```choix\n- $\\widehat{A'B'C'} = \\widehat{ABC}$, car la symétrie centrale conserve les angles\n- je le mesure au rapporteur\n- je calcule $180^\\circ - \\widehat{ABC}$\n- on ne peut pas le trouver sans la figure\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "25..140"
+				}
+			],
+			"conditions": ["g!=90"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale **conserve les angles** : le demi-tour ne change pas leur mesure.",
+					"$\\widehat{A'B'C'} = \\widehat{ABC} = {{g}}^\\circ$."
+				]
+			},
+			"hint": "Que conserve la symétrie centrale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "conserve les longueurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 × AB",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "conserve les angles",
+			"variationIndex": 1,
+			"variables": {
+				"g": "70"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 1,
+			"variables": {
+				"g": "70"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180 − angle",
+			"variationIndex": 1,
+			"variables": {
+				"g": "70"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"g": "70"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

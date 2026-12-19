@@ -1,0 +1,285 @@
+{
+	"id": "2533b84a-f1c2-4103-b000-c698a1cd16ab",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-317"
+	},
+	"title": "Méthode : trois points alignés, comment le savoir ?",
+	"description": "Choisir la démarche, sans calculer : det(AB, AC) = 0, C vérifie l'équation de (AB), pentes de (AB) et (AC), déterminant non nul, figure = conjecture (pièges : déterminant des points, pentes de deux droites sans point commun, « presque aligné »)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît les coordonnées de $A$, $B$ et $C$. Pour savoir s'ils sont alignés, on calcule :\n\n```choix\n- $\\det(\\overrightarrow{AB},\\overrightarrow{AC})$, et on regarde s'il est nul\n- le « déterminant » des coordonnées de $A$ et de $B$\n- les distances $AB$ et $AC$, et on regarde si elles sont égales\n- $\\det(\\overrightarrow{AB},\\overrightarrow{AC})$, et on regarde s'il vaut $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$, $B$, $C$ sont alignés si et seulement si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$, c'est-à-dire de déterminant nul.",
+					"Le déterminant se calcule sur des vecteurs, pas sur des points ; deux distances égales ne disent rien de l'alignement."
+				]
+			},
+			"hint": "Trois points sont alignés quand deux vecteurs qui partent du même point sont colinéaires."
+		},
+		{
+			"statement": "On connaît une équation de la droite $(AB)$. Pour savoir si $C$ est aligné avec $A$ et $B$, on :\n\n```choix\n- regarde si les coordonnées de $C$ vérifient l'équation de $(AB)$\n- regarde si $C$ a la même ordonnée que $A$\n- regarde si les coordonnées de $C$ vérifient l'équation, en échangeant $x$ et $y$\n- regarde si $x_C$ est entre $x_A$ et $x_B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est aligné avec $A$ et $B$ si et seulement si $C\\in(AB)$ : ses coordonnées $\\textcolor{{{color:primary.0}}}{\\text{vérifient l'équation}}$.",
+					"$C$ peut être aligné sans être entre $A$ et $B$ (sur la droite, au-delà de $B$)."
+				]
+			},
+			"hint": "Trois points sont alignés quand deux vecteurs qui partent du même point sont colinéaires."
+		},
+		{
+			"statement": "Les droites $(AB)$ et $(AC)$ ne sont pas parallèles à l'axe des ordonnées. Pour savoir si $A$, $B$, $C$ sont alignés, on peut comparer :\n\n```choix\n- les pentes de $(AB)$ et de $(AC)$ : égales, les points sont alignés\n- les pentes de $(AB)$ et de $(BC)$ : différentes, les points sont alignés\n- les ordonnées à l'origine de $(AB)$ et de $(AC)$ seulement\n- les longueurs $AB$ et $AC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AB)$ et $(AC)$ ont le point $A$ en commun : si elles ont la $\\textcolor{{{color:primary.0}}}{\\text{même pente}}$, elles sont parallèles avec un point commun, donc confondues.",
+					"Des pentes différentes donnent des droites sécantes : pas d'alignement."
+				]
+			},
+			"hint": "Trois points sont alignés quand deux vecteurs qui partent du même point sont colinéaires."
+		},
+		{
+			"statement": "On trouve $\\det(\\overrightarrow{AB},\\overrightarrow{AC})=-3$. On conclut que :\n\n```choix\n- $A$, $B$ et $C$ ne sont pas alignés\n- $A$, $B$ et $C$ sont alignés, car le déterminant est négatif\n- $A$, $B$ et $C$ sont alignés, car $-3$ est un entier\n- on ne peut pas conclure sans un dessin\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le déterminant n'est $\\textcolor{{{color:primary.0}}}{\\text{pas nul}}$ : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires, les points ne sont pas alignés.",
+					"Seul un déterminant nul donne l'alignement, quel que soit le signe."
+				]
+			},
+			"hint": "Trois points sont alignés quand deux vecteurs qui partent du même point sont colinéaires."
+		},
+		{
+			"statement": "Sur une figure, les points $A$, $B$ et $C$ semblent alignés. On peut dire que :\n\n```choix\n- c'est une conjecture : il faut le démontrer par le calcul\n- ils sont alignés, puisque la figure le montre\n- ils sont alignés si la figure est faite à la règle\n- ils ne sont pas alignés, sinon l'énoncé le dirait\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un dessin peut tromper : un déterminant de $0{,}01$ ne se voit pas. On $\\textcolor{{{color:primary.0}}}{\\text{démontre}}$ avec $\\det(\\overrightarrow{AB},\\overrightarrow{AC})=0$ ou une équation de droite."
+				]
+			},
+			"hint": "Trois points sont alignés quand deux vecteurs qui partent du même point sont colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "det(AB, AC) = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : det des points",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : distances",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : det = 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C vérifie l'équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même ordonnée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x et y échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre A et B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même pente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pentes différentes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées à l'origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non alignés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : négatif = alignés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dessin nécessaire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "conjecture",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : figure = preuve",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : figure à la règle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : énoncé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

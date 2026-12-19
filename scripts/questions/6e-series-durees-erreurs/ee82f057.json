@@ -1,0 +1,501 @@
+{
+	"id": "ee82f057-9b6a-46e6-9892-ca2f9578dd9d",
+	"title": "Résoudre un problème d'horaires et de durées",
+	"description": "Problèmes à deux étapes : durée totale de plusieurs séances, horaire d'arrivée avec un arrêt, durée d'un film précédé de publicités",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Une séance ne dure pas une heure : calcule la durée totale en minutes, puis convertis.",
+							"label": "Une séance ne dure pas une heure"
+						},
+						{
+							"answer": "{{if:(floor(t/100)-q)*(floor(t/100)-n)!=0|{{eval:floor(t/100)}}|{{n}}}}",
+							"message": "{{if:(floor(t/100)-q)*(floor(t/100)-n)!=0|Une heure fait $60$ min, pas $100$.|Une séance ne dure pas une heure : calcule la durée totale en minutes, puis convertis.}}",
+							"label": "Une heure fait 60 min, pas 100"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"message": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+							"label": "Plus de 60 min"
+						},
+						{
+							"answer": "{{if:(mod(t,100)-m)*(mod(t,100)-t)!=0|{{eval:mod(t,100)}}|{{t}}}}",
+							"message": "{{if:(mod(t,100)-m)*(mod(t,100)-t)!=0|Une heure fait $60$ min, pas $100$.|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.}}",
+							"label": "Une heure fait 60 min, pas 100"
+						},
+						{
+							"answer": "{{if:(d-m)*(d-mod(t,100))!=0|{{d}}|{{t}}}}",
+							"message": "{{if:(d-m)*(d-mod(t,100))!=0|Tu n'as compté qu'une séance : multiplie par le nombre de séances.|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.}}",
+							"label": "Tu n'as compté qu'une séance"
+						}
+					]
+				}
+			],
+			"statement": "Cette semaine, {{if:p==0|Inès|{{if:p==1|Hugo|Malik}}}} a ${{n}}$ {{if:a==0|séances de natation|{{if:a==1|cours de musique|entraînements de foot}}}} de ${{d}}~\\unit{min}$ chacun{{if:a==0|e|{{if:a==1||}}}}.\n\nQuelle est la durée totale ?\n\n$$?~\\text{h}~?~\\text{min}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "30|40|45|50"
+				},
+				{
+					"name": "t",
+					"expression": "eval:n*d"
+				},
+				{
+					"name": "q",
+					"expression": "eval:floor(t/60)"
+				},
+				{
+					"name": "m",
+					"expression": "eval:t-60*q"
+				}
+			],
+			"conditions": ["t>60", "m>0"],
+			"correction": {
+				"steps": [
+					"**Horaires et durées.** On calcule étape par étape, en minutes si besoin, puis on convertit : $60~\\unit{min} = 1~\\unit{h}$.",
+					"$${{n}} \\times {{d}}~\\unit{min} = {{t}}~\\unit{min}$$",
+					"$${{t}}~\\unit{min} = {{q}} \\times 60~\\unit{min} + {{m}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{q}}~\\unit{h}~{{m}}~\\unit{min}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{H}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m+b+s>=60|{{eval:H-floor((m+b+s)/60)}}|{{eval:H+1}}}}",
+							"message": "{{if:m+b+s>=60|Plus de $60$ min : n'oublie pas l'heure de retenue.|Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.}}",
+							"label": "Plus de 60 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{M}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod((t-s),60)}}",
+							"message": "Tu as oublié l'arrêt : il allonge le trajet.",
+							"label": "Tu as oublié l'arrêt"
+						},
+						{
+							"answer": "{{if:m+b+s>=60|{{eval:m+b+s}}|{{eval:mod((t-s),60)}}}}",
+							"message": "{{if:m+b+s>=60|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.|Tu as oublié l'arrêt : il allonge le trajet.}}",
+							"label": "Plus de 60 min"
+						}
+					]
+				}
+			],
+			"statement": "Un car part à ${{h}}~\\text{h}~{{if:m<10|0{{m}}|{{m}}}}$. Le trajet dure ${{a}}~\\unit{h}~{{b}}~\\unit{min}$, plus un arrêt de ${{s}}~\\unit{min}$ en route.\n\nÀ quelle heure arrive-t-il ?\n\n$$?~\\text{h}~?~\\text{min}$$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "6..9"
+				},
+				{
+					"name": "m",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55"
+				},
+				{
+					"name": "s",
+					"expression": "10|15|20|30"
+				},
+				{
+					"name": "t",
+					"expression": "eval:60*h+m+60*a+b+s"
+				},
+				{
+					"name": "H",
+					"expression": "eval:floor(t/60)"
+				},
+				{
+					"name": "M",
+					"expression": "eval:t-60*H"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Horaires et durées.** On calcule étape par étape, en minutes si besoin, puis on convertit : $60~\\unit{min} = 1~\\unit{h}$.",
+					"Durée en route : ${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{s}}~\\unit{min} = {{eval:floor((60*a+b+s)/60)}}~\\unit{h}~{{eval:60*a+b+s-60*floor((60*a+b+s)/60)}}~\\unit{min}$.",
+					"$${{h}}~\\text{h}~{{if:m<10|0{{m}}|{{m}}}} + {{eval:floor((60*a+b+s)/60)}}~\\unit{h}~{{eval:60*a+b+s-60*floor((60*a+b+s)/60)}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{H}}~\\text{h}~{{if:M<10|0{{M}}|{{M}}}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod((b+p),60)}}",
+							"message": "Tu as oublié les publicités : le film commence après elles.",
+							"label": "Tu as oublié les publicités"
+						}
+					]
+				}
+			],
+			"statement": "La séance de cinéma commence à ${{h}}~\\text{h}~{{if:m<10|0{{m}}|{{m}}}}$ par ${{p}}~\\unit{min}$ de publicités, puis le film. Elle se termine à ${{H}}~\\text{h}~{{if:M<10|0{{M}}|{{M}}}}$.\n\nCombien de temps dure le film ?\n\n$$?~\\text{h}~?~\\text{min}$$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "14..19"
+				},
+				{
+					"name": "m",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55"
+				},
+				{
+					"name": "p",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55"
+				},
+				{
+					"name": "t",
+					"expression": "eval:60*h+m+p+60*a+b"
+				},
+				{
+					"name": "H",
+					"expression": "eval:floor(t/60)"
+				},
+				{
+					"name": "M",
+					"expression": "eval:t-60*H"
+				},
+				{
+					"name": "X",
+					"expression": "eval:floor((60*h+m+p)/60)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:60*h+m+p-60*X"
+				},
+				{
+					"name": "Z",
+					"expression": "eval:X+a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Horaires et durées.** On calcule étape par étape, en minutes si besoin, puis on convertit : $60~\\unit{min} = 1~\\unit{h}$.",
+					"Le film commence après les publicités : ${{h}}~\\text{h}~{{if:m<10|0{{m}}|{{m}}}} + {{p}}~\\unit{min} = {{X}}~\\text{h}~{{if:Y<10|0{{Y}}|{{Y}}}}$.",
+					"De ${{X}}~\\text{h}~{{if:Y<10|0{{Y}}|{{Y}}}}$ à ${{Z}}~\\text{h}~{{if:Y<10|0{{Y}}|{{Y}}}}$ : ${{a}}~\\unit{h}$ ; de ${{Z}}~\\text{h}~{{if:Y<10|0{{Y}}|{{Y}}}}$ à ${{H}}~\\text{h}~{{if:M<10|0{{M}}|{{M}}}}$ : ${{b}}~\\unit{min}$.",
+					"Le film dure $\\textcolor{{{color:primary.0}}}{{{a}}~\\unit{h}~{{b}}~\\unit{min}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2", "15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"d": "45",
+				"m": "15",
+				"n": "3",
+				"p": "0",
+				"q": "2",
+				"t": "135"
+			},
+			"description": "3 × 45 min : 2 h 15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0",
+				"d": "45",
+				"m": "15",
+				"n": "3",
+				"p": "0",
+				"q": "2",
+				"t": "135"
+			},
+			"description": "Erreur : 1 h 35 (135 lu en h)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10", "30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"H": "10",
+				"M": "30",
+				"a": "2",
+				"b": "25",
+				"h": "7",
+				"m": "50",
+				"s": "15",
+				"t": "630"
+			},
+			"description": "7 h 50 + 2 h 25 + 15 min : 10 h 30",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10", "15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"H": "10",
+				"M": "30",
+				"a": "2",
+				"b": "25",
+				"h": "7",
+				"m": "50",
+				"s": "15",
+				"t": "630"
+			},
+			"description": "Erreur : 10 h 15 (arrêt oublié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"H": "22",
+				"M": "35",
+				"X": "20",
+				"Y": "55",
+				"Z": "21",
+				"a": "1",
+				"b": "40",
+				"h": "20",
+				"m": "45",
+				"p": "10",
+				"t": "1355"
+			},
+			"description": "20 h 45 → 22 h 35, 10 min de pub : 1 h 40",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1", "50"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"H": "22",
+				"M": "35",
+				"X": "20",
+				"Y": "55",
+				"Z": "21",
+				"a": "1",
+				"b": "40",
+				"h": "20",
+				"m": "45",
+				"p": "10",
+				"t": "1355"
+			},
+			"description": "Erreur : 1 h 50 (publicités oubliées)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Une séance ne dure pas une heure : calcule la durée totale en minutes, puis convertis.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"a": "0",
+				"n": "2",
+				"d": "30"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une séance ne dure pas une heure : calcule la durée totale en minutes, puis convertis."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"a": "0",
+				"n": "2",
+				"d": "30"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"a": "0",
+				"n": "2",
+				"d": "30"
+			},
+			"answers": ["1", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as compté qu'une séance : multiplie par le nombre de séances.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"a": "0",
+				"n": "2",
+				"d": "30"
+			},
+			"answers": ["1", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'une séance : multiplie par le nombre de séances."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"a": "0",
+				"n": "2",
+				"d": "50"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "6",
+				"m": "5",
+				"a": "1",
+				"b": "5",
+				"s": "10"
+			},
+			"answers": ["8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié l'arrêt : il allonge le trajet.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "6",
+				"m": "5",
+				"a": "1",
+				"b": "5",
+				"s": "10"
+			},
+			"answers": ["7", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'arrêt : il allonge le trajet."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : n'oublie pas l'heure de retenue.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "6",
+				"m": "5",
+				"a": "1",
+				"b": "25",
+				"s": "30"
+			},
+			"answers": ["7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : n'oublie pas l'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "6",
+				"m": "5",
+				"a": "1",
+				"b": "25",
+				"s": "30"
+			},
+			"answers": ["8", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié les publicités : le film commence après elles.",
+			"variationIndex": 2,
+			"variables": {
+				"h": "14",
+				"m": "5",
+				"p": "10",
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["1", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les publicités : le film commence après elles."
+			}
+		}
+	]
+}

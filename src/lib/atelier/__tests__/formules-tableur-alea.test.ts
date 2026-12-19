@@ -248,6 +248,8 @@ describe('§5 annuler « Relancer » (Q-L5-3)', () => {
 
 		expect(a.randomCells).toBe(21);
 		expect(seeded({ A1: '1' }).randomCells).toBe(0);
+		// L166 : « alea » cité entre guillemets ne tire rien
+		expect(seeded({ A1: '=SI(1>0;"alea";"non")' }).randomCells).toBe(0);
 	});
 });
 
@@ -271,7 +273,9 @@ describe('§4 garder un atelier reçu : les tirages sont refaits, et on le dit',
 		expect(mergeInto(seeded({}), refused).redrawn).toBe(false);
 		const list: AtelierState = {
 			version: 2,
-			objects: [{ name: 'L', kind: 'list', definition: '=ALEA.ENTRE.BORNES(1;6) ; 2', column: 'A' }]
+			// `=ALEA()` : dans une liste, le « ; » de `ALEA.ENTRE.BORNES(1;6)` coupe l'appel
+			// (formule en erreur), que le comptage par texte prenait pour un tirage (L166)
+			objects: [{ name: 'L', kind: 'list', definition: '=ALEA() ; 2', column: 'A' }]
 		};
 		expect(mergeInto(seeded({}), list).redrawn).toBe(true);
 		expect(

@@ -44,5 +44,8 @@
 			},
 			"hint": "Deux boucles : l'une pour les `m` estimations, l'autre, dedans, pour les `n` points."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

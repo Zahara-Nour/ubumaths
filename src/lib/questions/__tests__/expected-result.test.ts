@@ -1,534 +1,205 @@
 /**
- * Résultat attendu (R1-R10, chantier « résultat attendu », lot 1)
+ * Résultat attendu (chantier `corrections-modeles`, étape 3b, R4)
  * ===============================================================
  *
- * `buildExpectedResult` décrit, en DONNÉES (pas en HTML), ce que l'élève voit
- * au premier niveau de correction : comparaison `3 + 5 ≠ 9` / `= 8`, énoncé
- * rempli, « Ta réponse », remarques (case choix : expected-result-choice.test.ts). Les statuts sont sémantiques : la
- * couleur appartient à l'affichage (écran ou PDF).
+ * Les réponses seules, sans la réponse de l'élève (dos d'une flash-card,
+ * diapositive de correction d'En classe, bilan du prof) :
+ * - une case → la valeur seule ;
+ * - plusieurs cases → les lignes à case complétées ;
+ * - QCM → le ou les bons choix, avec leur lettre affichée (« B. 12 ») ;
+ * - figure, construction, point à placer, tableau de signes → l'objet rempli juste ;
+ * - énoncé mêlant QCM et cases → lignes complétées, bons choix seuls dans le bloc ;
+ * - figure de travail → absente (jamais une réponse).
  */
-
 import { describe, it, expect } from 'vitest';
-import {
-	buildExpectedResult,
-	fillMarkdown,
-	type ExpectedLine,
-	type ExpectedResult
-} from '../expected-result';
+import '#lib/questions/construction/positions-setup.ts';
+import { buildExpectedResult } from '../expected-result';
 import { generateInstance } from '../generator/instance-generator';
-import { CONSTRAINT_FEEDBACK } from '../feedback';
-import { REAL_TEMPLATES } from '#lib/server/validation/__tests__/fixtures/real-templates.ts';
-import type { InstanceBlank, QuestionInstance, QuestionTemplate } from '../types';
-import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
+import type { QuestionInstance, QuestionTemplate } from '../types';
+import { templateMarkdown } from '#lib/ubumark/index.ts';
 
 // Fixtures
-function template(
-	statement: string,
-	blanks: unknown[],
-	extra: Record<string, unknown> = {},
-	variables: unknown[] = []
-): QuestionTemplate {
-	return {
-		id: 't',
-		type: 'fill_in_blanks',
-		level: 1,
-		grades: ['6'],
-		title: 't',
-		variations: [{ statement, blanks, variables, ...extra }]
-	} as unknown as QuestionTemplate;
-}
-
-function generate(t: QuestionTemplate, seed = 1): QuestionInstance {
-	const r = generateInstance(t, seed);
-	if (!r.success) throw new Error(JSON.stringify(r.errors));
-	return r.instance;
-}
-
-/** `$$<<expr:expression>>a + 1$$`, une case (convention expression) */
-const expressionInstance = generate(REAL_TEMPLATES.singleBlank, 3);
-const exprLhs =
-	expressionInstance.expressions![0].displayLatex ?? expressionInstance.expressions![0].latex;
-const exprSolution = expressionInstance.blanks![0].expectedAnswer;
-
-/** `$3 + 5 = ?$` */
-const equalsInstance = generate(template('$3+5=?$', [{ expectedAnswer: '8' }]));
-
-const kinds = (r: ExpectedResult) => r.lines.map((l) => l.kind);
-function line<K extends ExpectedLine['kind']>(
-	r: ExpectedResult,
-	kind: K
-): Extract<ExpectedLine, { kind: K }> {
-	const found = r.lines.find((l) => l.kind === kind);
-	if (!found) throw new Error(`ligne ${kind} absente : ${JSON.stringify(r.lines)}`);
-	return found as Extract<ExpectedLine, { kind: K }>;
-}
-const answer = (values: string[]) => ({ values, latex: values });
-/** Rendu témoin : `[valeur|statut]` à la place de chaque case */
-const witness = (markdown: string, fills: Parameters<typeof fillMarkdown>[1]) =>
-	fillMarkdown(markdown, fills, (f) => `[${f.value}|${f.status}]`);
-/** Aucune ligne ne porte « ≠ » */
-const noNotEqual = (r: ExpectedResult) =>
-	r.lines.every((l) => l.kind !== 'comparison' || l.relation === '=');
-
-// Tests
-describe('R1 — la case est tout le membre de droite', () => {
-	describe.each([
-		['convention expression', expressionInstance, exprLhs, exprSolution],
-		['$3+5=?$', equalsInstance, '3 + 5', '8']
-	])('%s', (_name, instance, lhs, solution) => {
-		it('juste : une seule ligne `lhs = réponse` (statut correct)', () => {
-			const r = buildExpectedResult(instance, answer([solution]));
-			expect(r.status).toBe('correct');
-			expect(r.lines).toEqual([
+function generate(statement: string, expected?: string[], type?: string): QuestionInstance {
+	const result = generateInstance(
+		{
+			id: 'test-resultat-attendu',
+			title: 'Résultat attendu',
+			status: 'draft',
+			type: 'fill_in_blanks',
+			variations: [
 				{
-					kind: 'comparison',
-					lhs,
-					relation: '=',
-					answer: { index: 0, context: 'math', value: solution, status: 'correct' }
+					statement: templateMarkdown(statement),
+					...(expected && {
+						blanks: expected.map((expectedAnswer) => ({
+							expectedAnswer,
+							...(type && { type })
+						}))
+					})
 				}
-			]);
-		});
-
-		it('faux : `lhs ≠ réponse` puis `= solution`', () => {
-			const r = buildExpectedResult(instance, answer(['999']));
-			expect(r.status).toBe('incorrect');
-			expect(r.lines).toEqual([
-				{
-					kind: 'comparison',
-					lhs,
-					relation: '≠',
-					answer: { index: 0, context: 'math', value: '999', status: 'incorrect' }
-				},
-				{ kind: 'solution', lhs, latex: solution, possible: false }
-			]);
-		});
-
-		it('vide : `= solution` puis « Tu n’as rien répondu. »', () => {
-			const r = buildExpectedResult(instance, answer(['']));
-			expect(r.status).toBe('empty');
-			expect(r.lines).toEqual([
-				{ kind: 'solution', lhs, latex: solution, possible: false },
-				{ kind: 'empty', text: "Tu n'as rien répondu." }
-			]);
-		});
-	});
-});
-
-describe('R2 — forme non optimale', () => {
-	it('réponse en ambre (=), remarque dessous, puis la solution', () => {
-		const r = buildExpectedResult(equalsInstance, answer(['08']));
-		expect(r.status).toBe('unoptimal_form');
-		expect(kinds(r)).toEqual(['comparison', 'remark', 'solution']);
-		const c = line(r, 'comparison');
-		expect(c.relation).toBe('=');
-		expect(c.answer).toEqual({ index: 0, context: 'math', value: '08', status: 'unoptimal' });
-		expect(line(r, 'remark')).toEqual({
-			kind: 'remark',
-			index: 0,
-			text: CONSTRAINT_FEEDBACK.zeros.single
-		});
-	});
-
-	it('mauvaise forme (valeur juste) : `=`, jamais `≠`', () => {
-		const r = buildExpectedResult(equalsInstance, answer(['4+4']));
-		expect(r.status).toBe('bad_form');
-		expect(line(r, 'comparison').relation).toBe('=');
-		expect(line(r, 'comparison').answer.status).toBe('incorrect');
-		expect(kinds(r)).toContain('remark');
-		expect(kinds(r)).toContain('solution');
-	});
-});
-
-describe('R3 — énoncé rempli puis « Ta réponse »', () => {
-	it('`?+5=10` : solutions dans l’énoncé, cases de l’élève avec leur statut', () => {
-		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['4']));
-		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
-		const filled = line(r, 'filled-statement');
-		expect(witness(filled.markdown, filled.fills)).toBe('$[5|solution] + 5 = 10$');
-		const mine = line(r, 'your-answer');
-		expect(witness(mine.markdown, mine.fills)).toBe('$[4|incorrect] + 5 = 10$');
-		expect(noNotEqual(r)).toBe(true);
-	});
-
-	it('tout juste : l’énoncé rempli par les réponses de l’élève, sans « Ta réponse »', () => {
-		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['5']));
-		expect(kinds(r)).toEqual(['filled-statement']);
-		const filled = line(r, 'filled-statement');
-		expect(witness(filled.markdown, filled.fills)).toBe('$[5|correct] + 5 = 10$');
-	});
-
-	it('`?<c<?` (modèle réel, convention expression à trous) : pas de « = » ajouté', () => {
-		const inst = generate(REAL_TEMPLATES.multiBlank, 2);
-		const [a, b] = inst.blanks!.map((x) => x.expectedAnswer);
-		const r = buildExpectedResult(inst, answer([a, '9']));
-		const filled = line(r, 'filled-statement');
-		const text = witness(filled.markdown, filled.fills);
-		expect(text).toContain(`[${a}|solution] < `);
-		expect(text).toContain(`< [${b}|solution]`);
-		expect(text).not.toContain('<<expr');
-		expect(text).not.toMatch(/\]\s*=/);
-		const mine = line(r, 'your-answer');
-		expect(mine.fills.map((f) => f.status)).toEqual(['correct', 'incorrect']);
-	});
-
-	it('`?\\times10^{?}` (format multi-cases d’une expression) : R3, `=` du format ajouté', () => {
-		const inst = generate(
-			template(
-				'$${{expression}}$$',
-				[{ expectedAnswer: '3.5' }, { expectedAnswer: '3' }],
-				{ answerFormats: { expression: '?\\times10^{?}' } },
-				[{ name: 'expression', expression: '3500' }]
-			)
-		);
-		const r = buildExpectedResult(inst, answer(['3.5', '2']));
-		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
-		const filled = line(r, 'filled-statement');
-		expect(witness(filled.markdown, filled.fills)).toBe(
-			'$$3500 = [3.5|solution]\\times10^{[3|solution]}$$'
-		);
-	});
-
-	it('case dans le texte `[_]` : remplie en contexte texte', () => {
-		const inst = generate(
-			template("Un triangle à trois côtés égaux s'appelle un [_].", [
-				{ expectedAnswer: 'équilatéral' }
-			])
-		);
-		const r = buildExpectedResult(inst, answer(['isocèle']));
-		const filled = line(r, 'filled-statement');
-		expect(filled.fills).toEqual([
-			{ index: 0, context: 'text', value: 'équilatéral', status: 'solution' }
-		]);
-		expect(witness(filled.markdown, filled.fills)).toBe(
-			"Un triangle à trois côtés égaux s'appelle un [équilatéral|solution]."
-		);
-		expect(line(r, 'your-answer').fills[0]).toEqual({
-			index: 0,
-			context: 'text',
-			value: 'isocèle',
-			status: 'incorrect'
-		});
-	});
-
-	it('formule et texte mêlés', () => {
-		const inst = generate(
-			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
-		);
-		const r = buildExpectedResult(inst, answer(['4', 'impair']));
-		const filled = line(r, 'filled-statement');
-		expect(witness(filled.markdown, filled.fills)).toBe(
-			'Le nombre $[4|solution]$ est [pair|solution].'
-		);
-		expect(line(r, 'your-answer').fills.map((f) => [f.context, f.status])).toEqual([
-			['math', 'correct'],
-			['text', 'incorrect']
-		]);
-	});
-
-	it('vide partiel : statut « empty » sur la case vide', () => {
-		const inst = generate(
-			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
-		);
-		const r = buildExpectedResult(inst, answer(['4', '']));
-		expect(line(r, 'your-answer').fills.map((f) => f.status)).toEqual(['correct', 'empty']);
-	});
-});
-
-describe('R4 — relation autre que `=`', () => {
-	it('`3 < ?` faux : présentation R3, jamais de « ≠ »', () => {
-		const inst = generate(template('$3<?$', [{ expectedAnswer: '4' }]));
-		const r = buildExpectedResult(inst, answer(['2']));
-		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
-		expect(noNotEqual(r)).toBe(true);
-	});
-
-	it('case qui n’est pas tout le membre de droite (`3+5=?+1`) : R3', () => {
-		const inst = generate(template('$3+5=?+1$', [{ expectedAnswer: '7' }]));
-		const r = buildExpectedResult(inst, answer(['6']));
-		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
-	});
-});
-
-describe('R6 — réponse de l’élève en LaTeX, intacte', () => {
-	it('unité `km.h^{-1}` : LaTeX MathLive conservé tel quel', () => {
-		const inst = generate(REAL_TEMPLATES.unit, 2);
-		const typed = '3\\operatorname{km}\\cdot\\operatorname{h}^{-1}';
-		const r = buildExpectedResult(inst, answer([typed]));
-		const mine = line(r, 'your-answer');
-		expect(mine.fills[0]).toEqual({ index: 0, context: 'math', value: typed, status: 'incorrect' });
-		expect(line(r, 'filled-statement').fills[0].value).toBe(inst.blanks![0].expectedAnswerLatex);
-	});
-
-	it('intervalle : LaTeX de l’élève conservé', () => {
-		const inst = generate(
-			template('$S=?$', [{ expectedAnswer: ']-\\infty;2]', answerKind: 'intervalles' }])
-		);
-		const typed = '\\left]-\\infty;3\\right]';
-		const r = buildExpectedResult(inst, answer([typed]));
-		const c = line(r, 'comparison');
-		expect(c.answer.value).toBe(typed);
-		expect(c.relation).toBe('≠');
-	});
-
-	it('`0{,}5` pour ½ (acceptDecimal) : juste, écrit `0{,}5`', () => {
-		const inst = generate(
-			template('$\\frac{1}{2}=?$', [{ expectedAnswer: '\\frac{1}{2}', acceptDecimal: true }])
-		);
-		const r = buildExpectedResult(inst, answer(['0{,}5']));
-		expect(r.status).toBe('correct');
-		expect(line(r, 'comparison').answer).toEqual({
-			index: 0,
-			context: 'math',
-			value: '0{,}5',
-			status: 'correct'
-		});
-	});
-});
-
-describe('R7 — rulesSuffice', () => {
-	const rulesTemplate = template(
-		'Donne un diviseur de 12 autre que 1 et 12 : $?$',
-		[
-			{
-				expectedAnswer: '3',
-				rulesSuffice: true,
-				validationRules: [{ type: 'divisor', dividend: '12' }]
-			}
-		],
-		{}
+			],
+			grades: ['6'],
+			level: 1
+		} as unknown as QuestionTemplate,
+		42
 	);
+	if (!result.success) throw new Error(result.errors.join(' ; '));
+	return result.instance;
+}
 
-	it('juste : SA réponse comme solution (pas l’exemple)', () => {
-		const r = buildExpectedResult(generate(rulesTemplate), answer(['4']));
-		expect(kinds(r)).toEqual(['filled-statement']);
-		const filled = line(r, 'filled-statement');
-		expect(filled.possible).toBe(false);
-		expect(filled.fills[0]).toEqual({ index: 0, context: 'math', value: '4', status: 'correct' });
+const FIGURE = [
+	'Trace la droite qui passe par les points A et B.',
+	'',
+	'```figure-a-completer',
+	'fenetre: 0 ; 10 ; 0 ; 6',
+	'outils: droite',
+	'verifier: droite_par A ; B',
+	'---',
+	'A = point(1, 2)',
+	'B = point(7, 2)',
+	'```'
+].join('\n');
+
+const WORK_FIGURE = [
+	'Calcule $3+5=?$.',
+	'',
+	'```figure-de-travail',
+	'fenetre: 0 ; 10 ; 0 ; 6',
+	'outils: droite',
+	'---',
+	'A = point(1, 2)',
+	'```'
+].join('\n');
+
+describe('une case : la valeur seule', () => {
+	it('calcul `3 + 5 = ?` : « 8 », sans le calcul', () => {
+		const { items } = buildExpectedResult(generate('Calcule.\n\n$$3+5=?$$', ['8']));
+		expect(items).toEqual([{ kind: 'value', context: 'math', value: '8', possible: false }]);
 	});
 
-	it('faux : « Une réponse possible » (l’exemple), puis sa réponse', () => {
-		const r = buildExpectedResult(generate(rulesTemplate), answer(['5']));
-		const filled = line(r, 'filled-statement');
-		expect(filled.possible).toBe(true);
-		expect(filled.fills[0].value).toBe('3');
-		expect(line(r, 'your-answer').fills[0].status).toBe('incorrect');
-	});
-
-	it('R1 + rulesSuffice faux : solution marquée « possible »', () => {
-		// Témoin sans règle : solution ordinaire
-		expect(line(buildExpectedResult(equalsInstance, answer(['5'])), 'solution').possible).toBe(
-			false
+	it('phrase à trou : la valeur seule, sans la phrase', () => {
+		const { items } = buildExpectedResult(
+			generate("Léa achète 3 pizzas à 12 € l'une.\n\nElle paie $?$ €.", ['36'])
 		);
-		const ruled = {
-			...equalsInstance,
-			blanks: [
-				{
-					...equalsInstance.blanks![0],
-					rulesSuffice: true,
-					validationRules: [{ type: 'custom', expression: 'answer > 7' }]
-				} as InstanceBlank
-			]
-		};
-		const r = buildExpectedResult(ruled, answer(['2']));
-		expect(line(r, 'solution').possible).toBe(true);
-	});
-});
-
-describe('R8 — case graphique', () => {
-	it('réponse attendue seule + réponse de l’élève en texte', () => {
-		const inst = {
-			...equalsInstance,
-			statement: 'Place le point.' as ResolvedMarkdown,
-			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
-		};
-		const r = buildExpectedResult(inst, answer(['3']));
-		const only = line(r, 'expected-only');
-		expect(only).toMatchObject({ index: 0, context: 'math', value: '2.5', studentAnswer: '3' });
-		expect(kinds(r)).not.toContain('comparison');
-	});
-});
-
-describe('R9 — sans réponse d’élève', () => {
-	// Lot 3 (flash-cards) : un calcul R1 montre sa solution encadrée, comme la
-	// ligne de solution d'une réponse vide — plus l'énoncé à case remplie
-	it('convention expression : solution `lhs = solution`, seule', () => {
-		const r = buildExpectedResult(expressionInstance);
-		expect(r.status).toBeNull();
-		expect(kinds(r)).toEqual(['solution']);
-		expect(line(r, 'solution')).toEqual({
-			kind: 'solution',
-			lhs: exprLhs,
-			latex: expressionInstance.blanks![0].expectedAnswerLatex,
-			possible: false
-		});
+		expect(items).toEqual([{ kind: 'value', context: 'math', value: '36', possible: false }]);
 	});
 
-	it('`$3+5=?$` : solution `3 + 5 = 8`', () => {
-		const r = buildExpectedResult(equalsInstance);
-		expect(kinds(r)).toEqual(['solution']);
-		expect(line(r, 'solution')).toMatchObject({ lhs: '3 + 5', latex: '8' });
-	});
-
-	it('trou au milieu (pas R1) : énoncé rempli', () => {
-		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst);
-		const filled = line(r, 'filled-statement');
-		expect(witness(filled.markdown, filled.fills)).toBe('$[5|solution] + 5 = 10$');
-	});
-});
-
-describe('R10 — jamais d’exception', () => {
-	it('case introuvable dans l’énoncé : réponse attendue sur une ligne à part', () => {
-		const inst = {
-			...equalsInstance,
-			blanks: [...equalsInstance.blanks!, { expectedAnswer: '42', type: 'math' } as InstanceBlank]
-		};
-		const r = buildExpectedResult(inst);
-		expect(line(r, 'expected-only')).toMatchObject({ index: 1, value: '42' });
-	});
-
-	it('instance mal formée : rend un résultat, ne lève pas', () => {
-		const broken = { statement: undefined, blanks: [null] } as unknown as QuestionInstance;
-		expect(() => buildExpectedResult(broken, answer(['1']))).not.toThrow();
-		expect(() => buildExpectedResult({} as QuestionInstance)).not.toThrow();
-	});
-
-	it('carte de cours : aucune ligne', () => {
-		const inst = generate(REAL_TEMPLATES.courseCard, 1);
-		expect(buildExpectedResult(inst).lines).toEqual([]);
-	});
-});
-
-describe('fillMarkdown', () => {
-	it('case sans valeur : pointillés (jamais de marqueur brut)', () => {
-		expect(fillMarkdown('$\\placeholder[0]{}$ et {{blank:1}}', [], (f) => f.value ?? '')).toBe(
-			'$\\text{……}$ et ……'
+	it('case de texte : le mot seul', () => {
+		const { items } = buildExpectedResult(
+			generate('Un triangle à trois côtés égaux est [_].', ['équilatéral'], 'text')
 		);
+		expect(items).toEqual([
+			{ kind: 'value', context: 'text', value: 'équilatéral', possible: false }
+		]);
 	});
 });
 
-describe('Revue PR #643 — sécurité : la réponse de l’élève est neutralisée DANS la structure', () => {
-	it('formule : `\\href`, `\\htmlClass`, `$` retirés de la comparaison R1', () => {
-		const hostile = '\\href{javascript:alert(1)}{9}\\htmlClass{x}{1}$ [a](b) $';
-		const r = buildExpectedResult(equalsInstance, answer([hostile]));
-		const value = line(r, 'comparison').answer.value ?? '';
-		expect(value).not.toMatch(/\\(?:href|htmlClass)(?![a-zA-Z])/);
-		expect(value).not.toContain('$');
-	});
-
-	it('texte : aucun lien ni formule fabricable dans « Ta réponse »', () => {
-		const inst = generate(
-			template("Un triangle à trois côtés égaux s'appelle un [_].", [
-				{ expectedAnswer: 'équilatéral' }
-			])
-		);
-		const r = buildExpectedResult(inst, answer(['[clic](https://evil.example) $x$']));
-		const value = line(r, 'your-answer').fills[0].value ?? '';
-		expect(value).not.toMatch(/[[\]()$]/);
-	});
-
-	it('case graphique : réponse en texte neutralisée aussi', () => {
-		const inst = {
-			...equalsInstance,
-			statement: 'Place le point.' as ResolvedMarkdown,
-			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
-		};
-		const r = buildExpectedResult(inst, answer(['\\href{javascript:x}{3}']));
-		expect(line(r, 'expected-only').studentAnswer).not.toContain('\\href');
-	});
-});
-
-describe('Revue PR #643 — R1 seulement sans autre relation', () => {
-	const r1 = (statement: string, expected = '3') =>
-		kinds(
-			buildExpectedResult(
-				generate(template(statement, [{ expectedAnswer: expected }])),
-				answer(['999'])
+describe('plusieurs cases : les lignes à case complétées', () => {
+	it('deux lignes à case, le contexte retiré', () => {
+		const { items } = buildExpectedResult(
+			generate(
+				'Un rectangle mesure 4 cm sur 3 cm.\n\nSon périmètre vaut $?$ cm.\n\nSon aire vaut $?$ cm².',
+				['14', '12']
 			)
 		);
-
-	it.each([
-		['$2x+1=7 \\Longleftrightarrow x=?$'],
-		['$a \\implies b=?$'],
-		['$x \\in A=?$'],
-		['$x \\equiv y=?$'],
-		['$a \\mapsto b=?$'],
-		['$x \\leqslant y=?$'],
-		['$a \\longrightarrow b=?$'],
-		['$a \\sim b=?$'],
-		['$?=3$'],
-		['$\\pi \\approx ?$'],
-		['$x = 2+3 = ?$']
-	])('%s → R3', (statement) => {
-		expect(r1(statement)).toEqual(['filled-statement', 'your-answer']);
-	});
-
-	it('`$x = ?$ cm` : unité hors formule → R3 (l’unité n’est pas perdue)', () => {
-		expect(r1('La longueur vaut $x = ?$ cm.')).toEqual(['filled-statement', 'your-answer']);
-	});
-
-	it('`$x = ?$.` (ponctuation seule après) : R1', () => {
-		expect(r1('Calcule $x = ?$.')[0]).toBe('comparison');
-	});
-
-	it('`$f(x)=?$`, `\\left(…\\right)` : R1', () => {
-		expect(r1('$f(x)=?$')[0]).toBe('comparison');
-		expect(r1('$\\left(2+1\\right)\\times 3=?$')[0]).toBe('comparison');
+		expect(items).toHaveLength(1);
+		const [item] = items;
+		expect(item.kind).toBe('filled-statement');
+		if (item.kind !== 'filled-statement') return;
+		expect(item.markdown).not.toContain('rectangle mesure');
+		expect(item.fills.map((f) => [f.value, f.status])).toEqual([
+			['14', 'solution'],
+			['12', 'solution']
+		]);
 	});
 });
 
-describe('Revue PR #643 — mineurs', () => {
-	it('case vide dans « Ta réponse » : valeur `null` (absence explicite)', () => {
-		const inst = generate(
-			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
+describe('QCM : le ou les bons choix, avec leur lettre', () => {
+	it('un seul bon choix : « B » et son contenu', () => {
+		const { items } = buildExpectedResult(
+			generate('Quel nombre est pair ?\n\n```choix\nmelanger: non\n- 9\n- 12\n- 7\n```', ['1'])
 		);
-		const r = buildExpectedResult(inst, answer(['4', '']));
-		expect(line(r, 'your-answer').fills[1]).toEqual({
-			index: 1,
-			context: 'text',
-			value: null,
-			status: 'empty'
+		expect(items).toEqual([
+			{
+				kind: 'choices',
+				index: 0,
+				multiple: false,
+				choices: [{ letter: 'B', content: '12' }]
+			}
+		]);
+	});
+
+	it('plusieurs bons choix : tous, dans l’ordre affiché, lettres d’origine', () => {
+		const { items } = buildExpectedResult(
+			generate('Choisis.\n\n```choix\nplusieurs: oui\nmelanger: non\n- a\n- b\n- c\n```', ['0;2'])
+		);
+		expect(items).toEqual([
+			{
+				kind: 'choices',
+				index: 0,
+				multiple: true,
+				choices: [
+					{ letter: 'A', content: 'a' },
+					{ letter: 'C', content: 'c' }
+				]
+			}
+		]);
+	});
+
+	it('choix mélangés : la lettre est celle de la position AFFICHÉE', () => {
+		const instance = generate('Quel nombre est pair ?\n\n```choix\n- 9\n- 12\n- 7\n```', ['1']);
+		const blank = instance.blanks?.[0];
+		if (blank?.type !== 'choice' || !blank.choice) throw new Error('case choix attendue');
+		const position = blank.choice.order.indexOf(1);
+		const { items } = buildExpectedResult(instance);
+		expect(items[0]).toMatchObject({
+			kind: 'choices',
+			choices: [{ letter: String.fromCharCode(65 + position), content: '12' }]
 		});
 	});
+});
 
-	it('« x = » recopié : la réponse affichée est `5`, pas `x=5`', () => {
-		const inst = generate(template('$x=?$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['x=5']));
-		expect(line(r, 'comparison').answer.value).toBe('5');
-	});
-
-	it('fillMarkdown en une passe : une valeur `{{blank:1}}` n’est pas remplacée à nouveau', () => {
-		const out = fillMarkdown(
-			'$\\placeholder[0]{}$ {{blank:1}}',
-			[
-				{ index: 0, context: 'math', value: '{{blank:1}}', status: 'incorrect' },
-				{ index: 1, context: 'text', value: 'mot', status: 'correct' }
-			],
-			(f) => `<${f.value}>`
+describe('QCM et cases mêlés : lignes complétées, bons choix seuls dans le bloc', () => {
+	it('le bloc du QCM ne garde que le bon choix', () => {
+		const { items } = buildExpectedResult(
+			generate('Calcule $2+3=?$.\n\n```choix\nmelanger: non\n- pair\n- impair\n```', ['5', '1'])
 		);
-		expect(out).toBe('$<{{blank:1}}>$ <mot>');
+		expect(items).toHaveLength(1);
+		const [item] = items;
+		if (item.kind !== 'filled-statement') throw new Error('énoncé rempli attendu');
+		expect(item.fills.map((f) => f.value)).toEqual(['5']);
+		expect(item.choiceCases).toHaveLength(1);
+		const [choiceCase] = item.choiceCases ?? [];
+		expect(choiceCase.onlyCorrect).toBe(true);
+		expect(choiceCase.choices.filter((c) => c.isCorrect).map((c) => c.content)).toEqual(['impair']);
+	});
+});
+
+describe('objets à compléter : l’objet rempli juste', () => {
+	it('figure : la figure, bonne droite seule', () => {
+		const { items } = buildExpectedResult(generate(FIGURE));
+		expect(items).toHaveLength(1);
+		expect(items[0]).toMatchObject({ kind: 'figure', index: 0, answer: null, status: 'solution' });
 	});
 
-	it('membre gauche R1 = `displayLatex` de l’expression (tel qu’affiché)', () => {
-		const inst: QuestionInstance = {
-			...expressionInstance,
-			statement: '$$<<expr:expression>>1000 + 1$$' as ResolvedMarkdown,
-			expressions: [
-				{
-					name: 'expression',
-					latex: '1000 + 1',
-					displayLatex: '1{}000 + 1',
-					answerFormat: '\\placeholder[0]{}'
-				}
-			],
-			blanks: [{ expectedAnswer: '1001', type: 'math', expressionName: 'expression' }]
-		};
-		const r = buildExpectedResult(inst, answer(['9']));
-		expect(line(r, 'comparison').lhs).toBe('1{}000 + 1');
-		const r9 = buildExpectedResult(inst);
-		// R9 d'un calcul R1 : la solution, avec le même membre gauche affiché
-		expect(line(r9, 'solution').lhs).toBe('1{}000 + 1');
+	it('monnaie à construire : la construction juste', () => {
+		const { items } = buildExpectedResult(
+			generate('Paie le ballon à 35 €.\n\n```monnaie\nconstruire: 35\n```')
+		);
+		expect(items).toHaveLength(1);
+		expect(items[0]).toMatchObject({ kind: 'build', buildKind: 'monnaie', answer: null });
+	});
+});
+
+describe('figure de travail : absente', () => {
+	it('calcul avec figure de travail : la valeur seule', () => {
+		const { items } = buildExpectedResult(generate(WORK_FIGURE, ['8']));
+		expect(items).toEqual([{ kind: 'value', context: 'math', value: '8', possible: false }]);
+	});
+});
+
+describe('jamais d’exception', () => {
+	it('carte de cours : rien', () => {
+		const instance = { ...generate('Calcule.\n\n$$3+5=?$$', ['8']), options: { courseCard: true } };
+		expect(buildExpectedResult(instance).items).toEqual([]);
 	});
 });

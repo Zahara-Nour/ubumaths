@@ -1,0 +1,284 @@
+{
+	"id": "78feafed-650f-44e0-a2c3-1e677809722b",
+	"title": "Traduire une phrase en expression mathématique",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "4..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "2..{{eval:b-1}}!a"
+			}
+		]
+	},
+	"options": {
+		"constraints": {
+			"products": "off",
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}*{{c}}+{{b}}"
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : la somme du produit de ${{a}}$ par ${{c}}$ et de ${{b}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« la somme »]{.bleu} : la dernière opération est une addition. Son premier terme est [« le produit de ${{a}}$ par ${{c}}$ »]{.orange}, soit [${{a}} \\times {{c}}$]{.orange} ; le second est ${{b}}$. La multiplication est prioritaire : pas de parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}*({{b}}-{{c}})"
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : le produit de ${{a}}$ par la différence entre ${{b}}$ et ${{c}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« le produit »]{.bleu} : la dernière opération est une multiplication. Son second facteur est la différence [${{b}} - {{c}}$]{.orange}, à calculer AVANT : on la met entre parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "{{a}} - {{b}} / {{c}}"
+					},
+					"expectedAnswer": "{{a}}-{{b}}:{{c}}"
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : la différence entre ${{a}}$ et le quotient de ${{b}}$ par ${{c}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« la différence »]{.bleu} : la dernière opération est une soustraction. Son second terme est le quotient [${{b}} : {{c}}$]{.orange} ; la division est prioritaire : pas de parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "({{a}} + {{c}}) / {{b}}"
+					},
+					"expectedAnswer": "({{a}}+{{c}}):{{b}}"
+				}
+			],
+			"statement": "Traduis cette phrase par une expression mathématique : le quotient de la somme de ${{a}}$ et de ${{c}}$ par ${{b}}$\n\nL'expression est $?$.",
+			"correction": {
+				"steps": [
+					"**Vocabulaire.** Somme ($+$), différence ($-$), produit ($\\times$), quotient ($:$). L’opération nommée EN PREMIER dans la phrase est la DERNIÈRE effectuée.",
+					"La phrase commence par [« le quotient »]{.bleu} : la dernière opération est une division. Son dividende est la somme [${{a}} + {{c}}$]{.orange}, à calculer AVANT : on la met entre parenthèses.",
+					"L’expression est ${{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7\\times8+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7×8+9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9+7\\times8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "9+7×8 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["65"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Valeur 65 refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7\\times(8+9)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Mauvaise structure 7×(8+9)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7\\times(9-8)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7×(9−8)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7\\times9-8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Parenthèses oubliées refusées",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7-9:8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "7−9:8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(7+8):9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "(7+8):9",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7+8:9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "Parenthèses oubliées refusées",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2\\times3+4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "3"
+			},
+			"description": "Borne b = 4, a = 2 : c = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9-\\frac{4}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "différence et quotient en fraction",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{9+2}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "quotient d'une somme en fraction",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["(9+2)\\div 4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "quotient d'une somme avec ÷",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{11}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "4",
+				"c": "2"
+			},
+			"description": "somme calculée d'abord",
+			"variationIndex": 3
+		}
+	]
+}

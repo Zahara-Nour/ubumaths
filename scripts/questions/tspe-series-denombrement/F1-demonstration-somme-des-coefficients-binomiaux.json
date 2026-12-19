@@ -1,0 +1,256 @@
+{
+	"id": "e3ec30cc-58ee-430e-bb8a-2d2e1dae87dc",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-320"
+	},
+	"title": "Démontrer que la somme des coefficients binomiaux vaut 2 puissance n",
+	"description": "Démonstration du cours : somme des n parmi k égale à 2 puissance n, en comptant les parties de deux façons (étapes à compléter, étapes à ranger)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"intent": "proof",
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $n$ un entier naturel et $E$ un ensemble à $n$ éléments. On démontre par dénombrement que $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$, en comptant les parties de $E$ de deux façons.\n\nPremière façon : $E$ a $\\binom{n}{k}$ parties à $k$ éléments, et on regroupe les parties selon leur nombre $k$ d'éléments. Complète.\n\nNombre de parties de $E$ : $\\displaystyle\\sum_{k=0}^{?}\\binom{n}{k}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "n",
+					"expectedErrors": [
+						{
+							"answer": "n-1",
+							"message": "Une partie de $E$ peut avoir $n$ éléments : c'est $E$ lui-même, qu'il faut compter aussi.",
+							"label": "E oublié"
+						},
+						{
+							"answer": "k",
+							"message": "$k$ est l'indice de la somme : la borne est le plus grand nombre d'éléments possible.",
+							"label": "Indice de sommation"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une partie de $E$ a au moins $0$ élément (la partie vide) et au plus $n$ (l'ensemble $E$ lui-même) : $k$ va de $0$ à $\\textcolor{{{color:primary.0}}}{n}$.",
+					"Ces groupes sont disjoints : par le principe additif, $E$ a $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}$ parties."
+				]
+			},
+			"hint": "Combien d'éléments peut avoir, au plus, une partie de $E$ ?"
+		},
+		{
+			"statement": "Soit $n$ un entier naturel et $E$ un ensemble à $n$ éléments. On démontre par dénombrement que $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$, en comptant les parties de $E$ de deux façons.\n\nSeconde façon : on compte toutes les parties de $E$ d'un coup. Complète.\n\nNombre de parties de $E$ : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2^n",
+					"expectedErrors": [
+						{
+							"answer": "n!",
+							"message": "$n!$ compte les façons de ranger les éléments de $E$, pas ses parties.",
+							"label": "Permutations"
+						},
+						{
+							"answer": "n^2",
+							"message": "Pour chaque élément, deux possibilités : dans la partie ou non. Multiplie ces possibilités.",
+							"label": "n au carré"
+						},
+						{
+							"answer": "2n",
+							"message": "Pour chaque élément, deux possibilités : dans la partie ou non. Multiplie ces possibilités.",
+							"label": "Double"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une partie est connue dès que l'on sait, pour chacun des $n$ éléments, s'il en fait partie ou non : $2$ choix, $n$ fois.",
+					"$E$ a donc $2\\times2\\times\\cdots\\times2=\\textcolor{{{color:primary.0}}}{2^n}$ parties. Avec la première façon : $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$."
+				]
+			},
+			"hint": "Pour chaque élément de $E$, combien de possibilités : dedans ou dehors ?"
+		},
+		{
+			"statement": "Soit $n$ un entier naturel et $E$ un ensemble à $n$ éléments. On démontre par dénombrement que $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$, en comptant les parties de $E$ de deux façons.\n\nOn vérifie sur $n=4$. Complète.\n\n$\\binom{4}{0}+\\binom{4}{1}+\\binom{4}{2}+\\binom{4}{3}+\\binom{4}{4}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "16",
+					"expectedErrors": [
+						{
+							"answer": "15",
+							"message": "N'oublie pas la partie vide, qui a $0$ élément.",
+							"label": "Partie vide oubliée"
+						},
+						{
+							"answer": "8",
+							"message": "Pour chaque élément, deux possibilités : dans la partie ou non. Multiplie ces possibilités.",
+							"label": "Double"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ligne $4$ du triangle de Pascal : $1+4+6+4+1=16$.",
+					"Et $2^4=\\textcolor{{{color:primary.0}}}{16}$ : $\\{a\\,;b\\,;c\\,;d\\}$ a bien $16$ parties, de la partie vide à l'ensemble entier."
+				]
+			},
+			"hint": "Lis la ligne $4$ du triangle de Pascal ; $\binom{4}{0}$ compte la partie vide."
+		},
+		{
+			"statement": "Soit $n$ un entier naturel et $E$ un ensemble à $n$ éléments. On démontre par dénombrement que $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$, en comptant les parties de $E$ de deux façons. Remets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Pour $0\\leqslant k\\leqslant n$, $E$ a $\\binom{n}{k}$ parties à $k$ éléments.\n- Toute partie de $E$ a entre $0$ et $n$ éléments, et ces groupes sont disjoints : par le principe additif, $E$ a $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}$ parties.\n- D'autre part, une partie de $E$ correspond à un mot binaire de longueur $n$ : $E$ a $2^n$ parties.\n- On a compté le même ensemble de deux façons : $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}=2^n$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On compte d'abord les parties groupe par groupe, puis toutes d'un coup.",
+					"La conclusion égale les deux comptes."
+				]
+			},
+			"hint": "Commence par les parties à $k$ éléments, finis par l'égalité des deux comptes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Borne n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n - 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une partie de $E$ peut avoir $n$ éléments : c'est $E$ lui-même, qu'il faut compter aussi."
+			}
+		},
+		{
+			"description": "Erreur : k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$k$ est l'indice de la somme : la borne est le plus grand nombre d'éléments possible."
+			}
+		},
+		{
+			"description": "2 puissance n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n!",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n!"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n!$ compte les façons de ranger les éléments de $E$, pas ses parties."
+			}
+		},
+		{
+			"description": "Erreur : n au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, deux possibilités : dans la partie ou non. Multiplie ces possibilités."
+			}
+		},
+		{
+			"description": "Erreur : 2n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, deux possibilités : dans la partie ou non. Multiplie ces possibilités."
+			}
+		},
+		{
+			"description": "16",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance non calculée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2^4"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : partie vide oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la partie vide, qui a $0$ élément."
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

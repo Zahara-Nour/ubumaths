@@ -45,5 +45,8 @@
 			},
 			"hint": "Le numéro de la case compte les rebonds vers la droite."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

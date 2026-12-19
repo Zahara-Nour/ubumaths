@@ -1,6 +1,7 @@
 ---
 couvre:
   - pnpm-workspace.yaml
+verifie: 2026-12-08
 ---
 
 # Faille dans une dépendance : que faire quand le correctif est trop récent
@@ -71,3 +72,5 @@ dit combien d'alertes sont ouvertes et l'état de cette PR. Détail : [tache-de-
 | ---------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-01 | `cross-spawn` 7.0.x, GHSA-ghv9-86vm-4v8m (critique)                  | Windows seulement ; par `@vercel/functions` → `execa` 5, arguments hors élèves : pas exploitable | toutes les PR rouges ; David choisit d'attendre 7.1.2 (publiée le 2026-11-29 03:57) sans exemption ; avis ignoré jusqu'au 2026-12-02 (cette page en est née) ; 7.1.2 installée par Dependabot (#3668, 2026-12-05), puis ligne `ignoreGhsas` et exemption 7.1.0 retirées, plancher porté à `^7.1.2` |
 | 2026-12-07 | `tar` 7.5.22 (21 avis), `fast-xml-parser` 5.12.0, `minimatch` 11.0.5 | PR du lundi (#3739), `tar` 7 → 8 relu par David : sert seulement au build Vercel (`@vercel/nft`) | #3764 : `tar` 8.1.3, planchers fusionnés (11 → 3) ; `pnpm audit` sans faille ; build Vercel vérifié : v0.133.1 en ligne le 2026-12-08 (la v0.133.0, refusée, l'était pour la taille de la fonction, pas pour `tar`)                                                                                |
+
+Revérifiée en entier le 2026-12-08 (`verifie:`) ; le détail chiffré du tableau d'historique (planchers 11 → 3, dates de publication) est un récit, non revérifié.

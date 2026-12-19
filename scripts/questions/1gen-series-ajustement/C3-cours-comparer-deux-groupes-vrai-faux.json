@@ -1,0 +1,187 @@
+{
+	"id": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés",
+		"point": "1GEN-001"
+	},
+	"title": "Cours : comparer deux groupes, vrai ou faux",
+	"description": "Vrai ou faux : comparer en proportions, pas en effectifs ; ce que montre un diagramme circulaire ; une proportion plus grande ne veut pas dire un effectif plus grand",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : pour comparer deux groupes qui n'ont pas le même effectif, on compare des proportions, calculées chacune dans son groupe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les effectifs avantagent le groupe le plus nombreux : on compare des $\\textcolor{{{color:primary.0}}}{\\text{proportions}}$, par exemple des pourcentages."
+				]
+			},
+			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
+		},
+		{
+			"statement": "Dans un lycée, ${{f}}$ filles et ${{g}}$ garçons viennent à vélo. Vrai ou faux : les filles viennent donc plus souvent à vélo que les garçons.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "40..80"
+				},
+				{
+					"name": "g",
+					"expression": "15..35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne sait pas combien il y a de filles et de garçons. S'il y a beaucoup plus de filles, leur $\\textcolor{{{color:primary.0}}}{\\text{proportion}}$ de cyclistes peut être plus petite."
+				]
+			},
+			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
+		},
+		{
+			"statement": "Vrai ou faux : un diagramme circulaire montre la part de chaque modalité dans le groupe représenté.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'angle de chaque secteur est proportionnel à l'effectif : le diagramme montre des $\\textcolor{{{color:primary.0}}}{\\text{parts}}$. Deux diagrammes circulaires comparent donc deux groupes en proportions."
+				]
+			},
+			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
+		},
+		{
+			"statement": "Vrai ou faux : si ${{p}}\\,\\%$ des filles et ${{q}}\\,\\%$ des garçons font du sport, alors il y a plus de filles que de garçons qui font du sport.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "40..60"
+				},
+				{
+					"name": "q",
+					"expression": "20..35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une proportion plus grande ne donne pas un effectif plus grand : tout dépend du $\\textcolor{{{color:primary.0}}}{\\text{nombre de filles et de garçons}}$. Avec $100$ filles et $300$ garçons, ${{p}}\\,\\%$ de $100$ font ${{p}}$ filles, et ${{q}}\\,\\%$ de $300$ font ${{eval:3*q}}$ garçons."
+				]
+			},
+			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"f": "60",
+				"g": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"f": "60",
+				"g": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"p": "50",
+				"q": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"p": "50",
+				"q": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -289,5 +289,8 @@
 				"expectedErrorMessage": "Une étape divise l'amplitude par $2$, pas par $10$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

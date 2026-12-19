@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { isNavItemActive, navItemsForRole, PUBLIC_NAV_ITEMS } from '../public-nav-items.ts';
+import {
+	groupNavItems,
+	isNavItemActive,
+	navItemsForRole,
+	PUBLIC_NAV_ITEMS
+} from '../public-nav-items.ts';
 
 describe('isNavItemActive', () => {
 	it('surligne le lien de la page même', () => {
@@ -17,6 +22,13 @@ describe('isNavItemActive', () => {
 	it("« Accueil » n'est surligné que sur la page d'accueil", () => {
 		expect(isNavItemActive('/', '/')).toBe(true);
 		expect(isNavItemActive('/', '/shtam')).toBe(false);
+	});
+
+	it('un lien plus précis de la liste l’emporte : « Exercices Blocs » seul sous /blocs/exercices', () => {
+		const liens = ['/blocs', '/blocs/exercices'];
+		expect(isNavItemActive('/blocs', '/blocs/exercices/un-id', liens)).toBe(false);
+		expect(isNavItemActive('/blocs/exercices', '/blocs/exercices/un-id', liens)).toBe(true);
+		expect(isNavItemActive('/blocs', '/blocs', liens)).toBe(true);
 	});
 });
 
@@ -44,5 +56,32 @@ describe('navItemsForRole', () => {
 		expect(labels('student')).toContain('Python');
 		expect(labels('student')).not.toContain('Whiteboard');
 		expect(labels('teacher')).toContain('Whiteboard');
+	});
+});
+
+describe('groupNavItems', () => {
+	const labels = (role: string | null) =>
+		groupNavItems(navItemsForRole(PUBLIC_NAV_ITEMS, role)).map((g) => g.map((i) => i.label));
+
+	it('range le menu du visiteur en cinq groupes', () => {
+		expect(labels(null)).toEqual([
+			['Accueil'],
+			['Automaths', 'Jeux'],
+			['Blocs', 'Exercices Blocs'],
+			['Calculatrice', 'Atelier', 'Chiffrement', 'Constructions', 'Glossaire'],
+			['Shtam', 'Zygomatics']
+		]);
+	});
+
+	it('un groupe dont tous les liens sont réservés disparaît, sans groupe vide', () => {
+		const items = PUBLIC_NAV_ITEMS.filter((i) => i.section !== 'programmation' || i.roles);
+		const groups = groupNavItems(navItemsForRole(items, null));
+		expect(groups.every((g) => g.length > 0)).toBe(true);
+		expect(groups.map((g) => g[0].section)).toEqual([
+			'accueil',
+			'entrainement',
+			'outils',
+			'lecture'
+		]);
 	});
 });

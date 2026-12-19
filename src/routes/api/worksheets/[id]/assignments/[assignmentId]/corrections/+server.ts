@@ -7,7 +7,11 @@
  * PUT - Update correction settings (global, per-exercise, or bulk)
  */
 
-import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
+import {
+	fetchDistributionTrackLabels,
+	mergeTrackLabels
+} from '#lib/server/worksheets/track-labels.ts';
+import { readAssignmentGroups } from '#lib/server/worksheets/assignment-groups.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -135,8 +139,14 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		throw error(500, 'Impossible de charger les réglages');
 	}
 
-	// Les exercices de la copie : ceux de la déclinaison de l'affectation, dans l'ordre de la fiche
-	const trackLabels = await fetchTrackLabels(locals.supabase, assignment);
+	// Les exercices des copies : ceux de la déclinaison de l'affectation et, distribution par
+	// groupes (ADR 0054), ceux des déclinaisons des groupes, dans l'ordre de la fiche
+	const groups = await readAssignmentGroups(locals.supabase, assignment.id).catch(() => {
+		throw error(500, 'Impossible de charger les groupes de la distribution');
+	});
+	const trackLabels = mergeTrackLabels([
+		...(await fetchDistributionTrackLabels(locals.supabase, assignment, groups)).values()
+	]);
 
 	// Validate response
 	const validated = validateJsonResponse(

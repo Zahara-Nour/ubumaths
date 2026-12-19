@@ -1,6 +1,5 @@
 ---
 couvre:
-  - src/lib/components/templates/TagsInput.svelte
   - 'src/routes/(protected)/messages/**'
   - 'src/routes/api/{messages,moderation,notifications,warnings}/**'
   - 'src/routes/api/{student,classes,students}/*/warnings/**'
@@ -8,7 +7,9 @@ couvre:
   - 'src/lib/components/{moderation,notifications,student-inbox}/**'
   - 'src/lib/components/{AddFriend,FriendRequests,FriendsList,OnlineStatus}.svelte'
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
-  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox}.ts'
+  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
+  - src/lib/utils/student-today.ts
+  - src/lib/utils/daily-automatismes.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
   - src/lib/server/message-attachments.ts
   - src/lib/server/moderation-attachments.ts
@@ -19,6 +20,7 @@ couvre:
   - src/lib/navigation/goto-notification.ts
   - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,notifications,friendships}/**'
   - 'src/routes/(protected)/dashboard/notifications/**'
+verifie: 2026-12-08
 ---
 
 # Messagerie, modération, notifications, avertissements, amitiés
@@ -33,7 +35,149 @@ couvre:
 > Nettoyage HTML partagé : [editeur-riche.md](editeur-riche.md). Caches du tableau de bord
 > (avertissements compris) : [coquille-et-caches.md](coquille-et-caches.md). Vocabulaire :
 > [CONTEXT.md](../../CONTEXT.md).
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+## En clair
+
+### Ce que ça fait
+
+Cette page regroupe ce qui relie les personnes entre elles, en dehors du chat lui-même : la
+**messagerie** (un courrier entre l'élève et le prof), la **modération** du chat, les
+**avertissements**, les **notifications** et les **amitiés** entre élèves.
+
+**La messagerie** (« Messages » dans le menu, avec une pastille qui compte les messages non lus)
+ressemble à une boîte aux lettres : boîte de réception, envoyés, brouillons, archivés, et les
+conversations, où un message et ses réponses se lisent à la suite. Elle relie **un élève et le
+prof, et rien d'autre** : deux élèves ne s'écrivent que par le chat. L'admin peut écrire à tout le
+monde. Le prof peut écrire à un élève, à plusieurs, ou à **toute une classe** d'un coup ; un élève
+qui reçoit un message de classe ne voit pas qui d'autre l'a reçu, seulement « et N autres
+destinataires ». Un message peut porter jusqu'à **trois pièces jointes** (photos ou PDF, 10 Mo
+chacune) : un élève envoie par exemple la photo de son cahier.
+
+<!-- capture: /messages/inbox compte=prof -->
+
+![La boîte de réception du prof : les messages des élèves, avec leur sujet et leur date](images/messagerie-boite-prof.webp)
+
+Un message envoyé **ne se modifie plus**. « Supprimer » ne le retire que de **sa propre** boîte :
+l'autre le garde.
+
+**La modération du chat.** Un élève peut **signaler** un message du chat (spam, harcèlement,
+contenu inapproprié, autre). De son côté, Chiphre **marque tout seul** les messages qui contiennent
+un mot d'une liste d'environ 125 gros mots et propos blessants (insultes, propos sexistes,
+racistes, homophobes, moqueries, menaces) ; le message part quand même, mais il porte la mention
+« Ce message a été signalé automatiquement ». Le prof retrouve tout cela dans **« Modération »,
+puis « Gestion »**, en quatre onglets :
+
+- **Signalements** (une pastille rouge compte ceux qui attendent) : le prof ouvre un signalement
+  et voit le message **tel que l'élève l'a lu** (formules et images comprises), les messages qui le
+  précèdent, et ses pièces jointes. Il le classe (vu, sans suite, ou action prise), peut
+  **supprimer** le message et **restreindre** son auteur ;
+- **Messages marqués** : les 100 derniers messages marqués automatiquement, à lire seulement ;
+- **Restrictions actives** : les élèves que le prof empêche d'écrire dans le chat, avec le bouton
+  pour lever la restriction ;
+- **Historique** : ce que la modération a fait (restrictions, suppressions).
+
+<!-- capture: /dashboard/teacher/moderation/gestion compte=prof -->
+
+![La page « Gestion » de la modération : les quatre onglets et la liste des signalements](images/messagerie-moderation-gestion.webp)
+
+Une **restriction** se choisit parmi « Muet », « Temporaire » (jusqu'à une date) et « Ban », pour une
+conversation ou pour toutes : dans les trois cas, l'élève ne peut plus écrire dans le chat, et un
+bandeau le lui dit.
+
+**Les avertissements** (« Modération », puis « Avertissements ») : une note de conduite, classe par
+classe, pour la période en cours (trimestre ou semestre). Quatre sortes : **C** comportement,
+**M** matériel, **R** retard, **T** travail. Chaque élève part de **20/20** et perd un point par
+avertissement ; le prof en ajoute ou en retire, et « Historique » montre les périodes
+passées. L'élève voit sa note dans son tableau de bord. Une **carte VIP** peut effacer des
+avertissements (de 1 à 5), et une semaine sans avertissement rapporte une gidouille.
+
+**Les notifications** (la cloche, et la page « Notifications ») : de courts messages, du prof ou de
+l'admin vers les élèves, ou écrits par Chiphre. Chiphre en écrit tout seul quand le prof donne une
+évaluation, quand il accepte ou refuse le signalement d'erreur d'un élève sur une fiche (avec le
+lien vers l'exercice), et pour le marché. Le prof peut en écrire à ses classes ou à certains
+élèves, hors-classe compris, depuis sa page « Mes notifications » ; l'admin, à tout le monde.
+
+**Les amitiés** (« Conjurés » dans le menu de l'élève) : un élève demande un autre élève **de son
+école** en ami ; une fois la demande acceptée, chacun voit le profil de l'autre et ils peuvent se
+parler à deux dans le chat. Le prof et l'admin voient toutes les amitiés et peuvent en supprimer
+une.
+
+### Comment s'en servir
+
+**Le prof** :
+
+1. **Répondre à un élève** : « Messages », ouvrir le message, « Répondre ». « Nouveau message »
+   pour écrire à un élève ou à une classe.
+2. **Surveiller le chat** : « Modération », puis « Gestion ». Ouvrir chaque signalement de l'onglet
+   « Signalements », le classer, et si besoin supprimer le message ou restreindre l'élève. Jeter un
+   œil à « Messages marqués ».
+3. **Noter la conduite** : « Modération », puis « Avertissements », choisir la sorte d'avertissement
+   dans la ligne de l'élève ; cliquer sur une lettre pour en retirer un.
+4. **Envoyer une notification** : page « Mes notifications » (type, priorité, titre, message,
+   destinataires). Aucun lien n'y mène : il faut taper son adresse (voir plus bas).
+5. **Défaire une amitié** : la page des amitiés de l'espace admin, ouverte au prof, elle aussi sans
+   lien.
+
+**L'élève** :
+
+- « Messages » pour écrire au prof, joindre une photo de son cahier, lire les réponses ;
+- dans le chat, « Signaler » sur un message qui le gêne ;
+- sa note de conduite dans la tuile des récompenses de son tableau de bord ;
+- « Conjurés » pour demander un ami, accepter ou refuser une demande.
+
+**L'admin** : écrire à n'importe qui ; envoyer une notification à tous ou à un rôle (sa page des
+notifications, sans lien elle aussi). Les pages « Modération » sont **au prof seul** : l'admin
+n'y entre pas, même si le site le laisserait supprimer n'importe quel message du chat.
+
+### Les décisions et pourquoi
+
+- **Un élève n'écrit qu'au prof** : entre élèves, seul le chat, où la modération s'exerce. Les
+  amitiés et tout lien entre élèves restent dans **leur école**, frontière fixée pour protéger
+  des mineurs (ADR 0002).
+- **Les pièces jointes** (2026-10-13) : pour qu'un élève envoie son cahier. Elles ne sont jamais
+  publiques : chaque ouverture vérifie le droit de lire et passe par un lien valable une heure.
+- **Un message envoyé ne se réécrit pas** (messagerie le 2026-10-13, chat le 2026-11-25) : sinon un
+  élève remplaçait son insulte par un texte propre avant que le prof la lise, ou antidatait son
+  message pour le faire sortir de la liste.
+- **Supprimer ne retire que chez soi** (2026-12-04) : comme dans une vraie boîte aux lettres ; avant,
+  le message disparaissait aussi chez l'autre.
+- **Un élève ne voit pas les autres destinataires** d'un message de classe (2026-11-26) : ce serait
+  la liste des élèves, donnée qui ne le regarde pas.
+- **Le filtre marque, il ne bloque pas** (liste relue par David le 2026-11-25) : un mot interdit
+  n'empêche pas d'envoyer, il alerte le prof. Le mot est cherché en entier, majuscules et accents
+  ignorés : « con » marque « t'es trop CON », pas « content ».
+- **Le signalement montre le message tel qu'il a été lu** (2026-11-28) et ses pièces jointes, mais
+  pas celles des messages voisins (2026-12-05) : juger sur ce qu'a vu l'élève, sans en ouvrir plus.
+- **Les messages marqués sont pour le prof seul** (2026-11-25) et ne mènent pas à la conversation
+  entière : seul un **signalement** d'élève ouvre les messages qui l'entourent (2026-12-13). Une
+  conversation à deux entre élèves reste privée tant que personne ne se plaint.
+- **Les modèles de messages ont été retirés** (2026-11-25 et 26) : aucun envoi ne s'en servait.
+- **Un élève en lecture seule** (consentement parental pas encore donné) ne peut ni écrire au prof
+  ni écrire dans le chat.
+
+### Ce qu'on pourrait améliorer
+
+- **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
+  amitiés ne s'ouvrent qu'en tapant leur adresse.
+- **L'en-tête de la page « Modération »** est sans accents (« Moderation », « Gerez les
+  avertissements eleves… »), répète le titre plus bas, et la liste des signalements a une colonne
+  « Status » en anglais (V304).
+- **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
+- **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
+  l'admin, que le site refuse ensuite de supprimer (V283).
+- **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
+  entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
+  sans qu'aucun élève ne se soit plaint (T43).
+- **L'export des données d'un élève** oublie ses messages de chat d'une conversation qu'il a
+  quittée (T44).
+- **« Muet », « Temporaire » et « Ban » ont le même effet** : seule la date de fin les distingue.
+- **« Messages marqués »** n'a ni lien vers la conversation ni état « traité » : le prof ne sait pas
+  lesquels il a déjà regardés.
+- **Le filtre de mots** laisse passer une faute voulue (« c0nnard ») ; les messages privés et les
+  notifications n'ont aucun filtre.
+- **Notifications** : deux corrections attendent la mise en prod, le compteur des non lues qui
+  retombait à 0 et l'arrivée en direct des notifications (E104, L187).
 
 ## À quoi ça sert
 
@@ -62,7 +206,8 @@ Cette zone couvre cinq choses :
 
 - Pages : `src/routes/(protected)/messages/` — `inbox/`, `sent/`, `drafts/`, `compose/`,
   `archived/`, `[id]/`, `thread/[id]/`. `+page.ts` redirige vers `/messages/inbox`. Le menu
-  vit dans `+layout.svelte` (deux listes de liens, élève et prof). Il charge le compteur
+  vit dans `+layout.svelte` (deux listes de liens : `mobileNavItems` pour le téléphone,
+  `navItems` pour l'ordinateur, où « Archivés » est un lien à part). Il charge le compteur
   « Messages non lus » à son arrivée (`loadUnreadCount`) : la messagerie n'est pas sous
   `/dashboard`, dont le layout le charge aussi (`activityStore`) ; la pastille du menu sur
   téléphone suit ce compteur (V215).
@@ -98,8 +243,8 @@ Cette zone couvre cinq choses :
   est le document de l'éditeur riche (`{ type: 'doc', content: [...] }`, le jsonb de
   `send_private_message`), jamais une chaîne : `messageDocumentProblem` le refuse s'il n'a pas
   cette forme (« Message illisible », 20 niveaux d'emboîtement au plus), s'il dépasse 10 000
-  caractères de texte (« Message trop long »), 100 000 caractères une fois écrit en JSON
-  (« Message trop lourd »), ou
+  caractères de texte (« Message trop long (10 000 caractères au plus) »), 100 000 caractères une
+  fois écrit en JSON (« Message trop lourd : allégez la mise en forme ou retirez une image »), ou
   s'il ne montre rien (« Le message est vide » ; une formule seule compte). Tests :
   `src/routes/api/messages/send/__tests__/send.test.ts` (le corps exact de la page) et le
   parcours `e2e/verifs/messagerie.spec.ts` (l'élève écrit, le prof répond, l'élève lit ; un
@@ -143,13 +288,15 @@ Tests : `tests/integration/messagerie-pieces-jointes.test.ts` (bucket, policies)
 
 #### Index de recherche et nom de l'expéditeur
 
-Chaque message inséré ou modifié passe par le trigger `update_message_search_index`, qui écrit
+Chaque message inséré ou modifié passe par le trigger `trigger_update_message_search_index` (fonction
+`update_message_search_index`), qui écrit
 une ligne de `message_search_index` (sujet, texte, nom et rôle de l'expéditeur). La colonne
 `sender_name` est obligatoire, alors que `profiles.full_name` ne l'est pas : **en prod, presque
 tous les élèves ont un nom complet vide** (prénom et nom remplis). Depuis la migration
 `20261126094959`, le trigger prend le nom complet, sinon « prénom nom », sinon `Sans nom` ;
 avant, l'envoi d'un message par un de ces élèves rendait 500 (V131). Le nom est figé à l'envoi.
-Seul ce trigger (SECURITY DEFINER) écrit dans la table : `anon` n'y a aucun droit, `authenticated`
+Seules deux fonctions de trigger SECURITY DEFINER y écrivent : celle-ci et
+`update_search_index_on_attachment` (`has_attachments`, à l'ajout d'une pièce jointe) ; `anon` n'y a aucun droit, `authenticated`
 seulement SELECT (`20261128161241`, T37).
 
 Tests : `tests/integration/database/messaging-triggers.test.ts`, bloc « expéditeur sans nom
@@ -212,13 +359,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `ChatWindow`).
 - API : `src/routes/api/moderation/` —
   - `reports/[id]/` (PUT) → RPC `review_report` (statut `reviewed` / `dismissed` / `actioned`,
-    option de suppression du message) ;
+    option de suppression du message : le prof ne supprime qu'un message d'élève, l'admin tout ;
+    refus = 403, rien d'écrit) ;
   - `restrict-user/` (POST) → insert `user_restrictions` (`mute` / `timeout` / `ban`, portée
     `global` ou `conversation`) puis `log_moderation_action` ;
-  - `unrestrict-user/` (POST) → delete `user_restrictions` ; un prof ne lève que ses propres
+  - `unrestrict-user/` (DELETE, corps `{ restrictionId }`) → delete `user_restrictions` ; un prof ne lève que ses propres
     restrictions, l'admin toutes ;
   - `messages/[id]/` (DELETE) → `messages.deleted_at` posé par le client service, après
-    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation`, plus
+    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation` (message
+    **signalé** seulement, 403 sinon ; 50 messages précédents au plus, bornés en base), plus
     `reported_attachments` : les pièces jointes du message signalé, sans lien ;
   - `messages/[id]/attachments/[attachmentId]/` (GET, prof ou admin) → 303 vers un lien signé
     d'une heure (`no-store`, `no-referrer`), sinon 404 muet. Le bucket `chat-attachments` ne
@@ -235,7 +384,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Avertissements
 
 - Page prof : `src/routes/(protected)/dashboard/teacher/moderation/avertissements/+page.svelte`
-  (l'ancienne adresse `/dashboard/teacher/warnings` est redirigée par `src/hooks.server.ts`).
+  (l'ancienne adresse `/dashboard/teacher/warnings` est redirigée en 308 par `redirectHandle`,
+  `src/lib/server/redirectHandle.ts`, branché dans `src/hooks.server.ts`).
 - Serveur : `src/lib/server/warnings.ts` — `getCurrentAcademicPeriod`, `getActiveSchoolYear`,
   `getSchoolYearPeriods` (lus aussi par `dashboard/teacher/+layout.server.ts`),
   `getClassWarnings`, `addWarningsBulk`, `removeWarningsBulk`. Un échec de la base y lève
@@ -296,14 +446,12 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `20261126224009_suppression_modeles_de_message.sql` (écart M60 ; 0 ligne en prod le
   2026-11-26). La suppression de compte (`delete_user_account`) n'efface donc plus rien dans
   `template_audit_log`. Garde : `tests/integration/suppression-modeles-de-message.test.ts`.
-- `TagsInput` (`src/lib/components/templates/`) sert à
-  `src/routes/(protected)/constructions/conversion/+page.svelte`. Sans rapport avec les modèles
-  de chapitre.
 
 ### Amitiés
 
 - Composants : `src/lib/components/AddFriend.svelte`, `FriendRequests.svelte`,
-  `FriendsList.svelte`, `OnlineStatus.svelte`. Ils passent tous par `friendsManager`
+  `FriendsList.svelte`, `OnlineStatus.svelte`. Les trois premiers passent par `friendsManager`
+  (`OnlineStatus` n'affiche que l'état qu'on lui donne)
   (`src/lib/stores/friends.svelte.ts`, décrit par [realtime.md](realtime.md)) ; la page est
   `src/routes/(protected)/dashboard/friends/`.
 - Outil de modération : `src/routes/(protected)/dashboard/admin/friendships/` (liste et
@@ -312,12 +460,72 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 
 ### Hors sujet malgré le nom
 
+- **« Aujourd'hui »** (chantier `aujourd-hui`, PR 1), encadré `TodayCard` en tête de « Mon
+  travail » : `getStudentToday` (`src/lib/server/student-today.ts`) lit, aux droits de l'élève, le
+  calendrier de chacune de ses classes actives (`getClassSessionCalendar` : emploi du temps et
+  vacances de son école) et s'il a des cartes à revoir (paquets de chapitre `toReview`, paquets à lui
+  `due_count`), puis la règle pure `buildToday` (`src/lib/utils/student-today.ts`) range la boîte
+  déjà construite : travaux en retard d'abord, puis dus au plus tard au **prochain cours de leur
+  classe** (premier jour de cours après aujourd'hui, à Paris, vacances retirées) ; sans classe ou
+  sans emploi du temps, dus aujourd'hui ou demain ; 3 au plus (`TODAY_MAX_ITEMS`), puis « Et N
+  autres » ; ligne « Réviser quelques cartes » **sans nombre ni durée** (D54, David le 2026-12-15) ; rien d'urgent → « Tu
+  peux t'avancer » et le premier travail suivant ; toutes les classes en vacances (l'été compris : l'école a une année finie depuis moins de 100 jours
+  (`SUMMER_MAX_DAYS`) et aucune en cours, `betweenSchoolYears` ; sans école ou sans année saisie, jamais) → « Pendant les
+  vacances », révisions et automatismes seuls. Une lecture en échec retire sa seule ligne. Rien d'assigné et rien à
+  réviser : l'encadré ne s'affiche pas. **Automatismes du jour** (PR 2, David les 2026-12-15 et
+  2026-12-16) : élève d'une classe de 1re (`1_GEN`, `1_SPE`, `1_TECHNO`, `AUTOMATISMES_GRADES` de
+  `src/lib/utils/daily-automatismes.ts`) → ligne « Automatismes du jour », sans nombre : 5 modèles
+  publiés (cartes de cours exclues) de 5 points ⚡ différents du niveau (`curriculum_point_automatismes`),
+  vus en classe ou non, tirés avec une graine du jour (FNV-1a de « élève:jour de Paris »), donc les
+  mêmes toute la journée ; lien en Saisie (`/automaths/test?…&mode=typing&graine=…&depuis=mon-travail`,
+  « Quitter » ramène à « Mon travail »). La ligne disparaît quand chacun des 5 modèles a une trace
+  (`skill_attempts`) du jour de Paris. Lot de liens au plafond PostgREST (1000) → ligne retirée plutôt
+  que série tronquée. _Vérifié le 2026-12-16._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
-  l'élève : évaluations, exercices, fiches et Python à faire, rangés en cinq sections
+  l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
-  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Une fiche est « faite »
-  quand l'élève a positionné tous les exercices de la version de la fiche que désigne son affectation
-  ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Rien à voir avec les messages.
+  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches,
+  les exercices Blocs et les exercices donnés à l'élève **lui-même** y entrent : une distribution ou
+  une affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
+  Blocs : mon-travail PR 4, `fetchBlocklyItems` ; exercices : PR 8, Q36, `fetchExerciseItems` ne lit
+  que les affectations `student` à son nom ; exercices Python : PR 9, `fetchPythonItems` de même,
+  « fait » = premier essai réussi, Q39). Une fiche est « faite » quand l'élève a positionné
+  tous les exercices de **sa** copie : version et déclinaison de son groupe
+  (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
+  [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
+  de texte** y arrivent aussi (source `homework`, [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)) :
+  dès la date de leur séance, publiée ou non ; échéance = fin du jour (UTC) ; « en retard » 7 jours
+  (`HOMEWORK_LATE_ARCHIVE_MS`) ; sans échéance gardée `NO_DEADLINE_KEEP_DAYS` (14, décision de David du 2026-12-10)
+  après la séance ; carte `HomeworkItemCard` (texte rendu, classe, case `MyCheckbox` « Fait »,
+  pas de lien vers la séance), coche par `POST /api/student/journal-homework/done`. Une fiche citée
+  par la ligne (`citedWorksheets` de l'élément, `readStudentHomeworkWorksheets`) mène à la
+  distribution retenue, ou reste du texte avec « Pas encore ouverte par ton professeur » ; de même
+  un exercice Blocs cité (`citedBlocks` de l'élément, `readStudentHomeworkBlocks` ; ouvert =
+  affecté à la classe de la ligne ou à l'élève, sinon « Pas encore ouvert par ton professeur ») ;
+  `HomeworkItemCard` y affiche le badge « Réussi » ou « k / n exercices Blocs réussis » ; ligne qui
+  ne fait que citer (fiches, exercices Blocs, contrôles, exercices) → « fait » automatique, sans case ; ligne mixte → case et avancement.
+  Un contrôle cité (`citedAssessments`, `readStudentHomeworkAssessments` de `journal-homework-assessments.ts`) est
+  « donné » quand une assignation à la classe de la ligne ou à l'élève est lisible sous sa RLS (publié ou archivé,
+  jamais brouillon), sinon texte et « Pas encore donné par ton professeur » ; « fait » = au moins une tentative
+  terminée ; lien = celui de la carte du contrôle (résultats s'il est fini et sans reprise, sinon la passation).
+  **Une seule carte** : une ligne qui ne fait que citer des contrôles tous donnés, publiés et **datés** n'a pas de
+  carte à part (la carte du contrôle, avec son échéance, suffit) ; un contrôle sans date limite laisse la carte de la
+  ligne, avec sa date (PR 7) ; un contrôle donné à la classe reste dans « Mon travail » (à la
+  différence des fiches, des Blocs et des exercices). Un exercice cité (`citedExercises`,
+  `readStudentHomeworkExercises` de `journal-homework-exercises.ts`, mon-travail PR 8) est ouvert
+  quand `student_has_exercise_access(exercice, élève)` le dit, sinon texte et « Pas encore ouvert
+  par ton professeur » ; « fait » = marqué « complété » par l'élève ; badge « Exercice fait » ou
+  « k / n exercices faits ». Un exercice Python cité (`citedPython`, `readStudentHomeworkPython` de
+  `journal-homework-python.ts`, mon-travail PR 9) est ouvert quand l'élève le lit sous sa RLS
+  (public, ou donné), sinon texte et « Pas encore ouvert par ton professeur » ; « fait » = un essai
+  réussi ; badge « Exercice Python réussi » ou « k / n exercices Python réussis ». Une série citée
+  (`citedSeries`, `readStudentHomeworkSeries` de `journal-homework-series.ts`, mon-travail PR 10)
+  se lance toujours ; « fait » = chaque modèle réussi depuis la séance ; badge « k / n modèles
+  faits » ou « Série faite » ; série introuvable : « Série introuvable » et la case revient. Une
+  construction citée (`citedConstructions`, `readStudentHomeworkConstructions` de
+  `journal-homework-constructions.ts`, mon-travail PR 11) n'est pas suivie : la case reste ;
+  publiée = lien, brouillon ou effacée = titre inerte et « Pas encore disponible »
+  (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
 - `src/lib/stores/hashtags.svelte.ts` alimente l'extension `#` de l'éditeur riche
@@ -325,12 +533,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   n'avait que des personnes inventées (V106, retirée le 2026-11-28) ; le nœud `mention` affiche
   seulement les mentions déjà écrites.
 
+_Vérifié le 2026-12-13._
+
 ## Invariants
 
 ### Qui peut écrire à qui (messages privés)
 
 1. **Élève → prof seulement ; prof → élèves seulement ; admin → tout le monde.** Tenu par
-   `validate_message_recipients` (migration `20260618093000_option_b_unification_remove_inter_teacher_sharing.sql`),
+   `validate_message_recipients` (migration `20260618093000_option_b_unification_remove_inter_teacher_sharing.sql`,
+   dernière définition `20261128161241`),
    appelée dans `send_private_message`. Le prof n'écrit pas à un élève de test, que sa liste ne
    propose pas non plus (`20261128161241`, L84). Un destinataire en double ne compte qu'une fois
    (même migration et `sendMessageSchema`, L134). Hors envoi à une classe, le message ne porte ni
@@ -474,7 +685,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
     Elle rend les messages `is_flagged`, **et eux seuls**, de ses conversations, des chats de
     groupe et des **conversations à deux entre deux élèves** (en classe ou hors-classe) : texte,
     date, raison, nom de l'auteur ; jamais les messages non marqués de la conversation ni le nom
-    de l'autre élève. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
+    de l'autre élève. ⚠️ Mais elle rend l'`id` de chaque message, et `GET
+/api/moderation/messages/[id]/context` (`get_message_context_for_moderation`) ne rend le fil
+    que d'un message **signalé** (une ligne de `message_reports`) : un message seulement marqué
+    `is_flagged` est refusé (403). Décision de David du 2026-12-13 (écart T39,
+    `20261213092758`) ; avant, toute conversation se lisait au-delà de ses messages marqués. Un
+    identifiant inconnu rend le même refus. Un signalement ne se réécrit pas (trigger
+    `guard_message_report_immutable` : message, auteur, motif, détails et date figés ; seuls le
+    statut et les champs de traitement changent), sinon le prof le ferait pointer sur n'importe quel
+    message. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
     `deleted_by_moderation` (une suppression tracée dans `moderation_logs`) : l'onglet écrit
     « supprimé par la modération » quand elle est tracée, « supprimé » seul sinon. Faux ne veut
     pas dire « par l'élève » : `review_report` (suppression depuis un signalement) et
@@ -482,11 +701,13 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
     des deux n'est pas un élève reste fermée. Un élève qui **quitte** la conversation (possible
     par l'API) ne cache pas son message : une conversation non groupe à moins de deux
     participants reste lue si l'auteur du message est un élève et qu'aucun participant restant
-    n'est autre chose qu'un élève. Aucune policy n'est touchée : la lecture directe de
-    `messages` par le prof ne rend toujours ni ces conversations ni les messages supprimés (la
-    policy SELECT nomme les conversations à deux, mais lit `conversation_participants` sous la
-    RLS du prof, qui n'y voit que les siennes). Test :
-    `tests/integration/messages-marques-prof.test.ts`.
+    n'est autre chose qu'un élève. La lecture directe de `messages` et de `conversations` par
+    le prof ou l'admin ne rend ni ces conversations ni les messages supprimés : les policies
+    SELECT ne leur ouvrent, hors participation, que les chats de groupe (décision de David du
+    2026-12-13, écart T41, `20261213112931` ; avant, elles nommaient les conversations à deux
+    entre élèves de classe, branche que la RLS de `conversation_participants` rendait déjà
+    morte). Tests : `tests/integration/messages-marques-prof.test.ts`,
+    `tests/integration/ecarts-rgpd-acces-messages.test.ts`.
 
   Une lecture en échec rend `flaggedMessagesLoadFailed` et une alerte, jamais « aucun message ».
   Pas de lien direct vers la conversation, pas d'état « traité ».
@@ -497,9 +718,18 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   their conversations » de `messages` refuse l'INSERT si une restriction `global` ou de la
   conversation n'a pas expiré. Les trois types (`mute`, `timeout`, `ban`) ont le même effet
   en base. `ChatWindow` lit la restriction pour afficher `RestrictedUserBanner`.
-- Suppression d'un message du chat : admin partout ; prof si participant, ou dans une
-  conversation à deux **élèves** ; et seulement un message écrit par un élève. Chaque geste
-  est tracé par `log_moderation_action` (`moderation_logs`).
+- Suppression d'un message du chat par `DELETE /api/moderation/messages/[id]` : admin partout ;
+  prof seulement s'il participe à la conversation (une conversation à deux entre élèves ne
+  s'ouvre à lui que par un signalement, T41) ; le prof ne supprime qu'un message d'élève ou le
+  sien, jamais celui de l'admin ni un message sans auteur (T42, 2026-12-13). Même règle dans
+  `soft_delete_message` (créateur d'un chat de groupe ; un message sans auteur ou inexistant y
+  est refusé, la garde `!=` laissait avant n'importe quel compte supprimer un message sans
+  auteur) et dans la policy UPDATE « Teachers can delete messages in their class chats », qui
+  ne sert qu'à la marque : par un UPDATE direct personne ne remplit `deleted_at` (la nouvelle
+  ligne ne passe plus la policy SELECT). Chaque suppression par la route est tracée par `log_moderation_action`
+  (`moderation_logs` ; une trace en échec est journalisée, la suppression reste). `review_report`
+  avec suppression : le prof ne supprime qu'un message signalé écrit par un élève, l'admin tout
+  (T39, `20261213092758`) ; le refus ne marque pas le signalement traité.
 - Messages privés : la policy « Teachers can view messages for moderation » laisse le prof lire
   tout message impliquant un élève (`can_moderate_message`) ; l'admin lit tout.
 - Avertissements : seuls prof et admin écrivent (RPC SECURITY DEFINER gardées par
@@ -554,8 +784,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Zod
 
 Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessageSchema`,
-`restrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
-`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) ;
+`restrictUserSchema`, `unrestrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
+`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
+expression régulière ;
 `messages/[id]/context/` borne `count` à la main (1 à 50) ;
 `messages/[id]/attachments/[attachmentId]/` valide ses deux UUID par `validateUuidParam`.
 
@@ -604,9 +835,13 @@ Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessage
   `securite-points-mineurs.test.ts`, `archived-member-class-notifications.test.ts`,
   `notification-target-vocabulary.test.ts`, `lecture-seule-garde-base.test.ts`,
   `database/messaging-triggers.test.ts` (tous sous `tests/integration/`).
-- **Aucun test d'intégration** ne vise `message_reports`, ni le comportement de
-  `student_warnings` ou `user_restrictions` (seulement nommées dans
-  `tests/integration/anon-option-b.test.ts`).
+- `review_report` et `get_message_context_for_moderation` : `tests/integration/ecarts-rgpd-acces.test.ts`
+  (message signalé seulement, plafond de 50, suppression réservée aux messages d'élèves hors admin).
+- **Aucun test d'intégration** ne vise `get_reports_for_moderation`, ni le comportement de
+  `user_restrictions` (seulement
+  nommée dans `tests/integration/anon-option-b.test.ts`). `student_warnings` est couverte pour
+  l'ajout (L82, `tests/integration/ecarts-messagerie.test.ts`) ; `message_reports` n'y paraît que
+  comme décor (`signalement-pieces-jointes-chat.test.ts`, `messages-chat-non-reecrits.test.ts`).
 
 ## Décisions
 
@@ -626,10 +861,8 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### À savoir (voulu)
 
 - L'en-tête de `student-inbox.ts` parle de « quatre systèmes d'affectation » (évaluations,
-  exercices à l'unité, fiches, Python) : la liste est exacte au niveau des systèmes. Python en
-  regroupe trois tables, donc la fonction interroge six sources.
-
-### Points non vérifiés
-
+  exercices à l'unité, fiches, Python), plus les exercices Blocs : Python en regroupe trois
+  tables, donc la fonction interroge sept sources.
 - Aucune page ne pointe vers `dashboard/teacher/notifications`, `dashboard/admin/notifications` ni
-  `dashboard/admin/friendships` (grep sur `src/` du 2026-10-13, jamais revérifié depuis).
+  `dashboard/admin/friendships` (grep sur `src/` du 2026-12-08 : seule mention,
+  `TEACHER_ALLOWED_PREFIXES` du layout admin, qui n'est pas un lien).

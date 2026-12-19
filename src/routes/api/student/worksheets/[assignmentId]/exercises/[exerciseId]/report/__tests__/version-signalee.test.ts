@@ -9,9 +9,9 @@
  * et la graine de la copie de l'élève, celles de l'API élève.
  */
 
+import { MOCK_GUIDANCE } from '#lib/server/worksheets/__tests__/student-assignment-view-mock.ts';
 import { describe, it, expect, vi } from 'vitest';
 import {
-	selectedColumns,
 	tableMock,
 	twoLevelExercise,
 	versionedLine,
@@ -41,6 +41,8 @@ const WE_ID = '550e8400-e29b-41d4-a716-446655440012';
 const EXERCISE = twoLevelExercise();
 
 function supabase(guidanceLevel: string, individualized: boolean): TableMock {
+	// Le guidage vient de la vue de l'élève (celui de son groupe, ADR 0054)
+	MOCK_GUIDANCE.level = guidanceLevel;
 	return tableMock(
 		{
 			worksheet_assignments: {
@@ -162,12 +164,19 @@ describe('Signalement d’erreur : la version que l’élève a vue', () => {
 		);
 	});
 
-	it('`worksheet_instances` n’est plus lue ; l’affectation l’est avec son niveau', async () => {
+	it('`worksheet_instances` n’est plus lue ; le niveau est celui de la vue, pas de l’affectation', async () => {
 		const mock = supabase('autonomous', false);
 		await report(mock);
 		expect(mock.tablesRead).not.toContain('worksheet_instances');
-		const columns = selectedColumns(mock, 'worksheet_assignments');
-		expect(columns).toMatch(/\bguidance_level\b/);
+		// La route lit l'affectation par `.single()` ; `fetchCopyNumbering` lit sa liste avec le
+		// niveau (vue du prof), puis le remplace par celui de la vue de l'élève
+		const columns =
+			mock.selects
+				.filter((s) => s.table === 'worksheet_assignments')
+				.map((s) => s.columns)
+				.find((c) => /worksheets/.test(c)) ?? '';
+		expect(columns).toMatch(/\bindividualized\b/);
+		expect(columns).not.toMatch(/\bguidance_level\b/);
 		expect(columns).toMatch(/\bindividualized\b/);
 	});
 });

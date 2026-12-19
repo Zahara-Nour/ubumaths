@@ -1,0 +1,187 @@
+{
+	"migration": "supabase/migrations/20261214212738_questions_6e_series_symetrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2f8cec2b-3a21-4938-a534-cae6b6314ef6",
+			"title": "Cours : la médiatrice d'un segment",
+			"fichier": "C1-cours-carte-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-165"]
+		},
+		{
+			"id": "672ea377-97ba-4d75-9821-97654b524b96",
+			"title": "Cours : vrai ou faux sur la médiatrice d'un segment",
+			"fichier": "C2-cours-vrai-faux-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-165"]
+		},
+		{
+			"id": "cd7ce400-9342-4e43-9858-6ba97cbf40b4",
+			"title": "Cours : la propriété de la médiatrice",
+			"fichier": "C3-cours-carte-propriete-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "cfe8b716-99eb-4b94-860d-1632fff6e875",
+			"title": "Cours : vrai ou faux sur la propriété de la médiatrice",
+			"fichier": "C4-cours-vrai-faux-propriete-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "d5e7c9f6-c28e-4a23-9d91-927a1a8a5a27",
+			"title": "Cours : le symétrique d'un point par rapport à une droite",
+			"fichier": "C5-cours-carte-symetrique-point.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-179"]
+		},
+		{
+			"id": "4855cf55-aba0-4351-8444-d6d39e13f4d6",
+			"title": "Cours : vrai ou faux sur le symétrique d'un point",
+			"fichier": "C6-cours-vrai-faux-symetrique-point.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-179"]
+		},
+		{
+			"id": "ec5f54a1-4fcb-440d-846c-18a41f2490fe",
+			"title": "Cours : ce que conserve la symétrie axiale",
+			"fichier": "C7-cours-carte-symetrie-conserve.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "43af3427-81b4-4d35-b173-66f602064d4c",
+			"title": "Cours : vrai ou faux sur la symétrie axiale",
+			"fichier": "C8-cours-vrai-faux-symetrie.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "2d4b2b5a-3429-4975-9461-2d8315e56d93",
+			"title": "Méthode : ce qu'il faut vérifier pour reconnaître la médiatrice",
+			"fichier": "M1-methode-reconnaitre-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-165"]
+		},
+		{
+			"id": "f8d03d51-0ffe-4407-bcf8-531e8b70667c",
+			"title": "Méthode : construire le symétrique d'un cercle",
+			"fichier": "M10-methode-symetrique-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "a12524c2-1317-48a3-aea3-4d99152da793",
+			"title": "Méthode : une longueur ou un angle par symétrie",
+			"fichier": "M11-methode-mesure-par-symetrie.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "593eb878-26e9-42f8-95ab-bcacc1258e93",
+			"title": "Méthode : les étapes pour construire la médiatrice au compas",
+			"fichier": "M2-methode-etapes-mediatrice-compas.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "00d5044f-bed7-420e-bc7a-cda1dda85ba5",
+			"title": "Méthode : les étapes pour construire la médiatrice à la règle et à l'équerre",
+			"fichier": "M3-methode-etapes-mediatrice-regle-equerre.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-165"]
+		},
+		{
+			"id": "157acf82-eb59-4d03-8af4-1082f39f79cd",
+			"title": "Méthode : pourquoi le compas donne la médiatrice",
+			"fichier": "M4-methode-pourquoi-compas-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "14cadd8e-d1fa-4f4d-aecd-69ef79af7b46",
+			"title": "Méthode : savoir si un point est sur la médiatrice",
+			"fichier": "M5-methode-point-sur-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "19fb5c7b-1966-4014-8670-789dded382b5",
+			"title": "Méthode : trouver une distance avec la médiatrice",
+			"fichier": "M6-methode-distance-par-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-166"]
+		},
+		{
+			"id": "978b0ffe-cdcf-437f-af6d-9d433a5a6e91",
+			"title": "Méthode : les étapes pour construire le symétrique d'un point",
+			"fichier": "M7-methode-etapes-symetrique-point.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-179"]
+		},
+		{
+			"id": "cbe9702a-ffb5-4582-8f14-846914d53a87",
+			"title": "Méthode : placer un symétrique sur quadrillage",
+			"fichier": "M8-methode-symetrique-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-179"]
+		},
+		{
+			"id": "48dea61e-51fb-42e2-aa18-29aeec5b8c46",
+			"title": "Méthode : construire le symétrique d'un triangle",
+			"fichier": "M9-methode-symetrique-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "d0a3c5af-39b8-44e6-b563-e2dfb3dd0ec5",
+			"title": "Problème : le trésor, la médiatrice et le cercle",
+			"fichier": "P1-probleme-tresor-mediatrice-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-167"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

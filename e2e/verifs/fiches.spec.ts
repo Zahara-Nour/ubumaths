@@ -841,7 +841,7 @@ test('#1457 — prof : « Taille du texte » de l’aperçu d’une fiche (revie
 	// Aperçu d'une fiche : Grande → PDF agrandi
 	await page.getByRole('combobox', { name: /^Taille du texte/ }).click();
 	await page.getByRole('option', { name: /^Grande/ }).click();
-	const large = await savePdf(page, 'Telecharger', 'prof-taille-grande.pdf');
+	const large = await savePdf(page, 'Télécharger', 'prof-taille-grande.pdf');
 	expect(size(large) / size(normal)).toBeGreaterThan(1.25);
 	expect(size(large) / size(normal)).toBeLessThan(1.6);
 
@@ -1061,7 +1061,7 @@ test('#1433 #1438 — évaluation avec « Réponses sur le sujet » : cadres par
 	const shown = Number(/(\d+)\s+pages/.exec(await pages.innerText())?.[1]);
 	expect(shown).toBeGreaterThan(1);
 	await expect(pages).toHaveClass(/amber/);
-	const teacher = await savePdf(page, 'Telecharger', 'cadres-prof.pdf');
+	const teacher = await savePdf(page, 'Télécharger', 'cadres-prof.pdf');
 	pdfToPng(teacher, 'cadres-prof');
 	expect(pdfInfo(teacher).pages).toBe(shown);
 
@@ -1267,6 +1267,11 @@ test('#1352 — corrigé de classe d’une affectation individualisée : choix d
 	// Chaque élève a sa copie : la liste des élèves s'ouvre (MySelect), le corrigé part de la copie choisie
 	await expect(page.getByRole('dialog', { name: 'Corrigé de classe' })).toBeVisible();
 	await expect(page.getByRole('combobox', { name: /Choisir un élève|Élève/ })).toBeVisible();
+	// Le clic sur « PDF » a pu produire un premier fichier (la fiche, pas le corrigé) : sous Firefox
+	// il arrive après la capture et serait pris pour le corrigé ; on repart d'une capture vide
+	await page.evaluate(() => {
+		(window as unknown as { __pdf?: number[] }).__pdf = undefined;
+	});
 	await page.getByRole('button', { name: 'Produire le corrigé' }).click();
 	const pdf = await collectOpenedPdf(page, 'corrige-de-classe.pdf');
 	pdfToPng(pdf, 'corrige-de-classe');

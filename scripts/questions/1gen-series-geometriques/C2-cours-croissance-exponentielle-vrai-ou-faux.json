@@ -1,0 +1,226 @@
+{
+	"id": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-038"
+	},
+	"title": "Cours : croissance exponentielle, vrai ou faux",
+	"description": "Vrai ou faux : même multiplication à chaque étape = croissance exponentielle ; + 5 % pendant 10 ans ≠ + 50 % ; − 10 % par an ne s'annule jamais ; ÷ 2 = raison 0,5 ; + 200 par an est linéaire ; l'exponentielle passe devant le linéaire",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grandeur qu'on multiplie par le même nombre positif à chaque étape suit une croissance ou une décroissance exponentielle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} C'est la définition : même coefficient multiplicateur à pas constant. Elle se modélise par une $\\textcolor{{{color:primary.0}}}{\\text{suite géométrique}}$."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		},
+		{
+			"statement": "Une grandeur qui augmente de $5\\,\\%$ par an pendant $10$ ans augmente en tout de $50\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} On multiplie $10$ fois par $1{,}05$ : $1{,}05^{10}\\approx1{,}629$, soit une hausse d'environ $\\textcolor{{{color:primary.0}}}{63\\,\\%}$.",
+					"Les pourcentages ne s'ajoutent pas : chaque hausse porte sur une valeur déjà augmentée."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		},
+		{
+			"statement": "Une quantité qui baisse de $10\\,\\%$ chaque année finit par s'annuler.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Chaque année, on multiplie par $0{,}9$ : la quantité diminue et se rapproche de $0$, mais reste $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		},
+		{
+			"statement": "Une quantité divisée par $2$ toutes les heures suit une suite géométrique de raison $0{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Diviser par $2$, c'est multiplier par $\\textcolor{{{color:primary.0}}}{0{,}5}$ : suite géométrique de raison $0{,}5$, décroissance exponentielle."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		},
+		{
+			"statement": "Une quantité qui augmente de $200$ chaque année suit une croissance exponentielle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ la même quantité : c'est une croissance linéaire (suite arithmétique de raison $200$), pas exponentielle."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		},
+		{
+			"statement": "Une croissance exponentielle (raison supérieure à $1$) finit toujours par dépasser une croissance linéaire, même si elle part de plus bas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Les écarts d'une suite géométrique de raison $q>1$ sont multipliés par $q$ à chaque étape : ils finissent par dépasser toute quantité ajoutée fixe, et la suite géométrique $\\textcolor{{{color:primary.0}}}{\\text{passe devant}}$."
+				]
+			},
+			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

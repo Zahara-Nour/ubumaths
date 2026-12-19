@@ -1,0 +1,180 @@
+{
+	"id": "a746c8b7-9af8-4974-8bea-a81ad57df415",
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Problème : les tables accolées",
+	"description": "Problème : tables carrées accolées en ligne, 2 × n + 2 places, (N − 2) ÷ 2 tables (valeurs tirées ; erreurs prévues : 4 × n, 2 × n, une place retirée par jonction ; N ÷ 4, N ÷ 2, (N + 2) ÷ 2)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une table carrée accueille $4$ personnes, une de chaque côté. Pour un repas, on accole des tables en ligne, comme sur le dessin.\n\n```figure\nfenetre: -0.3 ; 11.3 ; -1.6 ; 1.8\ntaille: grande\ndescription: Des tables carrées accolées en ligne, vues de dessus, avec un rond par place : 1 table et 4 places, 2 tables et 6 places, 3 tables et 8 places.\n---\nT10a = point(0.5, 0, visible=faux)\nT10b = point(1.5, 0, visible=faux)\nT10c = point(1.5, 1, visible=faux)\nT10d = point(0.5, 1, visible=faux)\npolygone(T10a, T10b, T10c, T10d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT1S0 = point(1, 1.35, visible=faux)\ncercle(T1S0, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT1S1 = point(1, -0.35, visible=faux)\ncercle(T1S1, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT1S2 = point(0.15, 0.5, visible=faux)\ncercle(T1S2, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT1S3 = point(1.85, 0.5, visible=faux)\ncercle(T1S3, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\ntexte(1, -1.1, \"1 table\")\nT20a = point(3.5, 0, visible=faux)\nT20b = point(4.5, 0, visible=faux)\nT20c = point(4.5, 1, visible=faux)\nT20d = point(3.5, 1, visible=faux)\npolygone(T20a, T20b, T20c, T20d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT21a = point(4.5, 0, visible=faux)\nT21b = point(5.5, 0, visible=faux)\nT21c = point(5.5, 1, visible=faux)\nT21d = point(4.5, 1, visible=faux)\npolygone(T21a, T21b, T21c, T21d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT2S0 = point(4, 1.35, visible=faux)\ncercle(T2S0, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT2S1 = point(5, 1.35, visible=faux)\ncercle(T2S1, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT2S2 = point(4, -0.35, visible=faux)\ncercle(T2S2, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT2S3 = point(5, -0.35, visible=faux)\ncercle(T2S3, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT2S4 = point(3.15, 0.5, visible=faux)\ncercle(T2S4, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT2S5 = point(5.85, 0.5, visible=faux)\ncercle(T2S5, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\ntexte(4.5, -1.1, \"2 tables\")\nT30a = point(7.5, 0, visible=faux)\nT30b = point(8.5, 0, visible=faux)\nT30c = point(8.5, 1, visible=faux)\nT30d = point(7.5, 1, visible=faux)\npolygone(T30a, T30b, T30c, T30d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT31a = point(8.5, 0, visible=faux)\nT31b = point(9.5, 0, visible=faux)\nT31c = point(9.5, 1, visible=faux)\nT31d = point(8.5, 1, visible=faux)\npolygone(T31a, T31b, T31c, T31d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT32a = point(9.5, 0, visible=faux)\nT32b = point(10.5, 0, visible=faux)\nT32c = point(10.5, 1, visible=faux)\nT32d = point(9.5, 1, visible=faux)\npolygone(T32a, T32b, T32c, T32d, couleur=\"marron\", epaisseur=2, remplissage=\"marron\", opacite_fond=0.3)\nT3S0 = point(8, 1.35, visible=faux)\ncercle(T3S0, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S1 = point(9, 1.35, visible=faux)\ncercle(T3S1, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S2 = point(10, 1.35, visible=faux)\ncercle(T3S2, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S3 = point(8, -0.35, visible=faux)\ncercle(T3S3, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S4 = point(9, -0.35, visible=faux)\ncercle(T3S4, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S5 = point(10, -0.35, visible=faux)\ncercle(T3S5, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S6 = point(7.15, 0.5, visible=faux)\ncercle(T3S6, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\nT3S7 = point(10.85, 0.5, visible=faux)\ncercle(T3S7, rayon=0.2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=1)\ntexte(9, -1.1, \"3 tables\")\n```\n\nAvec ${{n}}$ tables, il y a $?$ places.\n\nPour ${{N}}$ personnes, il faut $?$ tables.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "k",
+					"expression": "4..12"
+				},
+				{
+					"name": "t",
+					"expression": "eval:2*k+1"
+				},
+				{
+					"name": "N",
+					"expression": "eval:2*t+2"
+				}
+			],
+			"conditions": ["n!=t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*n+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*n}}",
+							"message": "Tu as compté quatre places par table : quand deux tables se touchent, les places de ces côtés disparaissent.",
+							"label": "4 × n"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as oublié les deux places des bouts : chaque table a une place en haut et une en bas, et il reste une place à chaque bout de la rangée.",
+							"label": "2 × n"
+						},
+						{
+							"answer": "{{eval:3*n+1}}",
+							"message": "Tu as retiré une seule place là où deux tables se touchent : chacune des deux tables perd la place de ce côté, donc deux places disparaissent.",
+							"label": "Une place retirée par jonction"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/4}}",
+							"message": "Tu as compté quatre personnes par table : une fois accolées, les tables n'en ont plus que deux chacune, plus une à chaque bout de la rangée.",
+							"label": "N ÷ 4"
+						},
+						{
+							"answer": "{{eval:N/2}}",
+							"message": "Tu as oublié les deux personnes assises aux bouts : retire-les d'abord, puis compte deux personnes par table.",
+							"label": "N ÷ 2"
+						},
+						{
+							"answer": "{{eval:(N+2)/2}}",
+							"message": "Tu as ajouté les deux personnes des bouts au lieu de les retirer : elles s'assoient au bout d'une table déjà comptée.",
+							"label": "(N + 2) ÷ 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Les places.** Dans la rangée, chaque table garde une place en haut et une en bas : $2$ places par table. Il reste en plus une place à chaque bout de la rangée.",
+					"**Avec ${{n}}$ tables** : $2 \\times {{n}} + 2 = \\textcolor{{{color:primary.0}}}{{{eval:2*n+2}}}$ places.",
+					"**Pour ${{N}}$ personnes** : on retire les $2$ personnes des bouts, ${{N}} - 2 = {{eval:N-2}}$, puis on compte $2$ personnes par table : ${{eval:N-2}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{t}}}$ tables."
+				]
+			},
+			"hint": "Regarde le dessin : combien de places garde chaque table dans la rangée ? Et aux deux bouts ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 18, 13",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["18", "13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté quatre places par table : quand deux tables se touchent, les places de ces côtés disparaissent.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["32", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté quatre places par table : quand deux tables se touchent, les places de ces côtés disparaissent."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié les deux places des bouts : chaque table a une place en haut et une en bas, et il reste une place à chaque bout de la rangée.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["16", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les deux places des bouts : chaque table a une place en haut et une en bas, et il reste une place à chaque bout de la rangée."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as retiré une seule place là où deux tables se touchent : chacune des deux tables perd la place de ce côté, donc deux places disparaissent.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["25", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré une seule place là où deux tables se touchent : chacune des deux tables perd la place de ce côté, donc deux places disparaissent."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté quatre personnes par table : une fois accolées, les tables n'en ont plus que deux chacune, plus une à chaque bout de la rangée.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["18", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté quatre personnes par table : une fois accolées, les tables n'en ont plus que deux chacune, plus une à chaque bout de la rangée."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as oublié les deux personnes assises aux bouts : retire-les d'abord, puis compte deux personnes par table.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["18", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les deux personnes assises aux bouts : retire-les d'abord, puis compte deux personnes par table."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as ajouté les deux personnes des bouts au lieu de les retirer : elles s'assoient au bout d'une table déjà comptée.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "6"
+			},
+			"answers": ["18", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux personnes des bouts au lieu de les retirer : elles s'assoient au bout d'une table déjà comptée."
+			}
+		}
+	]
+}

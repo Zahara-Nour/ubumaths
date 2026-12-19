@@ -285,7 +285,7 @@ export async function getNotionsProgression(
 	const pointIds = tree.flatMap((b) => b.notions.flatMap((n) => n.points.map((p) => p.id)));
 	const [stateByPoint, badges] = await Promise.all([
 		loadPointStates(supabase, studentId, pointIds),
-		computePointBadges(supabase, studentId, pointIds)
+		computePointBadges(supabase, pointIds)
 	]);
 
 	const branches: BranchWithNotions[] = tree.map((branch) => ({
@@ -330,7 +330,7 @@ export async function getNotionDetail(
 	const pointIds = found.notion.points.map((p) => p.id);
 	const [stateByPoint, badges, kindsResult, tagsResult, automatismesResult] = await Promise.all([
 		loadPointStates(supabase, studentId, pointIds),
-		computePointBadges(supabase, studentId, pointIds),
+		computePointBadges(supabase, pointIds),
 		supabase.from('curriculum_points').select('id, kind').in('id', pointIds),
 		supabase.from('question_template_points').select('point_id').in('point_id', pointIds),
 		supabase

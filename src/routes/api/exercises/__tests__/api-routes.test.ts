@@ -98,13 +98,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-		// Mock profile query returning student role (consumed by requireRole -> requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
-
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 		const request = createMockRequest({
 			assigned_to_type: 'student',
 			student_id: '550e8400-e29b-41d4-a716-446655440005'
@@ -128,13 +122,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -178,13 +166,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -228,13 +210,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise owned by different teacher
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -262,13 +238,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 			const { POST } = await import('../[id]/assign/+server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-			// Profil du professeur (lu par requireRole)
-			mockSupabase._mockChain.single.mockResolvedValueOnce({
-				data: { role: 'teacher' },
-				error: null
-			});
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 			const request = createMockRequest(body);
 
@@ -283,13 +253,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Profil du professeur (lu par requireRole)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		const request = createMockRequest({ assigned_to_type: 'public' });
 
@@ -304,13 +268,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Profil du professeur (lu par requireRole)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		const request = createMockRequest({ make_public: true });
 
@@ -350,13 +308,7 @@ describe('POST /api/exercises/[id]/view', () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock no existing completion
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -396,13 +348,7 @@ describe('POST /api/exercises/[id]/view', () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock existing completion update
 		const existingCompletion = {
@@ -471,13 +417,7 @@ describe('POST /api/exercises/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock existing completion (not yet completed)
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -522,13 +462,7 @@ describe('POST /api/exercises/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock no existing completion
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -595,13 +529,7 @@ describe('DELETE /api/exercises/[id]/complete', () => {
 		const { DELETE } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock update to clear completed_at
 		const now = new Date().toISOString();
@@ -636,13 +564,7 @@ describe('DELETE /api/exercises/[id]/complete', () => {
 		const { DELETE } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock database error for the actual update query
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -693,13 +615,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC call returning true
 
@@ -729,13 +645,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC call returning false
 
@@ -761,13 +671,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC error
 
@@ -799,14 +703,9 @@ describe('Request validation', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock teacher check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
-
 		// Mock ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
 			data: { created_by: mockTeacher.id },
@@ -832,14 +731,9 @@ describe('Request validation', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock teacher check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
-
 		const request = {
 			method: 'POST',
 			json: vi.fn(async () => {
@@ -868,13 +762,7 @@ describe('Error handling', () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock view tracking with missing assignment_id (should work)
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -914,13 +802,7 @@ describe('Authorization edge cases', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock student profile check (consumed by requireRole -> requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		const request = createMockRequest({
 			assigned_to_type: 'public'
@@ -944,13 +826,7 @@ describe('Authorization edge cases', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise owned by different teacher
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -980,12 +856,8 @@ describe('Authorization edge cases', () => {
 describe('PATCH et DELETE /api/exercises/assignments/[assignmentId] : entrées refusées', () => {
 	function teacherLocals() {
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-		// Profil du professeur (lu par requireRole)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		// Profil du professeur : `locals.profile`, comme le pose le hook en prod
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 		return { mockSupabase, locals };
 	}
 

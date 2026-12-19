@@ -1,0 +1,180 @@
+{
+	"id": "ea8de235-3971-44f3-b5b7-bec876ed4f6d",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-201"
+	},
+	"title": "Méthode : aire ou périmètre ?",
+	"description": "Choix : aire ou périmètre selon la situation (moquette → aire, plinthes → périmètre, peinture d'un mur → aire)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut poser de la moquette sur tout le sol d'une chambre rectangulaire. Que faut-il calculer ?\n\n```choix\n- L'aire du sol\n- Le périmètre du sol\n- L'aire d'un mur\n- La longueur de la chambre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moquette **couvre** toute la surface du sol : on calcule $\\textcolor{{{color:primary.0}}}{\\text{l'aire du sol}}$.",
+					"Le périmètre est le tour du sol (pour des plinthes) ; la moquette ne va pas sur les murs ; la longueur seule ne dit pas la surface à couvrir."
+				]
+			},
+			"hint": "La moquette fait-elle le tour de la pièce, ou couvre-t-elle tout le sol ?"
+		},
+		{
+			"statement": "On veut poser des plinthes, des baguettes de bois, au bas des murs, tout autour d'une chambre rectangulaire. Que faut-il calculer ?\n\n```choix\n- Le périmètre du sol\n- L'aire du sol\n- L'aire des murs\n- La longueur de la chambre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les plinthes **font le tour** de la pièce : on calcule $\\textcolor{{{color:primary.0}}}{\\text{le périmètre du sol}}$.",
+					"L'aire du sol servirait pour la moquette, celle des murs pour la peinture ; une longueur seule ne fait pas tout le tour."
+				]
+			},
+			"hint": "Les plinthes couvrent-elles une surface, ou suivent-elles le bord de la pièce ?"
+		},
+		{
+			"statement": "On veut peindre un mur rectangulaire. Pour savoir combien de peinture acheter, que faut-il calculer ?\n\n```choix\n- L'aire du mur\n- Le périmètre du mur\n- L'aire du sol\n- La hauteur du mur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La peinture **couvre** toute la surface du mur : on calcule $\\textcolor{{{color:primary.0}}}{\\text{l'aire du mur}}$.",
+					"Le périmètre est le tour du mur (pour une bordure) ; on ne peint pas le sol ; la hauteur seule ne dit pas la surface à couvrir."
+				]
+			},
+			"hint": "La peinture suit-elle le bord du mur, ou couvre-t-elle tout le mur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "aire du sol",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aire d'un mur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "périmètre du sol",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aire du sol",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aire des murs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aire du mur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aire du sol",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

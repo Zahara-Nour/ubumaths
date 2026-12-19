@@ -5,7 +5,7 @@ description: Trier les rouges nouveaux de la tâche de nuit (tests à l'écran, 
 
 # Trier la nuit
 
-But : les rouges **nouveaux** d'une nuit (`pnpm nuit`) triés avant que David se lève (décision du 2026-12-06). La tâche de nuit ouvre cette session en fin de nuit s'il y a au moins un test rouge ou une preuve cassée nouveaux, et au plus 15 (au-delà, la machine ou la base a lâché : pas de tri). Doc : [tache-de-nuit.md](../../../docs/pratiques/tache-de-nuit.md) § « Tri du matin ».
+But : les rouges **nouveaux** d'une nuit (`pnpm nuit`) triés avant que David se lève (décision du 2026-12-06). La tâche de nuit ouvre cette session en fin de nuit s'il y a au moins un test rouge ou une preuve cassée nouveaux, quel qu'en soit le nombre (seuil de 15 retiré le 2026-12-10). Doc : [tache-de-nuit.md](../../../docs/pratiques/tache-de-nuit.md) § « Tri du matin ».
 
 Argument : `/trier-nuit <AAAA-MM-JJ>` (la tâche de nuit le donne) ou `/trier-nuit` (la dernière nuit).
 
@@ -25,6 +25,8 @@ cd /Users/david/Coding/js/ubumaths && git pull --rebase && pnpm nuit
 ```
 
 Ne trier que « Rouges nouveaux » : `test rouge : <projet> › <fichier> › <titre>` et `preuve cassée : <id>`. Les rouges déjà connus (listés sous « Vérifications à l'écran ») sont dans le journal des nuits d'avant.
+
+Beaucoup de rouges : les regrouper par test d'abord (un test cassé par un changement voulu rougit sur les cinq navigateurs), rejouer un test de chaque groupe sur Chrome, puis les autres. Si les rejeux passent tous au vert (base ou serveur tombés pendant la nuit), le dire en une ligne dans la section de la nuit, sans rien corriger.
 
 Worktree : celui que la nuit a créé, `../ubumaths-wt-trier-nuit-<date>` (branche `test/verifs-nuit-<date>`). Lancée à la main sans lui :
 

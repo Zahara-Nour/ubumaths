@@ -1,0 +1,372 @@
+{
+	"id": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-021"
+	},
+	"title": "Problème : seuil d'une croissance linéaire",
+	"description": "Plus petit entier qui franchit un seuil : économies, deux tarifs, digue et niveau des océans, réservoir qui se vide ; pièges : un de moins, un de plus, quotient non arrondi",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lina a ${{a}}~\\unit{€}$ et économise ${{r}}~\\unit{€}$ par mois. Elle veut acheter un vélo à ${{S}}~\\unit{€}$.\n\nComplète : elle aura assez d'argent au bout de $?$ mois.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..80"
+				},
+				{
+					"name": "r",
+					"expression": "20|25|30|40|50"
+				},
+				{
+					"name": "q",
+					"expression": "5..20"
+				},
+				{
+					"name": "s",
+					"expression": "5..15"
+				},
+				{
+					"name": "S",
+					"expression": "eval:a+q*r+s"
+				}
+			],
+			"conditions": ["s < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Au bout de ${{eval:q}}$ mois, le seuil n'est pas encore franchi : vérifie en remplaçant.",
+							"label": "Un de moins"
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"message": "Le seuil est déjà franchi avant : prends le plus petit nombre de mois qui convient.",
+							"label": "Un de plus"
+						},
+						{
+							"answer": "{{eval:q+s/r}}",
+							"message": "Le quotient n'est pas entier : la réponse est un nombre entier de mois, arrondi au-dessus.",
+							"label": "Quotient non arrondi"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ mois, elle a ${{a}}+{{r}}n$ euros ; on veut ${{a}}+{{r}}n\\geqslant {{S}}$.",
+					"${{r}}n\\geqslant {{eval:S-a}}$, donc $n\\geqslant {{eval:(S-a)/r;d}}$ environ.",
+					"$n$ est entier : $\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$ mois."
+				]
+			},
+			"hint": "Écris son épargne au bout de n mois, puis résous l'inéquation."
+		},
+		{
+			"statement": "Tarif A : ${{c1}}~\\unit{€}$ par mois. Tarif B : ${{b}}~\\unit{€}$ d'inscription, puis ${{c2}}~\\unit{€}$ par mois.\n\nComplète : le tarif A devient plus cher que le tarif B au bout de $?$ mois.",
+			"variables": [
+				{
+					"name": "c2",
+					"expression": "10..25"
+				},
+				{
+					"name": "r",
+					"expression": "3..8"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:c2+r"
+				},
+				{
+					"name": "q",
+					"expression": "5..20"
+				},
+				{
+					"name": "s",
+					"expression": "1..7"
+				},
+				{
+					"name": "b",
+					"expression": "eval:q*r+s"
+				}
+			],
+			"conditions": ["s < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Au bout de ${{eval:q}}$ mois, le seuil n'est pas encore franchi : vérifie en remplaçant.",
+							"label": "Un de moins"
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"message": "Le seuil est déjà franchi avant : prends le plus petit nombre de mois qui convient.",
+							"label": "Un de plus"
+						},
+						{
+							"answer": "{{eval:q+s/r}}",
+							"message": "Le quotient n'est pas entier : la réponse est un nombre entier de mois, arrondi au-dessus.",
+							"label": "Quotient non arrondi"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ mois : A coûte ${{c1}}n$, B coûte ${{b}}+{{c2}}n$.",
+					"${{c1}}n>{{b}}+{{c2}}n$ donne ${{r}}n>{{b}}$, donc $n>\\dfrac{ {{b}} }{ {{r}} }$, qui n'est pas entier.",
+					"Le plus petit entier qui convient : $\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$ mois."
+				]
+			},
+			"hint": "Écris le prix de chaque tarif au bout de n mois, puis résous A > B."
+		},
+		{
+			"statement": "Le niveau moyen des océans est aujourd'hui ${{a}}$ mm au-dessus du niveau de référence et monte de ${{r}}$ mm par an. Une digue protège la côte tant que ce niveau ne dépasse pas ${{S}}$ mm.\n\nComplète : selon ce modèle, la digue sera dépassée dans $?$ ans.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "90..110"
+				},
+				{
+					"name": "r",
+					"expression": "3|4"
+				},
+				{
+					"name": "q",
+					"expression": "10..30"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "S",
+					"expression": "eval:a+q*r+s"
+				}
+			],
+			"conditions": ["s < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Au bout de ${{eval:q}}$ ans, le seuil n'est pas encore franchi : vérifie en remplaçant.",
+							"label": "Un de moins"
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"message": "Le seuil est déjà franchi avant : prends le plus petit nombre de ans qui convient.",
+							"label": "Un de plus"
+						},
+						{
+							"answer": "{{eval:q+s/r}}",
+							"message": "Le quotient n'est pas entier : la réponse est un nombre entier de ans, arrondi au-dessus.",
+							"label": "Quotient non arrondi"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $n$ ans, le niveau est ${{a}}+{{r}}n$ ; on veut ${{a}}+{{r}}n>{{S}}$.",
+					"${{r}}n>{{eval:S-a}}$, donc $n>\\dfrac{ {{eval:S-a}} }{ {{r}} }$, qui n'est pas entier.",
+					"Le plus petit entier qui convient : $\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$ ans."
+				]
+			},
+			"hint": "Écris le niveau dans n ans, puis résous l'inéquation."
+		},
+		{
+			"statement": "Un réservoir contient ${{V}}$ L d'eau et en perd ${{r}}$ L par jour. Une alerte se déclenche dès qu'il reste moins de ${{S}}$ L.\n\nComplète : l'alerte se déclenche au bout de $?$ jours.",
+			"variables": [
+				{
+					"name": "S",
+					"expression": "50..150"
+				},
+				{
+					"name": "r",
+					"expression": "20|25|30|40"
+				},
+				{
+					"name": "q",
+					"expression": "5..20"
+				},
+				{
+					"name": "s",
+					"expression": "5..15"
+				},
+				{
+					"name": "V",
+					"expression": "eval:S+q*r+s"
+				}
+			],
+			"conditions": ["s < r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Au bout de ${{eval:q}}$ jours, le seuil n'est pas encore franchi : vérifie en remplaçant.",
+							"label": "Un de moins"
+						},
+						{
+							"answer": "{{eval:q+2}}",
+							"message": "Le seuil est déjà franchi avant : prends le plus petit nombre de jours qui convient.",
+							"label": "Un de plus"
+						},
+						{
+							"answer": "{{eval:q+s/r}}",
+							"message": "Le quotient n'est pas entier : la réponse est un nombre entier de jours, arrondi au-dessus.",
+							"label": "Quotient non arrondi"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ jours, il reste ${{V}}-{{r}}n$ litres ; on veut ${{V}}-{{r}}n<{{S}}$.",
+					"$-{{r}}n<{{eval:S-V}}$, donc $n>\\dfrac{ {{eval:V-S}} }{ {{r}} }$ (le sens change en divisant par $-{{r}}$), qui n'est pas entier.",
+					"Le plus petit entier qui convient : $\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$ jours."
+				]
+			},
+			"hint": "Écris le volume au bout de n jours, puis résous l'inéquation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"r": "25",
+				"q": "10",
+				"s": "10",
+				"S": "310"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"r": "25",
+				"q": "10",
+				"s": "10",
+				"S": "310"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de $10$ mois, le seuil n'est pas encore franchi : vérifie en remplaçant."
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50",
+				"r": "25",
+				"q": "10",
+				"s": "10",
+				"S": "310"
+			},
+			"answers": ["10.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient n'est pas entier : la réponse est un nombre entier de mois, arrondi au-dessus."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"c2": "15",
+				"r": "5",
+				"c1": "20",
+				"q": "8",
+				"s": "2",
+				"b": "42"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un de plus",
+			"variationIndex": 1,
+			"variables": {
+				"c2": "15",
+				"r": "5",
+				"c1": "20",
+				"q": "8",
+				"s": "2",
+				"b": "42"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi avant : prends le plus petit nombre de mois qui convient."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "100",
+				"r": "4",
+				"q": "20",
+				"s": "2",
+				"S": "182"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {
+				"S": "100",
+				"r": "40",
+				"q": "12",
+				"s": "10",
+				"V": "590"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un de moins",
+			"variationIndex": 3,
+			"variables": {
+				"S": "100",
+				"r": "40",
+				"q": "12",
+				"s": "10",
+				"V": "590"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de $12$ jours, le seuil n'est pas encore franchi : vérifie en remplaçant."
+			}
+		}
+	]
+}

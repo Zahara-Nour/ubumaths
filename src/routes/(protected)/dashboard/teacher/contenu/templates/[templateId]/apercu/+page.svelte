@@ -31,7 +31,12 @@
 
 	/** Documents, exercices et fiches en lignes ; objectifs et séries restent des blocs. */
 	function isRow(item: PlanItem): boolean {
-		return item.kind === 'document' || item.kind === 'exercise' || item.kind === 'worksheet';
+		return (
+			item.kind === 'document' ||
+			item.kind === 'exercise' ||
+			item.kind === 'worksheet' ||
+			item.kind === 'blockly'
+		);
 	}
 
 	/** « Une partie du chapitre (fiches, séries) n'a pas pu être chargée. » */
@@ -106,6 +111,8 @@
 										<ResourceRow title={item.title} kind="exercise" href={item.href} />
 									{:else if item.kind === 'worksheet'}
 										<ResourceRow title={item.title} kind="worksheet" href={item.href} />
+									{:else if item.kind === 'blockly'}
+										<ResourceRow title={item.title} kind="blocks" href={item.href} />
 									{/if}
 								{/each}
 							</ul>

@@ -1,0 +1,161 @@
+{
+	"id": "2338ae38-8e47-46c9-9412-a1cf50e4bdcf",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-063"
+	},
+	"title": "Cours : vrai ou faux sur le coefficient multiplicateur (3e)",
+	"description": "Vrai ou faux : × 0,8 = −80 % (faux), × 1,05 = +5 % (vrai), +100 % = doubler (vrai), × 1,5 = +1,5 % (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Multiplier une quantité par $0{,}8$, c'est la diminuer de $80~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}8=1-0{,}2=1-\\dfrac{20}{100}$.",
+					"Multiplier par $0{,}8$, c'est diminuer de $20~\\%$."
+				]
+			},
+			"hint": "Coefficient $1+\\dfrac{t}{100}$ pour une hausse de $t~\\%$, $1-\\dfrac{t}{100}$ pour une baisse."
+		},
+		{
+			"statement": "Multiplier une quantité par $1{,}05$, c'est l'augmenter de $5~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1{,}05=1+\\dfrac{5}{100}$.",
+					"C'est bien une hausse de $5~\\%$."
+				]
+			},
+			"hint": "Coefficient $1+\\dfrac{t}{100}$ pour une hausse de $t~\\%$, $1-\\dfrac{t}{100}$ pour une baisse."
+		},
+		{
+			"statement": "Augmenter une quantité de $100~\\%$, c'est la doubler.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le coefficient est $1+\\dfrac{100}{100}=2$.",
+					"On multiplie par $2$ : on double."
+				]
+			},
+			"hint": "Coefficient $1+\\dfrac{t}{100}$ pour une hausse de $t~\\%$, $1-\\dfrac{t}{100}$ pour une baisse."
+		},
+		{
+			"statement": "Multiplier une quantité par $1{,}5$, c'est l'augmenter de $1{,}5~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1{,}5=1+0{,}5=1+\\dfrac{50}{100}$.",
+					"Multiplier par $1{,}5$, c'est augmenter de $50~\\%$."
+				]
+			},
+			"hint": "Coefficient $1+\\dfrac{t}{100}$ pour une hausse de $t~\\%$, $1-\\dfrac{t}{100}$ pour une baisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

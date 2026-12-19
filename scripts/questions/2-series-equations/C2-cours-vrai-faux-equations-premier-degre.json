@@ -1,0 +1,194 @@
+{
+	"id": "bb72d7d0-302b-45ed-8cc8-4721f4abeab5",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "2-265"
+	},
+	"title": "Cours : équations du premier degré, vrai ou faux",
+	"description": "Vrai ou faux : tester une solution, multiplier par 0, 5x = 0, 2x + 3 = 2x + 5, toutes les solutions",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $3$ est solution de l'équation $2x+1=7$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2\\times 3+1=7$ : l'égalité est vraie, donc $\\textcolor{{{color:primary.0}}}{3}$ est solution."
+				]
+			},
+			"hint": "Remplace $x$ par un nombre, ou refais une étape de résolution, pour tester l'affirmation."
+		},
+		{
+			"statement": "Vrai ou faux : multiplier les deux membres d'une équation par $0$ donne une équation équivalente.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiplier par $0$ donne $0=0$, vrai pour tout $x$ : on gagne des solutions.",
+					"On ne multiplie que par un nombre $\\textcolor{{{color:primary.0}}}{\\text{non nul}}$."
+				]
+			},
+			"hint": "Remplace $x$ par un nombre, ou refais une étape de résolution, pour tester l'affirmation."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $5x=0$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5\\times 0=0$ : l'équation a une solution, $\\textcolor{{{color:primary.0}}}{x=0}$.",
+					"Ne pas confondre « la solution vaut $0$ » et « il n'y a pas de solution »."
+				]
+			},
+			"hint": "Remplace $x$ par un nombre, ou refais une étape de résolution, pour tester l'affirmation."
+		},
+		{
+			"statement": "Vrai ou faux : l'ensemble des solutions de l'équation $2x+3=2x+5$ est $\\mathbb{R}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}En soustrayant $2x$ : $3=5$, qui est toujours faux.",
+					"L'équation n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$ : $S=\\varnothing$."
+				]
+			},
+			"hint": "Remplace $x$ par un nombre, ou refais une étape de résolution, pour tester l'affirmation."
+		},
+		{
+			"statement": "Vrai ou faux : résoudre une équation, c'est trouver toutes ses solutions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une solution trouvée ne suffit pas : il faut $\\textcolor{{{color:primary.0}}}{\\text{toutes}}$ les trouver, et n'en ajouter aucune. C'est pourquoi on n'écrit que des équations équivalentes."
+				]
+			},
+			"hint": "Remplace $x$ par un nombre, ou refais une étape de résolution, pour tester l'affirmation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

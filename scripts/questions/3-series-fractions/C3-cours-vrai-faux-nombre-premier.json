@@ -1,0 +1,126 @@
+{
+	"id": "5ea75b83-a3d7-45de-b700-c20a705b519c",
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Cours : vrai ou faux sur les nombres premiers",
+	"description": "Vrai ou faux : 1 n'est pas premier, un nombre impair n'est pas toujours premier, 2 est le seul premier pair",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$1$ est un nombre premier.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1$ n'a qu'un seul diviseur, lui-même : il n'est pas premier.",
+					"Un nombre premier a **exactement deux** diviseurs."
+				]
+			},
+			"hint": "Reviens à la définition : un nombre premier a exactement deux diviseurs."
+		},
+		{
+			"statement": "Tout nombre impair est un nombre premier.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$9$ est impair, mais $9=3\\times3$ : il a trois diviseurs, $1$, $3$ et $9$. Il n'est pas premier.",
+					"Un seul contre-exemple suffit : $15=3\\times5$, $21=3\\times7$ sont aussi impairs et non premiers."
+				]
+			},
+			"hint": "Cherche un nombre impair qui a plus de deux diviseurs."
+		},
+		{
+			"statement": "$2$ est le seul nombre premier pair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2$ a deux diviseurs, $1$ et $2$ : il est premier.",
+					"Tout autre nombre pair est divisible par $1$, par $2$ et par lui-même : il a au moins trois diviseurs, il n'est pas premier."
+				]
+			},
+			"hint": "Un nombre pair plus grand que $2$ a au moins trois diviseurs : lesquels ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

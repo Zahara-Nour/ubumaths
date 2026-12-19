@@ -1,0 +1,57 @@
+-- ============================================================================
+-- Suppression de `journal_entry_activities` (chantier cahier-de-texte, suite de la PR 6)
+-- ============================================================================
+--
+-- DESTRUCTIVE. Les activités d'une séance s'écrivent dans son texte (encadrés,
+-- références `[[…]]`) depuis la PR 6 (#3796, en prod depuis v0.135.0, le
+-- 2026-12-09) : plus rien ne lit ni n'écrit cette table. Prod au 2026-12-09 :
+-- 0 ligne ; aucune fonction, vue ni trigger ne la cite, seule sa policy
+-- « Teachers manage journal entry activities » (supprimée avec elle). Rien n'est
+-- perdu. Go de David le 2026-12-09. Pas de garde « table vide » : la base
+-- locale de dev en porte des lignes fictives (seed riche) ; le 0 de la prod est
+-- relu juste avant `db:migrate`.
+--
+-- Conséquence : sa clé `exercise_id` (ON DELETE NO ACTION, L113) était la seule
+-- à refuser la suppression d'un exercice ; ce refus disparaît avec elle
+-- (`ExerciseCitedError` retirée de l'appli dans la même PR). Un exercice cité
+-- par `[[exercise:…]]` dans le texte d'une séance n'a jamais eu ce refus.
+--
+-- Accès : personne ne gagne rien ; prof et admin perdent une table vide.
+--
+-- Rollback (recrée la table vide, dans son dernier état) :
+--   create table public.journal_entry_activities (
+--     id uuid primary key default gen_random_uuid(),
+--     entry_id uuid not null references public.class_journal_entries (id) on delete cascade,
+--     kind text not null,
+--     exercise_id uuid references public.exercises (id) on delete no action,
+--     chapter_id uuid references public.class_chapters (id) on delete set null,
+--     textbook_ref jsonb,
+--     label text,
+--     display_order integer not null default 0,
+--     created_at timestamptz not null default now(),
+--     question_template_id uuid references public.question_templates (id) on delete cascade,
+--     evaluation_id uuid references public.evaluations (id) on delete cascade,
+--     series_id uuid references public.series (id) on delete cascade,
+--     constraint journal_entry_activities_valid_kind
+--       check (kind = any (array['exercise', 'textbook', 'course', 'question', 'assessment', 'series'])),
+--     constraint journal_entry_activities_kind_shape check (
+--       (kind = 'exercise' and exercise_id is not null)
+--       or (kind = 'course' and (chapter_id is not null or label is not null))
+--       or (kind = 'textbook' and textbook_ref is not null)
+--       or (kind = 'question' and question_template_id is not null)
+--       or (kind = 'assessment' and evaluation_id is not null)
+--       or (kind = 'series' and series_id is not null)
+--     )
+--   );
+--   create index idx_journal_entry_activities_entry on public.journal_entry_activities (entry_id, display_order);
+--   create index idx_journal_entry_activities_exercise on public.journal_entry_activities (exercise_id) where exercise_id is not null;
+--   create index idx_journal_entry_activities_question on public.journal_entry_activities (question_template_id) where question_template_id is not null;
+--   create index idx_journal_entry_activities_evaluation on public.journal_entry_activities (evaluation_id) where evaluation_id is not null;
+--   create index idx_journal_entry_activities_series on public.journal_entry_activities (series_id) where series_id is not null;
+--   alter table public.journal_entry_activities enable row level security;
+--   create policy "Teachers manage journal entry activities" on public.journal_entry_activities
+--     for all to authenticated using (public.is_teacher_or_admin()) with check (public.is_teacher_or_admin());
+--   grant all on table public.journal_entry_activities to authenticated, service_role;
+-- ============================================================================
+
+drop table public.journal_entry_activities;

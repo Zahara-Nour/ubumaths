@@ -200,6 +200,21 @@ describe('TypingSeries — carte de cours (N3)', () => {
 			seed: 100
 		});
 	});
+
+	it('visiteur non connecté : un seul bouton « Suivante », la carte ne revient pas dans « Revoir »', async () => {
+		const { container } = await open([courseCard(0), question(1)], false);
+		await click(container, 'Voir la correction');
+		expect(findButton(container, 'Réussi')).toBeUndefined();
+		expect(findButton(container, 'Pas réussi')).toBeUndefined();
+		await click(container, 'Suivante');
+		expect(card(container).textContent).toContain('Question 2');
+		await type(container, '4');
+		await click(container, 'Valider');
+		await click(container, 'Terminer');
+		const summary = container.querySelector('[data-testid="typing-summary"]');
+		expect(summary?.textContent).toContain('1 carte de cours révisée');
+		expect(findButton(container, REVIEW)).toBeUndefined();
+	});
 });
 
 describe('TypingSeries — traces (N9, N10, N11)', () => {

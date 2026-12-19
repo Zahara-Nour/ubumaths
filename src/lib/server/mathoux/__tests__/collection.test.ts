@@ -10,7 +10,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('#lib/server/srs/curriculum-point-badge.ts', () => ({
-	computePointBadges: vi.fn()
+	computePointBadges: vi.fn(),
+	computeStudentPointBadges: vi.fn()
 }));
 
 // Écriture de la mémoire : le client service et `rememberMathoux` sont simulés ; la
@@ -26,7 +27,10 @@ vi.mock('../memory', async (importOriginal) => ({
 // Versement des gidouilles des étapes : simulé (la fonction SQL est prouvée en intégration)
 vi.mock('../gidouilles', () => ({ payMathouMilestones: vi.fn() }));
 
-import { computePointBadges } from '#lib/server/srs/curriculum-point-badge.ts';
+import {
+	computePointBadges,
+	computeStudentPointBadges
+} from '#lib/server/srs/curriculum-point-badge.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { MathouMemoryWriteError, rememberMathoux } from '../memory';
 import { payMathouMilestones } from '../gidouilles';
@@ -121,6 +125,8 @@ function nominalHandlers(over: Partial<Record<string, Handler>> = {}): Record<st
 beforeEach(() => {
 	vi.mocked(computePointBadges).mockReset();
 	vi.mocked(computePointBadges).mockResolvedValue(new Map());
+	vi.mocked(computeStudentPointBadges).mockReset();
+	vi.mocked(computeStudentPointBadges).mockResolvedValue(new Map());
 	vi.mocked(rememberMathoux).mockReset();
 	vi.mocked(rememberMathoux).mockResolvedValue(new Map());
 	vi.mocked(createServiceRoleClient).mockClear();
@@ -174,7 +180,7 @@ describe('loadMathouCollection', () => {
 			asleep: false
 		});
 		// Les badges ne sont demandés que pour les points travaillables
-		expect(computePointBadges).toHaveBeenCalledWith(supabase, STUDENT, ['p1', 'p2'], {
+		expect(computePointBadges).toHaveBeenCalledWith(supabase, ['p1', 'p2'], {
 			onError: 'throw'
 		});
 	});
@@ -600,6 +606,15 @@ describe('loadMathouCollection', () => {
 		const { supabase } = buildMock(nominalHandlers());
 		await readMathouCollection(supabase, STUDENT, '1_SPE');
 		expect(payMathouMilestones).not.toHaveBeenCalled();
+	});
+
+	it('badges : la vue du professeur lit ceux de l’élève, jamais ceux du connecté', async () => {
+		const { supabase } = buildMock(nominalHandlers());
+		await readMathouCollection(supabase, STUDENT, '1_SPE');
+		expect(computeStudentPointBadges).toHaveBeenCalledWith(supabase, STUDENT, ['p1', 'p2'], {
+			onError: 'throw'
+		});
+		expect(computePointBadges).not.toHaveBeenCalled();
 	});
 
 	it('nouveautés : sans niveau, rien', async () => {

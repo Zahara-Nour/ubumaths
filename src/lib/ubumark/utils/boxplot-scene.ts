@@ -160,3 +160,51 @@ export function buildBoxPlotScene(
 		color: spec.color
 	};
 }
+
+/**
+ * Des boîtes déjà calculées (nom, cinq valeurs), sur un axe ajusté à leurs
+ * valeurs : `.comparer` (lois-post-bac L3d), sans passer par le parseur du bloc,
+ * qui s'arrête à 4 boîtes. `plotWidth` : pour redessiner à la largeur de l'écran.
+ */
+export function boxPlotSceneOf(
+	boxes: readonly { name: string | null; values: readonly number[] }[],
+	locale: ContentLocale,
+	plotWidth?: number
+): BoxPlotScene {
+	const spec: StatChartSpec = {
+		kind: 'boite-a-moustaches',
+		data: [],
+		unit: 'effectifs',
+		title: null,
+		axes: { x: null, y: null },
+		description: null,
+		size: 'moyenne',
+		showValues: false,
+		color: 'bleu',
+		labels: 'effectifs',
+		areaLegend: null,
+		direction: 'croissantes',
+		reading: 'aucune',
+		indicators: [],
+		table: null,
+		law: null,
+		simulation: null,
+		rawValues: null,
+		series: null,
+		twoSeries: null,
+		scatter: null,
+		frequencyTable: null,
+		boxPlot: {
+			boxes: boxes.map((box, i) => ({
+				name: box.name,
+				values: [box.values[0], box.values[1], box.values[2], box.values[3], box.values[4]],
+				line: i + 1
+			})),
+			axis: null,
+			axisTitle: null,
+			showValues: false,
+			fromData: true
+		}
+	};
+	return buildBoxPlotScene(spec, locale, plotWidth);
+}

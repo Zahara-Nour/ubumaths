@@ -1,0 +1,123 @@
+{
+	"id": "40b14b3f-d2d8-41ef-8cb8-bb8917e9cd13",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-206"
+	},
+	"title": "Cours : vrai ou faux sur la limite de qⁿ (q ⩾ 0)",
+	"description": "Question de cours : 0,99ⁿ tend vers 0, 1,01ⁿ vers +∞, 1ⁿ reste égal à 1",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(0{,}99^n)$ tend vers $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $0\\leqslant 0{,}99<1$, donc $0{,}99^n$ tend vers $0$, même si la raison est proche de $1$ (lentement : $0{,}99^{500}\\approx 0{,}007$)."
+				]
+			},
+			"hint": "Compare la raison à $1$ : seule sa position par rapport à $1$ compte."
+		},
+		{
+			"statement": "La suite $(1{,}01^n)$ reste proche de $1$ quand $n$ devient grand.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $1{,}01>1$, donc $1{,}01^n$ tend vers $+\\infty$ (par exemple $1{,}01^{1000}>20\\,000$)."
+				]
+			},
+			"hint": "Compare la raison à $1$ : seule sa position par rapport à $1$ compte."
+		},
+		{
+			"statement": "La suite $(1^n)$ tend vers $+\\infty$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $1^n=1$ pour tout $n$ ; la suite est constante et tend vers $1$."
+				]
+			},
+			"hint": "Compare la raison à $1$ : seule sa position par rapport à $1$ compte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -37,8 +37,9 @@ import type {
 	QueryInterval
 } from '../types/stat-chart';
 import { STAT_CHART_LIMITS } from '../types/stat-chart';
-import { SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
+import { blockNumber, SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
 import type { CourbeColor } from '../types/courbe';
+import type { MosaicScene } from './mosaic-scene';
 import type { ContentLocale } from '#lib/types/locale.ts';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
@@ -118,6 +119,12 @@ import {
 } from '#lib/statistics/binomial.ts';
 import { roundExact, roundNumber } from '#lib/statistics/rounding.ts';
 import {
+	hypergeometricDistribution,
+	hypergeometricMoments,
+	hypergeometricTails,
+	type HypergeometricDistribution
+} from '#lib/statistics/hypergeometric.ts';
+import {
 	geometricConditional,
 	geometricMoments,
 	GEOMETRIC_MAX_K,
@@ -143,6 +150,19 @@ import {
 	chiSquaredQuantile,
 	chiSquaredTails
 } from '#lib/statistics/chi-squared.ts';
+import {
+	hasTwoParameters,
+	twoParameterAlias,
+	twoParameterFrameHigh,
+	twoParameterDensity,
+	twoParameterInfiniteEdges,
+	twoParameterLawOf,
+	twoParameterMoments,
+	twoParameterQuantile,
+	twoParameterSupport,
+	twoParameterTails,
+	type TwoParameterLaw
+} from '#lib/statistics/two-parameter-densities.ts';
 import { binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { eventProbability, type LawEvent, type TailLaw } from '#lib/statistics/law-events.ts';
 import {
@@ -408,6 +428,29 @@ export interface HistogramScene extends SceneCommon {
 	 * densité, et la courbe de la loi superposée — celle du bloc ```loi
 	 */
 	densityCurve?: { points: ScenePoint[]; color: CourbeColor };
+	/**
+	 * Les échantillons de `.échantillons`, à retirer pour un autre n (théorème
+	 * central limite, lois-post-bac L3g), posés par l'Atelier seul
+	 * (`atelier/sample-means.ts`) : jamais par un bloc de document
+	 */
+	samples?: SampleMeansData;
+}
+
+/** Ce qu'il faut pour retirer les échantillons de `.échantillons` à un autre n (L3g) */
+export interface SampleMeansData {
+	/** La loi : deux listes (valeurs telles que lues) ou la loi retenue d'une variable */
+	source:
+		| { kind: 'listes'; values: number[]; probabilities: number[] }
+		| { kind: 'loi'; variable: string; head: string };
+	/** N */
+	sampleCount: number;
+	/** Le n tapé */
+	sampleSize: number;
+	seed: number;
+	/** La ligne sans n (`.échantillons X 1000`) : « Écrire » y ajoute celui du curseur */
+	prefix: string;
+	/** σ > 0 : la courbe N(μ ; σ²/n) a un sens */
+	curve: boolean;
 }
 
 export interface SceneReading {
@@ -466,6 +509,8 @@ export interface CrossTableScene extends SceneCommon {
 	 * « Tester l'indépendance », `.test indépendance ; L ; M` ; absente ailleurs
 	 */
 	independenceLine?: string;
+	/** Sous `.croiser L M` dans l'Atelier (L2f, Q-L2-7) : la mosaïque du bouton « Mosaïque » ; absente ailleurs */
+	mosaic?: MosaicScene;
 }
 
 export interface LawScene extends SceneCommon {
@@ -584,6 +629,11 @@ export interface ComparisonScene extends SceneCommon {
 	columns: string[];
 	/** `groupStart` : première ligne d'un groupe (moyenne, médiane, minimum) */
 	rows: { id: IndicatorRowId; header: string; cells: string[]; groupStart: boolean }[];
+	/**
+	 * `.comparer` (lois-post-bac L3d) : les boîtes des séries, empilées sur un même
+	 * axe, sous le tableau ; absentes pour un bloc à deux séries
+	 */
+	boxes?: BoxPlotScene;
 }
 
 /** Une valeur simulée : une ligne du tableau */
@@ -637,6 +687,31 @@ export interface MeanScene extends SceneCommon {
 	reference?: { value: number; label: string };
 	axisTitles: { x: string; y: string };
 	color: CourbeColor;
+}
+
+/**
+ * Cent intervalles de confiance (atelier, `.confiance p = 0,3 ; n 50 ; 100 fois`,
+ * chantier lois-post-bac, L2h) : l'un sous l'autre, la vraie valeur en trait
+ * vertical, ceux qui la manquent en rouge. Jamais produite par un bloc ubumark :
+ * dessinée par `ConfidenceIntervalsChart.svelte`, pas par `StatChart`.
+ */
+export interface ConfidenceIntervalsScene extends SceneCommon {
+	kind: 'intervalles';
+	/** L'axe horizontal : la valeur du paramètre */
+	xMin: number;
+	xMax: number;
+	xTicks: SceneTick[];
+	/** La vraie valeur, et son étiquette (`p = 0,3`, `μ = 3,5`) */
+	truth: { value: number; label: string };
+	/** Dans l'ordre des tirages, de haut en bas */
+	intervals: { low: number; high: number; estimate: number; contains: boolean }[];
+	/** Au-delà de 200 intervalles : traits fins, sans espace (phase 0 § 6) */
+	dense: boolean;
+	/** « 94 intervalles sur 100 contiennent p = 0,3 (on en attend 95 % en moyenne). » */
+	reading: string;
+	/** La ligne qui refait le tirage avec une autre graine (bouton « Retirer ») */
+	redrawLine: string;
+	axisTitle: string;
 }
 
 /**
@@ -701,6 +776,8 @@ export interface TestOverlay {
 	openLine: string;
 	/** Un test du khi-deux (L2e) : son tableau observé / attendu / contributions ; absent sinon */
 	chiTable?: ChiSquaredTableScene;
+	/** Un khi-deux d'indépendance (L2f) : la mosaïque, dessinée d'office ; absente sinon */
+	mosaic?: MosaicScene;
 }
 
 /** Une case du tableau d'un khi-deux : observé, attendu sous H₀, contribution (O − E)²/E */
@@ -809,6 +886,42 @@ export interface ScatterScene extends SceneCommon {
 	 * là où elle n'est pas définie ou sort du cadre ; null sinon
 	 */
 	curve: ScenePoint[][] | null;
+	/**
+	 * Les points qu'on déplace (lois-post-bac, L3e), posés par l'Atelier seul sous
+	 * `.ajustement` (`atelier/scatter-drag.ts`) : jamais par un bloc de document
+	 */
+	drag?: ScatterDragData;
+	/**
+	 * Carrés des écarts (L3f), posés par l'Atelier seul : pour chaque point, sa
+	 * valeur `fitted` sur la droite ; le côté du carré est l'écart vertical
+	 */
+	squares?: ScatterSquare[];
+	/** Droite à la main (L3f) : coupée au cadre (null si elle n'y passe pas), ses deux poignées */
+	hand?: { line: [ScenePoint, ScenePoint] | null; handles: [ScenePoint, ScenePoint] };
+}
+
+/** Ce que tient le geste ou le clavier dans un nuage qu'on déplace (L3f) : un point, ou une poignée de la droite à la main */
+export interface ScatterTarget {
+	readonly kind: 'point' | 'hand';
+	readonly index: number;
+}
+
+/** Le carré d'un écart (L3f) : le point (x ; y) et sa valeur sur la droite */
+export interface ScatterSquare {
+	x: number;
+	y: number;
+	fitted: number;
+}
+
+/** Ce qu'il faut pour glisser les points d'un nuage (L3e) */
+export interface ScatterDragData {
+	/** Les valeurs de la ligne tapée, en langue interne (point décimal) */
+	xs: string[];
+	ys: string[];
+	/** Les prévisions de la ligne, recopiées par « Écrire » */
+	predictions: { axis: 'x' | 'y'; value: string }[];
+	/** Le pas d'aimantation de chaque axe */
+	units: { x: number; y: number };
 }
 
 /** Une boîte d'une boîte à moustaches, prête à dessiner */
@@ -862,6 +975,7 @@ export interface BoxPlotBand {
 
 export type StatChartScene =
 	| BoxPlotScene
+	| ConfidenceIntervalsScene
 	| ScatterScene
 	| DensityScene
 	| CdfScene
@@ -1033,9 +1147,14 @@ const INDICATOR_ROWS: Record<StatChartIndicator, IndicatorRowId[]> = {
 /** Hauteur d'écran sous laquelle un morceau empilé n'écrit pas sa valeur (texte de 12 px) */
 const LAYER_VALUE_MIN_PX = 12;
 /** Motifs des couches, de bas en haut (outil 114) */
-const LAYER_MOTIFS: readonly LayerMotif[] = ['plein', 'obliques', 'horizontales', 'croisillons'];
+export const LAYER_MOTIFS: readonly LayerMotif[] = [
+	'plein',
+	'obliques',
+	'horizontales',
+	'croisillons'
+];
 /** Teintes des couches : celle de `couleur:` d'abord, puis les suivantes, sans doublon */
-const LAYER_COLORS: readonly CourbeColor[] = ['bleu', 'orange', 'vert', 'violet', 'rouge'];
+export const LAYER_COLORS: readonly CourbeColor[] = ['bleu', 'orange', 'vert', 'violet', 'rouge'];
 
 /** Couleurs et motifs des couches d'un diagramme empilé */
 function sceneLayers(names: readonly string[], first: CourbeColor): SceneLayer[] {
@@ -1621,7 +1740,17 @@ function boundTicks(spec: StatChartSpec, locale: ContentLocale): SceneTick[] {
 		spec.data[0].interval?.lower ?? 0,
 		...spec.data.map((d) => d.interval?.upper ?? 0)
 	];
-	return bounds.map((value) => ({ value, label: formatTick(value, locale) }));
+	// Plus de classes que le bloc n'en permet (`.classes` de l'Atelier, jusqu'à 50,
+	// lois-post-bac L3b) : une étiquette sur `stride`, sinon elles se chevauchent.
+	// Chaque borne garde son trait. Le bloc (20 classes au plus) n'est pas touché
+	const stride =
+		bounds.length > STAT_CHART_LIMITS.classes + 1
+			? Math.ceil(bounds.length / MANY_BOUNDS_LABELS)
+			: 1;
+	return bounds.map((value, i) => ({
+		value,
+		label: i % stride === 0 ? formatTick(value, locale) : ''
+	}));
 }
 
 /** Indicateurs d'une série en classes (Q28). */
@@ -2852,12 +2981,87 @@ function buildUniformScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	};
 }
 
+/** P(X ∈ E) pour X ~ H(N ; K ; n) : les numérateurs des valeurs de E, sur C(N, n) */
+function hypergeometricCount(
+	distribution: HypergeometricDistribution,
+	contains: (k: number) => boolean
+): { num: bigint; den: bigint } {
+	let num = 0n;
+	distribution.numerators.forEach((value, i) => {
+		if (contains(distribution.lowest + i)) num += value;
+	});
+	return { num, den: distribution.denominator };
+}
+
+/**
+ * Loi hypergéométrique (`X ~ H(N ; K ; n)`, L4b-H) : comme la loi binomiale,
+ * valeurs de max(0, n − (N − K)) à min(n, K), probabilités exactes ; une seule
+ * valeur possible (K = 0, K = N, n = N…) : dite dans le titre
+ */
+function buildHypergeometricScene(
+	spec: StatChartSpec,
+	law: LawData,
+	locale: ContentLocale
+): LawScene {
+	const hyper = law.hypergeometric!;
+	const distribution = hypergeometricDistribution(hyper.population, hyper.successes, hyper.draws);
+	const text = STAT_TEXT[locale].law;
+	const name = text.hypergeometric(hyper.population, hyper.successes, hyper.draws);
+	const certain = distribution.lowest === distribution.highest;
+	const title = text.title(
+		law.variable,
+		certain ? `${name}, ${text.certain(law.variable, distribution.lowest)}` : name
+	);
+	const tableHidden = law.values.length > STAT_CHART_LIMITS.binomialTableValues;
+	const exact = tableHidden
+		? []
+		: distribution.numerators.map((num) => ({ num, den: distribution.denominator }));
+	const values = law.values.map((v) => asWritten(v, locale));
+	const moments = hypergeometricMoments(distribution);
+	const answers = hyper.queries.map((query) =>
+		conditional((contains) => hypergeometricCount(distribution, contains), query)
+	);
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [
+			...namedMomentLines(law, moments, false, locale),
+			...hyper.queries.map((query, i) =>
+				queryLine(query.display, answers[i], hyper.places, locale, true)
+			)
+		],
+		// Sans arrondi : l'Atelier range `A = P(X ⩽ 1)` en fraction
+		indicatorValues: [...momentValues(law, moments), ...answers.map(fractionValue)],
+		variable: law.variable,
+		values,
+		probabilities: namedCells(law, exact, hyper.places, locale),
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden,
+		...(hyper.chart &&
+			!tableHidden && {
+				chart: lawBars(spec, values, exact, hyper.places, law.variable, locale)
+			}),
+		vertical:
+			values.reduce((width, v) => width + Math.max(v.length, hyper.places + 2) + 1, 0) >
+			BINOMIAL_ROW_CHARACTERS
+	};
+}
+
 // ============================================================================
 // LOIS À DENSITÉ (manche 13, PR b)
 // ============================================================================
 
 /** Points de la courbe exponentielle, et de son aire */
 const DENSITY_SAMPLES = 60;
+
+/**
+ * Les lois du lot 4 (L4b) : F(3 ; 20) monte en √x depuis 0, Bêta(0,5 ; 0,5)
+ * descend en 1/√x ; 60 points y dessinent des angles
+ */
+const FINE_DENSITY_SAMPLES = 240;
 
 /** Arrondi « joli » vers le haut : 1, 2, 2,5 ou 5 × 10^k (9,2 → 10) */
 function niceCeil(value: number): number {
@@ -3035,6 +3239,34 @@ function normalParameters(law: { mu: string; variance: string }): { mu: number; 
 }
 
 /**
+ * Le cadre de la courbe d'une loi du lot 4 (L4b) : du quantile 0,1 % (ou de 0,
+ * quand la courbe en est proche) au quantile 99,9 % — Fisher, à queue lourde,
+ * coupée à 20 fois sa médiane ; Bêta, dans [0 ; 1]. La hauteur : le plus haut
+ * point de la courbe, ou, quand elle part de l'infini à un bord, sa hauteur à
+ * 5 % de l'axe depuis ce bord (comme χ²(ν), ν < 2).
+ */
+function twoParameterFrame(
+	shaped: TwoParameterLaw,
+	curve: (x: number) => number
+): { xMin: number; xMax: number; top: number } {
+	const low = twoParameterQuantile(shaped, 'lower', 1e-3);
+	const high = twoParameterFrameHigh(shaped);
+	const xMin = low < high - low ? 0 : low;
+	const xMax = shaped.family === 'beta' && 1 - high < high - low ? 1 : high;
+	const edges = twoParameterInfiniteEdges(shaped);
+	const fifth = (xMax - xMin) / 20;
+	const heights = [
+		...(edges.left ? [curve(xMin + fifth)] : []),
+		...(edges.right ? [curve(xMax - fifth)] : [])
+	];
+	const top =
+		heights.length > 0
+			? Math.max(...heights)
+			: Math.max(...sampled(xMin, xMax, curve, FINE_DENSITY_SAMPLES).map((point) => point.y));
+	return { xMin, xMax, top };
+}
+
+/**
  * Une loi à densité de la phase 0 (normale, Student, khi-deux) vue par ses
  * queues, pour `eventProbability` (L1b) ; null pour l'uniforme et l'exponentielle,
  * écrites en valeurs exactes
@@ -3062,6 +3294,16 @@ function densityTailLaw(law: NonNullable<LawData['density']>['law']): TailLaw | 
 			return {
 				tails: (x) => chiSquaredTails(nu, x),
 				support: { low: 0, high: Infinity },
+				discrete: false
+			};
+		}
+		case 'fisher':
+		case 'gamma':
+		case 'beta': {
+			const shaped = twoParameterLawOf(law);
+			return {
+				tails: twoParameterTails(shaped),
+				support: twoParameterSupport(shaped),
 				discrete: false
 			};
 		}
@@ -3180,10 +3422,34 @@ function areaEvent(density: NonNullable<LawData['density']>, locale: ContentLoca
 	return `${display} ${approxText(value, density.places, locale)}`;
 }
 
-/** `DENSITY_SAMPLES` + 1 points de la courbe, de `from` à `to` */
-function sampled(from: number, to: number, curve: (x: number) => number): ScenePoint[] {
-	return Array.from({ length: DENSITY_SAMPLES + 1 }, (_, i) => {
-		const x = from + (i / DENSITY_SAMPLES) * (to - from);
+/**
+ * Le point entre `outside` (où la courbe dépasse `yMax`) et `inside` (où elle
+ * est sous `yMax`) où elle vaut `yMax`, par dichotomie
+ */
+function topCrossing(
+	curve: (x: number) => number,
+	outside: number,
+	inside: number,
+	yMax: number
+): number {
+	let [over, under] = [outside, inside];
+	for (let i = 0; i < 60; i++) {
+		const middle = (over + under) / 2;
+		if (curve(middle) > yMax) over = middle;
+		else under = middle;
+	}
+	return under;
+}
+
+/** `count` + 1 points de la courbe (`DENSITY_SAMPLES` par défaut), de `from` à `to` */
+function sampled(
+	from: number,
+	to: number,
+	curve: (x: number) => number,
+	count: number = DENSITY_SAMPLES
+): ScenePoint[] {
+	return Array.from({ length: count + 1 }, (_, i) => {
+		const x = from + (i / count) * (to - from);
 		return { x, y: curve(x) };
 	});
 }
@@ -3208,8 +3474,12 @@ function densityChart(
 	let points: ScenePoint[];
 	let support: { low: number; high: number };
 	let curve: (x: number) => number;
-	// La courbe sort par le haut du cadre (χ²(ν), ν < 2)
+	// La courbe sort par le haut du cadre (χ²(ν), ν < 2) ; `cutRight` : par son bord droit
+	// (Bêta(a ; b), b < 1, L4b)
 	let cut = false;
+	let cutRight = false;
+	// Le nombre de points de la courbe
+	let samples = DENSITY_SAMPLES;
 	if (law.family === 'uniform') {
 		const a = Fraction.parse(law.a)?.toNumber() ?? 0;
 		const b = Fraction.parse(law.b)?.toNumber() ?? 1;
@@ -3267,6 +3537,16 @@ function densityChart(
 		points = sampled(xMin, xMax, curve);
 		support = { low: 0, high: Infinity };
 		cut = nu < 2;
+	} else if (hasTwoParameters(law)) {
+		const shaped = twoParameterLawOf(law);
+		curve = twoParameterDensity(shaped);
+		({ xMin, xMax, top } = twoParameterFrame(shaped, curve));
+		samples = FINE_DENSITY_SAMPLES;
+		points = sampled(xMin, xMax, curve, samples);
+		support = twoParameterSupport(shaped);
+		const edges = twoParameterInfiniteEdges(shaped);
+		cut = edges.left;
+		cutRight = edges.right;
 	} else {
 		const lambda = Fraction.parse(law.lambda)?.toNumber() ?? 1;
 		top = lambda;
@@ -3296,23 +3576,21 @@ function densityChart(
 						{ x: support.high, y: 0 },
 						...(xMax > support.high ? [{ x: xMax, y: 0 }] : [])
 					]
-				: sampled(xMin, xMax, curve);
+				: sampled(xMin, xMax, curve, samples);
 	}
 	// La seconde courbe (L1d), sur le même cadre : l'axe vertical monte à la plus haute des deux
 	const second = approximation === null ? null : sampled(xMin, xMax, approximation.curve);
-	if (second !== null && !cut) top = Math.max(top, ...second.map((point) => point.y));
+	if (second !== null && !cut && !cutRight) top = Math.max(top, ...second.map((point) => point.y));
 	const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
-	if (cut) {
+	if (cut || cutRight) {
 		// χ²(ν), ν < 2 : la courbe décroissante sort par le haut du cadre. Elle part du point
-		// où elle vaut yMax (dichotomie) ; l'aire s'arrête au bord du cadre
+		// où elle vaut yMax (dichotomie) ; l'aire s'arrête au bord du cadre. Bêta(a ; b),
+		// b < 1 (L4b) : elle y remonte par la droite ; a et b < 1 : par les deux bords
 		const density = curve;
-		let [left, right] = [xMin, xMax];
-		for (let i = 0; i < 60; i++) {
-			const middle = (left + right) / 2;
-			if (density(middle) > yMax) left = middle;
-			else right = middle;
-		}
-		points = sampled(right, xMax, density);
+		const lowest = points.reduce((best, point) => (point.y < best.y ? point : best)).x;
+		const from = cut ? topCrossing(density, xMin, lowest, yMax) : xMin;
+		const to = cutRight ? topCrossing(density, xMax, lowest, yMax) : xMax;
+		points = sampled(from, to, density, samples);
 		curve = (x) => Math.min(density(x), yMax);
 	}
 	const step =
@@ -3326,7 +3604,7 @@ function densityChart(
 	}
 
 	let area: ScenePoint[] | null = null;
-	const count = law.family === 'uniform' ? 1 : Math.ceil(DENSITY_SAMPLES / 2);
+	const count = law.family === 'uniform' ? 1 : Math.ceil(samples / 2);
 	/** Le bord supérieur de l'aire sous la courbe entre `left` et `right` */
 	const edge = (left: number, right: number) =>
 		Array.from({ length: count + 1 }, (_, i) => {
@@ -3482,6 +3760,110 @@ function buildPostBacDensityScene(
 }
 
 /**
+ * E, V, σ d'une loi du lot 4 (L4b), exactes ; Fisher : « E(F) n’existe pas
+ * pour d₂ ⩽ 2 », « V(F) n’existe pas pour d₂ ⩽ 4 » (comme Student)
+ */
+function twoParameterMomentLines(
+	law: LawData,
+	shaped: TwoParameterLaw,
+	decimal: boolean,
+	locale: ContentLocale
+): { lines: string[]; values: IndicatorValue[] } {
+	const exact = twoParameterMoments(shaped);
+	const variance = exact.variance ?? Fraction.ONE;
+	const moments: RandomVariableLaw = {
+		expectation: exact.expectation ?? Fraction.ZERO,
+		variance,
+		deviation: Math.sqrt(variance.toNumber()),
+		exactDeviation: variance.sqrt()
+	};
+	const text = STAT_TEXT[locale].law;
+	const lines = namedMomentLines(law, moments, decimal, locale);
+	const values = momentValues(law, moments);
+	law.indicators.forEach((indicator, i) => {
+		const exists = indicator === 'esperance' ? exact.expectation !== null : exact.variance !== null;
+		if (exists) return;
+		const letter = indicator === 'esperance' ? 'E' : indicator === 'variance' ? 'V' : 'σ';
+		const bound = indicator === 'esperance' ? '2' : '4';
+		lines[i] = text.noMoment(`${letter}(${law.variable})`, bound, 'd₂');
+		values[i] = null;
+	});
+	return { lines, values };
+}
+
+/** Le nom d'une loi du lot 4 (« Γ(1 ; 3), c’est-à-dire E(3) », L4b) */
+function twoParameterName(
+	family: { family: TwoParameterLaw['family']; first: string; second: string },
+	locale: ContentLocale
+): string {
+	const text = STAT_TEXT[locale].law;
+	const first = asWritten(family.first, locale);
+	const second = asWritten(family.second, locale);
+	const name =
+		family.family === 'fisher'
+			? text.fisher(first, second)
+			: family.family === 'gamma'
+				? text.gamma(first, second)
+				: text.beta(first, second);
+	const alias = twoParameterAlias(twoParameterLawOf(family));
+	if (alias === null) return name;
+	const write = (value: Fraction) => asWritten(blockNumber(value), locale);
+	const aliasName =
+		alias.family === 'exponential'
+			? text.exponential(write(alias.lambda))
+			: alias.family === 'chi-squared'
+				? text.chiSquared(write(alias.nu))
+				: text.uniformDensity(locale === 'en' ? '[0, 1]' : '[0 ; 1]');
+	return text.alias(name, aliasName);
+}
+
+/**
+ * Lois de Fisher, gamma et bêta (`F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)`,
+ * `Y ~ Bêta(a ; b)`, L4b) : E par défaut, puis les probabilités en flottants
+ * par leurs queues ; la courbe, coupée en haut du cadre quand elle part de l'infini.
+ */
+function buildTwoParameterScene(
+	spec: StatChartSpec,
+	law: LawData,
+	family: { family: TwoParameterLaw['family']; first: string; second: string },
+	locale: ContentLocale
+): LawScene {
+	const density = law.density!;
+	const text = STAT_TEXT[locale].law;
+	const shaped = twoParameterLawOf(family);
+	const moments = twoParameterMomentLines(
+		law,
+		shaped,
+		/[.,%]/.test(family.first + family.second),
+		locale
+	);
+	const tailLaw = densityTailLaw(density.law)!;
+	const queries = density.queries.map((query) =>
+		tailLawLine(tailLaw, query, law.variable, density.places, locale)
+	);
+	const title = text.title(law.variable, twoParameterName(family, locale));
+	const chart = density.chart ? densityChart(spec, density, law.variable, locale) : undefined;
+	const edges = twoParameterInfiniteEdges(shaped);
+	const cut = edges.left || edges.right;
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [...moments.lines, ...queries.map((query) => query.line)],
+		indicatorValues: [...moments.values, ...queries.map((query) => query.value)],
+		variable: law.variable,
+		values: [],
+		probabilities: [],
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden: true,
+		...(chart !== undefined && { densityChart: chart }),
+		...(chart !== undefined && cut && { chartNote: text.curveCut })
+	};
+}
+
+/**
  * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b) : pas de
  * tableau ; E par défaut, F sur demande, puis les probabilités ; la courbe.
  */
@@ -3548,6 +3930,8 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		values = answers.map((answer) => answer.value);
 	} else if (density.law.family === 'student' || density.law.family === 'chi-squared') {
 		return buildPostBacDensityScene(spec, law, density.law, locale);
+	} else if (hasTwoParameters(density.law)) {
+		return buildTwoParameterScene(spec, law, density.law, locale);
 	} else {
 		const lambdaText = density.law.lambda;
 		const lambda = Fraction.parse(lambdaText) ?? Fraction.ONE;
@@ -3874,6 +4258,18 @@ function cursorTailLaw(law: LawData): { law: TailLaw; places: number } | null {
 		const lambda = Fraction.parse(law.poisson.lambda)?.toNumber() ?? 1;
 		return { law: poissonTailLaw(lambda), places: law.poisson.places };
 	}
+	if (law.hypergeometric) {
+		const { population, successes, draws, places } = law.hypergeometric;
+		const distribution = hypergeometricDistribution(population, successes, draws);
+		return {
+			law: {
+				tails: hypergeometricTails(distribution),
+				support: { low: distribution.lowest, high: distribution.highest },
+				discrete: true
+			},
+			places
+		};
+	}
 	if (law.geometric) {
 		// P(X > k) = (1 − p)^k, à partir de 1
 		const logQ = Math.log1p(-(Fraction.parse(law.geometric.p)?.toNumber() ?? 0));
@@ -4133,8 +4529,8 @@ function approximationOverlay(
 	}
 	const height = bars.pixelSize.height;
 	const center = (bar: SceneBar) => (bar.left + bar.right) / 2;
-	if (approximating.family === 'poisson') {
-		// Deux bâtons par valeur : la loi exacte, puis celle de Poisson, hachurée
+	if (approximating.family === 'poisson' || approximating.family === 'binomial') {
+		// Deux bâtons par valeur : la loi exacte, puis celle qui approche (Poisson, B), hachurée
 		const split = bars.bars.flatMap((bar, i) => {
 			const middle = center(bar);
 			const mass = approximatingMass(approximating, values[i]);
@@ -4209,6 +4605,7 @@ function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	if (law.binomialFloat != null) return buildBinomialFloatScene(spec, law, locale);
 	if (law.geometric !== null) return buildGeometricScene(spec, law, locale);
 	if (law.poisson != null) return buildPoissonScene(spec, law, locale);
+	if (law.hypergeometric != null) return buildHypergeometricScene(spec, law, locale);
 	if (law.uniform !== null) return buildUniformScene(spec, law, locale);
 	if (law.density !== null) return buildDensityScene(spec, law, locale);
 	const spoken = CROSS_TABLE_SPOKEN[locale];
@@ -4483,6 +4880,9 @@ function thousandth(value: number, locale: ContentLocale): string {
  * (U([2 ; 5]) en 7 classes) se lisent, 50 (E(0,5) en 12 classes) se chevauchent.
  */
 const BOUND_LABELS_MAX_CHARS = 34;
+
+/** Étiquettes des bornes au plus, quand les classes dépassent celles du bloc (L3b) */
+const MANY_BOUNDS_LABELS = 11;
 
 /**
  * Un réel affiché (tirages d'une loi à densité) : au millième, sauf sous

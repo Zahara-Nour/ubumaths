@@ -1,0 +1,107 @@
+{
+	"id": "a077fd29-19aa-4d11-8d65-a39d08cb065f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Méthode : prévoir le nombre de chiffres du quotient avant de poser",
+	"description": "Choix : encadrer le dividende entre d × 100 et d × 1 000 pour prévoir les 3 chiffres du quotient (nombres tirés ; pièges : autant que le dividende, que le diviseur, impossible à savoir)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avant de poser la division euclidienne de ${{N}}$ par ${{d}}$ : combien de chiffres aura le quotient ?\n\n```choix\n- $3$ chiffres, car ${{d}}\\times100\\leq{{N}}<{{d}}\\times1\\,000$\n- $4$ chiffres, autant que ${{N}}$\n- $1$ chiffre, autant que ${{d}}$\n- On ne peut pas le savoir avant d'avoir posé la division\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "112..999"
+				},
+				{
+					"name": "r",
+					"expression": "0..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["N>=1000", "N<=9999"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On encadre ${{N}}$ entre deux produits de ${{d}}$ : ${{d}}\\times100={{eval:100*d}}$ et ${{d}}\\times1\\,000={{eval:1000*d}}$.",
+					"${{eval:100*d}}\\leq{{N}}<{{eval:1000*d}}$ : le quotient est entre $100$ et $1\\,000$, il a $\\textcolor{{{color:primary.0}}}{3}$ chiffres. En effet, ${{N}}=({{d}}\\times{{q}})+{{r}}$."
+				]
+			},
+			"hint": "Calcule ${{d}}\\times100$ et ${{d}}\\times1\\,000$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3 chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "219",
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : autant que le dividende",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "219",
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant que le diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "219",
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible à savoir",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "219",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

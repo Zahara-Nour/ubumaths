@@ -1,0 +1,157 @@
+{
+	"id": "d5491ef9-823b-4144-affa-6643356fe8be",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-612"
+	},
+	"title": "Épreuves indépendantes : vrai ou faux ?",
+	"description": "Vrai ou faux : univers produit cartésien (12 issues, 36 et non 12), tirages sans remise non indépendants, probabilité d'une liste = produit",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé à six faces, puis une pièce. L'univers de cette succession est le produit cartésien $\\{1, 2, 3, 4, 5, 6\\}\\times\\{\\text{P}, \\text{F}\\}$, qui a $12$ issues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une issue est un couple (numéro, côté) : $6\\times2=12$ couples."
+				]
+			},
+			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
+		},
+		{
+			"statement": "Une urne contient $3$ boules rouges et $2$ boules noires. On tire une boule, **sans la remettre**, puis une deuxième. Ces deux tirages sont des épreuves indépendantes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sans remise, la composition de l'urne change : la probabilité de tirer rouge au second tirage dépend du premier ($\\dfrac{2}{4}$ ou $\\dfrac{3}{4}$). Les tirages ne sont pas indépendants."
+				]
+			},
+			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
+		},
+		{
+			"statement": "On lance trois fois une pièce équilibrée. La probabilité de l'issue $(\\text{P}, \\text{F}, \\text{P})$ est $\\dfrac{1}{8}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les lancers sont indépendants : $\\dfrac{1}{2}\\times\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{8}$. On multiplie, on n'ajoute pas."
+				]
+			},
+			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
+		},
+		{
+			"statement": "On lance deux fois un dé à six faces. L'univers $\\{1, \\ldots, 6\\}\\times\\{1, \\ldots, 6\\}$ a $12$ issues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le produit cartésien de deux ensembles de $6$ éléments a $6\\times6=36$ couples, pas $6+6=12$."
+				]
+			},
+			"hint": "Une issue est une liste ; des épreuves sont indépendantes si chacune se déroule de la même façon quel que soit le résultat des autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

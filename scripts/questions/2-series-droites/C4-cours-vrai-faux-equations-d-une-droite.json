@@ -1,0 +1,192 @@
+{
+	"id": "be17584b-3b72-4dae-b704-aef235bde05a",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-439"
+	},
+	"title": "Cours : équations d'une droite, vrai ou faux",
+	"description": "Vrai ou faux : équations cartésiennes proportionnelles, infinité de cartésiennes, x = c sans réduite y = mx + p, ordonnée à l'origine, point qui vérifie l'équation",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$2x-y+3=0$ et $-4x+2y-6=0$ sont deux équations de la même droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-4x+2y-6=-2\\times(2x-y+3)$ : les deux équations sont $\\textcolor{{{color:primary.0}}}{\\text{équivalentes}}$, elles décrivent la même droite."
+				]
+			},
+			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
+		},
+		{
+			"statement": "Une droite a une seule équation cartésienne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}En multipliant une équation cartésienne par un réel non nul, on en obtient une autre : une droite en a une $\\textcolor{{{color:primary.0}}}{\\text{infinité}}$.",
+					"C'est l'équation **réduite** qui est unique."
+				]
+			},
+			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
+		},
+		{
+			"statement": "La droite d'équation $x=3$ a une équation réduite de la forme $y=mx+p$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x=3$ est $\\textcolor{{{color:primary.0}}}{\\text{parallèle à l'axe des ordonnées}}$ : elle n'a pas de pente, son équation réduite est $x=3$ elle-même."
+				]
+			},
+			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
+		},
+		{
+			"statement": "La droite d'équation $y=-2x+5$ coupe l'axe des ordonnées au point $(0\\,;5)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x=0$ : $y=-2\\times 0+5=\\textcolor{{{color:primary.0}}}{5}$. C'est l'ordonnée à l'origine $p$."
+				]
+			},
+			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
+		},
+		{
+			"statement": "Le point $A(1\\,;4)$ est sur la droite d'équation $y=3x+1$, car $3\\times 1+1=4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On remplace $x$ par $1$ : $y=3\\times 1+1=4=y_A$. Les coordonnées de $A$ $\\textcolor{{{color:primary.0}}}{\\text{vérifient}}$ l'équation."
+				]
+			},
+			"hint": "Remplace, compare, multiplie : une équation de droite se manipule comme une égalité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

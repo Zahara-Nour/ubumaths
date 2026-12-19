@@ -1,0 +1,74 @@
+{
+	"id": "48dea61e-51fb-42e2-aa18-29aeec5b8c46",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Méthode : construire le symétrique d'un triangle",
+	"description": "Choix de la démarche : symétrique d'un triangle par les symétriques des sommets (pièges : recopier, un sommet, à l'œil)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire le symétrique du triangle $ABC$ par rapport à la droite $d$, que faire ?\n\n```choix\n- Construire les symétriques $A'$, $B'$ et $C'$ des trois sommets, puis tracer le triangle $A'B'C'$\n- Recopier le triangle de l'autre côté de $d$, dans le même sens\n- Construire le symétrique d'un seul sommet, puis reporter les longueurs des côtés\n- Retourner le triangle à l'œil de l'autre côté de $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le symétrique d'un triangle est le triangle formé par les **symétriques de ses sommets** : on construit $\\textcolor{{{color:primary.0}}}{A', B', C'}$ puis on les relie.",
+					"Recopié dans le même sens, le triangle n'est pas retourné ; avec un seul sommet, on ne sait pas dans quelle direction reporter les côtés ; à l'œil, ce n'est pas précis."
+				]
+			},
+			"hint": "Un triangle est fixé par ses trois sommets."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "symétriques des sommets",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : recopier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

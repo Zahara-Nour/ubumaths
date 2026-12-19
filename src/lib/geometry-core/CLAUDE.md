@@ -5,7 +5,7 @@ non trivial :
 
 - Vue d'ensemble (carte du code, runtime, rendu, constructions, décisions) :
   [`docs/systeme/geometrie/README.md`](../../../docs/systeme/geometrie/README.md)
-- Référence du DSL (les 92 builtins, arguments communs) :
+- Référence du DSL (les 93 builtins, arguments communs) :
   [`docs/systeme/geometrie/dsl-builtins.md`](../../../docs/systeme/geometrie/dsl-builtins.md)
 
 ## Règles dures

@@ -1,0 +1,159 @@
+{
+	"id": "8b827e25-9b4e-4ffa-9291-d46bd2c6f5bb",
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-568"
+	},
+	"title": "Cours : vrai ou faux sur les intersections de droites et de plans",
+	"description": "Vrai ou faux : deux plans sécants selon une droite, jamais en un point, 0 = 3 → strictement parallèles, droites non coplanaires",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux plans de l'espace qui ne sont pas parallèles se coupent selon une droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Leurs vecteurs normaux ne sont pas colinéaires : le système de leurs deux équations a une infinité de solutions, qui dépendent d'un paramètre, et forment une **droite**. Dans un cube, deux faces voisines se coupent selon une arête."
+				]
+			},
+			"hint": "Pense aux faces et aux arêtes d'un cube."
+		},
+		{
+			"statement": "Deux plans de l'espace peuvent se couper en un seul point.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux plans sont parallèles (confondus ou sans point commun) ou sécants selon une **droite** : jamais en un seul point.",
+					"Deux équations à trois inconnues ne peuvent pas avoir une seule solution."
+				]
+			},
+			"hint": "Pense aux faces et aux arêtes d'un cube."
+		},
+		{
+			"statement": "On remplace la représentation paramétrique d'une droite $d$ dans l'équation d'un plan $\\mathcal{P}$ et on obtient $0=3$. Alors $d$ est strictement parallèle à $\\mathcal{P}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0=3$ n'a **aucune** solution $t$ : $d$ et $\\mathcal{P}$ n'ont aucun point commun, donc $d$ est strictement parallèle à $\\mathcal{P}$. Avec $0=0$, $d$ serait contenue dans $\\mathcal{P}$."
+				]
+			},
+			"hint": "Pense aux faces et aux arêtes d'un cube."
+		},
+		{
+			"statement": "Deux droites de l'espace qui ne sont pas parallèles sont sécantes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans l'espace, deux droites non parallèles peuvent n'avoir aucun point commun : elles sont **non coplanaires**.",
+					"Dans un cube $ABCDEFGH$, $(AB)$ et $(CG)$ ne sont ni parallèles ni sécantes."
+				]
+			},
+			"hint": "Pense aux faces et aux arêtes d'un cube."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

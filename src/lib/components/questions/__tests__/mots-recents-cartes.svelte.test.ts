@@ -83,6 +83,8 @@ describe('R2 : rien de souligné dans la correction', () => {
 		const front = () => container.querySelector('.flip-card-front');
 		const back = () => container.querySelector('.flip-card-back');
 		await expect.poll(() => words(front())).toEqual(['pourcentage', 'quotient']);
+		// La correction remplace la réponse au verso (3c) : bouton « Correction »
+		back()?.querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]')?.click();
 		await expect.poll(() => back()?.textContent).toContain('Un pourcentage est un quotient.');
 		expect(words(back())).toEqual([]);
 	});
@@ -123,7 +125,7 @@ describe('R4 : question de cours', () => {
 		const cours = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Définition d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => cours.container.textContent).toContain('pourcentage');
@@ -134,7 +136,7 @@ describe('R4 : question de cours', () => {
 		const { container } = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Définition d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => container.textContent).toContain('pourcentage');
@@ -145,7 +147,7 @@ describe('R4 : question de cours', () => {
 		const { container } = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Le [quotient]{.def} d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => words(container)).toEqual(['quotient']);

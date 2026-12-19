@@ -1,0 +1,193 @@
+{
+	"id": "648716fb-b95c-4e88-9937-9f0052b04b34",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Cours : somme de vecteurs, vrai ou faux",
+	"description": "Vrai ou faux : Chasles, même origine, longueurs non additives, règle du parallélogramme, différence",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la relation de Chasles : de $A$ à $B$, puis de $B$ à $C$, revient à aller de $A$ à $\\textcolor{{{color:primary.0}}}{C}$."
+				]
+			},
+			"hint": "Écris chaque somme bout à bout : l'extrémité du premier vecteur doit être l'origine du second."
+		},
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux vecteurs ont la même origine : Chasles ne s'applique pas tel quel.",
+					"En revanche $\\overrightarrow{BA}+\\overrightarrow{AC}=\\textcolor{{{color:primary.0}}}{\\overrightarrow{BC}}$."
+				]
+			},
+			"hint": "Écris chaque somme bout à bout : l'extrémité du premier vecteur doit être l'origine du second."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, $\\|\\vec{u}+\\vec{v}\\|=\\|\\vec{u}\\|+\\|\\vec{v}\\|$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les longueurs ne s'ajoutent que si les deux vecteurs ont même direction et même sens.",
+					"Par exemple $\\vec{u}+\\left(-\\vec{u}\\right)=\\vec{0}$ : longueur $\\textcolor{{{color:primary.0}}}{0}$, pas $2\\|\\vec{u}\\|$."
+				]
+			},
+			"hint": "Écris chaque somme bout à bout : l'extrémité du premier vecteur doit être l'origine du second."
+		},
+		{
+			"statement": "Vrai ou faux : si $ABCD$ est un parallélogramme, alors $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{AD}=\\overrightarrow{BC}$, donc $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\textcolor{{{color:primary.0}}}{\\overrightarrow{AC}}$."
+				]
+			},
+			"hint": "Écris chaque somme bout à bout : l'extrémité du premier vecteur doit être l'origine du second."
+		},
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CA}+\\overrightarrow{AB}=\\textcolor{{{color:primary.0}}}{\\overrightarrow{CB}}$ (Chasles)."
+				]
+			},
+			"hint": "Écris chaque somme bout à bout : l'extrémité du premier vecteur doit être l'origine du second."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

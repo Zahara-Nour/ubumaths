@@ -1,0 +1,353 @@
+{
+	"id": "2da974f7-133c-4ad3-9053-dc18a48e4afd",
+	"title": "Calculer un produit",
+	"grades": ["4"],
+	"level": 5,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as additionné les nombres au lieu de les multiplier.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a*b-a-b!=0|{{eval:-a-b}}|{{eval:a*b}}}}",
+							"message": "{{if:a*b-a-b!=0|Tu as additionné les distances à zéro : il faut les multiplier.|Tu t'es trompé de signe : revois la règle des signes du produit.}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(-a)*b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Règle des signes.** Le produit de deux nombres de même signe est positif ; le produit de deux nombres de signes contraires est négatif.",
+					"$\\textcolor{{{color:primary.0}}}{-}{{a}}$ est négatif et ${{b}}$ est positif : ils sont de $\\textcolor{{{color:primary.1}}}{\\text{signes contraires}}$, donc le produit est $\\textcolor{{{color:primary.2}}}{\\text{négatif}}$. On multiplie ensuite les distances à zéro.",
+					"$$\\begin{align} \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) \\times {{b}} &= \\textcolor{{{color:primary.2}}}{-}\\left( {{a}} \\times {{b}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a*b-a-b!=0|{{eval:-a-b}}|{{eval:-a*b}}}}",
+							"message": "{{if:a*b-a-b!=0|Tu as additionné les nombres au lieu de les multiplier.|Tu t'es trompé de signe : revois la règle des signes du produit.}}",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a*b-a-b!=0|{{eval:a+b}}|{{eval:-a*b}}}}",
+							"message": "{{if:a*b-a-b!=0|Tu as additionné les distances à zéro : il faut les multiplier.|Tu t'es trompé de signe : revois la règle des signes du produit.}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "(-a)*(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Règle des signes.** Le produit de deux nombres de même signe est positif ; le produit de deux nombres de signes contraires est négatif.",
+					"$\\textcolor{{{color:primary.0}}}{-}{{a}}$ est négatif et $\\textcolor{{{color:primary.0}}}{-}{{b}}$ est négatif : ils sont de $\\textcolor{{{color:primary.1}}}{\\text{même signe}}$, donc le produit est $\\textcolor{{{color:primary.2}}}{\\text{positif}}$. On multiplie ensuite les distances à zéro.",
+					"$$\\begin{align} \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) \\times \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= \\textcolor{{{color:primary.2}}}{+}\\left( {{a}} \\times {{b}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "Tu as additionné les nombres au lieu de les multiplier.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{if:a*b-a-b!=0|{{eval:-a-b}}|{{eval:a*b}}}}",
+							"message": "{{if:a*b-a-b!=0|Tu as additionné les distances à zéro : il faut les multiplier.|Tu t'es trompé de signe : revois la règle des signes du produit.}}",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "a*(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Règle des signes.** Le produit de deux nombres de même signe est positif ; le produit de deux nombres de signes contraires est négatif.",
+					"${{a}}$ est positif et $\\textcolor{{{color:primary.0}}}{-}{{b}}$ est négatif : ils sont de $\\textcolor{{{color:primary.1}}}{\\text{signes contraires}}$, donc le produit est $\\textcolor{{{color:primary.2}}}{\\text{négatif}}$. On multiplie ensuite les distances à zéro.",
+					"$$\\begin{align} {{a}} \\times \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= \\textcolor{{{color:primary.2}}}{-}\\left( {{a}} \\times {{b}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "(-3)×2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "oubli du signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(-6)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "parenthèses",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "(-9)×(-9)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-81"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "signe faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["+81"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["signs"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "+81",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"description": "2×(-2)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"description": "2×(-2) signe faux",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de signe : revois la règle des signes du produit.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les nombres au lieu de les multiplier.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres au lieu de les multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les distances à zéro : il faut les multiplier.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : il faut les multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de signe : revois la règle des signes du produit.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les nombres au lieu de les multiplier.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres au lieu de les multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les distances à zéro : il faut les multiplier.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : il faut les multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de signe : revois la règle des signes du produit.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les nombres au lieu de les multiplier.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres au lieu de les multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les distances à zéro : il faut les multiplier.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : il faut les multiplier."
+			}
+		}
+	]
+}

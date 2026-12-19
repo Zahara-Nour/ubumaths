@@ -42,6 +42,7 @@
 	import type { Profile } from '#lib/types/database-helpers.ts';
 	import {
 		PUBLIC_NAV_ITEMS,
+		groupNavItems,
 		isNavItemActive,
 		navItemsForRole,
 		type NavItem
@@ -109,10 +110,14 @@
 	// Filter items based on user role
 	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
 	let visibleItems = $derived(navItemsForRole(sidebarItems, profile?.role ?? null));
+	// Mêmes groupes que la barre latérale, un trait entre deux groupes
+	let groups = $derived(groupNavItems(visibleItems));
+	// Adresses surlignables du menu : le lien le plus précis l'emporte (« Exercices Blocs »)
+	let liensActifs = $derived(groups.flat().map((item) => item.activeHref ?? item.href));
 
 	// Lien surligné : même règle que la barre latérale (écart V75)
 	function isActive(href: string): boolean {
-		return isNavItemActive(href, page.url.pathname);
+		return isNavItemActive(href, page.url.pathname, liensActifs);
 	}
 
 	// Mobile menu state
@@ -126,7 +131,7 @@
 	const handleLogout = submitLogoutForm;
 </script>
 
-<header class="border-b border-border bg-background shadow-sm">
+<header class="border-b border-border bg-background">
 	<div class="flex h-16 items-center gap-4 px-4">
 		<!-- Hamburger menu - visible only on mobile (md:hidden) -->
 		<button
@@ -174,7 +179,15 @@
 					</a>
 				</div>
 			{:else}
-				<Button href="/auth/login" size="sm" variant="destructive" aria-label="Se connecter">
+				<!-- Contour dans la couleur d'accent ; texte en couleur normale (l'orange en texte serait
+					 trop peu contrasté sur fond clair) -->
+				<Button
+					href="/auth/login"
+					size="sm"
+					variant="outline"
+					class="border-primary hover:border-primary hover:bg-primary/10"
+					aria-label="Se connecter"
+				>
 					<LogIn class="h-4 w-4 sm:mr-2" />
 					<span class="hidden sm:inline">Connexion</span>
 				</Button>
@@ -259,19 +272,24 @@
 		</Sheet.Header>
 
 		<nav class="flex flex-1 flex-col py-2" aria-label="Navigation principale">
-			{#each visibleItems as item (item.href)}
-				<a
-					href={resolvePath(item.href)}
-					data-sveltekit-preload-data="tap"
-					onclick={handleNavClick}
-					class="flex items-center gap-3 px-4 py-3 text-base transition-colors
+			{#each groups as group, index (group[0].href)}
+				{#if index > 0}
+					<hr class="mx-4 my-1 border-t border-border" />
+				{/if}
+				{#each group as item (item.href)}
+					<a
+						href={resolvePath(item.href)}
+						data-sveltekit-preload-data="tap"
+						onclick={handleNavClick}
+						class="flex items-center gap-3 px-4 py-3 text-base transition-colors
 						{isActive(item.activeHref ?? item.href)
-						? 'bg-primary/10 font-medium text-primary'
-						: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
-				>
-					<item.icon class="h-5 w-5 shrink-0" />
-					<span class="flex-1">{item.label}</span>
-				</a>
+							? 'bg-primary/10 font-medium text-primary'
+							: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
+					>
+						<item.icon class="h-5 w-5 shrink-0" />
+						<span class="flex-1">{item.label}</span>
+					</a>
+				{/each}
 			{/each}
 		</nav>
 

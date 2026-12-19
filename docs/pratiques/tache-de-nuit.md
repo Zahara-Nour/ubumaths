@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'scripts/nuit/**'
+verifie: 2026-12-08
 ---
 
 # La tâche de nuit : `pnpm nuit`
@@ -48,6 +49,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 | 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
 | 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
 | 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`                      | `gh` connecté, réseau       |
+| 5. Docs à revérifier       | `pnpm docs:a-reverifier --json --max 10`                                                                                        | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -89,7 +91,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
   `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
 --no-frozen-lockfile`, puis **fusion des planchers** (`audit --fix` en écrit un par avis : 7 pour
-  `tar` le 2026-12-07) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
+  `tar` une fois) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
   les versions qu'il relève et mène au moins aussi haut (`coveredOverrides`), ancien plancher
   compris, avec le commentaire juste au-dessus de lui. La nuit réinstalle et garde la fusion si
   `pnpm-lock.yaml` n'a aucune version nouvelle et que chaque version disparue a une version plus
@@ -135,11 +137,22 @@ Vérifications à l'écran : 812 verts, 1 rouge, 2 instables, 40 sautés
 Gardes de doc : 3 vertes
 
 Failles : 23 ouvertes (19 graves) · PR des failles : #3702 en cours
+
+Docs à revérifier : 48 (code modifié après leur date verifie:)
+  systeme/geometrie/README.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis
+  …
+  … et 38 autres
 ```
 
 La ligne « Failles » : `PR des failles : #n verte | rouge | en cours | ouverte cette nuit
 (auto-merge | à relire : …) | aucune`. Les bilans écrits avant le 2026-12-05 n'ont pas ce champ
 (`failles`, facultatif) : ils restent lisibles.
+
+« Docs à revérifier » (étape 5, 2026-12-13) : les docs dont le code a changé après leur date
+`verifie:`, les dix plus touchées et le total ([docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)).
+C'est un **signal, jamais un rouge** : ni rouge nouveau, ni notification, ni tri du matin ; une
+commande en échec l'écrit « pas relevées : <cause> » dans le bilan, sans panne notifiée. Champ
+`reverifier`, facultatif : les bilans d'avant restent lisibles.
 
 La première nuit (aucune nuit d'avant), le bilan l'écrit en tête : « Première nuit : tout rouge
 compte comme nouveau. »
@@ -197,8 +210,7 @@ lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` de
 | Cas                                           | Ce que fait la nuit                                                                                           |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                                                                   |
-| 1 à 15                                        | ouvre la session ; bilan « session … ouverte »                                                                |
-| plus de 15 (`TRIAGE_MAX`)                     | n'ouvre rien : la machine ou la base a lâché ; raison dite                                                    |
+| au moins un, quel qu'en soit le nombre        | ouvre la session ; bilan « session … ouverte » (seuil de 15 retiré le 2026-12-10)                             |
 | une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                                                                      |
 | worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan ; tmux refusé : worktree et branche restent, à retirer à la main |
 
@@ -278,3 +290,5 @@ tests `scripts/__tests__/nuit.test.ts` (règles, et le script lui-même : bilan 
 lancement refusé). Plist : `scripts/surveillance-machine-installer.sh`, testé par
 `scripts/__tests__/surveillance-installer.test.ts` (`SURVEILLANCE_SANS_LAUNCHCTL=1` écrit les
 plists sans les charger).
+
+_Vérifié le 2026-12-08 contre `scripts/nuit/`, `scripts/surveillance-machine-installer.sh` et `e2e/verifs/projets.ts` (les chiffres des incidents passés et le comportement de launchd, de WindowServer et de ntfy en production ne se rejouent pas : non vérifiés)._

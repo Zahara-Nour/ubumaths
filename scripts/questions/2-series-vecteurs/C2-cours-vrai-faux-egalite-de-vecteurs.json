@@ -1,0 +1,191 @@
+{
+	"id": "7684d993-cc4c-4c8e-9ca1-dad4bc4233b7",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "2-288"
+	},
+	"title": "Cours : égalité de vecteurs, vrai ou faux",
+	"description": "Vrai ou faux : AB ≠ BA, même longueur ne suffit pas, parallélogramme, vecteur nul, milieu",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}=\\overrightarrow{BA}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens : $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
+		},
+		{
+			"statement": "Vrai ou faux : deux vecteurs de même longueur sont égaux.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut aussi la même direction et le même sens : deux flèches de même longueur peuvent partir dans des directions différentes."
+				]
+			},
+			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
+		},
+		{
+			"statement": "Vrai ou faux : si $\\overrightarrow{AB}=\\overrightarrow{DC}$, alors $ABCD$ est un parallélogramme (éventuellement aplati).\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la caractérisation du parallélogramme : $\\overrightarrow{AB}=\\overrightarrow{DC}$ $\\textcolor{{{color:primary.0}}}{\\text{si et seulement si}}$ $ABCD$ est un parallélogramme."
+				]
+			},
+			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
+		},
+		{
+			"statement": "Vrai ou faux : $\\overrightarrow{AB}=\\vec{0}$ si et seulement si les points $A$ et $B$ sont confondus.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le vecteur nul est le déplacement de longueur $0$ : on ne bouge pas, donc $\\textcolor{{{color:primary.0}}}{A=B}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
+		},
+		{
+			"statement": "Vrai ou faux : $I$ est le milieu de $[AB]$ si et seulement si $\\overrightarrow{AI}=\\overrightarrow{BI}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{AI}$ et $\\overrightarrow{BI}$ sont de sens contraires. La bonne égalité est $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AI}=\\overrightarrow{IB}}$."
+				]
+			},
+			"hint": "Deux vecteurs égaux : même direction, même sens, même longueur. Les trois à la fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

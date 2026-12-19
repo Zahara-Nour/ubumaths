@@ -1,0 +1,35 @@
+{
+	"id": "c48be9fb-178f-49f1-8188-206a62d8175e",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-312"
+	},
+	"title": "Cours : équations d'une droite",
+	"description": "Carte de cours : équation cartésienne ax + by + c = 0 (non unique, vecteur (−b ; a)), équation réduite y = mx + p (unique), x = c, point sur une droite",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles équations peut avoir une droite du plan ? Que veut dire « $M$ est sur la droite $d$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Toute droite a une **équation cartésienne** $\\textcolor{{{color:primary.0}}}{ax+by+c=0}$, avec $(a\\,;b)\\neq(0\\,;0)$ ; le vecteur $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$ la dirige.",
+					"Elle n'est pas unique : en multipliant tout par un réel non nul, on obtient une autre équation de la même droite.",
+					"Une droite **non parallèle** à l'axe des ordonnées a une seule **équation réduite** $\\textcolor{{{color:primary.0}}}{y=mx+p}$ : $m$ est sa pente, $p$ son ordonnée à l'origine (elle passe par $(0\\,;p)$).",
+					"Une droite **parallèle** à l'axe des ordonnées a une équation $\\textcolor{{{color:primary.0}}}{x=c}$.",
+					"$M(x\\,;y)$ est sur $d$ si et seulement si ses coordonnées $\\textcolor{{{color:primary.0}}}{\\text{vérifient}}$ l'équation."
+				]
+			},
+			"hint": "Pense aux deux formes, ax + by + c = 0 et y = mx + p : laquelle existe toujours ?"
+		}
+	],
+	"testSpecs": []
+}

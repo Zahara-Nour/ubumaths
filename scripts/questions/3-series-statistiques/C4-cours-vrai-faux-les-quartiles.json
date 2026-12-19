@@ -1,0 +1,126 @@
+{
+	"id": "476e70f2-c358-428e-9fcb-6a123588cb91",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Cours : vrai ou faux sur les quartiles",
+	"description": "Vrai ou faux : Q1 valeur de la série (vrai), la moitié entre Q1 et Q3 (vrai), Q3 − Q1 étendue (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le premier quartile $Q_1$ d'une série est toujours une des valeurs de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$Q_1$ est la plus petite **valeur de la série** telle qu'au moins 25 % des valeurs lui sont inférieures ou égales.",
+					"On le lit à un rang de la série rangée : c'est donc une de ses valeurs."
+				]
+			},
+			"hint": "$Q_1$ : au moins un quart des valeurs lui sont inférieures ou égales ; $Q_3$ : au moins trois quarts."
+		},
+		{
+			"statement": "Environ la moitié des valeurs d'une série sont comprises entre $Q_1$ et $Q_3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Environ 25 % des valeurs sont avant $Q_1$, environ 25 % après $Q_3$.",
+					"Il en reste environ 50 % entre les deux."
+				]
+			},
+			"hint": "$Q_1$ : au moins un quart des valeurs lui sont inférieures ou égales ; $Q_3$ : au moins trois quarts."
+		},
+		{
+			"statement": "$Q_3-Q_1$ est l'étendue de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'étendue est la différence entre la plus grande et la plus petite valeur.",
+					"$Q_3-Q_1$ est l'**écart interquartile** : il ne tient pas compte des valeurs extrêmes."
+				]
+			},
+			"hint": "$Q_1$ : au moins un quart des valeurs lui sont inférieures ou égales ; $Q_3$ : au moins trois quarts."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -74,6 +74,7 @@ import {
 	computeGrid,
 	gridTexts,
 	isFormula,
+	drawsAtRandom,
 	normalizeFormula,
 	plainValue,
 	referencesIn,
@@ -2832,7 +2833,7 @@ export class ObjectMemory {
 	get randomCells(): number {
 		let count = 0;
 		for (const text of gridTexts(this.#store.listEntries, this.cells).values()) {
-			if (isFormula(text) && /ALEA/i.test(text)) count++;
+			if (drawsAtRandom(text, this.functionNames)) count++;
 		}
 		return count;
 	}
@@ -2855,8 +2856,8 @@ export class ObjectMemory {
 			[...this.titles].map(([column, title]) => [columnLetter(column), title])
 		);
 		// La graine, seulement s'il y a du hasard : une grille sans ALEA ne paie rien
-		const random = [...gridTexts(this.#store.listEntries, this.cells).values()].some(
-			(text) => isFormula(text) && /ALEA/i.test(text)
+		const random = [...gridTexts(this.#store.listEntries, this.cells).values()].some((text) =>
+			drawsAtRandom(text, this.functionNames)
 		);
 		return {
 			...(this.cells.size > 0 && { cells }),

@@ -1,0 +1,190 @@
+{
+	"id": "3d996f57-461a-42bf-9028-2c60bccd62fb",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-019"
+	},
+	"title": "Longueur d'un grand cercle",
+	"description": "Longueur d'un grand cercle d'une sphère : valeur exacte depuis le rayon, valeur arrondie depuis le diamètre (ballon)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une sphère a pour rayon ${{r}}~\\unit{cm}$.\n\nLa longueur d'un grand cercle de cette sphère est, en valeur exacte, $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["r!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*r}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}\\pi",
+							"message": "C'est la longueur d'un demi-cercle : la longueur d'un cercle de rayon $r$ est $2 \\pi r$.",
+							"label": "Demi-cercle"
+						},
+						{
+							"answer": "{{eval:r^2}}\\pi",
+							"message": "C'est l'aire du disque ($\\pi r^2$) : on demande une longueur, celle du cercle, $2 \\pi r$.",
+							"label": "Aire du disque"
+						},
+						{
+							"answer": "{{eval:4*r}}\\pi",
+							"message": "Tu as pris le diamètre pour le rayon : la longueur est $2 \\pi r$, ou $\\pi$ fois le diamètre.",
+							"label": "Diamètre pris pour le rayon"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand cercle a le même rayon que la sphère : ${{r}}~\\unit{cm}$.",
+					"Sa longueur : $2 \\times \\pi \\times {{r}} = \\textcolor{{{color:primary.0}}}{ {{eval:2*r}}\\pi~\\unit{cm} }$."
+				]
+			},
+			"hint": "Quel est le rayon d'un grand cercle ? Comment calcule-t-on la longueur d'un cercle ?"
+		},
+		{
+			"statement": "Un ballon de football est une sphère de diamètre ${{d}}~\\unit{cm}$. On trace un grand cercle sur ce ballon.\n\nLa longueur de ce cercle, arrondie au dixième, est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "20..24"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*\\pi*d)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*\\pi*d/2)/10;d}}",
+							"message": "C'est un demi-cercle : la longueur du cercle entier est $\\pi$ fois le diamètre.",
+							"label": "Demi-cercle"
+						},
+						{
+							"answer": "{{eval:round(20*\\pi*d)/10;d}}",
+							"message": "Tu as doublé deux fois : la longueur est $\\pi$ fois le diamètre, ou $2 \\pi$ fois le rayon.",
+							"label": "Double du diamètre"
+						},
+						{
+							"answer": "{{eval:round(10*\\pi*d^2/4)/10;d}}",
+							"message": "C'est l'aire du disque : on demande la longueur du cercle, $\\pi$ fois le diamètre.",
+							"label": "Aire du disque"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand cercle a le même diamètre que la sphère : ${{d}}~\\unit{cm}$.",
+					"Sa longueur : $\\pi \\times {{d}} \\approx \\textcolor{{{color:primary.0}}}{ {{eval:round(10*\\pi*d)/10;d}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "La longueur d'un cercle, c'est $\\pi$ fois son diamètre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["10\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : demi-cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["5\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur d'un demi-cercle : la longueur d'un cercle de rayon $r$ est $2 \\pi r$."
+			}
+		},
+		{
+			"description": "Erreur : aire",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["25\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du disque ($\\pi r^2$) : on demande une longueur, celle du cercle, $2 \\pi r$."
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["20\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : la longueur est $2 \\pi r$, ou $\\pi$ fois le diamètre."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22"
+			},
+			"answers": ["69{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : demi-cercle",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22"
+			},
+			"answers": ["34{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un demi-cercle : la longueur du cercle entier est $\\pi$ fois le diamètre."
+			}
+		},
+		{
+			"description": "Erreur : double",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22"
+			},
+			"answers": ["138{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé deux fois : la longueur est $\\pi$ fois le diamètre, ou $2 \\pi$ fois le rayon."
+			}
+		},
+		{
+			"description": "Erreur : aire",
+			"variationIndex": 1,
+			"variables": {
+				"d": "22"
+			},
+			"answers": ["380{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du disque : on demande la longueur du cercle, $\\pi$ fois le diamètre."
+			}
+		}
+	]
+}

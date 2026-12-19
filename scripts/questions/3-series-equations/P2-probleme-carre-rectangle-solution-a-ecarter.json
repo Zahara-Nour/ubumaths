@@ -1,0 +1,212 @@
+{
+	"id": "f702d75c-2590-4ea6-8251-663c1116aeef",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Carré et rectangle de même aire : une solution à écarter",
+	"description": "Égalité d'aires (x + a)² = (x + a)(2x − b) (ou 3x − b) : factoriser, produit nul, puis écarter x = −a (côté nul) ; erreurs : synthèse oubliée, signe, division oubliée",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carré a pour côté $x+{{a}}$ (en cm). Un rectangle a pour côtés $x+{{a}}$ et $2x-{{b}}$ (en cm).\n\nPour quelles valeurs de $x$ ces deux figures existent-elles et ont-elles la même aire ?\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{eval:a+b}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-a}} ; {{eval:a+b}} \\}",
+							"message": "Synthèse oubliée : pour cette valeur, un côté mesure $0$ ou moins. Une longueur est positive.",
+							"label": "Synthèse oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:a-b}} \\}",
+							"message": "Erreur de signe en retranchant le second produit : $-(2x - b) = -2x + b$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\{ {{eval:-a}} \\}",
+							"message": "Cette valeur donne un côté nul : elle ne convient pas. Cherche l'autre facteur.",
+							"label": "Valeur à écarter"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Analyse : $(x+{{a}})^2=(x+{{a}})(2x-{{b}}) \\iff (x+{{a}})\\big[(x+{{a}})-(2x-{{b}})\\big]=0 \\iff (x+{{a}})({{eval:a+b}}-x)=0$.",
+					"Donc $x=-{{a}}$ ou $x={{eval:a+b}}$.",
+					"Synthèse : pour $x=-{{a}}$, le côté $x+{{a}}$ vaut $0$ : le carré n'existe pas. Pour $x={{eval:a+b}}$, les côtés mesurent ${{eval:2*a+b}}$ cm et ${{eval:2*a+b}}$ cm : ils conviennent.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:a+b}} \\}}$."
+				]
+			},
+			"hint": "Écris l'égalité des aires, passe tout dans un membre et factorise par le facteur commun. Vérifie ensuite que chaque valeur donne des longueurs positives."
+		},
+		{
+			"statement": "Un carré a pour côté $x+{{a}}$ (en cm). Un rectangle a pour côtés $x+{{a}}$ et $3x-{{b}}$ (en cm).\n\nPour quelles valeurs de $x$ ces deux figures existent-elles et ont-elles la même aire ?\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["mod(a+b, 2) == 0"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{eval:(a+b)/2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-a}} ; {{eval:(a+b)/2}} \\}",
+							"message": "Synthèse oubliée : pour cette valeur, un côté mesure $0$ ou moins. Une longueur est positive.",
+							"label": "Synthèse oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:(a-b)/2}} \\}",
+							"message": "Erreur de signe en retranchant le second produit : $-(3x - b) = -3x + b$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\{ {{eval:a+b}} \\}",
+							"message": "Tu as oublié de diviser par le coefficient de $x$.",
+							"label": "Division oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Analyse : $(x+{{a}})^2=(x+{{a}})(3x-{{b}}) \\iff (x+{{a}})\\big[(x+{{a}})-(3x-{{b}})\\big]=0 \\iff (x+{{a}})({{eval:a+b}}-2x)=0$.",
+					"Donc $x=-{{a}}$ ou $x=\\dfrac{ {{eval:a+b}} }{2}={{eval:(a+b)/2}}$.",
+					"Synthèse : pour $x=-{{a}}$, le côté $x+{{a}}$ vaut $0$ : le carré n'existe pas. Pour $x={{eval:(a+b)/2}}$, les côtés mesurent ${{eval:(3*a+b)/2}}$ cm : ils conviennent.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:(a+b)/2}} \\}}$."
+				]
+			},
+			"hint": "Écris l'égalité des aires, passe tout dans un membre et factorise par le facteur commun. Vérifie ensuite que chaque valeur donne des longueurs positives."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\{5\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : synthèse oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\{-3;5\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Synthèse oubliée : pour cette valeur, un côté mesure $0$ ou moins. Une longueur est positive."
+			}
+		},
+		{
+			"description": "v0 : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe en retranchant le second produit : $-\\left( 2 x - b \\right) = -2 x + b$."
+			}
+		},
+		{
+			"description": "v0 : valeur à écarter",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["\\{-3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur donne un côté nul : elle ne convient pas. Cherche l'autre facteur."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : synthèse oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["\\{-5;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Synthèse oubliée : pour cette valeur, un côté mesure $0$ ou moins. Une longueur est positive."
+			}
+		},
+		{
+			"description": "v1 : signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe en retranchant le second produit : $-\\left( 3 x - b \\right) = -3 x + b$."
+			}
+		},
+		{
+			"description": "v1 : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["\\{8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par le coefficient de $x$."
+			}
+		}
+	]
+}

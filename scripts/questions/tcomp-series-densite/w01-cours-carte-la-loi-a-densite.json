@@ -1,0 +1,49 @@
+{
+	"id": "845f312e-c5b7-47f9-a26e-9806a521fa3d",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-308"
+	},
+	"title": "Cours : la loi à densité (carte)",
+	"description": "Carte de cours : densité = f continue, positive, aire totale 1 ; P(c ⩽ X ⩽ d) = intégrale de c à d, une aire (courbe, aire coloriée) ; P(X = c) = 0, inégalités larges ou strictes équivalentes",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une densité de probabilité sur $[a\\,;b]$ ? Comment calcule-t-on $P(c\\leqslant X\\leqslant d)$ pour une variable aléatoire $X$ de densité $f$ ? Que vaut $P(X=c)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **densité de probabilité** sur un intervalle $I$ est une fonction $f$ **continue** et **positive** sur $I$, dont l'aire totale sous la courbe vaut $1$ : sur $I=[a\\,;b]$, $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=1$.",
+					"Une variable aléatoire $X$ de densité $f$ prend ses valeurs dans $I$. Pour $[c\\,;d]$ inclus dans $I$ : $P(c\\leqslant X\\leqslant d)=\\displaystyle\\int_c^d f(x)\\,\\mathrm{d}x$, l'**aire** sous la courbe de $f$ entre $c$ et $d$.",
+					"Exemple : $f(x)=0{,}75x(2-x)$ est une densité sur $[0\\,;2]$. L'aire coloriée est $P(0{,}5\\leqslant X\\leqslant1{,}5)=\\displaystyle\\int_{0{,}5}^{1{,}5}f(x)\\,\\mathrm{d}x=\\dfrac{11}{16}$.\n\n```courbe\nx: -0.5 ; 2.5\ny: -0.1 ; 1\ngrille: 0.5 ; 0.25\nf(x) = 0.75*x*(2-x) sur [0 ; 2]   bleu   nom=C_f\naire: f ; 0.5 ; 1.5\ntaille: moyenne\ndescription: Densité en cloche sur [0 ; 2], de sommet (1 ; 0,75) ; aire coloriée entre 0,5 et 1,5.\n```",
+					"Pour tout nombre $c$, $P(X=c)=\\displaystyle\\int_c^c f(x)\\,\\mathrm{d}x=0$ : un segment n'a pas d'aire.",
+					"Conséquence : les inégalités larges ou strictes donnent la **même** probabilité, $P(c<X<d)=P(c\\leqslant X\\leqslant d)$."
+				]
+			},
+			"hint": "Pense à une aire sous une courbe : laquelle vaut 1 ?"
+		},
+		{
+			"statement": "$X$ a pour densité $f$ sur $[0\\,;2]$. Pourquoi $P(0{,}5<X<1{,}5)$ et $P(0{,}5\\leqslant X\\leqslant1{,}5)$ sont-elles égales ? Comment les lire sur la courbe de $f$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **densité de probabilité** sur un intervalle $I$ est une fonction $f$ **continue** et **positive** sur $I$, dont l'aire totale sous la courbe vaut $1$ : sur $I=[a\\,;b]$, $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=1$.",
+					"Une variable aléatoire $X$ de densité $f$ prend ses valeurs dans $I$. Pour $[c\\,;d]$ inclus dans $I$ : $P(c\\leqslant X\\leqslant d)=\\displaystyle\\int_c^d f(x)\\,\\mathrm{d}x$, l'**aire** sous la courbe de $f$ entre $c$ et $d$.",
+					"Exemple : $f(x)=0{,}75x(2-x)$ est une densité sur $[0\\,;2]$. L'aire coloriée est $P(0{,}5\\leqslant X\\leqslant1{,}5)=\\displaystyle\\int_{0{,}5}^{1{,}5}f(x)\\,\\mathrm{d}x=\\dfrac{11}{16}$.\n\n```courbe\nx: -0.5 ; 2.5\ny: -0.1 ; 1\ngrille: 0.5 ; 0.25\nf(x) = 0.75*x*(2-x) sur [0 ; 2]   bleu   nom=C_f\naire: f ; 0.5 ; 1.5\ntaille: moyenne\ndescription: Densité en cloche sur [0 ; 2], de sommet (1 ; 0,75) ; aire coloriée entre 0,5 et 1,5.\n```",
+					"Pour tout nombre $c$, $P(X=c)=\\displaystyle\\int_c^c f(x)\\,\\mathrm{d}x=0$ : un segment n'a pas d'aire.",
+					"Conséquence : les inégalités larges ou strictes donnent la **même** probabilité, $P(c<X<d)=P(c\\leqslant X\\leqslant d)$."
+				]
+			},
+			"hint": "Que vaut l'aire sous la courbe au-dessus d'un seul point ?"
+		}
+	],
+	"testSpecs": []
+}

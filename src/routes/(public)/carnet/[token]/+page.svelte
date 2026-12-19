@@ -7,7 +7,7 @@
 	navigation vers le reste de l'application, pas de connexion suggérée.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import CarnetView from '#lib/components/carnet/CarnetView.svelte';

@@ -1,0 +1,35 @@
+{
+	"id": "53a974d3-4072-4625-866b-c70e5d2a47cb",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Carte : la fonction carré",
+	"description": "Carte de cours : f(x) = x², valeurs de −3 à 3, parabole symétrique, opposés de même image, images positives",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la fonction carré ? À quoi ressemble sa courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **fonction carré** associe à un nombre $x$ son carré : $\\textcolor{{{color:primary.0}}}{f(x)=x^2}$.",
+					"Valeurs : $(-3)^2=9$, $(-2)^2=4$, $(-1)^2=1$, $0^2=0$, $1^2=1$, $2^2=4$, $3^2=9$.",
+					"Sa courbe est une $\\textcolor{{{color:primary.0}}}{\\text{parabole}}$, symétrique par rapport à l'axe des ordonnées, de sommet l'origine.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\npoints: A(-2 ; 4), B(-1 ; 1), C(1 ; 1), D(2 ; 4)\ntaille: moyenne\ndescription: Parabole tournée vers le haut, sommet à l'origine, symétrique par rapport à l'axe des ordonnées ; passe par (−2 ; 4), (−1 ; 1), (1 ; 1) et (2 ; 4).\n```",
+					"Deux nombres opposés ont la **même image** : $(-2)^2=2^2=4$.",
+					"Une image est toujours **positive ou nulle** : la courbe ne descend jamais sous l'axe des abscisses."
+				]
+			},
+			"hint": "Calcule les carrés de $-2$, $-1$, $0$, $1$ et $2$ : que remarques-tu ?"
+		}
+	],
+	"testSpecs": []
+}

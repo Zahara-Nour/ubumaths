@@ -83,7 +83,7 @@
 									<BookOpen class="h-4 w-4" />
 									En classe
 								</div>
-								<JournalContent content={entry.lesson_content} {links} />
+								<JournalContent activityCallouts content={entry.lesson_content} {links} />
 							</div>
 						{/if}
 

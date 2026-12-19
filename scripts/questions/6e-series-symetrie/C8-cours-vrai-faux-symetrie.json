@@ -1,0 +1,141 @@
+{
+	"id": "43af3427-81b4-4d35-b173-66f602064d4c",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Cours : vrai ou faux sur la symétrie axiale",
+	"description": "Vrai ou faux : longueurs conservées (tirée), angles conservés, cercle de même rayon (tiré)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le symétrique d'un segment de ${{l}}~\\unit{cm}$ par rapport à une droite mesure ${{l}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La symétrie axiale **conserve les longueurs** : le symétrique mesure aussi $\\textcolor{{{color:primary.0}}}{{{l}}~\\unit{cm}}$."
+				]
+			},
+			"hint": "En pliant, les deux segments se superposent-ils ?"
+		},
+		{
+			"statement": "La symétrie axiale change la mesure des angles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La symétrie axiale **conserve les angles** : un angle et son symétrique ont la même mesure. Seul le sens de la figure change."
+				]
+			},
+			"hint": "En pliant, l'angle et son symétrique se superposent-ils ?"
+		},
+		{
+			"statement": "Le symétrique d'un cercle de rayon ${{r}}~\\unit{cm}$ par rapport à une droite est un cercle de rayon ${{r}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le symétrique d'un cercle est un cercle de **même rayon** $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$, centré au symétrique du centre."
+				]
+			},
+			"hint": "La symétrie conserve-t-elle les longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

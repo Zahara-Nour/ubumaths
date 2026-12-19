@@ -1,0 +1,34 @@
+{
+	"id": "45a3c8bd-f01b-407b-974f-b9fd1cd89313",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Cours : proportion d'une partie dans un tout",
+	"description": "Carte de cours : p = n/N, entre 0 et 1, trois écritures, n = pN, N = n/p, proportion ou évolution",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la proportion d'une partie dans un tout ? Sous quelles formes l'écrit-on ? Comment retrouver la partie, ou le tout ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une partie de $n$ éléments dans un tout de $N$ éléments : la proportion est $p=\\dfrac{n}{N}$. Elle est comprise entre $0$ et $1$ (entre $0\\,\\%$ et $100\\,\\%$).",
+					"Trois écritures d'une même proportion : $\\dfrac{3}{4}=0{,}75=75\\,\\%$.",
+					"La partie : $n=p\\times N$. Le tout : $N=\\dfrac{n}{p}$. Par exemple, $30\\,\\%$ des élèves sont $60$ élèves : $N=\\dfrac{60}{0{,}3}=200$ élèves.",
+					"Un pourcentage dit une **proportion** (« $30\\,\\%$ des élèves sont internes ») ou une **évolution** (« les prix ont augmenté de $30\\,\\%$ »)."
+				]
+			},
+			"hint": "Pense à « partie sur tout »."
+		}
+	],
+	"testSpecs": []
+}

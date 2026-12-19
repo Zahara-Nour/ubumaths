@@ -1,6 +1,6 @@
 /**
  * Les approximations du bloc ```loi (chantier lois-post-bac, PR L1d ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 4, § 6d, Q-L1-5 (a)) :
  * `approximation: N`, `approximation: P` (paramètres choisis : même espérance,
  * même variance), `approximation: N(0 ; 1)` (paramètres écrits),
  * `approximation: Z ~ N(0 ; 1)` (une loi de l'élève) ; chaque probabilité

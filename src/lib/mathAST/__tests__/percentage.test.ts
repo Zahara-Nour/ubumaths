@@ -13,8 +13,13 @@ import { evaluate, substitute } from '../eval';
 import { computeDomain } from '../domain/compute';
 import { areEquivalent } from '../equivalence';
 import { tidy } from '../tidy';
-import { simplify } from '../simplify';
+import { rewrite } from '../pedagogical-simplify/pipeline';
+import type { MathNode } from '../types';
 import { mapNode } from '../transforms';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const twenty = MathAST.percentage(MathAST.number('20'));
 
@@ -107,8 +112,8 @@ describe('pourcentage — transformations', () => {
 		expect(tidy(twenty)).toEqual(twenty);
 	});
 
-	it('simplify laisse un pourcentage tel quel', () => {
-		expect(simplify(twenty).result).toEqual(twenty);
+	it('la forme montrée (`auto`) laisse un pourcentage tel quel', () => {
+		expect(shown(twenty)).toEqual(twenty);
 	});
 
 	it('mapNode descend dans l’opérande', () => {

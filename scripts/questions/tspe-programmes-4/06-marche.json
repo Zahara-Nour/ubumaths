@@ -44,5 +44,8 @@
 			},
 			"hint": "Le pion peut sortir d'un côté comme de l'autre."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

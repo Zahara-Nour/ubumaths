@@ -1,0 +1,180 @@
+{
+	"id": "607ad9c5-049e-402e-ad26-4dc2a8c05c31",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > multiplication",
+		"point": "6-120"
+	},
+	"title": "Méthode : choisir l'opération dans un problème de produit de décimaux",
+	"description": "Choix de l'opération : prix au kilogramme × masse, aire d'un rectangle, prix au litre × volume inférieur à 1 L (pièges : +, −, ÷, périmètre)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le kilogramme de pommes coûte $3.2~\\text{€}$. Léa achète $1.5~\\text{kg}$ de pommes. Pour trouver le prix qu'elle paie, que calcule-t-on ?\n\n```choix\n- $3.2\\times1.5$\n- $3.2+1.5$\n- $3.2\\div1.5$\n- $3.2-1.5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec des entiers : $2~\\text{kg}$ à $3~\\text{€}$ le kilogramme coûtent $3\\times2$.",
+					"C'est la même opération avec des décimaux : on calcule $\\textcolor{{{color:primary.0}}}{3.2\\times1.5}$."
+				]
+			},
+			"hint": "Que ferais-tu avec des nombres entiers : $3~\\text{€}$ le kilogramme, $2~\\text{kg}$ ?"
+		},
+		{
+			"statement": "Un tapis rectangulaire mesure $2.4~\\text{m}$ sur $1.6~\\text{m}$. Pour trouver son aire, que calcule-t-on ?\n\n```choix\n- $2.4\\times1.6$\n- $2.4+1.6$\n- $2\\times(2.4+1.6)$\n- $2.4\\div1.6$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un rectangle est le produit de sa longueur par sa largeur, même quand elles sont décimales : $\\textcolor{{{color:primary.0}}}{2.4\\times1.6}$.",
+					"$2\\times(2.4+1.6)$ est son **périmètre**, pas son aire."
+				]
+			},
+			"hint": "L'aire d'un rectangle de $3~\\text{m}$ sur $2~\\text{m}$ est $3\\times2$."
+		},
+		{
+			"statement": "Le jus d'orange coûte $2.5~\\text{€}$ le litre. Inès en achète $0.8~\\text{L}$. Pour trouver le prix qu'elle paie, que calcule-t-on ?\n\n```choix\n- $2.5\\times0.8$\n- $2.5\\div0.8$, car elle achète moins d'un litre\n- $2.5-0.8$\n- $2.5+0.8$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec des entiers : $3~\\text{L}$ à $2~\\text{€}$ le litre coûtent $2\\times3$. On garde la même opération : $\\textcolor{{{color:primary.0}}}{2.5\\times0.8}$.",
+					"Le résultat sera plus petit que $2.5$, parce qu'on multiplie par un nombre plus petit que $1$ : multiplier n'agrandit pas toujours."
+				]
+			},
+			"hint": "Que ferais-tu pour $3~\\text{L}$ à $2~\\text{€}$ le litre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "prix × masse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "longueur × largeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "prix × volume < 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

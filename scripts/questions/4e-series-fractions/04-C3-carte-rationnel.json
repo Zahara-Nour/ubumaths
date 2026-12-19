@@ -1,0 +1,33 @@
+{
+	"id": "75e98bc6-8964-405f-afce-7be331e31b21",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "4-006"
+	},
+	"title": "Carte : nombre rationnel et opposé",
+	"description": "Carte de cours : nombre rationnel (quotient de deux entiers relatifs, b × a/b = a), entiers et décimaux rationnels, 1/3 ; opposé d'un rationnel et place du signe",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un nombre rationnel ? Comment écrit-on son opposé ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **nombre rationnel** est le quotient de deux entiers relatifs : $\\dfrac{a}{b}$, avec $b \\neq 0$. C'est le nombre qui, multiplié par $b$, donne $a$ : $7 \\times \\dfrac{3}{7} = 3$.",
+					"Les entiers et les décimaux sont des rationnels : $-6 = \\dfrac{-6}{1}$, $0,7 = \\dfrac{7}{10}$. Mais $\\dfrac{1}{3} = 0,333\\ldots$ n'est ni un entier, ni un décimal.",
+					"**Opposé** : $-\\dfrac{a}{b} = \\dfrac{-a}{b} = \\dfrac{a}{-b}$, et $\\dfrac{-a}{-b} = \\dfrac{a}{b}$ (règle des signes du quotient)."
+				]
+			},
+			"hint": "Pense à $\\dfrac{3}{7}$ : quel lien avec $7$ et $3$ ?"
+		}
+	],
+	"testSpecs": []
+}

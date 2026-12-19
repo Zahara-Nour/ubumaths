@@ -1,0 +1,87 @@
+{
+	"id": "40b6689d-7a38-4913-b51f-d083390d80c8",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Méthode : choisir l'ouverture du compas pour un diamètre donné",
+	"description": "Choix de la démarche : ouverture du compas = rayon = diamètre ÷ 2 (diamètre tiré ; pièges : le diamètre, le double, un demi-cercle)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tracer un cercle de diamètre ${{d}}~\\unit{cm}$, de combien faut-il ouvrir le compas ?\n\n```choix\n- ${{eval:d/2;d}}~\\unit{cm}$, la moitié du diamètre\n- ${{d}}~\\unit{cm}$, le diamètre\n- ${{eval:2*d}}~\\unit{cm}$, le double du diamètre\n- ${{d}}~\\unit{cm}$, puis on ne trace que la moitié du cercle\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écartement du compas est le **rayon** : la distance entre la pointe (le centre) et la mine (un point du cercle).",
+					"Le rayon est la moitié du diamètre : ${{d}}\\div2=\\textcolor{{{color:primary.0}}}{{{eval:d/2;d}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "La pointe du compas est au centre, la mine sur le cercle : quelle longueur sépare les deux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la moitié du diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le double",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : demi-cercle",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

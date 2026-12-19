@@ -37,7 +37,10 @@ vi.mock('@supabase/supabase-js', () => ({
 // Import after mocks are set up
 import {
 	checkLoginRateLimitByIP,
+	LOGIN_IP_LIMIT,
+	SIGNUP_IP_LIMIT,
 	checkLoginRateLimitByEmail,
+	clearLoginRateLimitByEmail,
 	checkSignupRateLimitByIP,
 	checkSignupRateLimitByEmail,
 	checkOAuthRateLimitByIP,
@@ -134,6 +137,26 @@ function createMockSupabase() {
 	};
 
 	const mockSupabase = {
+		// Seul usage : `from('rate_limits').delete().eq('key', k).select('key')`
+		// (remise à zéro du compteur par adresse après une connexion réussie).
+		from: (table: string) => {
+			if (table !== 'rate_limits') throw new Error(`Unexpected table: ${table}`);
+			return {
+				delete: () => ({
+					eq: (column: string, value: string) => ({
+						select: () => {
+							if (rpcFailure === 'throw') return Promise.reject(new Error('panne simulée'));
+							if (rpcFailure === 'error') {
+								return Promise.resolve({ data: null, error: { message: 'panne simulée' } });
+							}
+							if (column !== 'key') throw new Error(`Unexpected column: ${column}`);
+							const existed = rateLimits.delete(value);
+							return Promise.resolve({ data: existed ? [{ key: value }] : [], error: null });
+						}
+					})
+				})
+			};
+		},
 		rpc: (fn: string, args: Args) => {
 			if (fn !== 'check_and_increment_rate_limit') {
 				throw new Error(`Unexpected RPC: ${fn}`);
@@ -202,13 +225,13 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should track multiple attempts within window', async () => {
 			const testIP = '192.168.1.101';
 
-			// Attempts 1-5 should be allowed
-			for (let i = 1; i <= 5; i++) {
+			// Attempts 1-LOGIN_IP_LIMIT should be allowed
+			for (let i = 1; i <= LOGIN_IP_LIMIT; i++) {
 				const result = await checkLoginRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
 
-			// 6th attempt should be blocked
+			// Next attempt should be blocked
 			const blocked = await checkLoginRateLimitByIP(testIP);
 			expect(blocked.allowed).toBe(false);
 			expect(blocked.message).toContain('Trop de tentatives');
@@ -218,8 +241,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should block after exceeding limit', async () => {
 			const testIP = '192.168.1.102';
 
-			// Exceed limit (5 allowed + 1 blocked)
-			for (let i = 0; i < 6; i++) {
+			// Exceed limit (LOGIN_IP_LIMIT allowed + 1 blocked)
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -228,6 +251,15 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result.allowed).toBe(false);
 			expect(result.message).toBeDefined();
 			expect(result.message).toContain('Trop de tentatives');
+		});
+
+		it('lets a whole class log in from one school network', async () => {
+			// 2026-12-11 : la 6e connexion d'une classe bloquait le prof devant ses élèves.
+			const schoolIP = '192.168.1.104';
+			for (let i = 1; i <= 60; i++) {
+				const result = await checkLoginRateLimitByIP(schoolIP);
+				expect(result.allowed).toBe(true);
+			}
 		});
 
 		it('should handle missing IP gracefully', async () => {
@@ -239,7 +271,7 @@ describe('Rate Limiter (Database-backed)', () => {
 			const testIP = '192.168.1.103';
 
 			// Exceed limit
-			for (let i = 0; i < 6; i++) {
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -320,6 +352,58 @@ describe('Rate Limiter (Database-backed)', () => {
 		});
 	});
 
+	describe('Connexion réussie : le compteur par adresse repart de zéro', () => {
+		// 2026-12-11 : des élèves qui se connectaient sans se tromper étaient bloqués au 4e
+		// essai en 15 min. Seuls les échecs consécutifs doivent compter.
+		it('un élève qui se connecte souvent sans se tromper n’est jamais bloqué', async () => {
+			const email = 'eleve.assidu@exemple.fr';
+			for (let i = 0; i < 10; i++) {
+				const result = await checkLoginRateLimitByEmail(email);
+				expect(result.allowed).toBe(true);
+				await clearLoginRateLimitByEmail(email);
+			}
+		});
+
+		it('remet à zéro le compteur de l’adresse normalisée', async () => {
+			const email = 'eleve.distrait@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+
+			await clearLoginRateLimitByEmail('  Eleve.Distrait@Exemple.fr ');
+
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(true);
+		});
+
+		it('trois échecs de suite bloquent toujours', async () => {
+			const email = 'cible@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+		});
+
+		it('ne touche ni le compteur par IP ni celui d’une autre adresse', async () => {
+			const ip = '192.168.1.105';
+			await checkLoginRateLimitByIP(ip);
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail('autre@exemple.fr');
+
+			await clearLoginRateLimitByEmail('eleve@exemple.fr');
+
+			expect(rateLimits.get(`ratelimit:login:ip:${ip}`)?.count).toBe(1);
+			expect(rateLimits.get('ratelimit:login:email:autre@exemple.fr')?.count).toBe(3);
+		});
+
+		it.each(['error', 'throw'] as const)(
+			'base en panne (%s) : ne lève pas, la connexion déjà réussie n’échoue pas',
+			async (mode) => {
+				rpcFailure = mode;
+				await expect(clearLoginRateLimitByEmail('eleve@exemple.fr')).resolves.toBeUndefined();
+			}
+		);
+
+		it('adresse vide : ne fait rien', async () => {
+			await expect(clearLoginRateLimitByEmail('')).resolves.toBeUndefined();
+		});
+	});
+
 	describe('Signup Rate Limiting by IP', () => {
 		it('should allow first signup attempt', async () => {
 			const testIP = '192.168.1.200';
@@ -327,11 +411,11 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result.allowed).toBe(true);
 		});
 
-		it('should block after 40 attempts (class-sized burst from one shared school IP)', async () => {
+		it('should block after SIGNUP_IP_LIMIT attempts (class-sized burst from one shared school IP)', async () => {
 			const testIP = '192.168.1.201';
 
-			// Attempts 1-40 should be allowed
-			for (let i = 1; i <= 40; i++) {
+			// Attempts 1-SIGNUP_IP_LIMIT should be allowed
+			for (let i = 1; i <= SIGNUP_IP_LIMIT; i++) {
 				const result = await checkSignupRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
@@ -346,8 +430,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should have 1 hour block duration (not 30 minutes)', async () => {
 			const testIP = '192.168.1.202';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
@@ -454,7 +538,7 @@ describe('Rate Limiter (Database-backed)', () => {
 			const testIP = '192.168.1.800';
 
 			// Exceed limit
-			for (let i = 0; i < 6; i++) {
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -466,8 +550,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should return French error messages for signup', async () => {
 			const testIP = '192.168.1.900';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
@@ -1192,31 +1276,33 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result1.allowed).toBe(true);
 
 			// Subsequent requests should use UPDATE
-			for (let i = 0; i < 4; i++) {
+			for (let i = 1; i < LOGIN_IP_LIMIT; i++) {
 				const result = await checkLoginRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
 
-			// 6th request should be blocked
+			// Next request should be blocked
 			const blocked = await checkLoginRateLimitByIP(testIP);
 			expect(blocked.allowed).toBe(false);
 
-			// Final count should be exactly 5 (not higher due to race conditions)
+			// Final count should be exactly the limit (not higher due to race conditions)
 			const entry = rateLimits.get(`ratelimit:login:ip:${testIP}`);
 			expect(entry).toBeDefined();
-			expect(entry?.count).toBe(5);
+			expect(entry?.count).toBe(LOGIN_IP_LIMIT);
 		});
 
 		it('should never exceed maxAttempts even with concurrent requests', async () => {
 			const testIP = '192.168.1.1000';
 
 			// Send many concurrent requests
-			await Promise.all(Array.from({ length: 50 }, () => checkLoginRateLimitByIP(testIP)));
+			await Promise.all(
+				Array.from({ length: LOGIN_IP_LIMIT * 2 }, () => checkLoginRateLimitByIP(testIP))
+			);
 
-			// CRITICAL: Final count must never exceed maxAttempts (5)
+			// CRITICAL: Final count must never exceed maxAttempts (LOGIN_IP_LIMIT)
 			// This verifies the atomic UPDATE's .lt(maxAttempts) condition works
 			const entry = rateLimits.get(`ratelimit:login:ip:${testIP}`);
-			expect(entry?.count).toBeLessThanOrEqual(5);
+			expect(entry?.count).toBeLessThanOrEqual(LOGIN_IP_LIMIT);
 		});
 
 		it('should isolate rate limits per key (different IPs)', async () => {
@@ -1224,13 +1310,17 @@ describe('Rate Limiter (Database-backed)', () => {
 
 			// Each IP sends concurrent requests
 			await Promise.all(
-				ips.map((ip) => Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(ip))))
+				ips.map((ip) =>
+					Promise.all(
+						Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(ip))
+					)
+				)
 			);
 
 			// Verify each IP's count doesn't exceed limit
 			for (const ip of ips) {
 				const entry = rateLimits.get(`ratelimit:login:ip:${ip}`);
-				expect(entry?.count).toBeLessThanOrEqual(5);
+				expect(entry?.count).toBeLessThanOrEqual(LOGIN_IP_LIMIT);
 			}
 		});
 
@@ -1267,8 +1357,12 @@ describe('Rate Limiter (Database-backed)', () => {
 
 			// Run multiple operations concurrently
 			await Promise.all([
-				Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(testIP1))),
-				Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(testIP2))),
+				Promise.all(
+					Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(testIP1))
+				),
+				Promise.all(
+					Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(testIP2))
+				),
 				Promise.all(Array.from({ length: 6 }, () => checkLoginRateLimitByEmail(testEmail1))),
 				Promise.all(
 					Array.from({ length: 15 }, () => checkNotificationCreateRateLimit(userId1, 'teacher'))
@@ -1276,8 +1370,12 @@ describe('Rate Limiter (Database-backed)', () => {
 			]);
 
 			// Verify each key's count doesn't exceed its limit
-			expect(rateLimits.get(`ratelimit:login:ip:${testIP1}`)?.count).toBeLessThanOrEqual(5);
-			expect(rateLimits.get(`ratelimit:login:ip:${testIP2}`)?.count).toBeLessThanOrEqual(5);
+			expect(rateLimits.get(`ratelimit:login:ip:${testIP1}`)?.count).toBeLessThanOrEqual(
+				LOGIN_IP_LIMIT
+			);
+			expect(rateLimits.get(`ratelimit:login:ip:${testIP2}`)?.count).toBeLessThanOrEqual(
+				LOGIN_IP_LIMIT
+			);
 			expect(rateLimits.get(`ratelimit:login:email:${testEmail1}`)?.count).toBeLessThanOrEqual(3);
 			expect(rateLimits.get(`notification_create:${userId1}`)?.count).toBeLessThanOrEqual(10);
 		});

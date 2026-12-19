@@ -75,5 +75,8 @@
 			},
 			"hint": "Calcule d'abord le prix après la remise, range-le dans une variable, puis ajoute les frais."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

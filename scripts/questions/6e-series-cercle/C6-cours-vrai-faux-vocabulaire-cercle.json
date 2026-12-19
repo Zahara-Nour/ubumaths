@@ -1,0 +1,124 @@
+{
+	"id": "d0bedad1-4f1d-4674-9ece-d878ee61c348",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Cours : vrai ou faux sur le vocabulaire du cercle",
+	"description": "Vrai ou faux : un diamètre est une corde, une corde ne passe pas forcément par le centre, le rayon est la moitié du diamètre",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un diamètre d'un cercle est aussi une corde de ce cercle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une corde joint deux points du cercle. Un diamètre joint deux points du cercle en passant par le centre : c'est une corde particulière."
+				]
+			},
+			"hint": "Une corde joint deux points du cercle ; un diamètre passe en plus par le centre."
+		},
+		{
+			"statement": "Une corde d'un cercle passe toujours par son centre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une corde joint deux points du cercle, n'importe lesquels : elle ne passe pas forcément par le centre.",
+					"Les cordes qui passent par le centre sont les diamètres."
+				]
+			},
+			"hint": "Une corde joint deux points du cercle ; un diamètre passe en plus par le centre."
+		},
+		{
+			"statement": "Le rayon d'un cercle est la moitié de son diamètre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un diamètre est formé de deux rayons mis bout à bout : $\\text{diamètre}=2\\times\\text{rayon}$, donc le rayon est la moitié du diamètre."
+				]
+			},
+			"hint": "Un diamètre passe par le centre : de combien de rayons est-il fait ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,97 @@
+{
+	"id": "84885d6f-ee4c-43c0-91e7-a5ce78d05ec4",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Méthode : cosinus et sinus d'un angle associé",
+	"description": "Étapes à ranger : placer le point, repérer le réel remarquable et la symétrie, lire les signes, conclure (−2π/3, 3π/4).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\cos\\left(-\\dfrac{2\\pi}{3}\\right)$ et $\\sin\\left(-\\dfrac{2\\pi}{3}\\right)$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer le point $M$ associé à $-\\dfrac{2\\pi}{3}$ : un tiers de tour dans le sens indirect\n- Repérer $-\\dfrac{2\\pi}{3}=-\\pi+\\dfrac{\\pi}{3}$ : $M$ est le symétrique par rapport à $O$ du point associé à $\\dfrac{\\pi}{3}$\n- Lire les signes : $M$ est en bas à gauche, cosinus et sinus sont négatifs\n- Conclure : $\\cos\\left(-\\dfrac{2\\pi}{3}\\right)=-\\dfrac{1}{2}$ et $\\sin\\left(-\\dfrac{2\\pi}{3}\\right)=-\\dfrac{\\sqrt{3}}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place le point, on le relie à un point remarquable par une symétrie, on lit les signes, puis on conclut avec les valeurs de $\\dfrac{\\pi}{3}$."
+				]
+			},
+			"hint": "Commence par situer le point sur le cercle."
+		},
+		{
+			"statement": "On veut calculer $\\cos\\left(\\dfrac{3\\pi}{4}\\right)$ et $\\sin\\left(\\dfrac{3\\pi}{4}\\right)$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer le point $M$ associé à $\\dfrac{3\\pi}{4}$ : trois quarts de demi-tour dans le sens direct\n- Repérer $\\dfrac{3\\pi}{4}=\\pi-\\dfrac{\\pi}{4}$ : $M$ est le symétrique par rapport à l'axe des ordonnées du point associé à $\\dfrac{\\pi}{4}$\n- Lire les signes : $M$ est en haut à gauche, le cosinus est négatif, le sinus positif\n- Conclure : $\\cos\\left(\\dfrac{3\\pi}{4}\\right)=-\\dfrac{\\sqrt{2}}{2}$ et $\\sin\\left(\\dfrac{3\\pi}{4}\\right)=\\dfrac{\\sqrt{2}}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place le point, on le relie à un point remarquable par une symétrie, on lit les signes, puis on conclut avec les valeurs de $\\dfrac{\\pi}{4}$."
+				]
+			},
+			"hint": "Commence par situer le point sur le cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

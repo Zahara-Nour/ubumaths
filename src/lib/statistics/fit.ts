@@ -1,9 +1,9 @@
 /**
  * Statistiques — ajustement affine de deux séries
  *
- * **La** source de l'ajustement : l'atelier (vue Données) et le moteur
- * (`.linreg` / `.ajustement`) l'appellent. Déplacé de `atelier/stats.ts`
- * (chantier outils statistiques, lot 1).
+ * L'ajustement de la vue Données de l'atelier. Le moteur (`.linreg` /
+ * `.ajustement`) passe, lui, par `bivariateFit` (`statistics/bivariate.ts`).
+ * Déplacé de `atelier/stats.ts` (chantier outils statistiques, lot 1).
  *
  * ⚠️ Aucun import `#lib` : voir `statistics/describe`.
  *

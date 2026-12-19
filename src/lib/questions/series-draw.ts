@@ -161,14 +161,14 @@ export function questionFingerprints(
 	return { display, values };
 }
 
-function isSeen(fingerprints: QuestionFingerprints, seen: SeenQuestions): boolean {
+export function isSeen(fingerprints: QuestionFingerprints, seen: SeenQuestions): boolean {
 	return (
 		seen.display.has(fingerprints.display) ||
 		(fingerprints.values !== undefined && seen.values.has(fingerprints.values))
 	);
 }
 
-function remember(fingerprints: QuestionFingerprints, seen: SeenQuestions): void {
+export function remember(fingerprints: QuestionFingerprints, seen: SeenQuestions): void {
 	seen.display.add(fingerprints.display);
 	if (fingerprints.values !== undefined) seen.values.add(fingerprints.values);
 }
@@ -183,7 +183,7 @@ function nextSeed(random: RandomSource): number {
 }
 
 /** Prochaine graine de la suite qui mène à cette variation ; aucune → `undefined` */
-function seedForVariation(
+export function seedForVariation(
 	template: QuestionTemplate,
 	variationIndex: number,
 	random: RandomSource

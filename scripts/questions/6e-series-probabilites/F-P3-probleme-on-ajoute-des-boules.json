@@ -1,0 +1,125 @@
+{
+	"id": "174b0da9-c305-473d-84fe-668ed125f900",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Problème : on ajoute des boules",
+	"description": "Probabilité après un ajout de boules (erreurs prévues : total oublié, ancienne probabilité, rouges oubliées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un sac contient ${{r}}$ boules rouges et ${{b}}$ boules bleues, pareilles au toucher. Léa ajoute ${{k}}$ boules rouges dans le sac, puis tire une boule au hasard.\n\nQuelle est la probabilité qu'elle tire une boule rouge ? $?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:r+k}}}{{{eval:r+b+k}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{eval:r+k}}}{{{eval:r+b}}}",
+							"message": "Tu as ajouté les boules aux rouges, mais pas au total : le sac contient aussi ces boules.",
+							"label": "ajoutées aux rouges seulement"
+						},
+						{
+							"answer": "\\dfrac{{{r}}}{{{eval:r+b}}}",
+							"message": "C'est la probabilité **avant** d'ajouter les boules.",
+							"label": "ancienne probabilité"
+						},
+						{
+							"answer": "\\dfrac{{{r}}}{{{eval:r+b+k}}}",
+							"message": "Les boules ajoutées sont rouges : ajoute-les aussi au nombre de boules rouges.",
+							"label": "ajoutées au total seulement"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après l'ajout, il y a ${{r}} + {{k}} = {{eval:r+k}}$ boules rouges et ${{eval:r+k}} + {{b}} = {{eval:r+b+k}}$ boules en tout.",
+					"Toutes ont autant de chances : la probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:r+k}}}{{{eval:r+b+k}}}}$."
+				]
+			},
+			"hint": "Compte les boules du sac **après** l'ajout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : \\dfrac{5}{10}",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{5}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté les boules aux rouges, mais pas au total : le sac contient aussi ces boules.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les boules aux rouges, mais pas au total : le sac contient aussi ces boules."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est la probabilité **avant** d'ajouter les boules.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité **avant** d'ajouter les boules."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Les boules ajoutées sont rouges : ajoute-les aussi au nombre de boules rouges.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les boules ajoutées sont rouges : ajoute-les aussi au nombre de boules rouges."
+			}
+		}
+	]
+}

@@ -1,0 +1,127 @@
+{
+	"id": "df5b75e6-c526-4ea4-b32b-cd1624d288ac",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : numération > écritures",
+		"point": "6-103"
+	},
+	"title": "Méthode : une classe vide dans l'écriture d'un grand nombre",
+	"description": "Choix de la démarche : écrire une classe vide (mille, millions) avec trois zéros dans un grand nombre (pièges : la sauter, un ou deux zéros)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire en chiffres « trois milliards quarante millions », que faire de la classe des mille, qui est vide ?\n\n```choix\n- L'écrire avec trois zéros : $000$\n- La sauter\n- L'écrire avec un seul zéro : $0$\n- L'écrire avec deux zéros : $00$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les classes s'écrivent sur trois chiffres, même vides.",
+					"Milliards : $3$ ; millions : $040$ ; mille : $\\textcolor{{{color:primary.0}}}{000}$ ; unités : $000$. Le nombre s'écrit $3\\,040\\,000\\,000$."
+				]
+			},
+			"hint": "Chaque classe (milliards, millions, mille, unités) s'écrit avec trois chiffres."
+		},
+		{
+			"statement": "Pour écrire en chiffres « cinq milliards deux cent mille », que faire de la classe des millions, qui est vide ?\n\n```choix\n- L'écrire avec trois zéros : $000$\n- La sauter\n- L'écrire avec un seul zéro : $0$\n- L'écrire avec deux zéros : $00$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Toutes les classes s'écrivent sur trois chiffres, même vides.",
+					"Milliards : $5$ ; millions : $\\textcolor{{{color:primary.0}}}{000}$ ; mille : $200$ ; unités : $000$. Le nombre s'écrit $5\\,000\\,200\\,000$."
+				]
+			},
+			"hint": "Chaque classe (milliards, millions, mille, unités) s'écrit avec trois chiffres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "trois zéros",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sauter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un zéro",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux zéros",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois zéros",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sauter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un zéro",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux zéros",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -192,6 +192,7 @@ describe('Operation — saisie (case d’une question)', () => {
 		isCorrect: boolean | null;
 		disabled: boolean;
 		onChange: (value: string) => void;
+		onIncomplete?: (incomplete: boolean) => void;
 		onSubmit?: () => void;
 	};
 
@@ -230,6 +231,24 @@ describe('Operation — saisie (case d’une question)', () => {
 		await userEvent.keyboard('8');
 		expect(document.activeElement).toBe(cells()[0]);
 		expect(changes.at(-1)).toBe('82');
+	});
+
+	it('E113 — grille commencée à trou : valeur vide, dite incomplète ; complétée, plus', async () => {
+		const incomplete: boolean[] = [];
+		const { cells, changes } = await renderAnswer(['calcul: 45 + 37'], {
+			onIncomplete: (value: boolean) => incomplete.push(value)
+		});
+		await userEvent.click(cells()[2]);
+		await userEvent.keyboard('2');
+		expect(incomplete.at(-1)).toBe(false);
+		await userEvent.click(cells()[0]);
+		await userEvent.keyboard('1');
+		expect(changes.at(-1)).toBe('');
+		expect(incomplete.at(-1)).toBe(true);
+		await userEvent.click(cells()[1]);
+		await userEvent.keyboard('8');
+		expect(changes.at(-1)).toBe('182');
+		expect(incomplete.at(-1)).toBe(false);
 	});
 
 	it('corriger une case pleine, curseur avant le chiffre : le nouveau chiffre remplace (revue #1726)', async () => {
@@ -308,6 +327,26 @@ describe('Operation — saisie (case d’une question)', () => {
 		await userEvent.keyboard('1');
 		const bottomRow = [...screen.container.querySelectorAll('.operation-retenue')];
 		expect(bottomRow.map((e) => e.textContent)).toEqual(['1']);
+	});
+
+	it('compensation : la case du 1 est contre le chiffre du haut, pas au-dessus comme une retenue', async () => {
+		const { helpers } = await renderAnswer(['calcul: 52 - 37']);
+		const square = helpers()[0].closest('.operation-carreau')!;
+		expect(square.classList.contains('operation-dessus')).toBe(false);
+		expect(text(square as HTMLElement)).toBe('2');
+	});
+
+	it('cases: termes : les nombres seuls, aucune case même avec une réponse, rien au-dessus', async () => {
+		const screen = await render(Operation, {
+			target: mainElement(),
+			props: {
+				node: node('calcul: 1245 + 87', 'cases: termes', 'alignement: gauche'),
+				answer: { value: '', isCorrect: null, disabled: false, onChange: () => {} }
+			}
+		});
+		expect(screen.container.querySelectorAll('input')).toHaveLength(0);
+		expect(screen.container.querySelectorAll('.operation-dessus')).toHaveLength(0);
+		expect(text(screen.container.querySelector('.operation-grille')!)).toBe('1245+87');
 	});
 
 	it('retenues : jamais envoyées au juge (comportement 6)', async () => {

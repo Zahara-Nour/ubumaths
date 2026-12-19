@@ -1,0 +1,160 @@
+{
+	"id": "56a8a031-4d22-41fa-a156-1962f2c7e903",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Cours : vrai ou faux sur les épreuves indépendantes (3e)",
+	"description": "Vrai ou faux : deux dés indépendants, tirages avec et sans remise, une simulation donne une fréquence",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance deux dés. Le nombre obtenu avec le premier ne change rien aux chances du second.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un dé n'a pas de mémoire et ne « voit » pas l'autre : les deux lancers sont des épreuves **indépendantes**."
+				]
+			},
+			"hint": "Deux épreuves sont indépendantes quand le résultat de la première ne change rien à la seconde."
+		},
+		{
+			"statement": "On tire une boule dans une urne, on la **remet**, puis on en tire une seconde. Les deux tirages sont indépendants.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La boule est remise : l'urne est la même au second tirage.",
+					"Le premier tirage ne change pas les chances du second : ils sont indépendants."
+				]
+			},
+			"hint": "Deux épreuves sont indépendantes quand le résultat de la première ne change rien à la seconde."
+		},
+		{
+			"statement": "On tire une boule dans une urne, on ne la remet **pas**, puis on en tire une seconde. Les deux tirages sont indépendants.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sans remise, l'urne a changé : elle a une boule de moins, de la couleur tirée.",
+					"Les chances du second tirage dépendent du premier : ils ne sont pas indépendants."
+				]
+			},
+			"hint": "Deux épreuves sont indépendantes quand le résultat de la première ne change rien à la seconde."
+		},
+		{
+			"statement": "Une simulation de $1\\,000$ lancers de deux dés donne la probabilité exacte d'obtenir un double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une simulation donne une **fréquence**, qui fluctue d'une simulation à l'autre.",
+					"Elle est proche de la probabilité $\\dfrac{6}{36}=\\dfrac{1}{6}$, sans lui être forcément égale."
+				]
+			},
+			"hint": "Deux épreuves sont indépendantes quand le résultat de la première ne change rien à la seconde."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

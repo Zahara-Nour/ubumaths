@@ -1,0 +1,95 @@
+{
+	"id": "7c812cf4-8fb5-43bf-8676-d228944350ec",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > conversions",
+		"point": "6-159"
+	},
+	"title": "Méthode : écrire une durée en heures décimales",
+	"description": "Choix du calcul : a h m min → a + m ÷ 60 (pièges : a,m ; ÷ 100 ; 60 ÷ m)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{a}}~\\unit{h}~{{m}}~\\unit{min}$ en heures, avec un nombre décimal, quel calcul fait-on ?\n\n```choix\n- ${{a}} + {{m}} \\div 60$\n- On écrit ${{a}}{,}{{m}}$\n- ${{a}} + {{m}} \\div 100$\n- ${{a}} + 60 \\div {{m}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "6|12|15|18|24|36|42|45|48|54"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}~\\unit{min}$, c'est ${{m}}$ soixantièmes d'heure : ${{m}} \\div 60$.",
+					"${{a}}~\\unit{h}~{{m}}~\\unit{min} = {{a}} + {{m}} \\div 60 = \\textcolor{{{color:primary.0}}}{{{eval:a+m/60;d}}}~\\unit{h}$."
+				]
+			},
+			"hint": "Quelle part d'une heure font ${{m}}~\\unit{min}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a + m ÷ 60",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"m": "45"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a,m",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"m": "45"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + m ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"m": "45"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + 60 ÷ m",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"m": "45"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -1,0 +1,376 @@
+{
+	"migration": "supabase/migrations/20261211134700_questions_1spe_series_derivation_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "260d3a28-0bb9-4ac5-873b-da025d588d32",
+			"title": "Cours : le taux de variation entre deux réels",
+			"fichier": "A1-cours-taux-de-variation.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-259"]
+		},
+		{
+			"id": "e581889f-68be-4149-8234-1e0820a1054d",
+			"title": "Cours : taux de variation et pente d'une sécante",
+			"fichier": "A2-cours-taux-et-secante.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-388"]
+		},
+		{
+			"id": "80cd9d53-dabf-42f2-b2dc-f599e4b5aa6b",
+			"title": "Cours : taux de variation entre a et a + h",
+			"fichier": "A3-carte-taux-entre-a-et-a-plus-h.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-259"]
+		},
+		{
+			"id": "2c2a22a9-0fa3-4c1c-ae2f-3d88a589d1ea",
+			"title": "Cours : le nombre dérivé, limite du taux de variation",
+			"fichier": "B1-cours-nombre-derive-limite-du-taux.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-260"]
+		},
+		{
+			"id": "979834ed-76a1-4569-88d9-0d5e90d7d8f7",
+			"title": "Cours : définition du nombre dérivé",
+			"fichier": "B2-carte-definition-nombre-derive.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-260"]
+		},
+		{
+			"id": "d90214d4-6691-4e88-ab86-191ab6f59842",
+			"title": "Cours : nombre dérivé et pente de la tangente",
+			"fichier": "B3-cours-nombre-derive-et-tangente.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-261"]
+		},
+		{
+			"id": "5a8881d1-fa86-4a44-98ae-5a6ab1b95692",
+			"title": "Cours : vitesse moyenne, vitesse instantanée, dy/dx",
+			"fichier": "B4-cours-vitesse-moyenne-et-instantanee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "4b37bb0c-e714-4c53-9f07-e18eec980fde",
+			"title": "Méthode : calculer un nombre dérivé par la définition",
+			"fichier": "C1-methode-nombre-derive-par-la-definition.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-260"]
+		},
+		{
+			"id": "3d6820c8-8ede-4652-ba0d-0c3f2cca515e",
+			"title": "Méthode : que lire pour trouver f′(a) sur un graphique ?",
+			"fichier": "C2-methode-lire-un-nombre-derive.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-270"]
+		},
+		{
+			"id": "3adc9a3f-884d-4187-8ddf-9e206058f84b",
+			"title": "Méthode : taux de variation ou nombre dérivé ?",
+			"fichier": "C3-methode-taux-ou-nombre-derive.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "4d09d748-8385-4ac2-b28f-0229effdd1cf",
+			"title": "Interpréter un nombre dérivé : coût marginal, vitesse d'évolution",
+			"fichier": "D1-interpreter-cout-marginal.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+			"title": "Lire une vitesse instantanée sur la courbe des distances",
+			"fichier": "D2-vitesse-instantanee-sur-un-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "80e1e017-2373-45e0-a9b6-91008535b31a",
+			"title": "Cours : définie en a, dérivable en a ?",
+			"fichier": "E1-cours-definie-et-derivable.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "dérivabilité en un point",
+			"points": ["1SPE-267"]
+		},
+		{
+			"id": "8784b67b-10c0-42e7-95b3-bcebdcab8208",
+			"title": "Cours : équation de la tangente en a",
+			"fichier": "F1-carte-equation-de-la-tangente.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-389"]
+		},
+		{
+			"id": "aeac93b8-bc1b-4628-9817-71202407460e",
+			"title": "Méthode : que calculer pour l'équation d'une tangente ?",
+			"fichier": "G1-methode-tangente-que-calculer.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "38eb8fa0-a83e-4937-9dd5-820791653921",
+			"title": "Méthode : les étapes de l'équation d'une tangente",
+			"fichier": "G2-methode-tangente-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "6b218346-5b53-4b6b-90be-3842c33df06b",
+			"title": "Méthode : tracer une tangente connaissant f′(a)",
+			"fichier": "G3-methode-tracer-une-tangente.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-271"]
+		},
+		{
+			"id": "4a51449b-3ebc-42ef-9c61-6d817be6c06b",
+			"title": "Méthode : tangente parallèle à une droite donnée",
+			"fichier": "G4-methode-tangente-parallele.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "0ae13fa4-0ebc-4c9d-97d4-cab0a0075278",
+			"title": "Cours : approcher f(a + h) par la tangente",
+			"fichier": "H1-cours-approximation-affine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "approximation affine",
+			"points": ["1SPE-390"]
+		},
+		{
+			"id": "9f07bee9-4a01-4cd8-b79b-de92c422976c",
+			"title": "Cours : fonction affine tangente",
+			"fichier": "H2-carte-approximation-affine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "approximation affine",
+			"points": ["1SPE-262"]
+		},
+		{
+			"id": "c9ef23bd-f28d-4e86-82ff-2d7b483edeaf",
+			"title": "Cours : dérivée de x puissance n, n entier relatif",
+			"fichier": "I1-cours-derivee-de-x-puissance-n.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions dérivées",
+			"points": ["1SPE-266"]
+		},
+		{
+			"id": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+			"title": "Cours : tableau des dérivées usuelles",
+			"fichier": "I2-carte-derivees-usuelles.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions dérivées",
+			"points": ["1SPE-263"]
+		},
+		{
+			"id": "ec941bf5-fb23-44c3-bbdc-c33abe02fa8d",
+			"title": "Dériver k/xⁿ en l'écrivant kx⁻ⁿ",
+			"fichier": "J1-deriver-un-sur-x-puissance-n.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions dérivées",
+			"points": ["1SPE-266"]
+		},
+		{
+			"id": "821df556-58d5-4fa1-99a0-40d44158188c",
+			"title": "Cours : dérivée d'un produit",
+			"fichier": "K1-cours-derivee-d-un-produit.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-394"]
+		},
+		{
+			"id": "04db07fb-12f2-477a-8ba6-8a4908bbcf2d",
+			"title": "Cours : dérivée d'un quotient",
+			"fichier": "K2-cours-derivee-d-un-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-396"]
+		},
+		{
+			"id": "ef45f334-1da9-489c-95a2-4cff1fcaaf20",
+			"title": "Cours : dérivée de 1/v",
+			"fichier": "K3-cours-derivee-de-un-sur-v.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-395"]
+		},
+		{
+			"id": "3102789a-6c4c-422e-b825-49785f348d3e",
+			"title": "Cours : vrai ou faux sur les opérations",
+			"fichier": "K4-cours-somme-produit-par-un-reel.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "41b6bf9f-86aa-41d3-a7c6-3c422c8ac209",
+			"title": "Cours : formules des opérations sur les dérivées",
+			"fichier": "K5-carte-formules-des-operations.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "685c7096-e4ac-4c61-a5c5-0debd1b0513c",
+			"title": "Méthode : quelle formule pour dériver cette fonction ?",
+			"fichier": "L1-methode-quelle-formule-de-derivation.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+			"title": "Méthode : quotient, inverse ou réel fois une fonction ?",
+			"fichier": "L2-methode-quotient-ou-reel-fois-fonction.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+			"title": "Méthode : les étapes pour dériver un produit ou un quotient",
+			"fichier": "L3-methode-deriver-produit-quotient-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+			"title": "Cours : signe de f′ et sens de variation de f",
+			"fichier": "M1-cours-signe-de-la-derivee-et-variations.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-281"]
+		},
+		{
+			"id": "10d5dfa8-88fa-472a-9495-6afd040e0c11",
+			"title": "Cours : f′(a) = 0 suffit-il pour un extremum ?",
+			"fichier": "M2-cours-derivee-nulle-et-extremum.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-282"]
+		},
+		{
+			"id": "fafe3bc9-a749-4e8e-bffe-a0631da7c216",
+			"title": "Cours : extremum et tangente horizontale",
+			"fichier": "M3-cours-extremum-et-tangente-horizontale.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-282"]
+		},
+		{
+			"id": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+			"title": "Méthode : les étapes de l'étude des variations",
+			"fichier": "N1-methode-etudier-les-variations.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "51354292-3c93-4123-b641-69316e07502d",
+			"title": "Méthode : comment étudier le signe de f′(x) ?",
+			"fichier": "N2-methode-signe-de-la-derivee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "c404a5ac-51f1-4ad8-9c45-a4c126b988be",
+			"title": "Méthode : maximum et minimum sur un intervalle fermé",
+			"fichier": "N3-methode-extremum-sur-un-intervalle-ferme.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-401"]
+		},
+		{
+			"id": "403e409a-07ae-41b2-9fdc-6d9453a03ea2",
+			"title": "Optimisation : bénéfice maximal",
+			"fichier": "O1-optimisation-benefice-maximal.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "0b4f2f83-a586-4f6f-aa79-d77b032043ad",
+			"title": "Optimisation : rectangle d'aire maximale sous une parabole",
+			"fichier": "O2-optimisation-rectangle-sous-une-parabole.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "4a1eb1ac-782e-4332-b9fa-6e9ca1c11de5",
+			"title": "Méthode : établir une inégalité par les variations",
+			"fichier": "P1-methode-inegalite-par-les-variations.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-285"]
+		},
+		{
+			"id": "807a99ce-2b13-4bf4-8876-df093a7569fd",
+			"title": "Méthode : position relative de deux courbes",
+			"fichier": "P2-methode-position-relative.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "position relative de deux courbes",
+			"points": ["1SPE-286"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

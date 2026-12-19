@@ -106,7 +106,7 @@ import {
 	superscript
 } from '../factory';
 import { isDelimiter, isEulerConstant, isNumber, isOpposite, isSuperscript } from '../guards';
-import { findFirst } from '../transforms';
+import { findFirst, mapNode } from '../transforms';
 import { isNonPositiveConstant } from '../common/numeric';
 import { expandEulerPowers } from './rules/euler-power';
 import { applyEulerIdentities } from './rules/euler-identities';
@@ -2283,7 +2283,7 @@ export function normalize(node: MathNode, ctx?: NormalizeContext): NormalForm {
 	// `powPolynomial` et leurs voisins sont appelés depuis une centaine
 	// d'endroits qui n'en ont pas. Le signal d'interruption leur est donc rendu
 	// lisible par le canal ambiant prévu pour ça dans `common/abort.ts`, comme
-	// le fait déjà `rewriting-engine` pour l'appariement de motifs.
+	// le lit déjà l'appariement de motifs (`combinations()` de `pattern/match.ts`).
 	//
 	// Sans ça, `timeoutMs` ne bornait rien sur le chemin le plus coûteux :
 	// mesuré, `(x+y+z+w+a+b+c+d)^8` tuait le processus avec un budget de 500 ms
@@ -2408,9 +2408,24 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 	// Formule d'Euler : `exp(a + iθ)` (θ constant) devient `exp(a)(cos θ + i sin θ)`,
 	// et `2e^{i\frac{\pi}{3}}` rencontre `1+i\sqrt{3}`. Détail dans
 	// `rules/euler-formula.ts`.
-	const withEuler = expandImaginaryExponentials(expandEulerPowers(expandLogBases(node)), {
-		normalizeArgument: (argument) => normalize(argument, arcDecompositionContext(ctx))
-	});
+	// `cbrt(u)` et `root(u, n)` — écritures de `denormalize` et du solveur —
+	// prennent d'abord la forme `ⁿ√u` des parseurs : les réécritures qui
+	// suivent (dont `rules/nth-root-power.ts`) ne connaissent qu'elle. Sans ce
+	// pas, `cbrt(x²) ≢ x^{\frac23}` (2026-12-14).
+	const isNamedRoot = (current: MathNode): boolean =>
+		current.type === 'function' && namedRootAsSqrt(current) !== null;
+	const withWrittenRoots =
+		findFirst(node, isNamedRoot) === undefined
+			? node
+			: mapNode(node, (current) =>
+					current.type === 'function' ? (namedRootAsSqrt(current) ?? current) : current
+				);
+	const withEuler = expandImaginaryExponentials(
+		expandEulerPowers(expandLogBases(withWrittenRoots)),
+		{
+			normalizeArgument: (argument) => normalize(argument, arcDecompositionContext(ctx))
+		}
+	);
 	// `2^{x}` devient `exp(x·ln 2)` : sans ça, un exposant symbolique sur une
 	// base numérique restait opaque (`2^{x+1} ≢ 2·2^{x}`). Bases rationnelles
 	// strictement positives seulement — détail dans `rules/general-power.ts`.

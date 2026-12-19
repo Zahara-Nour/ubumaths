@@ -203,14 +203,21 @@ describe('calendrier du professeur sur plusieurs écoles', () => {
 		expect(await voit(elevePrincipale, 'academic_periods', periodeSecondaire)).toBe(false);
 	});
 
-	it('aucune vacance — `school_holidays` n’a PAS de policy élève', async () => {
-		// Ce cas ne teste pas une frontière d'école : l'élève ne voit AUCUNE
-		// vacance, pas même celles de sa propre école, faute de policy. D'où
-		// l'assertion sur les deux — sans quoi le nom du test laisserait croire à
-		// une frontière, et une future policy élève le ferait rougir comme s'il
-		// s'agissait d'une régression.
-		expect(await voit(elevePrincipale, 'school_holidays', vacancesPrincipale)).toBe(false);
+	it('l’élève voit les vacances de SON école (aujourd-hui, Q8)', async () => {
+		// Sans elles, « Aujourd'hui » placerait son prochain cours en pleines
+		// vacances (David, 2026-12-15 : noms et dates des vacances de son école).
+		expect(await voit(elevePrincipale, 'school_holidays', vacancesPrincipale)).toBe(true);
+	});
+
+	it('mais PAS celles d’une autre école', async () => {
 		expect(await voit(elevePrincipale, 'school_holidays', vacancesSecondaire)).toBe(false);
+	});
+
+	it('un élève sans école ne voit aucune vacance', async () => {
+		const sansEcole = await TestData.profile().withRole('student').create();
+		const client = await clientFor(sansEcole.email);
+		expect(await voit(client, 'school_holidays', vacancesPrincipale)).toBe(false);
+		expect(await voit(client, 'school_holidays', vacancesSecondaire)).toBe(false);
 	});
 
 	it('un visiteur anonyme ne voit aucun calendrier', async () => {

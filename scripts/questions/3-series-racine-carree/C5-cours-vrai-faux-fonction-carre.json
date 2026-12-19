@@ -1,0 +1,188 @@
+{
+	"id": "30483b6a-6df4-4c0f-a676-78ff02e71490",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "3-046"
+	},
+	"title": "Cours : la fonction carré en 3e, vrai ou faux",
+	"description": "Vrai ou faux : image d'un négatif, point sur la courbe, opposés de même image, parabole",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'image de $-{{n}}$ par la fonction carré est $-{{eval:n*n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-{{n}})^2=(-{{n}})\\times(-{{n}})={{eval:n*n}}$ : le produit de deux négatifs est positif.",
+					"L'image de $-{{n}}$ est ${{eval:n*n}}$ ; une image par la fonction carré n'est jamais négative."
+				]
+			},
+			"hint": "Calcule l'image demandée, ou revois la courbe de la fonction carré."
+		},
+		{
+			"statement": "La courbe de la fonction carré passe par le point de coordonnées $({{n}}\\,;{{eval:n*n}})$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'image de ${{n}}$ est ${{n}}^2={{eval:n*n}}$ : le point $({{n}}\\,;{{eval:n*n}})$ est sur la courbe.",
+					"Un point est sur la courbe quand son ordonnée est l'image de son abscisse."
+				]
+			},
+			"hint": "Calcule l'image demandée, ou revois la courbe de la fonction carré."
+		},
+		{
+			"statement": "Par la fonction carré, $-{{n}}$ et ${{n}}$ ont la même image.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-{{n}})^2={{n}}^2={{eval:n*n}}$.",
+					"Deux nombres opposés ont la même image : la courbe est symétrique par rapport à l'axe des ordonnées."
+				]
+			},
+			"hint": "Calcule l'image demandée, ou revois la courbe de la fonction carré."
+		},
+		{
+			"statement": "La courbe de la fonction carré est une droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les points $(0\\,;0)$, $(1\\,;1)$ et $(2\\,;4)$ ne sont pas alignés : de $0$ à $1$, on monte de $1$ ; de $1$ à $2$, de $3$.",
+					"La courbe est une **parabole**."
+				]
+			},
+			"hint": "Calcule l'image demandée, ou revois la courbe de la fonction carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

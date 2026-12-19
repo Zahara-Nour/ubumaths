@@ -1,0 +1,35 @@
+{
+	"id": "afacba84-9203-4a6c-99a2-aae77914dd8e",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Cours : les quartiles d'une série (carte)",
+	"description": "Carte de cours : définition de Q1 et Q3, rangs N/4 et 3N/4 arrondis au-dessus, exemple N = 30",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sont le **premier quartile** $Q_1$ et le **troisième quartile** $Q_3$ d'une série ? Comment les trouver ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$Q_1$ est la **plus petite valeur** de la série telle qu'**au moins 25 %** des valeurs lui sont inférieures ou égales.",
+					"$Q_3$ est la plus petite valeur de la série telle qu'**au moins 75 %** des valeurs lui sont inférieures ou égales.",
+					"Rang de $Q_1$ : $\\dfrac{N}{4}$, **arrondi à l'entier supérieur** ; rang de $Q_3$ : $\\dfrac{3N}{4}$, arrondi de même.",
+					"Exemple : $N=30$ ; $\\dfrac{30}{4}=7{,}5$, donc $Q_1$ est la $8^{\\text{e}}$ valeur ; $\\dfrac{3\\times 30}{4}=22{,}5$, donc $Q_3$ est la $23^{\\text{e}}$.",
+					"$Q_1$ et $Q_3$ sont toujours des **valeurs de la série** ; on les lit, comme la médiane, dans les effectifs cumulés."
+				]
+			},
+			"hint": "Un quart des valeurs avant $Q_1$, trois quarts avant $Q_3$."
+		}
+	],
+	"testSpecs": []
+}

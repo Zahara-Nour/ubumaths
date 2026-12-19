@@ -20,6 +20,7 @@
 // SHARED PARAMETERIZATION TYPES
 // ============================================================================
 
+import { COURSE_INTENTS, readIntent, type TemplateIntent } from './template-intent';
 import type {
 	Variable as SharedVariable,
 	ResolvedVariable as SharedResolvedVariable,
@@ -103,22 +104,15 @@ export function isCourseCard(q: { options?: unknown }): boolean {
 }
 
 /**
- * Question de cours ? Marqueur d'intention `options.courseQuestion === true`
- * (Q110 b) : la question vérifie une connaissance ou la compréhension du cours
- * (définition, propriété, méthode). Une carte de cours est TOUJOURS une
- * question de cours.
+ * Question de cours ? Intention Cours ou Méthode (ADR 0057, `readIntent`) : la
+ * question vérifie une connaissance ou la compréhension du cours (définition,
+ * propriété, méthode). Une carte de cours est TOUJOURS une question de cours.
  *
  * Fonctionne sur un modèle comme sur une instance (qui recopie `options`).
  */
 export function isCourseQuestion(q: { options?: unknown }): boolean {
-	if (isCourseCard(q)) return true;
-	const options = q.options;
-	return (
-		typeof options === 'object' &&
-		options !== null &&
-		'courseQuestion' in options &&
-		(options as { courseQuestion?: unknown }).courseQuestion === true
-	);
+	const intent = readIntent(q);
+	return intent !== null && COURSE_INTENTS.includes(intent);
 }
 
 /**
@@ -692,10 +686,9 @@ export interface QuestionTemplate {
 		 *  Marqueur explicite, lu par `getQuestionType()` → `'course_card'`. */
 		courseCard?: boolean;
 
-		/** Question de cours (Q110 b) : vérifie une connaissance ou la compréhension
-		 *  du cours. Marqueur d'intention, indépendant du type ; lu par
-		 *  `isCourseQuestion()` (une carte de cours l'est toujours). */
-		courseQuestion?: boolean;
+		/** Intention du modèle (ADR 0057) : Cours, Méthode, Démonstration,
+		 *  Algorithme ; absente = application. Lue par `readIntent()`. */
+		intent?: TemplateIntent;
 
 		/** Hypothèses de l'énoncé (ADR 0012) sur les variables libres de la
 		 *  réponse : `{ x: 'positive', n: 'natural' }`. Transmises à
@@ -1622,16 +1615,17 @@ export type GeneratedSteps =
 			/** Template expression to simplify. */
 			readonly expression: string;
 			/**
-			 * Required pedagogical intent — drives rule selection.
-			 * - `'factoriser'` : push toward factored form
-			 * - `'developper'` : push toward expanded form
-			 * - `'reduire'`    : tidy up (like terms, fractions, radicals,
-			 *                    identities) — no factoring/expansion
-			 * - `'auto'`       : `reduire` + polynomial fractions simplified
-			 *                    (factoring shown, never kept) + expansion only
-			 *                    if shorter (chantier simplify-carte § 33)
+			 * Required form the expression is rewritten toward — drives rule
+			 * selection (`RewriteToward`, ADR 0007).
+			 * - `'factored'` : push toward factored form
+			 * - `'expanded'` : push toward expanded form
+			 * - `'reduced'`  : tidy up (like terms, fractions, radicals,
+			 *                  identities) — no factoring/expansion
+			 * - `'cleanest'` : `reduced` + polynomial fractions simplified
+			 *                  (factoring shown, never kept) + expansion only
+			 *                  if shorter (chantier simplify-carte § 33)
 			 */
-			readonly intent: 'factoriser' | 'developper' | 'reduire' | 'auto';
+			readonly intent: 'factored' | 'expanded' | 'reduced' | 'cleanest';
 			/** Variable hint for descriptions (e.g. `'x'`, `'t'`). */
 			readonly variable?: string;
 			/** Override school-level default for trig identities. */

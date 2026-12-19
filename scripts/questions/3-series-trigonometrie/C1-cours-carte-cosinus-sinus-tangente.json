@@ -1,0 +1,49 @@
+{
+	"id": "1044ba78-db92-45f5-9af9-6bcb36f8708d",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Carte : cosinus, sinus et tangente dans le triangle rectangle",
+	"description": "Carte de cours : hypoténuse, côté adjacent, côté opposé ; cosinus, sinus, tangente (CAH SOH TOA) ; pour l'autre angle, adjacent et opposé s'échangent",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Écris $\\cos\\widehat{ABC}$, $\\sin\\widehat{ABC}$ et $\\tan\\widehat{ABC}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B, couleur=\"bleu\", epaisseur=3)\nsegment(B, C, couleur=\"vert\", epaisseur=3)\nsegment(C, A, couleur=\"rouge\", epaisseur=3)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\ntexte(4.75, 0.45, \"adjacent à B\")\ntexte(2.4, 3.3, \"opposé à B\")\ntexte(5.2, 3.8, \"hypoténuse\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**hypoténuse** est le côté en face de l'angle droit : $[BC]$.",
+					"Le côté **adjacent** à $\\widehat{ABC}$ touche l'angle et n'est pas l'hypoténuse : $[AB]$. Le côté **opposé** est en face de l'angle : $[AC]$.",
+					"$$\\cos\\widehat{ABC}=\\dfrac{AB}{BC}$$ $$\\sin\\widehat{ABC}=\\dfrac{AC}{BC}$$ $$\\tan\\widehat{ABC}=\\dfrac{AC}{AB}$$",
+					"Pour retenir : **CAH SOH TOA** (Cosinus = Adjacent sur Hypoténuse, Sinus = Opposé sur Hypoténuse, Tangente = Opposé sur Adjacent).",
+					"Pour l'autre angle aigu, $\\widehat{ACB}$, l'adjacent et l'opposé s'échangent ; l'hypoténuse reste $[BC]$."
+				]
+			},
+			"hint": "Repère d'abord l'hypoténuse, en face de l'angle droit."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Écris $\\cos\\widehat{ACB}$, $\\sin\\widehat{ACB}$ et $\\tan\\widehat{ACB}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en C marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B, couleur=\"rouge\", epaisseur=3)\nsegment(B, C, couleur=\"vert\", epaisseur=3)\nsegment(C, A, couleur=\"bleu\", epaisseur=3)\nangle(B, A, C, marque=\"carre\")\nangle(A, C, B)\ntexte(4.75, 0.45, \"opposé à C\")\ntexte(2.5, 3.3, \"adjacent à C\")\ntexte(5.2, 3.8, \"hypoténuse\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**hypoténuse** est le côté en face de l'angle droit : $[BC]$.",
+					"Le côté **adjacent** à $\\widehat{ACB}$ touche l'angle et n'est pas l'hypoténuse : $[AC]$. Le côté **opposé** est en face de l'angle : $[AB]$.",
+					"$$\\cos\\widehat{ACB}=\\dfrac{AC}{BC}$$ $$\\sin\\widehat{ACB}=\\dfrac{AB}{BC}$$ $$\\tan\\widehat{ACB}=\\dfrac{AB}{AC}$$",
+					"Pour retenir : **CAH SOH TOA** (Cosinus = Adjacent sur Hypoténuse, Sinus = Opposé sur Hypoténuse, Tangente = Opposé sur Adjacent).",
+					"Pour l'autre angle aigu, $\\widehat{ABC}$, l'adjacent et l'opposé s'échangent ; l'hypoténuse reste $[BC]$."
+				]
+			},
+			"hint": "Repère d'abord l'hypoténuse, en face de l'angle droit."
+		}
+	],
+	"testSpecs": []
+}

@@ -162,15 +162,16 @@ describe('judgePythonCase — vrai Pyodide', () => {
 		expect((await judgePythonCase(faux, tolere, executor)).juste).toBe(false);
 	}, 30_000);
 
-	it('boucle sans fin : « ne s’arrête pas », le worker est signalé bloqué', async () => {
-		let stuck = false;
+	it('boucle sans fin : « ne s’arrête pas », puis Python relancé répond de nouveau (V262)', async () => {
 		const sansFin = SOLUTION.replace('u = 1.5 * u', 'u = u');
-		const verdict = await judgePythonCase(sansFin, ATTENDU, executor, {
-			onStuck: () => {
-				stuck = true;
-			}
-		});
+		const verdict = await judgePythonCase(sansFin, ATTENDU, executor);
 		expect(verdict).toEqual({ juste: false, message: PYTHON_NEVER_STOPS });
-		expect(stuck).toBe(true);
-	}, 30_000);
+
+		// L'exécuteur a relancé son worker : une fois prêt, il juge de nouveau
+		const debut = Date.now();
+		while (executor.state !== 'ready' && Date.now() - debut < 60_000) {
+			await new Promise((r) => setTimeout(r, 100));
+		}
+		expect(await judgePythonCase(SOLUTION, ATTENDU, executor)).toEqual({ juste: true });
+	}, 90_000);
 });

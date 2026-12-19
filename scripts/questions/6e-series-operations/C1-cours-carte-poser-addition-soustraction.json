@@ -1,0 +1,45 @@
+{
+	"id": "e5f7989a-08db-4d8f-b208-a450001f0d53",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "6-114"
+	},
+	"title": "Cours : poser une addition ou une soustraction de nombres décimaux",
+	"description": "Carte de cours : virgules alignées, chiffres de même rang en colonne, zéros ajoutés à droite, virgule du résultat",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment poser une addition ou une soustraction de nombres décimaux ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On écrit les nombres en colonnes, **les virgules les unes sous les autres** : les chiffres de même rang (unités sous unités, dixièmes sous dixièmes…) sont alignés.",
+					"On peut **ajouter des zéros à droite** de la partie décimale pour avoir autant de chiffres : $15=15.0$, $15.2=15.20$.",
+					"On calcule de droite à gauche, avec les retenues, et la **virgule du résultat** se place sous les autres : $12.7+3.85=\\textcolor{{{color:primary.0}}}{16.55}$."
+				]
+			},
+			"hint": "Pense au rang de chaque chiffre : unités, dixièmes, centièmes."
+		},
+		{
+			"statement": "Pour poser $12.7+3.85$ ou $15-3.6$, que faut-il aligner ? Que faire quand un nombre a moins de chiffres après la virgule ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On écrit les nombres en colonnes, **les virgules les unes sous les autres** : les chiffres de même rang (unités sous unités, dixièmes sous dixièmes…) sont alignés.",
+					"On peut **ajouter des zéros à droite** de la partie décimale pour avoir autant de chiffres : $15=15.0$, $15.2=15.20$.",
+					"On calcule de droite à gauche, avec les retenues, et la **virgule du résultat** se place sous les autres : $12.7+3.85=\\textcolor{{{color:primary.0}}}{16.55}$."
+				]
+			},
+			"hint": "Un zéro à droite de la partie décimale ne change pas le nombre."
+		}
+	],
+	"testSpecs": []
+}

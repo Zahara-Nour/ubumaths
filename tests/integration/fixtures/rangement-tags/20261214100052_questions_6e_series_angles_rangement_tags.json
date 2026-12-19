@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261214100052_questions_6e_series_angles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "34b33d6e-f121-4101-9c03-c6fcc68992ce",
+			"title": "Cours : un angle, sa notation et sa nature",
+			"fichier": "C1-cours-carte-angle-et-nature.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["6-168"]
+		},
+		{
+			"id": "9afeabba-805f-42f3-9c91-13ddab87d4b1",
+			"title": "Cours : angles adjacents, opposés par le sommet, supplémentaires",
+			"fichier": "C2-cours-carte-adjacents-opposes-supplementaires.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["6-168"]
+		},
+		{
+			"id": "372572f4-b553-4f1d-9dab-b9131f80e98a",
+			"title": "Cours : vrai ou faux sur le vocabulaire des angles",
+			"fichier": "C3-cours-vrai-faux-angles.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["6-168"]
+		},
+		{
+			"id": "ec819477-f013-4f93-852b-d3df840812d9",
+			"title": "Cours : mesurer un angle au rapporteur",
+			"fichier": "C4-cours-carte-mesurer-rapporteur.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": "mesure en degrés",
+			"points": ["6-169"]
+		},
+		{
+			"id": "bc583117-e020-4c1f-a4b3-faaff95f547a",
+			"title": "Cours : vrai ou faux sur la mesure d'un angle",
+			"fichier": "C5-cours-vrai-faux-mesure.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": "mesure en degrés",
+			"points": ["6-169"]
+		},
+		{
+			"id": "b25e6c84-3a29-4ea0-8b44-d09e5b0ebc27",
+			"title": "Cours : la bissectrice d'un angle",
+			"fichier": "C6-cours-carte-bissectrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-171"]
+		},
+		{
+			"id": "25c3514a-0b7f-4621-b97a-61cbe15add54",
+			"title": "Cours : vrai ou faux sur la bissectrice d'un angle",
+			"fichier": "C7-cours-vrai-faux-bissectrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-171"]
+		},
+		{
+			"id": "816e2b9a-44fb-4016-8704-a90e5d143ad9",
+			"title": "Méthode : quel calcul pour l'angle qui reste dans un angle droit ou plat",
+			"fichier": "M1-methode-complement-angle-droit-ou-plat.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["6-168"]
+		},
+		{
+			"id": "fae1647c-f752-4369-9eeb-bd126a529747",
+			"title": "Méthode : calculer un angle plutôt que le mesurer sur une figure à main levée",
+			"fichier": "M2-methode-calculer-pas-mesurer.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["6-168"]
+		},
+		{
+			"id": "e071c93f-e229-4f1b-a2be-3a74075f8050",
+			"title": "Méthode : les étapes pour mesurer un angle au rapporteur",
+			"fichier": "M3-methode-etapes-mesurer-angle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": "mesure en degrés",
+			"points": ["6-169"]
+		},
+		{
+			"id": "6e26f757-e44a-468b-945f-b0a31c4a8d6f",
+			"title": "Méthode : quelle graduation du rapporteur lire",
+			"fichier": "M4-methode-quelle-graduation-lire.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": "mesure en degrés",
+			"points": ["6-169"]
+		},
+		{
+			"id": "1adf60c0-cb95-4bb1-a84f-a75f15bed927",
+			"title": "Méthode : les étapes pour construire un angle de mesure donnée",
+			"fichier": "M5-methode-etapes-construire-angle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": "construction",
+			"points": ["6-170"]
+		},
+		{
+			"id": "41a6f2c2-5d75-4d37-a16f-234549d1802e",
+			"title": "Méthode : les étapes pour construire la bissectrice au compas",
+			"fichier": "M6-methode-etapes-bissectrice-compas.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-172"]
+		},
+		{
+			"id": "f602a2fb-7016-488f-8d6f-66b9a7c06b49",
+			"title": "Méthode : construire la bissectrice d'un angle au rapporteur",
+			"fichier": "M7-methode-bissectrice-rapporteur.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "médiatrice et bissectrice",
+			"points": ["6-172"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

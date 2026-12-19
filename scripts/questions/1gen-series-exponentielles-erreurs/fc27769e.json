@@ -1,0 +1,379 @@
+{
+	"id": "fc27769e-ad53-4b35-8b97-b0d86acef03a",
+	"title": "Lire sur la courbe d'une fonction exponentielle",
+	"description": "f(x) = k × aˣ : lire une image, résoudre f(x) = b graphiquement, lire a",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 40,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.5
+					},
+					"expectedAnswer": "{{eval:round(10*k*a^x)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*k*a^(x-1))/10;d}}",
+							"message": "Tu as lu l'ordonnée du point d'abscisse ${{eval:x-1}}$ : monte depuis ${{x}}$ sur l'axe des abscisses jusqu'à la courbe.",
+							"label": "Abscisse précédente"
+						},
+						{
+							"answer": "{{eval:round(10*k*a^(x+1))/10;d}}",
+							"message": "Tu as lu l'ordonnée du point d'abscisse ${{eval:x+1}}$ : monte depuis ${{x}}$ sur l'axe des abscisses jusqu'à la courbe.",
+							"label": "Abscisse suivante"
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[0\\,;6]$.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 1 ; 1\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe croissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6], repère gradué de 1 en 1.\n```\n\nLis $f({{x}})$, à une demi-graduation près.\n\n$f({{x}})\\approx ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "a",
+					"expression": "1.4|1.5"
+				},
+				{
+					"name": "x",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["k*a^6 <= 16"],
+			"correction": {
+				"steps": [
+					"$f({{x}})$ est l'ordonnée du point de $\\mathcal{C}_f$ d'abscisse ${{x}}$ : on monte verticalement depuis ${{x}}$ jusqu'à la courbe, puis on lit l'ordonnée sur l'axe.",
+					"On lit $f({{x}})\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*k*a^x)/10;d}}}$ (par le calcul, $f({{x}})={{k}}\\times{{a}}^{ {{x}} }\\approx{{eval:round(100*k*a^x)/100;d}}$)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					},
+					"expectedAnswer": "{{eval:round(100*ln(y/k)/ln(a))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:abs(y-round(100*ln(y/k)/ln(a))/100)>0.255|{{y}}|{{eval:floor(round(100*ln(y/k)/ln(a))/100)}}}}",
+							"message": "{{if:abs(y-round(100*ln(y/k)/ln(a))/100)>0.255|Tu as recopié l'ordonnée ${{y}}$ : pars de ${{y}}$ sur l'axe des ordonnées, va jusqu'à la courbe, puis lis l'abscisse du point.|Tu t'es arrêté à la graduation entière précédente : lis l'abscisse du point d'ordonnée ${{y}}$ à une demi-graduation près.}}",
+							"label": "Ordonnée recopiée"
+						},
+						{
+							"answer": "{{if:y<=6 and abs(round(10*k*a^y)/10-round(100*ln(y/k)/ln(a))/100)>0.255 and abs(round(10*k*a^y)/10-y)>0.255|{{eval:round(10*k*a^y)/10;d}}|{{if:abs(y-round(100*ln(y/k)/ln(a))/100)>0.255|{{y}}|{{eval:floor(round(100*ln(y/k)/ln(a))/100)}}}}}}",
+							"message": "Tu as lu l'image de ${{y}}$ : on cherche l'abscisse du point de la courbe d'ordonnée ${{y}}$.",
+							"label": "Image lue"
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[0\\,;6]$.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 0.5 ; 1\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe décroissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 1 en 1.\n```\n\nRésous graphiquement l'équation $f(x)={{y}}$, à une demi-graduation près.\n\n$x\\approx ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10|12|16"
+				},
+				{
+					"name": "a",
+					"expression": "0.5|0.6|0.7"
+				},
+				{
+					"name": "y",
+					"expression": "2|3|4|5|6|8"
+				}
+			],
+			"conditions": ["y < k", "ln(y/k)/ln(a) >= 0.5", "ln(y/k)/ln(a) <= 5.5"],
+			"correction": {
+				"steps": [
+					"On cherche l'abscisse du point de $\\mathcal{C}_f$ d'ordonnée ${{y}}$ : on part de ${{y}}$ sur l'axe des ordonnées, on va horizontalement jusqu'à la courbe, puis on descend lire l'abscisse.",
+					"On lit $x\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*ln(y/k)/ln(a))/10;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					},
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as lu l'ordonnée du point d'abscisse $0$, par lequel passe toute courbe de ce type : lis celle du point d'abscisse $1$, car $f(1)=a$.",
+							"label": "Point d'abscisse 0"
+						},
+						{
+							"answer": "{{if:a != 0.5|{{eval:a^2;d}}|1}}",
+							"message": "Tu as lu l'ordonnée du point d'abscisse $2$, qui vaut $a^2$ : lis celle du point d'abscisse $1$, car $f(1)=a$.",
+							"label": "Point d'abscisse 2"
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[0\\,;6]$.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 8\ngrille: 1 ; 0.5\nf(x) = {{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe de f(x) = a^x sur [0 ; 6], abscisses graduées de 1 en 1, ordonnées de 0,5 en 0,5.\n```\n\n$f$ est de la forme $f(x)=a^x$, avec $a>0$. Lis la valeur de $a$.\n\n$a=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0.5|1.5|2|2.5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour $f(x)=a^x$ : $f(1)=a^1=a$. On lit donc l'ordonnée du point d'abscisse $1$.",
+					"Le point de $\\mathcal{C}_f$ d'abscisse $1$ a pour ordonnée ${{a}}$ : $a=\\textcolor{{{color:primary.0}}}{{{a}}}$. (La courbe passe aussi par $(0\\,;1)$, comme toute courbe de $x\\mapsto a^x$.)"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1.5",
+				"k": "1",
+				"x": "4"
+			},
+			"description": "1,5^4 ≈ 5,06 : 5 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1.5",
+				"k": "1",
+				"x": "4"
+			},
+			"description": "1,5^4 ≈ 5,06 : 5,5 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3,4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.5",
+				"k": "1",
+				"x": "4"
+			},
+			"description": "Erreur : f(3) lu (3,4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6,1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.5",
+				"k": "1",
+				"x": "4"
+			},
+			"description": "Erreur : 1,5 × 4 = 6 (lecture fausse)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.5",
+				"k": "16",
+				"y": "4"
+			},
+			"description": "16 × 0,5^x = 4 : x = 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.5",
+				"k": "16",
+				"y": "4"
+			},
+			"description": "16 × 0,5^x = 4 : 2,2 accepté",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0.5",
+				"k": "16",
+				"y": "4"
+			},
+			"description": "Erreur : image de 4 lue (f(4) = 1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0.5",
+				"k": "16",
+				"y": "4"
+			},
+			"description": "Erreur : 2,5 (une graduation de trop)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1.5"
+			},
+			"description": "a = 1,5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.5"
+			},
+			"description": "Erreur : f(0) = 1 lu",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2,25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.5"
+			},
+			"description": "Erreur : f(2) = 2,25 lu",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : f(x − 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "1.5",
+				"x": "4"
+			},
+			"answers": ["3{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point d'abscisse $3$ : monte depuis $4$ sur l'axe des abscisses jusqu'à la courbe."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(x + 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "1.5",
+				"x": "4"
+			},
+			"answers": ["7{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point d'abscisse $5$ : monte depuis $4$ sur l'axe des abscisses jusqu'à la courbe."
+			}
+		},
+		{
+			"description": "Erreur prévue : y recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.5",
+				"y": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ordonnée $4$ : pars de $4$ sur l'axe des ordonnées, va jusqu'à la courbe, puis lis l'abscisse du point."
+			}
+		},
+		{
+			"description": "Erreur prévue : graduation entière précédente",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"y": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté à la graduation entière précédente : lis l'abscisse du point d'ordonnée $4$ à une demi-graduation près."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(y) lu",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.5",
+				"y": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $4$ : on cherche l'abscisse du point de la courbe d'ordonnée $4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(0) lu",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point d'abscisse $0$, par lequel passe toute courbe de ce type : lis celle du point d'abscisse $1$, car $f\\left( 1 \\right) = a$."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(2) lu",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.5"
+			},
+			"answers": ["2{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée du point d'abscisse $2$, qui vaut $a^2$ : lis celle du point d'abscisse $1$, car $f\\left( 1 \\right) = a$."
+			}
+		}
+	]
+}

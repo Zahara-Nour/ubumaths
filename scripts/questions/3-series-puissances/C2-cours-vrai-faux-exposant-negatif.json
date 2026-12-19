@@ -1,0 +1,203 @@
+{
+	"id": "97ca2ef8-f842-4077-bf86-ab5ba8a30924",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "3-004"
+	},
+	"title": "Cours : vrai ou faux sur les exposants négatifs",
+	"description": "Vrai ou faux : a⁻ⁿ n'est pas négatif, a⁰ = 1, 10⁻ⁿ en écriture décimale, a⁻¹ est l'inverse de a",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}^{-{{n}}}$ est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}^{-{{n}}}=\\dfrac{1}{ {{a}}^{ {{n}} } }$ : c'est un quotient de deux nombres positifs, il est positif.",
+					"Un exposant négatif donne un inverse, pas un nombre négatif."
+				]
+			},
+			"hint": "Reviens à la définition : $a^{-n}=\\dfrac{1}{a^n}$."
+		},
+		{
+			"statement": "${{a}}^{0}=0$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour tout nombre $a\\neq0$, $a^{0}=1$.",
+					"Donc ${{a}}^{0}=1$, et non $0$."
+				]
+			},
+			"hint": "Que vaut $a^{0}$ ?"
+		},
+		{
+			"statement": "$10^{-{{n}}}={{eval:10^(-n);d}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$10^{-{{n}}}=\\dfrac{1}{10^{ {{n}} }}=\\dfrac{1}{ {{eval:10^n}} }$.",
+					"Soit ${{eval:10^(-n);d}}$ : le chiffre $1$ est à la ${{n}}$e place après la virgule."
+				]
+			},
+			"hint": "Écris $10^{-n}$ sous la forme d'une fraction."
+		},
+		{
+			"statement": "${{a}}^{-1}$ est l'inverse de ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}^{-1}=\\dfrac{1}{ {{a}} }$.",
+					"Et ${{a}}\\times\\dfrac{1}{ {{a}} }=1$ : c'est bien l'inverse de ${{a}}$."
+				]
+			},
+			"hint": "Reviens à la définition : $a^{-n}=\\dfrac{1}{a^n}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

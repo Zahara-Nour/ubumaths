@@ -1,0 +1,33 @@
+{
+	"id": "2db8bbd2-871e-4116-8839-3de3023d7199",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Carte : section d'une boule",
+	"description": "Carte de cours : section d'une boule par un plan, triangle OHM rectangle en H, cas d = 0, d = R, d > R",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ et de rayon $R$ est coupée par un plan à la distance $d$ de $O$. Quelle est la section ? Comment trouver son rayon ?\n\n```solide\nforme: boule 3\nsommets: O\nsection: 2\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $d < R$, la section est un $\\textcolor{{{color:primary.0}}}{\\text{disque}}$ (la sphère est coupée suivant un cercle) ; son centre $H$ est le pied de la perpendiculaire au plan passant par $O$.",
+					"Avec $M$ sur le bord de la section, le triangle $OHM$ est rectangle en $H$ : $\\textcolor{{{color:primary.0}}}{R^2 = d^2 + r^2}$, où $r = HM$ est le rayon de la section.",
+					"Si $d = 0$, la section est un grand cercle (rayon $R$) ; si $d = R$, un seul point ; si $d > R$, le plan ne coupe pas la boule."
+				]
+			},
+			"hint": "Le rayon de la boule, $OM$, est l'hypoténuse."
+		}
+	],
+	"testSpecs": []
+}

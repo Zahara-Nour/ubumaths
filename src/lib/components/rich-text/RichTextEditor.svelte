@@ -103,6 +103,7 @@
 	import { createEditorExtensions, getEditorProps } from './editor-config';
 	import { tipTapToMarkdown } from './markdown-export';
 	import { markdownToTipTap } from './markdown-import';
+	import { ACTIVITY_KINDS, ACTIVITY_KIND_LABELS } from '#lib/ubumark/utils/activity-kinds.ts';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
 	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import type { MarkdownDisplayMode } from '#lib/components/markdown/types.ts';
@@ -114,6 +115,12 @@
 		ImageUploadConfig
 	} from './types';
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
+	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
+	import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
+	import {
+		refreshReferencePoints,
+		type PointsByReference
+	} from '#lib/extensions/reference-points-extension.ts';
 
 	// Component Props
 	interface Props {
@@ -151,6 +158,32 @@
 		 * vide : rien ne justifierait de filtrer.
 		 */
 		resourceGrades?: string[] | null;
+		/**
+		 * Ce que le sélecteur `[[` propose avant toute frappe : chapitres de la
+		 * classe et ressources citées récemment. Fourni par la séance du cahier de
+		 * texte ; vide ailleurs.
+		 */
+		resourceSuggestions?: ResourceSuggestions | null;
+		/**
+		 * Texte de contexte du sélecteur `[[`, lu à chaque requête : pour un travail
+		 * à faire, le contenu de la séance, où le chapitre est cité.
+		 */
+		resourceContext?: (() => string) | null;
+		/**
+		 * Encadrés d'activité du cahier (`> [!cours]`…) : menu `/` en début de
+		 * ligne et bouton « Activité ▾ ». Texte de la séance seulement.
+		 */
+		activityCallouts?: boolean;
+		/**
+		 * Points du programme de la séance : `[[point:` propose des pastilles, et
+		 * chaque pastille affiche l'intitulé actuel de son point. `null` ailleurs.
+		 */
+		pointCatalog?: PointCatalog | null;
+		/**
+		 * Points apportés par chaque référence citée (dernier calcul du serveur) :
+		 * montrés en pastilles pointillées derrière la référence. `null` ailleurs.
+		 */
+		referencePoints?: PointsByReference | null;
 	}
 
 	let {
@@ -171,8 +204,17 @@
 		genericFunctions,
 		onchange,
 		enterToSend = false,
-		resourceGrades = null
+		resourceGrades = null,
+		resourceSuggestions = null,
+		resourceContext = null,
+		activityCallouts = false,
+		pointCatalog = null,
+		referencePoints = null
 	}: Props = $props();
+
+	// Pastilles `[[point:…]]` lues seulement là où le catalogue est fourni (cahier) :
+	// ailleurs, le texte tapé reste visible (audit de la PR 3, chat).
+	let curriculumPoints = $derived(pointCatalog !== null);
 
 	// Resolve configuration: explicit props override preset values
 	let resolvedToolbar = $derived(toolbarOverride ?? EDITOR_PRESETS[preset].toolbar);
@@ -209,7 +251,29 @@
 	$effect(() => {
 		// Un préréglage sans l'extension n'a pas ce stockage : ne pas planter.
 		const storage = editor?.storage.resourceLink;
-		if (storage) storage.grades = resourceGrades;
+		if (storage) {
+			storage.grades = resourceGrades;
+			storage.suggestions = resourceSuggestions;
+			storage.context = resourceContext;
+			storage.points = pointCatalog;
+		}
+		// Pastilles déjà affichées : redessinées avec le catalogue (intitulé actuel,
+		// archivé, introuvable).
+		const pointStorage = editor?.storage.curriculumPoint;
+		if (pointStorage) {
+			pointStorage.catalog = pointCatalog;
+			pointStorage.refresh();
+		}
+		// Pastilles automatiques : points de chaque référence, intitulés du catalogue.
+		const referenceStorage = editor?.storage.referencePoints;
+		if (editor && referenceStorage) {
+			referenceStorage.pointsByReference = referencePoints;
+			referenceStorage.catalog = pointCatalog;
+			refreshReferencePoints(editor);
+		}
+		// Même raison : extensions partagées, réglage par éditeur dans le stockage
+		const activityStorage = editor?.storage.activityCallout;
+		if (activityStorage) activityStorage.enabled = activityCallouts;
 	});
 	// Non-reactive flag to prevent update loops (NOT $state - just a guard)
 	let isUpdatingFromProp = false;
@@ -538,7 +602,9 @@
 					mode === 'form'
 						? markdownValue !== undefined
 							? markdownToTipTap(markdownValue, {
-									genericFunctions: genericFunctions ?? undefined
+									genericFunctions: genericFunctions ?? undefined,
+									activityCallouts,
+									curriculumPoints
 								})
 							: jsonValue && typeof jsonValue === 'object'
 								? jsonValue
@@ -661,7 +727,9 @@
 		if (currentMd !== markdownValue) {
 			isUpdatingFromProp = true;
 			const json = markdownToTipTap(markdownValue, {
-				genericFunctions: genericFunctions ?? undefined
+				genericFunctions: genericFunctions ?? undefined,
+				activityCallouts,
+				curriculumPoints
 			});
 			editor.commands.setContent(json);
 			isUpdatingFromProp = false;
@@ -1099,7 +1167,9 @@
 			// Exiting markdown edit mode - import markdown back to TipTap
 			try {
 				const json = markdownToTipTap(rawMarkdownContent, {
-					genericFunctions: genericFunctions ?? undefined
+					genericFunctions: genericFunctions ?? undefined,
+					activityCallouts,
+					curriculumPoints
 				});
 				isUpdatingFromProp = true;
 				editor.commands.setContent(json);
@@ -1266,6 +1336,40 @@
 					>
 						<Sigma class="h-4 w-4" />
 					</Button>
+				{/if}
+
+				<!-- Encadrés d'activité du cahier (le menu `/` en début de ligne fait de même) -->
+				{#if activityCallouts}
+					<DropdownMenu.Root>
+						<DropdownMenu.Trigger {disabled}>
+							{#snippet child({ props })}
+								<button
+									{...props}
+									type="button"
+									title="Encadré d’activité (ou « / » en début de ligne)"
+									class="inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+								>
+									Activité ▾
+								</button>
+							{/snippet}
+						</DropdownMenu.Trigger>
+						<!-- Focus rendu à l'éditeur, pas au bouton : sinon la première
+						     lettre tapée dans l'encadré neuf est perdue -->
+						<DropdownMenu.Content
+							onCloseAutoFocus={(event) => {
+								event.preventDefault();
+								editor?.commands.focus();
+							}}
+						>
+							{#each ACTIVITY_KINDS as kind (kind)}
+								<DropdownMenu.Item
+									onclick={() => editor?.chain().focus().setActivityCallout(kind).run()}
+								>
+									{ACTIVITY_KIND_LABELS[kind]}
+								</DropdownMenu.Item>
+							{/each}
+						</DropdownMenu.Content>
+					</DropdownMenu.Root>
 				{/if}
 
 				<!-- More Dropdown (Advanced Features + Templates) -->
@@ -2106,6 +2210,7 @@
 					<MarkdownRenderer
 						content={previewMarkdown}
 						mode={previewDisplayMode}
+						parseOptions={{ activityCallouts, curriculumPoints }}
 						{genericFunctions}
 						showAuthoringErrors
 					/>

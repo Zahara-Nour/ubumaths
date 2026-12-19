@@ -1,0 +1,301 @@
+{
+	"id": "768815e4-2692-44f3-ae9f-0a5169bef849",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > distributivité",
+		"point": "5-008"
+	},
+	"title": "Calculer astucieusement en développant",
+	"description": "Calculer astucieusement en développant : k × (10 + c), k × 101 ou 102, k × 99 ou 98 ; erreurs prévues : second produit oublié ou non calculé, signe inversé, 10 pour 100",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule astucieusement.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{k}} \\times (10 + {{c}}) = ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..29"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k*(10-c)!=10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(10+c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*10+c}}",
+							"message": "Tu as ajouté le deuxième terme sans le multiplier : il faut le multiplier par le facteur, lui aussi.",
+							"label": "second terme non multiplié"
+						},
+						{
+							"answer": "{{eval:k*10}}",
+							"message": "Tu as oublié le deuxième terme de la somme : il faut aussi le multiplier par le facteur.",
+							"label": "second produit oublié"
+						},
+						{
+							"answer": "{{eval:10+k*c}}",
+							"message": "Tu as multiplié seulement le deuxième terme : le facteur doit multiplier les deux termes.",
+							"label": "premier terme non multiplié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie ${{k}}$ par chaque terme de la somme.",
+					"$$\\begin{align} {{k}} \\times (10 + {{c}}) &= {{k}} \\times 10 + {{k}} \\times {{c}} \\\\ &= {{eval:k*10}} + {{eval:k*c}} \\\\ &= {{eval:k*(10+c)}} \\end{align}$$"
+				]
+			},
+			"hint": "Multiplie ${{k}}$ par $10$, puis par l'autre terme, et additionne."
+		},
+		{
+			"statement": "$${{k}} \\times {{eval:100+d}} = ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..29"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(100+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*100+d}}",
+							"message": "Tu as ajouté le petit nombre sans le multiplier : il faut le multiplier par le facteur, lui aussi.",
+							"label": "second produit non calculé"
+						},
+						{
+							"answer": "{{eval:k*100}}",
+							"message": "Tu as oublié le petit nombre : il faut aussi le multiplier par le facteur.",
+							"label": "second produit oublié"
+						},
+						{
+							"answer": "{{eval:k*10+k*d}}",
+							"message": "Tu as remplacé 100 par 10 : décompose bien le nombre avec 100.",
+							"label": "10 au lieu de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:100+d}} = 100 + {{d}}$ : on multiplie ${{k}}$ par chaque terme.",
+					"$$\\begin{align} {{k}} \\times {{eval:100+d}} &= {{k}} \\times 100 + {{k}} \\times {{d}} \\\\ &= {{eval:k*100}} + {{eval:k*d}} \\\\ &= {{eval:k*(100+d)}} \\end{align}$$"
+				]
+			},
+			"hint": "Décompose le grand nombre avec $100$."
+		},
+		{
+			"statement": "$${{k}} \\times {{eval:100-d}} = ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..29"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(100-d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*100+k*d}}",
+							"message": "Tu as ajouté au lieu de retrancher : 99 ou 98 est juste en dessous de 100, on retranche.",
+							"label": "signe inversé"
+						},
+						{
+							"answer": "{{eval:k*100-d}}",
+							"message": "Tu as retranché le petit nombre sans le multiplier : il faut le multiplier par le facteur.",
+							"label": "second produit non calculé"
+						},
+						{
+							"answer": "{{eval:k*10-k*d}}",
+							"message": "Tu as remplacé 100 par 10 : décompose bien le nombre avec 100.",
+							"label": "10 au lieu de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:100-d}} = 100 - {{d}}$ : on multiplie ${{k}}$ par chaque terme.",
+					"$$\\begin{align} {{k}} \\times {{eval:100-d}} &= {{k}} \\times 100 - {{k}} \\times {{d}} \\\\ &= {{eval:k*100}} - {{eval:k*d}} \\\\ &= {{eval:k*(100-d)}} \\end{align}$$"
+				]
+			},
+			"hint": "Décompose le grand nombre avec $100$ et une soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 195",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"c": "3"
+			},
+			"answers": ["195"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté le deuxième terme sans le multiplier : il faut le multiplier par le facteur, lui aussi.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"c": "3"
+			},
+			"answers": ["153"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le deuxième terme sans le multiplier : il faut le multiplier par le facteur, lui aussi."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié le deuxième terme de la somme : il faut aussi le multiplier par le facteur.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"c": "3"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le deuxième terme de la somme : il faut aussi le multiplier par le facteur."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as multiplié seulement le deuxième terme : le facteur doit multiplier les deux termes.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "15",
+				"c": "3"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié seulement le deuxième terme : le facteur doit multiplier les deux termes."
+			}
+		},
+		{
+			"description": "Réponse juste : 1530",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["1530"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté le petit nombre sans le multiplier : il faut le multiplier par le facteur, lui aussi.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["1502"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le petit nombre sans le multiplier : il faut le multiplier par le facteur, lui aussi."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié le petit nombre : il faut aussi le multiplier par le facteur.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["1500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le petit nombre : il faut aussi le multiplier par le facteur."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as remplacé 100 par 10 : décompose bien le nombre avec 100.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"d": "2"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé 100 par 10 : décompose bien le nombre avec 100."
+			}
+		},
+		{
+			"description": "Réponse juste : 1485",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"d": "1"
+			},
+			"answers": ["1485"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté au lieu de retrancher : 99 ou 98 est juste en dessous de 100, on retranche.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"d": "1"
+			},
+			"answers": ["1515"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au lieu de retrancher : 99 ou 98 est juste en dessous de 100, on retranche."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as retranché le petit nombre sans le multiplier : il faut le multiplier par le facteur.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"d": "1"
+			},
+			"answers": ["1499"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché le petit nombre sans le multiplier : il faut le multiplier par le facteur."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as remplacé 100 par 10 : décompose bien le nombre avec 100.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"d": "1"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé 100 par 10 : décompose bien le nombre avec 100."
+			}
+		}
+	]
+}

@@ -1,0 +1,135 @@
+{
+	"id": "6e7cab1e-90bf-4af5-a4ad-488ede78c168",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Vrai ou faux : construire un triangle",
+	"description": "Vrai ou faux : le croquis n'est pas en vraie grandeur, trois longueurs au compas (tirées), un côté et deux angles suffisent",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le croquis à main levée d'un triangle doit être tracé en vraie grandeur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le croquis sert à **voir** la figure et à y écrire les mesures et les codes.",
+					"Il est tracé à main levée, sans instrument : il n'est **pas** en vraie grandeur."
+				]
+			},
+			"hint": "À quoi sert un croquis ? Avec quels instruments le trace-t-on ?"
+		},
+		{
+			"statement": "Pour construire un triangle de côtés ${{a}}\\,\\text{cm}$, ${{eval:a+1}}\\,\\text{cm}$ et ${{eval:a+2}}\\,\\text{cm}$, on trace un côté, puis deux arcs de cercle au compas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On trace un côté à la règle, par exemple celui de ${{eval:a+2}}\\,\\text{cm}$.",
+					"Le troisième sommet est à ${{a}}\\,\\text{cm}$ d'un bout et à ${{eval:a+1}}\\,\\text{cm}$ de l'autre : il est sur deux **arcs de cercle**, à leur point commun."
+				]
+			},
+			"hint": "Le troisième sommet est à une distance donnée de chaque bout du premier côté."
+		},
+		{
+			"statement": "Si on connaît un côté d'un triangle et les deux angles à ses extrémités, on peut construire ce triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On trace le côté, puis, au rapporteur, une demi-droite à chaque bout avec l'angle donné.",
+					"Le troisième sommet est le **point commun** des deux demi-droites."
+				]
+			},
+			"hint": "Trace le côté : que peut-on tracer à chacun de ses bouts ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

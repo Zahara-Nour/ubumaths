@@ -7,16 +7,104 @@ couvre:
   - 'src/lib/components/documents/**'
   - 'src/lib/server/documents/**'
   - src/lib/server/validation/documents.ts
+verifie: 2026-12-08
 ---
 
 # Organisation (pomodoro) et documents du professeur
 
-> Vérifié contre le code le 2026-10-13 (commit ba2469d92).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Sujets voisins, cités et non recopiés : le kanban de `/organisation` est dans
 > [outils-prof.md § 4](outils-prof.md) ; le RAG (`src/lib/server/rag/`), qui reçoit les documents
 > déposés, dans [tuteur-ia.md](tuteur-ia.md) ; le dépôt des documents de **chapitre** et leur
 > lecture par lien sans compte dans [cours-et-chapitres.md](cours-et-chapitres.md) ; `requireAuth`
 > et les rôles dans [auth.md](auth.md).
+
+## En clair
+
+### Ce que ça fait
+
+Cette page réunit trois choses qui n'ont rien à voir entre elles, sinon d'avoir grandi au même
+endroit.
+
+**Le minuteur pomodoro** (page « Pomodoro » de la section « Organisation », à côté du Kanban).
+C'est la méthode de travail par tranches : 25 minutes de travail, 5 minutes de pause, et une pause
+plus longue de 15 minutes tous les 4 pomodoros. Les durées se règlent dans la carte « Réglages »
+(travail de 1 à 90 minutes, pause courte, pause longue, et le nombre de pomodoros « Avant pause
+longue », de 2 à 8). Le minuteur affiche la phase en cours, le temps qui reste (aussi dans le titre
+de l'onglet), et une tomate 🍅 par pomodoro fait aujourd'hui. Les boutons : « Démarrer » (puis « Pause »
+et « Reprendre »), « Passer » à la phase suivante, et « Réinitialiser » le cycle (le compte du jour
+reste).
+
+<!-- capture: /organisation/pomodoro compte=prof -->
+
+![Le minuteur pomodoro à l'ouverture : la phase, le temps qui reste et les boutons ; les réglages sont dessous](images/organisation-pomodoro.webp)
+
+À la fin d'une phase, une **cloche** sonne (« Son de fin », activé d'office) et, si on l'a demandé,
+une **notification du navigateur** s'affiche (« Notifications du navigateur », coupées d'office).
+Le minuteur continue de tourner quand on passe à une autre page de Chiphre : la cloche sonne quand
+même. Ouvert dans deux onglets, il reste le même dans les deux, et un seul sonne.
+
+Tout reste **dans le navigateur** : Chiphre n'enregistre rien. Sur un autre appareil, ou après
+avoir vidé le navigateur, on repart de zéro. Après une mise en veille, le minuteur reprend à
+l'heure juste, mais il ne rattrape qu'un seul changement de phase.
+
+**Les documents du tuteur IA** (page « Documents RAG »). Le prof y dépose des PDF, des fichiers
+texte ou Markdown (10 Mo au plus), avec un titre, une description, des niveaux et des thèmes.
+Chiphre en garde **seulement le texte**, découpé en morceaux, pour que le tuteur (le Père Ubu)
+puisse en citer des passages quand un élève l'interroge. Le fichier lui-même n'est gardé nulle
+part. Chaque document peut être activé, désactivé ou supprimé.
+
+**La lecture d'un document de chapitre.** Quand un élève ouvre un PDF ou une image déposée dans un
+chapitre de son cours, c'est ce morceau qui le lui sert. Il vérifie que l'élève est bien dans la
+classe, que le chapitre est visible et que le document est publié ; sinon, rien. Le dépôt de ces
+documents est décrit avec les cours ([cours-et-chapitres.md](cours-et-chapitres.md)).
+
+### Comment s'en servir
+
+**Le pomodoro** — tout compte connecté, élève compris :
+
+1. Ouvrir la page : pour l'admin, « Suivi du site » dans le menu, puis l'onglet « Pomodoro » ;
+   pour les autres, aucun menu n'y mène, il faut taper l'adresse `/organisation/pomodoro`.
+2. Régler les durées si besoin, puis « Démarrer ».
+3. Pour être prévenu hors de Chiphre, cocher « Notifications du navigateur » et accepter la
+   demande du navigateur.
+
+**Les documents du tuteur** — le prof seul : page « Documents RAG », sans lien qui y mène
+(adresse `/dashboard/teacher/documents`). Onglet de dépôt : glisser le fichier, donner un titre ;
+onglet de la liste : chercher par titre, activer, désactiver, supprimer. **Le tuteur est en pause
+depuis le 2026-11-03** : la page marche, mais rien de ce qu'on y dépose ne sert pour l'instant.
+
+**La lecture d'un document de chapitre** : rien à faire ; l'élève clique sur le document dans son
+chapitre.
+
+### Les décisions et pourquoi
+
+- **Le pomodoro ne garde rien sur le serveur** (mai 2026) : un outil personnel, sans rien à
+  partager ni à suivre. L'historique des pomodoros a été remis à plus tard ; seul le compte du
+  jour existe.
+- **Le tuteur ne garde que le texte des documents**, pas le fichier : c'est le texte qu'il cite.
+- **Un document de chapitre n'est servi qu'après avoir vérifié le droit de l'élève de le lire**
+  (2026-10-14, avec les modèles de chapitre) : c'est cette vérification, et non le rangement des
+  fichiers, qui protège les documents.
+- **Seuls les PDF et les images s'ouvrent dans le navigateur** (2026-08-30) ; tout autre fichier
+  se télécharge. Une page web déposée comme document pourrait sinon faire agir un programme caché
+  au nom de l'élève qui l'ouvre.
+- **Un document de chapitre n'est jamais gardé dans le navigateur** : un document retiré par le
+  prof ne reste pas lisible chez l'élève.
+
+### Ce qu'on pourrait améliorer
+
+- Le pomodoro n'a **ni menu pour le prof ni menu pour l'élève** : il faut taper l'adresse.
+- Le pomodoro ne garde rien d'un appareil à l'autre, n'a pas d'historique, et ne rattrape
+  qu'**un seul changement de phase** après une veille.
+- La page des documents du tuteur n'a **aucun lien** qui y mène, et elle attend la reprise du
+  tuteur. Plusieurs défauts y sont relevés, suspendus avec lui : un document désactivé disparaît
+  de la liste au rechargement (on ne peut plus le réactiver ni le supprimer) ; un bouton
+  « Modifier » grisé « bientôt disponible » ; la suppression ouvre la boîte de confirmation du
+  navigateur au lieu de celle du site ; un document est annoncé indexé même quand rien n'a été
+  enregistré.
+- La page s'appelle « Documents RAG », un mot technique.
+- **Aucun test** ne couvre les documents du tuteur.
 
 ## À quoi ça sert
 
@@ -125,9 +213,9 @@ plus les fragments de `rag_chunks`. Le fichier d'origine n'est écrit ni dans un
   ligne sous RLS ci-dessus — c'est elle, la garde : l'élève n'a, à dessein, aucune règle de
   stockage sur `templates/…`. Le chemin téléchargé est toujours celui de la ligne lue, borné à
   `chapters/` ou `templates/` (sinon 404). Une ligne de modèle (sans chapitre) n'est lisible que
-  du professeur. La règle de stockage élève de `chapters/…` (« Students can read visible chapter
-  documents », production seulement, sans test de `published_at`) n'est donc plus nécessaire à
-  cette route ; son retrait viendra à part (journal de la refonte, Q6).
+  du professeur. L'élève n'a plus aucune règle de stockage sur le bucket : l'ancienne règle de
+  `chapters/…` (« Students can read visible chapter documents », sans test de `published_at`) a
+  été retirée par `20261016103800_modeles_ancien_systeme_supprime.sql`.
 - **Type servi** : seuls PDF, PNG, JPEG, GIF et WebP s'affichent en ligne ; tout autre
   `mime_type` part en `application/octet-stream` et en pièce jointe (finding M6 : un HTML ou un
   SVG servi en ligne s'exécuterait sur notre origine). Un document `google_drive` rend 400.
@@ -155,9 +243,13 @@ plus les fragments de `rag_chunks`. Le fichier d'origine n'est écrit ni dans un
 
 - `src/lib/stores/pomodoro/__tests__/logic.test.ts` : la machine à états (réglages, actions,
   `tick`, compteur du jour, sérialisation, rejet des états incohérents).
-- **Aucun test** des routes `api/documents`, de l'extracteur ni des composants de documents.
-  `tests/integration/anon-option-b.test.ts` vérifie seulement que `anon` ne lit pas
-  `rag_documents` ; `tests/integration/chapter-documents-size-limit.test.ts` porte sur le plafond.
+- `tests/integration/modele-serveur.test.ts` appelle `GET /api/documents/[id]` : l'élève lit le
+  PDF publié de son chapitre (`Cache-Control: private, no-store`), refus (404) pour une autre
+  classe, un document non publié, une ligne du modèle.
+- **Aucun test** des routes du tuteur (`GET`/`PATCH`/`DELETE /api/documents`, `upload`), de
+  l'extracteur ni des composants de documents. `tests/integration/anon-option-b.test.ts` vérifie
+  seulement que `anon` ne lit pas `rag_documents` ;
+  `tests/integration/chapter-documents-size-limit.test.ts` porte sur le plafond.
 
 ## Écarts connus
 

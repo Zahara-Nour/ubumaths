@@ -1,0 +1,105 @@
+{
+	"id": "4c1139bc-b581-4cc2-ab72-d007b6f08ff8",
+	"title": "Convertir des durées",
+	"description": "secondes en minutes",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:60*a/100;d}}",
+							"message": "Pour passer des secondes aux minutes, on divise par $60$, pas par $100$.",
+							"label": "Pour passer des secondes aux minutes, on divise par 60,…"
+						},
+						{
+							"answer": "{{eval:60*a}}",
+							"message": "Tu as recopié le nombre de secondes : cherche combien de minutes il contient.",
+							"label": "Tu as recopié le nombre de secondes"
+						},
+						{
+							"answer": "{{eval:3600*a}}",
+							"message": "Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$.",
+							"label": "Tu as multiplié"
+						}
+					]
+				}
+			],
+			"statement": "Convertis.\n\n${{eval:a*60}}~\\unit{s} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{eval:a*60}}~\\unit{s} = {{a}} \\times 60~\\unit{s} = {{a}}~\\unit{min}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4{,}8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "division par 100",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Pour passer des secondes aux minutes, on divise par $60$, pas par $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer des secondes aux minutes, on divise par $60$, pas par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre de secondes : cherche combien de minutes il contient.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de secondes : cherche combien de minutes il contient."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["3600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$."
+			}
+		}
+	]
+}

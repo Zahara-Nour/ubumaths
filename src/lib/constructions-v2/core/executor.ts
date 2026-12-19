@@ -40,6 +40,7 @@ import type {
 	ChoreographyCtx,
 	ChoreographyResult,
 	ChoreographyProduced,
+	NamedArgRef,
 	SubStep
 } from './choreographies/types';
 import { ChoreographyError } from './choreographies/types';
@@ -89,6 +90,7 @@ import {
 	DEFAULT_STEP_DURATION,
 	DEFAULT_PAUSE_DURATION,
 	MIN_STEP_DURATION,
+	MIN_MOVE_DURATION,
 	MAX_STEP_DURATION,
 	MS_PER_PIXEL,
 	MS_PER_DEGREE,
@@ -185,6 +187,28 @@ function expandSegmentArgument(
 }
 
 /**
+ * Arguments nommés de l'appel pour les chorégraphies (`longueur=distance(B, C)`,
+ * `direction=D`) : ids des noms qu'ils citent. Null s'il n'y en a aucun.
+ */
+function namedArgRefs(
+	callExpr: DslFunctionCallExpr,
+	stepper: DslStepper
+): ReadonlyMap<string, NamedArgRef> | null {
+	if (callExpr.namedArgs.size === 0) return null;
+	const refs = new Map<string, NamedArgRef>();
+	for (const [key, expr] of callExpr.namedArgs) {
+		refs.set(key, {
+			id: symbolFigureId(expr, stepper),
+			call:
+				expr.kind === 'call'
+					? { name: expr.name, ids: expr.args.map((arg) => symbolFigureId(arg, stepper)) }
+					: null
+		});
+	}
+	return refs;
+}
+
+/**
  * Pause après une sous-étape chorégraphiée : le temps de lire sa consigne
  * (`READING_MS_PER_CHAR` par caractère), entre la pause par défaut et
  * `MAX_READING_PAUSE`. Sans consigne : la pause par défaut.
@@ -192,6 +216,17 @@ function expandSegmentArgument(
 export function readingPauseMs(instruction: string | undefined): number {
 	const reading = (instruction?.length ?? 0) * READING_MS_PER_CHAR;
 	return Math.min(MAX_READING_PAUSE, Math.max(AUTO_PAUSE_BETWEEN_STEPS, reading));
+}
+
+/**
+ * Plancher de durée suivant `@vitesse(f)` (L186) : les durées minimales
+ * (tracé, déplacement de l'instrument, compas levé puis reposé) se divisent
+ * aussi par une vitesse > 1, sinon `@vitesse(5)` ne raccourcit presque pas un arc.
+ * Une vitesse < 1 ne les allonge pas (revue : `@vitesse(0.1)` aurait dépassé le
+ * plafond `MAX_STEP_DURATION`). La pause de lecture, elle, ne change pas.
+ */
+export function speedScaledMs(ms: number, speedFactor: number): number {
+	return Math.min(ms, Math.round(ms / speedFactor));
 }
 
 /** Instruction `masque(…)` ou `montre(…)` seule sur sa ligne (sans affectation). */
@@ -632,7 +667,8 @@ export class ConstructionExecutor {
 			stepper
 		);
 		if (!resolved) return null;
-		const args = lineName ? { ...resolved, lineName } : resolved;
+		const named = namedArgRefs(callExpr, stepper);
+		const args = { ...resolved, ...(lineName ? { lineName } : {}), ...(named ? { named } : {}) };
 		const auxLabel = createAuxLabeler(
 			stepper.figure,
 			this._scriptNames,
@@ -1153,10 +1189,6 @@ export class ConstructionExecutor {
 		return 0; // circleByRadius starts at angle 0
 	}
 
-	/** Compute the ending angle (in degrees) after compass finishes drawing.
-	 *  For circles: startAngle + 360 (full circle, same as start).
-	 *  For arcByAngles: end angle from element.
-	 *  For arcByPoints: angle from center to end point. */
 	/** Compute start angle from a list of new elements (for pre-simulation). */
 	private computeStartAngleForStep(elements: GeoElement[], fig: Figure): number {
 		for (const el of elements) {
@@ -1177,6 +1209,10 @@ export class ConstructionExecutor {
 		return 0;
 	}
 
+	/** Compute the ending angle (in degrees) after compass finishes drawing.
+	 *  For circles: startAngle + 360 (full circle, same as start).
+	 *  For arcByAngles: end angle from element.
+	 *  For arcByPoints: angle from center to end point. */
 	private computeCompassEndAngle(el: GeoElement, fig: Figure): number {
 		if (isCircleByRadius(el)) {
 			return 0; // full circle ends where it started
@@ -1622,7 +1658,10 @@ export class ConstructionExecutor {
 		const rawDraw = isMeasure ? 0 : Math.round(subStep.geometricDistance * PPU * MS_PER_PIXEL);
 		const drawDuration = isMeasure
 			? 0
-			: Math.max(MIN_STEP_DURATION, Math.min(MAX_STEP_DURATION, Math.round(rawDraw / speedFactor)));
+			: Math.max(
+					speedScaledMs(MIN_STEP_DURATION, speedFactor),
+					Math.min(MAX_STEP_DURATION, Math.round(rawDraw / speedFactor))
+				);
 
 		// Move duration from instrument position delta.
 		let moveDuration = 0;
@@ -1648,7 +1687,7 @@ export class ConstructionExecutor {
 			);
 			const totalCruiseMs = Math.max(cruiseMs, rotMs);
 			moveDuration = Math.max(
-				600,
+				speedScaledMs(MIN_MOVE_DURATION, speedFactor),
 				totalCruiseMs <= INSTRUMENT_RAMP_MS ? totalCruiseMs : totalCruiseMs + INSTRUMENT_RAMP_MS
 			);
 
@@ -1673,8 +1712,8 @@ export class ConstructionExecutor {
 		}
 
 		const isCompassDraw = subStep.kind === 'compass-draw';
-		const raiseDuration = isCompassDraw ? COMPASS_RAISE_MS : 0;
-		const lowerDuration = isCompassDraw ? COMPASS_LOWER_MS : 0;
+		const raiseDuration = isCompassDraw ? speedScaledMs(COMPASS_RAISE_MS, speedFactor) : 0;
+		const lowerDuration = isCompassDraw ? speedScaledMs(COMPASS_LOWER_MS, speedFactor) : 0;
 
 		const totalDuration =
 			moveDuration +
@@ -1831,7 +1870,7 @@ export class ConstructionExecutor {
 		}
 
 		drawDuration = Math.max(
-			MIN_STEP_DURATION,
+			speedScaledMs(MIN_STEP_DURATION, speedFactor),
 			Math.min(MAX_STEP_DURATION, Math.round(drawDuration / speedFactor))
 		);
 
@@ -1855,7 +1894,7 @@ export class ConstructionExecutor {
 
 			const totalCruiseMs = Math.max(cruiseMs, rotMs);
 			moveDuration = Math.max(
-				600,
+				speedScaledMs(MIN_MOVE_DURATION, speedFactor),
 				totalCruiseMs <= INSTRUMENT_RAMP_MS ? totalCruiseMs : totalCruiseMs + INSTRUMENT_RAMP_MS
 			);
 
@@ -1868,8 +1907,8 @@ export class ConstructionExecutor {
 		}
 
 		const isCompass = instrumentTarget?.type === 'compass';
-		const raiseDuration = isCompass ? COMPASS_RAISE_MS : 0;
-		const lowerDuration = isCompass ? COMPASS_LOWER_MS : 0;
+		const raiseDuration = isCompass ? speedScaledMs(COMPASS_RAISE_MS, speedFactor) : 0;
+		const lowerDuration = isCompass ? speedScaledMs(COMPASS_LOWER_MS, speedFactor) : 0;
 
 		const totalDuration =
 			moveDuration + raiseDuration + drawDuration + lowerDuration + AUTO_PAUSE_BETWEEN_STEPS;

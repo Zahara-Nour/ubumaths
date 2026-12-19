@@ -63,7 +63,13 @@ describe('GET /api/student/mathoux', () => {
 		const response = await call();
 		expect(loadMathouCollectionWithNews).toHaveBeenCalledWith(SUPABASE, 'eleve-1', '1_SPE');
 		const body = mathouxSummarySchema.parse(await response.json());
-		expect(body).toEqual({ born: 4, napping: 3, toDiscover: 2, news: NEWS });
+		expect(body).toEqual({
+			studentId: 'eleve-1',
+			born: 4,
+			napping: 3,
+			toDiscover: 2,
+			news: NEWS
+		});
 	});
 
 	it('une lecture en échec rend 500, pas « 0 en sieste »', async () => {

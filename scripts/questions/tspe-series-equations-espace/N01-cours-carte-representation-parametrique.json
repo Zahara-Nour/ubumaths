@@ -1,0 +1,47 @@
+{
+	"id": "e292a28a-1271-4a4e-a5c4-be34c4bb4672",
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-363"
+	},
+	"title": "Cours : représentation paramétrique d'une droite de l'espace",
+	"description": "Carte de cours : représentation paramétrique de la droite par A de vecteur directeur u, un point ↔ une valeur de t, infinité de représentations",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrit-on une représentation paramétrique de la droite passant par $A$ et de vecteur directeur $\\vec{u}\\left(a\\,;\\,b\\,;\\,c\\right)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La droite $d$ passant par $A\\left(x_A\\,;\\,y_A\\,;\\,z_A\\right)$ et de vecteur directeur $\\vec{u}\\left(a\\,;\\,b\\,;\\,c\\right)$ (non nul) est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=t\\,\\vec{u}$ pour un réel $t$.",
+					"En coordonnées : $M\\left(x\\,;\\,y\\,;\\,z\\right)\\in d$ si et seulement s'il existe un réel $t$ tel que $\\begin{cases}x=x_A+a\\,t\\\\y=y_A+b\\,t\\\\z=z_A+c\\,t\\end{cases}$ C'est une **représentation paramétrique** de $d$ ($t\\in\\mathbb{R}$).",
+					"Chaque valeur de $t$ donne **un** point de $d$ ($t=0$ donne $A$), et chaque point de $d$ correspond à **une seule** valeur de $t$.",
+					"Une droite a une **infinité** de représentations paramétriques : on peut changer de point et prendre n'importe quel vecteur directeur colinéaire à $\\vec{u}$."
+				]
+			},
+			"hint": "Traduis $\\overrightarrow{AM}=t\\,\\vec{u}$ coordonnée par coordonnée."
+		},
+		{
+			"statement": "Dans une représentation paramétrique d'une droite, que représente le paramètre $t$ ? Une droite a-t-elle une seule représentation paramétrique ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La droite $d$ passant par $A\\left(x_A\\,;\\,y_A\\,;\\,z_A\\right)$ et de vecteur directeur $\\vec{u}\\left(a\\,;\\,b\\,;\\,c\\right)$ (non nul) est l'ensemble des points $M$ tels que $\\overrightarrow{AM}=t\\,\\vec{u}$ pour un réel $t$.",
+					"En coordonnées : $M\\left(x\\,;\\,y\\,;\\,z\\right)\\in d$ si et seulement s'il existe un réel $t$ tel que $\\begin{cases}x=x_A+a\\,t\\\\y=y_A+b\\,t\\\\z=z_A+c\\,t\\end{cases}$ C'est une **représentation paramétrique** de $d$ ($t\\in\\mathbb{R}$).",
+					"Chaque valeur de $t$ donne **un** point de $d$ ($t=0$ donne $A$), et chaque point de $d$ correspond à **une seule** valeur de $t$.",
+					"Une droite a une **infinité** de représentations paramétriques : on peut changer de point et prendre n'importe quel vecteur directeur colinéaire à $\\vec{u}$."
+				]
+			},
+			"hint": "Un point de la droite, une valeur du paramètre."
+		}
+	],
+	"testSpecs": []
+}

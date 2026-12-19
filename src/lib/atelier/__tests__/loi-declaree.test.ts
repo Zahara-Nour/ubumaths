@@ -40,7 +40,15 @@ describe('X ~ L(…) : la loi posée, comme sa commande', () => {
 		['X ~ P(3)', '.poisson X 3'],
 		['T ~ T(10)', '.student T 10'],
 		['K ~ χ²(4)', '.khideux K 4'],
-		['K\\sim\\chi^2\\left(4\\right)', '.khideux K 4']
+		['K\\sim\\chi^2\\left(4\\right)', '.khideux K 4'],
+		// Lot 4 (L4b)
+		['F ~ F(3 ; 20)', '.fisher F 3 20'],
+		['F ~ Fisher(3 ; 20)', '.fisher F 3 20'],
+		['G ~ Γ(2 ; 3)', '.gamma G 2 3'],
+		['G ~ gamma(2 ; 0,5)', '.gamma G 2 0,5'],
+		['G\\sim\\Gamma\\left(2;3\\right)', '.gamma G 2 3'],
+		['Y ~ Bêta(2 ; 5)', '.bêta Y 2 5'],
+		['Y suit beta(2 ; 5)', '.beta Y 2 5']
 	])('%s répond comme %s', (declared, command) => {
 		expect(answer(declared)).toBe(answer(command));
 		expect(answer(declared)).not.toContain('REFUS');
@@ -103,7 +111,7 @@ describe('les erreurs', () => {
 
 	it('une loi inconnue : les lettres des lois', () => {
 		expect(answer('X ~ Z(3)')).toBe(
-			'REFUS « Z » n’est pas une loi : écris B, G, U, E, N, P, T ou χ², par exemple X ~ B(10 ; 0,5)'
+			'REFUS « Z » n’est pas une loi : écris B, G, U, H, E, N, P, T, χ², F, Γ ou Bêta, par exemple X ~ B(10 ; 0,5)'
 		);
 	});
 });

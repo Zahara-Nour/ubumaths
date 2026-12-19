@@ -256,14 +256,18 @@ test('#1680 — /dev/diaporama : « Plein écran » couvre la page, « Quitter l
 	browser
 }, testInfo) => {
 	await openAs(browser, ADMIN, page);
+	// Jamais `networkidle` : la vidéo YouTube du diaporama de démo charge sans fin sous Firefox
+	// (flaky depuis le 2026-12-11, rouge la nuit du 2026-12-16)
 	await page.goto('/dev/diaporama');
-	await page.waitForLoadState('networkidle');
 	const full = page.getByRole('button', { name: /^Plein écran/ }).first();
 	await expect(full).toBeVisible();
 	await shootThemes(page, '1680-dev-diaporama', testInfo.project.name);
-	await full.click();
 	const quit = page.getByRole('button', { name: /Quitter le plein écran/ }).first();
-	await expect(quit).toBeVisible();
+	// Recliqué tant que la page n'est pas hydratée (le clic d'avant ne faisait rien)
+	await expect(async () => {
+		if (await full.isVisible()) await full.click();
+		await expect(quit).toBeVisible({ timeout: 2000 });
+	}).toPass({ timeout: 20_000 });
 	await quit.click();
 	await expect(page.getByRole('button', { name: /^Plein écran/ }).first()).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Transitions' })).toBeVisible();

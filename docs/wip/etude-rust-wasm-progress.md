@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après le premier relevé (aucune PR)._
+_Mis à jour le 2026-12-18, après la clôture de `lois-post-bac` (aucune PR de l'étude)._
 
 - **État** : premier relevé fait, rapport écrit ([etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md)).
   Conclusion provisoire : non. David a répondu à toutes les questions du rapport (§ 10, « je valide
-  tes recos »). Rien n'est lancé en Rust.
-- **Prochaine action** : aucune avant la clôture du chantier `lois-post-bac`. À ce moment-là, la
-  reprise ci-dessous, qui commence par poser le relevé dans la tâche de nuit.
-- **En attente de David** : le signal « `lois-post-bac` est clos, machine au repos ».
+  tes recos »). Rien n'est lancé en Rust. Le chantier `lois-post-bac` est **clos depuis le
+  2026-12-09** (#3801, journal archivé) : la reprise peut commencer.
+- **Prochaine action** : étape 1 de la reprise ci-dessous, poser le relevé du corpus dans la tâche de
+  nuit (petite PR, worktree `ubumaths-wt-etude-rust-wasm`).
+- **En attente de David** : rien. Il relance par `/reprendre etude-rust-wasm` quand il veut.
 - **Pièges en cours** : les mesures se prennent de nuit, par la tâche de nuit, jamais à la main en
   journée ni plusieurs séries à la fois (le premier relevé a été pris de jour, à une charge de 19 à
   40 pour 12 cœurs, médianes pessimistes) ; les fonctions du

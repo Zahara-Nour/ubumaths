@@ -1,0 +1,187 @@
+{
+	"id": "f860ce85-d169-46cb-97c8-703059e80e25",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires > écriture d'une expression",
+		"point": "4-004"
+	},
+	"title": "Cours : nommer un calcul, vrai ou faux",
+	"description": "Vrai ou faux : (−a + b) × c est un produit, a + b × c une somme, « le quotient de a par la somme de b et c »",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$(-{{a}} + {{b}}) \\times {{c}}$ est un produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On calcule d'abord la parenthèse, puis on multiplie : la **dernière** opération est une multiplication, c'est donc un **produit**."
+				]
+			},
+			"hint": "Quelle est la dernière opération effectuée ?"
+		},
+		{
+			"statement": "${{a}} + {{b}} \\times {{c}}$ est un produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie d'abord, puis on additionne : la **dernière** opération est une addition, c'est donc une **somme**."
+				]
+			},
+			"hint": "Quelle est la dernière opération effectuée ?"
+		},
+		{
+			"statement": "« Le quotient de ${{a}}$ par la somme de ${{b}}$ et ${{c}}$ » s'écrit ${{a}} \\div {{b}} + {{c}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..60"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme est le diviseur : il faut des parenthèses, ${{a}} \\div ({{b}} + {{c}})$.",
+					"${{a}} \\div {{b}} + {{c}}$ est une somme : la division se ferait d'abord."
+				]
+			},
+			"hint": "Quelle est la dernière opération de ${{a}} \\div {{b}} + {{c}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "24",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

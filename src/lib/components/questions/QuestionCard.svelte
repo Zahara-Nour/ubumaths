@@ -69,6 +69,8 @@
 		unitKeys?: string[];
 		/** Bouton « Calculatrice » permis par l'hôte si le modèle la règle (K3) ; défaut : non */
 		showCalculator?: boolean;
+		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
+		centerBlanks?: boolean;
 	}
 
 	let {
@@ -79,7 +81,8 @@
 		size = 'md',
 		collectOnly = false,
 		unitKeys,
-		showCalculator = false
+		showCalculator = false,
+		centerBlanks = false
 	}: Props = $props();
 
 	// La calculatrice y cherche le champ réponse (K3)
@@ -327,7 +330,11 @@
 </script>
 
 <!-- Question Display Component -->
-<div class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])} bind:this={cardElement}>
+<div
+	class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])}
+	bind:this={cardElement}
+	data-keyboard-zone
+>
 	<!-- Carte allégée (2026-09-30), comme le recto de la flash-card : ni titre, ni badge,
 	     ni intitulés « Énoncé » / « Votre réponse », ni encadré -->
 	<Card.Root class="h-full">
@@ -381,6 +388,7 @@
 								{unitKeys}
 								{genericFunctions}
 								grades={instance.grades}
+								{centerBlanks}
 							/>
 						{/if}
 
@@ -393,7 +401,8 @@
 
 						<!-- Submit Button -->
 						{#if !isSubmitted}
-							<div class="mt-4 flex justify-center">
+							<!-- Reste au-dessus du clavier de maths avec la case (E102) -->
+							<div class="mt-4 flex justify-center" data-keyboard-keep>
 								<Button onclick={handleSubmit} disabled={!canSubmit || isSubmitting} size="lg">
 									{isSubmitting ? 'Validation...' : 'Valider'}
 								</Button>

@@ -15,7 +15,7 @@ import type { Rational } from '../normal/types';
 import { canonicalForm } from '../normal';
 import { tidy } from '../tidy';
 import { decimalString, hasDecimalLiteral } from '../tidy/decimal';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { divide, euler, func, multiply, opposite, superscript } from '../factory';
 import {
 	isDelimiter,
@@ -128,7 +128,7 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 // Choisir l'écriture
 // =============================================================================
 
-/** Le coût relatif qu'une écriture plus tardive peut coûter en plus et gagner (`cheapest`). */
+/** Le coût relatif qu'une écriture plus tardive peut coûter en plus et gagner (biais du Compute Engine, `cost(new) <= 1.2 * cost(old)`). */
 const LATER_CANDIDATE_BIAS = 1.2;
 
 /**

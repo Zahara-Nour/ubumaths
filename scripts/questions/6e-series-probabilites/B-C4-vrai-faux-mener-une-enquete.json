@@ -1,0 +1,159 @@
+{
+	"id": "8549a96e-b880-43bc-9a6f-6d14a72e598d",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "6-182"
+	},
+	"title": "Vrai ou faux : mener une enquête",
+	"description": "Vrai ou faux : interroger ses amis, tableau avant diagramme, question vague, conclusion",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour connaître l'avis des élèves du collège, il suffit d'interroger ses amis.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ses amis ont souvent les mêmes goûts : leurs réponses ne disent pas l'avis de tout le collège.",
+					"Il faut interroger assez d'élèves, dans toutes les classes."
+				]
+			},
+			"hint": "Tes amis pensent-ils comme tout le collège ?"
+		},
+		{
+			"statement": "On range les réponses dans un tableau avant de les représenter par un diagramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le tableau donne l'effectif de chaque réponse ; le diagramme se construit à partir de ces effectifs."
+				]
+			},
+			"hint": "De quoi a-t-on besoin pour tracer les barres ?"
+		},
+		{
+			"statement": "La question « Aimes-tu le sport ? » permet de savoir combien d'heures de sport les élèves font par semaine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On répond par oui ou par non : la réponse ne donne aucun nombre d'heures.",
+					"Il faut demander : « Combien d'heures de sport fais-tu par semaine ? »"
+				]
+			},
+			"hint": "Quelles réponses peut-on donner à cette question ?"
+		},
+		{
+			"statement": "Une enquête se termine par une conclusion qui répond à la question posée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On mène l'enquête pour répondre à une question : la conclusion y répond, à l'aide du tableau ou du diagramme."
+				]
+			},
+			"hint": "Pourquoi mène-t-on une enquête ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

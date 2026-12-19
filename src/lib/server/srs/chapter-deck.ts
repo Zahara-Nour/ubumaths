@@ -27,6 +27,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { fetchInChunks } from '#lib/server/utils/chunked-in.ts';
 
 // Types
 type SB = SupabaseClient<Database>;
@@ -80,9 +81,11 @@ export class ChapterDeckError extends Error {
 export const CHAPTER_SESSION_NEW_LIMIT = 10;
 
 /**
- * Modèles lus au plus en une requête (plafond de lignes de PostgREST) :
- * l'atteindre voudrait dire des centaines de séries — on le dit plutôt que de
- * tronquer.
+ * Modèles lus au plus pour un appel : l'atteindre voudrait dire des centaines
+ * de séries — on le dit plutôt que de rendre un paquet démesuré. Les modèles
+ * sont lus par lots (V296 : une seule liste `.in()` dépassait la longueur
+ * d'adresse admise dès ~340 modèles), donc aucun lot n'approche le plafond de
+ * lignes de PostgREST.
  */
 export const MAX_DECK_TEMPLATES = 1000;
 
@@ -167,26 +170,26 @@ export async function loadChapterDecks(
 	const seriesIds = [...new Set((links ?? []).map((l) => l.series_id))];
 	const itemsBySeries = new Map<string, SeriesItem[]>();
 	if (seriesIds.length > 0) {
-		const { data: series, error: seriesError } = await supabase
-			.from('series')
-			.select('id, items')
-			.in('id', seriesIds);
+		const { data: series, error: seriesError } = await fetchInChunks(seriesIds, (batch) =>
+			supabase.from('series').select('id, items').in('id', batch)
+		);
 		if (seriesError) throw new ChapterDeckError(seriesError.message);
-		for (const [id, items] of readStoredSeriesMany(series ?? [])) itemsBySeries.set(id, items);
+		for (const [id, items] of readStoredSeriesMany(series)) itemsBySeries.set(id, items);
 	}
 
 	// Les modèles des séries, s'ils sont publiés : la base filtre
 	const allIds = [...new Set([...itemsBySeries.values()].flat().map((item) => item.templateId))];
 	let templates: DeckTemplateRow[] = [];
 	if (allIds.length > 0) {
-		const { data, error: templatesError } = await supabase
-			.from('question_templates')
-			.select('id, status')
-			.eq('status', 'published')
-			.in('id', allIds)
-			.limit(MAX_DECK_TEMPLATES);
+		const { data, error: templatesError } = await fetchInChunks(allIds, (batch) =>
+			supabase
+				.from('question_templates')
+				.select('id, status')
+				.eq('status', 'published')
+				.in('id', batch)
+		);
 		if (templatesError) throw new ChapterDeckError(templatesError.message);
-		templates = data ?? [];
+		templates = data;
 		if (templates.length >= MAX_DECK_TEMPLATES) {
 			throw new ChapterDeckError(
 				`Paquet de chapitre : plafond de ${MAX_DECK_TEMPLATES} modèles atteint, lecture incomplète`
@@ -225,14 +228,17 @@ export async function loadDeckStats(
 	templateIds: readonly string[]
 ): Promise<DeckCardStatsRow[]> {
 	if (templateIds.length === 0) return [];
-	const { data, error } = await supabase
-		.from('srs_card_stats')
-		.select('card_reference_id, next_review')
-		.eq('user_id', userId)
-		.eq('card_reference_type', 'template')
-		.in('card_reference_id', [...templateIds]);
+	// Par lots, comme les modèles (V296)
+	const { data, error } = await fetchInChunks([...templateIds], (batch) =>
+		supabase
+			.from('srs_card_stats')
+			.select('card_reference_id, next_review')
+			.eq('user_id', userId)
+			.eq('card_reference_type', 'template')
+			.in('card_reference_id', batch)
+	);
 	if (error) throw new ChapterDeckError(error.message);
-	return data ?? [];
+	return data;
 }
 
 /**

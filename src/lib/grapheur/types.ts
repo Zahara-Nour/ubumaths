@@ -356,8 +356,8 @@ export interface SnappedPoint {
 /**
  * Plus grande abscisse rangée (tangente, bornes d'aire).
  *
- * ⚠️ Partagée avec l'atelier (`atelier/display.ts`) : si l'un acceptait ce que
- * l'autre refuse, un réglage passé de l'un à l'autre ferait échouer la
- * relecture de TOUT l'état du grapheur (`loadFromStorage` abandonne en bloc).
+ * ⚠️ Partagée avec l'atelier (`atelier/display.ts`, `atelier/persistence.ts`) :
+ * si l'un acceptait ce que l'autre refuse, un réglage passé de l'un à l'autre
+ * serait oublié à la relecture de l'atelier (`loadAtelier`).
  */
 export const COORDINATE_LIMIT = 1e9;

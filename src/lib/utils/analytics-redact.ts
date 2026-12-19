@@ -8,6 +8,9 @@
  *
  * Même chose pour le lien d'invitation de cours particulier
  * (`/auth/register/invitation/<jeton>`) : il crée le compte d'un enfant.
+ *
+ * Et pour le lien de consentement parental (`/consent/<jeton>`) : il accorde
+ * ou refuse le consentement pour un élève mineur.
  */
 
 // Constantes
@@ -18,6 +21,10 @@ const SECRET_PATH = /\/carnet\/(confirmer\/)?[A-Za-z0-9_-]+/g;
 /** `/auth/register/invitation/<jeton>` ; jeton en base64url. */
 const INVITATION_PATH = /\/auth\/register\/invitation\/[A-Za-z0-9_-]+/g;
 
+/** `/consent/<jeton>` ; jeton UUID. `/consent/success` reste lisible. */
+const CONSENT_PATH =
+	/\/consent\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
+
 // Functions
 
 export function redactSecretUrl(url: string): string {
@@ -25,7 +32,8 @@ export function redactSecretUrl(url: string): string {
 		.replace(SECRET_PATH, (_m, confirmer: string | undefined) =>
 			confirmer ? '/carnet/confirmer/[token]' : '/carnet/[token]'
 		)
-		.replace(INVITATION_PATH, '/auth/register/invitation/[token]');
+		.replace(INVITATION_PATH, '/auth/register/invitation/[token]')
+		.replace(CONSENT_PATH, '/consent/[token]');
 }
 
 /** À passer en `beforeSend` à Analytics et à Speed Insights. */

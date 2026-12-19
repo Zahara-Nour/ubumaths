@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'src/lib/math-terminal/**'
+verifie: 2026-12-08
 ---
 
 # `pnpm math` — le terminal (`src/lib/math-terminal/`)
@@ -26,7 +27,7 @@ réponse de l'Atelier fait foi** : toute ligne, commande comprise, passe par la 
 
 Les sous-commandes à un coup (`parse`, `tree`, `latex`, `custom`, `simplify`, `normal`, `hash`,
 `equiv`, leurs raccourcis, `help`, toute option `-…`) sont celles de `src/lib/mathAST/cli/cli.ts`,
-gardées telles quelles (Q-D4 : pour le développement) ; `ONE_SHOT` (`cli.ts`) en tient la liste. Tout autre premier
+gardées telles quelles (Q-D4 : pour le développement) ; `ONE_SHOT` (`math-terminal/cli.ts`) en tient la liste. Tout autre premier
 argument est une ligne à rejouer.
 
 ## Les fichiers
@@ -64,7 +65,7 @@ argument est une ligne à rejouer.
    (`.valeurs`, `.fonctions`). Différences, toutes dues à l'absence d'écran :
    - **`.aide`** est celle de l'Atelier (`studentHelpText`), précédée des mots de la session, sans
      les commandes de l'écran seul ; `.aide dev` montre la liste du registre (« MathAST CAS »).
-   - **L'écran seul** (`SCREEN_COMMANDS`, `calcul.ts` ; Q-D2) : `.simuler`, `.fréquence`,
+   - **L'écran seul** (`SCREEN_COMMANDS`, `conduite/line.ts` ; Q-D2) : `.simuler`, `.fréquence`,
      `.échantillons`, `.croiser`, `.filtrer`, `.comparer`, `.relever`, `.exporter` répondent
      « .simuler : seulement dans l'Atelier. ». Elles rangent des listes pour la grille et les
      graphiques, ou téléchargent l'historique.
@@ -96,6 +97,8 @@ Python) gardent « dans l'atelier ».
   encore ».
 - `__tests__/commandes-par-la-conduite.test.ts` — PR D2 : les commandes jouées des deux côtés,
   l'écran seul refusé, `.aide`, les phrases sans lieu, l'écriture des points et des grandeurs.
+- `__tests__/commandes-hypotheses-et-refus.test.ts`, `commandes-tapees-seules.test.ts`, `evaluer-apres-une-expression.test.ts`, `valeur-absolue-par-la-conduite.test.ts` — les écarts du registre
+  rejoués par la conduite.
 - `__tests__/sans-ecran.test.ts` — aucun fichier du dossier ne charge Svelte ni un module à
   runes ; `pnpm math` lancé pour de bon sous `tsx` (rejeu, sous-commande à un coup). Ce second
   test a trouvé que la mémoire lisait `import.meta.env.DEV`, absent hors de Vite

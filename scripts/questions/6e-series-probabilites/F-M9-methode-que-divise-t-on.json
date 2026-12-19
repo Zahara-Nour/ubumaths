@@ -1,0 +1,168 @@
+{
+	"id": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Méthode : calculer une probabilité, que divise-t-on ?",
+	"description": "Choix du calcul : issues favorables ÷ total (pièges : à l'envers, défavorables, 1 ÷ favorables)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{a}}$ faces, numérotées de $1$ à ${{a}}$. Pour calculer la probabilité d'obtenir un nombre {{if:k==0|pair|plus grand que $2$}}, que calcule-t-on ?\n\n```choix\n- Le nombre d'issues favorables divisé par le nombre total d'issues.\n- Le nombre total d'issues divisé par le nombre d'issues favorables.\n- Le nombre d'issues favorables divisé par le nombre d'issues défavorables.\n- $1$ divisé par le nombre d'issues favorables.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6|8|10|12"
+				},
+				{
+					"name": "k",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{a}}$ faces ont autant de chances : on compte les issues **favorables**, puis on divise par le nombre **total** d'issues, ${{a}}$."
+				]
+			},
+			"hint": "Combien de faces y a-t-il en tout ?"
+		},
+		{
+			"statement": "Un sac contient ${{r}}$ boules rouges et ${{b}}$ boules bleues, pareilles au toucher. On tire une boule. Pour calculer la probabilité de tirer une boule rouge, que calcule-t-on ?\n\n```choix\n- Le nombre d'issues favorables divisé par le nombre total d'issues.\n- Le nombre total d'issues divisé par le nombre d'issues favorables.\n- Le nombre d'issues favorables divisé par le nombre d'issues défavorables.\n- $1$ divisé par le nombre d'issues favorables.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque boule a autant de chances : il y a ${{r}}$ issues favorables sur ${{eval:r+b}}$.",
+					"On calcule donc ${{r}} \\div {{eval:r+b}}$, pas ${{r}} \\div {{b}}$."
+				]
+			},
+			"hint": "Combien de boules y a-t-il en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "favorables ÷ total",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"k": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : total ÷ favorables",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"k": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : favorables ÷ défavorables",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"k": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 ÷ favorables",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"k": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "favorables ÷ total",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : total ÷ favorables",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : favorables ÷ défavorables",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 ÷ favorables",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

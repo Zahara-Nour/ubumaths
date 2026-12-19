@@ -234,10 +234,15 @@ jobs:
       # l'arbre prenait 19 à 24 min par PR. Tout l'arbre quand la PR touche la config
       # ESLint, les dépendances, les ignores, un tsconfig, un .d.ts… ; le filet est
       # lint-nocturne.yml.
+      # Commit de version (`chore(release): …` de `pnpm deploy:prod`) : seulement ce
+      # qui a changé depuis la version en prod (`origin/production`, présente grâce au
+      # checkout complet) ; tout l'arbre avec un cache de PR a dépassé 45 min le
+      # 2026-12-11 et fait abandonner la mise en prod.
       - name: Run ESLint
         if: needs.version.outputs.contenu != 'true'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_LINT_BASE: "${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): ') && 'origin/production' || '' }}"
         run: |
           bash scripts/ci-lint-fichiers.sh > "$RUNNER_TEMP/eslint-fichiers.txt"
           if [ ! -s "$RUNNER_TEMP/eslint-fichiers.txt" ]; then
@@ -391,9 +396,10 @@ jobs:
             echo "::error::Sortie du build introuvable (.svelte-kit/output) : la garde ne vérifie rien."
             exit 1
           fi
-          # Les .md de docs/ embarqués pour la page admin des docs (1re ligne
-          # `// docs/….md?raw`, docs-scanner.ts) parlent de cet outil : du texte, ignoré
-          # (décision de David, 2026-12-08). Tout autre fichier qui le contient échoue.
+          # Les docs publiées sur la page admin des docs (1re ligne `// docs/….md?raw`,
+          # scripts/docs-index/plugin.ts) parlent de cet outil (pratiques/signaler-depuis-la-page.md…) :
+          # du texte, ignoré (décision de David, 2026-12-08 ; revue à la PR 2 du chantier
+          # page-documentation : toujours utile). Tout autre fichier qui le contient échoue.
           bad=$(grep -rlE -- '__dev/retours|signaler-dev|__devFeedbackBuffer' .svelte-kit/output \
             | while read -r f; do head -1 "$f" | grep -qE '^// docs/[^ ]+\.md\?raw$' || echo "$f"; done || true)
           if [ -n "$bad" ]; then

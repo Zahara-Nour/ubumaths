@@ -318,6 +318,19 @@ export class NotebookStore {
 	previewMode = $state(false);
 
 	/**
+	 * Carnet sous lequel s'enregistrent les vérifications (checkpoints).
+	 * `null` : le carnet ouvert. Copie d'un élève d'un carnet assigné (V265) :
+	 * le carnet d'origine, pour que le prof suive les vérifications. Posé par
+	 * la page AVANT le chargement.
+	 */
+	checkpointNotebookId = $state<string | null>(null);
+
+	/** Identifiant à utiliser pour les routes `checkpoint-runs`. */
+	get checkpointTargetId(): string | null {
+		return this.checkpointNotebookId ?? this.notebook?.id ?? null;
+	}
+
+	/**
 	 * Verrou d'exécution — carnet d'un ÉLÈVE ouvert par quelqu'un d'autre
 	 * (décision de David, 2026-10-04). Le worker Pyodide est de même origine
 	 * que l'application : le code de l'élève tournerait avec la session du
@@ -769,6 +782,13 @@ export class NotebookStore {
 			return;
 		}
 
+		// Python en cours de (re)chargement, par exemple après l'arrêt d'une
+		// boucle sans fin (V262) : rien n'est lancé, la file est abandonnée.
+		if (!this._executor.isReady) {
+			this.executionQueue = [];
+			return;
+		}
+
 		// Mark cell as running
 		cell.state = 'running';
 		cell.outputs = [];
@@ -792,6 +812,13 @@ export class NotebookStore {
 		cell.metadata = { ...cell.metadata, last_executed_source: cell.source };
 
 		this.isModified = true;
+
+		// Python relancé pendant cette cellule (V262) : les variables sont
+		// perdues, la suite de la file n'a plus de sens.
+		if (!this._executor.isReady) {
+			this.executionQueue = [];
+			return;
+		}
 
 		// Process next cell in queue if any
 		if (this.executionQueue.length > 0) {
@@ -940,10 +967,11 @@ export class NotebookStore {
 	 * for every checkpoint cell (✅ Réussi / ❌ Échec / Non vérifié).
 	 */
 	async loadCheckpointRuns(): Promise<void> {
-		if (!browser || !this.notebook) return;
+		const targetId = this.checkpointTargetId;
+		if (!browser || !this.notebook || !targetId) return;
 
 		try {
-			const res = await fetch(`/api/python-notebooks/${this.notebook.id}/checkpoint-runs`);
+			const res = await fetch(`/api/python-notebooks/${targetId}/checkpoint-runs`);
 			if (!res.ok) {
 				console.warn('[NotebookStore] Failed to load checkpoint runs:', res.status);
 				return;
@@ -1052,9 +1080,10 @@ export class NotebookStore {
 			// shouldn't pollute the results dashboard with self-runs, and the
 			// RLS policy would reject the upsert anyway (the teacher is not
 			// a class member of their own notebook).
-			if (browser && this.notebook && !this.previewMode) {
+			const targetId = this.checkpointTargetId;
+			if (browser && targetId && !this.previewMode) {
 				try {
-					await fetch(`/api/python-notebooks/${this.notebook.id}/checkpoint-runs`, {
+					await fetch(`/api/python-notebooks/${targetId}/checkpoint-runs`, {
 						method: 'POST',
 						headers: { 'Content-Type': 'application/json' },
 						body: JSON.stringify({
@@ -1144,17 +1173,17 @@ export class NotebookStore {
 	}
 
 	/**
-	 * Schedule an autosave with debouncing (2 seconds).
+	 * Schedule an autosave with debouncing (AUTOSAVE_DELAY_MS, 5 seconds).
 	 * Only saves if the notebook is modified.
 	 *
 	 * Debouncing: Cancels any previous autosave and schedules a new one,
-	 * ensuring we only save 2 seconds after the last change.
+	 * ensuring we only save AUTOSAVE_DELAY_MS after the last change.
 	 */
 	scheduleAutoSave(): void {
 		// Cancel any existing timeout to reset the debounce timer
 		this.cancelAutoSave();
 
-		// Schedule a new autosave 2 seconds after the last change
+		// Schedule a new autosave AUTOSAVE_DELAY_MS after the last change
 		this.autoSaveTimeout = setTimeout(async () => {
 			// Defer if a cell is mid-execution: serialising `content` now would
 			// snapshot a `running` cell with empty outputs, race against the

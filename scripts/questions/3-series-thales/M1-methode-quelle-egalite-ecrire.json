@@ -1,0 +1,180 @@
+{
+	"id": "d5f60197-89cd-4f6e-be12-3a2888f477eb",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Méthode : choisir l'égalité de Thalès qui donne la longueur cherchée",
+	"description": "Choisir l'égalité : le rapport de la longueur cherchée et un rapport connu (pièges : MB au lieu de AB, rapport renversé)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $AB$ et $BC$ ; on cherche $MN$. Quelle égalité faut-il écrire ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$\n- $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$\n- $\\dfrac{AM}{MB}=\\dfrac{MN}{BC}$\n- $\\dfrac{AB}{AM}=\\dfrac{MN}{BC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$MN$ est dans le rapport $\\dfrac{MN}{BC}$ ; on connaît les deux longueurs du rapport $\\dfrac{AM}{AB}$.",
+					"On écrit $\\textcolor{{{color:primary.0}}}{\\dfrac{AM}{AB}=\\dfrac{MN}{BC}}$, petit triangle en haut, grand triangle en bas des deux côtés."
+				]
+			},
+			"hint": "Garde le rapport qui contient la longueur cherchée, et un rapport dont tu connais les deux longueurs."
+		},
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $AB$ et $AC$ ; on cherche $AN$. Quelle égalité faut-il écrire ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$\n- $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$\n- $\\dfrac{AM}{MB}=\\dfrac{AN}{AC}$\n- $\\dfrac{AB}{AM}=\\dfrac{AN}{AC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AN$ est dans le rapport $\\dfrac{AN}{AC}$ ; on connaît les deux longueurs du rapport $\\dfrac{AM}{AB}$.",
+					"On écrit $\\textcolor{{{color:primary.0}}}{\\dfrac{AM}{AB}=\\dfrac{AN}{AC}}$."
+				]
+			},
+			"hint": "Garde le rapport qui contient la longueur cherchée, et un rapport dont tu connais les deux longueurs."
+		},
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $AN$ et $AC$ ; on cherche $AB$. Quelle égalité faut-il écrire ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```\n\n```choix\n- $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$\n- $\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$\n- $\\dfrac{AB}{AM}=\\dfrac{AN}{AC}$\n- $\\dfrac{AM}{MB}=\\dfrac{AN}{AC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB$ est dans le rapport $\\dfrac{AM}{AB}$ ; on connaît les deux longueurs du rapport $\\dfrac{AN}{AC}$.",
+					"On écrit $\\textcolor{{{color:primary.0}}}{\\dfrac{AM}{AB}=\\dfrac{AN}{AC}}$."
+				]
+			},
+			"hint": "Garde le rapport qui contient la longueur cherchée, et un rapport dont tu connais les deux longueurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AM/AB = MN/BC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans MN",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MB au lieu de AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AM/AB = AN/AC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans AN",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MB au lieu de AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AM/AB = AN/AC",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans AB",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MB au lieu de AB",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

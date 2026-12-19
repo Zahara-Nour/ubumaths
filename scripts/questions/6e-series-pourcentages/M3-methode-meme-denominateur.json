@@ -1,0 +1,217 @@
+{
+	"id": "ed1681f3-0b77-45a5-b3c0-a6c0700411d0",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "6-135"
+	},
+	"title": "Méthode : additionner ou soustraire des fractions de dénominateurs différents",
+	"description": "Choix de la démarche : réécrire a/b avec le dénominateur d, multiple de b, en somme et en différence (pièges : num. et dén., réécrire c/d, garder d), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$, que faut-il faire d'abord ?\n\n```choix\n- Écrire $\\dfrac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$\n- Ajouter les numérateurs entre eux et les dénominateurs entre eux\n- Écrire $\\dfrac{{{c}}}{{{d}}}$ avec le dénominateur ${{b}}$\n- Ajouter les numérateurs et garder le dénominateur ${{d}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["mod(c,m)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}} = {{b}} \\times {{m}}$ : ${{d}}$ est un multiple de ${{b}}$. On écrit d'abord $\\dfrac{{{a}}}{{{b}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*m}}}{{{d}}}}$, puis on ajoute les numérateurs.",
+					"On ne touche jamais aux dénominateurs en les ajoutant ; $\\dfrac{{{c}}}{{{d}}}$ ne s'écrit pas avec le dénominateur ${{b}}$ ; et sans même dénominateur, on ne peut pas ajouter les numérateurs."
+				]
+			},
+			"hint": "Lequel des deux dénominateurs est un multiple de l'autre ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}$, que faut-il faire d'abord ?\n\n```choix\n- Écrire $\\dfrac{{{a}}}{{{b}}}$ avec le dénominateur ${{d}}$\n- Soustraire les numérateurs entre eux et les dénominateurs entre eux\n- Écrire $\\dfrac{{{c}}}{{{d}}}$ avec le dénominateur ${{b}}$\n- Soustraire les numérateurs et garder le dénominateur ${{d}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["mod(c,m)!=0", "a*m>c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{d}} = {{b}} \\times {{m}}$ : ${{d}}$ est un multiple de ${{b}}$. On écrit d'abord $\\dfrac{{{a}}}{{{b}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*m}}}{{{d}}}}$, puis on soustrait les numérateurs.",
+					"On ne touche jamais aux dénominateurs en les soustrayant ; $\\dfrac{{{c}}}{{{d}}}$ ne s'écrit pas avec le dénominateur ${{b}}$ ; et sans même dénominateur, on ne peut pas soustraire les numérateurs."
+				]
+			},
+			"hint": "Lequel des deux dénominateurs est un multiple de l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réécrire a/b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : num. et dén.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : réécrire c/d",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : garder d",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "réécrire a/b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : num. et dén.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : réécrire c/d",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : garder d",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

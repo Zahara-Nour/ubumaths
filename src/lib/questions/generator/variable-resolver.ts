@@ -26,6 +26,41 @@ import {
 import type { RandomSource } from '#lib/utils/random.ts';
 import type { DurationWriting } from '#lib/mathAST/tidy/index.ts';
 import { resolveVariableConditionals } from './variable-conditionals';
+import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
+import { parseLatex } from '#lib/mathAST/parser/index.ts';
+import { findNodes } from '#lib/mathAST/transforms.ts';
+import { exactRationalOrNull } from '#lib/mathAST/eval/evaluate.ts';
+import type { MathNode } from '#lib/mathAST/types.ts';
+
+// Functions
+
+/** Lecture d'une valeur de variable (syntaxe maison, sinon LaTeX), `null` si illisible */
+function readValue(value: string): MathNode | null {
+	try {
+		return parseCustom(value);
+	} catch {
+		try {
+			return parseLatex(value);
+		} catch {
+			return null;
+		}
+	}
+}
+
+/**
+ * Un dénominateur de cette écriture vaut-il 0 (`1/0`, `1/(2-2)`) ? Un dénominateur à lettre
+ * libre (`1/a`) ne se calcule pas et ne compte pas.
+ */
+function hasZeroDenominator(value: string): boolean {
+	if (!value.includes('/') && !value.includes('frac')) return false;
+	const ast = readValue(value);
+	if (ast === null) return false;
+	return findNodes(ast, (node) => node.type === 'division').some((node) => {
+		if (node.type !== 'division') return false;
+		const denominator = exactRationalOrNull(node.denominator);
+		return denominator !== null && denominator.n === 0n;
+	});
+}
 
 /**
  * Resolve a single variable expression
@@ -108,6 +143,16 @@ export function resolveVariables(
 	if (result === null) {
 		throw new Error('Failed to resolve variables');
 	}
+
+	// Valeur tirée à dénominateur nul (`b: 1/a`, a = 0) : condition implicite, comme une
+	// variable `{{eval:…}}` incalculable, le tirage est refait (écart L182, David 2026-12-18).
+	// Un `1/0` écrit tel quel par l'auteur reste affiché : il ne dépend pas du tirage.
+	result.forEach((resolved, i) => {
+		const expression = variables[i]?.expression ?? '';
+		if (hasZeroDenominator(resolved.value) && !hasZeroDenominator(expression)) {
+			throw new Error(`Variable "${resolved.name}" : dénominateur nul (${resolved.value})`);
+		}
+	});
 
 	return result;
 }

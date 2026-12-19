@@ -1,0 +1,222 @@
+{
+	"id": "d2c30278-267d-42eb-84e1-cd5ea211eae0",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > perpendiculaires et parallèles",
+		"point": "5-057"
+	},
+	"title": "Un angle supplémentaire d'un angle alterne-interne ou correspondant",
+	"description": "Saisie : (d) // (d'), angle rouge voisin de l'angle alterne-interne ou correspondant égal à l'angle bleu → 180 − a ; erreurs : a, 360 − a, 90 − a",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont **parallèles**.\n\n```figure\nfenetre: -6 ; 6 ; -3.8 ; 4.4\ndescription: Deux droites parallèles (d) et (d') coupées par une sécante ; un angle bleu de {{a}} degrés et un angle rouge, voisin de l'angle alterne-interne avec l'angle bleu.\n---\nE = point(0, 1.5, visible=faux)\nF = point(-3*cos({{a}})/sin({{a}}), -1.5, visible=faux)\nD1 = point(-6, 1.5, visible=faux)\nD2 = point(6, 1.5, visible=faux)\nT1 = point(4*cos({{a}}), 1.5 + 4*sin({{a}}), visible=faux)\nG1 = point(-3*cos({{a}})/sin({{a}}) - 6, -1.5, visible=faux)\nG2 = point(-3*cos({{a}})/sin({{a}}) + 6, -1.5, visible=faux)\ndroite(D1, D2)\ndroite(G1, G2)\ndroite(E, F)\ntexte(-5.4, 1.85, \"(d)\")\ntexte(-5.4, -1.15, \"(d')\")\nangle(D1, E, F, couleur=\"bleu\")\nangle(E, F, G1, couleur=\"rouge\")\ntexte(-1.4*cos({{a}}/2), 1.5 - 1.4*sin({{a}}/2), \"{{a}}°\", couleur=\"bleu\")\ntexte(-3*cos({{a}})/sin({{a}}) - 1.4*sin({{a}}/2), -1.5 + 1.4*cos({{a}}/2), \"?\", couleur=\"rouge\")\n```\n\nL'angle rouge mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "40..80"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:u+60*(g-1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle.",
+							"label": "angle égal"
+						},
+						{
+							"answer": "{{eval:360-a}}",
+							"message": "Ces deux angles forment un angle plat (180 degrés), pas un tour complet.",
+							"label": "tour complet"
+						},
+						{
+							"answer": "{{if:(a-45)*(a-45)*(90-a)>0|{{eval:90-a}}|{{a}}}}",
+							"message": "{{if:(a-45)*(a-45)*(90-a)>0|Ces deux angles forment un angle plat, pas un angle droit : on retire de 180 degrés, pas de 90 degrés.|L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle.}}",
+							"label": "complémentaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles : l'angle de $(d')$ alterne-interne avec l'angle bleu mesure aussi ${{a}}^\\circ$ (angles alternes-internes).",
+					"L'angle rouge et cet angle forment un angle plat : l'angle rouge mesure $180^\\circ - {{a}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:180-a}}^\\circ}$."
+				]
+			},
+			"hint": "Quel angle de la figure, en bas, mesure aussi ${{a}}^\\circ$ ? Que forme-t-il avec l'angle rouge ?"
+		},
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont **parallèles**.\n\n```figure\nfenetre: -6 ; 6 ; -3.8 ; 4.4\ndescription: Deux droites parallèles (d) et (d') coupées par une sécante ; un angle bleu de {{a}} degrés et un angle rouge, voisin de l'angle correspondant à l'angle bleu.\n---\nE = point(0, 1.5, visible=faux)\nF = point(-3*cos({{a}})/sin({{a}}), -1.5, visible=faux)\nD1 = point(-6, 1.5, visible=faux)\nD2 = point(6, 1.5, visible=faux)\nT1 = point(4*cos({{a}}), 1.5 + 4*sin({{a}}), visible=faux)\nG1 = point(-3*cos({{a}})/sin({{a}}) - 6, -1.5, visible=faux)\nG2 = point(-3*cos({{a}})/sin({{a}}) + 6, -1.5, visible=faux)\ndroite(D1, D2)\ndroite(G1, G2)\ndroite(E, F)\ntexte(-5.4, 1.85, \"(d)\")\ntexte(-5.4, -1.15, \"(d')\")\nangle(D2, E, T1, couleur=\"bleu\")\nangle(E, F, G1, couleur=\"rouge\")\ntexte(1.4*cos({{a}}/2), 1.5 + 1.4*sin({{a}}/2), \"{{a}}°\", couleur=\"bleu\")\ntexte(-3*cos({{a}})/sin({{a}}) - 1.4*sin({{a}}/2), -1.5 + 1.4*cos({{a}}/2), \"?\", couleur=\"rouge\")\n```\n\nL'angle rouge mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "40..80"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:u+60*(g-1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle.",
+							"label": "angle égal"
+						},
+						{
+							"answer": "{{eval:360-a}}",
+							"message": "Ces deux angles forment un angle plat (180 degrés), pas un tour complet.",
+							"label": "tour complet"
+						},
+						{
+							"answer": "{{if:(a-45)*(a-45)*(90-a)>0|{{eval:90-a}}|{{a}}}}",
+							"message": "{{if:(a-45)*(a-45)*(90-a)>0|Ces deux angles forment un angle plat, pas un angle droit : on retire de 180 degrés, pas de 90 degrés.|L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle.}}",
+							"label": "complémentaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles : l'angle de $(d')$ correspondant à l'angle bleu mesure aussi ${{a}}^\\circ$ (angles correspondants).",
+					"L'angle rouge et cet angle forment un angle plat : l'angle rouge mesure $180^\\circ - {{a}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:180-a}}^\\circ}$."
+				]
+			},
+			"hint": "Quel angle de la figure, en bas, mesure aussi ${{a}}^\\circ$ ? Que forme-t-il avec l'angle rouge ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 80",
+			"variationIndex": 0,
+			"variables": {
+				"u": "40",
+				"g": "2",
+				"a": "100"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (angle égal) : 40",
+			"variationIndex": 0,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle."
+			}
+		},
+		{
+			"description": "Erreur prévue (tour complet) : 320",
+			"variationIndex": 0,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux angles forment un angle plat (180 degrés), pas un tour complet."
+			}
+		},
+		{
+			"description": "Erreur prévue (complémentaire) : 50",
+			"variationIndex": 0,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux angles forment un angle plat, pas un angle droit : on retire de 180 degrés, pas de 90 degrés."
+			}
+		},
+		{
+			"description": "Réponse juste : 80",
+			"variationIndex": 1,
+			"variables": {
+				"u": "40",
+				"g": "2",
+				"a": "100"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (angle égal) : 40",
+			"variationIndex": 1,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle rouge n'est pas l'angle égal à l'angle bleu : il forme un angle plat avec lui. Il mesure 180 degrés moins cet angle."
+			}
+		},
+		{
+			"description": "Erreur prévue (tour complet) : 320",
+			"variationIndex": 1,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux angles forment un angle plat (180 degrés), pas un tour complet."
+			}
+		},
+		{
+			"description": "Erreur prévue (complémentaire) : 50",
+			"variationIndex": 1,
+			"variables": {
+				"u": "40",
+				"g": "1",
+				"a": "40"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux angles forment un angle plat, pas un angle droit : on retire de 180 degrés, pas de 90 degrés."
+			}
+		}
+	]
+}

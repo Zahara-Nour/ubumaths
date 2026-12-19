@@ -1,0 +1,191 @@
+{
+	"id": "78a38d68-50ef-4073-a3d2-5371502a1eb5",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > colinéarité",
+		"point": "2-435"
+	},
+	"title": "Cours : déterminant et colinéarité, vrai ou faux",
+	"description": "Vrai ou faux : formule du déterminant, critère de colinéarité, alignement, det(v, u), un exemple",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si $\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}x'\\\\y'\\end{pmatrix}$, alors $\\det(\\vec{u},\\vec{v})=xy'+x'y$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est une différence : $\\textcolor{{{color:primary.0}}}{\\det(\\vec{u},\\vec{v})=xy'-x'y}$."
+				]
+			},
+			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
+		},
+		{
+			"statement": "Vrai ou faux : $\\det(\\vec{u},\\vec{v})=0$ si et seulement si $\\vec{u}$ et $\\vec{v}$ sont colinéaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est le $\\textcolor{{{color:primary.0}}}{\\text{critère de colinéarité}}$ (démontré en cours)."
+				]
+			},
+			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
+		},
+		{
+			"statement": "Vrai ou faux : les points $A$, $B$ et $C$ sont alignés si et seulement si $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$A$, $B$, $C$ alignés $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires $\\iff$ $\\textcolor{{{color:primary.0}}}{\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0}$."
+				]
+			},
+			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
+		},
+		{
+			"statement": "Vrai ou faux : $\\det(\\vec{u},\\vec{v})=\\det(\\vec{v},\\vec{u})$ pour tous vecteurs $\\vec{u}$ et $\\vec{v}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\det(\\vec{v},\\vec{u})=x'y-xy'=\\textcolor{{{color:primary.0}}}{-\\det(\\vec{u},\\vec{v})}$ : on obtient l'opposé (égaux seulement quand ils sont nuls)."
+				]
+			},
+			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
+		},
+		{
+			"statement": "Vrai ou faux : $\\vec{u}\\begin{pmatrix}2\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\6\\end{pmatrix}$ sont colinéaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\det(\\vec{u},\\vec{v})=2\\times6-4\\times3=\\textcolor{{{color:primary.0}}}{0}$ ; d'ailleurs $\\vec{v}=2\\vec{u}$."
+				]
+			},
+			"hint": "det(u, v) = xy' − x'y : un produit en croix, avec un signe moins."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

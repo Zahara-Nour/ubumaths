@@ -7,7 +7,6 @@ import {
 	getTeacherExercises,
 	deleteExercise,
 	EXERCISE_NOT_DELETED,
-	ExerciseCitedError,
 	ExerciseInWorksheetError,
 	exerciseInWorksheetMessage
 } from '#lib/server/exercises.ts';
@@ -18,17 +17,6 @@ const logger = createServerLogger('(protected)/dashboard/teacher/contenu/exercic
 
 /** Identifiant d'exercice reçu par l'action « delete ». */
 const exerciseIdSchema = z.string().uuid();
-
-/** Refus de suppression d'un exercice que des séances citent (L113) */
-function exerciseCitedMessage(sessions: number | null): string {
-	const where =
-		sessions === null
-			? 'des séances du cahier de texte'
-			: sessions === 1
-				? 'une séance du cahier de texte'
-				: `${sessions} séances du cahier de texte`;
-	return `Cet exercice est cité dans ${where} : retirez-le d'abord de ces séances pour le supprimer.`;
-}
 
 /**
  * Load teacher's exercises with optional filters
@@ -153,10 +141,6 @@ export const actions: Actions = {
 		// Delete exercise
 		const result = await deleteExercise(locals.supabase, exerciseId, user.id);
 
-		// L113 : des séances du cahier de texte citent l'exercice, qui reste
-		if (result.error instanceof ExerciseCitedError) {
-			return fail(409, { message: exerciseCitedMessage(result.error.sessions) });
-		}
 		if (result.error instanceof ExerciseInWorksheetError) {
 			return fail(409, { message: exerciseInWorksheetMessage(result.error.worksheetTitles) });
 		}

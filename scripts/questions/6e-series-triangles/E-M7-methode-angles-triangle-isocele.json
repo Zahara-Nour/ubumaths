@@ -1,0 +1,153 @@
+{
+	"id": "3bdd5e93-5ae6-4ece-af6a-0138527fcf56",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-174"
+	},
+	"title": "Méthode : les angles d'un triangle isocèle",
+	"description": "Choix de la démarche dans un triangle isocèle : angle au sommet connu, (180 − a) ÷ 2 ; angle à la base connu, 180 − 2b (mesures tirées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$ et $\\widehat{BAC}={{a}}^\\circ$. Comment trouver $\\widehat{ABC}$ ?\n\n```choix\n- Calculer $(180^\\circ-{{a}}^\\circ)\\div2$\n- Calculer $180^\\circ-{{a}}^\\circ$\n- Calculer ${{a}}^\\circ\\div2$\n- Calculer $180^\\circ-2\\times{{a}}^\\circ$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..100"
+				}
+			],
+			"conditions": ["a!=60", "a!=90"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux angles à la base, en $B$ et en $C$, sont égaux. Ensemble, ils font $180^\\circ-{{a}}^\\circ$.",
+					"Chacun en est la moitié : $\\widehat{ABC}=\\textcolor{{{color:primary.0}}}{(180^\\circ-{{a}}^\\circ)\\div2}$. $180^\\circ-{{a}}^\\circ$ compte les deux angles à la fois."
+				]
+			},
+			"hint": "Les deux angles à la base sont égaux : que font-ils ensemble ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$ et $\\widehat{ABC}={{b}}^\\circ$. Comment trouver $\\widehat{BAC}$ ?\n\n```choix\n- Calculer $180^\\circ-2\\times{{b}}^\\circ$\n- Calculer $180^\\circ-{{b}}^\\circ$\n- Calculer $(180^\\circ-{{b}}^\\circ)\\div2$\n- Rien : $\\widehat{BAC}={{b}}^\\circ$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..80"
+				}
+			],
+			"conditions": ["b!=60"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle en $C$ est égal à l'angle en $B$ : ${{b}}^\\circ$ lui aussi.",
+					"On retire les **deux** angles à la base : $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{180^\\circ-2\\times{{b}}^\\circ}$. L'angle au sommet n'est pas un angle à la base."
+				]
+			},
+			"hint": "Combien mesure l'angle en $C$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(180 − a) ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 180 − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180 − 2a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "180 − 2b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 180 − b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (180 − b) ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b recopié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

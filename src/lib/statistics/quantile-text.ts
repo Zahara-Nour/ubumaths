@@ -1,6 +1,6 @@
 /**
  * Statistiques — les lignes de réponse d'un quantile (chantier lois-post-bac,
- * PR L1c ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md` § 2) :
+ * PR L1c ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 2) :
  *
  * - loi à densité : « P(X ⩽ a) = 0,95 pour a ≈ 1,645 » ; deux `?` :
  *   « P(a ⩽ X ⩽ b) = 0,95 pour a ≈ −1,960 et b ≈ 1,960 », puis « autant de

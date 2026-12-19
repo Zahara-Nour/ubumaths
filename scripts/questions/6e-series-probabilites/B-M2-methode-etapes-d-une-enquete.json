@@ -1,0 +1,71 @@
+{
+	"id": "211cec71-590b-45e7-b33e-148ceccc9ccf",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "6-182"
+	},
+	"title": "Méthode : ranger les étapes d'une enquête",
+	"description": "Étapes à ranger : question, qui interroger, recueillir, tableau, conclure",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La classe mène une enquête sur {{if:s==0|le sport préféré des élèves de 6e|{{if:s==1|le temps passé devant un écran chaque soir|le moyen de transport des élèves le matin}}}}. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Poser une question précise.\n- Choisir les élèves à interroger.\n- Recueillir les réponses.\n- Ranger les réponses dans un tableau.\n- Conclure en répondant à la question.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On fixe d'abord la **question**, puis **qui** interroger.",
+					"On **recueille** les réponses, on les **range** dans un tableau, et on **conclut**."
+				]
+			},
+			"hint": "Que faut-il savoir avant d'interroger qui que ce soit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

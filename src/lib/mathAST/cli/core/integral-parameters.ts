@@ -20,7 +20,7 @@ import { isNumber, isOpposite } from '../../guards';
 import { toLatex } from '../../latex-generator';
 import { toCustom } from '../../custom-generator';
 import { mapNode } from '../../transforms';
-import { simplify } from '../../simplify/simplify';
+import { reduced } from '../../pedagogical-simplify/reduced';
 import { compile } from '../../eval/compile';
 import { computeDomain } from '../../domain/compute';
 import { difference as domainDifference, isEmpty, isUniversal } from '../../domain/algebra';
@@ -356,7 +356,7 @@ export function reducedExponents(ast: MathNode, variable: string): MathNode {
 		node.base.type === 'variable' &&
 		node.base.name === variable &&
 		!isNumber(node.superscript)
-			? { ...node, superscript: simplify(node.superscript).result }
+			? { ...node, superscript: reduced(node.superscript) }
 			: node
 	);
 }

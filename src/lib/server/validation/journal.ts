@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import { uuidSchema, paginationSchema } from './common';
+import { MAX_EXTRA_TEXT } from '#lib/journal/worksheet-line.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -19,7 +20,7 @@ import { uuidSchema, paginationSchema } from './common';
  * Maximum length for lesson/homework content (50,000 characters)
  * Allows for comprehensive lesson notes while preventing abuse
  */
-const MAX_CONTENT_LENGTH = 50000;
+export const MAX_CONTENT_LENGTH = 50000;
 
 // ============================================================================
 // DATE VALIDATION
@@ -286,19 +287,39 @@ const homeworkDueDateSchema = z
 	.optional()
 	.transform((value) => value || null);
 
+/** Fiches citées par une ligne : borne de `set_journal_entry_homework`. */
+const MAX_CITED_WORKSHEETS = 20;
+
 /**
  * Un travail à faire. Le contenu n'est PAS `.trim()`é ni jugé vide ici : c'est
  * de l'HTML d'éditeur riche, et `<p></p>` n'est pas une chaîne blanche.
  * `resolveHomeworkItems` s'en charge, avec la connaissance du format.
  */
 export const homeworkItemSchema = z.object({
+	/**
+	 * Identifiant de la ligne déjà enregistrée ; absent pour une ligne neuve.
+	 * La base met à jour la ligne au lieu de la recréer : les coches « Fait »
+	 * des élèves restent (ADR 0053).
+	 */
+	id: uuidSchema.nullable().optional(),
 	content: z
 		.string()
 		.max(
 			MAX_CONTENT_LENGTH,
 			`Le contenu d'un travail est trop long (max ${MAX_CONTENT_LENGTH} caracteres)`
 		),
-	dueDate: homeworkDueDateSchema
+	dueDate: homeworkDueDateSchema,
+	/**
+	 * Distribution choisie pour chaque fiche citée (id de fiche → id de
+	 * distribution). Le serveur la vérifie : seule une distribution active de la
+	 * fiche à la classe est retenue, et la base le revérifie (ADR 0053).
+	 */
+	choices: z
+		.record(uuidSchema, uuidSchema)
+		.refine((r) => Object.keys(r).length <= MAX_CITED_WORKSHEETS, {
+			message: `Trop de fiches citees dans un travail (max ${MAX_CITED_WORKSHEETS})`
+		})
+		.optional()
 });
 
 export const homeworkItemsSchema = z
@@ -342,3 +363,215 @@ export function parseHomeworkItems(
 
 	return { success: true, data: validation.data };
 }
+
+// ============================================================================
+// COCHE « FAIT » D'UN TRAVAIL (élève)
+// ============================================================================
+
+/** Corps de `POST /api/student/journal-homework/done`. */
+export const homeworkDoneSchema = z
+	.object({
+		homeworkId: uuidSchema,
+		done: z.boolean()
+	})
+	.strict();
+
+export type HomeworkDoneInput = z.infer<typeof homeworkDoneSchema>;
+
+// ============================================================================
+// FICHES CITÉES PAR UN TRAVAIL À FAIRE (prof, ADR 0053)
+// ============================================================================
+
+/** Distributions à la classe des fiches citées dans l'éditeur du cahier. */
+export const citedWorksheetsSchema = z.object({
+	classId: uuidSchema,
+	worksheetIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : distribuer une fiche citée à la classe de la séance. */
+export const openWorksheetSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema
+});
+
+/** État pour la classe des exercices Blocs cités par les travaux à faire (mon-travail PR 4). */
+export const citedBlocksSchema = z.object({
+	classId: uuidSchema,
+	exerciseIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : donner un exercice Blocs cité à la classe de la séance. */
+export const openBlocklySchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema
+});
+
+/** État pour la classe des contrôles cités par les travaux à faire (mon-travail PR 6). */
+export const citedAssessmentsSchema = z.object({
+	classId: uuidSchema,
+	assessmentIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « Le donner à la classe » : donner un contrôle cité à la classe de la séance. */
+export const giveAssessmentSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema
+});
+
+/** État pour la classe des exercices cités par les travaux à faire (mon-travail PR 8). */
+export const citedExercisesSchema = z.object({
+	classId: uuidSchema,
+	exerciseIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : donner un exercice cité à la classe de la séance. */
+export const openExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema
+});
+
+/**
+ * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5) : ce que le
+ * dialogue demande pour une classe (`entryDate` absent : la séance par défaut).
+ */
+export const addWorksheetFormSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice Blocs (mon-travail PR 4) : le formulaire. */
+export const addBlocklyFormSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un contrôle (mon-travail PR 6) : le formulaire. */
+export const addAssessmentFormSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un contrôle : la ligne à écrire. */
+export const addAssessmentSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	giveToClass: z.boolean().default(false)
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice (mon-travail PR 8) : le formulaire. */
+export const addExerciseFormSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice : la ligne à écrire. */
+export const addExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	openToClass: z.boolean().default(false)
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice Python : ce que le dialogue lit. */
+export const addPythonExerciseFormSchema = addExerciseFormSchema;
+
+/**
+ * « Ajouter au cahier de texte » depuis un exercice Python : la ligne à écrire. Pas
+ * d'« ouvrir à la classe » (mon-travail PR 9, Q40) : un exercice privé cité reste du texte.
+ */
+export const addPythonExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default('')
+});
+
+/** « Ajouter au cahier de texte » depuis une série (mon-travail PR 10) : ce que le dialogue lit. */
+export const addSeriesFormSchema = z.object({
+	classId: uuidSchema,
+	seriesId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis une série : la ligne à écrire (rien à ouvrir). */
+export const addSeriesSchema = z.object({
+	classId: uuidSchema,
+	seriesId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default('')
+});
+
+/** « Ajouter au cahier de texte » depuis une construction (mon-travail PR 11) : ce que le dialogue lit. */
+export const addConstructionFormSchema = z.object({
+	classId: uuidSchema,
+	constructionId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis une construction : la ligne à écrire (rien à ouvrir). */
+export const addConstructionSchema = z.object({
+	classId: uuidSchema,
+	constructionId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default('')
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */
+export const addBlocklySchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	openToClass: z.boolean().default(false)
+});
+
+/** « Ajouter au cahier de texte » : la ligne à écrire. */
+export const addWorksheetSchema = z.object({
+	classId: uuidSchema,
+	worksheetId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	assignmentId: uuidSchema.nullable().default(null),
+	openToClass: z.boolean().default(false)
+});

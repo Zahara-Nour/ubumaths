@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261213163526_questions_6e_cercle_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "11f55c05-267f-4db2-9623-6ffd3e14185d",
+			"title": "Cours : la distance entre deux points",
+			"fichier": "C1-cours-carte-distance-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "5f9478ab-56bb-4b5c-9fee-5a595b1f3271",
+			"title": "Cours : vrai ou faux sur la distance entre deux points",
+			"fichier": "C2-cours-vrai-faux-distance.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "7b64a012-8fa8-4a3b-b737-79f5d43ead66",
+			"title": "Cours : le milieu d'un segment",
+			"fichier": "C3-cours-carte-milieu-segment.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "2f445b16-b4d4-4f14-9c5c-c2915369b126",
+			"title": "Cours : vrai ou faux sur le milieu d'un segment",
+			"fichier": "C4-cours-vrai-faux-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "337668b5-812a-46d8-8e81-20f9ee7d195a",
+			"title": "Cours : centre, rayon, diamètre, corde, disque",
+			"fichier": "C5-cours-carte-vocabulaire-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "d0bedad1-4f1d-4674-9ece-d878ee61c348",
+			"title": "Cours : vrai ou faux sur le vocabulaire du cercle",
+			"fichier": "C6-cours-vrai-faux-vocabulaire-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "37d17590-ce6b-4285-b667-e0b9bdef9210",
+			"title": "Cours : le cercle et le disque, des ensembles de points",
+			"fichier": "C7-cours-carte-cercle-disque-ensembles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-163"]
+		},
+		{
+			"id": "bdad4a19-2a44-473d-a4e0-8ccd26831e83",
+			"title": "Méthode : savoir si un point est sur un segment d'après trois longueurs",
+			"fichier": "M1-methode-point-sur-segment.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-160"]
+		},
+		{
+			"id": "2a37e79d-e9f7-4989-ac10-291b5385cec0",
+			"title": "Méthode : ce qu'il faut vérifier pour prouver qu'un point est un milieu",
+			"fichier": "M2-methode-prouver-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "30122acc-1b30-4182-8810-59904e412743",
+			"title": "Méthode : placer le milieu d'un segment à la règle graduée",
+			"fichier": "M3-methode-placer-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-161"]
+		},
+		{
+			"id": "2ba9aca2-f657-4ac1-987f-ec8a5b825178",
+			"title": "Méthode : tracer le cercle de diamètre [AB]",
+			"fichier": "M4-methode-cercle-de-diametre.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "40b6689d-7a38-4913-b51f-d083390d80c8",
+			"title": "Méthode : choisir l'ouverture du compas pour un diamètre donné",
+			"fichier": "M5-methode-ouverture-compas-diametre.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-162"]
+		},
+		{
+			"id": "7fe66b05-4e09-40e3-b2cc-eb18e9386e2a",
+			"title": "Méthode : que tracer pour trouver des points à des distances données de deux points",
+			"fichier": "M6-methode-points-a-distance-de-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "cercle",
+			"points": ["6-164"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

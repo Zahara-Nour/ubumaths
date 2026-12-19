@@ -1,0 +1,179 @@
+{
+	"id": "25d63f52-b74c-4ab6-bfa7-903ea17052fc",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Cours : le radian",
+	"description": "Choix : 1 rad intercepte un arc de longueur le rayon ; π rad = 180° ; sur le cercle trigonométrique, l'arc associé à x mesure x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un angle de $1$ radian est un angle au centre d'un cercle qui intercepte un arc de longueur :\n\n```choix\n- égale au rayon du cercle\n- égale au diamètre du cercle\n- $1~\\unit{cm}$\n- égale à la longueur du cercle divisée par $360$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, un angle au centre de $1$ radian intercepte un arc **de même longueur que le rayon**.",
+					"Sur un cercle de rayon $r$, un angle de $\\theta$ radians intercepte donc un arc de longueur $\\ell=r\\times\\theta$."
+				]
+			},
+			"hint": "Le radian est défini à partir d'une seule longueur du cercle : laquelle ?"
+		},
+		{
+			"statement": "$\\pi$ radians correspondent à :\n\n```choix\n- $180^\\circ$\n- $360^\\circ$\n- $90^\\circ$\n- $3{,}14^\\circ$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un tour complet mesure $360^\\circ$, et la longueur du cercle trigonométrique est $2\\pi$ : $2\\pi$ rad $=360^\\circ$, donc $\\pi$ rad $=180^\\circ$ (un demi-tour)."
+				]
+			},
+			"hint": "Un tour complet du cercle trigonométrique mesure $2\\pi$ : combien de degrés ?"
+		},
+		{
+			"statement": "Sur le cercle trigonométrique, le point $M$ est associé au réel $x$, avec $0<x<2\\pi$. L'arc parcouru de $I$ à $M$ dans le sens direct mesure :\n\n```choix\n- $x$\n- $2\\pi x$\n- $\\pi x$\n- $\\dfrac{x}{2\\pi}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle trigonométrique a pour rayon $1$ : un angle de $x$ radians y intercepte un arc de longueur $1\\times x=x$.",
+					"Le réel $x$ est **la longueur de l'arc** parcouru depuis $I$."
+				]
+			},
+			"hint": "Le rayon du cercle trigonométrique vaut $1$ : que devient $\\ell=r\\times\\theta$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "course"
+	}
+}

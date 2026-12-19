@@ -1,0 +1,180 @@
+{
+	"id": "dc69f96c-b59f-4a6a-8495-060ecc2cf60b",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "2-253"
+	},
+	"title": "Cours : reconnaître l'amplitude d'un encadrement",
+	"description": "Amplitude d'un encadrement ; reconnaître un encadrement à 10⁻² près, d'amplitude 0,1",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est l'amplitude de l'encadrement $1{,}41<\\sqrt{2}<1{,}42$ ?\n\n```choix\n- $0{,}01$\n- $1{,}41$\n- $0{,}1$\n- $2{,}83$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Amplitude : $1{,}42-1{,}41=\\textcolor{{{color:primary.0}}}{0{,}01}$, soit $10^{-2}$.",
+					"C'est un encadrement de $\\sqrt{2}$ à $10^{-2}$ près."
+				]
+			},
+			"hint": "L'amplitude est l'écart entre les deux bornes : la plus grande moins la plus petite."
+		},
+		{
+			"statement": "Lequel est un encadrement de $\\pi$ à $10^{-2}$ près ?\n\n```choix\n- $3{,}14<\\pi<3{,}15$\n- $3{,}1<\\pi<3{,}2$\n- $3{,}141<\\pi<3{,}142$\n- $3{,}13<\\pi<3{,}15$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À $10^{-2}$ près : deux décimaux à deux chiffres après la virgule, d'écart $0{,}01$.",
+					"$3{,}1<\\pi<3{,}2$ est à $10^{-1}$ près, $3{,}141<\\pi<3{,}142$ à $10^{-3}$ près, et $3{,}13<\\pi<3{,}15$ a pour amplitude $0{,}02$."
+				]
+			},
+			"hint": "L'amplitude est l'écart entre les deux bornes : la plus grande moins la plus petite."
+		},
+		{
+			"statement": "Lequel est un encadrement de $\\sqrt{3}$ d'amplitude $0{,}1$ ?\n\n```choix\n- $1{,}7<\\sqrt{3}<1{,}8$\n- $1{,}73<\\sqrt{3}<1{,}74$\n- $1<\\sqrt{3}<2$\n- $1{,}6<\\sqrt{3}<1{,}8$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1{,}8-1{,}7=0{,}1$, et $1{,}7^2=2{,}89<3<3{,}24=1{,}8^2$.",
+					"Les autres ont pour amplitude $0{,}01$, $1$ et $0{,}2$."
+				]
+			},
+			"hint": "L'amplitude est l'écart entre les deux bornes : la plus grande moins la plus petite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0,01",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : borne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3,14 ; 3,15",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 10⁻¹",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 10⁻³",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : amplitude 0,02",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1,7 ; 1,8",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,01",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,350 @@
+{
+	"id": "b6ab5599-6995-4eea-9701-cde577c43541",
+	"title": "Compléter un tableau croisé avec une fréquence conditionnelle",
+	"description": "Marges données et « p % des filles » : cases du tableau croisé",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 150,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{fi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(pf)*(nt)/100}}",
+							"message": "Le pourcentage porte sur les filles : calcule ${{pf}}\\,\\%$ de ${{tf}}$, pas de tout le lycée.",
+							"label": "Pourcentage de tout le lycée"
+						},
+						{
+							"answer": "{{if:(a)-5!=0|{{pf}}|{{eval:(pf)*(nt)/100}}}}",
+							"message": "Tu as recopié le pourcentage : calcule ${{pf}}\\,\\%$ du nombre de filles.",
+							"label": "Pourcentage recopié"
+						},
+						{
+							"answer": "{{if:((r)-10)*((fx)-(pf))*(100*(fx)-(pf)*(nt))!=0|{{fx}}|{{eval:(pf)*(nt)/100}}}}",
+							"message": "Tu as calculé les filles externes : ${{pf}}\\,\\%$ des filles sont internes.",
+							"label": "Filles externes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{gi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{ti}}",
+							"message": "Tu as donné le total des internes : retranches-en les filles internes.",
+							"label": "Total des internes"
+						},
+						{
+							"answer": "{{if:(r)-10!=0|{{eval:(ti)-(fx)}}|{{ti}}}}",
+							"message": "Tu as retranché les filles externes : retranche les filles internes.",
+							"label": "Filles externes retranchées"
+						},
+						{
+							"answer": "{{if:((tg)-2*(gi))*((gx)-(ti))*((gx)-(ti)+(fx))!=0|{{gx}}|{{ti}}}}",
+							"message": "Tu as donné les garçons externes : on demande les garçons internes.",
+							"label": "Garçons externes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{gx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{tx}}",
+							"message": "Tu as donné le total des externes : retranches-en les filles externes.",
+							"label": "Total des externes"
+						},
+						{
+							"answer": "{{if:(tg)-(tx)!=0|{{tg}}|{{tx}}}}",
+							"message": "Tu as donné le total des garçons : retranches-en les garçons internes.",
+							"label": "Total des garçons"
+						},
+						{
+							"answer": "{{if:((fx)-(gx))*((fx)-(tg))!=0|{{fx}}|{{tx}}}}",
+							"message": "Tu as donné les filles externes : on demande les garçons externes.",
+							"label": "Filles externes"
+						}
+					]
+				}
+			],
+			"statement": "Dans un lycée, on a relevé le sexe et le régime des élèves. On sait que **${{pf}}\\,\\%$ des filles** sont internes.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{fi}} ; {{fx}}\nGarçons = {{gi}} ; {{gx}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Filles/Externe ; Garçons/Interne ; Garçons/Externe\n```\n\nComplète le tableau.\n\nFilles internes : $?$\n\nGarçons internes : $?$\n\nGarçons externes : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..12"
+				},
+				{
+					"name": "pf",
+					"expression": "eval:5*(r)"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:20*(a)"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:20*(b)"
+				},
+				{
+					"name": "fi",
+					"expression": "eval:(tf)*(pf)/100"
+				},
+				{
+					"name": "gi",
+					"expression": "4..50"
+				},
+				{
+					"name": "fx",
+					"expression": "eval:(tf)-(fi)"
+				},
+				{
+					"name": "gx",
+					"expression": "eval:(tg)-(gi)"
+				},
+				{
+					"name": "ti",
+					"expression": "eval:(fi)+(gi)"
+				},
+				{
+					"name": "tx",
+					"expression": "eval:(fx)+(gx)"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:(tf)+(tg)"
+				}
+			],
+			"conditions": ["gi < tg", "gi != fi"],
+			"correction": {
+				"steps": [
+					"« ${{pf}}\\,\\%$ des filles » : le pourcentage porte sur les **${{tf}}$ filles**, pas sur tout le lycée.",
+					"Filles internes : ${{eval:(pf)/100;d}}\\times{{tf}}=\\textcolor{{{color:primary.0}}}{{{fi}}}$.",
+					"Garçons internes : ${{ti}}-{{fi}}=\\textcolor{{{color:primary.0}}}{{{gi}}}$ ; garçons externes : ${{tg}}-{{gi}}=\\textcolor{{{color:primary.0}}}{{{gx}}}$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Externe\nFilles = {{fi}} ; {{fx}}\nGarçons = {{gi}} ; {{gx}}\ncoin: Sexe \\ Régime\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["30", "20", "60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"r": "6",
+				"fi": "30",
+				"fx": "70",
+				"gi": "20",
+				"gx": "60",
+				"nt": "180",
+				"pf": "30",
+				"tf": "100",
+				"tg": "80",
+				"ti": "50",
+				"tx": "130"
+			},
+			"description": "30 % de 100 filles = 30 ; 50 − 30 = 20 ; 80 − 20 = 60",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["54", "-4", "84"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"r": "6",
+				"fi": "30",
+				"fx": "70",
+				"gi": "20",
+				"gx": "60",
+				"nt": "180",
+				"pf": "30",
+				"tf": "100",
+				"tg": "80",
+				"ti": "50",
+				"tx": "130"
+			},
+			"description": "Erreur : 30 % de tout le lycée (54)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30", "24", "56"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4",
+				"r": "6",
+				"fi": "30",
+				"fx": "70",
+				"gi": "20",
+				"gx": "60",
+				"nt": "180",
+				"pf": "30",
+				"tf": "100",
+				"tg": "80",
+				"ti": "50",
+				"tx": "130"
+			},
+			"description": "Erreur : 30 % des garçons aussi (24)",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : pf % de l’effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["64", "30", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage porte sur les filles : calcule $40\\,\\%$ de $60$, pas de tout le lycée."
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["40", "30", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : calcule $40\\,\\%$ du nombre de filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["36", "30", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé les filles externes : $40\\,\\%$ des filles sont internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des internes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "54", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des internes : retranches-en les filles internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des internes − filles externes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "18", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché les filles externes : retranche les filles internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons externes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "70", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les garçons externes : on demande les garçons internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des externes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "30", "106"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des externes : retranches-en les filles externes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des garçons",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "30", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des garçons : retranches-en les garçons internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "8",
+				"b": "5",
+				"gi": "30"
+			},
+			"answers": ["24", "30", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les filles externes : on demande les garçons externes."
+			}
+		}
+	]
+}

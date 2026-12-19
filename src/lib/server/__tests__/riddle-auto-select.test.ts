@@ -651,6 +651,52 @@ describe('autoSelectRiddleOfTheDay', () => {
 			expect(result.success).toBe(false);
 			expect(result.error).toBe('Aucune énigme éligible disponible');
 		});
+
+		it('remonte une erreur de lecture du repli, sans la prendre pour « aucune énigme » (écart L180)', async () => {
+			const targetDate = '2025-01-15';
+
+			(mockSupabase.from as Mock).mockImplementation((table: string) => {
+				if (table === 'riddle_of_the_day') {
+					return {
+						upsert: vi.fn().mockResolvedValue({ error: null }),
+						select: vi.fn().mockReturnValue({
+							eq: vi.fn().mockReturnValue({
+								single: vi.fn().mockResolvedValueOnce({ data: null, error: null })
+							}),
+							gte: vi.fn().mockReturnValue({ data: [], error: null }),
+							lt: vi.fn().mockReturnValue({
+								order: vi.fn().mockReturnValue({
+									limit: vi.fn().mockReturnValue({
+										maybeSingle: vi.fn().mockResolvedValue({
+											data: { riddle: { difficulty: 1 } },
+											error: null
+										})
+									})
+								})
+							})
+						})
+					};
+				} else if (table === 'riddles') {
+					return {
+						select: vi.fn().mockReturnValue({
+							eq: vi.fn().mockReturnValue({
+								// Requête principale : aucune énigme à la difficulté visée
+								eq: vi.fn().mockReturnValue({ data: [], error: null }),
+								// Requête de repli : la base répond en erreur
+								data: null,
+								error: { message: 'connexion perdue' }
+							})
+						})
+					};
+				}
+				return { select: vi.fn(), upsert: vi.fn().mockResolvedValue({ error: null }) };
+			});
+
+			const result = await autoSelectRiddleOfTheDay(mockSupabase, targetDate);
+
+			expect(result.success).toBe(false);
+			expect(result.error).toBe('Erreur lors de la récupération des énigmes');
+		});
 	});
 
 	describe('Published Status Filter', () => {

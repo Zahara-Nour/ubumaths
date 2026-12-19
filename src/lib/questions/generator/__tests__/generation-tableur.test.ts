@@ -1,6 +1,6 @@
 /**
  * Question « formule de tableur » (bloc ```tableur ; chantier `outil-formule-tableur`, journal
- * `docs/wip/outil-formule-tableur-progress.md`)
+ * `docs/archive/wip/outil-formule-tableur-progress.md`)
  *
  * Une case par cellule `?` ; réponse attendue = la cellule, la grille et les formules de
  * l'auteur, jamais écrite dans le modèle ; la formule de l'élève est jugée en la recalculant.
@@ -13,7 +13,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
@@ -163,7 +163,7 @@ describe('formule de tableur : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc, réponses et attendus des deux cases', () => {
 		const instance = generate(template({ statement: tableur(...CHAINE) }));
-		const builds = buildExpectedResult(instance, { values: ['=A1+4', '=B1*2'] }).lines.filter(
+		const builds = buildSimpleCorrection(instance, { values: ['=A1+4', '=B1*2'] }).lines.filter(
 			(l) => l.kind === 'build'
 		);
 		expect(builds).toHaveLength(1);
@@ -172,7 +172,7 @@ describe('formule de tableur : la case et sa réponse', () => {
 		if (build.kind !== 'build') throw new Error('ligne build attendue');
 		expect(build.answers?.map((a) => a.status)).toEqual(['correct', 'incorrect']);
 		expect(build.expected).toHaveLength(2);
-		const { lines } = buildExpectedResult(instance, { values: ['', ''] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['', ''] });
 		expect(JSON.stringify(lines)).toContain(TABLEUR_AUCUNE_FORMULE);
 	});
 });

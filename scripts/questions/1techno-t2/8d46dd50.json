@@ -212,5 +212,8 @@
 			"description": "Erreur : f(4) = y",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

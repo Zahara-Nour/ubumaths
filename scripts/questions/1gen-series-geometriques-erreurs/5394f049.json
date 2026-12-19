@@ -1,0 +1,223 @@
+{
+	"id": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+	"title": "Cours : formule du terme général d'une suite géométrique",
+	"description": "Compléter uₙ = u₀ × qⁿ, uₙ = u₁ × qⁿ⁻¹, uₙ = uₚ × qⁿ⁻ᵖ",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "q^n",
+					"expectedErrors": [
+						{
+							"answer": "nq",
+							"message": "Tu as multiplié $q$ par $n$ : pour passer de $u_0$ à $u_n$, on multiplie plusieurs fois par $q$, c'est une puissance.",
+							"label": "Produit au lieu de puissance"
+						},
+						{
+							"answer": "q^{n-1}",
+							"message": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_0$ à $u_n$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "q^{n+1}",
+							"message": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_0$ à $u_n$.",
+							"label": "Exposant n + 1"
+						}
+					]
+				}
+			],
+			"statement": "$(u_n)$ est une suite géométrique de raison $q$. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_0\\times ?$",
+			"variables": [],
+			"correction": {
+				"steps": ["De $u_0$ à $u_n$, on multiplie $n$ fois par la raison : $u_n=u_0\\times q^n$."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "q^{n-1}",
+					"expectedErrors": [
+						{
+							"answer": "q^n",
+							"message": "Tu as écrit la formule depuis $u_0$ : compte les multiplications par $q$ pour passer de $u_1$ à $u_n$.",
+							"label": "Formule depuis u0"
+						},
+						{
+							"answer": "(n-1)q",
+							"message": "Tu as multiplié $q$ par un nombre : pour passer de $u_1$ à $u_n$, on multiplie plusieurs fois par $q$, c'est une puissance.",
+							"label": "Produit au lieu de puissance"
+						},
+						{
+							"answer": "q^{n+1}",
+							"message": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_1$ à $u_n$.",
+							"label": "Exposant n + 1"
+						}
+					]
+				}
+			],
+			"statement": "$(u_n)$ est une suite géométrique de raison $q$. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_1\\times ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"De $u_1$ à $u_n$, on multiplie $n-1$ fois par la raison : $u_n=u_1\\times q^{n-1}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "q^{n-p}"
+				}
+			],
+			"statement": "$(u_n)$ est une suite géométrique de raison $q$, et $p$ un entier naturel. Complète la formule, valable pour tout entier naturel $n$.\n\n$u_n=u_p\\times ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"De $u_p$ à $u_n$, on multiplie $n-p$ fois par la raison : $u_n=u_p\\times q^{n-p}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["q^n"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "qⁿ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["nq"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : nq",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["q^{n-1}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : qⁿ⁻¹",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["q^{n-1}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "qⁿ⁻¹",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["q^n"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : qⁿ",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["q^{n-p}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "qⁿ⁻ᵖ",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["q^n"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : qⁿ",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : nq",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["nq"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $q$ par $n$ : pour passer de $u_0$ à $u_n$, on multiplie plusieurs fois par $q$, c'est une puissance."
+			}
+		},
+		{
+			"description": "Erreur prévue : q^(n−1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["q^{n-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_0$ à $u_n$."
+			}
+		},
+		{
+			"description": "Erreur prévue : q^(n+1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["q^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_0$ à $u_n$."
+			}
+		},
+		{
+			"description": "Erreur prévue : q^n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["q^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la formule depuis $u_0$ : compte les multiplications par $q$ pour passer de $u_1$ à $u_n$."
+			}
+		},
+		{
+			"description": "Erreur prévue : (n − 1)q",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(n-1)q"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $q$ par un nombre : pour passer de $u_1$ à $u_n$, on multiplie plusieurs fois par $q$, c'est une puissance."
+			}
+		},
+		{
+			"description": "Erreur prévue : q^(n+1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["q^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : compte les multiplications par $q$ pour passer de $u_1$ à $u_n$."
+			}
+		}
+	]
+}

@@ -1,0 +1,170 @@
+{
+	"id": "6f5df329-5f2e-4096-a9af-21723b39445f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "4-007"
+	},
+	"title": "Cours : opposé d'un nombre rationnel, vrai ou faux",
+	"description": "Vrai ou faux : (−a)/b = a/(−b) ; (−a)/(−b) négatif (faux) ; l'opposé n'est pas l'inverse",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{-{{a}}}{{{b}}} = \\dfrac{{{a}}}{-{{b}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans les deux quotients, un seul des deux nombres est négatif : les deux sont égaux à $-\\dfrac{{{a}}}{{{b}}}$."
+				]
+			},
+			"hint": "Applique la règle des signes à chaque quotient."
+		},
+		{
+			"statement": "$\\dfrac{-{{a}}}{-{{b}}}$ est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le numérateur et le dénominateur sont de **même signe** : le quotient est **positif**.",
+					"$\\dfrac{-{{a}}}{-{{b}}} = \\dfrac{{{a}}}{{{b}}}$"
+				]
+			},
+			"hint": "Compte les signes « − » du quotient."
+		},
+		{
+			"statement": "L'opposé de $\\dfrac{{{a}}}{{{b}}}$ est $\\dfrac{{{b}}}{{{a}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{{{b}}}{{{a}}}$ est l'**inverse** de $\\dfrac{{{a}}}{{{b}}}$, pas son opposé.",
+					"L'opposé de $\\dfrac{{{a}}}{{{b}}}$ est $-\\dfrac{{{a}}}{{{b}}}$ : leur somme est nulle."
+				]
+			},
+			"hint": "La somme d'un nombre et de son opposé vaut $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

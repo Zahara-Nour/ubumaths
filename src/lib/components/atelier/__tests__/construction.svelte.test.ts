@@ -14,7 +14,8 @@ import AtelierContainer from '../AtelierContainer.svelte';
 import WithAtelier from './harness/WithAtelier.svelte';
 import WithFigure from './harness/WithFigure.svelte';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { figureNatureOf, figureSummaryOf } from '#lib/atelier/card-state.ts';
+import { figureNatureOf } from '#lib/atelier/card-state.ts';
+import { constructionSummaryOf } from '#lib/atelier/construction.ts';
 import { isCurve, isPoint } from '#lib/atelier/types.ts';
 
 // =============================================================================
@@ -48,7 +49,7 @@ function cardFor(container: HTMLElement, name: string): HTMLElement {
  * il ira dans les Propriétés de l'objet ; on lit le calcul en attendant.
  */
 function valueText(atelier: Atelier, name: string): string {
-	return figureSummaryOf(atelier.memory, name)?.text ?? '';
+	return constructionSummaryOf(atelier.memory, name)?.text ?? '';
 }
 /** La nature d'un objet de la figure (plus montrée sur la carte, cf. `valueText`). */
 function natureOf(atelier: Atelier, name: string): string {
@@ -122,7 +123,7 @@ describe('L7 : la carte d’une construction', () => {
 
 		const card = cardFor(container, 'I');
 		expect(card.querySelector('.etat')?.textContent?.trim()).toBe('en attente');
-		expect(figureSummaryOf(atelier.memory, 'I')).toBeNull();
+		expect(constructionSummaryOf(atelier.memory, 'I')).toBeNull();
 	});
 });
 

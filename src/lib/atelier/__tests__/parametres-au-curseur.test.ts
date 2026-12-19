@@ -1,6 +1,6 @@
 /**
  * Les paramètres de la loi au curseur (chantier lois-post-bac, PR L1h ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 6h, validée le 2026-12-07) :
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6h, validée le 2026-12-07) :
  * `.normale Y m s` puis le curseur de `m` → le DESSIN de la ligne suit (Q-H-1),
  * la ligne tapée garde sa réponse ; la loi retenue est celle du moment (Q-H-2) ;
  * une approximation ne suit pas (Q-H-3). Le cadre s'élargit pendant le glissé

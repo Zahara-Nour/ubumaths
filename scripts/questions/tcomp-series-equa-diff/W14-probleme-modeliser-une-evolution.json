@@ -1,0 +1,730 @@
+{
+	"id": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TCOMP-255"
+	},
+	"title": "Problème : modéliser une évolution par une équation différentielle",
+	"description": "Modèles d'évolution : refroidissement de Newton, charge d'un condensateur, médicament en perfusion, population de Malthus ; solution avec la condition initiale, une valeur, la limite",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un café sort de la machine à $90$ °C dans une pièce à $20$ °C. Selon la loi de Newton, sa température $\\theta(t)$, en °C, au bout de $t$ minutes vérifie\n\n$\\theta'(t)=-0{,}1\\left(\\theta(t)-20\\right)$ et $\\theta(0)=90$.\n\nExpression de la température : $\\theta(t)=?$\n\nTempérature au bout de $10$ minutes, arrondie au dixième : $?$ °C\n\nLimite de $\\theta(t)$ quand $t$ tend vers $+\\infty$ : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "70e^{-0.1t}+20",
+					"expectedErrors": [
+						{
+							"answer": "70e^{0.1t}+20",
+							"message": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "110e^{-0.1t}-20",
+							"message": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "90e^{-0.1t}+20",
+							"message": "La condition initiale ne donne pas $C$ directement : on écrit $f(0)=C+c$, où $c$ est la solution constante, puis on en déduit $C$.",
+							"label": "C = θ(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "45.8",
+					"expectedErrors": [
+						{
+							"answer": "210.3",
+							"message": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "20.5",
+							"message": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$.",
+							"label": "b/a"
+						},
+						{
+							"answer": "53.1",
+							"message": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante.",
+							"label": "C = θ(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "20",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$.",
+							"label": "Valeur initiale"
+						},
+						{
+							"answer": "-20",
+							"message": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini.",
+							"label": "Signe de k"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\theta'=-0{,}1\\theta+2$ : $a=-0{,}1$ et $b=2$. Solution constante : $-\\dfrac{2}{-0{,}1}=20$.",
+					"Les solutions sont les $t\\mapsto Ce^{-0{,}1t}+20$, et $\\theta(0)=C+20=90$ donne $C=70$ : $\\theta(t)=\\textcolor{{{color:primary.0}}}{70e^{-0{,}1t}+20}$.",
+					"$\\theta(10)=70e^{-1}+20\\approx\\textcolor{{{color:primary.0}}}{45{,}8}$ °C.",
+					"$e^{-0{,}1t}$ tend vers $0$ : $\\theta(t)$ tend vers $\\textcolor{{{color:primary.0}}}{20}$, la température de la pièce."
+				]
+			},
+			"hint": "Écris l'équation sous la forme $y'=ay+b$, cherche la solution constante, puis fixe $C$ avec la condition initiale."
+		},
+		{
+			"statement": "On charge un condensateur sous une tension de $10$ V. La tension $u(t)$ à ses bornes, en volts, au bout de $t$ secondes vérifie\n\n$u'(t)=-0{,}5\\,u(t)+5$ et $u(0)=0$.\n\nExpression de la tension : $u(t)=?$\n\nTension au bout de $2$ secondes, arrondie au centième : $?$ V\n\nLimite de $u(t)$ quand $t$ tend vers $+\\infty$ : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-10e^{-0.5t}+10",
+					"expectedErrors": [
+						{
+							"answer": "-10e^{0.5t}+10",
+							"message": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "10e^{-0.5t}-10",
+							"message": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "10",
+							"message": "La condition initiale ne donne pas $C$ directement : on écrit $f(0)=C+c$, où $c$ est la solution constante, puis on en déduit $C$.",
+							"label": "C = u(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "6.32",
+					"expectedErrors": [
+						{
+							"answer": "-17.18",
+							"message": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "-6.32",
+							"message": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$.",
+							"label": "b/a"
+						},
+						{
+							"answer": "10",
+							"message": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante.",
+							"label": "C = u(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$.",
+							"label": "Valeur initiale"
+						},
+						{
+							"answer": "-10",
+							"message": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini.",
+							"label": "Signe de k"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=-0{,}5$ et $b=5$. Solution constante : $-\\dfrac{5}{-0{,}5}=10$.",
+					"Les solutions sont les $t\\mapsto Ce^{-0{,}5t}+10$, et $u(0)=C+10=0$ donne $C=-10$ : $u(t)=\\textcolor{{{color:primary.0}}}{-10e^{-0{,}5t}+10}$.",
+					"$u(2)=-10e^{-1}+10\\approx\\textcolor{{{color:primary.0}}}{6{,}32}$ V.",
+					"$e^{-0{,}5t}$ tend vers $0$ : $u(t)$ tend vers $\\textcolor{{{color:primary.0}}}{10}$ V, la tension de charge."
+				]
+			},
+			"hint": "Écris l'équation sous la forme $y'=ay+b$, cherche la solution constante, puis fixe $C$ avec la condition initiale."
+		},
+		{
+			"statement": "Un patient reçoit un médicament en perfusion. La quantité $q(t)$ de médicament dans son sang, en mg, au bout de $t$ heures vérifie\n\n$q'(t)=-0{,}2\\,q(t)+3$ et $q(0)=5$.\n\nExpression de la quantité : $q(t)=?$\n\nQuantité au bout de $5$ heures, arrondie au centième : $?$ mg\n\nLimite de $q(t)$ quand $t$ tend vers $+\\infty$ : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-10e^{-0.2t}+15",
+					"expectedErrors": [
+						{
+							"answer": "-10e^{0.2t}+15",
+							"message": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "20e^{-0.2t}-15",
+							"message": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "5e^{-0.2t}+15",
+							"message": "La condition initiale ne donne pas $C$ directement : on écrit $f(0)=C+c$, où $c$ est la solution constante, puis on en déduit $C$.",
+							"label": "C = q(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "11.32",
+					"expectedErrors": [
+						{
+							"answer": "-12.18",
+							"message": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "-7.64",
+							"message": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$.",
+							"label": "b/a"
+						},
+						{
+							"answer": "16.84",
+							"message": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante.",
+							"label": "C = q(0)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "15",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$.",
+							"label": "Valeur initiale"
+						},
+						{
+							"answer": "-15",
+							"message": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe.",
+							"label": "b/a"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini.",
+							"label": "Signe de k"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=-0{,}2$ et $b=3$. Solution constante : $-\\dfrac{3}{-0{,}2}=15$.",
+					"Les solutions sont les $t\\mapsto Ce^{-0{,}2t}+15$, et $q(0)=C+15=5$ donne $C=-10$ : $q(t)=\\textcolor{{{color:primary.0}}}{-10e^{-0{,}2t}+15}$.",
+					"$q(5)=-10e^{-1}+15\\approx\\textcolor{{{color:primary.0}}}{11{,}32}$ mg.",
+					"$e^{-0{,}2t}$ tend vers $0$ : $q(t)$ tend vers $\\textcolor{{{color:primary.0}}}{15}$ mg, la quantité d'équilibre."
+				]
+			},
+			"hint": "Écris l'équation sous la forme $y'=ay+b$, cherche la solution constante, puis fixe $C$ avec la condition initiale."
+		},
+		{
+			"statement": "Dans le modèle de Malthus, l'effectif $N(t)$ d'une population de bactéries, au bout de $t$ heures, vérifie\n\n$N'(t)=0{,}03\\,N(t)$ et $N(0)=2000$.\n\nExpression de l'effectif : $N(t)=?$\n\nEffectif au bout de $10$ heures, arrondi à l'unité : $?$\n\nLimite de $N(t)$ quand $t$ tend vers $+\\infty$ : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2000e^{0.03t}",
+					"expectedErrors": [
+						{
+							"answer": "2000e^{-0.03t}",
+							"message": "L'équation est $N'=0{,}03N$ : le coefficient est **positif**, l'exponentielle est $e^{0{,}03t}$.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "e^{0.03t}+2000",
+							"message": "La constante $C$ **multiplie** l'exponentielle : $N(t)=Ce^{0{,}03t}$, et $N(0)=C$.",
+							"label": "C ajoutée"
+						},
+						{
+							"answer": "2000+60t",
+							"message": "C'est une croissance de $60$ par an, toujours la même : un modèle affine. Ici la vitesse est proportionnelle à $N$, la croissance est exponentielle.",
+							"label": "Modèle affine"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2700",
+					"expectedErrors": [
+						{
+							"answer": "1482",
+							"message": "L'équation est $N'=0{,}03N$ : le coefficient est **positif**, l'exponentielle est $e^{0{,}03t}$.",
+							"label": "Signe de k"
+						},
+						{
+							"answer": "2001",
+							"message": "La constante $C$ **multiplie** l'exponentielle : $N(t)=Ce^{0{,}03t}$, et $N(0)=C$.",
+							"label": "C ajoutée"
+						},
+						{
+							"answer": "2600",
+							"message": "C'est une croissance de $60$ par an, toujours la même : un modèle affine. Ici la vitesse est proportionnelle à $N$, la croissance est exponentielle.",
+							"label": "Modèle affine"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "2000",
+							"message": "C'est l'effectif au départ. La population augmente sans cesse.",
+							"label": "Valeur initiale"
+						},
+						{
+							"answer": "0",
+							"message": "L'exposant $0{,}03t$ est positif : l'exponentielle tend vers $+\\infty$, pas vers $0$.",
+							"label": "Signe de k"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est $y'=ay$ avec $a=0{,}03$ : les solutions sont les $t\\mapsto Ce^{0{,}03t}$, et $N(0)=C=2000$ : $N(t)=\\textcolor{{{color:primary.0}}}{2000e^{0{,}03t}}$.",
+					"$N(10)=2000e^{0{,}3}\\approx\\textcolor{{{color:primary.0}}}{2700}$.",
+					"$0{,}03>0$ : $e^{0{,}03t}$ tend vers $+\\infty$, donc $N(t)$ tend vers $\\textcolor{{{color:primary.0}}}{+\\infty}$. Le modèle ne vaut que sur une durée limitée."
+				]
+			},
+			"hint": "La vitesse est proportionnelle à $N$ : c'est une équation $y'=ay$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "45{,}8", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponses justes (fraction dans l'exposant)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-\\frac{t}{10}}+20", "45{,}8", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{0{,}1t}+20", "45{,}8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif."
+			}
+		},
+		{
+			"description": "b/a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["110e^{-0{,}1t}-20", "45{,}8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "C = θ(0)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["90e^{-0{,}1t}+20", "45{,}8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition initiale ne donne pas $C$ directement : on écrit $f\\left( 0 \\right) = C + c$, où $c$ est la solution constante, puis on en déduit $C$."
+			}
+		},
+		{
+			"description": "Valeur : signe de k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "210{,}3", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif."
+			}
+		},
+		{
+			"description": "Valeur : b/a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "20{,}5", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$."
+			}
+		},
+		{
+			"description": "Valeur : C = θ(0)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "53{,}1", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante."
+			}
+		},
+		{
+			"description": "Limite : valeur initiale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "45{,}8", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite : b/a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "45{,}8", "-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "Limite : signe de k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["70e^{-0{,}1t}+20", "45{,}8", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "6{,}32", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponses justes (ordre changé)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10-10e^{-0{,}5t}", "6{,}32", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{0{,}5t}+10", "6{,}32", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif."
+			}
+		},
+		{
+			"description": "b/a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10e^{-0{,}5t}-10", "6{,}32", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "C = u(0)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "6{,}32", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition initiale ne donne pas $C$ directement : on écrit $f\\left( 0 \\right) = C + c$, où $c$ est la solution constante, puis on en déduit $C$."
+			}
+		},
+		{
+			"description": "Valeur : signe de k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "-17{,}18", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif."
+			}
+		},
+		{
+			"description": "Valeur : b/a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "-6{,}32", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$."
+			}
+		},
+		{
+			"description": "Valeur : C = u(0)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante."
+			}
+		},
+		{
+			"description": "Limite : valeur initiale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "6{,}32", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite : b/a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "6{,}32", "-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "Limite : signe de k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10e^{-0{,}5t}+10", "6{,}32", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "11{,}32", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{0{,}2t}+15", "11{,}32", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans l'exponentielle : le coefficient $a$ de l'équation est négatif."
+			}
+		},
+		{
+			"description": "b/a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["20e^{-0{,}2t}-15", "11{,}32", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$, pas $\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "C = q(0)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5e^{-0{,}2t}+15", "11{,}32", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition initiale ne donne pas $C$ directement : on écrit $f\\left( 0 \\right) = C + c$, où $c$ est la solution constante, puis on en déduit $C$."
+			}
+		},
+		{
+			"description": "Valeur : signe de k",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "-12{,}18", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta formule a le mauvais signe dans l'exponentielle : le coefficient $a$ est négatif."
+			}
+		},
+		{
+			"description": "Valeur : b/a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "-7{,}64", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta solution constante a le mauvais signe : c'est $-\\dfrac{b}{a}$."
+			}
+		},
+		{
+			"description": "Valeur : C = q(0)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "16{,}84", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $C$ égal à la valeur initiale, sans retirer la solution constante."
+			}
+		},
+		{
+			"description": "Limite : valeur initiale",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "11{,}32", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ. Quand $t$ devient grand, le terme en exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite : b/a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "11{,}32", "-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est la solution constante, $-\\dfrac{b}{a}$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "Limite : signe de k",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-10e^{-0{,}2t}+15", "11{,}32", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle a un exposant **négatif** : elle tend vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "2700", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{-0{,}03t}", "2700", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation est $N'=0{,}03N$ : le coefficient est **positif**, l'exponentielle est $e^{0{,}03t}$."
+			}
+		},
+		{
+			"description": "C ajoutée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["e^{0{,}03t}+2000", "2700", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ **multiplie** l'exponentielle : $N(t)=Ce^{0{,}03t}$, et $N \\left( 0 \\right) = C$."
+			}
+		},
+		{
+			"description": "Modèle affine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000+60t", "2700", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une croissance de $60$ par an, toujours la même : un modèle affine. Ici la vitesse est proportionnelle à $N$, la croissance est exponentielle."
+			}
+		},
+		{
+			"description": "Valeur : signe de k",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "1482", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation est $N'=0{,}03N$ : le coefficient est **positif**, l'exponentielle est $e^{0{,}03t}$."
+			}
+		},
+		{
+			"description": "Valeur : C ajoutée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "2001", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ **multiplie** l'exponentielle : $N(t)=Ce^{0{,}03t}$, et $N \\left( 0 \\right) = C$."
+			}
+		},
+		{
+			"description": "Valeur : modèle affine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "2600", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une croissance de $60$ par an, toujours la même : un modèle affine. Ici la vitesse est proportionnelle à $N$, la croissance est exponentielle."
+			}
+		},
+		{
+			"description": "Limite : valeur initiale",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "2700", "2000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif au départ. La population augmente sans cesse."
+			}
+		},
+		{
+			"description": "Limite : signe de k",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2000e^{0{,}03t}", "2700", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $0{,}03t$ est positif : l'exponentielle tend vers $+\\infty$, pas vers $0$."
+			}
+		}
+	]
+}

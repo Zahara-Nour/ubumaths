@@ -7,12 +7,152 @@ couvre:
   - 'src/routes/api/student/mathoux/**'
   - 'src/routes/(protected)/dashboard/teacher/gamification/mathoux/**'
   - 'src/routes/(protected)/dashboard/teacher/students/*/chatterie/**'
+verifie: 2026-12-08
 ---
 
 # Mathoux — la Chatterie de Faustroll
 
-> Vérifié contre le code le 2026-10-25 (Mathoux v1, mémoire comprise, « Faire grandir » v1.1, noms propres, annonce des nouveautés v1.2, vue du professeur, animations, gidouilles des étapes, décorations de panse, colliers, lunettes et chapeaux). Spécification validée par David :
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Spécification validée par David :
 > [mathoux-conception.md § 9](../wip/mathoux-conception.md).
+
+## En clair
+
+### Ce que ça fait
+
+Les **Mathoux** sont les chats du Docteur Faustroll. Chaque élève a sa **Chatterie**, une collection
+de chats qui **dessine ce qu'il sait faire** : un Mathou par **notion** du programme (« Dérivation »,
+« Fractions : calculs »…), de la **race** de la grande partie du programme dont elle fait partie
+(19 races, de « le Noir de Nombrilie » à « le Tigré de Glitchistan »). Chaque Mathou a un nom propre
+(« Tangentin » pour la dérivation). Ils sont muets : c'est le Palotin qui parle d'eux.
+
+Un Mathou **naît et grandit avec le travail**, jamais au hasard ni par achat :
+
+- **à découvrir** : une silhouette sans couleur, tant que l'élève n'a rien réussi sur la notion
+  (pour lui donner un but) ;
+- **chaton** : dès la première bonne réponse sur la notion ;
+- **matou** : la moitié des points de la notion acquis (arrondie au-dessus : 3 sur 5) ;
+- **grand matou** : tous acquis, avec couronne, fraise et bâton.
+
+Le compte se fait **classe par classe**, et le Mathou prend le meilleur : une notion entièrement
+acquise en 5e donne un grand matou, même si ses points de 4e ne le sont pas encore.
+
+Ne comptent que les points du programme sur lesquels il existe au moins une question publiée :
+sinon le Mathou ne pourrait jamais naître.
+
+**Un Mathou ne rapetisse jamais.** Quand l'élève oublie (une question de la notion revient en
+révision, ou un point acquis est perdu après des erreurs récentes), le Mathou **fait la sieste** :
+yeux fermés, bonnet de nuit, « Zzz ». Une révision le réveille. La Chatterie couvre **tout le
+parcours** de l'élève : à la rentrée, les Mathoux des années passées restent, et peuvent eux aussi
+s'endormir. Chaque classe où une notion a été entièrement acquise lui vaut une **étoile**
+(« ★ 2nde ★ 1ère Spé »).
+
+**Ce qui rapporte des gidouilles** : la naissance (3), le passage à matou (5), à grand matou (10),
+chaque étoile (5), une seule fois chacun, et **20 gidouilles au plus par 24 heures** pour la
+Chatterie. Ce qui dépasse n'est pas perdu : il est versé les jours suivants.
+
+**Ce qui coûte des gidouilles** : les **accessoires**, sur quatre emplacements. Sur la panse
+(cœur, étoile, cocarde, blason…), au cou (ruban à grelot, nœud papillon…), sur les yeux (lunettes
+rondes, monocle…), sur la tête (melon, béret, haut-de-forme…), de 10 à 40 gidouilles. Un accessoire
+s'achète une fois et se porte par un seul Mathou à la fois ; le passer à un autre ou l'enlever est
+gratuit. Pas de pelage à vendre : le pelage, c'est la race.
+
+**Les nouvelles** sont annoncées une seule fois : en fin de série (Contrôle blanc, Course aux
+nombres, Saisie, révisions), une carte sous celle du Palotin, avec l'animation du chat (« Un chaton est né à
+la Chatterie : Pile-Poil ! », « Pile-Poil est devenu un grand matou ! », « Pile-Poil s'est
+réveillé ! », « +8 gidouilles pour tes Mathoux. »). Sinon, c'est le Palotin qui les dit à la page
+suivante, ou qui rappelle « 2 Mathoux font la sieste. », avec le lien « Aller à la Chatterie ».
+
+Les chats sont **dessinés par l'appli** (pas des images) : un chat en forme de poire sur une
+affiche jaune, qui respire, cligne des yeux et remue la queue, chaque race à son rythme. Rien ne
+bouge si l'appareil demande de réduire les animations (les « Zzz » restent, immobiles).
+
+**Le prof** voit la Chatterie de chacun de ses élèves, sans rien pouvoir y changer. **Ni le parent
+ni l'admin** n'ont de page sur les Mathoux.
+
+### Comment s'en servir
+
+**L'élève** — entrée **« La Chatterie »** du menu :
+
+1. En haut, les compteurs (« 7 Mathoux, 2 en sieste, 12 à découvrir »), puis une section par grande
+   partie du programme, avec le nom de sa race en gris. Chaque Mathou montre son dessin, son stade,
+   son nom, sa notion, ses étoiles, et « Fait la sieste » s'il dort.
+
+<!-- capture: /dashboard/student/chatterie compte=eleve zone="li:has([aria-label='Décorer Scalairon'])" -->
+
+![Un Mathou de la Chatterie sur téléphone : Scalairon, chaton du Produit scalaire, avec un cœur sur la panse et un nœud papillon, et le bouton « Décorer »](images/mathou-carte.webp)
+
+2. **« Faire grandir »** lance un Contrôle blanc de 10 questions au plus sur la notion, une par
+   modèle : d'abord les points perdus, puis ceux qui ne sont pas encore acquis, puis les autres.
+3. **« Réveiller »** (Mathou endormi) mène aux révisions du programme si une question y est due,
+   sinon à ce même Contrôle blanc ; dans ce cas « Faire grandir » disparaît, pour ne pas montrer
+   deux boutons qui vont au même endroit.
+4. **« Décorer »** ouvre une fenêtre à quatre rangées (Panse, Cou, Yeux, Tête) : chaque accessoire
+   est dessiné sur ce Mathou, avec son prix et « Acheter », « Poser » ou « Retirer ». S'il manque des
+   gidouilles, la fenêtre le dit (« Il te manque 12 gidouilles »). **Acheter demande le consentement
+   parental**, comme la boutique ; poser et retirer, non.
+5. Au Marché, l'onglet Boutique montre les accessoires sur un matou noir et mène à la Chatterie : on
+   n'y achète pas.
+
+Rien d'autre à faire : les Mathoux naissent et grandissent quand l'élève travaille.
+
+**Le prof** — menu « Récompenses », onglet **« Mathoux »** : une carte par classe active, dépliée à
+la demande ; par élève, « 7 Mathoux, dont 2 grands matous ». Un clic sur un élève ouvre **sa
+Chatterie**, identique à la sienne, accessoires compris, sans les boutons. Les compteurs de la liste
+peuvent avoir une séance de retard et ne montrent pas les siestes ; la Chatterie de l'élève, elle,
+est à jour.
+
+<!-- capture: /dashboard/teacher/students/5eed0000-0000-4000-8000-000000000001/chatterie compte=prof zone="section:has(li:not(.opacity-75))" -->
+
+![La Chatterie d'un élève vue par le prof sur ordinateur : une grande partie du programme, ses Mathoux nés et ses silhouettes à découvrir, sans boutons](images/mathoux-vue-prof.webp)
+
+### Les décisions et pourquoi
+
+- **Une collection qui est la carte de ce que l'élève maîtrise** (David, 2026-10-18) : un Mathou
+  ne s'obtient qu'en travaillant sa notion. **Aucun tirage, aucun achat de Mathou** : un tirage
+  payable en monnaie serait une « loot box », interdite ou encadrée pour les mineurs dans plusieurs
+  pays, et contraire à la règle d'or du Compendium (pas d'avantage mathématique qui s'achète). Le
+  hasard reste aux cartes VIP, l'achat aux accessoires.
+- **Le Palotin parle, les Mathoux se taisent** (2026-10-18) : une seule voix, pas de concurrence
+  entre deux compagnons.
+- **Seuils** chaton / moitié / tous, et **silhouettes visibles** (David, 2026-10-18).
+- **Un Mathou ne rapetisse jamais ; oublier l'endort** (David, 2026-10-18) : perdre son chat serait
+  une punition ; la sieste donne une raison de revenir réviser. Un point jamais tenté n'endort pas :
+  il empêche seulement l'étoile.
+- **Tout le parcours, une étoile par classe** (David, 2026-10-18) : le changement d'année ne vide
+  pas la Chatterie.
+- **La collection se recalcule** à chaque affichage depuis le travail déjà enregistré ; l'appli ne
+  retient que ce que le calcul ne peut pas retrouver (meilleur stade, étoiles, sieste, gidouilles
+  versées, accessoires).
+- **Pas de nom donné par l'élève** : un texte libre écrit par un mineur demanderait de la
+  modération. Les 135 noms propres ont été relus en partie par David le 2026-10-19, le reste accepté
+  par défaut.
+- **Plafond de 20 gidouilles par jour** (David, 2026-10-24) : les réussites sont corrigées dans le
+  navigateur de l'élève, donc un élève habile pourrait en fabriquer.
+- **Une nouvelle n'est annoncée qu'une fois** (2026-10-21), et **jamais après une évaluation** ni
+  après des flash-cards : elle attend la page suivante.
+- **Le prof regarde sans rien écrire** (2026-10-21) : sa visite « consommerait » les nouvelles que
+  l'élève doit découvrir lui-même. Ses compteurs viennent de ce qui est retenu, pour rester rapides.
+- **La gidouille retirée de la panse** (David, 2026-10-24) : la panse est devenue l'emplacement
+  d'une décoration achetée.
+- **Le dessin** : le « chat-poire bonhomme-digne » sur affiche jaune, choisi par David le
+  2026-10-18 ; les accessoires, sur des planches de versions, en octobre.
+
+### Ce qu'on pourrait améliorer
+
+- **Seuls des niveaux du lycée avaient des questions rattachées au programme en octobre 2026** :
+  ailleurs, la Chatterie dit « Aucune notion travaillable pour ta classe pour l'instant ». Elle se
+  remplira avec le rattachement des questions, sans changer le code.
+- **Renommer une notion fait perdre son nom propre au Mathou** (« le Mathou « Dérivation » ») tant
+  que la liste des noms n'est pas mise à jour ; une partie des noms reste à relire.
+- **Une nouvelle peut passer inaperçue** : si la Chatterie ou un autre onglet calcule entre la fin de
+  la séance et sa carte, c'est lui qui la dit ; si la connexion coupe au mauvais moment, elle n'est
+  jamais annoncée (le Mathou est bien sur la page).
+- **Les compteurs du prof** ont une séance de retard et ne montrent pas les siestes.
+- **Un Mathou endormi sans aucune question disponible sur sa notion** n'a pas de bouton
+  « Réveiller » : il dort jusqu'à la prochaine révision due.
+- **Hors programme pour l'instant** : les combats (réécriture de Navadra : chaque attaque serait une
+  question de la notion du Mathou), quelques Mathoux rares gagnés par des efforts non notés
+  (énigmes, Dépêches du Czar), des images dessinées à la place des dessins calculés.
 
 ## À quoi ça sert
 
@@ -24,6 +164,8 @@ La collection se **calcule** à chaque affichage depuis l'acquisition des points
 révision espacée ; une **mémoire** (`student_mathoux`) retient ce que le calcul ne peut pas
 retrouver : le meilleur stade atteint et les étoiles. **Un Mathou ne rapetisse jamais.**
 
+_Vérifié le 2026-12-08._
+
 ## Règles
 
 Comptent les points du programme de **tout le parcours** de l'élève : son niveau
@@ -32,10 +174,10 @@ Comptent les points du programme de **tout le parcours** de l'élève : son nive
 rattachés à un nœud **et tagués par au moins un modèle de question publié**
 (`question_template_points` → `question_templates.status = 'published'`) comptent : ce sont les
 points **travaillables**. Un point tagué seulement par des brouillons ne compte pas : il donnerait
-une silhouette impossible à faire naître (mesuré le 2026-10-18 : 269 points dans ce cas).
+une silhouette impossible à faire naître (mesuré le 2026-10-18 : 269 points dans ce cas ; non vérifié le 2026-12-08).
 
 Points travaillables par niveau en prod (2026-10-18, modèles publiés / tous les modèles) :
-2de 13 / 27, 1re spé 16 / 78, Tle spé 2 / 90, Tle comp 1 / 57, Tle exp 0 / 49 ; aucun ailleurs.
+2de 13 / 27, 1re spé 16 / 78, Tle spé 2 / 90, Tle comp 1 / 57, Tle exp 0 / 49 ; aucun ailleurs (chiffres de prod, non vérifiés le 2026-12-08).
 
 - **Notion d'un point** : son nœud s'il est une notion, le parent s'il est une sous-notion. Un nœud,
   une notion ou une branche archivés font ignorer le point.
@@ -59,15 +201,15 @@ Points travaillables par niveau en prod (2026-10-18, modèles publiés / tous le
   point de la notion est **perdu** (`isPointLost`, règle tranchée par David le 2026-10-18) : le
   seuil de réussites de son régime est atteint mais il n'est plus acquis (échecs récents) —
   régime `diversite` (`curriculum_points.regime_acquisition`) : `distinct_template_successes ≥ 2` ;
-  régime `fluence` (répétition) : `total_successes ≥ 5` (seuils de `recalc_point_state`). Un point
+  régime `fluence` (répétition) : `total_successes ≥ 5` (seuils de `update_student_point_state`, migration `20260928160000`). Un point
   **jamais acquis** (neuf, ou en apprentissage sous le seuil) n'endort pas : il empêche seulement
   l'étoile de sa classe. Un stade calculé sous le stade mémorisé n'endort pas à lui seul (un point
   nouvellement tagué le fait baisser sans oubli). Une silhouette ne dort jamais : elle n'est pas
   encore un Mathou. Le Mathou n'est jamais perdu ; une révision le réveille. `Mathou.dueForRevision`
   dit si une carte due est en cause (sinon, seul un point perdu l'endort).
 - **Faire grandir** (v1.1, spec de David du 2026-10-18) : chaque Mathou **né** porte les lignes d'un
-  **Entraînement** sur sa notion (`Mathou.trainingItems`, `{ templateId, quantity: 1, delay }`) ; la page en fait le lien au rendu
-  (`resolve('/automaths/test')` + `?` + `trainingQuery`, encodé par `buildSeriesLink`, relu par
+  **Contrôle blanc** (ex-« Entraînement ») sur sa notion (`Mathou.trainingItems`, `{ templateId, quantity: 1, delay }`) ; la page en fait le lien au rendu
+  (`resolve('automaths/test')` + `?` + `trainingQuery`, encodé par `buildSeriesLink`, relu par
   `resolveTestLaunch` ; mode interactif). Il est fait des modèles **publiés**
   qui taguent les points de la notion, sur tout le parcours (`selectTrainingTemplates`) : d'abord
   ceux des points **perdus**, puis des points **non acquis** (jamais travaillés compris), puis des
@@ -89,10 +231,12 @@ Points travaillables par niveau en prod (2026-10-18, modèles publiés / tous le
   « Dérivation » ». Renommer une notion fait donc perdre son nom propre : mettre la table à jour.
   L'élève ne nomme pas ses Mathoux en v1 (texte libre d'un mineur : modération).
 
-Niveaux : en octobre 2026, seuls les niveaux du lycée ont des questions taguées. Ailleurs, la
+Niveaux : en octobre 2026, seuls les niveaux du lycée avaient des questions taguées (donnée de prod, non vérifiée le 2026-12-08). Sans notion travaillable, la
 Chatterie dit « Aucune notion travaillable pour ta classe pour l'instant » (le Compendium interdit
 « niveau » à l'écran) ; elle se remplira avec
 le tagage, sans changement de code.
+
+_Vérifié le 2026-12-08._
 
 ## Mémoire (`student_mathoux`)
 
@@ -103,7 +247,8 @@ Une ligne par élève et par notion : `best_stage` (chaton, matou, grand matou),
 `first_seen_at`, `updated_at` (trigger). Migration `20261017090200_mathoux_memoire.sql`.
 
 - **Lecture** au client de l'élève, en parallèle du parcours (`readMathouMemory`) : l'élève lit ses
-  lignes, le prof celles de ses élèves. Une lecture en échec lève (la page dit « fermée »), sinon un
+  lignes, le prof et l'admin celles de tous les élèves (policies `is_my_student` et
+  `is_teacher_or_admin`). Une lecture en échec lève (la page dit « fermée »), sinon un
   Mathou rapetisserait à l'écran.
 - **Mathou de la seule mémoire** : une notion mémorisée sans aucun point travaillable au parcours
   (modèles dépubliés, changement de voie) reste affichée à son stade, avec ses étoiles, sans
@@ -161,6 +306,8 @@ grandir »), dont les premières questions sont celles des points perdus (v1.1 ;
 prochaine révision due). Sans Entraînement possible (aucun modèle publié lisible), pas de
 « Réveiller » : le Mathou dort, une révision vide n'aurait rien à proposer.
 
+_Vérifié le 2026-12-08._
+
 ## Code
 
 | Fichier                                                                        | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -168,7 +315,7 @@ prochaine révision due). Sans Entraînement possible (aucun modèle publié lis
 | `src/lib/mathoux/collection-logic.ts`                                          | logique pure : stades, noms, regroupement, Entraînement « Faire grandir », phrases (importable au client)                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `src/lib/mathoux/mathou-noms.ts`                                               | les noms propres des Mathoux, par nom de notion                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `src/lib/mathoux/summary.ts`                                                   | schéma Zod du résumé `{ born, napping, toDiscover, news }`                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/lib/mathoux/news.ts`                                                      | logique pure des nouveautés (naissance, croissance, étoile) et leurs phrases                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/mathoux/news.ts`                                                      | logique pure des nouveautés (naissance, croissance, réveil, étoile) et leurs phrases                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/server/mathoux/collection.ts`                                         | `loadMathouCollection(WithNews)` : les lectures, la logique pure, la mémoire, puis les nouveautés ; `readMathouCollection` : le même calcul en lecture seule (vue du professeur)                                                                                                                                                                                                                                                                                                                                              |
 | `src/lib/server/mathoux/teacher.ts`                                            | `loadMathouxCountsByStudent` : Mathoux nés et grands matous par élève, d'après la mémoire (liste du professeur)                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `src/lib/server/mathoux/memory.ts`                                             | lecture (élève) et écriture (service) de `student_mathoux` ; rend les notions que l'appel a écrites                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -182,12 +329,15 @@ prochaine révision due). Sans Entraînement possible (aucun modèle publié lis
 | `dashboard/teacher/gamification/mathoux/`                                      | onglet « Mathoux » du prof : élèves par classe, compteurs de la mémoire                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `dashboard/teacher/students/[studentId]/chatterie/`                            | la Chatterie d'un élève vue par le prof, en lecture seule                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
+_Vérifié le 2026-12-08._
+
 ### Lectures et RLS
 
 Tout est lu avec le **client de l'élève** (la mémoire comprise ; seule son écriture passe par le
 client service). `grade_ancestors` est SECURITY INVOKER et lit
-`grade_predecessors`, lisible par tous ; `curriculum_points`, `question_template_points` et
-`classification_nodes` sont lisibles par tout utilisateur connecté ; `student_point_state` et
+`grade_predecessors`, lisible par tous ; `curriculum_points` et `classification_nodes` sont
+lisibles par tout utilisateur connecté ; `question_template_points` aussi, mais l'élève n'y lit que
+les liens des modèles **publiés** (`20261219060937`) ; `student_point_state` et
 `srs_card_stats` par l'élève lui-même et par le professeur (`srs_card_stats` : seulement depuis la
 migration `20261021173000` ; avant, le prof ne lisait que les cartes des élèves à qui il avait
 assigné un paquet). ⚠️ Un refus RLS rendrait une Chatterie
@@ -199,35 +349,44 @@ même en passant l'identifiant du premier, n'en lit rien.
 Une lecture en échec **lève** : la page affiche « La Chatterie est fermée pour l'instant », jamais
 une collection vide.
 
+_Vérifié le 2026-12-08._
+
 ### Coût
 
-Cinq allers-retours (six s'il y a du nouveau à retenir) :
+Quatre allers-retours (cinq s'il y a du nouveau à retenir) :
 
-1. `grade_ancestors`, la mémoire et l'identité (`auth.getUser`), en parallèle ;
-2. une requête de points **par niveau** du parcours, en parallèle (239 points au plus par niveau,
-   alors que le parcours entier d'une Terminale dépasserait le plafond de 1 000 lignes de
+1. `grade_ancestors`, la mémoire et l'identité (`auth.getUser`, non comptée dans les 39 requêtes ci-dessous), en parallèle ;
+2. une requête de points **par niveau** du parcours, en parallèle (239 points au plus par niveau
+   en prod, non vérifié le 2026-12-08, alors que le parcours entier d'une Terminale dépasserait le plafond de 1 000 lignes de
    PostgREST) ;
 3. en parallèle : les tags par un modèle publié (lots de 100 points, chaque lot lu par pages de
    1 000 lignes avec `.range()` ; la jointure rapporte aussi le statut et la durée du modèle,
    d'où « Faire grandir » sans requête de plus), l'arbre (branches et notions, environ 160 lignes) et les
    sous-notions référencées (lots de 100 nœuds) ;
-4. sur les seuls points **travaillables** : les états de l'élève, et les tags de
-   `computePointBadges` ;
-5. les états FSRS de `computePointBadges`.
+4. sur les seuls points **travaillables**, en parallèle : les états de l'élève, et ses badges en
+   une demande (`computePointBadges` → fonction `my_point_badges`, aux droits de l'élève). La vue
+   du prof (`readMathouCollection`) lit à la place les badges de l'élève par l'ancien calcul
+   (`computeStudentPointBadges` : tags des modèles publiés, comme l'élève, puis cartes, en lots de
+   100).
 
-Pour un parcours de Tle spé, mesuré en prod le 2026-10-18 : 12 niveaux, 1 624 points rattachés,
-440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) + 1 = **39 requêtes**, plus 1 pour la mémoire ; l'écriture
+Pour un parcours de Tle spé, mesuré en prod le 2026-10-18 (non revérifié le 2026-12-08) : 12 niveaux, 1 624 points rattachés,
+440 nœuds, 31 points travaillables. Soit 1 + 12 + (17 + 1 + 5) + (1 + 1) = **38 requêtes**, plus 1 pour la mémoire ; l'écriture
 n'ajoute rien quand rien n'a changé (le cas courant), 1 requête pour les naissances et 1 par
 Mathou qui grandit.
 
 Les tags sont lus par pages : un lot de 100 points peut dépasser 1 000 tags (14 au plus par point,
-1 499 en tout en prod), et PostgREST tronquerait en silence. ⚠️ `computePointBadges`
-(`src/lib/server/srs/curriculum-point-badge.ts`) garde ce plafond latent sur ses propres lots : il est
-partagé avec le tableau de bord, et n'est pas corrigé ici.
+1 499 en tout en prod), et PostgREST tronquerait en silence. `my_point_badges` rend au plus une
+ligne par point demandé, et `computePointBadges` lui envoie au plus 1 000 points par appel : pas de
+troncature. ⚠️ `computeStudentPointBadges` (vue du prof) garde ce plafond latent sur ses lots de tags.
 
 C'est trop pour `dashboard/student/+layout.server.ts`, qui tourne à chaque page de l'espace élève :
 le Palotin demande donc le résumé **après l'affichage**, une fois par montage du widget
-(`GET /api/student/mathoux`).
+(`GET /api/student/mathoux`), et l'onglet le garde 10 minutes (voir
+[Le Palotin, gardien de la Chatterie](#le-palotin-gardien-de-la-chatterie)). Mesure du
+2026-12-18 (2de, base locale) : **48 appels** à la base par calcul depuis les badges en une demande
+(81 avant). Journal : [badges-legers](../archive/wip/badges-legers-progress.md).
+
+_Vérifié le 2026-12-18._
 
 ## Les dessins
 
@@ -254,7 +413,7 @@ propre fond : il se lit pareil en clair et en sombre.
   de Steinlen, bleu nuit, vert bouteille, violet) pour le contraste avec le pelage.
 - `mathou-dessin.ts` est pur (chemins et couleurs) ; `MathouAvatar.svelte` assemble. Les ids
   internes (découpes, dégradé du fumé) sont préfixés par `$props.id()`. Environ 8 Ko de SVG par
-  instance au plus chargé.
+  instance au plus chargé (non vérifié le 2026-12-08).
 
 ### Animations
 
@@ -280,6 +439,8 @@ sauf la transformation d'un stade à l'autre (image par image, `requestAnimation
 - **Réduire les animations** (`prefers-reduced-motion`) : rien ne bouge, le nouveau stade s'affiche
   directement ; ni confettis, ni ondes, ni restes de sieste ; étoiles et « Zzz » restent posés.
 
+_Vérifié le 2026-12-08._
+
 ## Décorations de panse
 
 Lot B des accessoires, décisions de David du 2026-10-24
@@ -295,8 +456,8 @@ et « Lunettes et chapeaux » ci-dessous.
 - **Base** (migration `20261024235000_mathoux_decorations.sql`) : `student_mathou_decorations`
   (achats : `decoration`, `price_paid`, `purchased_at`) et `student_mathoux.decoration` (la portée).
   La base tient « achetée par CET élève » (clé étrangère composée) et « un seul Mathou » (index
-  unique partiel). Lecture : l'élève les siennes, le prof celles de ses élèves, l'admin toutes ;
-  écriture par deux fonctions réservées à `service_role` : `buy_mathou_decoration` (solde vérifié,
+  unique partiel). Lecture : l'élève les siennes, le prof et l'admin celles de tous les élèves
+  (policies `is_my_student` et `is_teacher_or_admin`) ; écriture par deux fonctions réservées à `service_role` : `buy_mathou_decoration` (solde vérifié,
   débit, décoration donnée et posée, ligne au journal « Chatterie : cocarde achetée », −20, sous
   verrou de la ligne `profiles` : un double clic ne débite qu'une fois) et `set_mathou_decoration`
   (pose, déplacement, retrait). Elles rendent `{ ok, reason?, missing?, balance? }`. Les achats sont
@@ -326,6 +487,8 @@ et « Lunettes et chapeaux » ci-dessous.
 - Preuves : `tests/integration/mathoux-decorations.test.ts` (règles, droits, catalogue) et
   `tests/integration/mathoux-vue-prof.test.ts` (la décoration vue par l'élève et le prof, pas par un
   autre élève).
+
+_Vérifié le 2026-12-08._
 
 ## Colliers
 
@@ -360,6 +523,8 @@ de perles.
 - **Où** : la fenêtre « Décorer » a deux rangées, « Panse » et « Cou » ; chaque dessin montre aussi
   ce que le Mathou porte à l'autre emplacement. La vitrine du Marché montre les colliers sous les
   décorations de panse (« Sur la panse », « Au cou »).
+
+_Vérifié le 2026-12-08._
 
 ## Lunettes et chapeaux
 
@@ -398,16 +563,36 @@ Lot D des accessoires, décisions de David du 2026-10-25
   rangées « Yeux » et « Tête » montrent le Mathou éveillé même s'il dort (sinon rien à voir). La
   vitrine du Marché ajoute « Sur les yeux » et « Sur la tête ».
 
+_Vérifié le 2026-12-08._
+
 ## Le Palotin, gardien de la Chatterie
 
-`BuddyWidget` demande le résumé au montage (s'il y a un Palotin). S'il y a une **nouveauté** (voir
-plus bas), il l'annonce d'abord, avec le même lien et la même bulle ; sinon, si au moins un Mathou fait la
-sieste, il dit « 2 Mathoux font la sieste. » (« 1 Mathou fait la sieste. »), avec le lien « Aller à
-la Chatterie » ; la bulle reste 20 s au lieu de 5 et vit dans une zone `aria-live="polite"`. Sinon,
-le Palotin salue : la salutation **attend la réponse**, pour qu'une réponse tardive ne la fasse pas
-précéder l'annonce. Après une Constance perdue, l'annonce vient après sa bulle, sans salutation.
-Sur la Chatterie elle-même, le widget ne demande rien et n'annonce rien : la page a déjà calculé,
-et le lien mènerait à elle-même. Réponse en échec ou mal formée (Zod) → pas d'annonce.
+Le résumé est demandé **après l'affichage** (`fetchChatterieAnnouncement`, `chatterie-announcement.ts`),
+par `BuddyWidget` (Palotin « maison » : accueil élève et Chatterie) au montage, et par
+`PalotinPresence` (Palotin de passage dans le reste de l'espace élève). S'il y a une **nouveauté**
+(voir plus bas), il l'annonce d'abord, avec le lien « Aller à la Chatterie » ; sinon, si au moins un
+Mathou fait la sieste, il dit « 2 Mathoux font la sieste. » (« 1 Mathou fait la sieste. »), avec le
+même lien. Une bulle à lien reste 20 s au lieu de 5 et vit dans une zone `aria-live="polite"`.
+Les nouveautés passent une fois chacune, hors plafond ; la sieste en passage spontané : un toutes
+les 10 minutes au plus (`PalotinPresence`). Sans annonce, le widget salue : la salutation **attend
+la réponse**, pour qu'une réponse tardive ne la fasse pas précéder l'annonce. Après la fête d'un
+retour ou d'une semaine, l'annonce vient après sa bulle, sans salutation. Sur la Chatterie
+elle-même, le widget ne demande rien et n'annonce rien : la page a déjà calculé, et le lien mènerait
+à elle-même. Réponse en échec ou mal formée (Zod) → pas d'annonce.
+
+**Gardé 10 minutes dans l'onglet** (`CHATTERIE_MEMORY_MS`, chantier `badges-legers`, 2026-12-18) :
+une classe qui revient à l'accueil entre deux courses faisait recalculer la Chatterie à chaque
+retour, de quoi faire ralentir la base pour tout le monde. La réponse est gardée en mémoire
+JavaScript (jamais stockée), pour l'élève du Palotin (`student_id`), et seulement si le serveur
+confirme avoir calculé pour lui (`studentId` du résumé : un autre onglet a pu connecter un autre
+élève) : un autre élève sur la même tablette redemande. Un oubli pendant une demande l'emporte sur
+sa réponse (compteur de génération). Pendant 10 minutes, seules les **siestes** sont redites ; une nouveauté,
+consommée par la lecture, n'est jamais rejouée. Réponse en échec ou mal formée : rien n'est gardé.
+La fin de séance (`fetchMathouNews`) oublie l'annonce gardée (les siestes ont pu finir). Revers
+accepté par David : un Mathou né entre-temps n'est annoncé par le Palotin qu'au bout de 10 minutes
+au plus (tout de suite en fin de séance et sur la page de la Chatterie).
+
+_Vérifié le 2026-12-18._
 
 ## Annonce des nouveautés en fin de séance (v1.2)
 
@@ -436,9 +621,9 @@ Spécification validée par David le 2026-10-21 ([journal](../wip/mathoux-annonc
   `previousStage` (le stade de la ligne remplacée, porté par la nouveauté ; un chaton peut sauter
   à grand matou) ; réveil → `reveil` ; étoile → `bond` seul. Le premier passage (« N Mathoux t'attendent ») ne joue rien.
 - **Où** : `GET /api/student/mathoux` rend `news` avec les compteurs. La fin de séance la demande
-  (`fetchMathouNews`) **après** l'enregistrement, quand l'acquisition est à jour : Entraînement et
-  Course (`automaths/test`, carte `MathouNewsCard` dans `TestResults` sous celle du Palotin), révision
-  (`ReviewSession`). Les résultats s'affichent d'abord, l'annonce suit. Jamais demandée après une
+  (`fetchMathouNews`) **après** l'enregistrement, quand l'acquisition est à jour : Entraînement,
+  Course et Saisie (`automaths/test`, carte `MathouNewsCard` dans `TestResults` et `TypingSeries`
+  sous celle du Palotin), révision (`ReviewSession`). Les résultats s'affichent d'abord, l'annonce suit. Jamais demandée après une
   **évaluation** (ni l'aperçu du prof) ni après des **flash-cards** (aucun écran pour la montrer) :
   la nouveauté reste en attente, et le Palotin la dit à la prochaine page de l'espace élève (s'il y
   en a un ; sinon la page de la Chatterie la montre). Sans Palotin, la carte s'affiche quand même ;
@@ -448,6 +633,8 @@ Spécification validée par David le 2026-10-21 ([journal](../wip/mathoux-annonc
   page. Coût assumé du « une seule fois » : si la réponse se perd après le calcul (réseau coupé), la
   nouveauté est écrite mais jamais annoncée ; le Mathou est bien sur la page de la Chatterie.
 
+_Vérifié le 2026-12-08._
+
 ## La page
 
 `/dashboard/student/chatterie`, entrée « La Chatterie » de la navigation élève (pas de bouton
@@ -455,7 +642,7 @@ retour : page de la navigation). Titre « La Chatterie de Faustroll », compteur
 sieste, 12 à découvrir »), une section par branche, titrée par son nom suivi de sa race en gris italique (« Nombres et
 calculs _le Noir de Nombrilie_ », une fois par section, pas sur chaque carte), une liste de
 Mathoux : dessin (80 px) avec le stade dessous ; à droite, centrés : le nom (« Tangentin »), la notion dessous en
-petites capitales grises,
+majuscules grises,
 étoiles (« ★ 2nde ★ 1ère Spé », le symbole masqué aux lecteurs d'écran), « Fait la sieste » et
 « Réveiller » : vers la révision du programme (`/dashboard/revisions/decks/programme`, là où
 tombent les cartes dues) s'il y a une carte due, sinon vers l'Entraînement de la notion (aucun bouton s'il n'y en a pas). Chaque
@@ -464,6 +651,8 @@ cet Entraînement, s'il existe ; jamais sur une silhouette, ni sur un Mathou end
 (son « Réveiller » y mène déjà : un seul bouton). Chaque Mathou né porte enfin « Décorer » (voir
 « Décorations de panse », « Colliers » et « Lunettes et chapeaux »). Liens passés par `resolve()`, la requête ajoutée après `?`. Les silhouettes montrent
 le nom de la notion, pas celui du Mathou. Aucun mot interdit par le Compendium (XP, niveau, score).
+
+_Vérifié le 2026-12-08._
 
 ## Vue du professeur
 
@@ -490,7 +679,11 @@ Phase 0 validée par David le 2026-10-21 ([journal](../wip/mathoux-prof-progress
   Chatterie que l'élève, siestes et mémoire comprises ; sa visite n'écrit rien et l'élève voit
   encore ses naissances ; un élève ne lit ni la Chatterie ni les compteurs d'un autre.
 
+_Vérifié le 2026-12-08._
+
 ## Hors v1
 
 Combats (réécriture de Navadra). (L'annonce des nouveautés en fin de
 séance est livrée en v1.2, la vue du professeur ensuite, ci-dessus.)
+
+_Vérifié le 2026-12-08._

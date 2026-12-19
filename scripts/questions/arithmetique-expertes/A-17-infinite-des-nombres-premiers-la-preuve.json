@@ -117,5 +117,8 @@
 			},
 			"answers": ["1"]
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

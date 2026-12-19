@@ -14,6 +14,7 @@
  */
 
 import { z } from 'zod';
+import { TEMPLATE_INTENTS } from './template-intent';
 import { SUPERFLU_RULE_IDS, bySuperfluRule } from '#lib/mathAST/superflu/rules.ts';
 import { findRulesSufficeBlanksWithoutRules } from './rules-suffice';
 import { answerAssumptionsSchema, refineAssumptionCollisions } from './answer-assumptions';
@@ -297,7 +298,7 @@ const generatedStepsIntegrate = z.object({
 const generatedStepsSimplify = z.object({
 	kind: z.literal('simplify'),
 	expression: z.string().min(1),
-	intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+	intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 	variable: z.string().min(1).optional(),
 	enableTrig: z.boolean().optional(),
 	enableLogExp: z.boolean().optional(),
@@ -462,8 +463,8 @@ export const optionsSchema = z.object({
 	shuffleChoices: retiredQcmFieldSchema,
 	// Carte de cours (#617) : recto = énoncé, verso = correction
 	courseCard: z.boolean().optional(),
-	// Question de cours (Q110 b) : marqueur d'intention, cf. `isCourseQuestion`
-	courseQuestion: z.boolean().optional(),
+	// Intention du modèle (ADR 0057), cf. `readIntent`
+	intent: z.enum(TEMPLATE_INTENTS, { error: 'Intention inconnue' }).optional(),
 	// Hypothèses de l'énoncé (ADR 0012) : validées, jamais transmises sans contrôle
 	answerAssumptions: answerAssumptionsSchema.optional(),
 	// Calculatrice (chantier calculatrice, K3) : préréglage et applications du prof
@@ -598,7 +599,7 @@ const generatedStepsSimplifyStrictZ = z
 	.object({
 		kind: z.literal('simplify'),
 		expression: z.string().min(1),
-		intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+		intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 		variable: z.string().min(1).optional(),
 		enableTrig: z.boolean().optional(),
 		enableLogExp: z.boolean().optional(),
@@ -727,7 +728,7 @@ const optionsStrictZ = z
 		orderIndependent: z.boolean().optional(),
 		constraints: constraintsStrictZ.optional(),
 		courseCard: z.boolean().optional(),
-		courseQuestion: z.boolean().optional(),
+		intent: z.enum(TEMPLATE_INTENTS).optional(),
 		answerAssumptions: answerAssumptionsSchema.optional(),
 		calculator: calculatorOptionSchema.optional()
 	})

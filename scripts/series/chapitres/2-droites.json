@@ -1,0 +1,753 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une droite par un calcul : les équations de droites",
+		"id": "468e3166-e709-4c7e-b4bb-65d96d25670f"
+	},
+	"grade": "2",
+	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "152dfce3-9a13-480b-abbf-09b7dc71ee56",
+			"title": "2nde · Vecteur directeur et pente · Cours",
+			"series_type": "course",
+			"notion": "vecteur directeur",
+			"notion_node_id": "93d7c87b-041e-4cbc-a124-b643b29ad72c",
+			"group_name": "Vecteur directeur et pente",
+			"part_name": "Équations de droites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vecteur directeur et pente d'une droite",
+					"templateId": "396096fe-fa69-4b85-b538-6f194227e976",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vecteur directeur et pente, vrai ou faux",
+					"templateId": "52ee9f76-b803-43f5-8a51-93b2292f4725",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dadcd672-c1df-4652-8cbd-d359a2a279aa",
+			"title": "2nde · Vecteur directeur et pente · Méthodes",
+			"series_type": "methods",
+			"notion": "vecteur directeur",
+			"notion_node_id": "93d7c87b-041e-4cbc-a124-b643b29ad72c",
+			"group_name": "Vecteur directeur et pente",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver la pente ou un vecteur directeur",
+					"templateId": "4542a3e5-7920-486f-a29d-0bfdefb5e392",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9c631909-d9d6-476f-a5d3-0ec92182faff",
+			"title": "2nde · Vecteur directeur et pente · Applications",
+			"series_type": "applications",
+			"notion": "vecteur directeur",
+			"notion_node_id": "93d7c87b-041e-4cbc-a124-b643b29ad72c",
+			"group_name": "Vecteur directeur et pente",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Pente d'une droite passant par deux points",
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Lire la pente d'une droite sur un graphique",
+					"templateId": "f381c646-80fa-4cd2-86c0-0c3d9ad934be",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire la pente d'une droite sur son équation",
+					"templateId": "49df6491-f424-4560-8fba-a9c302449e3d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un vecteur directeur d'une droite sur un graphique",
+					"templateId": "2540ca82-26ca-443e-a5f7-5f87a49629e3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteur directeur d'une droite donnée par une équation",
+					"templateId": "36c21f21-fee5-4d2e-a191-364b42039cd1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des vecteurs directeurs d'une droite",
+					"templateId": "7d605742-cf00-4282-b56c-c99aee16ad14",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "2f856102-a6c0-4273-9db6-3f9a439c587a",
+			"title": "2nde · Équation réduite, équation cartésienne · Cours",
+			"series_type": "course",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Équation réduite, équation cartésienne",
+			"part_name": "Équations de droites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équations d'une droite",
+					"templateId": "c48be9fb-178f-49f1-8188-206a62d8175e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équations d'une droite, vrai ou faux",
+					"templateId": "be17584b-3b72-4dae-b704-aef235bde05a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dc545aa2-b85b-4849-89ae-b91bf1739332",
+			"title": "2nde · Équation réduite, équation cartésienne · Méthodes",
+			"series_type": "methods",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Équation réduite, équation cartésienne",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que faire avec une équation de droite ?",
+					"templateId": "2b8bcfaf-667d-422d-bb6d-df3990fdf46e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2c950ab8-088a-4d78-a3d1-74b3fb091b36",
+			"title": "2nde · Équation réduite, équation cartésienne · Applications",
+			"series_type": "applications",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Équation réduite, équation cartésienne",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation réduite d'une droite",
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation cartésienne d'une droite",
+					"templateId": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'équation réduite d'une droite sur un graphique",
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par son équation réduite",
+					"templateId": "8d4bd94d-73f7-4589-8b3f-67c84edcf778",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par une équation cartésienne",
+					"templateId": "2cfae58d-7fdb-45f7-8ea1-777a4a307b5a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des vecteurs directeurs d'une droite",
+					"templateId": "7d605742-cf00-4282-b56c-c99aee16ad14",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "bc751335-d8ea-4703-a117-5c29d48ec611",
+			"title": "2nde · Équation réduite, équation cartésienne · Démonstrations",
+			"series_type": "proofs",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Équation réduite, équation cartésienne",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer qu'une droite a une équation de la forme ax + by + c = 0",
+					"templateId": "c6a96fbf-04be-44c2-a9f0-a8a91689b236",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "894d3d48-f410-4ac7-a968-f2295e3a765b",
+			"title": "2nde · Déterminer une équation de droite · Méthodes",
+			"series_type": "methods",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Déterminer une équation de droite",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle démarche pour une équation de droite ?",
+					"templateId": "10b57514-9f1f-4569-b0b7-97e1987ffa9a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation de droite par deux points, les étapes",
+					"templateId": "2fb4c1b9-b774-43cd-9ed6-43599c6977ba",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b58a1cf6-cc7f-47f0-8ab1-a8f28df7d48a",
+			"title": "2nde · Déterminer une équation de droite · Applications",
+			"series_type": "applications",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Déterminer une équation de droite",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation d'une droite passant par deux points",
+					"templateId": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Équation d'une droite par un point et sa pente",
+					"templateId": "e6552232-b549-4966-8863-1cba6f945fcc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une droite par un point et un vecteur directeur",
+					"templateId": "d8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite par un point et sa pente",
+					"templateId": "1354f768-80d4-4436-a418-83bf1f65a345",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b2d3e78d-951d-49ac-bf00-a1064a1cf63f",
+			"title": "2nde · Déterminer une équation de droite · Problèmes",
+			"series_type": "problems",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Déterminer une équation de droite",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une droite dans une situation",
+					"templateId": "6d2e92c1-686b-4c3a-bef3-5965355d32a1",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e5ac0999-f4f0-43f4-8046-226afafc5a4e",
+			"title": "2nde · Déterminer une équation de droite · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "équations de droites",
+			"notion_node_id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+			"group_name": "Déterminer une équation de droite",
+			"part_name": "Équations de droites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation réduite d'une droite par deux points, en Python",
+					"templateId": "9a05a09f-636c-4079-9a8c-210a960644d3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5d89bcab-c672-4730-aff6-5c87f19f1915",
+			"title": "2nde · Équations de droites · Bilan",
+			"series_type": "review",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": null,
+			"part_name": "Équations de droites",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vecteur directeur et pente, vrai ou faux",
+					"templateId": "52ee9f76-b803-43f5-8a51-93b2292f4725",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la pente ou un vecteur directeur",
+					"templateId": "4542a3e5-7920-486f-a29d-0bfdefb5e392",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équations d'une droite, vrai ou faux",
+					"templateId": "be17584b-3b72-4dae-b704-aef235bde05a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que faire avec une équation de droite ?",
+					"templateId": "2b8bcfaf-667d-422d-bb6d-df3990fdf46e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle démarche pour une équation de droite ?",
+					"templateId": "10b57514-9f1f-4569-b0b7-97e1987ffa9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation de droite par deux points, les étapes",
+					"templateId": "2fb4c1b9-b774-43cd-9ed6-43599c6977ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une droite dans une situation",
+					"templateId": "6d2e92c1-686b-4c3a-bef3-5965355d32a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Pente d'une droite passant par deux points",
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Lire la pente d'une droite sur un graphique",
+					"templateId": "f381c646-80fa-4cd2-86c0-0c3d9ad934be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire la pente d'une droite sur son équation",
+					"templateId": "49df6491-f424-4560-8fba-a9c302449e3d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un vecteur directeur d'une droite sur un graphique",
+					"templateId": "2540ca82-26ca-443e-a5f7-5f87a49629e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteur directeur d'une droite donnée par une équation",
+					"templateId": "36c21f21-fee5-4d2e-a191-364b42039cd1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des vecteurs directeurs d'une droite",
+					"templateId": "7d605742-cf00-4282-b56c-c99aee16ad14",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Équation réduite d'une droite",
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation cartésienne d'une droite",
+					"templateId": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'équation réduite d'une droite sur un graphique",
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par son équation réduite",
+					"templateId": "8d4bd94d-73f7-4589-8b3f-67c84edcf778",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par une équation cartésienne",
+					"templateId": "2cfae58d-7fdb-45f7-8ea1-777a4a307b5a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une droite passant par deux points",
+					"templateId": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Équation d'une droite par un point et sa pente",
+					"templateId": "e6552232-b549-4966-8863-1cba6f945fcc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Équation d'une droite par un point et un vecteur directeur",
+					"templateId": "d8a958ba-c6f2-4e6b-b4c9-ee7b370cc03e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite par un point et sa pente",
+					"templateId": "1354f768-80d4-4436-a418-83bf1f65a345",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bbf051f-2277-428d-8508-c94c256cd3a8",
+			"title": "2nde · Points alignés · Méthodes",
+			"series_type": "methods",
+			"notion": "colinéarité",
+			"notion_node_id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+			"group_name": "Points alignés",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trois points alignés, comment le savoir ?",
+					"templateId": "2533b84a-f1c2-4103-b000-c698a1cd16ab",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cd96f6de-aecb-4e54-9c5a-2ec0e3f98271",
+			"title": "2nde · Points alignés · Applications",
+			"series_type": "applications",
+			"notion": "colinéarité",
+			"notion_node_id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+			"group_name": "Points alignés",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trois points alignés : par une équation de droite",
+					"templateId": "7a3b209d-05b1-400d-98ba-e57d85639d05",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Trois points alignés ?",
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d26f8de5-f3a4-448d-8929-cc8ce66a6c3f",
+			"title": "2nde · Points alignés · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "colinéarité",
+			"notion_node_id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+			"group_name": "Points alignés",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tester l'alignement de trois points en Python",
+					"templateId": "6564c2bf-4dbc-4558-8a1f-f2aa149991b4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4118ebdb-ba5c-46f0-9174-c71540ffad30",
+			"title": "2nde · Droites parallèles ou sécantes · Cours",
+			"series_type": "course",
+			"notion": "intersection de deux droites",
+			"notion_node_id": "61a67215-f01f-4373-abbe-874c73f915ab",
+			"group_name": "Droites parallèles ou sécantes",
+			"part_name": "Positions relatives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : positions relatives de deux droites",
+					"templateId": "062fb5ea-a772-40ed-9143-478071d97509",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : positions relatives de deux droites, vrai ou faux",
+					"templateId": "e973ff00-abad-4893-8377-3583d8fd71d1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "80b37624-a487-4313-8fe7-82d652af98ea",
+			"title": "2nde · Droites parallèles ou sécantes · Méthodes",
+			"series_type": "methods",
+			"notion": "intersection de deux droites",
+			"notion_node_id": "61a67215-f01f-4373-abbe-874c73f915ab",
+			"group_name": "Droites parallèles ou sécantes",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : parallèles, sécantes, point d'intersection",
+					"templateId": "b1176362-b26b-4d9c-867a-f67217e05ef0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e789df7a-5df4-4c67-8774-ee079d39f240",
+			"title": "2nde · Droites parallèles ou sécantes · Applications",
+			"series_type": "applications",
+			"notion": "intersection de deux droites",
+			"notion_node_id": "61a67215-f01f-4373-abbe-874c73f915ab",
+			"group_name": "Droites parallèles ou sécantes",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Deux droites données par leurs équations : parallèles ou sécantes ?",
+					"templateId": "c23f5a94-269d-4f2d-915a-ca234cec67a6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer si deux fonctions affines ont des droites représentatives parallèles",
+					"templateId": "336451af-1329-4e38-adf3-01a857455c1d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux droites parallèles ?",
+					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Point d'intersection de deux droites",
+					"templateId": "718b7183-415b-4a86-bbf1-70a3c1eb0c6c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'intersection de deux droites lu sur un graphique",
+					"templateId": "b04072b2-1462-4e5e-a686-636edddfd144",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cf30e32a-d681-4c22-b288-643388187782",
+			"title": "2nde · Droites parallèles ou sécantes · Problèmes",
+			"series_type": "problems",
+			"notion": "intersection de deux droites",
+			"notion_node_id": "61a67215-f01f-4373-abbe-874c73f915ab",
+			"group_name": "Droites parallèles ou sécantes",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : quand deux droites se croisent",
+					"templateId": "691d31b1-b620-4598-b087-6a7f407059f6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4ebcb7b8-d48c-4dec-a43d-cf476758004f",
+			"title": "2nde · Positions relatives · Bilan",
+			"series_type": "review",
+			"notion": "Géométrie",
+			"notion_node_id": "808d6f9c-1b5d-4796-86dd-0bdb185b34f1",
+			"group_name": null,
+			"part_name": "Positions relatives",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : trois points alignés, comment le savoir ?",
+					"templateId": "2533b84a-f1c2-4103-b000-c698a1cd16ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : positions relatives de deux droites, vrai ou faux",
+					"templateId": "e973ff00-abad-4893-8377-3583d8fd71d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : parallèles, sécantes, point d'intersection",
+					"templateId": "b1176362-b26b-4d9c-867a-f67217e05ef0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand deux droites se croisent",
+					"templateId": "691d31b1-b620-4598-b087-6a7f407059f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trois points alignés : par une équation de droite",
+					"templateId": "7a3b209d-05b1-400d-98ba-e57d85639d05",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trois points alignés ?",
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux droites données par leurs équations : parallèles ou sécantes ?",
+					"templateId": "c23f5a94-269d-4f2d-915a-ca234cec67a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer si deux fonctions affines ont des droites représentatives parallèles",
+					"templateId": "336451af-1329-4e38-adf3-01a857455c1d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux droites parallèles ?",
+					"templateId": "f53ad892-dba0-49b4-badb-0a3b6add8973",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Point d'intersection de deux droites",
+					"templateId": "718b7183-415b-4a86-bbf1-70a3c1eb0c6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'intersection de deux droites lu sur un graphique",
+					"templateId": "b04072b2-1462-4e5e-a686-636edddfd144",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e648b7f8-e461-4cbd-be2d-580447c17ba3",
+			"title": "2nde · Positions relatives · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Géométrie repérée",
+			"notion_node_id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Points équidistants de l'axe des abscisses et d'un point",
+					"templateId": "64f54fc1-1222-4795-bcb9-305262667688",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Partie du plan décrite par des inégalités",
+					"templateId": "8009fb19-34db-4736-a1bc-ddf88892a863",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1e16a6c7-ae74-4b71-b9ef-bee917ed789c",
+			"title": "2nde · Préparation · Lire une droite (3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : lire a et b sur la droite d'une fonction affine",
+					"templateId": "d4886570-635f-40b1-a0ed-5e781a9c9a30",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux, lire a et b sur une droite",
+					"templateId": "5f352295-0c9e-4a18-9c98-8b423d04886b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine",
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'expression d'une fonction affine sur sa droite",
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

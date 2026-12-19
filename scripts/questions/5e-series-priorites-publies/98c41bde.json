@@ -1,0 +1,200 @@
+{
+	"id": "98c41bde-bb56-4569-88ec-76f09f21e783",
+	"title": "Utiliser la distributivité",
+	"description": "Factorisation pour obtenir un facteur égal à $100$",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "1..2"
+			},
+			{
+				"name": "q",
+				"expression": "1..2"
+			},
+			{
+				"name": "a",
+				"expression": "digits:p.q"
+			},
+			{
+				"name": "b",
+				"expression": "2..98"
+			}
+		],
+		"conditions": ["mod(a*10^q,10)!=0"]
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{b}}*{{a}}+{{eval:100-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + {{eval:100-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:100-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  100 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{a}}*{{b}}+{{eval:100-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align}\t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}} + {{eval:100-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:100-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  100 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{b}}*{{a}}+{{a}}*{{eval:100-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:100-b}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:100-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  100 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{a}}*{{b}}+{{a}}*{{eval:100-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}\t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}}+ \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:100-b}} \t\t\t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times \\left( {{b}} + {{eval:100-b}} \\right) \\\\ \t\t\t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times 100 \\\\ \t\t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1\\,838"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "18.38",
+				"b": "64",
+				"p": "2",
+				"q": "2"
+			},
+			"description": "v0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.5",
+				"b": "2",
+				"p": "1",
+				"q": "1"
+			},
+			"description": "v1 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9\\,999"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "99.99",
+				"b": "2",
+				"p": "2",
+				"q": "2"
+			},
+			"description": "v2 99,99",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["370"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3.7",
+				"b": "98",
+				"p": "1",
+				"q": "1"
+			},
+			"description": "v3 3,7",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1838"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "18.38",
+				"b": "64",
+				"p": "2",
+				"q": "2"
+			},
+			"description": "sans espace",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3.7",
+				"b": "98",
+				"p": "1",
+				"q": "1"
+			},
+			"description": "×10",
+			"variationIndex": 3
+		}
+	]
+}

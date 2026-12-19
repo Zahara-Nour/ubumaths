@@ -76,16 +76,16 @@
 
 	// Compute displayed label based on mode
 	const selectedLabel = $derived.by(() => {
-		if (value === undefined || value === null) return placeholder ?? 'Select...';
+		if (value === undefined || value === null) return placeholder ?? 'Choisir…';
 		if (type === 'multiple') {
 			const arr = value as string[] | undefined;
-			if (!arr || arr.length === 0) return placeholder ?? 'Select...';
+			if (!arr || arr.length === 0) return placeholder ?? 'Choisir…';
 			if (arr.length === 1) {
-				return items.find((item) => item.value === arr[0])?.label ?? placeholder ?? 'Select...';
+				return items.find((item) => item.value === arr[0])?.label ?? placeholder ?? 'Choisir…';
 			}
-			return `${arr.length} selected`;
+			return `${arr.length} choisis`;
 		}
-		return items.find((item) => item.value === value)?.label ?? placeholder ?? 'Select...';
+		return items.find((item) => item.value === value)?.label ?? placeholder ?? 'Choisir…';
 	});
 
 	// bits-ui 2.20 donne au déclencheur le rôle `combobox`, dont le nom ne vient

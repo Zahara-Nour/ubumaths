@@ -1,0 +1,180 @@
+{
+	"id": "12effd34-f5f0-4a08-a022-decf8f2f1f9b",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-371"
+	},
+	"title": "Méthode : quel système écrire pour une base ou des points coplanaires ?",
+	"description": "Choisir le système : base de l'espace, coordonnées dans une base, quatre points coplanaires (pièges : la solution nulle existe toujours, base supposée orthonormée, une seule direction)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ forment une base de l'espace, on résout…\n\n```choix\n- $a\\,\\vec{u}+b\\,\\vec{v}+c\\,\\vec{w}=\\vec{0}$ : c'est une base si $\\left(0\\,;\\,0\\,;\\,0\\right)$ en est la seule solution.\n- $a\\,\\vec{u}+b\\,\\vec{v}+c\\,\\vec{w}=\\vec{0}$ : c'est une base s'il a une solution.\n- $\\vec{u}\\cdot\\vec{v}=0$, $\\vec{u}\\cdot\\vec{w}=0$ et $\\vec{v}\\cdot\\vec{w}=0$.\n- $\\vec{u}=a\\,\\vec{v}$ : c'est une base s'il n'a pas de solution.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois vecteurs forment une base quand ils ne sont **pas coplanaires** : aucune combinaison non nulle ne donne $\\vec{0}$.",
+					"$\\left(0\\,;\\,0\\,;\\,0\\right)$ est **toujours** solution : en trouver une ne prouve rien. Une base n'a pas à être orthogonale, et $\\vec{u}$ non colinéaire à $\\vec{v}$ ne suffit pas : $\\vec{w}$ peut être dans leur plan."
+				]
+			},
+			"hint": "Une égalité de vecteurs donne trois équations, une par coordonnée."
+		},
+		{
+			"statement": "$\\left(\\vec{u},\\vec{v},\\vec{w}\\right)$ est une base de l'espace. Pour trouver les coordonnées du vecteur $\\vec{t}$ dans cette base, on résout…\n\n```choix\n- $a\\,\\vec{u}+b\\,\\vec{v}+c\\,\\vec{w}=\\vec{t}$ : $\\left(a\\,;\\,b\\,;\\,c\\right)$ sont les coordonnées cherchées.\n- $a\\,\\vec{u}+b\\,\\vec{v}+c\\,\\vec{w}=\\vec{0}$.\n- $\\vec{t}=a\\,\\vec{u}$.\n- $\\vec{t}\\cdot\\vec{u}=a$, $\\vec{t}\\cdot\\vec{v}=b$, $\\vec{t}\\cdot\\vec{w}=c$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées de $\\vec{t}$ dans la base sont les **coefficients** qui l'écrivent : $\\vec{t}=a\\,\\vec{u}+b\\,\\vec{v}+c\\,\\vec{w}$.",
+					"Les produits scalaires ne donnent ces coefficients que dans une base **orthonormée**, ce qu'on ne sait pas ici."
+				]
+			},
+			"hint": "Une égalité de vecteurs donne trois équations, une par coordonnée."
+		},
+		{
+			"statement": "$A$, $B$, $C$ ne sont pas alignés. Pour savoir si $D$ est dans le plan $(ABC)$, on résout…\n\n```choix\n- $\\overrightarrow{AD}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$ : $D\\in(ABC)$ s'il a une solution.\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$.\n- $\\overrightarrow{AD}=a\\,\\overrightarrow{AB}$ : $D\\in(ABC)$ s'il a une solution.\n- $a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}=\\vec{0}$ : $D\\in(ABC)$ si seule $\\left(0\\,;\\,0\\,;\\,0\\right)$ est solution.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D\\in(ABC)$ si et seulement si $\\overrightarrow{AD}$ s'écrit avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : deux inconnues, trois équations.",
+					"$\\overrightarrow{AD}=a\\,\\overrightarrow{AB}$ dirait que $D$ est sur $(AB)$. La seule solution nulle dirait au contraire que les quatre points ne sont **pas** coplanaires."
+				]
+			},
+			"hint": "Une égalité de vecteurs donne trois équations, une par coordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "seule solution nulle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une solution",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : orthogonaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "au + bv + cw = t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = au",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produits scalaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AD = aAB + bAC",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB·AC = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AD = aAB",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seule solution nulle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

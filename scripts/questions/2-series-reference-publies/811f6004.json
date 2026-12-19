@@ -1,0 +1,373 @@
+{
+	"id": "811f6004-df26-437a-976d-3ac11eec62be",
+	"title": "Résoudre x³ < k",
+	"description": "Inéquation x³ < k (cubes parfaits) par la croissance de la fonction cube : k entier ou fraction, positif ou négatif, les quatre sens (pièges : k au lieu de sa racine cubique, sens changé, partie négative oubliée, crochets)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|]-\\infty;{{r}}[|{{if:s==1|]-\\infty;{{r}}]|{{if:s==2|]{{r}};+\\infty[|[{{r}};+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]{{r}};+\\infty[|{{if:s==1|[{{r}};+\\infty[|{{if:s==2|]-\\infty;{{r}}[|]-\\infty;{{r}}]}}}}}}",
+							"message": "{{if:s<2|Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus petites sont prises à gauche de ${{r}}$.|Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus grandes sont prises à droite de ${{r}}$.}}",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{if:abs(r)<2|{{if:s==0|]{{r}};+\\infty[|{{if:s==1|[{{r}};+\\infty[|{{if:s==2|]-\\infty;{{r}}[|]-\\infty;{{r}}]}}}}}}|{{if:s==0|]-\\infty;{{k}}[|{{if:s==1|]-\\infty;{{k}}]|{{if:s==2|]{{k}};+\\infty[|[{{k}};+\\infty[}}}}}}}}",
+							"message": "Tu as pris ${{k}}$ pour borne : c'est $x^3$ qu'on compare à ${{k}}$, la borne est le nombre dont le cube vaut ${{k}}$.",
+							"label": "k pour borne"
+						},
+						{
+							"answer": "{{if:r==0|{{if:s==0|]{{r}};+\\infty[|{{if:s==1|[{{r}};+\\infty[|{{if:s==2|]-\\infty;{{r}}[|]-\\infty;{{r}}]}}}}}}|{{if:s==0|]-{{eval:abs(r)}};{{eval:abs(r)}}[|{{if:s==1|[-{{eval:abs(r)}};{{eval:abs(r)}}]|{{if:s==2|]-\\infty;-{{eval:abs(r)}}[\\cup]{{eval:abs(r)}};+\\infty[|]-\\infty;-{{eval:abs(r)}}]\\cup[{{eval:abs(r)}};+\\infty[}}}}}}}}",
+							"message": "Tu as fait comme pour la fonction carré : la fonction cube est croissante sur $\\mathbb{R}$, les solutions sont toutes d'un même côté de ${{r}}$.",
+							"label": "Comme pour x²"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction cube : $f(x)=x^3$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $x^3{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-4..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(r)^3"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche d'abord le nombre dont le cube vaut ${{k}}$ : ${{r}}$, car $\\left({{r}}\\right)^3={{k}}$.",
+					"La fonction cube est **croissante** sur $\\mathbb{R}$ : elle **conserve** le sens. $x^3{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}\\iff x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{r}}$.",
+					"Sur le graphique : on garde les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} la droite $y={{k}}$ ; {{if:s==0|l'abscisse de $A$ est **exclue**|{{if:s==1|l'abscisse de $A$ est **comprise**|{{if:s==2|l'abscisse de $A$ est **exclue**|l'abscisse de $A$ est **comprise**}}}}}}.",
+					"```courbe\nx: -5 ; 5\ny: {{eval:-max((k),-(k))-4}} ; {{eval:max((k),-(k))+4}}\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0|h(x) = x^3 sur [-100 ; {{r}}[   vert|{{if:s==1|h(x) = x^3 sur [-100 ; {{r}}]   vert|{{if:s==2|h(x) = x^3 sur ]{{r}} ; 100]   vert|h(x) = x^3 sur [{{r}} ; 100]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur [-100 ; {{r}}[   vert|{{if:s==1|t(x) = 0 sur [-100 ; {{r}}]   vert|{{if:s==2|t(x) = 0 sur ]{{r}} ; 100]   vert|t(x) = 0 sur [{{r}} ; 100]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\npoints: A({{r}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left]-\\infty\\,;{{r}}\\right[|{{if:s==1|\\left]-\\infty\\,;{{r}}\\right]|{{if:s==2|\\left]{{r}}\\,;+\\infty\\right[|\\left[{{r}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|]-\\infty;{{eval:(p)/(q)}}[|{{if:s==1|]-\\infty;{{eval:(p)/(q)}}]|{{if:s==2|]{{eval:(p)/(q)}};+\\infty[|[{{eval:(p)/(q)}};+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]{{eval:(p)/(q)}};+\\infty[|{{if:s==1|[{{eval:(p)/(q)}};+\\infty[|{{if:s==2|]-\\infty;{{eval:(p)/(q)}}[|]-\\infty;{{eval:(p)/(q)}}]}}}}}}",
+							"message": "{{if:s<2|Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus petites sont prises à gauche de ${{eval:(p)/(q)}}$.|Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus grandes sont prises à droite de ${{eval:(p)/(q)}}$.}}",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;{{eval:(p)^3/(q)^3}}[|{{if:s==1|]-\\infty;{{eval:(p)^3/(q)^3}}]|{{if:s==2|]{{eval:(p)^3/(q)^3}};+\\infty[|[{{eval:(p)^3/(q)^3}};+\\infty[}}}}}}",
+							"message": "Tu as pris ${{eval:(p)^3/(q)^3}}$ pour borne : c'est $x^3$ qu'on compare à ${{eval:(p)^3/(q)^3}}$, la borne est le nombre dont le cube vaut ${{eval:(p)^3/(q)^3}}$.",
+							"label": "k pour borne"
+						},
+						{
+							"answer": "{{if:s==0|]-{{eval:abs(p)/(q)}};{{eval:abs(p)/(q)}}[|{{if:s==1|[-{{eval:abs(p)/(q)}};{{eval:abs(p)/(q)}}]|{{if:s==2|]-\\infty;-{{eval:abs(p)/(q)}}[\\cup]{{eval:abs(p)/(q)}};+\\infty[|]-\\infty;-{{eval:abs(p)/(q)}}]\\cup[{{eval:abs(p)/(q)}};+\\infty[}}}}}}",
+							"message": "Tu as fait comme pour la fonction carré : la fonction cube est croissante sur $\\mathbb{R}$, les solutions sont toutes d'un même côté de ${{eval:(p)/(q)}}$.",
+							"label": "Comme pour x²"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction cube : $f(x)=x^3$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $x^3{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(p)^3/(q)^3}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"correction": {
+				"steps": [
+					"On cherche d'abord le nombre dont le cube vaut ${{eval:(p)^3/(q)^3}}$ : ${{eval:(p)/(q)}}$, car $\\left({{eval:(p)/(q)}}\\right)^3={{eval:(p)^3/(q)^3}}$.",
+					"La fonction cube est **croissante** sur $\\mathbb{R}$ : elle **conserve** le sens. $x^3{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(p)^3/(q)^3}}\\iff x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(p)/(q)}}$.",
+					"Sur le graphique : on garde les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} la droite $y={{eval:(p)^3/(q)^3}}$ ; {{if:s==0|l'abscisse de $A$ est **exclue**|{{if:s==1|l'abscisse de $A$ est **comprise**|{{if:s==2|l'abscisse de $A$ est **exclue**|l'abscisse de $A$ est **comprise**}}}}}}.",
+					"```courbe\nx: -2 ; 2\ny: -4 ; 4\nf(x) = x^3   bleu   nom=C_f\ng(x) = ({{p}}/{{q}})^3   rouge   pointillé\n{{if:s==0|h(x) = x^3 sur [-100 ; {{p}}/{{q}}[   vert|{{if:s==1|h(x) = x^3 sur [-100 ; {{p}}/{{q}}]   vert|{{if:s==2|h(x) = x^3 sur ]{{p}}/{{q}} ; 100]   vert|h(x) = x^3 sur [{{p}}/{{q}} ; 100]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur [-100 ; {{p}}/{{q}}[   vert|{{if:s==1|t(x) = 0 sur [-100 ; {{p}}/{{q}}]   vert|{{if:s==2|t(x) = 0 sur ]{{p}}/{{q}} ; 100]   vert|t(x) = 0 sur [{{p}}/{{q}} ; 100]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\npoints: A({{p}}/{{q}} ; ({{p}}/{{q}})^3)\ntaille: moyenne\ndescription: Courbe de la fonction cube, droite y = k en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left]-\\infty\\,;{{eval:(p)/(q)}}\\right[|{{if:s==1|\\left]-\\infty\\,;{{eval:(p)/(q)}}\\right]|{{if:s==2|\\left]{{eval:(p)/(q)}}\\,;+\\infty\\right[|\\left[{{eval:(p)/(q)}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "x³ < 8 : S = ]−∞ ; 2[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "Erreur : ]−2 ; 2[ (comme x² < 4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;8["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "Erreur : ]−∞ ; 8[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "Erreur : crochet fermé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;2["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "Erreur : [0 ; 2[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-27",
+				"r": "-3",
+				"s": "3"
+			},
+			"description": "x³ ⩾ −27 : S = [−3 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-3]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-27",
+				"r": "-3",
+				"s": "3"
+			},
+			"description": "Erreur : sens changé ]−∞ ; −3]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-27",
+				"r": "-3",
+				"s": "3"
+			},
+			"description": "Erreur : ℝ (un cube serait positif)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-\\frac{1}{2}]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "-1",
+				"q": "2",
+				"s": "1"
+			},
+			"description": "x³ ⩽ −1/8 : S = ]−∞ ; −1/2]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-\\infty;-0{,}5]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "-1",
+				"q": "2",
+				"s": "1"
+			},
+			"description": "En décimal ]−∞ ; −0,5]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-\\infty;-\\frac{1}{8}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "-1",
+				"q": "2",
+				"s": "1"
+			},
+			"description": "Erreur : ]−∞ ; −1/8]",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"k": "0",
+				"s": "2"
+			},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus grandes sont prises à droite de $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k pour borne",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"k": "8",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $8$ pour borne : c'est $x^3$ qu'on compare à $8$, la borne est le nombre dont le cube vaut $8$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k pour borne (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"k": "0",
+				"s": "2"
+			},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus grandes sont prises à droite de $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Comme pour x²",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"k": "1",
+				"s": "0"
+			},
+			"answers": ["]-1;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme pour la fonction carré : la fonction cube est croissante sur $\\mathbb{R}$, les solutions sont toutes d'un même côté de $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Comme pour x² (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0",
+				"k": "0",
+				"s": "2"
+			},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus grandes sont prises à droite de $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"s": "0"
+			},
+			"answers": ["]0.5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction cube est croissante, ses valeurs plus petites sont prises à gauche de $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k pour borne",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;0.125["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $\\dfrac{1}{8}$ pour borne : c'est $x^3$ qu'on compare à $\\dfrac{1}{8}$, la borne est le nombre dont le cube vaut $\\dfrac{1}{8}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Comme pour x²",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "2",
+				"s": "0"
+			},
+			"answers": ["]-0.5;0.5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme pour la fonction carré : la fonction cube est croissante sur $\\mathbb{R}$, les solutions sont toutes d'un même côté de $\\dfrac{1}{2}$."
+			}
+		}
+	]
+}

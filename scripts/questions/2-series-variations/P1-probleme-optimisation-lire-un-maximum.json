@@ -1,0 +1,609 @@
+{
+	"id": "1f0e009d-4859-4bd5-87f2-d3dbd51c6721",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-353"
+	},
+	"title": "Problème d'optimisation : lire un maximum",
+	"description": "Aire maximale d'un enclos (courbe), hauteur maximale d'une balle et instant (courbe), bénéfice maximal (tableau de variations), volume d'une boîte (tableau de valeurs, encadrer x du maximum)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avec ${{eval:4*n}}$ m de grillage, on veut clôturer un enclos rectangulaire. On note $x$ sa largeur, en mètres, et $A(x)$ son aire, en m². Voici la courbe de la fonction $A$.\n\n```courbe\nx: -1 ; {{eval:2*n+1}}\ny: -1 ; {{eval:n^2+n}}\ngrille: 1 ; {{n}}\naxes: x = Largeur (m) ; y = Aire (m²)\nf(x) = x*({{eval:2*n}}-x) sur [0 ; {{eval:2*n}}]   bleu\ntaille: grande\ndescription: Courbe en cloche : aire nulle pour x = 0 et x = {{eval:2*n}}, point le plus haut ({{n}} ; {{eval:n^2}}).\n```\n\nPour quelle largeur l'aire est-elle maximale ?\n\n$x=?$ m\n\nQuelle est l'aire maximale ?\n\n$?$ m²",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3|5|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "C'est l'aire maximale, une ordonnée ; on demande la largeur $x$, une abscisse.",
+							"label": "Aire au lieu de la largeur"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Pour cette largeur, l'aire est nulle : c'est le point le plus bas, pas le plus haut.",
+							"label": "Aire nulle"
+						},
+						{
+							"answer": "{{eval:4*n}}",
+							"message": "C'est le périmètre du rectangle ; lis la largeur sous le point le plus haut de la courbe.",
+							"label": "Périmètre"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "C'est la largeur $x$, une abscisse ; l'aire maximale est l'ordonnée du point le plus haut.",
+							"label": "Largeur au lieu de l'aire"
+						},
+						{
+							"answer": "{{eval:4*n}}",
+							"message": "C'est le périmètre du rectangle ; l'aire maximale se lit sur l'axe des ordonnées.",
+							"label": "Périmètre"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "C'est la largeur pour laquelle l'aire est nulle ; lis l'ordonnée du point le plus haut.",
+							"label": "Abscisse où l'aire est nulle"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point le plus haut de la courbe est $({{n}}\\,;{{eval:n^2}})$ : l'aire est maximale pour $\\textcolor{{{color:primary.0}}}{x={{n}}}$ m.",
+					"L'aire maximale est son ordonnée, $\\textcolor{{{color:primary.0}}}{{{eval:n^2}}}$ m². L'enclos est alors un carré de ${{n}}$ m de côté."
+				]
+			},
+			"hint": "Cherche le point le plus haut de la courbe : que donnent son abscisse et son ordonnée ?"
+		},
+		{
+			"statement": "Une balle est lancée vers le haut. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)$ ; voici la courbe de la fonction $h$.\n\n```courbe\nx: -1 ; {{eval:T+r+1}}\ny: -2 ; {{eval:5*r^2+5}}\ngrille: 1 ; 5\naxes: x = Temps (s) ; y = Hauteur (m)\nf(x) = {{eval:5*r^2}}-5*(x-{{T}})^2 sur [0 ; {{eval:T+r}}]   bleu\ntaille: grande\ndescription: Courbe en cloche : hauteur {{eval:5*r^2-5*T^2}} m au départ, point le plus haut ({{T}} ; {{eval:5*r^2}}), sol atteint à t = {{eval:T+r}} s.\n```\n\nQuelle est la hauteur maximale atteinte par la balle ?\n\n$?$ m\n\nAu bout de combien de secondes est-elle atteinte ?\n\n$t=?$ s",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|3"
+				},
+				{
+					"name": "T",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*r^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{T}}",
+							"message": "C'est l'instant où la balle est au plus haut, une abscisse ; on demande une hauteur.",
+							"label": "Instant au lieu de la hauteur"
+						},
+						{
+							"answer": "{{eval:5*r^2-5*T^2}}",
+							"message": "C'est la hauteur au départ, à $t = 0$ ; la balle monte encore ensuite.",
+							"label": "Hauteur de départ"
+						},
+						{
+							"answer": "{{eval:T+r}}",
+							"message": "C'est l'instant où la balle touche le sol ; on demande une hauteur.",
+							"label": "Instant du sol"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*r^2}}",
+							"message": "C'est la hauteur maximale, une ordonnée ; on demande l'instant, une abscisse.",
+							"label": "Hauteur au lieu de l'instant"
+						},
+						{
+							"answer": "{{eval:T+r}}",
+							"message": "À cet instant, la balle touche le sol ; elle est au plus haut avant.",
+							"label": "Instant du sol"
+						},
+						{
+							"answer": "0",
+							"message": "À $t = 0$, la balle vient d'être lancée et monte encore.",
+							"label": "Instant du lancer"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point le plus haut de la courbe est $({{T}}\\,;{{eval:5*r^2}})$.",
+					"La hauteur maximale est son ordonnée, $\\textcolor{{{color:primary.0}}}{{{eval:5*r^2}}}$ m, atteinte au bout de $\\textcolor{{{color:primary.0}}}{{{T}}}$ s, son abscisse."
+				]
+			},
+			"hint": "Le maximum se lit en ordonnée, l'instant en abscisse, au même point de la courbe."
+		},
+		{
+			"statement": "Un artisan fabrique entre $0$ et $60$ objets par semaine. Son bénéfice, en euros, pour $x$ objets est $B(x)$, dont voici le tableau de variations.\n\n```variation\nvariable: x\ndomain: 0, {{a}}, 60\n\nvariation: B(x)\n  0: -200, bottom\n  {{a}}: {{M}}, top\n  60: {{d}}, bottom\n```\n\nCombien d'objets doit-il fabriquer pour que son bénéfice soit maximal ?\n\n$x=?$\n\nQuel est alors son bénéfice ?\n\n$?$ €",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "M",
+					"expression": "600|800|900"
+				},
+				{
+					"name": "d",
+					"expression": "100|200|300"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"message": "C'est le bénéfice maximal, en euros ; on demande le nombre d'objets, une valeur de $x$.",
+							"label": "Bénéfice au lieu du nombre d'objets"
+						},
+						{
+							"answer": "60",
+							"message": "C'est la plus grande production possible ; le bénéfice n'y est pas maximal : la flèche descend avant.",
+							"label": "Plus grande production"
+						},
+						{
+							"answer": "0",
+							"message": "En $x = 0$, le bénéfice est le plus petit : c'est le minimum, pas le maximum.",
+							"label": "Minimum"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{M}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "C'est le nombre d'objets ; on demande le bénéfice, la valeur au sommet du tableau.",
+							"label": "Nombre d'objets au lieu du bénéfice"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "C'est le bénéfice pour la plus grande production ; il est plus petit que celui du sommet.",
+							"label": "Bénéfice à 60 objets"
+						},
+						{
+							"answer": "-200",
+							"message": "C'est le minimum du bénéfice, une perte ; le maximum est en haut d'une flèche.",
+							"label": "Minimum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ est croissante sur $[0\\,;{{a}}]$, puis décroissante sur $[{{a}}\\,;60]$ : le maximum est au sommet du tableau.",
+					"Il doit fabriquer $\\textcolor{{{color:primary.0}}}{{{a}}}$ objets ; son bénéfice est alors de $\\textcolor{{{color:primary.0}}}{{{M}}}$ €."
+				]
+			},
+			"hint": "Le maximum est en haut d'une flèche qui monte : lis le $x$ et la valeur de ce sommet."
+		},
+		{
+			"statement": "Dans une plaque carrée de ${{eval:10+4*k}}$ cm de côté, on découpe un carré de $x$ cm de côté à chaque coin, puis on plie pour former une boîte sans couvercle. Son volume, en cm³, est $V(x)=x({{eval:10+4*k}}-2x)^2$. La calculatrice donne ce tableau de valeurs :\n\n| $x$ | $V(x)$ |\n|---|---|\n| ${{eval:0.5;d}}$ | ${{eval:0.5*(10+4*k-2*0.5)^2;d}}$ |\n| ${{eval:1;d}}$ | ${{eval:1*(10+4*k-2*1)^2;d}}$ |\n| ${{eval:1.5;d}}$ | ${{eval:1.5*(10+4*k-2*1.5)^2;d}}$ |\n| ${{eval:2;d}}$ | ${{eval:2*(10+4*k-2*2)^2;d}}$ |\n| ${{eval:2.5;d}}$ | ${{eval:2.5*(10+4*k-2*2.5)^2;d}}$ |\n| ${{eval:3;d}}$ | ${{eval:3*(10+4*k-2*3)^2;d}}$ |\n| ${{eval:3.5;d}}$ | ${{eval:3.5*(10+4*k-2*3.5)^2;d}}$ |\n| ${{eval:4;d}}$ | ${{eval:4*(10+4*k-2*4)^2;d}}$ |\n| ${{eval:4.5;d}}$ | ${{eval:4.5*(10+4*k-2*4.5)^2;d}}$ |\n\n\nAvec ce tableau seul, donne les deux valeurs de $x$ du tableau, les plus proches possible, entre lesquelles on est sûr que se trouve la valeur de $x$ pour laquelle le volume est maximal.\n\n$?\\leqslant x\\leqslant ?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k+1}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+3/2}}",
+							"message": "Avec le tableau seul, on n'en est pas sûr : le maximum peut se trouver un peu avant cette valeur, le tableau ne dit pas de quel côté du plus grand volume il est.",
+							"label": "Borne au plus grand volume"
+						},
+						{
+							"answer": "{{eval:(k+3/2)*(7+4*k-2*k)^2}}",
+							"message": "C'est un volume, une valeur de $V(x)$ ; l'encadrement porte sur $x$.",
+							"label": "Volume"
+						},
+						{
+							"answer": "0",
+							"message": "C'est vrai, mais trop large : le tableau permet d'encadrer $x$ entre deux de ses lignes.",
+							"label": "Encadrement trop large"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k+2}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+3/2}}",
+							"message": "Avec le tableau seul, on n'en est pas sûr : le maximum peut se trouver un peu après cette valeur, le tableau ne dit pas de quel côté du plus grand volume il est.",
+							"label": "Borne au plus grand volume"
+						},
+						{
+							"answer": "{{eval:(k+3/2)*(7+4*k-2*k)^2}}",
+							"message": "C'est un volume, une valeur de $V(x)$ ; l'encadrement porte sur $x$.",
+							"label": "Volume"
+						},
+						{
+							"answer": "{{eval:5+2*k}}",
+							"message": "C'est vrai, mais trop large : le tableau permet d'encadrer $x$ entre deux de ses lignes.",
+							"label": "Encadrement trop large"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus grand volume du tableau est atteint pour $x={{eval:k+1.5;d}}$ ; avant, $V(x)$ augmente, après, il diminue.",
+					"Le maximum est donc entre les lignes voisines : $\\textcolor{{{color:primary.0}}}{{{eval:k+1}}\\leqslant x\\leqslant {{eval:k+2}}}$. On ne peut pas dire de quel côté de ${{eval:k+1.5;d}}$ il se trouve."
+				]
+			},
+			"hint": "Trouve la ligne du plus grand volume : le maximum peut être un peu avant ou un peu après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n 5 : x = 5, aire 25",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire au lieu de la largeur",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire maximale, une ordonnée ; on demande la largeur $x$, une abscisse."
+			}
+		},
+		{
+			"description": "Aire nulle",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette largeur, l'aire est nulle : c'est le point le plus bas, pas le plus haut."
+			}
+		},
+		{
+			"description": "Périmètre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["20", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du rectangle ; lis la largeur sous le point le plus haut de la courbe."
+			}
+		},
+		{
+			"description": "Largeur au lieu de l'aire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la largeur $x$, une abscisse ; l'aire maximale est l'ordonnée du point le plus haut."
+			}
+		},
+		{
+			"description": "Périmètre (aire)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du rectangle ; l'aire maximale se lit sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Abscisse où l'aire est nulle",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la largeur pour laquelle l'aire est nulle ; lis l'ordonnée du point le plus haut."
+			}
+		},
+		{
+			"description": "r 3, T 2 : 45 m, 2 s",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["45", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Instant au lieu de la hauteur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la balle est au plus haut, une abscisse ; on demande une hauteur."
+			}
+		},
+		{
+			"description": "Hauteur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["25", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur au départ, à $t = 0$ ; la balle monte encore ensuite."
+			}
+		},
+		{
+			"description": "Instant du sol",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la balle touche le sol ; on demande une hauteur."
+			}
+		},
+		{
+			"description": "Hauteur au lieu de l'instant",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["45", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur maximale, une ordonnée ; on demande l'instant, une abscisse."
+			}
+		},
+		{
+			"description": "Instant du sol (t)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["45", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, la balle touche le sol ; elle est au plus haut avant."
+			}
+		},
+		{
+			"description": "Instant du lancer",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"T": "2"
+			},
+			"answers": ["45", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À $t = 0$, la balle vient d'être lancée et monte encore."
+			}
+		},
+		{
+			"description": "a 30, M 800, d 200 : 30 objets, 800 €",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["30", "800"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bénéfice au lieu du nombre d'objets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["800", "800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bénéfice maximal, en euros ; on demande le nombre d'objets, une valeur de $x$."
+			}
+		},
+		{
+			"description": "Plus grande production",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["60", "800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande production possible ; le bénéfice n'y est pas maximal : la flèche descend avant."
+			}
+		},
+		{
+			"description": "Minimum (x)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["0", "800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $x = 0$, le bénéfice est le plus petit : c'est le minimum, pas le maximum."
+			}
+		},
+		{
+			"description": "Nombre d'objets au lieu du bénéfice",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["30", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'objets ; on demande le bénéfice, la valeur au sommet du tableau."
+			}
+		},
+		{
+			"description": "Bénéfice à 60 objets",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["30", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bénéfice pour la plus grande production ; il est plus petit que celui du sommet."
+			}
+		},
+		{
+			"description": "Minimum (bénéfice)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"M": "800",
+				"d": "200"
+			},
+			"answers": ["30", "-200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le minimum du bénéfice, une perte ; le maximum est en haut d'une flèche."
+			}
+		},
+		{
+			"description": "k 0 : 1 ⩽ x ⩽ 2",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne au plus grand volume (gauche)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1,5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le tableau seul, on n'en est pas sûr : le maximum peut se trouver un peu avant cette valeur, le tableau ne dit pas de quel côté du plus grand volume il est."
+			}
+		},
+		{
+			"description": "Volume",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["73,5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un volume, une valeur de $V \\left( x \\right)$ ; l'encadrement porte sur $x$."
+			}
+		},
+		{
+			"description": "Encadrement trop large (gauche)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais trop large : le tableau permet d'encadrer $x$ entre deux de ses lignes."
+			}
+		},
+		{
+			"description": "Borne au plus grand volume (droite)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1", "1,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le tableau seul, on n'en est pas sûr : le maximum peut se trouver un peu après cette valeur, le tableau ne dit pas de quel côté du plus grand volume il est."
+			}
+		},
+		{
+			"description": "Encadrement trop large (droite)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai, mais trop large : le tableau permet d'encadrer $x$ entre deux de ses lignes."
+			}
+		}
+	]
+}

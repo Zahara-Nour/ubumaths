@@ -11,7 +11,7 @@
 	"delay": 30,
 	"status": "draft",
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	},
 	"shared": {},
 	"variations": [
@@ -32,7 +32,7 @@
 			"hint": "La continuité en $a$ relie deux nombres : la limite de $f$ en $a$ et l'image de $a$."
 		},
 		{
-			"statement": "Dire qu\\'une fonction $f$ est continue sur un intervalle $I$ signifie que :\n\n```choix\n- $f$ est continue en chaque réel de $I$\n- $f$ est continue en au moins un réel de $I$\n- $f$ est définie en chaque réel de $I$\n- $f$ est croissante sur $I$\n```",
+			"statement": "Dire qu'une fonction $f$ est continue sur un intervalle $I$ signifie que :\n\n```choix\n- $f$ est continue en chaque réel de $I$\n- $f$ est continue en au moins un réel de $I$\n- $f$ est définie en chaque réel de $I$\n- $f$ est croissante sur $I$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f$ est continue sur $I$ lorsqu\\'elle est continue en **tout** réel $a$ de $I$ : sa courbe se trace sans lever le crayon."
+					"$f$ est continue sur $I$ lorsqu'elle est continue en **tout** réel $a$ de $I$ : sa courbe se trace sans lever le crayon."
 				]
 			},
 			"hint": "Une propriété « sur un intervalle » doit être vraie en chacun de ses points."

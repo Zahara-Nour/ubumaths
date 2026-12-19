@@ -1,0 +1,154 @@
+{
+	"id": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "6-188"
+	},
+	"title": "Problème : le dé de la classe",
+	"description": "Fréquence d'une face sur 600 lancers, lue dans un tableau, comparée à 1/6 (erreurs prévues : effectif, effectif ÷ 6, 0,17)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les élèves d'une classe ont lancé le même dé $600$ fois. Voici leurs résultats.\n\n| Face | Nombre de fois |\n|---|---|\n| $1$ | ${{x1}}$ |\n| $2$ | ${{x2}}$ |\n| $3$ | ${{x3}}$ |\n| $4$ | ${{x4}}$ |\n| $5$ | ${{x5}}$ |\n| $6$ | ${{k}}$ |\n\nQuelle est la fréquence du $6$, en nombre décimal ? $?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "25..35"
+				},
+				{
+					"name": "k",
+					"expression": "eval:6*j"
+				},
+				{
+					"name": "x1",
+					"expression": "70..100"
+				},
+				{
+					"name": "x2",
+					"expression": "70..100"
+				},
+				{
+					"name": "x3",
+					"expression": "70..100"
+				},
+				{
+					"name": "x4",
+					"expression": "70..100"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:600-k-x1-x2-x3-x4"
+				}
+			],
+			"conditions": ["x5>=70", "x5<=100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/600;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers, $600$.",
+							"label": "effectif recopié"
+						},
+						{
+							"answer": "{{eval:k/6}}",
+							"message": "Divise par le nombre de **lancers** ($600$), pas par le nombre de faces.",
+							"label": "effectif ÷ 6"
+						},
+						{
+							"answer": "0{,}17",
+							"message": "C'est la probabilité pour un dé équilibré. On demande la fréquence **observée**.",
+							"label": "probabilité 1/6 arrondie"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence du $6$ : $\\dfrac{ {{k}} }{600} = \\textcolor{{{color:primary.0}}}{{{eval:k/600;d}}}$.",
+					"Pour un dé équilibré, la probabilité du $6$ est $\\dfrac{1}{6}$, environ $0{,}17$.",
+					"Sur $600$ lancers, ${{eval:k/600;d}}$ est loin de $0{,}17$ : ce dé est sans doute truqué."
+				]
+			},
+			"hint": "Combien de lancers en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 0,3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "30",
+				"k": "180",
+				"x1": "80",
+				"x2": "90",
+				"x3": "85",
+				"x4": "75",
+				"x5": "90"
+			},
+			"answers": ["0,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers, $600$.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "30",
+				"k": "180",
+				"x1": "80",
+				"x2": "90",
+				"x3": "85",
+				"x4": "75",
+				"x5": "90"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers, $600$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Divise par le nombre de **lancers** ($600$), pas par le nombre de faces.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "30",
+				"k": "180",
+				"x1": "80",
+				"x2": "90",
+				"x3": "85",
+				"x4": "75",
+				"x5": "90"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre de **lancers** ($600$), pas par le nombre de faces."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est la probabilité pour un dé équilibré. On demande la fréquence **observée**.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "30",
+				"k": "180",
+				"x1": "80",
+				"x2": "90",
+				"x3": "85",
+				"x4": "75",
+				"x5": "90"
+			},
+			"answers": ["0,17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour un dé équilibré. On demande la fréquence **observée**."
+			}
+		}
+	]
+}

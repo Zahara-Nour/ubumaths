@@ -1,0 +1,127 @@
+{
+	"id": "cd02a2c3-d737-4cfa-a32e-558c2f08e6f7",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Méthode : rendre une fraction irréductible avec les décompositions",
+	"description": "Rendre une fraction irréductible quand on connaît les décompositions : diviser par le produit des facteurs premiers communs",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On donne $A=84=2^2\\times3\\times7$ et $B=126=2\\times3^2\\times7$. Comment écrire $\\dfrac{A}{B}$ sous forme irréductible ?\n\n```choix\n- diviser $A$ et $B$ par le produit des facteurs premiers communs : $2\\times3\\times7$\n- barrer $2^2$ et $3^2$ en entier, puis $7$\n- soustraire les deux décompositions\n- diviser $A$ et $B$ par $2$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les facteurs communs sont $2$ (une fois), $3$ (une fois) et $7$ : on divise par $2\\times3\\times7=42$.",
+					"$\\dfrac{A}{B}=\\dfrac{2\\times3\\times7\\times2}{2\\times3\\times7\\times3}=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "Un facteur premier qui est en haut et en bas peut disparaître des deux."
+		},
+		{
+			"statement": "On donne $A=40=2^3\\times5$ et $B=60=2^2\\times3\\times5$. Comment écrire $\\dfrac{A}{B}$ sous forme irréductible ?\n\n```choix\n- diviser $A$ et $B$ par le produit des facteurs premiers communs : $2^2\\times5$\n- diviser $A$ et $B$ par $2^3\\times5$\n- soustraire les deux décompositions\n- diviser $A$ et $B$ par $5$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2$ est deux fois dans $B$ : on ne peut diviser que par $2^2$, et par $5$.",
+					"$\\dfrac{A}{B}=\\dfrac{2^2\\times5\\times2}{2^2\\times5\\times3}=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "Un facteur premier qui est en haut et en bas peut disparaître des deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit des facteurs communs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : puissances entières",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit des facteurs communs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2³ × 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

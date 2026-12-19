@@ -1,0 +1,126 @@
+{
+	"id": "b102a557-4331-436e-a054-38a21e763d9f",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Cours : analyse-synthèse, vrai ou faux",
+	"description": "Vrai ou faux : valeur de l'analyse toujours solution (faux) ; vérifier = remplacer dans les deux membres (vrai) ; membres égaux ⇒ solution (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une valeur trouvée pendant l'analyse est toujours une solution du problème.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'analyse donne seulement les valeurs **possibles**.",
+					"Il faut ensuite vérifier chacune (synthèse) : une longueur négative, par exemple, ne convient pas."
+				]
+			},
+			"hint": "Analyse : chercher les valeurs possibles. Synthèse : vérifier que chacune est solution et convient au problème."
+		},
+		{
+			"statement": "Pour vérifier que $2$ est solution d'une équation, on remplace $x$ par $2$ dans les deux membres.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On calcule le membre de gauche et le membre de droite pour $x=2$.",
+					"On compare ensuite les deux résultats."
+				]
+			},
+			"hint": "Analyse : chercher les valeurs possibles. Synthèse : vérifier que chacune est solution et convient au problème."
+		},
+		{
+			"statement": "Si les deux membres d'une équation ont la même valeur pour $x=2$, alors $2$ est solution de cette équation.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition d'une solution : un nombre qui rend l'égalité vraie.",
+					"Les deux membres égaux pour $x=2$ : l'égalité est vraie, $2$ est solution."
+				]
+			},
+			"hint": "Analyse : chercher les valeurs possibles. Synthèse : vérifier que chacune est solution et convient au problème."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

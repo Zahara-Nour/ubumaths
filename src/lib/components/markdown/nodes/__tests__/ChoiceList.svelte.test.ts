@@ -2,14 +2,14 @@
  * ChoiceList corrigée — choix d'une case choix dans le résultat attendu
  * ====================================================================
  *
- * Repris des tests du QCM d'`ExpectedResultView` (ADR 0033, lot 5) : la liste
+ * Repris des tests du QCM d'`SimpleCorrectionView` (ADR 0033, lot 5) : la liste
  * corrigée est aujourd'hui celle de la case choix (`ChoiceBlock`). Chaque choix
  * porte son état (`data-status`) et un libellé : jamais la couleur seule.
  */
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ChoiceList from '../ChoiceList.svelte';
-import type { ExpectedStatus } from '#lib/questions/expected-result.ts';
+import type { ExpectedStatus } from '#lib/questions/simple-correction.ts';
 
 type Item = { content: string; status?: ExpectedStatus; checked?: boolean };
 

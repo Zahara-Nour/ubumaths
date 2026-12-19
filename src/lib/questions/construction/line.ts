@@ -61,7 +61,7 @@ import {
 	type Trait
 } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
-import type { ExpectedLine, ExpectedPoints } from './point';
+import type { SimpleCorrectionLine, ExpectedPoints } from './point';
 import { tolerance } from './polygon';
 import { formatLength, rulerLengthOf } from './segment-length';
 import type { FigureShapes } from './symmetry';
@@ -144,13 +144,13 @@ const ends = (line: DrawnLine): [Position, Position] => [
 
 /** `p` est-il sur la droite (a, b), au calcul flottant près ? */
 /** p est-il sur la droite ? (aussi : deux étapes pour la même droite, `composite.ts`) */
-export function isOnLine(p: Position, { a, b }: ExpectedLine): boolean {
+export function isOnLine(p: Position, { a, b }: SimpleCorrectionLine): boolean {
 	const u = sub(b, a);
 	return Math.abs(cross(u, sub(p, a))) / Math.hypot(u.x, u.y) <= tolerance(p, a, b);
 }
 
 /** La droite tracée est-elle la droite attendue ? */
-function coincides(line: DrawnLine, expected: ExpectedLine): boolean {
+function coincides(line: DrawnLine, expected: SimpleCorrectionLine): boolean {
 	return ends(line).every((p) => isOnLine(p, expected));
 }
 
@@ -164,7 +164,7 @@ function isParallel(u: Position, v: Position): boolean {
 	return Math.abs(cross(u, v)) <= 1e-9 * Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
 }
 
-function expectedOf(check: LineCheck, expected: ExpectedPoints | undefined): ExpectedLine {
+function expectedOf(check: LineCheck, expected: ExpectedPoints | undefined): SimpleCorrectionLine {
 	if (!expected) {
 		throw new LineAuthorError('Case « figure » : droites attendues non fournies au juge (droite)');
 	}
@@ -177,7 +177,7 @@ function expectedOf(check: LineCheck, expected: ExpectedPoints | undefined): Exp
 }
 
 /** Nœuds du quadrillage dans la fenêtre par lesquels passe la droite (au plus 2 comptés) */
-function gridNodesOn(line: ExpectedLine, shapes: FigureShapes): number {
+function gridNodesOn(line: SimpleCorrectionLine, shapes: FigureShapes): number {
 	const { grid, window } = shapes;
 	if (!grid || !window) return 2;
 	let found = 0;
@@ -378,7 +378,7 @@ export function mediatriceSupportError(
  */
 function throughLineSupportError(
 	through: ThroughLine,
-	target: ExpectedLine,
+	target: SimpleCorrectionLine,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes
 ): string | null {
@@ -424,7 +424,7 @@ export function assertLines(
 	if (!shapes) {
 		throw new LineAuthorError('Case « figure » : traits de la figure non fournis au juge (droite)');
 	}
-	const seen: { name: string; line: ExpectedLine }[] = [];
+	const seen: { name: string; line: SimpleCorrectionLine }[] = [];
 	for (const check of checks) {
 		const label = `verifier: droite ${check.name}`;
 		const line = expectedOf(check, expected);
@@ -487,7 +487,7 @@ function throughEyeballedPoint(
 	construction: Construction,
 	base: readonly Position[],
 	rulerLength: number,
-	segment: ExpectedLine
+	segment: SimpleCorrectionLine
 ): boolean {
 	const [p, q] = ends(line);
 	return objects.some((o) => {
@@ -551,7 +551,7 @@ export function judgeLines(
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
 	objects: readonly DrawnObject[],
-	{ others = [] }: { others?: readonly ExpectedLine[] } = {}
+	{ others = [] }: { others?: readonly SimpleCorrectionLine[] } = {}
 ): ConstructionVerdict {
 	const withBissectrice = checks.some((check) => bissectriceOf(check.expression) !== null);
 	// Outil n° 38 : la règle graduée posée et le milieu marqué, pour une médiatrice seulement
@@ -669,15 +669,15 @@ export function judgeLines(
  */
 function judgeThroughLine(
 	through: ThroughLine,
-	target: ExpectedLine,
+	target: SimpleCorrectionLine,
 	points: ReadonlyMap<string, Position>,
 	objects: readonly DrawnObject[],
 	free: readonly number[],
 	built: (i: number) => boolean,
 	context: {
-		guide: ExpectedLine | null;
+		guide: SimpleCorrectionLine | null;
 		figureTraits: readonly Trait[];
-		others: readonly ExpectedLine[];
+		others: readonly SimpleCorrectionLine[];
 	}
 ): number | ConstructionVerdict {
 	const { kind, point, line: name } = through;
@@ -778,7 +778,7 @@ function entersAngle(
  */
 function judgeBissectrice(
 	names: [string, string, string],
-	target: ExpectedLine,
+	target: SimpleCorrectionLine,
 	points: ReadonlyMap<string, Position>,
 	objects: readonly DrawnObject[],
 	free: readonly number[],

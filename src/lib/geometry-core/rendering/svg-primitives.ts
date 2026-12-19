@@ -802,6 +802,45 @@ export function annulusToSVG(
 }
 
 // =============================================================================
+// Zone rendering (surface bordée de segments et d'arcs — `zone(...)`)
+// =============================================================================
+
+export interface ZoneSVG {
+	/** Chemin fermé (M … L / A … Z), à remplir sans trait. */
+	path: string;
+}
+
+/**
+ * Chemin SVG d'une zone : coins reliés par `L`, morceaux d'arcs par `A` (sens
+ * trigo en maths = drapeau de balayage 0, l'axe des y étant inversé). `null`
+ * si la zone est indéfinie (un coin a quitté son arc).
+ */
+export function zoneToSVG(
+	id: string,
+	figure: Figure,
+	transformer: CoordinateTransformer
+): ZoneSVG | null {
+	const contour = figure.getZoneContour(id);
+	if (!contour) return null;
+	const round = (n: number) => Math.round(n * 100) / 100;
+	const start = transformer.mathToSvg(contour.start.x, contour.start.y);
+	const parts = [`M ${round(start.x)} ${round(start.y)}`];
+	for (const piece of contour.pieces) {
+		const to = transformer.mathToSvg(piece.to.x, piece.to.y);
+		if (piece.kind === 'line' || Math.abs(piece.sweep) < 1e-9) {
+			parts.push(`L ${round(to.x)} ${round(to.y)}`);
+			continue;
+		}
+		const rPx = round(piece.r * transformer.scaleX);
+		const largeArc = Math.abs(piece.sweep) > Math.PI ? 1 : 0;
+		const sweepFlag = piece.sweep > 0 ? 0 : 1;
+		parts.push(`A ${rPx} ${rPx} 0 ${largeArc} ${sweepFlag} ${round(to.x)} ${round(to.y)}`);
+	}
+	parts.push('Z');
+	return { path: parts.join(' ') };
+}
+
+// =============================================================================
 // Angle rendering (first-class GeoAngle)
 // =============================================================================
 
@@ -2058,7 +2097,7 @@ export function implicitCurveToSVG(
 	figure: Figure,
 	transformer: CoordinateTransformer,
 	dims: { width: number; height: number }
-): { paths: string[] } | null {
+): { paths: string[]; labelPos: { x: number; y: number } } | null {
 	const el = figure.getElementById(id);
 	if (!el || el.type !== 'implicitCurve') return null;
 
@@ -2073,12 +2112,18 @@ export function implicitCurveToSVG(
 
 	const curves = marchingSquares(el.compiledFn, viewport);
 	const paths: string[] = [];
+	// Le nom se pose sur la courbe : au point du milieu du plus long morceau tracé.
+	let longest: SampledCurve | null = null;
 	for (const curve of curves) {
 		const path = curveToSVGPath(curve, (p) => transformer.mathToSvg(p.x, p.y));
-		if (path) paths.push(path);
+		if (!path) continue;
+		paths.push(path);
+		if (!longest || curve.points.length > longest.points.length) longest = curve;
 	}
+	if (!longest || paths.length === 0) return null;
 
-	return paths.length > 0 ? { paths } : null;
+	const mid = longest.points[Math.floor(longest.points.length / 2)];
+	return { paths, labelPos: transformer.mathToSvg(mid.x, mid.y) };
 }
 
 /**

@@ -4,7 +4,7 @@
  *
  * L'élève construit u₁…u_N d'une suite récurrente u(n+1) = f(u(n)) (bloc ```courbe,
  * `construire N` sur la ligne de la suite, outil 48,
- * `docs/wip/outil-escalier-suite-progress.md`) : il touche l'axe des abscisses pour
+ * `docs/archive/wip/outil-escalier-suite-progress.md`) : il touche l'axe des abscisses pour
  * chaque terme ; sa marche se dessine (monter à la hauteur de son terme, aller à la
  * droite y = x, redescendre à l'axe).
  *

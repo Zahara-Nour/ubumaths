@@ -1,0 +1,302 @@
+{
+	"id": "d65fe544-5d34-44ee-aa50-be49d40ae126",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Problème : comparer deux tarifs",
+	"description": "Piscine ou location de vélos : prix avec le tarif affine B, puis le tarif le moins cher (choix) face au tarif linéaire A (erreurs : partie fixe oubliée ou comptée à chaque unité, une seule unité)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une piscine propose deux tarifs. Tarif A : ${{a}}$ € l'entrée. Tarif B : un abonnement de ${{b}}$ €, puis ${{c}}$ € l'entrée.\n\nCombien paie-t-on avec le tarif B pour ${{n}}$ entrées ?\n\n$?$ €\n\nPour ${{n}}$ entrées, quel est le tarif le moins cher ?\n\n```choix\nmelanger: non\n- Le tarif A\n- Le tarif B\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..8"
+				},
+				{
+					"name": "b",
+					"expression": "20|25|30|40"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["a*n != b+c*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*n}}",
+							"message": "Tu as oublié l'abonnement : on l'ajoute au prix des entrées.",
+							"label": "abonnement oublié"
+						},
+						{
+							"answer": "{{eval:(b+c)*n}}",
+							"message": "Tu as compté l'abonnement pour chaque entrée : il se paie une seule fois.",
+							"label": "abonnement à chaque unité"
+						},
+						{
+							"answer": "{{eval:b+c}}",
+							"message": "Tu as compté une seule entrée : multiplie son prix par le nombre d'entrées.",
+							"label": "b + c"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a*n<b+c*n|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tarif B : ${{b}}+{{c}}\\times {{n}}=\\textcolor{{{color:primary.0}}}{{{eval:b+c*n}}}$ €.",
+					"Tarif A : ${{a}}\\times {{n}}={{eval:a*n}}$ €.",
+					"{{if:a*n<b+c*n|${{eval:a*n}}<{{eval:b+c*n}}$ : le tarif A est le moins cher pour ${{n}}$ entrées.|${{eval:b+c*n}}<{{eval:a*n}}$ : le tarif B est le moins cher pour ${{n}}$ entrées.}}"
+				]
+			},
+			"hint": "Calcule le prix avec chaque tarif pour le même nombre d'unités, puis compare."
+		},
+		{
+			"statement": "Un loueur de vélos propose deux tarifs. Tarif A : ${{a}}$ € l'heure. Tarif B : un forfait de ${{b}}$ €, puis ${{c}}$ € l'heure.\n\nCombien paie-t-on avec le tarif B pour ${{n}}$ heures ?\n\n$?$ €\n\nPour ${{n}}$ heures, quel est le tarif le moins cher ?\n\n```choix\nmelanger: non\n- Le tarif A\n- Le tarif B\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "10|12|15"
+				},
+				{
+					"name": "c",
+					"expression": "1..2"
+				},
+				{
+					"name": "n",
+					"expression": "2..10"
+				}
+			],
+			"conditions": ["a*n != b+c*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*n}}",
+							"message": "Tu as oublié le forfait : on l'ajoute au prix des heures.",
+							"label": "forfait oublié"
+						},
+						{
+							"answer": "{{eval:(b+c)*n}}",
+							"message": "Tu as compté le forfait pour chaque heure : il se paie une seule fois.",
+							"label": "forfait à chaque unité"
+						},
+						{
+							"answer": "{{eval:b+c}}",
+							"message": "Tu as compté une seule heure : multiplie son prix par le nombre d'heures.",
+							"label": "b + c"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a*n<b+c*n|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tarif B : ${{b}}+{{c}}\\times {{n}}=\\textcolor{{{color:primary.0}}}{{{eval:b+c*n}}}$ €.",
+					"Tarif A : ${{a}}\\times {{n}}={{eval:a*n}}$ €.",
+					"{{if:a*n<b+c*n|${{eval:a*n}}<{{eval:b+c*n}}$ : le tarif A est le moins cher pour ${{n}}$ heures.|${{eval:b+c*n}}<{{eval:a*n}}$ : le tarif B est le moins cher pour ${{n}}$ heures.}}"
+				]
+			},
+			"hint": "Calcule le prix avec chaque tarif pour le même nombre d'unités, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : n = 8, A moins cher",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "8"
+			},
+			"answers": ["54", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : n = 8, B choisi",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "8"
+			},
+			"answers": ["54", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v0 : n = 12, B moins cher",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "12"
+			},
+			"answers": ["66", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : abonnement oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "8"
+			},
+			"answers": ["24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'abonnement : on l'ajoute au prix des entrées."
+			}
+		},
+		{
+			"description": "v0 : abonnement à chaque entrée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "8"
+			},
+			"answers": ["264", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'abonnement pour chaque entrée : il se paie une seule fois."
+			}
+		},
+		{
+			"description": "v0 : une seule entrée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "30",
+				"c": "3",
+				"n": "8"
+			},
+			"answers": ["33", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule entrée : multiplie son prix par le nombre d'entrées."
+			}
+		},
+		{
+			"description": "v1 : n = 3, A moins cher",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "3"
+			},
+			"answers": ["18", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : n = 6, B moins cher",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "6"
+			},
+			"answers": ["24", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : n = 6, A choisi",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "6"
+			},
+			"answers": ["24", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : forfait oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "3"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le forfait : on l'ajoute au prix des heures."
+			}
+		},
+		{
+			"description": "v1 : forfait à chaque heure",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "3"
+			},
+			"answers": ["42", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le forfait pour chaque heure : il se paie une seule fois."
+			}
+		},
+		{
+			"description": "v1 : une seule heure",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "2",
+				"n": "3"
+			},
+			"answers": ["14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule heure : multiplie son prix par le nombre d'heures."
+			}
+		}
+	]
+}

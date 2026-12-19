@@ -45,7 +45,8 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import {
 	checkLoginRateLimitByIP,
 	checkLoginRateLimitByEmail,
-	checkOAuthRateLimitByIP
+	checkOAuthRateLimitByIP,
+	clearLoginRateLimitByEmail
 } from '#lib/server/rateLimiter.ts';
 import { skipsLoginRateLimit } from '#lib/server/local-login-rate-limit.ts';
 import { validateFormData, loginFormSchema } from '#lib/server/validation/index.ts';
@@ -139,7 +140,12 @@ export const actions = {
 
 		const validation = validateFormData(loginFormSchema, formData);
 		if (!validation.success) {
-			return fail(400, { errors: validation.errors, email: typedIdentifier });
+			// La page n'affiche que `error` : sans lui, un refus passerait sans un mot.
+			return fail(400, {
+				errors: validation.errors,
+				error: Object.values(validation.errors).flat()[0] ?? 'Données invalides',
+				email: typedIdentifier
+			});
 		}
 
 		const { email, password } = validation.data;
@@ -172,13 +178,19 @@ export const actions = {
 			// SECURITY (finding M24): never surface the raw GoTrue message. It returns
 			// "Email not confirmed" only when the account EXISTS but is unverified,
 			// disclosing registered emails (enumeration). Return a fixed generic string.
+			// Le rappel du lien vaut pour TOUT échec (même texte, aucune énumération) : en classe,
+			// des élèves venaient se connecter avant d'avoir cliqué le lien de confirmation.
 			return fail(400, {
-				error: 'Identifiants invalides.',
+				error:
+					"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail.",
 				email: typedIdentifier // Preserve what was typed for convenience
 			});
 		}
 
 		logger.info('Email/password login successful for:', email);
+
+		// Seuls les échecs consécutifs comptent pour la limite par adresse.
+		await clearLoginRateLimitByEmail(email);
 
 		// Success! Cookies are now set.
 		// Redirect to dashboard - the layout will detect the auth change

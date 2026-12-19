@@ -1,0 +1,161 @@
+{
+	"id": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+	"description": "Vrai ou faux : cosinus < 1, tangente pas forcément < 1, adjacent et opposé s'échangent, tangente renversée",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, le cosinus d'un angle aigu est toujours plus petit que $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\cos=\\dfrac{\\text{adjacent}}{\\text{hypoténuse}}$, et l'hypoténuse est le plus long côté : le quotient est plus petit que $1$.",
+					"Il en va de même du sinus."
+				]
+			},
+			"hint": "Compare les longueurs : l'hypoténuse est le plus long côté ; reviens à CAH SOH TOA."
+		},
+		{
+			"statement": "Dans un triangle rectangle, la tangente d'un angle aigu est toujours plus petite que $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\tan=\\dfrac{\\text{opposé}}{\\text{adjacent}}$ : aucun des deux n'est l'hypoténuse, et l'opposé peut être le plus long.",
+					"Par exemple, $\\tan 60^\\circ\\approx1{,}73$."
+				]
+			},
+			"hint": "Compare les longueurs : l'hypoténuse est le plus long côté ; reviens à CAH SOH TOA."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. Le côté adjacent à l'angle $\\widehat{ABC}$ est aussi le côté opposé à l'angle $\\widehat{ACB}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B et l'angle en C marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\nangle(A, C, B)\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le côté adjacent à $\\widehat{ABC}$ est $[AB]$ ; il est en face de l'angle $\\widehat{ACB}$.",
+					"D'un angle aigu à l'autre, adjacent et opposé s'échangent."
+				]
+			},
+			"hint": "Compare les longueurs : l'hypoténuse est le plus long côté ; reviens à CAH SOH TOA."
+		},
+		{
+			"statement": "Dans un triangle rectangle, $\\tan\\widehat{B}=\\dfrac{\\text{côté adjacent}}{\\text{côté opposé}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'inverse : $\\tan\\widehat{B}=\\dfrac{\\text{côté opposé}}{\\text{côté adjacent}}$ (TOA : Tangente = Opposé sur Adjacent).",
+					"Le quotient donné ici est renversé."
+				]
+			},
+			"hint": "Compare les longueurs : l'hypoténuse est le plus long côté ; reviens à CAH SOH TOA."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

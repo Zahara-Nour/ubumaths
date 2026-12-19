@@ -1,0 +1,706 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Choisir la bonne écriture : développer et factoriser",
+		"id": "c2d943de-210c-49bc-9565-bb0b4ef21d4c"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4", "5"],
+	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "aece24e6-8bdc-49d0-ba2a-ab612e2bb7ba",
+			"title": "3e · Réduire une expression · Cours",
+			"series_type": "course",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Réduire une expression",
+			"part_name": "Développer et factoriser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur l'écriture simplifiée d'un produit ou d'une somme",
+					"templateId": "df63e462-502a-4d91-b9a1-2a39e9579e55",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'opposé d'une expression",
+					"templateId": "cd6f36e3-3145-4aae-95cf-a0551d51c111",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c299d831-681e-44e5-9658-5a48e310fe66",
+			"title": "3e · Réduire une expression · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Réduire une expression",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Enlever les parenthèses",
+					"templateId": "c32ebff9-7e10-400e-bc06-c376f6991ea8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer l'opposé d'une expression",
+					"templateId": "843c3186-afc6-4ccd-83f7-beab64d3e420",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire un produit",
+					"templateId": "93a5f7a9-61f2-4553-a529-6f89c37b569c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [18, 19]
+				},
+				{
+					"modele": "Réduire une somme",
+					"templateId": "77b82211-31f1-43c2-a2f4-04a55efb066e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Simplifier un quotient d'expressions littérales",
+					"templateId": "9282919f-5f38-4978-b3a5-cd60025fbf50",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ddd47801-68c5-4ae9-8c60-459609128ab5",
+			"title": "3e · Double distributivité · Cours",
+			"series_type": "course",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Double distributivité",
+			"part_name": "Développer et factoriser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : développer une expression",
+					"templateId": "2c1401ae-7418-4a63-9264-bba3e775083d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la double distributivité",
+					"templateId": "7017fb8b-19b9-4c5a-a449-3dc059d1d5f6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "376ff0d4-7dfc-49d4-930a-8cb713795623",
+			"title": "3e · Double distributivité · Méthodes",
+			"series_type": "methods",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Double distributivité",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les produits à calculer pour développer (a + b)(c + d)",
+					"templateId": "839cc34b-57cc-4bba-9794-79b6025dacd0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un signe moins devant un produit, par quoi commencer",
+					"templateId": "152d379c-a007-455b-99f7-5f76b1059724",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer et réduire, étape par étape",
+					"templateId": "47c6c1b7-b418-46af-b428-a7fc53b388c1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6d93799e-22f4-48c0-9e7d-e888dccab7ed",
+			"title": "3e · Double distributivité · Applications",
+			"series_type": "applications",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Double distributivité",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Développer avec un tableau",
+					"templateId": "62528060-640b-4ca5-90fc-7f5ccebe08d9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer un double produit",
+					"templateId": "1703620c-ceb3-48ec-bc08-de90d54086a1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer et réduire une expression",
+					"templateId": "8c291e87-ce64-48e6-aae6-2405b1e17de2",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f086d76d-0fa4-4fe9-a4f8-f288dcd9a7bd",
+			"title": "3e · Factoriser · Cours",
+			"series_type": "course",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : factoriser une expression",
+					"templateId": "0bac8c02-eb7f-446a-a6a0-004512eccb26",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la factorisation",
+					"templateId": "1708007c-30d5-469b-8084-9c5afbd71e02",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "42c8d4c3-f02e-4af0-9a3f-072b4d8731fa",
+			"title": "3e · Factoriser · Méthodes",
+			"series_type": "methods",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : repérer le facteur commun",
+					"templateId": "c86f2b5e-30aa-46e3-88fa-ce11e2b68e74",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : factoriser par un facteur commun, étape par étape",
+					"templateId": "50b73c29-9542-459c-a655-d039837e6f73",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6a519132-6122-4c4f-8583-a5136502f0da",
+			"title": "3e · Factoriser · Applications",
+			"series_type": "applications",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factoriser avec un facteur commun",
+					"templateId": "dcaabf69-d84c-4498-a0d3-4584d5972cd4",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e934c9e8-ca24-4aaf-a6af-cf801f7c7cb5",
+			"title": "3e · Développer et factoriser · Bilan",
+			"series_type": "review",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": null,
+			"part_name": "Développer et factoriser",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Enlever les parenthèses",
+					"templateId": "c32ebff9-7e10-400e-bc06-c376f6991ea8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire un produit",
+					"templateId": "93a5f7a9-61f2-4553-a529-6f89c37b569c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [18, 19]
+				},
+				{
+					"modele": "Réduire une somme",
+					"templateId": "77b82211-31f1-43c2-a2f4-04a55efb066e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Développer avec un tableau",
+					"templateId": "62528060-640b-4ca5-90fc-7f5ccebe08d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer un double produit",
+					"templateId": "1703620c-ceb3-48ec-bc08-de90d54086a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer et réduire une expression",
+					"templateId": "8c291e87-ce64-48e6-aae6-2405b1e17de2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser avec un facteur commun",
+					"templateId": "dcaabf69-d84c-4498-a0d3-4584d5972cd4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'écriture simplifiée d'un produit ou d'une somme",
+					"templateId": "df63e462-502a-4d91-b9a1-2a39e9579e55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'opposé d'une expression",
+					"templateId": "cd6f36e3-3145-4aae-95cf-a0551d51c111",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier un quotient d'expressions littérales",
+					"templateId": "9282919f-5f38-4978-b3a5-cd60025fbf50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la double distributivité",
+					"templateId": "7017fb8b-19b9-4c5a-a449-3dc059d1d5f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les produits à calculer pour développer (a + b)(c + d)",
+					"templateId": "839cc34b-57cc-4bba-9794-79b6025dacd0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un signe moins devant un produit, par quoi commencer",
+					"templateId": "152d379c-a007-455b-99f7-5f76b1059724",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer et réduire, étape par étape",
+					"templateId": "47c6c1b7-b418-46af-b428-a7fc53b388c1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la factorisation",
+					"templateId": "1708007c-30d5-469b-8084-9c5afbd71e02",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : repérer le facteur commun",
+					"templateId": "c86f2b5e-30aa-46e3-88fa-ce11e2b68e74",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : factoriser par un facteur commun, étape par étape",
+					"templateId": "50b73c29-9542-459c-a655-d039837e6f73",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ea725503-0b95-4b3d-b3e0-51b2051df835",
+			"title": "3e · Développer avec les identités remarquables · Cours",
+			"series_type": "course",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Développer avec les identités remarquables",
+			"part_name": "Identités remarquables",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les trois identités remarquables",
+					"templateId": "e5c75a82-6e6d-46f7-9589-905a84a4f8af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les identités remarquables",
+					"templateId": "9480a395-03c4-4ef4-afe4-93306be51564",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "079cf79e-4269-47d8-a5ac-aebe3d33f949",
+			"title": "3e · Développer avec les identités remarquables · Méthodes",
+			"series_type": "methods",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Développer avec les identités remarquables",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle identité remarquable pour développer",
+					"templateId": "66de03a6-eb4f-4fb4-9de1-e287eb18f17e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "88fa0ced-eccc-41e8-bd25-4906adfc0ba1",
+			"title": "3e · Développer avec les identités remarquables · Applications",
+			"series_type": "applications",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Développer avec les identités remarquables",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Développer (a + b)² et (a − b)²",
+					"templateId": "18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b)(a-b)$",
+					"templateId": "32cf5766-85eb-46c0-8885-4b6a00ee8a97",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b)(a-b)$",
+					"templateId": "a6a6c491-be89-4a81-8a9d-6412c2396f2d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c2f2c21d-6432-4d4f-a7b0-4fe95a517315",
+			"title": "3e · Factoriser avec les identités remarquables · Méthodes",
+			"series_type": "methods",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Factoriser avec les identités remarquables",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle identité remarquable pour factoriser",
+					"templateId": "70b88da1-d65a-4d84-bb99-8c86a62b2a54",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier le double produit avant de factoriser",
+					"templateId": "60720d45-ea02-4399-aaa3-743fa051c542",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4055d384-6a08-46d5-87c4-ad5b6d2205f0",
+			"title": "3e · Factoriser avec les identités remarquables · Applications",
+			"series_type": "applications",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Factoriser avec les identités remarquables",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factoriser $a^2-b^2$",
+					"templateId": "ff9bb2fb-9104-43af-98a8-344df090f716",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser a² + 2ab + b² et a² − 2ab + b²",
+					"templateId": "eef988e6-95ca-4336-8b9c-2ea1afa18054",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a37ddcdf-13a1-479d-ad61-c16f7d54fcae",
+			"title": "3e · Calculer astucieusement · Problèmes",
+			"series_type": "problems",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Calculer astucieusement",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer astucieusement avec une identité remarquable",
+					"templateId": "ea76da91-df3e-400f-939c-172556169e87",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer mentalement avec une identité remarquable",
+					"templateId": "b3f6aaf8-12f5-4c10-a5ac-7d546963a073",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Programmes de calcul équivalents",
+					"templateId": "bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : de combien l'aire d'un carré change-t-elle ?",
+					"templateId": "8def23f0-2a6a-4d23-b444-f5f44f3be26f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'aire d'une allée autour d'une pelouse",
+					"templateId": "b3df9a4b-9cd5-4744-b830-a3553e97ad79",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "692b1590-3590-4b43-b032-bb25c3670b6d",
+			"title": "3e · Identités remarquables · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Identités remarquables",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : factoriser avec l'identité de Sophie Germain",
+					"templateId": "59ab65d6-94d9-4cb7-be78-48c5184262f5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a653c3da-08ad-456a-b309-19d0ea74c84f",
+			"title": "3e · Identités remarquables · Bilan",
+			"series_type": "review",
+			"notion": "identités remarquables",
+			"notion_node_id": "ad32128c-7476-443e-89e3-1a9b301e9e2f",
+			"group_name": null,
+			"part_name": "Identités remarquables",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Développer (a + b)² et (a − b)²",
+					"templateId": "18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b)(a-b)$",
+					"templateId": "32cf5766-85eb-46c0-8885-4b6a00ee8a97",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser $a^2-b^2$",
+					"templateId": "ff9bb2fb-9104-43af-98a8-344df090f716",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser a² + 2ab + b² et a² − 2ab + b²",
+					"templateId": "eef988e6-95ca-4336-8b9c-2ea1afa18054",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement avec une identité remarquable",
+					"templateId": "ea76da91-df3e-400f-939c-172556169e87",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmes de calcul équivalents",
+					"templateId": "bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les identités remarquables",
+					"templateId": "9480a395-03c4-4ef4-afe4-93306be51564",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle identité remarquable pour développer",
+					"templateId": "66de03a6-eb4f-4fb4-9de1-e287eb18f17e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle identité remarquable pour factoriser",
+					"templateId": "70b88da1-d65a-4d84-bb99-8c86a62b2a54",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vérifier le double produit avant de factoriser",
+					"templateId": "60720d45-ea02-4399-aaa3-743fa051c542",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : de combien l'aire d'un carré change-t-elle ?",
+					"templateId": "8def23f0-2a6a-4d23-b444-f5f44f3be26f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'aire d'une allée autour d'une pelouse",
+					"templateId": "b3df9a4b-9cd5-4744-b830-a3553e97ad79",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "70d3262d-ed7e-41a8-89d6-16d059554441",
+			"title": "3e · Variables en programmation · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "variables et affectation",
+			"notion_node_id": "151ff8c9-578e-4031-9ce9-ec65ce077e26",
+			"group_name": null,
+			"part_name": "Variables en programmation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Plusieurs variables",
+					"templateId": "962da675-6cde-45c9-9ba4-56d96a2be9c6",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Plusieurs variables en blocs",
+					"templateId": "dbab36af-697d-4734-ae52-468cca749db2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Deux variables (tortue)",
+					"templateId": "a0b27395-9cd5-4b02-8118-d0c124f68e5d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programme Scratch : la valeur d'une variable comme expression de x",
+					"templateId": "793d322e-3feb-40a3-b409-1a5facfd875f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9122b660-6242-46ec-b363-9b78743e6ed5",
+			"title": "3e · Préparation · Somme ou produit ?",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Somme ou produit ?",
+					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7b529b85-caf7-4869-ba53-74f95032c0e3",
+			"title": "3e · Préparation · Simple distributivité",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Développer",
+					"templateId": "54107079-218f-48dd-8df4-3cb4d1f5a801",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [16, 17]
+				},
+				{
+					"modele": "Développer",
+					"templateId": "32a81f6f-2725-41b0-84e6-3d395728b30a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "d7f2568a-d8c5-44ef-9746-2a1c6e22e8f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "dac2e771-1de1-4379-82fd-0acb5af7d55c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9f960850-af5c-40e7-a858-0da4d56d6455",
+			"title": "3e · Préparation · Réduire une somme",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Réduire une somme",
+					"templateId": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

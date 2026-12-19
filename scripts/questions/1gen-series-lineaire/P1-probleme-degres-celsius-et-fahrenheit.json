@@ -1,0 +1,226 @@
+{
+	"id": "0a331b42-afbc-4137-862b-b5eb58364e50",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Problème : degrés Celsius et Fahrenheit",
+	"description": "Trouver F = 1,8C + 32 à partir de 0 °C = 32 °F et 100 °C = 212 °F, convertir, température égale dans les deux échelles (−40) ; pièges : 32 oublié, 212/100, parenthèses, signe",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La température $F$ en degrés Fahrenheit est une fonction affine de la température $C$ en degrés Celsius : $0~°\\text{C}$ correspond à $32~°\\text{F}$, et $100~°\\text{C}$ à $212~°\\text{F}$.\n\nComplète : $F=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1.8C+32",
+					"expectedErrors": [
+						{
+							"answer": "1.8C",
+							"message": "Tu as oublié les $32$ : à $0~°\\text{C}$, il fait $32~°\\text{F}$.",
+							"label": "32 oublié"
+						},
+						{
+							"answer": "32C+1.8",
+							"message": "Coefficient et ordonnée à l'origine sont échangés : $F=32$ quand $C=0$.",
+							"label": "Échangés"
+						},
+						{
+							"answer": "2.12C+32",
+							"message": "$\\dfrac{212}{100}$ n'est pas le coefficient : on divise l'écart $212-32$ par l'écart $100-0$.",
+							"label": "212/100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient : $\\dfrac{212-32}{100-0}=\\dfrac{180}{100}=1{,}8$.",
+					"Ordonnée à l'origine : $F=32$ pour $C=0$. Donc $\\textcolor{{{color:primary.0}}}{F=1{,}8C+32}$."
+				]
+			},
+			"hint": "Calcule le coefficient avec les deux correspondances, puis lis l'ordonnée à l'origine."
+		},
+		{
+			"statement": "La température $F$ en degrés Fahrenheit se calcule à partir de la température $C$ en degrés Celsius par $F=1{,}8C+32$.\n\nComplète : ${{c}}~°\\text{C}$ correspond à $?~°\\text{F}$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4..7!0"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:9*k+32}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:9*k}}",
+							"message": "Tu as oublié les $32$ : à $0~°\\text{C}$, il fait $32~°\\text{F}$.",
+							"label": "32 oublié"
+						},
+						{
+							"answer": "{{eval:1.8*(c+32)}}",
+							"message": "On multiplie $C$ par $1{,}8$, puis on ajoute $32$ : pas $1{,}8\\times(C+32)$.",
+							"label": "Parenthèses"
+						},
+						{
+							"answer": "{{eval:c+32}}",
+							"message": "On ne passe pas d'une échelle à l'autre en ajoutant $32$ : $C$ est d'abord multiplié.",
+							"label": "32 ajouté seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F=1{,}8\\times ({{c}})+32={{eval:9*k}}+32=\\textcolor{{{color:primary.0}}}{{{eval:9*k+32}}}$."
+				]
+			},
+			"hint": "Remplace $C$ par la température donnée."
+		},
+		{
+			"statement": "La température $F$ en degrés Fahrenheit se calcule à partir de la température $C$ en degrés Celsius par $F=1{,}8C+32$.\n\nComplète : les deux échelles donnent le même nombre pour $?~°\\text{C}$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-40",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "40",
+							"message": "Vérifie le signe : $1{,}8C+32=C$ donne $0{,}8C=-32$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "-17.8",
+							"message": "Les deux températures sont égales : l'équation est $1{,}8C+32=C$, pas $1{,}8C+32=0$.",
+							"label": "= 0"
+						},
+						{
+							"answer": "11.4",
+							"message": "$1{,}8C+32=C$ donne $0{,}8C=-32$ : on enlève $C$, on ne l'ajoute pas.",
+							"label": "2,8C"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $C$ tel que $1{,}8C+32=C$, soit $0{,}8C=-32$.",
+					"$C=\\dfrac{-32}{0{,}8}=\\textcolor{{{color:primary.0}}}{-40}$ : $-40~°\\text{C}$ et $-40~°\\text{F}$."
+				]
+			},
+			"hint": "Écris l'équation $F=C$, avec $F=1{,}8C+32$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1.8C+32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 32 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1.8C"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les $32$ : à $0~°\\text{C}$, il fait $32~°\\text{F}$."
+			}
+		},
+		{
+			"description": "Erreur : 212/100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2.12C+32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{212}{100}$ n'est pas le coefficient : on divise l'écart $212 - 32$ par l'écart $100 - 0$."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"c": "20"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"c": "20"
+			},
+			"answers": ["93.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie $C$ par $1{,}8$, puis on ajoute $32$ : pas $1{,}8\\times(C+32)$."
+			}
+		},
+		{
+			"description": "Erreur : 32 ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"c": "20"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne passe pas d'une échelle à l'autre en ajoutant $32$ : $C$ est d'abord multiplié."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $1{,}8C+32=C$ donne $0{,}8C=-32$."
+			}
+		},
+		{
+			"description": "Erreur : = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-17.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux températures sont égales : l'équation est $1{,}8C+32=C$, pas $1{,}8C+32=0$."
+			}
+		}
+	]
+}

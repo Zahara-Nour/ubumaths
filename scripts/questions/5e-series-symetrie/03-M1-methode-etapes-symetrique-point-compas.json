@@ -1,0 +1,61 @@
+{
+	"id": "ac42642f-9fa1-4037-a06a-2c2cf8a7c0f4",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-054"
+	},
+	"title": "Méthode : les étapes pour construire le symétrique d'un point par rapport à un point",
+	"description": "Étapes à ranger : droite (AO), cercle de centre O passant par A, second point d'intersection",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire le symétrique $A'$ du point $A$ par rapport au point $O$, avec la règle et le compas, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la droite $(AO)$.\n- Tracer le cercle de centre $O$ qui passe par $A$.\n- Placer $A'$ à l'autre point d'intersection du cercle et de la droite, de l'autre côté de $O$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$A'$ est sur la droite $(AO)$ : on la trace d'abord.",
+					"$OA' = OA$ : le cercle de centre $O$ qui passe par $A$ reporte cette longueur.",
+					"Le cercle coupe la droite en $A$ et en un autre point : c'est $A'$."
+				]
+			},
+			"hint": "Sur quelle droite se trouve $A'$ ? À quelle distance de $O$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

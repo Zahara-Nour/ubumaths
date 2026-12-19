@@ -1,0 +1,113 @@
+{
+	"id": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-042"
+	},
+	"title": "Méthode : résoudre graphiquement avec une fonction linéaire",
+	"description": "Résoudre graphiquement sans lire : f(x) = 6, trois étapes à ranger ; f(x) ⩽ 6, quoi lire (pièges : au-dessus, ordonnées, intersection seule)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ représente une fonction linéaire $f$. Pour résoudre graphiquement l'équation $f(x)=6$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer $6$ sur l'axe des ordonnées\n- Tracer l'horizontale qui passe par ce point, jusqu'à la droite $\\mathcal{D}$\n- Lire l'abscisse du point d'intersection : c'est la solution\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Résoudre $f(x)=6$, c'est chercher les nombres $x$ dont l'image est $6$.",
+					"On part de $6$ sur l'axe des **ordonnées**, on va horizontalement jusqu'à la droite, et on lit l'**abscisse** du point."
+				]
+			},
+			"hint": "Les nombres $x$ se lisent sur l'axe des abscisses, les images $f(x)$ sur l'axe des ordonnées."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ représente une fonction linéaire $f$. Pour résoudre graphiquement l'inéquation $f(x)\\leqslant 6$, que faut-il lire ?\n\n```choix\n- Les abscisses des points de $\\mathcal{D}$ situés sous la droite horizontale $y=6$ ou sur elle\n- Les abscisses des points de $\\mathcal{D}$ situés au-dessus de la droite horizontale $y=6$\n- Les ordonnées des points de $\\mathcal{D}$ situés sous la droite horizontale $y=6$\n- Seulement l'abscisse du point où $\\mathcal{D}$ coupe la droite horizontale $y=6$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les nombres $x$ dont l'image $f(x)$ est inférieure ou égale à $6$.",
+					"Ce sont les abscisses des points de $\\mathcal{D}$ situés sous l'horizontale $y=6$, ou sur elle (« $\\leqslant$ » : le point d'intersection compte)."
+				]
+			},
+			"hint": "Les nombres $x$ se lisent sur l'axe des abscisses, les images $f(x)$ sur l'axe des ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "sous l'horizontale, abscisses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection seule",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

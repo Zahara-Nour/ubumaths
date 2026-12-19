@@ -76,6 +76,10 @@ TYPES_PROD="${DEPLOY_PROD_TYPES_PROD:-pnpm exec tsx scripts/db-types/prod.ts --c
 SITE="${DEPLOY_PROD_SITE:-https://www.chiph.re}"
 # Les pages du plan du site, une par une (le contrôle quotidien de production-health.yml).
 SANTE="${DEPLOY_PROD_SANTE:-pnpm exec tsx scripts/check-production-health.ts}"
+# Les jobs de la CI de la version qui tournent depuis plus de 3 fois leur durée de
+# référence (« <job>\t<message> » par ligne). Le 2026-12-11, un Lint de 34 min n'a
+# été vu qu'en lisant la CI à la main (chantier lint-version).
+JOBS_LENTS="${DEPLOY_PROD_JOBS_LENTS:-pnpm exec tsx scripts/durees/jobs-lents.ts}"
 # Construction de Vercel puis bascule du domaine : 20 min au plus.
 ATTENTE_SITE_MAX="${DEPLOY_PROD_ATTENTE_SITE_MAX:-1200}"
 USAGE="Usage : pnpm deploy:prod [--essai] [--relancer-ci] [--migration-apres <horodatage>]… [--sans-controle-types] | --verifier"
@@ -271,6 +275,23 @@ etat_ci() {
 # Le run de quality.yml d'un commit (vide s'il n'y en a pas).
 run_de() {
 	gh run list --workflow quality.yml --commit "$1" --json databaseId --jq '.[0].databaseId // empty'
+}
+
+# Signale, une seule fois chacun, les jobs du run de ce commit qui tournent
+# anormalement longtemps. N'arrête rien : run ou outil illisible → rien.
+# Noms déjà signalés, chacun entre deux sauts de ligne.
+jobs_signales=$'\n'
+signaler_jobs_lents() {
+	local run lignes nom message
+	run="$(run_de "$1" 2>/dev/null)" || return 0
+	[ -n "$run" ] || return 0
+	lignes="$($JOBS_LENTS "$run" 2>/dev/null)" || return 0
+	while IFS=$'\t' read -r nom message; do
+		[ -n "$nom" ] || continue
+		case "$jobs_signales" in *$'\n'"$nom"$'\n'*) continue ;; esac
+		jobs_signales="$jobs_signales$nom"$'\n'
+		echo "$message"
+	done <<<"$lignes"
 }
 
 # Vrai si TOUS les jobs rouges du run de ce commit — « CI Summary » mis à part,
@@ -520,6 +541,7 @@ while :; do
 		if relancer "$version" "$etat"; then
 			attendu=0
 			debut_ci=""
+			jobs_signales=$'\n'
 			continue
 		fi
 		arreter "⛔ « $CHECK » = $etat sur la version $(decrire "$version")." "Rien n'est mis en prod. Lire la CI de la version, corriger par une PR, merger, puis relancer pnpm deploy:prod. $CONSEIL"
@@ -528,6 +550,7 @@ while :; do
 	[ "$attendu" -lt "$ATTENTE_MAX" ] ||
 		arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "Relancer pnpm deploy:prod plus tard : la version existe, seule la mise en prod reste."
 	echo "⏳ CI de la version : ${etat}… (${attendu} s)"
+	signaler_jobs_lents "$version"
 	sleep "$PAUSE"
 	attendu=$((attendu + PAUSE))
 done

@@ -1,0 +1,157 @@
+{
+	"id": "88d8eb70-3083-4010-bafc-e494a1cf5b9b",
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-552"
+	},
+	"title": "Cours : vrai ou faux sur les positions relatives dans l'espace",
+	"description": "Vrai ou faux : droites sans point commun, droite et plan sans point commun, plans sécants, droites parallèles à un même plan",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux droites de l'espace qui n'ont aucun point commun sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube, $(AB)$ et $(CG)$ n'ont aucun point commun, mais elles ne sont pas parallèles : elles sont **non coplanaires**."
+				]
+			},
+			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
+		},
+		{
+			"statement": "Une droite et un plan qui n'ont aucun point commun sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une droite et un plan sont sécants (un point commun) ou parallèles. Sans point commun, la droite est strictement parallèle au plan."
+				]
+			},
+			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
+		},
+		{
+			"statement": "Deux plans distincts qui ne sont pas parallèles se coupent selon une droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux plans sont parallèles ou sécants ; deux plans sécants se coupent selon une **droite**, jamais en un seul point."
+				]
+			},
+			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
+		},
+		{
+			"statement": "Deux droites parallèles à un même plan sont parallèles entre elles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube, $(EF)$ et $(EH)$ sont parallèles au plan $(ABC)$, mais elles sont sécantes en $E$."
+				]
+			},
+			"hint": "Imagine la situation sur un cube : arêtes, faces, diagonales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

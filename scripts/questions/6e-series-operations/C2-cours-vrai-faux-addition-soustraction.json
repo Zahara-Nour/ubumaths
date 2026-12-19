@@ -1,0 +1,152 @@
+{
+	"id": "a8565b30-2fa4-46ee-aa8a-93a639c7c159",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	},
+	"title": "Cours : vrai ou faux sur l'addition et la soustraction de décimaux",
+	"description": "Vrai ou faux : virgules alignées (pas les derniers chiffres), un entier écrit avec une virgule, parties additionnées à part (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour poser l'addition $12.7+3.85$, on aligne les derniers chiffres des deux nombres.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On aligne les **virgules** : le $7$ (dixièmes) de $12.7$ se place sous le $8$ (dixièmes) de $3.85$, pas sous le $5$ (centièmes).",
+					"$12.70+3.85=\\textcolor{{{color:primary.0}}}{16.55}$."
+				]
+			},
+			"hint": "Pense au rang de chaque chiffre : unités sous unités, dixièmes sous dixièmes."
+		},
+		{
+			"statement": "Pour calculer $15-3.6$, on peut écrire $15$ sous la forme $15.0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$15$, c'est $15$ unités et $0$ dixième : $15=15.0$. On pose alors $15.0-3.6=\\textcolor{{{color:primary.0}}}{11.4}$."
+				]
+			},
+			"hint": "Pense au rang de chaque chiffre : unités sous unités, dixièmes sous dixièmes."
+		},
+		{
+			"statement": "${{a}}.{{b}}+{{c}}.{{d}}={{eval:a+c}}.{{eval:b+d}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b+d>=11"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On n'additionne pas les parties entières et les parties décimales à part : ${{b}}$ dixièmes et ${{d}}$ dixièmes font ${{eval:b+d}}$ dixièmes, soit $1$ unité et ${{eval:b+d-10}}$ dixièmes.",
+					"${{a}}.{{b}}+{{c}}.{{d}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b+10*c+d)/10;d}}}$."
+				]
+			},
+			"hint": "Pense au rang de chaque chiffre : unités sous unités, dixièmes sous dixièmes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"d": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "2",
+				"d": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

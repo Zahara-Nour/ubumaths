@@ -1,0 +1,123 @@
+{
+	"id": "fdedc4a6-3ff5-4f3e-9243-819b618e0b89",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques",
+		"point": "TCOMP-208"
+	},
+	"title": "Cours : vrai ou faux sur une suite arithmético-géométrique",
+	"description": "Question de cours : limite indépendante de u₀, solution constante, suite auxiliaire géométrique",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les suites qui vérifient $u_{n+1}=0{,}5u_n+3$ pour tout $n$ ont une limite qui dépend de leur premier terme $u_0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $u_n=(u_0-6)\\times0{,}5^n+6$ et $0{,}5^n$ tend vers $0$ : toutes tendent vers $6$, quel que soit $u_0$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $\\ell$ tel que $\\ell=0{,}5\\ell+3$."
+		},
+		{
+			"statement": "La suite définie par $u_0=6$ et $u_{n+1}=0{,}5u_n+3$ est constante.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $0{,}5\\times6+3=6$ ; $6$ est la solution constante, donc tous les termes valent $6$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $\\ell$ tel que $\\ell=0{,}5\\ell+3$."
+		},
+		{
+			"statement": "Si $u_{n+1}=0{,}5u_n+3$ pour tout $n$, la suite $v_n=u_n-6$ est arithmétique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $v_{n+1}=u_{n+1}-6=0{,}5u_n-3=0{,}5(u_n-6)=0{,}5v_n$ : $(v_n)$ est **géométrique** de raison $0{,}5$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $\\ell$ tel que $\\ell=0{,}5\\ell+3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,487 @@
+{
+	"id": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+	"title": "Cardinal d'une réunion",
+	"description": "Card(A ∪ B) = Card A + Card B − Card(A ∩ B), en contexte (activités, langues) ou avec Card(·)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux effectifs : les élèves qui font les deux sont comptés deux fois. Retire-les une fois.",
+							"label": "Intersection comptée deux fois"
+						},
+						{
+							"answer": "{{eval:a+b-2*c}}",
+							"message": "Tu as retiré deux fois les élèves qui font les deux : ils ont été comptés deux fois, on ne les retire qu'une fois.",
+							"label": "Intersection retirée deux fois"
+						},
+						{
+							"answer": "{{if:(ga+gb-c)!=0|{{c}}|{{eval:a+b-c}}}}",
+							"message": "Tu as compté les élèves qui font les deux activités : « au moins une » compte aussi ceux qui n'en font qu'une.",
+							"label": "Les deux au lieu d'au moins une"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{z}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-a-b}}",
+							"message": "Tu as retiré les deux effectifs : les élèves qui font les deux ont été retirés deux fois. Pars du nombre d'élèves qui pratiquent au moins une activité.",
+							"label": "Intersection retirée deux fois"
+						},
+						{
+							"answer": "{{eval:n-c}}",
+							"message": "Tu as retiré seulement les élèves qui font les deux : retire tous ceux qui pratiquent au moins une activité.",
+							"label": "Seule l'intersection retirée"
+						},
+						{
+							"answer": "{{if:(z-c)!=0|{{eval:a+b-c}}|{{z}}}}",
+							"message": "C'est le nombre d'élèves qui pratiquent au moins une activité : ceux qui n'en pratiquent aucune sont les autres élèves de la classe.",
+							"label": "Au moins une au lieu d'aucune"
+						}
+					]
+				}
+			],
+			"statement": "Dans une classe de ${{n}}$ élèves, ${{a}}$ font du sport en club, ${{b}}$ font de la musique et ${{c}}$ font les deux.\n\nNombre d'élèves qui pratiquent au moins une des deux activités : $?$\n\nNombre d'élèves qui ne pratiquent aucune des deux activités : $?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				},
+				{
+					"name": "z",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a+b-c+z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $S$ l'ensemble des élèves qui font du sport et $M$ celui des élèves qui font de la musique. Les ${{c}}$ élèves qui font les deux sont comptés **deux fois** dans ${{a}}+{{b}}$ : on les retire une fois.",
+					"$\\mathrm{Card}(S\\cup M)=\\mathrm{Card}(S)+\\mathrm{Card}(M)-\\mathrm{Card}(S\\cap M)={{a}}+{{b}}-{{c}}=\\textcolor{{{color:primary.0}}}{ {{eval:a+b-c}} }$ élèves pratiquent au moins une activité.",
+					"Les autres ne pratiquent aucune des deux : ${{n}}-{{eval:a+b-c}}=\\textcolor{{{color:primary.0}}}{ {{z}} }$ élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(gb-c)!=0|{{gb}}|{{c}}}}",
+							"message": "Tu as calculé le nombre d'élèves qui apprennent au moins une langue moins $\\mathrm{Card}(A)$ : c'est le nombre d'éléments de $B$ qui ne sont pas dans $A$.",
+							"label": "Réunion moins A"
+						},
+						{
+							"answer": "{{if:(ga-c)*(ga-gb)!=0|{{ga}}|{{c}}}}",
+							"message": "Tu as calculé le nombre d'élèves qui apprennent au moins une langue moins $\\mathrm{Card}(B)$ : c'est le nombre d'éléments de $A$ qui ne sont pas dans $B$.",
+							"label": "Réunion moins B"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux cardinaux : retire ensuite le nombre d'élèves qui apprennent au moins une langue, car les éléments communs y sont comptés une seule fois.",
+							"label": "Somme des cardinaux"
+						}
+					]
+				}
+			],
+			"statement": "Dans un lycée, on interroge ${{n}}$ élèves : ${{a}}$ apprennent l'espagnol, ${{b}}$ apprennent l'allemand, et ${{z}}$ n'apprennent aucune de ces deux langues.\n\nCombien d'élèves interrogés apprennent les deux langues ? $?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				},
+				{
+					"name": "z",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a+b-c+z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $E$ l'ensemble des élèves qui apprennent l'espagnol et $D$ celui des élèves qui apprennent l'allemand. Les élèves qui apprennent au moins une des deux langues sont ${{n}}-{{z}}={{eval:n-z}}$ : $\\mathrm{Card}(E\\cup D)={{eval:n-z}}$.",
+					"D'après $\\mathrm{Card}(E\\cup D)=\\mathrm{Card}(E)+\\mathrm{Card}(D)-\\mathrm{Card}(E\\cap D)$ : $\\mathrm{Card}(E\\cap D)={{a}}+{{b}}-{{eval:n-z}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$ élèves apprennent les deux langues."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(gb-c)!=0|{{gb}}|{{c}}}}",
+							"message": "Tu as calculé $\\mathrm{Card}(A\\cup B)$ moins $\\mathrm{Card}(A)$ : c'est le nombre d'éléments de $B$ qui ne sont pas dans $A$.",
+							"label": "Réunion moins A"
+						},
+						{
+							"answer": "{{if:(ga-c)*(ga-gb)!=0|{{ga}}|{{c}}}}",
+							"message": "Tu as calculé $\\mathrm{Card}(A\\cup B)$ moins $\\mathrm{Card}(B)$ : c'est le nombre d'éléments de $A$ qui ne sont pas dans $B$.",
+							"label": "Réunion moins B"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux cardinaux : retire ensuite $\\mathrm{Card}(A\\cup B)$, car les éléments communs y sont comptés une seule fois.",
+							"label": "Somme des cardinaux"
+						}
+					]
+				}
+			],
+			"statement": "$A$ et $B$ sont deux ensembles finis tels que $\\mathrm{Card}(A)={{a}}$, $\\mathrm{Card}(B)={{b}}$ et $\\mathrm{Card}(A\\cup B)={{eval:a+b-c}}$.\n\nCalcule :\n\n$\\mathrm{Card}(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise $\\mathrm{Card}(A\\cup B)=\\mathrm{Card}(A)+\\mathrm{Card}(B)-\\mathrm{Card}(A\\cap B)$.",
+					"Donc $\\mathrm{Card}(A\\cap B)=\\mathrm{Card}(A)+\\mathrm{Card}(B)-\\mathrm{Card}(A\\cup B)={{a}}+{{b}}-{{eval:a+b-c}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["16", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : 16 et 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["21", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : a + b sans retirer les deux (21)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16", "-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : aucune = n − a − b, intersection non rajoutée (−2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v1 : 5 élèves",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v1 : a + b − n (2), oubli des « aucune »",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v2 : Card(A∩B) = 5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v2 : Card(A∪B) − Card(A) (4)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Intersection comptée deux fois (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux effectifs : les élèves qui font les deux sont comptés deux fois. Retire-les une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection retirée deux fois (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois les élèves qui font les deux : ils ont été comptés deux fois, on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les deux au lieu d'au moins une (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les élèves qui font les deux activités : « au moins une » compte aussi ceux qui n'en font qu'une."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection retirée deux fois (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["7", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les deux effectifs : les élèves qui font les deux ont été retirés deux fois. Pars du nombre d'élèves qui pratiquent au moins une activité."
+			}
+		},
+		{
+			"description": "Erreur prévue : Seule l'intersection retirée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["7", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré seulement les élèves qui font les deux : retire tous ceux qui pratiquent au moins une activité."
+			}
+		},
+		{
+			"description": "Erreur prévue : Au moins une au lieu d'aucune (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'élèves qui pratiquent au moins une activité : ceux qui n'en pratiquent aucune sont les autres élèves de la classe."
+			}
+		},
+		{
+			"description": "Erreur prévue : Réunion moins A",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le nombre d'élèves qui apprennent au moins une langue moins $\\mathrm{Card}(A)$ : c'est le nombre d'éléments de $B$ qui ne sont pas dans $A$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Réunion moins B",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le nombre d'élèves qui apprennent au moins une langue moins $\\mathrm{Card}(B)$ : c'est le nombre d'éléments de $A$ qui ne sont pas dans $B$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Somme des cardinaux",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"z": "1",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cardinaux : retire ensuite le nombre d'élèves qui apprennent au moins une langue, car les éléments communs y sont comptés une seule fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Réunion moins A",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"ga": "3",
+				"gb": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\mathrm{Card}(A\\cup B)$ moins $\\mathrm{Card}(A)$ : c'est le nombre d'éléments de $B$ qui ne sont pas dans $A$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Réunion moins B",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\mathrm{Card}(A\\cup B)$ moins $\\mathrm{Card}(B)$ : c'est le nombre d'éléments de $A$ qui ne sont pas dans $B$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Somme des cardinaux",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"ga": "3",
+				"gb": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux cardinaux : retire ensuite $\\mathrm{Card}(A\\cup B)$, car les éléments communs y sont comptés une seule fois."
+			}
+		}
+	]
+}

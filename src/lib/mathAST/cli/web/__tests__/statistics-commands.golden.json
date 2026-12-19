@@ -2,50 +2,50 @@
 	{
 		"command": ".stats 12, 15, 9",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2.45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)",
-		"typedOutput": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2,45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)",
+		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nMode : aucune valeur ne revient\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2.45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)\nCoefficient de variation ≈ 20.41 % (σ / moyenne)",
+		"typedOutput": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nMode : aucune valeur ne revient\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2,45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)\nCoefficient de variation ≈ 20,41 % (σ / moyenne)",
 		"latex": null
 	},
 	{
 		"command": ".stats 42",
 		"success": true,
-		"output": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)",
-		"typedOutput": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)",
+		"output": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nMode : aucune valeur ne revient\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nCoefficient de variation = 0 % (σ / moyenne)",
+		"typedOutput": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nMode : aucune valeur ne revient\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nCoefficient de variation = 0 % (σ / moyenne)",
 		"latex": null
 	},
 	{
 		"command": ".stats 1.5, 2.5, 3.5, 10",
 		"success": true,
-		"output": "Effectif : 4\nMoyenne ≈ 4.38\nMédiane = 3\nQ1 = 1.5\nQ3 = 3.5\nÉcart interquartile = 2\nD1 = 1.5\nD9 = 10\nMinimum = 1.5\nMaximum = 10\nÉtendue = 8.5\nVariance ≈ 11.05\nÉcart type σ ≈ 3.32 (division par n)\nÉcart type d’échantillon s ≈ 3.84 (division par n − 1)",
-		"typedOutput": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nQ1 = 1,5\nQ3 = 3,5\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type σ ≈ 3,32 (division par n)\nÉcart type d’échantillon s ≈ 3,84 (division par n − 1)",
+		"output": "Effectif : 4\nMoyenne ≈ 4.38\nMédiane = 3\nMode : aucune valeur ne revient\nQ1 = 1.5\nQ3 = 3.5\n(méthode des deux moitiés, celle de certaines calculatrices : Q1 = 2 ; Q3 = 6.75)\nÉcart interquartile = 2\nD1 = 1.5\nD9 = 10\nMinimum = 1.5\nMaximum = 10\nÉtendue = 8.5\nVariance ≈ 11.05\nÉcart type σ ≈ 3.32 (division par n)\nÉcart type d’échantillon s ≈ 3.84 (division par n − 1)\nCoefficient de variation ≈ 75.97 % (σ / moyenne)",
+		"typedOutput": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nMode : aucune valeur ne revient\nQ1 = 1,5\nQ3 = 3,5\n(méthode des deux moitiés, celle de certaines calculatrices : Q1 = 2 ; Q3 = 6,75)\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type σ ≈ 3,32 (division par n)\nÉcart type d’échantillon s ≈ 3,84 (division par n − 1)\nCoefficient de variation ≈ 75,97 % (σ / moyenne)",
 		"latex": null
 	},
 	{
 		"command": ".stats 0.1, 0.1, 0.1",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 0.1\nMédiane = 0.1\nQ1 = 0.1\nQ3 = 0.1\nÉcart interquartile = 0\nD1 = 0.1\nD9 = 0.1\nMinimum = 0.1\nMaximum = 0.1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)",
-		"typedOutput": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)",
+		"output": "Effectif : 3\nMoyenne = 0.1\nMédiane = 0.1\nMode : 0.1 (3 fois)\nQ1 = 0.1\nQ3 = 0.1\nÉcart interquartile = 0\nD1 = 0.1\nD9 = 0.1\nMinimum = 0.1\nMaximum = 0.1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)\nCoefficient de variation = 0 % (σ / moyenne)",
+		"typedOutput": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nMode : 0,1 (3 fois)\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)\nCoefficient de variation = 0 % (σ / moyenne)",
 		"latex": null
 	},
 	{
 		"command": ".linreg 1,2,3,4,5 : 1,3,2,4,5",
 		"success": true,
-		"output": "Ajustement affine (n = 5) :\n  y = 0.9x + 0.3\n  Coefficient directeur a = 0.9\n  Ordonnée à l’origine b = 0.3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0.9",
-		"typedOutput": "Ajustement affine (n = 5) :\n  y = 0,9x + 0,3\n  Coefficient directeur a = 0,9\n  Ordonnée à l’origine b = 0,3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0,9",
+		"output": "Ajustement affine (n = 5) :\n  y = 0.9x + 0.3\n  Coefficient directeur a = 0.9\n  Ordonnée à l’origine b = 0.3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0.9\n  Covariance cov(x ; y) = 1.8 (division par n)",
+		"typedOutput": "Ajustement affine (n = 5) :\n  y = 0,9x + 0,3\n  Coefficient directeur a = 0,9\n  Ordonnée à l’origine b = 0,3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0,9\n  Covariance cov(x ; y) = 1,8 (division par n)",
 		"latex": "y = 0.9x + 0.3"
 	},
 	{
 		"command": ".linreg 0,1,2 : 1,3,5",
 		"success": true,
-		"output": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1",
-		"typedOutput": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1",
+		"output": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1\n  Covariance cov(x ; y) ≈ 1.333 (division par n)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1\n  Covariance cov(x ; y) ≈ 1,333 (division par n)",
 		"latex": "y = 2x + 1"
 	},
 	{
 		"command": ".linreg 1,2,3 : 6,4,2",
 		"success": true,
-		"output": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1",
-		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1",
+		"output": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Covariance cov(x ; y) ≈ −1.333 (division par n)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Covariance cov(x ; y) ≈ −1,333 (division par n)",
 		"latex": "y = -2x + 8"
 	},
 	{
@@ -65,8 +65,8 @@
 	{
 		"command": ".stats 1.5 ; 2.5 ; 10000.25",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 3334.75\nMédiane = 2.5\nQ1 = 1.5\nQ3 = 10000.25\nÉcart interquartile = 9998.75\nD1 = 1.5\nD9 = 10000.25\nMinimum = 1.5\nMaximum = 10000.25\nÉtendue = 9998.75\nVariance = 22214445.29\nÉcart type σ ≈ 4713.22 (division par n)\nÉcart type d’échantillon s ≈ 5772.49 (division par n − 1)",
-		"typedOutput": "Effectif : 3\nMoyenne = 3334,75\nMédiane = 2,5\nQ1 = 1,5\nQ3 = 10000,25\nÉcart interquartile = 9998,75\nD1 = 1,5\nD9 = 10000,25\nMinimum = 1,5\nMaximum = 10000,25\nÉtendue = 9998,75\nVariance = 22214445,29\nÉcart type σ ≈ 4713,22 (division par n)\nÉcart type d’échantillon s ≈ 5772,49 (division par n − 1)",
+		"output": "Effectif : 3\nMoyenne = 3334.75\nMédiane = 2.5\nMode : aucune valeur ne revient\nQ1 = 1.5\nQ3 = 10000.25\nÉcart interquartile = 9998.75\nD1 = 1.5\nD9 = 10000.25\nMinimum = 1.5\nMaximum = 10000.25\nÉtendue = 9998.75\nVariance = 22214445.29\nÉcart type σ ≈ 4713.22 (division par n)\nÉcart type d’échantillon s ≈ 5772.49 (division par n − 1)\nCoefficient de variation ≈ 141.34 % (σ / moyenne)",
+		"typedOutput": "Effectif : 3\nMoyenne = 3334,75\nMédiane = 2,5\nMode : aucune valeur ne revient\nQ1 = 1,5\nQ3 = 10000,25\nÉcart interquartile = 9998,75\nD1 = 1,5\nD9 = 10000,25\nMinimum = 1,5\nMaximum = 10000,25\nÉtendue = 9998,75\nVariance = 22214445,29\nÉcart type σ ≈ 4713,22 (division par n)\nÉcart type d’échantillon s ≈ 5772,49 (division par n − 1)\nCoefficient de variation ≈ 141,34 % (σ / moyenne)",
 		"latex": null
 	},
 	{
@@ -79,22 +79,22 @@
 	{
 		"command": ".stats -0.5 ; -1.25",
 		"success": true,
-		"output": "Effectif : 2\nMoyenne ≈ −0.88\nMédiane ≈ −0.88\nQ1 = −1.25\nQ3 = −0.5\nÉcart interquartile = 0.75\nD1 = −1.25\nD9 = −0.5\nMinimum = −1.25\nMaximum = −0.5\nÉtendue = 0.75\nVariance ≈ 0.14\nÉcart type σ ≈ 0.38 (division par n)\nÉcart type d’échantillon s ≈ 0.53 (division par n − 1)",
-		"typedOutput": "Effectif : 2\nMoyenne ≈ −0,88\nMédiane ≈ −0,88\nQ1 = −1,25\nQ3 = −0,5\nÉcart interquartile = 0,75\nD1 = −1,25\nD9 = −0,5\nMinimum = −1,25\nMaximum = −0,5\nÉtendue = 0,75\nVariance ≈ 0,14\nÉcart type σ ≈ 0,38 (division par n)\nÉcart type d’échantillon s ≈ 0,53 (division par n − 1)",
+		"output": "Effectif : 2\nMoyenne ≈ −0.88\nMédiane ≈ −0.88\nMode : aucune valeur ne revient\nQ1 = −1.25\nQ3 = −0.5\nÉcart interquartile = 0.75\nD1 = −1.25\nD9 = −0.5\nMinimum = −1.25\nMaximum = −0.5\nÉtendue = 0.75\nVariance ≈ 0.14\nÉcart type σ ≈ 0.38 (division par n)\nÉcart type d’échantillon s ≈ 0.53 (division par n − 1)",
+		"typedOutput": "Effectif : 2\nMoyenne ≈ −0,88\nMédiane ≈ −0,88\nMode : aucune valeur ne revient\nQ1 = −1,25\nQ3 = −0,5\nÉcart interquartile = 0,75\nD1 = −1,25\nD9 = −0,5\nMinimum = −1,25\nMaximum = −0,5\nÉtendue = 0,75\nVariance ≈ 0,14\nÉcart type σ ≈ 0,38 (division par n)\nÉcart type d’échantillon s ≈ 0,53 (division par n − 1)",
 		"latex": null
 	},
 	{
 		"command": ".linreg 1 ; 2 ; 3 : 2.1 ; 3.9 ; 6 en x = 4.5",
 		"success": true,
-		"output": "Ajustement affine (n = 3) :\n  y = 1.95x + 0.1\n  Coefficient directeur a = 1.95\n  Ordonnée à l’origine b = 0.1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0.999\n  Pour x = 4.5 : y = 8.875 (extrapolation)",
-		"typedOutput": "Ajustement affine (n = 3) :\n  y = 1,95x + 0,1\n  Coefficient directeur a = 1,95\n  Ordonnée à l’origine b = 0,1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0,999\n  Pour x = 4,5 : y = 8,875 (extrapolation)",
+		"output": "Ajustement affine (n = 3) :\n  y = 1.95x + 0.1\n  Coefficient directeur a = 1.95\n  Ordonnée à l’origine b = 0.1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0.999\n  Covariance cov(x ; y) = 1.3 (division par n)\n  Pour x = 4.5 : y = 8.875 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 1,95x + 0,1\n  Coefficient directeur a = 1,95\n  Ordonnée à l’origine b = 0,1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0,999\n  Covariance cov(x ; y) = 1,3 (division par n)\n  Pour x = 4,5 : y = 8,875 (extrapolation)",
 		"latex": "y = 1.95x + 0.1"
 	},
 	{
 		"command": ".linreg 1000 ; 2000 ; 3000 : 21000.5 ; 39000 ; 60000 en x = 12000",
 		"success": true,
-		"output": "Ajustement affine (n = 3) :\n  y = 19.500x + 1000.667\n  Coefficient directeur a ≈ 19.500\n  Ordonnée à l’origine b ≈ 1000.667\n  Point moyen : G(2000 ; 40 000.167)\n  Coefficient de corrélation : r ≈ 0.999\n  Pour x = 12 000 : y ≈ 234 997.667 (extrapolation)",
-		"typedOutput": "Ajustement affine (n = 3) :\n  y = 19,500x + 1000,667\n  Coefficient directeur a ≈ 19,500\n  Ordonnée à l’origine b ≈ 1000,667\n  Point moyen : G(2000 ; 40 000,167)\n  Coefficient de corrélation : r ≈ 0,999\n  Pour x = 12 000 : y ≈ 234 997,667 (extrapolation)",
+		"output": "Ajustement affine (n = 3) :\n  y = 19.500x + 1000.667\n  Coefficient directeur a ≈ 19.500\n  Ordonnée à l’origine b ≈ 1000.667\n  Point moyen : G(2000 ; 40 000.167)\n  Coefficient de corrélation : r ≈ 0.999\n  Covariance cov(x ; y) ≈ 12 999 833.333 (division par n)\n  Pour x = 12 000 : y ≈ 234 997.667 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 19,500x + 1000,667\n  Coefficient directeur a ≈ 19,500\n  Ordonnée à l’origine b ≈ 1000,667\n  Point moyen : G(2000 ; 40 000,167)\n  Coefficient de corrélation : r ≈ 0,999\n  Covariance cov(x ; y) ≈ 12 999 833,333 (division par n)\n  Pour x = 12 000 : y ≈ 234 997,667 (extrapolation)",
 		"latex": "y = 19.500x + 1000.667"
 	},
 	{
@@ -114,8 +114,8 @@
 	{
 		"command": ".linreg 1 ; 2 ; 3 : 6.5 ; 4 ; 1.5 en y = 100000.5",
 		"success": true,
-		"output": "Ajustement affine (n = 3) :\n  y = −2.5x + 9\n  Coefficient directeur a = −2.5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Pour y = 100 000.5 : x = −39 996.6 (extrapolation)",
-		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2,5x + 9\n  Coefficient directeur a = −2,5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Pour y = 100 000,5 : x = −39 996,6 (extrapolation)",
+		"output": "Ajustement affine (n = 3) :\n  y = −2.5x + 9\n  Coefficient directeur a = −2.5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Covariance cov(x ; y) ≈ −1.667 (division par n)\n  Pour y = 100 000.5 : x = −39 996.6 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2,5x + 9\n  Coefficient directeur a = −2,5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Covariance cov(x ; y) ≈ −1,667 (division par n)\n  Pour y = 100 000,5 : x = −39 996,6 (extrapolation)",
 		"latex": "y = -2.5x + 9"
 	},
 	{

@@ -1,0 +1,161 @@
+{
+	"id": "884c6865-89d7-47e7-9fe5-cd137aab37d3",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Cours : vrai ou faux sur la réciproque et la contraposée de Thalès",
+	"description": "Vrai ou faux : énoncés de la réciproque et de la contraposée, à quoi sert la réciproque, l'ordre des points compte",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre et si $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la **réciproque** du théorème de Thalès.",
+					"Elle sert à prouver que deux droites sont parallèles."
+				]
+			},
+			"hint": "Le théorème calcule une longueur, la réciproque prouve un parallélisme, la contraposée un non-parallélisme."
+		},
+		{
+			"statement": "Si $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ ne sont pas parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la **contraposée** du théorème de Thalès : si les droites étaient parallèles, les rapports seraient égaux.",
+					"Elle sert à prouver que deux droites ne sont pas parallèles."
+				]
+			},
+			"hint": "Le théorème calcule une longueur, la réciproque prouve un parallélisme, la contraposée un non-parallélisme."
+		},
+		{
+			"statement": "La réciproque du théorème de Thalès sert à calculer une longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est le **théorème** de Thalès qui sert à calculer une longueur.",
+					"La réciproque sert à prouver que deux droites sont **parallèles**."
+				]
+			},
+			"hint": "Le théorème calcule une longueur, la réciproque prouve un parallélisme, la contraposée un non-parallélisme."
+		},
+		{
+			"statement": "Pour appliquer la réciproque du théorème de Thalès, l'ordre des points sur les deux droites ne compte pas : il suffit que $\\dfrac{AM}{AB}=\\dfrac{AN}{AC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les points $A$, $M$, $B$ et $A$, $N$, $C$ doivent être alignés **dans le même ordre**.",
+					"Si $M$ est sur $[AB]$ et $N$ de l'autre côté de $A$, les rapports peuvent être égaux sans que les droites soient parallèles."
+				]
+			},
+			"hint": "Le théorème calcule une longueur, la réciproque prouve un parallélisme, la contraposée un non-parallélisme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

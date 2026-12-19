@@ -1,0 +1,215 @@
+{
+	"id": "26aceb03-fb1c-4088-9bf3-f4754fc2d1aa",
+	"title": "Diviser un décimal par un entier",
+	"description": "Quotient d'un décimal par un entier de 2 à 9 (division finie), d'un entier par 2, 4, 5, 8 (quotient décimal), arrondi au centième d'une division qui ne s'arrête pas (10 ÷ 3, 73 ÷ 6)",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Q/100;d}}"
+				}
+			],
+			"statement": "Calcule. Pose la division sur ton brouillon.\n\n$${{x}} \\div {{d}} = ?$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "Q",
+					"expression": "11..999"
+				},
+				{
+					"name": "x",
+					"expression": "eval:d*Q/100;d"
+				}
+			],
+			"conditions": ["mod(Q,10)!=0", "mod(d*Q,100)!=0"],
+			"correction": {
+				"steps": [
+					"**Diviser un décimal par un entier.** On divise comme pour les entiers ; on place la virgule au quotient quand on abaisse le premier chiffre après la virgule. Si la division n'est pas finie, on ajoute des zéros après la virgule et on continue.",
+					"Vérification : ${{d}} \\times \\textcolor{{{color:primary.0}}}{{{solution}}} = {{x}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/d;d}}"
+				}
+			],
+			"statement": "Calcule. Le quotient est un nombre décimal. Pose la division sur ton brouillon.\n\n$${{n}} \\div {{d}} = ?$$",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..3"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|2|{{if:sd==1|4|{{if:sd==2|5|8}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "3..99"
+				}
+			],
+			"conditions": ["mod(n,d)!=0"],
+			"correction": {
+				"steps": [
+					"**Diviser un décimal par un entier.** On divise comme pour les entiers ; on place la virgule au quotient quand on abaisse le premier chiffre après la virgule. Si la division n'est pas finie, on ajoute des zéros après la virgule et on continue.",
+					"${{n}} = {{d}} \\times {{eval:floor(n/d)}} + {{eval:mod(n,d)}}$ : le reste n'est pas nul, on continue après la virgule (${{n}}.000$).",
+					"$${{n}} \\div {{d}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*n/d)/100;d}}"
+				}
+			],
+			"statement": "Donne la valeur arrondie au centième du quotient. Pose la division sur ton brouillon.\n\n$${{n}} \\div {{d}} \\approx ?$$",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..2"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|3|{{if:sd==1|6|9}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..99"
+				},
+				{
+					"name": "h",
+					"expression": "eval:mod(floor(1000*n/d),10)"
+				}
+			],
+			"conditions": ["mod(1000*n,d)!=0"],
+			"correction": {
+				"steps": [
+					"**Diviser un décimal par un entier.** On divise comme pour les entiers ; on place la virgule au quotient quand on abaisse le premier chiffre après la virgule. Si la division n'est pas finie, on ajoute des zéros après la virgule et on continue.",
+					"${{n}} \\div {{d}} = {{eval:floor(1000*n/d)/1000;d}}\\ldots$ La division ne s'arrête jamais : on calcule jusqu'aux millièmes.",
+					"Le chiffre des millièmes est $\\textcolor{{{color:primary.1}}}{{{h}}}$ : {{if:h>=5|on arrondit au-dessus|on garde le chiffre des centièmes}}.",
+					"$${{n}} \\div {{d}} \\approx \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2,05"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"Q": "205",
+				"d": "3",
+				"x": "6.15"
+			},
+			"description": "6,15 ÷ 3 = 2,05",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"Q": "205",
+				"d": "3",
+				"x": "6.15"
+			},
+			"description": "Erreur : zéro oublié (2,5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "4",
+				"n": "9",
+				"sd": "1"
+			},
+			"description": "9 ÷ 4 = 2,25",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "4",
+				"n": "9",
+				"sd": "1"
+			},
+			"description": "Erreur : le reste pris pour les décimales (2,1)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3,33"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"h": "3",
+				"n": "10",
+				"sd": "0"
+			},
+			"description": "10 ÷ 3 ≈ 3,33",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["12,17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "6",
+				"h": "6",
+				"n": "73",
+				"sd": "1"
+			},
+			"description": "73 ÷ 6 ≈ 12,17",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["12,16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "6",
+				"h": "6",
+				"n": "73",
+				"sd": "1"
+			},
+			"description": "Erreur : troncature (12,16)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["12,1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "6",
+				"h": "6",
+				"n": "73",
+				"sd": "1"
+			},
+			"description": "Erreur : le reste pris pour les décimales (12,1)",
+			"variationIndex": 2
+		}
+	]
+}

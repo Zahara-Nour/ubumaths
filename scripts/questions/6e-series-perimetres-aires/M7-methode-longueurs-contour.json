@@ -1,0 +1,74 @@
+{
+	"id": "924985bb-8e98-45e0-9e3b-ce0a73f52429",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "6-148"
+	},
+	"title": "Méthode : quelles longueurs compter dans un périmètre",
+	"description": "Choix de la démarche : ne compter que les morceaux du contour d'un rectangle et d'un demi-disque accolés (pièges : tous les segments tracés, les deux périmètres, le segment intérieur)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Cette figure est formée d'un rectangle $ABCD$ et d'un demi-disque accolé au côté $[BC]$.\n\n```figure\nfenetre: -1 ; 9 ; -1 ; 5\ngrille: non\ndescription: Une figure formée d'un rectangle ABCD et d'un demi-disque accolé au côté [BC] ; le segment [BC] est tracé à l'intérieur de la figure.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas\")\nC = point(6, 4, etiquette=\"haut\")\nD = point(0, 4, etiquette=\"haut-gauche\")\nsegment(A, B, couleur=\"noir\", epaisseur=2)\nsegment(D, C, couleur=\"noir\", epaisseur=2)\nsegment(A, D, couleur=\"noir\", epaisseur=2)\nsegment(B, C, couleur=\"noir\")\nO = point(6, 2, visible=faux)\narc(O, rayon=2, debut=-90, fin=90, couleur=\"noir\", epaisseur=2)\n```\n\nPour calculer son périmètre, quelles longueurs faut-il additionner ?\n\n```choix\n- Les longueurs $AB$, $AD$, $DC$ et celle du demi-cercle\n- Les longueurs des quatre côtés $AB$, $BC$, $CD$ et $DA$\n- Le périmètre du rectangle $ABCD$ et le périmètre du disque de diamètre $[BC]$\n- Les longueurs $AB$, $AD$, $DC$, celle du demi-cercle et la longueur $BC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la longueur du **contour** : on suit le bord de la figure et on ne compte que ce qu'on rencontre, $\\textcolor{{{color:primary.0}}}{AB, AD, DC \\text{ et le demi-cercle}}$.",
+					"Le segment $[BC]$ est **à l'intérieur** de la figure : il n'est pas sur le contour. Compter tous les segments tracés oublie le demi-cercle et compte $[BC]$ ; ajouter les deux périmètres compte $[BC]$ et un cercle entier."
+				]
+			},
+			"hint": "Suis le bord de la figure avec le doigt : le segment $[BC]$ est-il sur ton chemin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "contour seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tous les segments",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux périmètres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contour et segment intérieur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

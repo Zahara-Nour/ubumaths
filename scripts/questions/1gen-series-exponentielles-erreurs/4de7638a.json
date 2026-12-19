@@ -1,0 +1,507 @@
+{
+	"id": "4de7638a-64c5-4e4e-9809-6a222bb903bb",
+	"title": "Modéliser une évolution par une fonction exponentielle",
+	"description": "Écrire f(t) = k × aᵗ : baisse ou hausse d'un pourcentage, division par 2, rumeur",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}\\times{{eval:1-p/100;d}}^t",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}\\times{{eval:1+p/100;d}}^t",
+							"message": "Tu as utilisé le coefficient d'une hausse : perdre ${{p}}~\\%$ par heure, c'est multiplier par $1-\\dfrac{ {{p}} }{100}$ chaque heure.",
+							"label": "Coefficient de hausse"
+						},
+						{
+							"answer": "{{q}}\\times{{eval:p/100;d}}^t",
+							"message": "Tu as pris le taux comme coefficient : perdre ${{p}}~\\%$, c'est multiplier par $1-\\dfrac{ {{p}} }{100}$.",
+							"label": "Taux au lieu du coefficient"
+						},
+						{
+							"answer": "{{q}}\\times(1-{{eval:p/100;d}}t)",
+							"message": "Tu as retiré chaque heure la même quantité : une baisse en pourcentage multiplie la quantité chaque heure par le même coefficient.",
+							"label": "Évolution linéaire"
+						}
+					]
+				}
+			],
+			"statement": "On injecte ${{q}}$ mg d'un médicament dans le sang. L'organisme en élimine ${{p}}~\\%$ par heure. On modélise la quantité restante, en mg, au bout de $t$ heures ($t$ réel positif) par une fonction $Q$.\n\nExprime $Q(t)$ en fonction de $t$.\n\n$Q(t)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "p",
+					"expression": "10|15|20|25"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Perdre ${{p}}~\\%$ par heure, c'est multiplier par $1-\\dfrac{ {{p}} }{100}={{eval:1-p/100;d}}$ chaque heure : la décroissance est exponentielle.",
+					"Au départ, $Q(0)={{q}}$, donc $Q(t)=\\textcolor{{{color:primary.0}}}{{{q}}\\times{{eval:1-p/100;d}}^t}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}\\times{{eval:1+p/100;d}}^x",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}\\times{{eval:p/100;d}}^x",
+							"message": "Tu as pris le taux comme coefficient : augmenter de ${{p}}~\\%$, c'est multiplier par $1+\\dfrac{ {{p}} }{100}$.",
+							"label": "Taux au lieu du coefficient"
+						},
+						{
+							"answer": "{{q}}\\times(1+{{eval:p/100;d}}x)",
+							"message": "Tu as ajouté chaque année le même nombre d'habitants : une hausse en pourcentage multiplie la population chaque année par le même coefficient.",
+							"label": "Évolution linéaire"
+						},
+						{
+							"answer": "{{q}}\\times{{eval:1+p}}^x",
+							"message": "Tu as oublié de diviser le pourcentage par $100$ dans le coefficient multiplicateur.",
+							"label": "Division par 100 oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Une ville compte ${{q}}$ habitants. Sa population augmente de ${{p}}~\\%$ par an. On modélise la population au bout de $x$ années ($x$ réel positif) par une fonction $P$.\n\nExprime $P(x)$ en fonction de $x$.\n\n$P(x)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2000|5000|12000"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{p}}~\\%$ par an, c'est multiplier par $1+\\dfrac{ {{p}} }{100}={{eval:1+p/100;d}}$ chaque année : la croissance est exponentielle.",
+					"Au départ, $P(0)={{q}}$, donc $P(x)=\\textcolor{{{color:primary.0}}}{{{q}}\\times{{eval:1+p/100;d}}^x}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}\\times0{,}5^t",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}\\times2^t",
+							"message": "Tu as multiplié par $2$ : diviser par $2$ chaque heure, c'est multiplier par $0{,}5$ chaque heure.",
+							"label": "Multiplié par 2"
+						},
+						{
+							"answer": "{{q}}\\times0{,}5t",
+							"message": "Tu as écrit un produit par $t$ : le nombre est multiplié par $0{,}5$ à chaque heure, $t$ est en exposant.",
+							"label": "Produit au lieu de puissance"
+						},
+						{
+							"answer": "0{,}5^t",
+							"message": "Tu as oublié le nombre de noyaux au départ : il multiplie la puissance, car $N(0)={{q}}$.",
+							"label": "Nombre de départ oublié"
+						}
+					]
+				}
+			],
+			"statement": "Un échantillon contient ${{q}}$ noyaux radioactifs. Leur nombre est divisé par $2$ toutes les heures. On modélise le nombre de noyaux restants au bout de $t$ heures ($t$ réel positif) par une fonction $N$.\n\nExprime $N(t)$ en fonction de $t$.\n\n$N(t)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "1000|5000|8000"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Diviser par $2$, c'est multiplier par $0{,}5$ : la décroissance est exponentielle.",
+					"Au départ, $N(0)={{q}}$, donc $N(t)=\\textcolor{{{color:primary.0}}}{{{q}}\\times0{,}5^t}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}^x",
+					"expectedErrors": [
+						{
+							"answer": "x^{ {{k}} }",
+							"message": "Tu as échangé la base et l'exposant : le nombre d'étapes $x$ est en exposant.",
+							"label": "Base et exposant échangés"
+						},
+						{
+							"answer": "{{k}}x",
+							"message": "Tu as écrit un produit : le nombre est multiplié par ${{k}}$ à chaque étape, $x$ est en exposant.",
+							"label": "Produit au lieu de puissance"
+						},
+						{
+							"answer": "{{k}}^{x-1}",
+							"message": "Vérifie l'exposant : au départ, une seule personne connaît la rumeur, donc $f(0)=1$.",
+							"label": "Exposant x − 1"
+						}
+					]
+				}
+			],
+			"statement": "Une rumeur se propage : au départ, une personne la connaît, et à chaque étape le nombre de personnes qui la connaissent est multiplié par ${{k}}$. On modélise ce nombre au bout de $x$ étapes par une fonction $f$ définie pour $x\\geqslant0$.\n\nExprime $f(x)$ en fonction de $x$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le nombre est multiplié par ${{k}}$ à chaque étape : la croissance est exponentielle, de la forme $f(x)=f(0)\\times{{k}}^x$.",
+					"Au départ, $f(0)=1$, donc $f(x)=\\textcolor{{{color:primary.0}}}{{{k}}^x}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["100\\times0,8^t"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "20",
+				"q": "100"
+			},
+			"description": "100 mg, −20 % : 100 × 0,8^t",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100\\cdot0,8^{t}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "20",
+				"q": "100"
+			},
+			"description": "Écrit 100·0,8^t",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100\\times0,2^t"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "20",
+				"q": "100"
+			},
+			"description": "Erreur : 100 × 0,2^t",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100\\times1,2^t"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "20",
+				"q": "100"
+			},
+			"description": "Erreur : 100 × 1,2^t (hausse)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100-20t"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "20",
+				"q": "100"
+			},
+			"description": "Erreur : baisse linéaire 100 − 20t",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5000\\times1,03^x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "5000"
+			},
+			"description": "5000 hab., +3 % : 5000 × 1,03^x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5000\\times0,03^x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "5000"
+			},
+			"description": "Erreur : 5000 × 0,03^x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5000+150x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "5000"
+			},
+			"description": "Erreur : 5000 + 150x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1000\\times0,5^t"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"q": "1000"
+			},
+			"description": "1000 × 0,5^t",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1000}{2^t}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"q": "1000"
+			},
+			"description": "Écrit 1000/2^t",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1000\\times2^t"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"q": "1000"
+			},
+			"description": "Erreur : 1000 × 2^t",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1000-500t"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"q": "1000"
+			},
+			"description": "Erreur : 1000 − 500t",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3^x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "×3 : 3^x",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : 3x",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["x^3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : x^3",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : q × (1 + p/100)^t",
+			"variationIndex": 0,
+			"variables": {
+				"q": "100",
+				"p": "20"
+			},
+			"answers": ["100\\times1{,}2^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le coefficient d'une hausse : perdre $20~\\%$ par heure, c'est multiplier par $1 - \\dfrac{20}{100}$ chaque heure."
+			}
+		},
+		{
+			"description": "Erreur prévue : q × (p/100)^t",
+			"variationIndex": 0,
+			"variables": {
+				"q": "100",
+				"p": "20"
+			},
+			"answers": ["100\\times0{,}2^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le taux comme coefficient : perdre $20~\\%$, c'est multiplier par $1 - \\dfrac{20}{100}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : linéaire (v1)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "100",
+				"p": "20"
+			},
+			"answers": ["100\\times(1-0{,}2t)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré chaque heure la même quantité : une baisse en pourcentage multiplie la quantité chaque heure par le même coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : q × (p/100)^x",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5000",
+				"p": "3"
+			},
+			"answers": ["5\\,000\\times0{,}03^x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le taux comme coefficient : augmenter de $3~\\%$, c'est multiplier par $1 + \\dfrac{3}{100}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : linéaire (v2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5000",
+				"p": "3"
+			},
+			"answers": ["5\\,000\\times(1+0{,}03x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté chaque année le même nombre d'habitants : une hausse en pourcentage multiplie la population chaque année par le même coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : q × (1 + p)^x",
+			"variationIndex": 1,
+			"variables": {
+				"q": "5000",
+				"p": "3"
+			},
+			"answers": ["5\\,000\\times4^x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser le pourcentage par $100$ dans le coefficient multiplicateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : q × 2^t",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1000"
+			},
+			"answers": ["1\\,000\\times2^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ : diviser par $2$ chaque heure, c'est multiplier par $0{,}5$ chaque heure."
+			}
+		},
+		{
+			"description": "Erreur prévue : q × 0,5 × t",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1000"
+			},
+			"answers": ["1\\,000\\times0{,}5t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit un produit par $t$ : le nombre est multiplié par $0{,}5$ à chaque heure, $t$ est en exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : 0,5^t",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1000"
+			},
+			"answers": ["0{,}5^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre de noyaux au départ : il multiplie la puissance, car $N \\left( 0 \\right) = 1000$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x^k",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["x^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la base et l'exposant : le nombre d'étapes $x$ est en exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : k × x",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit un produit : le nombre est multiplié par $3$ à chaque étape, $x$ est en exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : k^(x − 1)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3^{x-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : au départ, une seule personne connaît la rumeur, donc $f\\left( 0 \\right) = 1$."
+			}
+		}
+	]
+}

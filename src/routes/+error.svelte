@@ -28,8 +28,9 @@
 	import { suggestPages } from '#lib/error-page/suggestions.ts';
 
 	const status = $derived(page.status);
-	const copy = $derived(describeError(status, page.error?.message));
-	const occurrence = $derived(piOccurrence(status));
+	const copy = $derived(describeError(status, page.error?.message, page.error?.connexionPerdue));
+	// Coupure réseau : pas de code HTTP, donc ni « Erreur 500 » ni phrase sur π
+	const occurrence = $derived(copy.connexionPerdue ? null : piOccurrence(status));
 	const suggestions = $derived(status === 404 ? suggestPages(page.url.pathname) : []);
 	const technicalDetail = $derived(page.error?.detail ?? copy.technicalDetail);
 
@@ -77,11 +78,17 @@
 
 	<div class="flex max-w-xl flex-col items-center gap-6 text-center lg:items-start lg:text-left">
 		<div class="flex flex-col items-center gap-3 lg:items-start">
-			<p class="font-semibold tracking-widest text-muted-foreground uppercase">
-				Erreur {status}
-			</p>
+			{#if !copy.connexionPerdue}
+				<p class="font-semibold tracking-widest text-muted-foreground uppercase">
+					Erreur {status}
+				</p>
+			{/if}
 			<h1 class="text-3xl font-bold text-balance sm:text-4xl">{copy.title}</h1>
 		</div>
+
+		{#if copy.explanation}
+			<p class="text-balance">{copy.explanation}</p>
+		{/if}
 
 		{#if occurrence}
 			<p class="text-balance">

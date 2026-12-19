@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261216064626_questions_2de_series_signe_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cbee0276-193c-456b-8876-a9a7d5931dec",
+			"title": "Cours : tableau de signes d'un produit",
+			"fichier": "C1-cours-carte-tableau-de-signes-d-un-produit.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "5c0ae49c-b5d5-48c2-811e-335785dafdc0",
+			"title": "Cours : signe d'un produit, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-signe-d-un-produit.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-268"]
+		},
+		{
+			"id": "f47fcdbc-39bb-49ac-8058-b35164f3c121",
+			"title": "Cours : tableau de signes d'un quotient",
+			"fichier": "C3-cours-carte-tableau-de-signes-d-un-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-446"]
+		},
+		{
+			"id": "617a7e50-f245-497c-afd3-0e26d9c6c0ab",
+			"title": "Cours : signe d'un quotient, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-signe-d-un-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-426"]
+		},
+		{
+			"id": "e4aeded2-6502-4a6d-a5e7-085f55d7b152",
+			"title": "Cours : équation quotient, vrai ou faux",
+			"fichier": "C5-cours-vrai-faux-equation-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "549b656e-fcfd-4343-9315-84b4b10751e6",
+			"title": "Méthode : étudier le signe d'une expression, par quoi commencer ?",
+			"fichier": "M1-methode-etudier-le-signe-par-quoi-commencer.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-268"]
+		},
+		{
+			"id": "922db2c5-be69-46d8-83b3-0bba1bc09271",
+			"title": "Méthode : tableau de signes d'un produit, les étapes",
+			"fichier": "M2-methode-tableau-de-signes-d-un-produit-les-etapes.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-330"]
+		},
+		{
+			"id": "81f94f54-a80c-4aec-b8ec-c4875726cac7",
+			"title": "Méthode : tableau de signes d'un quotient, 0 ou double barre ?",
+			"fichier": "M3-methode-tableau-de-signes-d-un-quotient-0-ou-double-barre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-446"]
+		},
+		{
+			"id": "2a7201af-2af9-4672-bc9e-aefbc2aeece1",
+			"title": "Méthode : lire les solutions dans un tableau de signes",
+			"fichier": "M4-methode-lire-les-solutions-dans-un-tableau-de-signes.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "3e94dee8-bf84-4645-8b9a-83b7ac50190e",
+			"title": "Méthode : inéquation quotient, les étapes",
+			"fichier": "M5-methode-inequation-quotient-les-etapes.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		},
+		{
+			"id": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+			"title": "Méthode : équation quotient, quelle démarche ?",
+			"fichier": "M6-methode-equation-quotient-quelle-demarche.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "équation quotient",
+			"points": ["2-269"]
+		},
+		{
+			"id": "cc5b27a9-53f2-4856-86c3-4f90f1e57b8d",
+			"title": "Problème : quand un produit est-il positif ?",
+			"fichier": "P1-probleme-quand-un-produit-est-il-positif.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-450"]
+		},
+		{
+			"id": "d982e7d4-5c5b-4711-ac61-56ad0dec7e58",
+			"title": "Problème : un quotient en situation",
+			"fichier": "P2-probleme-un-quotient-en-situation.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : produit et quotient",
+			"sousNotion": "tableau de signes",
+			"points": ["2-451"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -11,6 +11,8 @@
  * - Pour les cartes custom (front/back libre), aucun skill_attempts n'est créé.
  * - Coup de pouce ouvert (`withHelp`, idée 5 du chantier `idees-format`) :
  *   « Réussi » devient « Difficile » pour FSRS (`helpedGrade`), trace « avec indice ».
+ * - Répondu en QCM (`answeredAsChoice`, chantier `revision-qcm`) : de même,
+ *   « Difficile », trace « répondu en QCM ».
  *
  * Spec : docs/archive/wip/srs-fsrs-spec-tdd.md §2
  */
@@ -89,9 +91,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		}
 
 		// Coup de pouce ouvert : demi-réussite (« Difficile »), jamais une note plus haute.
-		// Carte personnelle : pas d'indice ni de trace, `withHelp` ignoré.
+		// QCM : même demi-réussite. Carte personnelle : ni indice, ni QCM, ni trace,
+		// `withHelp` et `answeredAsChoice` ignorés.
 		const withHelp = cardReferenceType === 'template' && body.withHelp;
-		const grade = helpedGrade(body.grade, withHelp);
+		const answeredAsChoice = cardReferenceType === 'template' && body.answeredAsChoice;
+		const grade = helpedGrade(body.grade, withHelp || answeredAsChoice);
 
 		// FSRS toujours instancié avec la config par défaut (PO 2026-06-10 :
 		// la config FSRS n'est plus customisable, même via deck.config).
@@ -123,7 +127,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				user.id,
 				card.template_id,
 				grade,
-				withHelp
+				withHelp,
+				answeredAsChoice
 			);
 
 			// Non bloquant : la review FSRS reste enregistrée.

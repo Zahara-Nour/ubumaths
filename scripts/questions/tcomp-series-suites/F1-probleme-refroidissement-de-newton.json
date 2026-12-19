@@ -1,0 +1,279 @@
+{
+	"id": "735fa166-e2b5-4ab3-b48b-7cf458aeabbb",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "TCOMP-377"
+	},
+	"title": "Refroidissement d'un café : loi de Newton, modèle discret",
+	"description": "Loi de refroidissement de Newton, modèle discret : relation Tₙ₊₁ = a·Tₙ + b, température d'équilibre, calcul de T₂",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un café sort de la machine à ${{t0}}~\\unit{°C}$ dans une pièce à $20~\\unit{°C}$. On admet que, chaque minute, l'écart entre la température du café et celle de la pièce est multiplié par ${{eval:k/100;d}}$ (loi de refroidissement de Newton). On note $T_n$ la température du café, en degrés Celsius, au bout de $n$ minutes : $T_0={{t0}}$.\n\nComplète la relation de récurrence.\n\n$T_{n+1}={{eval:k/100;d}}\\,T_n+?$",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "70|80|90"
+				},
+				{
+					"name": "k",
+					"expression": "75|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:20*(1-k/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"message": "Seul l'écart à $20$ est multiplié : écris $T_{n + 1} - 20$ en fonction de $T_n - 20$, puis développe.",
+							"label": "Écart non développé"
+						},
+						{
+							"answer": "-{{eval:20*k/100}}",
+							"message": "Après avoir développé, tu as oublié d'ajouter $20$.",
+							"label": "Oubli du + 20"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T_{n+1}-20={{eval:k/100;d}}(T_n-20)$, donc $T_{n+1}={{eval:k/100;d}}\\,T_n-{{eval:20*k/100}}+20={{eval:k/100;d}}\\,T_n+\\textcolor{{{color:primary.0}}}{{{eval:20*(1-k/100)}}}$."
+				]
+			},
+			"hint": "Écris d'abord l'égalité sur les écarts à $20$, puis isole $T_{n+1}$."
+		},
+		{
+			"statement": "Un café sort de la machine à ${{t0}}~\\unit{°C}$ dans une pièce à $20~\\unit{°C}$. On admet que, chaque minute, l'écart entre la température du café et celle de la pièce est multiplié par ${{eval:k/100;d}}$ (loi de refroidissement de Newton). On note $T_n$ la température du café, en degrés Celsius, au bout de $n$ minutes : $T_0={{t0}}$. On a $T_{n+1}={{eval:k/100;d}}\\,T_n+{{eval:20*(1-k/100)}}$.\n\nVers quelle température le café tend-il ?\n\n$?$",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "70|80|90"
+				},
+				{
+					"name": "k",
+					"expression": "75|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "20",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "C'est l'écart à $20$ qui tend vers $0$, pas la température.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "{{t0}}",
+							"message": "C'est la température de départ : le café refroidit.",
+							"label": "Température de départ"
+						},
+						{
+							"answer": "{{eval:20*(1-k/100)}}",
+							"message": "C'est le nombre ajouté dans la relation, pas la limite.",
+							"label": "Nombre ajouté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante vérifie $\\ell={{eval:k/100;d}}\\ell+{{eval:20*(1-k/100)}}$, soit $\\ell=20$.",
+					"$T_n=({{t0}}-20)\\times{{eval:k/100;d}}^n+20$ et $0<{{eval:k/100;d}}<1$ : $T_n$ tend vers $\\textcolor{{{color:primary.0}}}{20}$, la température de la pièce."
+				]
+			},
+			"hint": "Cherche la solution constante, ou pense à ce qui se passe physiquement."
+		},
+		{
+			"statement": "Un café sort de la machine à ${{t0}}~\\unit{°C}$ dans une pièce à $20~\\unit{°C}$. On admet que, chaque minute, l'écart entre la température du café et celle de la pièce est multiplié par ${{eval:k/100;d}}$ (loi de refroidissement de Newton). On note $T_n$ la température du café, en degrés Celsius, au bout de $n$ minutes : $T_0={{t0}}$. On a $T_{n+1}={{eval:k/100;d}}\\,T_n+{{eval:20*(1-k/100)}}$.\n\nCalcule $T_2$.\n\n$T_2=?$",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "70|80|90"
+				},
+				{
+					"name": "k",
+					"expression": "75|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/100*(k/100*t0+20*(1-k/100))+20*(1-k/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100*t0+20*(1-k/100)}}",
+							"message": "C'est $T_1$ : applique la relation une deuxième fois.",
+							"label": "T₁"
+						},
+						{
+							"answer": "{{eval:(k/100)^2*t0}}",
+							"message": "Tu as oublié le nombre ajouté à chaque étape.",
+							"label": "Oubli du nombre ajouté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T_1={{eval:k/100;d}}\\times{{t0}}+{{eval:20*(1-k/100)}}={{eval:k/100*t0+20*(1-k/100)}}$.",
+					"$T_2={{eval:k/100;d}}\\times{{eval:k/100*t0+20*(1-k/100)}}+{{eval:20*(1-k/100)}}=\\textcolor{{{color:primary.0}}}{ {{eval:k/100*(k/100*t0+20*(1-k/100))+20*(1-k/100)}} }$."
+				]
+			},
+			"hint": "Calcule d'abord $T_1$ à partir de $T_0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : k = 0,8 → 4",
+			"variationIndex": 0,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 20",
+			"variationIndex": 0,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul l'écart à $20$ est multiplié : écris $T_{n + 1} - 20$ en fonction de $T_n - 20$, puis développe."
+			}
+		},
+		{
+			"description": "Erreur : −16",
+			"variationIndex": 0,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après avoir développé, tu as oublié d'ajouter $20$."
+			}
+		},
+		{
+			"description": "v1 : 20",
+			"variationIndex": 1,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart à $20$ qui tend vers $0$, pas la température."
+			}
+		},
+		{
+			"description": "Erreur : 80",
+			"variationIndex": 1,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la température de départ : le café refroidit."
+			}
+		},
+		{
+			"description": "Erreur : 4",
+			"variationIndex": 1,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre ajouté dans la relation, pas la limite."
+			}
+		},
+		{
+			"description": "v2 : 58,4",
+			"variationIndex": 2,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["58{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : 58.4",
+			"variationIndex": 2,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["58.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : T₁",
+			"variationIndex": 2,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["68"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $T_1$ : applique la relation une deuxième fois."
+			}
+		},
+		{
+			"description": "Erreur : oubli du nombre ajouté",
+			"variationIndex": 2,
+			"variables": {
+				"t0": "80",
+				"k": "80"
+			},
+			"answers": ["51{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre ajouté à chaque étape."
+			}
+		}
+	]
+}

@@ -1,0 +1,47 @@
+{
+	"id": "7fc56218-eb1a-4382-9053-370a7b51d682",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-022"
+	},
+	"title": "Cours : énoncer le théorème de Thalès",
+	"description": "Carte de cours : hypothèses et égalité de Thalès, triangles emboîtés et papillon, petit triangle au numérateur",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. Que dit le théorème de Thalès pour ces triangles emboîtés ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle ABC, M sur [AB], N sur [AC], segment [MN].\n---\nA = point(1, 1, etiquette=\"gauche\")\nB = point(9, 1.6, etiquette=\"droite\")\nC = point(6.2, 5.6, etiquette=\"haut\")\nM = point(5.8, 1.36, etiquette=\"bas\")\nN = point(4.12, 3.76, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(A, C)\nsegment(B, C)\nsegment(M, N)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si les droites $(BM)$ et $(CN)$ sont sécantes en $A$, et si les droites $(MN)$ et $(BC)$ sont **parallèles**, alors :",
+					"$$\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$$",
+					"Cela vaut pour les deux configurations : les **triangles emboîtés** ($M$ sur $[AB]$, $N$ sur $[AC]$) et le **papillon** ($A$ entre $M$ et $B$, et entre $N$ et $C$).",
+					"Les longueurs du **petit triangle** $AMN$ vont au numérateur, celles du grand triangle $ABC$ au dénominateur, en gardant le même ordre dans les trois rapports."
+				]
+			},
+			"hint": "Les trois rapports comparent le petit triangle au grand."
+		},
+		{
+			"statement": "Les droites $(MN)$ et $(BC)$ sont parallèles. Que dit le théorème de Thalès pour ce papillon ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites (BM) et (CN) sécantes en A, segments [BC] et [MN].\n---\nA = point(5, 3.3, etiquette=\"haut\")\nB = point(9.2, 1.2, etiquette=\"bas\")\nC = point(8.4, 5.8, etiquette=\"haut\")\nM = point(2.48, 4.56, etiquette=\"haut\")\nN = point(2.96, 1.8, etiquette=\"bas\")\nsegment(B, M)\nsegment(C, N)\nsegment(B, C)\nsegment(M, N)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si les droites $(BM)$ et $(CN)$ sont sécantes en $A$, et si les droites $(MN)$ et $(BC)$ sont **parallèles**, alors :",
+					"$$\\dfrac{AM}{AB}=\\dfrac{AN}{AC}=\\dfrac{MN}{BC}$$",
+					"Cela vaut pour les deux configurations : les **triangles emboîtés** ($M$ sur $[AB]$, $N$ sur $[AC]$) et le **papillon** ($A$ entre $M$ et $B$, et entre $N$ et $C$).",
+					"Les longueurs du **petit triangle** $AMN$ vont au numérateur, celles du grand triangle $ABC$ au dénominateur, en gardant le même ordre dans les trois rapports."
+				]
+			},
+			"hint": "Les trois rapports comparent le petit triangle au grand."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,161 @@
+{
+	"id": "e80c3182-accb-4459-9210-7ff4a9f41a3c",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Cours : vrai ou faux sur les fonctions linéaires",
+	"description": "Vrai ou faux : x/4 linéaire (vrai), 2x + 1 (faux), x² (faux), image de 0 toujours 0 (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\dfrac{x}{4}$ est linéaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{x}{4}=\\dfrac{1}{4}\\times x$ : c'est la forme $ax$ avec $a=\\dfrac{1}{4}$.",
+					"$f$ est donc linéaire, de coefficient $\\dfrac{1}{4}$."
+				]
+			},
+			"hint": "Une fonction est linéaire quand on peut l'écrire $f(x)=ax$ : $x$ multiplié par un nombre fixé, rien d'autre."
+		},
+		{
+			"statement": "La fonction $g$ définie par $g(x)=2x+1$ est linéaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le $+1$ empêche d'écrire $g(x)=ax$ : par exemple $g(0)=1$, pas $0$.",
+					"$g$ n'est pas linéaire (c'est une fonction affine)."
+				]
+			},
+			"hint": "Une fonction est linéaire quand on peut l'écrire $f(x)=ax$ : $x$ multiplié par un nombre fixé, rien d'autre."
+		},
+		{
+			"statement": "La fonction $h$ définie par $h(x)=x^2$ est linéaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x^2=x\\times x$ : on multiplie $x$ par lui-même, pas par un nombre fixé.",
+					"Par exemple $h(1)=1$ mais $h(2)=4$ : l'image n'est pas proportionnelle à $x$."
+				]
+			},
+			"hint": "Une fonction est linéaire quand on peut l'écrire $f(x)=ax$ : $x$ multiplié par un nombre fixé, rien d'autre."
+		},
+		{
+			"statement": "Par une fonction linéaire, l'image de $0$ est toujours $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)=a\\times 0=0$, quel que soit le coefficient $a$.",
+					"C'est pourquoi sa droite passe par l'origine."
+				]
+			},
+			"hint": "Une fonction est linéaire quand on peut l'écrire $f(x)=ax$ : $x$ multiplié par un nombre fixé, rien d'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

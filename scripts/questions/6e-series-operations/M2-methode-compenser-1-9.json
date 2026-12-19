@@ -1,0 +1,169 @@
+{
+	"id": "d1f8ef29-6946-423f-a885-7365b39cac3c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	},
+	"title": "Méthode : ajouter ou soustraire 1,9 de tête en compensant",
+	"description": "Choix de la démarche : + 1,9 et − 1,9 de tête par compensation (± 2 puis ∓ 0,1 ; pièges : sens de la compensation, 1 puis 9)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}+1.9$ de tête, que faire ?\n\n```choix\n- Ajouter $2$, puis retirer $0.1$\n- Ajouter $2$, puis ajouter $0.1$\n- Ajouter $1$, puis ajouter $9$\n- Ajouter $2$, puis retirer $1$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..89"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1.9=2-0.1$ : ajouter $1.9$, c'est ajouter $2$ puis retirer $0.1$, qu'on a ajouté en trop.",
+					"${{a}}.{{b}}+2={{eval:a+2}}.{{b}}$, puis ${{eval:a+2}}.{{b}}-0.1=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b+19)/10;d}}}$."
+				]
+			},
+			"hint": "$1.9$, c'est $2$ moins $0.1$."
+		},
+		{
+			"statement": "Pour calculer ${{a}}.{{b}}-1.9$ de tête, que faire ?\n\n```choix\n- Retirer $2$, puis ajouter $0.1$\n- Retirer $2$, puis retirer $0.1$\n- Retirer $1$, puis retirer $9$\n- Retirer $2$, puis ajouter $1$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "11..89"
+				},
+				{
+					"name": "b",
+					"expression": "0..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1.9=2-0.1$ : retirer $1.9$, c'est retirer $2$ puis rajouter $0.1$, qu'on a retiré en trop.",
+					"${{a}}.{{b}}-2={{eval:a-2}}.{{b}}$, puis ${{eval:a-2}}.{{b}}+0.1=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+b-19)/10;d}}}$."
+				]
+			},
+			"hint": "$1.9$, c'est $2$ moins $0.1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter 2 puis retirer 0,1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +2 puis +0,1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +1 puis +9",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +2 puis −1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "retirer 2 puis ajouter 0,1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −2 puis −0,1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −1 puis −9",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −2 puis +1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

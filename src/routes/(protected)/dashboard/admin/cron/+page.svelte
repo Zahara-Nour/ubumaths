@@ -23,17 +23,15 @@
 		Activity
 	} from '@lucide/svelte';
 	import type { CronJobRun } from '#lib/server/validation/cron.ts';
+	import { getCronJobPath as getJobPath, isCronJobFailure } from '#lib/config/cron-jobs.ts';
 
 	let { data } = $props();
 
-	// Snapshot for $state inits below.
-	// svelte-ignore state_referenced_locally
-	const initialData = data;
-
-	// Filter state
-	let jobNameFilter = $state(initialData.filters.job_name ?? 'all');
-	let statusFilter = $state(initialData.filters.status);
-	let periodFilter = $state(initialData.filters.period);
+	// Filtres : suivent l'adresse (data.filters, relue à chaque navigation, précédent et
+	// suivant compris) ; un choix dans un menu les modifie jusqu'au prochain « Appliquer ».
+	let jobNameFilter = $derived(data.filters.job_name ?? 'all');
+	let statusFilter = $derived(data.filters.status);
+	let periodFilter = $derived(data.filters.period);
 
 	// UI state
 	let loading = $state(false);
@@ -60,6 +58,7 @@
 	const statusItems = [
 		{ value: 'all', label: 'Tous statuts' },
 		{ value: 'success', label: 'Succes' },
+		{ value: 'partial', label: 'Partielle' },
 		{ value: 'failed', label: 'Echec' },
 		{ value: 'running', label: 'En cours' },
 		{ value: 'timeout', label: 'Timeout' }
@@ -71,27 +70,14 @@
 		{ value: '30d', label: '30 jours' }
 	];
 
-	// Filtered jobs (client-side filtering for job name and status)
-	// Note: Period filtering happens server-side via applyFilters()
-	let filteredJobs = $derived.by(() => {
-		let jobs = data.jobs;
-
-		if (jobNameFilter !== 'all') {
-			jobs = jobs.filter((j) => j.job_name === jobNameFilter);
-		}
-
-		if (statusFilter !== 'all') {
-			jobs = jobs.filter((j) => j.status === statusFilter);
-		}
-
-		return jobs;
-	});
+	// Passages déjà filtrés en base (tâche, statut, période) par le chargement
+	let filteredJobs = $derived(data.jobs);
 
 	// Stats derived from filtered jobs
 	let displayStats = $derived({
 		total: filteredJobs.length,
 		success: filteredJobs.filter((j) => j.status === 'success').length,
-		failed: filteredJobs.filter((j) => j.status === 'failed' || j.status === 'timeout').length,
+		failed: filteredJobs.filter((j) => isCronJobFailure(j.status)).length,
 		avgTime: calculateAvgTime(filteredJobs)
 	});
 
@@ -135,6 +121,14 @@
 					icon: CheckCircle2,
 					text: 'Succes'
 				};
+			case 'partial':
+				// Au moins une étape en échec : compté avec les échecs (écart D51).
+				return {
+					variant: 'destructive' as const,
+					class: 'bg-warning hover:bg-warning/90 text-warning-foreground',
+					icon: AlertTriangle,
+					text: 'Partielle'
+				};
 			case 'failed':
 				return { variant: 'destructive' as const, class: '', icon: XCircle, text: 'Echec' };
 			case 'running':
@@ -154,24 +148,6 @@
 			default:
 				return { variant: 'outline' as const, class: '', icon: Clock, text: status };
 		}
-	}
-
-	function getJobPath(jobName: string): string {
-		const pathMap: Record<string, string> = {
-			auto_select_daily_riddle: '/api/cron/riddle-of-the-day',
-			deleted_account_files: '/api/cron/deleted-account-files',
-			carnet_de_liaison: '/api/cron/carnet-de-liaison',
-			private_lesson_invitations_purge: '/api/cron/invitations-cours-particulier',
-			// pg_cron jobs (triggered via RPC, not HTTP)
-			cleanup_all: 'rpc:run_cleanup_all',
-			cleanup_stale_trades: 'rpc:cleanup_stale_trades',
-			recalculate_minesweeper_ref_times: 'rpc:run_recalculate_minesweeper_ref_times',
-			cleanup_stuck_job_runs: 'rpc:cleanup_stuck_job_runs',
-			weekly_best_bonuses: 'rpc:run_weekly_best_bonuses',
-			weekly_rewards: 'rpc:run_weekly_rewards',
-			daily_summaries: 'rpc:run_daily_summaries'
-		};
-		return pathMap[jobName] ?? '';
 	}
 
 	// Actions
@@ -310,7 +286,7 @@
 					<Label>Job</Label>
 					<MySelect
 						type="single"
-						bind:value={jobNameFilter}
+						bind:value={() => jobNameFilter, (value) => (jobNameFilter = value)}
 						items={jobNameItems}
 						placeholder="Tous les jobs"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
@@ -322,7 +298,7 @@
 					<Label>Statut</Label>
 					<MySelect
 						type="single"
-						bind:value={statusFilter}
+						bind:value={() => statusFilter, (value) => (statusFilter = value)}
 						items={statusItems}
 						placeholder="Tous statuts"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
@@ -334,7 +310,7 @@
 					<Label>Periode</Label>
 					<MySelect
 						type="single"
-						bind:value={periodFilter}
+						bind:value={() => periodFilter, (value) => (periodFilter = value)}
 						items={periodItems}
 						placeholder="7 jours"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"

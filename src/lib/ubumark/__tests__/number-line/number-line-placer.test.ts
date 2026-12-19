@@ -1,6 +1,6 @@
 /**
  * Droite graduée à placer (` ```line ` + `placer:`) : parseur, graduations, réponse
- * (phase 0 : `docs/wip/reponses-a-placer-progress.md` § 4, 6)
+ * (phase 0 : `docs/archive/wip/reponses-a-placer-progress.md` § 4, 6)
  *
  * L'élève place UN point ; sa réponse est la graduation choisie, écrite pareil
  * que la réponse attendue (même fonction) : le juge ordinaire les compare.

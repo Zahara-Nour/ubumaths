@@ -1,0 +1,35 @@
+{
+	"id": "1e08c2d2-5402-460d-b8ed-b94f54c9ec6d",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Carte : l'équation x² = a",
+	"description": "Carte de cours : √a, puis x² = a a deux solutions (a > 0), une (a = 0), aucune (a < 0) ; isoler x² d'abord",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Combien de solutions l'équation $x^2=a$ a-t-elle, selon le nombre $a$ ? Lesquelles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $a\\geqslant0$, $\\sqrt{a}$ est le nombre **positif** dont le carré vaut $a$ : $\\sqrt{49}=7$.",
+					"Si $a>0$ : $\\textcolor{{{color:primary.0}}}{\\text{deux solutions}}$, $\\sqrt{a}$ et $-\\sqrt{a}$. $x^2=49\\iff x=7$ ou $x=-7$ ; $x^2=5\\iff x=\\sqrt{5}$ ou $x=-\\sqrt{5}$.",
+					"Si $a=0$ : $\\textcolor{{{color:primary.0}}}{\\text{une seule solution}}$, $0$.",
+					"Si $a<0$ : $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$, car un carré est toujours positif ou nul : $x^2=-4$ n'a pas de solution.",
+					"Pour une équation comme $3x^2-12=0$, on isole d'abord $x^2$ : $x^2=4$."
+				]
+			},
+			"hint": "Pense à $3^2$ et à $(-3)^2$ : que valent-ils ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -141,10 +141,12 @@ describe('figure + case oui / non : saisie', () => {
 		await userEvent.keyboard('{Enter}');
 		// Laisser à l'écran le temps d'une validation tardive avant de constater l'absence
 		await new Promise((resolve) => setTimeout(resolve, 200));
-		expect(container.querySelector('[data-testid="front-verdict"]')).toBeNull();
+		expect(container.querySelector('[data-testid="global-verdict"]')).toBeNull();
 		expect(container.querySelector('[data-testid="zone-de-trace"]')).not.toBeNull();
 	});
 });
+
+const back = (c: HTMLElement) => c.querySelector('.flip-card-back') as HTMLElement;
 
 describe('figure + case oui / non : verdict', () => {
 	async function answer(from: [number, number], to: [number, number], text: string) {
@@ -157,7 +159,7 @@ describe('figure + case oui / non : verdict', () => {
 		await expect.poll(() => validateButton(screen.container).disabled).toBe(false);
 		validateButton(screen.container).click();
 		await expect
-			.poll(() => screen.container.querySelector('[data-testid="front-verdict"]'))
+			.poll(() => screen.container.querySelector('[data-testid="global-verdict"]'))
 			.not.toBeNull();
 		return screen.container;
 	}
@@ -165,15 +167,16 @@ describe('figure + case oui / non : verdict', () => {
 	it('droite (AB) et « Non » : juste', async () => {
 		const container = await answer(A, B, 'Non');
 		expect(
-			container.querySelector('[data-testid="front-verdict"]')?.getAttribute('data-kind')
+			container.querySelector('[data-testid="global-verdict"]')?.getAttribute('data-kind')
 		).toBe('correct');
 	});
 
 	it('droite (AC) : faux, le message du juge, sans cases numérotées', async () => {
 		const container = await answer(A, C, 'non');
-		const verdict = container.querySelector('[data-testid="front-verdict"]') as HTMLElement;
+		const verdict = container.querySelector('[data-testid="global-verdict"]') as HTMLElement;
 		expect(verdict.getAttribute('data-kind')).toBe('incorrect');
-		expect(verdict.textContent).toContain('Ta droite passe par A et C, pas par B.');
+		// Plus de bandeau au recto (David, 2026-12-15) : le message passe au verso
+		expect(back(container).textContent).toContain('Ta droite passe par A et C, pas par B.');
 		expect(container.textContent).not.toContain('blancs suivants');
 		expect(container.textContent).not.toContain('Blanc 1');
 	});
@@ -187,13 +190,13 @@ describe('figure + case oui / non : verdict', () => {
 		await expect.poll(() => validateButton(screen.container).disabled).toBe(false);
 		validateButton(screen.container).click();
 		await expect
-			.poll(() => screen.container.querySelector('[data-testid="front-verdict"]')?.textContent)
+			.poll(() => back(screen.container).textContent)
 			.toContain('Ta droite passe par A et C, pas par B.');
 	});
 
 	it('droite (AB) et « oui » : faux, sans cases numérotées', async () => {
 		const container = await answer(A, B, 'oui');
-		const verdict = container.querySelector('[data-testid="front-verdict"]') as HTMLElement;
+		const verdict = container.querySelector('[data-testid="global-verdict"]') as HTMLElement;
 		expect(verdict.getAttribute('data-kind')).toBe('incorrect');
 		expect(container.textContent).not.toContain('blancs suivants');
 		expect(container.textContent).not.toContain('Blanc 2');
@@ -220,7 +223,7 @@ describe('figure + case oui / non : copie corrigée', () => {
 		});
 		const front = container.querySelector('.flip-front') as HTMLElement;
 		const kinds = () =>
-			[...front.querySelectorAll('[data-testid="expected-result"] > [data-kind]')].map((el) =>
+			[...front.querySelectorAll('[data-testid="simple-correction"] > [data-kind]')].map((el) =>
 				el.getAttribute('data-kind')
 			);
 		await expect.poll(kinds).toContain('figure');

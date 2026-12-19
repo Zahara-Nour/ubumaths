@@ -1,0 +1,34 @@
+{
+	"id": "5e286aae-842c-4922-91e9-d3955eb656fc",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-311"
+	},
+	"title": "Carte : orthogonalité et produit scalaire",
+	"description": "Carte : u ⊥ v ⇔ u·v = 0 ; xx' + yy' = 0 en base orthonormée ; vecteur nul ; (AB) ⊥ (CD) ⇔ AB·CD = 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vecteurs orthogonaux : comment le reconnaître par le produit scalaire ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $\\vec{u}\\cdot\\vec{v}=0$.",
+					"En base orthonormée : $xx'+yy'=0$.",
+					"Le vecteur nul est orthogonal à tout vecteur.",
+					"Les droites $(AB)$ et $(CD)$ sont perpendiculaires si et seulement si $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$."
+				]
+			},
+			"hint": "Un produit scalaire qui s'annule."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	}
+}

@@ -1,0 +1,336 @@
+{
+	"id": "b14419e7-d24f-4e82-a564-a48723b2dd24",
+	"title": "Échelle contre un mur",
+	"description": "Racine carrée et Pythagore en situation : échelle de 5 m, pied à 1,5 m → 4,77 m ; hauteur d'un écran",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "L'échelle, le mur et le sol forment un triangle rectangle : lequel de ses côtés est l'hypoténuse ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:L*L-a*a;d}}",
+							"message": "C'est le carré de la hauteur : prends sa racine carrée."
+						},
+						{
+							"label": "Différence des longueurs",
+							"answer": "{{eval:L-a;d}}",
+							"message": "Utilise le théorème de Pythagore dans le triangle rectangle."
+						}
+					]
+				}
+			],
+			"statement": "Une échelle de ${{eval:L;d}}~\\unit{m}$ est posée contre un mur vertical. Son pied est à ${{eval:a;d}}~\\unit{m}$ du mur.\n\nÀ quelle hauteur le haut de l'échelle touche-t-il le mur ?\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:(50*(1-min(abs(w-0),1))+50*(1-min(abs(w-1),1))+25*(1-min(abs(w-2),1))+25*(1-min(abs(w-3),1))+65*(1-min(abs(w-4),1))+30*(1-min(abs(w-5),1)))/10"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(30*(1-min(abs(w-0),1))+40*(1-min(abs(w-1),1))+15*(1-min(abs(w-2),1))+7*(1-min(abs(w-3),1))+25*(1-min(abs(w-4),1))+18*(1-min(abs(w-5),1)))/10"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(40*(1-min(abs(w-0),1))+30*(1-min(abs(w-1),1))+20*(1-min(abs(w-2),1))+24*(1-min(abs(w-3),1))+60*(1-min(abs(w-4),1))+24*(1-min(abs(w-5),1)))/10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'échelle, le mur et le sol forment un triangle rectangle ; l'échelle en est l'hypoténuse.",
+					"$h^{2} = {{eval:L;d}}^{2} - {{eval:a;d}}^{2} = {{eval:L*L;d}} - {{eval:a*a;d}} = {{eval:L*L-a*a;d}}$, donc $h = \\sqrt{ {{eval:L*L-a*a;d}}} = \\textcolor{{{color:primary.0}}}{{{eval:h;d}}}~\\unit{m}$."
+				]
+			}
+		},
+		{
+			"hint": "L'échelle, le mur et le sol forment un triangle rectangle : lequel de ses côtés est l'hypoténuse ?",
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedAnswer": "{{eval:round(100*sqrt(l*l/4-q*q/100))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*sqrt(l*l/4+q*q/100))/100;d}}",
+							"message": "On cherche un côté de l'angle droit : son carré est la **différence** des carrés, pas leur somme.",
+							"label": "Somme au lieu de différence"
+						},
+						{
+							"answer": "{{eval:round(100*(l*l/4-q*q/100))/100;d}}",
+							"message": "C'est le carré de la hauteur : prends sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:round(100*(l/2-q/10))/100;d}}",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore).",
+							"label": "Différence des longueurs"
+						}
+					]
+				}
+			],
+			"statement": "Une échelle de ${{eval:l/2;d}}~\\unit{m}$ est posée contre un mur vertical. Son pied est à ${{eval:q/10;d}}~\\unit{m}$ du mur.\n\nÀ quelle hauteur le haut de l'échelle touche-t-il le mur ? Arrondis au centimètre.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "6..12"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				}
+			],
+			"conditions": ["q*5<l*10", "floor(sqrt(25*l*l-q*q))^2!=25*l*l-q*q"],
+			"correction": {
+				"steps": [
+					"L'échelle, le mur et le sol forment un triangle rectangle ; l'échelle en est l'hypoténuse.",
+					"$h^{2} = {{eval:l/2;d}}^{2} - {{eval:q/10;d}}^{2} = {{eval:l*l/4-q*q/100;d}}$, donc $h = \\sqrt{ {{eval:l*l/4-q*q/100;d}}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(100*sqrt(l*l/4-q*q/100))/100;d}}}~\\unit{m}$."
+				]
+			}
+		},
+		{
+			"hint": "La diagonale coupe l'écran en deux triangles rectangles.",
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedAnswer": "{{eval:round(10*sqrt(D*D-W*W))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*sqrt(D*D+W*W))/10;d}}",
+							"message": "On cherche un côté de l'angle droit : son carré est la **différence** des carrés, pas leur somme.",
+							"label": "Somme au lieu de différence"
+						},
+						{
+							"answer": "{{eval:D*D-W*W}}",
+							"message": "C'est le carré de la hauteur de l'écran : prends sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:D-W}}",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore).",
+							"label": "Différence des longueurs"
+						}
+					]
+				}
+			],
+			"statement": "Un écran rectangulaire a une diagonale de ${{D}}~\\unit{cm}$ et une largeur de ${{W}}~\\unit{cm}$.\n\nQuelle est sa hauteur ? Arrondis au millimètre.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "D",
+					"expression": "50..120"
+				},
+				{
+					"name": "W",
+					"expression": "eval:round(87*D/100)"
+				}
+			],
+			"conditions": ["floor(sqrt(D*D-W*W))^2!=D*D-W*W"],
+			"correction": {
+				"steps": [
+					"La diagonale, la largeur et la hauteur forment un triangle rectangle ; la diagonale en est l'hypoténuse.",
+					"$h^{2} = {{D}}^{2} - {{W}}^{2} = {{eval:D*D-W*W}}$, donc $h = \\sqrt{ {{eval:D*D-W*W}}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(10*sqrt(D*D-W*W))/10;d}}}~\\unit{cm}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "5",
+				"a": "3",
+				"h": "4",
+				"w": "0"
+			},
+			"description": "5 m, pied à 3 m : 4 m",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la hauteur : prends sa racine carrée."
+			},
+			"variables": {
+				"L": "5",
+				"a": "3",
+				"h": "4",
+				"w": "0"
+			},
+			"description": "Erreur : 16",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise le théorème de Pythagore dans le triangle rectangle."
+			},
+			"variables": {
+				"L": "5",
+				"a": "3",
+				"h": "4",
+				"w": "0"
+			},
+			"description": "Erreur : 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "2.5",
+				"a": "0.7",
+				"h": "2.4",
+				"w": "3"
+			},
+			"description": "2,5 m, pied à 0,7 m : 2,4 m",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4,77"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"description": "5 m, pied à 1,5 m : 4,77 m",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4,76"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"description": "Erreur d'arrondi : 4,76",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["49,3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"description": "Écran 100 cm, largeur 87 cm : 49,3 cm",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"description": "Erreur : 13",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v1, somme au lieu de différence",
+			"variationIndex": 1,
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"answers": ["5{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche un côté de l'angle droit : son carré est la **différence** des carrés, pas leur somme."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"answers": ["22{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la hauteur : prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, différence des longueurs",
+			"variationIndex": 1,
+			"variables": {
+				"l": "10",
+				"q": "15"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore)."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, somme au lieu de différence",
+			"variationIndex": 2,
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"answers": ["132{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche un côté de l'angle droit : son carré est la **différence** des carrés, pas leur somme."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"answers": ["2431"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la hauteur de l'écran : prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, différence des longueurs",
+			"variationIndex": 2,
+			"variables": {
+				"D": "100",
+				"W": "87"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore)."
+			}
+		}
+	]
+}

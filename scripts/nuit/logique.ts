@@ -7,6 +7,7 @@
  * Tests : scripts/__tests__/nuit.test.ts. Doc : docs/pratiques/tache-de-nuit.md.
  */
 
+import { formatReport, type ReverifyLine } from '../docs-a-reverifier-ligne.ts';
 import { commandeDeSessionClaude } from '../lots/commandes.ts';
 
 // ============================================================================
@@ -53,6 +54,16 @@ export interface Guard {
 	detail: string;
 }
 
+/**
+ * Docs dont le code a changé après leur date `verifie:` (`pnpm docs:a-reverifier`) :
+ * un signal pour décider d'un lot de revérification, jamais un rouge (2026-12-13).
+ */
+export interface ReverifyData {
+	total: number;
+	/** Les premières, la plus touchée d'abord. */
+	docs: ReverifyLine[];
+}
+
 /** Une PR des failles ouverte (`chore/failles-*`) et l'état de sa CI. */
 export type PrState = 'green' | 'red' | 'pending';
 
@@ -97,6 +108,8 @@ export interface Night {
 	guards: Step<Guard[]>;
 	/** 4e étape (absente des bilans d'avant le 2026-12-05). */
 	failles?: Step<FaillesData>;
+	/** 5e étape (absente des bilans d'avant le 2026-12-13). */
+	reverifier?: Step<ReverifyData>;
 	/** Rouges nouveaux dont la notification n'est pas partie : repris la nuit suivante. */
 	pending?: string[];
 	/** Pannes notifiées cette nuit (la première fois, ou en rappel). */
@@ -136,8 +149,6 @@ export type Args = { command: 'show' } | { command: 'run'; trial: boolean };
 // Constantes
 // ============================================================================
 
-/** Au-delà, la machine ou la base a lâché plutôt que les tests : pas de tri (David, 2026-12-06). */
-export const TRIAGE_MAX = 15;
 const TRIAGE_PREFIX = 'trier-nuit-';
 /** Les rouges que le tri du matin rejoue : tests à l'écran et preuves d'écarts. */
 const TRIABLE = /^(test rouge|preuve cassée) : /;
@@ -169,7 +180,8 @@ const STEP_NAMES = {
 	proofs: 'preuves des écarts pas jouées',
 	verifs: 'vérifications à l’écran pas jouées',
 	guards: 'gardes de doc pas jouées',
-	failles: 'failles pas relevées'
+	failles: 'failles pas relevées',
+	reverifier: 'pas relevées'
 } as const;
 
 /** Les trois étapes toujours présentes (`failles` est facultative dans le bilan). */
@@ -332,6 +344,31 @@ function isGuards(data: unknown): boolean {
 	);
 }
 
+function isReverifyData(data: unknown): boolean {
+	return (
+		isRecord(data) &&
+		typeof data.total === 'number' &&
+		Array.isArray(data.docs) &&
+		data.docs.every(
+			(d) =>
+				isRecord(d) &&
+				typeof d.doc === 'string' &&
+				typeof d.verifie === 'string' &&
+				typeof d.count === 'number'
+		)
+	);
+}
+
+/** La sortie de `pnpm docs:a-reverifier --json`, ou `null` si elle est illisible. */
+export function parseReverify(output: string): ReverifyData | null {
+	try {
+		const data: unknown = JSON.parse(output.trim().split('\n').at(-1) ?? '');
+		return isReverifyData(data) ? (data as ReverifyData) : null;
+	} catch {
+		return null;
+	}
+}
+
 /** Une nuit relue du disque : un fichier abîmé ne sert pas de veille. */
 export function isNight(value: unknown): value is Night {
 	return (
@@ -342,6 +379,7 @@ export function isNight(value: unknown): value is Night {
 		isStep(value.verifs, isVerifsData) &&
 		isStep(value.guards, isGuards) &&
 		(value.failles === undefined || isStep(value.failles, isFaillesData)) &&
+		(value.reverifier === undefined || isStep(value.reverifier, isReverifyData)) &&
 		(value.pending === undefined || isStringArray(value.pending)) &&
 		(value.died === undefined || typeof value.died === 'string') &&
 		(value.diedPending === undefined || typeof value.diedPending === 'string') &&
@@ -592,12 +630,8 @@ export function triageDecision(
 	// Une panne d'étape ou une garde de doc ne se trie pas en rejouant : la session n'y peut rien
 	const triable = reds.filter((red) => TRIABLE.test(red));
 	if (triable.length === 0) return null;
-	if (triable.length > TRIAGE_MAX) {
-		return {
-			open: false,
-			reason: `${triable.length} rouges nouveaux, plus de ${TRIAGE_MAX} : la machine ou la base plutôt que les tests`
-		};
-	}
+	// Aucun seuil (David, 2026-12-10) : un test cassé par un changement voulu rougit sur les cinq
+	// navigateurs, 27 et 113 rouges les nuits du 9 et du 10 n'étaient pas une panne. Le tri rejoue et le dit.
 	const running = windows.find((name) => name.startsWith(TRIAGE_PREFIX));
 	if (running !== undefined) return { open: false, reason: `${running} encore ouvert` };
 	return { open: true, subject: `${TRIAGE_PREFIX}${date}`, branch: `test/verifs-nuit-${date}` };
@@ -730,6 +764,18 @@ function faillesBlock(current: Night): string | null {
 	return lines.join('\n');
 }
 
+function reverifierBlock(current: Night): string | null {
+	const step = current.reverifier;
+	if (step === undefined) return null;
+	if (!step.ok) return `Docs à revérifier : ${STEP_NAMES.reverifier} : ${step.failure}`;
+	const { total, docs } = step.data;
+	if (total === 0) return 'Docs à revérifier : aucune';
+	return [
+		`Docs à revérifier : ${total} (code modifié après leur date verifie:)`,
+		...formatReport(docs, total).map((line) => `  ${line}`)
+	].join('\n');
+}
+
 /** La phrase du bilan et de `pnpm nuit` pour une nuit tuée en route. */
 export function deadNightLine(date: string): string {
 	return `⚠️ La nuit du ${date} est morte en route, sans bilan (cause : launchd.log, rapports de plantage de macOS).`;
@@ -753,6 +799,7 @@ export function formatSummary(current: Night, previous: Night[]): string {
 		verifsBlock(current),
 		guardsBlock(current),
 		faillesBlock(current),
+		reverifierBlock(current),
 		current.triage ?? null
 	]
 		.filter((block): block is string => block !== null)

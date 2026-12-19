@@ -509,7 +509,9 @@ async function coloredSpans(
 
 async function answerWrongly(page: Page, card: Locator): Promise<void> {
 	await card.getByRole('button', { name: 'Valider' }).click();
-	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
+	// Le verso montre d'abord la réponse : « Correction » ouvre la correction écrite
+	await card.getByTestId('verso-toggle').click();
+	await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
 	await page.waitForTimeout(500);
 }
 
@@ -611,7 +613,7 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 		.getByRole('option', { name: /^Corrigé/ })
 		.first()
 		.click();
-	const button = page.getByRole('button', { name: 'Telecharger' });
+	const button = page.getByRole('button', { name: 'Télécharger', exact: true });
 	await expect(button).toBeEnabled({ timeout: 90_000 });
 	const download = page.waitForEvent('download', { timeout: 120_000 });
 	await button.click();

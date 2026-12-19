@@ -103,6 +103,8 @@ describe('chaque grandeur rationnelle porte sa fraction (C8a bis-N1)', () => {
 				'Effectif : 10',
 				'Moyenne = 1,7',
 				'Médiane = 2',
+				// Mode (lois-post-bac, L3a, D8)
+				'Mode : 2 (effectif 5)',
 				'Q1 = 1',
 				'Q3 = 2',
 				'Écart interquartile = 1',
@@ -114,7 +116,9 @@ describe('chaque grandeur rationnelle porte sa fraction (C8a bis-N1)', () => {
 				'Variance = 0,41',
 				'Écart type σ ≈ 0,64 (division par n)',
 				// s, après σ (lois-post-bac, L2b, Q-L2-8) : √(4,1/9)
-				'Écart type d’échantillon s ≈ 0,67 (division par n − 1)'
+				'Écart type d’échantillon s ≈ 0,67 (division par n − 1)',
+				// Coefficient de variation (lois-post-bac, L3a, D8)
+				'Coefficient de variation ≈ 37,67\u00a0% (σ / moyenne)'
 			].join('\n')
 		);
 	});

@@ -1,0 +1,1028 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ajouter la même quantité : la variation linéaire",
+		"id": "33488b06-ef58-4d3c-9c89-6e6e63759c65"
+	},
+	"grade": "1_GEN",
+	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "2", "3"],
+	"niveauxPreparation": ["3", "2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "f482b8a5-e5df-40c6-b205-aa4ca9fea1b6",
+			"title": "1ère G · Définition et sens de variation · Cours",
+			"series_type": "course",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite arithmétique",
+					"templateId": "cd169e7f-0d79-4893-82eb-68c7944bef7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les suites arithmétiques",
+					"templateId": "98962cae-001d-4b0a-af06-ea69703cf06d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une suite arithmétique",
+					"templateId": "0e64a8b0-92c1-4c74-be3f-5894d7b7eba6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eacd0575-6812-4261-8972-ecf8a6460984",
+			"title": "1ère G · Définition et sens de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?",
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique",
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bed14efa-de44-42e9-9dd7-6af89c39ff4f",
+			"title": "1ère G · Définition et sens de variation · Applications",
+			"series_type": "applications",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes",
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence",
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa forme explicite",
+					"templateId": "d2943133-ebf7-424d-946a-8fed6cfa76be",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "7247dbb0-eeb4-49f0-9c54-4b6ce26f2db8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "337d31c3-5d6b-4bd0-b9da-f025ddb26145",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite arithmétique",
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0de66a26-55a4-4cc1-8fe1-f0fe339e35e4",
+			"title": "1ère G · Terme de rang n · Cours",
+			"series_type": "course",
+			"notion": "terme général",
+			"notion_node_id": "51c396af-438d-4b70-9e45-0dc7ffb39549",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule du terme général d'une suite arithmétique",
+					"templateId": "74333045-1969-4a61-85d2-6627e2956f3b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : terme général d'une suite arithmétique (carte)",
+					"templateId": "d60b13b6-ad3d-430e-8fd6-96058a616b10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite arithmétique",
+					"templateId": "d3e06ee8-c863-46ab-834a-573c5e03d730",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a9562a8c-ffd4-4dff-bb03-d64b44b21bb3",
+			"title": "1ère G · Terme de rang n · Méthodes",
+			"series_type": "methods",
+			"notion": "terme général",
+			"notion_node_id": "51c396af-438d-4b70-9e45-0dc7ffb39549",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : quel calcul pour un terme de rang donné ?",
+					"templateId": "c494b6f9-fb6c-4397-a20e-1d769cd70af3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8c87a7b2-ad46-4220-b876-f4b6c7d7557a",
+			"title": "1ère G · Terme de rang n · Applications",
+			"series_type": "applications",
+			"notion": "terme général",
+			"notion_node_id": "51c396af-438d-4b70-9e45-0dc7ffb39549",
+			"group_name": "Terme de rang n",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un terme",
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "373fc5b4-63af-409d-a1b9-1320ae9b3b75",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "8ed02829-51de-40e2-af77-8fa47d01ea98",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "0af4bf32-b97e-493d-bea4-917b6bbdf6f2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "2958d921-e3e5-4c15-b360-5bcf83bfe971",
+			"title": "1ère G · Représentation graphique des termes · Cours",
+			"series_type": "course",
+			"notion": "représentation graphique",
+			"notion_node_id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"group_name": "Représentation graphique des termes",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : représentation graphique d'une suite arithmétique",
+					"templateId": "b0992067-bf43-4366-9869-4257a97266ae",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "52d4d0fa-b9e9-422e-827d-663fe6d41a2f",
+			"title": "1ère G · Représentation graphique des termes · Applications",
+			"series_type": "applications",
+			"notion": "représentation graphique",
+			"notion_node_id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"group_name": "Représentation graphique des termes",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer les premiers termes d'une suite arithmétique",
+					"templateId": "96668141-c1a7-4996-bb59-b39f6c106b45",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Associer un nuage de points à une suite arithmétique",
+					"templateId": "817d257f-dcc6-4c31-92ca-57b0d20665da",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le premier terme et la raison sur un graphique",
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmétique et fonction affine",
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "f4395f63-a25c-40c1-aff0-1cf83c93866a",
+			"title": "1ère G · Suites arithmétiques · Bilan",
+			"series_type": "review",
+			"notion": "Suites",
+			"notion_node_id": "bfe69202-e5bb-4f9b-9f5e-6ce92f176542",
+			"group_name": null,
+			"part_name": "Suites arithmétiques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les suites arithmétiques",
+					"templateId": "98962cae-001d-4b0a-af06-ea69703cf06d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une suite arithmétique",
+					"templateId": "0e64a8b0-92c1-4c74-be3f-5894d7b7eba6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?",
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique",
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes",
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence",
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite arithmétique",
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite arithmétique",
+					"templateId": "74333045-1969-4a61-85d2-6627e2956f3b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite arithmétique",
+					"templateId": "d3e06ee8-c863-46ab-834a-573c5e03d730",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "373fc5b4-63af-409d-a1b9-1320ae9b3b75",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représentation graphique d'une suite arithmétique",
+					"templateId": "b0992067-bf43-4366-9869-4257a97266ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer les premiers termes d'une suite arithmétique",
+					"templateId": "96668141-c1a7-4996-bb59-b39f6c106b45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le premier terme et la raison sur un graphique",
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmétique et fonction affine",
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Méthode : quel calcul pour un terme de rang donné ?",
+					"templateId": "c494b6f9-fb6c-4397-a20e-1d769cd70af3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ffae5ec9-8479-4f97-8e64-e26bb8b2da7f",
+			"title": "1ère G · Droite d'une fonction affine · Cours",
+			"series_type": "course",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction affine",
+					"templateId": "6dbcc10a-9b41-459a-96c4-67782b1e190b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction affine",
+					"templateId": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une fonction affine",
+					"templateId": "51606f52-719f-4804-a7da-aafe812ad029",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c9d1a1cd-30c4-4275-8953-ddc63bb84a07",
+			"title": "1ère G · Droite d'une fonction affine · Méthodes",
+			"series_type": "methods",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine",
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0a200db5-dc7e-4cc4-8c6e-5bd1c1bb460e",
+			"title": "1ère G · Droite d'une fonction affine · Applications",
+			"series_type": "applications",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tracer la représentation graphique d'une fonction affine",
+					"templateId": "216555e7-9f28-4992-b0f4-416bc418e7da",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur la représentation graphique d'une fonction affine",
+					"templateId": "e17ce5be-7beb-4773-b267-7910d6c8a86b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le sens de variation d'une fonction affine",
+					"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Lire l'expression d'une fonction affine sur sa droite",
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5ac8d914-b0e5-42c6-a725-7ea64f59377c",
+			"title": "1ère G · Coefficient directeur · Cours",
+			"series_type": "course",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficient directeur",
+			"part_name": "Fonctions affines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : fonction affine, coefficient directeur et ordonnée à l'origine",
+					"templateId": "3d2b0f2b-bc86-43e3-ad35-e19d846d4ce6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient directeur et ordonnée à l'origine, vrai ou faux",
+					"templateId": "84509189-a3be-40d0-9790-3b0658c9ccb6",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dff3e181-f43e-4c87-8a56-ee23357317c7",
+			"title": "1ère G · Coefficient directeur · Méthodes",
+			"series_type": "methods",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficient directeur",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comment trouver m ou p ?",
+					"templateId": "912d267f-4bbf-4f33-9812-1da3f077f3b4",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				}
+			]
+		},
+		{
+			"id": "c81dea64-ad07-43d6-8d9a-d29742cd95f6",
+			"title": "1ère G · Coefficient directeur · Applications",
+			"series_type": "applications",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficient directeur",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Pente d'une droite passant par deux points",
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par un point et sa pente",
+					"templateId": "dc5d7cb6-5d9a-41ca-89c3-83f4d6750613",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient directeur et taux d'accroissement",
+					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b4817db6-c0e7-4104-8804-70fc00434f79",
+			"title": "1ère G · Fonctions affines · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions affines",
+			"notion_node_id": "01303d39-dbe9-4183-b3bf-ed703598aec1",
+			"group_name": null,
+			"part_name": "Fonctions affines",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction affine",
+					"templateId": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine",
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer la représentation graphique d'une fonction affine",
+					"templateId": "216555e7-9f28-4992-b0f4-416bc418e7da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire sur la représentation graphique d'une fonction affine",
+					"templateId": "e17ce5be-7beb-4773-b267-7910d6c8a86b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le sens de variation d'une fonction affine",
+					"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Lire l'expression d'une fonction affine sur sa droite",
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient directeur et ordonnée à l'origine, vrai ou faux",
+					"templateId": "84509189-a3be-40d0-9790-3b0658c9ccb6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comment trouver m ou p ?",
+					"templateId": "912d267f-4bbf-4f33-9812-1da3f077f3b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Pente d'une droite passant par deux points",
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une droite donnée par un point et sa pente",
+					"templateId": "dc5d7cb6-5d9a-41ca-89c3-83f4d6750613",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient directeur et taux d'accroissement",
+					"templateId": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une fonction affine",
+					"templateId": "51606f52-719f-4804-a7da-aafe812ad029",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2ed730f7-12a8-4f8d-80c8-5b5015e79e1f",
+			"title": "1ère G · Reconnaître et modéliser · Cours",
+			"series_type": "course",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : phénomène discret ou continu ?",
+					"templateId": "73f42371-98a1-4f20-82a3-a814d9c1260f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance linéaire, vrai ou faux",
+					"templateId": "ea0131d3-c782-4bba-87d4-1b063de2149b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8310af3a-702c-497d-b3f7-da25fde274eb",
+			"title": "1ère G · Reconnaître et modéliser · Méthodes",
+			"series_type": "methods",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : suite arithmétique ou fonction affine ?",
+					"templateId": "7e52c74a-34ab-4df4-a814-ff1ea4fecc3e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un relevé est-il linéaire ?",
+					"templateId": "f328edd9-5857-43fe-8ab2-8f8fddb4ad22",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cf2f2555-5feb-4f24-ad24-5dfe2c970cf4",
+			"title": "1ère G · Reconnaître et modéliser · Problèmes",
+			"series_type": "problems",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Reconnaître et modéliser",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3, 6, 7]
+				},
+				{
+					"modele": "Évolution à accroissement constant",
+					"templateId": "98c3f740-1fae-440f-a5d1-142a85029a36",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts simples",
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Motif : nombre d'éléments à une étape",
+					"templateId": "89594aa7-17b2-45cb-9991-0483d311796f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Motif : relation explicite",
+					"templateId": "05edc72b-5253-454c-91d6-b001fa50e12c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : degrés Celsius et Fahrenheit",
+					"templateId": "0a331b42-afbc-4137-862b-b5eb58364e50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : niveau moyen des océans",
+					"templateId": "fe19c664-a344-408b-80e2-19ff23129f3f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : offre et demande",
+					"templateId": "c741448b-8201-48ba-b0a1-19f6453d6304",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1bd16b04-0134-4dc8-a457-d14555e4d763",
+			"title": "1ère G · Seuil · Méthodes",
+			"series_type": "methods",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : problème de seuil d'une croissance linéaire",
+					"templateId": "b81374bd-40c5-47c9-873b-b84a114170e7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bd92a9a2-321d-4d5e-be46-b251b359fad2",
+			"title": "1ère G · Seuil · Applications",
+			"series_type": "applications",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil d'une suite arithmétique par le calcul",
+					"templateId": "eb9517ed-85ed-4702-b8d0-e155f5a5d474",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une fonction affine",
+					"templateId": "c7708047-e8d9-4662-8e36-1ac1a14aad2b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "598f0b31-afbc-42fb-b08f-595f05273912",
+			"title": "1ère G · Seuil · Problèmes",
+			"series_type": "problems",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : seuil d'une croissance linéaire",
+					"templateId": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "585cc63d-9da6-41e9-a16a-14f5e31e0f19",
+			"title": "1ère G · Modéliser une croissance linéaire · Bilan",
+			"series_type": "review",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": null,
+			"part_name": "Modéliser une croissance linéaire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 3, 6, 7]
+				},
+				{
+					"modele": "Évolution à accroissement constant",
+					"templateId": "98c3f740-1fae-440f-a5d1-142a85029a36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts simples",
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Motif : relation explicite",
+					"templateId": "05edc72b-5253-454c-91d6-b001fa50e12c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Seuil d'une suite arithmétique par le calcul",
+					"templateId": "eb9517ed-85ed-4702-b8d0-e155f5a5d474",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : phénomène discret ou continu ?",
+					"templateId": "73f42371-98a1-4f20-82a3-a814d9c1260f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance linéaire, vrai ou faux",
+					"templateId": "ea0131d3-c782-4bba-87d4-1b063de2149b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite arithmétique ou fonction affine ?",
+					"templateId": "7e52c74a-34ab-4df4-a814-ff1ea4fecc3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un relevé est-il linéaire ?",
+					"templateId": "f328edd9-5857-43fe-8ab2-8f8fddb4ad22",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : degrés Celsius et Fahrenheit",
+					"templateId": "0a331b42-afbc-4137-862b-b5eb58364e50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : niveau moyen des océans",
+					"templateId": "fe19c664-a344-408b-80e2-19ff23129f3f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : offre et demande",
+					"templateId": "c741448b-8201-48ba-b0a1-19f6453d6304",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : problème de seuil d'une croissance linéaire",
+					"templateId": "b81374bd-40c5-47c9-873b-b84a114170e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une fonction affine",
+					"templateId": "c7708047-e8d9-4662-8e36-1ac1a14aad2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : seuil d'une croissance linéaire",
+					"templateId": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cb29d871-91f5-4610-b427-6ecf72603291",
+			"title": "1ère G · Préparation · Fonctions affines et inéquations",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Déterminer une image par une fonction affine",
+					"templateId": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Lire les coefficients d'une fonction affine sur son expression",
+					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax + b > 0",
+					"templateId": "75439740-73da-4257-8896-6b64a9332e21",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Mettre un problème en inéquation",
+					"templateId": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				}
+			]
+		}
+	]
+}

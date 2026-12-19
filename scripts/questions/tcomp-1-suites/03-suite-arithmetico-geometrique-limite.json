@@ -1,0 +1,396 @@
+{
+	"id": "ba3ddc52-0738-40c6-8a8d-11857fd157c1",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques > limite",
+		"point": "TCOMP-208"
+	},
+	"title": "Suite arithmético-géométrique : la reconnaître, sa limite",
+	"description": "Reconnaître uₙ₊₁ = auₙ + b (choix), modéliser une situation (a et b), limite pour 0 < a < 1 et pour a > 1 (+∞ ou −∞ selon u₀ − ℓ)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Laquelle de ces relations, vraie pour tout entier naturel $n$, définit une suite arithmético-géométrique ?\n\n```choix\n- $u_{n+1}={{eval:k/10;d}}u_n+{{b}}$\n- $u_{n+1}={{eval:k/10;d}}u_n+{{b}}n$\n- $u_{n+1}=u_n^2+{{b}}$\n- $u_n={{eval:k/10;d}}n+{{b}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite arithmético-géométrique vérifie $u_{n+1}=au_n+b$, avec $a$ et $b$ deux réels **constants**.",
+					"$u_{n+1}={{eval:k/10;d}}u_n+{{b}}n$ ajoute un terme qui dépend de $n$, $u_n^2$ n'est pas de la forme $au_n$, et $u_n={{eval:k/10;d}}n+{{b}}$ est une suite arithmétique donnée par une formule explicite.",
+					"La bonne réponse est $\\textcolor{{{color:primary.0}}}{u_{n+1}={{eval:k/10;d}}u_n+{{b}}}$."
+				]
+			},
+			"hint": "Cherche la forme $u_{n+1}=au_n+b$, avec $a$ et $b$ qui ne dépendent pas de $n$."
+		},
+		{
+			"statement": "Un club de sport compte ${{u0}}$ abonnés au 1er janvier 2026. Chaque année, ${{p}}~\\%$ des abonnés partent et ${{b}}$ nouveaux abonnés arrivent. On note $u_n$ le nombre d'abonnés au 1er janvier de l'année $2026+n$.\n\nComplète la relation, vraie pour tout entier naturel $n$.\n\n$u_{n+1}=?\\,u_n+?$",
+			"variables": [
+				{
+					"name": "u0",
+					"expression": "200|300|400|500|600"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25"
+				},
+				{
+					"name": "b",
+					"expression": "20|30|40|50|60"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-p)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"message": "Les ${{p}}~\\%$ qui partent ne restent pas : il en reste $100-{{p}}$ pour cent.",
+							"label": "Part qui part au lieu de la part qui reste"
+						},
+						{
+							"answer": "{{eval:100-p}}",
+							"message": "Un pourcentage s'écrit en coefficient : divise par $100$.",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{eval:(100+p)/100;d}}",
+							"message": "Des abonnés partent : le coefficient multiplicateur est plus petit que $1$.",
+							"label": "Hausse au lieu de baisse"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b}}",
+							"message": "Les nouveaux abonnés s'ajoutent : $b$ est positif.",
+							"label": "Signe de b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $100-{{p}}={{eval:100-p}}$ pour cent des abonnés, soit $u_n\\times{{eval:(100-p)/100;d}}$.",
+					"On ajoute les ${{b}}$ nouveaux abonnés : $u_{n+1}=\\textcolor{{{color:primary.0}}}{{{eval:(100-p)/100;d}}}u_n+\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			},
+			"hint": "Baisser de $t~\\%$, c'est multiplier par $1-\\dfrac{t}{100}$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{u0}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n{{eval:m*(10-k);+}}$.\n\nDétermine la limite de la suite $(u_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "u0",
+					"expression": "0..20"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(10-k)}}",
+							"message": "Le nombre $b$ ajouté à chaque étape n'est pas la limite : cherche la suite constante $\\ell=a\\ell+b$.",
+							"label": "b pris pour la limite"
+						},
+						{
+							"answer": "0",
+							"message": "C'est $u_n-\\ell$ qui tend vers $0$ ; $u_n$, lui, tend vers $\\ell$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le coefficient $a$ est compris entre $0$ et $1$ : la suite a une limite finie.",
+							"label": "Limite +∞"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Solution constante : $\\ell={{eval:k/10;d}}\\ell{{eval:m*(10-k);+}}$ donne $\\ell={{eval:10*m}}$.",
+					"$v_n=u_n-{{eval:10*m;()}}$ est géométrique de raison ${{eval:k/10;d}}$, et $0\\leqslant{{eval:k/10;d}}<1$ : $\\displaystyle\\lim_{n\\to+\\infty}v_n=0$.",
+					"Donc $\\displaystyle\\lim_{n\\to+\\infty}u_n=\\textcolor{{{color:primary.0}}}{{{eval:10*m}}}$."
+				]
+			},
+			"hint": "Cherche d'abord la suite constante, puis la limite de $u_n-\\ell$.",
+			"conditions": ["u0 != 10*m"]
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:L+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n{{eval:L*(1-a);+}}$.\n\nDétermine la limite de la suite $(u_n)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "L",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..3;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:d>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:d>0|-\\infty|+\\infty}}",
+							"message": "Regarde le signe de $u_0-\\ell$ : il donne celui des termes $u_n-\\ell$.",
+							"label": "Signe de la limite"
+						},
+						{
+							"answer": "{{L}}",
+							"message": "Le coefficient est plus grand que $1$ : $u_n-\\ell$ s'éloigne de $0$, la suite ne tend pas vers $\\ell$.",
+							"label": "Limite ℓ alors que a > 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Solution constante : $\\ell={{a}}\\ell{{eval:L*(1-a);+}}$ donne $\\ell={{L}}$.",
+					"$v_n=u_n-{{eval:L;()}}$ est géométrique de raison ${{a}}$ et de premier terme $v_0={{d}}$ : $v_n={{d}}\\times{{a}}^n$.",
+					"Comme ${{a}}>1$, $\\displaystyle\\lim_{n\\to+\\infty}{{a}}^n=+\\infty$ ; $v_0$ est {{if:d>0|positif|négatif}}, donc $\\displaystyle\\lim_{n\\to+\\infty}u_n=\\textcolor{{{color:primary.0}}}{{{if:d>0|+\\infty|-\\infty}}}$."
+				]
+			},
+			"hint": "Cherche la suite constante $\\ell$, puis regarde la raison et le signe de $u_0-\\ell$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : uₙ₊₁ = auₙ + b",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : terme en n",
+			"variationIndex": 0,
+			"variables": {
+				"k": "8",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "20 % partent, 50 arrivent",
+			"variationIndex": 1,
+			"variables": {
+				"u0": "400",
+				"p": "20",
+				"b": "50"
+			},
+			"answers": ["0,8", "50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,2",
+			"variationIndex": 1,
+			"variables": {
+				"u0": "400",
+				"p": "20",
+				"b": "50"
+			},
+			"answers": ["0,2", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $20~\\%$ qui partent ne restent pas : il en reste $100 - 20$ pour cent."
+			}
+		},
+		{
+			"description": "Erreur : 80",
+			"variationIndex": 1,
+			"variables": {
+				"u0": "400",
+				"p": "20",
+				"b": "50"
+			},
+			"answers": ["80", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage s'écrit en coefficient : divise par $100$."
+			}
+		},
+		{
+			"description": "Erreur : 1,2",
+			"variationIndex": 1,
+			"variables": {
+				"u0": "400",
+				"p": "20",
+				"b": "50"
+			},
+			"answers": ["1,2", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des abonnés partent : le coefficient multiplicateur est plus petit que $1$."
+			}
+		},
+		{
+			"description": "Erreur : −50",
+			"variationIndex": 1,
+			"variables": {
+				"u0": "400",
+				"p": "20",
+				"b": "50"
+			},
+			"answers": ["0,8", "-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nouveaux abonnés s'ajoutent : $b$ est positif."
+			}
+		},
+		{
+			"description": "a = 0,6, ℓ = 30",
+			"variationIndex": 2,
+			"variables": {
+				"k": "6",
+				"m": "3",
+				"u0": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b = 12",
+			"variationIndex": 2,
+			"variables": {
+				"k": "6",
+				"m": "3",
+				"u0": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $b$ ajouté à chaque étape n'est pas la limite : cherche la suite constante $\\ell=a\\ell+b$."
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 2,
+			"variables": {
+				"k": "6",
+				"m": "3",
+				"u0": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_n-\\ell$ qui tend vers $0$ ; $u_n$, lui, tend vers $\\ell$."
+			}
+		},
+		{
+			"description": "ℓ = −20",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"m": "-2",
+				"u0": "0"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a = 2, ℓ = 3, u₀ = 5 : +∞",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"L": "3",
+				"d": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"L": "3",
+				"d": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $u_0-\\ell$ : il donne celui des termes $u_n-\\ell$."
+			}
+		},
+		{
+			"description": "Erreur : 3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"L": "3",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient est plus grand que $1$ : $u_n-\\ell$ s'éloigne de $0$, la suite ne tend pas vers $\\ell$."
+			}
+		},
+		{
+			"description": "a = 3, ℓ = −2, u₀ = −3 : −∞",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"L": "-2",
+				"d": "-1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

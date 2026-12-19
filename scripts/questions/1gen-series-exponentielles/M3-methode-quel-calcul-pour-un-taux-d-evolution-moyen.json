@@ -1,0 +1,180 @@
+{
+	"id": "a2feb844-03c2-46ba-81cb-fcde80a72c45",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > taux d'évolution moyen",
+		"point": "1GEN-040"
+	},
+	"title": "Méthode : quel calcul pour un taux d'évolution moyen ?",
+	"description": "Choisir le calcul sans le faire : C^(1/n) − 1 ; puissance 1/2 du coefficient global de deux évolutions ; (V₁/V₀)^(1/n) − 1 (pièges : moyenne des taux, (C − 1)/n, oubli du − 1)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grandeur a été multipliée par $C$ en $n$ ans. Son taux d'évolution annuel moyen $t$ s'obtient par :\n\n```choix\n- $t=C^{\\frac{1}{n}}-1$\n- $t=\\dfrac{C-1}{n}$\n- $t=C^n-1$\n- $t=C^{\\frac{1}{n}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(1+t)^n=C$, donc $1+t=C^{\\frac{1}{n}}$ et $\\textcolor{{{color:primary.0}}}{t=C^{\\frac{1}{n}}-1}$.",
+					"$\\dfrac{C-1}{n}$ partage l'évolution globale comme si elle s'ajoutait ; $C^{\\frac{1}{n}}$ est le coefficient moyen, pas le taux."
+				]
+			},
+			"hint": "Passe par le coefficient global, puis prends sa puissance 1/n."
+		},
+		{
+			"statement": "Un prix évolue de $t_1$, puis de $t_2$ (taux écrits en décimal). Le taux d'évolution moyen de ces deux évolutions s'obtient par :\n\n```choix\n- $\\left((1+t_1)(1+t_2)\\right)^{\\frac{1}{2}}-1$\n- $\\dfrac{t_1+t_2}{2}$\n- $(1+t_1)(1+t_2)-1$\n- $\\sqrt{t_1\\times t_2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient global : $(1+t_1)(1+t_2)$ ; sur deux évolutions, on prend sa puissance $\\dfrac{1}{2}$ : $\\textcolor{{{color:primary.0}}}{\\left((1+t_1)(1+t_2)\\right)^{\\frac{1}{2}}-1}$.",
+					"$\\dfrac{t_1+t_2}{2}$ est la moyenne des taux, fausse en général ; $(1+t_1)(1+t_2)-1$ est le taux global."
+				]
+			},
+			"hint": "Passe par le coefficient global, puis prends sa puissance 1/n."
+		},
+		{
+			"statement": "Une population passe de $V_0$ à $V_1$ habitants en $n$ ans. Son taux d'évolution annuel moyen s'obtient par :\n\n```choix\n- $\\left(\\dfrac{V_1}{V_0}\\right)^{\\frac{1}{n}}-1$\n- $\\dfrac{V_1-V_0}{n}$\n- $\\dfrac{V_1-V_0}{n\\,V_0}$\n- $\\left(\\dfrac{V_1}{V_0}\\right)^n-1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient global est $\\dfrac{V_1}{V_0}$ ; le taux moyen est $\\textcolor{{{color:primary.0}}}{\\left(\\dfrac{V_1}{V_0}\\right)^{\\frac{1}{n}}-1}$.",
+					"$\\dfrac{V_1-V_0}{n}$ est un accroissement moyen en habitants, pas un taux ; $\\dfrac{V_1-V_0}{n\\,V_0}$ fait comme si les hausses s'ajoutaient."
+				]
+			},
+			"hint": "Passe par le coefficient global, puis prends sa puissance 1/n."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C^(1/n) − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (C − 1)/n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Cⁿ − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Puissance 1/2 du coefficient global",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : taux global",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine du produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(V₁/V₀)^(1/n) − 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : accroissement moyen",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : linéaire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : puissance n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

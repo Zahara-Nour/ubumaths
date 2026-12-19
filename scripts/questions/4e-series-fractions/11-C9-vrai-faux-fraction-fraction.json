@@ -1,0 +1,181 @@
+{
+	"id": "0cae96ae-f7c1-4a6f-9f5b-5437647c7a44",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "4-009"
+	},
+	"title": "Cours : fraction d'une fraction, vrai ou faux",
+	"description": "Vrai ou faux : 1/a de 1/b = 1/ab ; a/b de c/d n'est pas une somme ; une fraction plus petite que 1 d'une quantité est plus petite qu'elle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\dfrac{1}{{{a}}}$ de $\\dfrac{1}{{{b}}}$, c'est $\\dfrac{1}{{{eval:a*b}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{1}{{{a}}} \\times \\dfrac{1}{{{b}}} = \\dfrac{1}{{{eval:a*b}}}$ : on partage $\\dfrac{1}{{{b}}}$ en ${{a}}$ parts égales."
+				]
+			},
+			"hint": "« de » se traduit par « $\\times$ »."
+		},
+		{
+			"statement": "$\\dfrac{{{a}}}{{{b}}}$ de $\\dfrac{{{c}}}{{{d}}}$, c'est $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Prendre une fraction **d'**une fraction, c'est multiplier : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}}$.",
+					"La somme serait plus grande que $\\dfrac{{{c}}}{{{d}}}$, alors qu'on en prend une partie."
+				]
+			},
+			"hint": "Prendre une partie d'une quantité, est-ce l'agrandir ?"
+		},
+		{
+			"statement": "Les $\\dfrac{{{a}}}{{{b}}}$ d'une quantité sont plus petits que cette quantité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on en prend seulement une partie."
+				]
+			},
+			"hint": "Compare $\\dfrac{{{a}}}{{{b}}}$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

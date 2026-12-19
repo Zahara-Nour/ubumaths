@@ -1,0 +1,267 @@
+{
+	"id": "fe19c664-a344-408b-80e2-19ff23129f3f",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Problème : niveau moyen des océans",
+	"description": "Hausse linéaire de r mm par an : niveau une année donnée, hausse sur une période, hausse annuelle par deux relevés ; pièges : départ oublié, une année de trop, quotient à l'envers",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On modélise l'élévation du niveau moyen des océans par une hausse de ${{eval:r;d}}$ mm par an. En $2020$, il était ${{h0}}$ mm au-dessus du niveau de référence.\n\nComplète : selon ce modèle, en ${{an}}$, il sera $?$ mm au-dessus du niveau de référence.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3|3.5|4|4.5"
+				},
+				{
+					"name": "h0",
+					"expression": "90..110"
+				},
+				{
+					"name": "d",
+					"expression": "5..30"
+				},
+				{
+					"name": "an",
+					"expression": "eval:2020+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h0+r*d}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*d}}",
+							"message": "C'est la hausse depuis $2020$ : ajoute le niveau de $2020$.",
+							"label": "Niveau de départ oublié"
+						},
+						{
+							"answer": "{{eval:h0+r*(d+1)}}",
+							"message": "De $2020$ à {{an}}, il y a ${{d}}$ ans, pas ${{eval:d+1}}$.",
+							"label": "Un an de trop"
+						},
+						{
+							"answer": "{{eval:h0+r*(d-1)}}",
+							"message": "De $2020$ à {{an}}, il y a ${{d}}$ ans, pas ${{eval:d-1}}$.",
+							"label": "Un an de moins"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $2020$ à ${{an}}$ : ${{d}}$ ans, donc ${{d}}$ hausses de ${{eval:r;d}}$ mm.",
+					"${{h0}}+{{d}}\\times {{eval:r;d}}=\\textcolor{{{color:primary.0}}}{{{eval:h0+r*d;d}}}$ mm."
+				]
+			},
+			"hint": "C'est une suite arithmétique : u(n) = u(0) + nr, avec n le nombre d'années depuis 2020."
+		},
+		{
+			"statement": "On modélise l'élévation du niveau moyen des océans par une hausse de ${{eval:r;d}}$ mm par an.\n\nComplète : selon ce modèle, entre ${{a1}}$ et ${{a2}}$, le niveau monte de $?$ mm.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3|3.5|4|4.5"
+				},
+				{
+					"name": "d",
+					"expression": "6..40"
+				},
+				{
+					"name": "a1",
+					"expression": "2000..2030"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*d}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*(d+1)}}",
+							"message": "Entre ${{a1}}$ et ${{a2}}$, il y a ${{d}}$ hausses annuelles, pas ${{eval:d+1}}$.",
+							"label": "Une année de trop"
+						},
+						{
+							"answer": "{{r}}",
+							"message": "C'est la hausse d'une seule année : multiplie par le nombre d'années.",
+							"label": "Une seule année"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "C'est le nombre d'années : multiplie-le par la hausse annuelle.",
+							"label": "Nombre d'années"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a1}}$ à ${{a2}}$ : ${{d}}$ ans.",
+					"${{d}}\\times {{eval:r;d}}=\\textcolor{{{color:primary.0}}}{{{eval:r*d;d}}}$ mm."
+				]
+			},
+			"hint": "Compte les années entre les deux dates, puis multiplie par la hausse annuelle."
+		},
+		{
+			"statement": "En ${{a1}}$, le niveau moyen des océans était ${{h1}}$ mm au-dessus du niveau de référence ; en ${{a2}}$, il était ${{eval:h1+r*d;d}}$ mm au-dessus.\n\nComplète : selon un modèle linéaire, le niveau monte de $?$ mm par an.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3|3.5|4|4.5"
+				},
+				{
+					"name": "d",
+					"expression": "6..30"
+				},
+				{
+					"name": "h1",
+					"expression": "60..100"
+				},
+				{
+					"name": "a1",
+					"expression": "1990..2000"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*d}}",
+							"message": "C'est la hausse sur toute la période : divise par le nombre d'années.",
+							"label": "Hausse totale"
+						},
+						{
+							"answer": "{{eval:1/r}}",
+							"message": "Le quotient est à l'envers : millimètres divisés par années.",
+							"label": "Quotient à l'envers"
+						},
+						{
+							"answer": "{{eval:r*d/(d+1)}}",
+							"message": "Entre ${{a1}}$ et ${{a2}}$, il y a ${{d}}$ ans, pas ${{eval:d+1}}$.",
+							"label": "Une année de trop"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Hausse : ${{eval:h1+r*d;d}}-{{h1}}={{eval:r*d;d}}$ mm en ${{a2}}-{{a1}}={{d}}$ ans.",
+					"$\\dfrac{ {{eval:r*d;d}} }{ {{d}} }=\\textcolor{{{color:primary.0}}}{{{eval:r;d}}}$ mm par an."
+				]
+			},
+			"hint": "Divise la hausse du niveau par le nombre d'années."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h0": "100",
+				"d": "15",
+				"an": "2035"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"h0": "100",
+				"d": "15",
+				"an": "2035"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hausse depuis $2020$ : ajoute le niveau de $2020$."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3.5",
+				"d": "20",
+				"a1": "2010",
+				"a2": "2030"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule année",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3.5",
+				"d": "20",
+				"a1": "2010",
+				"a2": "2030"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hausse d'une seule année : multiplie par le nombre d'années."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"d": "10",
+				"h1": "80",
+				"a1": "1995",
+				"a2": "2005"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hausse totale",
+			"variationIndex": 2,
+			"variables": {
+				"r": "3",
+				"d": "10",
+				"h1": "80",
+				"a1": "1995",
+				"a2": "2005"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hausse sur toute la période : divise par le nombre d'années."
+			}
+		}
+	]
+}

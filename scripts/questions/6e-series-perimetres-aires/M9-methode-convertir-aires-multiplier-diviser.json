@@ -1,0 +1,169 @@
+{
+	"id": "f8606374-44e4-4462-a242-95d567f53bc5",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "6-150"
+	},
+	"title": "Méthode : convertir des aires, multiplier ou diviser",
+	"description": "Choix de la démarche : vers une unité d'aire voisine plus petite × 100, plus grande ÷ 100 (pièges : 10, le sens inverse, 1 000)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour convertir ${{n}}~\\unit{{{if:g==0|m^2|dm^2}}}$ en $\\unit{{{if:g==0|dm^2|cm^2}}}$, que faut-il faire ?\n\n```choix\n- Multiplier par $100$\n- Multiplier par $10$\n- Diviser par $100$\n- Multiplier par $1\\,000$\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "2..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{{{if:g==0|m^2|dm^2}}}=100~\\unit{{{if:g==0|dm^2|cm^2}}}$ : l'unité demandée est plus petite, le nombre devient plus grand, on $\\textcolor{{{color:primary.0}}}{\\text{multiplie par } 100}$.",
+					"$10$ est le rapport des longueurs, pas des aires ; diviser ferait diminuer le nombre ; $1\\,000$ sert pour les volumes."
+				]
+			},
+			"hint": "L'unité demandée est-elle plus grande ou plus petite ? Combien de petits carrés dans un grand ?"
+		},
+		{
+			"statement": "Pour convertir ${{n}}~\\unit{{{if:g==0|dm^2|cm^2}}}$ en $\\unit{{{if:g==0|m^2|dm^2}}}$, que faut-il faire ?\n\n```choix\n- Diviser par $100$\n- Diviser par $10$\n- Multiplier par $100$\n- Diviser par $1\\,000$\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "2..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{{{if:g==0|m^2|dm^2}}}=100~\\unit{{{if:g==0|dm^2|cm^2}}}$ : l'unité demandée est plus grande, le nombre devient plus petit, on $\\textcolor{{{color:primary.0}}}{\\text{divise par } 100}$.",
+					"$10$ est le rapport des longueurs, pas des aires ; multiplier ferait grandir le nombre ; $1\\,000$ sert pour les volumes."
+				]
+			},
+			"hint": "L'unité demandée est-elle plus grande ou plus petite ? Combien de petits carrés dans un grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× 100",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 10",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"g": "0",
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "÷ 100",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"n": "45"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 10",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"n": "45"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 100",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"n": "45"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 1 000",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"n": "45"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

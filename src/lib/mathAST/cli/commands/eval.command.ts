@@ -56,8 +56,14 @@ export const VALUE_FORBIDDEN = 'VALUE_FORBIDDEN' satisfies ErrorCode;
  * Mode: exact
  * ```
  */
-/** Un argument qui commence par le mot-clé de la valeur : `en x=2`, `pour x=2`. */
-const STARTS_WITH_KEYWORD = /^(?:en|pour)\s/i;
+/**
+ * Un argument qui commence par le mot-clé de la valeur : `en x=2`, `pour x=2`,
+ * ou le mot-clé tapé seul (`en`, V250 : jamais lu comme le produit e×n).
+ */
+const STARTS_WITH_KEYWORD = /^(?:en|pour)(?:\s|$)/i;
+
+/** Le mot-clé de la valeur tapé seul : `.évaluer en`. */
+const KEYWORD_ALONE = /^(?:en|pour)$/i;
 
 export class EvalCommand extends BaseCommand {
 	readonly name = 'eval';
@@ -88,7 +94,8 @@ export class EvalCommand extends BaseCommand {
 					}
 				};
 			}
-			input = `${readableText(ast)} ${input}`;
+			// `.évaluer en` seul après une expression : comme `.évaluer` seul (V250)
+			input = KEYWORD_ALONE.test(input) ? '' : `${readableText(ast)} ${input}`;
 		}
 		// Les lettres libres d'une expression (une valeur posée par `.let` n'en est pas une)
 		const bound = ctx.evalState?.bindings;

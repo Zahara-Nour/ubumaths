@@ -1,6 +1,6 @@
 /**
  * Escalier à construire à l'écran (```courbe + `construire N`, outil 48,
- * `docs/wip/outil-escalier-suite-progress.md`)
+ * `docs/archive/wip/outil-escalier-suite-progress.md`)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

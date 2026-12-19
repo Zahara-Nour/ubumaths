@@ -1,0 +1,637 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prolonger la notion d'angle : la trigonométrie",
+		"id": "fe5096cf-8370-41c8-bb80-0e95e7dbdb06"
+	},
+	"grade": "1_SPE",
+	"niveauxPreparation": ["2", "3", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "9b33d7eb-da04-4dbf-9149-0fce9d85911a",
+			"title": "1ère Spé · Radians et longueur d'arc · Cours",
+			"series_type": "course",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Radians et longueur d'arc",
+			"part_name": "Le cercle trigonométrique",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Le cercle trigonométrique",
+					"templateId": "aae5c0fc-e220-4958-9604-01f110b6fecf",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le radian",
+					"templateId": "25d63f52-b74c-4ab6-bfa7-903ea17052fc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : cercle trigonométrique, radian, longueur d'arc",
+					"templateId": "9e5300fe-6beb-470b-b404-ea08d06a0abe",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "60e4d632-04aa-432d-8d3c-7cd850999cb5",
+			"title": "1ère Spé · Radians et longueur d'arc · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Radians et longueur d'arc",
+			"part_name": "Le cercle trigonométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : convertir entre degrés et radians",
+					"templateId": "3d760445-d81e-4245-a9b2-4af2015153f8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : longueur d'un arc dont l'angle est en degrés",
+					"templateId": "70d5c443-415e-4f93-8e4a-b8f1dea108d3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2e371d7e-4cba-4f6e-93e1-b060904397d1",
+			"title": "1ère Spé · Radians et longueur d'arc · Applications",
+			"series_type": "applications",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Radians et longueur d'arc",
+			"part_name": "Le cercle trigonométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir des degrés en radians",
+					"templateId": "4b3c1d88-c064-45da-8976-820dff5be28e",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Longueur d'un arc du cercle trigonométrique",
+					"templateId": "ac9b1868-c019-42c3-a5fe-4b2952cce654",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5e97ad9d-744c-48a0-8b6b-29af669c6234",
+			"title": "1ère Spé · Radians et longueur d'arc · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Radians et longueur d'arc",
+			"part_name": "Le cercle trigonométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Approximation de π par Archimède en Python",
+					"templateId": "4b607cdd-b051-4b3d-97d5-d0ddb7d5173a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "18d06e5b-71fa-4193-b58b-3e192623915d",
+			"title": "1ère Spé · Image d'un réel sur le cercle · Cours",
+			"series_type": "course",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Image d'un réel sur le cercle",
+			"part_name": "Le cercle trigonométrique",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : image d'un réel sur le cercle",
+					"templateId": "99c7a066-5877-41c6-80d8-5f5cf8162d98",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : enroulement et image d'un réel",
+					"templateId": "126aa951-5989-4a73-bdc8-79f016c988cd",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d0f9c3a9-a990-4cae-ad4c-6f52b19c9952",
+			"title": "1ère Spé · Image d'un réel sur le cercle · Méthodes",
+			"series_type": "methods",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Image d'un réel sur le cercle",
+			"part_name": "Le cercle trigonométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : placer l'image d'un réel sur le cercle",
+					"templateId": "09f75312-b670-4157-a915-e57926a097c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : deux réels ont-ils la même image ?",
+					"templateId": "523dd21b-6410-4b47-832b-05cbf36522e7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bcdb73df-18a8-4ac9-8538-c3616cc48391",
+			"title": "1ère Spé · Image d'un réel sur le cercle · Applications",
+			"series_type": "applications",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": "Image d'un réel sur le cercle",
+			"part_name": "Le cercle trigonométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer un point sur le cercle trigonométrique",
+					"templateId": "558c31a7-cbf0-4f7f-b282-2ada6a64c9f3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le réel associé à un point du cercle",
+					"templateId": "aad6c700-242c-40a4-bd13-f24b016a8a59",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Ramener un réel dans ]−π ; π]",
+					"templateId": "f7194c9d-5056-4444-8a66-78205d1dde32",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Ramener un réel dans [0 ; 2π[",
+					"templateId": "6a461989-66f1-457d-9673-969e869b7dd5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a42831db-b5c3-4a6d-8afc-83cb9c44cf11",
+			"title": "1ère Spé · Le cercle trigonométrique · Bilan",
+			"series_type": "review",
+			"notion": "cercle et radians",
+			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
+			"group_name": null,
+			"part_name": "Le cercle trigonométrique",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Le cercle trigonométrique",
+					"templateId": "aae5c0fc-e220-4958-9604-01f110b6fecf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des degrés en radians",
+					"templateId": "4b3c1d88-c064-45da-8976-820dff5be28e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Longueur d'un arc du cercle trigonométrique",
+					"templateId": "ac9b1868-c019-42c3-a5fe-4b2952cce654",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point sur le cercle trigonométrique",
+					"templateId": "558c31a7-cbf0-4f7f-b282-2ada6a64c9f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le réel associé à un point du cercle",
+					"templateId": "aad6c700-242c-40a4-bd13-f24b016a8a59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ramener un réel dans ]−π ; π]",
+					"templateId": "f7194c9d-5056-4444-8a66-78205d1dde32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ramener un réel dans [0 ; 2π[",
+					"templateId": "6a461989-66f1-457d-9673-969e869b7dd5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le radian",
+					"templateId": "25d63f52-b74c-4ab6-bfa7-903ea17052fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir entre degrés et radians",
+					"templateId": "3d760445-d81e-4245-a9b2-4af2015153f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : image d'un réel sur le cercle",
+					"templateId": "99c7a066-5877-41c6-80d8-5f5cf8162d98",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : deux réels ont-ils la même image ?",
+					"templateId": "523dd21b-6410-4b47-832b-05cbf36522e7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5b1e054f-9d0c-41ad-8561-078363420a41",
+			"title": "1ère Spé · Cosinus et sinus d'un réel · Cours",
+			"series_type": "course",
+			"notion": "cosinus et sinus d'un réel",
+			"notion_node_id": "f7e20059-daa8-400c-bab1-42c02f37f252",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cosinus et sinus des angles remarquables",
+					"templateId": "5a89b292-e311-40fb-9115-e6572d031e40",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cosinus et sinus d'un réel",
+					"templateId": "8841143f-83e3-4f86-ad2a-cda4b6be3102",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cosinus, sinus et triangle rectangle",
+					"templateId": "c86a9989-459b-4ab7-901d-c81396dd89f2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signes du cosinus et du sinus",
+					"templateId": "2985f0c7-3b70-44af-b349-cd781fb108d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : cosinus, sinus et valeurs remarquables",
+					"templateId": "782472cf-b3b7-42d5-8b02-14bcaf3fc714",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7ee3575d-ef0a-414d-bb10-df6f3385ab93",
+			"title": "1ère Spé · Cosinus et sinus d'un réel · Applications",
+			"series_type": "applications",
+			"notion": "cosinus et sinus d'un réel",
+			"notion_node_id": "f7e20059-daa8-400c-bab1-42c02f37f252",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer cos x connaissant sin x",
+					"templateId": "ee4e2ac6-c683-47ec-91bd-524409ef241e",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer sin x connaissant cos x",
+					"templateId": "7dba5a1d-305e-4cdf-aa9a-a07acfc1b4af",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cosinus et sinus des multiples de π/2",
+					"templateId": "9e1f0575-389f-4a2a-a8cb-cc0f90f84f2e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2181632f-2f44-453e-af04-c8949d19d23c",
+			"title": "1ère Spé · Cosinus et sinus d'un réel · Démonstrations",
+			"series_type": "proofs",
+			"notion": "cosinus et sinus d'un réel",
+			"notion_node_id": "f7e20059-daa8-400c-bab1-42c02f37f252",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer les valeurs de cos(π/4) et sin(π/4)",
+					"templateId": "66ecbb33-60fc-46a9-bdfe-2a978c5dec47",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer les valeurs de cos(π/3) et sin(π/3)",
+					"templateId": "0931c87e-2038-422e-a783-a096c3bd23e8",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "05a2d33c-0df9-41b3-aa9b-51e4237dcbe3",
+			"title": "1ère Spé · Angles associés · Cours",
+			"series_type": "course",
+			"notion": "angles associés",
+			"notion_node_id": "65d5e095-2294-414e-b869-6574028badc2",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : angles associés et symétries du cercle",
+					"templateId": "b4dd83ff-6705-47f3-9c6f-b84874d9b669",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : angles associés sur le cercle",
+					"templateId": "392889bd-abe1-4698-833c-85543d52d303",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f9926ec7-3bca-4334-80be-e4a45547857f",
+			"title": "1ère Spé · Angles associés · Méthodes",
+			"series_type": "methods",
+			"notion": "angles associés",
+			"notion_node_id": "65d5e095-2294-414e-b869-6574028badc2",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel réel remarquable, quelle symétrie ?",
+					"templateId": "14e2512c-10be-449d-a312-df201a670de6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : cosinus et sinus d'un angle associé",
+					"templateId": "84885d6f-ee4c-43c0-91e7-a5ce78d05ec4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f837c143-7b58-4be7-b270-0a1e383a7ca0",
+			"title": "1ère Spé · Angles associés · Applications",
+			"series_type": "applications",
+			"notion": "angles associés",
+			"notion_node_id": "65d5e095-2294-414e-b869-6574028badc2",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cosinus et sinus d'angles associés",
+					"templateId": "679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d9b73fd1-ddf2-453a-9321-bddbd5fbded5",
+			"title": "1ère Spé · Trigonométrie en situation · Problèmes",
+			"series_type": "problems",
+			"notion": "Fonctions trigonométriques",
+			"notion_node_id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
+			"group_name": "Trigonométrie en situation",
+			"part_name": "Cosinus et sinus",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la roue de vélo",
+					"templateId": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : distance le long d'un méridien",
+					"templateId": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : les aiguilles d'une horloge",
+					"templateId": "34e9cd14-6a71-4723-853d-a36e3e031e90",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la hauteur d'une nacelle de grande roue",
+					"templateId": "1fd789e2-ce84-454d-81ee-8744c66662d5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f592a6b0-731e-4daf-ab19-a53967a94bb3",
+			"title": "1ère Spé · Cosinus et sinus · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions trigonométriques",
+			"notion_node_id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
+			"group_name": null,
+			"part_name": "Cosinus et sinus",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cosinus et sinus des angles remarquables",
+					"templateId": "5a89b292-e311-40fb-9115-e6572d031e40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer cos x connaissant sin x",
+					"templateId": "ee4e2ac6-c683-47ec-91bd-524409ef241e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer sin x connaissant cos x",
+					"templateId": "7dba5a1d-305e-4cdf-aa9a-a07acfc1b4af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cosinus et sinus d'angles associés",
+					"templateId": "679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cosinus et sinus d'un réel",
+					"templateId": "8841143f-83e3-4f86-ad2a-cda4b6be3102",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : cosinus, sinus et triangle rectangle",
+					"templateId": "c86a9989-459b-4ab7-901d-c81396dd89f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signes du cosinus et du sinus",
+					"templateId": "2985f0c7-3b70-44af-b349-cd781fb108d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cosinus et sinus des multiples de π/2",
+					"templateId": "9e1f0575-389f-4a2a-a8cb-cc0f90f84f2e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : angles associés et symétries du cercle",
+					"templateId": "b4dd83ff-6705-47f3-9c6f-b84874d9b669",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel réel remarquable, quelle symétrie ?",
+					"templateId": "14e2512c-10be-449d-a312-df201a670de6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la roue de vélo",
+					"templateId": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : distance le long d'un méridien",
+					"templateId": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : les aiguilles d'une horloge",
+					"templateId": "34e9cd14-6a71-4723-853d-a36e3e031e90",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la hauteur d'une nacelle de grande roue",
+					"templateId": "1fd789e2-ce84-454d-81ee-8744c66662d5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a8589a11-969e-4db3-b490-214a1f89f0e7",
+			"title": "1ère Spé · Préparation · Cosinus et sinus dans un triangle rectangle",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Carte : cosinus, sinus et tangente dans le triangle rectangle",
+					"templateId": "1044ba78-db92-45f5-9af9-6bcb36f8708d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+					"templateId": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire cos, sin ou tan d'un angle",
+					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quel calcul donne la longueur ? (trigonométrie)",
+					"templateId": "1e018c93-0969-475d-a7b4-f2d4b0e8b5a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une longueur ou un angle (trigonométrie)",
+					"templateId": "57c73be1-c98c-45a0-8828-94987041ab60",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Longueur exacte avec un angle remarquable",
+					"templateId": "b30c4428-70ef-42e1-9f18-39202a380b41",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "466413f8-871c-44a4-b612-1095428881ee",
+			"title": "1ère Spé · Préparation · Périmètre du cercle et arcs",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Connaître la formule du périmètre d'un disque",
+					"templateId": "ccb4f5e5-3494-4447-9f6a-3bc3b3622eab",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le périmètre d'un disque",
+					"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le périmètre d'un disque est proportionnel à son diamètre",
+					"templateId": "4343af4c-1549-4eb3-8471-8fd3f9233c38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Périmètre d'une portion de disque",
+					"templateId": "8ac28cf5-dd60-47af-b7aa-a84044ec42d4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

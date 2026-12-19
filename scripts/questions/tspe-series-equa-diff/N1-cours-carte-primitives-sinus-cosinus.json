@@ -1,0 +1,53 @@
+{
+	"id": "589323f2-cf61-438a-975f-29f55d441bb4",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-605"
+	},
+	"title": "Carte : primitives de sinus et cosinus",
+	"description": "Carte de cours : sin → −cos, cos → sin, cos(ax + b) → (1/a) sin(ax + b), sin(ax + b) → −(1/a) cos(ax + b), vérification en dérivant, exemple sin(3x)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne une primitive de $\\sin$, de $\\cos$, puis de $x\\mapsto\\cos(ax+b)$ et de $x\\mapsto\\sin(ax+b)$ ($a\\neq0$).",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Sur $\\mathbb{R}$, une primitive de $\\sin$ est $-\\cos$, car $(-\\cos)'=-(-\\sin)=\\sin$.",
+					"Une primitive de $\\cos$ est $\\sin$, car $\\sin'=\\cos$.",
+					"Pour $a\\neq0$ et $b$ réels, une primitive de $x\\mapsto\\cos(ax+b)$ est $x\\mapsto\\dfrac{1}{a}\\sin(ax+b)$ ;",
+					"une primitive de $x\\mapsto\\sin(ax+b)$ est $x\\mapsto-\\dfrac{1}{a}\\cos(ax+b)$.",
+					"On vérifie en dérivant : $\\left(\\dfrac{1}{a}\\sin(ax+b)\\right)'=\\dfrac{1}{a}\\times a\\cos(ax+b)=\\cos(ax+b)$.",
+					"Attention au signe : la primitive de $\\sin$ est $-\\cos$, et on **divise** par $a$, on ne multiplie pas.",
+					"Exemple : une primitive de $\\sin(3x)$ est $-\\dfrac{1}{3}\\cos(3x)$."
+				]
+			},
+			"hint": "Pense à l'envers : quelle fonction a pour dérivée celle-ci ?"
+		},
+		{
+			"statement": "Quelle est une primitive de $x\\mapsto\\sin(3x)$ ? Comment le vérifier ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Sur $\\mathbb{R}$, une primitive de $\\sin$ est $-\\cos$, car $(-\\cos)'=-(-\\sin)=\\sin$.",
+					"Une primitive de $\\cos$ est $\\sin$, car $\\sin'=\\cos$.",
+					"Pour $a\\neq0$ et $b$ réels, une primitive de $x\\mapsto\\cos(ax+b)$ est $x\\mapsto\\dfrac{1}{a}\\sin(ax+b)$ ;",
+					"une primitive de $x\\mapsto\\sin(ax+b)$ est $x\\mapsto-\\dfrac{1}{a}\\cos(ax+b)$.",
+					"On vérifie en dérivant : $\\left(\\dfrac{1}{a}\\sin(ax+b)\\right)'=\\dfrac{1}{a}\\times a\\cos(ax+b)=\\cos(ax+b)$.",
+					"Attention au signe : la primitive de $\\sin$ est $-\\cos$, et on **divise** par $a$, on ne multiplie pas.",
+					"Exemple : une primitive de $\\sin(3x)$ est $-\\dfrac{1}{3}\\cos(3x)$."
+				]
+			},
+			"hint": "Dérive $\\cos(3x)$, puis ajuste le facteur et le signe."
+		}
+	],
+	"testSpecs": []
+}

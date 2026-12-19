@@ -51,7 +51,7 @@ const posted = new WeakMap<Atelier, WeakMap<GrapheurStore, Map<string, string>>>
 const IDENTITY_LINE = 'y = x';
 
 /**
- * La droite y = x (décision (3) de David, 2026-10-13) : grise, en pointillés,
+ * La droite y = x (décision (3) de David, 2026-10-13) : grise, en tirets,
  * plus fine que les courbes. Un token, lisible en clair et en sombre ; la
  * couleur hors palette passe telle quelle (`curveColorValue`).
  */

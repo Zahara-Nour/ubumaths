@@ -91,18 +91,54 @@ export function studentExerciseReturnHref(searchParams: ReadonlyURLSearchParams)
 }
 
 // ============================================================================
-// SESSION DE RÉVISION — lancée depuis la page du deck ou depuis le Programme
+// SESSION DE RÉVISION — lancée depuis la page du deck, le Programme ou un chapitre,
+// en flash-cards ou en saisie
 // ============================================================================
+
+/**
+ * Façon de répondre en séance de révision (chantiers `revision-saisie`,
+ * `revision-qcm`) : flash-cards (l'élève se note), saisie (« Valider »
+ * corrige) ou QCM (la question en QCM quand elle le peut, sinon en saisie).
+ */
+export type ReviewAnswerMode = 'flash' | 'typing' | 'choice';
+
+const REVIEW_MODE_PARAM = 'mode';
+/** Valeurs reconnues dans l'adresse ; toute autre donne les flash-cards */
+const REVIEW_MODE_VALUES: Record<Exclude<ReviewAnswerMode, 'flash'>, string> = {
+	typing: 'saisie',
+	choice: 'qcm'
+};
+
+/** Mode de la séance lu dans l'adresse */
+export function reviewModeOf(searchParams: ReadonlyURLSearchParams): ReviewAnswerMode {
+	const value = searchParams.get(REVIEW_MODE_PARAM);
+	if (value === REVIEW_MODE_VALUES.typing) return 'typing';
+	if (value === REVIEW_MODE_VALUES.choice) return 'choice';
+	return 'flash';
+}
+
+function setReviewMode(query: URLSearchParams, mode: ReviewAnswerMode | undefined) {
+	if (mode && mode !== 'flash') query.set(REVIEW_MODE_PARAM, REVIEW_MODE_VALUES[mode]);
+}
 
 export function studySessionHref(
 	deckId: string,
-	options: { states?: string; from?: 'programme' } = {}
+	options: { states?: string; from?: 'programme'; mode?: ReviewAnswerMode } = {}
 ): string {
 	const query = new URLSearchParams();
 	if (options.states) query.set('states', options.states);
 	if (options.from) query.set(FROM_PARAM, options.from);
+	setReviewMode(query, options.mode);
 	const search = query.toString();
 	return `/dashboard/revisions/decks/${deckId}/study${search ? `?${search}` : ''}`;
+}
+
+/** Séance de révision du paquet calculé d'un chapitre */
+export function chapterRevisionHref(chapterId: string, mode: ReviewAnswerMode): string {
+	const query = new URLSearchParams();
+	setReviewMode(query, mode);
+	const search = query.toString();
+	return `/dashboard/revisions/chapitres/${chapterId}${search ? `?${search}` : ''}`;
 }
 
 export function studySessionReturnHref(
@@ -202,12 +238,32 @@ export const FROM_FREE_PRACTICE = 'travail-libre';
 export const CART_RETURN: ReturnLink = { href: '/automaths/panier', label: 'Retour à ma série' };
 const FREE_PRACTICE_RETURN: ReturnLink = { href: '/automaths', label: 'Choisir un autre thème' };
 
+/** Origine d'une série lancée par la page « Mes séries » du prof (`?depuis=series`) */
+export const FROM_SERIES = 'series';
+const SERIES_RETURN: ReturnLink = {
+	href: '/dashboard/teacher/series',
+	label: 'Retour à mes séries'
+};
+
+/** Origine des « Automatismes du jour » de « Mon travail » (`?depuis=mon-travail`, chantier `aujourd-hui`) */
+export const FROM_STUDENT_WORK = 'mon-travail';
+const STUDENT_WORK_RETURN: ReturnLink = {
+	href: '/dashboard/student/work',
+	label: 'Retour à Mon travail'
+};
+
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
- * `travail-libre`), le panier sinon (série composée dans le catalogue).
+ * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
+ * `series-tuiles`), « Mon travail » pour les automatismes du jour (chantier
+ * `aujourd-hui`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
-	return searchParams.get(FROM_PARAM) === FROM_FREE_PRACTICE ? FREE_PRACTICE_RETURN : CART_RETURN;
+	const from = searchParams.get(FROM_PARAM);
+	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
+	if (from === FROM_SERIES) return SERIES_RETURN;
+	if (from === FROM_STUDENT_WORK) return STUDENT_WORK_RETURN;
+	return CART_RETURN;
 }
 
 /**

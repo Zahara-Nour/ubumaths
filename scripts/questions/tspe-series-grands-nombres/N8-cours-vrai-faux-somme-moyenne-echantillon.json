@@ -1,0 +1,156 @@
+{
+	"id": "044036b4-e0f1-41d2-80ec-f36e924d1cfe",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-523"
+	},
+	"title": "Cours : vrai ou faux sur la somme et la moyenne d'un échantillon",
+	"description": "Vrai ou faux : V(Mₙ) = V/n (et non V/n²), σ(Mₙ) = σ/√n, E(Mₙ) = μ ne dépend pas de n, définition d'un échantillon",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$(X_1, \\ldots, X_n)$ est un échantillon d'une loi d'espérance $\\mu$ et de variance $V$ ; $S_n$ est sa somme et $M_n$ sa moyenne. $V(M_n)=\\dfrac{V}{n^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$V(S_n)=nV$, et $V\\left(\\dfrac{S_n}{n}\\right)=\\dfrac{1}{n^2}V(S_n)=\\dfrac{nV}{n^2}=\\dfrac{V}{n}$.",
+					"$\\dfrac{V}{n^2}$ oublie que la variance de la somme est déjà $nV$."
+				]
+			},
+			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_n)$ est un échantillon d'une loi d'espérance $\\mu$ et de variance $V$ ; $S_n$ est sa somme et $M_n$ sa moyenne. $\\sigma(M_n)=\\dfrac{\\sigma}{\\sqrt{n}}$, où $\\sigma=\\sqrt{V}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sigma(M_n)=\\sqrt{\\dfrac{V}{n}}=\\dfrac{\\sqrt{V}}{\\sqrt{n}}=\\dfrac{\\sigma}{\\sqrt{n}}$."
+				]
+			},
+			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_n)$ est un échantillon d'une loi d'espérance $\\mu$ et de variance $V$ ; $S_n$ est sa somme et $M_n$ sa moyenne. Plus $n$ est grand, plus l'espérance de $M_n$ est grande.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$E(M_n)=\\dfrac{n\\mu}{n}=\\mu$ ne dépend pas de $n$. C'est la **variance** de $M_n$ qui change : elle diminue quand $n$ grandit."
+				]
+			},
+			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_n)$ est un échantillon d'une loi d'espérance $\\mu$ et de variance $V$ ; $S_n$ est sa somme et $M_n$ sa moyenne. Les variables $X_1, \\ldots, X_n$ sont indépendantes et suivent toutes la même loi.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}C'est la définition d'un échantillon de taille $n$ d'une loi."]
+			},
+			"hint": "$M_n=\\dfrac{S_n}{n}$ : diviser par $n$ divise l'espérance par $n$, et la variance par $n^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

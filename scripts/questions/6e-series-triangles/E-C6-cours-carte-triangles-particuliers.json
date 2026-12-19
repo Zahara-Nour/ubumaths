@@ -1,0 +1,33 @@
+{
+	"id": "d8e6cefc-2747-4efb-b721-c0bbc69937c6",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-174"
+	},
+	"title": "Cours : les angles des triangles particuliers",
+	"description": "Carte de cours : isocèle, angles à la base égaux (et réciproque) ; équilatéral, 60 degrés ; rectangle, angles aigus de somme 90 ; rectangle isocèle, 45",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sait-on des angles d'un triangle isocèle ? D'un triangle équilatéral ? D'un triangle rectangle ?\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 5.2\ngrille: non\ndescription: Un triangle ABC isocèle en A : les côtés [AB] et [AC] sont codés égaux, les angles en B et en C sont codés égaux.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nA = point(3, 4, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(A, C)\nangle(C, B, A, marque=\"arcs2\", arcRadiusPx=30)\nangle(A, C, B, marque=\"arcs2\", arcRadiusPx=30)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Triangle **isocèle** en $A$ : ses deux angles **à la base** sont égaux, $\\widehat{ABC}=\\widehat{ACB}$. Et un triangle qui a deux angles égaux est isocèle.",
+					"Triangle **équilatéral** : ses trois angles mesurent $\\textcolor{{{color:primary.0}}}{60^\\circ}$ ($180\\div3$).",
+					"Triangle **rectangle** : ses deux angles aigus font $\\textcolor{{{color:primary.0}}}{90^\\circ}$ à eux deux. Rectangle **et** isocèle : $45^\\circ$ et $45^\\circ$."
+				]
+			},
+			"hint": "Utilise les codes et la somme des angles, $180^\\circ$."
+		}
+	],
+	"testSpecs": []
+}

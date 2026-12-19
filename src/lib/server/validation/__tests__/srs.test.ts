@@ -508,6 +508,16 @@ describe('SRS validation schemas', () => {
 			const result = dueCardsQuerySchema.safeParse(data);
 			expect(result.success).toBe(true);
 		});
+
+		// Chantier `revision-qcm` : séance en QCM par `?mode=qcm`, rien d'autre
+		it('mode : absent → pas de QCM, « qcm » → QCM, autre valeur refusée', () => {
+			const deck_id = '550e8400-e29b-41d4-a716-446655440000';
+			const sans = dueCardsQuerySchema.safeParse({ deck_id });
+			expect(sans.success && sans.data.mode).toBe(false);
+			const qcm = dueCardsQuerySchema.safeParse({ deck_id, mode: 'qcm' });
+			expect(qcm.success && qcm.data.mode).toBe(true);
+			expect(dueCardsQuerySchema.safeParse({ deck_id, mode: 'saisie' }).success).toBe(false);
+		});
 	});
 
 	// ============================================================================

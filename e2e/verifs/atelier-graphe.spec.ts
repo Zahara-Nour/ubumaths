@@ -174,11 +174,11 @@ test('lecture graphique — losange glissé ou au clavier, lectures de la consol
 	await expect(page.locator('.image-readings g')).toHaveCount(0);
 });
 
-/** La demi-largeur de la fenêtre du graphe, lue dans sa description (« Fenetre de x=-a a a ») */
+/** La demi-largeur de la fenêtre du graphe, lue dans sa description (« Fenêtre de x = -a à a », accentuée par 7238f89a04) */
 async function halfWidth(page: Page): Promise<number> {
 	const label =
 		(await page.locator('[role="img"][aria-label^="Graphique"]').getAttribute('aria-label')) ?? '';
-	const match = /Fenetre de x=(-?[\d.]+) a (-?[\d.]+)/.exec(label);
+	const match = /Fenêtre de x = (-?[\d.]+) à (-?[\d.]+)/.exec(label);
 	if (match === null) throw new Error(`fenêtre illisible : ${label}`);
 	return (Number(match[2]) - Number(match[1])) / 2;
 }

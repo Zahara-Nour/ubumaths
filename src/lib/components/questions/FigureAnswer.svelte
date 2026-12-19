@@ -14,7 +14,7 @@
 <script lang="ts">
 	import FigureBlock from '#lib/components/markdown/nodes/FigureBlock.svelte';
 	import { parseFigure } from '#lib/ubumark/parser/figure-parser.ts';
-	import type { ExpectedStatus } from '#lib/questions/expected-result.ts';
+	import type { ExpectedStatus } from '#lib/questions/simple-correction.ts';
 
 	interface Props {
 		/** Texte du bloc (variables résolues), entre les clôtures */

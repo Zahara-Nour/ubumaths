@@ -1,5 +1,5 @@
 /**
- * Bloc ```ranger — étiquettes à ranger (chantier `docs/wip/reponses-a-placer-progress.md` § 21, 22)
+ * Bloc ```ranger — étiquettes à ranger (chantier `docs/archive/wip/reponses-a-placer-progress.md` § 21, 22)
  * =================================================================================================
  *
  * Le prof écrit les étiquettes DANS LE BON ORDRE, une par ligne `- …` ; `signe: <`

@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/calculator/**'
   - 'src/lib/components/calculator/**'
   - 'src/routes/(public)/calculatrice/**'
+verifie: 2026-12-08
 ---
 
 # La calculatrice
@@ -12,6 +13,187 @@ couvre:
 > À ne pas confondre avec les **guides calculatrices** ([guides-calculatrices.md](guides-calculatrices.md))
 > ni avec le simulateur Upsilon (`/upsilon`). L'ancienne page NumWorks `(protected)/calculatrice` est
 > retirée : la calculatrice a pris son adresse à l'ouverture (Q9).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+## En clair
+
+### Ce que ça fait
+
+Chiphre a **sa propre calculatrice**, pensée pour l'élève : ce qu'on utilise en cours, rien
+d'inutile, et une saisie où les maths s'écrivent comme dans un cahier (fractions, racines,
+puissances), la même que dans l'Atelier. Elle vit à deux endroits :
+
+- la page publique **« Calculatrice »** (lien dans la barre de gauche), ouverte à tous, sans compte,
+  pour les devoirs à la maison ;
+- **dans une question**, quand le prof l'a activée dans le modèle : un bouton « Calculatrice » sous
+  l'énoncé.
+
+Il y a **deux modèles, Collège et Lycée**, avec le même moteur. Ils ne diffèrent que par leurs
+applications, leurs commandes et l'unité des angles. Les applications s'ouvrent depuis un accueil
+à tuiles :
+
+- **Collège** : Calculs, Fonctions, Statistiques, Hasard ;
+- **Lycée** : Calculs, Fonctions, Suites, Statistiques, Probabilités, Résoudre.
+
+**Calculs** : on tape une ligne, la calculatrice répond avec la **valeur exacte et la valeur
+approchée** ensemble (`√34 ≈ 5,830952`, 7 chiffres), une seule valeur quand le résultat tombe
+juste (`2 + 3 = 5`). `Ans` reprend la dernière réponse. Elle comprend aussi des **commandes en
+mots** : factoriser, développer, simplifier dans les deux modèles ; `diviser 17 par 5`
+(→ 17 = 5 × 3 + 2) et `décomposer 360` (→ 2³ × 3² × 5) au collège ; dériver, limite, domaine,
+réciproque au lycée. « aide » les liste. Elle **retient des noms** : une valeur (`a = 5`), une
+fonction (`f(x) = 2x + 3`), et au lycée une suite ; ils s'affichent dans une bande « Mémoire » au-dessus
+de l'historique, et un toucher les insère dans la saisie. Elle convertit les unités
+(`3 km en m` → 3 km = 3000 m). Les angles sont **en degrés au collège** ; au lycée elle **démarre en
+radians** et l'élève bascule lui-même (RAD / DEG). Ce qu'elle n'a pas est refusé par une phrase
+qui explique (« La médiane se calcule dans l'application Statistiques. », « Les points ne sont pas
+dans cette calculatrice. »).
+
+**Fonctions** : les courbes des fonctions définies, tracées avec le grapheur de l'Atelier.
+Toucher la courbe y pose un point qui lit l'image (`f(−6) = 33`) ; « Ajuster » cadre la fenêtre ;
+un onglet « Tableau » donne le tableau de valeurs. Au lycée, un menu **« Sur la courbe de f »** trouve
+les zéros, le minimum ou le maximum, les antécédents de k, l'intersection de deux courbes, le
+nombre dérivé avec la tangente, et l'intégrale avec l'aire coloriée ; chaque résultat est marqué
+sur le dessin.
+
+**Statistiques** : une grille « Valeur | Effectif » (la colonne Effectif vide = une simple liste de
+valeurs). Le **Résumé** donne au collège l'effectif total, la moyenne, la médiane, le minimum, le
+maximum et l'étendue ; au lycée, en plus, Q1, Q3, l'écart interquartile et l'écart type. Puis un
+tableau des fréquences et des effectifs cumulés, un diagramme en bâtons, et au lycée une boîte à
+moustaches. Au lycée encore, **« Deux variables »** : un nuage de points, la droite d'ajustement,
+le point moyen, le coefficient r, et la **prévision** de y pour un x donné (ou l'inverse), marquée
+« (interpolation) » ou « (extrapolation) ».
+
+**Hasard** (collège) : tirer un entier entre deux bornes, lancer un dé ou une pièce ; **simuler**
+jusqu'à 100 000 lancers (10, 100, 1 000, 10 000 tout faits, ou un nombre tapé) d'un dé, d'une pièce, de la somme de deux dés ou de tirages dans une urne
+(avec remise). Le résultat est un tableau des effectifs et des fréquences, et la courbe de la
+fréquence d'une issue au fil des lancers. **Jamais la probabilité théorique** : la trouver, c'est
+l'exercice.
+
+**Probabilités** (lycée) : une loi **binomiale** ou **géométrique**, puis une question
+(`P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`) ou un **seuil** (le plus petit k tel que
+P(X ⩽ k) ⩾ 0,95), avec l'espérance, la variance, l'écart type, le tableau de la loi et ses bâtons.
+Une loi donnée **par un tableau** (valeurs et probabilités) donne aussi E, V et σ. Les touches n!
+et « k parmi n » donnent des résultats exacts.
+
+**Résoudre** (lycée) : une équation ou une inéquation, avec un intervalle si on veut
+(`cos(x) = 1/2` sur [0 ; 2π]), ou un **système de deux équations à deux inconnues**. La réponse est
+écrite comme au lycée (`S = {−1 ; 5/2}`). Sans solution exacte, la calculatrice cherche des valeurs
+approchées entre −10 et 10 et le dit.
+
+**Suites** (lycée) : jusqu'à trois suites u, v, w, définies par une formule ou par récurrence (avec
+leur premier terme, u₀ ou u₁), puis le **tableau des termes**, le **nuage** des points, le **seuil**
+(le premier n tel que u(n) < 0,01, par exemple) et la **somme** de termes. Ni limite ni sens de
+variation donnés d'office : l'élève les conjecture avec le tableau.
+
+**Le clavier** est celui de la calculatrice, jamais celui du téléphone : un pavé fixe (chiffres,
+opérations, fraction, ×10ⁿ, `Ans`, ↵), le même partout, et au-dessus **jusqu'à 12 touches propres
+à l'application** ouverte (3 en Statistiques), plus « Outils » qui range le reste par familles. Sur ordinateur, ces
+12 touches restent sous la saisie avec en petit leur raccourci au clavier (`sqrt`, `^2`, `abs`) ;
+« Pavé » ouvre le clavier entier.
+
+**Rien ne part au serveur.** Sur la page publique, le navigateur de l'élève se souvient de tout
+(application ouverte, 100 dernières lignes, noms, grilles, cases), un état pour Collège et un pour
+Lycée ; seule l'unité des angles n'est pas gardée. Dans une question, chaque question a sa calculatrice neuve, oubliée ensuite. Le prof ne
+voit jamais ce que l'élève a tapé.
+
+<!-- capture: /calculatrice zone="section[aria-label=Calculatrice] > div.text-center" -->
+
+![La calculatrice publique sur téléphone, à la première visite : « Quelle calculatrice ? », Collège ou Lycée](images/calculatrice-choix.webp)
+
+### Comment s'en servir
+
+**Le prof** — dans l'éditeur d'un modèle de question, sous le menu « Intention » : cocher
+**« Calculatrice »**, choisir le **préréglage** (Lycée d'office si tous les niveaux du modèle sont
+au lycée, sinon Collège ; le prof peut changer) et décocher les **applications** inutiles (toutes cochées au départ). Rien
+d'autre à régler. Le bouton apparaît dans les aperçus du modèle (onglets Flash-card et Contrôle
+blanc). La calculatrice ne vient que dans les modèles où elle sert : les questions travaillent
+d'abord le calcul mental.
+
+**L'élève, sur la page publique** :
+
+1. La première fois, « Quelle calculatrice ? » : Collège ou Lycée (« Tu pourras changer
+   ensuite. »).
+2. Puis l'accueil à tuiles ; toucher une application l'ouvre. La calculatrice rouvre là où il l'a
+   laissée.
+
+**L'élève, dans une question** (Flash-cards, Saisie, révisions, évaluations) :
+
+1. Le bouton **« Calculatrice »** sous l'énoncé, ou Ctrl + K. Avec une seule application cochée par
+   le prof, elle s'ouvre directement dedans.
+2. **Sur grand écran** (ordinateur, tablette à l'horizontale), un panneau à droite ; la question se décale, rien n'est caché. Chaque ligne
+   de l'historique se **copie dans la réponse**.
+3. **Sur téléphone** (ou tablette à la verticale), la calculatrice prend tout l'écran ; « ▾ Question » (ou glisser vers le bas)
+   la replie en une barre en bas de la question, qui montre la dernière saisie et la dernière
+   valeur. Toucher la valeur la copie dans le champ réponse, en choisissant valeur exacte ou
+   approchée ; toucher la saisie rouvre la calculatrice.
+4. Pas de bouton au verso d'une carte, ni « En classe », ni dans les combats.
+
+**Ni le parent ni l'admin** n'ont de réglage.
+
+### Les décisions et pourquoi
+
+Décidées avec David du 2026-12-01 au 2026-12-06 (chantier calculatrice) :
+
+- **Une calculatrice à nous**, un « mini Atelier » inspiré de la NumWorks, limité à ce que les
+  élèves utilisent en cours ; elle a remplacé l'ancienne page du simulateur NumWorks.
+- **Elle ne calcule rien elle-même** : chaque ligne est répondue par le moteur de l'Atelier, qui
+  donne donc la même réponse à la même ligne (2026-12-05). Elle refuse avant ce qu'elle n'a pas, et
+  met en forme après.
+- **Pas d'étapes** (pas de « Comment ? ») : dans une question, des étapes feraient l'exercice à la
+  place de l'élève ; une calculatrice donne un résultat. Les étapes restent à l'Atelier.
+- **Ce qui ferait l'exercice est écarté** : tableau de variations, limite ou sens de variation d'une
+  suite donnés d'office, probabilité théorique à côté d'une simulation, discriminant. À ajouter
+  seulement si un modèle réel le demande.
+- **Le prof ne règle que le préréglage et les applications** : la calculatrice ne sert que dans les
+  modèles plus complexes, et choisir des applications sert à **alléger l'écran**, pas à interdire.
+  Pas de réglage touche par touche.
+- **Lettres et fonctions aussi au collège** (David, 2026-12-02) : les fonctions sont au programme
+  de 3e et le calcul littéral commence en 5e. Mais **pas de Résoudre au collège** (résoudre, c'est
+  ce qu'on y apprend) et **pas de Hasard au lycée** (la simulation s'y fait en Python).
+- **Un accueil à tuiles, pas d'onglets** (David : les onglets alourdissent l'écran).
+- **Exacte et approchée ensemble**, sans bouton de bascule ; 7 chiffres, sans réglage. Exception :
+  les probabilités d'une loi s'affichent en approchée, leur fraction exacte étant souvent
+  illisible ; elle n'est proposée à la copie que lorsqu'elle est courte.
+- **Copier un résultat dans la réponse est toujours permis** : la calculatrice a déjà fait le
+  calcul, et recopier ajoute des erreurs. **Arrondir reste à l'élève** : `5,830952` collé quand on
+  demande « au mm près » est faux.
+- **Une seule touche « − »**, jamais de touche « opposé » (David : un non-sens mathématique, source
+  d'erreurs sur d'autres calculatrices). **Ni touche « 2nde » ni appui long** : rien de caché,
+  aucune touche qui change de sens. **↵ calcule** ; « = » est une touche ordinaire, pour écrire une
+  équation.
+- **Pas d'`Ans` implicite** : `+3` en début de ligne vaut 3, pas `Ans + 3`, sinon « + » et « − »
+  se comporteraient différemment selon leur place.
+- **Les angles** : toujours en degrés au collège ; au lycée, départ en radians et l'élève bascule
+  lui-même. Le prof ne choisit pas l'unité (David, 2026-12-02).
+- **`f(x) = …` quand f existe déjà : la calculatrice demande** (« Remplacer f » ou « Annuler », et
+  « Résoudre » si l'application est là) au lieu de remplacer en silence : `f(x) = 0` peut être une
+  équation, et l'élève perdrait sa fonction.
+- **Téléphone : plein écran et barre repliée**, sans coque de calculatrice dessinée (David : quel
+  intérêt d'une coque qui prend de la place ?). **Ordinateur : un panneau fixe à droite**, jamais
+  une fenêtre par-dessus la question.
+- **Les quartiles du programme de 2de**, comme partout dans Chiphre, pas ceux des calculatrices du
+  commerce.
+- **Aucune trace** sur le serveur : élèves mineurs (RGPD), droit de tâtonner sans être observé, et
+  aucun besoin réel.
+- **Le clavier du champ réponse ne change pas** (il reste celui des autres questions) : la copie
+  évite déjà de retaper.
+- **Le tracé est celui de l'Atelier, amélioré** pour les deux (zoom à deux doigts, « Ajuster ») :
+  pas de second moteur de courbes.
+
+### Ce qu'on pourrait améliorer
+
+- La loi tapée dans Calculs (`binomiale X 10 0,3`, puis `P(X ⩽ 4)`) **n'est pas gardée** quand la
+  page se recharge, alors que les noms le sont.
+- Dans l'**aperçu du prof**, la page refait la carte au chargement : une calculatrice ouverte trop
+  tôt est perdue (constaté le 2026-12-02, non revérifié).
+- Laissés pour plus tard, à faire sur un cas réel : des classes de valeurs (`[10 ; 12[`), le
+  diagramme circulaire et l'histogramme ; le changement de variable (z = ln y) en deux variables ;
+  l'escalier d'une suite récurrente ; des suites d'ordre 2 ; Résoudre et les commandes du lycée au
+  collège.
+- Une piste : un bouton « Ouvrir dans l'Atelier » sur la page publique (jamais dans une question),
+  pour voir les étapes.
+- Si l'écart entre le clavier de la calculatrice et celui du champ réponse gêne des élèves, un
+  chantier à part pour un même pavé partout.
 
 ## À quoi ça sert
 
@@ -19,11 +201,13 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a, seuil et somme en K10b)
+_Vérifié le 2026-12-08._
 
-- **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`) : ouverte par David
-  après essai (Q2 ; adresse provisoire `/nouvelle-calculatrice` pendant la construction).
-  Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
+## Ce qui est là
+
+- **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`). Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
+  Sous la calculatrice, une ligne mène au simulateur Upsilon (`/upsilon`), sorti de la barre de
+  gauche ; elle est masquée sur écran bas (téléphone couché), où la calculatrice prend tout l'écran.
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
   (K10a), toutes le sont.
@@ -39,7 +223,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
     réponse, que relit la ligne suivante (`ans`). Exception (K12a) : `binomiale` et `géométrique`
     (`LAW_COMMANDS`) passent pour de vrai, la conduite retient la loi et `P(X ⩽ 4)` tapé ensuite
-    la relit (la loi n'est pas gardée avec l'état : elle se perd au rechargement).
+    la relit (la loi n'est pas gardée avec l'état : elle se perd au rechargement (non vérifié le 2026-12-08)).
   - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
     collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
     « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
@@ -85,7 +269,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` = P(X ⩽ 3), de même `géométrique(0,2 ; 3)` et
     `géométriquecumul(…)` (`lawCallsIn` de `law-calls.ts`, avant tout le reste). Chaque appel
     devient sa valeur entre parenthèses (décimal exact, sinon fraction : `(5120/19683)` pour
-    p = 1/3 ; au-delà de 15 chiffres, le flottant, `m*10^(e)` s'il est minuscule), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
+    p = 1/3 ; au-delà de 15 chiffres significatifs pour un décimal, ou de 30 chiffres pour le numérateur et le dénominateur de la fraction, le flottant à 15 chiffres, écrit `m*10^(e)` hors de 10⁻⁶ à 10⁶), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
     `1 − binomialecumul(…)` marche (Q118-1, Q118-4). k impossible → 0 ou 1, comme
     `P(X = 11)` (Q118-2), un k fractionnaire aussi (P(X ⩽ 7/2) = P(X ⩽ 3)) ; k manquant → « Il manque k : binomiale(10 ; 0,5 ; 3) donne
     P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). » (Q118-3) ; n ou p faux → le refus de la
@@ -131,8 +315,10 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   (`points`, `tabulation`, `quantities`), que la conduite ne rend pas.
 - **État** (`storage.ts`) : dans le `localStorage` (`chiphre-calculatrice`), un état par
   préréglage (application ouverte, 100 lignes, `Ans`, les noms, les cases de Hasard, de
-  Statistiques et de Probabilités) ; relu par Zod ligne par ligne,
+  Statistiques, de Probabilités et, au lycée, de Statistiques à deux variables et de Résoudre) ; relu par Zod ligne par ligne,
   chaque formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
+
+_Vérifié le 2026-12-08._
 
 ## Les noms (K7)
 
@@ -181,6 +367,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   est refusée (« Cette ligne ne se lit pas. ») au lieu de lever. Dans une question : le temps de la question, comme
   l'historique (une mémoire par panneau).
 
+_Vérifié le 2026-12-08._
+
 ## Le clavier (K2)
 
 - **Jamais le clavier de MathLive** sur la saisie : `NaturalField` reçoit `mathliveKeyboard={false}`
@@ -190,7 +378,7 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
-    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
+    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres » ; ⇥ dans Statistiques, `n` dans Suites) ; bloc de 12 touches par préréglage en Calculs, propre à l'application en Statistiques (3 touches de grille), Résoudre et Suites (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
     (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines,
     probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a), puis
     « ~ » (`\sim`) quand les lois sont là (`binomiale` acceptée, outil 117) —,
@@ -215,22 +403,22 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   MathLive, est ajouté au seul champ de la calculatrice (`CALCULATOR_SHORTCUTS`, prop
   `extraShortcuts` de `NaturalField`).
 - Entrée répétée sur une ligne refusée ne la remet pas dans l'historique (`isRepeatedRefusal`) ;
-  ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`NaturalField.recall`).
+  ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`recall` de `NaturalField`).
+
+_Vérifié le 2026-12-08._
 
 ## Dans une question (K3)
 
 - **Réglage du prof** : `options.calculator = { preset, apps }` du modèle (colonne jsonb
   `options`, recopiée par l'instance). Le prof règle le préréglage et les applications, rien
-  d'autre (`CalculatorOptionEditor.svelte`, sous « Question de cours » dans l'éditeur ; Lycée
-  proposé si tous les niveaux du modèle sont au lycée, toutes les applications cochées au départ ;
+  d'autre (`CalculatorOptionEditor.svelte`, sous le menu « Intention » dans l'éditeur ; Lycée
+  proposé d'office si tous les niveaux du modèle sont au lycée (Collège sinon, le prof change), toutes les applications cochées au départ ;
   celles pas encore construites se cochent, marquées « (bientôt) »).
 - **Validation** (`question.ts`) : `calculatorOptionSchema`, strict, branché dans `optionsSchema`
   (API) et la version stricte des modèles : préréglage parmi deux, applications du préréglage,
   au moins une, sans doublon. À la lecture, `readCalculatorOption` est indulgente : application
   inconnue ou retirée ignorée, valeur fausse → pas de calculatrice, la question s'affiche.
   L'élève ne voit que les applications construites (`questionApps`) ; aucune → pas de bouton.
-- **Ouverte** (case du prof et bouton de l'élève) depuis l'ouverture du chantier ; le masque de
-  la construction (`CALCULATOR_IN_QUESTIONS_OPEN`, `question-open.ts`) est retiré.
 - **Où le bouton apparaît** : prop `showCalculator` de `FlashCard` et `QuestionCard`, passée par
   les formes où l'élève répond — Flash-cards, Saisie, révision (SRS), évaluation
   (`TestInteractive` ; l'évaluation notée ne reçoit que la question publique : `toPublicQuestion`
@@ -260,6 +448,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 
+_Vérifié le 2026-12-08._
+
 ## Division euclidienne et facteurs premiers (K6, collège)
 
 Deux commandes du registre, sans mémoire (`divide.command.ts`, `decompose.command.ts`, calcul
@@ -276,6 +466,8 @@ lycée de la calculatrice : refusées (décision 13).
 - Refus d'une phrase : diviser par 0, nombre non entier ou négatif, au-delà de 10¹², forme sans
   « par ».
 
+_Vérifié le 2026-12-08._
+
 ## Hasard (K4, collège)
 
 - **Où** : `hasard.ts` (tirages, simulation, refus), `HasardApp.svelte` (écran). Le tirage reste
@@ -287,7 +479,7 @@ lycée de la calculatrice : refusées (décision 13).
   récent en gros, avec leur origine (« dé », « entre 1 et 6 »).
 - **Simuler** : un dé, une pièce, la somme de deux dés (issues 2 à 12), une urne (8 couleurs au
   plus, 0 à 1000 boules chacune, **tirages avec remise**). Répétitions : 10, 100, 1000, 10 000
-  ou tapées, de 1 à 100 000 (au-delà, refus qui dit la borne ; 10 000 en ≈ 50 ms). Résultat :
+  ou tapées, de 1 à 100 000 (au-delà, refus qui dit la borne ; 10 000 en ≈ 50 ms, non vérifié le 2026-12-08). Résultat :
   tableau issue / effectif / fréquence (exacte jusqu'à quatre décimales, sinon `≈` arrondie ;
   une issue sortie mais trop rarement pour l'arrondi : `< 0,0001`, jamais `≈ 0`), ligne Total ; toucher une issue fait suivre sa fréquence au fil des répétitions
   (`buildRunningFrequencyScene` de `ubumark/utils/simulation-scene.ts`, 500 points au plus,
@@ -303,6 +495,8 @@ lycée de la calculatrice : refusées (décision 13).
   liste des tirages ne sont pas annoncés en bloc.
 - Refus d'une phrase (K4-E1) : bornes non entières, a > b, n nul ou non entier, urne vide, couleur
   sans nom, deux couleurs du même nom, nombre de boules non entier.
+
+_Vérifié le 2026-12-08._
 
 ## Fonctions (K8)
 
@@ -358,8 +552,10 @@ lycée de la calculatrice : refusées (décision 13).
   nombre (« Fin : écris un seul nombre. » pour `1 pas 2`) ; « Par défaut » rend la borne du
   registre (une case vide ne se valide pas). Approchée trop petite pour 4 décimales : notation
   scientifique. L'image choisie pour la copie est retenue par fonction et abscisse. Coût : celui
-  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x`. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
+  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x` (mesures non vérifiées le 2026-12-08). Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
   colonne f′ (décision 15). Le tableau des termes d'une suite : application Suites, plus bas.
+
+_Vérifié le 2026-12-08._
 
 ## Statistiques à une variable (K11a)
 
@@ -372,7 +568,7 @@ lycée de la calculatrice : refusées (décision 13).
   décimaux, fractions, √, π). Touches (décision 27) : bloc « Ligne suivante », « Case → »,
   « Effacer la ligne » (`appBlock(preset, 'statistiques')`), ⇥ à la place de la touche de
   l'application dans le pavé (`fixedPad(preset, 'statistiques')`), action `{ kind: 'grid' }` que
-  `NaturalField` ignore. ↵ (décision 28) et Entrée : le Résumé. Au clavier de l'ordinateur :
+  `CalculatorGrid` traite elle-même (`press`) sans la passer au champ. ↵ (décision 28) et Entrée : le Résumé. Au clavier de l'ordinateur :
   Tab = Case →, Maj + Entrée = Ligne suivante (pris avant le champ, `onkeydowncapture`). Avant
   chaque changement de case, la saisie est écrite dans sa case (`commitField`) : Tab frappé
   juste après un chiffre arrive avant l'`input` du champ. Au doigt, ⌄ cache le clavier pour voir
@@ -395,15 +591,18 @@ lycée de la calculatrice : refusées (décision 13).
 - **Grille** : `CalculatorGrid.svelte`, partagée avec la loi d'un tableau de Probabilités (sortie
   de `StatistiquesApp.svelte` à K12b) : colonnes, nombre de lignes, bouton du calcul, case marquée
   et refus donnés par l'application ; touches de grille du clavier (`app="statistiques"`).
-- **Graphiques** : diagramme en bâtons (bloc ``barres fabriqué, `parseStatChartContent`, dessiné
-par `StatChart` avec `sticks` : des bâtons fins, `asSticks`, V241 ; les barres des exercices ne
-changent pas), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
-lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de recalculé).
+- **Graphiques** : diagramme en bâtons (bloc « barres » fabriqué, `parseStatChartContent`, dessiné
+  par `StatChart` avec `sticks` : des bâtons fins, `asSticks`, V241 ; les barres des exercices ne
+  changent pas), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
+  lycée (bloc « boite-a-moustaches » avec les cinq nombres du registre, rien de recalculé).
 - **Gardée** : page publique, champ `statistiques` de l'état du préréglage (cases telles que
   tapées, 200 caractères au plus, liste blanche `isSafeLatex` : elles sont rendues en `{@html}` ;
   abîmée → grille vide) ; question : le temps de la question.
 - **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
-  registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
+  registre mot pour mot (variance et déciles compris, non vérifié le 2026-12-08 : ce que le registre
+  répond relève de [statistiques.md](statistiques.md)). `ajustement` : lycée seulement.
+
+_Vérifié le 2026-12-08._
 
 ## Statistiques à deux variables (K11b, lycée)
 
@@ -413,9 +612,7 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   s'ouvrent pas.
 - **Données** : la grille de K11a (`CalculatorGrid`), colonnes « x | y » (`value` = x, `count` =
   y), mêmes touches, 100 lignes au plus (`MAX_PAIRS`, la limite du registre et du bloc
-  ```nuage). ↵ : le Résumé.
-
-  ```
+  « nuage »). ↵ : le Résumé.
 - **Ligne posée** (`fitLineOf`) : `.linreg x1 ; x2 : y1 ; y2` (nom interne de `.ajustement`) ;
   lignes vides sautées ; une ligne à moitié remplie marque sa case vide (« Il manque y sur cette
   ligne. ») ; case non numérique : « Écris un nombre. » ; moins de deux points : « Entre au moins
@@ -429,7 +626,7 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   (`.linreg … ; x = 8`) et revient rangée (`predictions`, V188) : `y ≈ 37,41905
 (extrapolation)`, copiable ; pente nulle : la phrase du registre (« tout x convient ») ; case
   illisible : « Écris un nombre. », le Résumé reste.
-- **Nuage** : bloc ```nuage fabriqué (`chartOf` : points, `ajustement: affine`, `indicateurs:
+- **Nuage** : bloc « nuage » fabriqué (`chartOf` : points, `ajustement: affine`, `indicateurs:
 point moyen`, `prévoir:` de la case) ; le bloc calcule sa droite avec les mêmes fonctions que le
   registre (`ubumark/utils/scatter-lines.ts`). Une case calculée (`sqrt(2)`) passe par `readValue`
   pour son nombre ; un nombre que le bloc n'écrit pas : pas de dessin, une phrase.
@@ -438,7 +635,7 @@ point moyen`, `prévoir:` de la case) ; le bloc calcule sa droite avec les même
   de la grille à une variable ; question : le temps de la question.
 - Pas d'écran pour le changement de variable (`z = ln(y)`, décision 16 : sur modèle réel).
 
-_Vérifié le 2026-12-06._
+_Vérifié le 2026-12-08._
 
 ## Probabilités (K12a et K12b, lycée)
 
@@ -448,7 +645,7 @@ _Vérifié le 2026-12-06._
   `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`, quatre modèles à trous au-dessus de la saisie) et
   « Seuil » (0,95 → `seuil P(X ⩽ k) ⩾ 0,95`). Les cases sont des boutons, comme Début / Fin / Pas
   de Fonctions : toucher l'une l'écrit dans la saisie (`NaturalField`, clavier de la calculatrice),
-  ↵ la valide (n validée ouvre p si p est vide) ; « Vider la case » efface une question ou un seuil.
+  ↵ la valide (n validée ouvre p si p est vide, et p validée ouvre n si n est vide) ; « Vider la case » efface une question ou un seuil.
   La variable est toujours X.
 - **Ligne posée** (`runLaw`) : `.binomial X n p ; seuil … ; P(…)` (ou `.geometric X p ; …`), au
   registre en direct comme les autres questions d'une application (Q-B2-1 (a)) ; n, p et le seuil
@@ -465,7 +662,7 @@ _Vérifié le 2026-12-06._
   `MAX_COPIED_DENOMINATOR`) : E = 5/3 → « exacte » (`\frac{5}{3}`) et « approchée » (1,666667) ;
   au-delà (B(10 ; 0,3)) ou σ irrationnel, l'approchée seule ; une décimale exacte, un bouton.
 - **Tableau** (K12b, Q-K12-2 (a)) : la grille Valeur | Probabilité (`CalculatorGrid`, 12 lignes
-  au plus comme le bloc ```loi, `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
+  au plus comme le bloc « loi », `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
   `.distribution X v1 ; v2 : p1 ; p2` au registre (`runTableLaw`) : la phrase, puis E, V, σ,
   exactes quand elles le sont (`E(X) = 21/10 = 2,1`), sinon à 7 chiffres, chacune copiable dans
   une question. Une case « Question » sous la réponse (K12c, mêmes modèles à trous) : la toucher
@@ -488,6 +685,8 @@ _Vérifié le 2026-12-06._
   `statistiques.ts`) écrit la fraction par une division posée, le flottant à défaut (fraction
   au-delà de 400 chiffres, écart type irrationnel).
 
+_Vérifié le 2026-12-08._
+
 ## Résoudre (K9a, K9b, lycée)
 
 - **Où** : `resoudre.ts` (ce que la calculatrice fait autour du registre), `ResoudreApp.svelte`
@@ -506,8 +705,9 @@ _Vérifié le 2026-12-06._
   (`equationsOf`, Q-K9b-1) ; chaque équation passe les refus d'une équation seule
   (`equationRefusal`). Plus de deux équations, ou x, y et z → « Cette calculatrice résout les
   systèmes de deux équations à deux inconnues. » ; x, y et une autre lettre sans valeur → le
-  refus du paramètre ; un intervalle → « Pas d'intervalle pour un système. ». Le registre reçoit
-  `.résoudre ÉQ1 et ÉQ2` et refuse lui-même le reste (pas du premier degré, inéquation, une seule
+  refus du paramètre ; un intervalle → « Pas d'intervalle pour un système. » ; une inéquation →
+  « Les systèmes d'inéquations ne sont pas dans cette calculatrice. ». Le registre reçoit
+  `.résoudre ÉQ1 et ÉQ2` et refuse lui-même le reste (pas du premier degré, une seule
   inconnue). Pas de recherche entre −10 et 10 (`system`).
 - **Après** (`solveOutcome`) : le registre ne trouve pas de solution exacte et rien ne borne →
   la même ligne `dans [-10;10]`, et la phrase « Valeurs cherchées entre −10 et 10… » (Q-K9-2) ;
@@ -526,6 +726,8 @@ _Vérifié le 2026-12-06._
   |x|, e, ▢^▢ dans Outils (famille « Résoudre »). Dans une question, chaque réponse se copie.
 - **Gardée** : champ `resoudre` de l'état (lycée seulement ; 50 résolutions ; bornes 200
   caractères, liste blanche, forgée → vidée) ; question : le temps de la question.
+
+_Vérifié le 2026-12-08._
 
 ## Suites (K10a et K10b, lycée)
 
@@ -580,7 +782,7 @@ u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés
 - **Pas gardé** : l'œil, les cases Début / Fin, Seuil, Somme et l'onglet (comme Fonctions) ; les suites, oui,
   avec les noms.
 
-_Vérifié le 2026-12-06._
+_Vérifié le 2026-12-08._
 
 ## Pièges
 
@@ -588,7 +790,11 @@ _Vérifié le 2026-12-06._
   taille propre va sur un `span` ou un `div` (dernier tirage de Hasard).
 
 - Une écriture hors de la liste blanche de `isSafeLatex` (`\unit{…}`, `\placeholder{}`) fait
-  tomber sa ligne du stockage à la relecture.
-- L'unité des angles n'est pas gardée : le lycée rouvre toujours en radians (décision 23).
+  tomber sa ligne du stockage à la relecture (une case de grille ou de Probabilités tolère, elle,
+  un trou `\placeholder{}` vide : `EMPTY_HOLE`).
+- L'unité des angles n'est pas gardée : le lycée rouvre toujours en radians, le collège en
+  degrés (`startingAngleUnit`, décision 23).
 - Aperçu du prof : la page regénère son instance au chargement, ce qui refait la carte ; une
-  calculatrice ouverte avant est perdue (sonde Playwright trop rapide, 2026-12-02).
+  calculatrice ouverte avant est perdue (sonde Playwright trop rapide, 2026-12-02 ; non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._

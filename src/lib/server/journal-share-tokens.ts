@@ -19,6 +19,7 @@ import { generateShareTokenString } from '#lib/server/exercise-share-tokens.ts';
 import { classSchoolYearExpiry } from '#lib/server/school-year.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
 
 const logger = createServerLogger('server/journal-share-tokens');
 
@@ -98,6 +99,11 @@ export interface PublicWorksheet {
 		style_id: string | null;
 		template_content: string;
 	} | null;
+	/**
+	 * Vrai pour un sujet d'évaluation passée : énoncé ET correction (décision
+	 * 10 du cahier de texte). Calculé en base ; faux pour toute autre fiche.
+	 */
+	correction_visible?: boolean;
 }
 
 export interface JournalShareToken {
@@ -213,6 +219,26 @@ export async function revokeShareToken(
 		return { error: 'Impossible de révoquer le lien' };
 	}
 
+	// Zéro ligne mise à jour est la réponse normale quand aucun lien n'était
+	// actif : seul compte ce qui RESTE actif, relu (L161). La table n'a qu'une
+	// policy `for all` (prof/admin) : un appelant refusé à l'écriture l'est aussi
+	// à la lecture, la relecture ne le voit pas — `requireRole` de la route le
+	// garde. Elle voit un lien recréé entre-temps, ou une lecture en échec.
+	const { data: restants, error: relectureError } = await supabase
+		.from('class_journal_share_tokens')
+		.select('id')
+		.eq('class_id', classId)
+		.eq('is_active', true)
+		.limit(1);
+
+	if (relectureError || (restants ?? []).length > 0) {
+		logger.error(
+			'[journal-share] révocation non appliquée:',
+			relectureError?.message ?? 'lien encore actif (droits ?)'
+		);
+		return { error: 'Impossible de révoquer le lien' };
+	}
+
 	return { error: null };
 }
 
@@ -235,7 +261,18 @@ export async function resolveShareToken(
 		return null;
 	}
 
-	return (data as PublicJournal | null) ?? null;
+	const journal = (data as PublicJournal | null) ?? null;
+	if (!journal) return null;
+	// Pastilles de points retirées de ce que sert l'appli (la page du lien) ;
+	// la fonction SQL appelée directement par un porteur du jeton les rend encore.
+	return {
+		...journal,
+		entries: journal.entries.map((entry) => ({
+			...entry,
+			lesson_content: contentForReader(entry.lesson_content),
+			homework: homeworkForReader(entry.homework)
+		}))
+	};
 }
 
 /**

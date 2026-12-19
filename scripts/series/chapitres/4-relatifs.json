@@ -1,0 +1,567 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir le signe : multiplier et diviser les relatifs",
+		"id": "d309350c-7716-4447-9b15-158a947ef82e"
+	},
+	"grade": "4",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "199678cc-5ee1-40c9-ae7f-5b35142787b0",
+			"title": "4e · Multiplier · Cours",
+			"series_type": "course",
+			"notion": "produit",
+			"notion_node_id": "0f961289-d6d5-4527-97c5-9df46222de3f",
+			"group_name": "Multiplier",
+			"part_name": "Multiplier et diviser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : multiplier et diviser des relatifs",
+					"templateId": "d03efe8b-0fa6-440e-99d6-90a129dcb874",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un produit de relatifs, vrai ou faux",
+					"templateId": "ad9b0dc4-2ed5-40fc-b648-2afc3502ec49",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1c650a08-7f42-4e11-b3c6-50d0be12e7bc",
+			"title": "4e · Multiplier · Méthodes",
+			"series_type": "methods",
+			"notion": "produit",
+			"notion_node_id": "0f961289-d6d5-4527-97c5-9df46222de3f",
+			"group_name": "Multiplier",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : signe d'un produit de relatifs, par quoi commencer ?",
+					"templateId": "6c7b43dd-098b-4617-b9f1-293fae9fc055",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3597ff83-e9ee-46f6-8aea-4680fdc31e3b",
+			"title": "4e · Multiplier · Démonstrations",
+			"series_type": "proofs",
+			"notion": "produit",
+			"notion_node_id": "0f961289-d6d5-4527-97c5-9df46222de3f",
+			"group_name": "Multiplier",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démonstration : le produit de deux négatifs est positif",
+					"templateId": "fd9247dc-cfe5-4ba1-83cd-73195c5155f2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e8b1e06b-8c5e-455b-b971-7f91c42763e2",
+			"title": "4e · Multiplier · Applications",
+			"series_type": "applications",
+			"notion": "produit",
+			"notion_node_id": "0f961289-d6d5-4527-97c5-9df46222de3f",
+			"group_name": "Multiplier",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "4bee24f9-60bc-47f3-aab9-e8904c8772bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un facteur",
+					"templateId": "ace89247-0194-4049-b365-76c3a644069b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "74a31e06-3cb6-4360-823b-299e7cb55e03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "aa8d6e3b-256f-4b8e-b7eb-9493dbf7f193",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "2da974f7-133c-4ad3-9053-dc18a48e4afd",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "9664ce35-514a-4d84-b0dc-d56c5504d0e4",
+			"title": "4e · Diviser · Cours",
+			"series_type": "course",
+			"notion": "quotient",
+			"notion_node_id": "aec06198-49de-47d8-b09a-8c835a0b6bbc",
+			"group_name": "Diviser",
+			"part_name": "Multiplier et diviser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : signe d'un quotient de relatifs, vrai ou faux",
+					"templateId": "b77d597c-42a1-43a8-a564-6ee770105225",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d09b43db-ddda-4610-8e6e-d8e0a9e38d4e",
+			"title": "4e · Diviser · Applications",
+			"series_type": "applications",
+			"notion": "quotient",
+			"notion_node_id": "aec06198-49de-47d8-b09a-8c835a0b6bbc",
+			"group_name": "Diviser",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'un quotient",
+					"templateId": "4d13f5d6-8350-4c34-96de-a5e31fb9759b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe dans un quotient",
+					"templateId": "4b07cd65-5d06-4fd4-ac56-d2388f4a66fe",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Diviser",
+					"templateId": "995bd551-58e8-4295-bd06-f2d377784a64",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "85c1b08e-08b3-4d37-bead-4b5a60a72efa",
+			"title": "4e · Somme de deux opposés · Cours",
+			"series_type": "course",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Somme de deux opposés",
+			"part_name": "Multiplier et diviser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : nombres opposés, vrai ou faux",
+					"templateId": "0726bbf4-915d-4741-93e2-aa4d67fbf422",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "05732e8f-e214-4daa-b43d-f129cdbb95ce",
+			"title": "4e · Somme de deux opposés · Applications",
+			"series_type": "applications",
+			"notion": "sommes",
+			"notion_node_id": "f92ee100-8145-475e-8df6-e7603fb23094",
+			"group_name": "Somme de deux opposés",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme de deux opposés",
+					"templateId": "92be516e-abb8-44a7-b628-f0db0fd3ce65",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "2cac3136-280b-4826-8eaa-0e9ab68173f3",
+			"title": "4e · Tester un signe · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "instructions conditionnelles",
+			"notion_node_id": "195147df-81b9-4bc6-8470-6ebc4ad72174",
+			"group_name": "Tester un signe",
+			"part_name": "Multiplier et diviser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une condition",
+					"templateId": "6c9c9649-5334-4f78-b3a4-3330424e14e5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Écrire une condition",
+					"templateId": "c3db6174-0271-44cd-bb99-8dfd4b802824",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Condition qui teste le signe d'un produit",
+					"templateId": "78c8b506-91a4-486a-acc3-808eca1e1fe5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5518c3b9-458b-460c-8f2b-dee746b6787a",
+			"title": "4e · Multiplier et diviser · Bilan",
+			"series_type": "review",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"part_name": "Multiplier et diviser",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'un facteur",
+					"templateId": "ace89247-0194-4049-b365-76c3a644069b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "74a31e06-3cb6-4360-823b-299e7cb55e03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "aa8d6e3b-256f-4b8e-b7eb-9493dbf7f193",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "2da974f7-133c-4ad3-9053-dc18a48e4afd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Déterminer le signe dans un quotient",
+					"templateId": "4b07cd65-5d06-4fd4-ac56-d2388f4a66fe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Diviser",
+					"templateId": "995bd551-58e8-4295-bd06-f2d377784a64",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Somme de deux opposés",
+					"templateId": "92be516e-abb8-44a7-b628-f0db0fd3ce65",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Cours : signe d'un produit de relatifs, vrai ou faux",
+					"templateId": "ad9b0dc4-2ed5-40fc-b648-2afc3502ec49",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe d'un produit de relatifs, par quoi commencer ?",
+					"templateId": "6c7b43dd-098b-4617-b9f1-293fae9fc055",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un quotient de relatifs, vrai ou faux",
+					"templateId": "b77d597c-42a1-43a8-a564-6ee770105225",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombres opposés, vrai ou faux",
+					"templateId": "0726bbf4-915d-4741-93e2-aa4d67fbf422",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b7c83ccb-d665-44a7-953a-43348680dbcc",
+			"title": "4e · Enchaîner des opérations · Cours",
+			"series_type": "course",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": "Enchaîner des opérations",
+			"part_name": "Enchaîner des calculs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : enchaîner des opérations avec des relatifs",
+					"templateId": "a4b9d310-c260-4224-bc1c-4bb3e7e22612",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : priorités avec des relatifs, vrai ou faux",
+					"templateId": "003813b8-8c74-4b7b-9c19-d2673fed34ad",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ccd15121-1e6a-4dce-983d-ae2681e7ec47",
+			"title": "4e · Enchaîner des opérations · Méthodes",
+			"series_type": "methods",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": "Enchaîner des opérations",
+			"part_name": "Enchaîner des calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : enchaînement de relatifs, par quoi commencer ?",
+					"templateId": "50d4e1d8-7955-44c0-a671-116073f2d246",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "05d98a75-e49d-496b-832e-23f6910c792f",
+			"title": "4e · Enchaîner des opérations · Applications",
+			"series_type": "applications",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": "Enchaîner des opérations",
+			"part_name": "Enchaîner des calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un enchaînement d'opérations avec des relatifs",
+					"templateId": "9f2b3bdf-54ee-4e57-816e-5fde8837b728",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "775b16b6-30e4-4207-b9d1-99bfdce17d9c",
+			"title": "4e · Enchaîner des opérations · Problèmes",
+			"series_type": "problems",
+			"notion": "Relatifs : calculs",
+			"notion_node_id": "d56d6f94-b1b0-4924-9477-7d23bbc684ea",
+			"group_name": "Enchaîner des opérations",
+			"part_name": "Enchaîner des calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes : températures et scores avec des relatifs",
+					"templateId": "bd299659-015d-407b-b812-3873140cde5a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ad291afe-30e8-4bc0-9869-73417e85d097",
+			"title": "4e · Lire et écrire un calcul · Cours",
+			"series_type": "course",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Lire et écrire un calcul",
+			"part_name": "Enchaîner des calculs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : nommer un calcul, vrai ou faux",
+					"templateId": "f860ce85-d169-46cb-97c8-703059e80e25",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c597f6b-06fc-4415-aece-8d3f16f2cac3",
+			"title": "4e · Lire et écrire un calcul · Méthodes",
+			"series_type": "methods",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Lire et écrire un calcul",
+			"part_name": "Enchaîner des calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire ou écrire un calcul, que chercher d'abord ?",
+					"templateId": "036ab866-b063-4e35-9b8a-797199c097de",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3081b00e-57e4-48f7-a277-c71706da652d",
+			"title": "4e · Lire et écrire un calcul · Applications",
+			"series_type": "applications",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Lire et écrire un calcul",
+			"part_name": "Enchaîner des calculs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Nommer un enchaînement d'opérations",
+					"templateId": "25c02016-377f-434a-9b05-c6539c902c96",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Traduire une phrase en expression mathématique",
+					"templateId": "78feafed-650f-44e0-a2c3-1e677809722b",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "8e4102ee-a488-4b15-85e2-e5d96f52c4a2",
+			"title": "4e · Enchaîner des calculs · Bilan",
+			"series_type": "review",
+			"notion": "Nombres et calculs",
+			"notion_node_id": "ba60d71a-751d-42f2-96ab-ef3d1780351e",
+			"part_name": "Enchaîner des calculs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Nommer un enchaînement d'opérations",
+					"templateId": "25c02016-377f-434a-9b05-c6539c902c96",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Traduire une phrase en expression mathématique",
+					"templateId": "78feafed-650f-44e0-a2c3-1e677809722b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : priorités avec des relatifs, vrai ou faux",
+					"templateId": "003813b8-8c74-4b7b-9c19-d2673fed34ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : enchaînement de relatifs, par quoi commencer ?",
+					"templateId": "50d4e1d8-7955-44c0-a671-116073f2d246",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un enchaînement d'opérations avec des relatifs",
+					"templateId": "9f2b3bdf-54ee-4e57-816e-5fde8837b728",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes : températures et scores avec des relatifs",
+					"templateId": "bd299659-015d-407b-b812-3873140cde5a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nommer un calcul, vrai ou faux",
+					"templateId": "f860ce85-d169-46cb-97c8-703059e80e25",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire ou écrire un calcul, que chercher d'abord ?",
+					"templateId": "036ab866-b063-4e35-9b8a-797199c097de",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2b812bc8-c5a1-4e58-a931-6d8d84cb3e64",
+			"title": "4e · Préparation · Additionner et soustraire des relatifs",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une somme",
+					"templateId": "32469cec-a95f-4a47-9672-870707027eba",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Soustraire (cas général)",
+					"templateId": "1d41e370-b662-4c43-89c5-519495d8fd2b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Simplifier l'écriture",
+					"templateId": "8c7942e4-b81a-4049-9e78-7e2f14d5b055",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Additionner plusieurs nombres relatifs",
+					"templateId": "b92b4b51-5ad2-45d9-bd32-a83547f7cc6c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "c36c859c-2e2e-4edb-ae0b-550e3b4e1eaa",
+			"title": "4e · Préparation · Priorités opératoires",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Enchaîner des opérations",
+					"templateId": "8e571049-5485-4812-bdbd-3ae0b2b0942b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}

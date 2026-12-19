@@ -1,5 +1,5 @@
 /**
- * Horloge à placer à l'écran (chantier `docs/wip/reponses-a-placer-progress.md` § 13, 14)
+ * Horloge à placer à l'écran (chantier `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

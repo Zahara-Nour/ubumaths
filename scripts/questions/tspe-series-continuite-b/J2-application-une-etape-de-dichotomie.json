@@ -216,5 +216,8 @@
 				"expectedErrorMessage": "$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

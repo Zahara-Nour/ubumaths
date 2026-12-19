@@ -1,0 +1,196 @@
+{
+	"id": "fa7c6a04-0996-4f2d-ade7-9946d175e767",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1GEN-031"
+	},
+	"title": "Cours : représentation graphique d'une suite géométrique",
+	"description": "Points (n ; u(n)) non alignés ; q > 1 : ils montent de plus en plus vite ; 0 < q < 1 : ils descendent vers l'axe des abscisses sans l'atteindre ; nuage de points isolés",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les points $(n\\,;u(n))$ d'une suite géométrique de premier terme $u(0)>0$ et de raison $q>1$ sont alignés.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} D'un point au suivant, on multiplie par $q>1$ : les écarts grandissent, les points montent $\\textcolor{{{color:primary.0}}}{\\text{de plus en plus vite}}$. Ils ne sont pas alignés.",
+					"Seuls les points d'une suite arithmétique sont alignés : on ajoute toujours la même quantité."
+				]
+			},
+			"hint": "D'un point au suivant, on multiplie l'ordonnée par la raison."
+		},
+		{
+			"statement": "$u$ est une suite géométrique de premier terme $u(0)>0$ et de raison $q>1$. Dans un repère, les points $(n\\,;u(n))$ :\n\n```choix\n- montent de plus en plus vite\n- sont alignés sur une droite qui monte\n- montent de moins en moins vite\n- descendent\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $q>1$ : chaque terme est plus grand que le précédent, et l'écart entre deux termes est lui-même multiplié par $q$. Les points $\\textcolor{{{color:primary.0}}}{\\text{montent de plus en plus vite}}$.",
+					"Ils ne sont pas alignés : c'est le cas d'une suite arithmétique."
+				]
+			},
+			"hint": "D'un point au suivant, on multiplie l'ordonnée par la raison."
+		},
+		{
+			"statement": "$u$ est une suite géométrique de premier terme $u(0)>0$ et de raison $q$ comprise entre $0$ et $1$. Dans un repère, les points $(n\\,;u(n))$ :\n\n```choix\n- descendent en se rapprochant de l'axe des abscisses, sans l'atteindre\n- sont alignés sur une droite qui descend\n- descendent jusqu'à atteindre l'axe des abscisses\n- montent de moins en moins vite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $q<1$ : chaque terme est plus petit que le précédent, mais reste strictement positif. Les points $\\textcolor{{{color:primary.0}}}{\\text{descendent vers l'axe des abscisses}}$ sans jamais l'atteindre.",
+					"Les écarts diminuent : les points ne sont pas alignés."
+				]
+			},
+			"hint": "D'un point au suivant, on multiplie l'ordonnée par la raison."
+		},
+		{
+			"statement": "La représentation graphique d'une suite est un nuage de points isolés : on ne relie pas les points.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Une suite n'est définie que pour les entiers $n$ : on place les points $(n\\,;u(n))$ $\\textcolor{{{color:primary.0}}}{\\text{sans les relier}}$."
+				]
+			},
+			"hint": "D'un point au suivant, on multiplie l'ordonnée par la raison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "De plus en plus vite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : alignés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : de moins en moins vite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : descendent",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Vers l'axe sans l'atteindre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : alignés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : atteignent l'axe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : montent",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

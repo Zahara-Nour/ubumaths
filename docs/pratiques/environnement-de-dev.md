@@ -39,12 +39,14 @@ couvre:
   - scripts/bilan-machine.sh
   - scripts/liberer-disque.sh
   - 'scripts/durees/**'
+verifie: 2026-12-08
 ---
 
 # Environnement de dev : la carte
 
 > Ce qui est en place autour du code, pourquoi, et où lire le détail. C'est une **carte** : elle
-> renvoie aux docs qui font foi au lieu de les recopier. Écrite le 2026-10-11.
+> renvoie aux docs qui font foi au lieu de les recopier. Écrite le 2026-10-11. Revérifiée en entier
+> le 2026-12-08 (`verifie:`).
 > Tenue à jour par la garde `pnpm docs:check-a-jour` : modifier un fichier de l'en-tête `couvre:`
 > réclame une mise à jour de cette page (liste dans `scripts/doc-a-jour.config.ts`).
 
@@ -69,6 +71,8 @@ worktree frère ──► commit ──► push ──► PR ──► CI (quali
 
 Détail : [git-workflow.md](git-workflow.md) · [worktrees.md](worktrees.md) ·
 [ADR 0021](../adr/0021-branche-production-mise-en-prod-manuelle.md).
+
+_Vérifié le 2026-12-08._
 
 ## Local : Mac mini M6, 24 Go
 
@@ -112,7 +116,14 @@ l'arbre prenait 19 à 24 min par PR. Les règles d'erreur ne lisent qu'un fichie
 la PR touche la config ESLint, une règle maison, les dépendances, `.gitignore`, `vite.config`, un
 `tsconfig`, un `.d.ts` ou `.nvmrc`, ou plus de 300 fichiers de code. Le filet :
 `lint-nocturne.yml` relit tout l'arbre chaque nuit sur `main` et y enregistre le cache ESLint que
-les PR restaurent (`main` ne lance pas le Lint sur push).
+les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de version de
+`pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la version en prod, avec ses
+importeurs (`CI_LINT_BASE=origin/production`), sans jamais repasser à tout l'arbre pour une config ou
+une dépendance changée : la PR qui les a changées a déjà tout relu. Le 2026-12-11, une config ESLint
+changée le midi avait invalidé le cache ; tout l'arbre a dépassé 45 min et fait abandonner la mise en
+prod de la v0.145.0. Le cache d'une PR n'y était pour rien : GitHub ne laisse jamais un run de
+`main` lire le cache d'une PR (portée par branche), et tous les caches ESLint couvrent l'arbre
+entier (~0,5 Mo chacun) ; restaurer sans enregistrer sur les PR n'aurait rien changé.
 
 **Cache Prettier** : `prettier --check .` revérifie tout l'arbre en ~270 s sans cache, ~30 s avec. Une
 PR ne restaure que son propre cache ou celui de `main`, et `main` ne lance pas le Lint sur push :
@@ -239,11 +250,11 @@ pour voir une phase devenue nettement plus lente que la normale.
 - **référence** : `scripts/durees/reference.json`, la durée normale de chaque phase en secondes (CI
   entière d'une PR de code, ouverture → merge d'une PR à un seul push, chaque job de `quality.yml`,
   les étapes svelte-check et Prettier, la suite d'intégration entière, les étapes de la mise en
-  prod, les commandes du Mac mini) et la date `depuis` avant
+  prod, les commandes du Mac mini ; la référence actuelle ne porte que la CI, la PR, les jobs, deux étapes et la mise en prod) et la date `depuis` avant
   laquelle aucune mesure n'est lue. **David seul la change**, par `pnpm durees --reference
 [--depuis AAAA-MM-JJ]` après un changement voulu, puis une PR ; jamais d'ajustement automatique
   (une lenteur installée deviendrait la normale). Une phase n'y entre qu'avec 5 mesures et 20 s
-  (5 s pour une commande du Mac mini : `check:incremental` en dure 18). `pnpm pr:merger` et
+  (5 s pour une commande du Mac mini : `check:incremental` dure ~18 s). `pnpm pr:merger` et
   `test:integration` du Mac mini n'y entrent jamais : le tableau les montre en « simple
   information », sans alerte (l'attente de la CI et la suite d'intégration sont déjà surveillées
   côté CI) ;
@@ -273,6 +284,12 @@ pour voir une phase devenue nettement plus lente que la normale.
 - **tâche de nuit** : chaque nuit à 2 h, launchd lance `pnpm nuit --lancer` (même installation) :
   preuves des écarts, `test:verifs:tout`, gardes de doc, dans son propre worktree →
   [tache-de-nuit.md](tache-de-nuit.md) ;
+- **alerte en direct, mise en prod** : pendant qu'il attend la CI de la version, `pnpm deploy:prod`
+  signale une fois chaque job encore en cours depuis plus de **3 fois** sa référence (`job:<nom>`),
+  avec son lien (`scripts/durees/jobs-lents.ts`, règle `jobsLents`) ; il n'arrête rien, et GitHub
+  illisible ne fait que taire l'alerte. 3 et non 1,5 : en direct, une seule mesure compte, et 1,5
+  aurait sonné à tort sur la v0.146.0 (Lint 161 s pour 92 s) ; à 3, le Lint de 34 min de la
+  v0.145.0 aurait été signalé après 4 min 36 ;
 - **alerte** : chaque matin à 6 h 40, launchd lance `pnpm durees --releve` depuis le dépôt principal
   (installé par `pnpm surveillance:installer`, journal `~/.local/state/durees/launchd.log`).
   Médiane du jour d'au moins 1,5 fois la référence sur au moins 5 mesures → notification par le
@@ -302,7 +319,7 @@ les processus de test orphelins (même règle que la surveillance). À distance 
 **Tester depuis le MacBook ou l'iPhone (Tailscale)** : [tester-sur-un-autre-appareil.md](tester-sur-un-autre-appareil.md)
 (`pnpm lien` : lien HTTPS du tailnet et QR code en une commande ; tunnel SSH et `--host` en secours ;
 cookie `Secure`, Supabase local, limiteur de connexion). En dev sur la base locale, le serveur de dev
-relaie Supabase local sous `/__dev/supabase` (plugin `supabaseRelay` de `vite.config.ts`) et accepte
+relaie Supabase local sous `/__dev/supabase` (plugin `supabaseRelay` de `vite.config.ts`, code dans `scripts/relais/plugin.ts`) et accepte
 les noms du tailnet : `pnpm dev` se lance sans variable, un seul port se publie.
 
 **Voir une page sans écran** : [voir-une-page.md](voir-une-page.md) (`pnpm voir <page>` : image au
@@ -363,8 +380,8 @@ jointes, captures de signalements et documents de chapitre (`COMPARTIMENTS_JAMAI
 aucune des deux listes. Copie isolée de la pile : `SEED_RICHE_API_URL` (adresse de son API) à côté de
 `SEED_RICHE_PG_URL`.
 
-**Ce que font les élèves fictifs** : ils sont rangés dans les classes de l'année en cours (6 par
-classe), avec le niveau de leur classe sur leur profil, et leur activité est inventée par quatre plans
+**Ce que font les élèves fictifs** : ils sont rangés à tour de rôle dans les classes de l'année en cours
+(les classes archivées sont écartées), avec le niveau de leur classe sur leur profil, et leur activité est inventée par quatre plans
 purs, testés sans base : `activite.ts` (fiches assignées, Gidouilles, discussion, amitiés),
 `suivi.ts` (évaluations passées, entraînement, révisions, Python, devinettes, signalements,
 exercices, compétences), `jeux.ts` (démineur et son tournoi en cours, 2048, Mathémo, succès,
@@ -387,7 +404,7 @@ plus remplie réussit tout, le dernier de cette classe n'a rien fait (dernière 
 trois semaines), et l'élève hors classe n'a qu'une fiche à son nom. Relancer le seed remplace tout ce
 que le prof local a assigné (fiches, exercices, Python, devinettes) ; ses paquets de révision faits à
 la main restent. Rien n'est inventé pour Navadra (entrée masquée), la Descente de la Vistule (pas
-encore branchée) ni la boutique d'avatars (catalogue vide).
+encore branchée) ni les achats de la boutique d'avatars (`student_avatars` reste vide).
 `pnpm db:a-jour` joue les migrations qui manquent à la base locale **sans rien effacer** ; `pnpm dev`
 le fait tout seul avant de démarrer (`scripts/db-a-jour-auto.sh` : migrations d'`origin/main`
 seulement, jamais bloquant). `db:seed-riche` met la base à jour avant de copier et la marque
@@ -417,6 +434,8 @@ sans les jouer, les migrations de contenu déjà passées en prod (`scripts/db-a
 - Agents : [.claude/agents/README.md](../../.claude/agents/README.md). Skills du projet
   (`.claude/skills/`) et skills personnels (`~/.claude/skills/`) : [skills-claude.md](skills-claude.md).
 
+_Vérifié le 2026-12-08 (sauf ce qui dépend de la machine hors dépôt : launchd, ntfy, Homebrew, tailnet, versions installées, durées mesurées ; et, pour le seed riche, ce qu'invente chaque plan — `jeux.ts`, `echanges.ts`, `suivi.ts` — vu à leurs en-têtes seulement)._
+
 ### Courriels en local : capturés, jamais envoyés
 
 `.env` porte la clé Brevo de prod. Sur la **base locale** (adresse Supabase `localhost`,
@@ -432,6 +451,8 @@ de courriel compte comme configuré même sans clé. `EMAIL_ENVOI_REEL=1` dans `
 pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sans `.env.local`)
 → envoi réel. Le dossier ne se vide jamais seul. Code : `src/lib/server/email/capture.ts`,
 `src/lib/server/email/capture-index.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## GitHub
 
@@ -484,7 +505,7 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   (CI, worktrees, Vercel). Mesuré le 2026-10-11 : `mathlive@0.111.1` (#1081) a cassé
   l'installation de `main`, débloquée par une exception datée.
 - **Versions retenues exprès** (2026-10-12) — ne pas les monter sans relire la raison :
-  `prettier` 3.9.9 et
+  `prettier` 3.9.10 et
   `prettier-plugin-svelte` 4.1.1 **exactes** (#1179) : une montée reformate des centaines de
   fichiers, elle se fait dans sa propre PR. `typst` reste en 0.6.1-rc5 tant qu'aucune nouveauté
   n'est nécessaire. Une PR Dependabot qui touche l'une d'elles échoue en CI ou se ferme.
@@ -493,22 +514,24 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux
   positif `$bindable` de la 8.71.1 (sveltejs/eslint-plugin-svelte#1607) est corrigé dans
   `svelte-eslint-parser` 1.10.
-- **Routines cloud claude.ai** (agents sur cron, gérées sur claude.ai/code/routines) : tri des CI
+- **Routines cloud claude.ai** (non vérifié le 2026-12-08 : réglages hors dépôt ; agents sur cron, gérées sur claude.ai/code/routines) : tri des CI
   échouées chaque nuit (03:30 UTC, PR `ci-fix/*` ou issue), audit sécurité / dépendances le lundi (PR
   `deps/security-audit-<date>`), scan de secrets quotidien (issue sans valeur en clair), hygiène des
   PR et branches le vendredi (lecture seule, une issue). Jamais de push sur `main`. **Limite : pas de
   secrets en cloud**, ni connecteurs MCP : tout ce qui demande un jeton (base, Vercel) reste en local
   ou en GitHub Action.
-- **Jeton `gh` local** : il lui faut le droit `workflow` pour merger une PR qui touche
+- **Jeton `gh` local** (non vérifié le 2026-12-08) : il lui faut le droit `workflow` pour merger une PR qui touche
   `.github/workflows/`.
 - **Secret `WEB_VITALS_RELEVE_TOKEN`** (Action `web-vitals.yml`) : même valeur que la variable
   d'environnement de production du même nom sur Vercel ; il n'ouvre que
   `GET /api/web-vitals/releve` ([core-web-vitals.md](core-web-vitals.md#le-relevé-mensuel)).
   L'ancien secret `VERCEL_TOKEN` ne sert plus à ce workflow.
 
+_Vérifié le 2026-12-08 (chiffres de runs et de durées mesurés ailleurs : non vérifiés)._
+
 ## Vercel et Supabase
 
-**Vercel, plan Hobby.**
+**Vercel, plan Hobby** (plan et réglages du tableau de bord : non vérifié le 2026-12-08).
 
 - Seule la branche `production` déploie (`git.deploymentEnabled` de `vercel.json`), avancée par
   `pnpm deploy:prod` (`scripts/deploy-prod.sh`) : dernier commit de main vert → `pnpm release`
@@ -560,7 +583,7 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   build montait à ~7,7 Go (graphes serveur et client gardés jusqu'à la fin) : deux builds de v0.52.0
   tués en OOM, rustine de heap à 6144 (#1892). Vite 8 (Rolldown, #1899) : pic **~4,9 Go**, heap
   vivant ~0,25 Go, build Vercel ~3 min au lieu de ~5 ; plus de plafond de heap (#1900).
-  Mesurer **dans Docker** (`--memory=8g --memory-swap=8g --cpus=2 node:22-bookworm`, pic lu dans
+  Mesurer (chiffres non revérifiés le 2026-12-08) **dans Docker** (`--memory=8g --memory-swap=8g --cpus=2 node:22-bookworm`, pic lu dans
   `memory.peak` du cgroup), jamais sur le Mac, qui sous-estime Linux.
 - ⚠️ **Une montée de l'outil de build se vérifie sur le rendu**, pas seulement sur les statuts et la
   console : un CSS invalide ne fait aucune erreur (couleurs perdues en v0.54.0, cf. décision du
@@ -569,11 +592,12 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   `sveltekit()` depuis SvelteKit 3 : `regions: ['cdg1']`, runtime `nodejs22.x`) ; le `iad1` des réglages du projet n'est qu'un défaut remplacé. Fluid Compute actif.
 - `vercel.json` pose les en-têtes de cache : 30 jours pour `/fonts/` et `/upsilon-simulator/`, 1 jour
   (+ `stale-while-revalidate` 7 jours) pour les images, sons et CSS de `static/`.
-- `vercel.json` déclare **quatre crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
+- `vercel.json` déclare **cinq crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
   (énigme du jour), `/api/cron/deleted-account-files`, le dimanche à 04:00 UTC (fichiers des
-  comptes supprimés), `/api/cron/carnet-de-liaison`, chaque jour à 16:00 UTC (courriels du
+  comptes supprimés), `/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC (signalements
+  expirés et leurs captures), `/api/cron/carnet-de-liaison`, chaque jour à 16:00 UTC (courriels du
   carnet de liaison), et `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC
-  (invitations de cours particulier finies depuis 30 jours) — voir [serveur.md](../systeme/serveur.md). Vercel les appelle en GET
+  (invitations de cours particulier finies depuis 30 jours, et comptes orphelins d'une création interrompue) — voir [serveur.md](../systeme/serveur.md). Vercel les appelle en GET
   avec `Bearer CRON_SECRET` (variable définie en Production) ; ils ne tournent que sur le
   déploiement de production.
 - Speed Insights est branché dans `src/routes/+layout.svelte` ; relevé mensuel et diagnostic :
@@ -589,6 +613,8 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
 - Interroger la prod : MCP Supabase en **lecture seule**.
 - Détail : [base-de-donnees.md](base-de-donnees.md), [rls-echecs-silencieux.md](rls-echecs-silencieux.md),
   [procedure-restauration.md](procedure-restauration.md).
+
+_Vérifié le 2026-12-08 (chiffres des quotas et des mesures du tableau de bord Vercel : non vérifiés)._
 
 ## Décisions d'outillage
 
@@ -636,15 +662,14 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
 | 2026-11-23 | **cache Prettier de la CI** : clé sur les versions de Prettier, de ses plugins et de Tailwind (`scripts/ci-cle-prettier.sh`) au lieu du lockfile entier, et cache enregistré chaque nuit sur `main` par `lint-nocturne.yml` ; la première CI d'une PR ne revérifie plus tout l'arbre (~270 s → ~30 s)                                                                                                                                                                                                                                                                              |
 | 2026-11-30 | **tests client toujours sans fenêtre** (`headless: true`, `vite.config.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Mac mini sans écran depuis le redémarrage de macOS 27.2.1 (2026-11-28) : Chromium à fenêtre s'arrêtait au lancement (« Browser connection was closed »), `test:client` ne jouait plus rien.                                                                                                                                                                                                                                          |
 
+_Vérifié le 2026-12-08 (numéros de PR, runs et durées mesurés : non vérifiés ; les décisions qui touchent des fichiers du dépôt le sont)._
+
 ## Écarts connus
 
-- `CLAUDE.md` §Gros process, ligne « Machine » : `check:incremental` 44 s à chaud / 82 s à froid
-  (mesure du 2026-09-29, moteur `--incremental`), alors que la puce suivante donne ~18 s / ~20 s
-  (tsgo, 2026-10-10).
-- `CLAUDE.md` §Worktrees : le verrou `typecheck` est attribué au seul `check:incremental` ; il couvre
-  aussi `check`, `build`, `lint` et `types:cliquet` depuis le 2026-10-10.
 - `.versionrc.json` : l'en-tête du CHANGELOG renvoie encore à `standard-version`.
 - `scripts/check-incremental.sh` : les commentaires parlent tour à tour de « guard 2 » et
   « guard 3 » pour le rejeu du verdict.
 - Routines cloud : la mémoire de Claude notait au 2026-09-30 que les droits d'écriture GitHub de
-  l'environnement cloud restaient à confirmer.
+  l'environnement cloud restaient à confirmer (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._

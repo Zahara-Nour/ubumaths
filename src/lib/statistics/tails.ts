@@ -1,6 +1,6 @@
 /**
  * Statistiques — queues, encadrements et quantiles des lois en flottants
- * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+ * (chantier lois-post-bac, PR L1a ; phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
  * § 2 et 3)
  *
  * Une loi y est décrite par ses deux queues en un point (`TailPair` :
@@ -51,6 +51,10 @@ const MAX_STEPS = 400;
  */
 const OUT_OF_RANGE_LOG_GAP = 1e-6;
 
+/** ln du plus grand flottant et du plus petit sous-normal : la recherche sur ln x reste dedans */
+const LOG_MAX_FLOAT = Math.log(Number.MAX_VALUE);
+const LOG_MIN_FLOAT = Math.log(Number.MIN_VALUE);
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -83,9 +87,11 @@ export function betweenTails(belowA: TailPair, atB: TailPair): number {
  * - p > ½ : la question est posée par l'autre queue, avec 1 − p (exact en
  *   flottants pour p ⩾ ½) : la queue petite garde tous ses chiffres, la grande
  *   (1 − petite) en perdrait jusqu'à 7 pour p = 1 − 10⁻¹⁴.
- * - Quantile hors des flottants : la valeur arrondie au flottant le plus
- *   proche, 0 (support [0 ; +∞[) ou ±∞, jamais une valeur fausse sans signal ;
- *   l'appelant dit « < 10⁻³⁰⁰ » ou « > 10³⁰⁰ ».
+ * - Quantile hors des flottants : 0 (support [0 ; +∞[) ou ±∞, du côté que dit
+ *   le signe de h au point d'arrêt, jamais une valeur fausse sans signal ;
+ *   l'appelant dit « < 10⁻³⁰⁰ » ou « > 10³⁰⁰ ». Le côté ne se déduit PAS de
+ *   la queue : la médiane elle-même peut être hors des flottants (revue L4a,
+ *   Bêta(5·10⁵ ; 5·10⁻⁴), F(10⁶ ; 10⁻³)).
  */
 export function continuousQuantile(law: ContinuousLaw, tail: Tail, p: number): number {
 	checkProbability(p);
@@ -97,8 +103,9 @@ export function continuousQuantile(law: ContinuousLaw, tail: Tail, p: number): n
 		const logLaw: ContinuousLaw = {
 			tails: (u) => law.tails(Math.exp(u)),
 			density: (u) => law.density(Math.exp(u)) * Math.exp(u),
-			low: -Infinity,
-			high: Infinity,
+			// Bornée aux flottants : au bord, t = eᵘ reste fini et h y garde son vrai signe
+			low: LOG_MIN_FLOAT,
+			high: LOG_MAX_FLOAT,
 			guess: Math.log(law.guess)
 		};
 		return Math.exp(continuousQuantile(logLaw, tail, p));
@@ -111,9 +118,18 @@ export function continuousQuantile(law: ContinuousLaw, tail: Tail, p: number): n
 		return tail === 'lower' ? gap : -gap;
 	};
 	const x = searchQuantile(law, tail, h);
-	if (Math.abs(h(x)) <= OUT_OF_RANGE_LOG_GAP) return x;
-	// Arrêt au bord des flottants : le vrai quantile est au-delà, du côté de sa
-	// queue (p ⩽ ½ ici : un quantile `lower` est sous la médiane)
+	const gap = h(x);
+	if (Math.abs(gap) <= OUT_OF_RANGE_LOG_GAP) return x;
+	// Arrêt au bord des flottants : le vrai quantile est au-delà.
+	// - La queue y est une vraie probabilité (> 0) : du côté où h s'annule (h
+	//   croissante : négative en x, le quantile est au-dessus). Cas d'une médiane
+	//   hors des flottants (Bêta(5·10⁵ ; 5·10⁻⁴) : 1, F(10⁶ ; 10⁻³) : +∞).
+	// - Elle y est nulle (sous-dépassement, ou x infini) : la recherche a filé au
+	//   bout de sa propre queue, le quantile est de ce côté (p ⩽ ½ ici : un
+	//   quantile `lower` est sous la médiane ; χ²(1) à 10⁻²⁰⁰ : 0).
+	const pair = law.tails(x);
+	const probability = tail === 'lower' ? pair.lower : pair.upper;
+	if (probability > 0 && Number.isFinite(gap)) return gap < 0 ? Infinity : -Infinity;
 	return tail === 'lower' ? -Infinity : Infinity;
 }
 

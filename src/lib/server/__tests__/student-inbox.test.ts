@@ -22,7 +22,7 @@ import { getStudentWorkInbox } from '../student-inbox';
 
 interface QueuedResult {
 	data: unknown;
-	error: null;
+	error: { message: string } | null;
 }
 
 /**
@@ -70,6 +70,12 @@ function makeTableChain(queue: QueuedResult[]) {
 interface MockSupabase {
 	client: SupabaseClient<Database>;
 	enqueue(table: string, data: unknown): void;
+	/** Réponse d'un appel `.rpc(fn)` ; sans file, `{ data: [], error: null }`. */
+	enqueueRpc(fn: string, data: unknown): void;
+	/** Un appel `.rpc(fn)` en échec. */
+	enqueueRpcError(fn: string, message: string): void;
+	/** Une lecture de `table` en échec. */
+	enqueueError(table: string, message: string): void;
 	calls(table: string): number;
 }
 
@@ -84,8 +90,28 @@ function createMockSupabase(): MockSupabase {
 		return makeTableChain(queue);
 	});
 
+	const rpcQueues = new Map<string, QueuedResult[]>();
+	const rpc = vi.fn((fn: string) =>
+		Promise.resolve(rpcQueues.get(fn)?.shift() ?? { data: [], error: null })
+	);
+
 	return {
-		client: { from } as unknown as SupabaseClient<Database>,
+		client: { from, rpc } as unknown as SupabaseClient<Database>,
+		enqueueRpc(fn, data) {
+			const queue = rpcQueues.get(fn) ?? [];
+			queue.push({ data, error: null });
+			rpcQueues.set(fn, queue);
+		},
+		enqueueRpcError(fn, message) {
+			const queue = rpcQueues.get(fn) ?? [];
+			queue.push({ data: null, error: { message } });
+			rpcQueues.set(fn, queue);
+		},
+		enqueueError(table, message) {
+			const queue = queues.get(table) ?? [];
+			queue.push({ data: null, error: { message } });
+			queues.set(table, queue);
+		},
 		enqueue(table, data) {
 			const queue = queues.get(table) ?? [];
 			queue.push({ data, error: null });
@@ -141,11 +167,12 @@ afterEach(() => {
  *   - exercise_assignments (1x)
  *   - exercises (1x, only when exercise rows exist)
  *   - exercise_completions (1x, only when exercise rows exist)
- *   - worksheet_assignment_classes (1x, seulement si l'élève a des classes)
- *   - worksheet_assignments (up to 2x: class + direct)
- *   - worksheet_assignment_students (1x)
+ *   - worksheet_assignment_students (1x : seules les fiches données à l'élève
+ *     lui-même entrent dans « Mon travail », ADR 0053)
+ *   - worksheet_assignments (1x, only when the student has direct links)
+ *   - rpc student_assignment_views / student_worksheet_line_labels, puis
+ *     worksheet_exercises (sa copie : version et déclinaison de son groupe)
  *   - worksheets (1x, only when worksheet rows exist)
- *   - worksheet_exercises (1x, only when worksheet rows exist)
  *   - student_exercise_mastery (1x, only when the worksheets have exercises)
  *   - python_exercise_assignments (1x)
  *   - python_exercises (1x, only when python rows exist)
@@ -159,12 +186,6 @@ function queueEmptyBaseline(mock: MockSupabase, classIds: string[] = []) {
 	);
 	mock.enqueue('evaluation_assignments', []);
 	mock.enqueue('exercise_assignments', []);
-	// Les affectations de classe passent par la JONCTION : la colonne historique
-	// `worksheet_assignments.class_id` ne portait que la première classe, et une
-	// fiche distribuée par une seconde classe n'apparaissait pas dans « Mon
-	// travail ».
-	mock.enqueue('worksheet_assignment_classes', []);
-	mock.enqueue('worksheet_assignments', []); // class-scoped
 	mock.enqueue('worksheet_assignment_students', []);
 	mock.enqueue('python_exercise_assignments', []);
 }
@@ -174,33 +195,49 @@ function queueEmptyBaseline(mock: MockSupabase, classIds: string[] = []) {
 // ============================================================================
 
 describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', () => {
-	/** Prépare une fiche assignée à la classe, avec 2 exercices. */
-	function queueWorksheetWithTwoExercises(mock: MockSupabase, masteryRows: unknown[]) {
+	/**
+	 * Une fiche donnée à l'élève LUI-MÊME, deux exercices dans la version ; sa
+	 * copie (déclinaison de son groupe) en garde `lignes`.
+	 */
+	function queueDirectWorksheet(
+		mock: MockSupabase,
+		masteryRows: unknown[],
+		lignes: string[] = ['l-1', 'l-2']
+	) {
 		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
 		mock.enqueue('evaluation_assignments', []);
 		mock.enqueue('exercise_assignments', []);
-		// La jonction désigne l'affectation ; la colonne historique ne décide plus.
-		mock.enqueue('worksheet_assignment_classes', [{ assignment_id: 'wa-1', class_id: CLASS_A }]);
+		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-1' }]);
 		mock.enqueue('worksheet_assignments', [
 			{
 				id: 'wa-1',
 				worksheet_id: 'w-1',
-				class_id: CLASS_A,
+				worksheet_version_id: 'v-1',
 				title: 'Fiche fractions',
 				status: 'active',
 				closes_at: null,
 				assigned_at: '2026-01-01T00:00:00Z'
 			}
 		]);
-		mock.enqueue('worksheet_assignment_students', []);
+		mock.enqueueRpc('student_assignment_views', [
+			{
+				assignment_id: 'wa-1',
+				worksheet_version_id: 'v-1',
+				worksheet_track_id: 't-1',
+				guidance_level: 'guided'
+			}
+		]);
+		mock.enqueueRpc(
+			'student_worksheet_line_labels',
+			lignes.map((id, n) => ({ worksheet_exercise_id: id, label: String(n + 1) }))
+		);
+		mock.enqueue('worksheet_exercises', [
+			{ id: 'l-1', exercise_id: 'ex-1', worksheet_version_id: 'v-1' },
+			{ id: 'l-2', exercise_id: 'ex-2', worksheet_version_id: 'v-1' }
+		]);
 		mock.enqueue('python_exercise_assignments', []);
 		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche fractions' }]);
-		mock.enqueue('worksheet_exercises', [
-			{ worksheet_id: 'w-1', exercise_id: 'ex-1' },
-			{ worksheet_id: 'w-1', exercise_id: 'ex-2' }
-		]);
 		mock.enqueue('student_exercise_mastery', masteryRows);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '1re spé' }]);
 	}
 
 	it('marque la fiche « faite » quand tous ses exercices sont auto-évalués', async () => {
@@ -208,7 +245,7 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 		const older = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
 		const latest = new Date(Date.now() - 1 * 24 * 3600 * 1000).toISOString();
 		const mock = createMockSupabase();
-		queueWorksheetWithTwoExercises(mock, [
+		queueDirectWorksheet(mock, [
 			{ exercise_id: 'ex-1', updated_at: older },
 			{ exercise_id: 'ex-2', updated_at: latest }
 		]);
@@ -223,9 +260,7 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 
 	it('laisse la fiche « à faire » quand un seul exercice reste non positionné', async () => {
 		const mock = createMockSupabase();
-		queueWorksheetWithTwoExercises(mock, [
-			{ exercise_id: 'ex-1', updated_at: new Date().toISOString() }
-		]);
+		queueDirectWorksheet(mock, [{ exercise_id: 'ex-1', updated_at: new Date().toISOString() }]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		const all = [...inbox.doneRecently, ...inbox.noDeadline, ...inbox.late];
@@ -235,32 +270,38 @@ describe('getStudentWorkInbox — complétion des fiches (auto-évaluation)', ()
 		expect(item?.doneAt).toBeNull();
 	});
 
-	it('laisse la fiche « à faire » quand elle ne contient aucun exercice', async () => {
+	it('compte sur la déclinaison de l’élève : un exercice hors de sa copie n’empêche pas « fait »', async () => {
+		// Défaut corrigé (PR 2) : la version entière était comptée, et un élève
+		// dont la déclinaison a moins d'exercices n'atteignait jamais « fait ».
+		const at = new Date(Date.now() - 1 * 24 * 3600 * 1000).toISOString();
 		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [{ assignment_id: 'wa-1', class_id: CLASS_A }]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-1',
-				worksheet_id: 'w-1',
-				class_id: CLASS_A,
-				title: 'Fiche vide',
-				status: 'active',
-				closes_at: null,
-				assigned_at: '2026-01-01T00:00:00Z'
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', []);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche vide' }]);
-		mock.enqueue('worksheet_exercises', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '1re spé' }]);
+		queueDirectWorksheet(mock, [{ exercise_id: 'ex-1', updated_at: at }], ['l-1']);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const item = inbox.doneRecently.find((i) => i.source === 'worksheet');
+		expect(item?.status).toBe('done');
+	});
+
+	it('laisse la fiche « à faire » quand sa copie ne contient aucun exercice', async () => {
+		const mock = createMockSupabase();
+		queueDirectWorksheet(mock, [], []);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		const all = [...inbox.doneRecently, ...inbox.noDeadline, ...inbox.late];
 		expect(all.find((i) => i.source === 'worksheet')?.status).toBe('todo');
+	});
+
+	it('une fiche distribuée à la CLASSE n’entre pas dans « Mon travail » (Q13)', async () => {
+		// Elle l'ouvre ; seul le cahier de texte la met dans « Mon travail ».
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const all = [...inbox.thisWeek, ...inbox.noDeadline, ...inbox.late, ...inbox.later];
+		expect(all.filter((i) => i.source === 'worksheet')).toEqual([]);
+		expect(mock.calls('worksheet_assignment_classes')).toBe(0);
+		// Aucune fiche nommée : la table des affectations n'est même pas lue
+		expect(mock.calls('worksheet_assignments')).toBe(0);
 	});
 });
 
@@ -324,23 +365,8 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 		mock.enqueue('exercises', [{ id: 'ex-1', title: 'Exo direct' }]);
 		mock.enqueue('exercise_completions', []);
 
-		// Worksheet via class + direct (one of each, different ids)
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-1',
-				class_id: CLASS_A,
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
+		// Worksheet direct seulement : une fiche distribuée à la classe n'entre
+		// pas dans « Mon travail » (ADR 0053, Q13)
 		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-direct' }]);
 		mock.enqueue('worksheet_assignments', [
 			{
@@ -355,10 +381,7 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 				created_at: ISO.twoDaysAgo
 			}
 		]);
-		mock.enqueue('worksheets', [
-			{ id: 'w-1', title: 'Fiche classe' },
-			{ id: 'w-2', title: 'Fiche directe' }
-		]);
+		mock.enqueue('worksheets', [{ id: 'w-2', title: 'Fiche directe' }]);
 
 		// Python direct (1 item)
 		mock.enqueue('python_exercise_assignments', [
@@ -386,26 +409,18 @@ describe('getStudentWorkInbox — A1 (direct + class fan-out)', () => {
 			...inbox.doneRecently
 		];
 		const ids = allItems.map((i) => `${i.source}:${i.itemId}`).sort();
-		expect(ids).toEqual([
-			'assessment:a-1',
-			'exercise:ex-1',
-			'python:py-1',
-			'worksheet:w-1',
-			'worksheet:w-2'
-		]);
+		expect(ids).toEqual(['assessment:a-1', 'exercise:ex-1', 'python:py-1', 'worksheet:w-2']);
 
 		// Each source was queried
 		expect(mock.calls('evaluation_assignments')).toBe(1);
 		expect(mock.calls('exercise_assignments')).toBe(1);
-		// Worksheet path always queries class-scoped + direct-by-id (when student has direct links)
-		expect(mock.calls('worksheet_assignments')).toBe(2);
+		// Fiches : seulement celles données à l'élève lui-même
+		expect(mock.calls('worksheet_assignments')).toBe(1);
 		expect(mock.calls('python_exercise_assignments')).toBe(1);
 
-		// Worksheet invariant: aggregator never derives "done"/"viewed" for
-		// worksheets — project decision after `20251212125938_simplify_worksheet_assignments.sql`.
-		// Guards against accidental re-introduction of completion fields.
+		// Aucune auto-évaluation : la fiche reste « à faire »
 		const worksheets = allItems.filter((i) => i.source === 'worksheet');
-		expect(worksheets).toHaveLength(2);
+		expect(worksheets).toHaveLength(1);
 		for (const w of worksheets) {
 			expect(w.status).toBe('todo');
 			expect(w.viewed).toBe(false);
@@ -447,6 +462,44 @@ describe('getStudentWorkInbox — affectation « public » d’un exercice', () 
 			...inbox.noDeadline,
 			...inbox.doneRecently
 		]).toEqual([]);
+	});
+});
+
+describe('getStudentWorkInbox — exercice donné à la CLASSE (mon-travail PR 8, Q36)', () => {
+	it("n'est pas listé : il est ouvert à la classe, c'est le cahier qui le met dans « Mon travail »", async () => {
+		const mock = createMockSupabase();
+		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
+		mock.enqueue('evaluation_assignments', []);
+		mock.enqueue('exercise_assignments', [
+			{
+				id: 'ea-classe',
+				exercise_id: 'ex-classe',
+				student_id: null,
+				class_id: CLASS_A,
+				is_active: true,
+				assigned_to_type: 'class',
+				assigned_by: 'teacher-1',
+				assigned_at: ISO.twoDaysAgo,
+				optional_deadline: ISO.threeDaysFromNow,
+				notes: null
+			}
+		]);
+		mock.enqueue('worksheet_assignment_classes', []);
+		mock.enqueue('worksheet_assignments', []);
+		mock.enqueue('worksheet_assignment_students', []);
+		mock.enqueue('python_exercise_assignments', []);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+
+		expect(
+			[
+				...inbox.late,
+				...inbox.thisWeek,
+				...inbox.later,
+				...inbox.noDeadline,
+				...inbox.doneRecently
+			].filter((item) => item.source === 'exercise')
+		).toEqual([]);
 	});
 });
 
@@ -675,7 +728,9 @@ describe('getStudentWorkInbox — évaluations (chantier 4)', () => {
 });
 
 describe('getStudentWorkInbox — S2 (python done)', () => {
-	it('marks python as done when at least one submission exists, regardless of is_correct', async () => {
+	// « Fait » = un essai RÉUSSI (mon-travail PR 9, Q39) : le filtre `is_correct` est en base
+	// (vérifié par tests/integration/mon-travail-python.test.ts) ; ici, la date = le premier
+	it('marks python as done at the first successful submission', async () => {
 		const mock = createMockSupabase();
 		mock.enqueue('class_members', []);
 		mock.enqueue('evaluation_assignments', []);
@@ -696,11 +751,13 @@ describe('getStudentWorkInbox — S2 (python done)', () => {
 		]);
 		mock.enqueue('python_exercises', [{ id: 'py-1', title: 'Exo Python' }]);
 		mock.enqueue('python_exercise_submissions', [
-			{ exercise_id: 'py-1', created_at: ISO.yesterday }
+			{ exercise_id: 'py-1', created_at: ISO.yesterday },
+			{ exercise_id: 'py-1', created_at: ISO.twoDaysAgo }
 		]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].doneAt).toBe(ISO.twoDaysAgo);
 		expect(inbox.doneRecently[0].status).toBe('done');
 		expect(inbox.doneRecently[0].source).toBe('python');
 	});
@@ -1006,135 +1063,9 @@ describe('getStudentWorkInbox — dedup precedence (direct over class)', () => {
 		expect(inbox.thisWeek[0].assignmentId).toBe('aa-direct');
 		expect(inbox.thisWeek[0].classId).toBeNull();
 	});
-
-	it('keeps the direct assignment when the same worksheet is reachable via class AND a direct link', async () => {
-		// Two distinct worksheet_assignments rows for the same worksheet:
-		// one class-scoped (matched by class membership), one direct (matched by
-		// worksheet_assignment_students). Dedup keys on (source, worksheet_id),
-		// the direct one (classId === null) must win.
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-shared',
-				class_id: CLASS_A,
-				assigned_at: ISO.tenDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.tenDaysAgo
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-direct' }]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-direct',
-				worksheet_id: 'w-shared',
-				class_id: null,
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: 'Fiche directe',
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
-		mock.enqueue('worksheets', [{ id: 'w-shared', title: 'Fiche partagee' }]);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].source).toBe('worksheet');
-		expect(inbox.thisWeek[0].itemId).toBe('w-shared');
-		expect(inbox.thisWeek[0].assignmentId).toBe('wa-direct');
-		expect(inbox.thisWeek[0].classId).toBeNull();
-	});
-
-	it('nomme la classe de l’ÉLÈVE sur une fiche distribuée par la classe', async () => {
-		// La classe vient de la jonction, restreinte par la RLS aux classes de
-		// l'élève. La colonne historique `worksheet_assignments.class_id` nommait la
-		// PREMIÈRE classe de l'affectation, dont il pouvait n'être pas membre.
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-class', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [
-			{
-				id: 'wa-class',
-				worksheet_id: 'w-1',
-				assigned_at: ISO.twoDaysAgo,
-				closes_at: ISO.threeDaysFromNow,
-				available_from: null,
-				status: 'active',
-				title: null,
-				created_by: 'teacher-1',
-				created_at: ISO.twoDaysAgo
-			}
-		]);
-		mock.enqueue('worksheet_assignment_students', []);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-1', title: 'Fiche classe' }]);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].classId).toBe(CLASS_A);
-		expect(inbox.thisWeek[0].className).toBe('3eme A');
-	});
-
-	it('la MÊME affectation atteinte par la classe et nommément reste « directe », puce comprise', async () => {
-		// Une seule row d'affectation, touchée par les deux voies. Le départage
-		// porte sur `via`, pas sur `classId` : faire porter le départage à la
-		// classe affichée donnerait `classId` non nul aux deux candidats, aucune
-		// règle ne se déclencherait, et l'item retenu deviendrait arbitraire.
-		//
-		// La puce de classe, elle, est CONSERVÉE : l'affectation vise bien la
-		// classe de l'élève, et le fait qu'il y soit aussi nommé ne l'efface pas.
-		const row = {
-			id: 'wa-mixte',
-			worksheet_id: 'w-mixte',
-			assigned_at: ISO.twoDaysAgo,
-			closes_at: ISO.threeDaysFromNow,
-			available_from: null,
-			status: 'active',
-			title: null,
-			created_by: 'teacher-1',
-			created_at: ISO.twoDaysAgo
-		};
-		const mock = createMockSupabase();
-		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
-		mock.enqueue('evaluation_assignments', []);
-		mock.enqueue('exercise_assignments', []);
-		mock.enqueue('worksheet_assignment_classes', [
-			{ assignment_id: 'wa-mixte', class_id: CLASS_A }
-		]);
-		mock.enqueue('worksheet_assignments', [row]);
-		mock.enqueue('worksheet_assignment_students', [{ assignment_id: 'wa-mixte' }]);
-		mock.enqueue('worksheet_assignments', [row]);
-		mock.enqueue('python_exercise_assignments', []);
-		mock.enqueue('worksheets', [{ id: 'w-mixte', title: 'Fiche mixte' }]);
-		mock.enqueue('classes', [{ id: CLASS_A, name: '3eme A' }]);
-
-		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
-		expect(inbox.thisWeek).toHaveLength(1);
-		expect(inbox.thisWeek[0].assignmentId).toBe('wa-mixte');
-		expect(inbox.thisWeek[0].via).toBe('direct');
-		expect(inbox.thisWeek[0].classId).toBe(CLASS_A);
-		expect(inbox.thisWeek[0].className).toBe('3eme A');
-	});
+	// Fiches : une distribution vise une classe OU des élèves choisis, jamais les
+	// deux (ADR 0054), et seule la seconde entre dans « Mon travail » (ADR 0053,
+	// Q13) : plus de doublon classe / nommé à départager.
 });
 
 describe('getStudentWorkInbox — python notebooks', () => {
@@ -1309,5 +1240,569 @@ describe('getStudentWorkInbox — python files', () => {
 		expect(mock.calls('python_file_assignments')).toBe(1);
 		expect(mock.calls('python_files')).toBe(0);
 		expect(inbox.noDeadline).toEqual([]);
+	});
+});
+
+describe('getStudentWorkInbox — exercices Blocs', () => {
+	/** Tables lues avant les Blocs, vides ; l'élève est dans la classe A. */
+	function queueAvantBlocs(mock: MockSupabase) {
+		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
+		mock.enqueue('evaluation_assignments', []);
+		mock.enqueue('exercise_assignments', []);
+		mock.enqueue('worksheet_assignment_classes', []);
+		mock.enqueue('worksheet_assignments', []);
+		mock.enqueue('worksheet_assignment_students', []);
+		mock.enqueue('python_exercise_assignments', []);
+		mock.enqueue('python_notebook_assignments', []);
+		mock.enqueue('python_file_assignments', []);
+	}
+
+	// Seules les affectations à SON NOM entrent dans « Mon travail » (mon-travail PR 4, Q20) :
+	// celle d'une classe ouvre l'exercice, le cahier de texte le met dans « Mon travail ».
+	// Le filtre lui-même est vérifié en intégration (`mon-travail-blocs.test.ts`).
+	const affectation = (surcharge: Record<string, unknown>) => ({
+		id: 'ba-1',
+		exercise_id: 'bx-1',
+		class_id: null,
+		student_id: STUDENT,
+		due_date: ISO.threeDaysFromNow,
+		max_attempts: 5,
+		created_at: ISO.twoDaysAgo,
+		...surcharge
+	});
+
+	it('un exercice Blocs donné à l’élève, sans essai réussi : à faire, lien vers sa page', async () => {
+		const mock = createMockSupabase();
+		queueAvantBlocs(mock);
+		mock.enqueue('blockly_exercise_assignments', [affectation({})]);
+		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
+		mock.enqueue('blockly_exercise_attempts', []);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+
+		expect(inbox.thisWeek).toHaveLength(1);
+		expect(inbox.thisWeek[0]).toMatchObject({
+			source: 'blockly',
+			itemId: 'bx-1',
+			assignmentId: 'ba-1',
+			title: 'Table de 7',
+			via: 'direct',
+			status: 'todo',
+			href: '/blocs/exercices/bx-1'
+		});
+	});
+
+	it('fait = un essai réussi ; la date du PREMIER réussi', async () => {
+		const mock = createMockSupabase();
+		queueAvantBlocs(mock);
+		mock.enqueue('blockly_exercise_assignments', [affectation({})]);
+		mock.enqueue('blockly_exercises', [{ id: 'bx-1', title: 'Table de 7' }]);
+		mock.enqueue('blockly_exercise_attempts', [
+			{ exercise_id: 'bx-1', created_at: ISO.yesterday },
+			{ exercise_id: 'bx-1', created_at: ISO.twoDaysAgo }
+		]);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0]).toMatchObject({
+			source: 'blockly',
+			status: 'done',
+			doneAt: ISO.twoDaysAgo
+		});
+	});
+
+	it('aucune affectation : ni exercice ni essai lus', async () => {
+		const mock = createMockSupabase();
+		queueAvantBlocs(mock);
+		mock.enqueue('blockly_exercise_assignments', []);
+
+		await getStudentWorkInbox(mock.client, STUDENT);
+
+		expect(mock.calls('blockly_exercise_assignments')).toBe(1);
+		expect(mock.calls('blockly_exercises')).toBe(0);
+		expect(mock.calls('blockly_exercise_attempts')).toBe(0);
+	});
+});
+
+// ============================================================================
+// CAHIER DE TEXTE — travaux à faire (ADR 0053, mon-travail PR 1)
+// ============================================================================
+
+describe('getStudentWorkInbox — travaux du cahier de texte', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(overrides: Record<string, unknown> = {}) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: false,
+			content: 'Exercices 12 à 15 page 42',
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: null,
+			...overrides
+		};
+	}
+
+	async function inboxWith(rows: unknown[]) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', rows);
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	it('une ligne à rendre dans 3 jours arrive dans « Cette semaine », texte et classe compris', async () => {
+		const inbox = await inboxWith([homeworkRow()]);
+
+		expect(inbox.thisWeek).toHaveLength(1);
+		expect(inbox.thisWeek[0]).toMatchObject({
+			source: 'homework',
+			itemId: 'hw-1',
+			content: 'Exercices 12 à 15 page 42',
+			className: '3e A',
+			status: 'todo',
+			href: ''
+		});
+	});
+
+	it('le jour de l’échéance, la ligne n’est pas encore en retard', async () => {
+		const inbox = await inboxWith([homeworkRow({ due_date: dateOf(0) })]);
+
+		expect(inbox.late).toEqual([]);
+		expect(inbox.thisWeek.map((i) => i.itemId)).toEqual(['hw-1']);
+	});
+
+	it('en retard 7 jours, puis elle disparaît', async () => {
+		const enRetard = await inboxWith([homeworkRow({ due_date: dateOf(-6) })]);
+		expect(enRetard.late.map((i) => i.itemId)).toEqual(['hw-1']);
+
+		const tropVieille = await inboxWith([homeworkRow({ due_date: dateOf(-9) })]);
+		expect(tropVieille.late).toEqual([]);
+	});
+
+	it('cochée : « Fait cette semaine » 7 jours', async () => {
+		const faite = await inboxWith([
+			homeworkRow({ done_at: new Date(FIXED_NOW.getTime() - 2 * DAY).toISOString() })
+		]);
+		expect(faite.doneRecently.map((i) => i.itemId)).toEqual(['hw-1']);
+		expect(faite.thisWeek).toEqual([]);
+
+		const ancienne = await inboxWith([
+			homeworkRow({ done_at: new Date(FIXED_NOW.getTime() - 8 * DAY).toISOString() })
+		]);
+		expect(ancienne.doneRecently).toEqual([]);
+	});
+
+	it('sans échéance : « Sans échéance », gardée NO_DEADLINE_KEEP_DAYS jours après la séance', async () => {
+		const recente = await inboxWith([homeworkRow({ due_date: null, entry_date: dateOf(-3) })]);
+		expect(recente.noDeadline.map((i) => i.itemId)).toEqual(['hw-1']);
+
+		const vieille = await inboxWith([homeworkRow({ due_date: null, entry_date: dateOf(-20) })]);
+		expect(vieille.noDeadline).toEqual([]);
+	});
+
+	it('une ligne faite seulement de pastilles de programme n’apparaît pas', async () => {
+		const inbox = await inboxWith([
+			homeworkRow({ content: '[[point:11111111-1111-4111-8111-111111111111|Repère]]' })
+		]);
+
+		expect(inbox.thisWeek).toEqual([]);
+	});
+
+	it('les pastilles sont retirées du texte montré', async () => {
+		const inbox = await inboxWith([
+			homeworkRow({
+				content: 'Exercice 3 [[point:11111111-1111-4111-8111-111111111111|Repère du prof]]'
+			})
+		]);
+
+		expect(inbox.thisWeek[0].content).not.toMatch(/\[\[point:/);
+		expect(inbox.thisWeek[0].content).toMatch(/Exercice 3/);
+	});
+});
+
+describe('getStudentWorkInbox — fiche citée par un travail à faire (ADR 0053, PR 2)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const FICHE = '11111111-1111-4111-8111-111111111111';
+	const cite = `[[worksheet:${FICHE}|Dérivées 2]]`;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(content: string, doneAt: string | null = null) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: true,
+			content,
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: doneAt
+		};
+	}
+
+	/** Une ligne qui cite la fiche ; distribution `wa-1` ouverte ou non ; exercices positionnés. */
+	async function inboxWith(options: {
+		content: string;
+		open?: boolean;
+		positioned?: string[];
+		checkedAt?: string | null;
+		assignmentId?: string | null;
+	}) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(options.content, options.checkedAt ?? null)
+		]);
+		mock.enqueueRpc('get_my_journal_homework_worksheets', [
+			{
+				homework_id: 'hw-1',
+				worksheet_id: FICHE,
+				assignment_id: options.assignmentId === undefined ? 'wa-1' : options.assignmentId,
+				exercise_ids: null
+			}
+		]);
+		if (options.open !== false) {
+			mock.enqueueRpc('student_assignment_views', [
+				{
+					assignment_id: 'wa-1',
+					worksheet_version_id: 'v-1',
+					worksheet_track_id: 't-1',
+					guidance_level: 'guided'
+				}
+			]);
+			mock.enqueueRpc('student_worksheet_line_labels', [
+				{ worksheet_exercise_id: 'l-1', label: '1' },
+				{ worksheet_exercise_id: 'l-2', label: '2' }
+			]);
+			mock.enqueue('worksheet_exercises', [
+				{ id: 'l-1', exercise_id: 'ex-1', worksheet_version_id: 'v-1' },
+				{ id: 'l-2', exercise_id: 'ex-2', worksheet_version_id: 'v-1' }
+			]);
+			mock.enqueue(
+				'student_exercise_mastery',
+				(options.positioned ?? []).map((exercise_id) => ({
+					exercise_id,
+					updated_at: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+				}))
+			);
+		}
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	const every = (inbox: Awaited<ReturnType<typeof inboxWith>>) => [
+		...inbox.late,
+		...inbox.thisWeek,
+		...inbox.later,
+		...inbox.noDeadline,
+		...inbox.doneRecently
+	];
+
+	it('ligne qui ne fait que citer : « fait » automatique quand la fiche est faite (point 4)', async () => {
+		const inbox = await inboxWith({ content: cite, positioned: ['ex-1', 'ex-2'] });
+		expect(inbox.doneRecently.map((i) => i.itemId)).toEqual(['hw-1']);
+		expect(inbox.doneRecently[0].citedWorksheets).toMatchObject({
+			automatic: true,
+			notOpen: false,
+			progress: { done: 2, total: 2 },
+			links: { [FICHE]: '/dashboard/student/worksheets/wa-1' }
+		});
+	});
+
+	it('ligne qui ne fait que citer : la coche de l’élève ne compte pas', async () => {
+		const inbox = await inboxWith({
+			content: cite,
+			positioned: ['ex-1'],
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedWorksheets?.progress).toEqual({ done: 1, total: 2 });
+	});
+
+	it('ligne mixte : l’élève coche, la carte montre l’avancement (points 5, 8)', async () => {
+		const inbox = await inboxWith({
+			content: `Finir ${cite}`,
+			positioned: ['ex-1'],
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].citedWorksheets).toMatchObject({
+			automatic: false,
+			progress: { done: 1, total: 2 }
+		});
+	});
+
+	it('fiche pas encore ouverte : sans lien, « pas encore ouverte », jamais faite (point 10)', async () => {
+		const inbox = await inboxWith({ content: cite, open: false, assignmentId: null });
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedWorksheets).toMatchObject({
+			automatic: true,
+			notOpen: true,
+			links: { [FICHE]: null },
+			progress: { done: 0, total: 0 }
+		});
+	});
+
+	it('lecture des fiches en échec : pas de case, « à faire » malgré une ancienne coche', async () => {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(cite, new Date(FIXED_NOW.getTime() - DAY).toISOString())
+		]);
+		mock.enqueueRpcError('get_my_journal_homework_worksheets', 'délai dépassé');
+		const [item] = every(await getStudentWorkInbox(mock.client, STUDENT));
+		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
+	});
+
+	it('distribution retenue qui ne lui est pas ouverte : même chose (point 12)', async () => {
+		const inbox = await inboxWith({ content: cite, open: false });
+		const [item] = every(inbox);
+		expect(item.citedWorksheets?.notOpen).toBe(true);
+		expect(item.citedWorksheets?.links[FICHE]).toBeNull();
+	});
+});
+
+describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-travail PR 6)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const EVAL = '11111111-1111-4111-8111-111111111111';
+	const cite = `[[assessment:${EVAL}|Contrôle de décembre]]`;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(content: string, doneAt: string | null = null) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: true,
+			content,
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: doneAt
+		};
+	}
+
+	const every = (inbox: Awaited<ReturnType<typeof getStudentWorkInbox>>) => [
+		...inbox.late,
+		...inbox.thisWeek,
+		...inbox.later,
+		...inbox.noDeadline,
+		...inbox.doneRecently
+	];
+
+	/**
+	 * Une ligne qui cite le contrôle. `assigned` : assignation lue sous la RLS de l'élève (la
+	 * première lecture d'`evaluation_assignments`, celle de « Mon travail », reste vide : on
+	 * isole la ligne du cahier).
+	 */
+	async function inboxWith(options: {
+		content: string;
+		assigned?: 'class' | 'student' | 'other-class' | null;
+		status?: 'published' | 'archived';
+		/** Date limite propre du contrôle ; `null` : aucune (PR 7 (b)) */
+		deadline?: string | null;
+		sessions?: { evaluation_id: string; completed_at: string | null }[];
+		checkedAt?: string | null;
+	}) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(options.content, options.checkedAt ?? null)
+		]);
+		const assigned = options.assigned === undefined ? 'class' : options.assigned;
+		mock.enqueue(
+			'evaluation_assignments',
+			assigned === null
+				? []
+				: [
+						{
+							id: 'ea-1',
+							evaluation_id: EVAL,
+							class_id:
+								assigned === 'class' ? CLASS_A : assigned === 'other-class' ? 'class-z' : null,
+							student_id: assigned === 'student' ? STUDENT : null,
+							evaluation: {
+								status: options.status ?? 'published',
+								deadline: options.deadline === undefined ? '2026-12-20T00:00:00Z' : options.deadline
+							}
+						}
+					]
+		);
+		mock.enqueue('test_sessions', options.sessions ?? []);
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	it('ligne qui ne fait que citer un contrôle donné et publié : pas de carte à part (Q29)', async () => {
+		const inbox = await inboxWith({ content: cite });
+		expect(every(inbox)).toEqual([]);
+	});
+
+	it('contrôle donné et publié SANS date limite : la ligne garde sa carte, avec son lien (PR 7 (b))', async () => {
+		const inbox = await inboxWith({ content: cite, deadline: null });
+		const cards = every(inbox);
+		expect(cards).toHaveLength(1);
+		expect(cards[0]).toMatchObject({
+			source: 'homework',
+			citedAssessments: { notGiven: false, links: { [EVAL]: '/automaths/test?assignment=ea-1' } }
+		});
+	});
+
+	it('contrôle donné mais archivé : la ligne garde sa carte (le contrôle n’a plus la sienne)', async () => {
+		const inbox = await inboxWith({ content: cite, status: 'archived' });
+		const [item] = every(inbox);
+		expect(item.citedAssessments).toMatchObject({
+			automatic: true,
+			notGiven: false,
+			links: { [EVAL]: '/automaths/test?assignment=ea-1' }
+		});
+	});
+
+	it('contrôle pas encore donné : carte sans lien, « pas encore donné », jamais faite', async () => {
+		const inbox = await inboxWith({ content: cite, assigned: null });
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedAssessments).toMatchObject({
+			automatic: true,
+			notGiven: true,
+			links: { [EVAL]: null },
+			done: 0,
+			total: 1
+		});
+	});
+
+	it('donné à une AUTRE classe : pas donné à cet élève pour cette ligne', async () => {
+		const inbox = await inboxWith({ content: cite, assigned: 'other-class' });
+		expect(every(inbox)[0].citedAssessments?.notGiven).toBe(true);
+	});
+
+	it('donné à l’élève lui-même : donné ; une tentative terminée : fait, lien vers les résultats', async () => {
+		const completedAt = new Date(FIXED_NOW.getTime() - DAY).toISOString();
+		const inbox = await inboxWith({
+			content: cite,
+			assigned: 'student',
+			status: 'archived',
+			sessions: [{ evaluation_id: EVAL, completed_at: completedAt }]
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0]).toMatchObject({
+			status: 'done',
+			doneAt: completedAt,
+			citedAssessments: {
+				notGiven: false,
+				done: 1,
+				total: 1,
+				links: { [EVAL]: '/dashboard/student/assessments/ea-1/results' }
+			}
+		});
+	});
+
+	it('tentative en cours (pas envoyée) : pas fait, le lien reprend la tentative', async () => {
+		const inbox = await inboxWith({
+			content: cite,
+			status: 'archived',
+			sessions: [
+				{ evaluation_id: EVAL, completed_at: new Date(FIXED_NOW.getTime() - DAY).toISOString() },
+				{ evaluation_id: EVAL, completed_at: null }
+			]
+		});
+		const [item] = every(inbox);
+		expect(item.citedAssessments?.links[EVAL]).toBe('/automaths/test?assignment=ea-1');
+	});
+
+	it('ligne mixte : sa carte reste, l’élève coche, l’avancement est montré', async () => {
+		const inbox = await inboxWith({
+			content: `Réviser avant ${cite}`,
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].citedAssessments).toMatchObject({
+			automatic: false,
+			done: 0,
+			total: 1
+		});
+	});
+
+	it('lecture des assignations en échec : la carte reste, à faire, sans case ni lien', async () => {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(cite, new Date(FIXED_NOW.getTime() - DAY).toISOString())
+		]);
+		mock.enqueueError('evaluation_assignments', 'délai dépassé');
+		mock.enqueue('test_sessions', []);
+		const [item] = every(await getStudentWorkInbox(mock.client, STUDENT));
+		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
+	});
+});
+
+describe('getStudentWorkInbox — construction citée par un travail à faire (mon-travail PR 11)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const PUBLIEE = '22222222-2222-4222-8222-222222222222';
+	const BROUILLON = '33333333-3333-4333-8333-333333333333';
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	async function inboxWith(content: string) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			{
+				homework_id: 'hw-1',
+				entry_id: 'entry-1',
+				class_id: CLASS_A,
+				class_name: '3e A',
+				class_grade: '3',
+				entry_date: dateOf(-1),
+				entry_published: true,
+				content,
+				due_date: dateOf(3),
+				display_order: 0,
+				done_at: null
+			}
+		]);
+		// Seule la construction publiée est rendue par la fonction ouverte à l'élève
+		mock.enqueueRpc('get_public_constructions', [{ id: PUBLIEE, title: 'Médiatrice' }]);
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const rpc = (mock.client as unknown as { rpc: { mock: { calls: unknown[][] } } }).rpc;
+		const constructionReads = rpc.mock.calls.filter(
+			([fn]) => fn === 'get_public_constructions'
+		).length;
+		return Object.assign(inbox, { constructionReads });
+	}
+
+	it('publiée : lien ; brouillon : titre inerte ; la ligne n’est pas automatique (la coche reste)', async () => {
+		const inbox = await inboxWith(
+			`[[construction:${PUBLIEE}|Médiatrice]] [[construction:${BROUILLON}|Brouillon]]`
+		);
+		expect(inbox.thisWeek[0]).toMatchObject({
+			source: 'homework',
+			homeworkAutomatic: false,
+			status: 'todo',
+			citedConstructions: {
+				notOpen: true,
+				links: { [PUBLIEE]: `/constructions/${PUBLIEE}`, [BROUILLON]: null }
+			}
+		});
+	});
+
+	it('une ligne sans construction ne lit pas les constructions', async () => {
+		const inbox = await inboxWith('Exercices 12 à 15 page 42');
+		expect(inbox.thisWeek[0].citedConstructions).toBeUndefined();
+		expect(inbox.constructionReads).toBe(0);
 	});
 });

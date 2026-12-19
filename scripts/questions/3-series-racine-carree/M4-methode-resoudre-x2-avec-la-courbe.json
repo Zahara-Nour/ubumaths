@@ -1,0 +1,153 @@
+{
+	"id": "ed48ea34-ea47-4292-a4d8-6ab31dd70676",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > x² = k, x² < k",
+		"point": "3-053"
+	},
+	"title": "Méthode : résoudre x² = a avec la courbe",
+	"description": "Résoudre x² = a avec la courbe : droite y = a, abscisses des intersections ; y = −a ne coupe pas : aucune solution",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre graphiquement l'équation $x^2={{a}}$ à l'aide de la courbe de la fonction carré, on :\n\n```choix\n- trace la droite d'équation $y={{a}}$ et lit les abscisses des points d'intersection\n- trace la droite d'équation $y={{a}}$ et lit les ordonnées des points d'intersection\n- trace la droite d'équation $x={{a}}$ et lit l'ordonnée du point d'intersection\n- lit l'image de ${{a}}$ sur la courbe\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les $x$ dont l'image vaut ${{a}}$ : les points de la courbe d'ordonnée ${{a}}$, sur la droite $y={{a}}$.",
+					"Les solutions sont leurs $\\textcolor{{{color:primary.0}}}{\\text{abscisses}}$ ; leurs ordonnées valent toutes ${{a}}$, et l'image de ${{a}}$ est ${{a}}^2$, une autre question."
+				]
+			},
+			"hint": "Les solutions de $x^2=a$ sont les nombres $x$ dont l'image vaut $a$ : où lit-on les $x$ ?"
+		},
+		{
+			"statement": "La droite d'équation $y=-{{a}}$ ne coupe pas la courbe de la fonction carré.\n\n```courbe\nx: -4 ; 4\ny: -10 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = -{{a}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale y = −{{a}}, sous l'axe des abscisses, qui ne la coupe pas.\n```\n\nL'équation $x^2=-{{a}}$ :\n\n```choix\n- n'a aucune solution\n- a deux solutions, $-{{a}}$ et ${{a}}$\n- a une seule solution, $0$\n- a deux solutions, $-\\sqrt{ {{a}} }$ et $\\sqrt{ {{a}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de point d'intersection : aucun nombre n'a pour image $-{{a}}$.",
+					"L'équation n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$ : un carré n'est jamais négatif."
+				]
+			},
+			"hint": "Les solutions de $x^2=a$ sont les nombres $x$ dont l'image vaut $a$ : où lit-on les $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "abscisses des intersections avec y = a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite x = a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : image de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −a et a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ±√a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

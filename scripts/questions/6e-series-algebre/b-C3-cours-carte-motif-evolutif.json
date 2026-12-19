@@ -1,0 +1,33 @@
+{
+	"id": "5a9211c9-520a-45e6-8723-b5becbf090ee",
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Cours : le motif évolutif",
+	"description": "Carte de cours : étapes numérotées, même ajout d'une étape à la suivante, étape n = étape 1 + (n − 1) × l'ajout, tableau, exemple des maisons d'allumettes (6 + 24 × 5 = 126)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un motif évolutif ? Comment trouver le nombre d'allumettes d'une étape lointaine, sans dessiner toutes les étapes ?\n\n```figure\nfenetre: -0.5 ; 9.5 ; -1.5 ; 2.1\ntaille: grande\ndescription: Trois étapes d'un motif d'allumettes : une rangée de 1, 2 puis 3 maisons accolées (un carré surmonté d'un toit en triangle), qui comptent 6, 11 puis 16 allumettes.\n---\nM1B0 = point(0, 0, visible=faux)\nM1H0 = point(0, 1, visible=faux)\nM1B1 = point(1, 0, visible=faux)\nM1H1 = point(1, 1, visible=faux)\nM1T0 = point(0.5, 1.6, visible=faux)\nsegment(M1B0, M1B1, couleur=\"marron\", epaisseur=3)\nsegment(M1H0, M1H1, couleur=\"marron\", epaisseur=3)\nsegment(M1B0, M1H0, couleur=\"marron\", epaisseur=3)\nsegment(M1B1, M1H1, couleur=\"marron\", epaisseur=3)\nsegment(M1H0, M1T0, couleur=\"marron\", epaisseur=3)\nsegment(M1T0, M1H1, couleur=\"marron\", epaisseur=3)\ntexte(0.5, -0.9, \"1 maison\")\nM2B0 = point(2.5, 0, visible=faux)\nM2H0 = point(2.5, 1, visible=faux)\nM2B1 = point(3.5, 0, visible=faux)\nM2H1 = point(3.5, 1, visible=faux)\nM2B2 = point(4.5, 0, visible=faux)\nM2H2 = point(4.5, 1, visible=faux)\nM2T0 = point(3, 1.6, visible=faux)\nM2T1 = point(4, 1.6, visible=faux)\nsegment(M2B0, M2B1, couleur=\"marron\", epaisseur=3)\nsegment(M2H0, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2B1, M2B2, couleur=\"marron\", epaisseur=3)\nsegment(M2H1, M2H2, couleur=\"marron\", epaisseur=3)\nsegment(M2B0, M2H0, couleur=\"marron\", epaisseur=3)\nsegment(M2B1, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2B2, M2H2, couleur=\"marron\", epaisseur=3)\nsegment(M2H0, M2T0, couleur=\"marron\", epaisseur=3)\nsegment(M2T0, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2H1, M2T1, couleur=\"marron\", epaisseur=3)\nsegment(M2T1, M2H2, couleur=\"marron\", epaisseur=3)\ntexte(3.5, -0.9, \"2 maisons\")\nM3B0 = point(6, 0, visible=faux)\nM3H0 = point(6, 1, visible=faux)\nM3B1 = point(7, 0, visible=faux)\nM3H1 = point(7, 1, visible=faux)\nM3B2 = point(8, 0, visible=faux)\nM3H2 = point(8, 1, visible=faux)\nM3B3 = point(9, 0, visible=faux)\nM3H3 = point(9, 1, visible=faux)\nM3T0 = point(6.5, 1.6, visible=faux)\nM3T1 = point(7.5, 1.6, visible=faux)\nM3T2 = point(8.5, 1.6, visible=faux)\nsegment(M3B0, M3B1, couleur=\"marron\", epaisseur=3)\nsegment(M3H0, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3B1, M3B2, couleur=\"marron\", epaisseur=3)\nsegment(M3H1, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3B2, M3B3, couleur=\"marron\", epaisseur=3)\nsegment(M3H2, M3H3, couleur=\"marron\", epaisseur=3)\nsegment(M3B0, M3H0, couleur=\"marron\", epaisseur=3)\nsegment(M3B1, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3B2, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3B3, M3H3, couleur=\"marron\", epaisseur=3)\nsegment(M3H0, M3T0, couleur=\"marron\", epaisseur=3)\nsegment(M3T0, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3H1, M3T1, couleur=\"marron\", epaisseur=3)\nsegment(M3T1, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3H2, M3T2, couleur=\"marron\", epaisseur=3)\nsegment(M3T2, M3H3, couleur=\"marron\", epaisseur=3)\ntexte(7.5, -0.9, \"3 maisons\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **motif évolutif** est une suite de dessins numérotés : l'étape $1$, l'étape $2$, l'étape $3$… D'une étape à la suivante, on **ajoute toujours la même quantité** : ici $5$ allumettes, car chaque nouvelle maison prend un mur à la précédente.",
+					"De l'étape $1$ à l'étape $n$, on ajoute $n - 1$ fois : **étape $n$ = étape $1$ + $(n - 1)$ × l'ajout**.",
+					"On range ses calculs dans un tableau :\n\n| Nombre de maisons | Nombre d'allumettes |\n|---|---|\n| $1$ | $6$ |\n| $2$ | $6 + 5 = 11$ |\n| $3$ | $6 + 2 \\times 5 = 16$ |\n| $25$ | $6 + 24 \\times 5 = 126$ |\n\nPour $25$ maisons, il faut $126$ allumettes."
+				]
+			},
+			"hint": "Compare deux étapes qui se suivent : qu'a-t-on ajouté ?"
+		}
+	],
+	"testSpecs": []
+}

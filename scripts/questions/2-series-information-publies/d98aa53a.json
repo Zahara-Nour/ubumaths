@@ -1,0 +1,101 @@
+{
+	"id": "d98aa53a-2a3f-4c2f-b702-9abbc5065e6a",
+	"title": "Trouver le coefficient multiplicateur",
+	"description": "Diminution",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1+a/100;d}}",
+							"message": "C'est une diminution : le coefficient est plus petit que 1, on retranche le taux de 1.",
+							"label": "Coefficient de hausse"
+						},
+						{
+							"answer": "{{eval:1-a}}",
+							"message": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 − 0,07.",
+							"label": "Pourcentage non divisé"
+						}
+					]
+				}
+			],
+			"statement": "Donne le coefficient multiplicateur associé à une diminution de ${{a}}\\,\\%$.\n\nLe coefficient multiplicateur est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est $1-\\dfrac{ {{a}} }{100}=1-{{eval:a/100;d}}={{eval:1-a/100;d}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}29"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "0,29 pour -71 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "100"
+			},
+			"description": "0 pour -100 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "taux au lieu du coefficient",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : 1,71",
+			"variationIndex": 0,
+			"variables": {
+				"a": "71"
+			},
+			"answers": ["1{,}71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une diminution : le coefficient est plus petit que 1, on retranche le taux de 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : −6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 − 0,07."
+			}
+		}
+	]
+}

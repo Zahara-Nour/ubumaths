@@ -2,7 +2,7 @@
 	LawHandlesView — le dessin d'une loi et les poignées de son aire
 	===============================================================
 
-	Chantier lois-post-bac, L1g (phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+	Chantier lois-post-bac, L1g (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
 	§ 6g, validée le 2026-12-06). La loi seule (F repliée) ; avec F à côté,
 	`LawCdfPair` fait de même à côté du curseur. Le dessin seul change (Q-G-1) :
 	la ligne tapée reste telle quelle.

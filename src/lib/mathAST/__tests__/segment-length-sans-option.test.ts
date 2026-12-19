@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseLatex } from '../parser';
 import { toLatex } from '../latex-generator';
-import { simplify } from '../simplify';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { solve } from '../solve';
 import { getVariables } from '../eval/substitute';
 import { tidy } from '../tidy';
@@ -34,9 +34,13 @@ const BEFORE: Readonly<Record<string, unknown>> = JSON.parse(
 /**
  * Les changements VOULUS depuis l'empreinte, qui la remplacent clé par clé :
  * - `simplify` ne factorise plus `x²+2x+1` (ADR 0007, chantier simplify-carte § 33).
+ * - `simplify()` est retiré (chantier fusion-moteurs) : les clés `simplify …` de
+ *   l'empreinte sont comparées à la forme montrée par le moteur pédagogique
+ *   (`auto`), qui garde la croix tapée de `2AB×CD`.
  */
 const CHANGED_SINCE: Readonly<Record<string, unknown>> = {
-	'simplify x^2+2x+1': 'x^2 + 2 x + 1'
+	'simplify x^2+2x+1': 'x^2 + 2 x + 1',
+	'simplify 2AB\\times CD': '2 A B \\times C D'
 };
 
 /** La valeur attendue : l'empreinte, sauf changement voulu. */
@@ -79,11 +83,12 @@ const FORMS: ReadonlyArray<readonly [string, string]> = [
 // Tests
 // =============================================================================
 
-describe('sans option : tidy, simplify, getVariables comme avant le chantier', () => {
+describe('sans option : tidy, forme montrée, getVariables comme avant le chantier', () => {
 	it.each(EXPRESSIONS)('%s', (latex) => {
 		const node = parseLatex(latex);
 		expect(toLatex(tidy(node))).toBe(BEFORE[`tidy ${latex}`]);
-		expect(toLatex(simplify(node).result)).toBe(expected(`simplify ${latex}`));
+		const shown = rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
+		expect(toLatex(shown)).toBe(expected(`simplify ${latex}`));
 		expect([...getVariables(node)].sort()).toEqual(BEFORE[`vars ${latex}`]);
 	});
 });

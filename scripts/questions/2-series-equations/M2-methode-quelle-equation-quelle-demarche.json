@@ -1,0 +1,339 @@
+{
+	"id": "13bd1001-788c-4244-9a94-9bde9d72c173",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "2-267"
+	},
+	"title": "Méthode : quelle équation, quelle démarche ?",
+	"description": "Reconnaître la forme : produit nul, x² = a, premier degré, x² = 3x, a² − b², produit égal à 5 (pièges : diviser par x, √a seul, produit nul sur un produit non nul)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre $(2x-1)(x+3)=0$ ?\n\n```choix\n- un produit est nul si et seulement si l'un des facteurs est nul\n- développer, puis isoler $x$\n- diviser les deux membres par $x+3$\n- prendre la racine carrée des deux membres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est un $\\textcolor{{{color:primary.0}}}{\\text{produit égal à 0}}$ : $2x-1=0$ ou $x+3=0$.",
+					"Développer ferait apparaître $x^2$, qu'on ne saurait plus isoler."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		},
+		{
+			"statement": "Comment résoudre $x^2=7$ ?\n\n```choix\n- $x=\\sqrt{7}$ ou $x=-\\sqrt{7}$\n- $x=\\sqrt{7}$ seulement\n- $x=\\dfrac{7}{2}$\n- développer, puis isoler $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2=a$ avec $a>0$ : $\\textcolor{{{color:primary.0}}}{\\text{deux solutions}}$, $\\sqrt{7}$ et $-\\sqrt{7}$.",
+					"$\\left(-\\sqrt{7}\\right)^2=7$ aussi : n'oublie pas la solution négative."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		},
+		{
+			"statement": "Comment résoudre $4x-3=2x+1$ ?\n\n```choix\n- premier degré : regrouper les $x$ d'un côté, puis isoler $x$\n- un produit est nul si et seulement si l'un des facteurs est nul\n- prendre la racine carrée des deux membres\n- factoriser par $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de $x^2$, pas de produit : c'est une équation du $\\textcolor{{{color:primary.0}}}{\\text{premier degré}}$.",
+					"$2x=4$, donc $x=2$."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		},
+		{
+			"statement": "Comment résoudre $x^2=3x$ ?\n\n```choix\n- tout passer à gauche et factoriser : $x(x-3)=0$\n- diviser les deux membres par $x$\n- $x=\\sqrt{3x}$ ou $x=-\\sqrt{3x}$\n- premier degré : isoler $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $x^2-3x=0$, puis $\\textcolor{{{color:primary.0}}}{x(x-3)=0}$ : produit nul.",
+					"Diviser par $x$ ferait perdre la solution $0$."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		},
+		{
+			"statement": "Comment résoudre $(x+1)^2-4=0$ ?\n\n```choix\n- factoriser avec $a^2-b^2=(a-b)(a+b)$, puis produit nul\n- $x+1=4$, donc $x=3$\n- diviser les deux membres par $x+1$\n- premier degré : isoler $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+1)^2-2^2=\\textcolor{{{color:primary.0}}}{(x+1-2)(x+1+2)}$ : produit nul.",
+					"Autre voie : $(x+1)^2=4$ donne $x+1=2$ ou $x+1=-2$. Écrire $x+1=4$ oublie la racine carrée et la solution négative."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		},
+		{
+			"statement": "Comment résoudre $(x-1)(x+2)=5$ ?\n\n```choix\n- ni produit nul ni premier degré : développer et réduire d'abord\n- $x-1=5$ ou $x+2=5$\n- diviser les deux membres par $x+2$\n- $x=\\sqrt{5}$ ou $x=-\\sqrt{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit vaut $5$, pas $0$ : la règle du produit nul $\\textcolor{{{color:primary.0}}}{\\text{ne s'applique pas}}$.",
+					"On développe : $x^2+x-2=5$, puis on regarde la forme obtenue."
+				]
+			},
+			"hint": "Regarde la forme de l'équation : un produit égal à 0 ? un carré égal à un nombre ? des x seulement au premier degré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x + 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux racines",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √7 seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 7/2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "premier degré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : factoriser par x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée de 3x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier degré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a² − b²",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x + 1 = 4",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x + 1",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier degré",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développer",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit égal à 5",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x + 2",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée de 5",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

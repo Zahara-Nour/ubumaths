@@ -49,7 +49,6 @@ export const REVIEW_REWARD_CARDS_EMPTIED_DECK = 3;
 export const XP_SOURCES = {
 	correct: 10,
 	incorrect: 3,
-	corrected_retry: 7,
 	first_of_day: 5,
 	new_theme: 25,
 	// Forfait d'une séance de révision espacée terminée, une fois par jour
@@ -110,14 +109,11 @@ export function calculateXpGain(params: {
 	isCorrect: boolean;
 	isFirstOfDay: boolean;
 	isNewTheme: boolean;
-	isCorrectedRetry: boolean;
 	xpEarnedToday: number;
 }): { xp: number; capped: boolean } {
 	let xp = 0;
 
-	if (params.isCorrectedRetry) {
-		xp += XP_SOURCES.corrected_retry;
-	} else if (params.isCorrect) {
+	if (params.isCorrect) {
 		xp += XP_SOURCES.correct;
 	} else {
 		xp += XP_SOURCES.incorrect;

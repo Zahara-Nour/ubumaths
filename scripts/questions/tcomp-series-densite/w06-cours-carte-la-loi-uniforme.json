@@ -1,0 +1,51 @@
+{
+	"id": "b2e17f9d-1dec-453e-9481-d4238ccf6c8e",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-311"
+	},
+	"title": "Cours : la loi uniforme sur [a ; b] (carte)",
+	"description": "Carte de cours : loi uniforme sur [a ; b] : densité 1/(b − a), rectangle d'aire 1 (courbe) ; P(c ⩽ X ⩽ d) = (d − c)/(b − a) ; F(x) = (x − a)/(b − a) ; E = (a + b)/2 ; V = (b − a)²/12 ; cas [0 ; 1]",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[a\\,;b]$. Quelle est sa densité ? Comment calcule-t-on $P(c\\leqslant X\\leqslant d)$ ? Que valent $F(x)$, $E(X)$ et $V(X)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi uniforme** sur $[a\\,;b]$ si sa densité est **constante** sur $[a\\,;b]$ : $f(x)=\\dfrac{1}{b-a}$. Sous sa courbe, un rectangle de base $b-a$ et de hauteur $\\dfrac{1}{b-a}$, d'aire $1$.",
+					"Pour $[c\\,;d]$ inclus dans $[a\\,;b]$ : $P(c\\leqslant X\\leqslant d)=\\dfrac{d-c}{b-a}$, le rapport des longueurs.",
+					"Exemple : sur $[1\\,;5]$, la densité vaut $0{,}25$ et $P(2\\leqslant X\\leqslant4)=\\dfrac{2}{4}=0{,}5$, l'aire coloriée.\n\n```courbe\nx: -0.5 ; 6\ny: -0.1 ; 0.5\ngrille: 1 ; 0.25\nf(x) = 0.25 sur [1 ; 5]   bleu   nom=C_f\naire: f ; 2 ; 4\ntaille: moyenne\ndescription: Densité de la loi uniforme sur [1 ; 5], constante égale à 0,25 ; aire coloriée entre 2 et 4.\n```",
+					"Fonction de répartition : $F(x)=\\dfrac{x-a}{b-a}$ pour $x$ dans $[a\\,;b]$.",
+					"$E(X)=\\dfrac{a+b}{2}$, le milieu de $[a\\,;b]$ ; $V(X)=\\dfrac{(b-a)^2}{12}$.",
+					"Cas de $[0\\,;1]$ : densité $1$, $F(x)=x$, $E(X)=\\dfrac{1}{2}$, $V(X)=\\dfrac{1}{12}$ ; c'est la loi de `random()` en Python."
+				]
+			},
+			"hint": "La densité est constante, et l'aire totale vaut 1 : quelle hauteur ?"
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[0\\,;1]$. Quelle est sa densité ? Que valent $F(x)$, $E(X)$ et $V(X)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi uniforme** sur $[a\\,;b]$ si sa densité est **constante** sur $[a\\,;b]$ : $f(x)=\\dfrac{1}{b-a}$. Sous sa courbe, un rectangle de base $b-a$ et de hauteur $\\dfrac{1}{b-a}$, d'aire $1$.",
+					"Pour $[c\\,;d]$ inclus dans $[a\\,;b]$ : $P(c\\leqslant X\\leqslant d)=\\dfrac{d-c}{b-a}$, le rapport des longueurs.",
+					"Exemple : sur $[1\\,;5]$, la densité vaut $0{,}25$ et $P(2\\leqslant X\\leqslant4)=\\dfrac{2}{4}=0{,}5$, l'aire coloriée.\n\n```courbe\nx: -0.5 ; 6\ny: -0.1 ; 0.5\ngrille: 1 ; 0.25\nf(x) = 0.25 sur [1 ; 5]   bleu   nom=C_f\naire: f ; 2 ; 4\ntaille: moyenne\ndescription: Densité de la loi uniforme sur [1 ; 5], constante égale à 0,25 ; aire coloriée entre 2 et 4.\n```",
+					"Fonction de répartition : $F(x)=\\dfrac{x-a}{b-a}$ pour $x$ dans $[a\\,;b]$.",
+					"$E(X)=\\dfrac{a+b}{2}$, le milieu de $[a\\,;b]$ ; $V(X)=\\dfrac{(b-a)^2}{12}$.",
+					"Cas de $[0\\,;1]$ : densité $1$, $F(x)=x$, $E(X)=\\dfrac{1}{2}$, $V(X)=\\dfrac{1}{12}$ ; c'est la loi de `random()` en Python."
+				]
+			},
+			"hint": "Ici b − a = 1."
+		}
+	],
+	"testSpecs": []
+}

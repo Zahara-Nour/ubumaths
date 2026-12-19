@@ -1,0 +1,127 @@
+{
+	"id": "2f7804b1-8eec-4f28-ab82-8e5bd06ce670",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-055"
+	},
+	"title": "Méthode : construire le symétrique d'une figure par rapport à un point",
+	"description": "Choix : construire les symétriques des sommets (extrémités) puis relier ; pièges : un seul sommet, milieux, tous les points",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire le symétrique du triangle $ABC$ par rapport au point $O$, il suffit de construire :\n\n```choix\n- les symétriques de $A$, $B$ et $C$, puis de les relier\n- le symétrique de $A$, puis de recopier le triangle à partir de ce point\n- les symétriques des milieux des trois côtés\n- les symétriques de tous les points des côtés, un par un\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale conserve l'alignement : le symétrique d'un segment est le segment qui joint les symétriques de ses extrémités.",
+					"On construit donc les symétriques des trois sommets, puis on les relie."
+				]
+			},
+			"hint": "Quels points suffisent pour tracer un triangle ?"
+		},
+		{
+			"statement": "Pour construire le symétrique du segment $[AB]$ par rapport au point $O$, il suffit de construire :\n\n```choix\n- les symétriques de $A$ et de $B$, puis de les relier\n- le symétrique de $A$, puis un segment de même longueur dans le même sens\n- le symétrique du milieu de $[AB]$\n- les symétriques de tous les points du segment, un par un\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le symétrique d'un segment est le segment qui joint les symétriques de ses extrémités.",
+					"Le segment image est de l'autre côté de $O$, retourné : on ne le trace pas « dans le même sens »."
+				]
+			},
+			"hint": "Quels points suffisent pour tracer un segment ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les trois sommets",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les points",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les deux extrémités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même sens",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les points",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

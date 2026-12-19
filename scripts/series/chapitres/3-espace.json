@@ -1,0 +1,522 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Couper un solide : la sphère et les sections",
+		"id": "6bb6a024-982b-4a1d-9e96-0790bbdb29e3"
+	},
+	"grade": "3",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "6e7fa8ad-3a8a-4bb9-ba3f-e4d96b1dc5d3",
+			"title": "3e · Sphère et boule · Cours",
+			"series_type": "course",
+			"notion": "propriétés",
+			"notion_node_id": "ae67e98f-5588-45e0-a23e-cd6eece43dc8",
+			"group_name": "Sphère et boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : sphère et boule",
+					"templateId": "d9609e00-ebb7-4be1-b5ee-caa505c97774",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la sphère et la boule",
+					"templateId": "a8ce09fb-84cb-4dda-a7bc-085290ca4d0f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Boule ou sphère ?",
+					"templateId": "6bcb3535-6632-4659-9a83-23a740b8e685",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "5b7d276b-78b0-444c-869d-0b49446f6b1f",
+			"title": "3e · Sphère et boule · Applications",
+			"series_type": "applications",
+			"notion": "propriétés",
+			"notion_node_id": "ae67e98f-5588-45e0-a23e-cd6eece43dc8",
+			"group_name": "Sphère et boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Boule ou sphère ?",
+					"templateId": "6bcb3535-6632-4659-9a83-23a740b8e685",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Grands cercles et diamètre d'une sphère",
+					"templateId": "cd756e21-af71-4922-8106-8387658a45e1",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Longueur d'un grand cercle",
+					"templateId": "3d996f57-461a-42bf-9028-2c60bccd62fb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2b85ccb7-60af-4933-bd98-1f7a4d8d20d2",
+			"title": "3e · Sections du pavé et du cylindre · Cours",
+			"series_type": "course",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Sections du pavé et du cylindre",
+			"part_name": "Sphère, boule et sections",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : sections du pavé et du cylindre",
+					"templateId": "9018bbe4-3217-4cfb-bf49-4edaff1b272f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les sections du pavé et du cylindre",
+					"templateId": "c727b4b7-e96e-48b1-b5f9-20e9fb1e9f7b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0be57752-3825-47c8-a3fc-6e90ecf889c9",
+			"title": "3e · Sections du pavé et du cylindre · Méthodes",
+			"series_type": "methods",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Sections du pavé et du cylindre",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dimensions d'une section de pavé ou de cylindre",
+					"templateId": "6bffab1b-6107-4593-b15f-d3011c28276b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a8a71209-56f1-49f9-ba08-3ca8d2d7aec5",
+			"title": "3e · Sections du pavé et du cylindre · Applications",
+			"series_type": "applications",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Sections du pavé et du cylindre",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Sections de solides",
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Aire de la section d'un pavé",
+					"templateId": "56ea5a2b-390d-4203-9fc8-209c266ea8ae",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Largeur de la section d'un cylindre parallèle à son axe",
+					"templateId": "33d2af21-b9ce-4b0c-bd6b-de0328f81e28",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "787aba42-b3b2-415a-8e31-c98cdd13ab7f",
+			"title": "3e · Section d'une boule · Cours",
+			"series_type": "course",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Section d'une boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : section d'une boule",
+					"templateId": "2db8bbd2-871e-4116-8839-3de3023d7199",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la section d'une boule",
+					"templateId": "1ab02b1e-0854-42b4-8ba0-411b7d1de80a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3db0ca8f-95f0-4fa8-869d-77e54166688b",
+			"title": "3e · Section d'une boule · Méthodes",
+			"series_type": "methods",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Section d'une boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le triangle rectangle d'une section de boule",
+					"templateId": "cbf16d31-6d64-4750-8e72-1918ec82fc6c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour le rayon d'une section de boule",
+					"templateId": "d4ab52f9-7291-4433-93b0-842dfbba45ff",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "262d0a8e-7c6a-4d04-bfc0-9e5d465067de",
+			"title": "3e · Section d'une boule · Applications",
+			"series_type": "applications",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Section d'une boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Sections de solides",
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Distance du centre au plan d'une section de boule",
+					"templateId": "48e489f0-3f06-4ea5-8517-fd9b2c79d403",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ece1bf3d-c9a4-46f1-882b-a2a24e60eb67",
+			"title": "3e · Section d'une boule · Problèmes",
+			"series_type": "problems",
+			"notion": "sections planes",
+			"notion_node_id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+			"group_name": "Section d'une boule",
+			"part_name": "Sphère, boule et sections",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : le rayon d'un parallèle terrestre",
+					"templateId": "e3cd2a18-23dd-4f5b-8286-094a9de9268c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la surface de l'eau dans un bol",
+					"templateId": "5f965c4c-613b-4dfb-9996-55ddd19f68b1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "045767f5-d361-4366-bef4-b2d928189200",
+			"title": "3e · Sphère, boule et sections · Bilan",
+			"series_type": "review",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": null,
+			"part_name": "Sphère, boule et sections",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Boule ou sphère ?",
+					"templateId": "6bcb3535-6632-4659-9a83-23a740b8e685",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Grands cercles et diamètre d'une sphère",
+					"templateId": "cd756e21-af71-4922-8106-8387658a45e1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Sections de solides",
+					"templateId": "7bb95104-9256-4bdb-a481-bdd2aae66a67",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la sphère et la boule",
+					"templateId": "a8ce09fb-84cb-4dda-a7bc-085290ca4d0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Longueur d'un grand cercle",
+					"templateId": "3d996f57-461a-42bf-9028-2c60bccd62fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les sections du pavé et du cylindre",
+					"templateId": "c727b4b7-e96e-48b1-b5f9-20e9fb1e9f7b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dimensions d'une section de pavé ou de cylindre",
+					"templateId": "6bffab1b-6107-4593-b15f-d3011c28276b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire de la section d'un pavé",
+					"templateId": "56ea5a2b-390d-4203-9fc8-209c266ea8ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la section d'une boule",
+					"templateId": "1ab02b1e-0854-42b4-8ba0-411b7d1de80a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le triangle rectangle d'une section de boule",
+					"templateId": "cbf16d31-6d64-4750-8e72-1918ec82fc6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance du centre au plan d'une section de boule",
+					"templateId": "48e489f0-3f06-4ea5-8517-fd9b2c79d403",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la surface de l'eau dans un bol",
+					"templateId": "5f965c4c-613b-4dfb-9996-55ddd19f68b1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c1b151a-0877-4a8d-b1e8-a27d08a93bef",
+			"title": "3e · Volume d'une boule · Cours",
+			"series_type": "course",
+			"notion": "boule",
+			"notion_node_id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"group_name": "Volume d'une boule",
+			"part_name": "Volume d'une boule",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : volume d'une boule",
+					"templateId": "338d8581-573c-42d6-b21e-789d5adbf3cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la formule du volume d'une boule",
+					"templateId": "39b74e3b-80a0-415d-8dcb-1ec58a5b5c9f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8cc535a0-c5ad-4b4c-86bd-acd3b75f5cd0",
+			"title": "3e · Volume d'une boule · Méthodes",
+			"series_type": "methods",
+			"notion": "boule",
+			"notion_node_id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"group_name": "Volume d'une boule",
+			"part_name": "Volume d'une boule",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : avant et après la formule du volume d'une boule",
+					"templateId": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7e1b88f9-5e92-4a74-98a6-e7018294e858",
+			"title": "3e · Volume d'une boule · Applications",
+			"series_type": "applications",
+			"notion": "boule",
+			"notion_node_id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"group_name": "Volume d'une boule",
+			"part_name": "Volume d'une boule",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'une boule",
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Volume d'une boule en litres ou en cm³",
+					"templateId": "936f5f36-fbf9-440e-be47-c38895b8ea88",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bd117df-d278-44c1-975b-e5164ff7fa8b",
+			"title": "3e · Volume d'une boule · Problèmes",
+			"series_type": "problems",
+			"notion": "boule",
+			"notion_node_id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"group_name": "Volume d'une boule",
+			"part_name": "Volume d'une boule",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'une boule",
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [5]
+				},
+				{
+					"modele": "Problème : combien de boules de glace ?",
+					"templateId": "85da741b-9366-47db-a680-7363af94424d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'eau monte dans le verre",
+					"templateId": "3a22f8b7-639d-423c-b8f7-34857c11eb12",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cafa1482-a9a8-4246-b1a9-7ba91e254dd9",
+			"title": "3e · Volume d'une boule · Bilan",
+			"series_type": "review",
+			"notion": "boule",
+			"notion_node_id": "17e866a3-f184-4d42-99f1-b928fda1129d",
+			"group_name": null,
+			"part_name": "Volume d'une boule",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Volume d'une boule",
+					"templateId": "87f79961-03c8-44af-98b5-438165d2f689",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Cours : la formule du volume d'une boule",
+					"templateId": "39b74e3b-80a0-415d-8dcb-1ec58a5b5c9f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : avant et après la formule du volume d'une boule",
+					"templateId": "bc10dc8d-fe4d-4fab-873e-98168d50f1ed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Volume d'une boule en litres ou en cm³",
+					"templateId": "936f5f36-fbf9-440e-be47-c38895b8ea88",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : combien de boules de glace ?",
+					"templateId": "85da741b-9366-47db-a680-7363af94424d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7609b464-1159-4fc9-9cfe-28f89e2c5499",
+			"title": "3e · Préparation · Volumes du collège",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Volume d'un cube ou d'un pavé droit",
+					"templateId": "0761124d-6ca7-47bd-bd16-eaa31d47025f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Volume d'un cylindre : valeur exacte",
+					"templateId": "47971d3d-cc14-4880-8b1b-09f80f703d2a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Volume d'une pyramide",
+					"templateId": "6a770d04-b763-4887-95a9-336709a92fba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Volume d'un cône",
+					"templateId": "35002b15-46dc-4813-aa6e-d241762d1b69",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				}
+			]
+		},
+		{
+			"id": "89fe7f71-f079-48d3-926f-6cc6a4589a86",
+			"title": "3e · Préparation · Pythagore pour une longueur",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3, 4]
+				}
+			]
+		}
+	]
+}

@@ -8,13 +8,169 @@ couvre:
   - 'src/routes/api/teacher/classes/*/analytics/**'
   - 'src/routes/(protected)/dashboard/teacher/students/*/+page.*'
   - 'src/routes/(protected)/dashboard/teacher/students/*/__tests__/**'
+verifie: 2026-12-08
 ---
 
 # Analytique prof — la page « analytics » d'une classe
 
-> Vérifié contre le code le 2026-10-21. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
 > [teacher-analytics-progress.md](../archive/wip/teacher-analytics-progress.md) (archivé, ne décrit
 > pas le code actuel).
+
+## En clair
+
+### Ce que ça fait
+
+Deux pages disent au prof **où en sont ses élèves**, sans rien leur demander de plus : tout vient de
+ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof).
+
+**La page d'une classe** (bouton « Acquisition » de la liste des classes ; son titre dit
+« Analytics ») a trois onglets.
+
+**📘 Connaissances**, de haut en bas :
+
+- **La grille points × élèves** : une ligne par élève, une colonne par point du programme que la
+  classe a travaillé, rangées dans l'ordre du programme, la notion écrite sous chaque point. Chaque
+  case porte une petite icône, qui dit où en est la **mémoire** de l'élève sur ce point (la même
+  que celle des révisions) : **À remédier** (raté, à revoir maintenant), **À renforcer** (réussi,
+  mais il est temps de le revoir), **En apprentissage**, **Acquise**, **Non commencée**. Le nom de
+  l'icône apparaît au survol. Quand un point a plusieurs questions, la case montre la plus en
+  retard. Sous chaque colonne : la part des élèves à « Acquise », puis celle des élèves à « À
+  remédier » ou « À renforcer ».
+
+<!-- capture: /dashboard/teacher/classes/44444444-4444-4444-8444-444444444444/analytics compte=prof zone="[data-slot=card]:has-text('Grille points ×')" -->
+
+![La grille points × élèves de la Seconde Locale : une icône par élève et par point, la part « acquise / à remédier » en pied de colonne](images/analytique-grille.webp)
+
+- **Top points à remédier** : les dix points où le plus d'élèves sont « À remédier » ou « À
+  renforcer ». « Voir » ouvre une fenêtre à deux onglets : les élèves concernés, et **leurs
+  erreurs** : pour chaque question du point, les réponses fausses ou en partie fausses, avec le
+  nom de l'élève (« (avec indice) » s'il a ouvert le coup de pouce), l'énoncé qu'il avait, ce qu'il
+  a répondu et la correction ; en tête, le nombre de « sans réponse », les erreurs case par case et
+  leurs types. Elles viennent des contrôles (la meilleure copie de chaque élève) et des séries en
+  Saisie, Contrôle blanc et Course aux nombres (les 200 plus récentes par question, depuis sa
+  dernière modification). Deux élèves qui ont eu le même énoncé et donné la même réponse sont
+  regroupés (« 2 élèves ont répondu ainsi »). Les flash-cards n'y sont pas : l'élève n'y écrit
+  rien.
+- **Taux de réussite** : chaque notion travaillée depuis la rentrée, avec son pourcentage de
+  réponses justes et le nombre d'élèves (« 64 % · 18 Galopins ») ; un clic déplie ses points. Ne
+  comptent que les réponses **corrigées** par l'appli ou par le prof (séries en Saisie, Contrôle
+  blanc, Course aux nombres, contrôles…) ; une carte où l'élève s'est jugé lui-même n'y entre pas
+  (« Seulement déclaré » si un point n'a que ça). Chaque élève pèse autant, qu'il ait répondu deux
+  fois ou cent. Moins de 3 élèves : « Pas assez de réponses ».
+- **Régularité** : une ligne par élève, une case par semaine depuis la rentrée. La case dit
+  combien de jours l'élève a travaillé de lui-même cette semaine-là, en quatre teintes : aucun,
+  1 jour, 2 à 3, 4 ou plus. Un jour compte s'il a donné au moins 5 réponses ce jour-là,
+  flash-cards et révisions comprises ; les contrôles ne comptent pas. Un trait marque les semaines de vacances.
+
+<!-- capture: /dashboard/teacher/classes/44444444-4444-4444-8444-444444444444/analytics compte=prof zone="[data-slot=card]:has-text('Jours actifs par semaine')" -->
+
+![La régularité de la Seconde Locale : une case par semaine depuis la rentrée, plus ou moins foncée selon les jours de travail](images/analytique-regularite.webp)
+
+- **Détail par élève** : on choisit un élève et une branche du programme (Nombres et calculs,
+  Fonctions…), et une courbe montre, semaine par semaine sur les huit dernières, la probabilité
+  moyenne qu'il se souvienne encore de ce qu'il a révisé dans cette branche. Rien n'est tracé sous
+  3 révisions.
+
+**🎯 Compétences** : la grille élèves × les six compétences mathématiques (Chercher, Modéliser,
+Représenter, Raisonner, Calculer, Communiquer), avec le niveau que donnent les observations du prof
+(Insuffisante, Fragile, Satisfaisante, Très bonne maîtrise), et pour toute la classe le temps
+écoulé depuis la dernière saisie (« Dernière saisie : il y a 3 jours ») ; en dessous, les
+observables que le plus d'élèves ratent plus souvent qu'ils ne les réussissent (« Voir » : qui, et
+la date de sa dernière tentative).
+
+**🚨 Surveillance** : les élèves que la surveillance des révisions aurait signalés. Vide aujourd'hui :
+cette surveillance est éteinte (voir la doc des révisions).
+
+**La page de suivi d'un élève** rassemble ce que la page de la classe dit de lui, en quatre blocs :
+
+- **Points du programme** : les points de son niveau qu'il a travaillés, dans l'ordre du programme,
+  chacun avec l'icône de la grille et deux comptes : **Corrigé** (« 4 réussies sur 6 », jugé par
+  l'appli ou le prof) et **Déclaré** (ce que l'élève a dit de lui-même en flash-cards ou en
+  révision). La marque « seulement déclaré » signale un point que rien de corrigé ne confirme.
+- **Contrôles** : sa meilleure note sur 20 à chaque contrôle qu'il a reçu (« 14/20 »), ou bien
+  « Pas commencé », « En cours », « Rendu », « Non rendu, date limite passée », « Non rendu,
+  contrôle archivé » ; un clic ouvre les résultats.
+- **Régularité** : sa ligne de la grille de régularité.
+- **Compétences** : son niveau dans chacune des six, ou « pas encore évaluée ».
+
+<!-- capture: /dashboard/teacher/students/5eed0000-0000-4000-8000-000000000004?depuis=analytique&classe=44444444-4444-4444-8444-444444444444 compte=prof -->
+
+![Le suivi d'un élève fictif : ses points du programme, chacun avec son icône et ses comptes « Corrigé » et « Déclaré »](images/analytique-suivi-eleve.webp)
+
+Le suivi d'un élève ne montre **aucune date de travail**. La page de la classe ne montre que des
+semaines (régularité, courbe du détail) et, dans les compétences, la date de la dernière tentative
+d'un observable ; jamais quel jour un élève a travaillé, ni le nombre exact de jours.
+
+### Comment s'en servir
+
+**Le prof — la page d'une classe.** Dans « Classes », bouton « Acquisition » de la classe. Les
+données se chargent à l'ouverture ; « Actualiser » les relit sans quitter la page.
+
+- « Tout le niveau » (au-dessus de la grille) ajoute les points du niveau que la classe n'a pas
+  encore travaillés ; « Tri : ordre du programme » passe à « Tri : % acquise », qui range les
+  colonnes de la plus acquise à la moins acquise.
+- **Avant de projeter la page en classe**, « Mode projection » remplace les noms par « Galopin 1 »,
+  « Galopin 2 »… partout sur la page : grilles, survol des cases, liste du « Détail par Galopin »,
+  fenêtres « Voir », Surveillance. Un même élève garde le même numéro d'un bloc à l'autre (dans
+  l'ordre alphabétique de la classe). Les liens vers les suivis et le bouton « Exporter les compétences » (sa page montre les noms) disparaissent, et l'onglet
+  « Erreurs » d'une fenêtre « Voir » dit seulement combien d'élèves ont répondu ainsi.
+  « Afficher les noms » les remet.
+- « Exporter les compétences » ouvre la page qui prépare le fichier pour l'ENT (voir sa doc).
+
+**Le prof — le suivi d'un élève.** Cliquer sur le nom d'un élève dans la liste des classes (élèves
+hors classe compris), ou sur son nom dans la grille de la page de la classe : le retour ramène alors
+à cette page. En bas, « Journal des récompenses ».
+
+**L'admin** — le compte admin n'y a pas accès : David consulte avec son compte de prof, élevé ou
+non (l'élévation le laisse prof).
+
+**L'élève, le parent** — ne voient pas ces pages. L'élève voit sa propre progression dans son
+espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir leurs docs).
+
+### Les décisions et pourquoi
+
+- **Réservé au compte de prof, admin refusé** (2026-10-11) : David enseigne avec son compte de prof
+  et ne s'élève que pour administrer.
+- **La régularité dit des paliers, jamais un nombre ni des jours** (2026-11-11) : elle remplace une
+  carte jour par jour sur 30 jours, avec le nombre de réponses et une alerte après 5 jours sans
+  travail, jugée trop précise. Seul le travail fait de soi-même compte : un contrôle est demandé
+  par le prof, il ne dit rien de la régularité.
+- **Le taux de réussite ne compte que le corrigé, et chaque élève pèse autant** (2026-11-14) : une
+  carte où l'élève se juge lui-même ne prouve rien, et un élève qui répond cent fois ne doit pas
+  écraser les autres. Moins de 3 élèves, pas de taux. Le nombre d'élèves reste affiché : il ne dit
+  rien du résultat.
+- **L'histogramme des notes de révision est retiré** (2026-11-11) : avec deux boutons, « Pas
+  réussi » et « Réussi », la grille dit déjà tout.
+- **Le suivi d'un élève est une page à part, sans date** (2026-11-14) : corrigé et déclaré y sont
+  comptés séparément, mais l'icône reste celle de la grille, déclaré compris (on ne garde que le
+  meilleur résultat du jour, ADR 0016). Pas de lien vers le suivi en mode projection : il
+  afficherait le vrai nom.
+- **En projection, un numéro par élève pour toute la page** (David, 2026-12-19) : « Galopin 3 »
+  désigne le même élève dans la grille des points, celle des compétences, la régularité, les
+  fenêtres et la Surveillance ; on peut en parler au tableau sans se tromper d'élève.
+- **Les erreurs sont nominatives** (2026-11-14) : c'est le prof qui les lit, pour aider l'élève.
+  Elles ne se regroupent qu'à énoncé identique : deux tirages différents n'ont pas la même bonne
+  réponse.
+- **Ni export des grilles, ni comparaison entre classes, ni mise en cache** (revue du 2026-06-10),
+  tant qu'aucun prof n'en a besoin et qu'aucune mesure ne le justifie.
+- **Deux sortes d'« acquis »** : l'icône de la grille vient de la mémoire des révisions ; le
+  verdict d'acquisition d'un point (assez de réussites variées) est autre chose, que cette page ne
+  montre pas. On n'y touche pas tant que ce verdict reste vide en prod (2026-10-12).
+
+### Ce qu'on pourrait améliorer
+
+- **Vocabulaire de l'écran** (V299) : « Analytics » en titre alors que le bouton dit
+  « Acquisition » ; « l'Galopin » ; jargon visible (« FSRS-6 », « Retrievability », « R̄ = 0.82 »,
+  « reviews », « flags », « Trop de Easy », « Observables famille B », « en minus ») ;
+  « des Galopins concernés (3 Galopins) » ; classe et Bataillon, vous et tu mêlés. Aucune
+  légende des icônes de la grille : il faut survoler. Dans les compétences, « Non saisi » et
+  « Insuffisante » ont la même icône.
+- « Exporter les compétences » ne transmet pas la classe : la page d'export s'ouvre sur la première
+  classe de la liste.
+- Idée de 2026-06-10, jamais faite : un clic sur une case de la grille ouvrirait la courbe de
+  l'élève sur la branche du point.
+- La page ne montre pas le verdict d'acquisition des points, seulement la mémoire (voir plus haut).
 
 ## À quoi ça sert
 
@@ -25,7 +181,7 @@ classes du prof. Elle montre l'état de la classe sous trois onglets :
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | 📘 Connaissances | Mémorisation (FSRS) des **points du programme** travaillés, activité, notes de révision                                                                      | `skill_attempts`, `question_template_points` → `curriculum_points`, `srs_card_stats`      |
 | 🎯 Compétences   | Niveaux des six **compétences mathématiques** et observables à consolider                                                                                    | `math_competences`, `student_competence_level`, `student_observable_state`, `observables` |
-| Surveillance     | Drapeaux anti-triche non résolus (badge = leur nombre ; « ? » si le compteur est illisible, au chargement comme au rafraîchissement : `unresolved-count.ts`) | `srs_anti_fraud_flags` — voir [srs.md](srs.md) (anti-triche éteint en prod)               |
+| 🚨 Surveillance  | Drapeaux anti-triche non résolus (badge = leur nombre ; « ? » si le compteur est illisible, au chargement comme au rafraîchissement : `unresolved-count.ts`) | `srs_anti_fraud_flags` — voir [srs.md](srs.md) (anti-triche éteint en prod)               |
 
 Termes ([CONTEXT.md](../../CONTEXT.md)) : Point du programme, branche, notion, compétences
 mathématiques. L'interface et le code disent « point du programme » (`CurriculumPoint` dans les noms :
@@ -44,6 +200,8 @@ partout, page comme endpoints (analytique et anti-triche ; décision du 2026-10-
 s'élève quand il a besoin de l'admin ; l'élévation laisse le rôle de session à `teacher`
 ([auth.md](auth.md)). Mono-prof : aucun
 `teacher_id` de classe n'entre en jeu ([ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md)).
+
+_Vérifié le 2026-12-08._
 
 ## Les widgets
 
@@ -130,9 +288,9 @@ contrôle (`QuestionErrorsPanel.svelte`, partagé avec [evaluations.md](evaluati
 - Aucune réponse écrite → « Pas encore de réponse écrite sur ce point (les flash-cards ne gardent pas de
   réponse). » ; lecture en échec → message dans l'onglet, les élèves restent.
 
-Le widget B apparaît dans « Détail par élève », après choix d'un élève et d'une branche. Le sélecteur ne propose que les branches du niveau de la classe, dans l'ordre de l'arbre
+Le widget B apparaît dans « Détail par élève », pour l'élève et la branche choisis (le premier élève et la première branche le sont d'office). Le sélecteur ne propose que les branches du niveau de la classe, dans l'ordre de l'arbre
 (`getProgrammeTree`). Classe sans niveau : pas de sélecteur, B est remplacé par « Le niveau de votre
-… n'est pas renseigné. » (et l'API rend une courbe vide).
+Bataillon n'est pas renseigné. » (et l'API rend une courbe vide).
 
 Onglet 🎯 Compétences :
 
@@ -142,9 +300,20 @@ Onglet 🎯 Compétences :
 - **G — Observables à consolider** (`TopObservablesToConsolidate.svelte`) : observables vus au moins
   une fois dans la classe, triés par part d'élèves dont `count_minus > count_plus`.
 
-En-tête : bouton **Export compétences** (→ [export-competences.md](export-competences.md)),
-**Mode projection** (noms anonymisés « Élève 1… »), **Actualiser** (incrémente `refreshNonce`, que
+En-tête : bouton **Exporter les compétences** (→ [export-competences.md](export-competences.md)),
+**Mode projection** (noms anonymisés « Galopin N », `lore.entities.student`), **Actualiser** (incrémente `refreshNonce`, que
 chaque widget suit dans son `$effect` de chargement).
+
+Mode projection (V298) : la page numérote une fois ses élèves (`data.students`, membres actifs
+triés par nom, le même ensemble que les API) avec `projectionNumbers`, et passe ces numéros
+(`projectionNumbers`) avec `anonymized` aux grilles A, C (`RegularityTable`), F, aux widgets E et G
+(leurs fenêtres) et à la Surveillance ; `projectionName` donne « Galopin N », « Galopin ? » pour un
+élève absent de la liste de la page, la place dans le bloc pour un bloc monté sans numéros. Les
+titres des cases, la liste du sélecteur et le titre de la courbe B passent par le même nom.
+L'onglet « Erreurs » du widget E rend `QuestionErrorsPanel` en `hideNames` (le nombre d'élèves
+par groupe, sans noms : les groupes n'ont que des noms, pas d'identifiants).
+
+_Vérifié le 2026-12-19._
 
 ## Suivi d'un élève (page à part)
 
@@ -189,6 +358,8 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
 - Les quatre blocs sont lus en parallèle (`Promise.allSettled`) : un bloc en échec le dit (journalisé), les
   autres restent.
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 - Page : `src/routes/(protected)/dashboard/teacher/classes/[classId]/analytics/+page.svelte` et
@@ -216,8 +387,10 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
   dans `class_members`.
 - Zod : `src/lib/server/validation/teacher-analytics.ts` (5 schémas, bornes : `topN` 1-30,
   `weeks` 1-26).
-- Composants : `src/lib/components/teacher/analytics/` (`curriculum-point-badge-meta.ts` : icône, couleur et libellé d'un badge, partagés avec la page de suivi ; `RegularityTable.svelte` : tableau de régularité, partagé par la grille C, le suivi et le carnet de liaison (une rangée, sans colonne de nom, en « jours de travail ») ; 7 widgets, `AnalyticsModal` du widget G, `PointDetailsModal` du widget E) ; onglet
+- Composants : `src/lib/components/teacher/analytics/` (`curriculum-point-badge-meta.ts` : icône, couleur et libellé d'un badge, partagés avec la page de suivi ; `projection-names.ts` : numéros et noms du mode projection ; `RegularityTable.svelte` : tableau de régularité, partagé par la grille C, le suivi et le carnet de liaison (une rangée, sans colonne de nom, en « jours de travail ») ; 7 widgets, `AnalyticsModal` du widget G, `PointDetailsModal` du widget E) ; onglet
   Surveillance : `src/lib/components/teacher/anti-fraud/`.
+
+_Vérifié le 2026-12-19._
 
 ## Invariants
 
@@ -227,15 +400,18 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
 - Un élève hors classe ne passe pas par les routes par élève (contrôle `class_members`).
 - Carte partagée entre deux programmes : une seule colonne, celle du niveau de la classe.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
-Serveur : `src/lib/server/stats/__tests__/class-knowledge.test.ts` (28),
-`class-competence.test.ts` (12), `point-errors.test.ts` (18), `student-follow-up.test.ts` (13), `student-follow-up-blocs.test.ts` (9), `class-success-rate.test.ts` (20) ; routes `point-errors` et
+Serveur : `src/lib/server/stats/__tests__/` (`class-knowledge`, `class-competence`, `class-regularity`, `point-errors`, `student-follow-up`, `student-follow-up-blocs`, `class-success-rate`) ; routes `point-errors`, `regularity` et
 `success-rate` : `analytics/<route>/__tests__/server.test.ts`. Composants : un `*.svelte.test.ts` par widget dans
-`src/lib/components/teacher/analytics/__tests__/` (44 au total). Garde : `src/lib/server/stats/__tests__/teacher-class-auth.test.ts` (prof accepté,
+`src/lib/components/teacher/analytics/__tests__/`. Garde : `src/lib/server/stats/__tests__/teacher-class-auth.test.ts` (prof accepté,
 admin et élève refusés). Loader : `classes/[classId]/analytics/__tests__/page.server.test.ts`
-(compteur de signalements illisible → `null`, pas 0). Suivi d'un élève : `students/[studentId]/__tests__/` (loader : 400, 403, admin refusé, chaque bloc en échec seul ; rendu de la page, quatre blocs, retour selon l'origine) ; retours dans `src/lib/navigation/__tests__/return-links.test.ts`. Intégration base : `tests/integration/regularite-comptee-en-base.test.ts` et
+(compteur de signalements illisible → `null`, pas 0). Suivi d'un élève : `students/[studentId]/__tests__/` (`suivi-load.test.ts` : loader, 400, 403, admin refusé, chaque bloc en échec seul ; `suivi-page.svelte.test.ts` : rendu de la page, quatre blocs, retour selon l'origine) ; retours dans `src/lib/navigation/__tests__/return-links.test.ts`. Intégration base : `tests/integration/regularite-comptee-en-base.test.ts` et
 `taux-par-point-compte-en-base.test.ts` (fonctions de comptage).
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -244,6 +420,8 @@ admin et élève refusés). Loader : `classes/[classId]/analytics/__tests__/page
   justifie. Seul candidat retenu « si friction confirmée » : ouvrir B + D depuis une cellule de la
   grille A (non fait).
 - [ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md) — famille A abandonnée.
+
+_Vérifié le 2026-12-08._
 
 ## Écarts connus
 
@@ -254,4 +432,6 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **Deux « acquis » différents** : la grille A calcule un badge **FSRS** depuis `srs_card_stats` ;
   elle ne lit pas `student_point_state` (régime d'acquisition `fluence` / `diversite`). Un point
   peut être « acquis » pour l'un et pas pour l'autre ; la page ne montre pas le second. Tranché le
-  2026-10-12 : on ne change rien tant que `student_point_state` est vide en prod.
+  2026-10-12 : on ne change rien tant que `student_point_state` est vide en prod (non vérifié le 2026-12-08 : état de la prod).
+
+_Vérifié le 2026-12-08._

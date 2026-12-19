@@ -1,0 +1,34 @@
+{
+	"id": "fdbadfda-16d4-41e9-8605-8651752ef58f",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > triple et tiers",
+		"point": "6-211"
+	},
+	"title": "Cours : double, triple, moitié, tiers, quart",
+	"description": "Carte de cours : double, triple, quadruple (×) ; moitié, tiers, quart (÷) ; « 12 est le tiers de 36 » ; « fois plus », « fois moins »",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veulent dire « le double », « le triple », « la moitié », « le tiers », « le quart » d'un nombre ? Que veut dire « $4$ fois moins » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **double**, le **triple**, le **quadruple** d'un nombre : on le multiplie par $2$, $3$, $4$.",
+					"La **moitié**, le **tiers**, le **quart** d'un nombre : on le divise par $2$, $3$, $4$.",
+					"$36 \\div 3 = 12$ : $\\textcolor{{{color:primary.0}}}{12}$ **est le tiers de** $36$, et $36$ **est le triple de** $12$.",
+					"« $4$ fois **plus** » : on multiplie par $4$ ; « $4$ fois **moins** » : on divise par $4$."
+				]
+			},
+			"hint": "Le tiers : en combien de parts égales partage-t-on ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,103 @@
+{
+	"id": "65422e1d-d7e2-46fa-86b0-b82df875717a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Méthode : vérifier un quotient par une multiplication",
+	"description": "Choix : vérifier x ÷ d = y par d × y (nombres tirés ; pièges : x × d, y ÷ d, x − y)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On trouve ${{x}}\\div{{d}}={{y}}$. Quel calcul permet de vérifier ce résultat ?\n\n```choix\n- ${{d}}\\times{{y}}$\n- ${{x}}\\times{{d}}$\n- ${{y}}\\div{{d}}$\n- ${{x}}-{{y}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "Y",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:d*Y/10;d"
+				}
+			],
+			"conditions": ["mod(Y,10)!=0", "mod(d*Y,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{d}}$ et multiplier par ${{d}}$ se compensent : si ${{x}}\\div{{d}}={{y}}$, alors ${{d}}\\times{{y}}={{x}}$.",
+					"On calcule $\\textcolor{{{color:primary.0}}}{{{d}}\\times{{y}}}$ : on retrouve ${{x}}$, le quotient est juste."
+				]
+			},
+			"hint": "Quelle opération défait une division par ${{d}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "d × y",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Y": "26"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x × d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Y": "26"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y ÷ d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Y": "26"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x − y",
+			"variationIndex": 0,
+			"variables": {
+				"d": "6",
+				"Y": "26"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -317,6 +317,26 @@ describe('génération : erreurs situées', () => {
 });
 
 describe('validation du modèle (enregistrement)', () => {
+	it('case choix après un bloc à construire omis de blanks[] : la bonne réponse est lue (écart L159)', () => {
+		const statement = [
+			'```associer',
+			'- $2n$ -> pair',
+			'- $2n+1$ -> impair',
+			'- -> nul',
+			'```',
+			'',
+			'```choix',
+			'- Oui',
+			'- Non',
+			'```'
+		].join('\n');
+		// blanks[] ne porte que la case choix, comme pour un bloc ```operation omis
+		const t = template({ statement, blanks: [{ expectedAnswer: '0' }] });
+		expect(choiceAnswerCountErrors(t)).toEqual([]);
+		// Le générateur l'accepte déjà (`isBlockCase` compte les cases à construire)
+		expect(generate(t).blanks).toHaveLength(3);
+	});
+
 	it('modèle juste : aucune erreur', () => {
 		expect(validateTemplate(ALIGNES)).toEqual([]);
 	});

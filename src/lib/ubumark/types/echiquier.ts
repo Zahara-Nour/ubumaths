@@ -3,7 +3,7 @@
  * =========================
  *
  * L'échiquier d'un problème (chantier `outil-echiquier`, journal
- * `docs/wip/outil-echiquier-progress.md`, outil n° 67 ; méthode de l'IREM de Lorraine, « La
+ * `docs/archive/wip/outil-echiquier-progress.md`, outil n° 67 ; méthode de l'IREM de Lorraine, « La
  * lecture d'énoncés et le sens des opérations ») : un tableau dont les lignes sont des
  * grandeurs (prix unitaire, masse…) et les colonnes des objets (pommes, total…), les données
  * de l'énoncé dans ses cases.

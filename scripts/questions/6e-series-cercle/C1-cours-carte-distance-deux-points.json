@@ -1,0 +1,33 @@
+{
+	"id": "11f55c05-267f-4db2-9623-6ffd3e14185d",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-160"
+	},
+	"title": "Cours : la distance entre deux points",
+	"description": "Carte de cours : la distance AB est la longueur du segment [AB], AB est un nombre et [AB] un segment, AC + CB = AB si C est sur [AB], plus grand sinon",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la distance entre deux points $A$ et $B$ ? Quel chemin de $A$ à $B$ est le plus court ?\n\n```figure\nfenetre: -0.8 ; 7.8 ; -1.2 ; 3.6\ndescription: Deux points A et B reliés par le segment [AB], et un chemin de A à B qui passe par un point C hors du segment.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(7, 0, etiquette=\"bas\")\nC = point(2.5, 2.8, etiquette=\"haut\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, trait=\"tirets\")\nsegment(C, B, trait=\"tirets\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **distance** entre les points $A$ et $B$ est la **longueur du segment** $[AB]$. On la note $AB$, sans crochets.",
+					"$AB$ est un **nombre** (une longueur, en cm par exemple) ; $[AB]$ est un **segment** (un objet qu'on trace).",
+					"Le segment $[AB]$ est le chemin le plus court de $A$ à $B$ : si $C$ est sur $[AB]$, alors $AC+CB=AB$ ; sinon, $AC+CB$ est **plus grand** que $AB$."
+				]
+			},
+			"hint": "Compare le trajet direct et le trajet qui passe par $C$."
+		}
+	],
+	"testSpecs": []
+}

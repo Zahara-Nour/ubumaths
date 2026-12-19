@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261213133132_questions_6e_series_operations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e5f7989a-08db-4d8f-b208-a450001f0d53",
+			"title": "Cours : poser une addition ou une soustraction de nombres décimaux",
+			"fichier": "C1-cours-carte-poser-addition-soustraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "a8565b30-2fa4-46ee-aa8a-93a639c7c159",
+			"title": "Cours : vrai ou faux sur l'addition et la soustraction de décimaux",
+			"fichier": "C2-cours-vrai-faux-addition-soustraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["6-198"]
+		},
+		{
+			"id": "7446db43-3bf0-409f-a5b5-7ef75a413a9c",
+			"title": "Cours : multiplier par 0,1 ; 0,01 ; 0,001",
+			"fichier": "C3-cours-carte-multiplier-par-0-1.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": null,
+			"points": ["6-116"]
+		},
+		{
+			"id": "17784023-3d76-4e28-9f08-2619831b0e7a",
+			"title": "Cours : vrai ou faux sur la multiplication par 0,1 ; 0,01 ; 0,001",
+			"fichier": "C4-cours-vrai-faux-multiplier-par-0-1.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-115"]
+		},
+		{
+			"id": "7c3e1d5d-5dcd-4951-a44b-acf526d8fad2",
+			"title": "Cours : multiplier deux nombres décimaux",
+			"fichier": "C5-cours-carte-produit-de-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-118"]
+		},
+		{
+			"id": "74d1d892-074d-43a2-8b76-bc428a181f9d",
+			"title": "Cours : vrai ou faux sur le produit de deux décimaux",
+			"fichier": "C6-cours-vrai-faux-produit-de-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-117"]
+		},
+		{
+			"id": "61ecc488-87ec-475e-a045-6585b73d8d59",
+			"title": "Méthode : choisir les termes à regrouper dans une somme de décimaux",
+			"fichier": "M1-methode-regrouper-somme-entiere.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "d1f8ef29-6946-423f-a885-7365b39cac3c",
+			"title": "Méthode : ajouter ou soustraire 1,9 de tête en compensant",
+			"fichier": "M2-methode-compenser-1-9.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "soustraction",
+			"points": ["6-198"]
+		},
+		{
+			"id": "f2b6a2bc-1a43-4d78-aeaf-658d43f447f1",
+			"title": "Méthode : multiplier un décimal par 0,01 ou par 0,001",
+			"fichier": "M3-methode-multiplier-par-0-01.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-115"]
+		},
+		{
+			"id": "a77e20d1-e1c7-4bde-a5ae-c3f03ebb3a31",
+			"title": "Méthode : les étapes du calcul d'un produit de deux décimaux",
+			"fichier": "M4-methode-etapes-produit-de-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-118"]
+		},
+		{
+			"id": "77948f7d-1c1b-4be7-baf9-b170d922906d",
+			"title": "Méthode : choisir les facteurs à regrouper dans un produit",
+			"fichier": "M5-methode-regrouper-facteurs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-118"]
+		},
+		{
+			"id": "6b62535b-3849-4751-8107-59e558169d85",
+			"title": "Méthode : choisir le calcul qui donne un ordre de grandeur",
+			"fichier": "M6-methode-calcul-de-controle.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-119"]
+		},
+		{
+			"id": "33305f4f-7e84-4cdc-a8a5-7f054dc1e83b",
+			"title": "Méthode : juger un résultat avec un ordre de grandeur",
+			"fichier": "M7-methode-resultat-vraisemblable.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-119"]
+		},
+		{
+			"id": "607ad9c5-049e-402e-ad26-4dc2a8c05c31",
+			"title": "Méthode : choisir l'opération dans un problème de produit de décimaux",
+			"fichier": "M8-methode-choisir-l-operation.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "multiplication",
+			"points": ["6-120"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

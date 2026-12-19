@@ -2,7 +2,7 @@
 	LawHandlesControls — sous le dessin d'une loi, ce qui accompagne ses poignées
 	============================================================================
 
-	Chantier lois-post-bac, L1g (phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
+	Chantier lois-post-bac, L1g (phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md`
 	§ 6g, validée le 2026-12-06).
 
 	- Une réglette par poignée, invisible mais prise au Tab : flèches d'un pas,

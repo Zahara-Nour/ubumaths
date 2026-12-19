@@ -82,6 +82,7 @@ import type {
 import { intersectLL } from '../geometry/intersections';
 import { applyAngleMode } from './apply-angle-mode';
 import { interpretAreaBuiltin } from './area-builtin-helper';
+import { computeZoneContour } from '../graph/zone-contour';
 
 /** Resolve a line-like element's two defining point IDs. */
 function resolveLinePoints(el: GeoElement): { p1: string; p2: string } | null {
@@ -270,7 +271,10 @@ const TRAIT_MAP: Record<string, 'dashed' | 'dotted' | undefined> = {
 	continu: undefined,
 	tirets: 'dashed',
 	pointilles: 'dotted',
-	pointille: 'dotted'
+	pointille: 'dotted',
+	// Graphies accentuées : refusées depuis que `trait=` est contrôlé (revue de L164)
+	pointillés: 'dotted',
+	pointillé: 'dotted'
 };
 
 /** Directions du DSL (`etiquette=`, `ancre=`) → direction interne */
@@ -367,8 +371,14 @@ function applyInlineStyle(
 		style.pointShape = FORME_MAP[formeName];
 	}
 	if (named.has('trait')) {
-		const tv = named.get('trait')!;
-		const traitName = tv.type === 'string' ? tv.value : 'continu';
+		// Valeur contrôlée, comme `style=` : un `trait=` inconnu était ignoré en silence.
+		const traitName = requireNamedChoice(
+			named.get('trait')!,
+			'trait',
+			Object.keys(TRAIT_MAP),
+			line,
+			'segment(A, B, trait="pointilles")'
+		);
 		const dash = TRAIT_MAP[traitName];
 		if (dash) style.dash = dash;
 	} else if (named.has('style')) {
@@ -648,6 +658,24 @@ function resolveDirection(
 	return { dx: 1, dy: 0 };
 }
 
+/**
+ * Longueur de `point(A, longueur=…)` / `segment(A, longueur=…)` : un nombre,
+ * ou un scalaire de la figure (`distance(B, C)`), lu à sa valeur courante
+ * (le point créé est libre, comme avec un nombre).
+ */
+function requireLength(ctx: BuiltinCtx, val: ResolvedValue): number {
+	if (val.type === 'element' && val.elementType === 'scalar') {
+		const value = ctx.figure.getScalarValue(val.figureId);
+		if (value === undefined || !Number.isFinite(value))
+			throw new DslRuntimeError(
+				{ summary: '`longueur` : valeur du scalaire non résolue.' },
+				ctx.line
+			);
+		return value;
+	}
+	return requireNumber(val, 'longueur', ctx.line);
+}
+
 function handlePoint(ctx: BuiltinCtx): BuiltinResult {
 	const { pos, named, figure, toGeoValue, line, label } = ctx;
 
@@ -660,7 +688,7 @@ function handlePoint(ctx: BuiltinCtx): BuiltinResult {
 				{ summary: '`point()` : impossible de résoudre la position du point de référence.' },
 				line
 			);
-		const L = requireNumber(named.get('longueur')!, 'longueur', line);
+		const L = requireLength(ctx, named.get('longueur')!);
 		const dir = resolveDirection(ctx, Apos);
 		const x = geoToNumber(Apos.x) + dir.dx * L;
 		const y = geoToNumber(Apos.y) + dir.dy * L;
@@ -1632,7 +1660,10 @@ function handleTranslation(ctx: BuiltinCtx): BuiltinResult {
 			requireElement(tuple[1], 'vecteur.2', line)
 		);
 	}
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('translation', handleTranslation);
 
@@ -1993,7 +2024,7 @@ function handleSegment(ctx: BuiltinCtx): BuiltinResult {
 				},
 				line
 			);
-		const L = requireNumber(named.get('longueur')!, 'longueur', line);
+		const L = requireLength(ctx, named.get('longueur')!);
 		const dir = resolveDirection(ctx, Apos);
 		const x = geoToNumber(Apos.x) + dir.dx * L;
 		const y = geoToNumber(Apos.y) + dir.dy * L;
@@ -2041,24 +2072,52 @@ function handleDroite(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('droite', handleDroite);
 
+const DEMIDROITE_FORMS = [
+	{ syntax: 'demidroite(O, A)', description: "demi-droite d'origine `O` passant par `A`" },
+	{
+		syntax: 'demidroite(O, A, angle=50)',
+		description:
+			"demi-droite d'origine `O` qui fait 50° avec `[OA)`, dans le sens inverse des aiguilles d'une montre (`angle=-50` : de l'autre côté)"
+	}
+];
+
 function handleDemidroite(ctx: BuiltinCtx): BuiltinResult {
-	const { pos, figure, line, label } = ctx;
+	const { pos, named, figure, line, label } = ctx;
 	if (pos.length !== 2)
-		throw twoPointsArityError(
-			'demidroite',
-			'origine, direction',
-			pos.length,
+		throw new DslRuntimeError(
 			{
-				syntax: 'demidroite(O, A)',
-				description: "demi-droite d'origine `O` dans la direction de `A`"
+				summary: `\`demidroite()\` attend 2 points (origine, direction), ${pos.length} argument(s) reçu(s).`,
+				forms: DEMIDROITE_FORMS
 			},
 			line
 		);
-	const id = figure.createRay(
-		requireElement(pos[0], 'arg1', line),
-		requireElement(pos[1], 'arg2', line),
-		{ label }
-	);
+	const originId = requireElement(pos[0], 'arg1', line);
+	const throughId = requireElement(pos[1], 'arg2', line);
+	if (!named.has('angle')) {
+		const id = figure.createRay(originId, throughId, { label });
+		return { figureId: id, symbolType: 'demidroite' };
+	}
+	// Forme `demidroite(O, A, angle=θ)` : la demi-droite passe par l'image de A
+	// par la rotation de centre O et d'angle θ (point d'appui caché) ; elle
+	// suit O, A et θ (curseur) quand ils bougent.
+	const O = figure.getPosition(originId);
+	const A = figure.getPosition(throughId);
+	if (
+		O &&
+		A &&
+		Math.hypot(geoToNumber(A.x) - geoToNumber(O.x), geoToNumber(A.y) - geoToNumber(O.y)) < 1e-12
+	)
+		throw new DslRuntimeError(
+			{
+				summary:
+					'`demidroite(O, A, angle=…)` : O et A sont confondus, `[OA)` n’a pas de direction.',
+				forms: DEMIDROITE_FORMS
+			},
+			line
+		);
+	const angle = resolveAngleParam(ctx, named.get('angle')!, 'demidroite');
+	const supportId = figure.createRotatedPoint(throughId, originId, angle, { visible: false });
+	const id = figure.createRay(originId, supportId, { label });
 	return { figureId: id, symbolType: 'demidroite' };
 }
 HANDLERS.set('demidroite', handleDemidroite);
@@ -2232,10 +2291,13 @@ function handleCercle(ctx: BuiltinCtx): BuiltinResult {
 				line
 			);
 		}
-		if (named.size > 0) {
+		// Les arguments de style (couleur=, trait=…) restent admis : seul un
+		// second rayon (`rayon=`, `passant_par=`…) est de trop.
+		const extraArg = [...named.keys()].find((k) => !STYLE_ARGS.has(k));
+		if (extraArg !== undefined) {
 			throw new DslRuntimeError(
 				{
-					summary: `\`cercle(O, r)\` : le rayon est déjà donné, l'argument nommé \`${[...named.keys()][0]}=\` est de trop.`,
+					summary: `\`cercle(O, r)\` : le rayon est déjà donné, l'argument nommé \`${extraArg}=\` est de trop.`,
 					forms: CERCLE_FORMS
 				},
 				line
@@ -2377,7 +2439,10 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 			return { figureId: id, symbolType: 'point' };
 		}
 		const tId = figure.createReflection(centerId);
-		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+			label,
+			line
+		});
 	}
 	if (named.has('axe')) {
 		const { p1, p2 } = resolveAxeArg(named.get('axe')!, figure, line);
@@ -2386,7 +2451,10 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 			return { figureId: id, symbolType: 'point' };
 		}
 		const tId = figure.createReflectionOverLine(p1, p2);
-		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+			label,
+			line
+		});
 	}
 	throw new DslRuntimeError(
 		{
@@ -2398,14 +2466,13 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('symetrie', handleSymetrie);
 
-function handleRotation(ctx: BuiltinCtx): BuiltinResult {
-	const { pos, named, figure, line, label, angleMode } = ctx;
-	const centerId = requireElement(
-		named.get('centre') ?? { type: 'nombre', value: 0 },
-		'centre',
-		line
-	);
-	const angleArg = named.get('angle') ?? { type: 'nombre' as const, value: 0 };
+/**
+ * Angle `angle=` en radians : un nombre (dans l'unité d'angle active), un
+ * curseur ou un scalaire (réactif), ou un angle de la figure (sa mesure).
+ * Partagé par `rotation(…, angle=)` et `demidroite(O, A, angle=)`.
+ */
+function resolveAngleParam(ctx: BuiltinCtx, angleArg: ResolvedValue, fnName: string): ScalarParam {
+	const { figure, line, angleMode } = ctx;
 	let angleRad: ScalarParam;
 	if (angleArg.type === 'element' && angleArg.elementType === 'angle') {
 		// Overload: rotation(P, α, centre=O) where α is a GeoAngle.
@@ -2414,7 +2481,7 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		const angleEl = figure.getElementById(angleId);
 		if (!angleEl || !isAngle(angleEl)) {
 			throw new DslRuntimeError(
-				{ summary: '`rotation()` : `angle=` doit référencer un angle valide.' },
+				{ summary: `\`${fnName}()\` : \`angle=\` doit référencer un angle valide.` },
 				line
 			);
 		}
@@ -2454,6 +2521,18 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		const angleVal = requireNumber(angleArg, 'angle', line);
 		angleRad = { kind: 'numeric', value: toRadians(angleVal, angleMode) };
 	}
+	return angleRad;
+}
+
+function handleRotation(ctx: BuiltinCtx): BuiltinResult {
+	const { pos, named, figure, line, label } = ctx;
+	const centerId = requireElement(
+		named.get('centre') ?? { type: 'nombre', value: 0 },
+		'centre',
+		line
+	);
+	const angleArg = named.get('angle') ?? { type: 'nombre' as const, value: 0 };
+	const angleRad = resolveAngleParam(ctx, angleArg, 'rotation');
 	if (pos.length === 0) {
 		const id = figure.createRotation(centerId, angleRad, { label });
 		return { figureId: id, symbolType: 'transformation' };
@@ -2465,7 +2544,10 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createRotation(centerId, angleRad);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('rotation', handleRotation);
 
@@ -2492,7 +2574,10 @@ function handleHomothetie(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createHomothety(centerId, factor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('homothetie', handleHomothetie);
 
@@ -2528,7 +2613,10 @@ function handleProjection(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createProjection(p1, p2);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('projection', handleProjection);
 
@@ -2551,7 +2639,10 @@ function handleInversion(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createInversion(centerId, radius);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('inversion', handleInversion);
 
@@ -2588,7 +2679,10 @@ function handleAffinite(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createAffinity(p1, p2, factor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('affinite', handleAffinite);
 
@@ -2629,7 +2723,10 @@ function handleSimilitude(ctx: BuiltinCtx): BuiltinResult {
 	const sourceId = requireElement(pos[0], 'source', line);
 	const sourceEl = pos[0] as { type: 'element'; elementType: SymbolType };
 	const tId = figure.createSimilitude(centerId, simAngleRad, simFactor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('similitude', handleSimilitude);
 
@@ -2672,7 +2769,7 @@ function handleTransforme(ctx: BuiltinCtx): BuiltinResult {
 		transformArg.figureId!,
 		sourceArg.figureId!,
 		sourceArg.elementType!,
-		{ label }
+		{ label, line }
 	);
 	figure.recordTransformeOrigin(result.figureId, transformArg.figureId!, sourceArg.figureId!);
 	return result;
@@ -2840,8 +2937,8 @@ function handleMesure(ctx: BuiltinCtx): BuiltinResult {
 			throw new DslRuntimeError(
 				{
 					summary: '`mesure()` n’est pas défini pour un segment.',
-					hint: 'Utilise `longueur(s)`.',
-					forms: [{ syntax: 'longueur(s)', description: 'longueur du segment `s`' }]
+					hint: 'Utilise `distance(A, B)` avec les extrémités du segment.',
+					forms: [{ syntax: 'distance(A, B)', description: 'longueur du segment `[AB]`' }]
 				},
 				line
 			);
@@ -4682,6 +4779,161 @@ function handleCouronne(ctx: BuiltinCtx): BuiltinResult {
 }
 HANDLERS.set('couronne', handleCouronne);
 
+const ZONE_FORMS = [
+	{
+		syntax: 'zone(A, B, arc1, C, arc2)',
+		description:
+			'le tour de la zone : ses coins dans l’ordre ; entre deux coins, rien (tout droit) ou un arc (ou un cercle) qu’on suit de l’un à l’autre'
+	},
+	{
+		syntax: 'zone(O, arcA, B, arcC, remplissage="rose")',
+		description: 'deux coins reliés par deux arcs (pétale, lentille)'
+	}
+];
+
+/** Nom d'un objet dans un message : celui de l'auteur, sinon sa place dans l'appel. */
+function zoneArgName(figure: Figure, id: string, index: number): string {
+	const el = figure.getElementById(id);
+	return el?.label ?? `n° ${index + 1} de \`zone()\``;
+}
+
+/**
+ * `zone(coin, [arc], coin, [arc], …)` : surface remplie (sans bord) dont le tour
+ * passe par les coins dans l'ordre, tout droit ou le long de l'arc cité entre
+ * deux coins ; le tour se referme seul (un arc après le dernier coin ramène au
+ * premier). Outil n° 120 (journal `outil-remplir-arcs-progress.md` § 2).
+ */
+function handleZone(ctx: BuiltinCtx): BuiltinResult {
+	const { pos, figure, line, label } = ctx;
+	const cornerIds: string[] = [];
+	const edgeCurveIds: (string | null)[] = [];
+	/** Place dans l'appel de chaque coin / courbe (pour les messages). */
+	const argIndex = new Map<string, number>();
+	pos.forEach((val, i) => {
+		const el = val.type === 'element' ? figure.getElementById(val.figureId) : undefined;
+		const isCorner = el !== undefined && isPointElement(el);
+		const isCurve = el !== undefined && (isArcByAngles(el) || isArcByPoints(el) || isCircle(el));
+		if (!el || (!isCorner && !isCurve)) {
+			throw new DslRuntimeError(
+				{
+					summary: `\`zone()\` : l’argument n° ${i + 1} n’est ni un point ni un arc (ou un cercle).`,
+					hint: 'On cite les coins de la zone (des points) et, entre deux coins, l’arc ou le cercle à suivre.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		if (!argIndex.has(el.id)) argIndex.set(el.id, i);
+		if (isCorner) {
+			cornerIds.push(el.id);
+			edgeCurveIds.push(null);
+			return;
+		}
+		if (cornerIds.length === 0) {
+			throw new DslRuntimeError(
+				{
+					summary: '`zone()` : le tour commence par un coin (un point), pas par un arc.',
+					hint: 'Écrire le premier coin, puis l’arc qui en part : `zone(A, arc1, B, …)`.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		if (edgeCurveIds[edgeCurveIds.length - 1] !== null) {
+			throw new DslRuntimeError(
+				{
+					summary: '`zone()` : deux arcs de suite, sans coin entre eux.',
+					hint: 'Citer le point où l’on passe d’un arc à l’autre : `zone(A, arc1, B, arc2, C)`.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+		edgeCurveIds[edgeCurveIds.length - 1] = el.id;
+	});
+	if (cornerIds.length < 2) {
+		throw new DslRuntimeError(
+			{
+				summary: `\`zone()\` attend au moins deux coins (des points), ${cornerIds.length} reçu(s).`,
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	if (cornerIds.length === 2 && edgeCurveIds.every((e) => e === null)) {
+		throw new DslRuntimeError(
+			{
+				summary: '`zone()` : avec deux coins, il faut au moins un arc entre eux.',
+				hint: 'Deux coins reliés tout droit ne ferment aucune surface : `zone(A, arc1, B)`.',
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	// Deux coins qui se suivent (le dernier suivi du premier compris) au même endroit
+	for (let i = 0; i < cornerIds.length; i++) {
+		const j = (i + 1) % cornerIds.length;
+		const p = figure.getPosition(cornerIds[i]);
+		const q = figure.getPosition(cornerIds[j]);
+		const same =
+			cornerIds[i] === cornerIds[j] ||
+			(p !== null &&
+				q !== null &&
+				Math.hypot(geoToNumber(p.x) - geoToNumber(q.x), geoToNumber(p.y) - geoToNumber(q.y)) <
+					1e-9);
+		if (same) {
+			const a = zoneArgName(figure, cornerIds[i], argIndex.get(cornerIds[i]) ?? 0);
+			const b = zoneArgName(figure, cornerIds[j], argIndex.get(cornerIds[j]) ?? 0);
+			throw new DslRuntimeError(
+				{
+					summary: `\`zone()\` : deux coins confondus (${a === b ? a : `${a} et ${b}`}).`,
+					hint: 'Deux coins qui se suivent dans le tour doivent être distincts ; le tour se referme seul sur le premier coin, inutile de le répéter.',
+					forms: ZONE_FORMS
+				},
+				line
+			);
+		}
+	}
+	// Coins sur leurs arcs : vérifié AVANT de créer l'objet (rien n'est laissé dans la figure)
+	const result = computeZoneContour(
+		{
+			type: 'zone',
+			id: '',
+			color: '',
+			visible: true,
+			cornerIds,
+			edgeCurveIds,
+			dependsOn: []
+		},
+		figure
+	);
+	if (!result.ok && result.reason === 'offCurve') {
+		const curve = figure.getElementById(result.curveId);
+		const kind = curve && isCircle(curve) ? 'le cercle' : 'l’arc';
+		const corner = zoneArgName(figure, result.cornerId, argIndex.get(result.cornerId) ?? 0);
+		const curveName = zoneArgName(figure, result.curveId, argIndex.get(result.curveId) ?? 0);
+		// `arc(A, O, B)` : l'arc a le rayon OA et s'arrête sur la demi-droite [OB), pas en B
+		let hint =
+			'Chaque arc cité relie les deux coins écrits autour de lui : ils doivent être sur cet arc.';
+		if (curve && isArcByPoints(curve) && curve.endId === result.cornerId) {
+			const o = figure.getElementById(curve.centerId)?.label ?? 'O';
+			const a = figure.getElementById(curve.startId)?.label ?? 'A';
+			hint = `L’arc ${curveName} a le rayon ${o}${a} : il s’arrête sur la demi-droite [${o}${corner}), pas en ${corner}, car ${o}${corner} ≠ ${o}${a}. Prendre comme coin le point où l’arc coupe [${o}${corner}).`;
+		}
+		throw new DslRuntimeError(
+			{
+				summary: `\`zone()\` : le point ${corner} n’est pas sur ${kind} ${curveName}.`,
+				hint,
+				forms: ZONE_FORMS
+			},
+			line
+		);
+	}
+	const id = figure.createZone(cornerIds, edgeCurveIds, { label });
+	return { figureId: id, symbolType: 'zone' };
+}
+HANDLERS.set('zone', handleZone);
+
 function handlePuissance(ctx: BuiltinCtx): BuiltinResult {
 	const { pos, figure, line, label } = ctx;
 	if (pos.length !== 2)
@@ -5673,13 +5925,30 @@ function lineArgument(
 
 // ─── 2. perpendiculaire(P, A, B) → droite ───────────────────────────
 
+/**
+ * Point R tel que (PR) ⊥ (AB). En général : Q = P + (B − A), puis R = rotation de Q
+ * autour de P d'un quart de tour. Quand P est l'un des deux points de la droite (L185 :
+ * perpendiculaire à une demi-droite en son origine), la translation lèverait « must all
+ * be distinct » : R est alors l'autre point tourné autour de P.
+ */
+function createHiddenPerpendicularPoint(
+	figure: Figure,
+	pId: string,
+	aId: string,
+	bId: string
+): string {
+	if (pId === aId) return createHiddenRotatedPoint(figure, bId, aId, PI_OVER_2);
+	if (pId === bId) return createHiddenRotatedPoint(figure, aId, bId, PI_OVER_2);
+	const Q = createHiddenTranslatedPoint(figure, pId, aId, bId);
+	return createHiddenRotatedPoint(figure, Q, pId, PI_OVER_2);
+}
+
 function handlePerpendiculaire(ctx: BuiltinCtx): BuiltinResult {
 	const { figure, line, label } = ctx;
 	// `perpendiculaire(P, d)` (atelier, lot 2) : par P, perpendiculaire à la droite d
 	const toLine = lineArgument(ctx, 'perpendiculaire');
 	if (toLine !== null) {
-		const Q = createHiddenTranslatedPoint(figure, toLine.through, toLine.p1, toLine.p2);
-		const R = createHiddenRotatedPoint(figure, Q, toLine.through, PI_OVER_2);
+		const R = createHiddenPerpendicularPoint(figure, toLine.through, toLine.p1, toLine.p2);
 		const id = figure.createLine(toLine.through, R, { label });
 		return { figureId: id, symbolType: 'droite' };
 	}
@@ -5696,9 +5965,7 @@ function handlePerpendiculaire(ctx: BuiltinCtx): BuiltinResult {
 			{ summary: '`perpendiculaire(P, A, B)` : `A` et `B` sont confondus, direction indéfinie.' },
 			line
 		);
-	// Q = P + (B - A) → (PQ) // (AB). Then R = rotation of Q around P by π/2 → (PR) ⊥ (AB).
-	const Q = createHiddenTranslatedPoint(figure, Pid, Aid, Bid);
-	const R = createHiddenRotatedPoint(figure, Q, Pid, PI_OVER_2);
+	const R = createHiddenPerpendicularPoint(figure, Pid, Aid, Bid);
 	const id = figure.createLine(Pid, R, { label });
 	return { figureId: id, symbolType: 'droite' };
 }
@@ -5939,7 +6206,7 @@ function handleTriangleRectangle(ctx: BuiltinCtx): BuiltinResult {
 	const { ids, coords } = requireNPoints(ctx, 2, ['A', 'B'], 'triangle_rectangle', {
 		syntax: 'triangle_rectangle(A, B, angle=45)',
 		description:
-			'triangle rectangle en `A` ; `angle` détermine l’angle BAC (3ᵉ sommet par rotation)'
+			'triangle rectangle en `A` ; `angle` est l’angle en `B` (45 par défaut : rectangle isocèle)'
 	});
 	const angleDeg = named.has('angle') ? requireNumber(named.get('angle')!, 'angle', line) : 45;
 	const [A, B] = coords;
@@ -5948,8 +6215,31 @@ function handleTriangleRectangle(ctx: BuiltinCtx): BuiltinResult {
 			{ summary: '`triangle_rectangle(A, B, …)` : `A` et `B` sont confondus, côté nul.' },
 			line
 		);
-	const rad = toRadians(angleDeg, angleMode);
-	const C = createHiddenRotatedPoint(figure, ids[1], ids[0], numeric(rad));
+	// Compatibilité (revue de V260) : avant, `angle` était l'angle en A et `angle=90`
+	// le seul moyen d'avoir un vrai triangle rectangle, celui du défaut d'aujourd'hui.
+	// Un script ancien qui l'écrit garde donc sa figure.
+	const requested = toRadians(angleDeg, angleMode);
+	const rad = Math.abs(requested - Math.PI / 2) < 1e-12 ? Math.PI / 4 : requested;
+	if (!(rad > 0 && rad < Math.PI / 2))
+		throw new DslRuntimeError(
+			{
+				summary: '`triangle_rectangle(A, B, angle=…)` : l’angle en `B` doit être strictement aigu.',
+				hint:
+					angleMode === 'rad'
+						? 'Donne un angle entre 0 et π/2, bornes exclues.'
+						: 'Donne un angle entre 0 et 90 degrés, bornes exclues.'
+			},
+			line
+		);
+	// C sur la perpendiculaire à (AB) en A (rotation de B de 90° autour de A),
+	// à la distance AB·tan(angle) : l'angle droit est en A et l'angle en B vaut `angle`.
+	// À 45°, tan = 1 : on garde le point tourné, sans homothétie (coordonnées exactes).
+	const Q = createHiddenRotatedPoint(figure, ids[1], ids[0], PI_OVER_2);
+	const ratio = Math.tan(rad);
+	const C =
+		Math.abs(ratio - 1) < 1e-12
+			? Q
+			: figure.createDilatedPoint(Q, ids[0], numeric(ratio), { visible: false });
 	const polyId = figure.createPolygon([ids[0], ids[1], C], { label });
 	figure.createAngle(ids[1], ids[0], C, { marque: 'carre' });
 	return { figureId: polyId, symbolType: 'polygone' };
@@ -6565,6 +6855,7 @@ export const BUILTIN_NAMES = new Set([
 	'slider',
 	'secteur',
 	'couronne',
+	'zone',
 	'puissance',
 	'centre',
 	'extremite',

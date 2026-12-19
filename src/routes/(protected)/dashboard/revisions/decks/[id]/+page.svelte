@@ -8,7 +8,7 @@
 	 */
 
 	import { studySessionHref } from '#lib/navigation/return-links.ts';
-	import { refreshAll, goto } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -18,7 +18,8 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
-	import { Plus, PlayCircle, Pencil, Trash2, BookOpen, FileText } from '@lucide/svelte';
+	import { Plus, Pencil, Trash2, BookOpen, FileText } from '@lucide/svelte';
+	import ReviewLaunchButtons from '#lib/components/srs/ReviewLaunchButtons.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { PageData } from './$types';
 	import type { DeckSection, DeckCardLite } from './+page.server';
@@ -143,10 +144,6 @@
 		if (c.cardType === 'template') return c.templateTitle || 'Variation sans nom';
 		return 'Carte personnalisée';
 	}
-
-	function startStudy() {
-		goto(studySessionHref(data.deck.id)).then(() => {});
-	}
 </script>
 
 <svelte:head>
@@ -177,10 +174,11 @@
 			</div>
 		</div>
 		<div class="flex flex-wrap gap-2">
-			<Button onclick={startStudy} class="gap-1">
-				<PlayCircle class="h-4 w-4" />
-				Lancer une session
-			</Button>
+			<ReviewLaunchButtons
+				flashHref={studySessionHref(data.deck.id)}
+				typingHref={studySessionHref(data.deck.id, { mode: 'typing' })}
+				choiceHref={studySessionHref(data.deck.id, { mode: 'choice' })}
+			/>
 			{#if !isReadOnly}
 				<Button variant="outline" onclick={openCreate} disabled={busy}>
 					<Plus class="h-4 w-4" />

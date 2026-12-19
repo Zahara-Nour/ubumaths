@@ -1,0 +1,361 @@
+{
+	"id": "a08d33ab-0444-446f-936a-dff2cbf0d235",
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Méthode : résoudre sans discriminant ou avec ?",
+	"description": "Choix : isoler x², x en facteur, produit nul, identité remarquable, sinon discriminant.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la méthode la plus rapide pour résoudre ${{a}}x^2-{{eval:a*k^2}}=0$ ?\n\n```choix\n- isoler $x^2$\n- mettre $x$ en facteur, puis produit nul\n- reconnaître une identité remarquable\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de terme en $x$ : ${{a}}x^2={{eval:a*k^2}}\\iff x^2={{eval:k^2}}\\iff x={{k}}$ ou $x=-{{k}}$."
+				]
+			},
+			"hint": "Il manque le terme en $x$."
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour résoudre ${{a}}x^2+{{b}}x=0$ ?\n\n```choix\n- mettre $x$ en facteur, puis produit nul\n- isoler $x^2$\n- utiliser directement la règle du produit nul\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "b",
+					"expression": "7|11|13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de terme constant : $x({{a}}x+{{b}})=0\\iff x=0$ ou $x=-\\dfrac{ {{b}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Il manque le terme constant."
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour résoudre $({{a}}x-{{b}})(x+{{c}})=0$ ?\n\n```choix\n- utiliser directement la règle du produit nul\n- isoler $x^2$\n- mettre $x$ en facteur, puis produit nul\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["L'expression est déjà un produit : ${{a}}x-{{b}}=0$ ou $x+{{c}}=0$."]
+			},
+			"hint": "L'expression est-elle déjà factorisée ?"
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour résoudre $x^2+{{eval:2*k}}x+{{eval:k^2}}=0$ ?\n\n```choix\n- reconnaître une identité remarquable\n- isoler $x^2$\n- mettre $x$ en facteur, puis produit nul\n- utiliser directement la règle du produit nul\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$x^2+{{eval:2*k}}x+{{eval:k^2}}=(x+{{k}})^2$ : une seule solution, $x=-{{k}}$."]
+			},
+			"hint": "Le terme constant ${{eval:k^2}}$ est un carré : et le terme en $x$ ?"
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour résoudre $2x^2-3x-4=0$ ?\n\n```choix\n- calculer le discriminant\n- isoler $x^2$\n- mettre $x$ en facteur, puis produit nul\n- reconnaître une identité remarquable\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun terme ne manque, aucune identité n'apparaît : $\\Delta=9+32=41$, puis les formules."
+				]
+			},
+			"hint": "Les raccourcis marchent-ils ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 1 revue, PR ouverte._
+_Mis à jour le 2026-12-08, après #3768._
 
-- **État** : PR 1 (arrivée après confirmation) codée et vue à l'écran : lien du courriel → `/dashboard?bienvenue=1`, message « Ton adresse est confirmée. Bienvenue dans la classe … ! » une fois ; lien expiré → connexion avec un message clair. Tests verts, `check:incremental` 0 erreur.
-- **Prochaine action** : PR 1 en cours de merge (revues code + sécurité sans bloquant). Puis PR 2 (palotin par défaut + rappel) après les réponses de David.
-- **En attente de David** : questions Q1 à Q4 de la PR 2 (ci-dessous).
-- **Pièges en cours** : la redirection n'ajoute la bienvenue que sans `next` explicite et pour `signup`/`email`.
-- **Worktree / branche** : `../ubumaths-wt-confirmation-arrivee`, `feat/confirmation-arrivee`
+- **État** : PR 1 mergée (#3768) : arrivée sur le tableau de bord avec la bienvenue, lien expiré expliqué. La suite (Palotin par défaut + bandeau) est devenue le chantier `palotin-par-defaut` (#3771, clos, journal dans `docs/archive/wip/`).
+- **Prochaine action** : clôture (versement fait : `docs/systeme/auth.md`, `tableaux-de-bord-et-navigation.md` ; archiver ce journal) sur le go de David.
+- **En attente de David** : `deploy:prod` pour livrer #3768 ; go pour clore.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## But
 

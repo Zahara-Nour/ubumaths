@@ -1,0 +1,143 @@
+{
+	"id": "0726bbf4-915d-4741-93e2-aa4d67fbf422",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "4-082"
+	},
+	"title": "Cours : nombres opposés, vrai ou faux",
+	"description": "Vrai ou faux : −x + x = 0, l'opposé de −a, −a n'est pas toujours négatif",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$-{{x}} + {{x}} = 0$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				}
+			],
+			"conditions": ["mod(X,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$-{{x}}$ et ${{x}}$ sont **opposés** : leur somme est nulle."]
+			},
+			"hint": "Que vaut la somme de deux nombres opposés ?"
+		},
+		{
+			"statement": "L'opposé de $-{{a}}$ est ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$-{{a}} + {{a}} = 0$ : $-{{a}}$ et ${{a}}$ sont opposés."]
+			},
+			"hint": "Quel nombre faut-il ajouter à $-{{a}}$ pour obtenir $0$ ?"
+		},
+		{
+			"statement": "Quel que soit le nombre $a$, le nombre $-a$ est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-a$ est l'**opposé** de $a$ : si $a = -5$, alors $-a = 5$, qui est positif."
+				]
+			},
+			"hint": "Essaie avec $a = -5$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

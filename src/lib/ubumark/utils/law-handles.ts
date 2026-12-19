@@ -1,6 +1,6 @@
 /**
  * Les poignées de l'aire d'une loi (chantier lois-post-bac, L1g ; phase 0 :
- * `docs/wip/lois-post-bac-phase0-lot1.md` § 6g, validée le 2026-12-06).
+ * `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 6g, validée le 2026-12-06).
  *
  * Sous la ligne d'une loi suivie d'une probabilité (`.normale Y 0 1 P(1 ⩽ Y ⩽ 2)`),
  * chaque borne de la PREMIÈRE probabilité (celle de l'aire) reçoit une poignée :

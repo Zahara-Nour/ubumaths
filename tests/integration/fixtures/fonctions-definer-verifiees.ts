@@ -158,7 +158,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'student_has_exercise_access(p_exercise_id uuid, p_student_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
-		justification: 'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5)'
+		justification:
+			'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5) ; assignation de l’auteur seulement (L163)'
 	},
 	'check_daily_trade_limit(p_user_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
@@ -344,7 +345,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'soft_delete_message(p_message_id uuid)': {
 		categorie: 'participant',
-		justification: 'auteur du message, ou prof créateur de la conversation'
+		justification:
+			'auteur du message, ou créateur du chat de groupe : admin, ou prof pour un message d’élève (T42)'
 	},
 	'start_match(p_match_id uuid)': {
 		categorie: 'participant',
@@ -444,7 +446,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'get_message_context_for_moderation(p_message_id uuid, p_before_count integer)': {
 		categorie: 'prof',
-		justification: 'is_teacher_or_admin'
+		justification: 'is_teacher_or_admin ; message signalé seulement, 50 au plus (T39)'
 	},
 	'get_next_export_counter(p_class_id uuid, p_export_date date)': {
 		categorie: 'prof',
@@ -540,7 +542,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'review_report(p_report_id uuid, p_new_status text, p_review_notes text, p_delete_message boolean)':
 		{
 			categorie: 'prof',
-			justification: 'is_teacher_or_admin'
+			justification: 'is_teacher_or_admin ; suppression : message d’élève, sauf admin (T39)'
 		},
 	'set_riddle_of_the_day(p_riddle_id uuid, p_date date, p_selected_by uuid)': {
 		categorie: 'prof',
@@ -709,6 +711,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'student_id = auth.uid()'
 	},
+	'is_blockly_exercise_assigned_to_me(p_exercise_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'affectation de l’exercice à auth.uid() (à son nom, ou classe où il est actif) ; booléen seul'
+	},
 	'is_teacher()': {
 		categorie: 'predicat-rls',
 		justification: 'rôle de auth.uid()'
@@ -774,7 +781,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_assignment_views(p_assignment_ids uuid[])': {
 		categorie: 'auth-uid',
 		justification:
-			'pour chaque affectation donnée (500 au plus), la version et la déclinaison que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à celles de son départ) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom de déclinaison ni historique rendu (ADR 0050, Q30)'
+			'pour chaque affectation donnée (500 au plus), la version, la déclinaison et le guidage que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à la version de son départ ; déclinaison et guidage de SON groupe) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom ni identifiant de groupe, ni nom de déclinaison, ni historique rendu (ADR 0050, Q30 ; ADR 0054)'
 	},
 	'student_worksheet_line_labels(p_assignment_id uuid)': {
 		categorie: 'auth-uid',
@@ -820,6 +827,59 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'get_worksheet_by_share_token(p_token text, p_worksheet_id uuid)': {
 		categorie: 'jeton',
 		justification: 'jeton du cahier de textes + fiche citée par une séance',
+		anon: true
+	},
+	'get_assessment_worksheet_for_student(p_worksheet_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() membre actif d’une classe active dont une séance publiée et passée cite la fiche, ET sujet d’évaluation dont l’heure est passée (cahier de texte PR 5)'
+	},
+	'hidden_assessment_worksheets(p_ids uuid[])': {
+		categorie: 'non-personnel',
+		justification:
+			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus) et cités dans une séance publiée et passée d’une classe dont auth.uid() est membre actif, ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
+	},
+	'student_can_check_journal_homework(p_homework_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'booléen sur auth.uid() seul : ligne d’une séance du jour ou passée d’une classe active dont l’appelant est membre actif, due depuis son arrivée (policies de journal_homework_completions, mon-travail PR 1)'
+	},
+	'get_my_journal_homework(p_since date)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien) : travaux des séances du jour ou passées des classes actives dont il est membre actif, sa seule coche, sujets cachés retirés du texte, jamais le contenu de séance (mon-travail PR 1)'
+	},
+	'get_my_journal_homework_worksheets(p_homework_ids uuid[])': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien), 500 ids au plus : fiches citées par les seules lignes que l’appelant voit (student_can_check_journal_homework), sujets cachés exclus ; rend des identifiants (distribution retenue, à défaut la plus récente active de SA classe), n’ouvre aucune fiche (mon-travail PR 2)'
+	},
+	'get_journal_homework_completion_counts(p_entry_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES par ligne (coches, élèves actifs arrivés au plus tard à l’échéance), aucun nom (mon-travail PR 1)'
+	},
+	'is_unreleased_assessment_worksheet(p_worksheet_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend un booléen seul (sujet d’évaluation pas encore passé), ni date ni classe (L188)'
+	},
+	'get_series_items_for_launch(p_series_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'items d’UNE série par sa clé (aucune autre colonne), lien /automaths/serie (décision 17 cahier-de-texte)',
+		anon: true
+	},
+	'get_public_constructions()': {
+		categorie: 'non-personnel',
+		justification:
+			'constructions PUBLIÉES seules (is_public), colonnes projetées id, titre, description, niveau, groupe, rang, dates ; écrites par le prof seul, sans auteur (chantier constructions-publiques)',
+		anon: true
+	},
+	'get_public_construction(p_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'UNE construction PUBLIÉE par sa clé (brouillon → 0 ligne), colonnes projetées id, titre, description, dsl_script, dates ; sans auteur (chantier constructions-publiques)',
 		anon: true
 	},
 	'exercise_has_valid_share_token(exercise_uuid uuid)': {

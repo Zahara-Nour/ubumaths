@@ -1,0 +1,194 @@
+{
+	"id": "6b44a2fe-11ae-4cc6-8c81-1276cdbed516",
+	"rangement": {
+		"noeud": "Fonctions > Fonction cube > x³ = k, x³ < k",
+		"point": "2-472"
+	},
+	"title": "Cours : la fonction cube, vrai ou faux",
+	"description": "Vrai ou faux : (−2)³ = 8, croissante sur ℝ, x³ = −8 sans solution, x³ = 27 à deux solutions, a < b ⇒ a³ < b³",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $(-2)^3=8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-2)^3=(-2)\\times(-2)\\times(-2)=4\\times(-2)=\\textcolor{{{color:primary.0}}}{-8}$ : le cube d'un nombre négatif est négatif.",
+					"Le piège : raisonner comme pour le carré ; $x^3$ garde le signe de $x$."
+				]
+			},
+			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
+		},
+		{
+			"statement": "Vrai ou faux : la fonction cube est croissante sur $\\mathbb{R}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sa courbe monte sur tout $\\mathbb{R}$ : par exemple $-2<1$ et $\\textcolor{{{color:primary.0}}}{(-2)^3=-8<1^3=1}$."
+				]
+			},
+			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $x^3=-8$ n'a pas de solution.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-2)^3=-8$ : l'équation a pour solution $\\textcolor{{{color:primary.0}}}{-2}$.",
+					"Le piège : confondre avec $x^2=-8$, sans solution. Un cube peut être négatif : $x^3=k$ a une solution pour tout réel $k$."
+				]
+			},
+			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $x^3=27$ a deux solutions, $-3$ et $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-3)^3=-27$, pas $27$ : la seule solution est $\\textcolor{{{color:primary.0}}}{3}$.",
+					"Le piège : raisonner comme pour $x^2=9$ ; la fonction cube est croissante sur $\\mathbb{R}$, elle ne prend chaque valeur qu'une fois."
+				]
+			},
+			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $a<b$, alors $a^3<b^3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction cube est croissante sur $\\mathbb{R}$ : elle conserve l'ordre, même pour des nombres négatifs. Par exemple $-3<-2$ et $\\textcolor{{{color:primary.0}}}{-27<-8}$."
+				]
+			},
+			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { PedagogicalSimplifyRenderer } from '../renderer';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import type { PedagogicalSimplifyStep } from '../types';
 
 function fakeStep(overrides: Partial<PedagogicalSimplifyStep>): PedagogicalSimplifyStep {
@@ -193,8 +193,8 @@ describe('renderer — renderAll', () => {
 describe('renderer — end-to-end with pipeline', () => {
 	it('(x+1)(x-1) at college : l’étape expand de developper (normalize-usages)', () => {
 		const node = parseLatex('(x+1)(x-1)');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'developper',
+		const { steps } = rewrite(node, {
+			toward: 'expanded',
 			schoolLevel: 'college'
 		});
 		const rendered = renderer.renderAll(steps, {
@@ -206,8 +206,8 @@ describe('renderer — end-to-end with pipeline', () => {
 
 	it('every rendered step has id, rule, title, expressionLatex, schoolLevel', () => {
 		const node = parseLatex('(x+1)(x-1)');
-		const { steps } = generatePedagogicalSimplifySteps(node, {
-			intent: 'developper',
+		const { steps } = rewrite(node, {
+			toward: 'expanded',
 			schoolLevel: 'lycee'
 		});
 		const rendered = renderer.renderAll(steps, {

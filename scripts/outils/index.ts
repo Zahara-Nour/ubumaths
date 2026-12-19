@@ -6,7 +6,10 @@
  *   pnpm outils lancer [<lot>…] [--essai]
  *   pnpm outils reserver <lot> [--essai]
  *
- * Les lots et leurs règles : docs/wip/outils-lots.md. La réservation est un
+ * Les lots et leurs règles : docs/wip/outils-lots.md. Un outil du § 1 « À
+ * faire » de docs/wip/outils-manquants.md qu'aucun lot ne cite est signalé par
+ * `pnpm outils`, et rangé par `lancer` et `reserver` dans un lot neuf (nommé
+ * par son numéro, en bas du tableau), dans le commit de la réservation. La réservation est un
  * commit de ce seul fichier sur `main`, poussé avant tout travail (comme
  * /prendre-lot pour les écarts). `lancer` crée ensuite, pour chaque lot pris,
  * le worktree `../ubumaths-wt-outil-<lot>` (branche `feat/outil-<lot>`) et une
@@ -40,16 +43,21 @@ import {
 	choisir,
 	commandeDeSession,
 	lireLots,
+	lireOutilsAFaire,
 	messageDeCommit,
+	outilsSansLot,
 	parseArgs,
+	rangerOutils,
 	reserver,
 	sujet,
-	type Lot
+	type Lot,
+	type OutilAFaire
 } from './logique';
 
 // Constantes
 
 const FICHIER = 'docs/wip/outils-lots.md';
+const FICHIER_OUTILS = 'docs/wip/outils-manquants.md';
 const SESSION_TMUX = process.env.OUTILS_TMUX ?? 'main';
 const ESSAIS_DE_PUSH = 3;
 
@@ -62,32 +70,39 @@ function afficherLots(lots: Lot[]): void {
 	}
 }
 
+function sansLot(principal: string, lots: Lot[]): OutilAFaire[] {
+	return outilsSansLot(lireOutilsAFaire(lireSurOrigine(principal, FICHIER_OUTILS)), lots);
+}
+
 /**
- * Choisit et réserve. Rien n'est écrit tant que le push n'a pas réussi : un
+ * Range les outils sans lot, puis choisit et réserve. Rien n'est écrit tant que le push n'a pas réussi : un
  * échec laisse au plus un objet git orphelin, jamais un fichier modifié ni un
  * commit local à pousser.
  */
 function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
 		recupererMain(principal);
-		const texte = lireSurOrigine(principal, FICHIER);
+		const lu = lireSurOrigine(principal, FICHIER);
+		const ranges = sansLot(principal, lireLots(lu));
+		const texte = rangerOutils(lu, ranges, aujourdhui());
+		for (const o of ranges) console.log(`Outil ${o.numero} sans lot : lot neuf « ${o.numero} ».`);
 		const { pris, refus } = choisir(lireLots(texte), noms);
 		for (const r of refus) console.log(`- ${r.nom} : ${r.raison}`);
-		if (pris.length === 0) {
-			console.log('Aucun lot à prendre.');
-			return [];
-		}
-		console.log(`Lots pris : ${pris.map((l) => l.nom).join(', ')}`);
-		if (essai) return pris;
+		if (pris.length === 0) console.log('Aucun lot à prendre.');
+		else console.log(`Lots pris : ${pris.map((l) => l.nom).join(', ')}`);
+		if (essai || (pris.length === 0 && ranges.length === 0)) return pris;
 
 		const commit = commitSurOrigine(
 			principal,
 			FICHIER,
-			reserver(texte, pris, aujourdhui()),
-			messageDeCommit(pris)
+			// Rangement seul : la ligne `status:` n'est réécrite que par une réservation
+			pris.length > 0 ? reserver(texte, pris, aujourdhui()) : texte,
+			messageDeCommit(pris, ranges)
 		);
 		if (pousserSurMain(principal, commit) === 'poussee') {
-			console.log('Réservation poussée sur main.');
+			console.log(
+				pris.length > 0 ? 'Réservation poussée sur main.' : 'Lots neufs poussés sur main.'
+			);
 			return pris;
 		}
 		console.log('main a bougé pendant la réservation : relecture.');
@@ -124,7 +139,15 @@ function main(): void {
 	const principal = process.env.OUTILS_DEPOT ?? depotPrincipal();
 	if (commande.action === 'liste') {
 		recupererMain(principal);
-		afficherLots(lireLots(lireSurOrigine(principal, FICHIER)));
+		const lots = lireLots(lireSurOrigine(principal, FICHIER));
+		afficherLots(lots);
+		const ranges = sansLot(principal, lots);
+		if (ranges.length > 0) {
+			console.log(
+				`\nÀ ranger (outils « à faire » sans lot) : ${ranges.map((o) => o.numero).join(', ')} ` +
+					'— `pnpm outils lancer` leur crée un lot chacun.'
+			);
+		}
 		return;
 	}
 	if (commande.action === 'reserver') {

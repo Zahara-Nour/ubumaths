@@ -155,6 +155,11 @@ describe('le catalogue des commandes', () => {
 					command.name === 'test' &&
 					result.kind === 'commande' &&
 					/^Test d.+\nH₀ : .+\n[\s\S]*p-valeur : /.test(result.output);
+				// `.confiance` (lois-post-bac, L2g) : la réponse EST le texte de l'intervalle
+				const confided =
+					command.name === 'confidence' &&
+					result.kind === 'commande' &&
+					/^Intervalle de confiance de [pμ] au niveau .+\n[\s\S]*\n\[.+ ; .+\]/.test(result.output);
 				// `.tabuler` écrit dans la grille (tableur, lot 3) : la réponse est le tableau
 				const tabulated = staged && command.name === 'tabulate' && atelier.cell(1, 1) !== '';
 				// `.valeurs`, `.fonctions` : la liste des cartes, en phrases (`listing.ts`, PR C9b)
@@ -167,7 +172,14 @@ describe('le catalogue des commandes', () => {
 						commande: command.french,
 						kind: result.kind,
 						repond:
-							latex !== undefined || created || drawn || answered || tested || tabulated || listed
+							latex !== undefined ||
+							created ||
+							drawn ||
+							answered ||
+							tested ||
+							confided ||
+							tabulated ||
+							listed
 					},
 					`l'exemple de « .${command.french} » ne montre pas ce qu'elle fait`
 				).toMatchObject({ kind: 'commande', repond: true });

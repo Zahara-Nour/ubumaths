@@ -1,0 +1,233 @@
+{
+	"id": "325e984a-44e9-4f5d-866b-162f07877b83",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TCOMP-248"
+	},
+	"title": "Méthode : quel type d'équation différentielle, quelle démarche ?",
+	"description": "Choisir la démarche : y′ = 3x² + 1 → primitive ; y′ = −0,5y → C e^(−0,5x) ; y′ = 2y − 4 → solution constante puis générale ; y′ + 3y = 6 → isoler y′ d'abord",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle $y'=3x^2+1$.\n\nSans calculer, quelle démarche suit-on pour trouver ses solutions ?\n\n```choix\n- chercher une primitive du second membre\n- écrire directement les solutions $x\\mapsto Ce^{ax}$\n- chercher la solution constante, puis écrire les solutions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$\n- isoler d'abord $y'$ pour se ramener à $y'=ay+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ n'apparaît pas : l'équation est $y'=f(x)$, ses solutions sont les primitives de $x\\mapsto3x^2+1$, les $x\\mapsto x^3+x+C$.",
+					"Le piège : y voir $y'=ay+b$. Il n'y a pas de $y$ dans le second membre."
+				]
+			},
+			"hint": "Regarde où est $y$ : à droite, absent, ou à gauche avec $y'$ ?"
+		},
+		{
+			"statement": "On considère l'équation différentielle $y'=-0{,}5y$.\n\nSans calculer, quelle démarche suit-on pour trouver ses solutions ?\n\n```choix\n- écrire directement les solutions $x\\mapsto Ce^{ax}$\n- chercher une primitive du second membre\n- chercher la solution constante, puis écrire les solutions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$\n- isoler d'abord $y'$ pour se ramener à $y'=ay+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est $y'=ay$ avec $a=-0{,}5$ : les solutions sont les $x\\mapsto Ce^{-0{,}5x}$.",
+					"Pas de terme constant : il n'y a pas de solution constante à chercher (elle vaut $0$)."
+				]
+			},
+			"hint": "Regarde où est $y$ : à droite, absent, ou à gauche avec $y'$ ?"
+		},
+		{
+			"statement": "On considère l'équation différentielle $y'=2y-4$.\n\nSans calculer, quelle démarche suit-on pour trouver ses solutions ?\n\n```choix\n- chercher la solution constante, puis écrire les solutions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$\n- écrire directement les solutions $x\\mapsto Ce^{ax}$\n- chercher une primitive du second membre\n- isoler d'abord $y'$ pour se ramener à $y'=ay+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est $y'=ay+b$ avec $a=2$, $b=-4$ : solution constante $2$, puis les solutions $x\\mapsto Ce^{2x}+2$.",
+					"Le piège : écrire $Ce^{2x}$ en oubliant le terme constant $-4$."
+				]
+			},
+			"hint": "Regarde où est $y$ : à droite, absent, ou à gauche avec $y'$ ?"
+		},
+		{
+			"statement": "On considère l'équation différentielle $y'+3y=6$.\n\nSans calculer, quelle démarche suit-on pour trouver ses solutions ?\n\n```choix\n- isoler d'abord $y'$ pour se ramener à $y'=ay+b$\n- chercher la solution constante, puis écrire les solutions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$\n- écrire directement les solutions $x\\mapsto Ce^{ax}$\n- chercher une primitive du second membre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y$ est à gauche avec $y'$ : on écrit $y'=-3y+6$, donc $a=-3$ et $b=6$, puis on résout.",
+					"Le piège : lire directement $a=3$ dans $y'+3y=6$."
+				]
+			},
+			"hint": "Regarde où est $y$ : à droite, absent, ou à gauche avec $y'$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "primitive",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C e^(ax)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : solution constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isoler y′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C e^(ax)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : solution constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isoler y′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "solution constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C e^(ax)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isoler y′",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "isoler y′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : solution constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C e^(ax)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

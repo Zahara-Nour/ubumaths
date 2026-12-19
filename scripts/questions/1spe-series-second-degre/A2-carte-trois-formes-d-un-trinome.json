@@ -1,0 +1,33 @@
+{
+	"id": "8b6ea8d6-e484-4c3b-a130-fb6b74ce2aef",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-254"
+	},
+	"title": "Carte : les trois formes d'une fonction du second degré",
+	"description": "Carte : formes développée, canonique, factorisée et ce qu'on lit sur chacune.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les trois formes d'une fonction polynôme du second degré ? Ce qu'on lit sur chacune ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Développée : $f(x)=ax^2+bx+c$ ; on y lit $a$ et $f(0)=c$.",
+					"Canonique : $f(x)=a(x-\\alpha)^2+\\beta$, avec $\\alpha=-\\dfrac{b}{2a}$ et $\\beta=f(\\alpha)$ ; on y lit le sommet $S(\\alpha\\,;\\beta)$ de la parabole.",
+					"Factorisée (quand $f$ a des racines) : $f(x)=a(x-x_1)(x-x_2)$ ; on y lit les racines $x_1$ et $x_2$, et le signe de $f(x)$."
+				]
+			},
+			"hint": "Trois formes, trois lectures : $f(0)$, le sommet, les racines."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	}
+}

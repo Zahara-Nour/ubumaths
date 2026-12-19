@@ -1,0 +1,126 @@
+{
+	"id": "5f575123-1b0a-45e7-b97d-08880daa6353",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Cours : somme de deux vecteurs et translations, vrai ou faux",
+	"description": "Vrai ou faux : deux translations = une seule (vrai) ; longueur de u + v = somme des longueurs (faux) ; u + v = v + u (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Appliquer deux translations à la suite revient à appliquer une seule translation.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La translation de vecteur $\\vec{u}$, puis celle de vecteur $\\vec{v}$, revient à la translation de vecteur $\\vec{u} + \\vec{v}$.",
+					"C'est ainsi qu'on définit la somme de deux vecteurs."
+				]
+			},
+			"hint": "Faire glisser de $\\vec{u}$, puis de $\\vec{v}$, revient à faire glisser de $\\vec{u} + \\vec{v}$."
+		},
+		{
+			"statement": "La longueur du vecteur $\\vec{u} + \\vec{v}$ est toujours la somme des longueurs de $\\vec{u}$ et de $\\vec{v}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $\\vec{u}$ fait $3$ carreaux vers la droite et $\\vec{v}$ $4$ vers le haut, $\\vec{u} + \\vec{v}$ mesure $5$ carreaux (Pythagore), pas $7$.",
+					"Les longueurs ne s'ajoutent que si les deux vecteurs ont même direction et même sens."
+				]
+			},
+			"hint": "Faire glisser de $\\vec{u}$, puis de $\\vec{v}$, revient à faire glisser de $\\vec{u} + \\vec{v}$."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$, $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Glisser de $\\vec{u}$ puis de $\\vec{v}$, ou de $\\vec{v}$ puis de $\\vec{u}$, mène au même point : ce sont les deux chemins d'un parallélogramme.",
+					"L'ordre des termes d'une somme de vecteurs ne compte pas."
+				]
+			},
+			"hint": "Faire glisser de $\\vec{u}$, puis de $\\vec{v}$, revient à faire glisser de $\\vec{u} + \\vec{v}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

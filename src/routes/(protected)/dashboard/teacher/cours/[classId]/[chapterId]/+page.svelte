@@ -26,7 +26,7 @@
 	 * copie ce contenu dans le chapitre, après confirmation.
 	 */
 
-	import { applyAction, enhance } from '$app/forms';
+	import { applyAction, enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { navigating } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -87,7 +87,8 @@
 			checklistItems: checklistCount,
 			exercises: exerciseCount,
 			worksheets: worksheetCount,
-			series: data.chapterSeries.length
+			series: data.chapterSeries.length,
+			blockly: data.chapterBlockly.length
 		})
 	);
 
@@ -253,6 +254,7 @@
 			checklistItems={data.checklistItems}
 			worksheets={data.worksheets}
 			chapterSeries={data.chapterSeries}
+			chapterBlockly={data.chapterBlockly}
 			exerciseDetails={data.exerciseDetails}
 			distributedWorksheetIds={data.distributedWorksheetIds}
 			onAdd={(kind, sectionId) => addDialogs?.ouvrirAjout(kind, sectionId)}
@@ -382,6 +384,8 @@
 	takenExerciseIds={data.exercises.map((e) => e.exerciseId)}
 	takenWorksheetIds={data.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.chapterSeries.map((cs) => cs.seriesId)}
+	availableBlockly={data.availableBlockly}
+	takenBlocklyIds={data.chapterBlockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
 
