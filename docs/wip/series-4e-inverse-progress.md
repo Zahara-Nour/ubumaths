@@ -229,3 +229,6 @@ inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cas
   questions + 4 cartes) ; essai local (modèle « Diviser par une fraction 4e (essai) », chapitre dans « 6B West Bay ») :
   14 enregistrées, rattachées, publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de
   partie), 0 erreur de console.
+- 2026-12-19 : 12/12 publiés par David (`publier-lot --publier`, statut relu). Simulation contre la prod : 14 prêtes,
+  0 refus. `--publier` par David : 14 enregistrées, 14 rattachées, 0 chapitre lié. Vérifié en prod : 14
+  rattachements, 13 typées avec notion et partie, 1 en Préparation.

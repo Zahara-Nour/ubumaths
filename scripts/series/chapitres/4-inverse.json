@@ -6,8 +6,10 @@
 	"grade": "4",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "d6996357-6c97-4021-88ff-a0b9c7ddb7c2",
 			"title": "4e · Inverse d'un nombre · Cours",
 			"series_type": "course",
 			"notion": "inverse",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "891c6159-86c6-4acc-8ee5-432b3dec521a",
 			"title": "4e · Inverse d'un nombre · Méthodes",
 			"series_type": "methods",
 			"notion": "inverse",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "c7b61b91-b206-4ccc-8053-e687defb1d2f",
 			"title": "4e · Inverse d'un nombre · Applications",
 			"series_type": "applications",
 			"notion": "inverse",
@@ -86,6 +90,7 @@
 			]
 		},
 		{
+			"id": "8d96d8ab-2678-496f-9e16-ce20ea36aa03",
 			"title": "4e · Diviser des fractions · Cours",
 			"series_type": "course",
 			"notion": "division",
@@ -109,6 +114,7 @@
 			]
 		},
 		{
+			"id": "99edc983-2de6-46db-8d1a-96d9d74f7f1f",
 			"title": "4e · Diviser des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "division",
@@ -126,6 +132,7 @@
 			]
 		},
 		{
+			"id": "131bc9f0-4fbc-48d8-a96b-7dbfcd7cd72c",
 			"title": "4e · Diviser des fractions · Applications",
 			"series_type": "applications",
 			"notion": "division",
@@ -173,6 +180,7 @@
 			]
 		},
 		{
+			"id": "d455fe32-821e-4419-9318-68968aa92dcf",
 			"title": "4e · L'inverse et la division · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : calculs",
@@ -257,6 +265,7 @@
 			]
 		},
 		{
+			"id": "8bf3bf46-948b-44c2-bb36-ceb3d74f0cae",
 			"title": "4e · Calculs avec des fractions · Cours",
 			"series_type": "course",
 			"notion": "Fractions : calculs",
@@ -280,6 +289,7 @@
 			]
 		},
 		{
+			"id": "a313ff27-20eb-4085-88cb-d27bf2492861",
 			"title": "4e · Calculs avec des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "Fractions : calculs",
@@ -297,6 +307,7 @@
 			]
 		},
 		{
+			"id": "47dcae2d-237e-4029-8efa-8e24c2ca9c67",
 			"title": "4e · Calculs avec des fractions · Applications",
 			"series_type": "applications",
 			"notion": "Fractions : calculs",
@@ -321,6 +332,7 @@
 			]
 		},
 		{
+			"id": "662f3d30-2108-4810-b928-99f21deab6d5",
 			"title": "4e · Problèmes avec des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "Fractions : calculs",
@@ -353,6 +365,7 @@
 			]
 		},
 		{
+			"id": "9969eb12-78ec-490c-bfec-b3cea6a4bcfe",
 			"title": "4e · Problèmes avec des fractions · Problèmes",
 			"series_type": "problems",
 			"notion": "Fractions : calculs",
@@ -385,6 +398,7 @@
 			]
 		},
 		{
+			"id": "9afd13dd-a6b1-4183-b077-c405e4f7fe0a",
 			"title": "4e · Calculer et résoudre avec des fractions · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : calculs",
@@ -462,6 +476,7 @@
 			]
 		},
 		{
+			"id": "3ed25013-b759-4a21-a0a4-8b7e04fda5b6",
 			"title": "4e · Préparation · Additionner et soustraire des fractions",
 			"section": "Préparation",
 			"items": [
