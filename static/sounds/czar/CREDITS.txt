@@ -9,8 +9,8 @@ leurs auteurs, par courtoisie.
 Fichiers tirés des aperçus de Freesound, puis découpés, adoucis (fondus),
 normalisés, mis en mono et réencodés en AAC 64 kbit/s.
 
-  bouclier.m4a    « metal clink », waheegle
-                  https://freesound.org/s/738634/
+  bouclier.m4a    « shield guard », nekoninja
+                  https://freesound.org/s/370203/
   tambour.m4a     « Alfaia Hit », Sassaby
                   https://freesound.org/s/509528/
   cor.m4a         « war horn.wav », adharca

@@ -2,14 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : code, sons, tests et doc sur la branche ; relecture `code-reviewer` (Sonnet) faite,
-  aucun bloquant ; mineurs corrigés (pas de ricanement sur une page rouverte après la fin,
-  fond qui ne clignote plus au départ, `URGENT_FROM_SECONDS` dans `display.ts`, flocons finis).
-  PR ouverte, **pas mergée** : on attend l'avis de David sur les sons.
-- **Prochaine action** : remplacer les sons refusés par David (rechange ci-dessous, et
-  `SOUND_DURATIONS` du spec), puis `pnpm pr:merger <n>`.
-- **En attente de David** : écoute des 12 sons (liens `https://serveur.tail99357e.ts.net:8446/sounds/czar/<fichier>.m4a`,
-  serveur de dev du worktree sur le port 5180).
+- **État** : chantier **clos**. PR #4290 (sons validés par David le 2026-12-19, bouclier
+  remplacé par « shield guard »). Journal archivé ; le durable est dans
+  `docs/systeme/bataille-czar.md` § Ambiance sonore et effets.
+- **En attente de David** : `pnpm deploy:prod`, à sa demande, pour que les classes l'entendent.
 - **Pièges** : la fin au sablier vide arrive par `refresh()`, pas toujours par l'annonce
   `finished` ; un fichier son remplacé change `SOUND_DURATIONS` de `e2e/verifs/czar.spec.ts`
   (durées choisies distinctes d'au moins 0,08 s) ; lancer ce spec avec son chemin
@@ -21,7 +17,7 @@
 
 Demande : « comme pour le grand prix, je voudrais ajouter des effets sonores à la bataille contre
 le czar, ou autres effets ». Modèle : chantier `grand-prix-son`
-([journal](../archive/grand-prix-son-progress.md)).
+([journal](grand-prix-son-progress.md)).
 
 Comme au Grand Prix : son au **tableau projeté seulement** (appareils des élèves muets), onglet
 caché = silence, « Abandonner » = silence, vrais enregistrements **CC0**, aucune voix
@@ -56,20 +52,20 @@ Réponses de David :
 
 ## Sons retenus (Freesound, CC0 vérifié sur chaque page le 2026-12-19)
 
-| Fichier        | Source                           | Découpe                        |
-| -------------- | -------------------------------- | ------------------------------ |
-| bouclier.m4a   | 738634 « metal clink »           | 0–0,6 s                        |
-| tambour.m4a    | 509528 « Alfaia Hit »            | 0–1,4 s                        |
-| cor.m4a        | 539956 « war horn »              | entier, 4,36 s                 |
-| coup.m4a       | 733887 « Sword Impact »          | 0–0,5 s                        |
-| etoile.m4a     | 333696 « Thin bell ding 1 »      | 0–1,6 s                        |
-| tonnerre.m4a   | 683421 « Short_Thunder_Mid »     | 0–6 s                          |
-| grognement.m4a | 171178 « MonsterGrowl »          | 0,05–2,64 s                    |
-| roulement.m4a  | 197763 « drum roll »             | entier, 1,71 s                 |
-| fracas.m4a     | 178202 « CrashingMetalObjects »  | 0–2,8 s                        |
-| ricanement.m4a | 646307 « Evil Laugh_1 »          | 0–2,4 s                        |
-| vent.m4a       | 117136 « Wind\_\_Artic\_\_Cold » | 2–30 s, bouclé en fondu de 2 s |
-| tambours.m4a   | 274223 « War Drum Loop »         | entier, bouclé en fondu 0,12 s |
+| Fichier        | Source                                                                        | Découpe                        |
+| -------------- | ----------------------------------------------------------------------------- | ------------------------------ |
+| bouclier.m4a   | 370203 « shield guard » (choisi par David, le 1er « metal clink » grésillait) | 0–0,8 s                        |
+| tambour.m4a    | 509528 « Alfaia Hit »                                                         | 0–1,4 s                        |
+| cor.m4a        | 539956 « war horn »                                                           | entier, 4,36 s                 |
+| coup.m4a       | 733887 « Sword Impact »                                                       | 0–0,5 s                        |
+| etoile.m4a     | 333696 « Thin bell ding 1 »                                                   | 0–1,6 s                        |
+| tonnerre.m4a   | 683421 « Short_Thunder_Mid »                                                  | 0–6 s                          |
+| grognement.m4a | 171178 « MonsterGrowl »                                                       | 0,05–2,64 s                    |
+| roulement.m4a  | 197763 « drum roll »                                                          | entier, 1,71 s                 |
+| fracas.m4a     | 178202 « CrashingMetalObjects »                                               | 0–2,8 s                        |
+| ricanement.m4a | 646307 « Evil Laugh_1 »                                                       | 0–2,4 s                        |
+| vent.m4a       | 117136 « Wind\_\_Artic\_\_Cold »                                              | 2–30 s, bouclé en fondu de 2 s |
+| tambours.m4a   | 274223 « War Drum Loop »                                                      | entier, bouclé en fondu 0,12 s |
 
 Clameur et fanfare : celles du Grand Prix. Tic-tac synthétisé. Traitement : `ffmpeg` (installé le
 2026-12-19 à la demande de David) pour décoder et encoder (AAC mono 64 kbit/s), script Python pour

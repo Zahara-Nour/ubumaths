@@ -4,7 +4,7 @@
  *
  * Fonctions pures, sans Web Audio (le lecteur est `czar-audio.ts`). Le son ne
  * vient que du tableau projeté ; les appareils des élèves restent muets. Phase 0
- * validée par David le 2026-12-19 (docs/wip/czar-son-progress.md) : modèle du
+ * validée par David le 2026-12-19 (docs/archive/czar-son-progress.md) : modèle du
  * Grand Prix, enregistrements CC0, même réglage « Son » que le Grand Prix.
  *
  * Toute une classe frappe le Czar plusieurs fois par seconde : un son par coup

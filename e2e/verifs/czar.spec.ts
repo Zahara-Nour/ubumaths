@@ -39,8 +39,8 @@ const SHOTS = resolve('.captures/verifs/czar');
 
 /** Durée (s) de chaque fichier joué (static/sounds/czar, clameur et fanfare du Grand Prix) */
 const SOUND_DURATIONS = {
-	clink: 0.6,
 	hit: 0.5,
+	clink: 0.8,
 	drum: 1.4,
 	star: 1.6,
 	roll: 1.71,

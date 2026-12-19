@@ -7,7 +7,7 @@
 	difficiles. Jamais un prénom, jamais une erreur montrée. Phase 0 de la PR 4
 	validée par David le 2026-12-13 (docs/wip/boss-progress.md). Ambiance sonore
 	(tambours, coups, tonnerre, tic-tac, fanfare ou ricanement) : czar-sounds.ts,
-	czar-audio.ts ; même réglage « Son » que le Grand Prix (docs/wip/czar-son-progress.md).
+	czar-audio.ts ; même réglage « Son » que le Grand Prix (docs/archive/czar-son-progress.md).
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
