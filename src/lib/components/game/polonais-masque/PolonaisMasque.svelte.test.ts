@@ -7,7 +7,10 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import {
+	drawGrid,
+	fractionLabel,
 	newGame,
+	parseSoloSave,
 	serializeSoloSave,
 	SOLO_STORAGE_KEY,
 	studentAsks,
@@ -127,5 +130,38 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByRole('listitem').filter({ hasText: 'le Polonais' }))
 			.toHaveTextContent(/^42/);
+	});
+
+	it('le pack des nombres est choisi d’office ; on peut prendre les fractions', async () => {
+		await render(PolonaisMasque);
+		const numbers = page.getByRole('button', { name: /Les nombres de 2 à 99/ });
+		const fractions = page.getByRole('button', { name: /Les fractions/ });
+		await expect.element(numbers).toHaveAttribute('aria-pressed', 'true');
+		await expect.element(fractions).toHaveAttribute('aria-pressed', 'false');
+		await fractions.click();
+		await expect.element(fractions).toHaveAttribute('aria-pressed', 'true');
+		await page.getByRole('button', { name: /Le Galopin/ }).click();
+		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
+		const names = cards()
+			.elements()
+			.map((el) => el.textContent?.trim() ?? '');
+		expect(names).toHaveLength(24);
+		for (const name of names) expect(name).toMatch(/^\d+\/\d+/);
+		expect(parseSoloSave(localStorage.getItem(SOLO_STORAGE_KEY))?.state.pack).toBe('fractions');
+	});
+
+	it('reprend une partie de fractions : cartes, trappe et Polonais en fractions', async () => {
+		const grid = drawGrid(() => 0.37, 'fractions');
+		let state = newGame(grid, [grid[0], grid[1]], 'fractions');
+		state = ok(trap(state, 0, grid[2]));
+		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
+		await render(PolonaisMasque);
+		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: fractionLabel(grid[2]), exact: true }))
+			.toHaveAttribute('aria-pressed', 'true');
+		await expect
+			.element(page.getByText('Ton Polonais :'))
+			.toHaveTextContent(fractionLabel(grid[0]));
 	});
 });

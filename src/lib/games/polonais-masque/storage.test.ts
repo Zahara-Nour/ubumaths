@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { fractionCard } from './fractions.ts';
 import { drawGrid, drawSecrets } from './grid.ts';
 import { ask, answer, newGame, trap, type GameState, type MoveResult } from './referee.ts';
 import { parseSoloSave, serializeSoloSave, type SoloSave } from './storage.ts';
@@ -119,13 +118,13 @@ describe('sauvegarde de la partie solo', () => {
 		expect(bad({})).not.toBeNull();
 		// question du pack des entiers dans une partie de fractions
 		expect(bad({ phase: 'answering', turn: 1, pendingQuestion: { kind: 'even' } })).toBeNull();
-		// carte hors de la liste des fractions
-		expect(bad({ grid: [...grid.slice(1), 162] })).toBeNull();
+		// carte hors de la liste des fractions, à la place d'une carte qui n'est pas un Polonais :
+		// seule la garde du pack la refuse (la grille reste cohérente avec les Polonais)
+		const replaced = grid.find((c) => !state.secrets.includes(c)) ?? -1;
+		const outside = grid.map((c) => (c === replaced ? 162 : c));
+		expect(bad({ grid: outside })).toBeNull();
+		expect(bad({ grid: outside, trap: [[{ card: 162, afterExchange: null }], []] })).toBeNull();
 		// pack inconnu
 		expect(bad({ pack: 'polyedres' })).toBeNull();
-		// une trappe hors de la liste des fractions
-		expect(
-			bad({ trap: [[{ card: fractionCard(1, 2) + 500, afterExchange: null }], []] })
-		).toBeNull();
 	});
 });

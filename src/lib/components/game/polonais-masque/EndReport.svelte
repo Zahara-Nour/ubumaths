@@ -5,13 +5,17 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 -->
 <script lang="ts">
 	import {
+		DEFAULT_PACK,
 		questionFact,
 		questionText,
 		type Exchange,
+		type PackId,
 		type WrongTrap
 	} from '#lib/games/polonais-masque/index.ts';
+	import CardFace from './CardFace.svelte';
 
 	interface Props {
+		pack?: PackId;
 		wrongTraps: readonly WrongTrap[];
 		/** Les réponses fausses de l'élève aux questions de l'ordinateur. */
 		wrongAnswers: readonly Exchange[];
@@ -19,7 +23,7 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 		mySecret: number;
 	}
 
-	let { wrongTraps, wrongAnswers, mySecret }: Props = $props();
+	let { pack = DEFAULT_PACK, wrongTraps, wrongAnswers, mySecret }: Props = $props();
 
 	function yesNo(value: boolean): string {
 		return value ? 'oui' : 'non';
@@ -39,7 +43,7 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 		<ul class="space-y-2">
 			{#each wrongTraps as wrongTrap (wrongTrap.card)}
 				<li class="rounded-md border border-destructive/40 p-3">
-					<p class="font-medium">{wrongTrap.card}</p>
+					<p class="font-medium"><CardFace {pack} card={wrongTrap.card} /></p>
 					{#if wrongTrap.exchanges.length === 0}
 						<p class="text-sm text-muted-foreground">
 							Passé à la trappe avant toute question : rien ne l'éliminait encore.
