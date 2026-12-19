@@ -179,7 +179,7 @@ describe('PolonaisMasque', () => {
 		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
 		const names = cards()
 			.elements()
-			.map((el) => el.textContent?.trim() ?? '');
+			.map((el) => el.textContent?.replace(/\s+/g, ' ').trim() ?? '');
 		expect(names).toEqual([...'ABCDEFGHIJKLMNOPQRSTUVWX'].map((l) => `Figure ${l}`));
 		expect(cards().first().element().querySelector('svg')).not.toBeNull();
 		await expect.element(page.getByText(/Il reste 24\s+figures/)).toBeVisible();

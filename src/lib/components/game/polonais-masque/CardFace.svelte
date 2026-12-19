@@ -45,7 +45,7 @@ avec sa lettre (D34), lue « Figure K ».
 			<span class="sr-only">Figure</span>
 		{:else}
 			<span class={cn('leading-none font-semibold', small ? 'text-base' : 'pl-0.5 text-sm')}
-				><span class="sr-only">{'Figure '}</span>{letter}</span
+				><span class="sr-only">Figure&nbsp;</span>{letter}</span
 			>
 		{/if}
 		<svg
