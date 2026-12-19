@@ -1,7 +1,7 @@
 """Écrit les 21 modèles neufs du chantier series-5e-relatifs-calculs (5e, « Calculer sous zéro :
 additionner et soustraire des relatifs ») dans scripts/questions/5e-series-relatifs-calculs/.
 
-Phase 0 validée par David le 2026-12-19 : docs/wip/series-5e-relatifs-calculs-progress.md, section
+Phase 0 validée par David le 2026-12-19 : docs/archive/wip/series-5e-relatifs-calculs-progress.md, section
 « Lot des modèles : phase 0 », groupes A à F (C1 à C6, M1 à M8, A1 à A5, P1, P2).
 
 Formes (comme le lot series-5e-relatifs) :

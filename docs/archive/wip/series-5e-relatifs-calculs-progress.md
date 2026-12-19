@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, #4287 mergée._
+_Mis à jour le 2026-12-19, chantier clos._
 
-- **État** : 21 modèles publiés ; 17 séries en prod, rattachées au modèle ; fichier `5-relatifs-calculs.json` avec
-  ids sur `main` (#4287) ; chapitre coché dans `cinquieme-progress.md` · **Prochaine action** : selon la réponse de
-  David, compléter la Préparation de 4e (fichier `4-relatifs.json`), puis clôture (journal archivé) · **En attente
-  de David** : Préparation de 4e « Additionner et soustraire des relatifs » (ligne 1 de « Préparations à revoir » de
-  `quatrieme-progress.md`) : y ajouter en tête les cartes C1, C3, C5 ? et la Préparation « Priorités opératoires » :
-  la carte 6342c1a4 ? · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : clos. 21 modèles publiés, 17 séries en prod (`5-relatifs-calculs.json`, #4287) ; Préparations de 4e
+  (ch. 1) complétées des cartes de 5e · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -47,7 +44,7 @@ Préparation (6e, CM2) : e5f7989a (carte), a8565b30, b586bdf8, 4b0b03b7, 7d57fb3
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-relatifs-calculs-composition.py`](questions/series-5e-relatifs-calculs-composition.py)
+Données : [`questions/series-5e-relatifs-calculs-composition.py`](../../wip/questions/series-5e-relatifs-calculs-composition.py)
 (totaux par script). Page à cocher : https://claude.ai/artifact/GVfHRUCwgphSVNZeeMvgpa (capacité `db`).
 
 | Partie                       | Groupes (rangement) · types                                                                                                                                                                                                   | Séries | À écrire |
@@ -83,7 +80,7 @@ prod : 5-018, 5-019 sur « sommes » ; 5-020 sur « différences » ; 5-021 à 5
 la notion « Relatifs : calculs »). Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non
 évaluable) et 3 vrai/faux ; **Méthodes** = choix **simple**, sans calcul, ou étapes à ranger ; Applications et
 Problèmes à saisie. Chaque variation a un coup de pouce. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
 (`Calcule.`, `Complète.`), formules dans la ligne (`$$…$$` seule ou en fin de phrase). Décimaux à une ou deux
 décimales, tirés distincts ; aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : aucun pris. Erreurs
 prévues : trois par case à saisie (moins quand une autre ne serait pas une vraie erreur d'élève, dit au modèle),
@@ -283,3 +280,11 @@ v1) : oui ? Recommandation : oui.
   `base` écrits dans le fichier du worktree (dépôt principal propre). Vérifié en prod : 17 `chapter_series` du modèle,
   17 séries distinctes, parties « Additionner et soustraire » et « Enchaîner les calculs », seule la Préparation sans
   notion ni partie (en section).
+
+## Préparations de 4e complétées (2026-12-19)
+
+- Ligne 1 de « Préparations à revoir » de `quatrieme-progress.md` : David valide (« oui ») d'ajouter en tête les
+  cartes C1, C3, C5 (« Additionner et soustraire des relatifs ») et 6342c1a4 (« Priorités opératoires », de
+  `series-5e-priorites`). `4-relatifs.json` modifié (ajouts seuls) ; simulation : 18 inchangées, 2 « à compléter ».
+- `creer-series-chapitre --publier` (David) : 2 complétées. Vérifié en prod : ordre ad0e2fb7, 681e2bdc, 8beb9169,
+  puis les 4 d'avant ; 6342c1a4 puis 8e571049. Ligne de 4e fermée. Chantier clos, journal archivé.
