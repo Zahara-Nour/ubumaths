@@ -472,6 +472,11 @@ Pièges propres à ces modèles :
 - Erreurs prévues d'un modèle publié tiré par `2..9!cd(a),cd(b)` : `!cd(x)` exclut les nombres qui ont un diviseur
   commun avec x (tirage premier avec x, `random-parser.ts`). Énumérer les tirages ainsi : un sur-ensemble (tout 2..9)
   donne des centaines de fausses collisions et des gardes inutiles (Inverse de 4e, 2026-12-19).
+- Journal sur `main` qui lie un fichier encore sur la branche du lot (`[…](questions/<sujet>.py)`) : le pre-push
+  (`check-doc-links`) refuse le push ; écrire le nom en texte (`` `questions/<sujet>.py` ``) jusqu'au merge. Étapes à
+  ranger : relever l'ordre affiché par `scripts/questions/ranger-attendus.ts` avant d'écrire leurs specs. Erreurs
+  prévues d'un modèle publié à réponse avec unité (`{{eval:(b/2)[cm]}}`) : la réponse tapée de la spec porte l'unité
+  (`3\unit{cm}`) (Triangles de 5e, 2026-12-19).
 
 ## 5. Le fichier des séries
 

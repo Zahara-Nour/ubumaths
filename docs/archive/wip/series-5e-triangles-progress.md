@@ -2,19 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : relecture validée par David, fichier des séries prêt (essai local fait)._
+_Mis à jour le 2026-12-19 : chantier clos._
 
-- **État** : relecture validée (« je valide ») ; `publier-lot` simulé (33 passent) ; fichier
-  `scripts/series/chapitres/5-triangles.json` (28 séries, 153 items) commité dans le worktree du fichier, essai
-  local fait · **Prochaine action** : après la publication, simulation de `creer-series-chapitre` contre la prod,
-  puis `--publier` par David (chemins absolus du worktree), vérification en prod, PR du fichier, finir ·
-  **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/5e-series-triangles
---publier` depuis le dépôt principal · **Pièges** : essai local = modèle `5e5e0000-…-0051`, chapitre `…-0052` ·
-  **Worktree** : `ubumaths-wt-series-5e-triangles-fichier`, branche `feat/series-5e-triangles-fichier`.
+- **État** : clos. 28 séries (27 du bloc + 1 de Préparation) écrites en prod, `scripts/series/chapitres/5-triangles.json`
+  (PR #4316) ; 33 modèles neufs publiés ; 6 publiés complétés (erreurs prévues) · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges** : le modèle de chapitre n'a aucun chapitre de classe lié (0
+  publication) : les séries arriveront dans les classes au premier lien · **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 6 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 6 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-19)
 
@@ -55,7 +52,7 @@ d006d936 v0–v6.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-triangles-composition.py`](questions/series-5e-triangles-composition.py) (totaux par
+Données : [`questions/series-5e-triangles-composition.py`](../../wip/questions/series-5e-triangles-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/SVNg6SWtQcHvkFSaZP3APG (capacité `db`).
 
 | Partie                                      | Groupes · types                                                                                                                                                                                 | Séries | À écrire |
@@ -99,7 +96,7 @@ quelconque » ; 5-105 sur « Variables et instructions » ; 5-106 sur « boucle 
 calcul ou étapes à ranger, `intent: method` ; **Démonstrations** = étapes à ranger (`signe: aucun`), choix, vrai/faux,
 `intent: proof` ; **Algorithmes** = tortue (`intent: algorithm`) ; Applications et Problèmes à saisie, avec figure
 quand elle aide. Chaque variation a un coup de pouce. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (`$\widehat{C} = ?^\circ$`, `$BM = ?$ cm`),
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou (`$\widehat{C} = ?^\circ$`, `$BM = ?$ cm`),
 `$$…$$` seulement seule ou en fin de phrase. Titres grepés en prod le 2026-12-19 : aucun pris. Erreurs prévues : trois
 par case à saisie (deux quand une troisième ne serait pas une vraie erreur d'élève, dit ci-dessous), vérifiées sur
 tous les tirages (aucune n'égale la bonne réponse ni une autre erreur de la case, garde `{{if}}` sinon) ; les choix
@@ -247,3 +244,10 @@ David) :
   bloc, Préparation 8 + 4 cartes). Essai local (modèle « Triangles 5e (essai) » `5e5e0000-…-0051`, chapitre `…-0052`
   de 6B West Bay, Préparation `…-0053` ; 33 brouillons locaux publiés en SQL) : 28 enregistrées, rattachées,
   publiées ; relance : 0 écrit ; capture prof : 0 erreur de console, parties, groupes et bilans en place.
+
+## Fin (2026-12-19)
+
+- Publication des 33 par David (33/33 relus publiés). Simulation contre la prod : 28 prêtes ; `--publier` par
+  David : 28 enregistrées, 28 rattachées, 0 publication (aucun chapitre de classe lié). Vérifié en prod : 27 séries
+  typées avec notion et partie, 1 de Préparation. PR #4316 mergée.
+- Préparations des niveaux suivants : aucune ligne de 4e ou de 3e n'attendait ce chapitre.
