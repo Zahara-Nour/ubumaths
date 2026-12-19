@@ -98,6 +98,18 @@ describe('computerMove, niveau Galopin', () => {
 	});
 });
 
+describe('computerMove, cartes qu’aucune question ne sépare', () => {
+	it('devine parmi elles au lieu de poser une question vide', () => {
+		// 91 et 991 (écart de 900, tous deux au-dessus de 90) : aucune question du pack ne les
+		// distingue ; cela n'arrive que hors de la plage 2-99
+		const s = newGame([91, 991, 50], [50, 91]);
+		for (const level of ['galopin', 'czar'] as const) {
+			const move = computerMove({ ...s, grid: [91, 991] }, 0, () => 0, level);
+			expect(move.type).toBe('guess');
+		}
+	});
+});
+
 describe('computerTraps', () => {
 	it('passe à la trappe exactement les cartes devenues impossibles', () => {
 		let s = ok(ask(newGame(GRID, [7, 42]), 0, { kind: 'even' }));

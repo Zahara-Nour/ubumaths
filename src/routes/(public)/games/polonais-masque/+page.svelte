@@ -21,7 +21,7 @@
 		</p>
 		<button
 			type="button"
-			class="text-sm text-primary underline-offset-4 hover:underline"
+			class="min-h-6 py-1 text-sm text-primary underline-offset-4 hover:underline"
 			aria-expanded={showRules}
 			aria-controls="regles"
 			onclick={() => (showRules = !showRules)}

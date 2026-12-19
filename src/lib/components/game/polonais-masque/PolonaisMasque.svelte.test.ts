@@ -60,7 +60,9 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByRole('heading', { name: /Le Czar répond/ }))
 			.toHaveTextContent(/oui/);
-		await expect.element(page.getByRole('button', { name: '3, passé à la trappe' })).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: '3', exact: true }))
+			.toHaveAttribute('aria-pressed', 'true');
 		await expect.element(page.getByText('Ton Polonais :')).toHaveTextContent('7');
 	});
 
@@ -82,12 +84,48 @@ describe('PolonaisMasque', () => {
 		);
 		render(PolonaisMasque);
 		await page.getByRole('button', { name: 'Oui', exact: true }).click();
-		const correction = page.getByText(/Tu as répondu oui, mais 7 n’est pas pair/);
+		// la phrase est à l'écran, et dans la zone lue par le lecteur d'écran
+		await expect
+			.element(page.getByRole('status'))
+			.toHaveTextContent(/Tu as répondu oui, mais 7 n’est pas pair/);
+		const correction = page.getByText(/Tu as répondu oui, mais 7 n’est pas pair/).last();
 		await expect.element(correction).toBeVisible();
 		// l'ordinateur rejoue : sa nouvelle question arrive, la correction reste sous les yeux
 		await expect
 			.element(page.getByRole('heading', { name: /Le Galopin te demande/ }), { timeout: 3000 })
 			.toBeVisible();
 		await expect.element(correction).toBeVisible();
+	});
+
+	it('l’élève peut abandonner en cours de partie : retour au choix, sauvegarde effacée', async () => {
+		render(PolonaisMasque);
+		await page.getByRole('button', { name: /Le Czar/ }).click();
+		await page.getByRole('button', { name: 'Abandonner la partie' }).click();
+		await expect
+			.element(page.getByRole('heading', { name: 'Choisis ton adversaire' }))
+			.toBeVisible();
+		expect(localStorage.getItem(SOLO_STORAGE_KEY)).toBeNull();
+	});
+
+	it('le bouton touché disparu, le focus va au titre du panneau', async () => {
+		render(PolonaisMasque);
+		await page.getByRole('button', { name: /Le Galopin/ }).click();
+		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toHaveFocus();
+	});
+
+	it('en fin de partie, la grille n’est plus que du texte, et le Polonais y est nommé', async () => {
+		// l'élève devine 42 : gagné
+		const state = {
+			...newGame(GRID, [7, 42]),
+			phase: 'finished' as const,
+			outcome: { winner: 0 as const, reason: 'found' as const }
+		};
+		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
+		render(PolonaisMasque);
+		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
+		expect(cards().elements()).toHaveLength(0);
+		await expect
+			.element(page.getByRole('listitem').filter({ hasText: 'le Polonais' }))
+			.toHaveTextContent(/^42/);
 	});
 });

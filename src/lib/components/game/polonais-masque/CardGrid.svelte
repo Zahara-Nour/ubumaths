@@ -25,10 +25,14 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 
 	const finished = $derived(revealed !== null);
 
-	function cardLabel(card: number): string {
-		if (card === revealed) return `${card}, le Polonais`;
-		if (wrong.has(card)) return `${card}, passé à la trappe trop tôt`;
-		return trapped.has(card) ? `${card}, passé à la trappe` : `${card}`;
+	const BASE =
+		'relative flex h-14 w-full items-center justify-center rounded-lg border-2 text-xl font-semibold tabular-nums';
+
+	/** Nom de la carte en fin de partie, quand la grille n'est plus que du texte. */
+	function finalLabel(card: number): string {
+		if (card === revealed) return 'le Polonais';
+		if (wrong.has(card)) return 'passé à la trappe trop tôt';
+		return trapped.has(card) ? 'passé à la trappe' : '';
 	}
 </script>
 
@@ -41,25 +45,48 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 	{#each grid as card (card)}
 		{@const isTrapped = trapped.has(card)}
 		<li>
-			<button
-				type="button"
-				class={cn(
-					'flex h-14 w-full items-center justify-center rounded-lg border-2 text-xl font-semibold tabular-nums transition-colors',
-					'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
-					isTrapped
-						? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
-						: 'border-border bg-card enabled:hover:border-primary',
-					card === revealed &&
-						'border-solid border-primary bg-primary/10 text-foreground no-underline',
-					wrong.has(card) && 'border-solid border-destructive text-destructive'
-				)}
-				aria-pressed={finished ? undefined : isTrapped}
-				aria-label={cardLabel(card)}
-				disabled={finished}
-				onclick={() => ontoggle(card)}
-			>
-				{card}
-			</button>
+			{#if finished}
+				<!-- Fin de partie : du texte, plus des boutons (rien à toucher, tout à lire) -->
+				<div
+					class={cn(
+						BASE,
+						isTrapped
+							? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
+							: 'border-border bg-card',
+						card === revealed && 'border-solid border-primary bg-primary/10 text-foreground',
+						wrong.has(card) && 'border-solid border-destructive text-foreground'
+					)}
+				>
+					{card}
+					{#if card === revealed}
+						<span class="absolute top-0.5 right-1.5 text-sm no-underline" aria-hidden="true">★</span
+						>
+					{:else if wrong.has(card)}
+						<span
+							class="absolute top-0.5 right-1.5 text-sm text-foreground no-underline"
+							aria-hidden="true">✗</span
+						>
+					{/if}
+					{#if finalLabel(card) !== ''}
+						<span class="sr-only">, {finalLabel(card)}</span>
+					{/if}
+				</div>
+			{:else}
+				<button
+					type="button"
+					class={cn(
+						BASE,
+						'transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
+						isTrapped
+							? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
+							: 'border-border bg-card hover:border-primary'
+					)}
+					aria-pressed={isTrapped}
+					onclick={() => ontoggle(card)}
+				>
+					{card}
+				</button>
+			{/if}
 		</li>
 	{/each}
 </ul>

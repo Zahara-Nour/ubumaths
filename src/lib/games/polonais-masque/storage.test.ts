@@ -56,5 +56,32 @@ describe('sauvegarde de la partie solo', () => {
 		expect(bad({ trap: [[{ card: 100, afterExchange: null }], []] })).toBeNull();
 		// partie finie sans issue
 		expect(bad({ phase: 'finished', outcome: null })).toBeNull();
+		// carte hors de la plage 2-99
+		expect(bad({ grid: [...GRID.slice(1), 100] })).toBeNull();
+		// en solo, l'ordinateur ne reste jamais en phase de trappe, ni l'élève en attente de réponse
+		expect(bad({ turn: 1 })).toBeNull();
+		expect(bad({ turn: 0, phase: 'answering', pendingQuestion: { kind: 'even' } })).toBeNull();
+		// phase de trappe sans aucun échange
+		expect(bad({ exchanges: [] })).toBeNull();
+		// « vraie » réponse fausse : 42 est un multiple de 3
+		expect(
+			bad({
+				exchanges: [
+					{ asker: 0, question: { kind: 'multiple_of', divisor: 3 }, given: true, truth: false }
+				]
+			})
+		).toBeNull();
+		// la même carte deux fois dans une trappe
+		expect(
+			bad({
+				trap: [
+					[
+						{ card: 3, afterExchange: null },
+						{ card: 3, afterExchange: null }
+					],
+					[]
+				]
+			})
+		).toBeNull();
 	});
 });

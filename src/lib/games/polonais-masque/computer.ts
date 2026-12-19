@@ -27,6 +27,11 @@ export function computerAnswer(state: GameState, me: PlayerIndex): boolean {
 	return answerQuestion(state.secrets[me], state.pendingQuestion);
 }
 
+/** Aucune question ne sépare plus les cartes possibles : en désigner une au hasard. */
+function guessAmong(possible: readonly number[], rng: () => number): ComputerMove {
+	return { type: 'guess', card: possible[Math.floor(rng() * possible.length)] };
+}
+
 export function computerMove(
 	state: GameState,
 	me: PlayerIndex,
@@ -41,6 +46,7 @@ export function computerMove(
 			const yes = possible.filter((n) => answerQuestion(n, question)).length;
 			return yes > 0 && yes < possible.length;
 		});
+		if (cutting.length === 0) return guessAmong(possible, rng);
 		return { type: 'ask', question: cutting[Math.floor(rng() * cutting.length)] };
 	}
 
@@ -57,7 +63,9 @@ export function computerMove(
 			best.push(question);
 		}
 	}
-	// Deux nombres distincts diffèrent toujours par un chiffre : best n'est jamais vide ici.
+	// Dans la plage 2-99, deux nombres distincts diffèrent toujours par un chiffre ; hors d'elle
+	// (sauvegarde retouchée), aucune question ne les sépare peut-être : on devine.
+	if (best.length === 0) return guessAmong(possible, rng);
 	return { type: 'ask', question: best[Math.floor(rng() * best.length)] };
 }
 
