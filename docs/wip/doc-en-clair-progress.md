@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot coquille-et-caches (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot serveur (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, après le lot coquille-et-caches (commit direct sur 
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1). ·
-  **Prochaine action** : restent 2 docs de `systeme/` sans « En clair » (`serveur`, `utilitaires-et-demos`), toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1). ·
+  **Prochaine action** : reste 1 doc de `systeme/` sans « En clair » (`utilitaires-et-demos`), technique
   (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot coquille-et-caches (commit direct sur 
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-serveur`, `-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1271,3 +1271,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   visite du royaume) était fausse → corrigée (`AudienceWheel`, `BranchWheel`).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot serveur — `serveur.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-serveur`, doc suivante du bloc, « go » de David.
+  « En clair » : environ 360 guichets ; contrôles de chaque demande avant le guichet (maintenance,
+  session, redirections, compte non approuvé, mot de passe provisoire, présence, élévation, espaces
+  réservés, CSRF, protections, erreurs et lenteurs) ; ordre d'un guichet ; droits de la personne
+  d'abord, clé spéciale sur liste ; tableau des plafonds ; erreurs en français ; journaux masqués ;
+  tableau des tâches planifiées en heure de Paris (hiver) ; gestes (élève et prof, admin, David
+  `maintenance:on/off`, Claude) ; décisions (T8 du 2026-11-03, IPv6 par bloc L152, plafonds fermés,
+  cron par secret, Zod en français) ; améliorations (V329, V303, L224, liste contrôlée en dev
+  seulement, Zod anglais dans le navigateur, pg_cron hors dépôt).
+- Capture : `serveur-taches-planifiees.webp` (`/dashboard/admin/cron`, admin, ordinateur), regardée.
+- Écart neuf : **V329** (page des tâches planifiées en franglais et sans accents).
+- Confronté au code par un agent Sonnet : 5 corrections reprises (compte non approuvé : aucun
+  guichet, pas seulement aucune écriture ; mot de passe provisoire : tout compte marqué, posé par le
+  prof ; résumé quotidien = la veille, classes qui avaient cours ; noms réels des pages « CRON Jobs »
+  et « Monitoring des Erreurs », sans entrée de barre ; masquage des noms par champ seulement, IP
+  masquées) et 1 message cité corrigé (« Trop de tentatives. Réessayer dans quelques minutes. »).
+  Heures, plafonds, chaîne des contrôles, ADR : exacts.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableaux, image, 0 erreur
+  de console. Revue : aucune (doc seule).
