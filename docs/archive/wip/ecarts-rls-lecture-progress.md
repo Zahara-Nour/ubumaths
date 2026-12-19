@@ -1,17 +1,11 @@
 # Lot `rls-lecture` : journal
 
-## Reprendre ici
+## Reprendre ici (lot clos le 2026-12-19)
 
-- **État** : PR #4276 mergée (2026-12-19) ; worktree et branche retirés. Migration
-  `20261219060937` **pas encore en prod**.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, quand plus aucune autre
-  migration n'attend (lister d'abord, voir Pièges) ; puis barrer T45, L205, L204 au registre,
-  « Pris par » `fait (#4276, …)`, archiver ce journal.
-- **En attente de David** : feu vert pour pousser aussi `20261219061129` (lot `cahier-2`) ou
-  attendre que sa session la migre.
-- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente ; lister par
-  `pnpm exec supabase migration list --linked 2>/dev/null | grep '^{' | jq -r '.migrations[] | select(.remote=="" or .remote==null) | .local'`.
-  Les 4 conditions de CLAUDE.md sont réunies pour `20261219060937`.
+- **État** : lot fini. PR #4276 mergée ; migration `20261219060937` en prod le 2026-12-19 (avec
+  `20261219061129` du lot `cahier-2`, sur le feu vert de David). T45, L205, L204 barrés.
+- Le correctif du badge vu par le prof (`curriculum-point-badge.ts`) part au prochain `deploy:prod`.
+- Hors lot, au registre : T48, L221.
 
 ## Constat (vérifié dans les migrations, 2026-12-19)
 
