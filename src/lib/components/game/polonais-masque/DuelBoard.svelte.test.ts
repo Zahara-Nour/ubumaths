@@ -467,7 +467,9 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 			.not.toHaveTextContent(new RegExp(`\\b${TROIS_QUARTS}\\b`));
 
 		await page.getByRole('combobox', { name: 'Choisis une question' }).click();
-		expect(page.getByRole('option', { name: /pair/i }).elements()).toHaveLength(1);
+		// Les questions des fractions seulement : « Ton nombre est-il pair ? » des entiers n'y est pas
+		const pairs = page.getByRole('option', { name: /pair/i }).elements();
+		expect(pairs.map((o) => o.textContent?.trim())).toEqual(['Son numérateur est-il pair ?']);
 		await expect
 			.element(page.getByRole('option', { name: /nombre entier/i }).first())
 			.toBeVisible();

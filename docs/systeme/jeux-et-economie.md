@@ -88,7 +88,9 @@ juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversai
 partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. Rien n'est enregistré
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
-lien à lui envoyer, valable une heure. Le camarade l'ouvre et accepte, et la partie se joue en
+lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
+fractions » sur l'invitation) ; un élève qui a déjà une invitation ouverte la retrouve, avec son
+pack. Le camarade l'ouvre et accepte, et la partie se joue en
 direct, chacun sur son écran. Chaque élève voit son Polonais, sa trappe, les questions et les
 réponses, jamais le Polonais de l'autre avant la fin. Un joueur qui ne joue pas pendant
 5 minutes perd ; la dernière minute est décomptée chez les deux. « Tes défis en cours » (3 parties
@@ -355,11 +357,16 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
   (Polonais dans la grille et distincts, questions de la liste seulement, phase cohérente) ; une
   sauvegarde illisible est ignorée et l'élève revient au choix de l'adversaire.
 - L'arbitre fait confiance à son appelant : l'API du duel borne les entrées par Zod
-  (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste des
-  35 ; le joueur n'est jamais reçu, il se déduit de la session ; trappe de 24 cartes au plus).
+  (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste d'un
+  pack ; une carte va de 0 à 161 ; le pack d'un défi est `{ pack }`, les entiers par défaut ; le
+  joueur n'est jamais reçu, il se déduit de la session ; trappe de 24 cartes au plus).
 - **Duel, le serveur** — `src/lib/server/polonais-masque/duel.ts` : créer (une invitation d'une
   heure ; l'élève qui en a déjà une la retrouve), lire, rejoindre, jouer, trappe, « Tes défis en
   cours ». Élève d'une école seulement ; consentement parental exigé pour tout ce qui écrit.
+  - Packs (lot 4c) : le pack est écrit à la création seulement (`integers_2_99` ou `fractions` en
+    base, `DB_PACKS`) ; grille, questions, trappe et devinette sont relues et vérifiées avec le
+    pack de la partie, jamais avec celui que le client envoie. La vue, l'invitation et « Tes défis
+    en cours » portent `pack` ; la page montre les fractions par `CardFace`.
   - Tout passe par le client service_role après vérification de l'identité ; la base n'accepte
     aucune écriture client. La garde de la base (école, invitation ouverte, une invitation, 3
     parties) reste la référence : le module traduit ses refus.

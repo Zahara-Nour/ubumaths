@@ -1355,7 +1355,8 @@ la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pa
 
 **Le Polonais masqué, duel par lien** (chantier `qui-est-ce`, décisions D8 et D12 à D19 du
 2026-12-19 ; migration `20261219143731`, tests `tests/integration/polonais-duel-base.test.ts`) :
-`polonais_duels` (la partie : école du créateur, grille de 24 cartes, tour, phase, question en
+`polonais_duels` (la partie : école du créateur, pack `integers_2_99` par défaut ou `fractions`
+depuis `20261219183851` (lot 4c, une carte de fractions = son rang 0 à 161), grille de 24 cartes, tour, phase, question en
 attente, échanges, issue, `version` incrémentée à chaque coup, invitation valable 1 h par
 `expires_at`, `last_move_at`) → `polonais_duel_players` (joueur 0 = le créateur, joueur 1 = celui
 qui ouvre le lien, et sa trappe) ; `polonais_duel_secrets` (le Polonais de chaque joueur) :

@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot 4c en cours._
+_Mis à jour le 2026-12-19, lot 4c fini, PR ouverte._
 
-- **État** : lots 1 à 4b mergés. Lot 4c (duel avec le pack) en cours sur `feat/qui-est-ce-duel-pack`. Rien en prod avant un `deploy:prod` de David.
-- **Prochaine action** : finir 4c (serveur et Zod faits, tests d'intégration à passer ; puis `DuelChallenge` avec le pack choisi, `DuelBoard` avec `CardFace` et les questions du pack, rendu à deux comptes, revues `code-reviewer` + `security-auditor`).
-- **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332, T51.
+- **État** : lots 1 à 4b mergés ; lot 4c (duel avec le pack) fini sur `feat/qui-est-ce-duel-pack`, PR ouverte. Après le merge : `db:migrate` (migration additive `20261219183851`, conditions remplies). Rien en prod avant un `deploy:prod` de David.
+- **Prochaine action** : merger la PR une fois la CI verte, puis `db:migrate` depuis `main`. Le lot 4 sera alors clos ; lot suivant à choisir avec David (packs à affichage propre, gidouilles D7).
+- **En attente de David** : invitation déjà ouverte avec un autre pack (voir « Lot 4c — fait ») ; « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
 - **Pièges** :
-  - la colonne `pack` existait déjà (lot 3a) : la migration 4c élargit seulement la contrainte ; en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ;
+  - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ;
   - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
-  - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
   - un `render` sans `await` est bloqué par le hook avant envoi.
 - **Worktree / branche** : `../ubumaths-wt-qui-est-ce-duel-pack`, `feat/qui-est-ce-duel-pack`.
@@ -351,9 +350,14 @@ David m'a laissé choisir le lot suivant (« choisis pour moi ») : le pack des 
 - **Revues** (`code-reviewer` ×2) : rien de bloquant. Deux assertions de `storage.test.ts` ne testaient pas la garde du pack : corrigées, rouges sans la garde. Le barré d'une fraction à la trappe, douté par la revue, est bien visible au rendu.
 - **Vu à l'écran** (iPhone, Chromium, `localhost:5179`) : choix du pack, grille, question, trappe, question de l'ordinateur, fin perdue avec le bilan ; console sans erreur.
 
-## Lot 4c — en cours (2026-12-19)
+## Lot 4c — fait (2026-12-19)
 
-- **Constat** : la colonne `pack` existe depuis le lot 3a (`default 'integers_2_99'`, contrainte à une valeur). Migration `20261219183851_polonais_duel_pack_fractions.sql` : la contrainte accepte aussi `fractions`. Ni table, ni policy, ni fonction : aucun accès nouveau (D29).
+- **Constat** : la colonne `pack` existait depuis le lot 3a (`default 'integers_2_99'`, contrainte à une valeur). Migration `20261219183851_polonais_duel_pack_fractions.sql` : la contrainte accepte aussi `fractions`. Ni table, ni policy, ni fonction : aucun accès nouveau (D29).
 - **Serveur** : `createDuel(actors, pack)` ; grille, questions, trappe et devinette relues et vérifiées avec le pack de la partie ; `pack` dans la vue, l'invitation et la liste. Route POST : corps `{ pack }` facultatif (Zod), vide = entiers.
+- **Écran** : « Défier un camarade » prend le pack de « Choisis tes cartes » ; « Cartes : Les fractions » sur l'invitation et la page d'attente ; questions du pack, Polonais, « Est-ce … ? » et fin en fractions ; le pack dans « Tes défis en cours » ; « Nouveau défi » garde le pack.
 - **Défaut trouvé par les tests** : la route bornait la clé de question à 20 caractères ; `frac_greater_than:1/2` en a 21. Borne à 30.
-- **Choix à signaler à David** : un élève qui a déjà une invitation ouverte la retrouve, avec son pack d'origine, même s'il en a choisi un autre (une invitation à la fois, D13). La page du défi affiche le pack.
+- **Défaut ancien corrigé au passage** : « · » collé au texte dans « Tes défis en cours » (Svelte rognait l'espace).
+- **Tests** : intégration 60 verts (base + serveur), 6 rouges sans la migration ; Zod, logique et composants verts.
+- **Revues** : `security-auditor` et `code-reviewer`, rien de bloquant. Repris : commentaire en double, assertion « pair » trop large.
+- **Vu à l'écran** (Chromium) : partie de fractions entière, eleve01 sur iPhone, eleve02 sur ordinateur ; liste avec le pack ; console sans erreur.
+- **À trancher par David** : Léa a une invitation ouverte en nombres et clique « Défier un camarade » après avoir choisi les fractions. Aujourd'hui, elle retrouve son invitation en nombres (une invitation à la fois, D13), et la page affiche « Cartes : Les nombres de 2 à 99 ». Autre choix possible : un message « Tu as déjà un défi ouvert, avec les nombres de 2 à 99 ». Je recommande de laisser tel quel pour l'instant.
