@@ -18,6 +18,122 @@ verifie: 2026-12-08
 > [journal archivé](../archive/wip/correction-cases-unite-progress.md)) ; unité du résultat (une
 > unité tapée, durées en h-min-s) le 2026-11-03 (chantier registre-reference).
 
+## En clair
+
+### Ce que ça fait
+
+Une **grandeur**, c'est un nombre avec son unité : 5 km, 2 h 30 min, 90 km/h, 3,5 cm². Chiphre en
+rencontre à trois endroits :
+
+- dans les **énoncés et les corrigés** que le prof écrit (« Un train roule à 90 km/h pendant
+  2 h 30 min ») ;
+- dans l'**Atelier** et la **calculatrice**, où l'élève tape lui-même des calculs avec des unités ;
+- dans les **cases à unité** des questions, où l'élève répond « 225 km ».
+
+Cette doc dit comment Chiphre lit une grandeur, calcule avec et l'écrit, de la même façon partout.
+
+**Lire.** Dans l'Atelier et la calculatrice, la règle est celle de l'écriture officielle : **un
+nombre, une espace, une unité**. `5 km` est 5 kilomètres ; `5km` collé est le produit 5 × k × m,
+avec l'aide « Pour une grandeur, écris 5 km (avec une espace). ». L'espace compte parce que dix-neuf
+unités tiennent en une lettre (m, g, t, s, h, a, L…), que l'algèbre emploie aussi. L'unité porte sur
+tout le nombre qui la précède (`10^3 m` = 1000 m, `1/2 m` = un demi-mètre), jamais sur une lettre :
+avec une valeur `m = 70`, `m g` reste de l'algèbre, pas 70 grammes. Les durées s'écrivent comme on
+les dit : `2 h 30 min`. Les énoncés du prof suivent une notation plus stricte, sans aucune ambiguïté
+(page [Notation des unités](../pratiques/notation-unites.md)).
+
+**Calculer.** Le résultat s'écrit dans une des unités **tapées**, celle qui demande le moins de
+chiffres :
+
+- `12 km + 500 m` → 12,5 km ; `1 m + 1 km` → 1001 m ;
+- `10 km / 1 h` → 10 km/h ; `7 mm × 5 cm` → 3,5 cm² ;
+- une durée où l'on a tapé au moins deux unités parmi h, min et s s'écrit en heures, minutes,
+  secondes : `2 h + 30 min` → 2 h 30 min, `3 h - 1 h 30 min` → 1 h 30 min.
+
+Chiphre ne change jamais d'unité de lui-même : une conversion se demande (`3 km en m` → 3 km =
+3000 m, ou `.convertir km` après un calcul). Les calculs sont exacts, sans arrondi caché. Ce qui n'a
+pas de sens est refusé d'une phrase : « On ne peut pas ajouter une longueur et une durée. » Dans
+l'Atelier, une valeur mal dimensionnée est en erreur dès qu'on la définit.
+
+**Écrire.** L'unité s'affiche comme l'auteur l'a écrite, accordée : « 6 semaines », « 1 an »,
+« 2,5 ans » ; jamais de « s » aux symboles (h, min, j), et « mois » ne change pas.
+
+<!-- capture: /atelier?a=0eyJ2ZXJzaW9uIjo0LCJvYmplY3RzIjpbeyJuYW1lIjoidiIsImtpbmQiOiJ2YWx1ZSIsImRlZmluaXRpb24iOiI5MFxcdW5pdHtrbS9ofSJ9LHsibmFtZSI6InQiLCJraW5kIjoidmFsdWUiLCJkZWZpbml0aW9uIjoiMlxcdW5pdHtofTMwXFx1bml0e21pbn0ifSx7Im5hbWUiOiJiIiwia2luZCI6InZhbHVlIiwiZGVmaW5pdGlvbiI6IjNcXHVuaXR7bWlufSsyXFx1bml0e2ttfSJ9XX0 format=ordi zone="aside.panneau .liste" -->
+
+![Trois valeurs dans l'Atelier : v = 90 km/h et t = 2 h 30 min, lues comme des grandeurs ; b = 3 min + 2 km, en erreur : « On ne peut pas ajouter une durée et une longueur. »](images/grandeurs-atelier.webp)
+
+**Corriger une case à unité.** La réponse de l'élève est juste si elle vaut l'attendu, dans
+n'importe quelle unité de la même grandeur : pour 1,5 km, « 1500 m » est juste, sauf si le prof a
+**imposé l'unité**. L'élève n'a pas besoin de l'espace (`5km` comme `5 km`) ; il peut écrire un
+calcul (`2 × 3 m`), mais un calcul non effectué est à améliorer. La comparaison est exacte :
+0,333333 m n'est pas un tiers de mètre.
+
+- Une durée se répond comme on veut : pour 2 h 58 min, « 2 h 58 min » ou « 178 min ».
+- Jours, semaines, mois, années : « 3 ans et 5 mois », « 2 Jours 5 Heures » sont lus sans
+  remarque ; « 1 j 29 h » est à améliorer (« Écris plutôt 2 j 5 h. ») ; « 1 mois 3 j » est refusé :
+  un mois n'a pas toujours le même nombre de jours.
+- Quand la case juge les zéros en trop, « 3,70 m » est à améliorer, mais une somme en euros écrite
+  avec ses centimes (« 3,70 € ») est juste.
+- Une réponse fausse ne reçoit un message sur l'unité que si l'unité est en cause : « N’oublie pas
+  l’unité. », « Cette unité ne mesure pas la bonne grandeur. ». Une valeur fausse reçoit le message
+  général de la case.
+
+### Comment s'en servir
+
+**Le prof** :
+
+1. Dans un énoncé, écrire la grandeur dans la notation des unités (`~5[km]~`) : elle s'affiche
+   « 5 km », à l'écran comme dans le PDF.
+2. Dans l'éditeur d'un modèle de question, cocher **« Unité requise »** : la case attend une
+   grandeur et accepte d'office toutes les unités de la bonne grandeur. Pour exiger une unité, la
+   remplir dans **« Unité imposée »** (par exemple `m`) : l'attendu est alors réécrit dans cette
+   unité.
+3. Rien à régler pour les durées, les euros ou les majuscules : la correction s'en charge.
+
+**L'élève** :
+
+- Dans l'Atelier ou la calculatrice : taper `90 km/h * 2 h 30 min`, `3 km en m`, ou un calcul puis
+  `.convertir m`. Pour un produit voulu, coller les lettres (`5m`).
+- Dans une question : répondre avec l'unité ; le clavier propose les touches d'unité utiles à la
+  question.
+
+**L'admin** : rien de propre aux grandeurs.
+
+### Les décisions et pourquoi
+
+- **Un seul circuit : lire, calculer, écrire** (ADR 0026, 2026-10-11). Jusqu'en octobre 2026, trois
+  lecteurs, trois calculateurs et quatre écritures des grandeurs coexistaient ; chaque correction
+  n'en réparait qu'un. Le symptôme : `10 km / 1 h` répondait « 10 m/s », la valeur juste et
+  l'unité fausse. Désormais, une seule pièce par étape.
+- **C'est l'espace qui fait l'unité** (2026-10-11), comme la règle typographique officielle.
+  Écarté : « la lecture qui a un sens l'emporte », qui aurait lu `2a + 3a` comme 5 ares sans rien
+  dire ; et « crochets seulement », sans ambiguïté mais pas naturel.
+- **Des nombres seulement devant une unité** (2026-10-18). David : « l'utilisation des unités est
+  censée se faire uniquement avec des grandeurs numériques ».
+- **L'unité tapée, pas l'unité « scolaire »** (2026-11-02, cas validés un à un le 2026-11-03) :
+  l'élève retrouve l'unité qu'il a tapée ; Chiphre ne transforme pas 1500 m en 1,5 km sans qu'on
+  le demande.
+- **Une durée collée à × ou ÷ est refusée** : `2 * 1 h 30 min` pourrait vouloir dire 3 h ou
+  2 h 30 min ; la phrase de refus propose les deux écritures.
+- **Unité imposée : l'attendu est réécrit** (2026-11-03), sinon la règle de l'unité tapée rendait
+  la bonne réponse impossible.
+- **Mois et jours ne se mêlent pas ; majuscules et « et » acceptés** (2026-11-30).
+- **Correction exacte, sans valeurs approchées** (chantier de la correction des cases à unité, clos
+  le 2026-10-21). Un garde-fou fige le verdict d'environ 1 700 réponses types sur les 25 modèles
+  publiés à case à unité.
+- **Les messages d'unité ont été validés par David** : on ne les reformule pas sans lui.
+
+### Ce qu'on pourrait améliorer
+
+- Dans l'Atelier, l'action **« Convertir »** d'une valeur à unité reste grisée (« Cette action
+  arrive dans un prochain lot. »), alors que la commande `.convertir` marche.
+- La correction des cases à unité reste un **calculateur à part**, rapproché du calcul de l'Atelier
+  mais distinct. Une tolérance ou un arrondi demandés s'y jugent encore en valeurs approchées (aucun
+  modèle publié n'en demandait en octobre 2026).
+- Un calcul à deux unités dans une case à unité imposée (`3 h + 30 min`, minutes imposées) reçoit le
+  message d'unité imposée au lieu d'être jugé.
+- Le garde-fou de la correction repose sur les vraies questions, pas sur de vraies réponses :
+  Chiphre ne garde pas les réponses d'entraînement des élèves.
+
 ## Pourquoi un contrat
 
 Jusqu'en octobre 2026, il y avait trois lecteurs, trois calculateurs et quatre écritures des
