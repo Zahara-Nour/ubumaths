@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V324 · L224 · M80 · C71 · D59 · T48 · E119
+Derniers numéros : V326 · L224 · M80 · C71 · D59 · T48 · E119
 
 ## Écarts
 
@@ -732,3 +732,5 @@ Derniers numéros : V324 · L224 · M80 · C71 · D59 · T48 · E119
 - L222 · bug latent · exercices · Recherche de la banque d'exercices (?search=…) : 500, « column exercises.to_tsvector does not exist ». textSearch sur une expression (src/lib/server/exercises.ts, getExercises et getTeacherExercises), refusée par PostgREST depuis la création de la recherche. Relevé dans le lot exercices-2 (#4278). · preuve : à la main · à faire
 - L223 · bug latent · exercices · Un élève peut écrire n'importe quel assignment_id sur sa propre ligne exercise_completions par PostgREST (policy « Students can update their own completions » ne contrôle que student_id) : il gonfle les totaux d'une affectation public, encore comptée par assignment_id (get_assignment_completion_stats). Intégrité des statistiques seulement, aucune lecture. Relevé par security-auditor sur #4278. · preuve : à la main · à faire
 - L224 · bug latent · sécurité · plafonds par adresse : un attaquant qui dispose d'un /56 ou d'un /48 IPv6 (tunnel gratuit) tourne encore sur 256 à 65 536 compteurs /64 (inscription, lien d'inscription d'une classe, aspersion de connexions) ; parade proposée par l'audit de L152 : un second compteur par /48 au seuil plus large dans les check…ByIP de rateLimiter.ts · preuve : à la main · à faire
+- V325 · bug visible · registre (.taylor) · « .taylor e^x ordre 3 en 1 » répond en décimales (2,718281828 + 2,718281828(x−1) + 1,359140914(x−1)² + …) au lieu de e + e(x−1) + e/2 (x−1)² + e/6 (x−1)³, dans l'Atelier (réglage exact) comme dans pnpm math ; en 0 les coefficients restent exacts (1 + x + 1/2 x²). Vu au lot atelier-syntaxe de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
+- V326 · bug visible · pnpm math · pnpm math ne rend pas la réponse de l'Atelier pour .taylor et .intégrer : « Taylor series of e^x at x=0 (Maclaurin), order 2: » puis « 1+x+{1/2}x^2 », « Primitive: {1/3}x^3 », « ∫ x^2 dx = {1/3}x^3 + C » (anglais, accolades brutes), alors que l'Atelier écrit la formule seule et que pnpm-math.md promet la même réponse mot pour mot. Vu au lot atelier-syntaxe de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
