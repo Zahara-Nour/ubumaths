@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
+import { playedSounds, spyOnSounds } from './helpers/sons-czar';
 
 /**
  * Bataille contre le Czar — une bataille entière, à l'écran (PR 5, chantier boss)
@@ -37,31 +38,6 @@ const PHONE = { width: 390, height: 844 };
 const BOARD = { width: 1440, height: 900 };
 const SHOTS = resolve('.captures/verifs/czar');
 
-/** Durée (s) de chaque fichier joué (static/sounds/czar, clameur et fanfare du Grand Prix) */
-const SOUND_DURATIONS = {
-	hit: 0.5,
-	clink: 0.8,
-	drum: 1.4,
-	star: 1.6,
-	roll: 1.71,
-	laugh: 2.4,
-	growl: 2.59,
-	fall: 2.8,
-	horn: 4.36,
-	thunder: 6,
-	drums: 7.27,
-	fanfare: 8.4,
-	roar: 9.9,
-	wind: 26
-};
-
-// Types
-interface PlayedSound {
-	kind: 'osc' | 'buffer';
-	duration: number;
-	loop: boolean;
-}
-
 // Variables
 /** Contextes ouverts par le test en cours, fermés dans son `finally` (pages abonnées au temps réel) */
 const contexts: BrowserContext[] = [];
@@ -70,35 +46,6 @@ test.describe.configure({ mode: 'serial' });
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
 
 // Functions
-/** Relève chaque son joué par la page (oscillateur ou fichier), dans `window.__playedSounds` */
-function spyOnSounds(): void {
-	const played: PlayedSound[] = [];
-	(window as unknown as { __playedSounds: PlayedSound[] }).__playedSounds = played;
-	const bufferStart = AudioBufferSourceNode.prototype.start;
-	AudioBufferSourceNode.prototype.start = function (...args: Parameters<typeof bufferStart>) {
-		played.push({ kind: 'buffer', duration: this.buffer?.duration ?? 0, loop: this.loop });
-		return bufferStart.apply(this, args);
-	};
-	const oscillatorStart = OscillatorNode.prototype.start;
-	OscillatorNode.prototype.start = function (...args: Parameters<typeof oscillatorStart>) {
-		played.push({ kind: 'osc', duration: 0, loop: false });
-		return oscillatorStart.apply(this, args);
-	};
-}
-
-async function playedSounds(page: Page): Promise<string[]> {
-	const played = await page.evaluate(
-		() => (window as unknown as { __playedSounds?: PlayedSound[] }).__playedSounds ?? []
-	);
-	return played.map((p) => {
-		if (p.kind === 'osc') return 'tick';
-		const name = Object.entries(SOUND_DURATIONS).find(
-			([, seconds]) => Math.abs(seconds - p.duration) < 0.04
-		)?.[0];
-		return `${name ?? `?${p.duration.toFixed(2)}`}${p.loop ? ' (boucle)' : ''}`;
-	});
-}
-
 async function shoot(page: Page, name: string): Promise<void> {
 	mkdirSync(SHOTS, { recursive: true });
 	await page.screenshot({ path: join(SHOTS, `${name}.png`) });

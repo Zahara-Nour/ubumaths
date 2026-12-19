@@ -5,8 +5,10 @@ Défaite : jamais un écran d'échec, ce qui manquait (« Il ne restait que 14 P
 sur 130 ! ») ; le Czar lève son sablier vide (ADR 0056, point 5). Puis le retour
 sur les questions difficiles, ou une nouvelle bataille. Victoire : le Czar
 bascule et tombe, des flocons dorés tombent (rien si moins d'animations demandées).
+La démonstration (`/dev/czar-demo`) remplace les boutons par les siens (`actions`).
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { clockLabel, CZAR_LINES, hpFraction } from '#lib/czar/display.ts';
 	import type { CzarResult } from '#lib/czar/rules.ts';
@@ -22,6 +24,8 @@ bascule et tombe, des flocons dorés tombent (rien si moins d'animations demand�
 		newBattleHref: string;
 		onHardest: () => void;
 		onAllQuestions: () => void;
+		/** Boutons à la place du retour sur les questions (démonstration, sans questions) */
+		actions?: Snippet;
 	}
 
 	let {
@@ -32,7 +36,8 @@ bascule et tombe, des flocons dorés tombent (rien si moins d'animations demand�
 		fighterCount,
 		newBattleHref,
 		onHardest,
-		onAllQuestions
+		onAllQuestions,
+		actions
 	}: Props = $props();
 
 	const victory = $derived(result === 'victory');
@@ -91,15 +96,23 @@ bascule et tombe, des flocons dorés tombent (rien si moins d'animations demand�
 			« {victory ? CZAR_LINES.victory : CZAR_LINES.defeat} »
 		</blockquote>
 		<div class="flex flex-wrap gap-2 pt-2">
-			<Button size="lg" class="cz-button-red" onclick={onHardest}>
-				Revenir sur les questions difficiles
-			</Button>
-			<Button size="lg" class="bg-white text-slate-900 hover:bg-white/90" onclick={onAllQuestions}>
-				Toutes les questions
-			</Button>
-			<Button size="lg" class="bg-white text-slate-900 hover:bg-white/90" href={newBattleHref}>
-				Nouvelle bataille
-			</Button>
+			{#if actions}
+				{@render actions()}
+			{:else}
+				<Button size="lg" class="cz-button-red" onclick={onHardest}>
+					Revenir sur les questions difficiles
+				</Button>
+				<Button
+					size="lg"
+					class="bg-white text-slate-900 hover:bg-white/90"
+					onclick={onAllQuestions}
+				>
+					Toutes les questions
+				</Button>
+				<Button size="lg" class="bg-white text-slate-900 hover:bg-white/90" href={newBattleHref}>
+					Nouvelle bataille
+				</Button>
+			{/if}
 		</div>
 	</div>
 </div>

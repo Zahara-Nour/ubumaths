@@ -7,6 +7,9 @@ couvre:
   - supabase/migrations/20261213172204_czar_effacement_nocturne.sql
   - tests/integration/czar-effacement.test.ts
   - e2e/verifs/czar.spec.ts
+  - e2e/verifs/czar-demo.spec.ts
+  - e2e/verifs/helpers/sons-czar.ts
+  - 'src/routes/(protected)/dev/czar-demo/**'
   - 'src/lib/czar/**'
   - 'src/lib/server/czar/**'
   - src/lib/server/validation/czar.ts
@@ -160,6 +163,12 @@ lui-même. Une classe n'a qu'**une partie ouverte à la fois**, Grand Prix compr
 **L'admin** : rien de particulier. L'effacement de la nuit apparaît dans l'historique des tâches
 planifiées, en échec s'il a raté.
 
+**Pour essayer sans élèves** (sons, effets, vrai projecteur) : la page « Démonstration du Czar »
+des pages de dev (`/dev/czar-demo`, admin ou prof en mode administration). Des élèves imaginaires
+rejoignent puis frappent le Czar ; on règle leur nombre, la longueur, le sablier (1, 2 ou 5 min) et
+l'issue, on peut accélérer ×4, puis « Rejouer ». Rien n'est enregistré
+([détail](#démonstration-sans-élèves)).
+
 ### Les décisions et pourquoi
 
 Décidé par David le 2026-12-13 (ADR 0056 et phases 0 du chantier `boss`) :
@@ -304,7 +313,9 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
 Phase 0 validée par David le 2026-12-19 (chantier `czar-son`, sur le modèle de
 [grand-prix.md § Ambiance sonore](grand-prix.md#ambiance-sonore)). Sur le **tableau projeté
 seulement**. Ce qui sonne et quand : `src/lib/czar/czar-sounds.ts` (pur, testé) ; le lecteur Web
-Audio : `czar-audio.ts`.
+Audio : `czar-audio.ts`. Les deux sont réunis, avec le réglage « Son », dans
+`czar-board-sound.ts` : le tableau ne dit que ce qui arrive (bouclier, départ, coup, seuil, seconde,
+fin), et la [démonstration](#démonstration-sans-élèves) sonne pareil, sans copie.
 
 | Moment                                  | Son                                                                                        |
 | --------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -330,6 +341,30 @@ Audio : `czar-audio.ts`.
   l'entrée en furie puis de temps en temps), sablier qui pulse et temps en rouge sur les 15
   dernières secondes (`.cz-urgent`), Czar qui bascule (`.cz-fall`) et 28 flocons dorés
   (`.cz-gold-flake`) à la victoire. Rien de tout ça si le système demande moins d'animations.
+
+## Démonstration sans élèves
+
+Phase 0 validée par David le 2026-12-19 (chantier `czar-demo`). **`/dev/czar-demo`** (mise au
+point : admin, ou prof en mode administration ; donc aussi en prod, pour essayer le vrai projecteur)
+montre le vrai tableau, piloté par des **élèves imaginaires** : mêmes composants (`CzarLobby`,
+`CzarBattlefield`, `CzarEnd`), mêmes sons (`czar-board-sound.ts`), même bouton « Son ». **Rien en
+base**, aucun compte d'élève, aucune requête vers l'API de la bataille, aucune question.
+
+- **Réglages** : élèves imaginaires (1 à 35, 25 par défaut), longueur (PV = élèves × 3, 5 ou 8),
+  sablier (1, 2 ou 5 min, pas ceux de la vraie bataille : la démonstration doit être courte),
+  issue « Victoire » ou « Sablier vide ». Changer un réglage vide la salle d'attente.
+- **Déroulé** : « Faire entrer les élèves » (ils arrivent un par un en 6 s, boucliers et
+  « tchink » ; le clic débloque aussi le son) → « Lancer la bataille » → chaque élève frappe à son
+  rythme, avec des pauses → fin → « Rejouer ». Pendant la bataille : « Accélérer ×4 » (après le
+  3-2-1 : le sablier aussi passe 4 fois plus vite) et « Arrêter la bataille » (sans confirmation,
+  comme un sablier vide). La fin remplace les boutons des questions par « Rejouer » (`CzarEnd`,
+  prop `actions`).
+- **Code affiché** : `DEMO`, qui ne peut pas être celui d'une vraie bataille (le « O » n'est pas
+  dans l'alphabet des codes) ; le QR mène à un code refusé.
+- **Simulateur** : `src/lib/czar/demo.ts` (pur, testé). Victoire : autant de coups que de PV, le
+  dernier entre 68 et 85 % du sablier. Sablier vide : il reste 4 à 15 % des PV (au moins 1), le
+  dernier coup 1,5 s avant la fin. Chaque élève a sa vitesse et ses pauses ; l'ensemble est étiré
+  du premier coup possible (après le 3-2-1 et la lecture de la question) au dernier coup voulu.
 
 ## Annonces
 
@@ -365,4 +400,7 @@ unitaires `src/lib/server/czar/__tests__/`. À l'écran, chaque nuit : `e2e/veri
 (bataille entière jusqu'à la victoire, arrêt par le prof, sablier vide, lancement depuis le panier
 puis abandon ; classe « Czar verifs », eleve26 et eleve27, verrou `eleves-26-27`). Un espion posé
 sur Web Audio y relève les sons joués, reconnus à la durée de leur fichier (`SOUND_DURATIONS` : un
-fichier son remplacé change cette table) ; unitaires des sons : `src/lib/czar/__tests__/czar-sounds.test.ts`.
+fichier son remplacé change cette table ; espion et table : `e2e/verifs/helpers/sons-czar.ts`) ;
+unitaires des sons : `src/lib/czar/__tests__/czar-sounds.test.ts` et `czar-board-sound.test.ts`.
+Démonstration : `e2e/verifs/czar-demo.spec.ts` (compte admin, victoire accélérée, sablier vide,
+arrêt, aucune requête vers `/api/czar`) ; simulateur : `src/lib/czar/__tests__/demo.test.ts`.
