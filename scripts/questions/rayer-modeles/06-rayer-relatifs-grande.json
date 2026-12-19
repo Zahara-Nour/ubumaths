@@ -1,4 +1,5 @@
 {
+	"id": "2ac906cb-2d06-4651-844e-01eed5eebd4a",
 	"title": "Grille à rayer : des relatifs (grande grille)",
 	"description": "Rayer des relatifs de −9 à 9 pour que chaque ligne et chaque colonne donne son total (grilles 4 × 4, 5 × 5)",
 	"grades": ["5"],
