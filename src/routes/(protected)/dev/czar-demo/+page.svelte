@@ -5,7 +5,7 @@
 	par des élèves imaginaires : ils rejoignent un par un, puis frappent chacun à
 	son rythme, avec des pauses. Rien en base, aucun compte d'élève, aucune
 	question. Pour essayer l'ambiance sur le vrai projecteur. Phase 0 validée par
-	David le 2026-12-19 (docs/wip/czar-demo-progress.md) ; simulateur : demo.ts.
+	David le 2026-12-19 (docs/archive/czar-demo-progress.md) ; simulateur : demo.ts.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
