@@ -465,17 +465,24 @@ async function loadAsPlayer(
 	return { loaded, me };
 }
 
-/** L'invitation ouverte d'un élève, s'il en a une */
-async function openInvitationOf(actors: DuelActors): Promise<string | null> {
+/** L'invitation ouverte d'un élève, avec son pack, s'il en a une */
+async function openInvitationOf(
+	actors: DuelActors
+): Promise<{ duelId: string; pack: PackId } | null> {
 	const { data, error } = await actors.service
 		.from('polonais_duel_players')
-		.select('duel_id, polonais_duels!inner(status, expires_at)')
+		.select('duel_id, polonais_duels!inner(status, expires_at, pack)')
 		.eq('student_id', actors.userId)
 		.eq('player', 0)
 		.eq('polonais_duels.status', 'waiting')
 		.gt('polonais_duels.expires_at', new Date().toISOString());
 	if (error) throw new Error(`[polonais] invitations illisibles : ${error.message}`);
-	return data?.[0]?.duel_id ?? null;
+	const open = data?.[0];
+	if (!open) return null;
+	return {
+		duelId: open.duel_id,
+		pack: parseStored(storedPackSchema, open.polonais_duels.pack, 'pack')
+	};
 }
 
 /** Traduit un refus de la garde d'inscription (messages sans accent) */
@@ -514,17 +521,17 @@ function notBefore(now: Date, iso: string | null): string {
 
 /**
  * Créer une invitation (D13 : une heure, une à la fois) avec le pack choisi
- * (D29). Un élève qui en a déjà une ouverte la retrouve, avec SON pack : la page
- * du défi le dit.
+ * (D29). Un élève qui en a déjà une ouverte la retrouve, avec SON pack : la
+ * réponse le rend, pour que l'écran le dise s'il diffère du pack choisi.
  */
 export async function createDuel(
 	actors: DuelActors,
 	pack: PackId = DEFAULT_PACK
-): Promise<{ duelId: string; existing: boolean }> {
+): Promise<{ duelId: string; existing: boolean; pack: PackId }> {
 	const schoolId = requireStudentOfSchool(await readProfile(actors), true);
 
 	const existing = await openInvitationOf(actors);
-	if (existing) return { duelId: existing, existing: true };
+	if (existing) return { ...existing, existing: true };
 	await settleDuelsOf(actors, [actors.userId]);
 
 	const random = actors.random ?? cryptoRandom;
@@ -560,13 +567,13 @@ export async function createDuel(
 		// Deux demandes simultanées : la seconde retrouve l'invitation de la première
 		if (message.includes('polonais_one_invitation')) {
 			const again = await openInvitationOf(actors);
-			if (again) return { duelId: again, existing: true };
+			if (again) return { ...again, existing: true };
 		}
 		const known = guardError(message, (secretsError ?? playerError)?.code, false);
 		if (known) throw known;
 		throw new Error(`[polonais] invitation non créée : ${message}`);
 	}
-	return { duelId: duel.id, existing: false };
+	return { duelId: duel.id, existing: false, pack };
 }
 
 /**

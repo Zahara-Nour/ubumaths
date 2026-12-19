@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
+import { toaster } from '#lib/stores/toaster.svelte.ts';
 import DuelChallenge from './DuelChallenge.svelte';
 import DuelList from './DuelList.svelte';
 
@@ -40,6 +41,44 @@ describe('DuelChallenge', () => {
 			headers: { 'content-type': 'application/json' },
 			body: JSON.stringify({ pack: 'fractions' })
 		});
+	});
+
+	it('un défi déjà ouvert avec un autre pack : le message le dit, et la page du défi s’ouvre', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => reply({ duelId: ID, existing: true, pack: 'entiers-2-99' }))
+		);
+		const info = vi.spyOn(toaster, 'info');
+		const navigate = vi.fn();
+		await render(DuelChallenge, {
+			player: { role: 'student', hasSchool: true, canPlay: true },
+			pack: 'fractions',
+			navigate
+		});
+		await page.getByRole('button', { name: 'Défier un camarade' }).click();
+		await vi.waitFor(() =>
+			expect(navigate).toHaveBeenCalledWith(`/games/polonais-masque/duel/${ID}`)
+		);
+		expect(info).toHaveBeenCalledWith('Tu as déjà un défi ouvert, avec les nombres de 2 à 99.');
+		info.mockRestore();
+	});
+
+	it('un défi déjà ouvert avec le même pack : pas de message', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => reply({ duelId: ID, existing: true, pack: 'fractions' }))
+		);
+		const info = vi.spyOn(toaster, 'info');
+		const navigate = vi.fn();
+		await render(DuelChallenge, {
+			player: { role: 'student', hasSchool: true, canPlay: true },
+			pack: 'fractions',
+			navigate
+		});
+		await page.getByRole('button', { name: 'Défier un camarade' }).click();
+		await vi.waitFor(() => expect(navigate).toHaveBeenCalled());
+		expect(info).not.toHaveBeenCalled();
+		info.mockRestore();
 	});
 
 	it('sans consentement parental (D24) : bouton grisé, message dessous', async () => {

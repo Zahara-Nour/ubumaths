@@ -228,7 +228,11 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 			const premiere = await createDuel(actors(lea));
 			expect(premiere.existing).toBe(false);
 			const seconde = await createDuel(actors(lea));
-			expect(seconde).toEqual({ duelId: premiere.duelId, existing: true });
+			expect(seconde).toEqual({
+				duelId: premiere.duelId,
+				existing: true,
+				pack: 'entiers-2-99'
+			});
 
 			const vue = (await readDuel(actors(lea), premiere.duelId)) as DuelView;
 			expect(vue.kind).toBe('duel');
@@ -795,6 +799,18 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 				pack: 'fractions'
 			});
 			expect((await listMyDuels(actors(lea)))[0]).toMatchObject({ duelId, pack: 'fractions' });
+		});
+
+		it('une invitation déjà ouverte est rendue avec SON pack, même si un autre est demandé', async () => {
+			await oublier(lea);
+			const premiere = await createDuel(actors(lea));
+			expect(premiere).toMatchObject({ existing: false, pack: 'entiers-2-99' });
+			const seconde = await createDuel(actors(lea), 'fractions');
+			expect(seconde).toEqual({
+				duelId: premiere.duelId,
+				existing: true,
+				pack: 'entiers-2-99'
+			});
 		});
 
 		it('une partie de fractions se joue jusqu’au bout : question, trappe, devinette', async () => {

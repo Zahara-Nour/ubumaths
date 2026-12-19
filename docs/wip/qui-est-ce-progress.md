@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-19, lot 4c fini, PR ouverte._
 
 - **État** : lots 1 à 4b mergés ; lot 4c (duel avec le pack) fini sur `feat/qui-est-ce-duel-pack`, PR ouverte. Après le merge : `db:migrate` (migration additive `20261219183851`, conditions remplies). Rien en prod avant un `deploy:prod` de David.
 - **Prochaine action** : merger la PR une fois la CI verte, puis `db:migrate` depuis `main`. Le lot 4 sera alors clos ; lot suivant à choisir avec David (packs à affichage propre, gidouilles D7).
-- **En attente de David** : invitation déjà ouverte avec un autre pack (voir « Lot 4c — fait ») ; « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
+- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
 - **Pièges** :
   - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ;
   - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) ;
@@ -360,4 +360,4 @@ David m'a laissé choisir le lot suivant (« choisis pour moi ») : le pack des 
 - **Tests** : intégration 60 verts (base + serveur), 6 rouges sans la migration ; Zod, logique et composants verts.
 - **Revues** : `security-auditor` et `code-reviewer`, rien de bloquant. Repris : commentaire en double, assertion « pair » trop large.
 - **Vu à l'écran** (Chromium) : partie de fractions entière, eleve01 sur iPhone, eleve02 sur ordinateur ; liste avec le pack ; console sans erreur.
-- **À trancher par David** : Léa a une invitation ouverte en nombres et clique « Défier un camarade » après avoir choisi les fractions. Aujourd'hui, elle retrouve son invitation en nombres (une invitation à la fois, D13), et la page affiche « Cartes : Les nombres de 2 à 99 ». Autre choix possible : un message « Tu as déjà un défi ouvert, avec les nombres de 2 à 99 ». Je recommande de laisser tel quel pour l'instant.
+- **Tranché par David (« je te suis »)** : une invitation déjà ouverte avec un autre pack est retrouvée, avec un message « Tu as déjà un défi ouvert, avec les nombres de 2 à 99. ». Fait dans la PR suivante (`feat/qui-est-ce-defi-deja-ouvert`) : `createDuel` rend le pack du défi ; `DuelChallenge` affiche le message si ce pack diffère du pack choisi. Rendu vu à l'écran.
