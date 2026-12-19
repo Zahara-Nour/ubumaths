@@ -312,6 +312,12 @@ dans le code, hors catalogue, sans travaux tant qu'ils ne reprennent pas.
   `NaN`.
 - **Evoland** (moteur d'aventure, `src/lib/games/evoland/`) : page `src/routes/(public)/games/evoland/+page.svelte`,
   aucun lien vers elle ; exclue du plan du site (`src/lib/seo/sitemap-pages.ts`).
+- **Le Polonais masqué** (devinette par élimination, en chantier : `docs/wip/qui-est-ce-progress.md`).
+  Seule la logique existe, sans page ni table : `src/lib/games/polonais-masque/`. Ce dossier
+  contient les questions du pack 2-99 (`questions.ts`), le tirage (`grid.ts`), un arbitre en
+  fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus, jamais d'exception) et
+  l'ordinateur adversaire (`computer.ts`). L'arbitre fait confiance à son appelant : la future API
+  devra borner les entrées par Zod.
 
 _Vérifié le 2026-12-08._
 
