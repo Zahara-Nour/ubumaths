@@ -1,0 +1,304 @@
+{
+	"migration": "supabase/migrations/20261219174802_questions_5_series_triangles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d39d42c2-3d0b-491c-a2e4-64edc4b68f69",
+			"title": "Cours : vrai ou faux sur les angles d'un triangle",
+			"fichier": "01-C1-vrai-faux-angles-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-058"]
+		},
+		{
+			"id": "f8d7aff3-cbbc-4cee-b1d1-b88cf5c1a35e",
+			"title": "Méthode : somme des angles ou angles alternes-internes ?",
+			"fichier": "02-M1-methode-somme-ou-alternes-internes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-058"]
+		},
+		{
+			"id": "89bc3406-894d-4cf9-8700-c7921cb9d525",
+			"title": "Problème : un triangle et une parallèle",
+			"fichier": "03-P1-probleme-triangle-et-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-058"]
+		},
+		{
+			"id": "3d35d575-d664-4fe9-b36f-dd2146714222",
+			"title": "Problème : les angles d'un triangle en situation",
+			"fichier": "04-P2-probleme-angles-triangle-situation.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-058"]
+		},
+		{
+			"id": "b670f732-e7ed-4add-8ab3-ce95b1257df5",
+			"title": "Démonstration : la somme des angles d'un triangle",
+			"fichier": "05-D1-demonstration-somme-angles-etapes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-130"]
+		},
+		{
+			"id": "d18d0f7a-87b1-4147-af05-30f43b98e4d4",
+			"title": "Démonstration de la somme des angles : justifier une étape",
+			"fichier": "06-D2-demonstration-somme-angles-justifier.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-130"]
+		},
+		{
+			"id": "728cb3e7-f2ab-451b-828e-a04ffc3f205e",
+			"title": "Démonstration : mesurer n'est pas démontrer",
+			"fichier": "07-D3-demonstration-mesurer-n-est-pas-demontrer.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-130"]
+		},
+		{
+			"id": "716e058f-d3a7-4fa1-a724-64368566e733",
+			"title": "Cours : vrai ou faux sur les données pour construire un triangle",
+			"fichier": "08-C2-vrai-faux-donnees-construire-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-059"]
+		},
+		{
+			"id": "3f256b34-053e-47c8-ba7b-11719d064d03",
+			"title": "Tracer un triangle équilatéral avec une boucle (tortue)",
+			"fichier": "09-G1-tortue-triangle-equilateral-boucle.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["5-106"]
+		},
+		{
+			"id": "e0efe564-1f37-4592-8974-397da3596e4c",
+			"title": "Modifier le programme d'un triangle (tortue)",
+			"fichier": "10-G2-tortue-modifier-programme-triangle.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["5-105"]
+		},
+		{
+			"id": "02873eda-4ab2-4b0c-a9e5-c046165bad78",
+			"title": "Tortue : de combien tourner pour un triangle équilatéral ?",
+			"fichier": "11-G3-tortue-angle-triangle-equilateral.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["5-106"]
+		},
+		{
+			"id": "6ec86704-7b9f-45f5-b6a3-3e25d76cf142",
+			"title": "Cours : la hauteur d'un triangle",
+			"fichier": "12-C3-cours-carte-hauteur-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-062"]
+		},
+		{
+			"id": "e0711444-8865-4646-8de2-54b35263b716",
+			"title": "Cours : vrai ou faux sur les hauteurs d'un triangle",
+			"fichier": "13-C4-vrai-faux-hauteurs-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-062"]
+		},
+		{
+			"id": "9e33ac3f-1c62-4d09-8bbf-51d3803a7e9d",
+			"title": "Méthode : les étapes pour tracer une hauteur d'un triangle",
+			"fichier": "14-M2-methode-etapes-tracer-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-131"]
+		},
+		{
+			"id": "15975b05-b41f-43a5-afc9-df36f72d7fd1",
+			"title": "Méthode : la troisième hauteur d'un triangle",
+			"fichier": "15-M3-methode-troisieme-hauteur.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-063"]
+		},
+		{
+			"id": "5005f3cb-8142-459a-9622-cfee25bdd04a",
+			"title": "Cours : la médiane d'un triangle",
+			"fichier": "16-C5-cours-carte-mediane-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-064"]
+		},
+		{
+			"id": "31e2486f-aff7-493a-8a1c-7dbe54da9fa3",
+			"title": "Cours : vrai ou faux sur les médianes d'un triangle",
+			"fichier": "17-C6-vrai-faux-medianes-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-064"]
+		},
+		{
+			"id": "37a2c060-bd46-4e73-a64f-536cc14872ba",
+			"title": "Méthode : hauteur, médiane ou médiatrice ?",
+			"fichier": "18-M4-methode-hauteur-mediane-mediatrice.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-064"]
+		},
+		{
+			"id": "98de5905-5430-404f-b692-baafdeaa388d",
+			"title": "Médiane et milieu : des longueurs",
+			"fichier": "19-A1-mediane-et-milieu-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-064"]
+		},
+		{
+			"id": "50e5d750-98a7-49a6-abf0-92d3f2e32e3c",
+			"title": "Cours : les droites remarquables des triangles particuliers",
+			"fichier": "20-C7-cours-carte-droites-remarquables-particuliers.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-066"]
+		},
+		{
+			"id": "95ed5571-69b9-4bd3-aa5e-f705647c9a89",
+			"title": "Cours : vrai ou faux sur les droites remarquables des triangles particuliers",
+			"fichier": "21-C8-vrai-faux-droites-remarquables-particuliers.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-066"]
+		},
+		{
+			"id": "a6b11e5f-7f37-480c-a386-82fc28800c22",
+			"title": "Méthode : où est le centre du cercle circonscrit ?",
+			"fichier": "22-M5-methode-centre-cercle-circonscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-060"]
+		},
+		{
+			"id": "6827dc2a-3656-4d83-8aee-ffc617e82f5e",
+			"title": "Problème : à égale distance de trois arbres",
+			"fichier": "23-P3-probleme-egale-distance-trois-arbres.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-060"]
+		},
+		{
+			"id": "780ac01c-921f-47c5-8954-43820d2498ca",
+			"title": "Problème : le poinçon d'un toit",
+			"fichier": "24-P4-probleme-poincon-toit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-066"]
+		},
+		{
+			"id": "a7cd6a1a-29f9-4735-9746-5b2b750860e3",
+			"title": "Cours : l'aire d'un triangle",
+			"fichier": "25-C9-cours-carte-aire-triangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "70fb1104-7cf0-4bfd-b19c-234cfa1c0481",
+			"title": "Cours : vrai ou faux sur l'aire d'un triangle",
+			"fichier": "26-C10-vrai-faux-aire-triangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "3f9738ec-e620-4b16-aea5-53407db4470c",
+			"title": "Méthode : quelle hauteur avec cette base ?",
+			"fichier": "27-M6-methode-quelle-hauteur-avec-base.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "b1b45925-25b3-43d3-ac5a-95ff0c6a2613",
+			"title": "Méthode : retrouver une base d'après l'aire d'un triangle",
+			"fichier": "28-M7-methode-base-d-apres-aire.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "c80f0449-4111-4c2f-a769-54eb6617bc97",
+			"title": "L'aire d'un triangle sur une figure",
+			"fichier": "29-A2-aire-triangle-sur-figure.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "e117901a-1950-491e-a9d8-24bc862cbeee",
+			"title": "Problème : la façade d'une maison",
+			"fichier": "30-P5-probleme-facade-maison.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "a3cde47d-c517-4ef5-9e88-fd64ea5c5b2e",
+			"title": "Problème : semer un terrain triangulaire",
+			"fichier": "31-P6-probleme-semer-terrain-triangulaire.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "triangle quelconque",
+			"points": ["5-061"]
+		},
+		{
+			"id": "eeb90ea8-e2cb-48c6-8268-cc1c64971393",
+			"title": "Démonstration : une médiane partage l'aire d'un triangle en deux",
+			"fichier": "32-D4-demonstration-mediane-aires-etapes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-065"]
+		},
+		{
+			"id": "5896ca44-b1cb-4b92-9715-fd43e9a3c2a0",
+			"title": "Démonstration de la médiane et des aires : justifier une étape",
+			"fichier": "33-D5-demonstration-mediane-aires-justifier.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-065"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
