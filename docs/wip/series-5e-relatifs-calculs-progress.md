@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : lot mergé (#4281) ; 21 brouillons créés en prod ; migration de rangement écrite et prouvée ·
-  **Prochaine action** : `security-auditor`, PR de rangement, merge, `db:migrate` ; relecture des brouillons dans
-  `/dev/modeles` ; fichier des séries · **En attente de David** : `update-published-questions --lot
-relatifs-calculs-erreurs-5 --publier` (s'il n'est pas déjà passé) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-calculs-rangement`,
-  `feat/series-5e-relatifs-calculs-rangement`.
+- **État** : 21 brouillons rangés et tagués en prod (`db:migrate` du 2026-12-19) ; erreurs prévues des 12 publiés
+  appliquées · **Prochaine action** : après la relecture de David, `publier-lot --publier` (David), puis le fichier
+  des séries (worktree `series-5e-relatifs-calculs-fichier`) · **En attente de David** : relecture des 21 brouillons
+  dans `/dev/modeles?noeud=5&statut=draft` (seuls brouillons de 5e en prod) · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : aucun (PR #4281 et #4285 mergées).
 
 ---
 
@@ -255,3 +254,10 @@ v1) : oui ? Recommandation : oui.
 - `migration-rangement.ts --nom 5_series_relatifs_calculs` →
   `20261219101656_questions_5_series_relatifs_calculs_rangement_tags.sql` + fixture : 21 rangés ; test
   `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, à l'identique).
+- `security-auditor` : aucun finding bloquant (21 ids seulement, gabarit identique au lot des relatifs, statut et
+  `updated_at` inchangés, rollback gardé). Question d'accès : personne ne lit rien de neuf, personne ne perd d'accès.
+- #4285 mergée (10:28 UTC). Migrations en attente en prod : seule la nôtre (`db push --dry-run`). `db:migrate` lancé
+  par David : appliquée. Vérifié en prod : 21 brouillons rangés (sommes 7, différences 5, sommes algébriques 7,
+  Relatifs : calculs 2), tags 5-018 à 5-024.
+- `update-published --lot relatifs-calculs-erreurs-5 --publier` (David) : 12/12 ; simulation relancée : 12
+  « identique ».
