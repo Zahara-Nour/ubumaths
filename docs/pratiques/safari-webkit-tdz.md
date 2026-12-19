@@ -7,6 +7,52 @@ verifie: 2026-12-08
 
 # Safari/WebKit TDZ Bug - Root Layout Fix
 
+## En clair
+
+### Ce que ça fait
+
+Sur iPad et iPhone, Chiphre a longtemps affiché de temps en temps une page « erreur 500 » au
+chargement, avec le message « Cannot access 'universal' before initialization ». Le serveur n'y
+était pour rien : l'erreur naissait dans le navigateur, si bien qu'aucun journal de Vercel ne la
+montrait.
+
+La cause est un défaut connu du moteur de Safari (WebKit), que partagent tous les navigateurs
+d'iPhone et d'iPad, Chrome compris. Quand le tout premier fichier de code du site est très gros,
+Safari peut en lancer une partie avant qu'une autre soit prête. Chrome ne le fait jamais ; Safari,
+seulement parfois, selon le réseau et l'appareil, d'où une panne intermittente.
+
+Le remède : garder ce premier fichier petit. La grosse bibliothèque de connexion à la base
+(Supabase) n'y est plus incluse d'emblée ; elle est chargée juste après, au moment où on en a
+besoin. Le fichier est passé de 231 Ko à 49 Ko, trop peu pour que Safari
+s'emmêle.
+
+### Comment s'en servir
+
+**Claude** : dans le fichier de chargement racine du site (`src/routes/+layout.ts`), n'ajouter
+que de petits imports, ceux de la liste plus bas ; toute bibliothèque lourde se charge à la
+demande (`await import(…)`). Après un changement de ce fichier, faire un build et vérifier la
+taille du fichier produit (sous 100 Ko).
+
+**David** : rien à faire. S'il revoit cette erreur sur un iPad, la page d'erreur en garde le
+détail sous « Détails techniques » : une capture suffit à la diagnostiquer.
+
+### Les décisions et pourquoi
+
+- **Contourner plutôt qu'attendre Apple** : le défaut est signalé chez WebKit, sans date de
+  correction, et il touche tout visiteur sur iPhone ou iPad.
+- **Une liste fermée d'imports permis**, chacun avec ce qu'il entraîne : un import qui a l'air
+  petit peut en tirer cent autres derrière lui.
+- **L'erreur affichée sur la page, pas seulement dans la console** : sur un iPad, ouvrir la
+  console demande un Mac et un câble. Une capture d'écran de l'élève ou de David suffit.
+
+### Ce qu'on pourrait améliorer
+
+- **Rien ne surveille la taille du fichier** : la vérification se fait à la main, après un build.
+  Un import lourd ajouté par mégarde ne serait vu qu'au retour de la panne.
+- **Le défaut ne se reproduit pas à volonté** : aucun test ne peut prouver qu'il est parti pour de
+  bon.
+- **Cette doc est restée en anglais**, contrairement au reste.
+
 ## The Problem
 
 On iPad/Safari (all iOS browsers use WebKit), users get an intermittent **500 error** with:
