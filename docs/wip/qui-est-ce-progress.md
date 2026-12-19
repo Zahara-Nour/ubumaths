@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-19, après #4292 (lot 2 mergé)._
 
-- **État** : lots 1 et 2 mergés. La page solo `/games/polonais-masque` est au catalogue, sans compte : deux adversaires (Galopin, Czar), une sauvegarde dans le navigateur et un bilan de fin. Rien n'est en prod tant que David ne lance pas `deploy:prod`.
-- **Prochaine action** : lot 3a, la base du duel (trois tables, RLS, canal fermé `polonais:<id>`, effacement à 30 jours), tests d'intégration d'abord. Décisions D12 à D19.
+- **État** : lot 3a (la base du duel) en PR, branche `feat/qui-est-ce-duel-base`. Lots 1 et 2 mergés ; rien en prod sans `deploy:prod`.
+- **Prochaine action** : après le merge de 3a et `db:migrate`, phase 0 courte puis lot 3b (API, canal, page, purge branchée), avec la liste « Pour le lot 3b » de la section « Lot 3a — fait ».
 - **En attente de David** : rien.
 - **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
-- **Worktree / branche** : aucun (celui du lot 2 est retiré).
+- **Worktree / branche** : `ubumaths-wt-qui-est-ce-base`, `feat/qui-est-ce-duel-base`.
 
 ---
 
@@ -188,3 +188,22 @@ Toutes les recommandations de la phase 0 sont validées (« je valide ») :
 - **D19 — Parties solo en base : plus tard**, avec les gidouilles.
 - **Découpage** : lot 3a (la base) puis lot 3b (API, canal, page).
 - **Lot 2 confirmé** : correction affichée jusqu'à la réponse suivante, compteur « Il reste N nombres au Galopin » en solo, bilan revu à la visite suivante.
+
+## Lot 3a — fait (2026-12-19)
+
+- **Migration** `20261219143731_polonais_duel_base.sql` : `polonais_duels` (partie, `version`, invitation 1 h, `last_move_at`), `polonais_duel_players` (joueur et trappe), `polonais_duel_secrets` (service_role seul). RLS : un joueur lit sa partie et sa ligne ; prof et admin lisent tout sauf les Polonais. Aucune écriture client. Canal fermé `polonais:<id>`, reçu par les deux joueurs, émis par le serveur seul.
+- **Garde** à l'arrivée d'un joueur : élève, même école, invitation ouverte avec son créateur, une invitation à la fois, 3 parties en cours pour l'élève et pour le créateur. L'arrivée du joueur 1 démarre la partie dans la même transaction. Élève, partie, place et école figés ensuite.
+- **Fonctions** (service_role) : `polonais_duels_settle(ids)` (5 min sans coup : perd celui qui devait jouer) et `polonais_duels_purge()` (finies depuis 30 jours, invitations expirées).
+- **Tests** : `tests/integration/polonais-duel-base.test.ts`, 25 verts, rouges sans la migration ; une mutation (départ différé, créateur non compté) rougit les 3 tests de la limite.
+- **Revues** : `security-auditor` sans bloquant ; `code-reviewer` a trouvé la limite de 3 contournable (corrigé) et un test du perdant trop faible (6 cas tour × phase désormais).
+
+### Pour le lot 3b (relevé par les revues)
+
+- Appeler `polonais_duels_settle([id])` avant toute lecture ou tout coup, et recontrôler `last_move_at` et `version` dans le `where` du coup. Chaque coup remet `last_move_at` à maintenant ; la trappe, non (D12).
+- L'API vérifie l'école **avant** de rendre quoi que ce soit (pas de prénom à un élève d'une autre école), avec le même message pour « absente » et « autre école ». Traduire `23505` (place prise) en « Cette partie a déjà deux joueurs ».
+- Zod : question parmi les 35, joueur 0 ou 1, UUID. Jamais le Polonais de l'autre avant la fin : test d'API qui vérifie l'**absence** de la clé.
+- Valider côté serveur la grille (24 cartes distinctes du pack) et les deux Polonais (distincts, dans la grille) : la base ne le vérifie pas.
+- `Outcome.reason` de `referee.ts` ne connaît que `found` et `wrong_guess` : traiter `timeout` et `resigned` à part.
+- Diffuser en `private: true`, un numéro de version seulement.
+- Brancher `polonais_duels_purge()` sur l'effacement nocturne, avec son test, dans la PR de la première écriture.
+- Élève sans consentement parental = lecture seule (`jeux-et-economie.md`) : l'API refuse de créer, rejoindre ou jouer.
