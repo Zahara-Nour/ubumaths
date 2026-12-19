@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : découpage et composition proposés._
+_Mis à jour le 2026-12-19 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page à cocher · **Prochaine action** : la
-  réponse de David (validations 1 et 2, questions 1 à 4), puis la phase 0 du lot (9 modèles neufs) · **En attente de
-  David** : « oui » ou corrections sur la page · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal
+- **État** : découpage et composition validés (« Oui », questions 1 à 4 : oui) ; phase 0 du lot proposée (9 modèles)
+  · **Prochaine action** : à la validation de la phase 0, worktree `series-4e-translation`, lot
+  `scripts/questions/4e-series-translation/` · **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal
   sur `main`).
 
 ---
@@ -63,7 +63,88 @@ numérique (A1 angles, A2 cercle et polygone), 1 Algorithme tortue (T1). Bilan :
 4. `d43fda5a` (Modifier un programme avec condition, 4-069) laissé hors de ce chapitre : il irait au chapitre 6
    (programmes de calcul) ? Recommandation : oui, le noter au journal d'année.
 
+### Réponse de David (2026-12-19)
+
+« Oui », en réponse au message qui reprenait la page et les quatre recommandations : découpage et composition
+validés ; **1. oui** (`niveauxAcceptes: ["3"]`) ; **2. oui** (Préparation de 5e, `niveauxPreparation: ["5"]`) ;
+**3. oui** (angles dans « Ce que conserve une translation ») ; **4. oui** (`d43fda5a` hors du chapitre, à noter au
+journal d'année pour le chapitre 6).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+9 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle. Rangement : 4-030, 4-031, 4-032 →
+« Translations » (`34971ab0`, nœud de ces points) ; 4-069 → « Variables et instructions » (`506c3771`, nœud du point ;
+la série Algorithmes garde la notion « Translations » de son groupe). Titres distincts de la prod (vérifié). Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 2 cartes (`courseCard`, chacune un modèle à part) et 2 vrai/faux, `intent: "course"` ;
+**Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **Algorithme** = bloc tortue, `intent: "algorithm"`.
+Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Énoncés
+([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux en affirmation ; consignes communes en
+`exerciseInstruction` ; `$$…$$` seulement en fin de phrase ; figures sur quadrillage, vues à 390 px.
+
+Erreurs prévues : 3 par case sur A1 et A2 (cases numériques), vérifiées sur tous les tirages (aucune n'égale la
+réponse, deux d'une même case ne coïncident pas). Cartes, vrai/faux, choix et tortue : pas d'erreur prévue (le
+générateur la refuse sur un choix ; la tortue est jugée sur le tracé) ; le piège de chaque option va dans la
+correction.
+
+**A. Effet d'une translation · Cours** (4-030)
+
+1. C1 « Carte : la translation, faire glisser une figure » : la translation qui transforme A en B fait glisser chaque
+   point comme de A à B (même direction, même sens, même longueur) ; la figure glisse sans tourner ni se retourner ;
+   figure : une figure, son image et les flèches parallèles ; différence avec la symétrie axiale (retourne) et le
+   demi-tour (tête en bas) ; sur quadrillage : compter les carreaux de A à B.
+2. C2 « Cours : effet d'une translation, vrai ou faux », 3 var. : une translation peut faire tourner une figure
+   (faux) ; les flèches de chaque point vers son image ont même direction, même sens, même longueur (vrai) ; une
+   figure et son image ont la même orientation (vrai). ×3
+
+**B. Effet d'une translation · Méthodes** (4-030)
+
+1. M1 « Méthode : reconnaître une translation », 3 var., figure F et G sur quadrillage pour les deux dernières :
+   comment savoir si G est l'image de F par une translation (→ même déplacement pour chaque point, sans tourner ni se
+   retourner ; pièges : même forme ; même aire ; G plus loin que F) ; G retournée comme dans un miroir (→ symétrie
+   axiale ; pièges : translation, demi-tour, aucune) ; G tête en bas sans être retournée (→ demi-tour ; pièges :
+   translation, symétrie axiale, aucune). ×3
+
+**C. Ce que conserve une translation · Cours** (4-032)
+
+1. C3 « Carte : ce que conserve une translation » : longueurs, angles, aires et périmètres, alignement, parallélisme,
+   milieux ; image d'une droite = droite parallèle ; image d'un cercle = cercle de même rayon, de centre l'image du
+   centre ; les angles : un angle qui glisse le long d'une sécante vient sur l'angle correspondant, de même mesure
+   (figure : deux parallèles, une sécante).
+2. C4 « Cours : ce que conserve une translation, vrai ou faux », 3 var. : l'image d'un cercle de rayon r cm est un
+   cercle de rayon r cm (vrai, r tiré) ; l'image du milieu de [AB] est le milieu de [A'B'] (vrai) ; l'image d'un
+   triangle peut avoir une aire plus grande (faux). ×3
+
+**D. Ce que conserve une translation · Méthodes** (4-032)
+
+1. M2 « Méthode : une longueur ou un angle par translation », 3 var., figure ABC → DEF : on connaît AB, on cherche DE
+   (→ la translation conserve les longueurs, DE = AB ; pièges : mesurer sur la figure ; DE = AD, longueur du
+   glissement ; on ne peut pas savoir) ; on connaît l'angle ABC, on cherche DEF (→ égal ; pièges : supplémentaire ;
+   égal à BAC ; on ne peut pas savoir) ; quel segment est l'image de [BC] (→ [EF] ; pièges : [DE] ; [DF] ; [BE]). ×3
+
+**E. Ce que conserve une translation · Applications**
+
+1. A1 « Angle image par une translation » (4-031), case numérique en degrés, 2 var. : l'angle xAy est l'image de
+   l'angle uOv par la translation qui transforme O en A, uOv mesure a° ; deux parallèles, l'une image de l'autre par
+   une translation le long de la sécante, angle marqué a°, combien mesure l'angle correspondant ? a tiré de 35 à 80,
+   ni 45 ni 60 ; erreurs prévues : 180 − a, 90 − a, 360 − a. ×2
+2. A2 « Rayon, périmètre et aire de l'image par une translation » (4-032), case numérique, 3 var., la longueur du
+   glissement d est donnée : rayon de l'image d'un cercle de rayon r (erreurs : 2r, r + d, d) ; périmètre de l'image
+   d'un triangle de côtés a, b, c (erreurs : a + b, a + b + c + d, d) ; aire de l'image d'un rectangle L × l (erreurs :
+   2(L + l), 2Ll, L + l) ; nombres tirés, distincts. ×3
+
+**F. Translater un tracé · Algorithmes** (4-069)
+
+1. T1 « Translater un tracé de la tortue », bloc ```tortue (`niveau: 4e`, `départ:` = le programme du tracé,
+   `montrer: oui` = l'image en gris, `comparer: position`), 3 var. : un carré à faire tracer k carreaux plus à droite ;
+   un rectangle k carreaux plus haut ; un L k carreaux à droite et m plus haut ; attendu : lever le stylo, le
+   glissement, baisser le stylo, puis le tracé ; k, m tirés. ×3
+
+Bilan : chaque neuf évaluable y entre une fois (C2, M1, C4, M2, A1, A2) ; T1 hors bilan.
+
 ## Journal
 
 - 2026-12-19 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher).
+- 2026-12-19 : découpage et composition validés (« Oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée.
