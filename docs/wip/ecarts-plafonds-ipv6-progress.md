@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts plafonds-ipv6 (L152)
 date: 2026-12-08
-status: code écrit, revues en cours
+status: PR ouverte
 ---
 
 # Lot `plafonds-ipv6` : L152
@@ -10,11 +10,10 @@ status: code écrit, revues en cours
 
 _Mis à jour le 2026-12-19, avant toute PR._
 
-- **État** : Q2 tranchée (« je te suis » : tous les plafonds). Code et tests écrits, verts ;
-  revues `code-reviewer` + `security-auditor` en cours, PR pas encore ouverte.
-- **Prochaine action** : revues → PR → merge ; puis L152 « en attente de David (deploy:prod) » au
-  registre et dans « Attend David » de `ecarts-lots.md`.
-- **En attente de David** : rien avant le merge ; `deploy:prod` ensuite.
+- **État** : code, tests, doc et revues faits (aucun bloquant) ; PR ouverte, CI en cours.
+- **Prochaine action** : merge ; puis L152 « en attente de David (deploy:prod) » au registre et
+  dans « Attend David » de `ecarts-lots.md` ; inscrire au registre le compteur par /48 (revue).
+- **En attente de David** : `deploy:prod` après le merge.
 - **Pièges en cours** : l'adresse gardée comme preuve (consentement parental, suppression de
   compte) reste l'adresse exacte, ne pas y brancher l'utilitaire. Pas de migration.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-plafonds-ipv6` · `fix/ecarts-plafonds-ipv6`.
@@ -96,3 +95,16 @@ n'est plus bloquée au 6e élève). Q2 compte un plafond de plus (Blockly).
 - Tests rouges vus avant le correctif (18 rouges, chacun sur la clé ou le compteur), verts après.
   Test neuf : `api/blockly-exercises/[id]/verifier/__tests__/plafond.test.ts`.
 - Doc : `docs/systeme/serveur.md` § 1.5 (règle et `couvre:`), ligne L152 retirée de `auth.md`.
+
+## Revues (2026-12-19)
+
+- **Code (Sonnet)** : aucun bloquant, aucun plafond oublié. Corrigé : l'IPv4 écrite en hexadécimal
+  (`::ffff:cb00:7107`) tombait dans le préfixe `0:0:0:0` (un compteur pour tous) → reconvertie en
+  IPv4, test rouge vu avant. L'adresse passée à `redeemInvitation` est une preuve d'acceptation
+  des CGU : exacte, voulu.
+- **Sécurité (Opus)** : aucun bloquant. Laissé hors PR, à inscrire au registre : un attaquant avec
+  un /56 ou un /48 (tunnel IPv6 gratuit) tourne encore sur 256 à 65 536 compteurs ; parade
+  proposée, un second compteur par /48 au seuil plus large. Les plafonds par e-mail bornent
+  toujours le forçage d'un compte. Info : un établissement en IPv6 partage désormais un compteur,
+  comme sous NAT IPv4 (connexion 100 / 15 min) ; formes rares (`::a.b.c.d`, mappée non
+  compressée, NAT64, Teredo) regroupent trop sans fuite, Vercel ne les émet pas.

@@ -10,6 +10,9 @@ describe('rateLimitSubject', () => {
 		expect(rateLimitSubject('203.0.113.7')).toBe('203.0.113.7');
 		expect(rateLimitSubject('::ffff:203.0.113.7')).toBe('203.0.113.7');
 		expect(rateLimitSubject('::FFFF:203.0.113.7')).toBe('203.0.113.7');
+		// Même IPv4 en notation hexadécimale : jamais repliée sur le préfixe 0:0:0:0 de tous
+		expect(rateLimitSubject('::ffff:cb00:7107')).toBe('203.0.113.7');
+		expect(rateLimitSubject('::ffff:a:1')).toBe('0.10.0.1');
 	});
 
 	it('réduit une adresse IPv6 à son préfixe /64, quelle que soit son écriture', () => {

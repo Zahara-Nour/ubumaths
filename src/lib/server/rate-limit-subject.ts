@@ -21,6 +21,13 @@ export function rateLimitSubject(clientAddress: string): string {
 	const address = clientAddress.toLowerCase();
 	const mapped = address.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
 	if (mapped) return mapped[1];
+	// Même IPv4 écrite en hexadécimal (`::ffff:cb00:7107`) : sinon toutes ces adresses
+	// tomberaient dans le préfixe 0:0:0:0 et partageraient un seul compteur.
+	const mappedHex = address.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+	if (mappedHex) {
+		const [high, low] = [parseInt(mappedHex[1], 16), parseInt(mappedHex[2], 16)];
+		return [high >> 8, high & 0xff, low >> 8, low & 0xff].join('.');
+	}
 	if (!address.includes(':')) return address;
 
 	const [head, tail] = address.split('::');
