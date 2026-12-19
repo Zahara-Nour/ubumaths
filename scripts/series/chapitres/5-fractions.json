@@ -1,0 +1,665 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ajouter des parts différentes : les fractions",
+		"id": "9fdd8984-fa1b-4662-93e1-5c26be7d421a"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6"],
+	"niveauxPreparation": ["6"],
+	"series": [
+		{
+			"title": "5e · Mettre deux fractions au même dénominateur · Cours",
+			"series_type": "course",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Mettre deux fractions au même dénominateur",
+			"part_name": "Comparer des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les fractions égales",
+					"templateId": "7e9646e1-c86e-4d30-b63d-2e29f8ecc298",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le dénominateur commun de deux fractions",
+					"templateId": "629a0a85-1ca3-4e52-8b35-a4a7da7cf272",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le dénominateur commun",
+					"templateId": "89970810-fb56-4d40-af78-ff4080beeb6d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Mettre deux fractions au même dénominateur · Méthodes",
+			"series_type": "methods",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Mettre deux fractions au même dénominateur",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compléter une égalité de fractions",
+					"templateId": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir un dénominateur commun",
+					"templateId": "d9ce2f29-4528-4c92-b0ee-c8d4e85b2f72",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour mettre deux fractions au même dénominateur",
+					"templateId": "7d31c5f5-27da-46f3-bb0a-12b1b954c4dc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Mettre deux fractions au même dénominateur · Applications",
+			"series_type": "applications",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Mettre deux fractions au même dénominateur",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "5aa1d44c-074a-45d6-a03c-d4532b233b0a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Mettre deux fractions au même dénominateur",
+					"templateId": "eae76a51-a027-46c8-825e-bd8d5d897025",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Le plus petit dénominateur commun de deux fractions",
+					"templateId": "58af1504-5724-4853-bc10-ea419eccc608",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire deux fractions avec un dénominateur commun donné",
+					"templateId": "65512a4b-adc1-437c-a759-985c33b4426b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer des fractions · Cours",
+			"series_type": "course",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison de fractions",
+					"templateId": "ded942cf-b921-4418-88c5-7b1de2f4b570",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : comparer deux fractions de dénominateurs quelconques",
+					"templateId": "77a921eb-6127-4743-96af-ed4f49a3f9e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour comparer des fractions",
+					"templateId": "dbf9c104-e9b4-4673-bc12-87e354985150",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir comment comparer deux fractions",
+					"templateId": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour comparer deux fractions",
+					"templateId": "bc4a0af5-ea7b-4966-93fb-5d4d1c5fb41c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer des fractions · Applications",
+			"series_type": "applications",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux fractions de même dénominateur ou de même numérateur",
+					"templateId": "afebbb91-4d08-46f0-8640-77fe4e6f4e62",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer deux fractions à 1 ou à 1/2",
+					"templateId": "6818662d-446f-4307-8bab-235f0247545c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comparer deux fractions avec un dénominateur commun",
+					"templateId": "259a0b26-9b36-4662-b1fb-13ffd0748ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions",
+					"templateId": "514dab07-b251-432f-b79a-5a0218f59010",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des fractions",
+					"templateId": "83c835bb-5534-4b1a-afc2-2d3430622f9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer deux fractions de dénominateurs quelconques",
+					"templateId": "80751843-19aa-4f52-b261-d51a053a32c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des fractions de dénominateurs différents",
+					"templateId": "46131d82-cf84-4eaa-aff0-17d9cee45f8d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer des fractions · Problèmes",
+			"series_type": "problems",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : qui en a le plus ?",
+					"templateId": "3f0915da-ac2f-4c62-bf64-ac1e07e8fd9c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer des fractions · Bilan",
+			"series_type": "review",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": null,
+			"part_name": "Comparer des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : compléter une égalité de fractions",
+					"templateId": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir comment comparer deux fractions",
+					"templateId": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions de même dénominateur ou de même numérateur",
+					"templateId": "afebbb91-4d08-46f0-8640-77fe4e6f4e62",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer deux fractions à 1 ou à 1/2",
+					"templateId": "6818662d-446f-4307-8bab-235f0247545c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le dénominateur commun",
+					"templateId": "89970810-fb56-4d40-af78-ff4080beeb6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir un dénominateur commun",
+					"templateId": "d9ce2f29-4528-4c92-b0ee-c8d4e85b2f72",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour mettre deux fractions au même dénominateur",
+					"templateId": "7d31c5f5-27da-46f3-bb0a-12b1b954c4dc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le plus petit dénominateur commun de deux fractions",
+					"templateId": "58af1504-5724-4853-bc10-ea419eccc608",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire deux fractions avec un dénominateur commun donné",
+					"templateId": "65512a4b-adc1-437c-a759-985c33b4426b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour comparer des fractions",
+					"templateId": "dbf9c104-e9b4-4673-bc12-87e354985150",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour comparer deux fractions",
+					"templateId": "bc4a0af5-ea7b-4966-93fb-5d4d1c5fb41c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions de dénominateurs quelconques",
+					"templateId": "80751843-19aa-4f52-b261-d51a053a32c4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des fractions de dénominateurs différents",
+					"templateId": "46131d82-cf84-4eaa-aff0-17d9cee45f8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : qui en a le plus ?",
+					"templateId": "3f0915da-ac2f-4c62-bf64-ac1e07e8fd9c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner et soustraire des fractions · Cours",
+			"series_type": "course",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : additionner et soustraire des fractions",
+					"templateId": "ec3a7e7d-2461-41df-9472-72b0b2b1b4ef",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : additionner et soustraire des fractions de dénominateurs quelconques",
+					"templateId": "e338aa35-407d-4d14-b7a7-ddf030f1d83d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les sommes de fractions de dénominateurs quelconques",
+					"templateId": "a7f9d165-9033-409b-b000-6b95a47123d9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner et soustraire des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : additionner ou soustraire des fractions de dénominateurs différents",
+					"templateId": "ed1681f3-0b77-45a5-b3c0-a6c0700411d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire une fraction d'un entier",
+					"templateId": "fabab9f8-943e-4be3-bdcc-bd5f5176fa12",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la première étape d'une somme de fractions",
+					"templateId": "9db94233-fd37-4b04-b4f6-c6c55e68027d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour soustraire deux fractions",
+					"templateId": "faca2580-dbd2-48bd-9b56-7e1211d31aaa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner et soustraire des fractions · Applications",
+			"series_type": "applications",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "71ee6212-6739-4b1c-adf9-358cfda13cea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "e100ea6c-c52e-4f35-aec5-df72768d2041",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "176e619d-52e2-45d5-8a9d-6b015f7a865e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire une fraction d'un entier",
+					"templateId": "2ff6e717-b714-4fca-88e4-bc866736686e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner deux fractions de dénominateurs quelconques",
+					"templateId": "5156d89b-ce07-40ba-9e85-ddd6cbabc6fb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire deux fractions de dénominateurs quelconques",
+					"templateId": "bd7c6362-b20a-403a-974b-fbd602720fbd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Problèmes d'addition et de soustraction de fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Problèmes d'addition et de soustraction de fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un problème de fractions",
+					"templateId": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Méthode : quel énoncé pour un calcul de fractions",
+					"templateId": "8a1aa881-6500-4a57-b3e7-5e1c053356f2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : quel calcul pour un problème de parts",
+					"templateId": "74a3e618-7b97-4336-8eeb-7c8dd2ff5d85",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Problèmes d'addition et de soustraction de fractions · Problèmes",
+			"series_type": "problems",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Problèmes d'addition et de soustraction de fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes : ajouter ou retrancher des fractions",
+					"templateId": "b30d199c-28ee-4c6d-9482-d5361838c58e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : de combien de plus ?",
+					"templateId": "bcd5a5cf-4a12-4924-a657-7f90c1435788",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ce qui reste après trois parts",
+					"templateId": "5e29a5ed-3d0e-4cf2-8750-e73f781e9b8f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Additionner et soustraire des fractions · Bilan",
+			"series_type": "review",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": null,
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "e100ea6c-c52e-4f35-aec5-df72768d2041",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "176e619d-52e2-45d5-8a9d-6b015f7a865e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire une fraction d'un entier",
+					"templateId": "2ff6e717-b714-4fca-88e4-bc866736686e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner ou soustraire",
+					"templateId": "79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un problème de fractions",
+					"templateId": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Problèmes : ajouter ou retrancher des fractions",
+					"templateId": "b30d199c-28ee-4c6d-9482-d5361838c58e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les sommes de fractions de dénominateurs quelconques",
+					"templateId": "a7f9d165-9033-409b-b000-6b95a47123d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la première étape d'une somme de fractions",
+					"templateId": "9db94233-fd37-4b04-b4f6-c6c55e68027d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour soustraire deux fractions",
+					"templateId": "faca2580-dbd2-48bd-9b56-7e1211d31aaa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner deux fractions de dénominateurs quelconques",
+					"templateId": "5156d89b-ce07-40ba-9e85-ddd6cbabc6fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire deux fractions de dénominateurs quelconques",
+					"templateId": "bd7c6362-b20a-403a-974b-fbd602720fbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un problème de parts",
+					"templateId": "74a3e618-7b97-4336-8eeb-7c8dd2ff5d85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : de combien de plus ?",
+					"templateId": "bcd5a5cf-4a12-4924-a657-7f90c1435788",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ce qui reste après trois parts",
+					"templateId": "5e29a5ed-3d0e-4cf2-8750-e73f781e9b8f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Fractions égales, comparer et additionner en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : écrire des fractions égales",
+					"templateId": "e4a21734-dca1-463a-a68e-cb78358c5abb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "c6fe3cbf-5591-4080-ab9d-63ce00b5cdfa",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comparer deux fractions de même dénominateur ou de même numérateur",
+					"templateId": "afebbb91-4d08-46f0-8640-77fe4e6f4e62",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comparer deux fractions de dénominateurs multiples",
+					"templateId": "228b1620-640c-4570-9c8f-2f3e960aca7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une fraction par deux entiers",
+					"templateId": "7ff1ac44-8099-472a-b688-a331f91be9c5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "58bbee5d-b4b1-4d03-9fad-08ec6172a580",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Additionner des fractions de dénominateurs différents",
+					"templateId": "c99be374-4d52-4a9c-bcd4-03b71f45f717",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "ddf5d292-d792-41d9-9136-2018e73cff9d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
