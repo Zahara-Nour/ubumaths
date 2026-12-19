@@ -87,6 +87,7 @@ on:
       - 'src/lib/grand-prix/**'
       - 'src/lib/class-game/**'
       - 'src/lib/czar/**'
+      - 'src/lib/games/comptes/**'
       - 'src/lib/games/polonais-masque/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
