@@ -1,14 +1,18 @@
 /**
- * Le Polonais masqué : tirage de la grille et des deux Polonais (pack des entiers de 2 à 99).
+ * Le Polonais masqué : tirage de la grille (selon le pack) et des deux Polonais.
  *
  * Le hasard est injecté (`rng`, comme Math.random) pour que les tests soient rejouables.
  */
+
+import { drawFractionGrid } from './fractions.ts';
+import { DEFAULT_PACK, GRID_SIZE, type PackId } from './pack-id.ts';
+
+export { GRID_SIZE };
 
 // ============================================================================
 // Constantes
 // ============================================================================
 
-export const GRID_SIZE = 24;
 const MIN = 2;
 const MAX = 99;
 
@@ -16,8 +20,9 @@ const MAX = 99;
 // Fonctions
 // ============================================================================
 
-/** 24 entiers distincts de 2 à 99, rangés dans l'ordre croissant. */
-export function drawGrid(rng: () => number): number[] {
+/** Les 24 cartes d'une grille du pack ; pour les entiers, 24 entiers distincts de 2 à 99 rangés. */
+export function drawGrid(rng: () => number, pack: PackId = DEFAULT_PACK): number[] {
+	if (pack === 'fractions') return drawFractionGrid(rng);
 	const pool = Array.from({ length: MAX - MIN + 1 }, (_, i) => i + MIN);
 	// Fisher-Yates partiel : les GRID_SIZE premières cases sont tirées sans remise
 	for (let i = 0; i < GRID_SIZE; i++) {

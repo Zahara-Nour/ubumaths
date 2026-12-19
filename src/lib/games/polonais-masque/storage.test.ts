@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { fractionCard } from './fractions.ts';
+import { drawGrid, drawSecrets } from './grid.ts';
 import { ask, answer, newGame, trap, type GameState, type MoveResult } from './referee.ts';
 import { parseSoloSave, serializeSoloSave, type SoloSave } from './storage.ts';
 
@@ -82,6 +84,48 @@ describe('sauvegarde de la partie solo', () => {
 					[]
 				]
 			})
+		).toBeNull();
+	});
+
+	it('une partie de fractions se relit avec son pack', () => {
+		const grid = drawGrid(() => 0.37, 'fractions');
+		let state = newGame(
+			grid,
+			drawSecrets(grid, () => 0.5),
+			'fractions'
+		);
+		state = ok(ask(state, 0, { kind: 'frac_simplifiable' }));
+		state = ok(answer(state, 1, false));
+		const save: SoloSave = { version: 1, level: 'czar', state };
+		expect(parseSoloSave(serializeSoloSave(save))).toEqual(save);
+	});
+
+	it('une sauvegarde d’avant les packs est une partie des entiers de 2 à 99', () => {
+		const { pack: _pack, ...old } = midGame();
+		const parsed = parseSoloSave(JSON.stringify({ version: 1, level: 'czar', state: old }));
+		expect(parsed?.state.pack).toBe('entiers-2-99');
+		expect(parsed?.state.grid).toEqual(GRID);
+	});
+
+	it('une partie de fractions incohérente est ignorée', () => {
+		const grid = drawGrid(() => 0.37, 'fractions');
+		const state = newGame(
+			grid,
+			drawSecrets(grid, () => 0.5),
+			'fractions'
+		);
+		const bad = (patch: Partial<Record<keyof GameState, unknown>>) =>
+			parseSoloSave(JSON.stringify({ version: 1, level: 'czar', state: { ...state, ...patch } }));
+		expect(bad({})).not.toBeNull();
+		// question du pack des entiers dans une partie de fractions
+		expect(bad({ phase: 'answering', turn: 1, pendingQuestion: { kind: 'even' } })).toBeNull();
+		// carte hors de la liste des fractions
+		expect(bad({ grid: [...grid.slice(1), 162] })).toBeNull();
+		// pack inconnu
+		expect(bad({ pack: 'polyedres' })).toBeNull();
+		// une trappe hors de la liste des fractions
+		expect(
+			bad({ trap: [[{ card: fractionCard(1, 2) + 500, afterExchange: null }], []] })
 		).toBeNull();
 	});
 });

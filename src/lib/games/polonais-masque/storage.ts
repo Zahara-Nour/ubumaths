@@ -7,7 +7,8 @@
 import { z } from 'zod';
 
 import type { ComputerLevel } from './computer.ts';
-import { answerQuestion, QUESTIONS_2_99, type Question } from './questions.ts';
+import { DEFAULT_PACK, isPackCard, PACK_IDS } from './packs.ts';
+import { answerQuestion, questionKey, questionsOf, type Question } from './questions.ts';
 import type { GameState } from './referee.ts';
 
 // ============================================================================
@@ -29,13 +30,15 @@ export const SOLO_STORAGE_KEY = 'polonais-masque:solo';
 const MAX_EXCHANGES = 200;
 
 const playerSchema = z.union([z.literal(0), z.literal(1)]);
-/** Le pack des entiers de 2 à 99 : rien d'autre dans une grille. */
-const cardSchema = z.number().int().min(2).max(99);
+/** Un numéro de carte ; qu'il soit permis dans le pack se vérifie avec la cohérence. */
+const cardSchema = z.number().int().min(0).max(999);
 
-/** Une question n'est lue que si elle est, telle quelle, dans la liste du pack (D5). */
+/** Une question est lue si elle est, telle quelle, dans la liste d'un pack (le sien : cohérence). */
 function isListedQuestion(value: unknown): value is Question {
 	const json = JSON.stringify(value);
-	return QUESTIONS_2_99.some((question) => JSON.stringify(question) === json);
+	return PACK_IDS.some((pack) =>
+		questionsOf(pack).some((question) => JSON.stringify(question) === json)
+	);
 }
 
 const questionSchema = z.custom<Question>(isListedQuestion);
@@ -46,6 +49,8 @@ const trapMarkSchema = z.object({
 });
 
 const stateSchema = z.object({
+	// une sauvegarde d'avant les packs est une partie des entiers de 2 à 99
+	pack: z.enum(PACK_IDS).default(DEFAULT_PACK),
 	grid: z.array(cardSchema).min(2).max(100),
 	secrets: z.tuple([cardSchema, cardSchema]),
 	turn: playerSchema,
@@ -98,7 +103,22 @@ function isSoloPhase(state: GameState): boolean {
 	}
 }
 
+/** Les cartes et les questions sont celles du pack de la partie (D5, D29). */
+function fitsPack(state: GameState): boolean {
+	const keys = new Set(questionsOf(state.pack).map(questionKey));
+	const questions = [
+		...(state.pendingQuestion === null ? [] : [state.pendingQuestion]),
+		...state.exchanges.map((e) => e.question)
+	];
+	const cards = [...state.grid, ...state.secrets, ...state.trap.flat().map((m) => m.card)];
+	return (
+		questions.every((q) => keys.has(questionKey(q))) &&
+		cards.every((card) => isPackCard(state.pack, card))
+	);
+}
+
 function isCoherent(state: GameState): boolean {
+	if (!fitsPack(state)) return false;
 	const grid = new Set(state.grid);
 	const [a, b] = state.secrets;
 	if (grid.size !== state.grid.length || !grid.has(a) || !grid.has(b) || a === b) return false;

@@ -8,6 +8,7 @@
 
 import { computerAnswer, computerMove, computerTraps, type ComputerLevel } from './computer.ts';
 import { drawGrid, drawSecrets } from './grid.ts';
+import { DEFAULT_PACK, type PackId } from './pack-id.ts';
 import type { Question } from './questions.ts';
 import {
 	answer,
@@ -32,9 +33,9 @@ export const COMPUTER: PlayerIndex = 1;
 // Fonctions
 // ============================================================================
 
-export function newSoloGame(rng: () => number): GameState {
-	const grid = drawGrid(rng);
-	return newGame(grid, drawSecrets(grid, rng));
+export function newSoloGame(rng: () => number, pack: PackId = DEFAULT_PACK): GameState {
+	const grid = drawGrid(rng, pack);
+	return newGame(grid, drawSecrets(grid, rng), pack);
 }
 
 /** L'élève pose sa question ; l'ordinateur répond aussitôt, toujours juste. */
