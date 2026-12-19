@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : brouillons créés, publiés complétés, migration de rangement écrite._
+_Mis à jour le 2026-12-19 : PR de rangement #4296 mergée, `db:migrate` demandé à David._
 
-- **État** : 12 brouillons en prod (C1 `cc4196f2` … A3 `fe9bd8f6`), 10 publiés complétés (vérifié en prod) ; migration
-  `20261219154814_questions_4_series_inverse_rangement_tags.sql` commitée, test vert avec, 4 échecs sans ·
-  **Prochaine action** : `security-auditor` sans finding bloquant → PR de rangement, merge, `db:migrate` (autonome :
-  4 conditions tenues), rangement vérifié en prod, puis relecture des brouillons par David ·
-  **En attente de David** : rien (relecture après le rangement) · **Pièges** : titres « Enchaîner des calculs » et
-  « Diviser » déjà pris au chapitre 1 (groupes renommés) · **Worktree / branche** :
-  `ubumaths-wt-series-4e-inverse-rangement`, `feat/series-4e-inverse-rangement`.
+- **État** : lot (#4294) et rangement (#4296) sur `main` ; 12 brouillons en prod, 10 publiés complétés ; migration
+  `20261219154814_questions_4_series_inverse_rangement_tags.sql` seule en attente (`db push --dry-run`) ·
+  **Prochaine action** : après le `db:migrate` de David, vérifier le rangement en prod (12 nœuds, 12 points), puis
+  relecture des 12 brouillons (`/dev/modeles?noeud=4&statut=draft`) ; ensuite `publier-lot`, puis le fichier des
+  séries (worktree `series-4e-inverse-fichier`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt
+  principal · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà pris au chapitre 1 (groupes
+  renommés) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -218,3 +218,5 @@ inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cas
   (893), 4 échecs sans.
 - 2026-12-19 : `security-auditor` : aucun finding bloquant (12 ids seuls, aucun objet de sécurité, gardes mesurées en
   prod, seule migration en attente). PR de rangement ouverte.
+- 2026-12-19 : #4296 mergée (garde des horodatages verte) ; `db push --dry-run` : seule notre migration. `db:migrate`
+  demandé à David.
