@@ -3,11 +3,11 @@
 ## Reprendre ici
 
 - **État** : chantier ouvert le 2026-12-19. Hennissement refusé par David (« je préfère un ding
-  de départ CC0 ») ; cinq dings CC0 envoyés à l'écoute ; phase 0 proposée ; rien codé.
+  de départ CC0 ») ; cinq dings CC0 envoyés à l'écoute, puis (à sa demande) trois sons « hippiques » courts (6 à 8) ; phase 0 proposée ; rien codé.
 - **Prochaine action** : attendre le choix du ding et la validation de la phase 0, puis tests du
   chef d'orchestre (`race-sounds.ts`), fichier `static/sounds/grand-prix/arrivee.m4a`,
   branchement dans `race-board-show.svelte.ts` (vrai tableau et démo).
-- **En attente de David** : quel ding (1 à 5) ; phase 0 ci-dessous.
+- **En attente de David** : quel son (1 à 8) ; phase 0 ci-dessous.
 - **Pièges** : le son vit dans le module commun `race-board-show.svelte.ts` (vrai tableau et
   `/dev/grand-prix-demo`). Espion des sons des tests à l'écran : `e2e/verifs/helpers/sons-grand-prix.ts`
   reconnaît un son à la durée de son fichier (durée à ajouter). `test:verifs` : `--project=ordi-chrome`.
@@ -27,6 +27,18 @@ Dings envoyés à l'écoute (découpe : depuis l'attaque, 1,6 s, fondu de sortie
 | 3   | clochette            | 611113 « bell ding 1.wav » (5ro4, clochette de dressage) |
 | 4   | verre qui tinte      | 255156 « Bell ding » (jmayoff, fourchette sur un verre)  |
 | 5   | cloche               | 486088 « Bell. » (SamsterBirdies)                        |
+
+Sons « hippiques » courts (David : « d'autres bruits courts qui font penser aux courses ») :
+
+| N°  | Fichier envoyé | Source                                             | Découpe            |
+| --- | -------------- | -------------------------------------------------- | ------------------ |
+| 6   | sabots au pas  | 581833 « SFX - Horse - Walk » (MrFizzywig, tasses) | 2,80–3,80 s, 3 pas |
+| 7   | clic de langue | 175678 « Tongue Click » (SaundKlyp)                | 4,72–5,17 s        |
+| 8   | ébrouement     | 479792 « R23-49-Horse Breathing » (craigsmith)     | 19,10–20,10 s      |
+
+Cherchés sans trouver de CC0 : fer à cheval, cloche d'hippodrome, ouverture des stalles, grelots
+de harnais. Écartés : 479682 (galop, trop proche des sabots de la course), 549882 (calèche dans
+la rue).
 
 Pas pris : 333696 « Thin bell ding 1 » (déjà l'étoile du Czar).
 
