@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-19 : composition validée._
 
-- **État** : composition validée (2026-12-19) · **Prochaine action** : phase 0 du lot
+- **État** : composition validée ; phase 0 du lot proposée (2026-12-19) · **Prochaine action** : phase 0 du lot
   (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
-  phase 0 du lot, à venir · **Pièges** : 6bf0a792 porte `intent: proof` mais va
+  validation de la phase 0 du lot · **Pièges** : 6bf0a792 porte `intent: proof` mais va
   en Applications ; la 6e a déjà un chapitre Triangles complet, la 5e n'en reprend qu'une question par idée ·
   **Worktree** : aucun (journal sur `main`).
 
@@ -87,3 +87,133 @@ construction : b9060b9c, 6e7cab1e v2, 74faa0b3, f4f9235d, ec60179c, f06e45e8 (v1
 **2. oui** (emprunts de 6e, une question par idée) ; **3. oui** (3 tortues neuves sur le triangle) ; **4. oui**
 (`niveauxPreparation: ["6", "CM2", "CM1"]`, `niveauxAcceptes: ["6"]`) ; **5. oui** (erreurs prévues des 6 publiés,
 `intent: proof` retiré de 6bf0a792). Page à cocher : aucun verdict enregistré.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+33 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (vérifié en
+prod : 5-058, 5-130, 5-059, 5-060, 5-062, 5-131, 5-063, 5-064, 5-065, 5-066 sur « triangles » ; 5-061 sur « triangle
+quelconque » ; 5-105 sur « Variables et instructions » ; 5-106 sur « boucle bornée »). Formes : **Cours** = 5 cartes
+(`courseCard`, chacune un modèle à part) et 5 vrai/faux, `intent: course` ; **Méthodes** = choix **simple** sans
+calcul ou étapes à ranger, `intent: method` ; **Démonstrations** = étapes à ranger (`signe: aucun`), choix, vrai/faux,
+`intent: proof` ; **Algorithmes** = tortue (`intent: algorithm`) ; Applications et Problèmes à saisie, avec figure
+quand elle aide. Chaque variation a un coup de pouce. Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (`$\widehat{C} = ?^\circ$`, `$BM = ?$ cm`),
+`$$…$$` seulement seule ou en fin de phrase. Titres grepés en prod le 2026-12-19 : aucun pris. Erreurs prévues : trois
+par case à saisie (deux quand une troisième ne serait pas une vraie erreur d'élève, dit ci-dessous), vérifiées sur
+tous les tirages (aucune n'égale la bonne réponse ni une autre erreur de la case, garde `{{if}}` sinon) ; les choix
+n'en reçoivent pas, le piège de chaque option va dans la correction. Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+**A. Somme des angles d'un triangle** (« triangles »)
+
+1. C1 « Cours : vrai ou faux sur les angles d'un triangle », 4 var. : deux angles droits (faux) ; angles aigus d'un
+   triangle rectangle de somme 90° (vrai) ; isocèle avec deux angles de 100° (faux) ; deux angles égaux deux à deux →
+   troisièmes angles égaux (vrai). (5-058)
+2. M1 « Méthode : somme des angles ou angles alternes-internes ? », choix simple, figure, 2 var. : angle d'un triangle
+   dont on connaît les deux autres → somme des angles ; angle entre une parallèle à (BC) et (AB) → alternes-internes
+   (pièges : opposés par le sommet, supplémentaires, mesurer). (5-058)
+3. P1 « Problème : un triangle et une parallèle », figure, saisie, 2 var. : (d) // (BC) par A, angle entre (d) et (AB)
+   = x, $\widehat{BAC}$ = y → $\widehat{ACB}$ = 180 − x − y ; v1 symétrique côté C. Erreurs : x + y, 180 − x, 180 − y.
+   (5-058)
+4. P2 « Problème : les angles d'un triangle en situation », saisie, 2 var. : échelle contre un mur vertical, angle au
+   sol a → angle en haut 90 − a (erreurs : 180 − a, a ; deux seulement) ; pignon isocèle, angle à la base p →
+   angle au sommet 180 − 2p (erreurs : 180 − p, 90 − p, 2p). (5-058)
+
+**B. Démontrer la somme des angles** (« triangles »)
+
+5. D1 « Démonstration : la somme des angles d'un triangle », 4 étapes à ranger (tracer (d) parallèle à (BC) par A ;
+   alternes-internes avec (AB) égaux ; de même avec (AC) ; les trois angles en A forment un angle plat : 180°). (5-130)
+6. D2 « Démonstration de la somme des angles : justifier une étape », choix simple, 3 var. (quelle droite tracer ;
+   pourquoi ces deux angles sont égaux ; pourquoi la somme vaut 180°). (5-130)
+7. D3 « Démonstration : mesurer n'est pas démontrer », vrai/faux, 2 var. (dix triangles mesurés → démontré : faux ; la
+   démonstration utilise les alternes-internes : vrai). (5-130)
+
+**C. Construire un triangle** (« triangles »)
+
+8. C2 « Cours : vrai ou faux sur les données pour construire un triangle », 4 var. : deux côtés et l'angle compris
+   (vrai) ; trois angles fixent un seul triangle (faux) ; 3, 4, 8 cm (faux, longueurs tirées) ; un côté et deux angles
+   de 100° et 90° (faux). (5-059)
+
+**D. Tracer un triangle avec un programme** (Algorithmes)
+
+9. G1 « Tracer un triangle équilatéral avec une boucle (tortue) », 2 var. : figure montrée, côté c tiré,
+   `répéter 3 [ avancer c ; tourner à gauche 120 ]`, `blocs: 3`, `comparer: forme` ; même triangle sans figure
+   (« triangle équilatéral de côté c »). (5-106)
+10. G2 « Modifier le programme d'un triangle (tortue) », 2 var. : `départ:` triangle de côté 3 → côté c ; `départ:`
+    qui tourne de 60° (le tracé ne se ferme pas) → le corriger. (5-105)
+11. G3 « Tortue : de combien tourner pour un triangle équilatéral ? », choix simple : 120° (pièges : 60°, l'angle du
+    triangle ; 180° ; 90°). (5-106)
+
+**E. Hauteurs d'un triangle** (« triangles »)
+
+12. C3 « Cours : la hauteur d'un triangle », carte : définition, pied, triangle obtus (pied hors du côté), trois
+    hauteurs concourantes ; figures. (5-062)
+13. C4 « Cours : vrai ou faux sur les hauteurs d'un triangle », 4 var. (passe par le milieu : faux ; perpendiculaire
+    à (BC) : vrai ; concourantes : vrai ; toujours à l'intérieur : faux). (5-062)
+14. M2 « Méthode : les étapes pour tracer une hauteur d'un triangle », 3 étapes à ranger (équerre le long de (BC),
+    glisser jusqu'à A, tracer en prolongeant (BC) au besoin). (5-131)
+15. M3 « Méthode : la troisième hauteur d'un triangle », choix simple, 2 var. (aigu ; obtus) : par le troisième sommet
+    et le point d'intersection (pièges : milieu du côté opposé ; médiatrice ; impossible sans équerre). (5-063)
+
+**F. Médianes d'un triangle** (« triangles »)
+
+16. C5 « Cours : la médiane d'un triangle », carte : sommet → milieu du côté opposé ; à ne pas confondre avec hauteur
+    et médiatrice ; figure des trois. (5-064)
+17. C6 « Cours : vrai ou faux sur les médianes d'un triangle », 4 var. (passe par le milieu de [BC] : vrai ;
+    perpendiculaire à (BC) : faux ; la médiatrice de [BC] passe toujours par A : faux ; trois médianes : vrai). (5-064)
+18. M4 « Méthode : hauteur, médiane ou médiatrice ? », choix simple, 3 var. (sommet + milieu ; sommet +
+    perpendiculaire ; perpendiculaire au milieu) ; pièges : les deux autres et la bissectrice. (5-064)
+19. A1 « Médiane et milieu : des longueurs », figure, saisie, 2 var. : BC = b (pair, 6 à 18) → BM = b/2 (erreurs : b,
+    2b, b − 1) ; BM = m (3 à 9) → BC = 2m (erreurs : m, m/2, 3m). (5-064)
+
+**G. Triangles particuliers** (« triangles »)
+
+20. C7 « Cours : les droites remarquables des triangles particuliers », carte : isocèle en A (hauteur = médiane =
+    médiatrice de [BC]), équilatéral (pour les trois), rectangle (deux hauteurs = côtés de l'angle droit, centre du
+    cercle circonscrit = milieu de l'hypoténuse) ; figures. (5-066)
+21. C8 « Cours : vrai ou faux sur les droites remarquables des triangles particuliers », 4 var. (isocèle : la hauteur
+    issue de A passe par le milieu de [BC], vrai ; rectangle en A : la hauteur issue de B est [BA], vrai ; centre du
+    cercle circonscrit d'un triangle rectangle = sommet de l'angle droit, faux ; quelconque : hauteur = médiane,
+    faux). (5-066)
+22. M5 « Méthode : où est le centre du cercle circonscrit ? », choix simple, 2 var. (rectangle → milieu de
+    l'hypoténuse ; isocèle en A → sur la hauteur issue de A). (5-060)
+23. P3 « Problème : à égale distance de trois arbres », saisie, 2 var. : arbres en triangle rectangle de côtés 3k, 4k,
+    5k m (triplets tirés) → distance 5k/2 (erreurs : 5k, la moyenne des trois côtés, 4k/2). (5-060)
+24. P4 « Problème : le poinçon d'un toit », figure, saisie, 2 var. : pignon isocèle de base b (pair) → distance du pied
+    du poinçon à chaque mur b/2 (erreurs : b, 2b, b − 1) ; distance d donnée → base 2d (erreurs : d, d/2, 4d). (5-066)
+
+**H. Aire d'un triangle** (« triangle quelconque »)
+
+25. C9 « Cours : l'aire d'un triangle », carte : base × hauteur associée ÷ 2 ; triangle rectangle ; moitié d'un
+    rectangle ; figures (aigu, obtus). (5-061)
+26. C10 « Cours : vrai ou faux sur l'aire d'un triangle », 4 var. (base × hauteur : faux ; n'importe quel côté avec sa
+    hauteur : vrai ; côté de l'angle droit = hauteur : vrai ; même base et même hauteur → même aire : vrai). (5-061)
+27. M6 « Méthode : quelle hauteur avec cette base ? », choix simple, figure à trois longueurs, 2 var. (aigu ; obtus,
+    hauteur hors du triangle). (5-061)
+28. M7 « Méthode : retrouver une base d'après l'aire d'un triangle », choix simple : 2 × aire ÷ hauteur (pièges :
+    aire ÷ hauteur ; aire × 2 × hauteur ; aire ÷ 2 ÷ hauteur). (5-061)
+29. A2 « L'aire d'un triangle sur une figure », figure avec base b, hauteur h et un autre côté s, saisie, 2 var. (aigu ;
+    obtus) → bh/2 (erreurs : bh, bs/2, (b + h)/2). (5-061)
+30. P5 « Problème : la façade d'une maison », figure, saisie, 2 var. : rectangle L × l surmonté d'un pignon de hauteur
+    t → Ll + Lt/2 (erreurs : Ll + Lt, Ll seul, Lt/2 seul). (5-061)
+31. P6 « Problème : semer un terrain triangulaire », saisie : base b, hauteur h (m), g grammes par m² → bhg/2
+    (erreurs : bhg, bh/2 (l'aire seule), (b + h)g/2). (5-061)
+
+**I. Une médiane partage l'aire en deux** (« triangles »)
+
+32. D4 « Démonstration : une médiane partage l'aire d'un triangle en deux », 3 étapes à ranger (BM = MC car M milieu ;
+    même hauteur issue de A ; même base et même hauteur, donc même aire). (5-065)
+33. D5 « Démonstration de la médiane et des aires : justifier une étape », choix simple, 2 var. (pourquoi BM = MC ;
+    pourquoi la même hauteur) ; pièges : « on mesure », « la médiane est perpendiculaire ». (5-065)
+
+**Erreurs prévues des publiés repris** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David) :
+
+- 6bf0a792 : v0 (c = 180 − a − b) : a + b, 180 − a, 180 − b ; v1 (isocèle, angle au sommet s → base) : 180 − s,
+  s, 180 − 2s (gardée quand ≤ 0) ; v2 (base b → sommet) : 180 − b, b, (180 − b)/2 ; v3 (rectangle, c = 90 − b) :
+  180 − b, b, 90 + b ; v4 (équilatéral, 60) : 180, 90, 120. Et `intent: proof` retiré (c'est une application).
+- 0b7c4059 v1 (rayon h, BC = 2h) : 2h (le diamètre), 4h, h/2.
+- d8991c01 v0 (BH = h, BC = 2h) : 2h, 4h, h/2.
+- 4a1e0767, 91c0f9a0, d006d936 (7 variations chacun, une par unité ; réponse b, aire ab/2, donnée a) : b/2 (oubli du
+  × 2), b/4 (÷ 2 au lieu de × 2), ab (2 × aire sans ÷ par la donnée, gardée quand a = 1), avec l'unité de la
+  variation.
