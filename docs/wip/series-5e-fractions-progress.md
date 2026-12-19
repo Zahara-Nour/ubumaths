@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher en ligne.
-- **Prochaine action** : à la réponse de David, phase 0 du lot (21 modèles neufs + erreurs prévues de 4 publiés).
-- **En attente de David** : les 4 questions de « Découpage et composition ».
-- **Pièges** : `7abb09ef` a ses variables hors de l'export (`export-question-templates`), il n'est pas cassé : la page à
-  cocher le rend juste.
-- **Worktree** : aucun encore (on l'ouvre au premier fichier hors `docs/`).
+- **État** : composition validée (« je te suis »). Phase 0 du lot proposée (21 neufs + erreurs de 4 publiés).
+- **Prochaine action** : au « oui » de David, worktree `series-5e-fractions`, générateur
+  `docs/wip/questions/series-5e-fractions.py`, lot `scripts/questions/5e-series-fractions/`.
+- **En attente de David** : la phase 0 du lot.
+- **Pièges** : `7abb09ef` a ses variables hors de l'export (`export-question-templates`), il n'est pas cassé.
+- **Worktree** : aucun encore.
 
 ---
 
@@ -74,3 +74,119 @@ neufs, avec erreurs prévues), les cartes de 6e a913a8ff et eff1e5f7 (sans le ca
    Recommandation : oui.
 4. Applications de « Comparer des fractions » à 10 questions : chacune est un exemple du BO ou un cas que la 6e ne
    fait pas (même numérateur, comparer à 1, multiples, quelconques, ranger) ; les garder ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« je te suis », en réponse au message qui donnait une recommandation pour chacune des quatre questions (lu comme aux
+chapitres précédents, où « je valide » valait pour toutes) : composition validée ; **2. oui**
+(`niveauxPreparation: ["6"]`, `niveauxAcceptes: ["6"]`) ; **3. oui** (erreurs prévues des 4 publiés de 5e dans ce
+chantier) ; **4. oui** (Applications de « Comparer des fractions » gardées à 10).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+21 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (vérifié en
+prod : 5-025 sur « ordre » ; 5-026, 5-123, 5-027 sur « addition et soustraction »). Formes : **Cours** = 3 cartes
+(`courseCard`, chacune un modèle à part) et 3 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**, sans
+calcul, ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie, sauf A3 (signe), A4 (ranger) et P1
+(choix). Chaque variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en `exerciseInstruction`
+(`Calcule.`, `Complète.`, `Complète avec le signe qui convient.`), `$$…$$` seule ou en fin de phrase. Entiers
+positifs seulement ; aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : les 21 sont libres.
+**Résultats** : fraction attendue sous toute forme égale ? Non : **fraction irréductible** demandée (consigne
+`Donne le résultat sous la forme d'une fraction irréductible.`), tirages qui la gardent à numérateur et dénominateur
+≤ 99. **Erreurs prévues** : trois par case à saisie, parcourues par script sur tous les tirages (aucune égale à la
+réponse ni à une autre de la case ; sinon garde `{{if}}`). Les choix n'en reçoivent pas : le piège de chaque option va
+dans la correction. Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Mettre deux fractions au même dénominateur** (« ordre », 5-025)
+
+1. C1 « Cours : le dénominateur commun de deux fractions », carte : un dénominateur commun à $\frac{a}{b}$ et
+   $\frac{c}{d}$ est un multiple commun de b et de d ; si d est un multiple de b, c'est d ; sinon on cherche dans la
+   table du plus grand (4 et 6 → 12) ; b × d convient toujours, mais n'est pas toujours le plus petit ; on multiplie
+   numérateur **et** dénominateur par le même nombre ($\frac{3}{4} = \frac{9}{12}$, $\frac{5}{6} = \frac{10}{12}$).
+2. C2 « Cours : vrai ou faux sur le dénominateur commun », 4 var. (nombres tirés) : « b × d est un dénominateur commun
+   à 1/b et 1/d » (vrai) ; « b + d est un dénominateur commun » (faux) ; « b × d est le plus petit dénominateur
+   commun » quand il ne l'est pas (faux) ; « m est un dénominateur commun » avec m multiple commun (vrai).
+3. M1 « Méthode : choisir un dénominateur commun », choix simple, 3 var. (d multiple de b → d ; premiers entre eux →
+   b × d ; ni l'un ni l'autre → le plus petit multiple commun) ; pièges : b + d, le plus grand des deux quand ce n'est
+   pas un multiple de l'autre, la différence d − b.
+4. M2 « Méthode : les étapes pour mettre deux fractions au même dénominateur », 4 étapes à ranger (chercher un
+   multiple commun à b et d ; trouver par combien multiplier chaque dénominateur ; multiplier numérateur et
+   dénominateur par ce nombre ; écrire les deux fractions), nombres tirés (ni multiples ni premiers entre eux).
+5. A1 « Le plus petit dénominateur commun de deux fractions », phrase à trou « Le plus petit dénominateur commun à
+   $\frac{1}{b}$ et $\frac{1}{d}$ est ? », 2 var. : b, d ≤ 12, ni multiples ni premiers entre eux (ppcm < b × d) ;
+   premiers entre eux. Erreurs prévues : v0 → b × d, b + d, le plus grand des deux ; v1 → b + d, le plus grand des
+   deux, b × d − 1 remplacé par un autre piège vrai si le script le refuse (le plus petit commun « à vue », max × 2).
+6. A2 « Écrire deux fractions avec un dénominateur commun donné », `Complète.`, $\frac{a}{b} = \frac{?}{L}$ et
+   $\frac{c}{d} = \frac{?}{L}$ (deux cases), 2 var. : dénominateurs de 6 à 15 (12 et 18 → 36 ; 9 et 15 → 45) ; l'un
+   premier (4 et 7 → 28). Erreurs prévues par case : a + (L − b) (ajouter au lieu de multiplier), a × L ÷ d (le
+   facteur de l'autre fraction), a (numérateur inchangé).
+
+**B. Comparer des fractions** (« ordre », 5-025)
+
+7. C3 « Cours : comparer deux fractions de dénominateurs quelconques », carte : même dénominateur → les numérateurs ;
+   même numérateur → la plus grande a le plus petit dénominateur ; une plus grande que 1, l'autre plus petite ; sinon
+   on les écrit avec un même dénominateur ; exemple du BO $\frac{3}{4}$ et $\frac{7}{18}$ → $\frac{27}{36}$ et
+   $\frac{14}{36}$.
+8. C4 « Cours : vrai ou faux pour comparer des fractions », 3 var. (nombres tirés) : « la plus grande est celle qui a
+   le plus grand numérateur » (faux, contre-exemple tiré) ; « pour comparer a/b et c/d, on peut les écrire avec le
+   dénominateur L » (vrai) ; « a/b et ka/kb sont égales » (vrai).
+9. M3 « Méthode : les étapes pour comparer deux fractions », 4 étapes à ranger (chercher un dénominateur commun ;
+   écrire chaque fraction avec ce dénominateur ; comparer les numérateurs ; conclure pour les fractions de départ),
+   nombres tirés.
+10. A3 « Comparer deux fractions de dénominateurs quelconques », `Complète avec le signe qui convient.`, choix
+    < = >, 2 var. : dénominateurs premiers entre eux (2/5 et 3/7) ; ppcm < produit (3/4 et 7/18) ; jamais égales,
+    les deux plus petites que 1, numérateurs et dénominateurs tous différents (ni même numérateur ni même
+    dénominateur).
+11. A4 « Ranger des fractions de dénominateurs différents », bloc ranger, ordre croissant, 2 var. : dénominateurs 3,
+    4, 6 (12) ; 4, 5, 10 (20) ; trois fractions distinctes plus petites que 1, ordre des numérateurs ≠ ordre des
+    fractions (piège tiré).
+12. P1 « Problème : qui en a le plus ? », choix simple, 2 var. : Ana a lu les a/b de son livre, Hugo les c/d du même
+    livre ; deux bouteilles identiques remplies aux a/b et aux c/d ; options nommées (« Ana », « Hugo », « autant l'un
+    que l'autre »), jamais égales, dénominateurs quelconques.
+
+**C. Additionner et soustraire des fractions** (« addition et soustraction »)
+
+13. C5 « Cours : additionner et soustraire des fractions de dénominateurs quelconques », carte : même dénominateur →
+    on ajoute (ou retranche) les numérateurs ; sinon, d'abord un même dénominateur ; un entier s'écrit comme une
+    fraction (3 = 15/5) ; exemples du BO : 2/3 + 1/4 = 8/12 + 3/12 = 11/12 ; 1 − 2/3 = 1/3 ; on simplifie le
+    résultat. (5-026)
+14. C6 « Cours : vrai ou faux sur les sommes de fractions de dénominateurs quelconques », 3 var. (nombres tirés) :
+    « a/b + c/d = (a + c)/(b + d) » (faux) ; « a/b + c/d = ad/bd + cb/bd » (vrai) ; « a/b − c/d = (a − c)/(b − d) »
+    (faux). (5-026 ; v2 5-123 → un seul point : **5-026**)
+15. M4 « Méthode : la première étape d'une somme de fractions », choix simple, 2 var. (+, −) : écrire les deux
+    fractions avec le dénominateur L ; pièges : ajouter numérateurs et dénominateurs, écrire a/b avec le dénominateur
+    d, multiplier les deux fractions. (5-026)
+16. M5 « Méthode : les étapes pour soustraire deux fractions », 4 étapes à ranger (chercher un dénominateur commun ;
+    écrire chaque fraction avec ce dénominateur ; soustraire les numérateurs ; simplifier si on peut), nombres tirés.
+    (5-123)
+17. A5 « Additionner deux fractions de dénominateurs quelconques », `Calcule.` + consigne d'irréductible, 2 var. :
+    premiers entre eux (2/5 + 1/4) ; ppcm < produit (5/6 + 3/8). Erreurs prévues : (a + c)/(b + d), (a + c)/L
+    (numérateurs sans les multiplier), (ad + bc)/(bd) non simplifiée quand L < bd (v1), sinon a·c/(b·d). (5-026)
+18. A6 « Soustraire deux fractions de dénominateurs quelconques », mêmes formes, 2 var., a/b > c/d. Erreurs prévues :
+    (a − c)/(b − d) (b > d, sinon remplacée), (a − c)/L, (ad + bc)/L (addition au lieu de soustraction). (5-123)
+
+**D. Problèmes d'addition et de soustraction de fractions** (« addition et soustraction », 5-027)
+
+19. M6 « Méthode : quel calcul pour un problème de parts », choix simple, 2 var. : ce qui reste après deux parts →
+    1 − (a/b + c/d) (pièges : 1 − a/b + c/d, a/b + c/d, a/b × c/d) ; de combien la part de l'un dépasse l'autre →
+    a/b − c/d (pièges : a/b + c/d, c/d − a/b, 1 − a/b).
+20. P2 « Problème : de combien de plus ? », saisie, fraction irréductible, 2 var. : Paul a fait les a/b du trajet,
+    Léa les c/d, de quelle fraction du trajet Paul est-il en avance ; un réservoir passe des a/b aux c/d de sa
+    capacité, quelle fraction a été utilisée. Erreurs prévues : (a − c)/(b − d), a/b + c/d, 1 − c/d.
+21. P3 « Problème : ce qui reste après trois parts », saisie, fraction irréductible, 2 var. : budget (1/3 loyer, 1/4
+    courses, 1/6 loisirs, nombres tirés) ; journée (sommeil, école, repas). Erreurs prévues : la somme des trois parts,
+    1 − la première part, 1 − (a + c + f)/(b + d + g).
+
+**E. Erreurs prévues des 4 publiés de 5e repris** (`export-question-templates.ts`, puis
+`update-published-questions.ts` lancé par David ; seuls `expectedErrors` et leurs specs changent)
+
+- 71ee6212 (a/c + b/(cd), 2 var.) : (a + b)/(c + cd), (a + b)/(cd), (a + bd)/(cd) (la mauvaise fraction multipliée).
+- e100ea6c (a/c − b/(cd)) : (a − b)/(cd − c), (a − b)/(cd), (ad − b)/c (dénominateur pas changé).
+- 176e619d (b/a + c, c + b/a) : (b + c)/a, (b + c)/(a + 1) (c lu c/1), (bc)/a remplacée par un autre piège si le script
+  le refuse.
+- 79a9aaa1 (a/c + bd/(cd), 2 var.) : (a + bd)/(c + cd), (a + bd)/(cd), (a + b)/(cd).
+
+### Question à David
+
+Phase 0 du lot : oui ? Recommandation : oui.
