@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "4-016"
+	},
+	"title": "Écrire un produit de puissances sous une seule puissance",
+	"description": "Écrire sous une seule puissance : a × a^n ; a^m × a^n × a^p (base nombre ou lettre) ; erreurs prévues : facteur sans exposant oublié, bases multipliées, exposants multipliés, un facteur oublié",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{B}} \\times {{B}}^{ {{n}} } = ?$$",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "a|x|y|2|3|5|7"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{B}}^{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{B}}^{ {{n}} }",
+							"message": "Le facteur sans exposant compte aussi : il a l'exposant $1$, à ajouter aux autres.",
+							"label": "facteur sans exposant oublié"
+						},
+						{
+							"answer": "{{B}}^{ {{eval:2*n}} }",
+							"message": "Tu as multiplié les bases : quand la base est la même, elle ne change pas ; on ajoute les exposants.",
+							"label": "bases multipliées"
+						}
+					],
+					"requiredForm": "power"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{B}} = {{B}}^1$ : on ajoute les exposants.",
+					"${{B}} \\times {{B}}^{ {{n}} } = {{B}}^{1 + {{n}}} = {{B}}^{ {{eval:n+1}} }$"
+				]
+			},
+			"hint": "Quel est l'exposant de ${{B}}$ écrit seul ?"
+		},
+		{
+			"statement": "$${{B}}^{ {{m}} } \\times {{B}}^{ {{n}} } \\times {{B}}^{ {{p}} } = ?$$",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "a|x|y|2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["m*n*p!=3*(m+n+p)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{B}}^{ {{eval:m+n+p}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{B}}^{ {{eval:m*n*p}} }",
+							"message": "Tu as multiplié les exposants : pour des puissances de même base, on ajoute les exposants.",
+							"label": "exposants multipliés"
+						},
+						{
+							"answer": "{{B}}^{ {{eval:m+n}} }",
+							"message": "Il manque un facteur : il y a trois puissances, il faut ajouter les trois exposants.",
+							"label": "un facteur oublié"
+						},
+						{
+							"answer": "{{B}}^{ {{eval:3*(m+n+p)}} }",
+							"message": "Tu as multiplié les bases : quand la base est la même, elle ne change pas ; on ajoute les exposants.",
+							"label": "bases multipliées"
+						}
+					],
+					"requiredForm": "power"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois puissances ont la même base, ${{B}}$ : on ajoute les trois exposants.",
+					"${{B}}^{ {{m}} } \\times {{B}}^{ {{n}} } \\times {{B}}^{ {{p}} } = {{B}}^{ {{m}} + {{n}} + {{p}} } = {{B}}^{ {{eval:m+n+p}} }$"
+				]
+			},
+			"hint": "Combien de facteurs égaux à ${{B}}$ y a-t-il en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 3^{5}",
+			"variationIndex": 0,
+			"variables": {
+				"B": "3",
+				"n": "4"
+			},
+			"answers": ["3^{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur sans exposant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"B": "3",
+				"n": "4"
+			},
+			"answers": ["3^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur sans exposant compte aussi : il a l'exposant $1$, à ajouter aux autres."
+			}
+		},
+		{
+			"description": "Erreur prévue : bases multipliées",
+			"variationIndex": 0,
+			"variables": {
+				"B": "3",
+				"n": "4"
+			},
+			"answers": ["9^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les bases : quand la base est la même, elle ne change pas ; on ajoute les exposants."
+			}
+		},
+		{
+			"description": "La valeur, pas une puissance : 243",
+			"variationIndex": 0,
+			"variables": {
+				"B": "3",
+				"n": "4"
+			},
+			"answers": ["243"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Réponse juste : x^{4}",
+			"variationIndex": 0,
+			"variables": {
+				"B": "x|x",
+				"n": "3"
+			},
+			"answers": ["x^{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur sans exposant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"B": "x|x",
+				"n": "3"
+			},
+			"answers": ["x^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur sans exposant compte aussi : il a l'exposant $1$, à ajouter aux autres."
+			}
+		},
+		{
+			"description": "Réponse juste : 2^{9}",
+			"variationIndex": 1,
+			"variables": {
+				"B": "2",
+				"m": "2",
+				"n": "3",
+				"p": "4"
+			},
+			"answers": ["2^{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"B": "2",
+				"m": "2",
+				"n": "3",
+				"p": "4"
+			},
+			"answers": ["2^{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : pour des puissances de même base, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"B": "2",
+				"m": "2",
+				"n": "3",
+				"p": "4"
+			},
+			"answers": ["2^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur : il y a trois puissances, il faut ajouter les trois exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : bases multipliées",
+			"variationIndex": 1,
+			"variables": {
+				"B": "2",
+				"m": "2",
+				"n": "3",
+				"p": "4"
+			},
+			"answers": ["8^{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les bases : quand la base est la même, elle ne change pas ; on ajoute les exposants."
+			}
+		},
+		{
+			"description": "Réponse juste : a^{7}",
+			"variationIndex": 1,
+			"variables": {
+				"B": "a|a",
+				"m": "3",
+				"n": "2",
+				"p": "2"
+			},
+			"answers": ["a^{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"B": "a|a",
+				"m": "3",
+				"n": "2",
+				"p": "2"
+			},
+			"answers": ["a^{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : pour des puissances de même base, on ajoute les exposants."
+			}
+		}
+	]
+}

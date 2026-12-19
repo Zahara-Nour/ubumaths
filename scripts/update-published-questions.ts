@@ -51,7 +51,7 @@
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
- *          triangles-erreurs-5, ecarts-modeles-contenu
+ *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1356,6 +1356,21 @@ const INVERSE_ERREURS_4: readonly string[] = [
 	'a395f569-1fa7-4d07-a85d-5c2a45edde3c' // 4 « Calculer un quotient »
 ];
 
+/** Chantier `series-4e-puissances` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Puissances » (4e) ; rien d'autre ne change */
+const PUISSANCES_ERREURS_4: readonly string[] = [
+	'0fe6015f-ffa5-4cee-8bd4-9a57de401b84', // 4 « Problèmes avec des puissances »
+	'27d0361f-e935-4443-b631-f69d523928ea', // 4 « Multiplier $2$ puissances d'un même nombre. »
+	'2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c', // 4 « Puissances de 10 »
+	'2e9b26b0-a75f-4531-bb59-49fd2171b2ef', // 4 « Puissance d'un produit »
+	'3fe98dd9-7545-4287-8301-7d87e8c1976f', // 4 « Traduire une puissance en produit »
+	'9f660581-dcd2-470e-9ad1-6c7b5982ee1c', // 4 « Carré et opposé d'un carré »
+	'ac0e5b62-b6bc-4a82-85c4-d1b25a9d4d69', // 4 « Écrire un nombre entier à l'aide d'une puissance de $10$ »
+	'ae8ad17a-39ad-486b-aea5-6d1a61f2a885', // 4 « Écrire un nombre entier à l'aide d'une puissance de $10$ »
+	'd9f2003b-d028-4bcb-b5ab-2fe93933c5b4', // 4 « Traduire un produit en puissance »
+	'de2cd6a1-dd65-41d7-a9ed-92da94178572' // 4 « Multiplier $2$ puissances de $10$. »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1731,6 +1746,10 @@ const LOTS: Record<string, Lot> = {
 	'inverse-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-inverse-erreurs',
 		cibles: INVERSE_ERREURS_4
+	},
+	'puissances-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-puissances-erreurs',
+		cibles: PUISSANCES_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

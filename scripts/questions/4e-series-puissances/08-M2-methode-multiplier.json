@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "4-016"
+	},
+	"title": "Méthode : multiplier des puissances, que faire ?",
+	"description": "Choix de la démarche : a^m × a^n (ajouter les exposants), a × a^n (a = a^1), (p × q)^n (le produit d'abord)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{a}}^{ {{m}} } \\times {{a}}^{ {{n}} }$ sous la forme d'une seule puissance, on…\n\n```choix\n- ajoute les exposants.\n- multiplie les exposants.\n- multiplie les bases et on ajoute les exposants.\n- ne peut pas : les exposants sont différents.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["m!=n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux puissances ont la même base, ${{a}}$ : on compte tous les facteurs, ${{m}}$ puis ${{n}}$.",
+					"${{a}}^{ {{m}} } \\times {{a}}^{ {{n}} } = {{a}}^{ {{m}} + {{n}} } = {{a}}^{ {{eval:m+n}} }$ ; la base ne change pas."
+				]
+			},
+			"hint": "Écris chaque puissance comme un produit, puis compte les facteurs."
+		},
+		{
+			"statement": "Pour écrire ${{a}} \\times {{a}}^{ {{n}} }$ sous la forme d'une seule puissance, on…\n\n```choix\n- écrit ${{a}} = {{a}}^1$, puis on ajoute les exposants.\n- garde ${{a}}^{ {{n}} }$ : le facteur ${{a}}$ ne compte pas.\n- écrit ${{n}} \\times {{a}}$.\n- multiplie les exposants $1$ et ${{n}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur ${{a}}$ compte : c'est ${{a}}^1$.",
+					"${{a}} \\times {{a}}^{ {{n}} } = {{a}}^{1 + {{n}}} = {{a}}^{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Quel est l'exposant d'un nombre écrit sans exposant ?"
+		},
+		{
+			"statement": "Pour calculer $({{p}} \\times {{q}})^{ {{n}} }$, on…\n\n```choix\n- calcule ${{p}} \\times {{q}} = {{eval:p*q}}$, puis on élève le résultat à la puissance ${{n}}$.\n- calcule ${{p}} \\times {{q}}^{ {{n}} }$.\n- calcule ${{p}}^{ {{n}} } \\times {{q}}$.\n- calcule ${{p}} \\times {{q}} \\times {{n}}$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4|5|20|25"
+				},
+				{
+					"name": "q",
+					"expression": "eval:100/p"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parenthèse est la base : on la calcule d'abord, $({{p}} \\times {{q}})^{ {{n}} } = {{eval:p*q}}^{ {{n}} }$.",
+					"On peut aussi élever chaque facteur : ${{p}}^{ {{n}} } \\times {{q}}^{ {{n}} }$ ; mais jamais un seul des deux."
+				]
+			},
+			"hint": "Sur quoi porte l'exposant ? Regarde la parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter les exposants",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases multipliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"n": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a = a^1 puis ajouter",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : garder a^n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n × a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p × q puis la puissance",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"q": "25",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p × q^n",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"q": "25",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p^n × q",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"q": "25",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p × q × n",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4",
+				"q": "25",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

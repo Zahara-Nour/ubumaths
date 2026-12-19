@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "4-015"
+	},
+	"title": "Méthode : calculer une puissance, par où commencer ?",
+	"description": "Choix de la démarche : (−a)^n (n facteurs égaux à −a), −a^n (a^n puis l'opposé), k × a^n (la puissance d'abord)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{a}})^{ {{n}} }$, on…\n\n```choix\n- multiplie $-{{a}}$ par lui-même : ${{n}}$ facteurs égaux à $-{{a}}$, et le résultat est positif.\n- calcule ${{a}}^{ {{n}} }$, puis on met un signe moins devant.\n- calcule $-{{a}} \\times {{n}}$.\n- multiplie ${{n}}$ par lui-même ${{a}}$ fois.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parenthèses disent que la base est $-{{a}}$ : $(-{{a}})^{ {{n}} }$ est le produit de ${{n}}$ facteurs égaux à $-{{a}}$.",
+					"L'exposant ${{n}}$ est pair : le résultat est positif. L'exposant ne multiplie pas la base, et base et exposant ne s'échangent pas."
+				]
+			},
+			"hint": "Quelle est la base ? Les parenthèses te le disent."
+		},
+		{
+			"statement": "Pour calculer $-{{a}}^{ {{n}} }$, on…\n\n```choix\n- calcule ${{a}}^{ {{n}} }$, puis on prend l'opposé du résultat.\n- multiplie $-{{a}}$ par lui-même : ${{n}}$ facteurs égaux à $-{{a}}$.\n- calcule $-{{a}} \\times {{n}}$.\n- calcule ${{a}} \\times {{n}}$, puis on prend l'opposé.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans parenthèses, l'exposant ne porte que sur ${{a}}$ : $-{{a}}^{ {{n}} }$ est l'opposé de ${{a}}^{ {{n}} }$.",
+					"Multiplier $-{{a}}$ par lui-même, c'est calculer $(-{{a}})^{ {{n}} }$, un autre nombre ; et l'exposant ne multiplie pas la base."
+				]
+			},
+			"hint": "Sur quoi porte l'exposant quand il n'y a pas de parenthèses ?"
+		},
+		{
+			"statement": "Pour calculer ${{k}} \\times {{a}}^{ {{n}} }$, on…\n\n```choix\n- calcule d'abord ${{a}}^{ {{n}} }$, puis on multiplie le résultat par ${{k}}$.\n- calcule ${{k}} \\times {{a}}$, puis on met le résultat à la puissance ${{n}}$.\n- calcule ${{k}} \\times {{a}} \\times {{n}}$.\n- calcule ${{k}} \\times {{a}} + {{n}}$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["k!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La puissance est **prioritaire** sur le produit, comme une parenthèse : on calcule d'abord ${{a}}^{ {{n}} }$.",
+					"L'exposant ne porte que sur ${{a}}$ : ${{k}} \\times {{a}}^{ {{n}} }$ n'est pas $({{k}} \\times {{a}})^{ {{n}} }$."
+				]
+			},
+			"hint": "Sur quel nombre porte l'exposant ? Qu'est-ce qui passe en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n facteurs égaux à −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe moins devant a^n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −a × n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : base et exposant échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a^n puis l'opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (−a)^n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −a × n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × n puis l'opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a^n d'abord",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (k × a)^n",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × a × n",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × a + n",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "3",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

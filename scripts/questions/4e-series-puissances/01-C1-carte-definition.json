@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "4-015"
+	},
+	"title": "Carte : la définition d'une puissance",
+	"description": "Carte de cours : définition de a^n (n facteurs), base et exposant, a^1 et a^0, lecture, a^n ≠ a × n, (−3)² et −3², signe selon la parité de l'exposant",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifie $a^n$ ? Comment le lit-on, et quel est son signe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour un entier $n \\geq 1$, $a^n = a \\times a \\times \\cdots \\times a$ : le produit de **$n$ facteurs** égaux à $a$. Le nombre $a$ est la **base**, $n$ est l'**exposant**.",
+					"$a^1 = a$ et, par convention, $a^0 = 1$ (pour $a \\neq 0$).",
+					"$a^2$ se lit « $a$ au carré », $a^3$ « $a$ au cube », $a^5$ « $a$ exposant $5$ ».",
+					"$a^n$ n'est pas $a \\times n$ : $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$, alors que $2 \\times 5 = 10$.",
+					"Les parenthèses comptent : $(-3)^2 = (-3) \\times (-3) = 9$, mais $-3^2 = -(3 \\times 3) = -9$.",
+					"Une puissance d'un nombre négatif est **positive** si l'exposant est **pair**, **négative** s'il est **impair** : $(-2)^4 = 16$, $(-2)^3 = -8$."
+				]
+			},
+			"hint": "Écris $2^3$ comme un produit."
+		}
+	],
+	"testSpecs": []
+}

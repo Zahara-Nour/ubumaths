@@ -1,0 +1,163 @@
+{
+	"id": "27d0361f-e935-4443-b631-f69d523928ea",
+	"title": "Multiplier $2$ puissances d'un même nombre.",
+	"description": "Exposants positifs",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"brackets": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b*c!=b+c|{{eval:b*c}}|{{if:b>=c|{{b}}|{{c}}}}}}",
+							"message": "{{if:b*c!=b+c|Tu as multiplié les exposants : pour multiplier deux puissances d'un même nombre, on additionne les exposants.|Tu as gardé le plus grand exposant : pour multiplier deux puissances d'un même nombre, on additionne les exposants.}}",
+							"label": "Exposants multipliés"
+						},
+						{
+							"answer": "{{if:b>=c|{{b}}|{{c}}}}",
+							"message": "Tu as gardé le plus grand exposant : pour multiplier deux puissances d'un même nombre, on additionne les exposants.",
+							"label": "Plus grand exposant"
+						},
+						{
+							"answer": "{{if:b>=c|{{eval:b-c}}|{{eval:c-b}}}}",
+							"message": "Tu as soustrait les exposants : on les soustrait pour diviser deux puissances ; pour les multiplier, on les additionne.",
+							"label": "Exposants soustraits"
+						}
+					]
+				}
+			],
+			"statement": "Calcule en écrivant le résultat sous la forme d'une puissance.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "a|b|c|x|y|2|3|4|5|6|7|8|9|10"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "expression1",
+					"expression": "a^b*a^c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{aligned} {{a}}^{{{b}}} \\times {{a}}^{{{c}}} &= {{a}}^{{{b}}+{{c}}} \\\\ &= {{a}}^{{{eval:b+c}}} \\end{aligned}$$"
+				]
+			},
+			"answerFormats": {
+				"expression1": "{{a}}^?"
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "6^5×6^4 : exposant 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "c|c",
+				"b": "2",
+				"c": "4"
+			},
+			"description": "lettre c : c^2×c^4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "exposants multipliés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6^9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "4"
+			},
+			"description": "puissance entière dans la case",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les exposants : pour multiplier deux puissances d'un même nombre, on additionne les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : plus grand exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le plus grand exposant : pour multiplier deux puissances d'un même nombre, on additionne les exposants."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les exposants : on les soustrait pour diviser deux puissances ; pour les multiplier, on les additionne."
+			}
+		}
+	]
+}

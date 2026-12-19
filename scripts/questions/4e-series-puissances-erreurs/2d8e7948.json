@@ -1,0 +1,140 @@
+{
+	"id": "2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c",
+	"title": "Puissances de 10",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=1|{{eval:10*a}}|{{eval:10^(a+1)}}}}",
+							"message": "{{if:a!=1|Tu as multiplié $10$ par l'exposant : une puissance de $10$ s'écrit avec un $1$ suivi d'autant de zéros que l'exposant.|Tu as écrit un zéro de trop : l'exposant donne le nombre de zéros après le $1$.}}",
+							"label": "10 × exposant"
+						},
+						{
+							"answer": "{{eval:10^(a+1)}}",
+							"message": "Tu as écrit un zéro de trop : l'exposant donne le nombre de zéros après le $1$.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{if:a>0|{{eval:10^(a-1)}}|{{if:a!=1|{{eval:10*a}}|{{eval:10^(a+1)}}}}}}",
+							"message": "{{if:a>0|Tu as oublié un zéro : l'exposant donne le nombre de zéros après le $1$.|{{if:a!=1|Tu as multiplié $10$ par l'exposant : une puissance de $10$ s'écrit avec un $1$ suivi d'autant de zéros que l'exposant.|Tu as écrit un zéro de trop : l'exposant donne le nombre de zéros après le $1$.}}}}",
+							"label": "Un zéro de moins"
+						}
+					]
+				}
+			],
+			"statement": "Calcule en écrivant le résultat sous forme décimale.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..5"
+				},
+				{
+					"name": "expression1",
+					"expression": "10^{a}"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["100\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "10^5 = 100 000",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0"
+			},
+			"description": "10^0 = 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "10^3 = 1 000",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "sans espace des milliers",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10^5"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "recopie 10^5",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : 10 × exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $10$ par l'exposant : une puissance de $10$ s'écrit avec un $1$ suivi d'autant de zéros que l'exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["10\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit un zéro de trop : l'exposant donne le nombre de zéros après le $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un zéro : l'exposant donne le nombre de zéros après le $1$."
+			}
+		}
+	]
+}

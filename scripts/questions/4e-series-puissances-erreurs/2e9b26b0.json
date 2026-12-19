@@ -1,0 +1,491 @@
+{
+	"id": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
+	"title": "Puissance d'un produit",
+	"description": "Utiliser (ab)ⁿ = aⁿbⁿ : (3 × 4)² = 3^? × 4^? ; 2⁵ × 3⁵ en une seule puissance ; 2⁴ × 5⁴ astucieusement",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as gardé l'exposant $1$ : chaque facteur du produit est élevé à la puissance ${{n}}$.",
+							"label": "Exposant 1"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as doublé l'exposant : chaque facteur du produit est élevé à la même puissance, ${{n}}$.",
+							"label": "Exposant doublé"
+						},
+						{
+							"answer": "{{if:n!=2|{{eval:n*n}}|{{eval:n+1}}}}",
+							"message": "{{if:n!=2|Tu as élevé l'exposant au carré : chaque facteur du produit est élevé à la même puissance, ${{n}}$.|Tu as ajouté $1$ à l'exposant : chaque facteur du produit est élevé à la même puissance, ${{n}}$.}}",
+							"label": "Exposant au carré ou + 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as gardé l'exposant $1$ : chaque facteur du produit est élevé à la puissance ${{n}}$.",
+							"label": "Exposant 1"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as doublé l'exposant : chaque facteur du produit est élevé à la même puissance, ${{n}}$.",
+							"label": "Exposant doublé"
+						},
+						{
+							"answer": "{{if:n!=2|{{eval:n*n}}|{{eval:n+1}}}}",
+							"message": "{{if:n!=2|Tu as élevé l'exposant au carré : chaque facteur du produit est élevé à la même puissance, ${{n}}$.|Tu as ajouté $1$ à l'exposant : chaque facteur du produit est élevé à la même puissance, ${{n}}$.}}",
+							"label": "Exposant au carré ou + 1"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$$({{a}} \\times {{b}})^{ {{n}} } = {{a}}^{ ? } \\times {{b}}^{ ? }$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"**Puissance d'un produit.** Pour tout entier naturel $n$ : $(a \\times b)^n = a^n \\times b^n$.",
+					"$$({{a}} \\times {{b}})^{ {{n}} } = {{a}}^{ \\textcolor{{{color:primary.0}}}{{{n}}} } \\times {{b}}^{ \\textcolor{{{color:primary.0}}}{{{n}}} }$$",
+					"L'exposant s'applique à **chacun** des facteurs du produit."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": "power",
+					"expectedAnswer": "{{eval:a*b}}^{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}^{ {{eval:2*n}} }",
+							"message": "Tu as additionné les exposants : pour multiplier deux puissances de même exposant, on multiplie les bases et l'exposant reste le même.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "{{eval:a+b}}^{ {{n}} }",
+							"message": "Tu as additionné les bases : on les multiplie, et l'exposant reste le même.",
+							"label": "Bases additionnées"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une seule puissance.\n\n$${{a}}^{ {{n}} } \\times {{b}}^{ {{n}} } = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"**Puissance d'un produit.** Pour tout entier naturel $n$ : $(a \\times b)^n = a^n \\times b^n$.",
+					"Les deux puissances ont le **même exposant** ${{n}}$ : on multiplie les nombres entre eux.",
+					"$${{a}}^{ {{n}} } \\times {{b}}^{ {{n}} } = ({{a}} \\times {{b}})^{ {{n}} } = \\textcolor{{{color:primary.0}}}{{{eval:a*b}}^{ {{n}} }}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^(2*n)}}",
+							"message": "Tu as additionné les exposants : on multiplie les bases, $2 \\times 5 = 10$, et l'exposant reste le même.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "{{eval:7^n}}",
+							"message": "Tu as additionné les bases : on les multiplie, $2 \\times 5 = 10$, et l'exposant reste le même.",
+							"label": "Bases additionnées"
+						},
+						{
+							"answer": "{{eval:10*n}}",
+							"message": "Tu as multiplié $10$ par l'exposant : une puissance de $10$ s'écrit avec un $1$ suivi d'autant de zéros que l'exposant.",
+							"label": "10 × exposant"
+						}
+					]
+				}
+			],
+			"statement": "Calcule astucieusement, sans calculatrice.\n\n$$2^{ {{n}} } \\times 5^{ {{n}} } = ?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Puissance d'un produit.** Pour tout entier naturel $n$ : $(a \\times b)^n = a^n \\times b^n$.",
+					"Les deux puissances ont le même exposant : on regroupe $2 \\times 5 = 10$.",
+					"$$2^{ {{n}} } \\times 5^{ {{n}} } = (2 \\times 5)^{ {{n}} } = 10^{ {{n}} } = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$({{a}} \\times {{b}})^{ {{n}} }$ est égal à :\n\n```choix\n- ${{a}}^{ {{n}} } \\times {{b}}^{ {{n}} }$\n- ${{a}} \\times {{b}}^{ {{n}} }$\n- ${{a}}^{ {{n}} } \\times {{b}}$\n- ${{eval:a*b}}^{ {{eval:2*n}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"**Puissance d'un produit.** Pour tout entier naturel $n$ : $(a \\times b)^n = a^n \\times b^n$.",
+					"L'exposant porte sur **tout** le produit entre parenthèses, donc sur ${{a}}$ et sur ${{b}}$ :",
+					"$$({{a}} \\times {{b}})^{ {{n}} } = \\textcolor{{{color:primary.0}}}{{{a}}^{ {{n}} } \\times {{b}}^{ {{n}} }}$$",
+					"On n'ajoute pas d'exposants : ici, il n'y a qu'un exposant, ${{n}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "(2 × 3)⁵ = 2⁵ × 3⁵",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 2⁵ × 3¹",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6^5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "2⁵ × 3⁵ = 6⁵",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7776"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "7 776 : la valeur, pas la puissance demandée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6^{10}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 6¹⁰ (exposants ajoutés)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5^5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 5⁵ (bases ajoutées)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "2⁴ × 5⁴ = 10 000",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["100000000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Erreur : 10⁸",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2401"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Erreur : 7⁴ = 2 401",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "(2 × 3)⁵ : 2⁵ × 3⁵",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 6¹⁰",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 2 × 3⁵",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : exposant 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'exposant $1$ : chaque facteur du produit est élevé à la puissance $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposant doublé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["10", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé l'exposant : chaque facteur du produit est élevé à la même puissance, $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposant au carré ou + 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["25", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé l'exposant au carré : chaque facteur du produit est élevé à la même puissance, $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposant 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'exposant $1$ : chaque facteur du produit est élevé à la puissance $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposant doublé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["5", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé l'exposant : chaque facteur du produit est élevé à la même puissance, $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposant au carré ou + 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "5"
+			},
+			"answers": ["5", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé l'exposant au carré : chaque facteur du produit est élevé à la même puissance, $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "3"
+			},
+			"answers": ["10^{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les exposants : pour multiplier deux puissances de même exposant, on multiplie les bases et l'exposant reste le même."
+			}
+		},
+		{
+			"description": "Erreur prévue : bases additionnées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"n": "3"
+			},
+			"answers": ["7^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les bases : on les multiplie, et l'exposant reste le même."
+			}
+		},
+		{
+			"description": "Erreur prévue : exposants additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["100\\,000\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les exposants : on multiplie les bases, $2 \\times 5 = 10$, et l'exposant reste le même."
+			}
+		},
+		{
+			"description": "Erreur prévue : bases additionnées",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["2\\,401"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les bases : on les multiplie, $2 \\times 5 = 10$, et l'exposant reste le même."
+			}
+		},
+		{
+			"description": "Erreur prévue : 10 × exposant",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $10$ par l'exposant : une puissance de $10$ s'écrit avec un $1$ suivi d'autant de zéros que l'exposant."
+			}
+		}
+	]
+}
