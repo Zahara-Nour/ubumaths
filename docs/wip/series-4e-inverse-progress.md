@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR du lot #4294 mergée, écritures en prod demandées à David._
+_Mis à jour le 2026-12-19 : brouillons créés, publiés complétés, migration de rangement écrite._
 
-- **État** : lot sur `main` (#4294) ; simulations rejouées depuis le worktree de rangement : 12 à créer, 10 cibles ·
-  **Prochaine action** : après les deux écritures de David, vérifier les ids écrits dans
-  `scripts/questions/4e-series-inverse/` (worktree de rangement) et les 10 publiés en prod, puis migration de
-  rangement (`migration-rangement.ts --nom 4_series_inverse`), test rouge sans elle, `security-auditor`, PR ·
-  **En attente de David** : `create-questions --publier` et `update-published-questions --lot inverse-erreurs-4
---publier` (commandes dans le dernier message) · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà
-  pris au chapitre 1 (groupes renommés) · **Worktree / branche** : `ubumaths-wt-series-4e-inverse-rangement`,
-  `feat/series-4e-inverse-rangement`.
+- **État** : 12 brouillons en prod (C1 `cc4196f2` … A3 `fe9bd8f6`), 10 publiés complétés (vérifié en prod) ; migration
+  `20261219154814_questions_4_series_inverse_rangement_tags.sql` commitée, test vert avec, 4 échecs sans ·
+  **Prochaine action** : `security-auditor` sans finding bloquant → PR de rangement, merge, `db:migrate` (autonome :
+  4 conditions tenues), rangement vérifié en prod, puis relecture des brouillons par David ·
+  **En attente de David** : rien (relecture après le rangement) · **Pièges** : titres « Enchaîner des calculs » et
+  « Diviser » déjà pris au chapitre 1 (groupes renommés) · **Worktree / branche** :
+  `ubumaths-wt-series-4e-inverse-rangement`, `feat/series-4e-inverse-rangement`.
 
 ---
 
@@ -213,3 +212,7 @@ A3.
   numérateurs et dénominateurs »). `93998734` v2 (réservoir, hors séries) reste sans erreur prévue.
 - 2026-12-19 : #4294 mergée. Worktree de rangement ouvert ; simulations rejouées : 12 à créer, 10 cibles. Écritures
   demandées à David.
+- 2026-12-19 : 12 brouillons créés par David (C1 `cc4196f2` … A3 `fe9bd8f6`) ; `update-published-questions --lot
+inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cases avec erreurs prévues, toujours
+  publiés). Migration `20261219154814_questions_4_series_inverse_rangement_tags.sql` : test vert avec
+  (893), 4 échecs sans.
