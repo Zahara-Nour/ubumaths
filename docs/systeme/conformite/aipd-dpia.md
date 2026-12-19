@@ -17,6 +17,18 @@ verifie: 2026-12-08
 > confronté (pg_cron et RLS lus en prod, en lecture seule) ; contrats, sauvegardes et estimations de
 > risque sont marqués « non vérifié ».
 
+|                               |                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| **Responsable de traitement** | [À COMPLÉTER — voir registre]                                                       |
+| **DPO / référent**            | [À COMPLÉTER — ou « Non désigné »]                                                  |
+| **Périmètre de l'AIPD**       | Ensemble de la plateforme UbuMaths (comptes, suivi pédagogique, fonctions sociales) |
+| **Date**                      | 3 novembre 2026                                                                     |
+| **Version**                   | 0.5 (brouillon)                                                                     |
+
+_Vérifié le 2026-12-08._
+
+---
+
 ## En clair
 
 ### Ce que ça fait
@@ -121,18 +133,6 @@ l'historique de l'analyse d'impact.
   compte sur elles sans preuve qu'une restauration marche.
 - **Le volume** (traitement « à grande échelle » ou non) et la vraisemblance du risque propre aux
   mineurs restent à évaluer.
-
-|                               |                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------- |
-| **Responsable de traitement** | [À COMPLÉTER — voir registre]                                                       |
-| **DPO / référent**            | [À COMPLÉTER — ou « Non désigné »]                                                  |
-| **Périmètre de l'AIPD**       | Ensemble de la plateforme UbuMaths (comptes, suivi pédagogique, fonctions sociales) |
-| **Date**                      | 3 novembre 2026                                                                     |
-| **Version**                   | 0.5 (brouillon)                                                                     |
-
-_Vérifié le 2026-12-08._
-
----
 
 ## 1. Pourquoi une AIPD est-elle nécessaire ?
 

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4295 (lot 3a mergé, `db:migrate` fait)._
+_Mis à jour le 2026-12-19, après #4299 (lot 3b mergé, `db:migrate` fait)._
 
-- **État** : lots 1, 2 et 3a mergés. La base du duel (#4295) est en prod (`db:migrate` du 2026-12-19, vérifiée : RLS, policies, droits) ; aucune route ne l'écrit encore. Le jeu solo n'est en prod qu'après un `deploy:prod` de David.
-- **Prochaine action** : phase 0 courte du lot 3b (API, canal, page de duel, purge branchée), à partir de la liste « Pour le lot 3b » de la section « Lot 3a — fait ». Rien ne se code avant la validation de David.
-- **En attente de David** : rien.
-- **Pièges** : `class` de `MySelect` ne s'applique à rien, il faut l'envelopper dans un `div`. La sauvegarde solo refuse tout état sans action possible (`isSoloPhase` de `storage.ts`). Le Zod de l'API du lot 3 devra borner la question aux 35 de la liste et le joueur à 0 ou 1.
-- **Worktree / branche** : aucun (celui du lot 3a est retiré).
+- **État** : lots 1, 2, 3a et 3b mergés. Le serveur du duel est sur `main`. La purge de nuit est en prod (`db:migrate` du 2026-12-19, vérifiée : étape 6 de `run_cleanup_all`, droits inchangés). Aucune page n'appelle encore l'API. Le jeu solo et l'API ne sont en prod qu'après un `deploy:prod` de David.
+- **Prochaine action** : lot 3c (D24 à D26 validées) : worktree `ubumaths-wt-qui-est-ce-3c`, tests d'abord, rendu à deux comptes.
+- **En attente de David** : rien (phase 0 du lot 3c validée : D24 à D26).
+- **Pièges** : `class` de `MySelect` ne s'applique à rien (l'envelopper). Une question s'envoie par sa **clé**. Le joueur n'est jamais envoyé. La page relit la partie à chaque `moved` et toutes les 30 s en attendant (D21). Erreur 409 `stale` → relire, pas d'alerte.
+- **Worktree / branche** : aucun (celui du lot 3b est retiré).
 
 ---
 
@@ -227,3 +227,69 @@ Les droits sont posés au lot 3a, et D12 à D19 tranchent les règles. Il reste 
 - **M2 — Les 5 minutes se voient-elles ?** Exemple : Léa attend que Tom joue. (a) Rien ne s'affiche, et au bout de 5 min la page de Léa dit « Tom n'a pas joué : tu gagnes ». (b) Un compte à rebours est affiché chez les deux à partir de 1 min restante (« Tom a encore 0:45 pour jouer »). Je recommande (b) : Tom ne perd pas sans avoir été prévenu. Dans les deux cas, la page de celui qui attend relit la partie toutes les 30 s, puisque le délai ne se vérifie qu'à la lecture.
 - **M3 — Après la partie** : (a) « Nouveau défi », un nouveau lien à renvoyer ; (b) « Revanche », proposée au même camarade sans nouveau lien. Je recommande (a) au lot 3b, et (b) plus tard si les élèves la réclament.
 - **M4 — Découpage** : le lot est gros (environ 8 routes, l'annonceur, le cron, la page). Je propose **3b**, l'API, l'annonceur et la purge, avec des tests d'API qui vérifient l'**absence** du Polonais de l'autre. Puis **3c**, la page de duel, le bouton et la liste, avec le rendu vérifié à deux comptes. Les deux passent par `code-reviewer` + `security-auditor`.
+
+## Décisions du lot 3b (David, 2026-12-19)
+
+Recommandations validées (« je valide ») :
+
+- **D20 — Liste « Tes défis en cours »** sur la page du jeu (3 parties au plus, plus l'invitation ouverte).
+- **D21 — Compte à rebours** chez les deux joueurs pendant la dernière minute ; la page de celui qui attend relit la partie toutes les 30 s.
+- **D22 — Après la partie : « Nouveau défi »** (nouveau lien) ; la revanche plus tard.
+- **D23 — Découpage** : 3b = API, annonceur, purge ; 3c = page, bouton, liste.
+
+## Lot 3b — plan
+
+- **Changement par rapport à la phase 0** : la purge n'a pas de cron Vercel à elle. Elle entre dans la purge de nuit existante `run_cleanup_all()` (pg_cron 2 h UTC), comme `purge_czar_battles()`. Il faut une migration qui ajoute l'étape, et personne ne gagne de lecture.
+- `src/lib/server/polonais-masque/duel.ts` : créer (ou retrouver son invitation ouverte), lire (joueur, ou aperçu d'invitation pour un élève de la même école), rejoindre, jouer (`ask`, `answer`, `end_turn`, `guess`, `resign`, avec `version` attendue), trappe (l'ensemble des cartes, réconcilié par l'arbitre), la liste de mes défis. `polonais_duels_settle` passe avant toute lecture ou tout coup. Écritures conditionnées sur `version`.
+- Routes `src/routes/api/games/polonais-masque/duel/` : `+server.ts` (GET liste, POST créer), `[id]/+server.ts` (GET), `[id]/join`, `[id]/move`, `[id]/trap`. Élève seulement, consentement exigé pour écrire.
+- Annonceur : canal `polonais:<id>`, événement `moved`, `{ version }` seulement.
+- Tests : `tests/integration/polonais-duel-serveur.test.ts` (parcours, refus, absence du Polonais de l'autre), test de la purge de nuit.
+
+## Lot 3b — fait (2026-12-19)
+
+- **Serveur** `src/lib/server/polonais-masque/duel.ts` (créer, lire, rejoindre, jouer, trappe, mes défis), annonceur `announce.ts` (`moved` `{ version }`), routes `src/routes/api/games/polonais-masque/duel/**`, Zod `src/lib/server/validation/polonais-masque.ts`.
+- **Purge de nuit** : étape 6 de `run_cleanup_all()`, migration `20261219155650_polonais_effacement_nocturne.sql` (au lieu d'un cron Vercel). Personne ne gagne de lecture.
+- **Tests** : `tests/integration/polonais-duel-serveur.test.ts`, 28 verts ; le test de purge est rouge sans la migration ; le test « écrit après les 5 minutes » est rouge sans la garde `last_move_at` (mutation). Zod : 6 verts.
+- **Revues** : `code-reviewer` et `security-auditor`, rien de bloquant. Corrigé :
+  - double envoi de « Rejoindre » ;
+  - fins par la garde SQL désormais annoncées (le serveur constate les 5 min avant d'insérer) ;
+  - dates jamais avant le dernier coup (écart d'horloge app/base) ;
+  - question toujours canonique ;
+  - plafond de 500 échanges à l'écriture ;
+  - liste limitée aux parties ouvertes ;
+  - message de limite en rejoignant ;
+  - tests ajoutés : intrus, consentement retiré, réponse en retard, trappe datée, pas de réannonce, limite de 3.
+- **Limite connue, non corrigée** : une trappe écrite pendant le coup final de l'autre peut s'enregistrer juste après la fin. Elle ne change que le bilan du joueur lui-même.
+
+## Lot 3c — phase 0 (2026-12-19, en attente de David)
+
+Le serveur est prêt (lot 3b). Ce lot ajoute ce que voit l'élève : le bouton, la liste, la page de duel. Il ne touche pas à la base.
+
+### Comportements proposés
+
+- **Nominal** : sur la page du jeu, sous « Galopin / Czar », Léa (élève connectée) voit « Défier un camarade ». Le bouton crée l'invitation et ouvre `/games/polonais-masque/duel/<id>`. La page affiche « En attente d'un camarade », le lien, « Copier » (et « Partager » sur téléphone), et l'heure de fin de l'invitation. Tom ouvre le lien : « Léa te défie », puis « Accepter ». Chez Léa, la page passe seule à la partie grâce au canal. Le jeu reprend l'écran du solo : même grille, même trappe, mêmes questions et même « Est-ce … ? ». Un bandeau dit « À toi de jouer » ou « Tom réfléchit… ». Une réponse fausse est corrigée chez les deux joueurs (D3).
+- **Liste « Tes défis en cours » (D20)** : elle est sur la page du jeu, au-dessus du choix de l'adversaire, et seulement si elle n'est pas vide. Une ligne donne le prénom de l'autre (ou « invitation ouverte, encore 42 min »), puis « À toi de jouer » ou « Son tour », et un lien « Reprendre ».
+- **Compte à rebours (D21)** : il apparaît chez les deux joueurs dans la dernière minute, par exemple « Il te reste 0:45 pour jouer » ou « Tom a encore 0:45 pour jouer ». La page de celui qui attend relit la partie toutes les 30 s.
+- **Fin** : chacun voit les deux Polonais et son bilan, avec le même `EndReport` qu'en solo. La raison de la fin est écrite : « Tu as démasqué le Polonais de Tom », « Tom s'est trompé de Polonais : tu gagnes », « Tom n'a pas joué à temps : tu gagnes », « Tom a abandonné ». Puis viennent « Nouveau défi » (D22) et « Retour au jeu ».
+- **Limite** : Léa ouvre son propre lien et voit sa page d'attente. Un rechargement retrouve la partie. Un visiteur lit « Connecte-toi pour défier un camarade » ; le lien du duel le mène à la connexion, puis le ramène au lien. Un prof ou un admin ne voit ni le bouton ni la liste.
+- **Erreur** : le serveur renvoie un message clair (lien expiré, autre école, place prise, plus de 3 parties, consentement manquant). La page l'affiche tel quel, avec « Retour au jeu » ou « Nouveau défi » selon le cas. Pour une erreur 409 `stale`, la page relit la partie sans rien afficher. Si le canal est coupé, la relecture toutes les 30 s prend le relais.
+
+### Questions à David
+
+- **N1 — Consentement manquant** : un élève sans consentement parental voit-il le bouton ? (a) Le bouton est affiché, et un clic montre le message du serveur (« Consentement parental requis… »). (b) Le bouton est grisé, avec le message dessous, ce qui oblige la page à connaître le consentement dès le chargement. Ma recommandation : (b), pour que l'élève ne clique pas pour rien.
+- **N2 — « Partager » sur téléphone** : sur téléphone, le bouton ouvre le menu de partage du téléphone (Messages, WhatsApp…), en plus de « Copier ». Ma recommandation : oui. Sur ordinateur, seul « Copier » reste.
+- **N3 — Pendant le tour de l'autre** : l'élève peut passer des cartes à la trappe (la trappe se modifie à tout moment, lot 1), mais il ne peut pas poser de question. Ma recommandation : oui, comme en solo.
+
+### Plan proposé
+
+- `DuelBoard.svelte` (`src/lib/components/game/polonais-masque/`) reprend `CardGrid` et `EndReport`. La page `(protected)/games/polonais-masque/duel/[id]` porte l'attente, l'invitation, la partie et la fin. `DuelList.svelte` sert la liste. Le canal suit l'exemple de `czar-channel.ts`.
+- Tests d'abord : tests de composant (bandeau, compte à rebours, texte de fin selon la raison, erreur `stale` relue sans alerte). Ensuite, une partie entière jouée par Playwright à **deux comptes**, sur téléphone et sur ordinateur.
+- Revue : `code-reviewer` et `security-auditor` (D23), plus `accessibility-tester` sur la page de duel.
+
+## Décisions du lot 3c (David, 2026-12-19)
+
+Les recommandations sont validées (« je valide ») :
+
+- **D24 — Consentement manquant** : le bouton « Défier un camarade » est grisé, avec le message dessous. La page connaît donc le consentement dès le chargement.
+- **D25 — « Partager »** : sur téléphone, le menu de partage du téléphone (`navigator.share`) s'ajoute à « Copier ». Sur ordinateur, seul « Copier » reste.
+- **D26 — Trappe pendant le tour de l'autre** : permise. Poser une question ne l'est pas.
