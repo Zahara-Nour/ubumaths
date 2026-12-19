@@ -25,7 +25,7 @@ describe('DuelChallenge', () => {
 		const fetchMock = vi.fn(async () => reply({ duelId: ID, existing: false }));
 		vi.stubGlobal('fetch', fetchMock);
 		const navigate = vi.fn();
-		render(DuelChallenge, {
+		await render(DuelChallenge, {
 			player: { role: 'student', hasSchool: true, canPlay: true },
 			navigate
 		});
@@ -37,7 +37,7 @@ describe('DuelChallenge', () => {
 	});
 
 	it('sans consentement parental (D24) : bouton grisé, message dessous', async () => {
-		render(DuelChallenge, { player: { role: 'student', hasSchool: true, canPlay: false } });
+		await render(DuelChallenge, { player: { role: 'student', hasSchool: true, canPlay: false } });
 		await expect
 			.element(page.getByRole('button', { name: 'Défier un camarade' }))
 			.toHaveAttribute('aria-disabled', 'true');
@@ -45,7 +45,7 @@ describe('DuelChallenge', () => {
 	});
 
 	it('un visiteur est invité à se connecter', async () => {
-		render(DuelChallenge, { player: null });
+		await render(DuelChallenge, { player: null });
 		await expect
 			.element(page.getByRole('link', { name: 'Connecte-toi pour défier un camarade' }))
 			.toHaveAttribute('href', '/auth/login?redirectTo=%2Fgames%2Fpolonais-masque');
@@ -81,7 +81,7 @@ describe('DuelList (D20)', () => {
 				})
 			)
 		);
-		render(DuelList, { enabled: true });
+		await render(DuelList, { enabled: true });
 		await expect.element(page.getByRole('heading', { name: 'Tes défis en cours' })).toBeVisible();
 		await expect.element(page.getByText('Contre Tom', { exact: true })).toBeVisible();
 		await expect.element(page.getByText('À toi de jouer')).toBeVisible();

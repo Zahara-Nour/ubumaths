@@ -62,10 +62,10 @@ function server(...responses: Response[]) {
 	return calls;
 }
 
-function board(initial: DuelView | InvitationView, extra: Record<string, unknown> = {}) {
+async function board(initial: DuelView | InvitationView, extra: Record<string, unknown> = {}) {
 	let moved: ((version: number) => void) | undefined;
 	const navigate = vi.fn();
-	render(DuelBoard, {
+	await render(DuelBoard, {
 		initial,
 		canPlay: true,
 		subscribe: async (onMoved: (version: number) => void) => {
@@ -83,7 +83,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('DuelBoard — invitation', () => {
 	it('un camarade de l’école voit « Léa te défie » et accepte : la partie démarre', async () => {
 		const calls = server(reply(duel({ me: 1, opponentFirstName: 'Léa', turn: 0 })));
-		board({
+		await board({
 			kind: 'invitation',
 			duelId: ID,
 			creatorFirstName: 'Léa',
@@ -101,7 +101,7 @@ describe('DuelBoard — invitation', () => {
 	it('le canal ne s’ouvre qu’une fois joueur : pas sur l’invitation, mais après « Accepter »', async () => {
 		server(reply(duel({ me: 1, opponentFirstName: 'Léa' })));
 		const subscribe = vi.fn(async () => () => {});
-		render(DuelBoard, {
+		await render(DuelBoard, {
 			initial: {
 				kind: 'invitation',
 				duelId: ID,
@@ -119,7 +119,7 @@ describe('DuelBoard — invitation', () => {
 
 	it('sans consentement parental (D24) : « Accepter » est grisé, avec le message', async () => {
 		server();
-		board(
+		await board(
 			{
 				kind: 'invitation',
 				duelId: ID,
@@ -138,7 +138,7 @@ describe('DuelBoard — invitation', () => {
 describe('DuelBoard — attente du créateur', () => {
 	it('le lien du défi et « Copier » ; une annonce fait relire la partie, qui démarre', async () => {
 		const calls = server(reply(duel({ version: 1 })));
-		const { announce } = board(
+		const { announce } = await board(
 			duel({
 				status: 'waiting',
 				version: 0,
@@ -167,7 +167,7 @@ describe('DuelBoard — partie', () => {
 		const calls = server(
 			reply(duel({ version: 5, phase: 'answering', pendingQuestion: { kind: 'even' } }))
 		);
-		board(duel());
+		await board(duel());
 		await page.getByRole('combobox', { name: 'Choisis une question' }).click();
 		await page.getByRole('option', { name: /pair/i }).first().click();
 		await page.getByRole('button', { name: 'Demander' }).click();
@@ -179,7 +179,7 @@ describe('DuelBoard — partie', () => {
 
 	it('Tom me pose une question : je réponds oui ou non', async () => {
 		const calls = server(reply(duel({ turn: 1, phase: 'trapping', version: 5 })));
-		board(duel({ turn: 1, phase: 'answering', pendingQuestion: { kind: 'even' } }));
+		await board(duel({ turn: 1, phase: 'answering', pendingQuestion: { kind: 'even' } }));
 		await expect.element(page.getByRole('heading', { name: 'Tom te demande :' })).toBeVisible();
 		await page.getByRole('button', { name: 'Non', exact: true }).click();
 		expect(calls[0].body).toEqual({ type: 'answer', value: false, version: 4 });
@@ -190,7 +190,7 @@ describe('DuelBoard — partie', () => {
 			reply({ error: 'La partie a bougé : elle a été relue.', code: 'stale' }, 409),
 			reply(duel({ turn: 1, version: 6 }))
 		);
-		board(
+		await board(
 			duel({
 				phase: 'trapping',
 				exchanges: [{ asker: 0, question: { kind: 'even' }, given: false, truth: false }]
@@ -204,7 +204,7 @@ describe('DuelBoard — partie', () => {
 
 	it('pendant le tour de Tom (D26), je passe une carte à la trappe : la trappe entière est envoyée', async () => {
 		const calls = server(reply(duel({ turn: 1, trap: [{ card: 3, afterExchange: null }] })));
-		board(duel({ turn: 1 }));
+		await board(duel({ turn: 1 }));
 		const three = page.getByRole('button', { name: '3', exact: true });
 		await three.click();
 		await expect.element(three).toHaveAttribute('aria-pressed', 'true');
@@ -217,13 +217,13 @@ describe('DuelBoard — partie', () => {
 
 	it('dernière minute (D21) : le compte à rebours chez celui qui doit jouer', async () => {
 		server();
-		board(duel({ deadline: new Date(Date.now() + 40_000).toISOString() }));
+		await board(duel({ deadline: new Date(Date.now() + 40_000).toISOString() }));
 		await expect.element(page.getByText(/Il te reste 0:[34]\d pour jouer/)).toBeVisible();
 	});
 
 	it('ma réponse fausse est corrigée (D3)', async () => {
 		server();
-		board(
+		await board(
 			duel({
 				turn: 1,
 				phase: 'trapping',
@@ -247,7 +247,7 @@ describe('DuelBoard — partie', () => {
 				})
 			)
 		);
-		board(duel());
+		await board(duel());
 		await page.getByRole('button', { name: 'Abandonner la partie' }).click();
 		expect(calls).toHaveLength(0);
 		// le focus va au choix le plus sûr, et la question nomme le groupe
@@ -287,7 +287,7 @@ describe('DuelBoard — concurrence', () => {
 
 	it('deux touchers rapprochés : un envoi à la fois, le second porte les deux cartes', async () => {
 		const calls = heldServer();
-		board(duel({ turn: 1 }));
+		await board(duel({ turn: 1 }));
 		await page.getByRole('button', { name: '3', exact: true }).click();
 		await page.getByRole('button', { name: '7', exact: true }).click();
 		await vi.waitFor(() => expect(calls).toHaveLength(1));
@@ -316,7 +316,7 @@ describe('DuelBoard — concurrence', () => {
 
 	it('une relecture partie avant un toucher n’efface pas la carte touchée', async () => {
 		const calls = heldServer();
-		const { announce } = board(duel({ turn: 1 }));
+		const { announce } = await board(duel({ turn: 1 }));
 		announce(5);
 		await vi.waitFor(() => expect(calls).toHaveLength(1));
 		await page.getByRole('button', { name: '3', exact: true }).click();
@@ -332,7 +332,7 @@ describe('DuelBoard — concurrence', () => {
 
 	it('après « Accepter », une vieille relecture de l’invitation ne la fait pas revenir', async () => {
 		const calls = heldServer();
-		board({
+		await board({
 			kind: 'invitation',
 			duelId: ID,
 			creatorFirstName: 'Léa',
@@ -358,7 +358,7 @@ describe('DuelBoard — concurrence', () => {
 
 	it('le créateur dont l’invitation a expiré : « Ce défi a expiré » et « Nouveau défi »', async () => {
 		server();
-		board(
+		await board(
 			duel({
 				status: 'waiting',
 				version: 0,
@@ -377,7 +377,7 @@ describe('DuelBoard — fin', () => {
 		const calls = server(
 			reply({ duelId: '00000000-0000-4000-8000-0000000000bb', existing: false })
 		);
-		const { navigate } = board(
+		const { navigate } = await board(
 			duel({
 				status: 'finished',
 				phase: 'finished',
