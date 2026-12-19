@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-032"
+	},
+	"title": "Carte : ce que conserve une translation",
+	"description": "Carte de cours : longueurs, angles, périmètres, aires, alignement, parallélisme, milieux ; image d'une droite, d'un cercle ; angles correspondants",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que **conserve** une translation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une figure et son image sont superposables : la translation conserve les **longueurs**, les **angles**, les **périmètres** et les **aires**.",
+					"Elle conserve aussi l'**alignement**, le **parallélisme** et les **milieux**.",
+					"L'image d'une droite est une droite **parallèle** ; l'image d'un cercle est un cercle de **même rayon**, dont le centre est l'image du centre.",
+					"Un angle qu'on fait glisser le long d'une sécante vient sur l'angle **correspondant** : les deux angles ont la même mesure.\n\n```figure\nfenetre: -6 ; 6 ; -3.8 ; 4.4\ndescription: Deux droites parallèles (d) et (d') coupées par une sécante ; un angle bleu en haut et l'angle correspondant, rouge, en bas.\n---\nE = point(0, 1.5, visible=faux)\nF = point(-3*cos(55)/sin(55), -1.5, visible=faux)\nD1 = point(-6, 1.5, visible=faux)\nD2 = point(6, 1.5, visible=faux)\nT1 = point(4*cos(55), 1.5 + 4*sin(55), visible=faux)\nG1 = point(-3*cos(55)/sin(55) - 6, -1.5, visible=faux)\nG2 = point(-3*cos(55)/sin(55) + 6, -1.5, visible=faux)\ndroite(D1, D2)\ndroite(G1, G2)\ndroite(E, F)\ntexte(-5.4, 1.85, \"(d)\")\ntexte(-5.4, -1.15, \"(d')\")\nangle(D2, E, T1, couleur=\"bleu\")\nangle(G2, F, E, couleur=\"rouge\")\ntexte(1.4*cos(55/2), 1.5 + 1.4*sin(55/2), \"55°\", couleur=\"bleu\")\ntexte(-3*cos(55)/sin(55) + 1.4*cos(55/2), -1.5 + 1.4*sin(55/2), \"55°\", couleur=\"rouge\")\n```"
+				]
+			},
+			"hint": "Une figure qui glisse se déforme-t-elle ?"
+		}
+	],
+	"testSpecs": []
+}

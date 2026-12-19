@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-030"
+	},
+	"title": "Carte : la translation, faire glisser une figure",
+	"description": "Carte de cours : la translation fait glisser une figure (direction, sens, longueur), sans la tourner ni la retourner ; sur quadrillage, compter les carreaux",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que fait la **translation qui transforme $A$ en $B$** à une figure ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Elle fait **glisser** chaque point comme de $A$ à $B$ : même **direction**, même **sens**, même **longueur**.\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ngrille: 1\ndescription: Quadrillage : la figure F, son image G et trois flèches parallèles de F vers G.\n---\nF0 = point(1, 1, visible=faux)\nF1 = point(3, 1, visible=faux)\nF2 = point(3, 2, visible=faux)\nF3 = point(2, 2, visible=faux)\nF4 = point(2, 4, visible=faux)\nF5 = point(1, 4, visible=faux)\npolygone(F0, F1, F2, F3, F4, F5, remplissage=\"bleu\")\nG0 = point(8, 3, visible=faux)\nG1 = point(10, 3, visible=faux)\nG2 = point(10, 4, visible=faux)\nG3 = point(9, 4, visible=faux)\nG4 = point(9, 6, visible=faux)\nG5 = point(8, 6, visible=faux)\npolygone(G0, G1, G2, G3, G4, G5, remplissage=\"rouge\")\nP1 = point(1, 1, visible=faux)\nQ1 = point(8, 3, visible=faux)\nvecteur(P1, Q1)\nP2 = point(3, 1, visible=faux)\nQ2 = point(10, 3, visible=faux)\nvecteur(P2, Q2)\nP3 = point(2, 4, visible=faux)\nQ3 = point(9, 6, visible=faux)\nvecteur(P3, Q3)\ntexte(1.5, 2.5, \"F\")\ntexte(8.5, 4.5, \"G\")\n```",
+					"La figure glisse **sans tourner ni se retourner** : elle garde son orientation. La symétrie axiale, elle, retourne la figure ; le demi-tour la met tête en bas.",
+					"Sur un quadrillage, on compte les carreaux pour aller de $A$ à $B$ (par exemple $7$ vers la droite et $2$ vers le haut), puis on refait ce déplacement depuis chaque sommet."
+				]
+			},
+			"hint": "Pense à un tiroir qu'on ouvre : comment bouge-t-il ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "4-031"
+	},
+	"title": "Angle image par une translation",
+	"description": "Angle image par une translation : image d'un angle ; angles correspondants de deux parallèles, l'une image de l'autre",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'angle $\\widehat{XAY}$ est l'image de l'angle $\\widehat{UOV}$ par la translation qui transforme $O$ en $A$. On sait que $\\widehat{UOV} = {{a}}^\\circ$.\n\n```figure\nfenetre: 0 ; 13 ; 0 ; 7.5\ndescription: L'angle UOV, de {{a}} degrés, et son image XAY par la translation qui transforme O en A.\n---\nO = point(1, 1, etiquette=\"bas-gauche\")\nU = point(5, 1, etiquette=\"bas\")\nV = point(1 + 4*cos({{a}}), 1 + 4*sin({{a}}), etiquette=\"haut\")\nA = point(7.5, 2.5, etiquette=\"bas-gauche\")\nX = point(11.5, 2.5, etiquette=\"bas\")\nY = point(7.5 + 4*cos({{a}}), 2.5 + 4*sin({{a}}), etiquette=\"haut\")\nsegment(O, U)\nsegment(O, V)\nsegment(A, X)\nsegment(A, Y)\nvecteur(O, A, trait=\"tirets\")\nangle(U, O, V, couleur=\"bleu\")\nangle(X, A, Y, couleur=\"rouge\")\ntexte(1 + 1.6*cos({{a}}/2), 1 + 1.6*sin({{a}}/2), \"{{a}}°\", couleur=\"bleu\")\ntexte(7.5 + 1.6*cos({{a}}/2), 2.5 + 1.6*sin({{a}}/2), \"?\", couleur=\"rouge\")\n```\n\n$\\widehat{XAY} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "35..80"
+				}
+			],
+			"conditions": ["a!=45"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "180 − a",
+							"answer": "{{eval:180-a}}",
+							"message": "Tu as calculé le supplémentaire : une translation conserve les angles, l'angle image a la même mesure."
+						},
+						{
+							"label": "90 − a",
+							"answer": "{{eval:90-a}}",
+							"message": "Tu as calculé le complémentaire : une translation conserve les angles, l'angle image a la même mesure."
+						},
+						{
+							"label": "360 − a",
+							"answer": "{{eval:360-a}}",
+							"message": "Un tour complet n'a rien à voir ici : une translation conserve les angles, l'angle image a la même mesure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation **conserve les angles** : l'angle image a la même mesure.",
+					"$\\widehat{XAY} = \\widehat{UOV} = {{a}}^\\circ$."
+				]
+			},
+			"hint": "La translation déforme-t-elle l'angle ?"
+		},
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont parallèles : $(d')$ est l'image de $(d)$ par une translation qui la fait glisser le long de la sécante. L'angle bleu mesure ${{a}}^\\circ$.\n\n```figure\nfenetre: -6 ; 6 ; -3.8 ; 4.4\ndescription: Deux droites parallèles (d) et (d') coupées par une sécante ; un angle bleu en haut et l'angle correspondant, rouge, en bas.\n---\nE = point(0, 1.5, visible=faux)\nF = point(-3*cos({{a}})/sin({{a}}), -1.5, visible=faux)\nD1 = point(-6, 1.5, visible=faux)\nD2 = point(6, 1.5, visible=faux)\nT1 = point(4*cos({{a}}), 1.5 + 4*sin({{a}}), visible=faux)\nG1 = point(-3*cos({{a}})/sin({{a}}) - 6, -1.5, visible=faux)\nG2 = point(-3*cos({{a}})/sin({{a}}) + 6, -1.5, visible=faux)\ndroite(D1, D2)\ndroite(G1, G2)\ndroite(E, F)\ntexte(-5.4, 1.85, \"(d)\")\ntexte(-5.4, -1.15, \"(d')\")\nangle(D2, E, T1, couleur=\"bleu\")\nangle(G2, F, E, couleur=\"rouge\")\ntexte(1.4*cos({{a}}/2), 1.5 + 1.4*sin({{a}}/2), \"{{a}}°\", couleur=\"bleu\")\ntexte(-3*cos({{a}})/sin({{a}}) + 1.4*cos({{a}}/2), -1.5 + 1.4*sin({{a}}/2), \"?\", couleur=\"rouge\")\n```\n\nCombien mesure l'angle rouge ?\n\n$\\text{angle rouge} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "35..80"
+				}
+			],
+			"conditions": ["a!=45"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "180 − a",
+							"answer": "{{eval:180-a}}",
+							"message": "Tu as calculé le supplémentaire : une translation conserve les angles, l'angle image a la même mesure."
+						},
+						{
+							"label": "90 − a",
+							"answer": "{{eval:90-a}}",
+							"message": "Tu as calculé le complémentaire : une translation conserve les angles, l'angle image a la même mesure."
+						},
+						{
+							"label": "360 − a",
+							"answer": "{{eval:360-a}}",
+							"message": "Un tour complet n'a rien à voir ici : une translation conserve les angles, l'angle image a la même mesure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En glissant le long de la sécante, l'angle bleu vient sur l'angle rouge : ce sont des angles **correspondants**.",
+					"Une translation conserve les angles : l'angle rouge mesure ${{a}}^\\circ$."
+				]
+			},
+			"hint": "Fais glisser l'angle bleu le long de la sécante : où arrive-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 50",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 180 − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le supplémentaire : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Erreur prévue : 90 − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le complémentaire : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Erreur prévue : 360 − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour complet n'a rien à voir ici : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Juste : 50",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 180 − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le supplémentaire : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Erreur prévue : 90 − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le complémentaire : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Erreur prévue : 360 − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour complet n'a rien à voir ici : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		}
+	]
+}
