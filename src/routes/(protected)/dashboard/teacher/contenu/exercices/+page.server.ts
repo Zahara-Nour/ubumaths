@@ -14,6 +14,7 @@ import {
 } from '#lib/server/exercises.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { exerciseSearchSchema } from '#lib/server/validation/exercises.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/contenu/exercices/+page.server');
 
@@ -34,7 +35,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const tags = url.searchParams.get('tags')?.split(',').filter(Boolean);
 	const topic = url.searchParams.get('topic');
 	const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
-	const search = url.searchParams.get('search') || '';
+	const searchParse = exerciseSearchSchema.safeParse(url.searchParams.get('search') ?? '');
+	if (!searchParse.success) throw error(400, 'Recherche invalide');
+	const search = searchParse.data;
 	const unranked = url.searchParams.get('non_rangees') === '1';
 	const page = parseInt(url.searchParams.get('page') || '1');
 	const limit = parseInt(url.searchParams.get('limit') || '50');

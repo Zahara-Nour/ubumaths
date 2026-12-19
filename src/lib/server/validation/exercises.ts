@@ -361,6 +361,9 @@ export const updateExerciseSchema = exerciseBaseSchema
 	.partial()
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params);
 
+/** Texte de recherche de la banque d'exercices (`?search=`) */
+export const exerciseSearchSchema = z.string().trim().max(200, 'Recherche trop longue');
+
 /**
  * Schema for listing exercises query parameters (GET /api/exercises)
  */
@@ -406,7 +409,7 @@ export const listExercisesQuerySchema = z.object({
 		.pipe(z.array(gradeFlexibleSchema).optional()), // Validates grade codes
 	topic: z.string().trim().max(100).optional(),
 	tags: z.string().max(500).optional(), // Comma-separated
-	search: z.string().trim().max(200, 'Recherche trop longue').optional()
+	search: exerciseSearchSchema.optional()
 });
 
 /**
