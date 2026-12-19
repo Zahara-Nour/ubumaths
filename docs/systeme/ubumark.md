@@ -2168,7 +2168,7 @@ sorties ; cases à la largeur du plus long nombre, réduites (texte compris) pou
 `solution: oui` : les cases du chemin teintées, leurs nombres en gras. Bloc en erreur : cadre
 « Labyrinthe indisponible ». Fiche du catalogue : `block-catalog/labyrinthe.ts`.
 
-**Grille à rayer** (outil n° 126, chantier [comptes-mere-ubu](../wip/comptes-mere-ubu-progress.md),
+**Grille à rayer** (outil n° 126, chantier [comptes-mere-ubu](../archive/wip/comptes-mere-ubu-progress.md),
 PR 1 : bloc, juge, écran, PDF) — `src/lib/ubumark/__tests__/rayer/` (`rayer-moteur`, `rayer-parser`,
 `rayer-typst`), `questions/generator/__tests__/generation-rayer.test.ts`,
 `components/markdown/nodes/__tests__/Rayer.svelte.test.ts` :

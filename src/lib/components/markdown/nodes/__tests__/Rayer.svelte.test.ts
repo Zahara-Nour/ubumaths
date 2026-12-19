@@ -1,5 +1,5 @@
 /**
- * Grille à rayer à l'écran (chantier `docs/wip/comptes-mere-ubu-progress.md`, PR 1)
+ * Grille à rayer à l'écran (chantier `docs/archive/wip/comptes-mere-ubu-progress.md`, PR 1)
  *
  * Phase 0 : l'élève touche une case, elle est barrée ; la retoucher la remet ; rien ne change
  * dans les totaux pendant qu'il cherche (Q3) ; réponse = les cases rayées en texte ; après la

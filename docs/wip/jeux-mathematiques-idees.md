@@ -290,8 +290,8 @@ blocs » fait chercher les boucles.
   les jeux de classe et la Descente ; il est repris ensuite en récréation dans « Jeux ». Exception :
   la Trappe (Nim contre Ubu), qui n'est pas une question, reste un jeu de récréation.
 - **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
-  chantier `comptes-mere-ubu` (journal `docs/wip/comptes-mere-ubu-progress.md` sur sa branche tant qu'il n'est pas
-  mergé), outil n° 126. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
+  chantier `comptes-mere-ubu`, clos le 2026-12-19 (bloc ` ```rayer ` et 6 modèles publiés ; journal
+  [archivé](../archive/wip/comptes-mere-ubu-progress.md)), outil n° 126 ; le jeu de récréation reste à faire, avec sa phase 0. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
 - **Compendium** : un nom n'y entre que quand son jeu est lancé, en phase 0.
 
 ## Ce qui existe (vérifié en décembre 2026)
