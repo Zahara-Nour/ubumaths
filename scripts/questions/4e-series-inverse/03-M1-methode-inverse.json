@@ -1,0 +1,242 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > inverse",
+		"point": "4-011"
+	},
+	"title": "Méthode : trouver l'inverse d'un nombre, que faire ?",
+	"description": "Choix de la démarche : inverse d'un décimal (fraction puis renverser), inverse de −a/b (renverser, garder le signe), reconnaître deux inverses (produit égal à 1)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver l'inverse de ${{x}}$, on…\n\n```choix\n- écrit ${{x}}$ en fraction, $\\dfrac{{{N}}}{10}$, puis on renverse la fraction.\n- change son signe : $-{{x}}$.\n- enlève la virgule : ${{N}}$.\n- décale la virgule : $0{,}0{{N}}$.\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "x",
+					"expression": "eval:N/10;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}} = \\dfrac{{{N}}}{10}$ ; l'inverse d'une fraction s'obtient en la renversant : $\\dfrac{10}{{{N}}}$.",
+					"$-{{x}}$ est l'opposé ; ${{N}}$ et $0{,}0{{N}}$ ne donnent pas $1$ quand on les multiplie par ${{x}}$."
+				]
+			},
+			"hint": "Un nombre décimal s'écrit aussi en fraction."
+		},
+		{
+			"statement": "Pour trouver l'inverse de $-\\dfrac{{{a}}}{{{b}}}$, on…\n\n```choix\n- renverse la fraction et on garde le signe : $-\\dfrac{{{b}}}{{{a}}}$.\n- renverse la fraction et on change le signe : $\\dfrac{{{b}}}{{{a}}}$.\n- change le signe sans renverser : $\\dfrac{{{a}}}{{{b}}}$.\n- calcule $1 - \\left(-\\dfrac{{{a}}}{{{b}}}\\right)$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On renverse la fraction : le numérateur et le dénominateur échangent leur place.",
+					"Le signe reste : $\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\left(-\\dfrac{{{b}}}{{{a}}}\\right) = 1$, alors qu'un produit de signes contraires serait négatif."
+				]
+			},
+			"hint": "Un nombre et son inverse ont-ils le même signe ?"
+		},
+		{
+			"statement": "Pour savoir si ${{n}}$ et ${{y}}$ sont inverses, on…\n\n```choix\n- calcule leur produit et on regarde s'il vaut $1$.\n- calcule leur somme et on regarde si elle vaut $0$.\n- compare leurs chiffres.\n- calcule leur différence et on regarde si elle vaut $1$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:1/n;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres sont inverses quand leur **produit** vaut $1$.",
+					"Une somme nulle, c'est pour deux nombres **opposés** ; les chiffres et la différence ne disent rien."
+				]
+			},
+			"hint": "Quelle est la définition de deux nombres inverses ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "écrire en fraction puis renverser",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4",
+				"x": "0.4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opposé",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4",
+				"x": "0.4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : virgule enlevée",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4",
+				"x": "0.4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : virgule décalée",
+			"variationIndex": 0,
+			"variables": {
+				"N": "4",
+				"x": "0.4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "renverser et garder le signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 moins le nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit égal à 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"y": "0.25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme nulle",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"y": "0.25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffres",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"y": "0.25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"y": "0.25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,338 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "4-013"
+	},
+	"title": "Méthode : expression avec des fractions, par où commencer ?",
+	"description": "Choix de la démarche : a/b − c/d × f/g (le produit) ; (a/b + c/d) ÷ f/g (la parenthèse) ; a/b ÷ c/d + f/g (la division, par l'inverse)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{f}}}{{{g}}}$, on commence par…\n\n```choix\n- le produit $\\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{f}}}{{{g}}}$.\n- la soustraction $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}$.\n- mettre les trois fractions au même dénominateur.\n- renverser $\\dfrac{{{f}}}{{{g}}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "gcd(f,g)==1", "b!=d", "d!=g", "b!=g"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant la soustraction.",
+					"Le même dénominateur ne sert qu'à la soustraction, à la fin ; on ne renverse une fraction que pour diviser."
+				]
+			},
+			"hint": "Quelle opération est prioritaire ?"
+		},
+		{
+			"statement": "Pour calculer $\\left(\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}\\right) \\div \\dfrac{{{f}}}{{{g}}}$, on commence par…\n\n```choix\n- la somme entre parenthèses, en mettant les deux fractions au même dénominateur.\n- renverser $\\dfrac{{{a}}}{{{b}}}$.\n- multiplier $\\dfrac{{{c}}}{{{d}}}$ par $\\dfrac{{{f}}}{{{g}}}$.\n- additionner les numérateurs entre eux et les dénominateurs entre eux.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "gcd(f,g)==1", "b!=d", "d!=g", "b!=g"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui est entre parenthèses se calcule en premier ; pour additionner deux fractions, on les met au même dénominateur.",
+					"Ensuite seulement, on divise par $\\dfrac{{{f}}}{{{g}}}$ en multipliant par $\\dfrac{{{g}}}{{{f}}}$."
+				]
+			},
+			"hint": "Que calcule-t-on en premier dans une expression ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} + \\dfrac{{{f}}}{{{g}}}$, on commence par…\n\n```choix\n- la division, en multipliant $\\dfrac{{{a}}}{{{b}}}$ par $\\dfrac{{{d}}}{{{c}}}$.\n- la somme $\\dfrac{{{c}}}{{{d}}} + \\dfrac{{{f}}}{{{g}}}$.\n- mettre les trois fractions au même dénominateur.\n- la division, en multipliant $\\dfrac{{{a}}}{{{b}}}$ par $\\dfrac{{{g}}}{{{f}}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				},
+				{
+					"name": "g",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "gcd(f,g)==1", "b!=d", "d!=g", "b!=g"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La division passe avant l'addition.",
+					"Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par son inverse, $\\dfrac{{{d}}}{{{c}}}$."
+				]
+			},
+			"hint": "Quelle opération est prioritaire ? Par quelle fraction divise-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "le produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : renverser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : renverser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs et dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "la division",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise fraction renversée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"f": "2",
+				"g": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -50,7 +50,7 @@
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
- *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5
+ *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1340,6 +1340,21 @@ const FRACTIONS_ERREURS_4: readonly string[] = [
 	'f705befd-9b37-45a9-8ee5-1f431e99b884' // 4 « Calculer un produit »
 ];
 
+/** Chantier `series-4e-inverse` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Diviser par une fraction : l'inverse » (4e) ; rien d'autre ne change */
+const INVERSE_ERREURS_4: readonly string[] = [
+	'05818fa0-8135-4b5f-8a0c-df283c52b10f', // 4 « Problèmes avec des fractions »
+	'2cefbf89-44a7-406b-83e2-e9d7f793c08e', // 4 « Calculer un quotient »
+	'30a906e7-b128-437c-9cc8-55361a50db36', // 4 « Calculer un quotient »
+	'3527eaae-8a99-47fe-b7a3-8746b1c940f8', // 4 « Calculer un quotient »
+	'4115768c-ddd5-4ecd-9436-ae3228dd9eed', // 4 « Calculer l'inverse d'un nombre »
+	'62eae788-7844-4b17-a9fa-9b938d566dc7', // 4 « L'inverse d'un nombre »
+	'93998734-cf93-4db1-b437-ef073f8611de', // 3 « Problèmes avec des fractions »
+	'9c8d35a9-bc07-48e6-b58e-5cf86a43b776', // 4 « Calculer un quotient »
+	'a270c7aa-6760-443e-bc1f-647486c33565', // 4 « Enchaîner des calculs de fractions »
+	'a395f569-1fa7-4d07-a85d-5c2a45edde3c' // 4 « Calculer un quotient »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1692,6 +1707,10 @@ const LOTS: Record<string, Lot> = {
 	'fractions-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_4
+	},
+	'inverse-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-inverse-erreurs',
+		cibles: INVERSE_ERREURS_4
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',

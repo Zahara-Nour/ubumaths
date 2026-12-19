@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > division",
+		"point": "4-012"
+	},
+	"title": "Méthode : diviser par une fraction, que faire ?",
+	"description": "Choix de la démarche : a/b ÷ c/d = a/b × d/c ; fraction à étages lue comme une division ; a/b ÷ n = a/(b × n)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}}$, on…\n\n```choix\n- multiplie $\\dfrac{{{a}}}{{{b}}}$ par $\\dfrac{{{d}}}{{{c}}}$.\n- multiplie $\\dfrac{{{b}}}{{{a}}}$ par $\\dfrac{{{c}}}{{{d}}}$.\n- divise ${{a}}$ par ${{c}}$ et ${{b}}$ par ${{d}}$.\n- met d'abord les deux fractions au même dénominateur.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a!=c", "b!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par son inverse, $\\dfrac{{{d}}}{{{c}}}$ : on ne renverse que la fraction par laquelle on divise.",
+					"Le même dénominateur sert à additionner ou soustraire, pas à diviser."
+				]
+			},
+			"hint": "Par quoi remplace-t-on « diviser par une fraction » ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{\\dfrac{{{a}}}{{{b}}}}{\\dfrac{{{c}}}{{{d}}}}$, on…\n\n```choix\n- la lit comme $\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}}$, puis on multiplie par l'inverse de $\\dfrac{{{c}}}{{{d}}}$.\n- multiplie les quatre nombres entre eux.\n- calcule ${{a}} \\div {{b}}$ et ${{c}} \\div {{d}}$, puis on les multiplie.\n- calcule $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "c!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le grand trait de fraction est une division : c'est $\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}}$.",
+					"Puis on multiplie par l'inverse : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{d}}}{{{c}}}$."
+				]
+			},
+			"hint": "Que veut dire le grand trait de fraction ?"
+		},
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}} \\div {{n}}$, on…\n\n```choix\n- multiplie par $\\dfrac{1}{{{n}}}$ : le dénominateur est multiplié par ${{n}}$.\n- divise ${{a}}$ et ${{b}}$ par ${{n}}$.\n- multiplie le numérateur par ${{n}}$.\n- multiplie le numérateur et le dénominateur par ${{n}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{n}}$, c'est multiplier par son inverse, $\\dfrac{1}{{{n}}}$ : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{1}{{{n}}} = \\dfrac{{{a}}}{{{b}} \\times {{n}}}$.",
+					"Diviser les deux termes ou les multiplier tous les deux ne change pas la fraction ; multiplier le numérateur, c'est multiplier par ${{n}}$."
+				]
+			},
+			"hint": "Quel est l'inverse de ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "multiplier par l'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : première renversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes divisés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "lire une division",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quatre nombres multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux quotients",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par 1/n",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : termes divisés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateur multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux termes multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

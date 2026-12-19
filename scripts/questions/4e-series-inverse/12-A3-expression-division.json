@@ -1,0 +1,419 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "4-013"
+	},
+	"title": "Expression avec une division de fractions",
+	"description": "Expression avec une division de fractions : a/b + c/d ÷ f/g, (a/b − c/d) ÷ f/g, a/b ÷ c/d − f/g ; résultat irréductible ; erreurs prévues : priorités, sans renverser, mauvaise fraction renversée",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{eval:g-1}}"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"gcd(f,g)==1",
+				"b*d*f<=72",
+				"c*g!=d*f",
+				"(a*d+b*c)*c*g*g!=(a*c*g+b*d*f)*d*f"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(a*d*f+b*c*g),b*d*f)==0|{{eval:(a*d*f+b*c*g)/(b*d*f)}}|{{if:(a*d*f+b*c*g)<0|-|}}\\frac{{{eval:abs(a*d*f+b*c*g)/gcd(abs(a*d*f+b*c*g),b*d*f)}}}{{{eval:(b*d*f)/gcd(abs(a*d*f+b*c*g),b*d*f)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:((a*d+b*c)*g)*(b*d*f)<0|-|}}\\frac{{{eval:abs((a*d+b*c)*g)}}}{{{eval:abs(b*d*f)}}}",
+							"message": "Tu as calculé de gauche à droite : la division passe avant l'addition et la soustraction.",
+							"label": "de gauche à droite"
+						},
+						{
+							"answer": "{{if:(a*d*g+b*c*f)*(b*d*g)<0|-|}}\\frac{{{eval:abs(a*d*g+b*c*f)}}}{{{eval:abs(b*d*g)}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "sans renverser"
+						},
+						{
+							"answer": "{{if:(a*c*g+b*d*f)*(b*c*g)<0|-|}}\\frac{{{eval:abs(a*c*g+b*d*f)}}}{{{eval:abs(b*c*g)}}}",
+							"message": "Tu as renversé la mauvaise fraction : on renverse celle par laquelle on divise, celle qui suit le signe ÷.",
+							"label": "mauvaise fraction renversée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La division passe avant l'addition : diviser par $\\dfrac{{{f}}}{{{g}}}$, c'est multiplier par $\\dfrac{{{g}}}{{{f}}}$.",
+					"$$\\begin{align} \\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}} \\div \\dfrac{{{f}}}{{{g}}} &= \\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{g}}}{{{f}}} \\\\ &= \\dfrac{{{a}}}{{{b}}} + \\dfrac{{{eval:c*g}}}{{{eval:d*f}}} \\\\ &= {{if:mod(abs(a*d*f+b*c*g),b*d*f)==0|{{eval:(a*d*f+b*c*g)/(b*d*f)}}|{{if:(a*d*f+b*c*g)<0|-|}}\\frac{{{eval:abs(a*d*f+b*c*g)/gcd(abs(a*d*f+b*c*g),b*d*f)}}}{{{eval:(b*d*f)/gcd(abs(a*d*f+b*c*g),b*d*f)}}}}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par la division : par quoi la remplace-t-on ?"
+		},
+		{
+			"statement": "$$\\left(\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}\\right) \\div \\dfrac{{{f}}}{{{g}}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{eval:g-1}}"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"gcd(f,g)==1",
+				"a*d>b*c",
+				"b*d*f<=72",
+				"(a*d-b*c)*g!=b*d*f",
+				"(a*d*f-b*c*g)*g!=(a*d-b*c)*f*f"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs((a*d-b*c)*g),b*d*f)==0|{{eval:((a*d-b*c)*g)/(b*d*f)}}|{{if:((a*d-b*c)*g)<0|-|}}\\frac{{{eval:abs((a*d-b*c)*g)/gcd(abs((a*d-b*c)*g),b*d*f)}}}{{{eval:(b*d*f)/gcd(abs((a*d-b*c)*g),b*d*f)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(a*d*f-b*c*g)*(b*d*f)<0|-|}}\\frac{{{eval:abs(a*d*f-b*c*g)}}}{{{eval:abs(b*d*f)}}}",
+							"message": "Tu as ignoré les parenthèses : ce qui est entre parenthèses se calcule en premier.",
+							"label": "parenthèses ignorées"
+						},
+						{
+							"answer": "{{if:((a*d-b*c)*f)*(b*d*g)<0|-|}}\\frac{{{eval:abs((a*d-b*c)*f)}}}{{{eval:abs(b*d*g)}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "sans renverser"
+						},
+						{
+							"answer": "{{if:(b*d*f)*((a*d-b*c)*g)<0|-|}}\\frac{{{eval:abs(b*d*f)}}}{{{eval:abs((a*d-b*c)*g)}}}",
+							"message": "Tu as renversé le quotient : c'est la parenthèse qu'on divise par la fraction, pas l'inverse.",
+							"label": "quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, au même dénominateur : $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:a*d-b*c}}}{{{eval:b*d}}}$.",
+					"Puis on multiplie par l'inverse de $\\dfrac{{{f}}}{{{g}}}$ : $\\dfrac{{{eval:a*d-b*c}}}{{{eval:b*d}}} \\times \\dfrac{{{g}}}{{{f}}} = {{if:mod(abs((a*d-b*c)*g),b*d*f)==0|{{eval:((a*d-b*c)*g)/(b*d*f)}}|{{if:((a*d-b*c)*g)<0|-|}}\\frac{{{eval:abs((a*d-b*c)*g)/gcd(abs((a*d-b*c)*g),b*d*f)}}}{{{eval:(b*d*f)/gcd(abs((a*d-b*c)*g),b*d*f)}}}}}$."
+				]
+			},
+			"hint": "Commence par la parenthèse."
+		},
+		{
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} - \\dfrac{{{f}}}{{{g}}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{eval:g-1}}"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"gcd(f,g)==1",
+				"c*g!=d*f",
+				"b*c*g<=72",
+				"a*d*g*d*g!=(a*c*g-b*d*f)*(c*g-d*f)",
+				"(a*d*g-b*c*f)*(c*g-d*f)!=a*d*g*c*g"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(a*d*g-b*c*f),b*c*g)==0|{{eval:(a*d*g-b*c*f)/(b*c*g)}}|{{if:(a*d*g-b*c*f)<0|-|}}\\frac{{{eval:abs(a*d*g-b*c*f)/gcd(abs(a*d*g-b*c*f),b*c*g)}}}{{{eval:(b*c*g)/gcd(abs(a*d*g-b*c*f),b*c*g)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(a*d*g)*(b*(c*g-d*f))<0|-|}}\\frac{{{eval:abs(a*d*g)}}}{{{eval:abs(b*(c*g-d*f))}}}",
+							"message": "Tu as soustrait d'abord : la division passe avant la soustraction.",
+							"label": "soustraction d'abord"
+						},
+						{
+							"answer": "{{if:(a*c*g-b*d*f)*(b*d*g)<0|-|}}\\frac{{{eval:abs(a*c*g-b*d*f)}}}{{{eval:abs(b*d*g)}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "sans renverser"
+						},
+						{
+							"answer": "{{if:(b*d*g-a*c*f)*(a*c*g)<0|-|}}\\frac{{{eval:abs(b*d*g-a*c*f)}}}{{{eval:abs(a*c*g)}}}",
+							"message": "Tu as renversé les deux fractions de la division : on renverse seulement celle par laquelle on divise.",
+							"label": "les deux renversées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La division passe avant la soustraction : diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par $\\dfrac{{{d}}}{{{c}}}$.",
+					"$$\\begin{align} \\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}} - \\dfrac{{{f}}}{{{g}}} &= \\dfrac{{{eval:a*d}}}{{{eval:b*c}}} - \\dfrac{{{f}}}{{{g}}} \\\\ &= {{if:mod(abs(a*d*g-b*c*f),b*c*g)==0|{{eval:(a*d*g-b*c*f)/(b*c*g)}}|{{if:(a*d*g-b*c*f)<0|-|}}\\frac{{{eval:abs(a*d*g-b*c*f)/gcd(abs(a*d*g-b*c*f),b*c*g)}}}{{{eval:(b*c*g)/gcd(abs(a*d*g-b*c*f),b*c*g)}}}}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par la division."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{4}{3}",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "2",
+				"g": "5",
+				"f": "4"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : de gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "2",
+				"g": "5",
+				"f": "4"
+			},
+			"answers": ["\\frac{35}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite : la division passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "2",
+				"g": "5",
+				"f": "4"
+			},
+			"answers": ["\\frac{31}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : mauvaise fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "2",
+				"g": "5",
+				"f": "4"
+			},
+			"answers": ["\\frac{17}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la mauvaise fraction : on renverse celle par laquelle on divise, celle qui suit le signe ÷."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{5}{12}",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "1",
+				"g": "5",
+				"f": "2"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses ignorées",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "1",
+				"g": "5",
+				"f": "2"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ignoré les parenthèses : ce qui est entre parenthèses se calcule en premier."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "1",
+				"g": "5",
+				"f": "2"
+			},
+			"answers": ["\\frac{1}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"a": "1",
+				"d": "3",
+				"c": "1",
+				"g": "5",
+				"f": "2"
+			},
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : c'est la parenthèse qu'on divise par la fraction, pas l'inverse."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{7}{18}",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3",
+				"g": "2",
+				"f": "1"
+			},
+			"answers": ["\\frac{7}{18}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction d'abord",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3",
+				"g": "2",
+				"f": "1"
+			},
+			"answers": ["\\frac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait d'abord : la division passe avant la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3",
+				"g": "2",
+				"f": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : les deux renversées",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3",
+				"g": "2",
+				"f": "1"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé les deux fractions de la division : on renverse seulement celle par laquelle on divise."
+			}
+		}
+	]
+}

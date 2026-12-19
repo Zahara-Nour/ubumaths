@@ -1,0 +1,355 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > division",
+		"point": "4-012"
+	},
+	"title": "Diviser des fractions avec des signes",
+	"description": "Diviser des fractions avec des signes : (−a/b) ÷ c/d, a/b ÷ (−c/d), (−a/b) ÷ (−n) ; résultat irréductible ; erreurs prévues : signe, fraction renversée, sans renverser",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\div \\dfrac{{{c}}}{{{d}}} = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a*d!=b*c", "c!=d", "a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(-a*d),b*c)==0|{{eval:(-a*d)/(b*c)}}|{{if:(-a*d)<0|-|}}\\frac{{{eval:abs(-a*d)/gcd(abs(-a*d),b*c)}}}{{{eval:(b*c)/gcd(abs(-a*d),b*c)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*d}}}{{{eval:b*c}}}",
+							"message": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif.",
+							"label": "signe"
+						},
+						{
+							"answer": "-\\frac{{{eval:b*c}}}{{{eval:a*d}}}",
+							"message": "Tu as renversé la première fraction : on renverse seulement la fraction par laquelle on divise.",
+							"label": "première fraction renversée"
+						},
+						{
+							"answer": "-\\frac{{{eval:a*c}}}{{{eval:b*d}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "sans renverser"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par $\\dfrac{{{d}}}{{{c}}}$ ; les deux nombres sont de signes contraires, donc le résultat est négatif.",
+					"$$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\div \\dfrac{{{c}}}{{{d}}} = -\\dfrac{{{a}} \\times {{d}}}{{{b}} \\times {{c}}} = {{if:mod(abs(-a*d),b*c)==0|{{eval:(-a*d)/(b*c)}}|{{if:(-a*d)<0|-|}}\\frac{{{eval:abs(-a*d)/gcd(abs(-a*d),b*c)}}}{{{eval:(b*c)/gcd(abs(-a*d),b*c)}}}}}$$"
+				]
+			},
+			"hint": "Remplace la division par une multiplication, puis pense au signe."
+		},
+		{
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\div \\left(-\\dfrac{{{c}}}{{{d}}}\\right) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "a*d!=b*c", "c!=d", "a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(-a*d),b*c)==0|{{eval:(-a*d)/(b*c)}}|{{if:(-a*d)<0|-|}}\\frac{{{eval:abs(-a*d)/gcd(abs(-a*d),b*c)}}}{{{eval:(b*c)/gcd(abs(-a*d),b*c)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*d}}}{{{eval:b*c}}}",
+							"message": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif.",
+							"label": "signe"
+						},
+						{
+							"answer": "-\\frac{{{eval:b*c}}}{{{eval:a*d}}}",
+							"message": "Tu as renversé la première fraction : on renverse seulement la fraction par laquelle on divise.",
+							"label": "première fraction renversée"
+						},
+						{
+							"answer": "-\\frac{{{eval:a*c}}}{{{eval:b*d}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "sans renverser"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\dfrac{{{c}}}{{{d}}}$, c'est multiplier par $\\dfrac{{{d}}}{{{c}}}$ ; les deux nombres sont de signes contraires, donc le résultat est négatif.",
+					"$$\\dfrac{{{a}}}{{{b}}} \\div \\left(-\\dfrac{{{c}}}{{{d}}}\\right) = -\\dfrac{{{a}} \\times {{d}}}{{{b}} \\times {{c}}} = {{if:mod(abs(-a*d),b*c)==0|{{eval:(-a*d)/(b*c)}}|{{if:(-a*d)<0|-|}}\\frac{{{eval:abs(-a*d)/gcd(abs(-a*d),b*c)}}}{{{eval:(b*c)/gcd(abs(-a*d),b*c)}}}}}$$"
+				]
+			},
+			"hint": "Remplace la division par une multiplication, puis pense au signe."
+		},
+		{
+			"statement": "$$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\div (-{{n}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(abs(a),b*n)==0|{{eval:(a)/(b*n)}}|{{if:(a)<0|-|}}\\frac{{{eval:abs(a)/gcd(abs(a),b*n)}}}{{{eval:(b*n)/gcd(abs(a),b*n)}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{{{a}}}{{{eval:b*n}}}",
+							"message": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif.",
+							"label": "signe"
+						},
+						{
+							"answer": "\\frac{{{eval:a*n}}}{{{b}}}",
+							"message": "Tu as multiplié le numérateur : diviser par un entier, c'est multiplier le dénominateur.",
+							"label": "numérateur multiplié"
+						},
+						{
+							"answer": "\\frac{{{eval:b*n}}}{{{a}}}",
+							"message": "Tu as renversé le résultat : on renverse seulement le nombre par lequel on divise.",
+							"label": "résultat renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $-{{n}}$, c'est multiplier par $-\\dfrac{1}{{{n}}}$ ; les deux nombres sont négatifs, donc le résultat est positif.",
+					"$$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\div (-{{n}}) = \\dfrac{{{a}}}{{{b}} \\times {{n}}} = {{if:mod(abs(a),b*n)==0|{{eval:(a)/(b*n)}}|{{if:(a)<0|-|}}\\frac{{{eval:abs(a)/gcd(abs(a),b*n)}}}{{{eval:(b*n)/gcd(abs(a),b*n)}}}}}$$"
+				]
+			},
+			"hint": "Diviser par un entier, c'est multiplier par son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -\\frac{14}{15}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{14}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{14}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : première renversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{15}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la première fraction : on renverse seulement la fraction par laquelle on divise."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Non simplifié : ambre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{28}{30}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		},
+		{
+			"description": "Réponse juste : -\\frac{14}{15}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{14}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{14}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : première renversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{15}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la première fraction : on renverse seulement la fraction par laquelle on divise."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{5}{12}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["-\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le quotient de deux nombres de signes contraires est négatif, celui de deux nombres de même signe est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["\\frac{20}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur : diviser par un entier, c'est multiplier le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : résultat renversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le résultat : on renverse seulement le nombre par lequel on divise."
+			}
+		}
+	]
+}

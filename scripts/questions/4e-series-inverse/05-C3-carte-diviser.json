@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > division",
+		"point": "4-012"
+	},
+	"title": "Carte : diviser par une fraction",
+	"description": "Carte de cours : diviser par une fraction = multiplier par son inverse ; fraction à étages ; diviser par un entier ; signe ; exemple",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment divise-t-on par une fraction ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Diviser par un nombre non nul, c'est **multiplier par son inverse**.",
+					"$$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c}$$",
+					"Une fraction « à étages » se lit comme une division : $\\dfrac{\\dfrac{a}{b}}{\\dfrac{c}{d}} = \\dfrac{a}{b} \\div \\dfrac{c}{d}$.",
+					"Diviser par un entier $n$, c'est multiplier par $\\dfrac{1}{n}$ : $\\dfrac{a}{b} \\div n = \\dfrac{a}{b \\times n}$.",
+					"Le signe du quotient suit la règle des signes, comme pour un produit.",
+					"Exemple : $\\dfrac{2}{3} \\div \\dfrac{4}{5} = \\dfrac{2}{3} \\times \\dfrac{5}{4} = \\dfrac{10}{12} = \\dfrac{5}{6}$."
+				]
+			},
+			"hint": "Pense à « diviser par $2$ », c'est « prendre la moitié » : multiplier par $\\dfrac{1}{2}$."
+		}
+	],
+	"testSpecs": []
+}
