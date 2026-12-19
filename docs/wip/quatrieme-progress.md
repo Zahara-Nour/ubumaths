@@ -162,23 +162,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries  | Chantier                    |
-| --- | ----------------------------- | ------- | --------------------------- |
-| 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
-| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
-| 4   | Inverse et division           | à faire | `series-4e-inverse`         |
-| 5   | Puissances                    | à faire | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | à faire | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | à faire | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | à faire | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | à faire | `series-4e-statistiques`    |
-| 10  | Équations                     | à faire | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | à faire | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
-| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
+| #   | Chapitre                      | Séries   | Chantier                    |
+| --- | ----------------------------- | -------- | --------------------------- |
+| 1   | Relatifs                      | ✅ 20    | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | ✅ 15    | `series-4e-fractions`       |
+| 3   | Translation                   | ✅ 13    | `series-4e-translation`     |
+| 4   | Inverse et division           | en cours | `series-4e-inverse`         |
+| 5   | Puissances                    | à faire  | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | à faire  | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | à faire  | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | à faire  | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | à faire  | `series-4e-statistiques`    |
+| 10  | Équations                     | à faire  | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | à faire  | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | à faire  | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire  | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire  | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire  | `series-4e-espace`          |
 
 ## Préparations à revoir
 
