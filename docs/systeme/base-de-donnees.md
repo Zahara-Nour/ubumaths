@@ -347,6 +347,10 @@ _Vérifié le 2026-12-08._
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
+  - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
+    (page « Donner ») compte les élèves ciblés par exercice, et non par `assignment_id` : un
+    « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
+    seuls les marquages rattachés à elle.
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`

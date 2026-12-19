@@ -578,6 +578,66 @@ async function citingWorksheetTitles(
 	return (data ?? []).map((w) => w.title);
 }
 
+/** Fiches qui perdront l'exercice supprimé (L198), par titre */
+export interface WorksheetsLosingExercise {
+	/** Fiches au brouillon */
+	drafts: string[];
+	/** Fiches publiées dont une version en préparation contient l'exercice */
+	preparing: string[];
+}
+
+/**
+ * Fiches de l'appelant (RLS) qui perdront l'exercice s'il est supprimé : la base laisse
+ * passer la cascade pour une fiche au brouillon ou une version en préparation (VF014 ne
+ * refuse que la version prête d'une fiche publiée, et son refus nomme déjà la fiche).
+ */
+export async function worksheetsLosingExercise(
+	supabase: SupabaseClient<Database>,
+	exerciseId: string
+): Promise<{ data: WorksheetsLosingExercise | null; error: Error | null }> {
+	const { data, error } = await supabase
+		.from('worksheet_exercises')
+		.select(
+			'worksheets!worksheet_exercises_worksheet_id_fkey(title, status), worksheet_versions!worksheet_exercises_version_fkey(status)'
+		)
+		.eq('exercise_id', exerciseId)
+		.limit(500);
+	if (error) {
+		logger.error('Fiches contenant l’exercice illisibles :', error);
+		return { data: null, error };
+	}
+	const drafts = new Set<string>();
+	const preparing = new Set<string>();
+	for (const row of data ?? []) {
+		const worksheet = row.worksheets;
+		if (!worksheet) continue;
+		if (worksheet.status === 'draft') drafts.add(worksheet.title);
+		else if (row.worksheet_versions?.status === 'preparing') preparing.add(worksheet.title);
+	}
+	const sorted = (titles: Set<string>) => [...titles].sort((a, b) => a.localeCompare(b, 'fr'));
+	return { data: { drafts: sorted(drafts), preparing: sorted(preparing) }, error: null };
+}
+
+/**
+ * Phrase de la confirmation de suppression (L198) : les fiches qui perdront l'exercice.
+ * Vide si aucune.
+ */
+export function worksheetsLosingExerciseMessage({
+	drafts,
+	preparing
+}: WorksheetsLosingExercise): string {
+	const quote = (titles: string[]) => titles.map((t) => `« ${t} »`).join(', ');
+	const parts: string[] = [];
+	if (drafts.length === 1) parts.push(`de la fiche au brouillon ${quote(drafts)}`);
+	else if (drafts.length > 1) parts.push(`des fiches au brouillon ${quote(drafts)}`);
+	if (preparing.length === 1)
+		parts.push(`de la version en préparation de la fiche ${quote(preparing)}`);
+	else if (preparing.length > 1)
+		parts.push(`des versions en préparation des fiches ${quote(preparing)}`);
+	if (parts.length === 0) return '';
+	return `Elle sera aussi retirée ${parts.join(' et ')}.`;
+}
+
 /**
  * Delete an exercise
  * Only the creator can delete their own exercise

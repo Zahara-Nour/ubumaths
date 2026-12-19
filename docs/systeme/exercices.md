@@ -108,7 +108,9 @@ Dans la liste : filtres (recherche, catégorie, niveau, « Seulement les Corvée
 notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
 pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
 copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
-c'est refusé s'il est dans une fiche qui n'est plus au brouillon, et le refus nomme les fiches.
+c'est refusé s'il est dans une version prête d'une fiche publiée, et le refus nomme les fiches.
+Une fiche au brouillon ou une version en préparation le perd sans refus : la confirmation les
+nomme d'avance (action `deletePreview`, `worksheetsLosingExercise`, L198).
 
 **L'élève.** Il trouve l'exercice dans « Mon travail » (étiquette « Corvée », bouton
 « Travailler »), ou dans un chapitre de son cours. La page montre la note du prof et l'échéance,
@@ -172,15 +174,10 @@ toutes leurs versions) et les restaurer.
 - **La solution est toujours visible pour l'élève** sur la page d'un exercice donné hors fiche
   (« Afficher la solution ») : rien ne permet au prof de la cacher jusqu'à une date, comme dans
   les fiches.
-- La page « Donner » peut compter trop peu d'élèves qui ont fini (« 0/N terminé ») : relevé au
-  registre, à confirmer.
 - Supprimer un exercice qui est dans une fiche encore au brouillon le retire de la fiche sans le
   dire.
 - Deux « Marquer comme complété » au même instant peuvent bloquer les suivants.
 - Deux ajouts au cahier de texte lancés en même temps sur la même séance : l'un peut disparaître.
-- Sur téléphone, le bouton « Marquer comme complété » sort coupé de la carte, et le niveau
-  s'affiche en code (« 1_SPE »).
-- Dans la liste, la colonne des actions est coupée à droite sur un écran d'ordinateur ordinaire.
 - Révoquer un lien de partage se fait sans confirmation ; l'import LaTeX sur un niveau déjà
   rempli demande confirmation par une fenêtre du navigateur, pas par celle de l'appli.
 - Le titre anglais ne suit pas un exercice exporté puis réimporté.
@@ -373,7 +370,13 @@ de cours (`?depuis=cours&chapitre=<uuid>`, `studentExerciseHref`), et « Quitter
 affectation `public` (`fetchExerciseItems`, `student-inbox.ts`) : elle n'ouvre rien. La page vérifie l'accès (`/api/exercises/[id]/access`), lit
 l'affectation à montrer (note, échéance : celle de l'élève, sinon celle d'une de ses classes
 actives, `pickStudentAssignment`), affiche l'exercice (`ExerciseDisplay mode="instance"`), enregistre une vue (`POST …/view`) et le
-« terminé » (`POST`/`DELETE …/complete`, dans `exercise_completions`).
+« terminé » (`POST`/`DELETE …/complete`, dans `exercise_completions`). Le « terminé » est
+rattaché à l'affectation que le serveur retrouve lui-même (`completeExerciseForStudent`, même
+`pickStudentAssignment`). La page « Donner » compte les élèves qui ont fini
+(`get_assignment_completion_stats`) par exercice et élève ciblé, et non par affectation : un
+« terminé » posé avant que l'exercice soit donné compte, et un élève qui a fini compte pour
+chaque affectation qui le vise (la sienne et celle de sa classe). Affectation `public` : seuls
+les marquages rattachés à elle.
 
 ## Partage par jeton
 

@@ -15,7 +15,8 @@ import {
 	updateExercise,
 	deleteExercise,
 	getTeacherExercises,
-	EXERCISE_NOT_DELETED
+	EXERCISE_NOT_DELETED,
+	worksheetsLosingExerciseMessage
 } from '../exercises';
 import type { Database } from '#lib/types/database.ts';
 import type { ExerciseVersionContent } from '#lib/types/database-helpers.ts';
@@ -695,5 +696,29 @@ describe('getTeacherExercises', () => {
 		// Tags are resolved via the junction, not via .contains() on a column.
 		expect(fetchResourceIdsByAnyTag).toHaveBeenCalledWith(mockSupabase, 'exercise', ['algèbre']);
 		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('id', ['ex-1']);
+	});
+});
+
+describe('worksheetsLosingExerciseMessage (L198)', () => {
+	it('aucune fiche : rien à dire', () => {
+		expect(worksheetsLosingExerciseMessage({ drafts: [], preparing: [] })).toBe('');
+	});
+
+	it('une fiche au brouillon', () => {
+		expect(worksheetsLosingExerciseMessage({ drafts: ['Fractions'], preparing: [] })).toBe(
+			'Elle sera aussi retirée de la fiche au brouillon « Fractions ».'
+		);
+	});
+
+	it('deux fiches au brouillon et une version en préparation', () => {
+		expect(worksheetsLosingExerciseMessage({ drafts: ['A', 'B'], preparing: ['Équations'] })).toBe(
+			'Elle sera aussi retirée des fiches au brouillon « A », « B » et de la version en préparation de la fiche « Équations ».'
+		);
+	});
+
+	it('deux versions en préparation', () => {
+		expect(worksheetsLosingExerciseMessage({ drafts: [], preparing: ['A', 'B'] })).toBe(
+			'Elle sera aussi retirée des versions en préparation des fiches « A », « B ».'
+		);
 	});
 });
