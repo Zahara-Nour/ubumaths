@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, phase 0 écrite, rien codé._
+_Mis à jour le 2026-12-19, phase 0 validée par David, rien codé._
 
-- **État** : phase 0 rédigée (ci-dessous), **aucune ligne de code**.
-- **Prochaine action** : quand David aura répondu aux questions Q1 à Q8, réécrire les comportements validés, puis découper en lots.
-- **En attente de David** : Q1 à Q8. Une question restée sans réponse n'est **pas** tranchée : la reposer.
-- **Pièges** : l'ancienne branche `origin/claude/guess-who-math-game-hOQCl` (déc. 2025, 27 583 commits de retard) n'est **pas** à merger. On en reprend des idées et la logique maths, **ni ses migrations ni ses policies**, à cause du secret lisible par l'adversaire et de l'absence de frontière école.
+- **État** : phase 0 **validée** (décisions D1 à D8 ci-dessous) ; nom inscrit dans CONTEXT.md.
+- **Prochaine action** : lot 1, la logique du jeu sans écran ni base (tests d'abord).
+- **En attente de David** : rien pour le lot 1. Questions ouvertes pour plus tard : voir « À trancher avant le lot 2 ».
+- **Pièges** : l'ancienne branche `origin/claude/guess-who-math-game-hOQCl` ne se merge pas. On n'y reprend que des idées et la logique maths (relue), jamais ses migrations ni ses policies.
 - **Worktree / branche** : `../ubumaths-wt-qui-est-ce` · `feat/qui-est-ce`.
 
 ---
@@ -73,8 +73,31 @@ Les choix possibles : des gidouilles pour une victoire (avec quel plafond ?), un
 - Le prof voit toutes les parties de ses élèves (ADR 0002, option B). L'admin voit tout.
 - Un camarade voit le **prénom** de son adversaire, rien d'autre.
 
-## Comportements (à réécrire une fois Q1 à Q8 tranchées)
+## Décisions de David (2026-12-19)
 
-- **Nominal** : on choisit un pack, les deux joueurs reçoivent la même grille de 24 cartes avec chacun un secret différent. Ils jouent chacun leur tour : une question, une réponse, puis on rabat. On gagne en désignant la carte secrète de l'autre.
-- **Limite** : il reste une seule carte. Une question ne coupe rien (« ton nombre est-il plus petit que 1 000 ? » dans un pack de 2 à 99). Une partie se reprend après rechargement de la page.
-- **Erreur** : un adversaire se déconnecte (délai de grâce, puis abandon). Quelqu'un joue hors de son tour (refusé par le serveur). Un lien ouvert depuis une autre école est refusé, avec un message clair. Une réponse fausse (selon Q3).
+- **D1 — Nom** : « **Le Polonais masqué** ». Le geste de rabattre une carte s'appelle « **passer à la trappe** » (canon d'_Ubu Roi_, acte III). Le jeu est rattaché à **Patatovie** (logique et ensembles). Jamais « Qui est-ce ? » à l'écran.
+- **D2 — Adversaire** : d'abord **contre l'ordinateur**, puis **contre un camarade invité par lien, même école seulement**. Pas de file d'attente.
+- **D3 — Réponses** : **l'adversaire répond**, la machine vérifie. Une réponse fausse est corrigée et montrée aux deux joueurs, et celui qui a posé la question rejoue. En solo, l'élève répond aux questions de l'ordinateur.
+- **D4 — Trappe** : **l'élève passe lui-même les cartes à la trappe**. Ses erreurs sont montrées en fin de partie (« tu as passé 36 à la trappe, or 36 est divisible par 3 »). Une aide immédiate pourra devenir un réglage de pack pour le CM1.
+- **D5 — Questions** : choisies **dans une liste**, sans texte libre. « Est-ce … ? » permet de deviner, et une devinette fausse fait perdre la partie.
+- **D6 — Premier pack** : les **entiers de 2 à 99**, pour le CM2 et la 6e. Les fractions viendront ensuite, puis un lot par famille de packs à affichage propre (figures, courbes, polyèdres).
+- **D7 — Récompenses** : **aucune** au premier lot. Ensuite, des gidouilles plafonnées comme pour les autres jeux. Pas de succès.
+- **D8 — Accès** : chaque joueur voit la grille, les questions, les réponses, ses cartes passées à la trappe et **son** secret. Il ne voit **jamais celui de l'autre**, même en lisant la base : le secret est rangé à part, et seul le serveur le lit. Un élève ne voit que les parties où il joue, et n'en rejoint une que si elle vient de **son école**. Le prof voit toutes les parties de ses élèves, et l'admin voit tout. Un adversaire ne voit que le **prénom** de l'autre.
+
+## Comportements validés
+
+- **Nominal** : l'élève choisit un pack. Les deux joueurs ont la même grille de 24 cartes et chacun un Polonais différent. À son tour, on pose une question de la liste, l'autre répond oui ou non, puis on passe des cartes à la trappe. On gagne en démasquant le Polonais de l'autre par « Est-ce … ? ».
+- **Limite** : il ne reste qu'une carte, et il faut encore la désigner par « Est-ce … ? ». Une question peut ne rien couper (« plus petit que 100 » dans le pack de 2 à 99) : elle est permise, mais le tour est perdu. L'élève peut passer à la trappe son propre Polonais si c'est une carte de sa grille de recherche, et il le découvre en fin de partie. Une partie se reprend après un rechargement de la page.
+- **Erreur** : une réponse fausse est corrigée et montrée, et le questionneur rejoue (D3). Une devinette fausse fait perdre la partie. Une action hors de son tour est refusée par le serveur. Un lien ouvert depuis une autre école est refusé avec un message clair. Un adversaire qui se déconnecte a un délai de grâce, puis la partie est abandonnée.
+
+## Découpage
+
+1. **Lot 1 — la logique, sans écran ni base** (`src/lib/games/polonais-masque/`) : les propriétés des entiers et la liste de questions du pack 2-99, le tirage de la grille, l'arbitre (vérifier une réponse, appliquer une devinette, fin de partie, bilan des cartes mal passées à la trappe), et l'ordinateur adversaire (il pose des questions qui coupent la grille, répond toujours juste et rabat juste). Tests d'abord. Revue `code-reviewer` (Sonnet).
+2. **Lot 2 — la page solo contre l'ordinateur** : écran de jeu, trappe, bilan de fin, partie gardée dans le navigateur. Rendu vérifié à l'écran.
+3. **Lot 3 — le duel par lien, même école** : tables et RLS (secret à part, D8), API avec Zod, temps réel. Tests d'intégration RLS, `code-reviewer` + `security-auditor`.
+4. **Lots suivants** : un pack ou une famille de packs par lot, puis les gidouilles (D7).
+
+## À trancher avant le lot 2
+
+- La page solo est-elle **ouverte sans compte** (comme 2048), ou réservée aux élèves connectés ? Si on veut que le prof voie aussi les parties solo (D8), il faut un compte et une table dès le lot 2.
+- Où le jeu apparaît-il : dans le catalogue des jeux, dans une page de Patatovie, ou aux deux endroits ?
