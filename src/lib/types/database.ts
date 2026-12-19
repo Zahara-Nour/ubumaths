@@ -18578,6 +18578,24 @@ export type Database = {
 					isSetofReturn: true;
 				};
 			};
+			set_journal_entry_homework_checked: {
+				Args: { p_entry_id: string; p_expected_ids: string[]; p_items: Json };
+				Returns: {
+					content: string;
+					created_at: string;
+					display_order: number;
+					due_date: string | null;
+					entry_id: string;
+					id: string;
+					updated_at: string;
+				}[];
+				SetofOptions: {
+					from: '*';
+					to: 'journal_entry_homework';
+					isOneToOne: false;
+					isSetofReturn: true;
+				};
+			};
 			set_mathou_collar: {
 				Args: { p_collar: string; p_notion_id: string; p_student_id: string };
 				Returns: Json;
