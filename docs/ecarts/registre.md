@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V335 · L225 · M80 · C71 · D60 · T51 · E119
+Derniers numéros : V335 · L225 · M80 · C71 · D61 · T51 · E119
 
 ## Écarts
 
@@ -748,3 +748,4 @@ Derniers numéros : V335 · L225 · M80 · C71 · D60 · T51 · E119
 - V334 · bug visible · compte · Fenêtre « Supprimer votre compte » (page profil de l'élève) : accents manquants (« irreversible », « donnees », « definitivement supprimees », « supprime », « pieces jointes », « recompenses », « Conformement », « immediatement ») · preuve : à la main · à faire
 - V335 · bug visible · grand prix · photo-finish en course individuelle : une seule foulée d'écart (ligne de 5, 10 ou 15) s'affiche « de plusieurs longueurs » (gapText en part de piste), une arrivée serrée n'est jamais « d'une encolure » (vu sur /dev/grand-prix-demo, Individuelle + Arrivée serrée) · preuve : à la main · à faire
 - T51 · RGPD · questions · student-answer-safety.render.test.ts « chaque réponse attendue réelle passe inchangée » dépasse 300 s en CI sous charge (Server Tests shard 1/4, PR #4303, 2026-12-19), alors qu'il était passé au run précédent du même lot · preuve : à la main · à faire
+- D61 · décision produit · conformite · Les paquets Typst (@preview, dont cetz) sont téléchargés par le navigateur depuis packages.typst.org (TypstSnippet.fetchPackageRegistry, src/lib/typst/compiler/correction-fonts-compiler.ts:134 ; CSP connect-src, src/hooks.server.ts:252) quand un élève ou un prof fabrique un Corrigé de fiche ou la lecture facilitée : service absent du § 3.7 du registre des sous-traitants et de la politique de confidentialité (§ 6.2), qui ne citent que jsDelivr, Plotly, YouTube et unpkg. À décider par David : l'inscrire, ou servir les paquets depuis Chiphre. Relevé par le lot conformite-fin de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
