@@ -1,21 +1,17 @@
 ---
 title: Lot d'écarts analytique — journal
 date: 2026-12-19
-status: en cours
+status: fini
 ---
 
 # Lot d'écarts `analytique`
 
 ## Reprendre ici
 
-- **État** : V298 fini (#4275, #4279). V299 codé sur `fix/ecarts-analytique-v299` (tableau de
-  David appliqué, tests de rendu verts), PR à ouvrir puis merger.
-- **Prochaine action** : checks, PR, merge ; puis barrer V298 et V299 au registre et clore le lot
-  (skill `prendre-lot` § 7).
-- **En attente de David** : rien.
-- **Pièges** : test de page `analytics/__tests__/projection-page.svelte.test.ts` (props `as never`,
-  `Math.random` fixé) ; en local, Surveillance et Top des observables sont vides.
-- **Worktree** : `../ubumaths-wt-ecarts-analytique` (branche `fix/ecarts-analytique-v299`).
+- **État** : lot fini (2026-12-19). V298 : #4275, #4279. V299 : #4282. Les deux barrés au
+  registre, journal archivé.
+- **En attente de David** : le carnet d'une classe dit « Aucun élève dans cette classe » (toute
+  la page dit « élève ») : voulu, ou à passer en Galopin et Bataillon ?
 
 ## Écarts du lot
 
