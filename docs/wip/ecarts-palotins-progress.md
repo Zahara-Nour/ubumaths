@@ -1,17 +1,17 @@
 ---
 title: Lot d'écarts palotins
 date: 2026-12-19
-status: phase 0 posée, en attente de David
+status: corrigé, PR à ouvrir
 ---
 
 # Lot d'écarts `palotins` (V310, V311)
 
 ## Reprendre ici
 
-- **État** : les deux écarts vérifiés, toujours vrais (2026-12-19). Phase 0 posée à David, rien codé.
-- **Prochaine action** : sur réponse de David, tests d'abord (rouges), puis correction, une seule PR.
-- **En attente de David** : phase 0 de V310 (libellé) et de V311 (messages d'erreur).
-- **Pièges** : libellé du niveau = `lore.buddy.level` (« Tour de panse », `src/lib/config/lore.ts`).
+- **État** : V310 et V311 corrigés (commit `fix(palotins)`), test de la modale vert, rendu de la page prof vu (`pnpm voir`). Revue `code-reviewer` en cours, puis PR.
+- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis clore le lot (registre barré, `fait (#PR, date)`, journal archivé).
+- **En attente de David** : rien (phase 0 tranchée le 2026-12-19 : « je te suis »).
+- **Pièges** : libellé du niveau = `lore.buddy.level` (« Tour de panse », `src/lib/config/lore.ts`). Refus du serveur impossible à provoquer depuis l'écran (bouton grisé sans gidouilles) : la preuve de V311 est le test de composant.
 - **Worktree** : `../ubumaths-wt-ecarts-palotins`, branche `fix/ecarts-palotins`.
 
 ## Écarts
@@ -29,3 +29,6 @@ status: phase 0 posée, en attente de David
 ### 2026-12-19
 
 - Lot ouvert par `pnpm ecarts lancer` (réservation et worktree déjà faits). Écarts vérifiés.
+- Phase 0 validée par David (« je te suis ») : « Tour de panse moy. » ; message du serveur à l'élève, message général sans corps lisible.
+- Test `ChangePalotinModal.svelte.test.ts` rouge (409, 400), puis vert après correction. `readApiErrorMessage` écarté : son repli « Erreur 502 » contredit la décision.
+- Rendu vu : « Tour de panse moy. 9.3 » sur les cartes de classe, 0 erreur de console.
