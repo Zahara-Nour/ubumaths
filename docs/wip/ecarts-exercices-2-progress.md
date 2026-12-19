@@ -13,12 +13,14 @@ _Mis à jour le 2026-12-19, avant /clear (aucune PR encore)._
 - **État** : V291, V292 (2a68189567) et V285 (86a24f9af0) corrigés sur la branche, poussés,
   PR non ouverte. V285 : test d'intégration rouge puis vert (4/4), `check:incremental` 0 erreur,
   tests unitaires voisins verts, `docs/systeme/exercices.md` à jour.
-- **Prochaine action** : selon les réponses de David, L193 (migration d'unicité + upsert) et
-  L198 ; puis revue `code-reviewer` + `security-auditor` (données d'élèves), PR, `pr:merger`.
-  Si David tarde : ouvrir la PR avec V285, V291, V292 seuls.
-- **En attente de David** : V285 (élève qui a fini AVANT l'affectation : compte ? aujourd'hui
-  non) ; L193 (comptage des doublons en prod) ; L198 ((a) confirmation qui nomme les fiches, ou
-  (b) refus).
+- **Prochaine action** : (1) V285 suite, tranchée : compter aussi un « terminé » posé AVANT
+  l'affectation ; touche `get_assignment_completion_stats` (migration : compter par exercice +
+  élève ciblé, plus seulement par `assignment_id`), question d'accès : aucun nouvel accès ; test
+  d'intégration rouge d'abord. (2) L198 (a) : la confirmation de suppression de la banque nomme
+  les fiches au brouillon / versions en préparation qui la contiennent. (3) L193 quand David
+  aura donné le comptage. Puis revue `code-reviewer` + `security-auditor`, PR, `pr:merger`.
+- **En attente de David** : L193, comptage des doublons en prod (0 → migration additive
+  autonome ; sinon fusion = destructive, s'arrêter et montrer ce qui serait perdu).
 - **Pièges en cours** : pile de test partagée (exit 2 = attendre). `git pull` du dépôt principal :
   « Cannot rebase onto multiple branches » quand six sessions fetchent ensemble ; `git fetch`
   suffit. `Doc-reportée:` ne vaut que pour une zone sans doc.
@@ -69,3 +71,13 @@ V291 et V292 corrigés et vus à l'écran (`pnpm voir`, iPhone élève ; ordi pr
 Test `tests/integration/exercice-complete-compte-affectation.test.ts` rouge (3 cas sur 4, le prof
 voyait 0), puis vert après `completeExerciseForStudent` (affectation retrouvée par le serveur) et
 `markExerciseAsComplete(…, assignmentId)`.
+
+### 2026-12-19 : décisions de David sur les questions ouvertes
+
+Recommandations de Claude, David : « je te suis ».
+
+- **V285** : un « terminé » posé avant l'affectation compte (l'élève voit déjà « ✓ Complété » et
+  ne recocherait pas ; recliquer retire la coche). Sans limite à l'année scolaire (proposée en
+  option seulement « si ça te gêne », non demandée).
+- **L198** : (a), la confirmation nomme les fiches ; pas de refus.
+- **L193** : rien à trancher sur le comportement ; le comptage en prod manque toujours.
