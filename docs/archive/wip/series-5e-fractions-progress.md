@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-19, chantier clos._
 - **État** : fini. 21 modèles neufs publiés, erreurs prévues de 4 publiés, 15 séries rattachées au modèle de chapitre
   (14 typées + Préparation), fichier `5-fractions.json` (PR #4332). Ch. 7 coché dans `cinquieme-progress.md`.
 - **Prochaine action** : aucune ; chapitre suivant de 5e : `/series-chapitre 5`.
-- **En attente de David** : proposition sur la Préparation du ch. 2 de 4e (voir « Fin »).
+- **En attente de David** : rien.
 - **Worktree** : aucun.
 
 ---
@@ -238,5 +238,6 @@ Phase 0 du lot : oui ? Recommandation : oui.
   de classe lié). Prod : 14 séries typées avec notion et partie, 1 de Préparation dans sa section. PR #4332.
 - Préparations des niveaux suivants : la ligne du ch. 2 de 4e (« Multiplier des fractions ») attendait les séries de
   fractions de 5e ; proposé à David d'y ajouter la carte de 5e « Cours : le dénominateur commun de deux fractions »
-  (`629a0a85`), qui rappelle qu'on multiplie numérateur et dénominateur par le même nombre. Rien d'écrit sans son go.
+  (`629a0a85`), qui rappelle qu'on multiplie numérateur et dénominateur par le même nombre. David : « oui » ;
+  `--publier` par David : Préparation complétée (+ 1, en n° 3), vérifié en prod ; PR #4337.
   3e : rien n'attendait ce chapitre.
