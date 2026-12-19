@@ -8,12 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : V298 mergé (#4275, 2026-12-19). Branche `fix/ecarts-analytique-suite` : (1) numéros
-  de projection tirés au hasard ; (2) V299 (libellés). Décisions de David prises, rien codé.
-- **Prochaine action** : tests rouges du tirage au hasard, puis code ; ensuite V299.
+- **État** : V298 mergé (#4275). Numéros de projection tirés au hasard + lignes rangées par
+  numéro : codé, testé (mutations rouges), vu dans Chrome (3 activations), revues en cours ;
+  PR à ouvrir sur `fix/ecarts-analytique-suite`. V299 : décidé (tableau ci-dessous), rien codé.
+- **Prochaine action** : PR du tirage au hasard, merge ; puis V299 sur une branche neuve.
 - **En attente de David** : rien.
-- **Pièges** : le test de page est `analytics/__tests__/projection-page.svelte.test.ts`
-  (props `as never`) ; en local, Surveillance et Top des observables sont vides.
+- **Pièges** : test de page `analytics/__tests__/projection-page.svelte.test.ts` (props `as never`,
+  `Math.random` fixé) ; en local, Surveillance et Top des observables sont vides.
 - **Worktree** : `../ubumaths-wt-ecarts-analytique`, branche `fix/ecarts-analytique-suite`.
 
 ## Écarts du lot
