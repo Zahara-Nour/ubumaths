@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : 12 brouillons en prod ; erreurs prévues écrites sur les 12 publiés ; PR de rangement #4260 mergée
-  (migration `20261218231551`, seule en attente en prod) · **Prochaine action** : après `db:migrate`, vérifier le
-  rangement en prod, puis relecture dans `/dev/modeles?noeud=4&statut=draft`, publication, fichier des séries (worktree
-  neuf `series-4e-fractions-fichier`) · **En attente de David** : `pnpm db:migrate` (dépôt principal), puis
-  relecture · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (retiré au merge).
+- **État** : 12 brouillons rangés (vérifié en prod), relus et validés par David ; fichier des séries écrit et commité
+  dans le worktree du fichier (15 séries, 95 items), essai local réussi · **Prochaine action** : après la
+  publication, simulation contre la prod (seuls refus actuels : les 12 brouillons), puis `--publier` par David ·
+  **En attente de David** : `publier-lot.ts --dir scripts/questions/4e-series-fractions --publier` (dépôt principal)
+  · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-4e-fractions-fichier`, `feat/series-4e-fractions-fichier`.
 
 ---
 
@@ -182,3 +183,9 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
   `20261218231551_questions_4_series_fractions_rangement_tags.sql` : test vert avec (873), 4 échecs sans.
 - 2026-12-19 : `update-published-questions --lot fractions-erreurs-4 --publier` lancé par David (12
   modifiés, vérifié en prod). `security-auditor` : aucun finding bloquant. PR #4260 mergée ; `db:migrate` demandé.
+- 2026-12-19 : `db:migrate` par David ; rangement vérifié en prod (12 nœuds, 12 points). Relecture : « je valide ».
+  Simulation de `publier-lot` : 12 passent. Fichier des séries (`scripts/series/chapitres/4-fractions.json`, générateur
+  `questions/series-4e-fractions-fichier.py`, sur la branche du fichier) :
+  15 séries, 95 items (89 questions + 6 cartes) ; simulation contre la prod : 20 refus, tous des brouillons ; essai
+  local (modèle « Multiplier des fractions 4e (essai) », chapitre dans « 6B West Bay ») : 15 enregistrées, rattachées,
+  publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de partie), 0 erreur de console.
