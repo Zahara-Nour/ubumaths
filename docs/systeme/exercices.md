@@ -108,7 +108,9 @@ Dans la liste : filtres (recherche, catégorie, niveau, « Seulement les Corvée
 notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
 pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
 copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
-c'est refusé s'il est dans une fiche qui n'est plus au brouillon, et le refus nomme les fiches.
+c'est refusé s'il est dans une version prête d'une fiche publiée, et le refus nomme les fiches.
+Une fiche au brouillon ou une version en préparation le perd sans refus : la confirmation les
+nomme d'avance (action `deletePreview`, `worksheetsLosingExercise`, L198).
 
 **L'élève.** Il trouve l'exercice dans « Mon travail » (étiquette « Corvée », bouton
 « Travailler »), ou dans un chapitre de son cours. La page montre la note du prof et l'échéance,
