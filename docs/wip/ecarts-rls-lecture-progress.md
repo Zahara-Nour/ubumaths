@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David (2026-12-19), rien codé. Écarts T45, L205 (même policy) et L204.
-- **Prochaine action** : réponse de David aux deux questions d'accès (§ Phase 0), puis tests
-  d'intégration rouges, migration, `code-reviewer` + `security-auditor`.
-- **En attente de David** : Q1 (liens modèle ↔ point des brouillons), Q2 (droits de `school_holidays`).
+- **État** : phase 0 validée (2026-12-19) ; migration et tests écrits, verts. Une seule PR.
+- **Prochaine action** : revues `code-reviewer` + `security-auditor`, PR, `pr:merger`, puis
+  `db:migrate` (additive : accès retiré, aucune donnée), barrer T45, L205, L204.
+- **En attente de David** : rien.
 - **Pièges** : MCP Supabase prod refusé (jeton absent) : mesures sur les données réelles à faire.
   `student-progression.ts` : `trainable` lit `question_template_points` sans filtre de statut.
 - **Worktree** : `../ubumaths-wt-ecarts-rls-lecture`, branche `fix/ecarts-rls-lecture`.
@@ -35,4 +35,21 @@
 
 ## Phase 0
 
-Questions posées à David le 2026-12-19 : voir le message de la session (Q1, Q2).
+Questions posées à David le 2026-12-19, **validées par lui le jour même** (« je valide tes
+propositions ») :
+
+- **Q1** (T45, L205) : l'élève ne lit plus que les liens modèle ↔ point des modèles publiés ; le prof
+  et l'admin lisent tout. Effet visible accepté : un point dont tous les modèles sont en brouillon
+  ne s'affiche plus « à s'entraîner » chez l'élève.
+- **Q2** (L204) : anon perd tous ses droits sur `school_holidays` ; les deux policies de l'admin
+  passent `to authenticated` ; authenticated garde ses droits (l'admin écrit par le client de
+  l'utilisateur).
+
+## PR 1
+
+- Tests `tests/integration/rls-lecture-ecarts.test.ts` : 4 rouges sans la migration (élève lit le
+  lien du brouillon ×2, droits anon, rôles des policies), 7 verts de non-régression ; 11 verts
+  avec `20261219060937_rls_lecture_liens_brouillons_et_vacances.sql`.
+- 44 fichiers d'intégration voisins verts (1188 tests).
+- `db:types` : aucun changement (policies seulement).
+- Docs : `mathoux.md`, `base-de-donnees.md`.
