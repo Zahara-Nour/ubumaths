@@ -1,0 +1,65 @@
+<!--
+@component
+Le Polonais masqué : « Défier un camarade » (lot 3c, docs/wip/qui-est-ce-progress.md).
+Un élève d'une école crée l'invitation (ou retrouve la sienne) et part sur la page du duel.
+Sans consentement parental, le bouton est grisé avec le message (D24). Un visiteur est invité
+à se connecter ; un prof, un admin ou un élève sans école ne voient rien.
+-->
+<script lang="ts">
+	import { goto } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { toaster } from '#lib/stores/toaster.svelte.ts';
+
+	interface Props {
+		/** null : visiteur sans compte */
+		player: { role: string; hasSchool: boolean; canPlay: boolean } | null;
+		/** Navigation (injectée par les tests) */
+		navigate?: (href: string) => unknown;
+	}
+
+	let { player, navigate = goto }: Props = $props();
+
+	const CONSENT = 'Consentement parental requis pour jouer aux jeux. Voir avec l’enseignant.';
+	const UNAVAILABLE = 'Le serveur ne répond pas. Réessaie dans un instant.';
+	const LOGIN = `/auth/login?redirectTo=${encodeURIComponent('/games/polonais-masque')}`;
+
+	let sending = $state(false);
+
+	async function challenge() {
+		if (sending) return;
+		sending = true;
+		try {
+			const response = await fetch('/api/games/polonais-masque/duel', { method: 'POST' });
+			const body = (await response.json().catch(() => ({}))) as {
+				duelId?: unknown;
+				error?: unknown;
+			};
+			if (response.ok && typeof body.duelId === 'string') {
+				await navigate(`/games/polonais-masque/duel/${body.duelId}`);
+				return;
+			}
+			toaster.error(typeof body.error === 'string' ? body.error : UNAVAILABLE);
+		} catch {
+			toaster.error(UNAVAILABLE);
+		} finally {
+			sending = false;
+		}
+	}
+</script>
+
+{#if player === null}
+	<p class="text-sm">
+		<a class="text-primary underline-offset-4 hover:underline" href={LOGIN}
+			>Connecte-toi pour défier un camarade</a
+		>
+	</p>
+{:else if player.role === 'student' && player.hasSchool}
+	<div class="space-y-1">
+		<Button variant="outline" onclick={challenge} disabled={sending || !player.canPlay}
+			>Défier un camarade</Button
+		>
+		{#if !player.canPlay}
+			<p class="text-sm text-muted-foreground">{CONSENT}</p>
+		{/if}
+	</div>
+{/if}

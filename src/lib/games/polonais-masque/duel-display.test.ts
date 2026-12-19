@@ -1,0 +1,195 @@
+/**
+ * Le Polonais masqué, duel (lot 3c) : les textes que voit chaque joueur.
+ * Décisions : docs/wip/qui-est-ce-progress.md (D3, D12, D17, D21, D22).
+ */
+import { describe, expect, it } from 'vitest';
+import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
+import {
+	answerCorrection,
+	askerCorrection,
+	countdownText,
+	endText,
+	isMyMove,
+	summaryText,
+	wrongAnswersOf
+} from './duel-display.ts';
+
+const NOW = new Date('2026-12-19T15:00:00Z');
+
+function view(overrides: Partial<DuelView> = {}): DuelView {
+	return {
+		kind: 'duel',
+		duelId: '00000000-0000-4000-8000-000000000001',
+		status: 'playing',
+		version: 3,
+		grid: [3, 7, 10, 12],
+		me: 0,
+		opponentFirstName: 'Tom',
+		turn: 0,
+		phase: 'asking',
+		pendingQuestion: null,
+		exchanges: [],
+		trap: [],
+		mySecret: 7,
+		expiresAt: null,
+		deadline: null,
+		end: null,
+		...overrides
+	};
+}
+
+function inSeconds(s: number): string {
+	return new Date(NOW.getTime() + s * 1000).toISOString();
+}
+
+describe('isMyMove', () => {
+	it('le questionneur joue, sauf pendant la réponse : c’est alors l’autre', () => {
+		expect(isMyMove(view({ turn: 0, phase: 'asking' }))).toBe(true);
+		expect(isMyMove(view({ turn: 0, phase: 'trapping' }))).toBe(true);
+		expect(isMyMove(view({ turn: 0, phase: 'answering' }))).toBe(false);
+		expect(isMyMove(view({ turn: 1, phase: 'answering' }))).toBe(true);
+		expect(isMyMove(view({ turn: 1, phase: 'asking' }))).toBe(false);
+	});
+
+	it('jamais en attente ni en fin de partie', () => {
+		expect(isMyMove(view({ status: 'waiting' }))).toBe(false);
+		expect(isMyMove(view({ status: 'finished', phase: 'finished' }))).toBe(false);
+	});
+});
+
+describe('countdownText (D21)', () => {
+	it('rien avant la dernière minute', () => {
+		expect(countdownText(view({ deadline: inSeconds(61) }), NOW)).toBeNull();
+	});
+
+	it('à moi de jouer : « Il te reste 0:45 pour jouer »', () => {
+		expect(countdownText(view({ deadline: inSeconds(45) }), NOW)).toBe(
+			'Il te reste 0:45 pour jouer.'
+		);
+	});
+
+	it('à l’autre : « Tom a encore 0:05 pour jouer »', () => {
+		expect(countdownText(view({ turn: 1, deadline: inSeconds(5) }), NOW)).toBe(
+			'Tom a encore 0:05 pour jouer.'
+		);
+	});
+
+	it('jamais moins de 0:00, et rien hors d’une partie en cours', () => {
+		expect(countdownText(view({ deadline: inSeconds(-10) }), NOW)).toBe(
+			'Il te reste 0:00 pour jouer.'
+		);
+		expect(countdownText(view({ status: 'finished', deadline: inSeconds(10) }), NOW)).toBeNull();
+		expect(countdownText(view({ deadline: null }), NOW)).toBeNull();
+	});
+});
+
+describe('endText', () => {
+	function finished(winner: 0 | 1, reason: 'found' | 'wrong_guess' | 'timeout' | 'resigned') {
+		return view({
+			status: 'finished',
+			phase: 'finished',
+			end: { winner, reason, opponentSecret: 42, wrongTraps: [] }
+		});
+	}
+
+	it('gagné, pour chaque raison', () => {
+		expect(endText(finished(0, 'found'))).toEqual({
+			won: true,
+			text: 'Tu as démasqué le Polonais de Tom : c’était 42.'
+		});
+		expect(endText(finished(0, 'wrong_guess')).text).toBe(
+			'Tom s’est trompé de Polonais : tu gagnes. Le sien était 42.'
+		);
+		expect(endText(finished(0, 'timeout')).text).toBe(
+			'Tom n’a pas joué à temps : tu gagnes. Son Polonais était 42.'
+		);
+		expect(endText(finished(0, 'resigned')).text).toBe(
+			'Tom a abandonné : tu gagnes. Son Polonais était 42.'
+		);
+	});
+
+	it('perdu, pour chaque raison', () => {
+		expect(endText(finished(1, 'found'))).toEqual({
+			won: false,
+			text: 'Tom a démasqué ton Polonais, 7. Le sien était 42.'
+		});
+		expect(endText(finished(1, 'wrong_guess')).text).toBe(
+			'Ce n’était pas le bon nombre : le Polonais de Tom était 42.'
+		);
+		expect(endText(finished(1, 'timeout')).text).toBe(
+			'Tu n’as pas joué à temps : Tom gagne. Son Polonais était 42.'
+		);
+		expect(endText(finished(1, 'resigned')).text).toBe(
+			'Tu as abandonné. Le Polonais de Tom était 42.'
+		);
+	});
+});
+
+describe('corrections (D3)', () => {
+	const wrongFromTom = {
+		asker: 0 as const,
+		question: { kind: 'even' as const },
+		given: true,
+		truth: false
+	};
+	const wrongFromMe = {
+		asker: 1 as const,
+		question: { kind: 'even' as const },
+		given: true,
+		truth: false
+	};
+
+	it('ma réponse fausse : corrigée par le fait sur MON Polonais, tant que c’est le dernier échange', () => {
+		const v = view({ exchanges: [wrongFromMe], turn: 1, phase: 'trapping' });
+		expect(answerCorrection(v)).toBe('Tu as répondu oui, mais 7 n’est pas pair. Tom rejoue.');
+		expect(wrongAnswersOf(v)).toEqual([wrongFromMe]);
+	});
+
+	it('la réponse fausse de l’autre : la vraie réponse, sans son Polonais', () => {
+		const v = view({ exchanges: [wrongFromTom], turn: 0, phase: 'trapping' });
+		expect(askerCorrection(v)).toBe('Tom avait répondu oui : réponse corrigée. Tu rejoueras.');
+		expect(answerCorrection(v)).toBe('');
+		expect(wrongAnswersOf(v)).toEqual([]);
+	});
+
+	it('plus rien une fois la partie finie', () => {
+		const v = view({ exchanges: [wrongFromMe], status: 'finished', phase: 'finished' });
+		expect(answerCorrection(v)).toBe('');
+	});
+});
+
+describe('summaryText (D20)', () => {
+	function summary(overrides: Partial<DuelSummary>): DuelSummary {
+		return {
+			duelId: '00000000-0000-4000-8000-000000000002',
+			status: 'playing',
+			opponentFirstName: 'Tom',
+			myTurn: true,
+			expiresAt: null,
+			deadline: null,
+			...overrides
+		};
+	}
+
+	it('invitation ouverte : les minutes qui restent', () => {
+		expect(
+			summaryText(
+				summary({
+					status: 'waiting',
+					opponentFirstName: null,
+					myTurn: false,
+					expiresAt: inSeconds(42 * 60 + 10)
+				}),
+				NOW
+			)
+		).toEqual({ who: 'Invitation ouverte', state: 'encore 43 min' });
+	});
+
+	it('partie en cours : à qui de jouer', () => {
+		expect(summaryText(summary({}), NOW)).toEqual({ who: 'Contre Tom', state: 'À toi de jouer' });
+		expect(summaryText(summary({ myTurn: false }), NOW)).toEqual({
+			who: 'Contre Tom',
+			state: 'Son tour'
+		});
+	});
+});
