@@ -973,7 +973,9 @@ jusqu'à l'écart D43, migration `20261205155549`). Code : `src/lib/dictionary/`
 chargement serveur `src/lib/server/dictionary/load.ts` ; affichage : glossaire public et mots
 cliquables (`src/lib/dictionary/`). Chaque entrée a une adresse fixe `slug` (`/glossaire/<slug>`),
 posée à la création et figée par le trigger `dictionary_entries_slug` (droits de l'appelant) :
-détail dans [dictionnaire.md](dictionnaire.md).
+détail dans [dictionnaire.md](dictionnaire.md). Les thèmes (`tags`) s'écrivent comme on les lit
+(`opérations`, `calcul littéral`), migration `20261219202810` (V314), qui accentue aussi les
+noms des modèles système de `whiteboard_templates` (V302).
 
 _Vérifié le 2026-12-08._
 
