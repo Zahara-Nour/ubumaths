@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-19 (« je te suis » : son 6, sabots au pas ;
-  1,5 s d'écart ; son coupé = rien ; démo aussi). Codé, testé, vérifié à l'écran.
-- **Prochaine action** : PR ouverte (revue `code-reviewer` : aucun bug ; corrigé : pas de son sur
-  une course abandonnée) ; merger à la CI verte, puis archiver ce journal.
+- **État** : chantier clos le 2026-12-19 : PR #4318 mergée, worktree retiré, journal archivé ;
+  doc durable dans `docs/systeme/grand-prix.md` § Ambiance sonore. Pas encore en prod.
+- **Prochaine action** : aucune. Idée de David à garder : la sonnerie d'usine (son 9) au vrai
+  départ de la course.
 - **En attente de David** : rien.
 - **Pièges** : le son vit dans le module commun `race-board-show.svelte.ts` (vrai tableau et
   `/dev/grand-prix-demo`). Espion des sons des tests à l'écran : `e2e/verifs/helpers/sons-grand-prix.ts`
