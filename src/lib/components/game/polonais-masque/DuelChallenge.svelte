@@ -9,7 +9,11 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { DEFAULT_PACK, isPackId, type DuelPackId } from '#lib/games/polonais-masque/pack-id.ts';
+	import {
+		DEFAULT_PACK,
+		isDuelPackId,
+		type DuelPackId
+	} from '#lib/games/polonais-masque/pack-id.ts';
 	import { PACKS } from '#lib/games/polonais-masque/packs.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 
@@ -47,7 +51,7 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 			};
 			if (response.ok && typeof body.duelId === 'string') {
 				// Une invitation à la fois (D13) : celle retrouvée garde son pack, on le dit
-				if (body.existing === true && isPackId(body.pack) && body.pack !== pack) {
+				if (body.existing === true && isDuelPackId(body.pack) && body.pack !== pack) {
 					toaster.info(`Tu as déjà un défi ouvert, avec ${PACKS[body.pack].title.toLowerCase()}.`);
 				}
 				await navigate(`/games/polonais-masque/duel/${body.duelId}`);

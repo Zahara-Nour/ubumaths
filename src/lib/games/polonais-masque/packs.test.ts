@@ -85,6 +85,8 @@ describe('les packs', () => {
 		expect(figureLetter(grid, grid[0])).toBe('A');
 		expect(figureLetter(grid, card)).toBe('K');
 		expect(figureLetter(grid, grid[23])).toBe('X');
+		// sauvegarde bricolée : carte absente de la grille, l'écran ne plante pas
+		expect(figureLetter(grid, -1)).toBe('?');
 		expect(cardName('figures', grid, card)).toBe('la figure K');
 		expect(cardReveal('figures', grid, card)).toMatch(/^la figure K \((le |l’)[a-zéè]/);
 		// les autres packs ne changent pas

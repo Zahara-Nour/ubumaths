@@ -144,10 +144,13 @@ export function figureLabel(card: number): string {
 	return `${startsWithVowel(figureOf(card).name) ? 'l’' : 'le '}${figureOf(card).name}`;
 }
 
-/** La lettre d'une carte : sa place dans la grille, A pour la première, X pour la 24e (D34). */
+/**
+ * La lettre d'une carte : sa place dans la grille, A pour la première, X pour la 24e (D34).
+ * « ? » pour une carte absente ou au-delà de Z (sauvegarde bricolée) : l'écran ne plante pas.
+ */
 export function figureLetter(grid: readonly number[], card: number): string {
 	const index = grid.indexOf(card);
-	if (index < 0 || index >= 26) throw new Error(`Carte absente de la grille : ${card}`);
+	if (index < 0 || index >= 26) return '?';
 	return String.fromCharCode(65 + index);
 }
 

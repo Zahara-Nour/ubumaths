@@ -473,7 +473,7 @@ async function loadAsPlayer(
 /** L'invitation ouverte d'un élève, avec son pack, s'il en a une */
 async function openInvitationOf(
 	actors: DuelActors
-): Promise<{ duelId: string; pack: PackId } | null> {
+): Promise<{ duelId: string; pack: DuelPackId } | null> {
 	const { data, error } = await actors.service
 		.from('polonais_duel_players')
 		.select('duel_id, polonais_duels!inner(status, expires_at, pack)')
@@ -532,7 +532,7 @@ function notBefore(now: Date, iso: string | null): string {
 export async function createDuel(
 	actors: DuelActors,
 	pack: DuelPackId = DEFAULT_PACK
-): Promise<{ duelId: string; existing: boolean; pack: PackId }> {
+): Promise<{ duelId: string; existing: boolean; pack: DuelPackId }> {
 	const schoolId = requireStudentOfSchool(await readProfile(actors), true);
 
 	const existing = await openInvitationOf(actors);
