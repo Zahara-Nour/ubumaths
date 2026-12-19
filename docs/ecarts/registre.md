@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V332 · L225 · M80 · C71 · D60 · T50 · E119
+Derniers numéros : V333 · L225 · M80 · C71 · D60 · T50 · E119
 
 ## Écarts
 
@@ -744,3 +744,4 @@ Derniers numéros : V332 · L225 · M80 · C71 · D60 · T50 · E119
 - V331 · bug visible · consentement parental · Page Consentements parentaux du prof : un élève d'un niveau soumis mais dispensé (élève de 2nde qui a répondu « 15 ans ou plus », dispense du prof) porte le badge brut « not_required », en anglais : getStatusBadge n'a pas de cas pour ce statut. Relevé par le lot consentement de doc-en-clair, 2026-12-19 · preuve : à la main · à faire
 - T50 · RGPD · conformite · registre des traitements (docs/systeme/conformite/registre-traitements.md) : l'accord des parents (adresse, nom, preuve : date, IP, navigateur, table parental_consents) n'est qu'un « état » dans la fiche T1, et les invitations de cours particulier (prénom, adresse du parent, niveau, private_lesson_invitations) n'ont pas de fiche, seulement une ligne de durée. Relevé par le lot registre-traitements de doc-en-clair (2026-12-19) · preuve : à la main · à faire
 - V332 · bug visible · auth · connexion par identifiant : redirectTo ignoré, retour au tableau de bord (lien d'un duel du Polonais ouvert sans être connecté : l'élève ne revient pas au défi) · preuve : commande `sed -n '/login: async/,$p' 'src/routes/(public)/auth/login/+page.server.ts' | grep -q redirectTo` · à faire
+- V333 · bug visible · recompenses · Page « Journal de <élève> » (prof, /dashboard/teacher/students/<id>/journal) : accents manquants, « Historique des recompenses et activites » et « Rafraichir » (texte pour lecteur d'écran) · preuve : à la main · à faire
