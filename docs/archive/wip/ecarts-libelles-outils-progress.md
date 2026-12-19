@@ -1,18 +1,15 @@
 ---
 title: Lot d'écarts libelles-outils — journal
 date: 2026-12-19
-status: PR ouverte
+status: fini (#4336, 2026-12-19)
 ---
 
 # Lot `libelles-outils` (V295, V302, V314)
 
 ## Reprendre ici
 
-- **État** : V295, V302, V314 corrigés sur la branche, PR ouverte (2026-12-19). Revues faites (code-reviewer, security-auditor : aucun bloquant).
-- **Prochaine action** : PR mergée → `pnpm db:migrate` depuis `main` (migration de données `20261219202810`, additive, rollback en commentaire), puis barrer V295, V302, V314 au registre et clore le lot (`fait (#PR, date)`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges** : les modèles système du tableau blanc n'existent pas dans la pile de test (le test les pose dans une transaction) ; la prod n'a pas pu être lue (MCP non autorisé), la migration ne vise donc que les anciens noms exacts et dédoublonne les thèmes.
-- **Worktree** : `../ubumaths-wt-ecarts-libelles-outils`, branche `fix/ecarts-libelles-outils`, serveur de dev sur 5179.
+- **État** : lot fini. PR #4336 mergée, migration `20261219202810` poussée en prod (`pnpm db:migrate`, seule en attente, 2026-12-19). V295, V302, V314 barrés au registre.
+- **Prochaine action** : aucune.
 
 ## Vérification des écarts (2026-12-19)
 
