@@ -91,7 +91,8 @@ Toutes ces décisions sont de David, entre le 2026-11-09 et le 2026-11-18.
 - **Perdre ne coûte rien, pas de chrono** (phase 0 de la v1, 2026-11-18). Le jeu va du primaire au
   lycée ; les Bêtes sont voulues drôles, pas effrayantes.
 - **Seulement des questions courtes**, une case ou un QCM (2026-11-18), pour garder le rythme d'un
-  combat.
+  combat. Les **défis** (grille à rayer, puis Épures, Péages) en sont donc écartés (2026-12-19) :
+  ils prennent de 1 à 5 minutes. La liste des blocs admis les exclut d'office, sans liste à tenir.
 - **Pas de tâche planifiée pour les apparitions** (étape 2) : la visite suffit à rattraper le
   temps. Deux visites exactement simultanées peuvent créer une ou deux Bêtes de trop, une seule
   fois : David l'a accepté.

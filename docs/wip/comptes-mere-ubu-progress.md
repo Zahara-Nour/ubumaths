@@ -8,11 +8,11 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 2, relevé de la Descente fait, question posée à David._
+_Mis à jour le 2026-12-19 : étape 2 tranchée (défis hors de la Descente), étape 3 à ouvrir._
 
-- **État** : étape 1 faite (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore
-  en prod) · **Prochaine action** : selon la réponse de David à la question de l'étape 2 (§ Étape 2)
-  · **En attente de David** : question de l'étape 2 (défi dans la Descente ?) ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+- **État** : étapes 1 (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore en
+  prod) et 2 (défis hors de la Descente, rien à coder) faites · **Prochaine action** : étape 3,
+  récréation : relevé de « Jeux » puis phase 0 · **En attente de David** : le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
   un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
   `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
   branche** : aucun.
@@ -72,9 +72,12 @@ sans geste. `CHALLENGE_KINDS` n'y sert pas. La Descente n'est pas ouverte (étap
 **Écart avec la décision du 2026-12-19** ([jeux-mathematiques-idees.md](jeux-mathematiques-idees.md) :
 « un coup possible dans la Descente ») → question posée à David : 1 laisser les défis hors du
 combat et corriger la phrase (reco) ; 2 un coup à part « défi », qui fait beaucoup de dégâts,
-après l'ouverture de la Descente (futur chantier) ; 3 défi réservé à la grosse Bête.
+après l'ouverture de la Descente (futur chantier) ; 3 défi réservé à la grosse Bête. **David :
+« oui » à la reco → 1.** Faits : phrases corrigées dans `jeux-mathematiques-idees.md`, ligne dans
+`docs/systeme/descente.md` (décisions), coup défi noté dans `futurs-chantiers.md`.
 
 ## Historique
 
+- 2026-12-19 : étape 2 tranchée, défis hors de la Descente (doc seule).
 - 2026-12-19 : étape 1 mergée (#4333).
 - 2026-12-19 : rouvert après la clôture (#4324).

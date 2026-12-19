@@ -60,6 +60,11 @@
 - **Jeux mathématiques inspirés d'ailleurs** (réflexion, 2026-12-19, rien de tranché) : recherche
   sur le web, 9 pistes détaillées (lore, moteurs, outils à créer, intérêt, attrait) et 3 questions dans
   [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
+- **Un « coup défi » dans la Descente** (2026-12-19, à reparler après l'ouverture de la
+  Descente) : un coup à part, plus long (une grille à rayer…), qui ferait beaucoup de dégâts (par
+  exemple la moitié des points de vie de la Bête) ; variante : un défi réservé à la grosse Bête.
+  Aujourd'hui les défis sont écartés des combats. Détail :
+  [comptes-mere-ubu](comptes-mere-ubu-progress.md) § Étape 2.
 
 ## Prof : contenus et suivi
 

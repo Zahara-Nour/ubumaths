@@ -67,7 +67,8 @@ alors :
 - une question qu'un prof met dans une série, corrigée par le serveur et **comptée comme du
   travail** (maîtrise, révisions espacées, Mathoux, pansées) ;
 - **gratuitement** un coup de la Bataille contre le Czar ou une foulée du Grand Prix, et un coup
-  possible dans la Descente ;
+  possible dans la Descente (**abandonné** le 2026-12-19 : trop long pour ces jeux, voir les
+  décisions ci-dessous) ;
 - en plus, rangé en « campagne » dans l'Arène (le catalogue des jeux), en récréation, avec la
   gidouille du jour.
 
@@ -287,7 +288,8 @@ blocs » fait chercher les boucles.
 ## Décisions de David (2026-12-19)
 
 - **Un défi = un bloc de question** (option B ci-dessus) : il compte comme du travail et sert dans
-  les jeux de classe et la Descente ; il est repris ensuite en récréation dans « Jeux ». Exception :
+  les séries, puis en récréation dans « Jeux » ; **ni dans les jeux de classe ni dans la Descente**,
+  trop longs pour leur rythme (1 à 5 min ; étapes 1 et 2 de `comptes-mere-ubu`, David, « oui »). Exception :
   la Trappe (Nim contre Ubu), qui n'est pas une question, reste un jeu de récréation.
 - **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
   chantier `comptes-mere-ubu` ([journal](comptes-mere-ubu-progress.md)) : bloc ` ```rayer ` et 6 modèles
