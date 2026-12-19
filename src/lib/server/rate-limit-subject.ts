@@ -43,3 +43,18 @@ export function rateLimitSubject(clientAddress: string): string {
 		.map((group) => group.replace(/^0+(?=.)/, ''))
 		.join(':');
 }
+
+/** Groupes de 16 bits qui font un /48. */
+const WIDE_PREFIX_GROUPS = 3;
+
+/**
+ * Préfixe /48 d'un sujet IPv6 rendu par {@link rateLimitSubject}, pour le second compteur
+ * des plafonds par adresse (L224) : un /48 (tunnel IPv6 gratuit) contient 65 536 blocs /64,
+ * donc autant de compteurs /64. `null` pour une IPv4 ou une valeur qui n'est pas une adresse :
+ * pas de second compteur.
+ */
+export function wideRateLimitSubject(subject: string): string | null {
+	const groups = subject.split(':');
+	if (groups.length !== PREFIX_GROUPS) return null;
+	return groups.slice(0, WIDE_PREFIX_GROUPS).join(':');
+}

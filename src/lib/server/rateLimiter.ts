@@ -33,7 +33,7 @@ import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
-import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
+import { rateLimitSubject, wideRateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { config } from 'dotenv';
 
 // Load environment variables from .env file
@@ -147,6 +147,9 @@ type UserRole = Database['public']['Enums']['user_role'];
 
 const ELEVATION_UNAVAILABLE_MESSAGE = 'Élévation indisponible. Réessayer plus tard.';
 
+/** Seuil du compteur /48 d'un plafond par adresse : dix fois celui du /64 (L224, David, 2026-12-19). */
+const WIDE_PREFIX_FACTOR = 10;
+
 // ============================================================================
 // CORE RATE LIMITING LOGIC
 // ============================================================================
@@ -248,6 +251,50 @@ async function checkRateLimitWithMessage(
 	}
 
 	return { allowed: true };
+}
+
+/**
+ * Plafond par adresse (L152, L224). Un compteur par sujet ({@link rateLimitSubject} : IPv4
+ * entière, IPv6 par /64) ; en IPv6, un second compteur par /48, au seuil
+ * {@link WIDE_PREFIX_FACTOR} fois plus large : un /48 (tunnel gratuit) contient 65 536 blocs
+ * /64, donc autant de compteurs /64. Large, car un opérateur mobile range beaucoup d'abonnés
+ * différents dans un même /48.
+ *
+ * Le /48 n'est compté que si le /64 a laissé passer : un essai déjà refusé ne l'use pas. En
+ * cas de panne, le /48 suit la conduite du /64 (`failClosed`).
+ *
+ * @param prefix - Début de la clé (`ratelimit:login:ip`) ; clé /48 : `<prefix>/48:<préfixe>`
+ * @returns La clé /64 (pour les journaux) et le résultat
+ */
+async function checkAddressRateLimit(
+	prefix: string,
+	ip: string,
+	maxAttempts: number,
+	windowSeconds: number,
+	message: string,
+	failClosed = false
+): Promise<{ key: string; result: RateLimitResult }> {
+	const subject = rateLimitSubject(ip);
+	const key = `${prefix}:${subject}`;
+	const result = await checkRateLimitWithMessage(
+		key,
+		maxAttempts,
+		windowSeconds,
+		message,
+		failClosed
+	);
+	const wide = wideRateLimitSubject(subject);
+	if (!result.allowed || wide === null) return { key, result };
+
+	const wideKey = `${prefix}/48:${wide}`;
+	const wideResult = await checkRateLimitWithMessage(
+		wideKey,
+		maxAttempts * WIDE_PREFIX_FACTOR,
+		windowSeconds,
+		message,
+		failClosed
+	);
+	return { key: wideResult.allowed ? key : wideKey, result: wideResult };
 }
 
 // ============================================================================
@@ -363,9 +410,9 @@ export async function checkLoginRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open rather than blocking legitimate users
 	}
 
-	const key = `ratelimit:login:ip:${rateLimitSubject(ip)}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:login:ip',
+		ip,
 		LOGIN_IP_LIMIT,
 		900, // 15 minutes
 		'Trop de tentatives de connexion. Réessayer dans 15 minutes.'
@@ -506,9 +553,9 @@ export async function checkElevationRateLimitByIP(ip: string): Promise<RateLimit
 		return { allowed: false, message: ELEVATION_UNAVAILABLE_MESSAGE }; // Fermé (B8)
 	}
 
-	const key = `ratelimit:elevate:ip:${rateLimitSubject(ip)}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:elevate:ip',
+		ip,
 		5,
 		900, // 15 minutes
 		'Trop de tentatives. Réessayer dans 15 minutes.',
@@ -617,13 +664,13 @@ export async function checkSignupRateLimitByIP(ip: string): Promise<RateLimitRes
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:signup:${rateLimitSubject(ip)}`;
 	// Toute une classe (jusqu'à 35 élèves) s'inscrit en même temps depuis UNE adresse IP
 	// d'établissement, avec des envois ratés (code de classe mal tapé, nouvel essai) : la
 	// limite par IP est large. L'abus reste borné par la limite par adresse
 	// (checkSignupRateLimitByEmail) et par celle de GoTrue.
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:signup',
+		ip,
 		SIGNUP_IP_LIMIT,
 		3600, // 1 hour
 		"Trop d'inscriptions depuis ce réseau. Réessayer dans 1 heure."
@@ -753,8 +800,14 @@ export async function checkClassSignupLinkRateLimitByIP(ip: string): Promise<Rat
 		return { allowed: false, message };
 	}
 
-	const key = `ratelimit:signup-link:${rateLimitSubject(ip)}`;
-	const result = await checkRateLimitWithMessage(key, 200, 3600, message, true);
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:signup-link',
+		ip,
+		200,
+		3600,
+		message,
+		true
+	);
 
 	if (!result.allowed) {
 		logger.warn('Class signup link rate limit exceeded by IP', { ip: maskKey(key) });
@@ -844,9 +897,9 @@ export async function checkPasswordResetRateLimitByIP(ip: string): Promise<RateL
 	if (!ip) {
 		return { allowed: true }; // Fail open
 	}
-	const key = `ratelimit:pwreset:ip:${rateLimitSubject(ip)}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:pwreset:ip',
+		ip,
 		20,
 		3600,
 		'Trop de demandes de réinitialisation. Réessayer plus tard.'
@@ -921,9 +974,9 @@ export async function checkOAuthRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:oauth:${rateLimitSubject(ip)}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:oauth',
+		ip,
 		100, // High limit for shared school networks
 		900, // 15 minutes
 		'Trop de tentatives OAuth. Réessayer dans 15 minutes.'
