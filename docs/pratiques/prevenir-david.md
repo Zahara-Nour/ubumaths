@@ -9,6 +9,67 @@ verifie: 2026-12-08
 David travaille presque toujours à distance. Une session qui s'arrête pour l'attendre lui envoie
 une notification sur l'iPhone ; sinon il ne le sait qu'en revenant voir.
 
+## En clair
+
+### Ce que ça fait
+
+David lance souvent plusieurs sessions de Claude en même temps, puis s'éloigne du Mac mini. Quand
+une session s'arrête parce qu'elle a besoin de lui, elle le lui fait savoir par une
+**notification sur l'iPhone**, titrée « Claude a besoin de toi ». Le message tient en une ligne :
+le nom de la session, puis ce qu'elle attend.
+
+| Ce qu'attend la session               | Ce que lit David                                            |
+| ------------------------------------- | ----------------------------------------------------------- |
+| qu'il essaie une page en cours        | « Session « series-4e » : un lien est prêt à essayer. »     |
+| qu'il réponde à une question          | « Session « series-4e » : une question attend ta réponse. » |
+| autre chose, dit en une courte phrase | « Session « series-4e » : page à cocher prête. »            |
+
+Le message ne contient **ni le lien, ni la question** : David les lit en ouvrant la session. La
+notification passe par un service extérieur (ntfy.sh), qui ne doit rien apprendre du travail en
+cours.
+
+Si la notification ne part pas (réseau coupé, canal absent), la session continue quand même, et
+le dit dans son message.
+
+### Comment s'en servir
+
+**Claude** : juste avant son dernier message, quand la suite dépend d'un geste de David, une
+seule commande : `pnpm prevenir lien`, `pnpm prevenir question` (sans texte), ou
+`pnpm prevenir geste "…"` avec une courte phrase. Le nom de la session est trouvé tout seul.
+
+**David** : rien à régler. La notification arrive sur l'iPhone ; il ouvre la session nommée et y
+trouve le lien, la question ou le geste demandé.
+
+### Les décisions et pourquoi
+
+Mis en place le 2026-11-25, avec les autres outils pour travailler à distance (`pnpm voir`,
+`pnpm lien`, le bouton « Signaler ») :
+
+- **Seulement quand la session attend David**, jamais pour dire que tout va bien (CI verte, PR
+  mergée, fin du travail) : la session merge seule, et une notification qui ne demande rien
+  apprend à ne plus les lire.
+- **Pas de doublon avec les demandes d'autorisation**, qui ont déjà leur propre notification.
+- **Rien du contenu ne sort** : ni lien, ni question, ni chemin de fichier, ni adresse, ni prénom.
+  Une phrase de `geste` qui en contient un est refusée avant l'envoi.
+- **Le même message n'est pas renvoyé avant 10 minutes** : une session qui répète la commande ne
+  fait pas sonner l'iPhone deux fois.
+- **Une notification ne bloque jamais le travail** : si elle échoue, la session le dit et
+  continue.
+
+### Ce qu'on pourrait améliorer
+
+- **La session doit penser à l'appeler** : une session qui s'arrête sans la commande (oubli,
+  plantage) ne prévient personne.
+- **Deux questions de suite, un seul message** : une nouvelle question de la même session dans les
+  10 minutes donne le même texte, qui n'est pas renvoyé.
+- **Une date comme « 28/11 » est refusée** dans la phrase de `geste` (la barre oblique passe pour
+  un chemin) : écrire « 28 nov. ». Ce piège a fait taire la notification d'une nuit de tests
+  morte, en novembre 2026.
+- **Une session sans nom** (ni `/rename`, ni worktree : par exemple dans le dépôt principal)
+  s'annonce « sans nom » : David doit chercher laquelle l'appelle.
+
+## Utilisation
+
 ```bash
 pnpm prevenir lien                        # « Session « <sujet> » : un lien est prêt à essayer. »
 pnpm prevenir question                    # « Session « <sujet> » : une question attend ta réponse. »
