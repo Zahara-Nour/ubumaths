@@ -17,11 +17,11 @@
 			"variables": [
 				{
 					"name": "d",
-					"expression": "2..6"
+					"expression": "2..5"
 				},
 				{
 					"name": "k",
-					"expression": "2..{{eval:floor(12/d)}}"
+					"expression": "2..{{eval:floor(11/d)}}"
 				},
 				{
 					"name": "D",
@@ -29,7 +29,7 @@
 				},
 				{
 					"name": "u",
-					"expression": "eval:min(3,floor(16/D))"
+					"expression": "{{if:D<=4|3|1}}"
 				},
 				{
 					"name": "n",
@@ -49,11 +49,11 @@
 			"variables": [
 				{
 					"name": "d",
-					"expression": "2..6"
+					"expression": "2..5"
 				},
 				{
 					"name": "k",
-					"expression": "2..{{eval:floor(12/d)}}"
+					"expression": "2..{{eval:floor(11/d)}}"
 				},
 				{
 					"name": "D",
@@ -61,7 +61,7 @@
 				},
 				{
 					"name": "u",
-					"expression": "eval:min(3,floor(16/D))"
+					"expression": "{{if:D<=4|3|1}}"
 				},
 				{
 					"name": "n",
@@ -93,7 +93,7 @@
 				"d": "3",
 				"k": "2",
 				"n": "2",
-				"u": "2"
+				"u": "1"
 			},
 			"description": "2/3 sur une droite en sixièmes",
 			"variationIndex": 0
@@ -108,7 +108,7 @@
 				"d": "3",
 				"k": "2",
 				"n": "2",
-				"u": "2"
+				"u": "1"
 			},
 			"description": "Erreur : 2/6 (numérateur gardé)",
 			"variationIndex": 0
@@ -144,50 +144,50 @@
 			"variationIndex": 0
 		},
 		{
-			"answers": ["1.25"],
+			"answers": ["1.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"D": "4",
+				"d": "2",
+				"k": "2",
+				"n": "3",
+				"u": "3"
+			},
+			"description": "3/2 sur une droite en quarts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{8}", "0.75"],
 			"expected": {
 				"status": "correct"
 			},
 			"variables": {
 				"D": "8",
+				"a": "1",
 				"d": "4",
 				"k": "2",
-				"n": "5",
-				"u": "2"
-			},
-			"description": "5/4 sur une droite en huitièmes",
-			"variationIndex": 0
-		},
-		{
-			"answers": ["\\frac{5}{12}", "0.75"],
-			"expected": {
-				"status": "correct"
-			},
-			"variables": {
-				"D": "12",
-				"a": "5",
-				"d": "4",
-				"k": "3",
 				"n": "3",
 				"u": "1"
 			},
-			"description": "Deux points : A 5/12, B 3/4 (9/12)",
+			"description": "Deux points : A 1/8, B 3/4 (6/8)",
 			"variationIndex": 1
 		},
 		{
-			"answers": ["\\frac{5}{12}", "0.25"],
+			"answers": ["\\frac{1}{8}", "0.375"],
 			"expected": {
 				"status": "incorrect"
 			},
 			"variables": {
-				"D": "12",
-				"a": "5",
+				"D": "8",
+				"a": "1",
 				"d": "4",
-				"k": "3",
+				"k": "2",
 				"n": "3",
 				"u": "1"
 			},
-			"description": "Erreur : B à 3/12",
+			"description": "Erreur : B à 3/8",
 			"variationIndex": 1
 		}
 	]
