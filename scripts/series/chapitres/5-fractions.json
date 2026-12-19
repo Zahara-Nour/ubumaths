@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6"],
 	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "cbf2b316-8147-487e-a6ac-a60aefcfe108",
 			"title": "5e · Mettre deux fractions au même dénominateur · Cours",
 			"series_type": "course",
 			"notion": "ordre",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "f11139b6-72b6-4276-96a3-13d6072731f6",
 			"title": "5e · Mettre deux fractions au même dénominateur · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -67,6 +70,7 @@
 			]
 		},
 		{
+			"id": "11ce315b-447f-4bcc-942b-4129ac68de97",
 			"title": "5e · Mettre deux fractions au même dénominateur · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -104,6 +108,7 @@
 			]
 		},
 		{
+			"id": "2cd3d382-8adf-4db7-a590-1725ac34ab27",
 			"title": "5e · Comparer des fractions · Cours",
 			"series_type": "course",
 			"notion": "ordre",
@@ -134,6 +139,7 @@
 			]
 		},
 		{
+			"id": "c423bec5-f2eb-431f-af1a-5bf85782f747",
 			"title": "5e · Comparer des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -157,6 +163,7 @@
 			]
 		},
 		{
+			"id": "a94e2469-ebb9-4e20-80a7-dc4dcf75b17e",
 			"title": "5e · Comparer des fractions · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -213,6 +220,7 @@
 			]
 		},
 		{
+			"id": "131afca0-3c77-47a5-b4cc-38c2a6471e95",
 			"title": "5e · Comparer des fractions · Problèmes",
 			"series_type": "problems",
 			"notion": "ordre",
@@ -230,6 +238,7 @@
 			]
 		},
 		{
+			"id": "36e5eb76-9594-401d-9a99-5f51e40594f8",
 			"title": "5e · Comparer des fractions · Bilan",
 			"series_type": "review",
 			"notion": "ordre",
@@ -327,6 +336,7 @@
 			]
 		},
 		{
+			"id": "a218dbd9-65c8-482c-8d85-7fd3b244ae53",
 			"title": "5e · Additionner et soustraire des fractions · Cours",
 			"series_type": "course",
 			"notion": "addition et soustraction",
@@ -357,6 +367,7 @@
 			]
 		},
 		{
+			"id": "e5a8f6d4-e289-4b7d-aa94-1b466f54d459",
 			"title": "5e · Additionner et soustraire des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "addition et soustraction",
@@ -392,6 +403,7 @@
 			]
 		},
 		{
+			"id": "c794c438-5bcc-4d56-8712-e12d98709f72",
 			"title": "5e · Additionner et soustraire des fractions · Applications",
 			"series_type": "applications",
 			"notion": "addition et soustraction",
@@ -445,6 +457,7 @@
 			]
 		},
 		{
+			"id": "445446aa-0b1f-49c5-9930-3178bb4828da",
 			"title": "5e · Problèmes d'addition et de soustraction de fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "addition et soustraction",
@@ -476,6 +489,7 @@
 			]
 		},
 		{
+			"id": "c9ffb9b9-7726-49b0-b752-add6f5b703f5",
 			"title": "5e · Problèmes d'addition et de soustraction de fractions · Problèmes",
 			"series_type": "problems",
 			"notion": "addition et soustraction",
@@ -505,6 +519,7 @@
 			]
 		},
 		{
+			"id": "c501c59d-c669-438e-ab66-5585f682163d",
 			"title": "5e · Additionner et soustraire des fractions · Bilan",
 			"series_type": "review",
 			"notion": "addition et soustraction",
@@ -601,6 +616,7 @@
 			]
 		},
 		{
+			"id": "99e6b870-ef9f-4c9e-b42e-f1ec2de36aa6",
 			"title": "5e · Préparation · Fractions égales, comparer et additionner en 6e",
 			"section": "Préparation",
 			"items": [
