@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, lot écrit sur la branche._
+_Mis à jour le 2026-12-19, PR du lot #4340 mergée._
 
-- **État** : phase 0 validée ; lot écrit et vert sur `feat/series-5e-proportionnalite` (28 modèles neufs, erreurs
-  prévues de 3 publiés, lot `proportionnalite-erreurs-5`). Simulations contre la prod vertes ; essai local fait.
-- **Prochaine action** : PR du lot, CI, merge ; puis brouillons créés en prod par David, migration de rangement.
-- **En attente de David** : rien avant le merge.
-- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point. Dépôt principal
-  occupé par une autre session (index) : journal tenu sur la branche du lot jusqu'au merge.
-- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite` (branche `feat/series-5e-proportionnalite`).
+- **État** : lot sur `main` (28 modèles neufs, lot `proportionnalite-erreurs-5`). Worktree de rangement ouvert.
+- **Prochaine action** : David crée les 28 brouillons en prod (`create-questions --publier` depuis le worktree de
+  rangement) ; puis migration de rangement (`migration-rangement.ts --nom 5_series_proportionnalite`), test,
+  `security-auditor`, `db:migrate` par David ; lot d'erreurs `--publier` par David ; relecture dans `/dev/modeles`.
+- **En attente de David** : la création des brouillons en prod ; dire les écarts à la phase 0 (section « Lot écrit »).
+- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
+- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite-rangement` (branche
+  `feat/series-5e-proportionnalite-rangement`).
 
 ---
 
