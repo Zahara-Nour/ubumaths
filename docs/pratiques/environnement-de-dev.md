@@ -50,6 +50,80 @@ verifie: 2026-12-08
 > Tenue à jour par la garde `pnpm docs:check-a-jour` : modifier un fichier de l'en-tête `couvre:`
 > réclame une mise à jour de cette page (liste dans `scripts/doc-a-jour.config.ts`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette page est la carte de tout ce qui entoure le code de Chiphre : le Mac mini où travaillent les
+sessions de Claude, GitHub où le code est vérifié, Vercel qui sert le site, Supabase qui garde la
+base. Elle dit, pour chaque étage, ce qui est en place et pourquoi, et renvoie à la page qui fait
+foi pour le détail.
+
+Le trajet d'un changement, du Mac au site des élèves :
+
+1. Claude travaille dans un dossier à part (un worktree), sur sa propre branche.
+2. À chaque commit, puis à chaque envoi vers GitHub, des contrôles rapides tournent sur le Mac
+   (formatage, erreurs courantes, liens de la doc).
+3. Sur GitHub, la CI rejoue tous les contrôles et les tests. Tout doit être vert pour fusionner le
+   changement dans `main`.
+4. Fusionner ne met rien en ligne. C'est `pnpm deploy:prod`, lancé seulement à la demande de
+   David, qui crée une version et la donne à Vercel.
+
+Exemple : supposons qu'une correction de la page des séries rejoigne `main` le matin, CI verte.
+Les élèves ne la voient pas encore ; ils la verront le soir, quand David lancera la mise en prod
+qui emporte toutes les corrections de la journée.
+
+### Comment s'en servir
+
+**David** :
+
+- décide seul des mises en prod (`pnpm deploy:prod`) ; le script s'arrête de lui-même si une
+  migration n'a pas été jouée en prod ou si la CI est rouge, et il signale une prod qui ne répond
+  plus après coup ;
+- reçoit sur l'iPhone les alertes du Mac mini (machine surchargée, disque qui se remplit,
+  redémarrage) et un « RAS » chaque matin ;
+- lit les durées de la CI et de la mise en prod par `pnpm durees`, face à une référence que lui
+  seul change.
+
+**Claude** : respecter les verrous du Mac (un seul gros calcul à la fois ; une session qui trouve
+le verrou pris attend au lieu de forcer), n'utiliser que les ports 5176 et suivants (le 5173 est
+celui de David), attendre la CI verte avant de fusionner, et ne consulter la base de prod qu'en
+lecture seule.
+
+### Les décisions et pourquoi
+
+- **Mise en prod à la main, par une branche `production`** (ADR 0021, 2026-10-10) : avant, chaque
+  fusion partait en ligne (~45 constructions par jour), ce qui épuisait les quotas de Vercel ; et
+  David voulait choisir le moment où le site change.
+- **Un gros calcul à la fois sur le Mac** (2026-10-10) : une vérification complète prend 4 à 6 Go
+  de mémoire, et plusieurs sessions travaillent en même temps sur une machine de 24 Go.
+- **Vérification rapide sur le Mac, complète en CI** (2026-10-10) : le Mac utilise un moteur de
+  vérification des types plus de deux fois plus rapide ; la CI garde le moteur classique, qui fait
+  foi.
+- **Trois jours d'attente avant d'installer une nouvelle version d'une bibliothèque** (2026-10-11) :
+  une version piégée est presque toujours retirée en quelques heures.
+- **CI allégée selon ce que change la PR** (novembre 2026) : une PR qui n'ajoute que des modèles de
+  questions ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
+  base ne rejouent que ce que la PR touche.
+- **Base de test séparée de la base locale** (2026-11-21) : les tests ne peuvent plus abîmer la
+  base où le site s'essaie sur le Mac.
+- **Surveillance du Mac mini** (après le gel de la machine du 2026-11-19) : un relevé régulier
+  prévient David avant que la machine ne se bloque.
+- **Le site tourne à Paris** (région `cdg1`) et la base en Europe (eu-west-3), pour les données
+  d'élèves.
+
+### Ce qu'on pourrait améliorer
+
+- **Plusieurs points ne sont pas vérifiables depuis le dépôt** : réglages du tableau de bord
+  Vercel, routines cloud de claude.ai, droits du jeton GitHub local, chiffres de durées et de
+  mémoire (non revérifiés le 2026-12-08).
+- **La page est très longue** (près de 700 lignes) pour une carte : la partie « Local » détaille
+  des outils qui ont désormais leur propre page (voir une page, prévenir David, tester sur un
+  autre appareil).
+- **Deux petits écarts restent** : l'en-tête du CHANGELOG nomme encore l'ancien outil de version
+  (`standard-version`), et les commentaires de `check-incremental.sh` parlent tour à tour de
+  « guard 2 » et « guard 3 » pour la même chose.
+
 ## En une minute
 
 ```
