@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR #4335 mergée, `db:migrate` attendu._
+_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture demandée._
 
-- **État** : 12 brouillons créés en prod (ids dans `scripts/questions/4e-series-programmes/`), 7 publiés complétés
-  (erreurs prévues, `update-published-questions --lot programmes-erreurs-4` lancé par David) ; PR #4335 mergée, avec
-  la migration `20261219205813_questions_4_series_programmes_rangement_tags.sql` · **Prochaine action** : après le
-  `db:migrate`, vérifier le rangement en prod, demander la relecture des 12 brouillons, puis la publication
-  (`publier-lot.ts`) et le fichier des séries (worktree `series-4e-programmes-fichier`) · **En attente de David** :
-  `pnpm db:migrate` depuis le dépôt principal (seule migration en attente, vérifié) · **Worktree / branche** :
-  aucun.
+- **État** : 12 brouillons créés et rangés en prod (`db:migrate` de David ; nœud et point vérifiés), 7 publiés
+  complétés · **Prochaine action** : à la validation, `publier-lot.ts --dir scripts/questions/4e-series-programmes`
+  (simulation, puis `--publier` par David depuis le dépôt principal), puis le fichier des séries (worktree
+  `series-4e-programmes-fichier`, générateur `questions/series-4e-programmes-fichier.py`) · **En attente de David** :
+  relecture des 12 brouillons dans `/dev/modeles?noeud=4&statut=draft` (ce sont les seuls brouillons de 4e) ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -152,3 +151,5 @@ ajouter ? ») ; rangement : tout sous « Généralités sur les fonctions ».
   7 à modifier ; essai local : 12 brouillons, aperçus sans erreur. PR #4335.
 - 2026-12-19 : brouillons créés et 7 publiés complétés par David ; ids et migration de rangement (test
   d'intégration vert) ajoutés à la PR #4335, mergée. Seule migration en attente en prod : la nôtre.
+- 2026-12-19 : `db:migrate` par David ; 12 modèles rangés sous « Généralités sur les fonctions » avec leur point
+  (vérifié en prod) ; relecture demandée.
