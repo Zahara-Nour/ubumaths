@@ -359,6 +359,7 @@ describe('computeStudentPointBadges', () => {
 			if (table === 'question_template_points') {
 				return {
 					select: vi.fn().mockReturnThis(),
+					eq: vi.fn().mockReturnThis(),
 					in: vi.fn().mockResolvedValue({ data: tagMappings, error: null })
 				};
 			}
@@ -442,6 +443,7 @@ describe('computeStudentPointBadges', () => {
 		const supabase = {
 			from: vi.fn().mockReturnValue({
 				select: vi.fn().mockReturnThis(),
+				eq: vi.fn().mockReturnThis(),
 				in: vi.fn().mockResolvedValue({ data: null, error: { message: 'DB connection lost' } })
 			})
 		} as unknown as Parameters<typeof computeStudentPointBadges>[0];
@@ -458,6 +460,7 @@ describe('computeStudentPointBadges', () => {
 			if (table === 'question_template_points') {
 				return {
 					select: vi.fn().mockReturnThis(),
+					eq: vi.fn().mockReturnThis(),
 					in: vi.fn().mockResolvedValue({
 						data: [{ point_id: 'skill-1', template_id: 'tpl-1' }],
 						error: null
@@ -488,6 +491,7 @@ describe('computeStudentPointBadges', () => {
 			if (table === 'question_template_points') {
 				return {
 					select: vi.fn().mockReturnThis(),
+					eq: vi.fn().mockReturnThis(),
 					in: vi.fn().mockResolvedValue({
 						data: [
 							{ point_id: 'skill-A', template_id: 'tpl-shared' },
@@ -651,6 +655,7 @@ describe('computeStudentPointBadges — listes découpées en lots', () => {
 			if (table === 'question_template_points') {
 				return {
 					select: vi.fn().mockReturnThis(),
+					eq: vi.fn().mockReturnThis(),
 					in: vi.fn().mockImplementation((_col: string, ids: string[]) => {
 						pointBatches.push(ids);
 						// Ne rendre que les lignes du lot demandé : c'est ce que ferait la

@@ -2,8 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (2026-12-19) ; migration et tests écrits, verts. Une seule PR.
-- **Prochaine action** : revues `code-reviewer` + `security-auditor`, PR, `pr:merger`, puis
+- **État** : phase 0 validée (2026-12-19) ; migration, tests et revues faits. Une seule PR.
+- **Prochaine action** : PR, `pr:merger`, puis
   `db:migrate` (additive : accès retiré, aucune donnée), barrer T45, L205, L204.
 - **En attente de David** : rien.
 - **Pièges** : MCP Supabase prod refusé (jeton absent) : mesures sur les données réelles à faire.
@@ -52,4 +52,12 @@ propositions ») :
   avec `20261219060937_rls_lecture_liens_brouillons_et_vacances.sql`.
 - 44 fichiers d'intégration voisins verts (1188 tests).
 - `db:types` : aucun changement (policies seulement).
-- Docs : `mathoux.md`, `base-de-donnees.md`.
+- Docs : `mathoux.md`, `base-de-donnees.md`, `srs.md`.
+- Revues : `security-auditor` sans bloquant ; rollback corrigé (TRUNCATE retiré à anon depuis
+  `20260910160000`), tests d'écriture élève et prof et test par embed ajoutés ; hors lot au
+  registre : **T48** (`curriculum_point_reference_counts` appelable par un élève), **L221**
+  (`/api/skill-attempts` sur un brouillon). `code-reviewer` : badge de la Chatterie différent entre
+  vue élève et vue prof après un modèle repassé en brouillon. Tranché par David (« je te suis ») :
+  `computeStudentPointBadges` ne compte que les modèles publiés ; test rouge puis vert dans
+  `badges-en-une-demande.test.ts`.
+- 45 fichiers d'intégration voisins verts (1202 tests), `check:incremental` 0 erreur.

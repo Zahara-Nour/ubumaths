@@ -452,7 +452,9 @@ de `auth.uid()` (chantier `badges-legers`, 2026-12-18 : les paquets de 100 faisa
 quand une classe revenait à l'accueil). Cette copie SQL de la règle est prouvée identique à
 `templateToBadge` + `worstBadge` par `tests/integration/badges-en-une-demande.test.ts` : changer
 la règle, c'est changer les deux. La vue du prof lit les badges d'un élève par
-`computeStudentPointBadges` (ancien calcul, sous la RLS du prof). Il s'affiche **à
+`computeStudentPointBadges` (ancien calcul, sous la RLS du prof), sur les modèles **publiés**
+seulement : l'élève ne lit que leurs liens, et le prof doit voir le même badge que lui (lot
+`rls-lecture`, 2026-12-19). Il s'affiche **à
 côté** du verdict d'acquisition du référentiel (`student_point_state`) : les deux peuvent
 diverger sans se contredire (acquis, mais en train d'être oublié). Lecture en échec : par défaut
 `non_commencee` partout (la page reste affichée) ; `onError: 'throw'` lève à la place (la Chatterie,
