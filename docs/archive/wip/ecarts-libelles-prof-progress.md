@@ -1,15 +1,15 @@
 ---
 title: Lot d'écarts libelles-prof — journal
 date: 2026-12-19
-status: PR ouverte
+status: fini (#4331, 2026-12-19)
 ---
 
 # Lot `libelles-prof`
 
 ## Reprendre ici
 
-- **État** : les 7 écarts corrigés dans une seule PR (branche `fix/ecarts-libelles-prof`). Tests, `check:incremental`, `types:cliquet`, garde de doc : verts ; `code-reviewer` (Sonnet) : rien de bloquant ; rendu vu avec `pnpm voir` (accueil prof, tâches planifiées, erreurs, modération, cahier de texte).
-- **Prochaine action** : PR verte → merger, puis clore le lot (barrer V289 V303 V304 V321 V324 V329 V333 au registre, `fait (#PR, date)` dans `ecarts-lots.md`, archiver ce journal).
+- **État** : lot fini, PR #4331 mergée le 2026-12-19 ; écarts barrés au registre, journal archivé.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : `{#if}` suivi d'un saut de ligne mange l'espace devant le texte : mettre le tiret dans un gabarit (`{` - ${…}`}`), `{' - '}` est refusé par le lint. `VariationEditor.svelte` garde des textes sans accents (hors lot, cité dans `docs/systeme/exercices.md`).
 - **Worktree** : `../ubumaths-wt-ecarts-libelles-prof`, branche `fix/ecarts-libelles-prof`.
