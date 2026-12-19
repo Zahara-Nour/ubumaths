@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR de rangement #4296 mergée, `db:migrate` demandé à David._
+_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture demandée à David._
 
-- **État** : lot (#4294) et rangement (#4296) sur `main` ; 12 brouillons en prod, 10 publiés complétés ; migration
-  `20261219154814_questions_4_series_inverse_rangement_tags.sql` seule en attente (`db push --dry-run`) ·
-  **Prochaine action** : après le `db:migrate` de David, vérifier le rangement en prod (12 nœuds, 12 points), puis
-  relecture des 12 brouillons (`/dev/modeles?noeud=4&statut=draft`) ; ensuite `publier-lot`, puis le fichier des
-  séries (worktree `series-4e-inverse-fichier`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt
-  principal · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà pris au chapitre 1 (groupes
-  renommés) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 12 brouillons rangés en prod (vérifié : 12 nœuds, 12 points), 10 publiés complétés ·
+  **Prochaine action** : après le « je valide » de David, lire le statut des brouillons, simulation de
+  `publier-lot --dir scripts/questions/4e-series-inverse`, donner `--publier` à David ; puis le fichier des séries
+  (worktree `series-4e-inverse-fichier`, générateur sur le modèle de `series-4e-fractions-fichier.py`) ·
+  **En attente de David** : relecture des 12 brouillons (`/dev/modeles?noeud=4&statut=draft`, seuls brouillons de 4e)
+  · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà pris au chapitre 1 (groupes renommés) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -220,3 +220,5 @@ inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cas
   prod, seule migration en attente). PR de rangement ouverte.
 - 2026-12-19 : #4296 mergée (garde des horodatages verte) ; `db push --dry-run` : seule notre migration. `db:migrate`
   demandé à David.
+- 2026-12-19 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
+  session ; lue dans `schema_migrations`, rangement vérifié en prod (12 nœuds, 12 points). Relecture demandée.
