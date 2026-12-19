@@ -166,12 +166,21 @@ async function easyControl(page: Page): Promise<Locator> {
 		await expect(inMenu).toBeVisible();
 		return inMenu;
 	}
-	const control = page
-		.getByRole('button', { name: 'Lecture facilitée' })
-		.locator('visible=true')
-		.first();
-	await expect(control).toBeVisible();
-	return control;
+	// E110 : la série s'affiche en plein écran PAR-DESSUS l'en-tête ; le bouton de l'en-tête reste
+	// « visible » pour Playwright mais recouvert. On prend celui que l'élève atteint : le dessus de la pile.
+	const all = page.getByRole('button', { name: 'Lecture facilitée' }).locator('visible=true');
+	await expect(all.first()).toBeVisible();
+	const count = await all.count();
+	for (let i = 0; i < count; i++) {
+		const candidate = all.nth(i);
+		const onTop = await candidate.evaluate((el) => {
+			const r = el.getBoundingClientRect();
+			const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+			return hit !== null && el.contains(hit);
+		});
+		if (onTop) return candidate;
+	}
+	throw new Error(`aucun des ${count} boutons « Lecture facilitée » n'est au premier plan`);
 }
 
 /**
