@@ -188,19 +188,32 @@ describe('tirerGrille : tirage figé (« golden »)', () => {
 
 	it('entiers, 4 × 3, graine 101', () => {
 		const g = tirerGrille(4, 3, ENTIERS, 101)!;
-		expect(g.valeurs).toEqual('GOLDEN');
-		expect(rayees(g)).toBe('GOLDEN');
+		expect(g.valeurs).toEqual([
+			[2, 7, 5, 6],
+			[4, 7, 6, 9],
+			[3, 1, 4, 8]
+		]);
+		expect(rayees(g)).toBe('..x./x.x./...x');
 	});
 
 	it('relatifs, 3 × 3, graine 202', () => {
 		const g = tirerGrille(3, 3, RELATIFS, 202)!;
-		expect(g.valeurs).toEqual('GOLDEN');
-		expect(rayees(g)).toBe('GOLDEN');
+		expect(g.valeurs).toEqual([
+			[-7, 9, -6],
+			[-1, -3, -4],
+			[-1, -3, -5]
+		]);
+		expect(rayees(g)).toBe('x../x../.x.');
 	});
 
 	it('décimaux, 4 × 4, graine 303', () => {
 		const g = tirerGrille(4, 4, DECIMAUX, 303)!;
-		expect(g.valeurs).toEqual('GOLDEN');
-		expect(rayees(g)).toBe('GOLDEN');
+		expect(g.valeurs).toEqual([
+			[93, 81, 35, 52],
+			[36, 66, 32, 36],
+			[17, 46, 58, 49],
+			[66, 49, 23, 93]
+		]);
+		expect(rayees(g)).toBe('.x.x/..../..x./.x..');
 	});
 });
