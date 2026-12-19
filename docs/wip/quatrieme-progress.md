@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : chapitre 4 (inverse et division) fait._
+_Mis à jour le 2026-12-19 : chapitre 5 (puissances) fait._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries) et 4 (inverse, 14 séries) faits · **Prochaine
-  action** : `/series-chapitre 4`, chapitre 5 (puissances) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) et 5 (puissances, 12 séries) faits · **Prochaine
+  action** : `/series-chapitre 4`, chapitre 6 (programmes de calcul) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -188,6 +188,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 2 · Multiplier des fractions (`4-fractions.json`) | 6e : « Fractions de 6e : quotient et fraction d'un nombre » (2 cartes de Cours de 6e en tête, 6 questions)      | quand la 5e aura ses séries des fractions (égalité de fractions, aucun modèle de 5e publié ; chantier `series-5e-fractions`) : les ajouter      |
 | 3 · Translation (`4-translation.json`)            | 5e : « Demi-tour, parallélogramme et angles de 5e » (2 cartes de Cours de 5e en tête, 6 questions)              | aucune carte de Cours de 5e sur le parallélogramme (comme en 3e, chapitre des vecteurs) : en ajouter une en tête quand elle existera            |
 | 4 · Inverse et division (`4-inverse.json`)        | 6e et 5e : « Additionner et soustraire des fractions » (1 carte de Cours de 6e en tête, 5 questions de 5e)      | quand la 5e aura un Cours d'addition de fractions (chantier `series-5e-fractions`) : l'ajouter en tête                                          |
+| 5 · Puissances (`4-puissances.json`)              | 5e : « Carrés et cubes de 5e » (6 questions de 5e, sans Cours)                                                  | quand la 5e aura ses Cours des puissances (chantier `series-5e-puissances`) : en ajouter un en tête                                             |
 
 ## Remarques pour les chapitres suivants
 

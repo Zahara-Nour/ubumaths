@@ -1,0 +1,472 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Abréger un produit répété : les puissances",
+		"id": "d1d3ccc6-a4dd-4e31-81aa-7bdb47cef369"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "a14a6254-044c-4b00-b5dc-d9c735f3c731",
+			"title": "4e · Définition d'une puissance · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Définition d'une puissance",
+			"part_name": "Écrire et lire une puissance",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : la définition d'une puissance",
+					"templateId": "7f0b4870-0309-40b9-8bf1-e47190d70733",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une puissance",
+					"templateId": "dfe8ca79-452b-4e6f-a235-ce2166441c60",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : la définition d'une puissance, vrai ou faux",
+					"templateId": "42101394-336a-4d4d-801a-33199ff38c33",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9f19aed7-490e-4b0d-9b73-68c0955c56c3",
+			"title": "4e · Définition d'une puissance · Méthodes",
+			"series_type": "methods",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Définition d'une puissance",
+			"part_name": "Écrire et lire une puissance",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une puissance, par où commencer ?",
+					"templateId": "9a5c9d14-acc0-4fbf-9533-c0c600eca042",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ec1a9aea-3dbb-488c-8950-1f2ffd8a5ed3",
+			"title": "4e · Définition d'une puissance · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Définition d'une puissance",
+			"part_name": "Écrire et lire une puissance",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire une puissance en produit",
+					"templateId": "3fe98dd9-7545-4287-8301-7d87e8c1976f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Traduire un produit en puissance",
+					"templateId": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Carré et opposé d'un carré",
+					"templateId": "9f660581-dcd2-470e-9ad1-6c7b5982ee1c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Valeur et signe d'une puissance",
+					"templateId": "745b874b-7e47-4fde-b53a-5e4540d7d3ea",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "07921059-69ea-41a2-9cce-03f87647bbcf",
+			"title": "4e · Puissances de 10 · Cours",
+			"series_type": "course",
+			"notion": "puissances de 10",
+			"notion_node_id": "ba16f838-55ac-4080-8a04-d851d9e92809",
+			"group_name": "Puissances de 10",
+			"part_name": "Écrire et lire une puissance",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : les puissances de 10",
+					"templateId": "26faa0a5-18d1-485c-bd31-c2f95065b6a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les puissances de 10, vrai ou faux",
+					"templateId": "0139ff9d-22b8-444c-ac2e-9bbd3aed630b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "992de1d1-364d-4561-9bc2-ebf4f52b1872",
+			"title": "4e · Puissances de 10 · Applications",
+			"series_type": "applications",
+			"notion": "puissances de 10",
+			"notion_node_id": "ba16f838-55ac-4080-8a04-d851d9e92809",
+			"group_name": "Puissances de 10",
+			"part_name": "Écrire et lire une puissance",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Puissances de 10",
+					"templateId": "2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+					"templateId": "ac0e5b62-b6bc-4a82-85c4-d1b25a9d4d69",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+					"templateId": "ae8ad17a-39ad-486b-aea5-6d1a61f2a885",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e46ef16b-cd2e-4efc-8358-725c2c1d8f56",
+			"title": "4e · Écrire et lire une puissance · Bilan",
+			"series_type": "review",
+			"notion": "Puissances : sens et écritures",
+			"notion_node_id": "81bb757f-9084-4de7-ac7e-196aec4852ea",
+			"part_name": "Écrire et lire une puissance",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire une puissance",
+					"templateId": "dfe8ca79-452b-4e6f-a235-ce2166441c60",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Traduire une puissance en produit",
+					"templateId": "3fe98dd9-7545-4287-8301-7d87e8c1976f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Traduire un produit en puissance",
+					"templateId": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Carré et opposé d'un carré",
+					"templateId": "9f660581-dcd2-470e-9ad1-6c7b5982ee1c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Puissances de 10",
+					"templateId": "2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+					"templateId": "ac0e5b62-b6bc-4a82-85c4-d1b25a9d4d69",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+					"templateId": "ae8ad17a-39ad-486b-aea5-6d1a61f2a885",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la définition d'une puissance, vrai ou faux",
+					"templateId": "42101394-336a-4d4d-801a-33199ff38c33",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une puissance, par où commencer ?",
+					"templateId": "9a5c9d14-acc0-4fbf-9533-c0c600eca042",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur et signe d'une puissance",
+					"templateId": "745b874b-7e47-4fde-b53a-5e4540d7d3ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les puissances de 10, vrai ou faux",
+					"templateId": "0139ff9d-22b8-444c-ac2e-9bbd3aed630b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d2fe9bc7-bebb-4e32-8354-62d555bd9447",
+			"title": "4e · Produit de puissances · Cours",
+			"series_type": "course",
+			"notion": "produit de puissances",
+			"notion_node_id": "f713c47b-7fdc-4dc8-a683-fc5fc86a339d",
+			"group_name": "Produit de puissances",
+			"part_name": "Calculer avec des puissances",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : multiplier des puissances",
+					"templateId": "383a034e-e2eb-4122-a70d-d4970d28d914",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le produit ou le quotient de deux puissances",
+					"templateId": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances",
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Puissance d'un produit",
+					"templateId": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "f2809eed-6c30-429e-bb11-c2e7c02ef17f",
+			"title": "4e · Produit de puissances · Méthodes",
+			"series_type": "methods",
+			"notion": "produit de puissances",
+			"notion_node_id": "f713c47b-7fdc-4dc8-a683-fc5fc86a339d",
+			"group_name": "Produit de puissances",
+			"part_name": "Calculer avec des puissances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle règle de calcul utiliser",
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
+					"templateId": "58e55361-f06b-441f-9372-2a4b4ea03483",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : multiplier des puissances, que faire ?",
+					"templateId": "9d851d5d-92c4-4d31-8fbf-679109fcc044",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2a8328b9-37d7-4d62-828f-a1fca69ee773",
+			"title": "4e · Produit de puissances · Applications",
+			"series_type": "applications",
+			"notion": "produit de puissances",
+			"notion_node_id": "f713c47b-7fdc-4dc8-a683-fc5fc86a339d",
+			"group_name": "Produit de puissances",
+			"part_name": "Calculer avec des puissances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiplier $2$ puissances d'un même nombre.",
+					"templateId": "27d0361f-e935-4443-b631-f69d523928ea",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier $2$ puissances de $10$.",
+					"templateId": "de2cd6a1-dd65-41d7-a9ed-92da94178572",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un produit",
+					"templateId": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Écrire un produit de puissances sous une seule puissance",
+					"templateId": "138995d7-cf57-45e8-8f16-d11dc2d45a2b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cec17f0f-4b43-4917-aeba-ecb2c135b3eb",
+			"title": "4e · Problèmes avec des puissances · Problèmes",
+			"series_type": "problems",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Problèmes avec des puissances",
+			"part_name": "Calculer avec des puissances",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec des puissances",
+					"templateId": "0fe6015f-ffa5-4cee-8bd4-9a57de401b84",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "c1d244ba-f28e-4f1b-a791-4d1b2cb23dba",
+			"title": "4e · Calculer avec des puissances · Bilan",
+			"series_type": "review",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"part_name": "Calculer avec des puissances",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : le produit ou le quotient de deux puissances",
+					"templateId": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances",
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : quelle règle de calcul utiliser",
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
+					"templateId": "58e55361-f06b-441f-9372-2a4b4ea03483",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Multiplier $2$ puissances d'un même nombre.",
+					"templateId": "27d0361f-e935-4443-b631-f69d523928ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier $2$ puissances de $10$.",
+					"templateId": "de2cd6a1-dd65-41d7-a9ed-92da94178572",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un produit",
+					"templateId": "2e9b26b0-a75f-4531-bb59-49fd2171b2ef",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problèmes avec des puissances",
+					"templateId": "0fe6015f-ffa5-4cee-8bd4-9a57de401b84",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Méthode : multiplier des puissances, que faire ?",
+					"templateId": "9d851d5d-92c4-4d31-8fbf-679109fcc044",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un produit de puissances sous une seule puissance",
+					"templateId": "138995d7-cf57-45e8-8f16-d11dc2d45a2b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "35b9d888-eda2-413f-b757-c49c53f04c21",
+			"title": "4e · Préparation · Carrés et cubes de 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer un carré",
+					"templateId": "3107454a-6271-430b-ab8e-26c28fa69772",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le cube de 10",
+					"templateId": "7b08589b-c870-4632-9f36-50d6c441b15b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Trouver un nombre positif de carré donné",
+					"templateId": "5edc1514-51d0-4905-8982-2205086e9ae8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des carrés et des cubes",
+					"templateId": "9d9b2301-700d-4613-bba3-5c62017fb193",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		}
+	]
+}

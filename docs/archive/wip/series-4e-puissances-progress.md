@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19._
+_Mis à jour le 2026-12-19 : chantier clos._
 
-- **État** : 9 brouillons créés et rangés en prod (#4323, `db:migrate` passé) ; 10 publiés complétés · **Prochaine
-  action** : après la relecture, simulation de `publier-lot`, publication par David, puis le fichier des séries
-  (générateur prêt, essayé en local) dans un worktree `series-4e-puissances-fichier` · **En attente de David** :
-  relecture des 9 brouillons dans `/dev/modeles?noeud=4&statut=draft` · **Pièges** : le générateur des erreurs écrit
-  avec l'indentation Python (`pnpm format` après une relance) · **Worktree / branche** : aucun.
+- **État** : clos. 9 modèles neufs publiés, 10 publiés complétés (erreurs prévues), 12 séries en prod
+  (`scripts/series/chapitres/4-puissances.json`) · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -40,7 +38,7 @@ exposants négatifs de 3e ; modèles de 2de.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-4e-puissances-composition.py`](questions/series-4e-puissances-composition.py).
+Données : [`questions/series-4e-puissances-composition.py`](../../wip/questions/series-4e-puissances-composition.py).
 Page unique : https://claude.ai/artifact/WVnrCHeNv5WAqEW2kJdkV7 (découpage et composition en tête, puis les 19
 modèles publiés retenus).
 
@@ -81,7 +79,7 @@ valeur et signe d'une puissance, A2 a × aⁿ et trois facteurs). Bilans : 11 et
 Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 2 vrai/faux,
 `intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **Applications** = saisie.
 Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Nombres tirés partout où la phrase le
-permet. Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix =
+permet. Énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix =
 phrase à trou ; Applications : consigne commune en `exerciseInstruction` (`Calcule.`, `Écris sous la forme d'une
 seule puissance.`), l'énoncé ne garde que la formule ; `$$…$$` seulement en fin de phrase.
 
@@ -164,18 +162,18 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
 - 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
   neufs libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.
 - 2026-12-19 : phase 0 validée (« oui »).
-- 2026-12-19 : lot écrit. 9 modèles neufs ([`questions/series-4e-puissances.py`](questions/series-4e-puissances.py),
+- 2026-12-19 : lot écrit. 9 modèles neufs ([`questions/series-4e-puissances.py`](../../wip/questions/series-4e-puissances.py),
   dossier `scripts/questions/4e-series-puissances/`) : specs vertes ; erreurs prévues de A1, A2 vérifiées sur 56
   tirages (gardes « doublon inerte » : A1 v0 quand a × n = aⁿ⁻¹, 2 × 4 et 3 × 3 ; A1 v1 pour (−2)⁴ ; A2 v1 sans le
   tirage 3, 3, 3) ; M1 v0, v1 à exposant pair seulement (avec un impair, un piège donnerait le bon résultat) ; M2 v2
   sur les couples 4 × 25, 5 × 20, 20 × 5, 25 × 4 ; simulation contre la prod : 9 à créer, 0 homonyme ; essai local
   (copie) : 9 brouillons, aperçu admin de A1, A2, M1, C1 sur petit téléphone, 0 erreur de console. Erreurs prévues des
-  10 publiés ([`questions/series-4e-puissances-erreurs.py`](questions/series-4e-puissances-erreurs.py), lot
+  10 publiés ([`questions/series-4e-puissances-erreurs.py`](../../wip/questions/series-4e-puissances-erreurs.py), lot
   `puissances-erreurs-4`, par un agent `pedagogy-expert`) : 89 erreurs, 729 tirages, 17 gardes, specs vertes ; seuls
   `expectedErrors` et les specs ajoutées changent ; simulation d'`update-published-questions` : 10 cibles. Écart à la
   phase 0 : `27d0361f` et `de2cd6a1`, la 3e erreur « bases multipliées » ne s'écrit pas dans une case d'exposant :
   remplacée par « exposants soustraits » (|b − c|, confusion avec le quotient). Fichier des séries
-  ([`questions/series-4e-puissances-fichier.py`](questions/series-4e-puissances-fichier.py)) : 12 séries, 84 items
+  ([`questions/series-4e-puissances-fichier.py`](../../wip/questions/series-4e-puissances-fichier.py)) : 12 séries, 84 items
   (81 questions + 3 cartes) ; essai local (modèle « Puissances 4e (essai) », chapitre dans « 6B West Bay ») : 12
   enregistrées, rattachées, publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de
   partie), 0 erreur de console.
@@ -188,3 +186,8 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
 - 2026-12-19 : #4323 mergée ; `db push --dry-run` : seule notre migration (celle du duel polonais déjà poussée).
   `db:migrate` de David ; rangement vérifié en prod (9 nœuds, 9 points, toujours en brouillon). Relecture demandée
   (les 9 sont les seuls brouillons de 4e).
+- 2026-12-19 : relecture : « je valide ». Simulation de `publier-lot` : 9 passent ; 9/9 publiés par David (statut relu).
+  Fichier des séries généré (12 séries, 84 items) ; simulation contre la prod : 12 prêtes, 0 refus. `--publier` par
+  David : 12 enregistrées, 12 rattachées, 0 chapitre lié. Vérifié en prod : 12 rattachements, 11 typées avec notion et
+  partie, 1 en Préparation. Préparations des autres années : la ligne « Puissances » du journal de 3e ne demande rien
+  (« rien ne manque ») ; aucune autre ne l'attendait. Chapitre clos.
