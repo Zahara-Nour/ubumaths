@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, découpage et composition proposés._
+_Mis à jour le 2026-12-19, lot écrit sur la branche._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page (validations 1 et 2 réunies).
-- **Prochaine action** : la réponse de David aux quatre questions ci-dessous, puis la phase 0 du lot (28 modèles neufs,
-  erreurs prévues de 3 publiés).
-- **En attente de David** : validation du découpage et de la composition (page
-  https://claude.ai/artifact/9MGC9vQusCi78JgRkeqLzD).
-- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14, pas à ce chapitre ; `8a3191ce` et `ae7a332e` n'ont aucun point.
-- **Worktree** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit et vert sur `feat/series-5e-proportionnalite` (28 modèles neufs, erreurs
+  prévues de 3 publiés, lot `proportionnalite-erreurs-5`). Simulations contre la prod vertes ; essai local fait.
+- **Prochaine action** : PR du lot, CI, merge ; puis brouillons créés en prod par David, migration de rangement.
+- **En attente de David** : rien avant le merge.
+- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point. Dépôt principal
+  occupé par une autre session (index) : journal tenu sur la branche du lot jusqu'au merge.
+- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite` (branche `feat/series-5e-proportionnalite`).
 
 ---
 
@@ -205,3 +205,28 @@ lancé par David ; seuls `expectedErrors` et leurs specs changent)
 ### Question à David
 
 Phase 0 du lot : oui ? Recommandation : oui.
+
+### Réponse de David : oui (2026-12-19)
+
+## Lot écrit (2026-12-19)
+
+- Générateur [`questions/series-5e-proportionnalite.py`](questions/series-5e-proportionnalite.py) → 28 fichiers dans
+  `scripts/questions/5e-series-proportionnalite/` ; 7 317 cases à saisie vérifiées sur tous les tirages (aucune erreur
+  égale à la réponse ni à une autre de sa case, toutes décimales finies). `question:specs` : 28 sur 28 importables, sans
+  avertissement. Ordre affiché des étapes à ranger relevé par `ranger-attendus.ts` (M1, M6).
+- Erreurs prévues des publiés : [`questions/series-5e-proportionnalite-erreurs.py`](questions/series-5e-proportionnalite-erreurs.py)
+  → `scripts/questions/5e-series-proportionnalite-erreurs/` (instantané : `…-publies/`), 916 tirages vérifiés ; lot
+  `proportionnalite-erreurs-5` simulé : 3 cibles, specs vertes sur le nouveau contenu, rouges sur l'actuel.
+- `create-questions` simulé contre la prod : 28 à créer, 0 déjà en base. Essai local (copie) : 28 créés ; aperçus admin
+  de A1, C3, A3, P3 : 0 erreur de console.
+- **A4** : la carte en km (1/(100 000 a)) passe dans `question:specs` : pas de repli sur le dam. Les grands nombres du
+  message et de la correction sont écrits en texte (`{{a}}00\,000`), `{{eval}}` omettant l'espace des milliers.
+- **Écarts à la phase 0** (à dire à David avant la relecture) :
+  - P3 : tableau **vertical** (une ligne par candidat), l'horizontal à 4 noms débordait sur iPhone ; totaux 20, 25, 50
+    (v0) et 24 (v1) ; 40 retiré (pourcentages en ,5 déjà donnés par 24).
+  - A3 v1 (coefficient décimal), case « valeur multipliée » : « x ÷ k » remplacé par « virgule oubliée » (x × 15 au lieu
+    de x × 1,5) : x ÷ 1,5 n'est pas un décimal.
+  - A5 : « N × p » remplacé par « divisé par 10 » : N × p dépasse 10 000 (forme non optimale).
+  - P5 v0 (10 %) : « N ÷ p » est la bonne réponse (N ÷ 10) → remplacé par « 1 % » (N ÷ 100).
+  - 950cfa36 v2 case 2 : « p + q ÷ 100 » gardé par `{{if}}` (égal à la réponse pour p = c = 2) → « divisé par 10 ».
+  - 8a3191ce : « a·c − a » gardé par `{{if}}` (égal à c pour a = c = 2) → « b ÷ a » (quotient de deux colonnes).
