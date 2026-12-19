@@ -284,15 +284,15 @@ blocs » fait chercher les boucles.
    Devinettes à Phynance (5).
 4. La série à colorier (8) quand il y aura des images.
 
-## Questions pour David (rien n'est tranché)
+## Décisions de David (2026-12-19)
 
-1. **Défi = bloc de question** (compte comme du travail, réutilisé par la Bataille, le Grand Prix
-   et la Descente), ou **jeux de récréation à part** (gidouille du jour, comme 2048) ? Exemple : une
-   salle des Péages dans une série de 4e, ou seulement dans l'Arène.
-2. Par quelles pistes commencer ? Le **collège** (Comptes, Trappe, Épures) ou le **lycée** (Péages,
-   Sinusborg), qui n'a presque pas de jeux aujourd'hui ?
-3. Les noms proposés vont-ils au Compendium (Comptes de Mère Ubu, Péages d'Empoche-les-Bains,
-   Épures d'Achras, Gidouilles de Sinusborg, Tubes de Turingrad, la Trappe) ?
+- **Un défi = un bloc de question** (option B ci-dessus) : il compte comme du travail et sert dans
+  les jeux de classe et la Descente ; il est repris ensuite en récréation dans « Jeux ». Exception :
+  la Trappe (Nim contre Ubu), qui n'est pas une question, reste un jeu de récréation.
+- **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
+  chantier [comptes-mere-ubu](comptes-mere-ubu-progress.md) (sur sa branche tant qu'il n'est pas
+  mergé), outil n° 126. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
+- **Compendium** : un nom n'y entre que quand son jeu est lancé, en phase 0.
 
 ## Ce qui existe (vérifié en décembre 2026)
 
