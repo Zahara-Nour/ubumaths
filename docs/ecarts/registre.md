@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V324 · L220 · M80 · C71 · D59 · T47 · E119
+Derniers numéros : V324 · L221 · M80 · C71 · D59 · T48 · E119
 
 ## Écarts
 
@@ -727,3 +727,5 @@ Derniers numéros : V324 · L220 · M80 · C71 · D59 · T47 · E119
 - L218 · bug latent · conformite · audit_logs après effacement (D50) : deux restes rares. (1) entre l'appel de delete_user_account et auth.admin.deleteUser (src/routes/api/account/delete/+server.ts:133-157) une modification du profil par l'élève écrit une ligne UPDATE avec valeurs, non nettoyée ; (2) si l'élève était profiles.status_changed_by d'un autre profil, la cascade SET NULL écrit son identifiant dans old_values. Relevé par security-auditor sur la PR purges-conformite, 2026-12-19 · preuve : à la main · à faire
 - L219 · bug latent · conformite · run_cleanup_all (dernière définition 20261213172204_czar_effacement_nocturne.sql) note 'success' quand une partie seulement de ses purges réussit (« Partial success = success »), comme run_cleanup_expired_data avant D51 : une purge quotidienne en panne passe inaperçue dans la page admin. Statut 'partial' disponible depuis la PR purges-conformite. Relevé par code-reviewer, 2026-12-19 · preuve : à la main · à faire
 - L220 · bug latent · conformite · delete_user_account vide les lignes d'audit_logs de l'élève (D50) par un balayage de toute la table (OR sur old_values/new_values ->> 'student_id', aucun index sur audit_logs), refait pour chaque compte expiré dans la boucle de run_retention_c11. Table gardée 60 j ; taille prod non mesurée (MCP en lecture refusé le 2026-12-19). Relevé par code-reviewer sur la PR purges-conformite, 2026-12-19 · preuve : à la main · à faire
+- T48 · RGPD · RLS · curriculum_point_reference_counts (SECURITY DEFINER, execute pour authenticated) n'a aucun contrôle de l'appelant : un élève connecté l'appelle en RPC et lit, pour un point, le nombre de liens de modèles brouillons compris, le nombre d'élèves de toutes les écoles qui l'ont travaillé et le nombre de signalements anti-fraude (agrégats sans identifiant ; fixture fonctions-definer-verifiees la classe non-personnel). Correctif possible : garde is_teacher_or_admin() en tête, message sans accent, test client élève (security-auditor, lot rls-lecture, 2026-12-19) · preuve : à la main · à faire
+- L221 · bug latent · questions · POST /api/skill-attempts : record-attempt.ts lit le modèle et ses liens avec le client service sans filtre de statut ; un élève qui connaît l'UUID d'un brouillon obtient 200 et ses point_ids (404 sinon), et une tentative et une carte FSRS sont écrites pour ce brouillon. Correctif possible : 404 si status différent de published, avant FSRS et la trace (security-auditor, lot rls-lecture, 2026-12-19) · preuve : à la main · à faire
