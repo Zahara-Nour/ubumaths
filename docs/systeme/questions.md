@@ -2382,8 +2382,10 @@ _Vérifié le 2026-12-08._
 
 `buildSimpleCorrection` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
 puis `= 8` encadré, les **lignes de l'énoncé qui portent une case** remplies par les solutions
-(`keepBlankLines` : un bloc insécable, formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix,
-est gardé entier ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
+(`keepBlankLines` : un bloc insécable, formule `$$…$$` sur plusieurs lignes, tableau (avec ou sans
+« | » en tête : sa ligne de tirets le dit), bloc ```choix, élément de liste et ses lignes de suite,
+est gardé entier ; un sous-élément de liste à case garde ses éléments parents, pas ses frères sans
+case ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
 réduit aux **valeurs** de l'élève séparées par « ; » (`yourAnswerMarkdown`), les choix d'une case
 choix (bon / coché à tort / oublié, à leur place dans les lignes à case), les remarques de forme.
 L'énoncé entier est au recto de la carte (décision « une seule carte » du 2026-12-15, journal
