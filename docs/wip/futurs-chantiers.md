@@ -58,7 +58,7 @@
 - **Outils d'organisation pour les élèves** (réflexion, 2026-11-20, rien de tranché) : 40 idées
   classées dans [outils-organisation-idees.md](outils-organisation-idees.md).
 - **Jeux mathématiques inspirés d'ailleurs** (réflexion, 2026-12-19, rien de tranché) : recherche
-  sur le web et pistes classées (salles à portes, grilles de sommes, constructions…) dans
+  sur le web, 9 pistes détaillées (lore, moteurs, outils à créer, intérêt, attrait) et 3 questions dans
   [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
 
 ## Prof : contenus et suivi
