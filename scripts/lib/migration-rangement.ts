@@ -31,7 +31,7 @@
  *  - point ajouté déjà posé → ignoré ; tous déjà posés et niveaux déjà là → modèle ignoré ;
  *  - fichier sans `rangement` dont le modèle n'a pas de nœud en prod → refus (modèle oublié) ;
  *  - un refus refuse tout le lot : rien n'est écrit ;
- *  - la migration : nœud résolu STRICTEMENT par son chemin, gardes « sans nœud ni tag »,
+ *  - la migration : nœud résolu STRICTEMENT par son chemin, gardes « brouillon sans nœud ni tag »,
  *    « niveaux exactement ceux du relevé » et « tags exactement ceux du relevé », TOUT ou RIEN, `updated_at` préservé, modèles absents
  *    (base locale) tolérés, rollback en commentaire (`ROLLBACK:BEGIN` / `ROLLBACK:END`).
  * SQL repris du gabarit éprouvé sur les lots écrits à la main
@@ -594,13 +594,21 @@ begin
 	end if;
 end $resolution$;
 
--- ---- 3. Gardes : présence TOUT ou RIEN, sans nœud, sans aucun tag ----------------------
+-- ---- 3. Gardes : présence TOUT ou RIEN, brouillon, sans nœud, sans aucun tag --------------
 do $garde$
-declare v_presents integer; v_ranges integer; v_tags integer;
+declare v_presents integer; v_publies integer; v_ranges integer; v_tags integer;
 begin
 	select count(*) into v_presents from _qr_modeles r join public.question_templates q on q.id = r.id;
 	if v_presents not in (0, ${n}) then
 		raise exception 'identifiants partiellement présents : % modèle(s) sur ${n}', v_presents;
+	end if;
+	-- Publié entre le relevé et db:migrate : les élèves le verraient déjà, le ranger change ce
+	-- qu'ils voient. Il se range alors à la main.
+	select count(*) into v_publies from _qr_modeles r
+	  join public.question_templates q on q.id = r.id
+	 where q.status <> 'draft';
+	if v_publies <> 0 then
+		raise exception 'modèles plus en brouillon depuis le relevé : %', v_publies;
 	end if;
 	select count(*) into v_ranges from _qr_modeles r
 	  join public.question_templates q on q.id = r.id
@@ -800,8 +808,8 @@ ${lignes.join('\n')}
 -- tests/integration/migrations-rangement-tags.test.ts, qui rejoue CE fichier sur des copies
 -- portant les vrais identifiants (fixture rangement-tags/).
 --
--- Gardes : chaque modèle à ranger doit être encore SANS nœud et SANS aucun tag, chaque modèle qui
--- gagne un niveau doit avoir EXACTEMENT les niveaux du relevé, chaque modèle qui gagne un tag
+-- Gardes : chaque modèle à ranger doit être encore en BROUILLON, SANS nœud et SANS aucun tag,
+-- chaque modèle qui gagne un niveau doit avoir EXACTEMENT les niveaux du relevé, chaque modèle qui gagne un tag
 -- EXACTEMENT les tags du relevé, sinon une retouche faite depuis à la
 -- main serait écrasée. Nœud désigné par son chemin, résolu STRICTEMENT.
 --
@@ -812,8 +820,11 @@ ${lignes.join('\n')}
 --
 -- Rollback : retire les tags posés (ceux d'avant restent), rend les modèles sans nœud (gardé : seulement s'ils sont
 -- encore sur le nœud posé ici), rend les niveaux d'avant (gardé : seulement si les niveaux sont
--- encore ceux posés ici). Bloc éprouvé par le test d'intégration, à
--- jouer dans UNE transaction (\`psql -1 -v ON_ERROR_STOP=1 -f\`, ou l'éditeur SQL en un seul envoi) :
+-- encore ceux posés ici). Bloc éprouvé par le test d'intégration.
+-- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre \`begin;\` et \`commit;\` (ou \`psql -1 -v
+-- ON_ERROR_STOP=1 -f\`). Le bloc éteint puis rallume le trigger \`updated_at\` : joué en partie, il
+-- le laisserait éteint. Il ne porte pas lui-même \`begin\`/\`commit\` : les tests le jouent dans leur
+-- propre transaction (tests/helpers/database/migration-rollback.ts).
 -- ROLLBACK:BEGIN
 ${commenter(rollback(lot))}
 -- ROLLBACK:END
@@ -826,8 +837,10 @@ export function genererMigration(e: EnteteMigration, lot: Lot): string {
 		throw new Error('aucun modèle à ranger : pas de migration vide');
 	}
 	const corps = [
-		`-- Pas de \`lock table\` : \`supabase db push\` n'ouvre pas de bloc de transaction, et LOCK TABLE y
--- est refusé (25P01). Les verrous sont pris ligne par ligne.
+		`-- Pas de \`lock table\` : \`supabase db push\` joue le fichier dans une transaction IMPLICITE, sans
+-- bloc explicite : LOCK TABLE y est refusé (25P01). C'est cette transaction qui rend le fichier
+-- atomique (TOUT ou RIEN) et qui borne \`set local\` et les verrous. Les verrous sont pris ligne
+-- par ligne.
 set local lock_timeout = '5s';`,
 		...(lot.ranges.length > 0 ? [sqlRangement(lot.ranges)] : []),
 		...(lot.niveaux.length > 0 ? [sqlNiveaux(lot.niveaux)] : []),

@@ -35,8 +35,11 @@
 --
 -- Rollback (aucune donnée d'élève). Il retire le tag 2-329 et remet le modèle sur la notion.
 -- Garde : il refuse si le modèle présent n'est plus exactement sur le nœud et les tags laissés par
--- la migration. Bloc éprouvé par le test d'intégration, à jouer dans UNE transaction
--- (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
+-- la migration. Bloc éprouvé par le test d'intégration.
+-- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre `begin;` et `commit;` (ou `psql -1 -v
+-- ON_ERROR_STOP=1 -f`). Le bloc éteint puis rallume le trigger `updated_at` : joué en partie, il
+-- le laisserait éteint. Il ne porte pas lui-même `begin`/`commit` : les tests le jouent dans leur
+-- propre transaction (tests/helpers/database/migration-rollback.ts).
 -- ROLLBACK:BEGIN
 -- set local lock_timeout = '5s';
 -- drop table if exists pg_temp._ref2_retour;
@@ -81,8 +84,9 @@
 -- ROLLBACK:END
 -- ============================================================================
 
--- Pas de `lock table` : `supabase db push` n'ouvre pas de bloc de transaction, et LOCK TABLE y
--- est refusé (25P01). Les verrous sont pris après l'étape 1, ligne par ligne.
+-- Pas de `lock table` : `supabase db push` joue le fichier dans une transaction IMPLICITE, sans
+-- bloc explicite : LOCK TABLE y est refusé (25P01). C'est cette transaction qui rend le fichier
+-- atomique. Les verrous sont pris après l'étape 1, ligne par ligne.
 set local lock_timeout = '5s';
 
 -- ---- 1. Le modèle, en table temporaire ---------------------------------------------------------
