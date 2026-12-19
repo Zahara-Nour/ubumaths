@@ -315,7 +315,10 @@ de Fisher-Yates), et passe ces numéros
 élève absent de la liste de la page, la place dans le bloc pour un bloc monté sans numéros. Les
 titres des cases, la liste du sélecteur et le titre de la courbe B passent par le même nom. En
 projection, chaque bloc range ses lignes par numéro (`sortByProjection`, élèves sans numéro à la
-fin) : la grille C range avant `RegularityTable`, dont la navigation au clavier suit les lignes.
+fin) : la grille C range avant `RegularityTable`, dont la navigation au clavier suit les lignes,
+et le remonte à chaque nouvel ordre (`{#key}`, la case choisie est retenue par numéro de ligne).
+À l'activation, le sélecteur de la courbe B passe au Galopin 1 (le choix par défaut, premier
+par ordre alphabétique, trahirait son numéro) et reprend son choix d'avant en sortant.
 L'onglet « Erreurs » du widget E rend `QuestionErrorsPanel` en `hideNames` (le nombre d'élèves
 par groupe, sans noms : les groupes n'ont que des noms, pas d'identifiants).
 
