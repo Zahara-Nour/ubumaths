@@ -328,6 +328,9 @@ describe('getClassTopObservablesToConsolidate', () => {
 		expect(rows[0].minus_pct).toBe(100);
 		expect(rows[1].observable_id).toBe('sk2');
 		expect(rows[1].minus_pct).toBe(50);
+		// V299 : la base du pourcentage = les élèves observés (« 1 sur 2 »)
+		expect(rows[0].students_total).toBe(2);
+		expect(rows[1].students_total).toBe(2);
 	});
 
 	it('lists students_concerned only for minus, sorted by name', async () => {

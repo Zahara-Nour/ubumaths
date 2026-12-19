@@ -35,7 +35,8 @@ describe('TopObservablesToConsolidate', () => {
 					subdimension_name: 'Sous-A',
 					competence_code: 'CHER',
 					students_concerned: [{ student_id: 's1', display_name: 'Alice', last_attempt_at: null }],
-					minus_pct: 80
+					students_total: 5,
+					minus_pct: 20
 				}
 			]
 		});
@@ -43,7 +44,12 @@ describe('TopObservablesToConsolidate', () => {
 		await expect.element(page.getByText('Modéliser un problème')).toBeVisible();
 		await expect.element(page.getByText('CHER-A1')).toBeVisible();
 		await expect
-			.element(page.getByText(new RegExp(`80% des ${lore.entities.student}s observés`)))
+			.element(
+				page.getByText(`20 % des ${lore.entities.student}s observés en difficulté (1 sur 5)`)
+			)
+			.toBeVisible();
+		await expect
+			.element(page.getByText('Observables des compétences avec le plus haut % en difficulté.'))
 			.toBeVisible();
 	});
 

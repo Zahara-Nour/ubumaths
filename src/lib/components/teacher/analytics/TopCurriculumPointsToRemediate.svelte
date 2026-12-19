@@ -26,6 +26,7 @@
 		point_name: string;
 		notion_name: string | null;
 		students_concerned: StudentRef[];
+		students_total: number;
 		remediate_pct: number;
 	}
 
@@ -146,9 +147,8 @@
 								</div>
 								<Progress value={row.remediate_pct} class="mt-2 h-2" />
 								<p class="mt-1 text-xs text-muted-foreground">
-									{row.remediate_pct}% des {lore.entities.student}s concernés ({row
-										.students_concerned.length}
-									{lore.entities.student}{row.students_concerned.length > 1 ? 's' : ''})
+									{row.remediate_pct} % des {lore.entities.student}s ({row.students_concerned
+										.length} sur {row.students_total})
 								</p>
 							</div>
 							<Button variant="outline" size="sm" onclick={() => openModal(row)}>

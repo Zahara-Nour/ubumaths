@@ -8,9 +8,9 @@ import { page } from 'vitest/browser';
 import AntiFraudFilters from '../AntiFraudFilters.svelte';
 
 describe('AntiFraudFilters', () => {
-	it('renders the "Inclure les flags résolus" toggle', async () => {
+	it('renders the "Inclure les signalements déjà vus" toggle', async () => {
 		await render(AntiFraudFilters, { showResolved: false });
-		await expect.element(page.getByText(/Inclure les flags résolus/)).toBeVisible();
+		await expect.element(page.getByText(/Inclure les signalements déjà vus/)).toBeVisible();
 	});
 
 	it('renders the help text', async () => {
@@ -20,6 +20,6 @@ describe('AntiFraudFilters', () => {
 
 	it('renders with showResolved=true', async () => {
 		await render(AntiFraudFilters, { showResolved: true });
-		await expect.element(page.getByText(/Inclure les flags résolus/)).toBeVisible();
+		await expect.element(page.getByText(/Inclure les signalements déjà vus/)).toBeVisible();
 	});
 });

@@ -150,7 +150,8 @@ déclarées. Le prof voit la mémoire de tous ses élèves, pas seulement celle 
 donnés.
 
 **Le prof — la surveillance.** Bouton « Acquisition » d'une classe, onglet « Surveillance » :
-les élèves signalés, le motif, le point du programme ; « Détails » et « Marquer comme OK ». Vide
+les élèves signalés, le motif en mots de l'élève (« Presque toujours « Réussi » », « Rafale de
+révisions »…), le point du programme ; « Détails » et « Marquer comme vu ». Vide
 aujourd'hui, puisque la détection est éteinte.
 
 ### Les décisions et pourquoi
@@ -192,8 +193,7 @@ aujourd'hui, puisque la détection est éteinte.
   Easy », ne peut plus se déclencher depuis qu'il n'y a plus que deux boutons.
 - **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
   Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
-  d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again », « flag »,
-  « anti-fraud », « breakdown » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
+  d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
   « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Tutoiement et vouvoiement mêlés
   dans la même séance (« Vérifie ta connexion », « Retournez la carte »). Majuscules en trop
   (« Mes Révisions », « À Réviser »).
@@ -201,7 +201,7 @@ aujourd'hui, puisque la détection est éteinte.
   création.
 - La page « Modifier » d'un paquet du prof annonce des cartes « depuis la banque de questions »
   mais ne propose que la carte personnalisée.
-- Supprimer une section, un paquet, une carte, ou « Marquer comme OK » se confirme par la fenêtre
+- Supprimer une section, un paquet, une carte, ou « Marquer comme vu » (signalement) se confirme par la fenêtre
   du navigateur, pas par une fenêtre de l'appli.
 - Une séance lancée depuis le Programme finit sur « Retour aux decks », qui mène à « Mes Révisions » et pas au Programme.
 
@@ -308,7 +308,7 @@ sinon son nom reste sans lien.
 `detectors.ts` (5 détecteurs purs + `composeSignals`) · `runner.ts` (`runAntiFraudJob`) · `types.ts` ·
 `index.ts`. Validation : `src/lib/server/validation/anti-fraud.ts`. Routes :
 `api/admin/anti-fraud/run` (POST, admin), `api/teacher/classes/[classId]/anti-fraud/flags`
-(GET), `…/flags/[flagId]` (PATCH, « Marquer comme OK »), `…/anti-fraud/count` (GET), gardées
+(GET), `…/flags/[flagId]` (PATCH, « Marquer comme vu »), `…/anti-fraud/count` (GET), gardées
 par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé depuis le 2026-10-11). UI : `src/lib/components/teacher/anti-fraud/`
 (`AntiFraudFlagsList`, `FlagDetailsDialog`, `AntiFraudFilters`), onglet « Surveillance » de
 `dashboard/teacher/classes/[classId]/analytics`. La liste `GET …/flags` rend pour chaque drapeau son

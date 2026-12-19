@@ -8,18 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : V298 fini (#4275 et #4279 mergées : aucun nom en projection, numéros tirés au
-  hasard, lignes rangées par numéro). V299 : décidé par David (tableau « Décisions de David après
-  #4275 »), rien codé.
-- **Prochaine action** : V299 sur une branche neuve `fix/ecarts-analytique-v299`, worktree
-  `../ubumaths-wt-ecarts-analytique` depuis `origin/main` ; tests de rendu d'abord, libellés du
-  tableau, vous et Bataillon partout. Puis barrer V298 et V299 au registre et clore le lot
+- **État** : V298 fini (#4275, #4279). V299 codé sur `fix/ecarts-analytique-v299` (tableau de
+  David appliqué, tests de rendu verts), PR à ouvrir puis merger.
+- **Prochaine action** : checks, PR, merge ; puis barrer V298 et V299 au registre et clore le lot
   (skill `prendre-lot` § 7).
 - **En attente de David** : rien.
 - **Pièges** : test de page `analytics/__tests__/projection-page.svelte.test.ts` (props `as never`,
-  `Math.random` fixé) ; en local, Surveillance et Top des observables sont vides ; V299 touche
-  aussi `students/[studentId]/+page.svelte` (« l'Galopin », « Réessaie »).
-- **Worktree** : aucun (retiré après #4279).
+  `Math.random` fixé) ; en local, Surveillance et Top des observables sont vides.
+- **Worktree** : `../ubumaths-wt-ecarts-analytique` (branche `fix/ecarts-analytique-v299`).
 
 ## Écarts du lot
 
@@ -90,3 +86,24 @@ Réponse « je suis tes recos » aux deux questions posées :
    - « Cliquez sur « Voir détails » » → « Cliquez sur « Détails » » ;
    - légende des icônes sous le titre de la grille des points ;
    - compétences : « Non saisi » → case vide avec « – ».
+
+## V299 — fait (2026-12-19)
+
+Tableau de David appliqué tel quel. Choix de Claude au-delà du tableau, dans son esprit :
+
+- motifs de signalement : une seule fonction `anti-fraud/flag-type-label.ts` (la liste et la
+  fenêtre de détails avaient chacune les leurs, différents) ; « Synthèse multi-signaux » →
+  « Synthèse de plusieurs signaux » ;
+- Surveillance : bouton « Marquer comme OK » → « Marquer comme vu », badge « Résolu » → « Vu »,
+  case « Inclure les signalements déjà vus », « faux positif » → « fausse alerte » ;
+- courbe : axe 1.0 / 0.5 / 0.0 → 100 % / 50 % / 0 % (comme « mémoire 82 % ») ;
+- « 3 sur 4 » : les API des deux tops rendent `students_total` (un nombre, aucun nom ; base du
+  pourcentage : tous les élèves pour les points, les observés pour les observables) ;
+- « Aucun Galopin dans cette classe » → « dans ce Bataillon » (trois grilles) ;
+- suivi d'un élève : « – » aussi pour une compétence non évaluée (même icône qu'« Insuffisante »).
+
+Revues de V299 : `security-auditor`, aucun finding (`students_total` n'expose rien de neuf, rien
+ne nomme un élève en projection) ; `code-reviewer`, rien de bloquant, fixture de la page de
+projection complétée (`students_total`). Rendu vu par `pnpm voir` (titre, légende, « 3 sur 5 »).
+Vu en passant, laissé tel quel : le carnet d'une classe dit « Aucun élève dans cette classe »
+(toute la page dit « élève », peut-être voulu) ; question pour David.

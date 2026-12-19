@@ -97,7 +97,7 @@
 </script>
 
 <svelte:head>
-	<title>Analytics — {data.className} | Chiphre</title>
+	<title>Acquisition — {data.className} | Chiphre</title>
 </svelte:head>
 
 <main class="container mx-auto max-w-7xl px-4 py-6">
@@ -105,7 +105,7 @@
 
 	<header class="mb-6 flex flex-wrap items-start justify-between gap-3">
 		<div>
-			<h1 class="text-2xl font-bold tracking-tight">Analytics — {data.className}</h1>
+			<h1 class="text-2xl font-bold tracking-tight">Acquisition — {data.className}</h1>
 			{#if data.grade}
 				<p class="text-sm text-muted-foreground">Niveau : {data.grade}</p>
 			{/if}

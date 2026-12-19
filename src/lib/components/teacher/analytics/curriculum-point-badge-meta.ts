@@ -13,6 +13,15 @@ const BADGE_META = {
 	non_commencee: { icon: Circle, color: 'text-muted-foreground', label: 'Non commencée' }
 } as const;
 
+/** Les badges dans l'ordre de la légende de la grille (V299). */
+export const BADGE_LEGEND_ORDER: readonly CurriculumPointBadge[] = [
+	'a_remedier',
+	'a_renforcer',
+	'en_apprentissage',
+	'acquise_en_memoire',
+	'non_commencee'
+];
+
 export function badgeMeta(badge: CurriculumPointBadge) {
 	return BADGE_META[badge];
 }

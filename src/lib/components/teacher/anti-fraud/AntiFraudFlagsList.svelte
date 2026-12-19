@@ -11,6 +11,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CircleAlert, AlertTriangle, ShieldCheck, Eye } from '@lucide/svelte';
 	import FlagDetailsDialog from './FlagDetailsDialog.svelte';
+	import { flagTypeLabel } from './flag-type-label.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import {
@@ -112,25 +113,6 @@
 		return full.length > 0 ? full : `${lore.entities.student} sans nom`;
 	}
 
-	function flagTypeLabel(type: string): string {
-		switch (type) {
-			case 'high_easy_ratio':
-				return 'Trop de Easy';
-			case 'no_again':
-				return 'Aucune Again';
-			case 'fast_timeSpent':
-				return 'Reviews trop rapides';
-			case 'burst':
-				return 'Rafale de reviews';
-			case 'srs_vs_quiz_gap':
-				return 'Écart SRS / Quiz';
-			case 'composite':
-				return 'Synthèse multi-signaux';
-			default:
-				return type;
-		}
-	}
-
 	function severityVariant(sev: number): 'secondary' | 'default' | 'destructive' {
 		if (sev >= 4) return 'destructive';
 		if (sev >= 2) return 'default';
@@ -145,7 +127,7 @@
 
 	async function resolveFlag(flag: FlagListItem) {
 		const confirmed = window.confirm(
-			`Marquer le flag « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag)} comme OK ?`
+			`Marquer le signalement « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag)} comme vu ?`
 		);
 		if (!confirmed) return;
 
@@ -161,7 +143,7 @@
 				toaster.error(body.error ?? `Erreur ${res.status}`);
 				return;
 			}
-			toaster.success('Flag marqué comme OK');
+			toaster.success('Signalement marqué comme vu');
 			await load();
 			onResolved?.();
 		} catch (e) {
@@ -181,8 +163,8 @@
 	<Card.Header>
 		<Card.Title>{lore.entities.student}s à surveiller</Card.Title>
 		<Card.Description>
-			Drapeaux générés par le système de détection anti-fraud SRS. Cliquez sur « Voir détails » pour
-			le breakdown du signal.
+			Signalements de la détection des révisions suspectes. Cliquez sur « Détails » pour voir le
+			détail du signal.
 		</Card.Description>
 	</Card.Header>
 
@@ -214,7 +196,7 @@
 							</div>
 							<p class="mt-1 text-xs text-muted-foreground">
 								{flag.point?.name ?? 'Tous les points du programme'}
-								· score {Math.round(flag.score * 100)}/100 · {flag.sample_size} reviews
+								· score {Math.round(flag.score * 100)}/100 · {flag.sample_size} révisions
 							</p>
 						</div>
 						<div class="flex gap-2">
@@ -229,10 +211,10 @@
 									disabled={resolvingIds.has(flag.id)}
 									onclick={() => resolveFlag(flag)}
 								>
-									Marquer comme OK
+									Marquer comme vu
 								</Button>
 							{:else}
-								<Badge variant="secondary" class="text-xs">Résolu</Badge>
+								<Badge variant="secondary" class="text-xs">Vu</Badge>
 							{/if}
 						</div>
 					</li>

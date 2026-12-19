@@ -113,7 +113,7 @@ describe('ClassRegularityGrid', () => {
 		mockFetch({ weeks: GRID.weeks, students: [] });
 		await render(ClassRegularityGrid, { classId: 'class-1' });
 		await expect
-			.element(page.getByText(`Aucun ${lore.entities.student} dans cette classe.`))
+			.element(page.getByText(`Aucun ${lore.entities.student} dans ce ${lore.entities.class}.`))
 			.toBeVisible();
 	});
 

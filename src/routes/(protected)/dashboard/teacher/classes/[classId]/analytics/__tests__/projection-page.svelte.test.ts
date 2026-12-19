@@ -57,6 +57,7 @@ function stubFetch() {
 							students_concerned: [
 								{ student_id: 's2', display_name: 'Bob Dupont', badge: 'a_remedier' }
 							],
+							students_total: 2,
 							remediate_pct: 50
 						}
 					]
@@ -90,6 +91,10 @@ describe('Page analytique — mode projection (V298)', () => {
 		// Données de page partielles : seuls les champs lus par la page (même usage que les autres tests de page)
 		await render(AnalyticsPage, { props: { data } } as never);
 		await expect.element(page.getByRole('link', { name: 'Bob Dupont' })).toBeVisible();
+		// V299 : le titre dit « Acquisition », comme le bouton qui y mène
+		await expect
+			.element(page.getByRole('heading', { level: 1, name: /^Acquisition — / }))
+			.toBeVisible();
 
 		await userEvent.click(page.getByRole('button', { name: 'Mode projection' }));
 

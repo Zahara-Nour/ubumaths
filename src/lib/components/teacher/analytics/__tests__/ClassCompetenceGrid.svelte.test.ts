@@ -50,6 +50,20 @@ describe('ClassCompetenceGrid', () => {
 		await expect.element(page.getByText('Modéliser')).toBeVisible();
 	});
 
+	it('V299 : niveau non saisi = case « – », pas l’icône d’« insuffisante »', async () => {
+		mockFetch(sampleGrid);
+		const { container } = await render(ClassCompetenceGrid, { classId: 'class-1' });
+		await expect.element(page.getByText('Chercher')).toBeVisible();
+		const empty = container.querySelector('td[title="Non saisi"] span');
+		expect(empty?.textContent?.trim()).toBe('–');
+		await expect
+			.element(
+				page.getByText('Niveaux des 6 compétences, saisis par vous. « – » : pas encore saisi.')
+			)
+			.toBeVisible();
+		expect(container.textContent ?? '').not.toMatch(/famille B/);
+	});
+
 	it('shows freshness chip when last_saisie_at present', async () => {
 		mockFetch(sampleGrid);
 		await render(ClassCompetenceGrid, { classId: 'class-1' });
@@ -66,7 +80,7 @@ describe('ClassCompetenceGrid', () => {
 		});
 		await render(ClassCompetenceGrid, { classId: 'class-1' });
 		await expect
-			.element(page.getByText(`Aucun ${lore.entities.student} dans cette classe.`))
+			.element(page.getByText(`Aucun ${lore.entities.student} dans ce ${lore.entities.class}.`))
 			.toBeVisible();
 	});
 

@@ -62,7 +62,7 @@
 
 	const W = 320;
 	const H = 140;
-	const PADDING = { top: 10, right: 10, bottom: 24, left: 28 };
+	const PADDING = { top: 10, right: 10, bottom: 24, left: 34 };
 	const innerW = W - PADDING.left - PADDING.right;
 	const innerH = H - PADDING.top - PADDING.bottom;
 
@@ -87,7 +87,7 @@
 	<Card.Header>
 		<Card.Title>Rétention de {studentName}</Card.Title>
 		<Card.Description>
-			Retrievability moyenne par semaine (8 dernières) sur la branche <strong>{branchName}</strong>.
+			Mémoire moyenne par semaine (8 dernières) sur la branche <strong>{branchName}</strong>.
 		</Card.Description>
 	</Card.Header>
 
@@ -98,20 +98,20 @@
 			<p class="text-sm text-destructive">⚠ {error}</p>
 		{:else if !hasData}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Pas assez de reviews sur cette branche ({totalReviews} review{totalReviews > 1 ? 's' : ''} récente{totalReviews >
-				1
+				Pas assez de révisions sur cette branche ({totalReviews} révision{totalReviews > 1
 					? 's'
-					: ''}).
+					: ''} récente{totalReviews > 1 ? 's' : ''}).
 			</p>
 		{:else}
-			<svg viewBox="0 0 {W} {H}" class="w-full" role="img" aria-label="Courbe rétention">
+			<svg viewBox="0 0 {W} {H}" class="w-full" role="img" aria-label="Courbe de la mémoire">
 				<!-- Y axis labels -->
-				<text x="0" y={PADDING.top + 4} font-size="10" fill="currentColor" opacity="0.6">1.0</text>
+				<text x="0" y={PADDING.top + 4} font-size="10" fill="currentColor" opacity="0.6">100 %</text
+				>
 				<text x="0" y={PADDING.top + innerH / 2} font-size="10" fill="currentColor" opacity="0.6"
-					>0.5</text
+					>50 %</text
 				>
 				<text x="0" y={PADDING.top + innerH + 4} font-size="10" fill="currentColor" opacity="0.6"
-					>0.0</text
+					>0 %</text
 				>
 
 				<!-- Grid lines -->
@@ -156,8 +156,8 @@
 					{@const y = PADDING.top + (1 - p.retrievability_avg) * innerH}
 					<circle cx={x} cy={y} r="3" fill="rgb(16 185 129)">
 						<title>
-							Semaine {weekLabel(p.week_start)} — R̄ = {p.retrievability_avg.toFixed(2)} ({p.review_count}
-							review{p.review_count > 1 ? 's' : ''})
+							Semaine {weekLabel(p.week_start)} — mémoire {Math.round(p.retrievability_avg * 100)} % ({p.review_count}
+							révision{p.review_count > 1 ? 's' : ''})
 						</title>
 					</circle>
 					{#if i % 2 === 0 || i === points.length - 1}
@@ -175,7 +175,7 @@
 				{/each}
 			</svg>
 			<p class="mt-2 text-xs text-muted-foreground">
-				{totalReviews} review{totalReviews > 1 ? 's' : ''} sur la période.
+				{totalReviews} révision{totalReviews > 1 ? 's' : ''} sur la période.
 			</p>
 		{/if}
 	</Card.Content>
