@@ -8,13 +8,16 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : lot pris par `pnpm ecarts lancer` (2026-12-19). Phase 0 de V284 et V288 posée à David.
-- **Prochaine action** : selon sa réponse, corriger V288 (bloc `frequences-cumulees`, marge droite) puis
-  V284 (contenu des modèles 0a21fe2f et 5f9ba34d).
-- **En attente de David** : phase 0 (ci-dessous).
-- **Pièges** : V284 touche des modèles PUBLIÉS → retouche par migration ; vérifier à 375 px par
-  `pnpm voir --petit`.
-- **Worktree** : `../ubumaths-wt-ecarts-blocs-telephone`, branche `fix/ecarts-blocs-telephone`.
+- **État** : V288 et V284 corrigés sur la branche (tests verts, check 0 erreur) ; relecture
+  `code-reviewer` en cours, PR pas encore ouverte.
+- **Prochaine action** : appliquer la revue, pousser, ouvrir la PR, `pnpm pr:merger <n>` ; après le
+  merge, `pnpm db:migrate` depuis le dépôt principal (migration de contenu
+  `20261219175710_questions_6_fractions_telephone_contenu.sql`), puis clore le lot.
+- **En attente de David** : rien.
+- **Pièges** : la migration est GÉNÉRÉE (`scripts/questions/migration-contenu.ts`), ne pas
+  l'éditer ; la régénérer si les JSON changent.
+- **Worktree** : `../ubumaths-wt-ecarts-blocs-telephone`, branche `fix/ecarts-blocs-telephone`,
+  serveur de dev sur 5177.
 
 ## Écarts
 
@@ -28,4 +31,24 @@ status: phase 0 posée, en attente de David
 
 ## Phase 0
 
-Questions posées le 2026-12-19 (voir la conversation) ; réponses à reporter ici.
+Réponses de David, 2026-12-19 : « je te suis » aux deux propositions.
+
+- **V284** : raccourcir la droite quand le dénominateur est grand. Proposé : 0 → 3 pour
+  d ≤ 4, 0 → 2 pour d = 5 ou 6, 0 → 1 pour d ≥ 7. **Mesuré ensuite** (`minGraduationGap`, 320 px) :
+  d = 6 sur 0 → 2 donne 19 px, sous le seuil de 20 → 0 → 1 dès d = 6 ; douzièmes (19 px même sur
+  0 → 1) retirés de 5f9ba34d. Signalé à David.
+- **V288** : la cause n'était pas la marge droite : `min-width: 300px` du SVG dans 260 px de place
+  (`/dev/modeles`, iPhone SE) → défilement de côté, « 100 » caché. Question reposée, **choix A** :
+  redessiner à la largeur disponible, texte à sa taille, plus de défilement.
+
+## Fait
+
+- **V288** : `fitClassFrame` (`stat-chart-fit.ts`), branché dans `StatChart.svelte` pour le seul
+  polygone des fréquences cumulées (autres genres inchangés : pas de chasse aux cas voisins).
+  Plancher 240 px. Tests `fit-frequences-cumulees.test.ts` (calcul) et
+  `StatChart-frequences-cumulees-telephone.svelte.test.ts` (rendu, rouge sans la correction).
+  Vu à l'écran (WebKit, iPhone SE) : polygone entier, « 100 » dans le cadre.
+- **V284** : `scripts/questions/6-fractions-telephone/` (instantané de prod commité, puis retouche),
+  migration de contenu générée, `migrations-contenu-publie.test.ts` vert. Tous les tirages
+  possibles vérifiés ≥ 20 px (table des écarts × plages de variables). Vu dans `/dev/modeles`
+  après `pnpm db:a-jour`.
