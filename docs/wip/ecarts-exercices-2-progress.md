@@ -8,24 +8,21 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, avant /clear (aucune PR encore)._
+_Mis à jour le 2026-12-19, après V285 suite et L198 (aucune PR encore)._
 
-- **État** : V291, V292 (2a68189567) et V285 (86a24f9af0) corrigés sur la branche, poussés,
-  PR non ouverte. V285 : test d'intégration rouge puis vert (4/4), `check:incremental` 0 erreur,
-  tests unitaires voisins verts, `docs/systeme/exercices.md` à jour.
-- **Prochaine action** : (1) V285 suite, tranchée : compter aussi un « terminé » posé AVANT
-  l'affectation ; touche `get_assignment_completion_stats` (migration : compter par exercice +
-  élève ciblé, plus seulement par `assignment_id`), question d'accès : aucun nouvel accès ; test
-  d'intégration rouge d'abord. (2) L198 (a) : la confirmation de suppression de la banque nomme
-  les fiches au brouillon / versions en préparation qui la contiennent. (3) L193 quand David
-  aura donné le comptage. Puis revue `code-reviewer` + `security-auditor`, PR, `pr:merger`.
-- **En attente de David** : L193, comptage des doublons en prod (0 → migration additive
-  autonome ; sinon fusion = destructive, s'arrêter et montrer ce qui serait perdu).
-- **Pièges en cours** : pile de test partagée (exit 2 = attendre). `git pull` du dépôt principal :
-  « Cannot rebase onto multiple branches » quand six sessions fetchent ensemble ; `git fetch`
-  suffit. `Doc-reportée:` ne vaut que pour une zone sans doc.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-exercices-2` · `fix/ecarts-exercices-2` ·
-  serveur de dev à relancer sur 5176.
+- **État** : V291, V292, V285 (+ suite : migration `20261219063914`, compte par exercice et élève
+  ciblé) et L198 (confirmation qui nomme les fiches) corrigés, commités. Tests verts, vu à l'écran,
+  `check:incremental` 0 erreur, doc à jour. `code-reviewer` : rien de bloquant.
+- **Prochaine action** : retour de `security-auditor`, puis pousser, PR, `pr:merger`, `db:migrate`
+  au merge (additive, conditions réunies si l'audit est sans bloquant). L193 ensuite (autre PR ?).
+- **En attente de David** : L193, comptage des doublons en prod.
+- **À faire hors branche** : inscrire au registre (`pnpm ecarts ajouter L`, dépôt principal) la
+  recherche de la banque en 500 (`textSearch` sur `to_tsvector(...)`, `exercises.ts:190` et `:740`,
+  « column exercises.to_tsvector does not exist »). Bloqué : dépôt principal en `MM` + ahead 1
+  par la session `series-5e-relatifs-calculs`.
+- **Pièges en cours** : pile de test partagée (exit 2 = attendre). Serveur de dev sur 5176 (tâche
+  de fond de la session).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-exercices-2` · `fix/ecarts-exercices-2`.
 
 ## Journal
 
@@ -81,3 +78,12 @@ Recommandations de Claude, David : « je te suis ».
   option seulement « si ça te gêne », non demandée).
 - **L198** : (a), la confirmation nomme les fiches ; pas de refus.
 - **L193** : rien à trancher sur le comportement ; le comptage en prod manque toujours.
+
+### 2026-12-19 : V285 suite et L198
+
+- **V285 suite** : `get_assignment_completion_stats` compte par exercice + élève ciblé (public :
+  par `assignment_id`). Test rouge (3 cas) puis vert (7/7). Effet : un élève visé seul ET par sa
+  classe compte pour les deux affectations.
+- **L198** : action `deletePreview`, `worksheetsLosingExercise` (fiches au brouillon, versions en
+  préparation, par RLS du prof) ; vu à l'écran (ordi, prof, décor local retiré ensuite).
+- Hors lot : recherche de la banque en 500 (`to_tsvector`), à inscrire au registre.
