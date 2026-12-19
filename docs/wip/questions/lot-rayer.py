@@ -3,7 +3,7 @@
 Usage : python3 docs/wip/questions/lot-rayer.py scripts/questions/rayer-modeles
 puis   pnpm tsx scripts/questions/labyrinthe-chemins.ts --dir scripts/questions/rayer-modeles --ecrire
 
-Décisions de David le 2026-12-19 (journal docs/wip/comptes-mere-ubu-progress.md § PR 2) :
+Décisions de David le 2026-12-19 (journal docs/archive/wip/comptes-mere-ubu-progress.md § PR 2) :
 deux paliers par sorte de nombres ; entiers en 6e sans point ; décimaux 0,1 à 5 puis 0,1 à 9,9 ;
 niveaux à la suite de ceux du point. Le bloc tire la grille (graine posée par le générateur) ;
 une spec tourne à graine fixe : `A_CALCULER` est remplacé par la solution.

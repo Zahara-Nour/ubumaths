@@ -1,6 +1,6 @@
 /**
  * Question « grille à rayer » (bloc ```rayer + `rayer: oui`, chantier `comptes-mere-ubu` ;
- * journal `docs/wip/comptes-mere-ubu-progress.md`)
+ * journal `docs/archive/wip/comptes-mere-ubu-progress.md`)
  *
  * Une case par bloc ; le générateur pose une graine dans le bloc (chaque instance a sa grille) ;
  * réponse attendue = les nombres, les totaux et la solution (JSON), jamais écrite dans le

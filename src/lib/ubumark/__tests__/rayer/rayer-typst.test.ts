@@ -2,7 +2,7 @@
  * Bloc ```rayer → Typst : le texte produit, et une compilation RÉELLE par le compilateur
  * typst.ts (celui de la production, en WebAssembly).
  *
- * Phase 0 (`docs/wip/comptes-mere-ubu-progress.md`) : la grille et ses totaux ; l'élève barre au
+ * Phase 0 (`docs/archive/wip/comptes-mere-ubu-progress.md`) : la grille et ses totaux ; l'élève barre au
  * crayon ; le corrigé imprimé (`solution: oui`) barre les bonnes cases.
  *
  * Témoin : un document cassé est refusé, sinon ce test ne prouverait rien.
