@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, tri de la nuit du 2026-12-19 (PR `test/verifs-nuit-2026-12-19`, à merger)._
+_Mis à jour le 2026-12-19, tri de la nuit du 2026-12-19 mergé (#4270)._
 
 - **État** : nuit du 2026-12-19 triée : 18 rouges nouveaux, cinq tests. Trois tests périmés par des changements voulus, recalés (`atelier-graphe` #1415, `atelier-paquet6` #2553, `base-locale-paquet9` #3011). `cahier-pastilles-auto` Android = E107. `chapitres` #1394 iPhone à surveiller.
 - **Prochaine action** : nuit du 2026-12-20 : les trois tests recalés verts sur les six navigateurs ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19).
-- **En attente de David** : merger la PR du tri. #1748 (`operations`, E113) et E107 restent rouges : à ne pas retrier.
+- **En attente de David** : rien. #1748 (`operations`, E113) et E107 restent rouges : à ne pas retrier.
 - **Pièges en cours** : le décor de la base locale bouge aussi par les captures de la doc (`captures-de-la-doc.md`) : compter en base, jamais en dur. Un second essai ne rejoue que le test rouge d'un bloc série (`chapitres` : `-g "#1394"` seul saute #1390 qui crée le modèle). WebKit interdit de jour.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-19`, `test/verifs-nuit-2026-12-19` (retirés par `pr:merger`).
+- **Worktree / branche** : aucun (celui du 2026-12-19 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
