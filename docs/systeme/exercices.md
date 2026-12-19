@@ -370,9 +370,11 @@ l'affectation à montrer (note, échéance : celle de l'élève, sinon celle d'u
 actives, `pickStudentAssignment`), affiche l'exercice (`ExerciseDisplay mode="instance"`), enregistre une vue (`POST …/view`) et le
 « terminé » (`POST`/`DELETE …/complete`, dans `exercise_completions`). Le « terminé » est
 rattaché à l'affectation que le serveur retrouve lui-même (`completeExerciseForStudent`, même
-`pickStudentAssignment`) : c'est par elle que la page « Donner » compte les élèves qui ont fini
-(`get_assignment_completion_stats`). Un « terminé » posé avant que l'exercice soit donné n'est
-pas recompté.
+`pickStudentAssignment`). La page « Donner » compte les élèves qui ont fini
+(`get_assignment_completion_stats`) par exercice et élève ciblé, et non par affectation : un
+« terminé » posé avant que l'exercice soit donné compte, et un élève qui a fini compte pour
+chaque affectation qui le vise (la sienne et celle de sa classe). Affectation `public` : seuls
+les marquages rattachés à elle.
 
 ## Partage par jeton
 

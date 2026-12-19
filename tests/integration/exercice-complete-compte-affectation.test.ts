@@ -194,9 +194,55 @@ describe('V285 — « complété » compte sur la page « Donner »', () => {
 		await completeExerciseForStudent(lea, exerciceId, leaId);
 
 		expect((await getAssignmentCompletionStats(prof, affectationLea))?.students_completed).toBe(1);
+		// Léa a bien terminé l'exercice : elle compte aussi pour l'affectation de sa classe
 		expect((await getAssignmentCompletionStats(prof, affectationClasse))?.students_completed).toBe(
-			0
+			1
 		);
+	});
+
+	it('Léa a terminé l’exercice AVANT qu’il soit donné à sa classe : il compte', async () => {
+		const exerciceId = await nouvelExercice();
+		await sql('update public.exercises set is_public = true where id = $1', [exerciceId]);
+
+		// Marquage sans affectation (exercice public), puis le prof le donne à la classe
+		const { error } = await completeExerciseForStudent(lea, exerciceId, leaId);
+		expect(error).toBeNull();
+		const affectationId = await donnerALaClasse(exerciceId);
+
+		const stats = await getAssignmentCompletionStats(prof, affectationId);
+		expect(stats?.total_target_students).toBe(2);
+		expect(stats?.students_viewed).toBe(1);
+		expect(stats?.students_completed).toBe(1);
+		expect(stats?.completion_rate).toBe(50);
+	});
+
+	it('Hugo hors de la classe ciblée ne compte pas, même s’il a terminé', async () => {
+		const exerciceId = await nouvelExercice();
+		await sql('update public.exercises set is_public = true where id = $1', [exerciceId]);
+		await completeExerciseForStudent(lea, exerciceId, leaId);
+		await sql(
+			`insert into public.exercise_completions (exercise_id, student_id, completed_at, view_count)
+			 values ($1, $2, now(), 1)`,
+			[exerciceId, hugoId]
+		);
+
+		const affectationLea = await donnerALea(exerciceId);
+		const stats = await getAssignmentCompletionStats(prof, affectationLea);
+		expect(stats?.total_target_students).toBe(1);
+		expect(stats?.students_completed).toBe(1);
+		expect(stats?.completion_rate).toBe(100);
+	});
+
+	it('Un terminé sur un AUTRE exercice ne compte pas', async () => {
+		const autreId = await nouvelExercice();
+		await sql('update public.exercises set is_public = true where id = $1', [autreId]);
+		await completeExerciseForStudent(lea, autreId, leaId);
+
+		const exerciceId = await nouvelExercice();
+		const affectationId = await donnerALaClasse(exerciceId);
+		const stats = await getAssignmentCompletionStats(prof, affectationId);
+		expect(stats?.students_completed).toBe(0);
+		expect(stats?.students_viewed).toBe(0);
 	});
 
 	it('Exercice public jamais donné : le marquage réussit, sans affectation', async () => {
