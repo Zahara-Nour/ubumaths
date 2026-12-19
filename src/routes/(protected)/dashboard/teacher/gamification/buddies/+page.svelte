@@ -73,7 +73,7 @@
 							<div class="mt-2 flex flex-wrap gap-3 text-xs text-muted-foreground">
 								<span class="flex items-center gap-1">
 									<Star class="h-3 w-3" />
-									Niv. moy. {cls.stats.avgLevel}
+									{lore.buddy.level} moy. {cls.stats.avgLevel}
 								</span>
 								<span class="flex items-center gap-1">
 									<Flame class="h-3 w-3" />
