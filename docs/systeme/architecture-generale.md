@@ -15,6 +15,143 @@ verifie: 2026-12-08
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre est un site web en trois morceaux :
+
+- le **navigateur** de l'élève, du prof ou du parent, qui affiche les pages ;
+- le **serveur**, chez l'hébergeur (Vercel), qui fabrique les pages et reçoit ce qu'on enregistre ;
+- la **base de données** (Supabase), où tout est rangé : comptes, classes, travaux, résultats.
+
+Le serveur et la base sont à **Paris**, parce que Chiphre garde des données d'élèves mineurs.
+
+**Chaque page demandée passe par une suite de contrôles**, toujours dans le même ordre, avant
+d'arriver à l'écran :
+
+1. un numéro est donné à la demande, pour retrouver ses traces en cas d'erreur ;
+2. si le site est **en maintenance**, la page de maintenance part tout de suite, sans même
+   interroger la base (elle peut être figée à ce moment-là) ;
+3. Chiphre regarde **qui est connecté**, en vérifiant la connexion auprès du service de comptes ;
+4. une **ancienne adresse** (par exemple l'ancienne page de connexion) renvoie vers la nouvelle ;
+5. Chiphre lit le **profil** de la personne (élève, prof, parent, admin) ; si la base ou le
+   service de comptes ne répond pas, la page dit « Serveur lent » et propose de réessayer,
+   **sans déconnecter** personne ;
+6. un compte **pas encore approuvé** ne peut rien enregistrer, hormis se déconnecter, changer son
+   mot de passe, faire signer l'accord des parents, ou exporter et supprimer ses données ;
+7. un **mot de passe provisoire** doit être changé avant d'aller plus loin ;
+8. pour un élève, Chiphre note sa **présence du jour**, au plus une fois par jour et seulement
+   si son compte est approuvé : c'est ce qui permet au Palotin de fêter son retour après une
+   longue absence ;
+9. le prof devenu **admin un moment** (l'élévation) est reconnu ;
+10. les **zones réservées** sont gardées : les pages de développement pour l'admin seul (le prof y
+    est envoyé vers l'élévation), l'aide à l'écriture pour le prof seul (« Accès réservé au
+    professeur ») ;
+11. un envoi venu d'un **autre site** est refusé ;
+12. la page part avec des **consignes de sécurité** pour le navigateur ;
+13. si quelque chose a planté en route, l'erreur est **notée** pour qu'on la voie.
+
+Une fois ces contrôles faits, Chiphre sait qui demande quoi, et toutes les pages s'appuient sur
+ce résultat : aucune ne refait la vérification de son côté.
+
+**Il y a trois sortes d'adresses** :
+
+| Sorte                | Qui y entre                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| les pages publiques  | tout le monde : accueil, cours partagés par lien, carnet…                                                   |
+| les pages protégées  | une personne connectée, au compte **approuvé**                                                              |
+| les adresses d'envoi | celles qu'appellent les pages pour enregistrer ; chacune vérifie le rôle et le contenu de ce qu'elle reçoit |
+
+Sur les pages protégées, la règle est le **refus par défaut** : un compte en attente va sur la
+page d'attente, tout autre compte qui n'est pas approuvé est déconnecté. Ce qui est réservé au
+prof ou à l'admin se vérifie ensuite page par page.
+
+**Une page arrive déjà dessinée.** Le serveur l'envoie toute prête, pour qu'elle s'affiche vite ;
+puis le navigateur « prend la main » et la rend vivante (boutons, saisie, mises à jour). Pour que
+ce premier affichage soit rapide :
+
+- le navigateur ne reçoit d'avance **que la mise en forme** de la page, pas tout le programme qui
+  la fait vivre ; ce programme arrive juste après ;
+- l'habillage des formules mathématiques n'est chargé **que sur les pages qui en ont** ;
+- le réglage **« Lecture facilitée »** est appliqué avant que la page apparaisse : le texte ne
+  change plus de police sous les yeux ;
+- les fichiers fixes du site sont **gardés par le navigateur** au lieu d'être redemandés à chaque
+  visite : les polices 30 jours, les images, sons et feuilles de style 1 jour.
+
+**La connexion n'est jamais crue sur parole.** Quand le navigateur annonce « je suis connecté »,
+Chiphre redemande au serveur de vérifier. Sur un appareil partagé, si un autre élève se connecte,
+les **réponses en cours gardées dans le navigateur** par le précédent sont effacées avant tout
+affichage.
+
+**Les clics rapides s'affichent tout de suite.** Quand le prof distribue des gidouilles à coups de
+« +1 » ou de « −1 », le nombre change à l'écran à chaque clic ; Chiphre attend une demi-seconde de calme, puis
+enregistre tous les clics d'un coup. Si l'enregistrement échoue, le nombre revient en arrière et
+un message le dit.
+
+Pas d'image ici : cette doc décrit le chemin d'une page, pas un écran. Les écrans qu'elle cite
+sont dans [la connexion et les comptes](auth.md) et [la page d'erreur et la
+maintenance](page-erreur.md).
+
+### Comment s'en servir
+
+**L'élève, le prof, le parent** : rien à faire. Ce qu'ils peuvent croiser :
+
+- la **page de maintenance**, pendant une mise à jour de la base ;
+- une page « **Serveur lent** » si la base ne répond pas : on reste connecté, le bouton
+  « Réessayer » suffit ;
+- la page « **En attente d'approbation** » tant que le prof n'a pas approuvé le compte ;
+- la demande de **changer son mot de passe** après un mot de passe provisoire.
+
+**David** :
+
+- **Mettre le site à jour** : `pnpm deploy:prod`, toujours à sa demande. Il emporte d'un coup tout
+  le travail fini depuis la dernière fois et crée une nouvelle version. Un travail fini et rangé
+  (une PR fusionnée) **ne part pas en ligne tout seul**.
+- **Mettre le site en maintenance** : `pnpm maintenance:on`, puis `pnpm maintenance:off`
+  (détail dans [la page d'erreur](page-erreur.md)).
+
+### Les décisions et pourquoi
+
+- **Base et serveur en Europe, à Paris** (décidé le 2026-06-13, fait le 2026-06-15) : la base
+  était aux États-Unis, ce qui n'allait pas avec le RGPD pour des mineurs. Tout nouveau service
+  qui touche des données d'élèves doit être hébergé en Europe.
+- **Un seul prof, l'école comme frontière** (2026-06-17) : le prof voit tous ses élèves ; une
+  classe est un dossier pour s'organiser, pas une barrière. Ce qui met des élèves en relation
+  (amis, échanges, classements) s'arrête à l'école.
+- **Les réponses sont corrigées dans le navigateur** (2026-09-13) : revérifier chaque réponse sur
+  le serveur coûterait cher pour un risque étroit, puisqu'un élève qui tricherait n'embellirait
+  que ses propres statistiques, jamais celles d'un autre. Les **évaluations notées** et le **Grand Prix**, eux, sont corrigés par le serveur.
+  Les compétences « acquises » que voit le prof reposent aussi sur cette correction du navigateur
+  (2026-09-30) : elles sont **indicatives**, et la question sera réétudiée.
+- **La mise en ligne se fait à la main** (2026-10-10) : avant, chaque fusion partait en prod,
+  jusqu'à 45 fois par jour ; l'hébergeur gratuit a saturé (site gelé dix heures le 2026-09-30), et
+  rien ne partait en ligne sur une vraie décision de David. Le travail continue sur la branche
+  de travail ; seul `pnpm deploy:prod` met à jour le site.
+- **Ne précharger que la mise en forme** (2026-10-11) : le navigateur préchargeait aussi une
+  centaine de morceaux de programme, qui ralentissaient l'arrivée de la mise en forme. Sur réseau
+  lent, la page apparaît maintenant **trois à sept fois plus vite** ; elle devient cliquable un
+  dixième à trois dixièmes de seconde plus tard.
+- **Le morceau de départ du site reste petit** (moins de 100 Ko) : au-delà, Safari sur iPad
+  plantait au chargement. Une vérification automatique refuse toute version qui le dépasse.
+- **Une base en panne ne déconnecte personne** : on affiche « Serveur lent » plutôt que de faire
+  croire à l'élève qu'il est sorti de son compte.
+- **La maintenance passe avant la base** (2026-06-13) : sa page doit tenir pendant qu'on fige la
+  base, donc elle ne l'interroge pas.
+- **Les données de travail ne passent pas d'un compte à l'autre** (2026-10-13), pour qu'un élève
+  ne voie jamais les réponses d'un camarade sur un ordinateur de la salle.
+
+### Ce qu'on pourrait améliorer
+
+- **Les compétences acquises** reposent sur la correction du navigateur : un élève qui sait s'y
+  prendre peut les faire passer en « acquises ». C'est accepté pour l'instant et doit être
+  réétudié.
+- **La limite des 100 Ko pour Safari** contraint ce qui se charge au départ : toute nouveauté qui
+  touche le cadre commun du site doit se charger à part.
+- **Les droits fins se vérifient page par page** : une nouvelle page réservée au prof qui
+  oublierait sa vérification ne serait pas rattrapée par les contrôles communs.
+- Le registre des écarts n'a aucun écart ouvert sur cette zone.
+
 ## À quoi ça sert
 
 Vue d'ensemble pour s'orienter : où vit quoi, comment une requête traverse l'application
