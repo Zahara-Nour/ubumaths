@@ -111,9 +111,11 @@ données se chargent à l'ouverture ; « Actualiser » les relit sans quitter la
   encore travaillés ; « Tri : ordre du programme » passe à « Tri : % acquise », qui range les
   colonnes de la plus acquise à la moins acquise.
 - **Avant de projeter la page en classe**, « Mode projection » remplace les noms par « Galopin 1 »,
-  « Galopin 2 »… dans les grilles, et retire les liens vers les suivis ; « Afficher les noms » les
-  remet. ⚠️ Aujourd'hui, des noms restent visibles : la liste de choix du « Détail par Galopin »,
-  le survol des cases et les fenêtres « Voir » (V298).
+  « Galopin 2 »… partout sur la page : grilles, survol des cases, liste du « Détail par Galopin »,
+  fenêtres « Voir », Surveillance. Un même élève garde le même numéro d'un bloc à l'autre (dans
+  l'ordre alphabétique de la classe). Les liens vers les suivis disparaissent, et l'onglet
+  « Erreurs » d'une fenêtre « Voir » dit seulement combien d'élèves ont répondu ainsi.
+  « Afficher les noms » les remet.
 - « Exporter les compétences » ouvre la page qui prépare le fichier pour l'ENT (voir sa doc).
 
 **Le prof — le suivi d'un élève.** Cliquer sur le nom d'un élève dans la liste des classes (élèves
@@ -144,6 +146,9 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
   comptés séparément, mais l'icône reste celle de la grille, déclaré compris (on ne garde que le
   meilleur résultat du jour, ADR 0016). Pas de lien vers le suivi en mode projection : il
   afficherait le vrai nom.
+- **En projection, un numéro par élève pour toute la page** (David, 2026-12-19) : « Galopin 3 »
+  désigne le même élève dans la grille des points, celle des compétences, la régularité, les
+  fenêtres et la Surveillance ; on peut en parler au tableau sans se tromper d'élève.
 - **Les erreurs sont nominatives** (2026-11-14) : c'est le prof qui les lit, pour aider l'élève.
   Elles ne se regroupent qu'à énoncé identique : deux tirages différents n'ont pas la même bonne
   réponse.
@@ -155,9 +160,6 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
 
 ### Ce qu'on pourrait améliorer
 
-- **Le mode projection laisse passer des noms** : liste de choix du « Détail par Galopin », survol
-  des cases, fenêtres « Voir » ; dans la Surveillance, la confirmation nomme « Galopin 1 » quel que
-  soit l'élève (V298).
 - **Vocabulaire de l'écran** (V299) : « Analytics » en titre alors que le bouton dit
   « Acquisition » ; « l'Galopin » ; jargon visible (« FSRS-6 », « Retrievability », « R̄ = 0.82 »,
   « reviews », « flags », « Trop de Easy », « Observables famille B », « en minus ») ;
@@ -299,10 +301,19 @@ Onglet 🎯 Compétences :
   une fois dans la classe, triés par part d'élèves dont `count_minus > count_plus`.
 
 En-tête : bouton **Exporter les compétences** (→ [export-competences.md](export-competences.md)),
-**Mode projection** (noms anonymisés « Galopin 1… », `lore.entities.student`), **Actualiser** (incrémente `refreshNonce`, que
+**Mode projection** (noms anonymisés « Galopin N », `lore.entities.student`), **Actualiser** (incrémente `refreshNonce`, que
 chaque widget suit dans son `$effect` de chargement).
 
-_Vérifié le 2026-12-08._
+Mode projection (V298) : la page numérote une fois ses élèves (`data.students`, membres actifs
+triés par nom, le même ensemble que les API) avec `projectionNumbers`, et passe ces numéros
+(`projectionNumbers`) avec `anonymized` aux grilles A, C (`RegularityTable`), F, aux widgets E et G
+(leurs fenêtres) et à la Surveillance ; `projectionName` donne « Galopin N », « Galopin ? » pour un
+élève absent de la liste de la page, la place dans le bloc pour un bloc monté sans numéros. Les
+titres des cases, la liste du sélecteur et le titre de la courbe B passent par le même nom.
+L'onglet « Erreurs » du widget E rend `QuestionErrorsPanel` en `hideNames` (le nombre d'élèves
+par groupe, sans noms : les groupes n'ont que des noms, pas d'identifiants).
+
+_Vérifié le 2026-12-19._
 
 ## Suivi d'un élève (page à part)
 
@@ -376,10 +387,10 @@ _Vérifié le 2026-12-08._
   dans `class_members`.
 - Zod : `src/lib/server/validation/teacher-analytics.ts` (5 schémas, bornes : `topN` 1-30,
   `weeks` 1-26).
-- Composants : `src/lib/components/teacher/analytics/` (`curriculum-point-badge-meta.ts` : icône, couleur et libellé d'un badge, partagés avec la page de suivi ; `RegularityTable.svelte` : tableau de régularité, partagé par la grille C, le suivi et le carnet de liaison (une rangée, sans colonne de nom, en « jours de travail ») ; 7 widgets, `AnalyticsModal` du widget G, `PointDetailsModal` du widget E) ; onglet
+- Composants : `src/lib/components/teacher/analytics/` (`curriculum-point-badge-meta.ts` : icône, couleur et libellé d'un badge, partagés avec la page de suivi ; `projection-names.ts` : numéros et noms du mode projection ; `RegularityTable.svelte` : tableau de régularité, partagé par la grille C, le suivi et le carnet de liaison (une rangée, sans colonne de nom, en « jours de travail ») ; 7 widgets, `AnalyticsModal` du widget G, `PointDetailsModal` du widget E) ; onglet
   Surveillance : `src/lib/components/teacher/anti-fraud/`.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-19._
 
 ## Invariants
 

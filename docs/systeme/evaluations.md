@@ -674,7 +674,9 @@ tirage comptant, **durées allouées confondues** :
 `evaluation-question-errors.ts`, route `…/assessments/[id]/results/question-errors?template=<uuid>`) :
 chaque ligne « par question » du bilan se déplie ; les erreurs sont lues au premier dépliage. Le panneau est `QuestionErrorsPanel.svelte`, partagé avec l'onglet « Erreurs » du widget E de
 l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi les traces de séries
-(verdict par case fourni : `computeQuestionErrors` ne recalcule que les réponses sans verdict).
+(verdict par case fourni : `computeQuestionErrors` ne recalcule que les réponses sans verdict). En mode
+projection de l'analytique, le panneau reçoit `hideNames` : chaque groupe dit combien d'élèves ont
+répondu ainsi, sans les nommer.
 
 - **Mêmes copies que le bilan** (`bestCopies`, copies avec réponses tous modèles confondus), mêmes gardes
   que la page (rôle, auteur du contrôle, mode test), client du prof sous la RLS existante.
