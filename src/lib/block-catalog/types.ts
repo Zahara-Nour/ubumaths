@@ -36,6 +36,7 @@ export type CatalogNodeType =
 	| 'calcul'
 	| 'robot'
 	| 'labyrinthe'
+	| 'rayer'
 	| 'yohaku'
 	| 'tableur'
 	| 'echiquier'

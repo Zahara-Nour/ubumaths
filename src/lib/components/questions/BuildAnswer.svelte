@@ -69,6 +69,8 @@
 	import RobotCorrige from '#lib/components/markdown/nodes/RobotCorrige.svelte';
 	import { parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 	import LabyrintheCorrige from '#lib/components/markdown/nodes/LabyrintheCorrige.svelte';
+	import RayerCorrige from '#lib/components/markdown/nodes/RayerCorrige.svelte';
+	import { parseRayerContent } from '#lib/ubumark/parser/rayer-parser.ts';
 	import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 	import YohakuCorrige from '#lib/components/markdown/nodes/YohakuCorrige.svelte';
 	import PythonCorrige from '#lib/components/markdown/nodes/PythonCorrige.svelte';
@@ -158,6 +160,7 @@
 	let calcul = $derived(kind === 'calcul' ? parseCalculContent(source) : null);
 	let robot = $derived(kind === 'robot' ? parseRobotContent(source) : null);
 	let labyrinthe = $derived(kind === 'labyrinthe' ? parseLabyrintheContent(source) : null);
+	let rayer = $derived(kind === 'rayer' ? parseRayerContent(source) : null);
 	let yohaku = $derived(kind === 'yohaku' ? parseYohakuContent(source) : null);
 	let tableur = $derived(kind === 'tableur' ? parseTableurContent(source) : null);
 	/** Formule de tableur : la formule de l'élève et son verdict, une par cellule `?` */
@@ -388,6 +391,9 @@
 		correct={accepted(status)}
 		expected={expected?.[0]}
 	/>
+{:else if rayer}
+	<!-- Grille à rayer : la grille de l'élève (totaux faux en rouge), la grille juste et ses calculs -->
+	<RayerCorrige node={rayer} {answer} correct={accepted(status)} expected={expected?.[0]} />
 {:else if motif && motif.spec !== null && motif.errors.length === 0}
 	<!-- Motif à continuer : la grille de l'élève, le message et la correction ; ou l'étape attendue -->
 	{#if locked}
