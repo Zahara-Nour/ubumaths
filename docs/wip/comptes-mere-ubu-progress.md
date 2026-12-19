@@ -6,17 +6,14 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : PR 1 écrite, testée et vue à l'écran ; revue en cours, PR pas ouverte._
+_Mis à jour le 2026-12-19 : PR 1 revue (aucun bloquant), poussée, PR ouverte._
 
-- **État** : PR 1 (bloc ` ```rayer `) codée et commitée sur la branche, non poussée : tests verts
-  (22 005 serveur, 55 navigateur), `check:incremental` 0, cliquet tenu, garde doc verte, rendu vu à
-  375 px (§ PR 1) · **Prochaine action** : revue `code-reviewer` (`model: opus`) — lancée avant le
-  `/clear`, son rapport est perdu avec la session : la **relancer** sur
-  `git diff origin/main...HEAD -- src`, corriger ses findings, puis pousser, ouvrir la PR,
-  `pnpm pr:merger <n>` en tâche de fond · **En attente de David** : rien · **Pièges** : tirage figé
-  (test « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale, jamais horizontale (signe
-  moins) ; le port 5176 est à une autre session (serveur de ce worktree : 5177, à arrêter par son
-  port) · **Worktree / branche** : `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
+- **État** : PR 1 (bloc ` ```rayer `) ouverte, CI surveillée par `pnpm pr:merger` · **Prochaine
+  action** : PR mergée → réécrire ce bloc ; puis PR 2, les modèles (5e relatifs ; 6e entiers et
+  décimaux), phase 0 du lot à écrire et faire valider · **En attente de David** : rien ·
+  **Pièges** : tirage figé (test « golden » de `rayer-moteur.test.ts`) ; case rayée en diagonale,
+  jamais horizontale (signe moins) ; le port 5176 est à une autre session · **Worktree /
+  branche** : `../ubumaths-wt-comptes-mere-ubu`, `feat/comptes-mere-ubu`.
 
 ## Décisions de David (2026-12-19)
 
@@ -116,6 +113,10 @@ retire. L'énoncé n'est jamais déguisé : le décor de Mère Ubu n'ira que dan
   horizontal d'une case rayée se confondait avec le signe moins (−9 rayé lu 9) → trait en
   diagonale, à l'écran et au PDF (PDF regardé). État faux (totaux rouges, message) et corrigé
   (grille juste, calculs) photographiés.
+- Revue `code-reviewer` (Opus) : aucun bloquant ; force brute (3 000 grilles contre
+  `compterSolutions`, 0 écart ; 1 660 grilles tirées, toutes à solution unique, 0 échec de tirage).
+  Corrigé : le nom accessible d'une grille dessinée dit ses cases rayées, « Ta grille » ne remplace
+  plus la description.
 
 ## Historique
 

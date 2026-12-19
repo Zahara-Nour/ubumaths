@@ -30,7 +30,7 @@
 		ontoucher?: (c: Case) => void;
 		/** Les cases restent des boutons (le focus ne se perd pas), aucune ne répond */
 		verrouille?: boolean;
-		/** Nom accessible ; défaut : la grille décrite */
+		/** Mis en tête du nom accessible (« Ta grille »), devant la grille décrite */
 		label?: string;
 	}
 
@@ -60,9 +60,21 @@
 	/** La case qui porte l'arrêt de tabulation (clavier) */
 	let focus = $state<Case>({ ligne: 1, col: 1 });
 
-	let description = $derived(
-		`Grille de ${nColonnes} colonnes et ${nLignes} lignes ; totaux des lignes : ${totauxLignes.map(ecrire).join(', ')} ; totaux des colonnes : ${totauxColonnes.map(ecrire).join(', ')}.`
-	);
+	/** La grille dite : taille, totaux et cases rayées (un dessin n'annonce pas ses cases) */
+	let description = $derived.by(() => {
+		const morceaux = [
+			`Grille de ${nColonnes} colonnes et ${nLignes} lignes`,
+			`totaux des lignes : ${totauxLignes.map(ecrire).join(', ')}`,
+			`totaux des colonnes : ${totauxColonnes.map(ecrire).join(', ')}`
+		];
+		if (rayees.length > 0) {
+			const dites = rayees.map(
+				(c) => `ligne ${c.ligne} colonne ${c.col} (${ecrire(valeurs[c.ligne - 1][c.col - 1])})`
+			);
+			morceaux.push(`cases rayées : ${dites.join(', ')}`);
+		}
+		return `${morceaux.join(' ; ')}.`;
+	});
 
 	let grille = $state<HTMLDivElement>();
 
@@ -118,7 +130,7 @@
 		max-content)"
 		style:--rayer-taille={taille}
 		role={interactive ? 'group' : 'img'}
-		aria-label={label ?? description}
+		aria-label={label === undefined ? description : `${label}. ${description}`}
 	>
 		{#each lignes as ligne (ligne)}
 			{#each colonnes as col (col)}

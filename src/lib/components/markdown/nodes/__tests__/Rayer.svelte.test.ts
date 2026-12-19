@@ -92,6 +92,14 @@ describe('grille à rayer : le geste', () => {
 		);
 	});
 
+	it('grille dessinée : son nom accessible dit les cases rayées', async () => {
+		const avec = parseRayerContent('grille: 4 x 3\nnombres: relatifs\ngraine: 11\nsolution: oui');
+		const screen = await render(Rayer, { target: mainElement(), props: { node: avec } });
+		const [premiere] = casesRayees(avec.spec!.rayees);
+		const nom = screen.container.querySelector('[role="img"]')?.getAttribute('aria-label') ?? '';
+		expect(nom).toContain(`cases rayées : ligne ${premiere.ligne} colonne ${premiere.col}`);
+	});
+
 	it('bloc en erreur, erreurs montrées : la liste pour l’auteur', async () => {
 		await render(Rayer, {
 			target: mainElement(),
