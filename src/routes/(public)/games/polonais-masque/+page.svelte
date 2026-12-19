@@ -16,8 +16,8 @@
 		<BackLink href="/games" label="Retour aux jeux" />
 		<h1 class="text-3xl font-bold">Le Polonais masqué</h1>
 		<p class="text-muted-foreground">
-			À Patatovie, on range les nombres par familles. Un Polonais s'est glissé parmi ces 24 nombres
-			: démasque-le avant que ton adversaire ne démasque le tien.
+			À Patatovie, on range les nombres par familles. Un Polonais s'est glissé parmi 24 nombres.
+			Démasque-le avant que ton adversaire ne démasque le tien.
 		</p>
 		<button
 			type="button"

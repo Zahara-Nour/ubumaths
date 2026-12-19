@@ -48,7 +48,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 					'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
 					isTrapped
 						? 'border-dashed border-muted-foreground/30 bg-muted text-muted-foreground line-through'
-						: 'border-border bg-card hover:border-primary',
+						: 'border-border bg-card enabled:hover:border-primary',
 					card === revealed &&
 						'border-solid border-primary bg-primary/10 text-foreground no-underline',
 					wrong.has(card) && 'border-solid border-destructive text-destructive'
