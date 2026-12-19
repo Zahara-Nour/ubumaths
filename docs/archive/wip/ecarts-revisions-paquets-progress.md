@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts revisions-paquets (V296, L200)
 date: 2026-12-19
-status: phase 0 posée, en attente de David
+status: clos (#4265, 2026-12-19)
 ---
 
 # Lot d'écarts `revisions-paquets`
