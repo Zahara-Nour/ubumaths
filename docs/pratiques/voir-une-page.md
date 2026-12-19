@@ -11,6 +11,74 @@ verifie: 2026-12-08
 > Remplace Claude dans Chrome, qui ne marche pas à distance avec une adresse locale
 > ([pourquoi](tester-sur-un-autre-appareil.md#les-deux-pièges)).
 
+## En clair
+
+### Ce que ça fait
+
+Claude ne voit pas l'écran du Mac mini, et David est souvent loin. Pour savoir à quoi ressemble
+une page qu'il vient de modifier, Claude lance `pnpm voir` : la commande ouvre la page dans un
+navigateur invisible, en **format iPhone** par défaut, et en tire une **image** et un **compte
+rendu**. L'image montre la page entière, de haut en bas. Le compte rendu donne l'adresse où la
+page a fini, son titre, les **erreurs** affichées dans la console et les **requêtes qui ont
+échoué**.
+
+Claude lit l'image, comme le ferait David, et peut la lui envoyer. Le compte rendu lui montre en
+plus ce que l'image ne montre pas : une page bien dessinée peut cacher une erreur.
+
+| Ce que Claude veut voir               | Ce qu'il tape                        |
+| ------------------------------------- | ------------------------------------ |
+| la page sur un iPhone courant         | `pnpm voir /atelier`                 |
+| la page sur un petit iPhone (SE)      | `pnpm voir /atelier --petit`         |
+| la page sur un grand écran            | `pnpm voir /atelier --ordi`          |
+| la page vue par un prof connecté      | `pnpm voir /dashboard --compte prof` |
+| la page dans Chrome plutôt que Safari | `pnpm voir /atelier --chrome`        |
+
+La page photographiée est celle du serveur de dev de **la session qui demande** : son code à elle,
+pas celui d'une autre session qui travaille à côté.
+
+### Comment s'en servir
+
+**Claude** : après une modification visible, lancer son serveur de dev, puis `pnpm voir <page>`,
+avec `--compte prof`, `eleve` ou `admin` si la page demande d'être connecté. Lire l'image (ses
+tranches, quand la page est longue) et le compte rendu avant de dire que la page est bonne.
+
+**David** : rien à faire. Il reçoit l'image quand Claude la lui envoie. Pour ce qu'une image ne
+dit pas (le clavier, le toucher, une page qui réagit), il essaie lui-même sur l'iPhone, par le
+lien de `pnpm lien`.
+
+### Les décisions et pourquoi
+
+Mis en place le 2026-11-22, premier des outils pour travailler à distance (avant `pnpm lien`,
+`pnpm prevenir` et le bouton « Signaler ») :
+
+- **Pas Claude dans Chrome** : l'extension pilote le Chrome de l'appareil où David est assis. Loin
+  du Mac mini, une adresse locale y désigne le MacBook, où rien n'écoute.
+- **Format iPhone et moteur de Safari par défaut** : un téléphone est l'écran le plus étroit,
+  celui où une mise en page se casse d'abord.
+- **La commande ne lance jamais de serveur** : elle prend celui que la session a lancé, ou dit
+  quelle commande taper. Elle ne photographie donc pas par erreur le code d'une autre session.
+- **Le serveur local seulement** : tout autre site est refusé, et une page qui veut partir ailleurs
+  est retenue. L'outil ne sert pas à aller voir le site en ligne.
+- **Connexion seulement sur la base locale**, avec des comptes fictifs : si le serveur peut viser
+  la vraie base, `--compte` est refusé. Aucune donnée d'élève réel ne peut finir dans une image.
+- **Images découpées en tranches de 1 600 pixels** : une image très haute est réduite à la lecture
+  et devient illisible.
+- **Un pixel d'image par pixel de page** : sinon l'image d'un iPhone pèserait neuf fois plus, sans
+  rien montrer de plus.
+
+### Ce qu'on pourrait améliorer
+
+- **L'image ne montre que l'arrivée sur la page** : pas de clic, pas de saisie. Un menu ouvert ou
+  une réponse tapée ne se voient pas.
+- **Le bas d'une page peut être faussé** : pour tout montrer d'un coup, la commande agrandit la
+  fenêtre, et un élément calé sur la hauteur de l'écran paraît plus haut que sur un vrai
+  téléphone. Le haut de la page (environ 660 pixels) reste fidèle.
+- **Une page très longue est coupée à 6 000 pixels** ; la coupure est signalée.
+- **Ce n'est pas un vrai iPhone** : même moteur que Safari, mais ni le clavier, ni les barres, ni
+  les bords de l'écran. Un défaut de clavier se vérifie sur l'iPhone de David.
+
+## Utilisation
+
 ```bash
 pnpm voir /atelier                      # format iPhone, moteur de Safari (WebKit)
 pnpm voir /dashboard --compte prof      # connecté : prof, eleve ou admin (comptes fictifs)
