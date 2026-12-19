@@ -298,16 +298,16 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		}
 	}
 
-	onMount(() => {
-		link = `${location.origin}/games/polonais-masque/duel/${current.duelId}`;
-		// D25 : le menu de partage du téléphone ; sur ordinateur, « Copier » seulement
-		canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
-
+	/**
+	 * Le canal n'admet que les deux joueurs : il s'ouvre quand l'élève l'est devenu
+	 * (dès l'arrivée, ou après « Accepter »), jamais sur l'invitation.
+	 */
+	const isPlayer = $derived(current.kind === 'duel');
+	$effect(() => {
+		if (!isPlayer) return;
 		let closed = false;
 		let leave: (() => void) | undefined;
-		subscribe(() => {
-			refresh().catch(() => {});
-		})
+		untrack(() => subscribe(() => refresh().catch(() => {})))
 			.then((close) => {
 				if (closed) close();
 				else leave = close;
@@ -315,6 +315,16 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			.catch(() => {
 				// Canal raté : la relecture toutes les 30 s prend le relais
 			});
+		return () => {
+			closed = true;
+			leave?.();
+		};
+	});
+
+	onMount(() => {
+		link = `${location.origin}/games/polonais-masque/duel/${current.duelId}`;
+		// D25 : le menu de partage du téléphone ; sur ordinateur, « Copier » seulement
+		canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
 
 		const onVisible = () => {
 			if (document.visibilityState === 'visible') refresh().catch(() => {});
@@ -343,8 +353,6 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		}, 1000);
 
 		return () => {
-			closed = true;
-			leave?.();
 			clearInterval(poll);
 			clearInterval(clock);
 			document.removeEventListener('visibilitychange', onVisible);

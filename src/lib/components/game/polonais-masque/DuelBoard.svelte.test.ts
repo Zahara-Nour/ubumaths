@@ -98,6 +98,25 @@ describe('DuelBoard — invitation', () => {
 		});
 	});
 
+	it('le canal ne s’ouvre qu’une fois joueur : pas sur l’invitation, mais après « Accepter »', async () => {
+		server(reply(duel({ me: 1, opponentFirstName: 'Léa' })));
+		const subscribe = vi.fn(async () => () => {});
+		render(DuelBoard, {
+			initial: {
+				kind: 'invitation',
+				duelId: ID,
+				creatorFirstName: 'Léa',
+				expiresAt: new Date(Date.now() + 3_600_000).toISOString()
+			},
+			canPlay: true,
+			subscribe
+		});
+		await expect.element(page.getByRole('heading', { name: 'Léa te défie' })).toBeVisible();
+		expect(subscribe).not.toHaveBeenCalled();
+		await page.getByRole('button', { name: 'Accepter' }).click();
+		await vi.waitFor(() => expect(subscribe).toHaveBeenCalledTimes(1));
+	});
+
 	it('sans consentement parental (D24) : « Accepter » est grisé, avec le message', async () => {
 		server();
 		board(
