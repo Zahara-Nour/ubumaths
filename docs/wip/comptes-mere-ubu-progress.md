@@ -8,11 +8,11 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 2 tranchée (défis hors de la Descente), étape 3 à ouvrir._
+_Mis à jour le 2026-12-19 : étape 3, relevé fait, questions de phase 0 posées à David._
 
 - **État** : étapes 1 (défis écartés du Czar et du Grand Prix, #4333 sur `main`, pas encore en
   prod) et 2 (défis hors de la Descente, rien à coder) faites · **Prochaine action** : étape 3,
-  récréation : relevé de « Jeux » puis phase 0 · **En attente de David** : le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
+  écrire la phase 0 d'après les réponses (§ Étape 3) · **En attente de David** : Q1 à Q5 de l'étape 3 ; le `deploy:prod` qui livre #4333 (pas urgent) · **Pièges** :
   un défi = une **case** du bloc (`blank.construire`, `CHALLENGE_KINDS` de
   `src/lib/class-game/rules.ts`) ; un bloc montré sans geste reste dans les jeux · **Worktree /
   branche** : aucun.
@@ -75,6 +75,26 @@ combat et corriger la phrase (reco) ; 2 un coup à part « défi », qui fait be
 après l'ouverture de la Descente (futur chantier) ; 3 défi réservé à la grosse Bête. **David :
 « oui » à la reco → 1.** Faits : phrases corrigées dans `jeux-mathematiques-idees.md`, ligne dans
 `docs/systeme/descente.md` (décisions), coup défi noté dans `futurs-chantiers.md`.
+
+## Étape 3 : récréation
+
+**Relevé (2026-12-19).** Catalogue : `src/routes/(public)/games/+page.svelte` (liste en dur ; Trio,
+2048, Mathémo, Démineur, Polonais masqué, jouables sans compte). Gidouilles : `record_game_reward`
+→ `credit_daily_game_reward` (liste blanche de types : `minesweeper`, `riddle`, `2048`, `mathemo`),
+1 à la première victoire du jour **par jeu**, plus la meilleure partie de la semaine (≤ 8, valeur
+calculée par le serveur) ; « Comment étendre » de `jeux-et-economie.md` donne le chemin (migration,
+client service). Classements : `game_leaderboard` (classe / niveau / école, `my_school()`) ;
+énigmes : `riddle_school_leaderboard` (prénom seul). **Aucun jeu « du jour »** hors de l'énigme
+du jour (cron). Réponses de récréation : ne comptent pas comme travail. Moteur `rayer` : TS pur,
+tiré d'une **graine** (`tirerGrille`), une seule solution garantie, juge sur les totaux
+(`rayerAnswerVerdict`) → une grille se rejoue à l'identique côté serveur : la victoire est
+**vérifiable** (graine + cases rayées), mieux que 2048 ou Mathémo (score déclaré).
+
+**Questions posées à David** : Q1 compte comme travail ? (reco non) · Q2 sans compte ? (reco oui,
+gains et classement connecté) · Q3 campagne : suite de grilles de plus en plus dures, avancement
+dans le navigateur (reco) ou en base · Q4 Compte du jour : la même grille pour tous, classement de
+l'école au nombre de Comptes du jour réussis dans le mois, sans temps (reco) · Q5 gidouilles :
+type `comptes` dans la liste blanche, victoire revérifiée par le serveur (reco).
 
 ## Historique
 
