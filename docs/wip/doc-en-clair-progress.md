@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot grandeurs (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot atelier-syntaxe (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, après le lot grandeurs (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1). ·
-  **Prochaine action** : restent 10 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas). ·
+  **Prochaine action** : restent 9 docs de `systeme/` sans « En clair », toutes techniques
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -31,7 +31,7 @@ _Mis à jour le 2026-12-19, après le lot grandeurs (commit direct sur `main`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1127,4 +1127,24 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   la case le demande ; cocher « Unité requise » avant « Unité imposée ») et les apostrophes
   typographiques des messages. Le reste exact. Aucun écart neuf.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, 1 image, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot atelier-syntaxe — `atelier-syntaxe.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-atelier-syntaxe`, doc choisie par Claude après le « go » de
+  David (la plus proche de l'usage parmi les 10 techniques : la console de l'Atelier). « En clair » :
+  l'espace qui veut dire « fois », le tableau des mots-clés, ordre libre, accents facultatifs,
+  variable devinée, virgule décimale et point-virgule, phrases de refus, commandes de probabilités
+  inchangées ; gestes de l'élève (point, modèle sous le champ, `.aide`), du prof ; décisions
+  datées (2026-10-08, ADR 0046) ; améliorations.
+- Exemples sondés dans `pnpm math` et dans l'Atelier (Chrome, par `pnpm lien`) avant d'écrire.
+  **Deux écarts neufs** : **V325** (`.taylor e^x ordre 3 en 1` en décimales au lieu de e) ;
+  **V326** (`pnpm math` écrit « Taylor series of… », « Primitive: {1/3}x^3 », pas la réponse de
+  l'Atelier). Doc technique corrigée : `.asymptotes` et `.tangente` avec une lettre libre
+  répondent maintenant « Le résultat dépend de a… » partout (la note du 2026-12-08 était périmée).
+- Capture : aucune (`doc:captures` ne tape pas, et le lien d'un atelier n'emporte pas la console).
+- Confronté au code par un agent Sonnet : 4 précisions reprises (apostrophe typographique ;
+  modèle après l'espace qui suit le nom, l'exemple de la commande ; pied de `.aide` = principaux
+  mots-clés et accents ; refus des fonctions sans parenthèses daté du 2026-10-14). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).

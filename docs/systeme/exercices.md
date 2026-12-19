@@ -376,7 +376,9 @@ rattaché à l'affectation que le serveur retrouve lui-même (`completeExerciseF
 (`get_assignment_completion_stats`) par exercice et élève ciblé, et non par affectation : un
 « terminé » posé avant que l'exercice soit donné compte, et un élève qui a fini compte pour
 chaque affectation qui le vise (la sienne et celle de sa classe). Affectation `public` : seuls
-les marquages rattachés à elle.
+les marquages rattachés à elle. Une seule ligne de marquage par exercice et par élève
+(contrainte `unique_student_completion`) : deux vues ou coches simultanées (deux onglets) ne
+créent pas de doublon, la seconde relit la ligne et la met à jour (L193).
 
 ## Partage par jeton
 

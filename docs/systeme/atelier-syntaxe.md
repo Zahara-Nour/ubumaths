@@ -10,6 +10,126 @@ verifie: 2026-12-08
 
 > **Référence en service** (validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Revérifiée en entier le 2026-12-08 (`verifie:`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées.
 
+## En clair
+
+### Ce que ça fait
+
+Dans la console de l'Atelier, une ligne qui commence par un point est une **commande** :
+`.dériver`, `.résoudre`, `.limite`, `.stats`… Cette doc dit **comment on l'écrit** : où s'arrête
+l'expression, comment on donne une borne, un point, une variable, un intervalle.
+
+La difficulté de départ : dans une expression, **l'espace veut déjà dire « fois »** (`2 x` est
+2 × x). Avant octobre 2026, les commandes se servaient aussi de l'espace pour séparer leurs
+morceaux, et devaient deviner : `.évaluer x^2 x=3` se lisait comme l'équation x² · x = 3, et
+`.intégrer x 3 a` pouvait être l'intégrale de x entre 3 et a, ou la primitive de 3ax.
+
+La règle est maintenant : **l'expression s'arrête au premier mot-clé français**, et chaque morceau
+qui suit est annoncé par son mot :
+
+| Mot-clé                       | Sert à                            | Exemple                                          |
+| ----------------------------- | --------------------------------- | ------------------------------------------------ |
+| `pour`                        | choisir la variable               | `.dériver a t^2 pour t`                          |
+| `de … à …`                    | donner des bornes                 | `.intégrer x de 3 à a`                           |
+| `en`                          | donner un point ou une valeur     | `.évaluer x^2 en x=3` · `.limite 1/x en 0+`      |
+| `dans`                        | donner un intervalle              | `.résoudre sin(x)=0 dans [0;2π]`                 |
+| `avec`                        | poser une condition sur la lettre | `.simplifier x/x avec x ≠ 0`                     |
+| `et`                          | séparer deux expressions          | `.équivalent (x+1)^2 et x^2+2x+1`                |
+| `ordre`, `pas`, `sur`, `par`… | les autres réglages               | `.taylor e^x ordre 3 en 1` · `.diviser 17 par 5` |
+
+Un mot-clé est un mot entier entouré d'espaces, jamais une lettre seule : il ne se confond pas
+avec une variable `a` ou `t`. Après l'expression, les mots-clés se placent **dans n'importe quel
+ordre** (`en 1 ordre 3` comme `ordre 3 en 1`), sauf `de` qui va avec `à`. Les **accents sont
+facultatifs**, pour les commandes comme pour les mots-clés : `.integrer x de 0 a 1` se lit comme
+`.intégrer x de 0 à 1`, et `de 0 a a` se lit sans peine « de 0 à a », car une borne est un seul
+bloc sans espace.
+
+**La variable se devine quand il n'y a qu'un choix** : une fonction de l'Atelier se dérive par
+rapport à sa propre lettre (`f(t) = t²` → `.dériver f` dérive en t), une expression qui n'a
+qu'une lettre se traite par rapport à elle, et x reste la variable quand il est là. `pour` n'est
+exigé que s'il y a plusieurs lettres et pas de x : `.dériver a t^2` répond « Plusieurs lettres
+(« a », « t ») : précise la variable, par exemple « .dériver … pour t ». ». Ni `e` (la constante
+d'Euler) ni `i` (l'unité imaginaire) ne peuvent être une variable.
+
+**La virgule est décimale**, partout : `1,5`. Quand il faut séparer plusieurs valeurs, c'est le
+point-virgule : `.évaluer 2a+3b en a=1,5 ; b=2`, `L = 12 ; 15 ; 9`.
+
+**Ce qui est mal écrit est refusé d'une phrase qui montre la bonne écriture** :
+
+- l'ancienne écriture, quand elle est ambiguë : `.évaluer x^2 x=3` → « Pour remplacer x par 3,
+  écris : .évaluer x^2 en x=3 » (sans ambiguïté, comme `.intégrer x^2 0 1`, elle passe encore) ;
+- une fonction sans parenthèses : `ln x`, `sinx` ou `sin 2x` → « « sin 2x » : écris sin(2x) avec
+  des parenthèses. » ;
+- un intervalle à l'anglaise : `dans [-3,3]` → « Écris l'intervalle avec des crochets et « ; » :
+  dans [0 ; 2π], pas « [-3,3] ». » ;
+- deux valeurs séparées par une virgule : « Sépare les valeurs avec « ; » : .évaluer 2a+3b en
+  a=1,5 ; b=2, par exemple. ».
+
+Les **commandes de probabilités et de statistiques** (`.binomiale X 10 0,3`, `.stats L`,
+`.simuler L M 100`…) n'ont pas changé : leurs morceaux sont des noms et des nombres, jamais des
+expressions, donc l'espace n'y est pas ambigu. Une loi s'écrit aussi comme dans le cours :
+`X ~ B(10 ; 0,5)`. Les tests et les intervalles de confiance du post-bac ont une écriture proche
+de la phrase du cours : `.test p > 0,5 ; 58 sur 100 au seuil 5 %`, `.confiance p ; 58 sur 100`.
+
+### Comment s'en servir
+
+**L'élève** (et le prof, qui se sert de l'Atelier comme lui) :
+
+1. Ouvrir la console et taper un point : la liste des commandes s'ouvre.
+2. Taper le nom de la commande puis une espace : **sous le champ, un modèle** s'affiche, l'exemple
+   de la commande, avec ses mots-clés quand elle en a (« Modèle : .intégrer x^2 de 0 à 1 »). Le
+   suivre.
+3. `.aide` liste toutes les commandes par rubrique, chacune avec un exemple, et rappelle en bas
+   les principaux mots-clés et que les accents sont facultatifs.
+4. Une ligne refusée dit quoi corriger : la phrase contient l'écriture attendue.
+
+Quelques écritures utiles :
+
+- `.intégrer x^2` (primitive), `.intégrer sqrt(x) de 0 à 1/2` (intégrale) ;
+- `.limite (x^2-1)/(x-1) en 1`, `.limite 1/x en 0+` (côté droit ; aussi `en 0 à droite`),
+  `.limite e^(-x) en +inf` ;
+- `.résoudre 2x+y=5 et x-y=1` (système de deux équations) ;
+- `.tangente f en 1`, `.asymptotes (2x+1)/(x-1)`, `.réciproque x^2 sur [0;+∞[` ;
+- `.tabuler f de -2 à 3 pas 0,5`, `.somme u de 0 à 10`, `.seuil u(n) < 0,01` ;
+- `.diviser 17 par 5` → 17 = 5 × 3 + 2, `.décomposer 360` → 2³ × 3² × 5.
+
+**Le prof** : rien à régler. Les historiques que l'élève télécharge avec `.exporter` restent
+rejouables, même écrits avant le changement : ils passent par la même lecture.
+
+**L'admin** : rien de propre à la syntaxe.
+
+### Les décisions et pourquoi
+
+- **Des mots-clés français plutôt que des séparateurs** (David, 2026-10-08) : l'espace et la
+  virgule étaient déjà pris (multiplication, décimales) ; un mot comme `de … à` ou `en` se lit
+  comme la phrase du cours.
+- **`en` et `pour` pour `.évaluer`** (2026-10-08) : « en x = 3 » comme « pour x = 3 », les deux
+  façons de le dire en classe.
+- **La variable n'est demandée que si elle est ambiguë** (2026-10-08) : l'élève n'a pas à écrire
+  `pour t` quand t est la seule lettre.
+- **Probabilités et statistiques inchangées** (2026-10-08) : pas d'ambiguïté chez elles, donc
+  rien à réapprendre.
+- **Plus de devinette quand c'est ambigu** : l'ancienne écriture passe quand elle n'a qu'un sens ;
+  sinon l'Atelier propose la nouvelle au lieu de choisir à la place de l'élève.
+- **`e` et `i` ne sont jamais des variables** (2026-10-10 et 2026-10-11) : `.dériver x^2 pour e`
+  répond « e est la constante d’Euler, pas une variable. ».
+- **Une fonction s'écrit avec ses parenthèses** (2026-10-14, étendu le 2026-11-23 au clavier
+  mathématique) : `ln x` ou `sin 2x` se lisaient de travers (`sin 2x` comme sin(2) × x) ; la
+  ligne est maintenant refusée en montrant `sin(2x)`.
+- **Le point, pas la virgule, à l'intérieur** (ADR 0046) : la virgule tapée est traduite en point à
+  l'entrée ; l'élève ne voit jamais que la virgule.
+
+### Ce qu'on pourrait améliorer
+
+- **`.taylor` répond en décimales** hors de 0 : `.taylor e^x ordre 3 en 1` donne 2,718281828 + …
+  au lieu d'écrire e (V325, relevé le 2026-12-19).
+- **`pnpm math` écrit certaines réponses autrement que l'Atelier** (« Taylor series of… »,
+  « Primitive: {1/3}x^3 »), alors qu'il doit répondre mot pour mot pareil (V326, relevé le
+  2026-12-19).
+- **L'autocomplétion** ne propose que les fonctions et les lettres grecques, pas les mots-clés :
+  seul le modèle sous le champ les montre.
+- **Une virgule entre deux valeurs** de `.évaluer` est refusée même quand il n'y a pas
+  d'ambiguïté : il faut le point-virgule.
+
 ## Pourquoi cette syntaxe (avant le 2026-10-08)
 
 Dans une expression, l'espace veut déjà dire « multiplié par ». Les commandes s'en servent aussi pour séparer leurs arguments, et doivent deviner où l'expression s'arrête :
@@ -79,9 +199,9 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
   asymptote). Limite que le moteur ne sait pas calculer (arctan en +∞) : asymptote approchée,
   dite « (approchée) », `y ≈ 1,5708`. `dans` ne borne que les verticales ; sans `dans`, une
   infinité de verticales s'écrit en famille (`x = π/2 + kπ, k ∈ ℤ`). Lettre libre : refus « Le
-  résultat dépend de a… » au registre ; l'Atelier (et `pnpm math`) répond à la place « Je n'ai pas
-  su lire cette expression… », comme pour `.tangente a x^2 en 1` (constaté le 2026-12-08 : la
-  conduite ne laisse passer ce refus que pour `.résoudre` et `.intégrer`). Calcul :
+  résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier. », dans l'Atelier et
+  `pnpm math` comme au registre, de même pour `.tangente a x^2 en 1` (constaté le 2026-12-19 ;
+  le 2026-12-08, ils répondaient « Je n'ai pas su lire cette expression… »). Calcul :
   `mathAST/analysis/asymptotes.ts`.
 - **`.intégrer f de A à B`** sans primitive connue (`e^(-x^2)`), bornes numériques : valeur
   approchée `≈ 0,746824 (numérique)` (même approximation que l'aire de la vue Graphe ; PR C10b-3) ; avec une
