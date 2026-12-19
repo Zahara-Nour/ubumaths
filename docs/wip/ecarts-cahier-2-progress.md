@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : L192 fini, #4274 mergée le 2026-12-19, barré au registre. E107 ouvert : relevé d'Entrée dans `newLineAtEnd` (même PR), cinq passes Android vertes, pas reproduit.
 - **Prochaine action** : E107, attendre un rouge de nuit de `cahier-*` avec « Entrée : … » dans le message, puis lire où Entrée se perd (`keydown` empêché ? pas de `beforeinput` ?).
-- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal (migration `20261219061129`, additive : deux fonctions ; refusée à la session par le classifieur, écriture en prod). Sans elle, les raccourcis « Ajouter au cahier de texte » échouent en prod dès le prochain `deploy:prod`.
+- **En attente de David** : rien. Migration `20261219061129` en prod le 2026-12-19 (passée par le `db:migrate` de `ecarts-rls-lecture`, vérifiée par `supabase migration list --linked`).
 - **Pièges** : E107 ne se reproduit qu'en suite (jamais seul) ; WebKit interdit dans `test:verifs`. L'éditeur de séance écrit sans vérification (hors lot, noté en doc).
 - **Worktree** : retiré par `pr:merger` ; en reprendre un neuf (`fix/ecarts-cahier-2`) pour E107.
 
