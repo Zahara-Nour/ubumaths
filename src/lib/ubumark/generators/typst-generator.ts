@@ -76,6 +76,7 @@ import { generateHorlogeTypst } from './horloge-typst';
 import { generateTortueTypst } from './tortue-typst';
 import { generateRobotTypst } from './robot-typst';
 import { generateLabyrintheTypst } from './labyrinthe-typst';
+import { generateRayerTypst } from './rayer-typst';
 import { generateYohakuTypst } from './yohaku-typst';
 import { generateTableurTypst } from './tableur-typst';
 import { generateEchiquierTypst } from './echiquier-typst';
@@ -595,6 +596,9 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'labyrinthe':
 			// Labyrinthe : la grille, l'entrée et les sorties ; en solution, le bon chemin teinté
 			return generateLabyrintheTypst(node);
+		case 'rayer':
+			// Grille à rayer : les nombres et leurs totaux ; en solution, les cases rayées barrées
+			return generateRayerTypst(node);
 		case 'tableur':
 			// Feuille de tableur : cellules ? vides encadrées ; en solution, la formule de l'auteur
 			return generateTableurTypst(node);

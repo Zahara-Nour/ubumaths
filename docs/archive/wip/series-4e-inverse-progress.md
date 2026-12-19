@@ -2,15 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : rangement appliqué en prod, relecture demandée à David._
+_Mis à jour le 2026-12-19 : chantier clos._
 
-- **État** : 12 brouillons rangés en prod (vérifié : 12 nœuds, 12 points), 10 publiés complétés ·
-  **Prochaine action** : après le « je valide » de David, lire le statut des brouillons, simulation de
-  `publier-lot --dir scripts/questions/4e-series-inverse`, donner `--publier` à David ; puis le fichier des séries
-  (worktree `series-4e-inverse-fichier`, générateur sur le modèle de `series-4e-fractions-fichier.py`) ·
-  **En attente de David** : relecture des 12 brouillons (`/dev/modeles?noeud=4&statut=draft`, seuls brouillons de 4e)
-  · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà pris au chapitre 1 (groupes renommés) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : clos. 12 modèles neufs publiés, 10 publiés complétés (erreurs prévues), 14 séries en prod
+  (`scripts/series/chapitres/4-inverse.json`, #4305) ; Préparation du chapitre 10 de 2de complétée des Cours C1, C2
+  (#4306) · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ---
 
@@ -39,7 +35,7 @@ retenus ni sur `93998734` v0–v1 (3e) ; `ac63bdae` en a.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-4e-inverse-composition.py`](questions/series-4e-inverse-composition.py).
+Données : [`questions/series-4e-inverse-composition.py`](../../wip/questions/series-4e-inverse-composition.py).
 Page unique : https://claude.ai/artifact/XHFffGesYJsrs4jteFKZbX (découpage et composition en tête, puis les 20
 modèles publiés retenus).
 
@@ -83,7 +79,7 @@ Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non év
 Chaque variation a un coup de pouce et une correction (sans « 1. » en tête). Nombres tirés partout où la phrase le
 permet.
 
-Énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix = leur
+Énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : vrai/faux = une affirmation ; choix = leur
 question ; Applications : consigne `Calcule.` en `exerciseInstruction`, l'énoncé ne garde que la formule ; `$$…$$`
 seulement en fin de phrase ; résultat attendu en fraction irréductible.
 
@@ -195,12 +191,12 @@ A3.
 - 2026-12-19 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée. Titres
   neufs vérifiés libres en prod ; aucun autre chantier ne modifie les 10 publiés à compléter.
 - 2026-12-19 : phase 0 validée (« oui »).
-- 2026-12-19 : lot écrit. 12 modèles neufs ([`questions/series-4e-inverse.py`](questions/series-4e-inverse.py),
+- 2026-12-19 : lot écrit. 12 modèles neufs ([`questions/series-4e-inverse.py`](../../wip/questions/series-4e-inverse.py),
   dossier `scripts/questions/4e-series-inverse/`) : specs vertes ; erreurs prévues des Applications A1, A2, A3
   vérifiées sur 7 065 tirages (aucune n'égale la réponse ni une autre erreur ; collisions de A3 écartées par
   conditions) ; simulation contre la prod : 12 à créer, 0 homonyme ; essai local (copie) : 12 brouillons, aperçu admin
   de M1, C3, A2, A3 à 390 px, 0 erreur de console. Erreurs prévues des 10 publiés
-  ([`questions/series-4e-inverse-erreurs.py`](questions/series-4e-inverse-erreurs.py), lot `inverse-erreurs-4`) :
+  ([`questions/series-4e-inverse-erreurs.py`](../../wip/questions/series-4e-inverse-erreurs.py), lot `inverse-erreurs-4`) :
   37 311 tirages, 5 gardes `{{if}}` (doublon inerte) et une garde de dénominateur nul, 57 specs ajoutées, vertes ;
   seuls `expectedErrors` et les specs ajoutées changent ; simulation d'`update-published-questions` : 10 cibles.
   Écarts à la phase 0 : `93998734` v1, « reste × somme des fractions dépensées » (aucun raisonnement d'élève)
@@ -222,3 +218,16 @@ inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cas
   demandé à David.
 - 2026-12-19 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
   session ; lue dans `schema_migrations`, rangement vérifié en prod (12 nœuds, 12 points). Relecture demandée.
+
+- 2026-12-19 : relecture : « je valide ». Simulation de `publier-lot` : 12 passent ; publication demandée à David.
+  Fichier des séries (`scripts/series/chapitres/4-inverse.json`, générateur
+  [`questions/series-4e-inverse-fichier.py`](../../wip/questions/series-4e-inverse-fichier.py)) : 14 séries, 89 items (85
+  questions + 4 cartes) ; essai local (modèle « Diviser par une fraction 4e (essai) », chapitre dans « 6B West Bay ») :
+  14 enregistrées, rattachées, publiées, relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de
+  partie), 0 erreur de console.
+- 2026-12-19 : 12/12 publiés par David (`publier-lot --publier`, statut relu). Simulation contre la prod : 14 prêtes,
+  0 refus. `--publier` par David : 14 enregistrées, 14 rattachées, 0 chapitre lié. Vérifié en prod : 14
+  rattachements, 13 typées avec notion et partie, 1 en Préparation.
+- 2026-12-19 : #4305 mergée. Préparation « Carrés, racines carrées et inverses (4e, 3e) » du chapitre 10 de 2de
+  (ligne « reste : un Cours de l'inverse d'un nombre » du journal `seconde`) : `cc4196f2` et `f9c0b7ed` ajoutés en
+  n° 3 et 4 (validé par David, `--publier` par David : 1 complétée, vérifié en prod ; #4306). Chapitre clos.

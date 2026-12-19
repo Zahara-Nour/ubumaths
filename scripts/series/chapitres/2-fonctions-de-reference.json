@@ -1039,6 +1039,18 @@
 					"delay": 0
 				},
 				{
+					"modele": "Carte : l'inverse d'un nombre",
+					"templateId": "cc4196f2-9b1d-4f3d-83cb-7b08ab79ccb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'inverse d'un nombre, vrai ou faux",
+					"templateId": "f9c0b7ed-18ab-4185-a366-0d91491fd7a3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Carré et racine carrée",
 					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
 					"quantity": 1,

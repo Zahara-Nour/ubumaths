@@ -28,6 +28,7 @@ import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts'
 import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { hasRobotToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
+import { hasGrilleARayer } from '#lib/ubumark/parser/rayer-parser.ts';
 import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { hasTableurARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
 import { hasEchiquierAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
@@ -212,6 +213,7 @@ function validateVariation(
 				!hasCalculToProgram(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasRobotToProduce(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasLabyrintheAParcourir(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasGrilleARayer(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasYohakuARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasTableurARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasEchiquierAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&

@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : chapitre 3 (translation) fait._
+_Mis à jour le 2026-12-19 : chapitre 4 (inverse et division) fait._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries) et 3 (translation, 13 séries) faits · **Prochaine action** : `/series-chapitre 4`,
-  chapitre 4 (inverse et division) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries) et 4 (inverse, 14 séries) faits · **Prochaine
+  action** : `/series-chapitre 4`, chapitre 5 (puissances) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -162,23 +162,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries   | Chantier                    |
-| --- | ----------------------------- | -------- | --------------------------- |
-| 1   | Relatifs                      | ✅ 20    | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | ✅ 15    | `series-4e-fractions`       |
-| 3   | Translation                   | ✅ 13    | `series-4e-translation`     |
-| 4   | Inverse et division           | en cours | `series-4e-inverse`         |
-| 5   | Puissances                    | à faire  | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | à faire  | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | à faire  | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | à faire  | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | à faire  | `series-4e-statistiques`    |
-| 10  | Équations                     | à faire  | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | à faire  | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | à faire  | `series-4e-ratios`          |
-| 13  | Pourcentages                  | à faire  | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | à faire  | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire  | `series-4e-espace`          |
+| #   | Chapitre                      | Séries  | Chantier                    |
+| --- | ----------------------------- | ------- | --------------------------- |
+| 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
+| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
+| 4   | Inverse et division           | ✅ 14   | `series-4e-inverse`         |
+| 5   | Puissances                    | à faire | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | à faire | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | à faire | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | à faire | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | à faire | `series-4e-statistiques`    |
+| 10  | Équations                     | à faire | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | à faire | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
 
 ## Préparations à revoir
 
@@ -187,6 +187,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 1 · Relatifs (`4-relatifs.json`)                  | 5e : « Additionner et soustraire des relatifs » (6), « Priorités opératoires » (2) ; seulement des Applications | ✅ fait (2026-12-19, `series-5e-relatifs-calculs`) : cartes ad0e2fb7, 681e2bdc, 8beb9169 en tête de la première, 6342c1a4 en tête de la seconde |
 | 2 · Multiplier des fractions (`4-fractions.json`) | 6e : « Fractions de 6e : quotient et fraction d'un nombre » (2 cartes de Cours de 6e en tête, 6 questions)      | quand la 5e aura ses séries des fractions (égalité de fractions, aucun modèle de 5e publié ; chantier `series-5e-fractions`) : les ajouter      |
 | 3 · Translation (`4-translation.json`)            | 5e : « Demi-tour, parallélogramme et angles de 5e » (2 cartes de Cours de 5e en tête, 6 questions)              | aucune carte de Cours de 5e sur le parallélogramme (comme en 3e, chapitre des vecteurs) : en ajouter une en tête quand elle existera            |
+| 4 · Inverse et division (`4-inverse.json`)        | 6e et 5e : « Additionner et soustraire des fractions » (1 carte de Cours de 6e en tête, 5 questions de 5e)      | quand la 5e aura un Cours d'addition de fractions (chantier `series-5e-fractions`) : l'ajouter en tête                                          |
 
 ## Remarques pour les chapitres suivants
 

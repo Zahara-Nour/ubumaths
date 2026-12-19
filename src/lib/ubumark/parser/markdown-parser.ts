@@ -134,6 +134,7 @@ import {
 	parseLabyrintheContent,
 	isLabyrintheBlockStart
 } from './labyrinthe-parser';
+import { findRayerBlocks, parseRayer, parseRayerContent, isRayerBlockStart } from './rayer-parser';
 import {
 	findYohakuBlocks,
 	parseYohaku,
@@ -620,6 +621,7 @@ function parseBlocks(
 	const calculBlocks = findCalculBlocks(lines);
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
+	const rayerBlocks = findRayerBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
 	const tableurBlocks = findTableurBlocks(lines);
 	const echiquierBlocks = findEchiquierBlocks(lines);
@@ -661,6 +663,7 @@ function parseBlocks(
 		{ ranges: calculBlocks, parse: parseCalcul, language: 'calcul' },
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
+		{ ranges: rayerBlocks, parse: parseRayer, language: 'rayer' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
 		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
 		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
@@ -749,6 +752,7 @@ function parseBlocks(
 			...calculBlocks,
 			...robotBlocks,
 			...labyrintheBlocks,
+			...rayerBlocks,
 			...yohakuBlocks,
 			...tableurBlocks,
 			...echiquierBlocks,
@@ -783,6 +787,7 @@ function parseBlocks(
 			...findCalculBlocks(originalLines),
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
+			...findRayerBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
 			...findTableurBlocks(originalLines),
 			...findEchiquierBlocks(originalLines),
@@ -2007,6 +2012,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'labyrinthe'
 	},
 	{
+		is: isRayerBlockStart,
+		find: findRayerBlocks,
+		parse: parseRayer,
+		language: 'rayer'
+	},
+	{
 		is: isYohakuBlockStart,
 		find: findYohakuBlocks,
 		parse: parseYohaku,
@@ -2324,6 +2335,10 @@ function parseContentWithCodeBlocks(
 			// Labyrinthe dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseLabyrintheContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'rayer') {
+			// Grille à rayer dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseRayerContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'python-a-ecrire') {
 			// Programme Python dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
