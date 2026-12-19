@@ -397,9 +397,10 @@ _Vérifié le 2026-12-08._
   (`resolved_at` : résolu, ne sera pas corrigé, doublon ; remis à zéro à la réouverture), **1 an au
   plus après leur envoi** (écart D48, 2026-12-19). Tâche Vercel hebdomadaire
   `/api/cron/bug-reports-retention` (`src/lib/server/bug-reports-retention.ts`) : liste par
-  `list_expired_bug_reports` (serveur seul), capture retirée d'abord, signalement effacé
-  ensuite ; une capture qui résiste garde le signalement, repris la semaine suivante (passage
-  `partial`). Le lien signé de la capture dans l'export d'un rapport vaut 1 jour.
+  `list_expired_bug_reports` (serveur seul), qui rend aussi tous les fichiers du dossier
+  `<auteur>/<rapport>/` (ancienne capture restée, dépôts directs de l'élève) ; fichiers retirés
+  d'abord, signalement effacé ensuite ; un fichier qui résiste garde le signalement, repris la
+  semaine suivante (passage `partial`). Le lien signé de la capture dans l'export d'un rapport vaut 1 jour.
 
 _Vérifié le 2026-12-08._
 

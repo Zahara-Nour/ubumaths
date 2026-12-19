@@ -35,7 +35,7 @@ const handler: RequestHandler = async ({ request }) => {
 		const result = await purgeExpiredBugReports(serviceClient);
 		const status = result.failed === 0 ? 'success' : result.deleted > 0 ? 'partial' : 'failed';
 		if (runId) {
-			await serviceClient.rpc('complete_job_run', {
+			const { error: completeError } = await serviceClient.rpc('complete_job_run', {
 				p_run_id: runId,
 				p_status: status,
 				p_error_message:
@@ -44,16 +44,19 @@ const handler: RequestHandler = async ({ request }) => {
 						: `${result.failed} signalement(s) gardé(s) (capture ou ligne qui résiste), reprise au prochain passage`,
 				p_metadata: { ...result }
 			});
+			// Journal resté « running » : l'admin ne verrait pas le résultat du passage.
+			if (completeError) logger.error('[CRON] Journal de la tâche non fermé :', completeError);
 		}
 		return Response.json({ success: status === 'success', status, ...result });
 	} catch (err) {
 		const message = err instanceof Error ? err.message : 'Erreur inconnue';
 		if (runId) {
-			await serviceClient.rpc('complete_job_run', {
+			const { error: completeError } = await serviceClient.rpc('complete_job_run', {
 				p_run_id: runId,
 				p_status: 'failed',
 				p_error_message: message
 			});
+			if (completeError) logger.error('[CRON] Journal de la tâche non fermé :', completeError);
 		}
 		logger.error('[CRON] Conservation des signalements :', err);
 		throw error(500, 'Purge des signalements expirés impossible');

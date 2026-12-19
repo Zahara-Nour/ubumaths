@@ -335,8 +335,9 @@ d'exception, message trimestriel, effacement des adresses ; `src/lib/server/carn
 [carnet-de-liaison.md](carnet-de-liaison.md#le-passage-quotidien)). `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC, efface les invitations de cours
 particulier finies depuis 30 jours et supprime les comptes orphelins d'une création interrompue ([comptes-classes-ecoles.md](comptes-classes-ecoles.md#admin--cours-particuliers)).
 `/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC, efface les signalements traités depuis
-90 jours ou envoyés il y a plus d'un an, capture d'abord (`src/lib/server/bug-reports-retention.ts`,
-écart D48) ; une capture qui résiste garde le signalement, et le passage est noté `partial`.
+90 jours ou envoyés il y a plus d'un an, tous les fichiers de leur dossier d'abord
+(`src/lib/server/bug-reports-retention.ts`, écart D48) ; un fichier qui résiste garde le
+signalement, et le passage est noté `partial`.
 Les cinq s'authentifient par `Bearer CRON_SECRET` seul
 (`verifyCronAuth`, `src/lib/server/auth/cron.ts`) : Vercel envoie ce jeton à ses crons, et
 l'en-tête `x-vercel-cron`, que n'importe qui peut envoyer, n'ouvre plus rien. Le reste du

@@ -19,6 +19,8 @@ interface Report {
 	id: string;
 	user_id: string;
 	screenshot_path: string | null;
+	/** Fichiers du dossier <auteur>/<rapport>/ (rendus par list_expired_bug_reports). */
+	storage_paths: string[];
 }
 
 // ============================================================================
@@ -49,10 +51,11 @@ function capture(id: string): string {
 	return `${AUTEUR}/${id}/capture.png`;
 }
 
-function addReport(id: string, withScreenshot: boolean): void {
+function addReport(id: string, withScreenshot: boolean, extraFiles: string[] = []): void {
 	const path = withScreenshot ? capture(id) : null;
-	reports.set(id, { id, user_id: AUTEUR, screenshot_path: path });
-	if (path) files.add(path);
+	const folder = [...(path ? [path] : []), ...extraFiles.map((f) => `${AUTEUR}/${id}/${f}`)];
+	reports.set(id, { id, user_id: AUTEUR, screenshot_path: path, storage_paths: folder });
+	for (const f of folder) files.add(f);
 }
 
 /** Client de service simulé : rapports en mémoire, stockage en mémoire. */
@@ -135,6 +138,27 @@ describe('purgeExpiredBugReports', () => {
 		expect(result).toEqual({ listed: 3, deleted: 2, failed: 1 });
 		expect([...reports.keys()]).toEqual([R2]);
 		expect(files.has(capture(R2))).toBe(true);
+	});
+
+	it('tous les fichiers du dossier du signalement partent avant la ligne', async () => {
+		// Capture actuelle et ancienne capture restée (retrait « au mieux » échoué).
+		addReport(R1, true, ['ancienne.png']);
+
+		const result = await purgeExpiredBugReports(fakeClient());
+
+		expect(result).toEqual({ listed: 1, deleted: 1, failed: 0 });
+		expect(files.size).toBe(0);
+		expect(reports.size).toBe(0);
+	});
+
+	it('un fichier du dossier qui résiste garde le signalement', async () => {
+		addReport(R1, true, ['ancienne.png']);
+		resisting.add(`${AUTEUR}/${R1}/ancienne.png`);
+
+		const result = await purgeExpiredBugReports(fakeClient());
+
+		expect(result).toEqual({ listed: 1, deleted: 0, failed: 1 });
+		expect(reports.has(R1)).toBe(true);
 	});
 
 	it('rien d’expiré : rien à faire', async () => {

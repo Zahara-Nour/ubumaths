@@ -1323,8 +1323,10 @@ personne d'autre n'y accède ; le bucket lui-même est créé par `supabase/seed
 Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`.
 Conservation (`20261218235423`, écart D48) : `list_expired_bug_reports(p_limit)` (serveur seul,
 `SECURITY INVOKER`, 1000 lignes au plus) rend les rapports traités depuis plus de 90 jours
-(`resolved_at`) ou créés il y a plus d'un an ; la tâche Vercel hebdomadaire
-`/api/cron/bug-reports-retention` retire leur capture puis efface la ligne (le SQL ne peut pas
+(`resolved_at`) ou créés il y a plus d'un an, avec **tous les fichiers de leur dossier**
+`<auteur>/<rapport>/` du bucket des captures, lus dans `storage.objects` (`storage_paths` :
+ancienne capture restée, dépôts directs de l'élève) ; la tâche Vercel hebdomadaire
+`/api/cron/bug-reports-retention` retire ces fichiers puis efface la ligne (le SQL ne peut pas
 toucher au stockage). `grand_prix_questions.bug_report_id` et `czar_questions.bug_report_id`
 passent à NULL (`ON DELETE SET NULL`) ; aucune autre clé étrangère ne vise `bug_reports`.
 `background_job_runs` : statut `running`, `success`, `partial` (au moins une étape en échec, une

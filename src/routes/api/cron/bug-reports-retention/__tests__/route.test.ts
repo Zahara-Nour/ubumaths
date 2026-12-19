@@ -10,6 +10,11 @@ import { getEnv } from '#lib/server/env.ts';
 vi.mock('#lib/server/env.ts', () => ({ getEnv: vi.fn() }));
 vi.mock('#lib/server/bug-reports-retention.ts', () => ({ purgeExpiredBugReports: vi.fn() }));
 
+const logError = vi.hoisted(() => vi.fn());
+vi.mock('#lib/utils/logger.ts', () => ({
+	createServerLogger: () => ({ error: logError, warn: vi.fn(), info: vi.fn(), debug: vi.fn() })
+}));
+
 const rpc = vi.fn();
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => ({ rpc })
@@ -83,6 +88,23 @@ describe('api/cron/bug-reports-retention', () => {
 		expect(rpc).toHaveBeenCalledWith(
 			'complete_job_run',
 			expect.objectContaining({ p_status: 'failed' })
+		);
+	});
+
+	it('un journal non fermé est consigné, sans changer la réponse', async () => {
+		vi.mocked(purgeExpiredBugReports).mockResolvedValue({ listed: 1, deleted: 1, failed: 0 });
+		rpc.mockImplementation(async (name: string) =>
+			name === 'complete_job_run'
+				? { data: null, error: { message: 'panne du journal' } }
+				: { data: 'run-1', error: null }
+		);
+
+		const response = await GET(autorise());
+
+		expect(await response.json()).toMatchObject({ success: true, status: 'success' });
+		expect(logError).toHaveBeenCalledWith(
+			expect.stringContaining('Journal de la tâche non fermé'),
+			expect.objectContaining({ message: 'panne du journal' })
 		);
 	});
 
