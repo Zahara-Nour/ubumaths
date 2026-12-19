@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-19 : brouillons créés, publiés complétés, migration de rangement écrite._
 
-- **État** : lot écrit sur `feat/series-4e-inverse` : 12 modèles neufs (`scripts/questions/4e-series-inverse/`,
-  générateur [`questions/series-4e-inverse.py`](questions/series-4e-inverse.py)) et erreurs prévues des 10 publiés
-  (lot `inverse-erreurs-4`, [`questions/series-4e-inverse-erreurs.py`](questions/series-4e-inverse-erreurs.py)) ;
-  specs vertes, simulations contre la prod bonnes · **Prochaine action** : PR du lot mergée → worktree
-  `series-4e-inverse-rangement`, puis demander à David `create-questions --publier` (12 brouillons) et
-  `update-published-questions --lot inverse-erreurs-4 --publier`, puis migration de rangement · **En attente de
-  David** : rien avant le merge · **Pièges** : titres « Enchaîner des calculs » et « Diviser » déjà pris au chapitre 1
-  (groupes renommés) · **Worktree / branche** : `ubumaths-wt-series-4e-inverse`, `feat/series-4e-inverse`.
+- **État** : 12 brouillons en prod (C1 `cc4196f2` … A3 `fe9bd8f6`), 10 publiés complétés (vérifié en prod) ; migration
+  `20261219154814_questions_4_series_inverse_rangement_tags.sql` commitée, test vert avec, 4 échecs sans ·
+  **Prochaine action** : `security-auditor` sans finding bloquant → PR de rangement, merge, `db:migrate` (autonome :
+  4 conditions tenues), rangement vérifié en prod, puis relecture des brouillons par David ·
+  **En attente de David** : rien (relecture après le rangement) · **Pièges** : titres « Enchaîner des calculs » et
+  « Diviser » déjà pris au chapitre 1 (groupes renommés) · **Worktree / branche** :
+  `ubumaths-wt-series-4e-inverse-rangement`, `feat/series-4e-inverse-rangement`.
 
 ---
 
@@ -211,3 +210,11 @@ A3.
   coïncidaient remplacées : M1 v1 (« 1 − (−a/b) »), M2 v2 (« numérateur et dénominateur multipliés par n »), M3 v0
   (« renverser f/g »), M3 v1 (« diviser chaque fraction » est juste : remplacé par « renverser a/b » et « additionner
   numérateurs et dénominateurs »). `93998734` v2 (réservoir, hors séries) reste sans erreur prévue.
+- 2026-12-19 : #4294 mergée. Worktree de rangement ouvert ; simulations rejouées : 12 à créer, 10 cibles. Écritures
+  demandées à David.
+- 2026-12-19 : 12 brouillons créés par David (C1 `cc4196f2` … A3 `fe9bd8f6`) ; `update-published-questions --lot
+inverse-erreurs-4 --publier` par David : 10 modifiés, vérifié en prod (19 cases avec erreurs prévues, toujours
+  publiés). Migration `20261219154814_questions_4_series_inverse_rangement_tags.sql` : test vert avec
+  (893), 4 échecs sans.
+- 2026-12-19 : `security-auditor` : aucun finding bloquant (12 ids seuls, aucun objet de sécurité, gardes mesurées en
+  prod, seule migration en attente). PR de rangement ouverte.
