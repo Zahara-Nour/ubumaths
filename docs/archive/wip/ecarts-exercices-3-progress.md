@@ -1,22 +1,19 @@
 ---
 title: Lot d'écarts exercices-3
 date: 2026-12-19
-status: en cours
+status: fini
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, revues faites, PR à ouvrir._
+_Mis à jour le 2026-12-19, lot fini et archivé._
 
-- **État** : L222 (migration `20261219162725`) et L223 (migration `20261219162941`) codés,
-  revus (`code-reviewer`, `security-auditor` : rien de bloquant, deux points corrigés), recherche
-  vue à l'écran. L225 : « Suspendus » (décision de David), à écrire dans `ecarts-lots.md`.
-- **Prochaine action** : PR, CI verte, `pnpm pr:merger` ; puis `db:migrate` depuis le dépôt
-  principal (conditions remplies : accès tranché, tests rouges sans, audit sans bloquant,
-  additives) ; registre (L222, L223 en attente du `deploy:prod`), L225 suspendu.
-- **En attente de David** : rien (puis `deploy:prod`).
-- **Pièges** : la pile de test rejoue une migration MODIFIÉE ; preuve rouge à refaire à la main.
-- **Worktree / branche** : `ubumaths-wt-ecarts-exercices-3` · `fix/ecarts-exercices-3`.
+- **État** : #4302 mergée ; migrations `20261219162725` et `20261219162941` en prod
+  (`db:migrate`, 2026-12-19, seules en attente). L223 clos (tout en base). L222 « en attente de
+  David » jusqu'au `deploy:prod` (code de la recherche). L225 suspendu par David.
+- **Prochaine action** : au `deploy:prod`, barrer L222 au registre.
+- **En attente de David** : `deploy:prod`.
+- **Worktree / branche** : aucun.
 
 ## Journal
 
@@ -60,3 +57,9 @@ _Mis à jour le 2026-12-19, revues faites, PR à ouvrir._
   déclencheur d'élève.
 - Rendu : `pnpm voir …/contenu/exercices?search=equation --compte prof --ordi` : 24 Corvées
   (« Équation… », « Inéquations… »), 0 erreur de console.
+
+### 2026-12-19 : merge et migrations
+
+- #4302 mergée (CI verte). `supabase db push --dry-run` : seules les deux migrations du lot en
+  attente ; `pnpm db:migrate` : appliquées. L223 clos au registre, L222 en attente du
+  `deploy:prod`, L225 dans « Suspendus ».
