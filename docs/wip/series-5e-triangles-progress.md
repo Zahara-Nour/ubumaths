@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : composition validée._
+_Mis à jour le 2026-12-19 : phase 0 du lot validée._
 
-- **État** : composition validée ; phase 0 du lot proposée (2026-12-19) · **Prochaine action** : phase 0 du lot
+- **État** : composition validée ; phase 0 validée (2026-12-19) · **Prochaine action** : écrire le lot
   (33 modèles neufs + erreurs prévues de 6 publiés) · **En attente de David** :
-  validation de la phase 0 du lot · **Pièges** : 6bf0a792 porte `intent: proof` mais va
+  rien · **Pièges** : 6bf0a792 porte `intent: proof` mais va
   en Applications ; la 6e a déjà un chapitre Triangles complet, la 5e n'en reprend qu'une question par idée ·
   **Worktree** : aucun (journal sur `main`).
 
@@ -217,3 +217,7 @@ David) :
 - 4a1e0767, 91c0f9a0, d006d936 (7 variations chacun, une par unité ; réponse b, aire ab/2, donnée a) : b/2 (oubli du
   × 2), b/4 (÷ 2 au lieu de × 2), ab (2 × aire sans ÷ par la donnée, gardée quand a = 1), avec l'unité de la
   variation.
+
+### Réponse de David (2026-12-19)
+
+« oui » : phase 0 validée telle quelle.
