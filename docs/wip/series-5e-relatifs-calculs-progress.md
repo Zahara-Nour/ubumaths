@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : lot écrit et vérifié (21 neufs ; erreurs prévues de 12 publiés), PR du lot ouverte · **Prochaine
-  action** : CI verte → `pnpm pr:merger` ; puis worktree `<sujet>-rangement`, `create-questions --publier` par David,
-  migration de rangement, `update-published-questions --lot relatifs-calculs-erreurs-5 --publier` par David ·
-  **En attente de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `../ubumaths-wt-series-5e-relatifs-calculs`, `feat/series-5e-relatifs-calculs`.
+- **État** : lot mergé (#4281) ; 21 brouillons créés en prod ; migration de rangement écrite et prouvée ·
+  **Prochaine action** : `security-auditor`, PR de rangement, merge, `db:migrate` ; relecture des brouillons dans
+  `/dev/modeles` ; fichier des séries · **En attente de David** : `update-published-questions --lot
+relatifs-calculs-erreurs-5 --publier` (s'il n'est pas déjà passé) · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-calculs-rangement`,
+  `feat/series-5e-relatifs-calculs-rangement`.
 
 ---
 
@@ -245,3 +246,12 @@ v1) : oui ? Recommandation : oui.
   `a + -b` en `a + (-b)`) ; M2 : dernière étape « écrire le résultat avec le signe… » (soustraire et mettre le signe
   pouvaient s'échanger) ; P1 v1 : l'erreur « remontée jusqu'à zéro seulement » ($x$) remplacée par « nouveau solde
   recopié » ($y$), plus vraisemblable.
+
+## Rangement en prod (2026-12-19)
+
+- PR du lot #4281 mergée (2026-12-19, 09:49 UTC). Worktree de rangement `series-5e-relatifs-calculs-rangement`.
+- `create-questions --publier` lancé par David : 21 brouillons créés, ids écrits dans les fichiers (branche de
+  rangement).
+- `migration-rangement.ts --nom 5_series_relatifs_calculs` →
+  `20261219101656_questions_5_series_relatifs_calculs_rangement_tags.sql` + fixture : 21 rangés ; test
+  `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, à l'identique).
