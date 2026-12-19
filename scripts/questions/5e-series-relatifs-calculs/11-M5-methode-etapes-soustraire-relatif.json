@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > différences",
+		"point": "5-020"
+	},
+	"title": "Méthode : les étapes pour soustraire un relatif",
+	"description": "Étapes à ranger pour soustraire un relatif : écrire l'addition de l'opposé, comparer les distances à zéro, calculer ; (−a) − (−b) et x − y (décimaux, y > x)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{a}}) - (-{{b}})$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire la soustraction comme l'addition de l'opposé : $(-{{a}}) + {{b}}$.\n- Comparer les distances à zéro des deux nombres de l'addition.\n- Calculer la somme.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"correction": {
+				"steps": [
+					"Soustraire $-{{b}}$, c'est ajouter ${{b}}$ : $(-{{a}}) - (-{{b}}) = (-{{a}}) + {{b}}$.",
+					"Les deux nombres sont de signes contraires : on compare leurs distances à zéro, puis on calcule.",
+					"$$(-{{a}}) - (-{{b}}) = \\textcolor{{{color:primary.0}}}{ {{eval:b-a}} }$$"
+				]
+			},
+			"hint": "Par quelle opération remplace-t-on une soustraction ?"
+		},
+		{
+			"statement": "Pour calculer ${{x}} - {{y}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire la soustraction comme l'addition de l'opposé : ${{x}} + (-{{y}})$.\n- Comparer les distances à zéro des deux nombres de l'addition.\n- Calculer la somme.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "B>A"],
+			"correction": {
+				"steps": [
+					"Soustraire ${{y}}$, c'est ajouter $-{{y}}$ : ${{x}} - {{y}} = {{x}} + (-{{y}})$.",
+					"Les deux nombres sont de signes contraires : on compare leurs distances à zéro, puis on calcule.",
+					"$${{x}} - {{y}} = \\textcolor{{{color:primary.0}}}{ {{eval:(A-B)/10;d}} }$$"
+				]
+			},
+			"hint": "Par quelle opération remplace-t-on une soustraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "23",
+				"B": "58"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

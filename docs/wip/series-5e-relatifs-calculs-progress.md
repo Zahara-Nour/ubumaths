@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-19._
 
-- **État** : composition validée (2026-12-19) ; phases 0 du lot (21 neufs) et des erreurs prévues (12 repris)
-  proposées · **Prochaine action** : au « oui », worktree `series-5e-relatifs-calculs`, générateurs, specs, simulation
-  · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié ; 0b491d0e v1 tire des
-  écarts négatifs (correction dans le lot) · **Worktree / branche** : aucun.
+- **État** : lot écrit et vérifié (21 neufs ; erreurs prévues de 12 publiés), PR du lot ouverte · **Prochaine
+  action** : CI verte → `pnpm pr:merger` ; puis worktree `<sujet>-rangement`, `create-questions --publier` par David,
+  migration de rangement, `update-published-questions --lot relatifs-calculs-erreurs-5 --publier` par David ·
+  **En attente de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-5e-relatifs-calculs`, `feat/series-5e-relatifs-calculs`.
 
 ---
 
@@ -181,7 +182,7 @@ Ensuite : export, `update-published-questions.ts` en simulation, lancé par Davi
 
 - **0b491d0e** écart de températures : v0 ($-a$, $b$ → $a + b$) : $b - a$ (signe de $-a$ oublié), $-(a + b)$ ; v1
   ($-a$, $-b$ → $a - b$) : $a + b$ (distances ajoutées), $-(a - b)$ ; v2 (décimaux, comme v0). 2 par case.
-  **Défaut relevé** : v1 tire $a$ de 3 à 20 et $b$ de 1 à 19 sans contrainte, donc l'écart attendu $a - b$ est négatif
+  **Défaut relevé (faux : la variation a déjà `conditions: ["b<a"]`)** : v1 tire $a$ de 3 à 20 et $b$ de 1 à 19 sans contrainte, donc l'écart attendu $a - b$ est négatif
   ou nul quand $b \geqslant a$ (lu sur 600 tirages). Correction proposée dans le même lot : $b$ de 1 à $a - 1$.
 - **1b866448** réécrire en addition : v0 $(-a) - (-b)$ → $-a + (-b)$ (signe du nombre soustrait gardé), $a + b$ ; v1
   $a - (-b)$ → $a + (-b)$, $-a + b$ ; v2 $a - b$ → $a + b$, $-a + b$ ; v3 $(-a) - b$ → $-a + b$, $a + (-b)$. 2 par
@@ -207,3 +208,40 @@ Ensuite : export, `update-published-questions.ts` en simulation, lancé par Davi
 
 Les deux phases 0 (21 modèles neufs ; erreurs prévues des 12 modèles repris, avec la correction du tirage de 0b491d0e
 v1) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-19)
+
+« oui » : les deux phases 0 validées telles quelles, avec la correction du tirage de 0b491d0e v1.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs-erreurs.py`, instantané
+  `scripts/questions/5e-series-relatifs-calculs-publies/` → `scripts/questions/5e-series-relatifs-calculs-erreurs/` :
+  12 modèles, **67** erreurs prévues, une spec `incorrect` par erreur ; lot `relatifs-calculs-erreurs-5`.
+- **0b491d0e v1 laissé tel quel** : le « défaut » de la phase 0 n'existe pas, la variation porte déjà
+  `conditions: ["b<a"]` en prod (mon résumé des variations n'affichait pas les conditions ; relu le 2026-12-19).
+- Vérifié : tous les tirages parcourus (1 163 351), gardes `{{if}}` sur 1b866448, 31144f5f, 347eb0d0, 469f1c9d,
+  abc5d417, d5d1f676 (doublon inerte d'une autre erreur de la case) ; `question:specs` 12/12 code 0, plus aucun
+  « aucune erreur prévue » (rejoué par la session) ; seuls `expectedErrors` et les specs ajoutées changent ;
+  simulation `update-published-questions` : 12 cibles, 67 specs rouges sur le contenu actuel, vertes sur le nouveau.
+
+## Lot des modèles : écriture (2026-12-19)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-calculs.py` → `scripts/questions/5e-series-relatifs-calculs/` :
+  **21** modèles, `grades: ['5']`, brouillons, `intent` course/method (rien pour A1 à A5, P1, P2), rangement = nœud du
+  point.
+- Vérifié : 1 413 453 cases parcourues (toutes les saisies, tous les tirages ; A2 v1 par classes de sommes) : aucune
+  erreur égale à la réponse, aucune paire d'erreurs égales, aucune réponse nulle ; `question:specs` 21/21 code 0, specs
+  vertes, aucun « aucune erreur prévue » (rejoué par la session) ; simulation `create-questions` : 21 à créer, 0 déjà
+  en base.
+- Ordres affichés (`ranger-attendus.ts`) : M2, M5 `['2', '0', '1']` (v0, v1) ; M8 `['3', '0', '1', '2']` (v0, v1).
+- A4 : `requiredForm: 'additionOnly'` et `constraints.signs: 'off'`, comme 1b866448 ; specs : résultat calculé et
+  recopie refusés (`bad_form`), `(-4)+…` en tête jugé perfectible (`brackets`).
+- Écarts à la phase 0 : A4 sans `Complète.` (l'énoncé dit la forme exigée : « Écris ce calcul comme une somme de
+  nombres relatifs, sans le calculer. ») ; M3 : piège « les deux plus grands » → « les deux nombres les plus loin de
+  zéro » (en v1, les deux plus grands sont la bonne réponse) ; M4 v1 : piège « enlever les parenthèses » → « le calcul
+  est impossible » (pas de parenthèses dans $a - b$) ; M8 : « ajouter les positifs / les négatifs » pouvaient
+  s'échanger, devenus « regrouper ; calculer chaque groupe » ; C6 v0 écrit `${{a}} + {-}{{b}}$` (le moteur réécrivait
+  `a + -b` en `a + (-b)`) ; M2 : dernière étape « écrire le résultat avec le signe… » (soustraire et mettre le signe
+  pouvaient s'échanger) ; P1 v1 : l'erreur « remontée jusqu'à zéro seulement » ($x$) remplacée par « nouveau solde
+  recopié » ($y$), plus vraisemblable.

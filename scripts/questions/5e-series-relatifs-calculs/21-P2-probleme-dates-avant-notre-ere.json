@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs",
+		"point": "5-024"
+	},
+	"title": "Problème : dates avant notre ère",
+	"description": "Durée entre deux dates avant notre ère (âge d'un philosophe, durée d'un temple) ; erreurs prévues : dates additionnées, durée négative",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un philosophe grec est né en l'an $-{{a}}$ et mort en l'an $-{{b}}$.\n\nIl a vécu $?$ ans.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "300..500"
+				},
+				{
+					"name": "g",
+					"expression": "30..90"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a-g}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux dates : elles sont toutes les deux avant notre ère, il faut les soustraire.",
+							"label": "dates additionnées"
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Ta durée est négative : on enlève la date la plus ancienne de la plus récente, et une durée est positive.",
+							"label": "durée négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une durée, c'est la date de fin moins la date de début.",
+					"$$-{{b}} - (-{{a}}) = -{{b}} + {{a}} = \\textcolor{{{color:primary.0}}}{ {{eval:a-b}} }$$"
+				]
+			},
+			"hint": "Une durée, c'est la date de fin moins la date de… ?"
+		},
+		{
+			"statement": "Un temple a été construit en l'an $-{{a}}$ et détruit en l'an $-{{b}}$.\n\nIl est resté debout $?$ ans.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "200..500"
+				},
+				{
+					"name": "g",
+					"expression": "50..190"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a-g}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux dates : elles sont toutes les deux avant notre ère, il faut les soustraire.",
+							"label": "dates additionnées"
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Ta durée est négative : on enlève la date la plus ancienne de la plus récente, et une durée est positive.",
+							"label": "durée négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une durée, c'est la date de fin moins la date de début.",
+					"$$-{{b}} - (-{{a}}) = -{{b}} + {{a}} = \\textcolor{{{color:primary.0}}}{ {{eval:a-b}} }$$"
+				]
+			},
+			"hint": "Une durée, c'est la date de fin moins la date de… ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 80",
+			"variationIndex": 0,
+			"variables": {
+				"a": "427",
+				"g": "80",
+				"b": "347"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : dates additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "427",
+				"g": "80",
+				"b": "347"
+			},
+			"answers": ["774"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux dates : elles sont toutes les deux avant notre ère, il faut les soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : durée négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "427",
+				"g": "80",
+				"b": "347"
+			},
+			"answers": ["-80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta durée est négative : on enlève la date la plus ancienne de la plus récente, et une durée est positive."
+			}
+		},
+		{
+			"description": "Réponse juste : 130",
+			"variationIndex": 1,
+			"variables": {
+				"a": "480",
+				"g": "130",
+				"b": "350"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : dates additionnées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "480",
+				"g": "130",
+				"b": "350"
+			},
+			"answers": ["830"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux dates : elles sont toutes les deux avant notre ère, il faut les soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : durée négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "480",
+				"g": "130",
+				"b": "350"
+			},
+			"answers": ["-130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta durée est négative : on enlève la date la plus ancienne de la plus récente, et une durée est positive."
+			}
+		}
+	]
+}

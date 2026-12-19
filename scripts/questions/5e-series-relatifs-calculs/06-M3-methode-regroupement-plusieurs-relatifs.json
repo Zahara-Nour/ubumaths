@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-019"
+	},
+	"title": "Méthode : quel regroupement pour additionner plusieurs relatifs ?",
+	"description": "Choix : quel regroupement pour (−a) + b + a + (−c) (les opposés) et a + (−b) + c + (−d) (positifs et négatifs) ; pièges : de gauche à droite, les deux premiers, les deux plus loin de zéro",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{a}}) + {{b}} + {{a}} + (-{{c}})$, que regroupes-tu d'abord ?\n\n```choix\n- $-{{a}}$ et ${{a}}$ : ils sont opposés, leur somme est nulle.\n- Je calcule de gauche à droite, deux nombres à la fois.\n- Les deux premiers nombres, $-{{a}}$ et ${{b}}$.\n- ${{b}}$ et $-{{c}}$, les deux nombres les plus loin de zéro.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["b>a", "c>a", "b!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans une somme, on peut regrouper les nombres comme on veut.",
+					"$-{{a}}$ et ${{a}}$ sont opposés : leur somme est $0$, il ne reste que ${{b}} + (-{{c}})$."
+				]
+			},
+			"hint": "Vois-tu deux nombres dont la somme est facile ?"
+		},
+		{
+			"statement": "Pour calculer ${{a}} + (-{{b}}) + {{c}} + (-{{d}})$, que regroupes-tu ?\n\n```choix\n- Les nombres positifs ensemble, et les nombres négatifs ensemble.\n- Je calcule de gauche à droite, deux nombres à la fois.\n- Les deux premiers nombres, ${{a}}$ et $-{{b}}$.\n- ${{a}}$ et $-{{d}}$, les deux nombres les plus loin de zéro.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["a!=d", "b!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans une somme, on peut regrouper les nombres comme on veut.",
+					"Les positifs ensemble et les négatifs ensemble : chaque groupe s'additionne sans souci de signe, puis il ne reste qu'une somme de deux nombres."
+				]
+			},
+			"hint": "Quels nombres s'additionnent le plus facilement entre eux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les opposés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : de gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux premiers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les plus loin de zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "positifs et négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "2",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : de gauche à droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "2",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux premiers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "2",
+				"d": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les plus loin de zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "2",
+				"d": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

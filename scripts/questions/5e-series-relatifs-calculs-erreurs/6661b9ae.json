@@ -1,0 +1,151 @@
+{
+	"id": "6661b9ae-ece2-4d5c-8bcf-91f6825cf56f",
+	"title": "Compléter une addition à trou",
+	"description": "Nombres entiers à 3 chiffres (sans retenue)",
+	"grades": ["CM2"],
+	"level": 13,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*100 + f*10 + g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(a*100 + b*10 + c) + d*100 + f*10 + g}}",
+							"message": "Tu as additionné les deux nombres : le nombre manquant est ce qu'il faut ajouter au premier pour obtenir le total, on soustrait.",
+							"label": "addition au lieu de soustraction"
+						},
+						{
+							"answer": "{{eval:a*100 + b*10 + c + d*100 + f*10 + g}}",
+							"message": "Tu as recopié le total : le nombre manquant est ce qu'il faut ajouter au premier pour l'obtenir.",
+							"label": "total recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..{{eval:9-a}}"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{eval:9-b}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				},
+				{
+					"name": "g",
+					"expression": "1..{{eval:9-c}}"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*100 + b*10 + c}} + ? = {{eval:a*100 + b*10 + c + d*100 + f*10 + g}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.0}}}{{{eval:a*100 + b*10 + c}}} + ? = {{eval:a*100 + b*10 + c + d*100 + f*10 + g}}$. On cherche le nombre qui, ajouté à $\\textcolor{{{color:primary.0}}}{{{eval:a*100 + b*10 + c}}}$, donne ${{eval:a*100 + b*10 + c + d*100 + f*10 + g}}$. L'addition et la soustraction sont des opérations inverses : on $\\textcolor{{{color:primary.1}}}{\\text{soustrait}}$ $\\textcolor{{{color:primary.0}}}{{{eval:a*100 + b*10 + c}}}$ de ${{eval:a*100 + b*10 + c + d*100 + f*10 + g}}$.",
+					"$$\\begin{align} ? &= {{eval:a*100 + b*10 + c + d*100 + f*10 + g}} \\textcolor{{{color:primary.1}}}{-} \\textcolor{{{color:primary.0}}}{{{eval:a*100 + b*10 + c}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["316"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "2",
+				"d": "3",
+				"f": "1",
+				"g": "6"
+			},
+			"description": "682 + ? = 998 → 316",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["111"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "1",
+				"f": "1",
+				"g": "1"
+			},
+			"description": "bornes basses 111 + ? = 222",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["998"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "2",
+				"d": "3",
+				"f": "1",
+				"g": "6"
+			},
+			"description": "résultat total au lieu du terme",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue (addition au lieu de soustraction) : 1033",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"b": "1",
+				"f": "1",
+				"c": "1",
+				"g": "1"
+			},
+			"answers": ["1033"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux nombres : le nombre manquant est ce qu'il faut ajouter au premier pour obtenir le total, on soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue (total recopié) : 722",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"b": "1",
+				"f": "1",
+				"c": "1",
+				"g": "1"
+			},
+			"answers": ["722"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le total : le nombre manquant est ce qu'il faut ajouter au premier pour l'obtenir."
+			}
+		}
+	]
+}

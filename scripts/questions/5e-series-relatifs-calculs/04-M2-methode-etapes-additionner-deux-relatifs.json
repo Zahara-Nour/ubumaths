@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-018"
+	},
+	"title": "Méthode : les étapes pour additionner deux relatifs",
+	"description": "Étapes à ranger pour additionner deux décimaux de signes contraires : comparer les distances à zéro, soustraire, mettre le signe",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{x}}) + {{y}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Comparer les distances à zéro, ${{x}}$ et ${{y}}$.\n- Soustraire la plus petite distance à zéro de la plus grande.\n- Écrire le résultat : cette différence, avec le signe du nombre le plus loin de zéro.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"correction": {
+				"steps": [
+					"$-{{x}}$ et ${{y}}$ sont de signes contraires : on compare d'abord leurs distances à zéro.",
+					"On soustrait la plus petite de la plus grande, puis on écrit le résultat avec le signe du nombre le plus loin de zéro.",
+					"$$(-{{x}}) + {{y}} = \\textcolor{{{color:primary.0}}}{ {{eval:(B-A)/10;d}} }$$"
+				]
+			},
+			"hint": "Les deux nombres sont de signes contraires : que faut-il savoir avant de calculer ?"
+		},
+		{
+			"statement": "Pour calculer ${{x}} + (-{{y}})$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Comparer les distances à zéro, ${{x}}$ et ${{y}}$.\n- Soustraire la plus petite distance à zéro de la plus grande.\n- Écrire le résultat : cette différence, avec le signe du nombre le plus loin de zéro.\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"correction": {
+				"steps": [
+					"${{x}}$ et $-{{y}}$ sont de signes contraires : on compare d'abord leurs distances à zéro.",
+					"On soustrait la plus petite de la plus grande, puis on écrit le résultat avec le signe du nombre le plus loin de zéro.",
+					"$${{x}} + (-{{y}}) = \\textcolor{{{color:primary.0}}}{ {{eval:(A-B)/10;d}} }$$"
+				]
+			},
+			"hint": "Les deux nombres sont de signes contraires : que faut-il savoir avant de calculer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "26",
+				"B": "81"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

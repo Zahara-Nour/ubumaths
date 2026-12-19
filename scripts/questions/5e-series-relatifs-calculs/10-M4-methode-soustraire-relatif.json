@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > différences",
+		"point": "5-020"
+	},
+	"title": "Méthode : soustraire un relatif, que fait-on d'abord ?",
+	"description": "Choix : la première étape pour (−a) − (−b) et a − b (b > a) : ajouter l'opposé ; pièges : soustraire les distances, changer le signe du premier nombre, enlever les parenthèses, impossible",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $(-{{a}}) - (-{{b}})$, que fais-tu d'abord ?\n\n```choix\n- Je remplace la soustraction de $-{{b}}$ par l'addition de son opposé, ${{b}}$.\n- Je soustrais les distances à zéro : ${{a}} - {{b}}$.\n- Je change le signe du premier nombre.\n- J'enlève les parenthèses sans rien changer : $-{{a}} - {{b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soustraire un nombre, c'est ajouter son opposé.",
+					"$(-{{a}}) - (-{{b}}) = (-{{a}}) + {{b}}$ : on applique ensuite la règle de l'addition."
+				]
+			},
+			"hint": "Par quelle opération remplace-t-on une soustraction ?"
+		},
+		{
+			"statement": "Pour calculer ${{a}} - {{b}}$, que fais-tu d'abord ?\n\n```choix\n- Je remplace la soustraction de ${{b}}$ par l'addition de son opposé, $-{{b}}$.\n- Je soustrais la plus petite distance à zéro de la plus grande : ${{b}} - {{a}}$.\n- Je change le signe du premier nombre.\n- Rien : le calcul est impossible, car ${{b}}$ est plus grand que ${{a}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Soustraire un nombre, c'est ajouter son opposé.",
+					"${{a}} - {{b}} = {{a}} + (-{{b}})$ : on applique ensuite la règle de l'addition."
+				]
+			},
+			"hint": "Par quelle opération remplace-t-on une soustraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter l'opposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : distances soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe du premier changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses enlevées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ajouter l'opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe du premier changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

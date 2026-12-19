@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes algébriques",
+		"point": "5-022"
+	},
+	"title": "Méthode : supprimer les doubles signes",
+	"description": "Choix : l'écriture simplifiée de a − (−b) + (−c) et (−a) + (−b) − (−c) ; pièges : les signes extérieurs gardés, un seul double signe changé, tout en +",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est l'écriture simplifiée de ${{a}} - (-{{b}}) + (-{{c}})$ ?\n\n```choix\n- ${{a}} + {{b}} - {{c}}$\n- ${{a}} - {{b}} + {{c}}$\n- ${{a}} - {{b}} - {{c}}$\n- ${{a}} + {{b}} + {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "b!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $-$ $(-{{b}})$ » devient « $+$ ${{b}}$ », et « $+$ $(-{{c}})$ » devient « $-$ ${{c}}$ ».",
+					"$${{a}} - (-{{b}}) + (-{{c}}) = \\textcolor{{{color:primary.0}}}{ {{a}} + {{b}} - {{c}} }$$"
+				]
+			},
+			"hint": "Que devient « moins un nombre négatif » ? Et « plus un nombre négatif » ?"
+		},
+		{
+			"statement": "Quelle est l'écriture simplifiée de $(-{{a}}) + (-{{b}}) - (-{{c}})$ ?\n\n```choix\n- $-{{a}} - {{b}} + {{c}}$\n- $-{{a}} + {{b}} - {{c}}$\n- $-{{a}} - {{b}} - {{c}}$\n- $-{{a}} + {{b}} + {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "b!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En tête, $(-{{a}})$ s'écrit $-{{a}}$.",
+					"« $+$ $(-{{b}})$ » devient « $-$ ${{b}}$ », et « $-$ $(-{{c}})$ » devient « $+$ ${{c}}$ ».",
+					"$$(-{{a}}) + (-{{b}}) - (-{{c}}) = \\textcolor{{{color:primary.0}}}{ -{{a}} - {{b}} + {{c}} }$$"
+				]
+			},
+			"hint": "Que devient « moins un nombre négatif » ? Et « plus un nombre négatif » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a + b − c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signes gardés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout en +",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−a − b + c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signes gardés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout en +",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

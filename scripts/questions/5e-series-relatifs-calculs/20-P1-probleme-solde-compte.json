@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs",
+		"point": "5-024"
+	},
+	"title": "Problème : le solde d'un compte",
+	"description": "Solde d'un compte : solde négatif, dépense puis dépôt ; augmentation d'un solde négatif à un solde positif ; erreurs prévues : signe oublié, dépense ajoutée, dépôt retiré, distances soustraites",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le solde du compte de Léa est de $-{{x}}~\\unit{€}$. Elle paie un achat de ${{y}}~\\unit{€}$, puis dépose ${{z}}~\\unit{€}$.\n\nLe nouveau solde est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "10..90"
+				},
+				{
+					"name": "y",
+					"expression": "5..50"
+				},
+				{
+					"name": "z",
+					"expression": "20..150"
+				}
+			],
+			"conditions": ["x!=y", "z!=x+y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:z-x-y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x-y+z}}",
+							"message": "Tu as oublié que le solde de départ est négatif.",
+							"label": "signe du solde oublié"
+						},
+						{
+							"answer": "{{eval:y+z-x}}",
+							"message": "Une dépense fait baisser le solde : il faut la soustraire.",
+							"label": "dépense ajoutée"
+						},
+						{
+							"answer": "{{eval:-x-y-z}}",
+							"message": "Un dépôt fait monter le solde : il faut l'ajouter.",
+							"label": "dépôt retiré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une dépense fait baisser le solde, un dépôt le fait monter.",
+					"$$-{{x}} - {{y}} + {{z}} = (-{{x}}) + (-{{y}}) + {{z}} = \\textcolor{{{color:primary.0}}}{ {{eval:z-x-y}} }$$"
+				]
+			},
+			"hint": "Une dépense fait-elle monter ou baisser le solde ? Et un dépôt ?"
+		},
+		{
+			"statement": "Le solde du compte de Hugo passe de $-{{x}}~\\unit{€}$ à ${{y}}~\\unit{€}$.\n\nIl a augmenté de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "10..90"
+				},
+				{
+					"name": "y",
+					"expression": "10..90"
+				}
+			],
+			"conditions": ["x!=y", "y!=2*x"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x+y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y-x}}",
+							"message": "Tu as soustrait les distances à zéro : le solde remonte d'abord jusqu'à zéro, puis continue au-delà.",
+							"label": "distances soustraites"
+						},
+						{
+							"answer": "{{y}}",
+							"message": "Tu as donné le nouveau solde : l'augmentation compte aussi la remontée depuis le solde négatif jusqu'à zéro.",
+							"label": "nouveau solde recopié"
+						},
+						{
+							"answer": "{{eval:-x-y}}",
+							"message": "Le solde a augmenté : l'augmentation est un nombre positif.",
+							"label": "augmentation négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'augmentation, c'est le nouveau solde moins l'ancien.",
+					"$${{y}} - (-{{x}}) = {{y}} + {{x}} = \\textcolor{{{color:primary.0}}}{ {{eval:x+y}} }$$"
+				]
+			},
+			"hint": "De combien remonte-t-il pour revenir à zéro ? Et ensuite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 27",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "18",
+				"z": "80"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe du solde oublié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "18",
+				"z": "80"
+			},
+			"answers": ["97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié que le solde de départ est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : dépense ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "18",
+				"z": "80"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dépense fait baisser le solde : il faut la soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : dépôt retiré",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35",
+				"y": "18",
+				"z": "80"
+			},
+			"answers": ["-133"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dépôt fait monter le solde : il faut l'ajouter."
+			}
+		},
+		{
+			"description": "Réponse juste : 65",
+			"variationIndex": 1,
+			"variables": {
+				"x": "25",
+				"y": "40"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : distances soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"x": "25",
+				"y": "40"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les distances à zéro : le solde remonte d'abord jusqu'à zéro, puis continue au-delà."
+			}
+		},
+		{
+			"description": "Erreur prévue : nouveau solde recopié",
+			"variationIndex": 1,
+			"variables": {
+				"x": "25",
+				"y": "40"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nouveau solde : l'augmentation compte aussi la remontée depuis le solde négatif jusqu'à zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : augmentation négative",
+			"variationIndex": 1,
+			"variables": {
+				"x": "25",
+				"y": "40"
+			},
+			"answers": ["-65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le solde a augmenté : l'augmentation est un nombre positif."
+			}
+		}
+	]
+}

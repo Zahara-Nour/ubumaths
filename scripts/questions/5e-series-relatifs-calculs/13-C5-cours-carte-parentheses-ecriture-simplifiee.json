@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes algébriques",
+		"point": "5-021"
+	},
+	"title": "Cours : parenthèses et écriture simplifiée",
+	"description": "Carte de cours : parenthèses quand deux signes se suivent ; pas en tête ; 5 + (−3) = 5 − 3 et 5 − (−3) = 5 + 3 ; 5 − 3 + 2 se lit 5 + (−3) + 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand les parenthèses autour d'un nombre négatif sont-elles indispensables ? Comment simplifier $5 - (-3)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux signes ne se suivent jamais : on met le nombre négatif **entre parenthèses**, $5 + (-3)$.",
+					"**En tête** d'un calcul, pas besoin de parenthèses : $(-3) + 5$ s'écrit $-3 + 5$.",
+					"**Écriture simplifiée** : $5 + (-3) = 5 - 3$ et $5 - (-3) = 5 + 3$.",
+					"Dans l'autre sens, $5 - 3 + 2$ se lit comme la somme $5 + (-3) + 2$ : chaque nombre garde le signe écrit devant lui."
+				]
+			},
+			"hint": "Deux signes peuvent-ils se suivre ?"
+		}
+	],
+	"testSpecs": []
+}

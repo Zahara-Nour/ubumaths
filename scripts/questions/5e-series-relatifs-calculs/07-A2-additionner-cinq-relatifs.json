@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-019"
+	},
+	"title": "Additionner cinq relatifs en regroupant",
+	"description": "Calculer une somme de cinq relatifs : entiers dont deux opposés ; décimaux à une décimale ; erreurs prévues : signes perdus, opposé de la réponse, positifs seulement",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{b}} + (-{{a}}) + {{c}} + {{a}} + (-{{d}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "a!=d", "b!=c", "b!=d", "c!=d", "b+c!=d", "d!=a+2*b+2*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+c-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a+b+c+d}}",
+							"message": "Tu as perdu les signes : tu as additionné toutes les distances à zéro, alors que certains nombres sont négatifs.",
+							"label": "signes perdus"
+						},
+						{
+							"answer": "{{eval:d-b-c}}",
+							"message": "Tu t'es trompé de signe : compare la somme des positifs à celle des négatifs.",
+							"label": "opposé de la réponse"
+						},
+						{
+							"answer": "{{eval:a+b+c}}",
+							"message": "Tu n'as gardé que les nombres positifs : il faut aussi ajouter les nombres négatifs.",
+							"label": "positifs seulement"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut regrouper les nombres comme on veut : $-{{a}}$ et ${{a}}$ sont opposés, leur somme est $0$.",
+					"Il reste ${{b}} + {{c}} + (-{{d}}) = {{eval:b+c}} + (-{{d}})$.",
+					"$${{b}} + (-{{a}}) + {{c}} + {{a}} + (-{{d}}) = \\textcolor{{{color:primary.0}}}{ {{eval:b+c-d}} }$$"
+				]
+			},
+			"hint": "Vois-tu deux nombres opposés ?"
+		},
+		{
+			"statement": "$$(-{{x}}) + {{y}} + (-{{z}}) + {{u}} + (-{{v}}) = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				},
+				{
+					"name": "C",
+					"expression": "11..99"
+				},
+				{
+					"name": "z",
+					"expression": "eval:C/10;d"
+				},
+				{
+					"name": "D",
+					"expression": "11..99"
+				},
+				{
+					"name": "u",
+					"expression": "eval:D/10;d"
+				},
+				{
+					"name": "G",
+					"expression": "11..99"
+				},
+				{
+					"name": "v",
+					"expression": "eval:G/10;d"
+				}
+			],
+			"conditions": [
+				"mod(A,10)!=0",
+				"mod(B,10)!=0",
+				"mod(C,10)!=0",
+				"mod(D,10)!=0",
+				"mod(G,10)!=0",
+				"A+C+G!=B+D",
+				"A+C+G!=2*(B+D)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(B+D-A-C-G)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(A+B+C+D+G)/10;d}}",
+							"message": "Tu as perdu les signes : tu as additionné toutes les distances à zéro, alors que certains nombres sont négatifs.",
+							"label": "signes perdus"
+						},
+						{
+							"answer": "{{eval:(A+C+G-B-D)/10;d}}",
+							"message": "Tu t'es trompé de signe : compare la somme des positifs à celle des négatifs.",
+							"label": "opposé de la réponse"
+						},
+						{
+							"answer": "{{eval:(B+D)/10;d}}",
+							"message": "Tu n'as gardé que les nombres positifs : il faut aussi ajouter les nombres négatifs.",
+							"label": "positifs seulement"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe les positifs, puis les négatifs.",
+					"Positifs : ${{y}} + {{u}} = {{eval:(B+D)/10;d}}$. Négatifs : $(-{{x}}) + (-{{z}}) + (-{{v}}) = -{{eval:(A+C+G)/10;d}}$.",
+					"$${{eval:(B+D)/10;d}} + (-{{eval:(A+C+G)/10;d}}) = \\textcolor{{{color:primary.0}}}{ {{eval:(B+D-A-C-G)/10;d}} }$$"
+				]
+			},
+			"hint": "Regroupe les nombres positifs d'un côté, les nombres négatifs de l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "3",
+				"d": "12"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signes perdus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "3",
+				"d": "12"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu les signes : tu as additionné toutes les distances à zéro, alors que certains nombres sont négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de la réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "3",
+				"d": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : compare la somme des positifs à celle des négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : positifs seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "3",
+				"d": "12"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que les nombres positifs : il faut aussi ajouter les nombres négatifs."
+			}
+		},
+		{
+			"description": "Réponse juste : -0,3",
+			"variationIndex": 1,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"C": "24",
+				"D": "61",
+				"G": "17"
+			},
+			"answers": ["-0,3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signes perdus",
+			"variationIndex": 1,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"C": "24",
+				"D": "61",
+				"G": "17"
+			},
+			"answers": ["14,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as perdu les signes : tu as additionné toutes les distances à zéro, alors que certains nombres sont négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de la réponse",
+			"variationIndex": 1,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"C": "24",
+				"D": "61",
+				"G": "17"
+			},
+			"answers": ["0,3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : compare la somme des positifs à celle des négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : positifs seulement",
+			"variationIndex": 1,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"C": "24",
+				"D": "61",
+				"G": "17"
+			},
+			"answers": ["7,3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que les nombres positifs : il faut aussi ajouter les nombres négatifs."
+			}
+		}
+	]
+}

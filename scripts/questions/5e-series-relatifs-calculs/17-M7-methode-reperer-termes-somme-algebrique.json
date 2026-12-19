@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes algébriques",
+		"point": "5-023"
+	},
+	"title": "Méthode : repérer les termes d'une somme algébrique",
+	"description": "Choix : les termes de a − b + c − d et −a + b − c − d ; pièges : sans signes, signes changés, impossible sans parenthèses",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans ${{a}} - {{b}} + {{c}} - {{d}}$, les termes sont :\n\n```choix\n- ${{a}}$, $-{{b}}$, ${{c}}$ et $-{{d}}$\n- ${{a}}$, ${{b}}$, ${{c}}$ et ${{d}}$\n- ${{a}}$, $-{{b}}$, $-{{c}}$ et $-{{d}}$\n- On ne peut pas le dire sans parenthèses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "b!=c", "c!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui.",
+					"${{a}} - {{b}} + {{c}} - {{d}} = {{a}} + (-{{b}}) + {{c}} + (-{{d}})$."
+				]
+			},
+			"hint": "Quel signe est écrit devant chaque nombre ?"
+		},
+		{
+			"statement": "Dans $-{{a}} + {{b}} - {{c}} - {{d}}$, les termes sont :\n\n```choix\n- $-{{a}}$, ${{b}}$, $-{{c}}$ et $-{{d}}$\n- ${{a}}$, ${{b}}$, ${{c}}$ et ${{d}}$\n- $-{{a}}$, $-{{b}}$, $-{{c}}$ et $-{{d}}$\n- On ne peut pas le dire sans parenthèses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b", "b!=c", "c!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque nombre garde le signe écrit devant lui.",
+					"$-{{a}} + {{b}} - {{c}} - {{d}} = (-{{a}}) + {{b}} + (-{{c}}) + (-{{d}})$."
+				]
+			},
+			"hint": "Quel signe est écrit devant chaque nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a, −b, c, −d",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signes changés après le premier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−a, b, −c, −d",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > sommes",
+		"point": "5-018"
+	},
+	"title": "Additionner deux décimaux relatifs",
+	"description": "Calculer (−x) + y, x + (−y) (deux décimales), (−x) + (−y) ; erreurs prévues : distances ajoutées ou soustraites, signe du mauvais nombre, signe oublié",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$(-{{x}}) + {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(B-A)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(A+B)/10;d}}",
+							"message": "Tu as additionné les distances à zéro : les deux nombres sont de signes contraires, il faut les soustraire.",
+							"label": "distances ajoutées"
+						},
+						{
+							"answer": "{{eval:(A-B)/10;d}}",
+							"message": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro.",
+							"label": "signe du mauvais nombre"
+						},
+						{
+							"answer": "{{eval:(A+B)/10;d}}",
+							"message": "Tu as oublié le signe moins : un des deux nombres est négatif, il faut soustraire les distances à zéro.",
+							"label": "signe oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres de signes contraires : on soustrait leurs distances à zéro et on prend le signe de celui qui est le plus loin de zéro.",
+					"$$(-{{x}}) + {{y}} = \\textcolor{{{color:primary.0}}}{ {{eval:(B-A)/10;d}} }$$"
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ? Lequel est le plus loin de zéro ?"
+		},
+		{
+			"statement": "$${{x}} + (-{{y}}) = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "101..999"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/100;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(A-10*B)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(A+10*B)/100;d}}",
+							"message": "Tu as additionné les distances à zéro : les deux nombres sont de signes contraires, il faut les soustraire.",
+							"label": "distances ajoutées"
+						},
+						{
+							"answer": "{{eval:(10*B-A)/100;d}}",
+							"message": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro.",
+							"label": "signe du mauvais nombre"
+						},
+						{
+							"answer": "{{eval:(A+10*B)/100;d}}",
+							"message": "Tu as oublié le signe moins : un des deux nombres est négatif, il faut soustraire les distances à zéro.",
+							"label": "signe oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres de signes contraires : on soustrait leurs distances à zéro et on prend le signe de celui qui est le plus loin de zéro.",
+					"$${{x}} + (-{{y}}) = \\textcolor{{{color:primary.0}}}{ {{eval:(A-10*B)/100;d}} }$$"
+				]
+			},
+			"hint": "Les deux nombres ont-ils le même signe ? Lequel est le plus loin de zéro ?"
+		},
+		{
+			"statement": "$$(-{{x}}) + (-{{y}}) = ?$$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:A/10;d"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:B/10;d"
+				}
+			],
+			"conditions": ["mod(A,10)!=0", "mod(B,10)!=0", "A!=B"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(A+B)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(A+B)/10;d}}",
+							"message": "Tu t'es trompé de signe : les deux nombres sont négatifs, la somme aussi.",
+							"label": "signe oublié"
+						},
+						{
+							"answer": "{{eval:-abs(A-B)/10;d}}",
+							"message": "Les deux nombres sont négatifs : il faut additionner leurs distances à zéro.",
+							"label": "distances soustraites"
+						},
+						{
+							"answer": "{{eval:abs(A-B)/10;d}}",
+							"message": "Les deux nombres sont négatifs : il faut additionner leurs distances à zéro.",
+							"label": "distances soustraites, sans signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres de même signe : on ajoute leurs distances à zéro et on garde ce signe.",
+					"$$(-{{x}}) + (-{{y}}) = \\textcolor{{{color:primary.0}}}{ {{eval:-(A+B)/10;d}} }$$"
+				]
+			},
+			"hint": "Les deux nombres ont le même signe : que fais-tu de leurs distances à zéro ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -5,1",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["-5,1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : distances ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["-9,7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : les deux nombres sont de signes contraires, il faut les soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe du mauvais nombre",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["5,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "74",
+				"B": "23"
+			},
+			"answers": ["9,7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : un des deux nombres est négatif, il faut soustraire les distances à zéro."
+			}
+		},
+		{
+			"description": "Réponse juste : -1,73",
+			"variationIndex": 1,
+			"variables": {
+				"A": "347",
+				"B": "52"
+			},
+			"answers": ["-1,73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : distances ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"A": "347",
+				"B": "52"
+			},
+			"answers": ["-8,67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : les deux nombres sont de signes contraires, il faut les soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe du mauvais nombre",
+			"variationIndex": 1,
+			"variables": {
+				"A": "347",
+				"B": "52"
+			},
+			"answers": ["1,73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "347",
+				"B": "52"
+			},
+			"answers": ["8,67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : un des deux nombres est négatif, il faut soustraire les distances à zéro."
+			}
+		},
+		{
+			"description": "Réponse juste : -8,2",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["-8,2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["8,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : les deux nombres sont négatifs, la somme aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : distances soustraites",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["-0,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont négatifs : il faut additionner leurs distances à zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : distances soustraites, sans signe",
+			"variationIndex": 2,
+			"variables": {
+				"A": "37",
+				"B": "45"
+			},
+			"answers": ["0,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont négatifs : il faut additionner leurs distances à zéro."
+			}
+		}
+	]
+}

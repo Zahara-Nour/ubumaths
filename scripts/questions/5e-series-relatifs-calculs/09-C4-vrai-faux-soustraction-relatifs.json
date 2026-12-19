@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : calculs > différences",
+		"point": "5-020"
+	},
+	"title": "Cours : vrai ou faux sur la soustraction des relatifs",
+	"description": "Vrai ou faux : soustraire −a, c'est ajouter a ; b − (−a) = b − a (faux) ; a − b = b − a (faux) ; (−a) − b négatif",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soustraire $-{{a}}$, c'est ajouter ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Soustraire un nombre, c'est ajouter son opposé.",
+					"L'opposé de $-{{a}}$ est ${{a}}$."
+				]
+			},
+			"hint": "Quel est l'opposé de $-{{a}}$ ?"
+		},
+		{
+			"statement": "${{b}} - (-{{a}}) = {{b}} - {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Soustraire $-{{a}}$, c'est ajouter son opposé ${{a}}$.",
+					"${{b}} - (-{{a}}) = {{b}} + {{a}} = {{eval:b+a}}$, alors que ${{b}} - {{a}} = {{eval:b-a}}$."
+				]
+			},
+			"hint": "Par quoi remplace-t-on « soustraire $-{{a}}$ » ?"
+		},
+		{
+			"statement": "${{a}} - {{b}} = {{b}} - {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}} - {{b}} = {{eval:a-b}}$ et ${{b}} - {{a}} = {{eval:b-a}}$ : ce sont deux nombres opposés.",
+					"On ne peut pas échanger les deux nombres d'une soustraction."
+				]
+			},
+			"hint": "Calcule les deux membres."
+		},
+		{
+			"statement": "$(-{{a}}) - {{b}}$ est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Soustraire ${{b}}$, c'est ajouter $-{{b}}$ : $(-{{a}}) - {{b}} = (-{{a}}) + (-{{b}})$.",
+					"La somme de deux nombres négatifs est négative : $-{{eval:a+b}}$."
+				]
+			},
+			"hint": "Écris la soustraction comme une addition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

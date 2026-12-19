@@ -50,7 +50,7 @@
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
- *          fractions-erreurs-4, symetrie-erreurs-5
+ *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1397,6 +1397,21 @@ const RELATIFS_ERREURS_5: readonly string[] = [
 	'f7f22023-19cd-4745-aa96-8a3c930cde0f' // 5 « Une soustraction enfin possible »
 ];
 
+const RELATIFS_CALCULS_ERREURS_5: readonly string[] = [
+	'0b491d0e-3063-426f-91aa-847b71fa9057', // 5 « Calculer un écart »
+	'1b866448-717d-44a8-8a6e-648c4ec55a48', // 5 « Transformer une soustraction en addition »
+	'26cfe6ef-55b4-4284-a431-495e0f18cf30', // 5 « Enlever un nombre positif à un nombre positif en dépassant $0$ »
+	'31144f5f-04e1-40d3-8972-871527d5669c', // 5 « Ajouter deux nombres négatifs »
+	'347eb0d0-4607-4fdb-8f0f-2ecc42ff40b8', // 5 « Calculer une somme ou une différence »
+	'3c0464a3-4904-4e0d-b1a8-60e50e3e1f82', // 5 « Ajouter un nombre positif à un nombre négatif en dépassant $0$ »
+	'469f1c9d-9f38-43e7-8464-ab4af7dfb682', // 5 « Variation de température ou d'altitude »
+	'5b53b1be-f9e7-4fc1-bbeb-be84e180a4fd', // 5 « Calculer une somme ou une différence »
+	'6661b9ae-ece2-4d5c-8bcf-91f6825cf56f', // CM2 « Compléter une addition à trou »
+	'abc5d417-7638-4048-b710-0394c4ccc42c', // 5 « Calculer une somme algébrique »
+	'b896b6ce-9cf0-430a-87ef-b242204cbc3b', // 5 « Ajouter $2$ nombres opposés »
+	'd5d1f676-561b-4cc1-acf6-8e0de532089b' // 5 « Additionner plusieurs nombres relatifs »
+];
+
 const SYMETRIE_ERREURS_5: readonly string[] = [
 	'a69eb7f7-599b-4962-9751-5be7b8cd850d', // 5 « Angles et droites parallèles »
 	'b05fcd29-73ce-4b7f-8223-109ce7fd48a2', // 5 « Propriétés de la symétrie centrale »
@@ -1697,6 +1712,10 @@ const LOTS: Record<string, Lot> = {
 	'relatifs-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-relatifs-erreurs',
 		cibles: RELATIFS_ERREURS_5
+	},
+	'relatifs-calculs-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-relatifs-calculs-erreurs',
+		cibles: RELATIFS_CALCULS_ERREURS_5
 	},
 	'symetrie-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-symetrie-erreurs',
