@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, PR des lots 4a + 4b (fractions en solo) ouverte._
+_Mis à jour le 2026-12-19, après #4315 (lots 4a + 4b, fractions en solo, mergés)._
 
-- **État** : lots 1 à 3c mergés. Lot 4 (fractions, D27 à D29) : 4a logique et 4b solo faits, en une PR sur `feat/qui-est-ce-fractions`. Rien en prod avant un `deploy:prod` de David.
-- **Prochaine action** : PR mergée → lot 4c, le duel avec le pack (migration additive `pack`, API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix). Écrire d'abord la question d'accès (aucun accès nouveau) et les tests d'intégration.
+- **État** : lots 1 à 3c mergés. Lot 4 (fractions, D27 à D29) : 4a logique et 4b solo mergés (#4315). Rien en prod avant un `deploy:prod` de David.
+- **Prochaine action** : lot 4c, le duel avec le pack (migration additive `pack`, API et Zod par pack, `DuelBoard` et « Défier un camarade » avec le choix). Écrire d'abord la question d'accès (aucun accès nouveau) et les tests d'intégration.
 - **En attente de David** : rien. « Partager » sur vrai téléphone est dans `verifications-manuelles.md`. Écarts au registre : V332, T51.
 - **Pièges** :
   - pack 2-99 : carte = valeur ; fractions : carte = rang dans `FRACTION_CARDS` (0 à 161) — la garde `min(2).max(99)` du duel devra suivre le pack ;
@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-19, PR des lots 4a + 4b (fractions en solo) ouverte._
   - la trappe part en file, un envoi à la fois ;
   - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours ;
   - un `render` sans `await` est bloqué par le hook avant envoi.
-- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-fractions`, `feat/qui-est-ce-fractions`.
+- **Worktree / branche** : aucun (retirés au merge de #4315) ; 4c sur un worktree neuf.
 
 ## Ce qu'on reprend de l'ancienne branche
 
