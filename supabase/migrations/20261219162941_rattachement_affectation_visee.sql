@@ -6,7 +6,7 @@
 -- (publique surtout, comptée par `assignment_id` dans `get_assignment_completion_stats`).
 -- Décision de David (2026-12-19) : la base refuse une affectation d'un autre exercice, ou qui
 -- ne vise pas l'élève (lui, une de ses classes, ou publique). Contrôle seulement quand le
--- rattachement CHANGE : une affectation désactivée plus tard ne bloque pas les vues suivantes.
+-- rattachement, l'exercice ou l'élève de la ligne CHANGE : une affectation désactivée plus tard ne bloque pas les vues suivantes.
 --
 -- Question d'accès (miroir) : personne ne lit rien de nouveau ; un élève ne pourra plus ÉCRIRE
 -- un rattachement à une affectation qui ne le vise pas. L'appli n'en écrit jamais (le serveur
@@ -32,7 +32,12 @@ begin
 	if new.assignment_id is null then
 		return new;
 	end if;
-	if tg_op = 'UPDATE' and new.assignment_id is not distinct from old.assignment_id then
+	-- La ligne garde le même rattachement, le même exercice et le même élève : rien à revoir.
+	-- (Changer l'exercice seul en gardant l'affectation est contrôlé aussi, audit de L223.)
+	if tg_op = 'UPDATE'
+		and new.assignment_id is not distinct from old.assignment_id
+		and new.exercise_id is not distinct from old.exercise_id
+		and new.student_id is not distinct from old.student_id then
 		return new;
 	end if;
 
@@ -64,6 +69,6 @@ comment on function public.check_completion_assignment_targets_student() is
 
 drop trigger if exists exercise_completions_assignment_targets_student on public.exercise_completions;
 create trigger exercise_completions_assignment_targets_student
-	before insert or update of assignment_id on public.exercise_completions
+	before insert or update of assignment_id, exercise_id, student_id on public.exercise_completions
 	for each row
 	execute function public.check_completion_assignment_targets_student();

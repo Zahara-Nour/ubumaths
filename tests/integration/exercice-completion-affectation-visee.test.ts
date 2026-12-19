@@ -254,6 +254,25 @@ describe('L223 — refusé : une affectation qui ne vise pas Léa', () => {
 	});
 });
 
+describe('L223 — refusé : changer d’exercice en gardant l’affectation', () => {
+	it('sa ligne passe sur un exercice public, l’affectation de l’autre exercice reste', async () => {
+		const exerciceId = await nouvelExercice();
+		const deClasse = await donnerALaClasse(exerciceId);
+		const exercicePublic = await nouvelExercice();
+		await sql('update public.exercises set is_public = true where id = $1', [exercicePublic]);
+		await completeExerciseForStudent(lea, exerciceId, leaId);
+		expect(await rattachement(exerciceId)).toBe(deClasse);
+
+		const { error } = await lea
+			.from('exercise_completions')
+			.update({ exercise_id: exercicePublic })
+			.eq('exercise_id', exerciceId)
+			.eq('student_id', leaId)
+			.select();
+		expect(error).not.toBeNull();
+	});
+});
+
 describe('L223 — accepté : une affectation qui vise Léa', () => {
 	it('la sienne, celle de sa classe, une publique', async () => {
 		const exerciceId = await nouvelExercice();
