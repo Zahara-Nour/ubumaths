@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, découpage et composition proposés._
+_Mis à jour le 2026-12-19, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : à la réponse
-  de David, phase 0 du lot (17 modèles neufs) · **En attente de David** : validations 1 et 2 et les questions 2 à 4
-  ci-dessous · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée (« je valide ») ; phase 0 du lot proposée · **Prochaine action** : à la réponse de
+  David, worktree `ubumaths-wt-series-5e-multiples`, générateur du lot · **En attente de David** : validation 3
+  (phase 0) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -63,3 +63,88 @@ Chaque groupe a un nom de groupe. Empruntés dans le bloc : 7048083d v2 (6e), 9c
 3. Nombres premiers, crible (prolongement historique et culturel du BO) : une série « Pour aller plus loin » ?
    Recommandation : non (ce n'est pas un approfondissement ; même choix que Brahmagupta au ch. 4).
 4. Partie 2 sans Problèmes ? Recommandation : oui (un contexte n'ajoute rien au critère).
+
+### Réponse de David (2026-12-19)
+
+« je valide », en réponse au message qui reprenait la composition et les quatre recommandations : composition
+validée ; **2. oui** (`niveauxPreparation: ["6", "CM2", "CM1"]`, `niveauxAcceptes: ["6", "CM2"]`) ; **3. non** (pas
+de « Pour aller plus loin ») ; **4. oui** (partie 2 sans Problèmes).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-19)
+
+17 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (vérifié en
+prod : 5-009 sur « multiples et diviseurs » ; 5-010, 5-119 sur « critères de divisibilité »). Formes : **Cours** = 2
+cartes (`courseCard`, chacune un modèle à part) et 2 vrai/faux ; **Méthodes** = choix **simple**, sans calcul, ou
+étapes à ranger ; Applications et Problèmes à saisie, sauf A5 (choix multiple). Chaque variation a un coup de pouce.
+Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
+`exerciseInstruction` (`Complète.`), `$$…$$` seule ou en fin de phrase. Entiers seulement ; aucune variable `e` ni `i`.
+Titres grepés en prod le 2026-12-19 : « Cours : vrai ou faux sur les multiples et les diviseurs » est pris (2de), d'où
+le titre de C2 ; les autres sont libres. Erreurs prévues : trois par case à saisie, parcourues par script sur tous les
+tirages (aucune égale à la réponse ni à une autre de la case ; sinon garde `{{if}}`). Les choix n'en reçoivent pas :
+le piège de chaque option va dans la correction. Question d'accès : personne ne lit rien de neuf (brouillons, visibles
+des seuls admin et prof).
+
+**A. Multiple, diviseur, divisible** (« multiples et diviseurs », 5-009)
+
+1. C1 « Cours : multiple, diviseur, divisible », carte : si $a = b \times k$ (entiers), a est un multiple de b, b est
+   un diviseur de a, b divise a, a est divisible par b ; c'est aussi « le reste de la division euclidienne de a par b
+   est 0 » ; $42 = 6 \times 7$ ; 0 est multiple de tout nombre, 1 divise tout nombre.
+2. C2 « Cours : vrai ou faux, multiple de ou diviseur de ? », 5 var. : « dire que 7 divise 35, c'est dire que 35 est
+   divisible par 7 » (vrai) ; « 6 est un multiple de 18 » (faux, nombres tirés) ; « 0 est un multiple de 5 » (vrai) ;
+   « tout entier a pour diviseurs 1 et lui-même » (vrai) ; « le reste de la division de N par d est r ≠ 0, donc d
+   divise N » (faux, nombres tirés).
+3. M1 « Méthode : savoir si un nombre en divise un autre », choix simple, 3 var. (N dans les tables ; N à trois
+   chiffres ; d à deux chiffres) : chercher k tel que d × k = N, ou poser la division euclidienne et regarder si le
+   reste est 0 ; pièges : N se termine-t-il par d, diviser d par N, N est-il pair.
+4. M2 « Méthode : prouver qu'un nombre n'est pas un multiple », choix simple, 2 var. : l'encadrer entre deux
+   multiples consécutifs ($7 \times 8 = 56 < 60 < 63 = 7 \times 9$), ou un reste non nul ; pièges : « pas dans la
+   table jusqu'à 10 » (N > 10d), « N est pair », « N ne se termine pas par d ».
+5. A1 « Écrire un multiple comme un produit », `Complète.`, $$N = d \times ?$$, 2 var. : N ≤ 100 (tables) ; N à
+   trois chiffres, d de 11 à 25. Erreurs prévues : k − 1, k + 1 (multiple voisin), N − d (d ≥ 3, vérifié par
+   script).
+6. A2 « Le multiple juste avant, le multiple juste après », phrase à trou, 2 var. : « Le plus grand multiple de d
+   inférieur à N est ? » ; « le plus petit multiple de d supérieur à N est ? » (N non multiple, ≤ 200). Erreurs
+   prévues : N lui-même ; le multiple de l'autre côté ; N − d (v0) ou N + d (v1).
+
+**B. Lister des diviseurs et des multiples** (« multiples et diviseurs », 5-009)
+
+7. M3 « Méthode : les étapes pour écrire tous les diviseurs », 4 étapes à ranger (tester 1, 2, 3… dans l'ordre ; à
+   chaque diviseur d, écrire la paire d × k = N ; s'arrêter quand d dépasse k ; écrire la liste dans l'ordre), 2 var.
+   (36, 48).
+8. M4 « Méthode : trouver un multiple commun », choix simple, 2 var. : écrire les multiples du plus grand jusqu'à en
+   trouver un qui est multiple de l'autre ; pièges : additionner les deux nombres, chercher les diviseurs communs,
+   prendre le plus grand des deux.
+9. A3 « Combien de diviseurs ? », phrase à trou « N a ? diviseurs. », 3 var. : N ≤ 100 à 6, 8 ou 9 diviseurs (v2 :
+   un carré, 36 ou 100). Erreurs prévues : D − 2 (1 et N oubliés), D − 1 (N oublié), D ÷ 2 (une seule fois chaque
+   paire) ; v2 : D + 1 (la racine comptée deux fois) au lieu de D ÷ 2.
+
+**C. Problèmes de multiples et de diviseurs** (« multiples et diviseurs », 5-009)
+
+10. P1 « Problème : partager sans reste », 2 var. : N élèves en équipes de d (N multiple de d) → nombre d'équipes ; N
+    chaises en rangées égales, au moins 2 rangées de 2 chaises → nombre de façons. Erreurs prévues : v0 → N × d,
+    N − d, d ; v1 → D (1 et N comptés), D ÷ 2 (rangées × chaises et chaises × rangées confondues), D − 1.
+11. P2 « Problème : quand se retrouvent-ils ? », 2 var. : deux bus partent ensemble toutes les a et b minutes (a,
+    b ≤ 15, un diviseur commun > 1), dans combien de minutes repartent-ils ensemble ; le plus grand nombre de lots
+    identiques avec x billes et y calots (≤ 30). Erreurs prévues : v0 → a × b, a + b, le plus grand des deux ; v1 → le
+    plus petit des deux, x ÷ pgcd, y ÷ pgcd (billes ou calots par lot).
+
+**D. Critères de divisibilité par 3 et par 9** (« critères de divisibilité »)
+
+12. C3 « Cours : critères de divisibilité par 3 et par 9 », carte : par 2, 5, 10 (chiffre des unités) ; par 3 (somme
+    des chiffres divisible par 3) ; par 9 (somme divisible par 9) ; 4 518 : 4 + 5 + 1 + 8 = 18. (5-010)
+13. C4 « Cours : vrai ou faux sur les critères par 3 et par 9 », 4 var. : « divisible par 9 ⇒ divisible par 3 »
+    (vrai) ; « divisible par 3 ⇒ divisible par 9 » (faux, contre-exemple tiré) ; « N se termine par 3, donc
+    divisible par 3 » (faux, N tiré) ; « somme des chiffres 27 ⇒ divisible par 9 » (vrai). (5-119)
+14. M5 « Méthode : quel critère de divisibilité regarder ? », choix simple, 3 var. (par 3, par 9, par 5) : la somme
+    des chiffres (le chiffre des unités pour 5) ; pièges : le dernier chiffre, le premier chiffre, le nombre de
+    chiffres. (5-010)
+15. M6 « Méthode : les étapes du critère par 3 ou par 9 », 3 étapes à ranger (additionner les chiffres ; regarder si
+    la somme est divisible, en recommençant si elle est grande ; conclure pour le nombre), 2 var. (par 3, par 9).
+    (5-119)
+16. A4 « Le chiffre manquant pour être divisible », phrase à trou, 2 var. : le chiffre caché de 4?8 pour être
+    divisible par 9 (un seul, tirages sans le cas 0/9) ; le plus petit chiffre pour que 5?7 soit divisible par 3.
+    Erreurs prévues : v0 → les deux chiffres qui donnent un multiple de 3 non multiple de 9, la somme des chiffres
+    connus ; v1 → le deuxième plus petit chiffre (+3), le chiffre qui donne un multiple de 9 (s'il diffère), 0 (s'il
+    ne convient pas, sinon garde). (5-119)
+17. A5 « Par quels nombres est-il divisible ? », choix multiple parmi 2, 3, 5, 9, 10, 2 var. (divisible par 3 et pas
+    par 9 ; par 9 et par 2), nombres de trois ou quatre chiffres tirés. (5-010)
