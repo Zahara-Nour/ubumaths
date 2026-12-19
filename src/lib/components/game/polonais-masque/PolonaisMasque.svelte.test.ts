@@ -34,7 +34,7 @@ beforeEach(() => localStorage.clear());
 
 describe('PolonaisMasque', () => {
 	it('sans partie gardée : on choisit son adversaire, puis la grille de 24 nombres s’affiche', async () => {
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await page.getByRole('button', { name: /Le Galopin/ }).click();
 		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
 		expect(cards().elements()).toHaveLength(24);
@@ -42,7 +42,7 @@ describe('PolonaisMasque', () => {
 	});
 
 	it('un nombre touché passe à la trappe, touché à nouveau il en sort', async () => {
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await page.getByRole('button', { name: /Le Czar/ }).click();
 		const first = cards().first();
 		await first.click();
@@ -56,7 +56,7 @@ describe('PolonaisMasque', () => {
 		let state = ok(studentAsks(newGame(GRID, [7, 42]), { kind: 'even' }));
 		state = ok(trap(state, 0, 3));
 		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await expect
 			.element(page.getByRole('heading', { name: /Le Czar répond/ }))
 			.toHaveTextContent(/oui/);
@@ -68,7 +68,7 @@ describe('PolonaisMasque', () => {
 
 	it('une sauvegarde illisible est ignorée : retour au choix de l’adversaire', async () => {
 		localStorage.setItem(SOLO_STORAGE_KEY, '{abîmée');
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await expect
 			.element(page.getByRole('heading', { name: 'Choisis ton adversaire' }))
 			.toBeVisible();
@@ -82,7 +82,7 @@ describe('PolonaisMasque', () => {
 			SOLO_STORAGE_KEY,
 			serializeSoloSave({ version: 1, level: 'galopin', state })
 		);
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await page.getByRole('button', { name: 'Oui', exact: true }).click();
 		// la phrase est à l'écran, et dans la zone lue par le lecteur d'écran
 		await expect
@@ -98,7 +98,7 @@ describe('PolonaisMasque', () => {
 	});
 
 	it('l’élève peut abandonner en cours de partie : retour au choix, sauvegarde effacée', async () => {
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await page.getByRole('button', { name: /Le Czar/ }).click();
 		await page.getByRole('button', { name: 'Abandonner la partie' }).click();
 		await expect
@@ -108,7 +108,7 @@ describe('PolonaisMasque', () => {
 	});
 
 	it('le bouton touché disparu, le focus va au titre du panneau', async () => {
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await page.getByRole('button', { name: /Le Galopin/ }).click();
 		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toHaveFocus();
 	});
@@ -121,7 +121,7 @@ describe('PolonaisMasque', () => {
 			outcome: { winner: 0 as const, reason: 'found' as const }
 		};
 		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
-		render(PolonaisMasque);
+		await render(PolonaisMasque);
 		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
 		expect(cards().elements()).toHaveLength(0);
 		await expect
