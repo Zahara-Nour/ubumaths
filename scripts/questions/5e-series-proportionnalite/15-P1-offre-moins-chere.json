@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Problème : quelle offre est la moins chère ?",
+	"description": "Comparer deux prix unitaires (paquets de riz, bouteilles de jus), options nommées",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le paquet A de ${{ma}}~\\unit{kg}$ de riz coûte ${{eval:ma*ua}}~\\unit{€}$. Le paquet B de ${{mb}}~\\unit{kg}$ du même riz coûte ${{eval:mb*ub}}~\\unit{€}$. Quel paquet est le moins cher au kilo ?\n\n```choix\nmelanger: non\n- Le paquet A\n- Le paquet B\n- Les deux ont le même prix au kilo\n```",
+			"variables": [
+				{
+					"name": "ma",
+					"expression": "2|4"
+				},
+				{
+					"name": "mb",
+					"expression": "3|5"
+				},
+				{
+					"name": "ua",
+					"expression": "2..6"
+				},
+				{
+					"name": "ub",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["ua!=ub"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:ua<ub|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix d'un kilo du paquet A : ${{eval:ma*ua}} \\div {{ma}} = {{ua}}~\\unit{€}$.",
+					"Prix d'un kilo du paquet B : ${{eval:mb*ub}} \\div {{mb}} = {{ub}}~\\unit{€}$.",
+					"C'est le paquet {{if:ua<ub|A|B}} le moins cher au kilo."
+				]
+			},
+			"hint": "Calcule le prix d'un kilo pour chaque paquet."
+		},
+		{
+			"statement": "La bouteille A de ${{ma}}~\\unit{L}$ de jus coûte ${{eval:ma*ua}}~\\unit{€}$. La bouteille B de ${{mb}}~\\unit{L}$ du même jus coûte ${{eval:mb*ub}}~\\unit{€}$. Quelle bouteille est la moins chère au litre ?\n\n```choix\nmelanger: non\n- La bouteille A\n- La bouteille B\n- Les deux ont le même prix au litre\n```",
+			"variables": [
+				{
+					"name": "ma",
+					"expression": "2|3"
+				},
+				{
+					"name": "mb",
+					"expression": "4|6"
+				},
+				{
+					"name": "ua",
+					"expression": "2..5"
+				},
+				{
+					"name": "ub",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["ua!=ub"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:ua<ub|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix d'un litre de la bouteille A : ${{eval:ma*ua}} \\div {{ma}} = {{ua}}~\\unit{€}$.",
+					"Prix d'un litre de la bouteille B : ${{eval:mb*ub}} \\div {{mb}} = {{ub}}~\\unit{€}$.",
+					"C'est la bouteille {{if:ua<ub|A|B}} la moins chère au litre."
+				]
+			},
+			"hint": "Calcule le prix d'un litre pour chaque bouteille."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Paquet B (4 € contre 3 € le kilo)",
+			"variationIndex": 0,
+			"variables": {
+				"ma": "2",
+				"mb": "5",
+				"ua": "4",
+				"ub": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : paquet A (le moins cher en tout)",
+			"variationIndex": 0,
+			"variables": {
+				"ma": "2",
+				"mb": "5",
+				"ua": "4",
+				"ub": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même prix",
+			"variationIndex": 0,
+			"variables": {
+				"ma": "2",
+				"mb": "5",
+				"ua": "4",
+				"ub": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bouteille A (2 € contre 3 € le litre)",
+			"variationIndex": 1,
+			"variables": {
+				"ma": "3",
+				"mb": "4",
+				"ua": "2",
+				"ub": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bouteille B",
+			"variationIndex": 1,
+			"variables": {
+				"ma": "3",
+				"mb": "4",
+				"ua": "2",
+				"ub": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

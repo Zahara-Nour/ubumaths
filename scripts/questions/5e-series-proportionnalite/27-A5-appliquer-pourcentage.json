@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-140"
+	},
+	"title": "Appliquer un pourcentage quelconque",
+	"description": "p % de N : p quelconque et N multiple de 100 ; p usuel et N qui n'est pas un multiple de 100 (25 % de 48) ; erreurs prévues : ÷ 10, ÷ p, N − p",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{p}}~\\% \\text{ de } {{N}} = ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..99"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:100*c"
+				}
+			],
+			"conditions": ["mod(p,10)!=0", "p!=25", "p!=75"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*N/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*N/10}}",
+							"message": "Tu as divisé par $10$ : ${{p}}~\\%$, c'est ${{p}}$ sur $100$, on divise par $100$.",
+							"label": "divisé par 10"
+						},
+						{
+							"answer": "\\frac{{{N}}}{{{p}}}",
+							"message": "Tu as divisé par ${{p}}$ : ${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times {{p}} \\div 100$.",
+							"label": "divisé par p"
+						},
+						{
+							"answer": "{{eval:N-p}}",
+							"message": "Tu as soustrait ${{p}}$ : ${{p}}~\\%$ n'est pas ${{p}}$ unités, c'est ${{p}}$ sur $100$.",
+							"label": "soustraction"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\%$ de ${{N}}$, c'est ${{N}} \\div 100 = {{eval:N/100}}$.",
+					"${{p}}~\\%$, c'est ${{p}}$ fois plus : ${{p}} \\times {{eval:N/100}} = \\textcolor{{{color:primary.0}}}{ {{eval:p*N/100}} }$."
+				]
+			},
+			"hint": "Commence par $1~\\%$ de ${{N}}$."
+		},
+		{
+			"statement": "$${{p}}~\\% \\text{ de } {{N}} = ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|25|40|60|75|80"
+				},
+				{
+					"name": "u",
+					"expression": "eval:100/gcd(p,100)"
+				},
+				{
+					"name": "j",
+					"expression": "3..24"
+				},
+				{
+					"name": "N",
+					"expression": "eval:u*j"
+				}
+			],
+			"conditions": ["N<=99", "N>p", "mod(N,10)!=0", "100*(N-p)!=N*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*N/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*N/10}}",
+							"message": "Tu as divisé par $10$ : ${{p}}~\\%$, c'est ${{p}}$ sur $100$, on divise par $100$.",
+							"label": "divisé par 10"
+						},
+						{
+							"answer": "\\frac{{{N}}}{{{p}}}",
+							"message": "Tu as divisé par ${{p}}$ : ${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times {{p}} \\div 100$.",
+							"label": "divisé par p"
+						},
+						{
+							"answer": "{{eval:N-p}}",
+							"message": "Tu as soustrait ${{p}}$ : ${{p}}~\\%$ n'est pas ${{p}}$ unités, c'est ${{p}}$ sur $100$.",
+							"label": "soustraction"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}~\\% = \\frac{{{p}}}{100} = \\frac{{{eval:p/gcd(p,100)}}}{{{eval:100/gcd(p,100)}}}$.",
+					"${{N}} \\div {{eval:100/gcd(p,100)}} \\times {{eval:p/gcd(p,100)}} = \\textcolor{{{color:primary.0}}}{ {{eval:p*N/100}} }$."
+				]
+			},
+			"hint": "${{p}}~\\%$, c'est quelle fraction simple ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 21",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $10$ : $7~\\%$, c'est $7$ sur $100$, on divise par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par p",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["\\frac{300}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $7$ : $7~\\%$ de $300$, c'est $300 \\times 7 \\div 100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"c": "3"
+			},
+			"answers": ["293"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $7$ : $7~\\%$ n'est pas $7$ unités, c'est $7$ sur $100$."
+			}
+		},
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "12"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $10$ : $25~\\%$, c'est $25$ sur $100$, on divise par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par p",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "12"
+			},
+			"answers": ["\\frac{48}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $25$ : $25~\\%$ de $48$, c'est $48 \\times 25 \\div 100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "12"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $25$ : $25~\\%$ n'est pas $25$ unités, c'est $25$ sur $100$."
+			}
+		}
+	]
+}

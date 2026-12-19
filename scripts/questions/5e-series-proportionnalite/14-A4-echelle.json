@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Trouver l'échelle d'un plan ou d'une carte",
+	"description": "Échelle 1/n : 1 cm pour a m (plan) ; 1 cm pour a km (carte) ; erreurs prévues : sans conversion, conversion fausse, inverse",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur un plan, $1~\\unit{cm}$ représente ${{a}}~\\unit{m}$ en vrai.\n\nL'échelle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{{{eval:100*a}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{{{a}}}",
+							"message": "Les deux longueurs doivent être dans la même unité : écris ${{a}}~\\unit{m}$ en centimètres.",
+							"label": "sans conversion"
+						},
+						{
+							"answer": "\\frac{1}{{{eval:10*a}}}",
+							"message": "La conversion est fausse : dans $1~\\unit{m}$, il y a $100~\\unit{cm}$.",
+							"label": "conversion fausse"
+						},
+						{
+							"answer": "{{eval:100*a}}",
+							"message": "L'échelle est la longueur sur le plan divisée par la longueur réelle : $\\frac{1}{\\ldots}$.",
+							"label": "inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit les deux longueurs dans la même unité : ${{a}}~\\unit{m} = {{a}}00~\\unit{cm}$.",
+					"$1~\\unit{cm}$ sur le plan représente ${{a}}00~\\unit{cm}$ en vrai : l'échelle est $\\textcolor{{{color:primary.0}}}{\\frac{1}{{{a}}00}}$."
+				]
+			},
+			"hint": "Combien de centimètres dans ${{a}}~\\unit{m}$ ?"
+		},
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente ${{a}}~\\unit{km}$ en vrai.\n\nL'échelle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{{{eval:100000*a}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{{{a}}}",
+							"message": "Les deux longueurs doivent être dans la même unité : écris ${{a}}~\\unit{km}$ en centimètres.",
+							"label": "sans conversion"
+						},
+						{
+							"answer": "\\frac{1}{{{eval:10000*a}}}",
+							"message": "La conversion est fausse : dans $1~\\unit{km}$, il y a $100\\,000~\\unit{cm}$.",
+							"label": "conversion fausse"
+						},
+						{
+							"answer": "{{eval:100000*a}}",
+							"message": "L'échelle est la longueur sur le plan divisée par la longueur réelle : $\\frac{1}{\\ldots}$.",
+							"label": "inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit les deux longueurs dans la même unité : ${{a}}~\\unit{km} = {{a}}00\\,000~\\unit{cm}$.",
+					"$1~\\unit{cm}$ sur le plan représente ${{a}}00\\,000~\\unit{cm}$ en vrai : l'échelle est $\\textcolor{{{color:primary.0}}}{\\frac{1}{{{a}}00\\,000}}$."
+				]
+			},
+			"hint": "Combien de centimètres dans ${{a}}~\\unit{km}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : \\frac{1}{500}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{1}{500}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans conversion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs doivent être dans la même unité : écris $5~\\unit{m}$ en centimètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : conversion fausse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conversion est fausse : dans $1~\\unit{m}$, il y a $100~\\unit{cm}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'échelle est la longueur sur le plan divisée par la longueur réelle : $\\frac{1}{\\ldots}$."
+			}
+		},
+		{
+			"description": "Réponse juste : \\frac{1}{200\\,000}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{1}{200\\,000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans conversion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs doivent être dans la même unité : écris $2~\\unit{km}$ en centimètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : conversion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{1}{20\\,000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La conversion est fausse : dans $1~\\unit{km}$, il y a $100\\,000~\\unit{cm}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["200\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'échelle est la longueur sur le plan divisée par la longueur réelle : $\\frac{1}{\\ldots}$."
+			}
+		}
+	]
+}

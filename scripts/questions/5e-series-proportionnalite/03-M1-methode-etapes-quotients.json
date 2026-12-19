@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-090"
+	},
+	"title": "Méthode : les étapes pour tester un tableau avec les quotients",
+	"description": "Étapes à ranger : calculer les quotients, les comparer, conclure",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si ce tableau est un tableau de proportionnalité, range les étapes dans l'ordre.\n\n| Masse (kg) | ${{a}}$ | ${{b}}$ | ${{c}}$ |\n|---|---|---|---|\n| Prix (€) | ${{eval:k*a}}$ | ${{eval:k*b}}$ | ${{eval:k*c}}$ |\n\n```ranger\nsigne: aucun\n- Calculer le quotient prix $\\div$ masse dans chaque colonne.\n- Comparer les quotients obtenus.\n- Conclure : proportionnalité si les quotients sont tous égaux.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..7"
+				},
+				{
+					"name": "c",
+					"expression": "8..10"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"${{eval:k*a}} \\div {{a}} = {{k}}$ ; ${{eval:k*b}} \\div {{b}} = {{k}}$ ; ${{eval:k*c}} \\div {{c}} = {{k}}$.",
+					"Les trois quotients sont égaux : c'est un tableau de proportionnalité, de coefficient ${{k}}$."
+				]
+			},
+			"hint": "Que faut-il avoir calculé avant de pouvoir comparer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-141"
+	},
+	"title": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+	"description": "Vrai ou faux : alignés ne suffit pas ; l'origine est sur la droite ; alignés avec l'origine",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Des points alignés représentent toujours une situation de proportionnalité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut aussi que la droite passe par l'**origine** du repère : un taxi avec prise en charge donne des points alignés, mais pas avec l'origine."
+				]
+			},
+			"hint": "Pense au taxi : $3~\\unit{€}$ de prise en charge, puis $2~\\unit{€}$ par kilomètre."
+		},
+		{
+			"statement": "Le prix payé est proportionnel à la masse achetée. Sur son graphique, le point $(0 ; 0)$ est sur la droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $0~\\unit{kg}$, on paie $0~\\unit{€}$ : le point $(0 ; 0)$, l'origine, est sur la droite."
+				]
+			},
+			"hint": "Combien paie-t-on pour $0~\\unit{kg}$ ?"
+		},
+		{
+			"statement": "Les points d'une situation de proportionnalité sont sur une droite qui passe par l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la façon de reconnaître la proportionnalité sur un graphique : des points alignés **avec** l'origine."
+				]
+			},
+			"hint": "Que vaut la 2e grandeur quand la 1re vaut $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

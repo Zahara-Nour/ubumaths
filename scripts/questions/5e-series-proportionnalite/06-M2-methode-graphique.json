@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-141"
+	},
+	"title": "Méthode : lire ou placer les points d'une proportionnalité",
+	"description": "Choix : que vérifier sur un graphique (alignés avec l'origine) ; quel point placer pour une colonne",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si un graphique représente une situation de proportionnalité, que vérifies-tu ?\n\n```choix\n- Les points sont alignés sur une droite qui passe par l'origine du repère.\n- Les points montent de gauche à droite.\n- Les points sont alignés, n'importe où.\n- Le premier point est en $(1 ; 1)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une situation de proportionnalité est représentée par des points **alignés avec l'origine**.",
+					"Des points qui montent, ou alignés sur une droite qui ne passe pas par l'origine (un prix fixe), ne suffisent pas."
+				]
+			},
+			"hint": "Où est le point qui correspond à $0$ ?"
+		},
+		{
+			"statement": "Le prix payé est proportionnel à la masse : ${{a}}~\\unit{kg}$ coûtent ${{eval:a*k}}~\\unit{€}$. Sur le graphique (masse en abscisse, prix en ordonnée), quel point places-tu pour cette colonne ?\n\n```choix\n- $({{a}} ; {{eval:a*k}})$\n- $({{eval:a*k}} ; {{a}})$\n- $({{a}} ; {{a}})$\n- $(0 ; {{eval:a*k}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse est la masse, ${{a}}$ ; l'ordonnée est le prix, ${{eval:a*k}}$.",
+					"Le point est $({{a}} ; {{eval:a*k}})$ : on écrit l'abscisse en premier."
+				]
+			},
+			"hint": "Dans $(x ; y)$, lequel des deux nombres est l'abscisse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "alignés avec l'origine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les points montent",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : alignés n'importe où",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point (1 ; 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le bon point",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : abscisse 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

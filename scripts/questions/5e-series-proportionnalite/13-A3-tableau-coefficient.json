@@ -1,0 +1,482 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Compléter un tableau avec le coefficient de proportionnalité",
+	"description": "Coefficient d'un tableau puis une valeur par multiplication et une par division (entier ; décimal) ; erreurs prévues : quotient inversé, différence, addition, colonne voisine, prix recopié",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le prix payé est proportionnel à la masse achetée.\n\n| Masse (kg) | ${{a}}$ | ${{b}}$ | $?$ |\n|---|---|---|---|\n| Prix (€) | ${{eval:k*a}}$ | $?$ | ${{eval:k*c}}$ |\n\nLe coefficient de proportionnalité, le prix d'un kilo, est $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["c!=a", "c!=b", "a*(k-1)!=k", "b!=k*k*a", "b+k!=k*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{a}}}{{{eval:k*a}}}",
+							"message": "Tu as divisé la masse par le prix : le coefficient multiplie la 1re ligne pour donner la 2e, c'est prix $\\div$ masse.",
+							"label": "quotient inversé"
+						},
+						{
+							"answer": "{{eval:k*a-a}}",
+							"message": "Tu as calculé une différence : on passe d'une ligne à l'autre en **multipliant**.",
+							"label": "différence"
+						},
+						{
+							"answer": "{{eval:k*a*a}}",
+							"message": "Tu as multiplié : le coefficient est le quotient prix $\\div$ masse.",
+							"label": "produit"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{b}}}{{{k}}}",
+							"message": "Tu as divisé : pour passer de la 1re ligne à la 2e, on **multiplie** par le coefficient.",
+							"label": "divisé au lieu de multiplié"
+						},
+						{
+							"answer": "{{eval:b+k}}",
+							"message": "Tu as ajouté le coefficient : il faut multiplier.",
+							"label": "coefficient ajouté"
+						},
+						{
+							"answer": "{{eval:k*a}}",
+							"message": "Tu as recopié le prix de la colonne d'à côté : calcule pour la masse de cette colonne.",
+							"label": "colonne d'à côté"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*c*k}}",
+							"message": "Tu as multiplié : pour remonter de la 2e ligne à la 1re, on **divise** par le coefficient.",
+							"label": "multiplié au lieu de divisé"
+						},
+						{
+							"answer": "{{eval:k*c-k}}",
+							"message": "Tu as soustrait le coefficient : il faut diviser.",
+							"label": "coefficient soustrait"
+						},
+						{
+							"answer": "{{eval:k*c}}",
+							"message": "Tu as recopié le prix : on cherche la masse, la 1re ligne.",
+							"label": "prix recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient : ${{eval:k*a}} \\div {{a}} = \\textcolor{{{color:primary.0}}}{ {{k}} }$.",
+					"${{b}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{ {{eval:k*b}} }$ ; ${{eval:k*c}} \\div {{k}} = \\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Commence par le prix d'un kilo, avec la colonne complète."
+		},
+		{
+			"statement": "Le prix payé est proportionnel au volume de jus acheté.\n\n| Volume (L) | ${{a}}$ | ${{b}}$ | $?$ |\n|---|---|---|---|\n| Prix (€) | ${{eval:k10*a/10}}$ | $?$ | ${{eval:k10*c/10}}$ |\n\nLe coefficient de proportionnalité, le prix d'un litre, est $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "k10",
+					"expression": "15|25|35"
+				},
+				{
+					"name": "a",
+					"expression": "2|4"
+				},
+				{
+					"name": "b",
+					"expression": "6|8"
+				},
+				{
+					"name": "c",
+					"expression": "10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k10/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{a}}}{{{eval:k10*a/10}}}",
+							"message": "Tu as divisé la masse par le prix : le coefficient multiplie la 1re ligne pour donner la 2e, c'est prix $\\div$ masse.",
+							"label": "quotient inversé"
+						},
+						{
+							"answer": "{{eval:k10*a/10-a}}",
+							"message": "Tu as calculé une différence : on passe d'une ligne à l'autre en **multipliant**.",
+							"label": "différence"
+						},
+						{
+							"answer": "{{eval:k10*a/10*a}}",
+							"message": "Tu as multiplié : le coefficient est le quotient prix $\\div$ masse.",
+							"label": "produit"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:k10/10*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k10*b}}",
+							"message": "Tu as oublié la virgule du coefficient : ${{b}} \\times {{eval:k10/10;d}}$.",
+							"label": "virgule oubliée"
+						},
+						{
+							"answer": "{{eval:b+k10/10}}",
+							"message": "Tu as ajouté le coefficient : il faut multiplier.",
+							"label": "coefficient ajouté"
+						},
+						{
+							"answer": "{{eval:k10*a/10}}",
+							"message": "Tu as recopié le prix de la colonne d'à côté : calcule pour la masse de cette colonne.",
+							"label": "colonne d'à côté"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k10*c/10*k10/10}}",
+							"message": "Tu as multiplié : pour remonter de la 2e ligne à la 1re, on **divise** par le coefficient.",
+							"label": "multiplié au lieu de divisé"
+						},
+						{
+							"answer": "{{eval:k10*c/10-k10/10}}",
+							"message": "Tu as soustrait le coefficient : il faut diviser.",
+							"label": "coefficient soustrait"
+						},
+						{
+							"answer": "{{eval:k10*c/10}}",
+							"message": "Tu as recopié le prix : on cherche la masse, la 1re ligne.",
+							"label": "prix recopié"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coefficient : ${{eval:k10*a/10}} \\div {{a}} = \\textcolor{{{color:primary.0}}}{ {{eval:k10/10;d}} }$.",
+					"${{b}} \\times {{eval:k10/10;d}} = \\textcolor{{{color:primary.0}}}{ {{eval:k10*b/10}} }$ ; ${{eval:k10*c/10}} \\div {{eval:k10/10;d}} = \\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Commence par le prix d'un litre, avec la colonne complète."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 4 ; 28 ; 5",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "28", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["\\frac{3}{12}", "28", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : différence",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["9", "28", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : produit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["36", "28", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé au lieu de multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "\\frac{7}{4}", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "11", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : colonne d'à côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "12", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié au lieu de divisé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "28", "80"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "28", "16"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : prix recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["4", "28", "20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 2,5 ; 15 ; 10",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "15", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["\\frac{2}{5}", "15", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : différence",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["3", "15", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : produit",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["10", "15", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "150", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "8,5", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : colonne d'à côté",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "5", "10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié au lieu de divisé",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "15", "62,5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "15", "22,5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : prix recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k10": "25",
+				"a": "2",
+				"b": "6",
+				"c": "10"
+			},
+			"answers": ["2,5", "15", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

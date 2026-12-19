@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Cours : le coefficient de proportionnalité",
+	"description": "Carte de cours : coefficient = multiplicateur ; prix unitaire, vitesse moyenne, échelle ; multiplier ou diviser",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le coefficient de proportionnalité ? Donne trois exemples de la vie courante.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **coefficient de proportionnalité** est le nombre par lequel on multiplie la 1re grandeur pour obtenir la 2de.",
+					"**Prix unitaire** : $3~\\unit{kg}$ pour $12~\\unit{€}$, $12 \\div 3 = 4$ : $4~\\unit{€}$ le kilo.",
+					"**Vitesse moyenne** : $150~\\unit{km}$ en $2~\\unit{h}$, $150 \\div 2 = 75$ : $75~\\unit{km/h}$.",
+					"**Échelle** : $1~\\unit{cm}$ sur la carte pour $500~\\unit{m} = 50\\,000~\\unit{cm}$ en vrai : l'échelle est $\\frac{1}{50\\,000}$.",
+					"Pour trouver la 2de grandeur, on **multiplie** par le coefficient ; pour trouver la 1re, on **divise**."
+				]
+			},
+			"hint": "Pense au prix d'un kilo, à une vitesse, à une carte."
+		}
+	],
+	"testSpecs": []
+}

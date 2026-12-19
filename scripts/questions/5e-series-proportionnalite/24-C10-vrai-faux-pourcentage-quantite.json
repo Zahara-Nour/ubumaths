@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-140"
+	},
+	"title": "Cours : vrai ou faux sur le pourcentage d'une quantité",
+	"description": "Vrai ou faux : 1 % de q = q ÷ 100 ; p % de N n'est pas N ÷ p",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$1~\\%$ de ${{q}}$, c'est ${{eval:q/100;d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "11..99"
+				},
+				{
+					"name": "q",
+					"expression": "eval:10*c"
+				}
+			],
+			"conditions": ["mod(c,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1~\\%$, c'est $1$ sur $100$ : ${{q}} \\div 100 = {{eval:q/100;d}}$."
+				]
+			},
+			"hint": "$1~\\%$ : par quoi divise-t-on ?"
+		},
+		{
+			"statement": "${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\div {{p}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "j",
+					"expression": "2..12"
+				},
+				{
+					"name": "N",
+					"expression": "eval:j*100/gcd(p,100)"
+				}
+			],
+			"conditions": ["N<=200"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{p}}~\\%$ de ${{N}}$, c'est ${{N}} \\times {{p}} \\div 100 = {{eval:N*p/100}}$, alors que ${{N}} \\div {{p}}$ ne vaut pas ce nombre.",
+					"Diviser par ${{p}}$ ne donne pas ${{p}}~\\%$ : $25~\\%$, c'est diviser par $4$."
+				]
+			},
+			"hint": "${{p}}~\\%$, c'est quelle fraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"c": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"c": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

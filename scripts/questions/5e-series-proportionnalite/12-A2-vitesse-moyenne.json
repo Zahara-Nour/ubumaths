@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Calculer une vitesse moyenne en km/h",
+	"description": "Vitesse moyenne en km/h : distance en km et durée en h ; durée en minutes (15, 20, 30) ; erreurs prévues : produit, quotient inversé, soustraction, minutes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une voiture parcourt ${{d}}~\\unit{km}$ en ${{t}}~\\unit{h}$.\n\nSa vitesse moyenne est de $?~\\unit{km/h}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "8..18"
+				},
+				{
+					"name": "v",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v*t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*t}}",
+							"message": "Tu as multiplié : la vitesse, ce sont les kilomètres parcourus en **une** heure, on divise la distance par la durée.",
+							"label": "multiplié"
+						},
+						{
+							"answer": "\\frac{{{t}}}{{{d}}}",
+							"message": "Tu as divisé dans le mauvais sens : c'est la distance qu'on divise par la durée.",
+							"label": "quotient inversé"
+						},
+						{
+							"answer": "{{eval:d-t}}",
+							"message": "Tu as soustrait la durée : on divise la distance par la durée.",
+							"label": "soustraction"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vitesse moyenne, ce sont les kilomètres parcourus en une heure : distance $\\div$ durée.",
+					"${{d}} \\div {{t}} = \\textcolor{{{color:primary.0}}}{ {{v}} }$ : la vitesse moyenne est de ${{v}}~\\unit{km/h}$."
+				]
+			},
+			"hint": "Combien de kilomètres parcourt-elle en une heure ?"
+		},
+		{
+			"statement": "Un cycliste parcourt ${{d}}~\\unit{km}$ en ${{m}}~\\unit{min}$.\n\nSa vitesse moyenne est de $?~\\unit{km/h}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "15|20|30"
+				},
+				{
+					"name": "v",
+					"expression": "12..24"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v*m/60"
+				}
+			],
+			"conditions": ["mod(v*m,60)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{d}}}{{{m}}}",
+							"message": "Tu as divisé par le nombre de minutes : la vitesse en $\\unit{km/h}$ se calcule pour une **heure**, soit $60~\\unit{min}$.",
+							"label": "divisé par les minutes"
+						},
+						{
+							"answer": "{{eval:d*m}}",
+							"message": "Tu as multiplié par le nombre de minutes : en une heure, il y a ${{eval:60/m}}$ fois ${{m}}~\\unit{min}$.",
+							"label": "multiplié par les minutes"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "${{m}}~\\unit{min}$, ce n'est pas une heure : en une heure, il parcourt plus que ${{d}}~\\unit{km}$.",
+							"label": "minutes prises pour une heure"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, il y a ${{eval:60/m}}$ fois ${{m}}~\\unit{min}$.",
+					"En une heure, il parcourt ${{eval:60/m}}$ fois plus : ${{d}} \\times {{eval:60/m}} = \\textcolor{{{color:primary.0}}}{ {{v}} }$. La vitesse moyenne est de ${{v}}~\\unit{km/h}$."
+				]
+			},
+			"hint": "Combien de fois ${{m}}~\\unit{min}$ dans une heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 60",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"w": "12"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"w": "12"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : la vitesse, ce sont les kilomètres parcourus en **une** heure, on divise la distance par la durée."
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"w": "12"
+			},
+			"answers": ["\\frac{3}{180}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : c'est la distance qu'on divise par la durée."
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"w": "12"
+			},
+			"answers": ["177"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait la durée : on divise la distance par la durée."
+			}
+		},
+		{
+			"description": "Réponse juste : 18",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"v": "18"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par les minutes",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"v": "18"
+			},
+			"answers": ["\\frac{6}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de minutes : la vitesse en $\\unit{km/h}$ se calcule pour une **heure**, soit $60~\\unit{min}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié par les minutes",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"v": "18"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le nombre de minutes : en une heure, il y a $3$ fois $20~\\unit{min}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : minutes prises pour une heure",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"v": "18"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$20~\\unit{min}$, ce n'est pas une heure : en une heure, il parcourt plus que $6~\\unit{km}$."
+			}
+		}
+	]
+}

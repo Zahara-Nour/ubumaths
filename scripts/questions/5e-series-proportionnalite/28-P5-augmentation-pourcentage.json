@@ -1,0 +1,297 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-085"
+	},
+	"title": "Problème : une augmentation en pourcentage",
+	"description": "Augmentation de 10 % (abonnement) et de 5 % (loyer) : montant puis nouveau prix ; erreurs prévues : pourcentage recopié, ÷ p, sans ÷ 100, réduction, augmentation seule",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un abonnement coûte ${{N}}~\\unit{€}$ par an. Son prix augmente de $10~\\%$.\n\nL'augmentation est de $?~\\unit{€}$, et le nouveau prix est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:100*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*10/100}}",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"message": "Tu as recopié le pourcentage : l'augmentation est ce pourcentage **du prix**.",
+							"label": "pourcentage recopié"
+						},
+						{
+							"answer": "{{eval:N*10}}",
+							"message": "Tu as multiplié par $10$ sans diviser par $100$ : $10~\\%$ de ${{N}}$, c'est ${{N}} \\times 10 \\div 100$.",
+							"label": "sans ÷ 100"
+						},
+						{
+							"answer": "{{eval:N/100}}",
+							"message": "Tu as calculé $1~\\%$ : il en faut $10$ fois plus.",
+							"label": "1 %"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:N+N*10/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N+10}}",
+							"message": "Tu as ajouté $10~\\unit{€}$ : il faut ajouter le montant de l'augmentation, $10~\\%$ du prix.",
+							"label": "pourcentage ajouté"
+						},
+						{
+							"answer": "{{eval:N-N*10/100}}",
+							"message": "Tu as enlevé l'augmentation : le prix augmente, on **ajoute**.",
+							"label": "réduction"
+						},
+						{
+							"answer": "{{eval:N*10/100}}",
+							"message": "C'est le montant de l'augmentation : le nouveau prix, c'est l'ancien plus l'augmentation.",
+							"label": "augmentation seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'augmentation : $10~\\%$ de ${{N}}$, c'est ${{N}} \\times 10 \\div 100 = \\textcolor{{{color:primary.0}}}{ {{eval:N*10/100}} }~\\unit{€}$.",
+					"Le nouveau prix : ${{N}} + {{eval:N*10/100}} = \\textcolor{{{color:primary.0}}}{ {{eval:N+N*10/100}} }~\\unit{€}$."
+				]
+			},
+			"hint": "Calcule d'abord $10~\\%$ de ${{N}}$."
+		},
+		{
+			"statement": "Un loyer est de ${{N}}~\\unit{€}$ par mois. Il augmente de $5~\\%$.\n\nL'augmentation est de $?~\\unit{€}$, et le nouveau prix est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "20..45"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*5/100}}",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Tu as recopié le pourcentage : l'augmentation est ce pourcentage **du prix**.",
+							"label": "pourcentage recopié"
+						},
+						{
+							"answer": "{{eval:N/5}}",
+							"message": "Tu as divisé par $5$ : $5~\\%$, c'est $5$ sur $100$, soit ${{N}} \\div 20$.",
+							"label": "divisé par 5"
+						},
+						{
+							"answer": "{{eval:N*5}}",
+							"message": "Tu as multiplié par $5$ sans diviser par $100$ : $5~\\%$ de ${{N}}$, c'est ${{N}} \\times 5 \\div 100$.",
+							"label": "sans ÷ 100"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:N+N*5/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N+5}}",
+							"message": "Tu as ajouté $5~\\unit{€}$ : il faut ajouter le montant de l'augmentation, $5~\\%$ du prix.",
+							"label": "pourcentage ajouté"
+						},
+						{
+							"answer": "{{eval:N-N*5/100}}",
+							"message": "Tu as enlevé l'augmentation : le prix augmente, on **ajoute**.",
+							"label": "réduction"
+						},
+						{
+							"answer": "{{eval:N*5/100}}",
+							"message": "C'est le montant de l'augmentation : le nouveau prix, c'est l'ancien plus l'augmentation.",
+							"label": "augmentation seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'augmentation : $5~\\%$ de ${{N}}$, c'est ${{N}} \\times 5 \\div 100 = \\textcolor{{{color:primary.0}}}{ {{eval:N*5/100}} }~\\unit{€}$.",
+					"Le nouveau prix : ${{N}} + {{eval:N*5/100}} = \\textcolor{{{color:primary.0}}}{ {{eval:N+N*5/100}} }~\\unit{€}$."
+				]
+			},
+			"hint": "Calcule d'abord $5~\\%$ de ${{N}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 40 ; 440",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["40", "440"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["10", "440"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\,000", "440"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 %",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4", "440"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["40", "410"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : réduction",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["40", "360"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : augmentation seule",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["40", "40"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 30 ; 630",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["30", "630"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["5", "630"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 5",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["120", "630"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans ÷ 100",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["3\\,000", "630"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["30", "605"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : réduction",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["30", "570"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : augmentation seule",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30"
+			},
+			"answers": ["30", "30"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

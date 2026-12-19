@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-090"
+	},
+	"title": "Cours : reconnaître la proportionnalité avec les quotients",
+	"description": "Carte de cours : quotients égaux dans chaque colonne → proportionnalité, le quotient est le coefficient ; un seul différent → non (taxi)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment savoir, avec des quotients, si ce tableau est un tableau de proportionnalité ?\n\n| Masse (kg) | $2$ | $4$ | $6$ |\n|---|---|---|---|\n| Prix (€) | $5$ | $10$ | $15$ |",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans chaque colonne, on calcule le **quotient** du nombre du bas par le nombre du haut.",
+					"$5 \\div 2 = 2{,}5$ ; $10 \\div 4 = 2{,}5$ ; $15 \\div 6 = 2{,}5$ : les quotients sont **tous égaux**.",
+					"C'est un tableau de proportionnalité, et ce quotient commun, $2{,}5$, est le **coefficient de proportionnalité** : le prix d'un kilo.",
+					"Si un seul quotient est différent, ce n'est **pas** un tableau de proportionnalité. Un taxi à $3~\\unit{€}$ de prise en charge puis $2~\\unit{€}$ par kilomètre : $5 \\div 1 = 5$, mais $7 \\div 2 = 3{,}5$."
+				]
+			},
+			"hint": "Divise chaque prix par la masse du dessus."
+		}
+	],
+	"testSpecs": []
+}

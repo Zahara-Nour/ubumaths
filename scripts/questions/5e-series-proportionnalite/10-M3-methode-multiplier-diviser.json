@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > coefficient de proportionnalité",
+		"point": "5-088"
+	},
+	"title": "Méthode : multiplier ou diviser par le coefficient",
+	"description": "Choix : multiplier ou diviser par le coefficient (prix au kilo → masse ; vitesse → distance)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les pommes coûtent ${{p}}~\\unit{€}$ le kilo. Pour trouver la masse de pommes qu'on achète avec ${{eval:p*m}}~\\unit{€}$, que fais-tu ?\n\n```choix\n- Je divise ${{eval:p*m}}$ par ${{p}}$.\n- Je multiplie ${{eval:p*m}}$ par ${{p}}$.\n- Je soustrais ${{p}}$ de ${{eval:p*m}}$.\n- Je divise ${{p}}$ par ${{eval:p*m}}$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la masse, la 1re grandeur : on **divise** le prix par le prix d'un kilo.",
+					"${{eval:p*m}} \\div {{p}} = {{m}}$ : on achète ${{m}}~\\unit{kg}$."
+				]
+			},
+			"hint": "Avec plus d'argent, achète-t-on plus de kilos que d'euros, ou moins ?"
+		},
+		{
+			"statement": "Un car roule à la vitesse moyenne de ${{v}}~\\unit{km/h}$. Pour trouver la distance qu'il parcourt en ${{t}}~\\unit{h}$, que fais-tu ?\n\n```choix\n- Je multiplie ${{v}}$ par ${{t}}$.\n- Je divise ${{v}}$ par ${{t}}$.\n- J'ajoute ${{v}}$ et ${{t}}$.\n- Je divise ${{t}}$ par ${{v}}$.\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "8..16"
+				},
+				{
+					"name": "v",
+					"expression": "eval:5*w"
+				},
+				{
+					"name": "t",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, il parcourt ${{v}}~\\unit{km}$ ; en ${{t}}~\\unit{h}$, ${{t}}$ fois plus : on **multiplie**.",
+					"${{v}} \\times {{t}} = {{eval:v*t}}~\\unit{km}$."
+				]
+			},
+			"hint": "Que parcourt-il en une heure ? en deux heures ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"w": "12",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

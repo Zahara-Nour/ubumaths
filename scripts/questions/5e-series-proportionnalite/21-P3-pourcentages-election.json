@@ -1,0 +1,644 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Problème : les pourcentages d'une élection",
+	"description": "Pourcentages des voix d'une élection (total 20, 25 ou 50 ; 24 comme dans le BO) ; erreurs prévues : voix recopiées, sans × 100, quotient inversé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lors de l'élection des délégués, ${{T}}$ élèves ont voté, chacun pour un seul candidat.\n\nComplète le pourcentage de chacun.\n\n| Candidat | Voix | Pourcentage |\n|---|---|---|\n| Alexis | ${{n1}}$ | $?~\\%$ |\n| Chloé | ${{n2}}$ | $?~\\%$ |\n| Salma | ${{n3}}$ | $?~\\%$ |\n| Djibril | ${{n4}}$ | $?~\\%$ |",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "u",
+					"expression": "eval:T/5"
+				},
+				{
+					"name": "n1",
+					"expression": "1..{{u}}"
+				},
+				{
+					"name": "n2",
+					"expression": "1..{{u}}"
+				},
+				{
+					"name": "n3",
+					"expression": "1..{{u}}"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:T-n1-n2-n3"
+				}
+			],
+			"conditions": [
+				"n4>=1",
+				"n1*n1!=T",
+				"n2*n2!=T",
+				"n3*n3!=T",
+				"n4*n4!=T",
+				"T!=10*n1",
+				"T!=10*n2",
+				"T!=10*n3",
+				"T!=10*n4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*n1/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n1}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n1/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n1}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n2/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n2}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n2/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n2}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n3/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n3}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n3/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n3}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n4/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n4}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n4/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n4}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chacun : nombre $\\div$ total $\\times 100$, avec un total de ${{T}}$.",
+					"${{n1}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n1/T;d}} }$ ; ${{n2}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n2/T;d}} }$.",
+					"${{n3}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n3/T;d}} }$ ; ${{n4}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n4/T;d}} }$. Le total fait bien $100~\\%$."
+				]
+			},
+			"hint": "${{T}}$ voix en tout : quelle fraction pour chacun ?"
+		},
+		{
+			"statement": "On a demandé à ${{T}}$ élèves leur sport préféré. Chacun a donné une seule réponse.\n\nComplète le pourcentage de chacun.\n\n| Sport | Élèves | Pourcentage |\n|---|---|---|\n| Football | ${{n1}}$ | $?~\\%$ |\n| Natation | ${{n2}}$ | $?~\\%$ |\n| Danse | ${{n3}}$ | $?~\\%$ |\n| Judo | ${{n4}}$ | $?~\\%$ |",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "24"
+				},
+				{
+					"name": "u1",
+					"expression": "1..3"
+				},
+				{
+					"name": "u2",
+					"expression": "1..3"
+				},
+				{
+					"name": "u3",
+					"expression": "1..3"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:3*u1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:3*u2"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:3*u3"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:T-n1-n2-n3"
+				}
+			],
+			"conditions": [
+				"n4>=1",
+				"n1*n1!=T",
+				"n2*n2!=T",
+				"n3*n3!=T",
+				"n4*n4!=T",
+				"T!=10*n1",
+				"T!=10*n2",
+				"T!=10*n3",
+				"T!=10*n4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*n1/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n1}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n1/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n1}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n2/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n2}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n2/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n2}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n3/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n3}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n3/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n3}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:100*n4/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n4}}",
+							"message": "Tu as recopié le nombre de voix : le pourcentage, c'est la part sur $100$.",
+							"label": "voix recopiées"
+						},
+						{
+							"answer": "{{eval:n4/T;d}}",
+							"message": "Tu as calculé la proportion, mais il faut l'écrire sur $100$ : multiplie par $100$.",
+							"label": "sans × 100"
+						},
+						{
+							"answer": "\\frac{{{T}}}{{{n4}}}",
+							"message": "Tu as divisé le total par les voix : c'est voix $\\div$ total.",
+							"label": "quotient inversé"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chacun : nombre $\\div$ total $\\times 100$, avec un total de ${{T}}$.",
+					"${{n1}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n1/T;d}} }$ ; ${{n2}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n2/T;d}} }$.",
+					"${{n3}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n3/T;d}} }$ ; ${{n4}} \\div {{T}} \\times 100 = \\textcolor{{{color:primary.0}}}{ {{eval:100*n4/T;d}} }$. Le total fait bien $100~\\%$."
+				]
+			},
+			"hint": "${{T}}$ réponses en tout : quelle fraction pour chacun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 20 ; 30 ; 15 ; 35",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "15", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["4", "30", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["0,2", "30", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["\\frac{20}{4}", "30", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "6", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "0,3", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "\\frac{20}{6}", "15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "3", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "0,15", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "\\frac{20}{3}", "35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "15", "7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "15", "0,35"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"T": "20",
+				"n1": "4",
+				"n2": "6",
+				"n3": "3"
+			},
+			"answers": ["20", "30", "15", "\\frac{20}{7}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 25 ; 12,5 ; 37,5 ; 25",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "37,5", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["6", "12,5", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["0,25", "12,5", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["\\frac{24}{6}", "12,5", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "3", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "0,125", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "\\frac{24}{3}", "37,5", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "9", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "0,375", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "\\frac{24}{9}", "25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : voix recopiées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "37,5", "6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "37,5", "0,25"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "1",
+				"u3": "3"
+			},
+			"answers": ["25", "12,5", "37,5", "\\frac{24}{6}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

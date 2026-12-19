@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "5-090"
+	},
+	"title": "Cours : vrai ou faux sur les quotients d'un tableau",
+	"description": "Vrai ou faux : quotients égaux → proportionnalité ; écarts égaux (prix fixe) → non ; un seul quotient différent suffit",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un tableau, les quotients prix $\\div$ masse valent tous ${{k}}$. Le prix est proportionnel à la masse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Des quotients tous égaux : on obtient chaque prix en multipliant la masse par le même nombre, ${{k}}$. C'est la proportionnalité, de coefficient ${{k}}$."
+				]
+			},
+			"hint": "Que veut dire « le quotient vaut ${{k}}$ » pour passer de la masse au prix ?"
+		},
+		{
+			"statement": "À la piscine, les prix augmentent toujours de ${{u}}~\\unit{€}$ par entrée :\n\n| Nombre d'entrées | $1$ | $2$ | $3$ |\n|---|---|---|---|\n| Prix (€) | ${{eval:f+u}}$ | ${{eval:f+2*u}}$ | ${{eval:f+3*u}}$ |\n\nC'est un tableau de proportionnalité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les quotients ne sont pas égaux : ${{eval:f+u}} \\div 1 = {{eval:f+u}}$, mais ${{eval:f+2*u}} \\div 2 \ne {{eval:f+u}}$.",
+					"Des écarts égaux ne suffisent pas : il y a un prix fixe de ${{f}}~\\unit{€}$ (l'abonnement)."
+				]
+			},
+			"hint": "Calcule prix $\\div$ nombre d'entrées dans les deux premières colonnes."
+		},
+		{
+			"statement": "Dans un tableau, un seul des quotients est différent des autres : ce n'est pas un tableau de proportionnalité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour la proportionnalité, il faut que **tous** les quotients soient égaux : un seul différent suffit pour dire non."
+				]
+			},
+			"hint": "Faut-il que tous les quotients soient égaux, ou seulement la plupart ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"f": "5",
+				"u": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"f": "5",
+				"u": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

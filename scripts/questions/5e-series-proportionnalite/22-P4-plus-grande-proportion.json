@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "5-086"
+	},
+	"title": "Problème : quelle classe a la plus grande proportion ?",
+	"description": "Comparer deux proportions par leurs pourcentages (le plus grand nombre n'est pas toujours la plus grande proportion), options nommées",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En 5e A, ${{a}}$ élèves sur ${{A}}$ font du sport en club. En 5e B, ${{b}}$ élèves sur ${{B}}$. Dans quelle classe la proportion d'élèves qui font du sport en club est-elle la plus grande ?\n\n```choix\nmelanger: non\n- La 5e A\n- La 5e B\n- Autant dans les deux classes\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20|25"
+				},
+				{
+					"name": "B",
+					"expression": "25|50"
+				},
+				{
+					"name": "a",
+					"expression": "5..{{eval:A-5}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..{{eval:B-5}}"
+				}
+			],
+			"conditions": ["A!=B", "a*B!=b*A"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*B>b*A|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"5e A : $\\frac{{{a}}}{{{A}}} = \\frac{{{eval:100*a/A}}}{100}$, soit ${{eval:100*a/A}}~\\%$.",
+					"5e B : $\\frac{{{b}}}{{{B}}} = \\frac{{{eval:100*b/B}}}{100}$, soit ${{eval:100*b/B}}~\\%$.",
+					"La proportion est la plus grande en 5e {{if:a*B>b*A|A|B}}."
+				]
+			},
+			"hint": "Écris chaque proportion en pourcentage."
+		},
+		{
+			"statement": "Au collège Nord, ${{a}}$ élèves sur ${{A}}$ viennent à pied. Au collège Sud, ${{b}}$ élèves sur ${{B}}$. Dans quel collège la proportion d'élèves qui viennent à pied est-elle la plus grande ?\n\n```choix\nmelanger: non\n- Le collège Nord\n- Le collège Sud\n- Autant dans les deux collèges\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20|25"
+				},
+				{
+					"name": "B",
+					"expression": "50"
+				},
+				{
+					"name": "a",
+					"expression": "3..{{eval:A-3}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..{{eval:B-5}}"
+				}
+			],
+			"conditions": ["a*B!=b*A"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*B>b*A|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nord : $\\frac{{{a}}}{{{A}}} = \\frac{{{eval:100*a/A}}}{100}$, soit ${{eval:100*a/A}}~\\%$.",
+					"Sud : $\\frac{{{b}}}{{{B}}} = \\frac{{{eval:100*b/B}}}{100}$, soit ${{eval:100*b/B}}~\\%$.",
+					"La proportion est la plus grande au collège {{if:a*B>b*A|Nord|Sud}}."
+				]
+			},
+			"hint": "Écris chaque proportion en pourcentage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "5e A (60 % contre 50 %)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"B": "50",
+				"a": "12",
+				"b": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5e B (plus d'élèves)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"B": "50",
+				"a": "12",
+				"b": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"B": "50",
+				"a": "12",
+				"b": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Sud (40 % contre 30 %)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "20",
+				"a": "6",
+				"b": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Nord",
+			"variationIndex": 1,
+			"variables": {
+				"A": "20",
+				"a": "6",
+				"b": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

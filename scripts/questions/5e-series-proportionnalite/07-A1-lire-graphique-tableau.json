@@ -1,0 +1,335 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "5-089"
+	},
+	"title": "Lire un graphique de proportionnalité pour compléter un tableau",
+	"description": "Lire une valeur sur la droite d'une proportionnalité puis calculer une valeur hors du graphique ; erreurs prévues : abscisse recopiée, graduation voisine, addition, écart ajouté",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le prix payé est proportionnel à la masse de pommes achetée. Le graphique le représente.\n\n```courbe\nx: -0.5 ; 6\ny: -{{k}} ; {{eval:6*k}}\ngrille: 1 ; {{k}}\naxes: x = Masse (kg) ; y = Prix (€)\nf(x) = {{k}}*x   bleu\ntaille: moyenne\ndescription: Une droite qui passe par l'origine, dans un repère gradué.\n```\n\nComplète le tableau.\n\n| Masse (kg) | ${{a}}$ | ${{b}}$ |\n|---|---|---|\n| Prix (€) | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "10|12|15"
+				}
+			],
+			"conditions": ["k*a!=k+a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié l'abscisse : lis l'**ordonnée** du point de la droite d'abscisse ${{a}}$.",
+							"label": "abscisse recopiée"
+						},
+						{
+							"answer": "{{eval:k*(a+1)}}",
+							"message": "Tu as lu la graduation d'à côté : place-toi bien au-dessus de ${{a}}$.",
+							"label": "graduation voisine"
+						},
+						{
+							"answer": "{{eval:k+a}}",
+							"message": "Tu as ajouté : sur la droite, la 2e grandeur est la 1re **multipliée** par le même nombre.",
+							"label": "addition"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+b}}",
+							"message": "Tu as ajouté le coefficient : il faut **multiplier** ${{b}}$ par ${{k}}$.",
+							"label": "addition du coefficient"
+						},
+						{
+							"answer": "{{eval:k*a+b-a}}",
+							"message": "Tu as ajouté ${{eval:b-a}}$ à la valeur précédente : dans une situation de proportionnalité, on multiplie, on n'ajoute pas l'écart.",
+							"label": "écart ajouté"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Tu as recopié ${{b}}$ : calcule ${{b}} \\times {{k}}$, avec le coefficient lu sur la droite.",
+							"label": "recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la droite, le point d'abscisse $1$ a pour ordonnée ${{k}}$ : le coefficient est ${{k}}$.",
+					"Pour ${{a}}$, on lit ${{a}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{ {{eval:k*a}} }$.",
+					"${{b}}$ sort du graphique : on calcule ${{b}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{ {{eval:k*b}} }$."
+				]
+			},
+			"hint": "Lis d'abord le prix de $1~\\unit{kg}$ sur la droite."
+		},
+		{
+			"statement": "Un cycliste roule à vitesse constante : la distance parcourue est proportionnelle à la durée. Le graphique la représente.\n\n```courbe\nx: -0.5 ; 6\ny: -{{k}} ; {{eval:6*k}}\ngrille: 1 ; {{k}}\naxes: x = Durée (h) ; y = Distance (km)\nf(x) = {{k}}*x   bleu\ntaille: moyenne\ndescription: Une droite qui passe par l'origine, dans un repère gradué.\n```\n\nComplète le tableau.\n\n| Durée (h) | ${{a}}$ | ${{b}}$ |\n|---|---|---|\n| Distance (km) | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "8|10"
+				}
+			],
+			"conditions": ["k*a!=k+a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié l'abscisse : lis l'**ordonnée** du point de la droite d'abscisse ${{a}}$.",
+							"label": "abscisse recopiée"
+						},
+						{
+							"answer": "{{eval:k*(a+1)}}",
+							"message": "Tu as lu la graduation d'à côté : place-toi bien au-dessus de ${{a}}$.",
+							"label": "graduation voisine"
+						},
+						{
+							"answer": "{{eval:k+a}}",
+							"message": "Tu as ajouté : sur la droite, la 2e grandeur est la 1re **multipliée** par le même nombre.",
+							"label": "addition"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+b}}",
+							"message": "Tu as ajouté le coefficient : il faut **multiplier** ${{b}}$ par ${{k}}$.",
+							"label": "addition du coefficient"
+						},
+						{
+							"answer": "{{eval:k*a+b-a}}",
+							"message": "Tu as ajouté ${{eval:b-a}}$ à la valeur précédente : dans une situation de proportionnalité, on multiplie, on n'ajoute pas l'écart.",
+							"label": "écart ajouté"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Tu as recopié ${{b}}$ : calcule ${{b}} \\times {{k}}$, avec le coefficient lu sur la droite.",
+							"label": "recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la droite, le point d'abscisse $1$ a pour ordonnée ${{k}}$ : le coefficient est ${{k}}$.",
+					"Pour ${{a}}$, on lit ${{a}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{ {{eval:k*a}} }$.",
+					"${{b}}$ sort du graphique : on calcule ${{b}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{ {{eval:k*b}} }$."
+				]
+			},
+			"hint": "Lis d'abord la distance parcourue en $1$ h sur la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 12 ; 36",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["12", "36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : abscisse recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["4", "36"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : graduation voisine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["15", "36"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["7", "36"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : addition du coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["12", "15"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["12", "20"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "12"
+			},
+			"answers": ["12", "12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 45 ; 120",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["45", "120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : abscisse recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["3", "120"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : graduation voisine",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["60", "120"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : addition",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["18", "120"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : addition du coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["45", "23"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["45", "50"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "15",
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["45", "8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
