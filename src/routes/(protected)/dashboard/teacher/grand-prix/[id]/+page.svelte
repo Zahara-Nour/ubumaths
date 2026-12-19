@@ -74,7 +74,7 @@
 	function onJoined(payload: RaceEvents['rider_joined']) {
 		if (board.riders.some((r) => r.raceName === payload.raceName)) return;
 		board.riders = [...board.riders, { teamIndex: payload.teamIndex, raceName: payload.raceName }];
-		if (board.status === 'lobby') show.joined();
+		if (board.status === 'lobby' && !abandoned) show.joined();
 	}
 
 	function applyStart(teams: Array<{ teamIndex: number; finishLine: number }>) {
@@ -150,7 +150,7 @@
 		};
 		// Départ manqué (annonce perdue, page rechargée) : la foule arrive avec la relecture
 		if (board.status === 'running' && !show.hasCrowd) resetCrowd();
-		if (newcomers && board.status === 'lobby') show.joined();
+		if (newcomers && board.status === 'lobby' && !abandoned) show.joined();
 	}
 
 	async function post(path: string, method: 'POST' | 'DELETE' = 'POST'): Promise<unknown> {

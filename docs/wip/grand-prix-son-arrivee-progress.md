@@ -4,7 +4,8 @@
 
 - **État** : phase 0 validée par David le 2026-12-19 (« je te suis » : son 6, sabots au pas ;
   1,5 s d'écart ; son coupé = rien ; démo aussi). Codé, testé, vérifié à l'écran.
-- **Prochaine action** : revue, PR, merge à la CI verte, puis archiver ce journal.
+- **Prochaine action** : PR ouverte (revue `code-reviewer` : aucun bug ; corrigé : pas de son sur
+  une course abandonnée) ; merger à la CI verte, puis archiver ce journal.
 - **En attente de David** : rien.
 - **Pièges** : le son vit dans le module commun `race-board-show.svelte.ts` (vrai tableau et
   `/dev/grand-prix-demo`). Espion des sons des tests à l'écran : `e2e/verifs/helpers/sons-grand-prix.ts`
