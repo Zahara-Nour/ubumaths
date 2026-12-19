@@ -6,17 +6,16 @@ Ubu », inspirée de Sumplete : s'inspirer de la mécanique, ne rien copier). Li
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : brouillons en prod, PR 3 (rangement) en cours._
+_Mis à jour le 2026-12-19 : PR 3 (rangement) mergée (#4319), migration jouée en prod._
 
-- **État** : bloc en prod (0.160.0) ; 6 modèles créés en **brouillon** en prod par David (ids commités) ;
-  migration de rangement générée (`20261219184842_questions_rayer_modeles_rangement_tags.sql`),
-  test d'intégration vert · **Prochaine action** : `security-auditor`, PR, CI, `check:migrations`,
-  merge, `db:migrate` depuis le dépôt principal, vérifier en prod ; puis relecture `/dev/modeles`,
-  publication · **En attente de David** : rien · **Pièges** : nœud « Entiers … > somme » archivé
-  (2026-10-10) → entiers rangés sur la notion seule (David, 2026-12-19) ; specs à graine fixe :
-  `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde les `id`) ;
-  carte en miroir sous WebKit = écart connu · **Worktree / branche** :
-  `ubumaths-wt-comptes-mere-ubu-rangement`, `feat/comptes-mere-ubu-rangement`.
+- **État** : 6 modèles en prod, **brouillons**, rangés (entiers : notion « Entiers : addition et
+  soustraction », sans tag ; décimaux : 6-114 ; relatifs : 5-019), vérifié par MCP · **Prochaine
+  action** : David relit dans `https://chiph.re/dev/modeles?titre=Grille%20%C3%A0%20rayer` ; compter
+  les verdicts (`question_template_reviews`, `reviewed_at` > 2026-12-19 18:50) ; « À revoir » →
+  `create-questions --mettre-a-jour` ; puis `publier-lot.ts --dir scripts/questions/rayer-modeles`
+  (simulation), David `--publier` · **En attente de David** : la relecture · **Pièges** : specs à
+  graine fixe : `labyrinthe-chemins.ts --ecrire` après toute réécriture du lot (`lot-rayer.py` garde
+  les `id`) ; `--dir` en chemin absolu d'un worktree pour toute écriture · **Worktree / branche** : aucun.
 
 ## PR 3 : rangement (2026-12-19)
 
@@ -24,6 +23,8 @@ _Mis à jour le 2026-12-19 : brouillons en prod, PR 3 (rangement) en cours._
 - Le nœud prévu pour les entiers, « Entiers : addition et soustraction > somme », est **archivé**
   depuis le 2026-10-10 (le « vide » du relevé). Décision de David : la **notion seule**
   « Nombres et calculs > Entiers : addition et soustraction », sans tag. `lot-rayer.py` suivi.
+- `security-auditor` : aucun finding bloquant. #4319 mergée ; `db:migrate` (seule migration en
+  attente) ; vérifié en prod : 6 brouillons, nœuds et tags attendus.
 
 ## Décisions de David (2026-12-19)
 
