@@ -1,7 +1,7 @@
 ---
 couvre:
   - 'src/lib/components/exercises/**'
-  - 'src/lib/server/{exercises,exercise-assignments,exercise-import-export,exercise-share-tokens,resource-tags,exercise-versions-access}.ts'
+  - 'src/lib/server/{exercises,exercise-search,exercise-assignments,exercise-import-export,exercise-share-tokens,resource-tags,exercise-versions-access}.ts'
   - 'src/lib/server/validation/{exercises,exercise-mastery,image-upload,tags,exercise-versions}.ts'
   - src/lib/exercises/edited-version.ts
   - src/lib/server/exercise-notions.ts
@@ -104,7 +104,9 @@ Corvées ») :
 
 ![La barre des versions d'un exercice : version affichée, nombre de fiches, « Nouvelle version », et les fiches qui l'utilisent](images/exercice-versions.webp)
 
-Dans la liste : filtres (recherche, catégorie, niveau, « Seulement les Corvées rangées sur aucune
+Dans la liste : filtres (recherche : titre ou source qui contient le texte tapé, sans majuscules
+ni accents, « equation » trouve « Équation » ; colonne générée `exercises.search_text` repliée
+par `search_fold`, pendant TypeScript `foldForSearch` dans `exercise-search.ts`, L222 ; catégorie, niveau, « Seulement les Corvées rangées sur aucune
 notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
 pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
 copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
@@ -378,7 +380,10 @@ rattaché à l'affectation que le serveur retrouve lui-même (`completeExerciseF
 chaque affectation qui le vise (la sienne et celle de sa classe). Affectation `public` : seuls
 les marquages rattachés à elle. Une seule ligne de marquage par exercice et par élève
 (contrainte `unique_student_completion`) : deux vues ou coches simultanées (deux onglets) ne
-créent pas de doublon, la seconde relit la ligne et la met à jour (L193).
+créent pas de doublon, la seconde relit la ligne et la met à jour (L193). Le rattachement
+(`assignment_id`) ne peut viser qu'une affectation du même exercice qui vise l'élève (lui, une de
+ses classes, ou publique) : le déclencheur `check_completion_assignment_targets_student` le
+refuse sinon, quand il change (L223).
 
 ## Partage par jeton
 
