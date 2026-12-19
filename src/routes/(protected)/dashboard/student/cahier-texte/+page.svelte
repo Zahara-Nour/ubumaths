@@ -228,9 +228,7 @@
 												{formatDateLong(entry.entryDate)}
 											</Card.Title>
 											<Card.Description>
-												{entry.className}{#if entry.classGrade}{' - '}{GRADES[
-														entry.classGrade as GradeCode
-													]?.displayName ?? entry.classGrade}{/if}
+												{entry.className}{#if entry.classGrade}{` - ${GRADES[entry.classGrade as GradeCode]?.displayName ?? entry.classGrade}`}{/if}
 											</Card.Description>
 										</div>
 										<div class="flex gap-2">

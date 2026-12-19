@@ -205,9 +205,8 @@
 			<h2 class="text-lg font-semibold">{formatWeekRange(data.weekStart)}</h2>
 			{#if data.weekView}
 				<p class="text-sm text-muted-foreground">
-					{data.weekView.className}{#if data.weekView.classGrade}{' - '}{GRADES[
-							data.weekView.classGrade as GradeCode
-						]?.displayName ?? data.weekView.classGrade}{/if}
+					{data.weekView
+						.className}{#if data.weekView.classGrade}{` - ${GRADES[data.weekView.classGrade as GradeCode]?.displayName ?? data.weekView.classGrade}`}{/if}
 				</p>
 			{/if}
 		</div>

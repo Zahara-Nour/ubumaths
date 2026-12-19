@@ -11,7 +11,7 @@ status: PR ouverte
 - **État** : les 7 écarts corrigés dans une seule PR (branche `fix/ecarts-libelles-prof`). Tests, `check:incremental`, `types:cliquet`, garde de doc : verts ; `code-reviewer` (Sonnet) : rien de bloquant ; rendu vu avec `pnpm voir` (accueil prof, tâches planifiées, erreurs, modération, cahier de texte).
 - **Prochaine action** : PR verte → merger, puis clore le lot (barrer V289 V303 V304 V321 V324 V329 V333 au registre, `fait (#PR, date)` dans `ecarts-lots.md`, archiver ce journal).
 - **En attente de David** : rien.
-- **Pièges** : `{#if}` suivi d'un saut de ligne mange l'espace devant le texte : écrire `{' - '}`. `VariationEditor.svelte` garde des textes sans accents (hors lot, cité dans `docs/systeme/exercices.md`).
+- **Pièges** : `{#if}` suivi d'un saut de ligne mange l'espace devant le texte : mettre le tiret dans un gabarit (`{` - ${…}`}`), `{' - '}` est refusé par le lint. `VariationEditor.svelte` garde des textes sans accents (hors lot, cité dans `docs/systeme/exercices.md`).
 - **Worktree** : `../ubumaths-wt-ecarts-libelles-prof`, branche `fix/ecarts-libelles-prof`.
 
 ## Vérification des écarts (2026-12-19)
@@ -39,7 +39,7 @@ Accents manquants : corrigés sans question. Choix de mots **validés par David 
 
 ## Fait (2026-12-19)
 
-- V289 : tableau de progression accentué ; « Cahier de texte » partout ; page « Mes cours » ; espace rétabli entre la classe et son niveau (`{' - '}`, trois pages du cahier).
+- V289 : tableau de progression accentué ; « Cahier de texte » partout ; page « Mes cours » ; espace rétabli entre la classe et son niveau (gabarit, trois pages du cahier).
 - V303 : nav admin en français ; « Accueil » chez le prof et l'admin (test) ; « Mon Bataillon », « Actions rapides — », « Paquets de révision espacée », `MySelect` pour la classe ; « Tableau de bord de l'administrateur » ; mode test « élèves ».
 - V304 : en-tête de la Modération accentué ; titre « Gestion » dans l'onglet ; colonne « Statut ».
 - V321 : gravités par `BUG_REPORT_SEVERITY_LABELS` et par les libellés du filtre ; « Suivi des erreurs » ; « Navigateur (JS) ».
