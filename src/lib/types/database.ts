@@ -4430,6 +4430,7 @@ export type Database = {
 					is_public: boolean;
 					resources: Json | null;
 					search_indexed: boolean;
+					search_text: string | null;
 					slug: string | null;
 					source: string | null;
 					source_type_id: string | null;
@@ -4450,6 +4451,7 @@ export type Database = {
 					is_public?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
+					search_text?: never;
 					slug?: string | null;
 					source?: string | null;
 					source_type_id?: string | null;
@@ -4469,6 +4471,7 @@ export type Database = {
 					is_public?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
+					search_text?: never;
 					slug?: string | null;
 					source?: string | null;
 					source_type_id?: string | null;
@@ -18625,6 +18628,7 @@ export type Database = {
 					isSetofReturn: true;
 				};
 			};
+			search_fold: { Args: { p_text: string }; Returns: string };
 			search_private_messages: {
 				Args: {
 					p_date_from?: string;

@@ -4,6 +4,7 @@
  * @module server/exercises
  */
 
+import { searchTextPattern } from '#lib/server/exercise-search.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
@@ -186,15 +187,8 @@ export async function getExercises(
 	}
 
 	if (filters.search) {
-		// Full-text search on title and source
-		query = query.textSearch(
-			"to_tsvector(coalesce(title, '') || ' ' || coalesce(source, ''))",
-			filters.search,
-			{
-				type: 'websearch',
-				config: 'french'
-			}
-		);
+		// Titre ou source qui CONTIENT le texte, sans majuscules ni accents (L222)
+		query = query.ilike('search_text', searchTextPattern(filters.search));
 	}
 
 	if (filters.parameterized !== undefined) {
@@ -737,14 +731,8 @@ export async function getTeacherExercises(
 	}
 
 	if (filters.search) {
-		query = query.textSearch(
-			"to_tsvector(coalesce(title, '') || ' ' || coalesce(source, ''))",
-			filters.search,
-			{
-				type: 'websearch',
-				config: 'french'
-			}
-		);
+		// Titre ou source qui CONTIENT le texte, sans majuscules ni accents (L222)
+		query = query.ilike('search_text', searchTextPattern(filters.search));
 	}
 
 	if (filters.parameterized !== undefined) {
