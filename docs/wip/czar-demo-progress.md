@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : tout codé et commité sur `feat/czar-demo` (simulateur, son partagé, page
-  `/dev/czar-demo`, tests, doc) ; check, lint:fast, cliquet, `czar.spec.ts` et
-  `czar-demo.spec.ts` verts. Non poussé. Revue lancée avant un `/clear` : son résultat est perdu.
-- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `origin/main...HEAD`,
-  traiter, pousser, ouvrir la PR, `pnpm pr:merger <n>`. Serveur 5176 + `pnpm lien` (port 8446)
-  ouverts : les arrêter au merge.
+- **État** : tout codé, revue `code-reviewer` faite (aucun bloquant ; plafond du pas de temps de
+  la démo et garde de double montage du son appliqués). PR en cours d'ouverture puis de merge.
+- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` ; après le merge, arrêter
+  le serveur 5176 et `pnpm lien --stop`, puis verser le journal (chantier clos).
 - **En attente de David** : rien.
 - **Pièges** : le vrai tableau (`src/routes/(protected)/dashboard/teacher/czar/[id]/+page.svelte`)
   ne doit pas changer de comportement : rejouer `e2e/verifs/czar.spec.ts` par son chemin

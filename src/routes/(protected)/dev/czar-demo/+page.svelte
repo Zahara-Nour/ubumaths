@@ -50,6 +50,8 @@
 	const STEP_MS = 100;
 	/** « Accélérer » : le temps de la bataille passe 4 fois plus vite */
 	const FAST = 4;
+	/** Pas le plus long : onglet masqué ou machine en veille, la bataille reprend où elle était */
+	const MAX_STEP_MS = 500;
 	const JOIN_CODE = 'DEMO'; // jamais un vrai code : « O » n'est pas dans l'alphabet des codes
 	const LENGTHS: Array<{ value: CzarLength; label: string }> = [
 		{ value: 'short', label: 'Courte' },
@@ -247,7 +249,7 @@
 		let last = performance.now();
 		const clock = setInterval(() => {
 			const current = performance.now();
-			step(current - last);
+			step(Math.min(current - last, MAX_STEP_MS));
 			last = current;
 		}, STEP_MS);
 		return () => {

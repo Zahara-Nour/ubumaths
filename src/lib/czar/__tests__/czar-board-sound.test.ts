@@ -129,6 +129,15 @@ describe('Bataille contre le Czar : son du tableau (vrai tableau et démonstrati
 		expect(audio.played).toHaveLength(before);
 	});
 
+	it('monté deux fois : un seul lecteur, une seule paire d’écouteurs', () => {
+		const { audio, sound, target } = setup();
+		sound.mount(target);
+		sound.mount(target);
+		expect(audio.log.filter((e) => e === 'dispose')).toHaveLength(1);
+		expect(target.listeners.get('pointerdown')?.size).toBe(1);
+		expect(target.listeners.get('keydown')?.size).toBe(1);
+	});
+
 	it('avant le montage : rien ne sonne, rien ne casse', () => {
 		const { audio, sound } = setup();
 		sound.joined();

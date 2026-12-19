@@ -81,6 +81,8 @@ export function createCzarBoardSound(options: CzarBoardSoundOptions = {}): CzarB
 
 	return {
 		mount(gestures) {
+			// Monté deux fois : l'ancien lecteur et ses écouteurs partent d'abord
+			this.unmount();
 			enabled = readSoundEnabled(storage());
 			audio = makeAudio();
 			audio.setEnabled(enabled);
