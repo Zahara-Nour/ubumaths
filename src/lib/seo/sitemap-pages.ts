@@ -87,6 +87,12 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/games/mathemo', title: 'Mathémo', priority: 0.6, changefreq: 'monthly' },
 	{ path: '/games/minesweeper', title: 'Démineur', priority: 0.6, changefreq: 'monthly' },
 	{ path: '/games/2048', title: '2048', priority: 0.6, changefreq: 'monthly' },
+	{
+		path: '/games/polonais-masque',
+		title: 'Le Polonais masqué',
+		priority: 0.6,
+		changefreq: 'monthly'
+	},
 	{ path: '/glossaire', title: 'Glossaire', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/atelier', title: 'Atelier', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/grapheur', title: 'Grapheur', priority: 0.7, changefreq: 'monthly' },

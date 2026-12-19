@@ -71,3 +71,42 @@ export function questionText(question: Question): string {
 			return `Son chiffre des dizaines est-il ${question.digit} ?`;
 	}
 }
+
+/** Ce qui est vrai pour n, en clair : sert à corriger une réponse fausse et au bilan de fin. */
+export function questionFact(n: number, question: Question): string {
+	const yes = answerQuestion(n, question);
+	const is = yes ? 'est' : 'n’est pas';
+	switch (question.kind) {
+		case 'even':
+			return `${n} ${is} pair`;
+		case 'multiple_of':
+			return `${n} ${is} un multiple de ${question.divisor}`;
+		case 'greater_than':
+			return `${n} ${is} plus grand que ${question.threshold}`;
+		case 'units_digit':
+			return `le chiffre des unités de ${n} ${is} ${question.digit}`;
+		case 'tens_digit':
+			return `le chiffre des dizaines de ${n} ${is} ${question.digit}`;
+	}
+}
+
+/** Clé texte d'une question (valeur d'une liste à choix, sauvegarde). */
+export function questionKey(question: Question): string {
+	switch (question.kind) {
+		case 'even':
+			return 'even';
+		case 'multiple_of':
+			return `multiple_of:${question.divisor}`;
+		case 'greater_than':
+			return `greater_than:${question.threshold}`;
+		case 'units_digit':
+			return `units_digit:${question.digit}`;
+		case 'tens_digit':
+			return `tens_digit:${question.digit}`;
+	}
+}
+
+/** La question de la liste du pack qui porte cette clé, ou undefined. */
+export function questionFromKey(key: string): Question | undefined {
+	return QUESTIONS_2_99.find((question) => questionKey(question) === key);
+}

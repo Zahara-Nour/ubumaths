@@ -16,6 +16,7 @@ import ParentResetPassword from '../auth/reset-password/parent/+page.svelte';
 import PendingApproval from '../auth/pending-approval/+page.svelte';
 import Game2048 from '../games/2048/+page.svelte';
 import Mathemo from '../games/mathemo/+page.svelte';
+import PolonaisMasque from '../games/polonais-masque/+page.svelte';
 
 // La connexion lit `?error=` dans l'URL (`page` de `$app/state`)
 vi.mock('$app/state', async (importOriginal) => ({
@@ -80,7 +81,8 @@ const PAGES: [string, RenderPage, RegExp][] = [
 				props: { data: { ...gameData, words: [{ term: 'carré', grade: '6' }] } } as never
 			}),
 		/Mathémo/
-	]
+	],
+	['Polonais masqué', async () => await render(PolonaisMasque), /Polonais masqué/]
 ];
 
 describe('titre de niveau 1 des pages publiques', () => {

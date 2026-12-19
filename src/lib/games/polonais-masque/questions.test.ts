@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { answerQuestion, QUESTIONS_2_99, questionText, type Question } from './questions.ts';
+import {
+	answerQuestion,
+	QUESTIONS_2_99,
+	questionFact,
+	questionKey,
+	questionText,
+	type Question
+} from './questions.ts';
 
 describe('answerQuestion', () => {
 	it('pair', () => {
@@ -62,5 +69,35 @@ describe('QUESTIONS_2_99', () => {
 
 	it('ne propose pas « premier » (programme de 5e, hors CM2-6e)', () => {
 		expect(QUESTIONS_2_99.some((q) => (q.kind as string) === 'prime')).toBe(false);
+	});
+});
+
+describe('questionFact', () => {
+	it('dit le vrai sur le nombre, à l’affirmative comme à la négative', () => {
+		expect(questionFact(36, { kind: 'even' })).toBe('36 est pair');
+		expect(questionFact(35, { kind: 'even' })).toBe('35 n’est pas pair');
+		expect(questionFact(36, { kind: 'multiple_of', divisor: 3 })).toBe('36 est un multiple de 3');
+		expect(questionFact(35, { kind: 'multiple_of', divisor: 3 })).toBe(
+			'35 n’est pas un multiple de 3'
+		);
+		expect(questionFact(51, { kind: 'greater_than', threshold: 50 })).toBe(
+			'51 est plus grand que 50'
+		);
+		expect(questionFact(50, { kind: 'greater_than', threshold: 50 })).toBe(
+			'50 n’est pas plus grand que 50'
+		);
+		expect(questionFact(47, { kind: 'units_digit', digit: 7 })).toBe(
+			'le chiffre des unités de 47 est 7'
+		);
+		expect(questionFact(47, { kind: 'tens_digit', digit: 2 })).toBe(
+			'le chiffre des dizaines de 47 n’est pas 2'
+		);
+	});
+});
+
+describe('questionKey', () => {
+	it('donne une clé distincte à chaque question de la liste', () => {
+		const keys = QUESTIONS_2_99.map(questionKey);
+		expect(new Set(keys).size).toBe(QUESTIONS_2_99.length);
 	});
 });
