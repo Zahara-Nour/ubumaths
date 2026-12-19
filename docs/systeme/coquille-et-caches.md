@@ -20,6 +20,150 @@ verifie: 2026-12-08
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Une section mise à jour porte sa date (« _Vérifié le AAAA-MM-JJ._ »).
 
+## En clair
+
+### Ce que ça fait
+
+La **coquille**, c'est tout ce qui entoure une page sans être la page : l'en-tête, la barre de
+liens, les messages qui s'affichent un instant, les fenêtres qui s'ouvrent par-dessus. Elle
+comprend aussi la **mémoire de l'onglet** qui évite de redemander au serveur, à chaque page, les
+classes du prof ou les gidouilles de l'élève.
+
+**Hors du tableau de bord** (accueil, outils, Shtam…), on voit :
+
+- un **en-tête** : la gidouille et « Chiphre » (retour à l'accueil), l'avatar (vers le tableau de
+  bord) ou le bouton « Connexion », et sur ordinateur la taille du texte, la Lecture facilitée, le
+  thème clair ou sombre et le plein écran ;
+- sur ordinateur, une **barre d'icônes à gauche**, en groupes séparés par un trait : Accueil ·
+  Automaths, Jeux · Python, Blocs, Exercices Blocs · Calculatrice, Atelier, Chiffrement,
+  Constructions, Glossaire, Whiteboard (le tableau blanc) · Shtam, Zygomatics. Python n'apparaît
+  qu'à l'élève et au prof, Whiteboard qu'au prof ; « Automaths » mène le prof et l'admin au
+  catalogue. Le lien de la page ouverte est surligné. Sur téléphone, les mêmes liens sont dans un
+  menu, avec le thème, la taille du texte, la Lecture facilitée et, connecté, « Mon cabinet » et
+  « Déconnexion » ;
+- sur l'accueil seulement, un **« ? » flottant** en bas à droite : à propos, démonstrations,
+  données personnelles, conditions d'utilisation, éditeur, version.
+
+<!-- capture: / format=ordi -->
+
+![L'accueil sur ordinateur, sans compte : l'en-tête avec « Chiphre » et le bouton « Connexion », la barre d'icônes à gauche en groupes, et le « ? » en bas à droite](images/coquille-accueil.webp)
+
+**Partout** : une barre fine en haut de l'écran pendant qu'une page se charge (hors tableau de
+bord, la page est remplacée un instant par sa silhouette grise), les **messages** en haut à droite
+(cinq au plus, un seul sur téléphone), et les **fenêtres empilées** (cartes VIP, bonus, Démineur) :
+une fenêtre peut en ouvrir une autre, et la fermer ramène à la précédente.
+
+**Dans le tableau de bord**, l'en-tête et la barre du tableau de bord remplacent ceux-là
+([tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)). La coquille y ajoute,
+selon le compte :
+
+- dans les pages de l'espace élève (pas sur l'accueil), le bandeau qui demande le consentement des
+  parents quand il est requis et pas encore donné ; et, pour un élève de Seconde dont le
+  consentement est requis et qui n'a pas encore répondu, la question de son âge (une fenêtre qu'il
+  peut fermer : elle revient à la visite suivante) ;
+- dans les pages d'administration, chez un prof qui a pris les droits d'administration, un bandeau
+  ambre « Mode administration · expire dans… » avec « Quitter le mode admin ».
+
+**La Lecture facilitée** (icône livre ouvert, à côté de la taille du texte) passe le texte des
+pages en police Luciole, plus espacée (lettres, mots, lignes), formules comprises ; l'en-tête et
+les menus ne changent pas. Éteinte par défaut, elle est retenue par le navigateur.
+
+**La mémoire de l'onglet** garde, le temps d'une visite :
+
+| Pour    | Ce qui est gardé                                                       | Relu au bout de        |
+| ------- | ---------------------------------------------------------------------- | ---------------------- |
+| l'élève | ses gidouilles, bonus et cartes VIP ; ses avertissements ; son Palotin | 10 minutes             |
+| le prof | les élèves d'une classe                                                | 2 heures               |
+| le prof | les récompenses et les avertissements des élèves d'une classe          | 10 minutes             |
+| le prof | ses classes                                                            | 24 heures              |
+| le prof | les périodes de l'année                                                | 1 heure (voir dessous) |
+
+Un gain s'affiche **tout de suite**, sans attendre le serveur (une carte tirée, des gidouilles
+dépensées) ; s'il échoue, les écrans des gidouilles et des cartes VIP reviennent en arrière. À
+l'échéance, la mémoire relit toute seule ce qu'elle avait, sans vider l'écran ; seules les périodes
+ne sont pas relues ainsi : elles reviennent au chargement suivant des données de la page. Rien n'est écrit sur l'appareil : fermer l'onglet ou
+se déconnecter efface tout.
+
+**La classe et la période choisies par le prof** sont, elles, retenues par le navigateur : en
+revenant, il retrouve sa classe. Une classe supprimée est remplacée par la première de la liste ;
+sans période retenue, c'est la période en cours.
+
+**Un onglet resté ouvert pendant une mise en production** garde l'ancien code. Toutes les cinq
+minutes, il regarde si une nouvelle version est sortie ; si oui, le prochain clic sur un lien (ou
+Précédent / Suivant) recharge la page en entier, sur le nouveau code.
+
+Deux pages du prof vivent aussi dans cette zone : la **recherche** (un mot de deux lettres au moins
+ou un tag ; 50 résultats au plus), et la page des **documents du tuteur IA**. La **roue** qui tire
+un élève au sort (accueil du prof, cartes VIP) en fait partie : deux élèves de même prénom y sont
+départagés par le début du nom, une lettre si elle suffit, plus sinon (« Léa M. » et « Léa P. »,
+mais « Léa Ma. » et « Léa Mo. »).
+
+### Comment s'en servir
+
+**Le visiteur et l'élève** naviguent par la barre de gauche (ordinateur) ou le menu (téléphone).
+Au clavier, le premier Tab fait apparaître « Aller au contenu », qui saute l'en-tête et la barre.
+Les fenêtres se ferment par Échap ou un clic à côté (sauf le tirage de cartes VIP, pendant son
+animation) ; au
+clavier, Tab reste dans la fenêtre ouverte. Une **barre de défilement** apparaît au bord droit dès
+que la souris s'en approche : l'élève qui ne sait pas faire défiler à deux doigts peut la tirer.
+
+**Le prof** choisit sa classe et sa période une fois ; elles le suivent de page en page et d'une
+visite à l'autre sur le même navigateur. Après avoir ajouté une classe, il la voit aussitôt. Il
+cherche dans ses ressources par la page Recherche (loupe de sa barre ; mots, types, tags).
+
+**L'admin** arrive sur une page d'accueil de la section qui l'invite à choisir dans le menu. Un
+prof qui prend les droits d'administration voit le compte à rebours de son bandeau ; un vrai compte
+admin n'a pas de bandeau.
+
+**David** n'a rien à régler. Après un `pnpm deploy:prod`, les onglets ouverts passent d'eux-mêmes
+au nouveau code au clic suivant, au plus tard cinq minutes après.
+
+**Claude** ajoute un lien public dans **une seule liste**, lue à la fois par la barre de gauche et
+par le menu du téléphone ; jamais dans l'un des deux seulement.
+
+### Les décisions et pourquoi
+
+- **Deux en-têtes, pas un** : hors tableau de bord, la coquille publique ; dedans, celle du tableau
+  de bord, qui a ses propres liens par rôle. Une seule liste de liens publics pour l'ordinateur et
+  le téléphone, pour qu'ils ne divergent plus.
+- **La mémoire de l'onglet ne s'écrit jamais sur l'appareil** : un ordinateur partagé en classe ne
+  garde rien d'un élève, et un autre compte sur le même onglet repart d'une mémoire vide (la
+  déconnexion recharge la page).
+- **Un échec de lecture n'est jamais gardé** : réseau coupé, l'écran montre la dernière valeur
+  connue, et la lecture suivante redemande au serveur ; une liste vide par erreur n'efface pas les
+  classes du prof.
+- **Relecture toute seule à l'échéance** (suivie par David le 2026-11-28, étendue ensuite au Palotin
+  et à la mémoire du prof) : avant, une donnée trop vieille disparaissait de l'écran au premier
+  recalcul. Un onglet caché ne relit rien ; il rattrape en revenant au premier plan.
+- **Un gain affiché tout de suite repart pour une durée pleine** : sinon il s'effaçait à l'échéance
+  de l'ancienne lecture, faite avant le gain.
+- **Barre de défilement au bord, pas permanente** (choix de David, 2026-12-02) : la barre de macOS
+  n'apparaît qu'en défilant, et une élève restait bloquée sur une carte agrandie.
+- **Fenêtres empilées accessibles au clavier et au lecteur d'écran** : le clavier entre dans la
+  fenêtre, n'en sort pas, et revient à la carte touchée à la fermeture ; le reste de la page est
+  rendu muet pendant ce temps.
+- **Rechargement au clic suivant après une mise en production, jamais en pleine action** (cas réel
+  du 2026-11-11 : une page plantait sur un onglet d'avant la mise en prod) : ni un envoi de
+  formulaire ni un passage commandé par la page ne rechargent, pour ne pas couper un élève au
+  milieu d'un exercice.
+- **La partie du prof refuse l'admin** : un compte admin n'entre pas dans les pages du prof, même
+  si une page semble l'autoriser.
+
+### Ce qu'on pourrait améliorer
+
+- **« Whiteboard »** : le lien de la barre et l'onglet du navigateur portent ce mot anglais, alors
+  que la page s'appelle « Tableau blanc ».
+- **La page des documents du tuteur IA** s'intitule « Documents RAG » (mot technique) et aucun
+  lien n'y mène : on n'y arrive que par son adresse. David a choisi de la laisser ainsi tant que le
+  tuteur est suspendu (2026-11-24).
+- **La case « Joker »** de la roue (elle complète un nombre impair d'élèves ; si elle sort,
+  personne n'est désigné) existe, mais aucune page ne l'allume.
+- **Deux sortes de fenêtres** coexistent : la pile (cartes VIP, bonus, Démineur) et les fenêtres
+  ordinaires du reste de l'appli, qui ne se comportent pas tout à fait pareil au clavier.
+- **La barre de défilement au bord** n'a pas été vérifiée sous Firefox, qui ne lit pas ces règles.
+- **La Lecture facilitée** : le test qui la vérifie à l'écran est rouge (le bouton n'est pas trouvé),
+  à regarder.
+
 ## À quoi ça sert
 
 Tout ce qui entoure une page sans être la page :
@@ -340,7 +484,7 @@ _Vérifié le 2026-12-08._
   #fractions. », V74). Tests : `src/lib/components/__tests__/recherche-prof.svelte.test.ts`.
 - **`/dashboard/teacher/documents`** : documents du tuteur IA (`DocumentManager`, RAG).
 
-`Wheel.svelte` sert aussi à l'accueil prof, à `VipCardUseDialog`, à l'accueil public, à Automaths, à la visite du royaume (`AudienceView`) et à `/dev/roue`. Les
+`Wheel.svelte` sert à l'accueil prof (`TeacherDashboard`), à `VipCardUseDialog` et à `/dev/roue` (Automaths a `BranchWheel` ; l'accueil public et la visite du royaume, `AudienceWheel`). Aucune page ne passe `addJokerIfOdd`. Les
 prénoms en double sont départagés par le plus court préfixe du nom (« Léa M. », « Léa P. »). Avec
 `addJokerIfOdd`, une case « Joker » complète un nombre impair : si elle sort, aucun gagnant n'est
 annoncé. Le gagnant se calcule à la fin de la transition CSS (`transitionend`). L'angle d'arrêt

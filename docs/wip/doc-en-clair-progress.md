@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après le lot realtime (commit direct sur `main`)._
+_Mis à jour le 2026-12-19, après le lot coquille-et-caches (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-19, après le lot realtime (commit direct sur `main`)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs). ·
-  **Prochaine action** : restent 3 docs de `systeme/` sans « En clair » (`coquille-et-caches`, `serveur`, `utilitaires-et-demos`), toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1). ·
+  **Prochaine action** : restent 2 docs de `systeme/` sans « En clair » (`serveur`, `utilitaires-et-demos`), toutes techniques
   (`base-de-donnees-tables` est générée : pas d'« En clair »)
   (`grep -L '^## En clair' docs/systeme/*.md`), plus les 8 de `systeme/conformite/` (que ce grep ne voit pas), puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -32,7 +32,7 @@ _Mis à jour le 2026-12-19, après le lot realtime (commit direct sur `main`)._
   un lien `/atelier?a=0…` porte les valeurs rangées en LaTeX (`90\unit{km/h}`), pas tapées (`90 km/h` → algèbre) ;
   **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-coquille-et-caches`, `-realtime`, `-base-de-donnees`, `-pnpm-math`, `-ubumark`, `-architecture`, `-atelier-syntaxe`, `-grandeurs`, `-seo`, `-editeur-riche`, `-surveillance`, `-auth`, `-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1246,5 +1246,28 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   du texte, auteur lu en base ; le Grand Prix annonce des numéros d'écurie et le nom de la course,
   pas des noms d'écurie ; nettoyage des présences lancé ni par une migration ni par la tâche de
   nuit). Le reste exact.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
+  techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
+
+## Lot coquille-et-caches — `coquille-et-caches.md` (2026-12-19)
+
+- Worktree `ubumaths-wt-doc-en-clair-coquille-et-caches`, doc choisie par Claude, « go » de David.
+  « En clair » : en-tête, barre de liens en groupes (Python, Whiteboard et Automaths selon le rôle),
+  « ? » de l'accueil, chargement, messages, fenêtres empilées ; ajouts du tableau de bord (consentement
+  et question d'âge dans l'espace élève, bandeau d'élévation dans l'administration) ; Lecture
+  facilitée ; mémoire de l'onglet (tableau des durées, gain affiché tout de suite, relecture à
+  l'échéance sauf périodes) ; classe et période retenues ; onglet ouvert pendant une mise en prod ;
+  recherche, documents du tuteur, roue ; décisions (relecture du 2026-11-28, barre au bord du
+  2026-12-02, rechargement du 2026-11-11) ; améliorations (V302, V305/D25, Joker jamais allumé,
+  deux sortes de fenêtres, Firefox, E110).
+- Capture : `coquille-accueil.webp` (accueil sans compte, ordinateur), regardée.
+- Confronté au code par un agent Sonnet : 7 corrections reprises (Python et Automaths selon le
+  rôle ; Joker jamais passé par une page ; roue seulement à l'accueil prof et aux cartes VIP ;
+  départage par le plus court début du nom ; périodes non relues à l'échéance ; bandeau d'élévation
+  dans l'administration seulement ; consentement et question d'âge dans l'espace élève seulement,
+  pas sur l'accueil) et 4 précisions (retour en arrière : gidouilles et cartes ; seule la fenêtre de
+  tirage ne se ferme pas, pendant l'animation ; Lecture facilitée dans le menu du téléphone ; page
+  Documents sans lien). Partie technique : la ligne sur `Wheel.svelte` (accueil public, Automaths,
+  visite du royaume) était fausse → corrigée (`AudienceWheel`, `BranchWheel`).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, tableau, « Détails
   techniques » replié, 0 erreur de console. Revue : aucune (doc seule).
