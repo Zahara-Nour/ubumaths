@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L210 corrigé et testé (commit sur la branche, pas de PR). V316 : cause trouvée.
-- **Prochaine action** : V316 après la réponse de David ; L209 selon son choix (A/B/C).
-- **En attente de David** : phase 0 de V316 et choix pour L209 (posés le 2026-12-20).
-- **Pièges** : L209 touche la sécurité (tests cachés des exercices) → revue `security-auditor`.
+- **État** : L210, V316 et L209 (option B) corrigés, tests rouges puis verts, doc à jour, commités sur la branche. Revues `code-reviewer` + `security-auditor` lancées le 2026-12-20.
+- **Prochaine action** : traiter les findings des revues, pousser, ouvrir la PR, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md` : L209 reste ouvert dans « Suspendus » pour la partie « vraiment secret »).
+- **En attente de David** : rien.
+- **Pièges** : `docs:check-a-jour` exige `Doc-inchangée:` pour `components.md` (fait dans le commit de doc).
 - **Worktree** : `../ubumaths-wt-ecarts-python-2`, branche `fix/ecarts-python-2`.
 
 ## Écarts
@@ -25,7 +25,12 @@ sauvegarde. Le carnet s'affiche donc « Non enregistré », puis s'enregistre
 5 secondes plus tard sans que personne n'ait rien changé (date de modification
 avancée à chaque ouverture).
 
-Phase 0 posée à David le 2026-12-20.
+Phase 0 posée le 2026-12-20 (ouvert → heure du dernier enregistrement, rien
+n'est enregistré ; on tape → « Non enregistré » puis autosave ; lecture seule
+inchangée). David : « je te suis ». Corrigé : l'effet d'autosave prend l'empreinte
+du carnet chargé comme référence quand l'id du carnet change. Test de rendu
+`carnet-ouvert-non-modifie.svelte.test.ts` (rouge : « Non enregistré » ; vert),
+avec le cas « je tape → autosave ».
 
 ### L210 — clonage d'un modèle d'élève par l'API
 
@@ -40,3 +45,10 @@ navigateur de l'élève, donc Python côté serveur : déclaré NO-GO le 2026-08
 (`docs/archive/wip/python-server-recheck-progress.md`). Question posée à David :
 (A) Python côté serveur ; (B) boucher seulement la fuite par l'espace de noms
 (test caché dans un espace de noms jetable) et suspendre le reste ; (C) tout suspendre.
+Recommandation : B. David, le 2026-12-20 : « je te suis ».
+
+Corrigé (B) : `runUnitTestBehavior` appelle la fonction dans un `dict()` jetable
+et compare dans un second ; rien n'est plus injecté dans le namespace de l'élève.
+Test réel Pyodide « L209 » (`exercise-validation-real.svelte.test.ts`) : rouge
+(1764 ressortait par l'erreur du test visible), puis vert. La partie « tests
+vraiment secrets » reste ouverte, à ranger dans « Suspendus » à la clôture.
