@@ -1,15 +1,15 @@
 ---
 title: Lot d'écarts admin-mot-de-passe
 date: 2026-12-20
-status: en cours
+status: archivé
 ---
 
 # Lot `admin-mot-de-passe` (L212)
 
 ## Reprendre ici
 
-- **État** : L212 corrigé (garde de statut + 3 tests), revues `code-reviewer` + `security-auditor` sans finding bloquant ; PR ouverte.
-- **Prochaine action** : CI verte → merge, puis barrer L212 et clore le lot.
+- **État** : lot fini, L212 clos (#4360 mergée le 2026-12-20).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : ne pas mettre la garde dans `verifyTeacherStudent` (partagée, les élèves en attente doivent rester lisibles ailleurs).
 - **Worktree** : `../ubumaths-wt-ecarts-admin-mot-de-passe`, branche `fix/ecarts-admin-mot-de-passe`.
