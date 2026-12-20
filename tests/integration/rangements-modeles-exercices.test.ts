@@ -62,6 +62,13 @@ const NETTOYAGE = 'supabase/migrations/20261012080000_nettoyage_facettes_arbre.s
 const fixture: Fixture = JSON.parse(
 	readFileSync('tests/integration/fixtures/rangements.json', 'utf-8')
 );
+/**
+ * Question de démonstration du seed local (`supabase/seed/dev_question_demo.sql`), déjà rangée :
+ * la garde de la migration (« rangements déjà présents ») la refuserait. Retirée dans la
+ * transaction du test, qui est annulée (L196 a remis le seed en marche).
+ */
+const SEED_DEMO_SQL = `delete from public.question_templates where id = '55555555-5555-4555-8555-555555555555'`;
+
 /** Date de modification fabriquée : elle ne doit pas bouger (le rangement n'est pas une modification). */
 const AVANT = '2026-01-02T03:04:05.000Z';
 
@@ -91,6 +98,7 @@ describe('Rangements des modèles et des exercices (migration de données)', () 
 		await pg.query('begin');
 		await undoLaterMigrations(pg);
 		await pg.query(extractRollback(NETTOYAGE));
+		await pg.query(SEED_DEMO_SQL);
 		// L'état de la prod : les modèles et exercices de la correspondance, plus « debug ».
 		await insertProdCopies(pg, {
 			templateIds: fixture.modeles.map((m) => m.id),
@@ -228,6 +236,7 @@ describe('Rangements : les branches d’échec de la migration', () => {
 		try {
 			await undoLaterMigrations(pg);
 			await pg.query(extractRollback(NETTOYAGE));
+			await pg.query(SEED_DEMO_SQL);
 			const presents = fixture.modeles.slice(1).map((m) => m.id);
 			await pg.query(
 				`insert into public.question_templates (id, type, grades, level, variations, status, title)
