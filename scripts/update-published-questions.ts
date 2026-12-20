@@ -52,7 +52,8 @@
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
- *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5
+ *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
+ *          pythagore-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1384,6 +1385,16 @@ const PROGRAMMES_ERREURS_4: readonly string[] = [
 	'edcc194a-bf2a-45ea-a20f-dd1d06713cdc' // 4 « Appliquer un programme de calcul »
 ];
 
+/** Chantier `series-4e-pythagore` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries
+ *  du chapitre « Calculer une longueur dans un triangle rectangle : le théorème de Pythagore » ; rien d'autre
+ *  ne change */
+const PYTHAGORE_ERREURS_4: readonly string[] = [
+	'207d451a-7aba-4824-8bf0-8c70a33a8ad0', // 4 « Encadrer une racine carrée »
+	'22d947f4-1093-44d1-8d58-96a976520fb7', // 4 « Calculer une longueur avec Pythagore »
+	'4df558f0-37b9-4093-a3e4-fdc45a05e847', // 4 « Carré et racine carrée »
+	'8b6f9e98-fb32-4dcb-857b-241890890f95' // 4 « Instruction conditionnelle »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1791,6 +1802,10 @@ const LOTS: Record<string, Lot> = {
 	'programmes-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-programmes-erreurs',
 		cibles: PROGRAMMES_ERREURS_4
+	},
+	'pythagore-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-pythagore-erreurs',
+		cibles: PYTHAGORE_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',
