@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, ouverture du chantier._
+_Mis à jour le 2026-12-20, PR ouverte._
 
-- **État** : phase 0 validée (journal `amelioration-progress.md`, section « Temps des changements de page (`NAV`) ») ; tests d'abord en cours
-- **Prochaine action** : tests rouges → migration → collecte → réception → relevé → doc → revue → PR
+- **État** : phase 0 validée (journal `amelioration-progress.md`) ; tests, migration, collecte, réception, relevé et docs commités sur la branche ; revue faite (rien de bloquant), vérifié dans Chrome sur le build de prod ; PR ouverte
+- **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (conditions réunies : question d'accès tranchée, intégration rouge sans migration, additive)
 - **En attente de David** : rien
 - **Pièges** : une seule mesure `NAV` par visite, tirée au hasard (Q2 b) : jamais plusieurs, sinon le parcours d'une visite se lit dans la table ; seuils à nous (1 s / 3 s), pas de Google
 - **Worktree** : `../ubumaths-wt-web-vitals-nav`, branche `perf/web-vitals-nav`
@@ -17,3 +17,17 @@ _Mis à jour le 2026-12-20, ouverture du chantier._
 - Seuils : bon ≤ 1 s, mauvais > 3 s.
 
 ## Journal
+
+### 2026-12-20 — implémentation
+
+- **Tests d'abord** : 12 rouges (collecteur, chronomètre), 5 (réception, relevé serveur, script), 2 en intégration (**rouges sans la migration** : la contrainte refuse `NAV`), 6 dans le navigateur (branchement).
+- **Écart à la phase 0, assumé** : la phase 0 écrivait « fin = page visée » ; comparer la page visée à la page affichée aurait écarté toutes les **redirections**, alors que l'élève attend pendant ce temps. Le chronomètre ne compare plus les chemins : un nouveau départ remplace le précédent, une fin sans départ ne rend rien. La comparaison du chemin ne sert plus qu'à écarter un changement de la seule adresse (`?onglet=…`, `#ancre`).
+- **Migration** `20261220161251_web_vitals_nav.sql` : élargit `web_vital_samples_metric_check` ; `database.ts` inchangé (`metric` est du texte).
+- **Docs** : `core-web-vitals.md` (limite « page d'arrivée seule », décisions NAV), `surveillance-des-erreurs.md`, registre des traitements (« une seule mesure par visite »).
+- Piège de test : en mode navigateur, `vi.advanceTimersToNextFrameAsync` n'existe pas ; `requestAnimationFrame` simulé par `setTimeout` et `performance.now` par `Date.now`.
+
+### 2026-12-20 — revue et vérification
+
+- **`code-reviewer` (Sonnet)** : rien de bloquant. Retenus : chronomètre effacé quand un départ est ignoré (`clear`, + 2 tests) ; doc : `NAV` un peu optimiste (changement lent pendant lequel l'élève change d'onglet : perdu), redirection vers la page de départ non comptée.
+- **`security-auditor` (Opus)** : rien de bloquant ; accès inchangé, vérifié en prod en lecture seule (une policy admin, `anon` sans droit). Retenus : registre RGPD trop affirmatif → nuancé (lignes d'un même envoi reliables par qui lit la base : au plus quatre pages génériques par visite) ; serveur : **une mesure par indicateur et par envoi** (`keepValidSamples`, + 2 tests) ; commentaire `MAX_SAMPLES_PER_BATCH`. Noté, non bloquant : l'admin, qui lit déjà l'activité identifiée des élèves, pourrait rapprocher une visite d'un élève à l'heure près ; gain marginal (un temps de chargement).
+- **À l'écran** (build de prod servi sur 5176, `sendBeacon` intercepté) : accueil → `/glossaire` → `/glossaire/abscisse`, onglet masqué → un envoi, une seule `NAV` (191 ms) sur `/(public)/glossaire/[slug]`, aucun chemin réel.

@@ -37,7 +37,7 @@ export const SAMPLE_DEVICE_TYPES = ['mobile', 'tablet', 'desktop'] as const;
 
 /** Adresse de réception */
 export const WEB_VITALS_ENDPOINT = '/api/web-vitals';
-/** Mesures par envoi : cinq indicateurs au plus, marge comprise */
+/** Mesures par envoi : six indicateurs au plus, une mesure chacun, marge comprise */
 export const MAX_SAMPLES_PER_BATCH = 10;
 /** Longueur maximale d'un identifiant de route (même borne que la table) */
 export const MAX_ROUTE_LENGTH = 200;
@@ -225,6 +225,10 @@ export function createNavigationTimer() {
 	return {
 		start(time: number): void {
 			startedAt = time;
+		},
+		/** Départ ignoré (page quittée, seule l'adresse change) : rien ne reste en attente */
+		clear(): void {
+			startedAt = null;
 		},
 		/** Durée du changement en cours, ou `null` s'il n'y en a pas */
 		end(time: number): number | null {

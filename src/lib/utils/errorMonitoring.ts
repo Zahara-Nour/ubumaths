@@ -674,7 +674,11 @@ export function noteNavigationStart(
 	toPath: string | null,
 	willUnload: boolean
 ): void {
-	if (!sampleCollector || willUnload || !toPath || toPath === fromPath) return;
+	if (!sampleCollector) return;
+	if (willUnload || !toPath || toPath === fromPath) {
+		navigationTimer.clear();
+		return;
+	}
 	navigationTimer.start(performance.now());
 }
 

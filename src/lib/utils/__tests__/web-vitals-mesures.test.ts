@@ -376,6 +376,14 @@ describe('createNavigationTimer', () => {
 		expect(timer.end(2000)).toBe(700);
 	});
 
+	it('départ ignoré puis effacé : la fin suivante ne rend rien', () => {
+		const timer = createNavigationTimer();
+		timer.start(1000);
+		timer.clear();
+
+		expect(timer.end(1800)).toBeNull();
+	});
+
 	it('une fin ne compte qu’une fois', () => {
 		const timer = createNavigationTimer();
 		timer.start(1000);

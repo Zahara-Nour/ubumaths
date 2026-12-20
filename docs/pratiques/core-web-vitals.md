@@ -74,6 +74,9 @@ fait jamais.
 - **`NAV` s'arrête quand la page est montée avec ses données du serveur** (2026-12-20) : ce
   qu'une page charge ensuite elle-même (derrière un squelette) n'est pas compté. Mesurer jusqu'au
   contenu final demanderait de toucher chaque page.
+- **`NAV` est un peu optimiste** : un changement de page pendant lequel l'élève passe sur un autre
+  onglet n'est pas compté (la visite est déjà envoyée), et c'est souvent un changement lent. Une
+  redirection compte, sauf celle qui ramène à la page de départ.
 - **Seuils de `NAV` à nous, 1 s et 3 s** (2026-12-20) : Google n'en donne pas. Au-delà d'une
   seconde, l'élève sent qu'il attend ; au-delà de trois, il reclique ou décroche.
 

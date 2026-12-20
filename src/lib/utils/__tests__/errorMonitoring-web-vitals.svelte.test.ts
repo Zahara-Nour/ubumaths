@@ -398,6 +398,19 @@ describe('Web Vitals — temps des changements de page (NAV)', () => {
 		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
 	});
 
+	it('départ suivi d’un changement de la seule adresse : le départ en attente est effacé', async () => {
+		noteWebVitalsRoute('/(public)/atelier');
+		// Changement vers une autre page, annulé par la page (aucune fin)
+		noteNavigationStart('/atelier', '/automaths', false);
+		// Puis un changement d'ancre ; puis une fin arrivée sans départ
+		noteNavigationStart('/atelier', '/atelier', false);
+		noteNavigationEnd('/(public)/grapheur', '/atelier', '/grapheur');
+		await paint();
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
+	});
+
 	it('page quittée (lien vers un autre site, rechargement) : rien', async () => {
 		noteWebVitalsRoute('/(public)/atelier');
 		noteNavigationStart('/atelier', '/automaths', true);

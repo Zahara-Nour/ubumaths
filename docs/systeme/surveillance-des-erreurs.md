@@ -261,7 +261,8 @@ _Vérifié le 2026-12-08._
     deux clics rapides : le dernier. Ce que la page charge ensuite elle-même n'est pas compté.
     **Une seule mesure `NAV` par visite, tirée au hasard** (le i-ième changement remplace le
     tiré avec une chance sur i, `recordNavigation`) : plusieurs, écrites ensemble, laisseraient
-    lire le parcours d'une visite. Les chemins ne servent qu'à la comparaison et ne partent
+    lire le parcours d'une visite. Le serveur ne garde qu'une mesure par indicateur et par
+    envoi (`keepValidSamples`). Un départ ignoré efface le chronomètre (`clear`). Les chemins ne servent qu'à la comparaison et ne partent
     jamais.
   - **Page = identifiant de route SvelteKit** (`/(public)/cours/[token]`), noté par le layout
     racine (`afterNavigate` → `noteWebVitalsRoute`). Jamais `url.pathname` : l'adresse réelle

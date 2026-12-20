@@ -82,6 +82,34 @@ describe('keepValidSamples', () => {
 		).toEqual([{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 }]);
 	});
 
+	it('une mesure par indicateur et par envoi : un second NAV est écarté', () => {
+		expect(
+			keepValidSamples(
+				[
+					{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 },
+					{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 },
+					{ route: '/', metric: 'NAV', value: 400 }
+				],
+				ROUTES
+			)
+		).toEqual([
+			{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 },
+			{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 }
+		]);
+	});
+
+	it('une mesure écartée ne prend pas la place de l’indicateur', () => {
+		expect(
+			keepValidSamples(
+				[
+					{ route: '/(protected)/dashboard/admin/errors', metric: 'NAV', value: 850 },
+					{ route: '/', metric: 'NAV', value: 400 }
+				],
+				ROUTES
+			)
+		).toEqual([{ route: '/', metric: 'NAV', value: 400 }]);
+	});
+
 	it('écarte une adresse réelle, même de la forme d’une route', () => {
 		// Un jeton en minuscules passe le filtre de la table : la liste l'arrête
 		expect(

@@ -4,7 +4,9 @@
 -- LCP, FCP et TTFB ne mesurent que la page d'arrivée d'une visite. `NAV`, indicateur à
 -- nous (pas à Google), est le temps d'un changement de page dans le site, du clic à la
 -- page affichée avec ses données du serveur. Le navigateur n'en envoie qu'UN par visite,
--- tiré au hasard : plusieurs, écrits ensemble, laisseraient lire le parcours d'une visite.
+-- tiré au hasard, et le serveur n'en garde qu'un par envoi : plusieurs, écrits ensemble,
+-- laisseraient lire le parcours d'une visite. Les lignes d'un même envoi restent reliables
+-- par qui lit la base (même transaction) : au plus quatre pages génériques par visite.
 --
 -- Accès : inchangé. Qui lit (l'admin seul) et qui écrit (le serveur seul, quatre colonnes)
 -- restent les mêmes ; seule la liste des indicateurs acceptés s'allonge. Valeur bornée
