@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David (2026-12-20), rien codé.
-- **Prochaine action** : selon la réponse, copier à la construction (depuis `node_modules`) le bundle
-  typst.ts et les deux wasm (compilateur, rendu) sous une adresse versionnée de Chiphre, et
-  pointer `typst-compiler.ts` (et `/dev/pdf-typst`) dessus.
-- **En attente de David** : la question de phase 0 ci-dessous (polices par défaut de Typst).
-- **Pièges** : `@myriaddreamin/typst-ts-renderer` n'est pas dans `package.json` (le wasm de rendu
-  vient seulement du CDN) ; le bundle charge aussi ses polices par défaut depuis jsDelivr
-  (`typst-assets` sur GitHub, absent de `node_modules`) ; les paquets `@preview` viennent de
-  packages.typst.org (D61, hors lot).
+- **État** : D59 codé et vérifié en local (2026-12-20) ; PR à ouvrir après la revue `code-reviewer`.
+- **Prochaine action** : revue, PR, `pnpm pr:merger <n>` ; puis clore le lot (D59 reste ouvert au
+  registre jusqu'au `deploy:prod` : « clos = disparu pour les utilisateurs »).
+- **En attente de David** : rien (phase 0 validée : polices commitées, wasm copiés au build).
+- **Pièges** : `preloadFontAssets` retire l'accès aux paquets `@preview` que typst.ts ajoute seul à
+  `$typst` → `fetchPackageRegistry()` redonné explicitement ; `assetUrlPrefix` en objet `{ text }`,
+  une chaîne ne remplace pas l'adresse des polices ; `pnpm build` avec un `pnpm dev` ouvert dans le
+  même worktree → mémoire épuisée du serveur de dev.
 - **Worktree** : `../ubumaths-wt-ecarts-typst-local`, branche `fix/ecarts-typst-local`.
 
 ## Écarts du lot
@@ -39,3 +38,20 @@ Comportements proposés :
   load Typst library »), comme quand jsDelivr est injoignable aujourd'hui.
 
 Question : rapatrier aussi les polices (4) ?
+
+**Réponse de David (2026-12-20)** : « je valide » les recommandations : polices rapatriées et
+commitées (`static/typst/fonts/v0.13.1/`, 8,4 Mo, licences `NOTICE`/`LICENSE` jointes), bundle et
+wasm copiés depuis `node_modules` au build, pas de repli vers jsDelivr.
+
+## Fait (2026-12-20)
+
+- `src/lib/typst/compiler/typst-assets.ts` : adresses et `TYPST_VERSION` ; plugin Vite
+  `scripts/typst-assets/plugin.ts` (dev : middleware ; build : `emitFile` côté client ; garde des
+  versions) ; `@myriaddreamin/typst-ts-renderer` ajouté.
+- `defaultFontsProvider()` sur `$typst` et sur les compilateurs à polices (Corrigé, Luciole).
+- `/dev/pdf-typst` passe par `getTypstCompiler()` ; service worker : `/typst/` en cache-first comme
+  l'était jsDelivr ; `vercel.json` : `/typst/` gardé un an, `immutable`.
+- Vérifié (Playwright, compte admin local) : aperçu `/dev/pdf-typst`, cetz via `$typst`, PDF
+  « Chiphre Math » de `/dev/polices` ; hôtes contactés : localhost, va.vercel-scripts.com,
+  packages.typst.org ; **zéro requête jsDelivr**, zéro erreur console. `pnpm build` : fichiers
+  dans `.vercel/output/static/typst/`.

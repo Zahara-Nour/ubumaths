@@ -224,9 +224,12 @@ importers:
       '@getbrevo/brevo':
         specifier: ^6.2.0
         version: 6.2.0
+      '@myriaddreamin/typst-ts-renderer':
+        specifier: 0.6.1-rc5
+        version: 0.6.1-rc5
       '@myriaddreamin/typst.ts':
         specifier: 0.6.1-rc5
-        version: 0.6.1-rc5(@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5)
+        version: 0.6.1-rc5(@myriaddreamin/typst-ts-renderer@0.6.1-rc5)(@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5)
       '@neoconfetti/svelte':
         specifier: ^2.2.2
         version: 2.2.2(svelte@5.57.3(@typescript-eslint/types@8.58.2))
@@ -1286,6 +1289,9 @@ packages:
 
   '@marijn/find-cluster-break@1.0.2':
     resolution: {integrity: sha512-l0h88YhZFyKdXIFNfSWpyjStDjGHwZ/U7iobcK1cQQD8sejsONdQtTVU+1wVN1PBw40PiiHB1vA5S7VTfQiP9g==}
+
+  '@myriaddreamin/typst-ts-renderer@0.6.1-rc5':
+    resolution: {integrity: sha512-GOfB3H2o5CW0sKwuS8nojf6G1pasc6N8zCsD84MPdhBdGA8bCFDtZrAeJ2QsQID0qyiXjpWbYjh+PGzCvgDa1g==}
 
   '@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5':
     resolution: {integrity: sha512-jQDBIw3RAHcB40YQYGgaPkzjbCiFcElkFR9u6yHWBGwZo2TNz/xtHspJ82IeSxtisjeA25azEJCbl254Aq2HGg==}
@@ -5985,12 +5991,15 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.2': {}
 
+  '@myriaddreamin/typst-ts-renderer@0.6.1-rc5': {}
+
   '@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5': {}
 
-  '@myriaddreamin/typst.ts@0.6.1-rc5(@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5)':
+  '@myriaddreamin/typst.ts@0.6.1-rc5(@myriaddreamin/typst-ts-renderer@0.6.1-rc5)(@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5)':
     dependencies:
       idb: 7.1.1
     optionalDependencies:
+      '@myriaddreamin/typst-ts-renderer': 0.6.1-rc5
       '@myriaddreamin/typst-ts-web-compiler': 0.6.1-rc5
 
   '@napi-rs/canvas-android-arm64@0.1.80':

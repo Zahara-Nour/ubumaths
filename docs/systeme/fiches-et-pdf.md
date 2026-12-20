@@ -2,6 +2,7 @@
 couvre:
   - 'src/lib/worksheets/**'
   - 'src/lib/typst/**'
+  - 'scripts/typst-assets/**'
   - 'src/lib/server/worksheets/**'
   - src/lib/server/validation/worksheets.ts
   - src/lib/server/validation/worksheet-versions.ts
@@ -265,7 +266,8 @@ _Vérifié le 2026-12-19._
 ### `src/lib/typst/` — de la fiche au PDF
 
 - `src/lib/typst/index.ts` — Baril public (compilateur, service, générateurs, gabarits, ré-export du transpileur ubumark).
-- `src/lib/typst/compiler/typst-compiler.ts` — Singleton du compilateur : charge `all-in-one-lite.bundle.js` de typst.ts depuis jsDelivr, **version épinglée** `TYPST_VERSION = '0.6.1-rc5'` (bundle + deux WASM). `getTypstCompiler`, `compileToPdf`, `compileToSvg`.
+- `src/lib/typst/compiler/typst-compiler.ts` — Singleton du compilateur : charge `all-in-one-lite.bundle.js` de typst.ts, **servi par Chiphre** (`/typst/<version>/`, écart D59), avec les deux WASM et les polices par défaut de Typst (`defaultFontsProvider`, `static/typst/fonts/v0.13.1/`). `getTypstCompiler`, `compileToPdf`, `compileToSvg`.
+- `src/lib/typst/compiler/typst-assets.ts` — Adresses de ces fichiers et **version épinglée** `TYPST_VERSION = '0.6.1-rc5'`. Le plugin Vite `scripts/typst-assets/plugin.ts` sert le bundle et les WASM depuis `node_modules` (serveur de dev) et les copie dans le build ; il refuse de démarrer si un paquet `@myriaddreamin/*` installé a une autre version. `vercel.json` fait garder `/typst/` un an (adresses versionnées : monter la version change l'adresse).
 - `src/lib/typst/service/typst-service.ts` — `TypstService` / `getTypstService` : file à priorités (`PRIORITY` : `BATCH` < `NORMAL` < `PREVIEW` < `URGENT`), cache, délai maximal, état pour l'UI.
 - `src/lib/typst/cache/typst-cache.ts` — `TypstCache` (LRU + TTL) du service.
 - `src/lib/typst/generators/worksheet-generator.ts` — `WorksheetGenerator` (classe) : tous les PDF de fiche, prof et élève, depuis `WorksheetRow` + `InstanceData` ou un document déjà construit (`document`), avec le gabarit du style. Fonction héritée `generateWorksheetTypst` (marquée `@deprecated`, mais c'est elle qu'appellent les écrans).

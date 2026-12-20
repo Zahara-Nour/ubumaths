@@ -29,7 +29,14 @@ import {
 	withoutCorrectionFonts
 } from '../correction-fonts';
 import { EASY_READING_FONT_FILES, hasEasyReading, withoutEasyReading } from '../easy-reading';
-import { COMPILER_WASM_URL, RENDERER_WASM_URL, getTypstCompiler } from './typst-compiler';
+import {
+	COMPILER_WASM_URL,
+	RENDERER_WASM_URL,
+	absoluteUrl,
+	defaultFontsProvider,
+	getTypstCompiler,
+	type SnippetProvider
+} from './typst-compiler';
 
 // ============================================================================
 // TYPES
@@ -40,9 +47,6 @@ import { COMPILER_WASM_URL, RENDERER_WASM_URL, getTypstCompiler } from './typst-
  * Corrigé, ou celles de la lecture facilitée
  */
 export type FontSet = 'standard' | 'correction' | 'easy-reading';
-
-/** Fournisseur de configuration d'un compilateur typst.ts (polices, paquets…) */
-type SnippetProvider = { key: string };
 
 /** Ce dont la compilation d'un document a besoin, quel que soit le compilateur */
 export interface DocumentCompiler {
@@ -58,7 +62,7 @@ interface TypstSnippetInstance extends DocumentCompiler {
 	use: (...providers: SnippetProvider[]) => void;
 }
 
-/** La classe TypstSnippet du bundle typst.ts (chargé par CDN avec le compilateur partagé) */
+/** La classe TypstSnippet du bundle typst.ts (chargé avec le compilateur partagé) */
 interface TypstSnippetClass {
 	new (options: { compiler: unknown }): TypstSnippetInstance;
 	/** Construit un compilateur propre à l'instance */
@@ -122,14 +126,13 @@ export async function createFontsCompiler(
 	const TypstSnippet = (window as unknown as { TypstSnippet: TypstSnippetClass }).TypstSnippet;
 
 	const snippet = new TypstSnippet({ compiler: TypstSnippet.buildLocalCompiler });
-	snippet.setCompilerInitOptions({ getModule: () => COMPILER_WASM_URL });
+	snippet.setCompilerInitOptions({ getModule: () => absoluteUrl(COMPILER_WASM_URL) });
 	// L'aperçu de la page de la fiche affiche le Corrigé en SVG
-	snippet.setRendererInitOptions({ getModule: () => RENDERER_WASM_URL });
+	snippet.setRendererInitOptions({ getModule: () => absoluteUrl(RENDERER_WASM_URL) });
 	snippet.use(
-		// Nos polices, en plus des polices de texte par défaut de Typst
-		...fontFiles.map((path) =>
-			TypstSnippet.preloadFontFromUrl(new URL(path, window.location.origin).href)
-		),
+		// Nos polices, en plus des polices de texte par défaut de Typst (servies par Chiphre)
+		...fontFiles.map((path) => TypstSnippet.preloadFontFromUrl(absoluteUrl(path))),
+		defaultFontsProvider(),
 		// Les paquets @preview (cetz : tableaux de variations, cercle…)
 		TypstSnippet.fetchPackageRegistry()
 	);
