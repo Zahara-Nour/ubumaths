@@ -512,6 +512,13 @@ Pièges propres à ces modèles :
   jointe à `series` par `series_id`. CI rouge sur un test dont le correctif a été mergé après le push de la branche
   (T51, 2026-12-20) : fusionner `origin/main` et pousser plutôt que relancer le job (Parallélogrammes de 5e).
 
+- Erreur prévue gardée dont le repli doit lui-même être gardé (`{{if:a==2|…|{{if:b==2|…|…}}}}`) : `{{if}}` s'imbrique ;
+  un générateur qui écrit les gardes doit le faire récursivement (`G(cond, sinon, sioui)` imbriqués,
+  `docs/wip/questions/series-5e-puissances.py`), et le contrôle des tirages résoudre les `{{if}}` imbriqués
+  (Carrés et cubes de 5e, 2026-12-20).
+- Une Préparation de 4e peut attendre deux chapitres de 5e (Cours des puissances pour « Puissances », carrés pour
+  « Pythagore ») : relire toutes les lignes du niveau suivant, pas seulement celle du chapitre de même nom.
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

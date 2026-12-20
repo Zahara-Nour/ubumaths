@@ -506,6 +506,12 @@
 					"variations": [0]
 				},
 				{
+					"modele": "Carte : les carrés de 0 à 12",
+					"templateId": "f3f33732-5060-4bd8-b85e-a1fe0b542840",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Connaître les carrés",
 					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
 					"quantity": 2,
