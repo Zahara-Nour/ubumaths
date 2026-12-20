@@ -1,0 +1,493 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Écrire un produit répété : carrés et cubes",
+		"id": "6d31ea5a-b58e-4d68-8347-31c41253108a"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "fdf777f0-8ff3-4122-8cc8-e272f58438ef",
+			"title": "5e · Carré et cube d’un nombre · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Carré et cube d’un nombre",
+			"part_name": "Carrés et cubes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Lire une puissance",
+					"templateId": "dfe8ca79-452b-4e6f-a235-ce2166441c60",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Carte : carré et cube d’un nombre",
+					"templateId": "ed1ad4f9-d0cd-494e-8da7-6c0c8e7e9a12",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le carré et le cube",
+					"templateId": "3ddf76b6-4a83-4299-8159-da71ffee0bda",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f7e2abda-11e0-4881-b547-a0cc13d9fe6f",
+			"title": "5e · Carré et cube d’un nombre · Méthodes",
+			"series_type": "methods",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Carré et cube d’un nombre",
+			"part_name": "Carrés et cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer un carré ou un cube",
+					"templateId": "76411fad-38dd-4ec9-81a6-313d82854b0a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire un nombre comme un carré ou un cube",
+					"templateId": "278d19c9-130b-43ca-ab50-0bf9ec0f5c23",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3bb16c44-1ceb-433d-82ac-bd5f0dbb908f",
+			"title": "5e · Carré et cube d’un nombre · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Carré et cube d’un nombre",
+			"part_name": "Carrés et cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire une puissance en produit",
+					"templateId": "3fe98dd9-7545-4287-8301-7d87e8c1976f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Traduire un produit en puissance",
+					"templateId": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Le cube de 10",
+					"templateId": "7b08589b-c870-4632-9f36-50d6c441b15b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer le cube d’un nombre",
+					"templateId": "dd7cb7b8-92cd-4846-925d-45928557cffc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre comme un carré ou un cube",
+					"templateId": "2505b389-c834-4f25-9ede-b409eb7ab8fa",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ace99de3-86ae-4101-bc58-f37f769ccc6b",
+			"title": "5e · Carré et cube d’un nombre · Problèmes",
+			"series_type": "problems",
+			"notion": "définition",
+			"notion_node_id": "9ab3a0d8-7a2c-4a7a-973f-92c9a6a757ab",
+			"group_name": "Carré et cube d’un nombre",
+			"part_name": "Carrés et cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un cube de petits cubes",
+					"templateId": "83478022-a426-410d-ad9a-0d00eced28e9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "575dc674-b8fe-493e-9ec8-6df616f2db04",
+			"title": "5e · Les carrés de 0 à 12 · Cours",
+			"series_type": "course",
+			"notion": "carrés",
+			"notion_node_id": "bb441284-1276-4b20-8558-08bff4e0f30e",
+			"group_name": "Les carrés de 0 à 12",
+			"part_name": "Carrés et cubes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : les carrés de 0 à 12",
+					"templateId": "f3f33732-5060-4bd8-b85e-a1fe0b542840",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les carrés de 0 à 12",
+					"templateId": "813b973e-eda8-474b-a319-855f58192223",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9ec60f3c-34df-4f15-a8ef-a4b87fd68cad",
+			"title": "5e · Les carrés de 0 à 12 · Applications",
+			"series_type": "applications",
+			"notion": "carrés",
+			"notion_node_id": "bb441284-1276-4b20-8558-08bff4e0f30e",
+			"group_name": "Les carrés de 0 à 12",
+			"part_name": "Carrés et cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Connaître les carrés",
+					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un nombre positif de carré donné",
+					"templateId": "5edc1514-51d0-4905-8982-2205086e9ae8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "59f18aad-21a2-4e69-9f56-2c53a0767c33",
+			"title": "5e · Les carrés de 0 à 12 · Problèmes",
+			"series_type": "problems",
+			"notion": "carrés",
+			"notion_node_id": "bb441284-1276-4b20-8558-08bff4e0f30e",
+			"group_name": "Les carrés de 0 à 12",
+			"part_name": "Carrés et cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un carré de carreaux",
+					"templateId": "510cf90a-b5c2-44ac-bee3-81d61db64fff",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "095c54c1-5254-446b-8557-b7cde8b760a8",
+			"title": "5e · Carrés et cubes · Bilan",
+			"series_type": "review",
+			"notion": "Nombres et calculs",
+			"notion_node_id": "ba60d71a-751d-42f2-96ab-ef3d1780351e",
+			"group_name": null,
+			"part_name": "Carrés et cubes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire une puissance",
+					"templateId": "dfe8ca79-452b-4e6f-a235-ce2166441c60",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Traduire une puissance en produit",
+					"templateId": "3fe98dd9-7545-4287-8301-7d87e8c1976f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Traduire un produit en puissance",
+					"templateId": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Le cube de 10",
+					"templateId": "7b08589b-c870-4632-9f36-50d6c441b15b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Connaître les carrés",
+					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un nombre positif de carré donné",
+					"templateId": "5edc1514-51d0-4905-8982-2205086e9ae8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le carré et le cube",
+					"templateId": "3ddf76b6-4a83-4299-8159-da71ffee0bda",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un carré ou un cube",
+					"templateId": "76411fad-38dd-4ec9-81a6-313d82854b0a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire un nombre comme un carré ou un cube",
+					"templateId": "278d19c9-130b-43ca-ab50-0bf9ec0f5c23",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le cube d’un nombre",
+					"templateId": "dd7cb7b8-92cd-4846-925d-45928557cffc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre comme un carré ou un cube",
+					"templateId": "2505b389-c834-4f25-9ede-b409eb7ab8fa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un cube de petits cubes",
+					"templateId": "83478022-a426-410d-ad9a-0d00eced28e9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les carrés de 0 à 12",
+					"templateId": "813b973e-eda8-474b-a319-855f58192223",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un carré de carreaux",
+					"templateId": "510cf90a-b5c2-44ac-bee3-81d61db64fff",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d513d5c8-baf3-438d-aad9-19c8fce73d9e",
+			"title": "5e · Calculer avec des carrés et des cubes · Cours",
+			"series_type": "course",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Calculer avec des carrés et des cubes",
+			"part_name": "Calculer avec des carrés et des cubes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : calculer avec des carrés et des cubes",
+					"templateId": "08c5fddb-1de9-44e0-8273-a1f180df7482",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les calculs avec des carrés et des cubes",
+					"templateId": "876b21ab-14c5-465b-8132-a638bf6fcf32",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "84a6c134-d062-4eb5-b8e9-1b5599b1bab4",
+			"title": "5e · Calculer avec des carrés et des cubes · Méthodes",
+			"series_type": "methods",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Calculer avec des carrés et des cubes",
+			"part_name": "Calculer avec des carrés et des cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : par où commencer un calcul avec un carré ou un cube",
+					"templateId": "ccc34e00-80cc-4ca5-aa2c-91be411c6d20",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d’un calcul avec un cube",
+					"templateId": "a399cfd4-c815-41f5-915b-b54416bbb821",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "adac5157-804f-4dc5-a935-ec8134cace6e",
+			"title": "5e · Calculer avec des carrés et des cubes · Applications",
+			"series_type": "applications",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Calculer avec des carrés et des cubes",
+			"part_name": "Calculer avec des carrés et des cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer avec des carrés et des cubes",
+					"templateId": "9d9b2301-700d-4613-bba3-5c62017fb193",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme ou une différence de carrés et de cubes",
+					"templateId": "5f997db2-19ce-4f17-b5fc-23baf2df000f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f6cf9065-ae2a-4cf0-afe7-e91d2dbe02bb",
+			"title": "5e · Calculer avec des carrés et des cubes · Problèmes",
+			"series_type": "problems",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Calculer avec des carrés et des cubes",
+			"part_name": "Calculer avec des carrés et des cubes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : carrés et cubes en situation",
+					"templateId": "502bbf6d-ef24-4be4-8cc2-1fc1c4e5651c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle expression donne l’aire ?",
+					"templateId": "8dc65371-f404-40b1-974b-d7448f0c27a0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "73caafac-04f0-495e-b1c3-83247874394d",
+			"title": "5e · Calculer avec des carrés et des cubes · Bilan",
+			"series_type": "review",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": null,
+			"part_name": "Calculer avec des carrés et des cubes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer avec des carrés et des cubes",
+					"templateId": "9d9b2301-700d-4613-bba3-5c62017fb193",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les calculs avec des carrés et des cubes",
+					"templateId": "876b21ab-14c5-465b-8132-a638bf6fcf32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par où commencer un calcul avec un carré ou un cube",
+					"templateId": "ccc34e00-80cc-4ca5-aa2c-91be411c6d20",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d’un calcul avec un cube",
+					"templateId": "a399cfd4-c815-41f5-915b-b54416bbb821",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme ou une différence de carrés et de cubes",
+					"templateId": "5f997db2-19ce-4f17-b5fc-23baf2df000f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : carrés et cubes en situation",
+					"templateId": "502bbf6d-ef24-4be4-8cc2-1fc1c4e5651c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle expression donne l’aire ?",
+					"templateId": "8dc65371-f404-40b1-974b-d7448f0c27a0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9beca11e-6747-4fb7-9753-217e7ed0a379",
+			"title": "5e · Préparation · Multiplier et calculer une aire avant la 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Tables de multiplication",
+					"templateId": "50a9d91c-9647-4b98-bec1-5a7b939e3180",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Décomposer un entier en produit",
+					"templateId": "7caa084f-655c-49ce-8658-1e253efbbeda",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [6, 9, 11]
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "819df2a9-5dd9-40c5-9525-c68e626c04b6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un carré",
+					"templateId": "6243c462-ef78-41c1-8f24-b5545d06fda3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Volume d'un assemblage de cubes",
+					"templateId": "650dcfc6-19f5-40a5-a9a1-13d3e657d60f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		}
+	]
+}

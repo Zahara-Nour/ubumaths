@@ -441,6 +441,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : carré et cube d’un nombre",
+					"templateId": "ed1ad4f9-d0cd-494e-8da7-6c0c8e7e9a12",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : calculer avec des carrés et des cubes",
+					"templateId": "08c5fddb-1de9-44e0-8273-a1f180df7482",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer un carré",
 					"templateId": "3107454a-6271-430b-ab8e-26c28fa69772",
 					"quantity": 2,

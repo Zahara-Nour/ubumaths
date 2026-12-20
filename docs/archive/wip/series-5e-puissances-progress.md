@@ -2,21 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, rangement appliqué en prod, relecture demandée._
+_Mis à jour le 2026-12-20, chantier clos, journal archivé._
 
-- **État** : lot (#4369) et rangement (#4370) mergés ; `db:migrate` fait par David, vérifié en prod (7 définition,
-  3 carrés, 7 Puissances : calculs, 17 tags, tous brouillons) ; lot `puissances-erreurs-5` écrit en prod (3 modèles).
-- **Prochaine action** : après « je valide » de la relecture, `publier-lot.ts --dir
-scripts/questions/5e-series-puissances --publier` par David (dépôt principal) ; puis worktree
-  `series-5e-puissances-fichier` pour le fichier des séries.
-- **En attente de David** : relecture des 17 brouillons dans `/dev/modeles?noeud=5&statut=draft`.
-- **Pièges** : modèle de chapitre sans chapitre de classe lié ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints
-  aux exposants 2 et 3.
-- **Worktree** : aucun (rangement retiré par `pr:merger`).
+- **État** : fini. 17 modèles neufs publiés, 3 publiés complétés (erreurs prévues), 14 séries en prod (13 typées + 1
+  Préparation), fichier `scripts/series/chapitres/5-puissances.json` ; 3 cartes ajoutées aux Préparations de 4e.
+- **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 5`).
+- **En attente de David** : rien.
+- **Pièges** : modèle de chapitre sans chapitre de classe lié (0 publication tant qu'aucune classe n'est liée).
+- **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 10 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 10 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-20)
 
@@ -50,7 +47,7 @@ exposants 4 et plus) est hors 5e.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-20)
 
-Données : [`questions/series-5e-puissances-composition.py`](questions/series-5e-puissances-composition.py) (totaux par
+Données : [`questions/series-5e-puissances-composition.py`](../../wip/questions/series-5e-puissances-composition.py) (totaux par
 script). Page à cocher : https://claude.ai/artifact/FWfRhpWKAqBXGrMfPQDLwH.
 
 | Partie                                   | Groupes (rangement) · types                                                                                                                                     | Séries | À écrire |
@@ -89,7 +86,7 @@ partie 1 à 14 questions).
 3 cartes (`courseCard`, chacune un modèle à part) et 3 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**
 sans calcul ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie (P4 à choix). Chaque variation a un
 coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : formule seule avec sa case et consigne commune en
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : formule seule avec sa case et consigne commune en
 `exerciseInstruction` (`Calcule.`, `Complète.`) pour A1, A2, A3 ; phrase à trou pour les problèmes ; `$$…$$` seulement
 seule ou en fin de phrase. Titres grepés en prod le 2026-12-20 : aucun pris. Erreurs prévues : trois par case à saisie,
 vérifiées par script sur tous les tirages (aucune n’égale la bonne réponse ni une autre erreur de la case ; garde
@@ -168,10 +165,10 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 - Worktree `../ubumaths-wt-series-5e-puissances`, branche `feat/series-5e-puissances` (journal tenu sur la branche :
   le dépôt principal est occupé par une autre session).
-- Générateur [questions/series-5e-puissances.py](questions/series-5e-puissances.py) : 17 modèles dans
+- Générateur [questions/series-5e-puissances.py](../../wip/questions/series-5e-puissances.py) : 17 modèles dans
   `scripts/questions/5e-series-puissances/`, 17/17 `question:specs` en code 0, sans avertissement ; 197 tirages des
   saisies vérifiés (aucune erreur sur la bonne réponse, aucune paire d’erreurs d’une case égale).
-- Erreurs des publiés : [questions/series-5e-puissances-erreurs.py](questions/series-5e-puissances-erreurs.py),
+- Erreurs des publiés : [questions/series-5e-puissances-erreurs.py](../../wip/questions/series-5e-puissances-erreurs.py),
   instantané `5e-series-puissances-publies/`, sortie `5e-series-puissances-erreurs/`, lot `puissances-erreurs-5`
   d’`update-published-questions.ts`. 826 tirages vérifiés ; 3/3 en code 0. Contrôle par script : seuls
   `expectedErrors` et les specs ajoutées changent. Simulation contre la prod : specs rouges sur le contenu actuel
@@ -212,3 +209,20 @@ Question à David : ces écarts, oui ? Recommandation : oui.
   prod, ids écrits dans les fichiers de la branche.
 - Migration `20261220182400_questions_5_series_puissances_rangement_tags.sql` (17 modèles : 7 « définition », 3
   « carrés », 7 « Puissances : calculs ») et sa fixture ; `migrations-rangement-tags.test.ts` vert.
+- `db:migrate` par David : rangement vérifié en prod (7 « définition », 3 « carrés », 7 « Puissances : calculs »,
+  17 tags) ; `update-published-questions --lot puissances-erreurs-5 --publier` par David : 3 modifiés.
+
+## Fin (2026-12-20)
+
+- Relecture : « je valide » (David). `publier-lot --publier` par David : 17/17 publiés (statut relu en prod).
+- Fichier des séries (`questions/series-5e-puissances-fichier.py`) : 14 séries, 80 items (70 questions + 3 cartes dans
+  le bloc, Préparation 7). Simulation contre la prod : 14 prêtes, 0 refus, 0 chapitre de classe lié.
+- Essai local (modèle « Carrés et cubes 5e (essai) » `5e5e0000-…-0091`, chapitre `…-0092` de 6B West Bay,
+  Préparation `…-0093` ; 17 brouillons locaux publiés en SQL ; carte de 6e `1cc0d48a` absente en local, ôtée de la
+  copie) : 14 enregistrées, rattachées, publiées ; relance : 0 écrit ; capture prof : 0 erreur de console, parties,
+  groupes et bilans en place.
+- `creer-series-chapitre --publier` par David : 14 enregistrées, 14 rattachées, 0 publication. Vérifié en prod : 14
+  séries rattachées, 13 typées avec notion et partie, 1 en Préparation.
+- Préparations des niveaux suivants : 4e ch. 5 (Puissances) et ch. 7 (Pythagore) attendaient des Cours de 5e. Avec le
+  « oui » de David : `ed1ad4f9` et `08c5fddb` en tête de « Carrés et cubes de 5e », `f3f33732` en n° 3 de « Carrés, aire
+  du carré et arrondis » ; écrit par David (`--publier`), vérifié en prod. 3e : rien (« Racine carrée » déjà faite).
