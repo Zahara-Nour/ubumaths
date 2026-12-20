@@ -4,6 +4,14 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Une pièce interne, sans écran : la partie qui **lance le Python et lui parle** a été écrite une
+seule fois, puis déclinée pour le Playground (les variables repartent de zéro à chaque
+exécution) et pour les Notebooks (elles restent d'une cellule à l'autre). C'est ce qui a permis
+d'ajouter les Notebooks et le mode Debug sans tout recopier (décembre 2025). Rien à faire pour
+David. Vue d'ensemble : [Python](README.md).
+
 # Python Executor Pattern
 
 Documentation du pattern d'abstraction qui sépare la **gestion du worker Pyodide** des **concerns UI/persistance** dans l'écosystème Python d'UbuMaths.

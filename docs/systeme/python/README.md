@@ -22,6 +22,90 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre fait tourner du **vrai Python** dans le navigateur, sans rien installer et sans serveur :
+le code de l'élève s'exécute sur sa machine (Python 3.12, avec NumPy, Matplotlib, SymPy et
+Plotly, chargés seulement quand le code les importe). Le premier chargement prend quelques
+secondes ; ensuite, le navigateur le garde.
+
+Six parties s'appuient dessus :
+
+- **Le Python Playground**, sous la bannière du Serpentarium (`/python`, ouvert à tous) : un éditeur à gauche, le résultat à
+  droite (texte, graphiques, formules). Les erreurs les plus courantes sont **expliquées en
+  français**, et la ligne fautive est surlignée. Un lien partage le code tel quel ; le bouton
+  « Ouvrir dans l'atelier » envoie les listes du programme dans l'Atelier.
+- **Le mode Debug**, dans le Playground : il enregistre toute l'exécution, puis l'élève la
+  rejoue pas à pas, en avant et en arrière, et voit ses variables, ses listes et les appels de
+  fonctions dessinés en boîtes et en flèches, comme Python Tutor.
+- **La bibliothèque d'exemples** : 100 programmes prêts à ouvrir, en 10 catégories (bases,
+  fonctions, maths, hasard, algorithmes, graphiques…), du collège au supérieur.
+- **Les fichiers en ligne** : un utilisateur connecté enregistre ses programmes (50 au plus).
+- **Les Exercices Python** (`/python-exercises`) : le prof écrit un exercice et dit comment le
+  vérifier (le résultat affiché, une fonction testée sur des valeurs, des variables, ou la
+  présence d'une boucle, d'une fonction…) ; l'élève répond et a son verdict tout de suite. Le
+  prof suit les résultats par exercice et par élève ; l'élève a sa page « Ma progression ».
+- **Les Notebooks** (`/python-notebook`, avec un compte) : des cellules de code et de texte,
+  comme Jupyter, avec des **cellules de vérification** où l'élève clique « Vérifier ». Le prof
+  les partage à ses classes, les présente en plein écran, en fait des modèles, les exporte en
+  PDF ou au format Jupyter, et voit les résultats de la classe. Un élève qui ouvre un notebook
+  assigné travaille dans **sa copie**.
+
+Le même moteur sert aussi aux **cases Python des questions**.
+
+<!-- capture: /python format=ordi -->
+
+![Le Python Playground sous la bannière du Serpentarium : la barre de boutons (exécuter, Debug, partager, ouvrir, enregistrer…), le code d'exemple qui trace un sinus à gauche, la zone « Sortie » à droite](../images/python-playground.webp)
+
+### Comment s'en servir
+
+**L'élève** : il ouvre le Playground pour essayer, ou l'exercice et le notebook que son prof lui
+a donnés. Il écrit, exécute, lit le message d'erreur en français, passe en Debug pour voir ce
+que fait son programme pas à pas. Dans un notebook assigné, « Vérifier » lui dit si sa cellule
+est juste.
+
+**Le prof** :
+
+- crée un exercice depuis « Exercices Python », choisit comment il est vérifié, le donne à une
+  classe, puis suit qui a réussi ;
+- crée un notebook (ou part d'un modèle), ajoute des cellules de vérification, le partage à une
+  classe (modifiable par l'élève ou en lecture seule), le projette en mode présentation, puis
+  ouvre ses résultats. Le mode « vue élève » lui permet d'essayer sans fausser les résultats.
+
+**David** : rien à faire au quotidien.
+
+### Les décisions et pourquoi
+
+- **Python dans le navigateur** (Pyodide) : rien à installer dans les salles, pas de serveur
+  qui exécuterait du code d'élève, et ça marche sur un iPad. Le code tourne à part de la page,
+  ce qui la garde réactive, et s'arrête au bout de 30 secondes.
+- **Pas de seconde vérification par le serveur** (ADR 0010, 2026-08-27) : le verdict d'un
+  exercice vient du navigateur de l'élève. Un élève habile pourrait le fausser ; c'est accepté :
+  le verdict est un outil pour l'élève, pas une note, et le prof voit son code. Exécuter le
+  Python sur le serveur aurait été lourd pour une menace étroite.
+- **Un seul Python chargé pour tout** : le Playground et chaque notebook ouvert ont leurs
+  variables à eux, mais partagent le même chargement.
+- **Les paquets chargés à la demande** : charger NumPy, Matplotlib et le reste d'office prenait
+  5 à 10 secondes ; aujourd'hui seul ce que le code importe est chargé.
+- **Une copie par élève d'un notebook assigné** (2026-12-18) : avant, l'élève restait en
+  lecture seule dans le notebook du prof, sans pouvoir exécuter ni vérifier. La copie est figée :
+  une cellule que le prof ajoute ensuite n'y apparaît pas.
+
+### Ce qu'on pourrait améliorer
+
+- **Les tests cachés d'un exercice ne sont pas secrets** : un élève curieux peut les lire en
+  interrogeant le site directement (registre des écarts, bug latent).
+- **Une limite de tentatives** fixée par le prof peut être contournée quand l'exercice est fait
+  hors d'une distribution (aucune limite utilisée en prod au 2026-12-09).
+- **Un notebook qu'on vient d'ouvrir** se dit « Non enregistré » sans aucun changement.
+- **Le mode Debug** n'est pas lisible au clavier ni par un lecteur d'écran.
+- **Les modèles de notebook** : aucun modèle fourni par Chiphre, pas d'aperçu, pas de recherche ;
+  **le PDF** : pas d'export par élève ni de la classe entière.
+- **Pas d'écran pour donner un fichier du Playground à une classe** (les fichiers déjà donnés
+  restent lisibles par les élèves).
+
 # Python Ecosystem — UbuMaths
 
 Documentation technique de l'écosystème Python d'UbuMaths : playground, notebook, debugger, exercices et bibliothèque d'exemples.

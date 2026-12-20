@@ -8,6 +8,15 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Comment les morceaux du Python de Chiphre tiennent ensemble : le Python tourne à part de la page
+pour qu'elle reste réactive, un seul Python est chargé pour le Playground et tous les notebooks
+ouverts, chacun avec ses propres variables, et les échanges entre la page et Python sont
+vérifiés un à un. On y trouve aussi le partage par lien, l'autocomplétion, les zones de code
+verrouillées des exercices « à trous » et les Notebooks. Rien à faire pour David : c'est la carte
+pour qui modifie ce code. Vue d'ensemble : [Python](README.md).
+
 # Python Ecosystem - Architecture
 
 _Revérifiée en entier le 2026-12-08 (`verifie:`)._

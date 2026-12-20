@@ -4,6 +4,14 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Ce que le Playground **retient** : le code tapé (gardé dans le navigateur à chaque frappe, en
+brouillon), les réglages de l'éditeur (12 thèmes, taille de police de 10 à 24), enregistrés dans
+le compte quand on est connecté, les fichiers en ligne et le partage par lien. Rien à faire pour
+David : c'est le mode d'emploi pour qui modifie le Playground. Vue d'ensemble :
+[Python](README.md).
+
 # Python Playground — Store
 
 Revérifiée en entier le 2026-12-08 (`verifie:`).

@@ -6,6 +6,14 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Le **moteur qui exécute le Python**, à part de la page : il charge Python, puis NumPy ou
+Matplotlib seulement quand le code les importe, exécute le code (arrêt au bout de 30 secondes),
+vérifie les réponses des exercices, et enregistre l'exécution pour le mode Debug. Il n'a pas accès
+à la page. Rien à faire pour David : c'est le mode d'emploi pour qui modifie ce
+moteur. Vue d'ensemble : [Python](README.md).
+
 # Python Ecosystem — Web Worker
 
 Revérifiée en entier le 2026-12-08 (`verifie:`).
