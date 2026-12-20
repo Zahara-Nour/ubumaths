@@ -112,7 +112,6 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const pack = $derived(game?.pack ?? packChoice);
 	/** « nombre » ou « figure », et ce qui s'accorde avec */
 	const words = $derived(PACK_WORDS[pack]);
-	const one = $derived(words.feminine ? 'une' : 'un');
 	const the = $derived(words.feminine ? 'la' : 'le');
 	const questionItems = $derived(
 		questionsOf(pack).map((question) => ({
