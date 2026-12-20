@@ -34,7 +34,7 @@ function event(profile: Record<string, unknown> | null, id = ID) {
 	return {
 		locals: { user: profile ? { id: 'élève-1' } : null, profile },
 		params: { id },
-		url: new URL(`http://localhost/games/polonais-masque/duel/${id}`)
+		url: new URL(`http://localhost/games/cache-cache/duel/${id}`)
 	} as unknown as Parameters<typeof load>[0];
 }
 
@@ -44,7 +44,7 @@ describe('load de la page de duel', () => {
 	it('visiteur : connexion, avec retour au lien', async () => {
 		await expect(load(event(null))).rejects.toMatchObject({
 			status: 303,
-			location: `/auth/login?redirectTo=${encodeURIComponent(`/games/polonais-masque/duel/${ID}`)}`
+			location: `/auth/login?redirectTo=${encodeURIComponent(`/games/cache-cache/duel/${ID}`)}`
 		});
 	});
 

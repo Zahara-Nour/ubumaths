@@ -5,7 +5,7 @@
  * Décisions : docs/wip/qui-est-ce-progress.md (D3, D12, D20, D21).
  */
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
-import { cardLabel, PACKS } from './packs.ts';
+import { cardReveal, PACK_WORDS, PACKS } from './packs.ts';
 import { questionFact } from './questions.ts';
 import type { Exchange, PlayerIndex } from './referee.ts';
 
@@ -56,39 +56,41 @@ export function countdownText(view: DuelView, now: Date): string | null {
 export function endText(view: DuelView): { won: boolean; text: string } {
 	if (view.end === null) return { won: false, text: '' };
 	const name = opponentName(view);
-	// Une carte se lit dans son pack : « 3/4 », jamais son numéro (lot 4c).
-	// Lot 5c (figures en duel) : `cardReveal`, avec la grille, pour « la figure K (le carré) »
-	const hidden = cardLabel(view.pack, view.end.opponentSecret);
-	const mine = cardLabel(view.pack, view.mySecret);
+	// Une carte se lit dans son pack : « 3/4 », jamais son numéro (lot 4c) ;
+	// une figure se dévoile par sa lettre et son nom, « la figure K (le carré) » (D34, lot 5c).
+	const hidden = cardReveal(view.pack, view.grid, view.end.opponentSecret);
+	const mine = cardReveal(view.pack, view.grid, view.mySecret);
+	const words = PACK_WORDS[view.pack];
+	const good = words.feminine ? 'la bonne' : 'le bon';
 	const won = view.end.winner === view.me;
 	switch (view.end.reason) {
 		case 'found':
 			return {
 				won,
 				text: won
-					? `Tu as démasqué le Polonais de ${name} : c’était ${hidden}.`
-					: `${name} a démasqué ton Polonais, ${mine}. Le sien était ${hidden}.`
+					? `Tu as trouvé la carte cachée de ${name} : c’était ${hidden}.`
+					: `${name} a trouvé ta carte cachée, ${mine}. La sienne était ${hidden}.`
 			};
 		case 'wrong_guess':
 			return {
 				won,
 				text: won
-					? `${name} s’est trompé de Polonais : tu gagnes. Le sien était ${hidden}.`
-					: `Ce n’était pas le bon nombre : le Polonais de ${name} était ${hidden}.`
+					? `${name} s’est trompé de carte : tu gagnes. La sienne était ${hidden}.`
+					: `Ce n’était pas ${good} ${words.noun} : la carte cachée de ${name} était ${hidden}.`
 			};
 		case 'timeout':
 			return {
 				won,
 				text: won
-					? `${name} n’a pas joué à temps : tu gagnes. Son Polonais était ${hidden}.`
-					: `Tu n’as pas joué à temps : ${name} gagne. Son Polonais était ${hidden}.`
+					? `${name} n’a pas joué à temps : tu gagnes. Sa carte cachée était ${hidden}.`
+					: `Tu n’as pas joué à temps : ${name} gagne. Sa carte cachée était ${hidden}.`
 			};
 		case 'resigned':
 			return {
 				won,
 				text: won
-					? `${name} a abandonné : tu gagnes. Son Polonais était ${hidden}.`
-					: `Tu as abandonné. Le Polonais de ${name} était ${hidden}.`
+					? `${name} a abandonné : tu gagnes. Sa carte cachée était ${hidden}.`
+					: `Tu as abandonné. La carte cachée de ${name} était ${hidden}.`
 			};
 	}
 }

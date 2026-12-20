@@ -1,6 +1,6 @@
 <!--
 @component
-Le Polonais masqué : « Défier un camarade » (lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache : « Défier un camarade » (lot 3c, docs/wip/qui-est-ce-progress.md).
 Un élève d'une école crée l'invitation (ou retrouve la sienne) avec le pack choisi au-dessus
 (« Choisis tes cartes », lot 4c) et part sur la page du duel.
 Sans consentement parental, le bouton est grisé avec le message (D24). Un visiteur est invité
@@ -16,6 +16,7 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 	} from '#lib/games/polonais-masque/pack-id.ts';
 	import { PACKS } from '#lib/games/polonais-masque/packs.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
+	import { duelPath, GAME_PATH } from '#lib/games/polonais-masque/paths.ts';
 
 	interface Props {
 		/** null : visiteur sans compte */
@@ -30,7 +31,7 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 
 	const CONSENT = 'Consentement parental requis pour jouer aux jeux. Voir avec l’enseignant.';
 	const UNAVAILABLE = 'Le serveur ne répond pas. Réessaie dans un instant.';
-	const LOGIN = `/auth/login?redirectTo=${encodeURIComponent('/games/polonais-masque')}`;
+	const LOGIN = `/auth/login?redirectTo=${encodeURIComponent(GAME_PATH)}`;
 
 	let sending = $state(false);
 
@@ -54,7 +55,7 @@ Sans consentement parental, le bouton est grisé avec le message (D24). Un visit
 				if (body.existing === true && isDuelPackId(body.pack) && body.pack !== pack) {
 					toaster.info(`Tu as déjà un défi ouvert, avec ${PACKS[body.pack].title.toLowerCase()}.`);
 				}
-				await navigate(`/games/polonais-masque/duel/${body.duelId}`);
+				await navigate(duelPath(body.duelId));
 				return;
 			}
 			toaster.error(typeof body.error === 'string' ? body.error : UNAVAILABLE);

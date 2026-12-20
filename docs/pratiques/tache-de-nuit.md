@@ -36,6 +36,87 @@ durées ; `--desinstaller` retire les trois). Journal de launchd : `~/.local/sta
 Le plist passe le chemin du dépôt en argument de `bash -c 'cd "$1" && …'`, échappé pour le XML :
 un chemin à `&` ou à guillemet ne casse rien.
 
+## En clair
+
+### Ce que ça fait
+
+Chaque nuit à 2 h, le Mac mini rejoue seul ce que personne n'a le temps de rejouer le jour :
+
+1. les **preuves des écarts** : chaque défaut connu a un petit test qui montre s'il est toujours
+   là ; un défaut réparé est rayé du registre, et c'est le seul changement que la nuit enregistre
+   dans le dépôt ;
+2. les **vérifications à l'écran** : quelques centaines de pages ouvertes dans six navigateurs
+   (ordinateur, Android, iPhone, Safari, Firefox, un vieux Firefox), sur une copie du site qui
+   tourne sur la machine avec la base de données locale. Un test rouge est rejoué une seconde
+   fois : vert au second essai, il est dit « instable » et ne compte pas comme rouge ;
+3. les **gardes de la doc** : liens cassés, renvois vers du code qui n'existe plus ;
+4. les **failles des dépendances** (les bibliothèques que le site utilise) ; le lundi, la nuit
+   prépare elle-même la mise à jour qui les corrige, et la fait fusionner seule si elle ne change
+   aucune bibliothèque de version majeure ;
+5. la liste des **docs à revérifier**, celles dont le code a changé depuis leur dernière relecture.
+
+Elle travaille sur une copie du dépôt à elle, prise sur la dernière version de `main` : jamais sur
+le site en ligne, jamais dans la copie de David ou d'une session.
+
+Le matin, un **bilan** résume la nuit : les rouges nouveaux, les défauts réparés, les failles, les
+docs à revoir. Si un test est devenu rouge, la nuit ouvre en plus une session de Claude, le **tri
+du matin**, qui rejoue chaque rouge, dit s'il vient du test ou d'un vrai défaut, et prépare les
+corrections.
+
+Exemple : les nuits du 29 et du 30 novembre 2026 sont mortes en route, sans bilan. Les tests sur
+Safari et iPhone faisaient garder à macOS des milliers d'images tant que l'écran (une télé en
+veille) dormait, jusqu'à fermer la session de la machine. Depuis le 5 décembre, ces tests ne
+gardent plus d'images, passent en dernier et s'arrêtent seuls si la machine commence à saturer ; le
+reste de la nuit est sauvé, et une nuit morte est signalée dès le départ de la suivante.
+
+### Comment s'en servir
+
+**David** :
+
+- reçoit une notification sur son téléphone **seulement** quand quelque chose de nouveau est
+  rouge, ou quand une partie de la nuit n'a pas pu tourner (rappel tous les 7 jours tant que ça
+  dure) ; le message dit combien, jamais quoi ;
+- lit le bilan par `pnpm nuit`, ou laisse le tri du matin le faire ;
+- fait fusionner la PR du tri du matin depuis une de ses sessions (le tri lui-même ne fusionne
+  jamais), et relit la mise à jour des failles quand elle change une version majeure ;
+- garde la machine allumée et sa session ouverte : sans elle, rien ne tourne la nuit.
+
+**Claude** :
+
+- ne touche jamais à la copie de la nuit (`ubumaths-wt-nuit`) : ni écriture, ni retrait ;
+- au tri du matin, ne fusionne jamais rien, même tout vert, et prévient David à la fin ;
+- pour essayer un changement de la nuit, la joue « à blanc » (rien rayé, rien enregistré, aucune
+  notification), sur une seule page s'il veut.
+
+### Les décisions et pourquoi
+
+- **Une seule tâche de nuit** (David, 2026-11-24) : tout ce qui se rejoue la nuit passe par elle,
+  et donne un seul bilan.
+- **Un script, pas une session de Claude** (David, 2026-11-25) : il signale un rouge, il ne
+  l'analyse pas et ne fusionne rien. Seules exceptions : la mise à jour des failles du lundi
+  (2026-12-05) et le tri du matin (2026-12-06), qui lui ne fusionne jamais.
+- **Pas de rejeu sur le site en ligne** (abandonné par David le 2026-11-27) : les tests dépendent
+  du contenu publié, ils y seraient rouges sans bug ; une page qui plante en ligne est déjà vue
+  par la mise en prod.
+- **Prévenir peu** : un rouge déjà rouge la veille ou un test instable ne réveillent pas le
+  téléphone. Une notification qu'on reçoit chaque jour finit par ne plus être lue.
+- **Le tri du matin quel que soit le nombre de rouges** (2026-12-10) : un plafond de 15 laissait
+  les grosses nuits sans tri, alors que ce sont celles qui en ont le plus besoin.
+- **La nuit ne fait jamais le ménage à l'aveugle** : une copie sale, un fichier de verrou oublié,
+  elle s'arrête et le dit plutôt que d'effacer ce qui pourrait être le travail de quelqu'un.
+
+### Ce qu'on pourrait améliorer
+
+- **Tester le site construit pour de vrai** : la nuit joue la version de développement ; un
+  défaut qui n'apparaît qu'une fois le site construit (il y en a eu un avec les couleurs du
+  thème sombre) lui échappe.
+- **Deux nuits mortes de suite** : seule la seconde est dite dans un bilan ; la première ne l'est
+  que par une notification.
+- **Les tests datés** : un test dont le décor a passé (tournoi fini, semaine changée) est sauté,
+  pas rejoué, tant que la base locale n'a pas été remplie de nouveau.
+- **Ce qui se passe vraiment en production** (macOS, notifications) n'a pas été rejoué en test :
+  les chiffres des incidents passés ne sont pas vérifiés.
+
 ## Ce qu'elle joue
 
 Elle part du dépôt principal mais **travaille dans un worktree à elle**, `../ubumaths-wt-nuit`,

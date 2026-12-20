@@ -4,6 +4,97 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+### Ce que ça fait
+
+**mathAST** est le **moteur de maths** de Chiphre : la partie qui **comprend** une expression
+comme un prof la comprend, et pas comme une suite de caractères. Pour lui, `2(x+1)` est « le
+produit de 2 par la somme de x et de 1 », et il sait que cela vaut `2x+2`.
+
+Il fait quatre choses :
+
+- **lire** ce qu'on tape : la réponse d'un élève dans une case, une ligne de l'Atelier, une
+  formule d'énoncé ;
+- **calculer** : mettre au propre (`2x+3x−x` → `4x`), réduire, développer, factoriser, dériver,
+  trouver une primitive, une limite, le signe, les variations, résoudre une équation ou une
+  inéquation, trouver l'ensemble de définition, convertir des unités ;
+- **juger** : deux expressions sont-elles égales ? La réponse est-elle bien écrite ?
+- **écrire** le résultat proprement et, quand on le demande, **les étapes en français**, comme
+  dans un cahier, adaptées au niveau de l'élève.
+
+Il n'a pas d'écran à lui : on le voit à travers les autres parties de Chiphre.
+
+- **La correction des réponses** : quand un élève tape `2x+2` et que l'attendu est `2(x+1)`, le
+  moteur dit d'abord si la **valeur** est juste (oui), puis si l'**écriture** convient à la
+  consigne. Si la consigne demande une forme factorisée, la réponse est fausse. Un `+0` ou un
+  `1×` inutile vaut un avertissement, ou une faute, selon le réglage du modèle de question.
+- **Le type d'erreur** : une réponse fausse est examinée pour deviner l'erreur faite (signe
+  oublié, inverse, carré en trop, terme oublié…). Le prof la voit dans le détail des erreurs
+  d'une évaluation et dans le suivi d'un point du programme ; la note ne change jamais.
+- **L'Atelier** : chaque commande (`.simplifier`, `.développer`, `.factoriser`, `.dériver`,
+  `.résoudre`, `.limite`, `.réciproque`…) est un calcul du moteur, et le « Comment ? » donne ses
+  étapes (voir [Atelier](../atelier.md)).
+- **Les modèles de questions** : les nombres tirés au hasard, les calculs de l'énoncé
+  (`{{eval:…}}`), les corrections détaillées générées.
+- **Le grapheur, la géométrie, la Structure d'une expression** : les courbes, les calculs des
+  figures, la lecture en français d'une expression.
+
+Il est gros (plus de 600 fichiers de code et environ 15 000 tests, compte du 2026-12-08),
+parce que chaque notion du programme y a sa partie.
+
+### Comment s'en servir
+
+**L'élève** ne le voit pas : il tape sa réponse, et le verdict, les messages (« écris le nombre
+devant la lettre ») et les étapes de la correction viennent du moteur.
+
+**Le prof** s'en sert sans le savoir, en réglant un **modèle de question** : la forme demandée
+(développée, factorisée, fraction irréductible…), ce qui est toléré (un signe `+` inutile, un
+zéro inutile), les hypothèses de l'énoncé (« x > 0 », « n entier »). Pour essayer un calcul,
+l'**Atelier** suffit.
+
+**David, ou Claude pour lui** :
+
+- sonder le moteur depuis le terminal : `pnpm math` (voir [pnpm math](../pnpm-math.md)), qui
+  répond comme l'Atelier ;
+- un défaut de calcul trouvé → au registre des écarts (domaine `mathAST`) ;
+- un changement dans le moteur passe par l'agent spécialisé `mathast-expert` et une relecture en
+  modèle Opus, parce qu'une erreur ici rend fausses des réponses justes dans toutes les questions.
+
+### Les décisions et pourquoi
+
+- **La correction se fait dans le navigateur de l'élève** (ADR 0001, 2026-09-13) : réponse
+  immédiate, sans serveur. Pour une **évaluation notée**, le serveur refait la correction
+  (ADR 0015, 2026-09-30), pour qu'un élève ne puisse pas tricher.
+- **Un moteur écrit pour Chiphre**, plutôt qu'une bibliothèque existante : il fallait des étapes
+  en français, au niveau de l'élève, et un juge qui sait ce qu'est une « forme factorisée ».
+- **Comparer et écrire sont deux choses** (ADR 0006, 2026-09-20) : pour juger, le moteur a le droit de tout
+  développer et de tout réduire en coulisse ; pour écrire, il ne montre que ce qu'un prof
+  écrirait.
+- **Deux expressions sont égales quand elles ont la même valeur partout où toutes deux existent**
+  (voir [Ce que l'équivalence veut dire](convention-equivalence.md)) : `(x²−1)/(x−1)` vaut
+  `x+1`. Les hypothèses de l'énoncé (« x > 0 ») restreignent la comparaison (ADR 0012, 2026-09-29).
+- **Un seul moteur pour réécrire, avec quatre consignes** : réduire, développer, factoriser, et
+  « le plus propre » (ADR 0007, 2026-09-21). Il y en avait deux, qui ne donnaient pas toujours la même chose ;
+  la fusion est finie depuis le 2026-12-13. La factorisation a son moteur commun (ADR 0024, 2026-10-11).
+- **La forme montrée dépend du but** (ADR 0032, 2026-10-22) : la même dérivée est réduite pour
+  répondre à « calculer f′(x) » et factorisée pour étudier son signe. Le moteur ne devine
+  jamais le but : c'est la question ou la commande qui le dit.
+
+### Ce qu'on pourrait améliorer
+
+- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `x + iy`
+  s'affiche `iy + x` ; `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
+  (arctan en +∞, `x e^{1/x} − x`) restent sans réponse ; `∛(1/2)` et `1/∛2` ne sont pas jugés
+  égaux, alors qu'un élève pourrait écrire l'une pour l'autre.
+- **Des questions laissées à David** : un `(eˣ)²` tapé doit-il rester tel quel, alors que
+  `.simplifier` le récrit en `e^{2x}` ? Quand passer les anciens modèles à la correction générée
+  automatiquement (« plus tard », décision de David) ?
+- **Des cas rares non simplifiés**, sans élève concerné : `√(x²y²)`, `⁴√(x⁴)`, `x/(2√x)`.
+- **Quand un calcul ne marche pas**, les fonctions de calcul ne réagissent pas toutes de la même
+  façon (certaines rendent une valeur vide, d'autres une erreur) : une règle commune reste à
+  écrire.
+
 # mathAST — le moteur de calcul symbolique
 
 > Code : `src/lib/mathAST/` · Agent spécialisé : `mathast-expert` (`.claude/agents/mathast-expert.md`).

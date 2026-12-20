@@ -1,0 +1,157 @@
+{
+	"id": "e3411959-069d-4f00-a8e7-ca1e974c7a7e",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	},
+	"title": "Cours : vrai ou faux sur le rectangle, le losange et le carré",
+	"description": "Vrai ou faux : carré losange, losange carré, diagonales du rectangle, parallélogramme à diagonales de même longueur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carré est un losange.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un carré est un parallélogramme dont deux côtés consécutifs ont la même longueur : c'est un losange (qui a, en plus, un angle droit)."
+				]
+			},
+			"hint": "Que faut-il à un parallélogramme pour être un losange ?"
+		},
+		{
+			"statement": "Un losange est un carré.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un losange n'a pas forcément d'angle droit : seul le losange qui en a un est un carré."
+				]
+			},
+			"hint": "Un losange a-t-il toujours des angles droits ?"
+		},
+		{
+			"statement": "Les diagonales d'un rectangle sont toujours perpendiculaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les diagonales d'un rectangle ont la **même longueur**, mais elles ne sont perpendiculaires que si le rectangle est un carré."
+				]
+			},
+			"hint": "Dessine un rectangle long et étroit, et ses diagonales."
+		},
+		{
+			"statement": "Un parallélogramme dont les diagonales ont la même longueur est un rectangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est une propriété du cours : un parallélogramme dont les diagonales ont la même longueur est un **rectangle**."
+				]
+			},
+			"hint": "Quel parallélogramme particulier a des diagonales de même longueur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

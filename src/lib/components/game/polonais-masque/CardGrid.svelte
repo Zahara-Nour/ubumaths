@@ -1,7 +1,7 @@
 <!--
 @component
-Le Polonais masqué : la grille de recherche de l'élève. Un clic sur une carte la passe à la
-trappe, un second l'en sort. En fin de partie, la grille est figée : le Polonais cherché est
+Cache-cache : la grille de recherche de l'élève. Un clic sur une carte la passe à la
+trappe, un second l'en sort. En fin de partie, la grille est figée : la carte cachée cherchée est
 montré, et les cartes passées à la trappe trop tôt sont marquées.
 -->
 <script lang="ts">
@@ -18,7 +18,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 		pack?: PackId;
 		grid: readonly number[];
 		trapped: ReadonlySet<number>;
-		/** Fin de partie : le Polonais cherché, montré ; null pendant la partie. */
+		/** Fin de partie : la carte cachée cherchée, montrée ; null pendant la partie. */
 		revealed: number | null;
 		/** Fin de partie : les cartes passées à la trappe trop tôt. */
 		wrong: ReadonlySet<number>;
@@ -39,7 +39,7 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 
 	/** Nom de la carte en fin de partie, quand la grille n'est plus que du texte. */
 	function finalLabel(card: number): string {
-		if (card === revealed) return 'le Polonais';
+		if (card === revealed) return 'la carte cachée';
 		const passed = words.feminine ? 'passée' : 'passé';
 		if (wrong.has(card)) return `${passed} à la trappe trop tôt`;
 		return trapped.has(card) ? `${passed} à la trappe` : '';

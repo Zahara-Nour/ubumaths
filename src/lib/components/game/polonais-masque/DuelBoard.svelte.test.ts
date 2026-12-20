@@ -9,7 +9,9 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import type { DuelView, InvitationView } from '#lib/server/polonais-masque/duel.ts';
+import { figureLabel } from '#lib/games/polonais-masque/figures.ts';
 import { fractionCard } from '#lib/games/polonais-masque/fractions.ts';
+import { drawGrid } from '#lib/games/polonais-masque/grid.ts';
 import DuelBoard from './DuelBoard.svelte';
 
 const ID = '00000000-0000-4000-8000-0000000000aa';
@@ -158,7 +160,7 @@ describe('DuelBoard — attente du créateur', () => {
 		await vi.waitFor(() =>
 			expect(
 				(page.getByRole('textbox', { name: 'Lien du défi' }).element() as HTMLInputElement).value
-			).toMatch(new RegExp(`/games/polonais-masque/duel/${ID}$`))
+			).toMatch(new RegExp(`/games/cache-cache/duel/${ID}$`))
 		);
 		await expect.element(page.getByRole('button', { name: 'Copier le lien' })).toBeVisible();
 		announce(1);
@@ -262,7 +264,7 @@ describe('DuelBoard — partie', () => {
 			.toBeVisible();
 		await page.getByRole('button', { name: 'Oui, abandonner' }).click();
 		await expect
-			.element(page.getByText('Tu as abandonné. Le Polonais de Tom était 42.', { exact: true }))
+			.element(page.getByText('Tu as abandonné. La carte cachée de Tom était 42.', { exact: true }))
 			.toBeVisible();
 		expect(calls[0].body).toEqual({ type: 'resign', version: 4 });
 	});
@@ -395,18 +397,18 @@ describe('DuelBoard — fin', () => {
 		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
 		await expect
 			.element(
-				page.getByText('Tom n’a pas joué à temps : tu gagnes. Son Polonais était 42.', {
+				page.getByText('Tom n’a pas joué à temps : tu gagnes. Sa carte cachée était 42.', {
 					exact: true
 				})
 			)
 			.toBeVisible();
 		await expect
-			.element(page.getByRole('listitem').filter({ hasText: 'le Polonais' }))
+			.element(page.getByRole('listitem').filter({ hasText: 'la carte cachée' }))
 			.toHaveTextContent(/^42/);
 		await page.getByRole('button', { name: 'Nouveau défi' }).click();
 		await vi.waitFor(() =>
 			expect(navigate).toHaveBeenCalledWith(
-				'/games/polonais-masque/duel/00000000-0000-4000-8000-0000000000bb'
+				'/games/cache-cache/duel/00000000-0000-4000-8000-0000000000bb'
 			)
 		);
 		expect(calls[0]).toMatchObject({ url: '/api/games/polonais-masque/duel', method: 'POST' });
@@ -461,9 +463,9 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 		);
 		await board(duel({ pack: 'fractions', grid: FRACTIONS, mySecret: TROIS_QUARTS }));
 		// Le Polonais : lu « 3/4 », jamais son numéro de carte
-		await expect.element(page.getByText('Ton Polonais :')).toHaveTextContent(/3\/4/);
+		await expect.element(page.getByText('Ta carte cachée :')).toHaveTextContent(/3\/4/);
 		await expect
-			.element(page.getByText('Ton Polonais :'))
+			.element(page.getByText('Ta carte cachée :'))
 			.not.toHaveTextContent(new RegExp(`\\b${TROIS_QUARTS}\\b`));
 
 		await page.getByRole('combobox', { name: 'Choisis une question' }).click();
@@ -508,10 +510,128 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 		);
 		await expect
 			.element(
-				page.getByText('Tom a abandonné : tu gagnes. Son Polonais était 1/2.', { exact: true })
+				page.getByText('Tom a abandonné : tu gagnes. Sa carte cachée était 1/2.', { exact: true })
 			)
 			.toBeVisible();
 		await page.getByRole('button', { name: 'Nouveau défi' }).click();
 		await vi.waitFor(() => expect(calls[0]?.body).toEqual({ pack: 'fractions' }));
+	});
+});
+
+describe('DuelBoard — pack des figures (lot 5c)', () => {
+	const FIGURES = drawGrid(() => 0.37, 'figures');
+	// Mon Polonais : la figure C ; celui de Tom : la figure B
+	const MINE = FIGURES[2];
+	const figures = (overrides: Partial<DuelView> = {}) =>
+		duel({ pack: 'figures', grid: FIGURES, mySecret: MINE, ...overrides });
+
+	it('mon Polonais est dessiné, avec sa lettre, jamais son nom (D34)', async () => {
+		server();
+		await board(figures());
+		const strip = page.getByText('Ta carte cachée :');
+		await expect.element(strip).toHaveTextContent(/Figure\s*C/);
+		expect(strip.element().querySelector('svg')).not.toBeNull();
+	});
+
+	/** Aucun nom de figure de la grille (« le carré »…) dans la page, tant que la partie dure */
+	function expectNoFigureName() {
+		const text = document.body.textContent ?? '';
+		for (const card of FIGURES) expect(text, figureLabel(card)).not.toContain(figureLabel(card));
+	}
+
+	it('pendant la partie, aucun nom de figure dans la page (D34)', async () => {
+		server();
+		await board(figures());
+		await expect.element(page.getByRole('button', { name: 'Demander' })).toBeVisible();
+		expectNoFigureName();
+	});
+
+	it('« Est-ce … ? » propose les figures par leur lettre, jamais par leur nom', async () => {
+		server();
+		await board(figures());
+		const trigger = page.getByRole('combobox', { name: /Est-ce/ });
+		await expect.element(trigger).toHaveAccessibleName(/Choisis la figure à deviner/);
+		await trigger.click();
+		const options = page
+			.getByRole('option', { name: /^Est-ce/ })
+			.elements()
+			.map((o) => o.textContent?.trim());
+		expect(options).toEqual([...'ABCDEFGHIJKLMNOPQRSTUVWX'].map((l) => `Est-ce la figure ${l} ?`));
+	});
+
+	it('les phrases parlent de figures, pas de nombres', async () => {
+		server();
+		await board(
+			figures({
+				turn: 0,
+				phase: 'trapping',
+				exchanges: [
+					{ asker: 0, question: { kind: 'fig_sides', sides: 3 }, given: true, truth: true }
+				]
+			})
+		);
+		await expect
+			.element(page.getByText(/Passe à la trappe les figures qui ne peuvent plus/))
+			.toBeVisible();
+	});
+
+	it('à sa question, je réponds en voyant MA figure, petite et lettrée', async () => {
+		server();
+		await board(
+			figures({ turn: 1, phase: 'answering', pendingQuestion: { kind: 'fig_right_angle' } })
+		);
+		await expect.element(page.getByRole('button', { name: 'Oui' })).toBeVisible();
+		// La phrase est coupée par le dessin : on lit le paragraphe de la question en entier
+		const question = document.querySelector('p.text-lg')?.textContent ?? '';
+		expect(question).toMatch(/\(ta\s+figure\s*:\s*Figure\s*C\s*\)/);
+		expect(document.querySelector('p.text-lg svg')).not.toBeNull();
+		expectNoFigureName();
+	});
+
+	it('en attendant : « tu peux passer des figures à la trappe »', async () => {
+		server();
+		await board(figures({ turn: 1, phase: 'asking' }));
+		await expect.element(page.getByText(/tu peux passer des figures à la trappe/)).toBeVisible();
+	});
+
+	it('à la fin, les figures sont nommées (lettre et nom)', async () => {
+		server();
+		await board(
+			figures({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: { winner: 0, reason: 'resigned', opponentSecret: FIGURES[1], wrongTraps: [] }
+			})
+		);
+		await expect
+			.element(
+				page.getByText(
+					`Tom a abandonné : tu gagnes. Sa carte cachée était la figure B (${figureLabel(FIGURES[1])}).`,
+					{ exact: true }
+				)
+			)
+			.toBeVisible();
+	});
+
+	it('le bilan de fin montre une trappe fautive par sa lettre et son dessin', async () => {
+		server();
+		await board(
+			figures({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: {
+					winner: 1,
+					reason: 'found',
+					opponentSecret: FIGURES[1],
+					wrongTraps: [{ card: FIGURES[1], exchanges: [] }]
+				}
+			})
+		);
+		await expect.element(page.getByText(/Une figure est passée/)).toBeVisible();
+		const item = document.querySelector('li.border-destructive\\/40');
+		expect(item?.textContent ?? '').toMatch(/Figure\s*B/);
+		expect(item?.querySelector('svg')).not.toBeNull();
 	});
 });

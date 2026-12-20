@@ -1,0 +1,240 @@
+{
+	"id": "bdd65ab8-ace5-4a25-83fa-24c1a3c52224",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > parallélogramme",
+		"point": "5-073"
+	},
+	"title": "Problème : un terrain en parallélogramme",
+	"description": "Saisie : prix du gazon d'un terrain en parallélogramme (erreurs : côté oblique, aire sans le prix, moitié) ; sacs d'engrais arrondis au-dessus (erreurs : au-dessous, côté oblique, aire sans division)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un terrain a la forme d'un parallélogramme. On le couvre de gazon en rouleaux, à ${{p}}$ € le $\\unit{m^2}$.\n\n```figure\nfenetre: -1.2 ; 10.5 ; -1.2 ; 4.8\ngrille: non\ndescription: Le terrain ABCD, un parallélogramme ; la base [AB], le côté [AD] et la hauteur [DH], perpendiculaire à (AB), sont marqués avec leurs longueurs. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(7, 0, etiquette=\"bas-droite\")\nC = point(9.5, 4, etiquette=\"haut-droite\")\nD = point(2.5, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(D, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, D, marque=\"carre\")\ntexte(4.75, -0.6, \"{{b}} m\")\ntexte(0.45, 2.4, \"{{s}} m\")\ntexte(3.2, 2, \"{{h}} m\")\n```\n\nPrix du gazon $= ?$ €",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "12..25"
+				},
+				{
+					"name": "h",
+					"expression": "6..15"
+				},
+				{
+					"name": "s",
+					"expression": "7..20"
+				},
+				{
+					"name": "p",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["s>h", "s<=h+5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*s*p}}",
+							"message": "Tu as calculé l'aire avec le côté oblique : la hauteur associée à la base est perpendiculaire à cette base.",
+							"label": "côté oblique"
+						},
+						{
+							"answer": "{{eval:b*h}}",
+							"message": "Tu as calculé l'aire du terrain, en m² : il reste à la multiplier par le prix d'un m².",
+							"label": "aire sans le prix"
+						},
+						{
+							"answer": "{{eval:b*h*p/2}}",
+							"message": "Tu as divisé l'aire par 2, comme pour un triangle : l'aire d'un parallélogramme est base × hauteur.",
+							"label": "moitié"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du terrain : base × hauteur associée, ${{b}} \\times {{h}} = {{eval:b*h}}~\\unit{m^2}$. Le côté oblique ne sert pas.",
+					"Prix : ${{eval:b*h}} \\times {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:b*h*p}}}$ €."
+				]
+			},
+			"hint": "Calcule d'abord l'aire du terrain."
+		},
+		{
+			"statement": "Un terrain a la forme d'un parallélogramme. Un sac d'engrais couvre ${{eval:5*w}}~\\unit{m^2}$.\n\n```figure\nfenetre: -1.2 ; 10.5 ; -1.2 ; 4.8\ngrille: non\ndescription: Le terrain ABCD, un parallélogramme ; la base [AB], le côté [AD] et la hauteur [DH], perpendiculaire à (AB), sont marqués avec leurs longueurs. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(7, 0, etiquette=\"bas-droite\")\nC = point(9.5, 4, etiquette=\"haut-droite\")\nD = point(2.5, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(D, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, D, marque=\"carre\")\ntexte(4.75, -0.6, \"{{b}} m\")\ntexte(0.45, 2.4, \"{{s}} m\")\ntexte(3.2, 2, \"{{h}} m\")\n```\n\nNombre de sacs à acheter $= ?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "12..25"
+				},
+				{
+					"name": "h",
+					"expression": "6..15"
+				},
+				{
+					"name": "s",
+					"expression": "7..20"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["s>h", "s<=h+5", "b*(s-h)>=5*w", "mod(b*h,5*w)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ceil(b*h/(5*w))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(b*h/(5*w))}}",
+							"message": "Tu as arrondi au-dessous : avec ce nombre de sacs, une partie du terrain resterait sans engrais. Il faut un sac de plus.",
+							"label": "arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:ceil(b*s/(5*w))}}",
+							"message": "Tu as calculé l'aire avec le côté oblique : la hauteur associée à la base est perpendiculaire à cette base.",
+							"label": "côté oblique"
+						},
+						{
+							"answer": "{{eval:b*h}}",
+							"message": "Tu as donné l'aire du terrain : il reste à chercher combien de sacs il faut, en divisant cette aire par la surface que couvre un sac.",
+							"label": "aire sans division"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du terrain : ${{b}} \\times {{h}} = {{eval:b*h}}~\\unit{m^2}$. Le côté oblique ne sert pas.",
+					"${{eval:b*h}} \\div {{eval:5*w}}$ n'est pas un nombre entier : il est compris entre ${{eval:floor(b*h/(5*w))}}$ et ${{eval:ceil(b*h/(5*w))}}$.",
+					"Avec ${{eval:floor(b*h/(5*w))}}$ sacs, il manquerait de l'engrais : il faut $\\textcolor{{{color:primary.0}}}{{{eval:ceil(b*h/(5*w))}}}$ sacs."
+				]
+			},
+			"hint": "Calcule l'aire, puis le nombre de sacs : peut-on acheter un morceau de sac ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 342",
+			"variationIndex": 0,
+			"variables": {
+				"b": "19",
+				"h": "6",
+				"s": "7",
+				"p": "3"
+			},
+			"answers": ["342"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (côté oblique) : 252",
+			"variationIndex": 0,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"p": "3"
+			},
+			"answers": ["252"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire avec le côté oblique : la hauteur associée à la base est perpendiculaire à cette base."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire sans le prix) : 72",
+			"variationIndex": 0,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"p": "3"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire du terrain, en m² : il reste à la multiplier par le prix d'un m²."
+			}
+		},
+		{
+			"description": "Erreur prévue (moitié) : 108",
+			"variationIndex": 0,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"p": "3"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par 2, comme pour un triangle : l'aire d'un parallélogramme est base × hauteur."
+			}
+		},
+		{
+			"description": "Réponse juste : 14",
+			"variationIndex": 1,
+			"variables": {
+				"b": "18",
+				"h": "15",
+				"s": "19",
+				"w": "4"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (arrondi au-dessous) : 7",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"w": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi au-dessous : avec ce nombre de sacs, une partie du terrain resterait sans engrais. Il faut un sac de plus."
+			}
+		},
+		{
+			"description": "Erreur prévue (côté oblique) : 9",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"w": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire avec le côté oblique : la hauteur associée à la base est perpendiculaire à cette base."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire sans division) : 72",
+			"variationIndex": 1,
+			"variables": {
+				"b": "12",
+				"h": "6",
+				"s": "7",
+				"w": "2"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire du terrain : il reste à chercher combien de sacs il faut, en divisant cette aire par la surface que couvre un sac."
+			}
+		}
+	]
+}

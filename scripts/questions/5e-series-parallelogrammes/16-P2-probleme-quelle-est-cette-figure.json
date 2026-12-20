@@ -1,0 +1,125 @@
+{
+	"id": "0968e410-5e52-43e2-8132-3890952058a0",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	},
+	"title": "Problème : quelle est cette figure ?",
+	"description": "Choix : cerf-volant aux baguettes perpendiculaires sans même milieu (pas un losange) ; bandes de même largeur en croix (losange) ; pièges dans la correction",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cerf-volant est fait de deux baguettes $[AC]$ et $[BD]$, perpendiculaires. Elles se coupent en $O$, milieu de $[AC]$, mais $O$ n'est pas le milieu de $[BD]$.\n\n```figure\nfenetre: -1 ; 7 ; -5.2 ; 3\ngrille: non\ndescription: Un cerf-volant ABCD : les baguettes [AC] et [BD] se coupent en O, perpendiculaires ; OA = OC est codé, mais O n'est pas le milieu de [BD].\n---\nA = point(0, 0, etiquette=\"gauche\")\nB = point(3, 2, etiquette=\"haut\")\nC = point(6, 0, etiquette=\"droite\")\nD = point(3, -4.5, etiquette=\"bas\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3, 0, etiquette=\"bas-droite\")\nangle(C, O, B, marque=\"carre\")\nmarque_segment(A, O)\nmarque_segment(O, C)\n```\n\nLe quadrilatère $ABCD$ :\n\n```choix\n- n'est pas un losange, car ses diagonales n'ont pas le même milieu\n- est un losange, car ses diagonales sont perpendiculaires\n- est un losange, car $BA = BC$\n- n'est pas un losange, car ses diagonales n'ont pas la même longueur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un losange est d'abord un parallélogramme : ses diagonales doivent avoir le même milieu. Ici, $O$ n'est pas le milieu de $[BD]$ : $ABCD$ n'est pas un parallélogramme, donc pas un losange.",
+					"Des diagonales perpendiculaires ne suffisent que pour un **parallélogramme**. $BA = BC$ ne donne que deux côtés égaux. Et un losange n'a pas besoin de diagonales de même longueur."
+				]
+			},
+			"hint": "Un losange est-il toujours un parallélogramme ?"
+		},
+		{
+			"statement": "On pose en croix deux bandes de papier de même largeur, aux bords bien droits. Leur partie commune est le quadrilatère $ABCD$.\n\n```figure\nfenetre: -0.8 ; 10 ; -1.8 ; 3.8\ngrille: non\ndescription: Deux bandes de papier de même largeur posées en croix, l'une horizontale, l'autre penchée. Leur partie commune est le quadrilatère ABCD, colorié.\n---\nP1 = point(-0.5, 0, visible=faux)\nP2 = point(9.5, 0, visible=faux)\nP3 = point(9.5, 2, visible=faux)\nP4 = point(-0.5, 2, visible=faux)\npolygone(P1, P2, P3, P4, remplissage=\"bleu\", opacite_fond=0.2)\nQ1 = point(1.13, -1.5, visible=faux)\nQ2 = point(3.44, -1.5, visible=faux)\nQ3 = point(6.33, 3.5, visible=faux)\nQ4 = point(4.02, 3.5, visible=faux)\npolygone(Q1, Q2, Q3, Q4, remplissage=\"vert\", opacite_fond=0.2)\nA = point(2, 0, etiquette=\"bas-gauche\")\nB = point(4.31, 0, etiquette=\"bas-droite\")\nC = point(5.46, 2, etiquette=\"haut-droite\")\nD = point(3.15, 2, etiquette=\"haut-gauche\")\npolygone(A, B, C, D, remplissage=\"orange\")\n```\n\n$ABCD$ est :\n\n```choix\n- un losange\n- un rectangle\n- un carré\n- un parallélogramme qui n'est pas forcément un losange\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bords de chaque bande sont parallèles : $ABCD$ a ses côtés opposés parallèles, c'est un parallélogramme.",
+					"Ses deux hauteurs sont les largeurs des bandes, égales. Son aire vaut $AB \\times \\text{largeur} = AD \\times \\text{largeur}$, donc $AB = AD$ : deux côtés consécutifs égaux, c'est un **losange**.",
+					"Ce n'est un rectangle, et même un carré, que si les bandes sont perpendiculaires, ce que rien n'impose."
+				]
+			},
+			"hint": "Écris l'aire de $ABCD$ de deux façons, avec chacune de ses hauteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "pas un losange (milieu)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BA = BC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "losange",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rectangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallélogramme quelconque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

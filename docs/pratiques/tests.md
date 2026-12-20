@@ -21,6 +21,71 @@ comment écrire un test d'intégration contre la base. Les scripts pnpm sont ré
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Un test est un petit programme qui vérifie qu'une partie du site fait ce qu'elle doit : une
+fonction rend le bon résultat, un élève ne voit pas les données d'un autre, un bouton mène à la
+bonne page. Chiphre en a plusieurs milliers, de quatre sortes :
+
+1. **les tests rapides**, rangés à côté du code qu'ils vérifient : un calcul, une correction de
+   réponse, l'affichage d'un composant ;
+2. **les tests contre la base de données** (plus de 700) : ils jouent un vrai prof, un vrai élève
+   fictif, et vérifient les règles d'accès ; ce sont eux qui protègent les données des élèves ;
+3. **les vérifications à l'écran** (plus de 130 fichiers) : un navigateur ouvre une page, clique,
+   tape, et regarde le résultat, sur ordinateur et téléphone ;
+4. **les preuves des écarts** : un test par défaut connu, rouge tant qu'il n'est pas réparé.
+
+Les vérifications automatiques de chaque PR (la « CI ») jouent les tests rapides à chaque fois,
+et ceux de la base quand la PR touche au code qu'ils couvrent ; toute la suite de la base tourne
+aussi chaque nuit. Les vérifications à l'écran et les preuves des écarts ne tournent pas en CI :
+la tâche de nuit du Mac mini les rejoue.
+
+Exemple : une fonction de la base qui passait outre les règles d'accès a été « vérifiée » par un
+test sans élève connecté ; la fonction sortait avant de faire son travail, le test était vert, et
+elle est partie cassée en ligne. Depuis, un test d'accès se joue toujours avec un compte connecté,
+et avec un second compte qui doit être refusé.
+
+### Comment s'en servir
+
+**David** :
+
+- valide en français, avant que Claude ne code, ce que la fonctionnalité doit faire : le cas
+  normal, le cas limite, le cas d'erreur ; c'est ce que les tests vérifieront ;
+- ne vérifie à la main que ce que Claude ne peut pas voir : un vrai iPhone, le vidéoprojecteur,
+  le site en ligne avec un vrai compte, un courriel reçu pour de vrai. Ces vérifications sont
+  listées dans un seul fichier, avec ce que Claude a déjà vu.
+
+**Claude** :
+
+- écrit les tests d'abord, les voit échouer, puis écrit le code qui les fait passer ;
+- range chaque test à sa place (à côté du code s'il le peut) et ne lance en local que ceux qu'il
+  touche : la suite complète, c'est la CI ;
+- teste toute règle d'accès contre la vraie base, avec un compte connecté et un compte refusé ;
+- regarde lui-même à l'écran ce qu'il livre avant de demander quoi que ce soit à David.
+
+### Les décisions et pourquoi
+
+- **Tests d'abord, sur une description validée** : un test écrit après le code a tendance à
+  vérifier ce que le code fait, bug compris.
+- **Un test à côté de son code** : on le trouve, on le met à jour avec lui.
+- **Aucun test ne lit la doc** (2026-10-08) : un changement de doc part sans CI ; un test qui
+  en dépendrait casserait en silence. Ce qu'un test doit lire en est une copie figée.
+- **Un test sans aucune vérification échoue** : un test qui ne vérifie rien passerait toujours.
+- **Vérifier soi-même avant de demander** (David, 2026-11-23) : David est presque toujours à
+  distance ; chaque vérification à la main lui coûte un déplacement.
+
+### Ce qu'on pourrait améliorer
+
+- **Rien ne mesure quelle part du code est testée** : l'outil n'est pas installé.
+- **Pas de tests d'accessibilité ni de comparaison d'images** (une figure de géométrie qui
+  changerait d'aspect), ni de mesure de vitesse du moteur de calcul : idées notées, jamais
+  lancées.
+- **Quelques tests sautés ou à écrire** : une dizaine de fonctionnalités de géométrie et de
+  résolution d'équations notées « à faire », deux tests de la base mis de côté, deux vieux
+  scripts que plus rien ne lance.
+
 ## 1. Où vivent les tests
 
 **Règle d'or : un test unitaire vit à côté de son code, dans un dossier `__tests__/`.**
@@ -34,7 +99,7 @@ src/<module>/__tests__/
 scripts/**/__tests__/*.test.ts → projet « server » aussi
 
 tests/
-├── integration/             ← Supabase local ; environ 650 fichiers *.test.ts à plat (pas de sous-dossier par domaine)
+├── integration/             ← Supabase local ; environ 725 fichiers *.test.ts à plat (pas de sous-dossier par domaine)
 │   ├── database/            ← triggers PL/pgSQL (10 fichiers *.test.ts, plus 2 scripts .sql orphelins, §6)
 │   ├── fixtures/            ← copies figées lues par la suite (seeds de l'arbre des notions, liste blanche DEFINER)
 │   └── global-setup.ts      ← refuse hors pile de test, puis supprime les profs seedés avant la suite

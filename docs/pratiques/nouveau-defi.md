@@ -1,13 +1,88 @@
+---
+couvre:
+  - src/lib/class-game/rules.ts
+  - src/lib/descente/combat-templates.ts
+  - src/lib/server/games/comptes.ts
+  - src/routes/api/games/comptes/+server.ts
+verifie: 2026-12-20
+---
+
 # Faire passer un nouveau défi par toute la chaîne
 
 Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à rayer, labyrinthe,
 construction, portes à conditions. Cette page dit comment un défi neuf devient une question de
 série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
 essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
-[journal du bloc](../archive/wip/comptes-mere-ubu-progress.md),
-[journal de la chaîne](../wip/comptes-mere-ubu-progress.md)). Les suivants la suivent : les
+[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les suivants la suivent : les
 Épures d'Achras, puis les Péages d'Empoche-les-Bains
 ([pistes](../wip/jeux-mathematiques-idees.md)).
+
+## En clair
+
+### Ce que ça fait
+
+Cette doc est la marche à suivre pour **ajouter un défi au site**, de l'idée jusqu'au jeu. Un
+défi passe par quatre étapes, chacune dans sa PR : le bloc (la question elle-même), les
+modèles qui le mettent dans des séries, son retrait des jeux de classe, puis sa version
+« récréation » dans la page Jeux. Entre deux étapes, David met en prod.
+
+Exemple : les Comptes de Mère Ubu. Une grille de nombres, et l'élève raye des nombres pour que
+chaque ligne et chaque colonne tombe sur son total. Le prof la met d'abord dans une série, où
+elle compte comme du travail. Ensuite seulement, elle est devenue un jeu dans Jeux, avec une
+campagne, un défi du jour et un classement de l'école, où elle rapporte des gidouilles.
+
+<!-- capture: /games/comptes format=telephone -->
+
+![La page des Comptes de Mère Ubu sur téléphone, sans compte : la consigne, les boutons « Campagne » et « Compte du jour », l’invitation à se connecter pour gagner des gidouilles, puis les registres de la campagne, le premier ouvert et les suivants grisés](images/nouveau-defi-comptes.webp)
+
+### Comment s'en servir
+
+**David** :
+
+- choisit le défi suivant (les Épures d'Achras, puis les Péages, d'après les pistes) ;
+- répond aux questions de phase 0 de chaque étape, en particulier les **cinq questions de la
+  récréation** (compte comme du travail ? sans compte ? campagne ? défi du jour ? gains ?) ;
+- relit les modèles dans `/dev/modeles` et met en prod entre les étapes.
+
+**Claude** :
+
+- suit les étapes dans l'ordre, sans en sauter, et repose les cinq questions à chaque défi :
+  les réponses des Comptes ne valent pas d'office pour le suivant ;
+- mesure avant d'écrire (combien de grilles tirées ont une seule solution) et regarde la
+  grille sur un petit téléphone ;
+- ajoute le nouveau bloc à la liste des défis écartés des jeux de classe, avec un test ;
+- fait rejuger chaque victoire par le serveur, et demande les deux revues (code et sécurité)
+  pour la récréation.
+
+### Les décisions et pourquoi
+
+- **Une question d'abord, un jeu ensuite** (David, 2026-12-19) : dans une série, le défi est
+  corrigé par le serveur et compte pour la maîtrise et les révisions. En récréation, il ne
+  compte pas comme du travail.
+- **Ni dans les jeux de classe ni dans la Descente** : 1 à 5 minutes, c'est trop long pour
+  leur rythme.
+- **Pas d'aide pendant qu'on cherche, dans la question** : un total qui s'allume quand la ligne
+  tombe juste ferait le calcul à la place de l'élève, qui gagnerait en essayant au hasard.
+- **Le décor (Mère Ubu…) seulement en récréation** : l'énoncé d'une question n'est jamais
+  déguisé.
+- **Une grille à une seule solution, tirée d'une graine** : chaque élève a la sienne, le
+  corrigé est sûr, et le serveur peut refaire la même grille pour vérifier une victoire. Un
+  score simplement envoyé par la page pourrait être inventé.
+- **Classement au nombre de réussites du mois**, jamais au temps ni aux jours d'affilée, et
+  limité à l'école de l'élève.
+
+### Ce qu'on pourrait améliorer
+
+- **Un seul défi est passé par toute la chaîne** : la marche à suivre vient d'un seul essai,
+  et les Épures comme les Péages poseront des questions qu'elle ne couvre pas encore.
+- **Les Épures d'Achras échappent à la liste des défis des jeux de classe** : leur figure à
+  compléter n'est pas un bloc à construire, et le tirage ne la reconnaît pas (vérifié : rien
+  ne la vise dans `src/lib/server/class-game/questions.ts`).
+- **L'avancement de la campagne reste dans le navigateur** : un élève averti peut viser le
+  dernier registre sans jouer les autres. Le gain est borné (1 par jour, 6 par semaine), et
+  David a accepté cette limite ; il faudra la lui reposer si un défi rapporte plus.
+
+---
 
 ## La règle de départ (David, 2026-12-19)
 

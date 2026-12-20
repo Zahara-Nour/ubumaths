@@ -22,17 +22,18 @@
 </script>
 
 <SeoHead
-	title="Le Polonais masqué : jeu de devinette sur les nombres | Chiphre"
-	description="Démasque le nombre caché parmi 24 en posant des questions : pair, multiple de 3, chiffre des unités… Un jeu de logique sur les entiers, pour le CM2 et la 6e."
+	title="Cache-cache : jeu de devinette sur les nombres et les figures | Chiphre"
+	description="Trouve la carte cachée parmi 24 en posant des questions : pair ? plus grande que 1 ? un angle droit ? un axe de symétrie ? Un jeu de logique pour le CM2 et la 6e."
 />
 
 <div class="container mx-auto max-w-3xl space-y-6 px-4 py-8">
 	<header class="space-y-2">
 		<BackLink href="/games" label="Retour aux jeux" />
-		<h1 class="text-3xl font-bold">Le Polonais masqué</h1>
+		<h1 class="text-3xl font-bold">Cache-cache</h1>
 		<p class="text-muted-foreground">
-			À Patatovie, on range les nombres par familles. Un Polonais s'est glissé parmi 24 nombres.
-			Démasque-le avant que ton adversaire ne démasque le tien.
+			À Patatovie, une carte se cache parmi 24 : un nombre, une fraction ou une figure. Pose tes
+			questions, passe à la trappe les cartes éliminées, et trouve-la avant que ton adversaire ne
+			trouve la tienne.
 		</p>
 		<button
 			type="button"
@@ -45,15 +46,14 @@
 		</button>
 		{#if showRules}
 			<ul id="regles" class="list-inside list-disc space-y-1 text-sm text-muted-foreground">
-				<li>Chacun a son Polonais, un nombre de la grille, que l'autre doit trouver.</li>
+				<li>Chacun a sa carte cachée, une carte de la grille, que l'autre doit trouver.</li>
 				<li>À ton tour, pose une question de la liste ; ton adversaire répond oui ou non.</li>
 				<li>
-					Passe à la trappe (touche-les) les nombres qui ne peuvent plus être le Polonais. Touche à
-					nouveau un nombre pour l'en sortir.
+					Passe à la trappe (touche-les) les cartes qui ne peuvent plus être sa carte cachée. Touche
+					à nouveau une carte pour l'en sortir.
 				</li>
 				<li>
-					Quand tu penses l'avoir trouvé, démasque le Polonais : « Est-ce … ? ». Si tu te trompes,
-					tu perds.
+					Quand tu penses l'avoir trouvée, devine-la : « Est-ce … ? ». Si tu te trompes, tu perds.
 				</li>
 				<li>
 					Réponds juste aux questions de ton adversaire : une réponse fausse lui fait rejouer.

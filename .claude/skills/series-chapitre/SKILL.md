@@ -493,6 +493,11 @@ Pièges propres à ces modèles :
   fichier si la composition validée la demande (Fractions de 5e, 2026-12-19).
 - `git pull` du dépôt principal qui répond « unable to update local ref » puis « Cannot rebase onto multiple branches » :
   fetch d'une autre session au même moment ; attendre quelques secondes et relancer, sans rien toucher d'autre.
+- Grand nombre dans un message d'erreur prévu ou une correction (`{{eval:100000*a}}`) : `{{eval}}` omet l'espace des
+  milliers, la spec attend « 100000 » et le juge « 100\,000 » ; l'écrire en texte (`{{a}}00\,000`, `100\,000`). Une
+  réponse 1/(100 000 a) passe pourtant `question:specs` : sonder avant de replier sur une unité plus petite.
+  Dépôt principal occupé (index d'une autre session) pendant le lot : tenir le journal sur la branche du lot, qui l'amène
+  sur `main` au merge (Proportionnalité de 5e, 2026-12-19).
 - Erreurs prévues gardées qui se replient **l'une sur l'autre** (case c² d'un tableau : « 2c » gardée par `c!=2`
   replie sur « 4c », gardée par `c!=4`, qui replie sur « 2c ») : un générateur qui construit le repli récursivement
   boucle. Replier sur la réponse **brute** de l'autre erreur, et vérifier sur tous les tirages que le repli ne tombe

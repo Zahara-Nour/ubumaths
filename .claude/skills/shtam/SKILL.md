@@ -18,7 +18,9 @@ déroule une relecture.
 
 - **Le vrai du faux** : obligatoire, unique, voix de l'Académie, avec un exemple chiffré. Le lecteur a
   11 à 18 ans : un faux fait affirmé avec aplomb peut rester ; l'encadré en fait un mini-cours.
-- **Jamais une personne vivante ni une institution réelle nommée.** Mathématiciens morts : oui.
+- **Jamais une personne vivante ni une institution réelle nommée** dans la fiction. Mathématiciens morts :
+  oui. Exception validée (2026-12-20) : une personne vivante peut être **citée dans le vrai du faux**
+  pour un fait exact (Robert Matthews et son étude des cigognes) ; jamais mise en scène ni parodiée.
 - **Le Czar Alexis n'est jamais russe** : « l'Empire du Czar », « le palais d'Hiver ». Ni Russie, ni
   Moscou, ni « russe » (David ne veut pas présenter un pays réel en ennemi). Un article ancien qui en
   parle se corrige à la relecture.

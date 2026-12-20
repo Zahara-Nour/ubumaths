@@ -1,10 +1,10 @@
 <!--
 @component
-Le Polonais masqué, duel par lien (lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache, duel par lien (lot 3c, docs/wip/qui-est-ce-progress.md).
 Invitation (« Léa te défie »), attente du créateur (lien, Copier, Partager sur téléphone),
 partie, fin. Chaque coup passe par l'API (lot 3b) ; la page de l'autre relit la partie à
 l'annonce `moved`, toutes les 30 s (D21) et quand le délai de 5 minutes est passé.
-Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
+La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 -->
 <script lang="ts">
 	import { onMount, tick, untrack } from 'svelte';
@@ -13,7 +13,8 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
-		cardLabel,
+		cardName,
+		PACK_WORDS,
 		PACKS,
 		questionFromKey,
 		questionKey,
@@ -34,6 +35,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	import CardFace from './CardFace.svelte';
 	import CardGrid from './CardGrid.svelte';
 	import EndReport from './EndReport.svelte';
+	import { duelPath, GAME_PATH } from '#lib/games/polonais-masque/paths.ts';
 
 	// ============================================================================
 	// Types
@@ -125,11 +127,14 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	const countdown = $derived(view ? countdownText(view, now) : null);
 	const myCorrection = $derived(view ? answerCorrection(view) : '');
 	const theirCorrection = $derived(view ? askerCorrection(view) : '');
-	// Lot 5c (figures en duel) : `cardName` ici, `cardLabel` donnerait le nom de la figure (D34)
+	/** « nombre » ou « figure » dans les phrases (lot 5c) */
+	const words = $derived(PACK_WORDS[pack]);
+	const the = $derived(words.feminine ? 'la' : 'le');
+	/** Une figure se désigne par sa lettre, jamais par son nom, qui soufflerait les réponses (D34) */
 	const guessItems = $derived(
 		(view?.grid ?? []).map((card) => ({
 			value: String(card),
-			label: `Est-ce ${cardLabel(pack, card)} ?`
+			label: `Est-ce ${cardName(pack, view?.grid ?? [], card)} ?`
 		}))
 	);
 
@@ -386,7 +391,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			if (response.ok) {
 				const { duelId } = (await response.json()) as { duelId: string };
 				failure = null;
-				await navigate(`/games/polonais-masque/duel/${duelId}`);
+				await navigate(duelPath(duelId));
 				return;
 			}
 			toaster.error((await errorOf(response)).message);
@@ -409,7 +414,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 
 	async function shareLink() {
 		try {
-			await navigator.share({ title: 'Le Polonais masqué', text: 'Je te défie !', url: link });
+			await navigator.share({ title: 'Cache-cache', text: 'Je te défie !', url: link });
 		} catch {
 			// partage annulé
 		}
@@ -439,7 +444,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 	});
 
 	onMount(() => {
-		link = `${location.origin}/games/polonais-masque/duel/${current.duelId}`;
+		link = `${location.origin}${duelPath(current.duelId)}`;
 		// D25 : le menu de partage du téléphone ; sur ordinateur, « Copier » seulement
 		canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
 
@@ -491,7 +496,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				{#if failure.canRetry && canPlay}
 					<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>
 				{/if}
-				<Button variant="outline" href="/games/polonais-masque">Retour au jeu</Button>
+				<Button variant="outline" href={GAME_PATH}>Retour au jeu</Button>
 			</div>
 		</section>
 	{:else if current.kind === 'invitation'}
@@ -499,7 +504,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			<h2 class="text-xl font-semibold" tabindex="-1">{current.creatorFirstName} te défie</h2>
 			<p class="font-medium">Cartes : {PACKS[pack].title}</p>
 			<p class="text-muted-foreground">
-				Chacun cache un nombre parmi les mêmes 24 : le premier qui démasque celui de l’autre gagne.
+				Chacun cache une carte parmi les mêmes 24 : le premier qui trouve celle de l’autre gagne.
 			</p>
 			<!-- D24 : grisé mais atteignable, pour que la raison soit lue -->
 			<Button
@@ -520,7 +525,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				{#if canPlay}
 					<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>
 				{/if}
-				<Button variant="outline" href="/games/polonais-masque">Retour au jeu</Button>
+				<Button variant="outline" href={GAME_PATH}>Retour au jeu</Button>
 			</div>
 		</section>
 	{:else if view !== null && view.status === 'waiting'}
@@ -557,10 +562,10 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg bg-muted/50 px-3 py-2"
 		>
 			<p>
-				Ton Polonais :
+				Ta carte cachée :
 				<strong
-					class="ml-1 rounded bg-primary px-2 py-0.5 text-lg text-primary-foreground tabular-nums"
-					><CardFace {pack} card={view.mySecret} /></strong
+					class="ml-1 inline-flex items-center rounded bg-primary px-2 py-0.5 align-middle text-lg text-primary-foreground tabular-nums"
+					><CardFace {pack} card={view.mySecret} grid={view.grid} small /></strong
 				>
 			</p>
 			<p class="text-sm text-muted-foreground">Contre {name}</p>
@@ -586,7 +591,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 					{#if canPlay}
 						<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>
 					{/if}
-					<Button variant="outline" href="/games/polonais-masque">Retour au jeu</Button>
+					<Button variant="outline" href={GAME_PATH}>Retour au jeu</Button>
 				</div>
 			{:else if myMove && view.phase === 'asking'}
 				<h2 class="font-semibold" tabindex="-1">À toi de jouer</h2>
@@ -606,7 +611,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 					>
 				</div>
 				<p class="pt-1 text-sm text-muted-foreground">
-					Ou démasque-le, si tu penses l'avoir trouvé (un nombre faux et tu perds) :
+					Ou devine-la, si tu penses l'avoir trouvée (une erreur et tu perds) :
 				</p>
 				<div class="flex gap-2">
 					<div class="min-w-0 flex-1">
@@ -615,14 +620,14 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 							bind:value={guessChoice}
 							placeholder="Est-ce … ?"
 							triggerAriaLabel={guessChoice
-								? `Est-ce ${cardLabel(pack, Number(guessChoice))} ?`
-								: 'Est-ce … ? Choisis le nombre à démasquer'}
+								? `Est-ce ${cardName(pack, view.grid, Number(guessChoice))} ?`
+								: `Est-ce … ? Choisis ${the} ${words.noun} à deviner`}
 						/>
 					</div>
 					<Button
 						variant="outline"
 						onclick={handleGuess}
-						disabled={guessChoice === undefined || sending}>Démasquer</Button
+						disabled={guessChoice === undefined || sending}>Deviner</Button
 					>
 				</div>
 			{:else if myMove && view.phase === 'trapping' && lastExchange !== null}
@@ -633,7 +638,9 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				{#if theirCorrection !== ''}
 					<p class="rounded-md border-l-4 border-primary bg-primary/10 p-2">{theirCorrection}</p>
 				{/if}
-				<p>Passe à la trappe les nombres qui ne peuvent plus être le Polonais, puis :</p>
+				<p>
+					Passe à la trappe les {words.nouns} qui ne peuvent plus être sa carte cachée, puis :
+				</p>
 				<Button onclick={() => play({ type: 'end_turn' })} disabled={sending}
 					>Fin de mon tour</Button
 				>
@@ -642,7 +649,9 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 				<p class="text-lg">
 					{questionText(view.pendingQuestion)}
 					<span class="text-sm text-muted-foreground"
-						>(ton nombre : <CardFace {pack} card={view.mySecret} />)</span
+						>({words.feminine ? 'ta' : 'ton'}
+						{words.noun} :
+						<CardFace {pack} card={view.mySecret} grid={view.grid} small />)</span
 					>
 				</p>
 				<div class="flex gap-2">
@@ -661,7 +670,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 			{:else}
 				<h2 class="font-normal text-muted-foreground" tabindex="-1">{name} réfléchit…</h2>
 				<p class="text-sm text-muted-foreground">
-					En attendant, tu peux passer des nombres à la trappe.
+					En attendant, tu peux passer des {words.nouns} à la trappe.
 				</p>
 			{/if}
 		</section>
@@ -678,6 +687,7 @@ Le Polonais de l'autre n'arrive qu'en fin de partie (D8).
 		{#if view.end}
 			<EndReport
 				{pack}
+				grid={view.grid}
 				wrongTraps={view.end.wrongTraps}
 				wrongAnswers={wrongAnswersOf(view)}
 				mySecret={view.mySecret}

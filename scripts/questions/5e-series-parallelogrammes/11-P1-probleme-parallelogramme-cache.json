@@ -1,0 +1,124 @@
+{
+	"id": "786eb2b1-a546-4ba1-abba-07c3eb0e5c7e",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-070"
+	},
+	"title": "Problème : un parallélogramme caché",
+	"description": "Choix : ABA'B' formé de symétriques (diagonales de même milieu) ; étagère pliante (côtés opposés égaux) ; pièges dans la correction",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A'$ est le symétrique de $A$ et $B'$ celui de $B$ par rapport au point $O$ ; $A$, $B$ et $O$ ne sont pas alignés.\n\n```figure\nfenetre: -1 ; 7.5 ; -1.2 ; 4.4\ngrille: non\ndescription: Les points A, B et le point O ; A' est le symétrique de A et B' celui de B par rapport à O. Les segments [AA'] et [BB'] sont tracés et codés : OA = OA' (un trait), OB = OB' (deux traits). Le quadrilatère ABA'B' est en pointillés.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nO = point(3, 1.5, etiquette=\"bas\")\nAp = point(6, 3, etiquette=\"aucune\")\ntexte(6.3, 3.4, \"A'\")\nB = point(4.5, -0.5, etiquette=\"bas-droite\")\nBp = point(1.5, 3.5, etiquette=\"aucune\")\ntexte(1.2, 3.9, \"B'\")\nsegment(A, Ap)\nsegment(B, Bp)\nmarque_segment(A, O)\nmarque_segment(O, Ap)\nmarque_segment(B, O, traits=2)\nmarque_segment(O, Bp, traits=2)\nsegment(A, B, trait=\"pointilles\")\nsegment(B, Ap, trait=\"pointilles\")\nsegment(Ap, Bp, trait=\"pointilles\")\nsegment(Bp, A, trait=\"pointilles\")\n```\n\nLe quadrilatère $ABA'B'$ :\n\n```choix\n- est un parallélogramme, car ses diagonales $[AA']$ et $[BB']$ ont le même milieu $O$\n- est un losange, car $OA = OA'$\n- est un parallélogramme seulement si $OA = OB$\n- n'est pas forcément un parallélogramme : il faudrait mesurer\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de $[AA']$ et de $[BB']$, qui sont les **diagonales** de $ABA'B'$ : elles ont le même milieu, c'est donc un parallélogramme.",
+					"$OA = OA'$ dit seulement que $O$ est un milieu, pas que des côtés consécutifs sont égaux : rien n'en fait un losange. Il n'est pas besoin que $OA = OB$, et une mesure ne prouve rien."
+				]
+			},
+			"hint": "Quelles sont les diagonales du quadrilatère $ABA'B'$ ?"
+		},
+		{
+			"statement": "Une étagère pliante a deux tablettes $[AB]$ et $[DC]$ reliées par deux montants $[AD]$ et $[BC]$, articulés aux quatre coins. Les tablettes ont la même longueur, les montants aussi, et $ABCD$ n'est jamais croisé.\n\nQuand on la plie à moitié, les tablettes $[AB]$ et $[DC]$ :\n\n```choix\n- restent parallèles, car $ABCD$ reste un parallélogramme\n- ne sont plus parallèles, car les angles ne sont plus droits\n- ne restent parallèles que si les quatre barres ont la même longueur\n- restent parallèles seulement si on la plie très peu\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pliée ou non, $ABCD$ est un quadrilatère non croisé dont les côtés opposés ont la même longueur deux à deux : c'est un **parallélogramme**, donc $(AB) \\parallel (DC)$.",
+					"Les angles droits ne sont pas nécessaires : un parallélogramme peut être penché. Il n'est pas besoin que les quatre barres soient égales, et l'angle de pliage ne change rien."
+				]
+			},
+			"hint": "Pliée, l'étagère forme un quadrilatère : que sait-on de ses côtés opposés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diagonales de même milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : losange",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OA = OB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "restent parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : angles droits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : barres égales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : peu plié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

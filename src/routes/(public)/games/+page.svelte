@@ -58,9 +58,9 @@
 			public: true
 		},
 		{
-			title: 'Le Polonais masqué',
-			description: 'Démasque le nombre caché par des questions : pair ? multiple de 3 ?',
-			href: '/games/polonais-masque',
+			title: 'Cache-cache',
+			description: 'Trouve la carte cachée par des questions : pair ? un angle droit ?',
+			href: '/games/cache-cache',
 			color: 'from-violet-500 to-fuchsia-600',
 			public: true
 		},
@@ -92,8 +92,8 @@
 </script>
 
 <SeoHead
-	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048, Polonais masqué, Comptes de Mère Ubu | Chiphre"
-	description="Six jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique), 2048 (puissances de 2), le Polonais masqué (propriétés des nombres) et les Comptes de Mère Ubu (grilles de nombres à rayer)."
+	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048, Cache-cache, Comptes de Mère Ubu | Chiphre"
+	description="Six jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique), 2048 (puissances de 2), Cache-cache (propriétés des nombres et des figures) et les Comptes de Mère Ubu (grilles de nombres à rayer)."
 />
 
 <div class="mx-auto max-w-6xl p-4 md:p-6">

@@ -1369,10 +1369,11 @@ termine d'abord les batailles de la classe au sablier vide (une bataille que per
 bloque pas la classe), puis refuse (`23P01`) une partie quand l'autre jeu en a une non finie dans
 la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pas le rôle de prof.
 
-**Le Polonais masqué, duel par lien** (chantier `qui-est-ce`, décisions D8 et D12 à D19 du
+**Cache-cache (ex-Polonais masqué), duel par lien** (chantier `qui-est-ce`, décisions D8 et D12 à D19 du
 2026-12-19 ; migration `20261219143731`, tests `tests/integration/polonais-duel-base.test.ts`) :
-`polonais_duels` (la partie : école du créateur, pack `integers_2_99` par défaut ou `fractions`
-depuis `20261219183851` (lot 4c, une carte de fractions = son rang 0 à 161), grille de 24 cartes, tour, phase, question en
+`polonais_duels` (la partie : école du créateur, pack `integers_2_99` par défaut, `fractions`
+depuis `20261219183851` (lot 4c, une carte de fractions = son rang 0 à 161) ou `figures` depuis
+`20261220075041` (lot 5c, une figure = son rang dans le catalogue), grille de 24 cartes, tour, phase, question en
 attente, échanges, issue, `version` incrémentée à chaque coup, invitation valable 1 h par
 `expires_at`, `last_move_at`) → `polonais_duel_players` (joueur 0 = le créateur, joueur 1 = celui
 qui ouvre le lien, et sa trappe) ; `polonais_duel_secrets` (le Polonais de chaque joueur) :

@@ -1,0 +1,34 @@
+{
+	"id": "c71b9765-c673-40cf-9e82-66032932c437",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-067"
+	},
+	"title": "Cours : le parallélogramme",
+	"description": "Carte de cours : définition, côtés opposés de même longueur, diagonales qui se coupent en leur milieu, centre de symétrie ; figures codées",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un parallélogramme ? Que sait-on de ses côtés et de ses diagonales ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **parallélogramme** est un quadrilatère dont les côtés opposés sont **parallèles** deux à deux : $(AB) \\parallel (DC)$ et $(AD) \\parallel (BC)$.",
+					"Ses côtés opposés ont la **même longueur** : $AB = DC$ et $AD = BC$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD ; AB = DC (un trait) et AD = BC (deux traits).\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nmarque_segment(A, B)\nmarque_segment(D, C)\nmarque_segment(A, D, traits=2)\nmarque_segment(B, C, traits=2)\n```",
+					"Ses diagonales se coupent en leur **milieu** $O$ : $OA = OC$ et $OB = OD$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD et ses diagonales, qui se coupent en O ; OA = OC (un trait) et OB = OD (deux traits).\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\nmarque_segment(A, O)\nmarque_segment(O, C)\nmarque_segment(B, O, traits=2)\nmarque_segment(O, D, traits=2)\n```",
+					"Ce point $O$ est le **centre de symétrie** du parallélogramme : le symétrique de $A$ par rapport à $O$ est $C$, celui de $B$ est $D$."
+				]
+			},
+			"hint": "Pense aux côtés opposés, puis au point où se coupent les diagonales."
+		}
+	],
+	"testSpecs": []
+}

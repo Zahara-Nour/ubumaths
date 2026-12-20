@@ -88,8 +88,8 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/games/minesweeper', title: 'Démineur', priority: 0.6, changefreq: 'monthly' },
 	{ path: '/games/2048', title: '2048', priority: 0.6, changefreq: 'monthly' },
 	{
-		path: '/games/polonais-masque',
-		title: 'Le Polonais masqué',
+		path: '/games/cache-cache',
+		title: 'Cache-cache',
 		priority: 0.6,
 		changefreq: 'monthly'
 	},
@@ -246,8 +246,8 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 		reason: 'figure géométrique partagée par lien, en noindex (ADR 0027)'
 	},
 	{
-		pattern: '/games/polonais-masque/duel/[id]',
-		reason: 'duel du Polonais masqué entre deux élèves, à compte'
+		pattern: '/games/cache-cache/duel/[id]',
+		reason: 'duel de Cache-cache entre deux élèves, à compte'
 	},
 	{ pattern: '/python-exercises/mine', reason: LOGIN_REQUIRED },
 	{ pattern: '/python-exercises/my-progress', reason: LOGIN_REQUIRED },

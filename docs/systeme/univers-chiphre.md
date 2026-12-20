@@ -374,7 +374,7 @@ Pas d'ADR propre. Décisions consignées dans les journaux de chantier :
 scytale sans bourrage, 100 % client) ·
 [almanach-progress.md](../archive/wip/almanach-progress.md) ·
 [shtam-progress.md](../archive/wip/shtam-progress.md) ·
-[shtam-relecture-progress.md](../archive/wip/shtam-relecture-progress.md). Lore de l'interface :
+[shtam-relecture-progress.md](../wip/shtam-relecture-progress.md). Lore de l'interface :
 spec archivée [sprint1-lexique-spec.md](../archive/wip/sprint1-lexique-spec.md).
 
 ## Écarts connus

@@ -26,6 +26,7 @@
  *   9. Effacement de nuit : `run_cleanup_all()` appelle `polonais_duels_purge()`.
  *  10. Packs (lot 4c, D29) : une partie porte son pack ; grille, questions,
  *      trappe et devinette suivent le pack de la PARTIE, jamais celui du client.
+ *      Les figures en duel : lot 5c.
  *
  * @vitest-environment node
  */
@@ -52,6 +53,7 @@ import {
 	questionFromKey,
 	type Question
 } from '#lib/games/polonais-masque/questions.ts';
+import { FIGURE_CARDS, isFigureCard } from '#lib/games/polonais-masque/figures.ts';
 import { isFractionCard } from '#lib/games/polonais-masque/fractions.ts';
 
 // ============================================================================
@@ -883,6 +885,117 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 				})
 			);
 			expect(e.status).toBe(400);
+		});
+	});
+
+	// ===========================================================================
+	// 10 bis. Le pack des figures (lot 5c)
+	// ===========================================================================
+
+	describe('pack des figures', () => {
+		/** Partie de figures en cours entre Léa (0) et Tom (1). */
+		async function duelDeFigures(): Promise<{ duelId: string; vue: DuelView }> {
+			await oublier(lea, tom);
+			const { duelId } = await createDuel(actors(lea), 'figures');
+			const vue = await joinDuel(actors(tom), duelId);
+			return { duelId, vue };
+		}
+
+		it('une invitation de figures : rangée « figures », grille du pack, pack lu par l’invité', async () => {
+			await oublier(lea);
+			const { duelId } = await createDuel(actors(lea), 'figures');
+			const { data } = await service
+				.from('polonais_duels')
+				.select('pack')
+				.eq('id', duelId)
+				.single();
+			expect(data?.pack).toBe('figures');
+
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			expect(vue.pack).toBe('figures');
+			expect(vue.grid).toHaveLength(24);
+			expect(vue.grid.every(isFigureCard)).toBe(true);
+			expect(vue.grid).toContain(vue.mySecret);
+
+			expect(await readDuel(actors(tom), duelId)).toMatchObject({
+				kind: 'invitation',
+				pack: 'figures'
+			});
+			expect((await listMyDuels(actors(lea)))[0]).toMatchObject({ duelId, pack: 'figures' });
+		});
+
+		it('une partie de figures se joue jusqu’au bout : question, trappe, devinette', async () => {
+			const { duelId, vue: depart } = await duelDeFigures();
+			const angleDroit = questionFromKey('fig_right_angle', 'figures') as Question;
+			expect(angleDroit).toBeDefined();
+
+			let vue = await playMove(actors(lea), duelId, {
+				type: 'ask',
+				question: angleDroit,
+				version: depart.version
+			});
+			const secretTom = await secretDe(duelId, 1);
+			vue = await playMove(actors(tom), duelId, {
+				type: 'answer',
+				value: answerQuestion(secretTom, angleDroit),
+				version: vue.version
+			});
+			expect(vue.exchanges[0].question).toEqual(angleDroit);
+
+			const carte = depart.grid.find((c) => c !== secretTom) as number;
+			const apresTrappe = await setTrap(actors(lea), duelId, [carte]);
+			expect(apresTrappe.trap.map((m) => m.card)).toEqual([carte]);
+
+			vue = await playMove(actors(lea), duelId, { type: 'end_turn', version: vue.version });
+			const secretLea = await secretDe(duelId, 0);
+			const fin = await playMove(actors(tom), duelId, {
+				type: 'guess',
+				card: secretLea,
+				version: vue.version
+			});
+			expect(fin.status).toBe('finished');
+			expect(fin.end).toMatchObject({ winner: 1, reason: 'found', opponentSecret: secretLea });
+		});
+
+		it('une question des fractions est refusée dans une partie de figures', async () => {
+			const { duelId, vue } = await duelDeFigures();
+			const e = await erreur(
+				playMove(actors(lea), duelId, {
+					type: 'ask',
+					question: questionFromKey('frac_integer', 'fractions') as Question,
+					version: vue.version
+				})
+			);
+			expect(e.status).toBe(400);
+			expect(e.details).toMatchObject({ code: 'unknown_question' });
+		});
+
+		it('une question des figures est refusée dans une partie des entiers', async () => {
+			const duelId = await duelEnCours();
+			const vue = (await readDuel(actors(lea), duelId)) as DuelView;
+			const e = await erreur(
+				playMove(actors(lea), duelId, {
+					type: 'ask',
+					question: questionFromKey('fig_right_angle', 'figures') as Question,
+					version: vue.version
+				})
+			);
+			expect(e.status).toBe(400);
+			expect(e.details).toMatchObject({ code: 'unknown_question' });
+		});
+
+		it('une carte hors de la grille de figures est refusée, à la trappe comme en devinette', async () => {
+			const { duelId, vue } = await duelDeFigures();
+			// Une figure du catalogue absente de la grille, puis un numéro hors du catalogue
+			const dehors = FIGURE_CARDS.map((_, i) => i).find((c) => !vue.grid.includes(c));
+			expect(dehors).toBeDefined();
+			for (const carte of [dehors as number, FIGURE_CARDS.length]) {
+				expect((await erreur(setTrap(actors(lea), duelId, [carte]))).status).toBe(400);
+				const e = await erreur(
+					playMove(actors(lea), duelId, { type: 'guess', card: carte, version: vue.version })
+				);
+				expect(e.status).toBe(400);
+			}
 		});
 	});
 

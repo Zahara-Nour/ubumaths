@@ -52,7 +52,8 @@
  *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
- *          programmes-erreurs-4, proportionnalite-erreurs-5, pythagore-erreurs-4
+ *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
+ *          pythagore-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1506,6 +1507,15 @@ const PROPORTIONNALITE_ERREURS_5: readonly string[] = [
 	'8a3191ce-0c5a-488e-ad3f-d59d97cd6245' // 5 « Déterminer le coefficient de proportionnalité » (valeur entière)
 ];
 
+const PARALLELOGRAMMES_ERREURS_5: readonly string[] = [
+	'95bea43b-c956-47f0-b66b-31c93a79fde6', // 5 « Côtés opposés et diagonales d'un parallélogramme »
+	'bd4bc904-6299-4c72-9a1f-08c839bdde0a', // 5 « Rectangle, losange, carré : propriétés »
+	'810fd3be-3d56-4638-bd8f-7e29c90deabd', // 5 « Calcul de l'aire d'un parallélogramme. »
+	'5fb2d24b-a4d7-4513-a706-1077ace12e48', // 5 « Trouver la base d'un parallélogramme. »
+	'1de71a20-4bd4-4cb2-a0d3-369bef2e2afd', // 5 « Trouver la hauteur d'un parallélogramme. »
+	'f628c809-526e-4a24-bbb2-2f1c28a3b5fc' // 5 « Problèmes de conversions d'aires »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1840,6 +1850,10 @@ const LOTS: Record<string, Lot> = {
 	'proportionnalite-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-proportionnalite-erreurs',
 		cibles: PROPORTIONNALITE_ERREURS_5
+	},
+	'parallelogrammes-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-parallelogrammes-erreurs',
+		cibles: PARALLELOGRAMMES_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

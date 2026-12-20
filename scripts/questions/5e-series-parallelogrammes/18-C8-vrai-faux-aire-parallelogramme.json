@@ -1,0 +1,125 @@
+{
+	"id": "2d894801-e6d9-47be-bb06-4f2897b44aad",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > parallélogramme",
+		"point": "5-073"
+	},
+	"title": "Cours : vrai ou faux sur l'aire d'un parallélogramme",
+	"description": "Vrai ou faux : produit de deux côtés, même base et même hauteur, double de l'aire du triangle ABC",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'aire d'un parallélogramme est le produit des longueurs de deux côtés consécutifs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'aire d'un parallélogramme est **base × hauteur associée**. La hauteur est perpendiculaire à la base ; le côté oblique est plus long qu'elle.",
+					"Le produit de deux côtés consécutifs ne donne l'aire que pour un rectangle."
+				]
+			},
+			"hint": "La hauteur d'un parallélogramme est-elle un de ses côtés ?"
+		},
+		{
+			"statement": "Deux parallélogrammes qui ont la même base et la même hauteur associée ont la même aire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'aire ne dépend que de la base et de la hauteur associée : $\\mathcal{A} = \\text{base} \\times \\text{hauteur}$. Même base, même hauteur : même aire, même si l'un est plus penché."
+				]
+			},
+			"hint": "De quelles longueurs dépend l'aire d'un parallélogramme ?"
+		},
+		{
+			"statement": "L'aire du parallélogramme $ABCD$ est le double de l'aire du triangle $ABC$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La diagonale $[AC]$ partage $ABCD$ en deux triangles $ABC$ et $ACD$ de même aire.",
+					"L'aire de $ABCD$ est donc le double de celle de $ABC$."
+				]
+			},
+			"hint": "Que fait la diagonale $[AC]$ au parallélogramme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

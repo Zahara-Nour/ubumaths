@@ -71,12 +71,12 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, le Polonais masqué, les Comptes de Mère Ubu, et le Grand Prix
+de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, et le Grand Prix
 (la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les
 six jeux se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
 
-**Le Polonais masqué** : un nombre caché, le Polonais, se trouve parmi 24 cartes. L'élève choisit
+**Cache-cache** (ex-« Polonais masqué », renommé le 2026-12-20) : une carte cachée se trouve parmi 24 cartes. L'élève choisit
 d'abord son pack : **les entiers de 2 à 99** (questions « pair ? », « multiple de 3 ? », « chiffre
 des unités 7 ? »…) ou **les fractions** (dénominateur de 2 à 10, valeur jusqu'à 3, affichées avec
 une barre ; questions « plus grande que 1 ? », « égale à un entier ? », « dénominateur 4 ? »,
@@ -86,7 +86,7 @@ longueur ; questions « 4 côtés ? », « un angle droit ? », « un axe de sym
 losange ? »…). Une figure se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure
 K ? ») : son nom n'apparaît qu'aux corrections et en fin de partie, pour ne pas souffler les
 réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
-même valeur. Les figures ne se jouent encore que contre l'ordinateur. L'élève cherche le Polonais en posant des questions de
+même valeur. Les figures ne se jouent encore que contre l'ordinateur. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -94,10 +94,11 @@ partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. 
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
 lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
-fractions » sur l'invitation), sauf les figures (pas encore de duel) ; un élève qui a déjà une invitation ouverte la retrouve, avec son
-pack. Le camarade l'ouvre et accepte, et la partie se joue en
-direct, chacun sur son écran. Chaque élève voit son Polonais, sa trappe, les questions et les
-réponses, jamais le Polonais de l'autre avant la fin. Un joueur qui ne joue pas pendant
+fractions » sur l'invitation), figures comprises : en duel aussi, une figure se désigne par sa
+lettre et n'est nommée qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
+avec son pack. Le camarade l'ouvre et accepte, et la partie se joue en
+direct, chacun sur son écran. Chaque élève voit sa carte cachée, sa trappe, les questions et les
+réponses, jamais celle de l'autre avant la fin. Un joueur qui ne joue pas pendant
 5 minutes perd ; la dernière minute est décomptée chez les deux. « Tes défis en cours » (3 parties
 au plus, plus l'invitation ouverte) permet de reprendre une partie. Sans consentement parental, le
 bouton est grisé. Les parties finies sont effacées au bout de 30 jours.
@@ -296,7 +297,7 @@ _Vérifié le 2026-12-08._
 
 ### Les jeux branchés
 
-Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048, Polonais
+Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur, 2048, Cache-cache
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
@@ -305,7 +306,7 @@ lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.m
 | **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`          |
 | **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`    |
 | **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts` |
-| **Polonais masqué**     | `src/routes/(public)/games/polonais-masque/+page.svelte`        | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | non (solo sans compte ; duel élève)           |
+| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | non (solo sans compte ; duel élève)           |
 | **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`      |
 | **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                           |
 | **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`              |
@@ -364,13 +365,17 @@ dans le code, hors catalogue, sans travaux tant qu'ils ne reprennent pas.
 
 _Vérifié le 2026-12-19._
 
-### Le Polonais masqué
+### Cache-cache
 
-Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Partie solo contre
+Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Ex-« Polonais masqué » :
+le code, la base et l'API gardent `polonais` ; seules les pages ont changé d'adresse
+(`/games/cache-cache`, `src/lib/games/polonais-masque/paths.ts`), et les anciennes
+(`/games/polonais-masque/**`) redirigent en 301 vers les nouvelles. Partie solo contre
 l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même école (lots 3b et 3c).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
-  et `DUEL_PACK_IDS`, les packs du duel, sans les figures ; `packs.ts` : titre, `PACK_WORDS` pour
+  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 5c (un pack neuf en duel = sa valeur
+  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `PACK_WORDS` pour
   accorder « nombre » / « figure », `cardName` « la figure K » pendant la partie, `cardReveal` avec
   le nom en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` : catalogue et
   questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les sommets ;
@@ -385,7 +390,7 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
   trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure en SVG avec sa lettre),
   `EndReport.svelte` (bilan).
 - Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
-  (Polonais dans la grille et distincts, questions de la liste seulement, phase cohérente) ; une
+  (cartes cachées dans la grille et distinctes, questions de la liste seulement, phase cohérente) ; une
   sauvegarde illisible est ignorée et l'élève revient au choix de l'adversaire.
 - L'arbitre fait confiance à son appelant : l'API du duel borne les entrées par Zod
   (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste d'un
@@ -406,7 +411,7 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
     minutes ne sont pas écoulées ; sinon 409 `stale`. Chaque lecture et chaque coup constatent
     d'abord le délai (`polonais_duels_settle`). La trappe n'est pas un coup : ni version, ni
     annonce, ni délai ; la page envoie l'ensemble de ses cartes, l'arbitre date les nouvelles.
-  - Ce qui n'est jamais rendu : le Polonais de l'autre avant la fin (la vue n'a pas la clé
+  - Ce qui n'est jamais rendu : la carte cachée de l'autre avant la fin (la vue n'a pas la clé
     `opponentSecret`), sa trappe, et quoi que ce soit (prénom compris) à un élève d'une autre
     école, qui reçoit le même 404 qu'une partie inconnue.
   - Annonces : `src/lib/server/polonais-masque/announce.ts`, canal privé `polonais:<id>`,
@@ -414,7 +419,7 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
 - Routes `src/routes/api/games/polonais-masque/duel/` : `GET` (mes défis) et `POST` (créer) ;
   `[id]` `GET` ; `[id]/join` `POST` ; `[id]/move` `POST` ; `[id]/trap` `PUT`. Tests :
   `tests/integration/polonais-duel-serveur.test.ts`, `src/lib/server/validation/__tests__/polonais-masque.test.ts`.
-- **Duel, l'écran** — page `src/routes/(public)/games/polonais-masque/duel/[id]/` : son `load`
+- **Duel, l'écran** — page `src/routes/(public)/games/cache-cache/duel/[id]/` : son `load`
   envoie un visiteur à la connexion (`redirectTo`), dit « Seuls les élèves jouent en duel. » à un
   autre rôle, et sinon rend ce que rend `readDuel` (partie, ou invitation d'un camarade de l'école),
   ou le refus du serveur.

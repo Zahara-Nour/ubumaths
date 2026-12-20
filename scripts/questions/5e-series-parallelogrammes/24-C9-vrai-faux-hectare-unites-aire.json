@@ -1,0 +1,124 @@
+{
+	"id": "17629422-16f7-4f3c-9c02-71f0f2d2c3be",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "5-074"
+	},
+	"title": "Cours : vrai ou faux sur l'hectare et les unités d'aire",
+	"description": "Vrai ou faux : 1 ha = 10 000 m², 1 km² = 1 000 m², côté doublé et aire doublée",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$1~\\text{ha} = 10\\,000~\\unit{m^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un hectare est l'aire d'un carré de $100$ m de côté : $100 \\times 100 = 10\\,000~\\unit{m^2}$."
+				]
+			},
+			"hint": "Un hectare est l'aire d'un carré de $100$ m de côté."
+		},
+		{
+			"statement": "$1~\\unit{km^2} = 1\\,000~\\unit{m^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un $\\unit{km^2}$ est l'aire d'un carré de $1\\,000$ m de côté : $1\\,000 \\times 1\\,000 = 1\\,000\\,000~\\unit{m^2}$."
+				]
+			},
+			"hint": "Un $\\unit{km^2}$ est l'aire d'un carré de $1$ km de côté : combien de mètres ?"
+		},
+		{
+			"statement": "Si l'on double le côté d'un carré, son aire double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un carré de côté $c$ a pour aire $c \\times c$. Avec le côté $2c$ : $2c \\times 2c = 4 \\times c \\times c$.",
+					"L'aire est multipliée par $4$, pas par $2$."
+				]
+			},
+			"hint": "Essaie avec un carré de $1$ cm de côté, puis de $2$ cm."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

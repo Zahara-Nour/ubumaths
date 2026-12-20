@@ -11,6 +11,16 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Ce que veut dire, pour Chiphre, « la réponse de l'élève est égale à la réponse attendue » : **deux
+expressions sont égales quand elles ont la même valeur partout où toutes deux existent**. Ainsi
+`(x²−1)/(x−1)` et `x+1` sont égales, même si la première n'existe pas en 1. La page range aussi les
+cas tranchés un par un par David : la virgule (`3,14` : nombre ou liste ?), `|3 − x|` et `|x − 3|`,
+une inégalité écrite de droite à gauche, deux écritures d'une même racine, les hypothèses de
+l'énoncé (« x > 0 »). La bonne **écriture** de la réponse est jugée à part. Vue d'ensemble du
+moteur : [mathAST](README.md).
+
 # Ce que `areEquivalent` veut dire
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
