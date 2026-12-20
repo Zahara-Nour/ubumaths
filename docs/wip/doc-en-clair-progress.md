@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après le lot `geometrie/`._
+_Mis à jour le 2026-12-20, lot `programmes/` en cours (question à David)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -12,10 +12,15 @@ _Mis à jour le 2026-12-20, après le lot `geometrie/`._
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
   `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran), `auth` (3), `surveillance-des-erreurs` (3), `editeur-riche` (2), `seo` (1), `grandeurs` (1), `atelier-syntaxe` (0 : la console ne se photographie pas), `architecture-generale` (0 : pas d'écran), `ubumark` (2), `pnpm-math` (0 : pas d'écran), `base-de-donnees` (0 : pas d'écran), `realtime` (0 : écrans déjà illustrés ailleurs), `coquille-et-caches` (1), `serveur` (1), `utilitaires-et-demos` (3), `conformite/violation-de-donnees` (0 : pas d'écran), `conformite/aipd-dpia` (1), `conformite/consentement-parental` (2), `conformite/registre-traitements` (0 : pas d'écran), `conformite/audit-trail` (1), `conformite/rgpd` (1), `conformite/README` (0 : pas d'écran), `conformite/registre-sous-traitants` (0 : pas d'écran), `pratiques/signaler-depuis-la-page` (0 : bouton masqué des captures), `pratiques/prevenir-david` (0 : notification sur l'iPhone), `pratiques/voir-une-page` (0 : l'outil sort des images de pages déjà illustrées ailleurs), `pratiques/alertes-machine` (0 : notification sur l'iPhone), `pratiques/base-de-donnees` (0 : pas d'écran), `pratiques/tester-sur-un-autre-appareil` (1 : boutons des comptes fictifs), `pratiques/shtam-articles` (1 : encadré « Le vrai du faux » d'un article court ; celui du Czar dépasse l'écran), `pratiques/claude-md-pourquoi` (0 : pas d'écran), `pratiques/failles-de-dependances` (0 : pas d'écran), `pratiques/qualite` (0 : pas d'écran), `pratiques/core-web-vitals` (0 : le relevé est une issue GitHub), `pratiques/safari-webkit-tdz` (0 : pas d'écran, doc restée en anglais), `pratiques/commandes` (0 : pas d'écran), `pratiques/composants-ui` (1 : bouton « Retour aux decks » au-dessus du titre), `pratiques/corrections-redaction` (0 : base locale sans modèle de question), `pratiques/couvrir-un-niveau` (0 : base locale sans modèle de question), `pratiques/css-color-tokens` (0 : règles d'écriture du code, pas d'écran à elles), `pratiques/enonces-redaction` (0 : base locale sans modèle de question ; exemple de fiche en bloc de texte), `pratiques/environnement-de-dev` (0 : pas d'écran), `pratiques/evaluations` (0 : fiches d'évaluation déjà illustrées par la doc système `evaluations`), `pratiques/fiches-exercices` (0 : fiches déjà illustrées par la doc système `fiches-et-pdf`), `pratiques/git-workflow` (0 : pas d'écran), `pratiques/mesures-mac-mini` (0 : pas d'écran), `pratiques/notation-unites` (0 : l'Atelier aux grandeurs déjà illustré par la doc système `grandeurs`), `pratiques/observabilite-erreurs-prod` (0 : page des erreurs déjà illustrée par `surveillance-des-erreurs`, relevé Vercel hors du site), `pratiques/procedure-restauration` (0 : pas d'écran), `pratiques/registre-des-ecarts` (0 : le registre est un fichier, `pnpm ecarts` sort au terminal), `pratiques/rls-echecs-silencieux` (0 : pas d'écran), `pratiques/skills-claude` (0 : pas d'écran), `pratiques/svelte-typescript` (0 : pas d'écran), `pratiques/nouveau-defi` (1 : page des Comptes de Mère Ubu sans compte ; la grille demande un clic), `pratiques/tache-de-nuit` (0 : pas d'écran), `pratiques/tests` (0 : pas d'écran), `pratiques/warning-svelte` (0 : pas d'écran), `pratiques/worktrees` (0 : pas d'écran), `mathast/` (1 : vitrine de la Structure d'une expression ; README complet, 6 courts), `python/` (1 : Playground ; README complet, 5 courts), `geometrie/` (2 : vitrine, bibliothèque des constructions ; README complet, 2 courts). ·
-  **Prochaine action** : sous-dossiers de `systeme/` (§ « Sous-dossiers de systeme/ ») :
-  `mathast/`, `python/`, `geometrie/` faits ; reste `programmes/` (27). Puis
-  recompter, proposer de clore. ·
-  **En attente de David** : rien (forme validée le 2026-12-20) ; accord pour retirer les worktrees en fin de chantier. ·
+  **Prochaine action** : `programmes/` commencé sur la branche `docs/doc-en-clair-programmes`
+  (worktree du même nom, commit local, non poussé) : arbre des notions et BO (complets), bornes et
+  intros des générateurs (courts). Reste : 6 programmes de suivi, 3 docs de compétences,
+  correspondance. Puis recompter, proposer de clore. ·
+  **En attente de David** : (1) `programmes/` n'est PAS publié (aucune doc n'a `verifie:`, page
+  Documentation = 404) : écrire quand même, revérifier arbre + BO pour les publier, ou arrêter ;
+  (2) les 6 « programmes de suivi » disent « ne fait plus foi » (tables thème/objectif supprimées) :
+  « En clair » court « historique » au lieu de complet, et les archiver ? ; accord pour retirer les
+  worktrees en fin de chantier. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
   seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
@@ -1985,3 +1990,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Courts : `constructions` (avec capture), `dsl-builtins`.
 - Captures : 2 (`/demo/geometrie`, `/constructions`, ordinateur, sans compte). Rendu vérifié par
   `pnpm voir` (3 docs) : 0 erreur.
+
+## Lot programmes — `systeme/programmes/` (2026-12-20, en cours)
+
+- Worktree `ubumaths-wt-doc-en-clair-programmes`, branche `docs/doc-en-clair-programmes`, commit
+  local non poussé. Faits : `arbre-des-notions` et `transcriptions-du-bo` (complets, capture
+  `/dashboard/teacher/programme?grade=2&vue=texte`, compte prof) ; 11 fichiers de bornes et 5 intros
+  de générateurs (courts ; les bornes n'ont pas d'en-tête : « En clair » avant le titre).
+- **Constat 1** : aucune doc de `programmes/` n'a `verifie:` → non publiée (`isPublished`,
+  `src/lib/server/doc-index.ts` : `systeme/` exige `verifie:`), `pnpm voir` rend 404. Le recompte
+  du matin disait à tort « toutes publiées ». Les sous-dossiers déjà faits (`mathast/`, `python/`,
+  `geometrie/`) ont `verifie:` et s'affichent.
+- **Constat 2** : les 6 « programmes de suivi » (`2de`, `1re-spe`, `terminale-*`, `6e-programme-curriculum`)
+  disent « ne fait plus foi » : ils ont amorcé l'ancienne génération (thème → objectif → point),
+  dont les tables sont supprimées (CONTEXT.md, C5 étape 4).
+- Choix restés à confirmer par David pour les transcriptions (tableaux du cycle 2, renvois
+  d'illustration, 2de p. 5 et 9, titres techno) : ligne sortie des vérifications manuelles le
+  2026-11-24 (84f27fc894), sans trace de réponse.
+- Piège : un worktree créé sans `cp .env .env.local` fait échouer `pnpm dev` (`env_invalid`).
