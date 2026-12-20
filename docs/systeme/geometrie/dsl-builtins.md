@@ -6,6 +6,14 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Le **dictionnaire du langage de figures** : chacune des 92 instructions (`point`, `cercle`,
+`mediatrice`, `symetrique`, `courbe`, `tangente`, `curseur`…), ce qu'elle attend et ce qu'elle
+dessine. C'est la référence de qui écrit une figure, prof ou Claude ; pour apprendre par
+l'exemple, la page « Aide à l'écriture », rubrique géométrie, est plus commode. Vue d'ensemble :
+[Géométrie](README.md).
+
 # DSL de géométrie — référence des builtins
 
 Référence de ce qu'on peut écrire dans un script de figure (éditeur `GeometryCanvas`, bloc

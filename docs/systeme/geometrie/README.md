@@ -21,6 +21,88 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Le **moteur de géométrie** de Chiphre dessine les figures à partir d'un petit **langage de
+figures en français**. On écrit, une ligne par objet :
+
+```
+A = point(0, 0)
+B = point(4, 1)
+c = cercle(A, passant=B)
+d = mediatrice(A, B)
+```
+
+et Chiphre dessine les points, le cercle et la médiatrice. Le langage connaît plus de 90
+instructions : points, droites, cercles, polygones, transformations (symétrie, rotation…),
+vecteurs, courbes de fonctions, tangentes, aires sous une courbe, curseurs.
+
+Le même texte sert partout :
+
+- **Dans un contenu** (énoncé, correction, cours, fiche) : le bloc `figure` d'ubumark donne une
+  figure fixe à l'écran et la même dans le PDF.
+- **Les figures dynamiques** : on attrape un point et la figure suit ; un curseur fait varier un
+  nombre.
+- **Les constructions animées** (`/constructions`, ouvertes à tous) : la règle, le compas,
+  l'équerre et le rapporteur construisent la figure sous les yeux de l'élève, pas à pas (voir
+  [Constructions animées](constructions.md)).
+- **La bibliothèque de figures du prof** : il enregistre une figure, la garde pour lui ou la
+  rend publique : elle a alors sa page, lisible même sans compte.
+- **La vue Géométrie de l'Atelier** s'appuie sur le même moteur.
+
+Le moteur calcule en **valeur exacte** quand il le peut (un point en (√2 ; 1/3) reste exact),
+grâce au moteur de calcul [mathAST](../mathast/README.md), et en valeur approchée pendant
+qu'on déplace un point.
+
+<!-- capture: /demo/geometrie format=ordi -->
+
+![La vitrine « Figures de géométrie » : la droite d'Euler d'un triangle dont on déplace les sommets, un segment et un cercle avec leurs images par une rotation et deux symétries ; « Voir le script » montre le texte de chaque figure](../images/geometrie-vitrine.webp)
+
+### Comment s'en servir
+
+**L'élève** voit les figures des énoncés et des cours, déplace les points d'une figure
+dynamique, regarde une construction animée (lecture, pause, vitesse). Il n'écrit pas le
+langage.
+
+**Le prof** :
+
+- écrit une figure dans un énoncé ou un cours (bloc `figure`) ; la page « Aide à l'écriture »,
+  rubrique géométrie (une vingtaine de pages), montre les instructions sur des exemples, avec
+  une figure qu'on peut manipuler ;
+- enregistre ses figures dans « Figures » (menu du prof), avec un aperçu qui se redessine pendant qu'il
+  tape, et règle l'affichage (fenêtre, axes, grille, figure déplaçable ou non) ;
+- crée ou modifie une construction animée, la range dans la bibliothèque par niveau, et
+  l'ajoute au cahier de texte.
+
+**David** : rien à faire au quotidien.
+
+### Les décisions et pourquoi
+
+- **Un langage écrit plutôt qu'un logiciel de dessin** : une figure se relit, se corrige, se
+  copie d'un exercice à l'autre, et Claude sait l'écrire. Le même texte donne l'écran, le PDF et
+  l'animation.
+- **Le dessin en SVG** : une figure de classe a moins de 500 objets ; le SVG s'exporte et
+  s'imprime simplement.
+- **Exact d'abord, approché ensuite** : les coordonnées définies par le script restent exactes ;
+  le calcul approché ne sert qu'aux mouvements et aux courbes.
+- **L'animation à part du moteur** : le moteur ne connaît pas le temps ; les constructions
+  animées le pilotent pas à pas.
+- **Les figures enregistrées ont leur propre bibliothèque** (ADR 0027, 2026-10-13) : une figure
+  publique se lit par tous, même sans compte ; une privée, par son auteur seul.
+- **Le PDF par Typst** (ADR 0004) : la figure imprimée vient du même texte que celle de l'écran.
+
+### Ce qu'on pourrait améliorer
+
+- **Pas de création d'objet à la souris** dans l'éditeur de figures : on écrit le script (jamais
+  fait ; seule la vue Géométrie de l'Atelier a sa barre d'outils).
+- **Aucune vérification de figure branchée sur les exercices** dans ce moteur : les figures
+  faites par l'élève sont jugées par les questions (case « figure »).
+- **Deux fichiers énormes** (la figure, environ 5 000 lignes, et les instructions du langage,
+  plus de 7 000) : difficiles à relire et à modifier.
+- **Aucun écart ouvert** au registre pour la géométrie au 2026-12-20.
+
 # Géométrie : `geometry-core` et `constructions-v2`
 
 Vue d'ensemble du moteur de géométrie de Chiphre. Référence du langage :
