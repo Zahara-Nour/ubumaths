@@ -208,7 +208,7 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
  *
  * External resources allowed:
  * - Supabase: *.supabase.co (backend, auth, realtime) ; images : NOTRE projet seulement
- * - CDNs: cdn.jsdelivr.net (Pyodide, Typst), cdn.plot.ly (Plotly), unpkg.com (Swagger)
+ * - CDNs: cdn.jsdelivr.net (Pyodide ; Typst est servi par Chiphre, `typst-assets.ts`), cdn.plot.ly (Plotly), unpkg.com (Swagger)
  * - Google APIs: googleapis.com (OAuth, Classroom API)
  */
 const securityHeadersHandle: Handle = async ({ event, resolve }) => {

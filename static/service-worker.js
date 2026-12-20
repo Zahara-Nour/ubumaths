@@ -2,7 +2,8 @@
  * Service Worker for UbuMaths PWA caching
  *
  * Caches files from:
- * - cdn.jsdelivr.net (Pyodide, Typst WASM, MathLive)
+ * - /typst/ on our own origin (Typst bundle, WASM, default fonts; versioned paths, D59)
+ * - cdn.jsdelivr.net (Pyodide, MathLive)
  * - cdn.plot.ly (Plotly.js)
  * - unpkg.com (MathLive fallback)
  *
@@ -15,7 +16,7 @@ const CACHE_NAME = 'ubumaths-cache-v3';
 
 // Hosts to cache (CDNs with versioned URLs)
 const CACHEABLE_HOSTS = [
-	'cdn.jsdelivr.net', // Pyodide, Typst WASM, MathLive
+	'cdn.jsdelivr.net', // Pyodide, MathLive
 	'cdn.plot.ly', // Plotly.js
 	'unpkg.com' // MathLive fallback
 ];
@@ -37,12 +38,17 @@ self.addEventListener('activate', (event) => {
 	);
 });
 
+// Typst served by Chiphre: versioned paths (`src/lib/typst/compiler/typst-assets.ts`)
+const CACHEABLE_OWN_PREFIX = '/typst/';
+
 // Fetch: cache-first for CDN resources
 self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
+	const isOwnTypst =
+		url.origin === self.location.origin && url.pathname.startsWith(CACHEABLE_OWN_PREFIX);
 
-	// Only handle cacheable CDN hosts
-	if (!CACHEABLE_HOSTS.includes(url.host)) {
+	// Only handle cacheable CDN hosts and our own Typst files
+	if (!CACHEABLE_HOSTS.includes(url.host) && !isOwnTypst) {
 		return;
 	}
 

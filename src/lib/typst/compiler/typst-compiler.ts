@@ -18,22 +18,44 @@
  */
 
 import type { TypstCompiler, TypstCompilerState } from '../types';
+import {
+	COMPILER_WASM_URL,
+	RENDERER_WASM_URL,
+	TYPST_BUNDLE_URL,
+	TYPST_FONTS_DIR,
+	TYPST_VERSION
+} from './typst-assets';
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+/** Fournisseur de configuration d'un compilateur typst.ts (polices, paquets…) */
+export type SnippetProvider = { key: string };
+
+/** Ce que le bundle typst.ts expose sur `window.TypstSnippet` et dont on se sert ici */
+interface TypstSnippetStatics {
+	preloadFontAssets: (options: {
+		assets: readonly 'text'[];
+		assetUrlPrefix: { text: string };
+	}) => SnippetProvider;
+	fetchPackageRegistry: () => SnippetProvider;
+}
+
+/** `$typst` vu comme une instance de TypstSnippet : accepte des fournisseurs */
+type TypstWithProviders = TypstCompiler & { use: (...providers: SnippetProvider[]) => void };
 
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
-const CDN_BASE = 'https://cdn.jsdelivr.net/npm';
-// Pin versions to ensure compatibility between bundle and WASM modules
-const TYPST_VERSION = '0.6.1-rc5';
-const TYPST_BUNDLE_URL = `${CDN_BASE}/@myriaddreamin/typst.ts@${TYPST_VERSION}/dist/esm/contrib/all-in-one-lite.bundle.js`;
-export const COMPILER_WASM_URL = `${CDN_BASE}/@myriaddreamin/typst-ts-web-compiler@${TYPST_VERSION}/pkg/typst_ts_web_compiler_bg.wasm`;
-export const RENDERER_WASM_URL = `${CDN_BASE}/@myriaddreamin/typst-ts-renderer@${TYPST_VERSION}/pkg/typst_ts_renderer_bg.wasm`;
-
 // Window keys for singleton state (survives HMR)
 // Include version in key to force reinitialization when version changes
 const TYPST_INIT_KEY = `__typst_compiler_initialized_${TYPST_VERSION}__`;
 const TYPST_SCRIPT_ID = `typst-compiler-script-${TYPST_VERSION}`;
+
+// Adresses des fichiers servis par Chiphre (`typst-assets.ts`), reprises par le Corrigé
+export { COMPILER_WASM_URL, RENDERER_WASM_URL };
 
 // ============================================================================
 // SINGLETON STATE
@@ -75,6 +97,29 @@ function markTypstInitialized(): void {
 function getWindowTypst(): TypstCompiler | null {
 	if (typeof window === 'undefined') return null;
 	return (window as { $typst?: TypstCompiler }).$typst || null;
+}
+
+/** La classe TypstSnippet, exposée par le bundle une fois chargé */
+function typstSnippetStatics(): TypstSnippetStatics {
+	return (window as unknown as { TypstSnippet: TypstSnippetStatics }).TypstSnippet;
+}
+
+/** Adresse absolue d'un fichier servi par Chiphre (le compilateur télécharge lui-même) */
+export function absoluteUrl(path: string): string {
+	return new URL(path, window.location.origin).href;
+}
+
+/**
+ * Les polices par défaut de Typst (Libertinus, New Computer Modern, DejaVu Sans Mono),
+ * servies par Chiphre au lieu de jsDelivr. À passer à `use()` de chaque compilateur :
+ * sans lui, typst.ts les télécharge depuis jsDelivr. `assetUrlPrefix` en objet : une
+ * chaîne seule ne remplace pas l'adresse des polices « text » du bundle.
+ */
+export function defaultFontsProvider(): SnippetProvider {
+	return typstSnippetStatics().preloadFontAssets({
+		assets: ['text'],
+		assetUrlPrefix: { text: absoluteUrl(TYPST_FONTS_DIR) }
+	});
 }
 
 // ============================================================================
@@ -146,7 +191,7 @@ function cleanupOldScripts(): void {
 }
 
 /**
- * Load the Typst library from CDN
+ * Load the Typst library (served by Chiphre, `typst-assets.ts`)
  */
 async function loadTypstLibrary(): Promise<TypstCompiler> {
 	compilerState = { ...compilerState, isLoading: true, error: null };
@@ -174,7 +219,7 @@ async function loadTypstLibrary(): Promise<TypstCompiler> {
 		});
 
 		script.addEventListener('error', () => {
-			const error = 'Failed to load Typst library from CDN';
+			const error = 'Failed to load Typst library';
 			compilerState = { ...compilerState, isLoading: false, error };
 			loadPromise = null;
 			reject(new Error(error));
@@ -230,11 +275,18 @@ function initializeCompiler(typst: TypstCompiler): void {
 		// Only set init options if not already initialized
 		if (!isTypstInitialized()) {
 			typst.setCompilerInitOptions({
-				getModule: () => COMPILER_WASM_URL
+				getModule: () => absoluteUrl(COMPILER_WASM_URL)
 			});
 			typst.setRendererInitOptions({
-				getModule: () => RENDERER_WASM_URL
+				getModule: () => absoluteUrl(RENDERER_WASM_URL)
 			});
+			// Polices par défaut servies par Chiphre (avant la première compilation). Un
+			// fournisseur de polices retire l'accès aux paquets @preview que typst.ts ajoute
+			// seul au compilateur partagé : on le redonne (cetz : tableaux de variations…)
+			(typst as TypstWithProviders).use(
+				defaultFontsProvider(),
+				typstSnippetStatics().fetchPackageRegistry()
+			);
 			markTypstInitialized();
 		}
 

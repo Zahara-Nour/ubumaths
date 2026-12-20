@@ -12,6 +12,7 @@ import { moduleSideEffects } from './scripts/side-effect-modules';
 import { docsIndex } from './scripts/docs-index/plugin.ts';
 import { retoursDev } from './scripts/retours/plugin.ts';
 import { supabaseRelay } from './scripts/relais/plugin.ts';
+import { typstAssets } from './scripts/typst-assets/plugin.ts';
 
 // Read version from package.json at build time
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -78,6 +79,8 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			supabaseRelay(),
 			// Docs publiées de la page Documentation de l'admin (`virtual:docs-index`)
 			docsIndex(),
+			// Programme et wasm de Typst servis par Chiphre, depuis node_modules (D59)
+			typstAssets(),
 			tailwindcss(),
 			sveltekit({
 				// Consult https://svelte.dev/docs/kit/integrations

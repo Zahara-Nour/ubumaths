@@ -61,8 +61,7 @@ Les prestataires :
 - **Pas branchés** : un service de recherche dans les cours pour le tuteur (HuggingFace), qui
   recevrait aussi le message de l'élève ; et un service de suivi des erreurs (Sentry), remplacé par
   le journal des erreurs de notre propre base.
-- **Les fichiers que le navigateur va chercher lui-même** (jsDelivr pour le Python et les PDF,
-  Typst pour les modules des PDF (figures, courbes, tableaux de variations), Plotly pour les
+- **Les fichiers que le navigateur va chercher lui-même** (jsDelivr pour le Python, Typst pour les modules des PDF (figures, courbes, tableaux de variations), Plotly pour les
   graphiques Python, YouTube sans cookie pour les vidéos, unpkg pour une page de
   l'admin) : Chiphre ne leur envoie rien, mais ils voient l'adresse IP de l'élève ou du prof,
   comme tout site visité. Aucun contrat avec eux.
@@ -101,8 +100,8 @@ qu'un contrat doit contenir.
 - **Mesure d'audience sans cookie**, et codes secrets des liens retirés avant l'envoi.
 - **Les services appelés par le navigateur inscrits** (2026-12-18) : la police du jeu Evoland est
   désormais servie par Chiphre (plus de Google Fonts). Le Python reste chez jsDelivr : avec ses
-  paquets, il pèse des centaines de Mo ; le compilateur des PDF aussi, pour l'instant (priorité
-  basse). Les modules des PDF, téléchargés chez Typst, y sont ajoutés le 2026-12-19.
+  paquets, il pèse des centaines de Mo. Le compilateur des PDF est servi par Chiphre depuis le
+  2026-12-20. Les modules des PDF, téléchargés chez Typst, y sont ajoutés le 2026-12-19.
 
 ### Ce qu'on pourrait améliorer
 
@@ -465,7 +464,7 @@ le 2026-12-19 (écart D61).
 
 | Service                                  | Ce qui est chargé                                         | Qui, quand                                                                                                         | Code                                                                                                                                                                                            |
 | ---------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **jsDelivr** (`cdn.jsdelivr.net`)        | Pyodide (Python) et ses paquets ; compilateur Typst (PDF) | élève ou prof qui lance du Python ou fabrique un PDF                                                               | `src/lib/types/python-worker.ts`, `src/lib/typst/compiler/typst-compiler.ts`                                                                                                                    |
+| **jsDelivr** (`cdn.jsdelivr.net`)        | Pyodide (Python) et ses paquets                           | élève ou prof qui lance du Python                                                                                  | `src/lib/types/python-worker.ts`                                                                                                                                                                |
 | **Plotly** (`cdn.plot.ly`)               | la bibliothèque Plotly                                    | élève ou prof dont le code Python affiche un graphique Plotly                                                      | `src/lib/components/python/PythonOutput.svelte`, `src/lib/components/notebook/CellOutputs.svelte`                                                                                               |
 | **Typst** (`packages.typst.org`)         | les paquets Typst `@preview` (cetz…), à la demande        | élève ou prof qui fabrique un PDF avec une figure, une courbe, un tableau de variations, un arbre ou un axe gradué | `src/lib/typst/compiler/typst-compiler.ts` (`$typst` les charge par défaut), `src/lib/typst/compiler/correction-fonts-compiler.ts` ; paquets cités dans `src/lib/ubumark/generators/*-typst.ts` |
 | **YouTube** (`www.youtube-nocookie.com`) | le lecteur d'une vidéo intégrée, sans cookie publicitaire | élève ou prof qui ouvre une page avec une vidéo                                                                    | `src/lib/extensions/video-extension.ts`                                                                                                                                                         |
@@ -476,7 +475,10 @@ le 2026-12-19 (écart D61).
   2026-12-18 (`@fontsource/press-start-2p`), et la CSP n'autorise plus `fonts.googleapis.com` ni
   `fonts.gstatic.com`.
 - Pyodide n'est pas servi par Chiphre : avec ses paquets (numpy, matplotlib…), il pèse des centaines
-  de Mo. Le compilateur Typst pèse 22 Mo (`typst_ts_web_compiler_bg.wasm`).
+  de Mo.
+- **Le compilateur Typst est servi par Chiphre** depuis le 2026-12-20 (écart D59) : programme,
+  wasm (23 Mo) et polices par défaut viennent de chiph.re (`src/lib/typst/compiler/typst-assets.ts`),
+  plus de jsDelivr pour les PDF. Seuls les paquets `@preview` viennent encore de Typst (D61).
 
 ### 3.6 Sentry (Functional Software Inc.)
 
@@ -561,6 +563,7 @@ _Vérifié le 2026-12-08._
 
 | Date       | Version | Modification                                                                                     |
 | ---------- | ------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-20 | 1.8     | § 3.7 compilateur Typst servi par Chiphre, retiré de jsDelivr (D59)                              |
 | 2026-12-19 | 1.7     | § 3.7 Typst (`packages.typst.org`, paquets des PDF) inscrit (D61)                                |
 | 2026-12-19 | 1.6     | « En clair » ; § 3.3 scope `gmail.send` retiré (tableau et actions) ; § 3.5 tuteur en pause      |
 | 2026-12-18 | 1.5     | § 3.7 services chargés par le navigateur (D49) ; Google Fonts retiré ; `gmail.send` retiré (M73) |
