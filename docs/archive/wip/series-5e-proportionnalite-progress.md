@@ -2,17 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, rangement appliqué en prod._
+_Mis à jour le 2026-12-20, chantier clos._
 
-- **État** : 28 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié : 28/28) ; erreurs prévues des 3
-  publiés en prod. PR #4340 (lot) et #4342 (rangement) mergées.
-- **Prochaine action** : relecture des 28 brouillons par David ; puis `publier-lot.ts --dir
-scripts/questions/5e-series-proportionnalite --publier` par David ; puis le fichier des séries
-  (`series-5e-proportionnalite-fichier.py`, worktree `<sujet>-fichier`).
-- **En attente de David** : `publier-lot.ts --dir scripts/questions/5e-series-proportionnalite --publier` (relecture
-  validée le 2026-12-20).
-- **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
-- **Worktree** : aucun (journal sur `main`).
+- **État** : clos. 21 séries en prod, rattachées au modèle de chapitre (0 chapitre de classe lié).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree** : aucun.
 
 ---
 
@@ -52,7 +47,7 @@ ade95ae4 seul), le **pourcentage quelconque** d'une quantité (950cfa36 seul, pa
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-19)
 
-Données : [`questions/series-5e-proportionnalite-composition.py`](questions/series-5e-proportionnalite-composition.py)
+Données : [`questions/series-5e-proportionnalite-composition.py`](../../wip/questions/series-5e-proportionnalite-composition.py)
 (totaux par script). Page à cocher : https://claude.ai/artifact/9MGC9vQusCi78JgRkeqLzD.
 
 | Partie                                         | Groupes (rangement) · types                                                                                                                                                                                                      | Séries | À écrire |
@@ -94,7 +89,7 @@ proportionnalité » ; 5-085, 5-086, 5-140 sur « calculs de pourcentages »). F
 (`courseCard`, chacune un modèle à part) et 5 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**, sans
 calcul, ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie, sauf P1 et P4 (choix nommé). Chaque
 variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (« La vitesse moyenne est de ? km/h. »),
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou (« La vitesse moyenne est de ? km/h. »),
 consigne commune en `exerciseInstruction` quand l'énoncé n'est qu'une formule (`Calcule.` pour A5), `$$…$$` seule ou
 en fin de phrase. Aucune variable `e` ni `i`. Titres grepés en prod le 2026-12-19 : 27 libres, « Calculer une vitesse
 moyenne » pris (4e) → **« Calculer une vitesse moyenne en km/h »**. **Erreurs prévues** : trois par case à saisie,
@@ -212,11 +207,11 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 ## Lot écrit (2026-12-19)
 
-- Générateur [`questions/series-5e-proportionnalite.py`](questions/series-5e-proportionnalite.py) → 28 fichiers dans
+- Générateur [`questions/series-5e-proportionnalite.py`](../../wip/questions/series-5e-proportionnalite.py) → 28 fichiers dans
   `scripts/questions/5e-series-proportionnalite/` ; 7 317 cases à saisie vérifiées sur tous les tirages (aucune erreur
   égale à la réponse ni à une autre de sa case, toutes décimales finies). `question:specs` : 28 sur 28 importables, sans
   avertissement. Ordre affiché des étapes à ranger relevé par `ranger-attendus.ts` (M1, M6).
-- Erreurs prévues des publiés : [`questions/series-5e-proportionnalite-erreurs.py`](questions/series-5e-proportionnalite-erreurs.py)
+- Erreurs prévues des publiés : [`questions/series-5e-proportionnalite-erreurs.py`](../../wip/questions/series-5e-proportionnalite-erreurs.py)
   → `scripts/questions/5e-series-proportionnalite-erreurs/` (instantané : `…-publies/`), 916 tirages vérifiés ; lot
   `proportionnalite-erreurs-5` simulé : 3 cibles, specs vertes sur le nouveau contenu, rouges sur l'actuel.
 - `create-questions` simulé contre la prod : 28 à créer, 0 déjà en base. Essai local (copie) : 28 créés ; aperçus admin
@@ -249,3 +244,22 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 - David : « je valide » (relecture des 28 brouillons et écarts à la phase 0 ; P3 reste sans le total 40).
 - `publier-lot.ts` simulé depuis le dépôt principal : 28 brouillons passent le contrôle ; `--publier` par David.
+
+## Fichier des séries (2026-12-20)
+
+- `publier-lot --publier` par David : 28/28 publiés.
+- Générateur `docs/wip/questions/series-5e-proportionnalite-fichier.py` → 21 séries (20 typées + Préparation), 133 items
+  (bloc : 120 questions + 5 cartes ; Préparation : 6 questions + 2 cartes). Les 33 empruntés lus en prod : tous publiés.
+- Simulation contre la prod : 21 séries prêtes, 0 refus ; modèle de chapitre sans chapitre de classe lié.
+- Essai local : modèle « Proportionnalité 5e (essai) » `5e5e0000-…-0071`, chapitre `…-0072` de 6B West Bay,
+  Préparation `…-0073` ; 28 neufs publiés en SQL ; 10 empruntés absents en local ôtés de la copie (0875dd5f, 521bb830,
+  52b7b516, c1ff646a, cd20df0e, da43d9e0, dabfc4a5, e289a547, e862989b, f6b91980). 21 enregistrées, rattachées,
+  publiées ; relance : 0 écrit. Capture prof (`--ordi`) : Préparation dans sa section, deux parties, groupes, bilans en
+  fin de partie, 0 erreur de console.
+
+## Fin (2026-12-20)
+
+- `creer-series-chapitre --publier` par David : 21 enregistrées, 21 rattachées, 0 publication (aucun chapitre de
+  classe lié). Prod : 21 séries rattachées, 20 typées avec notion et partie, 1 dans la section « Préparation ».
+- Journal d'année : ch. 8 coché, ligne « Préparations à revoir » remplie. Niveaux suivants : aucune ligne de 4e
+  n'attend ce chapitre (ch. 12 et 13 pas encore faits) ; la ligne de 3e (ch. 7) est déjà close.
