@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme du cycle 2 (CP, CE1, CE2) : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : au CP, les nombres vont jusqu'à 100, sans décimal, fraction ni nombre négatif. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../arbre-des-notions.md).
+
 # Bornes des points du cycle 2 (CP, CE1, CE2)
 
 Sources : BO cycle 2 (programme en vigueur, arrêté du 22-10-2024, BOEN 31-10-2024), livrets d'accompagnement 2025 CP/CE1/CE2 et leurs annexes.

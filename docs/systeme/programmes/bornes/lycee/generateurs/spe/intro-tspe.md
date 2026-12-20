@@ -1,3 +1,9 @@
+## En clair
+
+Le **texte d'introduction** qu'un script a recopié en tête de la page des bornes
+[tspe.md](../../tspe.md), quand il l'a produite. Ces scripts sont figés et ne tournent plus :
+c'est la page des bornes qu'il faut lire et corriger.
+
 # Bornes des points de terminale spécialité
 
 Objectif : pour chaque point actif du programme de spécialité de terminale (`grade` = `T_SPE`, 325 points lus dans `points-lycee.csv`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes servent à juger qu'un modèle de question reste entièrement dans le point. Le programme hérite de la 1re spécialité : ce qui y est déjà borné ne se recopie pas, sauf quand la terminale le change.

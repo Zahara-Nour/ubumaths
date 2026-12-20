@@ -12,6 +12,21 @@ couvre:
 verifie: 2026-12-10
 ---
 
+## En clair
+
+Les **constructions animées** : une figure écrite dans le langage de figures, jouée pas à pas avec
+des instruments à l'écran (règle, compas, équerre, rapporteur, crayon). L'élève voit **comment**
+on construit une médiatrice ou un triangle, pas seulement le résultat ; il met en pause, revient
+en arrière, change la vitesse. La bibliothèque (`/constructions`, entrée « Constructions » du
+menu) est ouverte à tous, même sans compte, rangée par niveau, du CE à la Seconde, les différentes
+manières d'une même construction côte à côte. Le prof écrit et modifie les constructions, les
+range (niveau, groupe, ordre) et en ajoute une au cahier de texte. Vue d'ensemble du moteur :
+[Géométrie](README.md).
+
+<!-- capture: /constructions format=ordi -->
+
+![La bibliothèque « Constructions géométriques » : le filtre des niveaux (Tous, CE–CM, 6e à 2de, Pour aller plus loin), puis les constructions, les manières d'un même tracé côte à côte (le milieu d'un segment à la règle graduée, au compas), chacune avec son niveau et un bouton « Visualiser »](../images/constructions-bibliotheque.webp)
+
 # Constructions animées (`constructions-v2`)
 
 Un script du DSL de géométrie, enrichi de **directives** `@…` et de **décorateurs** de chorégraphie,

@@ -25,6 +25,10 @@
  * 2026-10-23) : 1GEN-029/030/031 disent « à termes strictement positifs » ; fixture transformée par
  * docs/archive/wip/passe-lycee/generer-libelles-points.py.
  *
+ * Puis l'écart D56 (migration `20261220085603_points_1gen_probabilites_conditionnelles`, décidée
+ * par David le 2026-12-20) : 1GEN-065 à 067 (probabilité conditionnelle, tableau croisé, arbre
+ * pondéré) → 67 points ; fixture modifiée à la main.
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -177,14 +181,14 @@ describe('Seed des points de 1re enseignement scientifique (points + référence
 		return parts.join(' > ');
 	}
 
-	it('la fixture est bien celle du document validé (64 points, arbre .16)', () => {
-		expect(fixture.version).toBe('2026-10-09.16'); // chemins de l'arbre nettoyé (20261012080000)
-		expect(fixture.points).toHaveLength(64);
+	it('la fixture est bien celle du document validé (67 points, arbre .17)', () => {
+		expect(fixture.version).toBe('2026-12-20.17'); // + 1GEN-065 à 067 (écart D56)
+		expect(fixture.points).toHaveLength(67);
 		expect(fixture.points.every((p) => p.grade === '1_GEN')).toBe(true);
 		expect(fixture.references).toHaveLength(166); // + 2-497 à 2-500 (automatismes de probabilités de 2de, C16), + 2-501 à 2-503 et 8 renvois (bloc « calcul », automatismes-lycee-calcul), + 2-375 (bloc « proportions », automatismes-lycee-proportions), + 2-366, 2-368, 2-478 (bloc « évolutions », automatismes-lycee-evolutions), + 6 renvois (bloc « fonctions », automatismes-lycee-fonctions), + 2-249, 2-250 (bloc « géométrie », automatismes-lycee-geometrie), + 2-371, 2-479 (bloc « statistiques », automatismes-lycee-statistiques), + 4-049 (bloc « probabilités », automatismes-lycee-probabilites)
 	});
 
-	it('les 64 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
+	it('les 67 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
 		const expected = new Set(
 			fixture.points.map((p) =>
 				signature({
@@ -199,7 +203,7 @@ describe('Seed des points de 1re enseignement scientifique (points + référence
 		const extra = [...actual].filter((s) => !expected.has(s));
 		expect(missing, 'points du document absents ou altérés en base').toEqual([]);
 		expect(extra, 'points en base absents du document').toEqual([]);
-		expect(pointRows).toHaveLength(64);
+		expect(pointRows).toHaveLength(67);
 	});
 
 	it('les références du grade 1_GEN visent EXACTEMENT les cibles du document (liste de 2de comprise)', () => {
@@ -232,7 +236,7 @@ describe('Seed des points de 1re enseignement scientifique (points + référence
 
 	it('attributs : tout attendu, aucun algorithme, régime', () => {
 		// Sans ce compte, les « every » passeraient sur une base vide.
-		expect(pointRows).toHaveLength(64);
+		expect(pointRows).toHaveLength(67);
 		expect(pointRows.every((r) => r.rang === null)).toBe(true);
 		// Seuls les trois points ⚙ de la passe lycée (Automatismes) sont en fluence.
 		expect(

@@ -4,16 +4,14 @@
 
 _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : 26 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié : 16 parallélogrammes,
-  5 parallélogramme, 2 Aires, 3 unités et conversions) ; erreurs prévues des 6 publiés écrites. PR #4347 et #4349
-  mergées. Le `db:migrate` a aussi poussé `20261220075041_polonais_duel_pack_figures.sql` (qui-est-ce, additive) ;
-  session prévenue.
-- **Prochaine action** : sur « je valide » de David, `publier-lot.ts --dir scripts/questions/5e-series-parallelogrammes
---publier` par David (depuis le dépôt principal), puis le fichier des séries (worktree `<sujet>-fichier`).
-- **En attente de David** : relecture des 26 brouillons dans `/dev/modeles` (5e, brouillons).
+- **État** : 26 modèles publiés (David, 26/26) ; fichier des séries écrit (worktree
+  `series-5e-parallelogrammes-fichier`, commité) : simulation contre la prod 28 prêtes ; essai local vert.
+- **Prochaine action** : après le `--publier` de David, vérifier en prod (28 séries, 28 rattachements), commiter les
+  ids, PR, merge ; puis cocher le ch. 9 dans `cinquieme-progress.md`, archiver ce journal.
+- **En attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree (chemins absolus).
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
-- **Worktree** : aucun (journal sur `main`).
+- **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes-fichier`, branche `feat/series-5e-parallelogrammes-fichier`.
 
 ---
 
@@ -223,3 +221,13 @@ David) :
      remplacé par « deux côtés consécutifs de même longueur » (rectangle) et « il a un angle droit » (losange).
 
 Écarts du lot validés par David le 2026-12-20 (« oui »).
+
+## Publication et fichier des séries (2026-12-20)
+
+- Relecture : « je valide » (David). `publier-lot --publier` par David : 26/26 publiés.
+- Fichier des séries (`questions/series-5e-parallelogrammes-fichier.py`, sur la branche du fichier) : 28 séries,
+  126 items (114 questions + 5 cartes dans le bloc, Préparation 7). Simulation contre la prod : 28 prêtes, 0 refus,
+  0 chapitre de classe lié.
+- Essai local (modèle « Parallélogrammes 5e (essai) » `5e5e0000-…-0081`, chapitre `…-0082` de 6B West Bay,
+  Préparation `…-0083` ; 26 brouillons locaux publiés en SQL) : 28 enregistrées, rattachées, publiées ; relance :
+  0 écrit ; capture prof : 0 erreur de console, parties, groupes et bilans en place.

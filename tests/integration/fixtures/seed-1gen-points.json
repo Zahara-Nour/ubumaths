@@ -1,5 +1,5 @@
 {
-	"version": "2026-10-09.16",
+	"version": "2026-12-20.17",
 	"points": [
 		{
 			"code": "1GEN-062",
@@ -158,9 +158,22 @@
 			"sous_notion": "point moyen"
 		},
 		{
-			"code": "1GEN-009",
+			"code": "1GEN-065",
 			"grade": "1_GEN",
 			"display_order": 13,
+			"name": "Probabilité conditionnelle",
+			"kind": "connaissance",
+			"exigence": "attendu",
+			"regime_acquisition": "diversite",
+			"rubrique": "Phénomènes aléatoires",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sous_notion": null
+		},
+		{
+			"code": "1GEN-009",
+			"grade": "1_GEN",
+			"display_order": 14,
 			"name": "Indépendance de deux évènements",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -173,7 +186,7 @@
 		{
 			"code": "1GEN-010",
 			"grade": "1_GEN",
-			"display_order": 14,
+			"display_order": 15,
 			"name": "Probabilité associée à la répétition d'épreuves aléatoires identiques et indépendantes de Bernoulli",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -184,9 +197,35 @@
 			"sous_notion": "épreuves indépendantes successives"
 		},
 		{
+			"code": "1GEN-066",
+			"grade": "1_GEN",
+			"display_order": 16,
+			"name": "Calculer des probabilités conditionnelles à l'aide d'un tableau croisé d'effectifs",
+			"kind": "savoir_faire",
+			"exigence": "attendu",
+			"regime_acquisition": "diversite",
+			"rubrique": "Phénomènes aléatoires",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sous_notion": "tableaux croisés"
+		},
+		{
+			"code": "1GEN-067",
+			"grade": "1_GEN",
+			"display_order": 17,
+			"name": "Calculer des probabilités conditionnelles à l'aide d'un arbre pondéré",
+			"kind": "savoir_faire",
+			"exigence": "attendu",
+			"regime_acquisition": "diversite",
+			"rubrique": "Phénomènes aléatoires",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sous_notion": "arbres pondérés"
+		},
+		{
 			"code": "1GEN-011",
 			"grade": "1_GEN",
-			"display_order": 15,
+			"display_order": 18,
 			"name": "Représenter par un arbre de probabilités la répétition de $n$ épreuves aléatoires identiques et indépendantes de Bernoulli avec $n \\leqslant 4$",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -199,7 +238,7 @@
 		{
 			"code": "1GEN-046",
 			"grade": "1_GEN",
-			"display_order": 16,
+			"display_order": 19,
 			"name": "Calculer des probabilités associées à la répétition de $n$ épreuves aléatoires identiques et indépendantes de Bernoulli avec $n \\leqslant 4$",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -212,7 +251,7 @@
 		{
 			"code": "1GEN-012",
 			"grade": "1_GEN",
-			"display_order": 17,
+			"display_order": 20,
 			"name": "Savoir utiliser l'indépendance de deux évènements",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -225,7 +264,7 @@
 		{
 			"code": "1GEN-047",
 			"grade": "1_GEN",
-			"display_order": 18,
+			"display_order": 21,
 			"name": "Savoir justifier l'indépendance de deux évènements",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -238,7 +277,7 @@
 		{
 			"code": "1GEN-013",
 			"grade": "1_GEN",
-			"display_order": 19,
+			"display_order": 22,
 			"name": "Suites arithmétiques : définition par la relation de récurrence",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -251,7 +290,7 @@
 		{
 			"code": "1GEN-014",
 			"grade": "1_GEN",
-			"display_order": 20,
+			"display_order": 23,
 			"name": "Suites arithmétiques : explicitation du terme de rang $n$",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -264,7 +303,7 @@
 		{
 			"code": "1GEN-015",
 			"grade": "1_GEN",
-			"display_order": 21,
+			"display_order": 24,
 			"name": "Suites arithmétiques : sens de variation",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -277,7 +316,7 @@
 		{
 			"code": "1GEN-016",
 			"grade": "1_GEN",
-			"display_order": 22,
+			"display_order": 25,
 			"name": "Suites arithmétiques : représentation graphique",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -290,7 +329,7 @@
 		{
 			"code": "1GEN-017",
 			"grade": "1_GEN",
-			"display_order": 23,
+			"display_order": 26,
 			"name": "Reconnaitre un phénomène discret ou continu de croissance linéaire",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -303,7 +342,7 @@
 		{
 			"code": "1GEN-048",
 			"grade": "1_GEN",
-			"display_order": 24,
+			"display_order": 27,
 			"name": "Savoir modéliser un phénomène discret ou continu de croissance linéaire",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -316,7 +355,7 @@
 		{
 			"code": "1GEN-018",
 			"grade": "1_GEN",
-			"display_order": 25,
+			"display_order": 28,
 			"name": "Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -329,7 +368,7 @@
 		{
 			"code": "1GEN-049",
 			"grade": "1_GEN",
-			"display_order": 26,
+			"display_order": 29,
 			"name": "Calculer un terme de rang donné d'une suite arithmétique définie par une relation de récurrence",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -342,7 +381,7 @@
 		{
 			"code": "1GEN-019",
 			"grade": "1_GEN",
-			"display_order": 27,
+			"display_order": 30,
 			"name": "Réaliser la représentation graphique des termes d'une suite arithmétique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -355,7 +394,7 @@
 		{
 			"code": "1GEN-050",
 			"grade": "1_GEN",
-			"display_order": 28,
+			"display_order": 31,
 			"name": "Exploiter la représentation graphique des termes d'une suite arithmétique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -368,7 +407,7 @@
 		{
 			"code": "1GEN-020",
 			"grade": "1_GEN",
-			"display_order": 29,
+			"display_order": 32,
 			"name": "Réaliser la représentation graphique d'une fonction affine",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -381,7 +420,7 @@
 		{
 			"code": "1GEN-051",
 			"grade": "1_GEN",
-			"display_order": 30,
+			"display_order": 33,
 			"name": "Exploiter la représentation graphique d'une fonction affine",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -394,7 +433,7 @@
 		{
 			"code": "1GEN-021",
 			"grade": "1_GEN",
-			"display_order": 31,
+			"display_order": 34,
 			"name": "Résoudre un problème de seuil dans le cas d'une croissance linéaire",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -407,7 +446,7 @@
 		{
 			"code": "1GEN-022",
 			"grade": "1_GEN",
-			"display_order": 32,
+			"display_order": 35,
 			"name": "Fonctions polynômes de degré 2 : éléments caractéristiques de la courbe : allure de la courbe",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -420,7 +459,7 @@
 		{
 			"code": "1GEN-052",
 			"grade": "1_GEN",
-			"display_order": 33,
+			"display_order": 36,
 			"name": "Fonctions polynômes de degré 2 : éléments caractéristiques de la courbe : axe de symétrie",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -433,7 +472,7 @@
 		{
 			"code": "1GEN-053",
 			"grade": "1_GEN",
-			"display_order": 34,
+			"display_order": 37,
 			"name": "Fonctions polynômes de degré 2 : éléments caractéristiques de la courbe : coordonnées du sommet en lien avec la symétrie",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -446,7 +485,7 @@
 		{
 			"code": "1GEN-054",
 			"grade": "1_GEN",
-			"display_order": 35,
+			"display_order": 38,
 			"name": "Fonctions polynômes de degré 2 : éléments caractéristiques de la courbe : tableau de variation de la fonction",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -459,7 +498,7 @@
 		{
 			"code": "1GEN-023",
 			"grade": "1_GEN",
-			"display_order": 36,
+			"display_order": 39,
 			"name": "Racines d'un polynôme de degré 2 donné sous forme factorisée (le calcul des racines à l'aide du discriminant ne figure pas au programme)",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -472,7 +511,7 @@
 		{
 			"code": "1GEN-055",
 			"grade": "1_GEN",
-			"display_order": 37,
+			"display_order": 40,
 			"name": "Signe d'un polynôme de degré 2 donné sous forme factorisée",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -485,7 +524,7 @@
 		{
 			"code": "1GEN-024",
 			"grade": "1_GEN",
-			"display_order": 38,
+			"display_order": 41,
 			"name": "Associer une parabole à une expression algébrique de degré 2, pour les fonctions de la forme $x \\mapsto ax^2$, $x \\mapsto ax^2 + c$, $x \\mapsto a(x - x_1)(x - x_2)$",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -498,7 +537,7 @@
 		{
 			"code": "1GEN-025",
 			"grade": "1_GEN",
-			"display_order": 39,
+			"display_order": 42,
 			"name": "Déterminer des éléments caractéristiques de la fonction $x \\mapsto ax^2 + bx + c$ (aucune formule n'est attendue ; l'axe de symétrie se détermine par exemple en résolvant $f(x) = c$)",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -511,7 +550,7 @@
 		{
 			"code": "1GEN-026",
 			"grade": "1_GEN",
-			"display_order": 40,
+			"display_order": 43,
 			"name": "Utiliser la forme factorisée (en produit de facteurs du premier degré) d'un polynôme de degré 2 pour trouver ses racines",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -524,7 +563,7 @@
 		{
 			"code": "1GEN-027",
 			"grade": "1_GEN",
-			"display_order": 41,
+			"display_order": 44,
 			"name": "Utiliser la forme factorisée (en produit de facteurs du premier degré) d'un polynôme de degré 2 pour étudier son signe",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -537,7 +576,7 @@
 		{
 			"code": "1GEN-028",
 			"grade": "1_GEN",
-			"display_order": 42,
+			"display_order": 45,
 			"name": "Suites géométriques à termes strictement positifs : définition par relation de récurrence",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -550,7 +589,7 @@
 		{
 			"code": "1GEN-029",
 			"grade": "1_GEN",
-			"display_order": 43,
+			"display_order": 46,
 			"name": "Suites géométriques à termes strictement positifs : explicitation du terme de rang $n$",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -563,7 +602,7 @@
 		{
 			"code": "1GEN-030",
 			"grade": "1_GEN",
-			"display_order": 44,
+			"display_order": 47,
 			"name": "Suites géométriques à termes strictement positifs : sens de variation",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -576,7 +615,7 @@
 		{
 			"code": "1GEN-031",
 			"grade": "1_GEN",
-			"display_order": 45,
+			"display_order": 48,
 			"name": "Suites géométriques à termes strictement positifs : représentation graphique",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -589,7 +628,7 @@
 		{
 			"code": "1GEN-032",
 			"grade": "1_GEN",
-			"display_order": 46,
+			"display_order": 49,
 			"name": "Fonction $x \\mapsto a^x$ ($a > 0$, $x \\geqslant 0$)",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -602,7 +641,7 @@
 		{
 			"code": "1GEN-033",
 			"grade": "1_GEN",
-			"display_order": 47,
+			"display_order": 50,
 			"name": "Fonctions $x \\mapsto a^x$ : propriétés algébriques (admises, par extension des propriétés des puissances entières)",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -615,7 +654,7 @@
 		{
 			"code": "1GEN-034",
 			"grade": "1_GEN",
-			"display_order": 48,
+			"display_order": 51,
 			"name": "Fonctions $x \\mapsto a^x$ : variations",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -628,7 +667,7 @@
 		{
 			"code": "1GEN-035",
 			"grade": "1_GEN",
-			"display_order": 49,
+			"display_order": 52,
 			"name": "Fonctions $x \\mapsto a^x$ : représentation graphique",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -641,7 +680,7 @@
 		{
 			"code": "1GEN-036",
 			"grade": "1_GEN",
-			"display_order": 50,
+			"display_order": 53,
 			"name": "Fonctions $x \\mapsto a^x$ : cas particulier de l'exposant $\\frac{1}{n}$",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -654,7 +693,7 @@
 		{
 			"code": "1GEN-037",
 			"grade": "1_GEN",
-			"display_order": 51,
+			"display_order": 54,
 			"name": "Taux d'évolution moyen correspondant à $n$ évolutions successives",
 			"kind": "connaissance",
 			"exigence": "attendu",
@@ -667,7 +706,7 @@
 		{
 			"code": "1GEN-038",
 			"grade": "1_GEN",
-			"display_order": 52,
+			"display_order": 55,
 			"name": "Reconnaitre un phénomène discret ou continu de croissance ou décroissance exponentielle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -680,7 +719,7 @@
 		{
 			"code": "1GEN-056",
 			"grade": "1_GEN",
-			"display_order": 53,
+			"display_order": 56,
 			"name": "Savoir modéliser un phénomène discret ou continu de croissance ou décroissance exponentielle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -693,7 +732,7 @@
 		{
 			"code": "1GEN-039",
 			"grade": "1_GEN",
-			"display_order": 54,
+			"display_order": 57,
 			"name": "Calculer un terme de rang donné d'une suite géométrique définie par une relation fonctionnelle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -706,7 +745,7 @@
 		{
 			"code": "1GEN-057",
 			"grade": "1_GEN",
-			"display_order": 55,
+			"display_order": 58,
 			"name": "Calculer un terme de rang donné d'une suite géométrique définie par une relation de récurrence",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -719,7 +758,7 @@
 		{
 			"code": "1GEN-040",
 			"grade": "1_GEN",
-			"display_order": 56,
+			"display_order": 59,
 			"name": "Calculer un taux d'évolution moyen",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -732,7 +771,7 @@
 		{
 			"code": "1GEN-041",
 			"grade": "1_GEN",
-			"display_order": 57,
+			"display_order": 60,
 			"name": "Réaliser la représentation graphique des termes d'une suite géométrique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -745,7 +784,7 @@
 		{
 			"code": "1GEN-058",
 			"grade": "1_GEN",
-			"display_order": 58,
+			"display_order": 61,
 			"name": "Exploiter la représentation graphique des termes d'une suite géométrique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -758,7 +797,7 @@
 		{
 			"code": "1GEN-042",
 			"grade": "1_GEN",
-			"display_order": 59,
+			"display_order": 62,
 			"name": "Réaliser la représentation graphique d'une fonction exponentielle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -771,7 +810,7 @@
 		{
 			"code": "1GEN-059",
 			"grade": "1_GEN",
-			"display_order": 60,
+			"display_order": 63,
 			"name": "Exploiter la représentation graphique d'une fonction exponentielle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -784,7 +823,7 @@
 		{
 			"code": "1GEN-043",
 			"grade": "1_GEN",
-			"display_order": 61,
+			"display_order": 64,
 			"name": "Estimer les ordres de grandeur d'une quantité en croissance ou décroissance exponentielle",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -797,7 +836,7 @@
 		{
 			"code": "1GEN-044",
 			"grade": "1_GEN",
-			"display_order": 62,
+			"display_order": 65,
 			"name": "Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle par le calcul",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -810,7 +849,7 @@
 		{
 			"code": "1GEN-060",
 			"grade": "1_GEN",
-			"display_order": 63,
+			"display_order": 66,
 			"name": "Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle à l'aide d'une représentation graphique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",
@@ -823,7 +862,7 @@
 		{
 			"code": "1GEN-061",
 			"grade": "1_GEN",
-			"display_order": 64,
+			"display_order": 67,
 			"name": "Résoudre un problème de seuil dans le cas d'une croissance ou décroissance exponentielle en utilisant un outil numérique",
 			"kind": "savoir_faire",
 			"exigence": "attendu",

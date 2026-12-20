@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme du cycle 3 (CM1, CM2, 6e) : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : au CM1, l'écriture décimale d'une fraction usuelle se limite à 1/10 et 1/100. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../arbre-des-notions.md).
+
 # Bornes des points du cycle 3 (CM1, CM2, 6e)
 
 > Une borne dit **jusqu'où une question générée peut aller** sans sortir du point (« seulement »). Rien n'est ajouté au BO (ADR 0020 §7) : chaque borne cite sa source.

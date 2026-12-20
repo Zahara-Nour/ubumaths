@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale mathématiques complémentaires : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : pas de cosinus ni de sinus comme fonctions. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de Terminale, mathématiques complémentaires (T_COMP)
 
 Objectif : pour chaque point de programme actif de l'option mathématiques complémentaires (`grade` = `T_COMP`), dire jusqu'où vont les questions générées (« seulement »), pour juger ensuite qu'un modèle reste entièrement dans le point. 178 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22). Données : `tcomp.json` ; incertitudes : `questions-tcomp.json` (`ltc-N`).
