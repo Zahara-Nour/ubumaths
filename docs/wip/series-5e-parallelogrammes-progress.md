@@ -4,11 +4,13 @@
 
 _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : 26 brouillons créés en prod (David) ; erreurs prévues des 6 publiés écrites (David, vérifié : 6/6) ;
-  PR #4347 (lot) et #4349 (rangement) mergées ; migration `20261220075946` seule en attente en prod.
-- **Prochaine action** : après le `db:migrate`, vérifier le rangement en prod (26 rangés et tagués), puis relecture des
-  26 brouillons par David dans `/dev/modeles`.
-- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal.
+- **État** : 26 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié : 16 parallélogrammes,
+  5 parallélogramme, 2 Aires, 3 unités et conversions) ; erreurs prévues des 6 publiés écrites. PR #4347 et #4349
+  mergées. Le `db:migrate` a aussi poussé `20261220075041_polonais_duel_pack_figures.sql` (qui-est-ce, additive) ;
+  session prévenue.
+- **Prochaine action** : sur « je valide » de David, `publier-lot.ts --dir scripts/questions/5e-series-parallelogrammes
+--publier` par David (depuis le dépôt principal), puis le fichier des séries (worktree `<sujet>-fichier`).
+- **En attente de David** : relecture des 26 brouillons dans `/dev/modeles` (5e, brouillons).
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
 - **Worktree** : aucun (journal sur `main`).
