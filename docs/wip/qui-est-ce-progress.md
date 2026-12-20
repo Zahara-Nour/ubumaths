@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, après #4334 (lot 5b mergé)._
+_Mis à jour le 2026-12-20, après #4344 (renommage en Cache-cache mergé)._
 
-- **État** : lots 1 à 4 mergés ; lot 5 (figures) : 5a logique (#4329) et 5b solo (#4334) mergés. Les figures se jouent en solo contre l'ordinateur (pas en prod avant un `deploy:prod`).
-- **Prochaine action** : lot 5c, le duel des figures. Migration : `figures` dans `polonais_duels_pack_check` ; `figures` dans `DUEL_PACK_IDS` et `DB_PACKS` ; `DuelBoard` et `duel-display.ts` passent de `cardLabel` (qui donne le NOM) à `cardName` / `cardReveal` (lettre, D34). Tests d'intégration, `code-reviewer` + `security-auditor`.
-- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51. Le chapô de la page (« parmi 24 nombres ») et sa description SEO parlent encore de nombres : à changer ?
+- **État** : le jeu s'appelle **Cache-cache** (D36 à D39, #4344) ; packs entiers, fractions (solo + duel) et figures (solo seulement, #4334).
+- **Prochaine action** : lot 5c, le duel des figures. Migration additive : `figures` dans `polonais_duels_pack_check` ; `figures` dans `DUEL_PACK_IDS` et `DB_PACKS` ; `DuelBoard` et `duel-display.ts` : `cardLabel` → `cardName` / `cardReveal` (lettre, D34) et « nombre(s) » en dur → `PACK_WORDS`. Tests d'intégration, `code-reviewer` + `security-auditor`.
+- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
 - **Pièges** :
-  - pack en base `integers_2_99`, dans le code `entiers-2-99` (`DB_PACKS` de `duel.ts`) ; un pack neuf = valeur de plus dans `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
-  - carte = valeur (2-99), rang dans `FRACTION_CARDS` (fractions), rang dans `FIGURE_CARDS` (figures) ; lettre d'une figure = place dans la grille (`figureLetter`) ;
-  - figures : 28 profils pour 24 cartes ; une figure ajoutée ou retouchée peut faire tomber le tirage (test « assez de figures ») ;
-  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; ne l'ouvrir qu'après « Accepter » ;
-  - eleve01 et eleve02 (base locale) accumulent des parties de test, avec une limite de 3 en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4334).
+  - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
+  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
+  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ;
+  - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
+  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
+- **Worktree / branche** : aucun (retirés au merge de #4344).
 
 ## Ce qu'on reprend de l'ancienne branche
 
