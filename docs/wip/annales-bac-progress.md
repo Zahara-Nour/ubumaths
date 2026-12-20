@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. B, D, E, F tranchés ; tour 1 de A/C répondu (catégories Technique · Application · Synthèse · Recherche, pas de difficulté, tags hors chantier).
-- **Prochaine action** : consigner les réponses au tour 2, puis tour 3 ou comportements attendus.
-- **En attente de David** : ses réponses au tour 2 (QCM, filtres, niveau, rangement d'une annale).
+- **Prochaine action** : consigner la réponse à Q7, puis poser Q8 seule, puis Q9 seule (une par une, tenants et aboutissants).
+- **En attente de David** : sa réponse à Q7 (filtres de recherche).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -62,3 +62,12 @@
 ## Phase 0 — tour 2
 
 Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice, rangement d'une annale dans l'arbre.
+
+- **Q6 (David, 2026-12-20)** : le besoin est de repérer les exercices officiels du bac **en forme de QCM**
+  (transversaux, entraînement particulier), pas « contient un bloc `choix` ». Décision : un champ
+  **format** posé exprès — **Classique** (défaut) · **QCM** · **Vrai ou faux** ; filtre « Format ».
+  À l'import : QCM si tag `QCM` de l'index (42 annales) ou énoncé « questionnaire à choix multiples » ;
+  Vrai ou faux si « indiquer si elle est vraie ou fausse » (~46 énoncés) ; David vérifie à la relecture.
+  Terme ajouté à `CONTEXT.md`.
+- **Méthode (David)** : les questions suivantes **une par une**, en expliquant les tenants et aboutissants.
+- Q7 (filtres) posée seule ; Q8 (niveau) et Q9 (rangement d'une annale) suivront.
