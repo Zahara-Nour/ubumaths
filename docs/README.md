@@ -16,7 +16,7 @@ Les **données de travail** lues par des scripts et des tests (corrections, rele
 
 ## Pratiques à connaître
 
-[environnement-de-dev](pratiques/environnement-de-dev.md) (outillage) · [tester-sur-un-autre-appareil](pratiques/tester-sur-un-autre-appareil.md) (lien Tailscale iPhone / MacBook) · [skills-claude](pratiques/skills-claude.md) · [notation-unites](pratiques/notation-unites.md) · [fiches-exercices](pratiques/fiches-exercices.md) · [enonces-redaction](pratiques/enonces-redaction.md) (énoncés des modèles) · [observabilite-erreurs-prod](pratiques/observabilite-erreurs-prod.md) · [css-color-tokens](pratiques/css-color-tokens.md) (`var(--color-*)`) · [warning-svelte](pratiques/warning-svelte.md) · [panel-simplifications](systeme/mathast/panel-simplifications.md) · [convention-equivalence](systeme/mathast/convention-equivalence.md).
+[environnement-de-dev](pratiques/environnement-de-dev.md) (outillage) · [tester-sur-un-autre-appareil](pratiques/tester-sur-un-autre-appareil.md) (lien Tailscale iPhone / MacBook) · [skills-claude](pratiques/skills-claude.md) · [notation-unites](pratiques/notation-unites.md) · [fiches-exercices](pratiques/fiches-exercices.md) · [enonces-redaction](pratiques/enonces-redaction.md) (énoncés des modèles) · [nouveau-defi](pratiques/nouveau-defi.md) (un défi, du bloc à la récréation) · [observabilite-erreurs-prod](pratiques/observabilite-erreurs-prod.md) · [css-color-tokens](pratiques/css-color-tokens.md) (`var(--color-*)`) · [warning-svelte](pratiques/warning-svelte.md) · [panel-simplifications](systeme/mathast/panel-simplifications.md) · [convention-equivalence](systeme/mathast/convention-equivalence.md).
 
 ## Doc à jour : `couvre:`
 

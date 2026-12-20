@@ -293,7 +293,8 @@ blocs » fait chercher les boucles.
   la Trappe (Nim contre Ubu), qui n'est pas une question, reste un jeu de récréation.
 - **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
   chantier `comptes-mere-ubu` ([journal](comptes-mere-ubu-progress.md)) : bloc ` ```rayer ` et 6 modèles
-  publiés (outil n° 126) ; en cours : jeux de classe, Descente, récréation, puis la page de référence. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
+  publiés (outil n° 126), puis jeux de classe, Descente et récréation ; la démarche est dans
+  [nouveau-defi.md](../pratiques/nouveau-defi.md), à suivre pour les défis suivants. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
 - **Compendium** : un nom n'y entre que quand son jeu est lancé, en phase 0.
 
 ## Ce qui existe (vérifié en décembre 2026)
