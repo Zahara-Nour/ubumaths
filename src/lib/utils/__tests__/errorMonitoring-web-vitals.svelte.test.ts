@@ -228,13 +228,33 @@ describe('Web Vitals — mesures gardées chez nous', () => {
 		expect(sent).toEqual([]);
 	});
 
-	it('une mauvaise mesure part aux deux endroits', async () => {
+	// Écart L213 : base lente → chargements lents → un envoi au journal par élève, qui
+	// chargeait encore la base. Ces mesures sont déjà toutes dans la table des mesures.
+	it('une mauvaise mesure de chargement va à la table des mesures, pas au journal', async () => {
 		noteWebVitalsRoute('/(public)/automaths');
+		emit('navigation', [{ responseStart: 2500, requestStart: 100 }]);
+		emit('paint', [{ name: 'first-contentful-paint', startTime: 3900 }]);
 		emit('largest-contentful-paint', [{ startTime: 4321 }]);
 		await hideAndShow();
 
-		expect(samples).toContainEqual({ route: '/(public)/automaths', metric: 'LCP', value: 4321 });
-		expect(sent).toEqual(['Web Vital LCP: 4321ms (threshold: 2500ms)']);
+		expect(samples).toEqual(
+			expect.arrayContaining([
+				{ route: '/(public)/automaths', metric: 'TTFB', value: 2500 },
+				{ route: '/(public)/automaths', metric: 'FCP', value: 3900 },
+				{ route: '/(public)/automaths', metric: 'LCP', value: 4321 }
+			])
+		);
+		expect(sent).toEqual([]);
+	});
+
+	it('un mauvais INP part encore aux deux endroits, avec son détail au journal', async () => {
+		noteWebVitalsRoute('/(public)/automaths');
+		emit('event', [{ duration: 1555, interactionId: 51, name: 'click', startTime: 1 }]);
+		await hideAndShow();
+
+		expect(samples).toContainEqual({ route: '/(public)/automaths', metric: 'INP', value: 1555 });
+		expect(sent).toEqual(['Web Vital INP: 1555ms (threshold: 200ms)']);
+		expect(bodies[0].context).toMatchObject({ event_name: 'click' });
 	});
 
 	it('rattache l’INP à la route où l’interaction a commencé', async () => {

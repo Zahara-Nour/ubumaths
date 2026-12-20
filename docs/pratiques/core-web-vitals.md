@@ -84,7 +84,8 @@ sur la Wi-Fi du collège.
 - `route` est l'identifiant SvelteKit : l'accueil est `/(public)`, pas `/` ;
 - une ligne par visite et par indicateur, envoyée au premier passage de l'onglet en
   arrière-plan ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ;
-- TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ;
+- TTFB et CLS suivent la définition de Google ; le journal des erreurs ne reçoit plus TTFB,
+  FCP ni LCP (L213), son CLS est le cumul de la visite ;
 - les pages d'admin et `/dev` ne sont pas mesurées ; la table n'enregistre pas le navigateur ;
 - un p75 sur moins de 10 mesures ne permet pas de conclure.
 
