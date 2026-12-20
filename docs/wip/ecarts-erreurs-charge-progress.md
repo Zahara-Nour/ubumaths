@@ -1,20 +1,20 @@
 ---
 title: Écarts, lot erreurs-charge (L213) — journal
 date: 2026-12-20
-status: B commité ; A en attente d'une précision de David
+status: A réduit et B faits, PR ouverte
 ---
 
 ## Reprendre ici
 
 _Mis à jour le 2026-12-20._
 
-- **État** : B fait et commité (route sans relecture du profil, tests verts). A pas codé.
-- **Prochaine action** : coder A selon la réponse de David (ci-dessous « Précision sur A »),
-  tests rouges d'abord dans `errorMonitoring-web-vitals.svelte.test.ts`, puis revue
-  `code-reviewer` + `security-auditor` (route d'API), doc `surveillance-des-erreurs.md`, PR.
-- **En attente de David** : A complet ou A réduit (TTFB, FCP, LCP seulement) ?
-- **Pièges** : `bug-report-errors.ts` lit les lignes `performance` du journal comme « requêtes
-  lentes » des signalements ; les Web Vitals du navigateur y tombent aussi.
+- **État** : A réduit et B faits, revus (`code-reviewer`, `security-auditor` : rien de
+  bloquant), PR ouverte, `pr:merger` en fond.
+- **Prochaine action** : après le merge, barrer L213 au registre, `fait (#PR, date)` dans
+  `ecarts-lots.md`, archiver ce journal (commit direct sur `main`).
+- **En attente de David** : rien.
+- **Pièges** : `hooks.server.ts` (requête lente, exception) appelle encore `getUserContext` :
+  laissé, hors lot (pas de chasse aux cas voisins).
 - **Worktree** : `../ubumaths-wt-ecarts-erreurs-charge`, branche `fix/ecarts-erreurs-charge`.
 
 ---
@@ -63,4 +63,12 @@ base (écart L213) », rouges avant.
 En codant A : INP et CLS envoyés au journal portent un détail absent de la table des mesures
 (bouton cliqué, type d'événement, nombre de décalages), et ne dépendent pas de la base. Seuls
 TTFB, FCP, LCP grossissent pendant un ralentissement. Recommandation : **A réduit**, TTFB, FCP,
-LCP hors du journal ; INP et CLS gardés. Pas de réponse encore.
+LCP hors du journal ; INP et CLS gardés. **Réponse de David (2026-12-20)** : « je suis tes
+recos » → A réduit.
+
+## A réduit (fait)
+
+`initWebVitals` n'appelle plus `reportWebVital` pour TTFB, FCP, LCP (seuils retirés) ; elles
+vont seulement à la table des mesures. Test : « une mauvaise mesure de chargement va à la table
+des mesures, pas au journal », rouge avant. Docs : `surveillance-des-erreurs.md`,
+`core-web-vitals.md`.
