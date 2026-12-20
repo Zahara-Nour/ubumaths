@@ -93,7 +93,7 @@ describe('endText', () => {
 		return view({
 			status: 'finished',
 			phase: 'finished',
-			end: { winner, reason, opponentSecret: 42, wrongTraps: [] }
+			end: { winner, reason, opponentSecret: 42, wrongTraps: [], reward: null }
 		});
 	}
 
@@ -221,7 +221,13 @@ describe('pack des fractions (lot 4c)', () => {
 				mySecret: TROIS_QUARTS,
 				status: 'finished',
 				phase: 'finished',
-				end: { winner: 1, reason: 'found', opponentSecret: CINQ_TIERS, wrongTraps: [] }
+				end: {
+					winner: 1,
+					reason: 'found',
+					opponentSecret: CINQ_TIERS,
+					wrongTraps: [],
+					reward: null
+				}
 			})
 		);
 		expect(fin.text).toBe('Tom a trouvé ta carte cachée, 3/4. La sienne était 5/3.');
@@ -276,7 +282,7 @@ describe('pack des figures (lot 5c)', () => {
 				mySecret: grid[0],
 				status: 'finished',
 				phase: 'finished',
-				end: { winner, reason, opponentSecret: grid[1], wrongTraps: [] }
+				end: { winner, reason, opponentSecret: grid[1], wrongTraps: [], reward: null }
 			})
 		);
 
@@ -297,7 +303,7 @@ describe('pack des figures (lot 5c)', () => {
 			view({
 				status: 'finished',
 				phase: 'finished',
-				end: { winner: 1, reason: 'wrong_guess', opponentSecret: 12, wrongTraps: [] }
+				end: { winner: 1, reason: 'wrong_guess', opponentSecret: 12, wrongTraps: [], reward: null }
 			})
 		).text;
 		expect(text).toBe('Ce n’était pas le bon nombre : la carte cachée de Tom était 12.');

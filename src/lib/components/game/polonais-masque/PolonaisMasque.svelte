@@ -22,6 +22,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		questionKey,
 		questionsOf,
 		questionText,
+		rewardText,
 		PACK_IDS,
 		PACK_WORDS,
 		PACKS,
@@ -35,6 +36,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		untrap,
 		guess,
 		wrongTraps,
+		type CacheCacheReward,
 		type ComputerLevel,
 		type DuelPackId,
 		type GameState,
@@ -55,7 +57,16 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		 * s'il se joue en duel (pas encore les figures : lot 5c)
 		 */
 		challenge?: Snippet<[DuelPackId]>;
+		/** Lot 6 : ce qu'il faut savoir du compte pour la gidouille ; null pour un visiteur */
+		player?: { role: string; hasSchool: boolean; canPlay: boolean } | null;
 	}
+
+	/** La gidouille d'une victoire (lot 6, D43) */
+	type RewardState =
+		| { state: 'none' }
+		| { state: 'sending' }
+		| { state: 'done'; reward: CacheCacheReward }
+		| { state: 'failed' };
 
 	// ============================================================================
 	// Constantes
@@ -91,7 +102,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	// Variables
 	// ============================================================================
 
-	let { challenge }: Props = $props();
+	let { challenge, player = null }: Props = $props();
 
 	/** Faux tant que la sauvegarde n'est pas lue : rien à toucher avant (un clic l'écraserait). */
 	let loaded = $state(false);
@@ -104,6 +115,9 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	let questionChoice = $state<string | undefined>(undefined);
 	let guessChoice = $state<string | undefined>(undefined);
 	let computerTimer: ReturnType<typeof setTimeout> | undefined;
+	let reward = $state<RewardState>({ state: 'none' });
+	/** Le pack et l'adversaire de la victoire envoyée (pour « Réessayer ») */
+	let wonGame: { pack: PackId; level: ComputerLevel } | null = null;
 
 	const opponentLevel = $derived(LEVELS.find((l) => l.value === level));
 	const opponent = $derived(opponentLevel?.name ?? '');
@@ -190,7 +204,12 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 
 	function apply(result: MoveResult): boolean {
 		if (!result.ok) return false;
+		const wasOver = game?.outcome != null;
 		game = result.state;
+		if (!wasOver && game.outcome?.winner === STUDENT && level !== null) {
+			wonGame = { pack: game.pack, level };
+			void sendWin();
+		}
 		persist();
 		if (game.turn === COMPUTER && game.phase === 'asking') scheduleComputer();
 		void tick().then(focusPanelIfLost);
@@ -225,8 +244,39 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 		thinking = false;
 	}
 
+	/**
+	 * Lot 6 (D40) : une victoire d'élève part au serveur, qui verse la gidouille du jour. Un
+	 * visiteur, un prof, un élève sans consentement : rien n'est envoyé.
+	 */
+	async function sendWin() {
+		if (wonGame === null || player?.role !== 'student' || !player.canPlay) return;
+		if (!player.hasSchool) {
+			reward = { state: 'done', reward: 'sans_ecole' };
+			return;
+		}
+		reward = { state: 'sending' };
+		try {
+			const response = await fetch('/api/games/polonais-masque/solo/win', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(wonGame)
+			});
+			const data: unknown = response.ok ? await response.json() : null;
+			const value =
+				typeof data === 'object' && data !== null && 'reward' in data ? data.reward : null;
+			reward =
+				value === 'versee' || value === 'deja_gagnee' || value === 'sans_ecole'
+					? { state: 'done', reward: value }
+					: { state: 'failed' };
+		} catch {
+			reward = { state: 'failed' };
+		}
+	}
+
 	function start(chosen: ComputerLevel) {
 		stopComputer();
+		reward = { state: 'none' };
+		wonGame = null;
 		level = chosen;
 		questionChoice = undefined;
 		guessChoice = undefined;
@@ -235,6 +285,8 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 
 	function backToLevels() {
 		stopComputer();
+		reward = { state: 'none' };
+		wonGame = null;
 		if (game !== null) packChoice = game.pack;
 		game = null;
 		level = null;
@@ -370,6 +422,28 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 						{game.outcome.winner === STUDENT ? 'Gagné !' : 'Perdu…'}
 					</h2>
 					<p>{outcomeText}</p>
+					{#if game.outcome.winner === STUDENT}
+						<div aria-live="polite" class="text-sm text-muted-foreground">
+							{#if player === null}
+								<p>
+									<a href="/auth/login" class="text-primary underline-offset-4 hover:underline"
+										>Connecte-toi</a
+									> pour gagner des gidouilles.
+								</p>
+							{:else if player.role === 'student' && !player.canPlay}
+								<p>Consentement parental requis pour gagner des gidouilles.</p>
+							{:else if reward.state === 'sending'}
+								<p>Enregistrement de ta victoire…</p>
+							{:else if reward.state === 'done'}
+								<p class={reward.reward === 'versee' ? 'text-foreground' : ''}>
+									{rewardText(reward.reward)}
+								</p>
+							{:else if reward.state === 'failed'}
+								<p class="text-destructive">{rewardText('echec')}</p>
+								<Button variant="outline" size="sm" onclick={sendWin}>Réessayer</Button>
+							{/if}
+						</div>
+					{/if}
 					<div class="flex flex-wrap gap-2">
 						<Button onclick={() => level && start(level)}>Rejouer contre {opponentThe}</Button>
 						<Button variant="outline" onclick={backToLevels}>Changer d'adversaire</Button>
