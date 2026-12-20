@@ -121,6 +121,11 @@ pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le work
 - WebKit de Playwright n'est pas Safari d'iOS : même moteur, pas le même clavier ni les mêmes
   barres. Un bug de clavier ou de zone de sécurité se vérifie sur l'iPhone
   ([tester-sur-un-autre-appareil.md](tester-sur-un-autre-appareil.md)).
+- **Cartes qui se retournent en miroir** : WebKit de Playwright ignore `backface-visibility: hidden`
+  (le rendu sans carte graphique ne gère pas la 3D). Une carte recto-verso montre son verso à
+  l'envers dès le chargement, même une carte minimale sans notre code ; Safari d'iPhone montre le
+  recto (vérifié par David le 2026-12-20, écarts E108 et E112). Pour une carte retournée, la capture
+  `--chrome` fait foi.
 
 ## Refus
 
