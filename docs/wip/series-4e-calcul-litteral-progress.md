@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : découpage et composition proposés._
+_Mis à jour le 2026-12-20 : découpage et composition validés._
 
-- **État** : découpage et composition proposés sur une page (validations 1 et 2 réunies) · **Prochaine action** :
-  après le « oui » de David, phase 0 du lot (14 neufs, 9 publiés de 4e à compléter) · **En attente de David** :
-  la page de composition et les 4 questions ci-dessous · **Pièges** : aucun · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : découpage et composition validés (« oui », recommandations 1 à 4 comprises) · **Prochaine action** :
+  écrire la phase 0 du lot (14 neufs, une ligne par modèle avec son point et son nœud lus en base, erreurs prévues
+  par case ; 9 publiés de 4e à compléter) et la soumettre à David · **En attente de David** : rien · **Pièges** :
+  titres neufs à greper en prod ; point d'un modèle sur son nœud ou sa notion · **Worktree / branche** : aucun
+  (journal sur `main`, worktree au premier fichier hors `docs/`).
 
 ---
 
@@ -69,7 +70,14 @@ Page unique : https://claude.ai/artifact/3rYdqDwV4YzRx32o26yYuU
 4. Deux parties (transformer, puis formules et preuves), malgré le nœud commun ? Recommandation : oui (on apprend à
    transformer, puis on s'en sert pour prouver ; deux bilans courts plutôt qu'un de 20 questions sur deux sujets).
 
+### Réponse de David (2026-12-20)
+
+« oui » : découpage et composition validés tels que proposés sur la page, recommandations comprises
+(**1.** Préparation de 5e et `c18da717`, **2.** doublons écartés, **3.** erreurs prévues des 9 publiés de 4e dans le
+lot, **4.** deux parties).
+
 ## Journal
 
 - 2026-12-20 : chapitre retrouvé (5 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 7 coché (16 séries, oublié à la clôture), chapitre 8 en cours.
+- 2026-12-20 : composition validée (« oui »). Prochaine étape : phase 0 du lot.
