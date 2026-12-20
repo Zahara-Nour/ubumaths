@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : découpage et composition validés._
+_Mis à jour le 2026-12-20 : phase 0 du lot proposée._
 
-- **État** : découpage et composition validés (« oui », recommandations 1 à 4 comprises) · **Prochaine action** :
-  écrire la phase 0 du lot (14 neufs, une ligne par modèle avec son point et son nœud lus en base, erreurs prévues
-  par case ; 9 publiés de 4e à compléter) et la soumettre à David · **En attente de David** : rien · **Pièges** :
+- **État** : composition validée ; phase 0 du lot proposée (14 neufs, 9 publiés à compléter) · **Prochaine
+  action** : après validation, worktree `series-4e-calcul-litteral`, générateurs, specs, simulations, essai local
+  · **En attente de David** : validation de la phase 0 (section « Lot des modèles : phase 0 ») · **Pièges** :
   titres neufs à greper en prod ; point d'un modèle sur son nœud ou sa notion · **Worktree / branche** : aucun
   (journal sur `main`, worktree au premier fichier hors `docs/`).
 
@@ -76,8 +76,82 @@ Page unique : https://claude.ai/artifact/3rYdqDwV4YzRx32o26yYuU
 (**1.** Préparation de 5e et `c18da717`, **2.** doublons écartés, **3.** erreurs prévues des 9 publiés de 4e dans le
 lot, **4.** deux parties).
 
+## Lot des modèles : phase 0 (proposée le 2026-12-20)
+
+14 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu
+en base : `f5dfa3d0` « développement » pour 4-022, `2c0359a2` « factorisation » pour 4-070, `ce9818ba` « Calcul
+littéral » pour 4-021, 4-075, 4-023 ; les deux premiers sont sous le troisième). Titres libres en prod (vérifié ;
+« Cours : vrai ou faux sur la factorisation » existe en 3e, d'où le titre de C4). Question d'accès : personne ne
+lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **D1** = étapes à ranger
+(bloc `ranger`), `intent: "proof"`. Énoncés : phrases à trou ; consigne commune (`Développe et réduis.`,
+`Factorise.`) en `exerciseInstruction` seulement quand l'énoncé n'est qu'une expression (aucun cas parmi les
+neufs) ; `$$…$$` seulement en fin de phrase. Les cases choix, vrai/faux et à ranger n'ont pas d'erreur prévue (le
+piège de chaque option va dans la correction) ; chaque case à écrire en a trois, vérifiées sur tous les tirages
+(aucune égale à la bonne réponse ni à une autre erreur de la case).
+
+| Id  | Titre                                               | Point | Variations                                                                                                                         |
+| --- | --------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : développer avec la distributivité (carte)   | 4-022 | carte : produit → somme ; k(a + b) = ka + kb, k(a − b) = ka − kb ; chaque terme ; facteur négatif ; x × x = x² ; réduire ensuite   |
+| C2  | Cours : vrai ou faux sur le développement           | 4-022 | 4 : 3(x + 4) = 3x + 4 (faux) ; développer = produit → somme (vrai) ; −2(x − 5) = −2x − 10 (faux) ; x(x + 3) = x² + 3x (vrai)       |
+| M1  | Méthode : développer une expression                 | 4-022 | 3 : multiplier k par chaque terme ; signe du second produit de −4(x − 3) ; développer avant de réduire 5(x + 2) + 3x               |
+| C3  | Cours : factoriser avec un facteur commun (carte)   | 4-070 | carte : somme → produit ; ka + kb = k(a + b) ; repérer k ; le plus grand facteur commun ; le 1 qui reste ; vérifier en développant |
+| C4  | Cours : vrai ou faux sur le facteur commun          | 4-070 | 3 : factoriser = somme → produit (vrai) ; 7x + 7 = 7x (faux) ; 2(6x + 9) factorisation la plus poussée de 12x + 18 (faux)          |
+| M2  | Méthode : factoriser une expression                 | 4-070 | 3 : chercher le facteur commun ; vérifier en développant ; le plus grand diviseur commun pour 6x + 15                              |
+| P1  | Problème : calculer vite en développant             | 4-022 | 2 : calcul mental n × 101 = 100n + n ; aire d'un rectangle k sur (x + b), développée                                               |
+| P2  | Problème : calculer vite en factorisant             | 4-070 | 2 : calcul mental n × a + n × b, a + b = 10 ; prix de k objets à a € et k à b €                                                    |
+| C5  | Cours : écrire une formule avec des lettres (carte) | 4-021 | carte : 2n pair, 2n + 1 impair ; n et n + 1 consécutifs ; 3n multiple de 3 ; aire du triangle ; tester une formule, unité d'aire   |
+| M3  | Méthode : écrire et tester une formule              | 4-075 | 3 : tester une formule d'aire sur des valeurs connues ; a + b n'est pas une aire ; écrire un impair quelconque : 2n + 1            |
+| C6  | Cours : démontrer avec des lettres (carte)          | 4-023 | carte : exemples ≠ preuve ; un contre-exemple suffit ; nommer n, écrire, transformer, conclure (2 × (…) pair, 3 × (…) multiple)    |
+| C7  | Cours : vrai ou faux sur exemple et démonstration   | 4-023 | 3 : trois exemples suffisent (faux) ; un contre-exemple suffit (vrai) ; 2(n + k) est pair pour tout n (vrai)                       |
+| M4  | Méthode : écrire ce qu'on veut démontrer            | 4-023 | 3 : multiple de k → k × (entier) ; deux impairs → 2n + 1 et 2m + 1 ; deux programmes → expressions réduites comparées              |
+| D1  | Démontrer avec des lettres : étapes à ranger        | 4-023 | 3 : deux consécutifs, somme impaire ; deux impairs, somme paire ; k(x + a) − ka = kx, deux programmes égaux                        |
+
+Pièges des options : ceux de la composition (`questions/series-4e-calcul-litteral-composition.py`).
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case                     | Erreurs prévues                                                     |
+| ------ | ------------------------ | ------------------------------------------------------------------- |
+| P1     | n × 101                  | 100n (second produit oublié) ; 100n + 1 ; 11n (101 lu comme 11)     |
+| P1     | aire développée k(x + b) | kx + b (second terme oublié) ; k + x + b (somme des côtés) ; x + kb |
+| P2     | n × a + n × b            | n × a + b (second produit oublié) ; n × a × b ; n + 10              |
+| P2     | prix total k(a + b)      | k × a + b ; k + a + b ; a + b (le nombre d'objets oublié)           |
+
+**Erreurs prévues des publiés de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David). Relues sur les variations en prod : deux listes de la composition étaient fausses et sont corrigées ici
+(`3abfcd7b` : le coefficient de la lettre **est** la bonne réponse ; `dac2e771` : « 0 au lieu de 1 » redit « le 1
+oublié »).
+
+| Modèle                               | Var.           | Erreurs prévues                                                                                    |
+| ------------------------------------ | -------------- | -------------------------------------------------------------------------------------------------- |
+| `54107079` k(a + b), relatifs        | v0, v2, v4, v6 | second terme non multiplié (ka + b) ; signe du second produit changé ; premier terme oublié        |
+| `54107079` facteur x                 | v8, v12        | x × x pris pour 2x ; second terme non multiplié ; signe du second produit changé                   |
+| `54107079` kx(ax + b)                | v16            | kx × ax pris pour 2kax ; second terme non multiplié (kax² + b) ; ka x² + kb (x oublié)             |
+| `54107079` k(ax + b) ± c             | v17            | second terme non multiplié ; c oublié ; signe de la parenthèse oublié après « − »                  |
+| `3abfcd7b` facteur commun de ax + ab | v0–v3          | ab (le terme constant) ; b (le quotient) ; ax (le premier terme entier)                            |
+| `d7f2568a` a(x + b)                  | v0–v3          | a(ax + ab) (facteur gardé dans la parenthèse) ; a(x + ab) (second terme non divisé) ; signe changé |
+| `dac2e771` a(1 + bx)                 | v0–v3          | a × bx (le 1 oublié) ; a(a + bx) (a gardé au lieu de 1) ; a(1 + abx) (terme non divisé)            |
+| `11607586` a(bx + c)                 | v0, v1         | a(bx + ac) (second terme non divisé) ; a(abx + c) (premier non divisé) ; signe changé              |
+| `2120ce5f` fx(gx + h)                | v0–v3          | fx(gx² + h) (x² non divisé par x) ; fx(gx + hx) (x gardé) ; f(gx + h) (x perdu en facteur)         |
+| `9a06de2e` pair suivant              | v2             | 2n + 1 (l'impair suivant) ; n + 2 ; 2n + 4                                                         |
+| `9a06de2e` impair suivant            | v3             | 2n + 2 (le pair suivant) ; n + 3 ; 2n + 4                                                          |
+| `050c8807` aire du triangle          | v0, v1         | b × h (÷ 2 oublié) ; b + h ; (b + h) ÷ 2                                                           |
+| `050c8807` maison                    | v2             | ab + ah (toit compté en entier) ; ab + h ; ab + bh ÷ 2 (base du toit prise pour b)                 |
+| `050c8807` aire calculée             | v4             | b × h ; b + h ; (b + h) ÷ 2 (sur les nombres tirés)                                                |
+| `43c4f21f` trois consécutifs         | v0             | 3n (constantes oubliées) ; 3n + 2 ; n + 3                                                          |
+| `43c4f21f` programme A               | v2             | kx + ka (soustraction oubliée) ; kx + a − ka (k appliqué à x seul) ; x                             |
+
+`9a06de2e` v0, v1, v4, `050c8807` v3 et `43c4f21f` v1, v3, v4 sont des choix : pas d'erreur prévue. Une erreur qui
+tomberait sur la bonne réponse pour certains tirages (b = a dans `3abfcd7b`) est gardée par un `{{if}}` qui la
+remplace par une autre vraie erreur ; les tirages sont parcourus par script.
+
 ## Journal
 
 - 2026-12-20 : chapitre retrouvé (5 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 7 coché (16 séries, oublié à la clôture), chapitre 8 en cours.
 - 2026-12-20 : composition validée (« oui »). Prochaine étape : phase 0 du lot.
+- 2026-12-20 : phase 0 du lot proposée (14 neufs, 9 publiés à compléter ; listes d'erreurs de `3abfcd7b` et
+  `dac2e771` corrigées d'après les variations en prod ; titre de C4 changé, l'autre existe en 3e).
