@@ -2,8 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : L214 et L215 corrigés sur `fix/ecarts-jetons-adresses` ; tests verts (rouges avant la correction) ; `check:incremental` 0 erreur.
-- **Prochaine action** : PR, merge, clore le lot (revues faites, aucun bloquant ; `types:cliquet` tenu).
+- **État** : lot fini, PR #4361 mergée le 2026-12-20 ; L214 et L215 barrés au registre.
+- **Prochaine action** : aucune (journal archivé).
 - **En attente de David** : rien.
 - **Pièges** : les jetons `/cours` et `/cahier` sont alphanumériques (16 à 64) ; un UUID du tableau de bord (`/dashboard/student/cours/<uuid>`) ne doit pas être masqué.
 - **Worktree** : `../ubumaths-wt-ecarts-jetons-adresses`, branche `fix/ecarts-jetons-adresses`.
