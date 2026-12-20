@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. B, D, E, F tranchés ; tour 1 de A/C répondu (catégories Technique · Application · Synthèse · Recherche, pas de difficulté, tags hors chantier).
-- **Prochaine action** : consigner la réponse à Q7, puis poser Q8 seule, puis Q9 seule (une par une, tenants et aboutissants).
-- **En attente de David** : sa réponse à Q7 (filtres de recherche).
+- **Prochaine action** : consigner la réponse à Q8, puis poser Q9 seule (tenants et aboutissants).
+- **En attente de David** : sa réponse à Q8 (niveau d'un exercice).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -70,4 +70,16 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   Vrai ou faux si « indiquer si elle est vraie ou fausse » (~46 énoncés) ; David vérifie à la relecture.
   Terme ajouté à `CONTEXT.md`.
 - **Méthode (David)** : les questions suivantes **une par une**, en expliquant les tenants et aboutissants.
-- Q7 (filtres) posée seule ; Q8 (niveau) et Q9 (rangement d'une annale) suivront.
+- **Q7 — filtres (David, 2026-12-20 : propositions validées)**. Bibliothèque **et** sélecteur de fiche,
+  **mêmes filtres**, **gardés dans l'adresse** :
+  1. **Notion** (arbre ; branche ou notion inclut tout ce qui est rangé dessous) ; **toutes les notions
+     d'un exercice comptent**, celles dont c'est la principale en tête ;
+  2. **Niveau** ; 3. **Catégorie** (nouvelle liste) ; 4. **Format** ;
+  3. **Source** : type (Bac, Brevet, Concours, Épreuve anticipée, « Sans source »), puis année et centre
+     pour un sujet d'examen ;
+  4. **Correction** : avec / sans / toutes (suivi des annales à corriger) ;
+  5. **Recherche par mots étendue à l'énoncé** (aujourd'hui `search_text` = titre + source seulement) ;
+  6. **Pas encore donné à [classe]** (fiche affectée à la classe, ou exercice affecté seul) — **dans ce
+     chantier, en deuxième PR** après les autres filtres ;
+  7. **Tags** : inchangés en attendant leur chantier.
+- Q8 (niveau) posée seule ; Q9 (rangement d'une annale) suivra.
