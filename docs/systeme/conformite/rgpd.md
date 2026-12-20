@@ -129,7 +129,6 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
 - **Sans déconnexion**, le travail reste dans le navigateur jusqu'à ce qu'un autre compte ouvre
   une page.
 - **Les comptes de prof et d'admin ne sont jamais purgés.**
-- **Accents manquants** dans la fenêtre « Supprimer votre compte ».
 
 ---
 

@@ -172,6 +172,8 @@ describe('CombatArena — combat de la recrue', () => {
 
 		await click(container, 'Continuer');
 		expect(text(container, 'combat-round')).toContain('coup 2 sur 3');
+		// Une espace avant le point médian (V308)
+		expect(text(container, 'combat-round')).toMatch(/^Tour \d+ · coup 2 sur 3$/);
 	});
 
 	it('réponse ratée : « Tu as dévié »', async () => {

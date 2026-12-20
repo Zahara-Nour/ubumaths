@@ -149,7 +149,24 @@ describe('Grand Prix, démonstration : la course', () => {
 			standings.sort((a, b) => b.strides / b.finishLine - a.strides / a.finishLine);
 			expect(standings[0].teamIndex).toBe(winner);
 			expect(standings[1].strides).toBe(standings[1].finishLine - 1);
-			expect(gapText(standings[0], standings[1])).toBe("d'une encolure");
+			expect(gapText('teams', standings[0], standings[1])).toBe("d'une encolure");
+		}
+	});
+
+	it('arrivée serrée en individuelle : la photo-finish dit « d’une encolure » (V335)', () => {
+		for (const seed of SEEDS) {
+			const { plan, strides, lines } = finalStrides(
+				settingsOf({ format: 'solo', riders: 5, outcome: 'close' }),
+				seed
+			);
+			const standings = [...lines].map(([teamIndex, finishLine]) => ({
+				teamIndex,
+				finishLine,
+				strides: strides.get(teamIndex) ?? 0
+			}));
+			standings.sort((a, b) => b.strides - a.strides);
+			expect(standings[0].teamIndex).toBe(plan.winnerTeam);
+			expect(gapText('solo', standings[0], standings[1])).toBe("d'une encolure");
 		}
 	});
 

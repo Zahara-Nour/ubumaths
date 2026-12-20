@@ -109,9 +109,20 @@ export const DEFAULT_INSTANCES_PER_VARIATION = 50;
 // FUNCTIONS
 // ============================================================================
 
-/** `id` est porté par la base, absent du schéma strict de l'éditeur */
-function withoutId(template: QuestionTemplate): Omit<QuestionTemplate, 'id'> {
-	const { id: _id, ...rest } = template;
+/**
+ * Colonnes portées par la base (`id`, dates, auteur), absentes du schéma strict de
+ * l'éditeur : un modèle lu en base (`toQuestionTemplate`) les garde (L226).
+ */
+function withoutDatabaseColumns(
+	template: QuestionTemplate
+): Omit<QuestionTemplate, 'id' | 'created_at' | 'updated_at' | 'created_by'> {
+	const {
+		id: _id,
+		created_at: _createdAt,
+		updated_at: _updatedAt,
+		created_by: _createdBy,
+		...rest
+	} = template;
 	return rest;
 }
 
@@ -454,7 +465,7 @@ export function checkTemplate(
 	const template: QuestionTemplate = { ...candidate, id: candidate.id ?? 'verification' };
 
 	const templateErrors = validateTemplate(template);
-	const schema = questionTemplateSchema.safeParse(withoutId(template));
+	const schema = questionTemplateSchema.safeParse(withoutDatabaseColumns(template));
 	const schemaErrors = schema.success
 		? []
 		: schema.error.issues.map((issue) => `${issue.path.join('.')} : ${issue.message}`);

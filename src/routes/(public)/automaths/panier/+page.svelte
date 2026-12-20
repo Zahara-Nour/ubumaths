@@ -11,7 +11,6 @@
 		ShoppingCart,
 		Trash2,
 		ArrowLeft,
-		FileDown,
 		Rocket,
 		Save,
 		Share2,
@@ -263,15 +262,6 @@
 		goto(`/automaths/test?${params.toString()}`).then(() => {});
 	}
 
-	/**
-	 * Placeholder actions (to be implemented)
-	 */
-	function handleExportPDF() {
-		alert(
-			'Export PDF - Fonctionnalité à venir !\n\nCette fonction générera un document PDF avec toutes les questions sélectionnées pour impression.'
-		);
-	}
-
 	function handleOpenSaveSeries() {
 		saveSeriesDialogOpen = true;
 	}
@@ -408,13 +398,6 @@
 								disabledReason={noQuestionReason}
 							/>
 						{/if}
-						<IconActionButton
-							label="Export PDF"
-							description="Imprimer les questions"
-							icon={FileDown}
-							onclick={handleExportPDF}
-							disabledReason={noQuestionReason}
-						/>
 						<IconActionButton
 							label="Partager"
 							description="Lien ou QR code de la série"

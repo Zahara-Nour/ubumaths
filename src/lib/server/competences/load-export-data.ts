@@ -12,7 +12,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { MathCompetenceLevel } from '#lib/types/skills.ts';
-import type { ExportCompetence, ExportStudentRow } from './export-csv';
+import { sortStudents, type ExportCompetence, type ExportStudentRow } from './export-csv';
 
 type SB = SupabaseClient<Database>;
 
@@ -106,5 +106,6 @@ export async function loadClassCompetenceExport(
 		row.lastObservations![code] = lvl.last_recalc_at;
 	}
 
-	return { competences, rows: [...rowByStudent.values()] };
+	// Même ordre que le CSV : l'aperçu de la page lit ces lignes telles quelles (V306)
+	return { competences, rows: sortStudents([...rowByStudent.values()]) };
 }

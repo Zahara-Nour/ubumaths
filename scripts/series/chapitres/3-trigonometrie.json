@@ -372,6 +372,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : le théorème de Pythagore (carte)",
+					"templateId": "df0ecc71-9391-473e-be9c-bc54b9c185cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une longueur avec Pythagore",
 					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
 					"quantity": 3,
