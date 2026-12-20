@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "4-022"
+	},
+	"title": "Problème : calculer vite en développant",
+	"description": "La distributivité pour calculer de tête (n × 101) et pour écrire l'aire d'un rectangle partagé en deux, sous forme développée",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Calcule de tête, en développant.\n\n$${{n}} \\times 101 = ?$$",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:101*n}}",
+					"expectedErrors": [
+						{
+							"label": "Second produit oublié",
+							"answer": "{{eval:100*n}}",
+							"message": "Tu as calculé ${{n}} \\times 100$ : il reste à ajouter ${{n}} \\times 1$."
+						},
+						{
+							"label": "1 ajouté sans le multiplier",
+							"answer": "{{eval:100*n+1}}",
+							"message": "Le $1$ aussi est multiplié par ${{n}}$ : on ajoute ${{n}} \\times 1$, pas $1$."
+						},
+						{
+							"label": "101 lu comme 11",
+							"answer": "{{eval:11*n}}",
+							"message": "$101 = 100 + 1$ : le premier produit est ${{n}} \\times 100$, pas ${{n}} \\times 10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$101 = 100 + 1$, donc ${{n}} \\times 101 = {{n}} \\times (100 + 1)$.",
+					"On développe : ${{n}} \\times 100 + {{n}} \\times 1 = {{eval:100*n}} + {{n}} = \\textcolor{{{color:primary}}}{ {{eval:101*n}} }$."
+				]
+			},
+			"hint": "Écris $101$ comme une somme de deux nombres faciles.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..98"
+				}
+			]
+		},
+		{
+			"statement": "Un rectangle a pour largeur ${{k}}$ et pour longueur $x + {{b}}$. On le partage en deux rectangles, de longueurs $x$ et ${{b}}$.\n\nÉcris son aire $\\mathcal{A}$ sous forme développée.\n\n$\\mathcal{A} = ?$",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x+{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "{{k}}x+{{b}}",
+							"message": "L'aire du second petit rectangle est ${{k}} \\times {{b}}$ : le second terme aussi est multiplié par ${{k}}$."
+						},
+						{
+							"label": "Somme des côtés",
+							"answer": "x+{{eval:k+b}}",
+							"message": "Une aire se calcule en **multipliant** la largeur par la longueur, pas en les ajoutant."
+						},
+						{
+							"label": "Premier terme non multiplié",
+							"answer": "x+{{eval:k*b}}",
+							"message": "L'aire du premier petit rectangle est ${{k}} \\times x$ : le premier terme aussi est multiplié par ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{A} = {{k}}(x + {{b}})$ : largeur fois longueur.",
+					"C'est aussi la somme des aires des deux petits rectangles : ${{k}} \\times x + {{k}} \\times {{b}}$.",
+					"$\\mathcal{A} = \\textcolor{{{color:primary}}}{ {{k}}x + {{eval:k*b}} }$."
+				]
+			},
+			"hint": "Calcule l'aire de chacun des deux petits rectangles.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "23"
+			},
+			"answers": ["2323"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "23"
+			},
+			"answers": ["2300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $23 \\times 100$ : il reste à ajouter $23 \\times 1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 ajouté sans le multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"n": "23"
+			},
+			"answers": ["2301"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $1$ aussi est multiplié par $23$ : on ajoute $23 \\times 1$, pas $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 101 lu comme 11",
+			"variationIndex": 0,
+			"variables": {
+				"n": "23"
+			},
+			"answers": ["253"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$101 = 100 + 1$ : le premier produit est $23 \\times 100$, pas $23 \\times 10$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4x+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du second petit rectangle est $4 \\times 5$ : le second terme aussi est multiplié par $4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des côtés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire se calcule en **multipliant** la largeur par la longueur, pas en les ajoutant."
+			}
+		},
+		{
+			"description": "Erreur prévue : premier terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["x+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire du premier petit rectangle est $4 \\times x$ : le premier terme aussi est multiplié par $4$."
+			}
+		},
+		{
+			"description": "Forme factorisée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4(x+5)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

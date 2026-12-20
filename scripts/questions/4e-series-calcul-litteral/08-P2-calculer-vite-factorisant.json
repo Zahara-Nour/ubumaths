@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "4-070"
+	},
+	"title": "Problème : calculer vite en factorisant",
+	"description": "La factorisation pour calculer de tête (n × a + n × b, a + b = 10) et pour un prix total (k objets à a € et k objets à b €)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Calcule de tête, en factorisant.\n\n$${{n}} \\times {{a}} + {{n}} \\times {{eval:10-a}} = ?$$",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*n}}",
+					"expectedErrors": [
+						{
+							"label": "Second produit oublié",
+							"answer": "{{eval:n*a+10-a}}",
+							"message": "Le nombre ${{eval:10-a}}$ est lui aussi multiplié par ${{n}}$ : ne l'ajoute pas seul."
+						},
+						{
+							"label": "Facteurs multipliés",
+							"answer": "{{eval:n*a*(10-a)}}",
+							"message": "Avec le facteur commun ${{n}}$, on **ajoute** ${{a}}$ et ${{eval:10-a}}$ : ${{n}} \\times ({{a}} + {{eval:10-a}})$."
+						},
+						{
+							"label": "Facteur ajouté",
+							"answer": "{{eval:n+10}}",
+							"message": "${{n}}$ multiplie la parenthèse : ${{n}} \\times ({{a}} + {{eval:10-a}})$, pas ${{n}} + 10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ est un facteur commun aux deux produits : ${{n}} \\times {{a}} + {{n}} \\times {{eval:10-a}} = {{n}} \\times ({{a}} + {{eval:10-a}})$.",
+					"${{n}} \\times 10 = \\textcolor{{{color:primary}}}{ {{eval:10*n}} }$."
+				]
+			},
+			"hint": "Quel nombre se trouve dans les deux produits ?",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..98"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			]
+		},
+		{
+			"statement": "Au marché, on achète ${{k}}$ melons à ${{a}}$ € pièce et ${{k}}$ ananas à ${{b}}$ € pièce.\n\nPrix total : $?$ €",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(a+b)}}",
+					"expectedErrors": [
+						{
+							"label": "Second produit oublié",
+							"answer": "{{eval:k*a+b}}",
+							"message": "On achète ${{k}}$ ananas, pas un seul : le prix des ananas est ${{k}} \\times {{b}}$."
+						},
+						{
+							"label": "Tout ajouté",
+							"answer": "{{eval:k+a+b}}",
+							"message": "${{k}}$ est un nombre d'objets : on **multiplie** le prix d'un objet par ${{k}}$."
+						},
+						{
+							"label": "Nombre d'objets oublié",
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as le prix d'un melon et d'un ananas : on en achète ${{k}}$ de chaque."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix total : ${{k}} \\times {{a}} + {{k}} \\times {{b}}$.",
+					"${{k}}$ est un facteur commun : ${{k}} \\times ({{a}} + {{b}}) = {{k}} \\times {{eval:a+b}} = \\textcolor{{{color:primary}}}{ {{eval:k*(a+b)}} }$ €."
+				]
+			},
+			"hint": "Combien coûtent un melon et un ananas ensemble ?",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["370"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["298"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $2$ est lui aussi multiplié par $37$ : ne l'ajoute pas seul."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteurs multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["592"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le facteur commun $37$, on **ajoute** $8$ et $2$ : $37 \\times (8 + 2)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$37$ multiplie la parenthèse : $37 \\times (8 + 2)$, pas $37 + 10$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On achète $3$ ananas, pas un seul : le prix des ananas est $3 \\times 6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : tout ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ est un nombre d'objets : on **multiplie** le prix d'un objet par $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre d'objets oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4",
+				"b": "6"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as le prix d'un melon et d'un ananas : on en achète $3$ de chaque."
+			}
+		}
+	]
+}

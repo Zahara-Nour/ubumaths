@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "4-022"
+	},
+	"title": "Cours : développer avec la distributivité (carte)",
+	"description": "Carte de cours : développer = produit → somme, k(a + b) = ka + kb, chaque terme multiplié, facteur négatif, x × x = x², réduire ensuite",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire **développer** une expression ? Comment développe-t-on $k(a + b)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Développer**, c'est transformer un **produit** en **somme** (ou en différence).",
+					"$k(a + b) = ka + kb$ et $k(a - b) = ka - kb$ : on multiplie $k$ par **chaque** terme de la parenthèse.",
+					"Avec un facteur négatif, on applique la règle des signes : $-3(x - 5) = -3x + 15$.",
+					"$x \\times x = x^2$ et $3x \\times 2x = 6x^2$ : par exemple, $x(x + 4) = x^2 + 4x$.",
+					"On réduit ensuite si c'est possible : $5(x + 2) + 3x = 5x + 10 + 3x = 8x + 10$."
+				]
+			},
+			"hint": "Dans $k(a + b)$, par quoi faut-il multiplier $k$ ?"
+		}
+	],
+	"testSpecs": []
+}

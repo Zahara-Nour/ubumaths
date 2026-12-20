@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "4-023"
+	},
+	"title": "Cours : démontrer avec des lettres (carte)",
+	"description": "Carte de cours : exemples ≠ preuve, un contre-exemple suffit, nommer n, écrire, transformer, conclure",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Des exemples suffisent-ils à prouver une propriété ? Comment démontre-t-on avec des lettres ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Des **exemples** ne prouvent pas une propriété générale, même nombreux.",
+					"Un seul **contre-exemple** suffit à prouver qu'une affirmation est fausse.",
+					"Pour **démontrer** : on nomme le nombre quelconque ($n$ entier), on écrit l'expression, on la transforme (développer, réduire, factoriser) et on conclut.",
+					"Exemple : $n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)$, donc la somme de trois entiers consécutifs est un multiple de $3$.",
+					"$2 \\times (\\text{un entier})$ est pair ; $3 \\times (\\text{un entier})$ est un multiple de $3$."
+				]
+			},
+			"hint": "Peut-on essayer tous les nombres entiers ?"
+		}
+	],
+	"testSpecs": []
+}

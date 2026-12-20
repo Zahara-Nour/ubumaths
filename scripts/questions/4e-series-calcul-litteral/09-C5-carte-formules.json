@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "4-021"
+	},
+	"title": "Cours : écrire une formule avec des lettres (carte)",
+	"description": "Carte de cours : 2n pair, 2n + 1 impair, n et n + 1 consécutifs, 3n multiple de 3, aire du triangle, tester une formule, unité d'une aire",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrit-on avec une lettre un nombre pair, un nombre impair, deux entiers consécutifs ? Comment teste-t-on une formule ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$n$ désigne un nombre entier : $2n$ est **pair**, $2n + 1$ est **impair**.",
+					"$n$ et $n + 1$ sont deux entiers **consécutifs** ; $3n$ est un **multiple de 3**.",
+					"L'aire d'un triangle de base $b$ et de hauteur $h$ est $\\mathcal{A} = \\dfrac{b \\times h}{2}$.",
+					"Pour **tester** une formule, on la calcule pour des valeurs simples dont on connaît le résultat.",
+					"On vérifie aussi l'unité : une aire est le produit de **deux** longueurs ($\\unit{cm^2}$)."
+				]
+			},
+			"hint": "Par quel nombre est divisible un nombre pair ?"
+		}
+	],
+	"testSpecs": []
+}
