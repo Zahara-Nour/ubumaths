@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V338 · L228 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V338 · L229 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -756,3 +756,4 @@ Derniers numéros : V338 · L228 · M80 · C71 · D62 · T51 · E119
 - V337 · bug visible · interface · Accents manquants dans des libellés du prof : « Creez » (TagBadgeSelector, affectation d'une fiche, cours, tournois de démineur « Creez et gerez … demineur », partage d'un exercice « donner acces », fiches « Nouvelle feuille » et liste « gerez … evaluations »). Relevé par doc-en-clair (lot composants-ui), 2026-12-19 · preuve : commande `! grep -rqE --include='*.svelte' 'Creez|gerez|demineur' src` · à faire
 - V338 · bug visible · modèles de questions · Le modèle publié 95bea43b « Côtés opposés et diagonales d'un parallélogramme », variation 1, peut afficher AD = 0 cm (a = 3, w = 3 : b = a − w, aucune condition) ; il faudrait la condition b ≥ 1. Relevé par le chantier series-5e-parallelogrammes, 2026-12-20 · preuve : à la main · à faire
 - D62 · décision produit · arbre des notions · Les tags des modèles de questions (question_template_points) et des exercices (exercise_curriculum_points) s'écrivent par tout prof (is_teacher_or_admin), pas par l'admin seul ni par l'auteur de l'exercice seul comme le disait arbre-des-notions.md : voulu (doc à corriger, faite le 2026-12-20) ou à restreindre ? Relevé par doc-en-clair, 2026-12-20 · preuve : à la main · à faire
+- L229 · bug latent · programmes · curriculum_point_reference_counts ne compte pas student_beasts (FK on delete set null) : la garde de suppression d'un point laisse passer un point qui porte une Bête d'élève, dont le lien au programme est alors vidé en silence. Relevé par security-auditor, lot ecarts-programmes-1gen, 2026-12-20 · preuve : à la main · à faire
