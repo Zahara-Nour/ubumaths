@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. B, D, E, F tranchés ; tour 1 de A/C répondu (catégories Technique · Application · Synthèse · Recherche, pas de difficulté, tags hors chantier).
-- **Prochaine action** : consigner la réponse à Q8, puis poser Q9 seule (tenants et aboutissants).
-- **En attente de David** : sa réponse à Q8 (niveau d'un exercice).
+- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
+- **Prochaine action** : consigner la réponse à Q9 ; puis ADR du classement, comportements attendus, découpage en PR.
+- **En attente de David** : sa réponse à Q9 (rangement d'une annale, une question à la fois, tenants et aboutissants).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -82,4 +82,30 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   6. **Pas encore donné à [classe]** (fiche affectée à la classe, ou exercice affecté seul) — **dans ce
      chantier, en deuxième PR** après les autres filtres ;
   7. **Tags** : inchangés en attendant leur chantier.
-- Q8 (niveau) posée seule ; Q9 (rangement d'une annale) suivra.
+- **Q8 — niveau d'un exercice (David, 2026-12-20 : option (d) réaliste validée ; « je ne peux pas tout faire à la main »)** :
+  1. Le niveau est **calculé** depuis les notions de l'exercice : **« possible à partir de »** = le premier
+     niveau de la filière (générale : 2nde → 1re spé → Terminale spé) où toutes ses notions ont été vues,
+     d'après les points du programme qui pointent chaque nœud (un nœud large hérite du niveau le plus bas
+     de ce qu'il contient). Plus de niveau coché à la main.
+  2. **Exception manuelle rare** « possible aussi en… » pour les approfondissements voulus (~5 sur 360).
+  3. **Travail fait une fois** : corriger les points du programme mal placés dans l'arbre (point de 1re
+     accroché à la notion parente, sous-notion ne portant que le point de Terminale), d'après une liste
+     de contrôle. Cas à trancher avec David : « suite auxiliaire » en 1re (sujet 0 de l'EAM).
+  4. **Filtre** : les exercices dont le niveau calculé est exactement le niveau choisi en tête ; case
+     « seulement ce qui est nouveau à ce niveau » (effet d'escalier).
+  5. Une annale garde son niveau d'épreuve dans la **source** (filtre Source « Bac ») : rien à saisir.
+  6. `exercises.grades` disparaît au profit du calcul : **migration destructive**, s'arrêter et expliquer
+     le moment venu ; tous les exercices doivent être rangés avant (les 124 sans notion n'auraient plus
+     de niveau).
+  - Mesure à l'appui (prod) : sur 360 exercices de voie générale rangés, la règle donne le niveau coché
+    pour **322 (89 %)** ; 19 « plus tôt » (notions de 2nde revues en 1re : pas une perte, « à partir
+    de ») ; 19 « plus tard » : ~13 points du programme mal placés, ~5 approfondissements voulus, aucun
+    exercice mal rangé. Une erreur de rangement (oubli, nœud trop large) produit du **bruit**, pas du
+    silence ; seule une notion ajoutée à tort cache un exercice.
+  - Écarté : (a) à la main (silence, figé aux réformes, trop de gestes) ; (b) points du programme par
+    exercice (0 sur 487 aujourd'hui, effort énorme, double classement) ; (c) tous les niveaux des
+    notions (« Probabilités conditionnelles » → 7 niveaux) ; (e) main + garde-fou (encore un geste par
+    exercice).
+  - **ADR à écrire en fin de phase 0** (classement des exercices : catégorie, format, sujet d'examen,
+    niveau calculé).
+- Q9 (rangement d'une annale et des 124 exercices sans notion) posée seule.
