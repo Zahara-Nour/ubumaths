@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Méthode : par où commencer un calcul avec un carré ou un cube",
+	"description": "Choix du calcul à faire en premier : k × a² (a²), a + b × c² (c²), (a + b)² (a + b) ; pièges : de gauche à droite, la multiplication, l’addition",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{k}} \\times {{a}}^2$$\n\n```choix\n- ${{a}}^2$\n- ${{k}} \\times {{a}}$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré passe avant la multiplication : il ne porte que sur ${{a}}$.",
+					"On commence donc par ${{a}}^2$. Calculer ${{k}} \\times {{a}}$ d'abord, c'est aller de gauche à droite sans respecter les priorités."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis carrés et cubes, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		},
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{a}} + {{b}} \\times {{c}}^2$$\n\n```choix\n- ${{c}}^2$\n- ${{a}} + {{b}}$\n- ${{b}} \\times {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré passe avant la multiplication et l'addition.",
+					"On commence donc par ${{c}}^2$, puis on multiplie par ${{b}}$, puis on ajoute ${{a}}$."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis carrés et cubes, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		},
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$$({{a}} + {{b}})^2$$\n\n```choix\n- ${{a}} + {{b}}$\n- ${{a}}^2$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui est entre parenthèses se calcule avant tout le reste.",
+					"On commence donc par ${{a}} + {{b}}$, puis on élève le résultat au carré."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis carrés et cubes, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a²",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k × a",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b × c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a + b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a²",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

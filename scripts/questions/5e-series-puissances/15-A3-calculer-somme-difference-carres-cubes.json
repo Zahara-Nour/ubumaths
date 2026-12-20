@@ -1,0 +1,300 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Calculer une somme ou une différence de carrés et de cubes",
+	"description": "Calculer a² + b², (a + b)² et a³ − b² ; erreurs prévues : carré de la somme, double, carré oublié, exposants multipliés, carré au lieu du cube",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{a}}^2 + {{b}}^2 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a+b>4", "a^2+b!=2*a+2*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2+b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)^2}}",
+							"message": "Tu as élevé la somme au carré : ici, chaque nombre est au carré, puis on additionne.",
+							"label": "(a + b)²"
+						},
+						{
+							"answer": "{{eval:2*a+2*b}}",
+							"message": "Tu as multiplié par 2 : le carré d’un nombre est ce nombre multiplié par lui-même.",
+							"label": "2a + 2b"
+						},
+						{
+							"answer": "{{eval:a^2+b}}",
+							"message": "Tu as oublié le carré du second nombre.",
+							"label": "a² + b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord les carrés, puis on additionne.",
+					"$${{a}}^2 + {{b}}^2 = {{eval:a^2}} + {{eval:b^2}} = {{eval:a^2+b^2}}$$"
+				]
+			},
+			"hint": "Calcule chaque carré séparément."
+		},
+		{
+			"statement": "$$({{a}} + {{b}})^2 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a+b<=12", "a+b^2!=2*(a+b)", "a^2+b^2!=2*(a+b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"message": "Tu as ajouté les carrés : on calcule d’abord la parenthèse, puis on élève au carré.",
+							"label": "a² + b²"
+						},
+						{
+							"answer": "{{eval:2*(a+b)}}",
+							"message": "Tu as multiplié la somme par 2 : le carré est la somme multipliée par elle-même.",
+							"label": "2 × (a + b)"
+						},
+						{
+							"answer": "{{eval:a+b^2}}",
+							"message": "Le carré porte sur toute la parenthèse : calcule d’abord la somme, puis son carré.",
+							"label": "a + b²"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, puis le carré.",
+					"$$({{a}} + {{b}})^2 = {{eval:a+b}}^2 = {{eval:(a+b)^2}}$$"
+				]
+			},
+			"hint": "Commence par ce qui est entre parenthèses."
+		},
+		{
+			"statement": "$${{a}}^3 - {{b}}^2 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a^3>b^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3-b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a-2*b}}",
+							"message": "Tu as multiplié par les exposants : le cube et le carré sont des produits de facteurs égaux.",
+							"label": "3a − 2b"
+						},
+						{
+							"answer": "{{eval:a^2-b^2}}",
+							"message": "Tu as calculé le carré du premier nombre au lieu de son cube.",
+							"label": "a² − b²"
+						},
+						{
+							"answer": "{{eval:a^3-2*b}}",
+							"message": "Tu as multiplié le second nombre par 2 au lieu de calculer son carré.",
+							"label": "a³ − 2b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord le cube et le carré, puis la différence.",
+					"$${{a}}^3 - {{b}}^2 = {{eval:a^3}} - {{eval:b^2}} = {{eval:a^3-b^2}}$$"
+				]
+			},
+			"hint": "Calcule ${{a}}^3$ et ${{b}}^2$ séparément."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as élevé la somme au carré : ici, chaque nombre est au carré, puis on additionne.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé la somme au carré : ici, chaque nombre est au carré, puis on additionne."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 2 : le carré d’un nombre est ce nombre multiplié par lui-même.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré d’un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié le carré du second nombre.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré du second nombre."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté les carrés : on calcule d’abord la parenthèse, puis on élève au carré.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les carrés : on calcule d’abord la parenthèse, puis on élève au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié la somme par 2 : le carré est la somme multipliée par elle-même.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la somme par 2 : le carré est la somme multipliée par elle-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le carré porte sur toute la parenthèse : calcule d’abord la somme, puis son carré.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur toute la parenthèse : calcule d’abord la somme, puis son carré."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par les exposants : le cube et le carré sont des produits de facteurs égaux.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par les exposants : le cube et le carré sont des produits de facteurs égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé le carré du premier nombre au lieu de son cube.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré du premier nombre au lieu de son cube."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié le second nombre par 2 au lieu de calculer son carré.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second nombre par 2 au lieu de calculer son carré."
+			}
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Carte : calculer avec des carrés et des cubes",
+	"description": "Carte de cours : parenthèses, puis carrés et cubes, puis × et ÷, puis + et − ; 2 × 3² = 18, (2 × 3)² = 36, 2 + 3² = 11",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $2 \\times 3^2$ et $(2 \\times 3)^2$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On calcule d'abord les **parenthèses**, puis les **carrés et les cubes**, puis $\\times$ et $\\div$, puis $+$ et $-$.",
+					"$2 \\times 3^2 = 2 \\times 9 = 18$, mais $(2 \\times 3)^2 = 6^2 = 36$.",
+					"$2 + 3^2 = 2 + 9 = 11$."
+				]
+			},
+			"hint": "Le carré porte-t-il sur $3$ seulement, ou sur $2 \\times 3$ ?"
+		}
+	],
+	"testSpecs": []
+}

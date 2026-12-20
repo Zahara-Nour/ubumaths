@@ -1,0 +1,531 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-031"
+	},
+	"title": "Écrire un nombre comme un carré ou un cube",
+	"description": "Compléter n = ?³ (n = 8, 27, 64, 125), n = a^? (carré ou cube de a), 100 ou 1 000 = 10^? ; erreurs prévues : exposant recopié, n ÷ 3, carré, autre exposant, base, nombre de chiffres",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Complète.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{n}} = ?^3$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a^3}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==3|{{eval:n/3}}|{{eval:3}}}}",
+							"message": "{{if:a==3|Tu as divisé par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.|Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.}}",
+							"label": "exposant ; divisé par 3 si a==3"
+						},
+						{
+							"answer": "{{if:a==4|{{eval:8}}|{{if:a==2|{{eval:n/2}}|{{eval:n}}}}}}",
+							"message": "{{if:a==4|Tu as cherché le carré : {{n}} = 8 × 8, mais on cherche trois facteurs égaux.|{{if:a==2|Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.|Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.}}}}",
+							"label": "recopié ; moitié si a==2 ; carré si a==4"
+						},
+						{
+							"answer": "{{if:a==2|{{eval:n}}|{{if:a==4|{{eval:n/2}}|{{eval:3*n}}}}}}",
+							"message": "{{if:a==2|Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.|{{if:a==4|Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.|Tu as multiplié par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne {{n}}.}}}}",
+							"label": "triple ; moitié si a==4 ; recopié si a==2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre qui, multiplié trois fois par lui-même, donne ${{n}}$.",
+					"${{a}} \\times {{a}} \\times {{a}} = {{n}}$, donc ${{n}} = {{a}}^3$."
+				]
+			},
+			"hint": "Essaie $2 \\times 2 \\times 2$, puis $3 \\times 3 \\times 3$…"
+		},
+		{
+			"statement": "$${{n}} = {{a}}^?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a^p}}"
+				}
+			],
+			"conditions": ["a<=12-2*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5-p}}",
+							"message": "Tu as pris le mauvais exposant : compte les facteurs égaux à {{a}} qu’il faut multiplier.",
+							"label": "autre exposant"
+						},
+						{
+							"answer": "{{eval:a}}",
+							"message": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à {{a}}.",
+							"label": "la base"
+						},
+						{
+							"answer": "{{eval:n}}",
+							"message": "Tu as recopié le nombre : on cherche l’exposant, le nombre de facteurs égaux à {{a}}.",
+							"label": "recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est le nombre de facteurs égaux à ${{a}}$ qu'il faut multiplier.",
+					"${{if:p==2|{{a}} \\times {{a}}|{{a}} \\times {{a}} \\times {{a}}}} = {{n}}$, donc ${{n}} = {{a}}^{{p}}$."
+				]
+			},
+			"hint": "Calcule ${{a}} \\times {{a}}$, puis ${{a}} \\times {{a}} \\times {{a}}$."
+		},
+		{
+			"statement": "$${{if:p==2|100|1\\,000}} = 10^?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+1}}",
+							"message": "Tu as compté les chiffres : l’exposant est le nombre de facteurs égaux à 10, c’est-à-dire le nombre de zéros.",
+							"label": "nombre de chiffres"
+						},
+						{
+							"answer": "{{eval:10}}",
+							"message": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 10.",
+							"label": "la base"
+						},
+						{
+							"answer": "{{if:p==3|{{eval:2}}|{{eval:50}}}}",
+							"message": "{{if:p==3|Tu as pris le mauvais exposant : compte les zéros, chacun vient d’un facteur 10.|Tu as divisé par 2 : on cherche l’exposant, le nombre de facteurs égaux à 10.}}",
+							"label": "moitié ; autre exposant si p==3"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque facteur $10$ ajoute un zéro : on compte les zéros.",
+					"${{if:p==2|10 \\times 10 = 100|10 \\times 10 \\times 10 = 1\\,000}}$, donc l'exposant est ${{p}}$."
+				]
+			},
+			"hint": "Combien de zéros ce nombre a-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 8."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 27."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 64.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 64."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as cherché le carré : 64 = 8 × 8, mais on cherche trois facteurs égaux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché le carré : 64 = 8 × 8, mais on cherche trois facteurs égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 64.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 64."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l’exposant : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : on cherche le nombre qui, multiplié trois fois par lui-même, donne 125."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le mauvais exposant : compte les facteurs égaux à 4 qu’il faut multiplier.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le mauvais exposant : compte les facteurs égaux à 4 qu’il faut multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 4.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : on cherche l’exposant, le nombre de facteurs égaux à 4.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"a": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche l’exposant, le nombre de facteurs égaux à 4."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le mauvais exposant : compte les facteurs égaux à 7 qu’il faut multiplier.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le mauvais exposant : compte les facteurs égaux à 7 qu’il faut multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 7.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 7."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre : on cherche l’exposant, le nombre de facteurs égaux à 7.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche l’exposant, le nombre de facteurs égaux à 7."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les chiffres : l’exposant est le nombre de facteurs égaux à 10, c’est-à-dire le nombre de zéros.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les chiffres : l’exposant est le nombre de facteurs égaux à 10, c’est-à-dire le nombre de zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 10.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 2 : on cherche l’exposant, le nombre de facteurs égaux à 10.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : on cherche l’exposant, le nombre de facteurs égaux à 10."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les chiffres : l’exposant est le nombre de facteurs égaux à 10, c’est-à-dire le nombre de zéros.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les chiffres : l’exposant est le nombre de facteurs égaux à 10, c’est-à-dire le nombre de zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 10.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la base : on cherche l’exposant, le nombre de facteurs égaux à 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le mauvais exposant : compte les zéros, chacun vient d’un facteur 10.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le mauvais exposant : compte les zéros, chacun vient d’un facteur 10."
+			}
+		}
+	]
+}

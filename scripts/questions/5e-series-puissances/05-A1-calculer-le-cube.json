@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-028"
+	},
+	"title": "Calculer le cube d’un nombre",
+	"description": "Calculer le cube d’un entier de 2 à 6 ou d’un décimal de 0,1 à 0,5 ; erreurs prévues : triple, carré, quatre facteurs, virgule mal placée",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{a}}^3 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==3|{{eval:a*a+a}}|{{eval:3*a}}}}",
+							"message": "{{if:a==3|Tu as ajouté le nombre au lieu de le multiplier une troisième fois : le cube est le produit de trois facteurs égaux.|Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre.}}",
+							"label": "triple ; a × a + a si a==3"
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"message": "Tu as calculé le carré : le cube a trois facteurs égaux, pas deux.",
+							"label": "carré"
+						},
+						{
+							"answer": "{{eval:a^4}}",
+							"message": "Tu as multiplié quatre facteurs : le cube en a seulement trois.",
+							"label": "quatre facteurs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^3$ est le produit de trois facteurs égaux à ${{a}}$.",
+					"$${{a}}^3 = {{a}} \\times {{a}} \\times {{a}} = {{eval:a^2}} \\times {{a}} = {{eval:a^3}}$$"
+				]
+			},
+			"hint": "Écris ${{a}}^3$ comme un produit."
+		},
+		{
+			"statement": "$${{x}}^3 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:a/10;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a/10}}",
+							"message": "Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre.",
+							"label": "triple"
+						},
+						{
+							"answer": "{{eval:a^3/10}}",
+							"message": "La virgule est mal placée : un produit de trois facteurs ayant chacun un chiffre après la virgule en a trois.",
+							"label": "virgule mal placée"
+						},
+						{
+							"answer": "{{eval:a^2/100}}",
+							"message": "Tu as calculé le carré : le cube a trois facteurs égaux, pas deux.",
+							"label": "carré"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}^3$ est le produit de trois facteurs égaux à ${{x}}$.",
+					"$${{x}}^3 = {{x}} \\times {{x}} \\times {{x}} = {{eval:a^3/1000;d}}$$",
+					"Chaque facteur a un chiffre après la virgule : le produit en a trois."
+				]
+			},
+			"hint": "Calcule d'abord ${{a}} \\times {{a}} \\times {{a}}$, puis place la virgule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé le carré : le cube a trois facteurs égaux, pas deux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : le cube a trois facteurs égaux, pas deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié quatre facteurs : le cube en a seulement trois.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié quatre facteurs : le cube en a seulement trois."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté le nombre au lieu de le multiplier une troisième fois : le cube est le produit de trois facteurs égaux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre au lieu de le multiplier une troisième fois : le cube est le produit de trois facteurs égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé le carré : le cube a trois facteurs égaux, pas deux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : le cube a trois facteurs égaux, pas deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié quatre facteurs : le cube en a seulement trois.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié quatre facteurs : le cube en a seulement trois."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0.027"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : le cube est le produit de trois facteurs égaux au nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : La virgule est mal placée : un produit de trois facteurs ayant chacun un chiffre après la virgule en a trois.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule est mal placée : un produit de trois facteurs ayant chacun un chiffre après la virgule en a trois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé le carré : le cube a trois facteurs égaux, pas deux.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0.09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : le cube a trois facteurs égaux, pas deux."
+			}
+		}
+	]
+}
