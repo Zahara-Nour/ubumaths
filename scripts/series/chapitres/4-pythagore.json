@@ -1,0 +1,515 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer une longueur dans un triangle rectangle : le théorème de Pythagore",
+		"id": "a0cd90ae-b8a5-4e48-a7d7-28f68abcf815"
+	},
+	"grade": "4",
+	"niveauxPreparation": ["5", "6"],
+	"series": [
+		{
+			"title": "4e · Racine carrée d'un nombre · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": "Racine carrée d'un nombre",
+			"part_name": "Racine carrée",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la racine carrée d'un nombre (carte)",
+					"templateId": "62812376-ae70-4fb9-9234-9f528c8ba21b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la racine carrée",
+					"templateId": "13d1aa29-20ba-4966-aa17-12b0f24828b7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Racine carrée d'un nombre · Méthodes",
+			"series_type": "methods",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": "Racine carrée d'un nombre",
+			"part_name": "Racine carrée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer avec une racine carrée",
+					"templateId": "83d9b7fb-6515-43ce-8168-b3fca24caa29",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Racine carrée d'un nombre · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": "Racine carrée d'un nombre",
+			"part_name": "Racine carrée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trouver une racine carrée",
+					"templateId": "99f5a54a-6ff7-4d8a-abc3-5a942147e0f0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carré d'une racine",
+					"templateId": "ce6c3465-9f48-4a95-a0eb-457e54e9095b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Carré et racine carrée",
+					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Existence d'une racine carrée",
+					"templateId": "ee4e4979-12cf-46c6-b631-ac148b1df005",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				}
+			]
+		},
+		{
+			"title": "4e · Encadrer une racine carrée · Méthodes",
+			"series_type": "methods",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": "Encadrer une racine carrée",
+			"part_name": "Racine carrée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : encadrer une racine carrée",
+					"templateId": "e080b0b9-485b-4749-ac21-d1aa5f7fc7be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Encadrer une racine carrée · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": "Encadrer une racine carrée",
+			"part_name": "Racine carrée",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer une racine carrée",
+					"templateId": "207d451a-7aba-4824-8bf0-8c70a33a8ad0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"title": "4e · Racine carrée · Bilan",
+			"series_type": "review",
+			"notion": "définition",
+			"notion_node_id": "bb08fec7-b330-4ce2-9292-92fc48df2f43",
+			"group_name": null,
+			"part_name": "Racine carrée",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Trouver une racine carrée",
+					"templateId": "99f5a54a-6ff7-4d8a-abc3-5a942147e0f0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carré d'une racine",
+					"templateId": "ce6c3465-9f48-4a95-a0eb-457e54e9095b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Carré et racine carrée",
+					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Existence d'une racine carrée",
+					"templateId": "ee4e4979-12cf-46c6-b631-ac148b1df005",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Encadrer une racine carrée",
+					"templateId": "207d451a-7aba-4824-8bf0-8c70a33a8ad0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la racine carrée",
+					"templateId": "13d1aa29-20ba-4966-aa17-12b0f24828b7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer avec une racine carrée",
+					"templateId": "83d9b7fb-6515-43ce-8168-b3fca24caa29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : encadrer une racine carrée",
+					"templateId": "e080b0b9-485b-4749-ac21-d1aa5f7fc7be",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une longueur avec Pythagore · Cours",
+			"series_type": "course",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+			"group_name": "Calculer une longueur avec Pythagore",
+			"part_name": "Théorème de Pythagore",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le théorème de Pythagore (carte)",
+					"templateId": "df0ecc71-9391-473e-be9c-bc54b9c185cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le théorème de Pythagore",
+					"templateId": "9f8e13ed-d35d-4802-a841-7bf96584fb6c",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une longueur avec Pythagore · Méthodes",
+			"series_type": "methods",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+			"group_name": "Calculer une longueur avec Pythagore",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour une longueur avec Pythagore ?",
+					"templateId": "3c0bed71-8ee1-4e33-974b-80295b49c6df",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une longueur avec Pythagore · Applications",
+			"series_type": "applications",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+			"group_name": "Calculer une longueur avec Pythagore",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5]
+				}
+			]
+		},
+		{
+			"title": "4e · Calculer une longueur avec Pythagore · Problèmes",
+			"series_type": "problems",
+			"notion": "calcul de longueurs",
+			"notion_node_id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+			"group_name": "Calculer une longueur avec Pythagore",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [6, 7, 8]
+				},
+				{
+					"modele": "Calculer une longueur dans un solide avec Pythagore",
+					"templateId": "58f04074-dcf6-448f-b862-dc1486988794",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Problème : Pythagore en situation",
+					"templateId": "ca10d441-b0c6-49eb-a79f-f76f4e71c80a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Réciproque et contraposée · Cours",
+			"series_type": "course",
+			"notion": "réciproque",
+			"notion_node_id": "4d461e9a-831c-4079-b4cd-33d705bded3f",
+			"group_name": "Réciproque et contraposée",
+			"part_name": "Théorème de Pythagore",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Réciproque et contraposée",
+					"templateId": "03f891f6-7af1-45b4-bb61-d83b48f65600",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : réciproque et contraposée de Pythagore (carte)",
+					"templateId": "ae75f61e-1a34-4525-8133-ff383b01b9e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la réciproque de Pythagore",
+					"templateId": "69b2a747-d251-48c9-88cc-0f2e4e10210d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Réciproque et contraposée · Méthodes",
+			"series_type": "methods",
+			"notion": "réciproque",
+			"notion_node_id": "4d461e9a-831c-4079-b4cd-33d705bded3f",
+			"group_name": "Réciproque et contraposée",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Réciproque et contraposée de Pythagore",
+					"templateId": "5e85f283-4f72-4ad0-8758-f980e1c75289",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Méthode : prouver qu'un triangle est rectangle ou non",
+					"templateId": "fd1146c7-9d3a-4006-8d41-48c3e418f73c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Réciproque et contraposée · Applications",
+			"series_type": "applications",
+			"notion": "réciproque",
+			"notion_node_id": "4d461e9a-831c-4079-b4cd-33d705bded3f",
+			"group_name": "Réciproque et contraposée",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Réciproque et contraposée de Pythagore",
+					"templateId": "5e85f283-4f72-4ad0-8758-f980e1c75289",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Réciproque et contraposée",
+					"templateId": "03f891f6-7af1-45b4-bb61-d83b48f65600",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Tester si un triangle est rectangle",
+					"templateId": "326ded4e-1a94-4f82-82bc-8d73b9c2f862",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Tester un triangle avec un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "instructions conditionnelles",
+			"notion_node_id": "195147df-81b9-4bc6-8470-6ebc4ad72174",
+			"group_name": "Tester un triangle avec un programme",
+			"part_name": "Théorème de Pythagore",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Instruction conditionnelle",
+					"templateId": "8b6f9e98-fb32-4dcb-857b-241890890f95",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Programme avec « si … sinon »",
+					"templateId": "81ab97a2-6bfc-496b-a089-15164dc22da1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Programme qui teste un triangle rectangle",
+					"templateId": "a589c237-1d06-42f5-b16d-9cd7ae011922",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Théorème de Pythagore · Bilan",
+			"series_type": "review",
+			"notion": "Théorème de Pythagore",
+			"notion_node_id": "67a8665d-7ee5-43df-8ed0-9230d57035df",
+			"group_name": null,
+			"part_name": "Théorème de Pythagore",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer une longueur avec Pythagore",
+					"templateId": "22d947f4-1093-44d1-8d58-96a976520fb7",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5, 6, 7, 8]
+				},
+				{
+					"modele": "Calculer une longueur dans un solide avec Pythagore",
+					"templateId": "58f04074-dcf6-448f-b862-dc1486988794",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Réciproque et contraposée de Pythagore",
+					"templateId": "5e85f283-4f72-4ad0-8758-f980e1c75289",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Réciproque et contraposée",
+					"templateId": "03f891f6-7af1-45b4-bb61-d83b48f65600",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le théorème de Pythagore",
+					"templateId": "9f8e13ed-d35d-4802-a841-7bf96584fb6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour une longueur avec Pythagore ?",
+					"templateId": "3c0bed71-8ee1-4e33-974b-80295b49c6df",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : Pythagore en situation",
+					"templateId": "ca10d441-b0c6-49eb-a79f-f76f4e71c80a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la réciproque de Pythagore",
+					"templateId": "69b2a747-d251-48c9-88cc-0f2e4e10210d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prouver qu'un triangle est rectangle ou non",
+					"templateId": "fd1146c7-9d3a-4006-8d41-48c3e418f73c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tester si un triangle est rectangle",
+					"templateId": "326ded4e-1a94-4f82-82bc-8d73b9c2f862",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Carrés, aire du carré et arrondis",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : encadrer, arrondir et intercaler un nombre décimal",
+					"templateId": "37a02ba4-f68b-4177-86aa-1c69d435a882",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Connaître les carrés",
+					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Trouver le côté d'un carré connaissant son aire.",
+					"templateId": "9f33998e-af2a-4109-b664-10e5c9469d44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Arrondir un nombre décimal",
+					"templateId": "e75cb1a3-56f6-4498-b6bf-06e852b3252d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				}
+			]
+		}
+	]
+}

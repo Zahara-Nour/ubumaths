@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : relecture validée, simulation de publication verte, `--publier` demandé à David._
+_Mis à jour le 2026-12-20 : 13 modèles publiés, fichier des séries prêt, écriture en prod demandée à David._
 
-- **État** : relecture des 13 brouillons validée ; simulation `publier-lot.ts` : 13 passent le contrôle ·
-  **Prochaine action** : après le `--publier` de David, relire le statut (13 publiés), puis fichier des séries dans
-  un worktree neuf `series-4e-pythagore-fichier`, essai local, `creer-series-chapitre --publier` par David ·
-  **En attente de David** : `publier-lot.ts --publier` sur le dossier du lot (commande dans le message) · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
+- **État** : 13 neufs publiés en prod ; fichier `scripts/series/chapitres/4-pythagore.json` (16 séries, 94 q.
+  et 5 cartes) : simulation prod verte, essai local vert (relance sans écriture, page vue) · **Prochaine
+  action** : après l'écriture de David, vérifier en prod (16 séries, 16 rattachements), commiter les ids, PR, merge ·
+  **En attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree (commande dans le
+  message) · **Pièges** : aucun · **Worktree / branche** : `ubumaths-wt-series-4e-pythagore-fichier`,
+  `feat/series-4e-pythagore-fichier`.
 
 ---
 
@@ -156,3 +158,8 @@ qui la remplace par une autre vraie erreur.
   session ; lue dans `schema_migrations`, 13 brouillons rangés avec leur point (vérifié). Relecture demandée.
 - 2026-12-20 : relecture validée par David (« je valide la relecture »). Simulation `publier-lot.ts` en prod :
   13 brouillons passent le contrôle. `--publier` demandé à David.
+- 2026-12-20 : `publier-lot --publier` de David : 13/13 publiés (statut relu). Worktree
+  `series-4e-pythagore-fichier` ; générateur `questions/series-4e-pythagore-fichier.py` (ids et nœuds lus en prod) ;
+  simulation prod : 16 séries prêtes, 0 chapitre lié. Essai local (modèle « Pythagore 4e (essai) », chapitre de
+  6B West Bay, 13 neufs publiés en local) : 16 enregistrées, rattachées, publiées ; relance : rien d'écrit ;
+  `pnpm voir --compte prof` : Préparation dans sa section, deux parties, groupes et bilans dans l'ordre, 0 erreur.
