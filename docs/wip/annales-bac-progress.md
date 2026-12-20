@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. B, D, E et F sont tranchés ; A (classement) et C (catégorie) sont à étudier en détail avec David.
-- **Prochaine action** : 1er tour de questions sur A et C (§ Phase 0 — tour 1), puis attendre les réponses.
-- **En attente de David** : ses réponses au tour 1.
+- **État** : phase 0, rien n'est codé. B, D, E, F tranchés ; tour 1 de A/C répondu (catégories Technique · Application · Synthèse · Recherche, pas de difficulté, tags hors chantier).
+- **Prochaine action** : consigner les réponses au tour 2, puis tour 3 ou comportements attendus.
+- **En attente de David** : ses réponses au tour 2 (QCM, filtres, niveau, rangement d'une annale).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -49,6 +49,16 @@
   fiche** (`ExerciseSelector.svelte`) ne filtrent par notion ni par source : l'arbre est saisi mais ne
   sert pas à retrouver un exercice.
 
-## Phase 0 — tour 1
+## Phase 0 — tour 1 (réponses de David, 2026-12-20)
 
-Questions posées à David le 2026-12-20 (réponses à consigner ici).
+| Question                      | Réponse                                                                                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1. À quoi sert le classement | **Retrouver vite un exercice en composant une fiche** d'abord ; bilans en bonus ; presque rien pour l'élève.                                                                                                                 |
+| Q2. La catégorie répond à     | **Le genre de tâche** (pas le moment dans le chapitre, pas de suppression).                                                                                                                                                  |
+| Q3. Liste des catégories      | **Technique** (l'actuel « automatisme », renommé) · **Application** · **Synthèse** · **Recherche** ; les 5 valeurs jamais employées disparaissent. David veut aussi **pouvoir filtrer les QCM** : comment le noter → tour 2. |
+| Q4. Tags                      | **Hors de ce chantier** : rouvrir un chantier dédié aux tags, à revoir complètement (doublons avec le classement). Inscrit dans `futurs-chantiers.md`.                                                                       |
+| Q5. Difficulté d'un exercice  | **Non** : la difficulté est subjective.                                                                                                                                                                                      |
+
+## Phase 0 — tour 2
+
+Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice, rangement d'une annale dans l'arbre.
