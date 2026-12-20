@@ -1,0 +1,34 @@
+{
+	"id": "ae75f61e-1a34-4525-8133-ff383b01b9e5",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > réciproque",
+		"point": "4-072"
+	},
+	"title": "Cours : réciproque et contraposée de Pythagore (carte)",
+	"description": "Carte de cours : plus long côté, calcul séparé, réciproque (égalité → rectangle), contraposée (inégalité → pas rectangle), réciproque et contraposée en logique",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment prouver qu'un triangle est rectangle, ou qu'il ne l'est pas ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On repère le **plus long côté**, par exemple $[BC]$. On calcule **séparément** $BC^2$ et $AB^2 + AC^2$, puis on compare.",
+					"**Réciproque** du théorème de Pythagore : si $BC^2 = AB^2 + AC^2$, alors le triangle $ABC$ est rectangle en $A$, le sommet opposé au plus long côté.",
+					"**Contraposée** : si $BC^2 \neq AB^2 + AC^2$, alors le triangle $ABC$ n'est pas rectangle.",
+					"La contraposée d'une propriété vraie est toujours vraie ; sa réciproque, pas forcément (ici, elle l'est)."
+				]
+			},
+			"hint": "Quel côté met-on à part dans l'égalité ?"
+		}
+	],
+	"testSpecs": []
+}

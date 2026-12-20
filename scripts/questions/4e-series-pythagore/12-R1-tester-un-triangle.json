@@ -1,0 +1,787 @@
+{
+	"id": "326ded4e-1a94-4f82-82bc-8d73b9c2f862",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > réciproque",
+		"point": "4-072"
+	},
+	"title": "Tester si un triangle est rectangle",
+	"description": "Trois longueurs données (entières, décimales, plus long côté ailleurs qu'en [BC]) : carré du plus long côté, somme des deux autres carrés, puis conclure (réciproque ou contraposée)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$ : $AB = {{u}}~\\unit{cm}$, $AC = {{v}}~\\unit{cm}$ et $BC = {{w}}~\\unit{cm}$.\n\nLe carré du plus long côté vaut $?$.\n\nLa somme des carrés des deux autres côtés vaut $?$.\n\nOn en conclut :\n\n```choix\nmelanger: non\n- Le triangle $ABC$ est rectangle en $A$.\n- Le triangle $ABC$ est rectangle en $B$.\n- Le triangle $ABC$ est rectangle en $C$.\n- Le triangle $ABC$ n'est pas rectangle.\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Carré pris pour le double",
+							"answer": "{{eval:2*w;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Carré d'un autre côté",
+							"answer": "{{eval:u^2;d}}",
+							"message": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+						},
+						{
+							"label": "Carré oublié",
+							"answer": "{{eval:w;d}}",
+							"message": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u^2+v^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:u+v;d}}",
+							"message": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+						},
+						{
+							"label": "Doubles ajoutés",
+							"answer": "{{eval:2*u+2*v;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Trois carrés ajoutés",
+							"answer": "{{eval:w^2+u^2+v^2;d}}",
+							"message": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*nr}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus long côté est $[BC]$ : $BC^2 = {{w}}^2 = \\textcolor{{{color:primary}}}{ {{eval:w^2;d}} }$.",
+					"Les deux autres : $AB^2 + AC^2 = {{u}}^2 + {{v}}^2 = \\textcolor{{{color:primary}}}{ {{eval:u^2+v^2;d}} }$.",
+					"{{if:nr==0|Les deux nombres sont égaux : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle en $A$, le sommet opposé au plus long côté.|Les deux nombres sont différents : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.}}"
+				]
+			},
+			"hint": "Quel est le plus long des trois côtés ?",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|7|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|24|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|25|}}"
+				},
+				{
+					"name": "nr",
+					"expression": "0..1"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy+nr"
+				}
+			]
+		},
+		{
+			"statement": "Dans le triangle $ABC$ : $AB = {{eval:u;d}}~\\unit{cm}$, $AC = {{eval:v;d}}~\\unit{cm}$ et $BC = {{eval:w;d}}~\\unit{cm}$.\n\nLe carré du plus long côté vaut $?$.\n\nLa somme des carrés des deux autres côtés vaut $?$.\n\nOn en conclut :\n\n```choix\nmelanger: non\n- Le triangle $ABC$ est rectangle en $A$.\n- Le triangle $ABC$ est rectangle en $B$.\n- Le triangle $ABC$ est rectangle en $C$.\n- Le triangle $ABC$ n'est pas rectangle.\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Carré pris pour le double",
+							"answer": "{{eval:2*w;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Carré d'un autre côté",
+							"answer": "{{eval:u^2;d}}",
+							"message": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+						},
+						{
+							"label": "Carré oublié",
+							"answer": "{{eval:w;d}}",
+							"message": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u^2+v^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:u+v;d}}",
+							"message": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+						},
+						{
+							"label": "Doubles ajoutés",
+							"answer": "{{eval:2*u+2*v;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Trois carrés ajoutés",
+							"answer": "{{eval:w^2+u^2+v^2;d}}",
+							"message": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*nr}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus long côté est $[BC]$ : $BC^2 = {{eval:w;d}}^2 = \\textcolor{{{color:primary}}}{ {{eval:w^2;d}} }$.",
+					"Les deux autres : $AB^2 + AC^2 = {{eval:u;d}}^2 + {{eval:v;d}}^2 = \\textcolor{{{color:primary}}}{ {{eval:u^2+v^2;d}} }$.",
+					"{{if:nr==0|Les deux nombres sont égaux : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle en $A$, le sommet opposé au plus long côté.|Les deux nombres sont différents : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.}}"
+				]
+			},
+			"hint": "Quel est le plus long des trois côtés ? Pose le calcul de chaque carré.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|7|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|24|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|25|}}"
+				},
+				{
+					"name": "nr",
+					"expression": "0..1"
+				},
+				{
+					"name": "k",
+					"expression": "1|3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p/2"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q/2"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy/2+nr/2"
+				}
+			]
+		},
+		{
+			"statement": "Dans le triangle $ABC$ : $AB = {{if:s==0|{{w}}|{{u}}}}~\\unit{cm}$, $AC = {{if:s==0|{{u}}|{{w}}}}~\\unit{cm}$ et $BC = {{v}}~\\unit{cm}$.\n\nLe carré du plus long côté vaut $?$.\n\nLa somme des carrés des deux autres côtés vaut $?$.\n\nOn en conclut :\n\n```choix\nmelanger: non\n- Le triangle $ABC$ est rectangle en $A$.\n- Le triangle $ABC$ est rectangle en $B$.\n- Le triangle $ABC$ est rectangle en $C$.\n- Le triangle $ABC$ n'est pas rectangle.\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Carré pris pour le double",
+							"answer": "{{eval:2*w;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Carré d'un autre côté",
+							"answer": "{{eval:u^2;d}}",
+							"message": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+						},
+						{
+							"label": "Carré oublié",
+							"answer": "{{eval:w;d}}",
+							"message": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u^2+v^2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:u+v;d}}",
+							"message": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+						},
+						{
+							"label": "Doubles ajoutés",
+							"answer": "{{eval:2*u+2*v;d}}",
+							"message": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+						},
+						{
+							"label": "Trois carrés ajoutés",
+							"answer": "{{eval:w^2+u^2+v^2;d}}",
+							"message": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*nr+(1-nr)*(2-s)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus long côté est $[{{if:s==0|AB|AC}}]$ : ${{if:s==0|AB|AC}}^2 = {{w}}^2 = \\textcolor{{{color:primary}}}{ {{eval:w^2;d}} }$.",
+					"Les deux autres : ${{if:s==0|AC|AB}}^2 + BC^2 = {{u}}^2 + {{v}}^2 = \\textcolor{{{color:primary}}}{ {{eval:u^2+v^2;d}} }$.",
+					"{{if:nr==0|Les deux nombres sont égaux : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle en ${{if:s==0|C|B}}$, le sommet opposé au plus long côté.|Les deux nombres sont différents : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.}}"
+				]
+			},
+			"hint": "Le plus long côté n'est pas forcément $[BC]$ : lequel est-ce ?",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|7|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|24|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|25|}}"
+				},
+				{
+					"name": "nr",
+					"expression": "0..1"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy+nr"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["100", "100", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion fausse",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["100", "100", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : carré pris pour le double",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["20", "100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré d'un autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["36", "100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["10", "100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["100", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : doubles ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["100", "28", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : trois carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["100", "200", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["49", "42{,}25", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion fausse",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["49", "42{,}25", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : carré pris pour le double",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["14", "42{,}25", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré d'un autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["6{,}25", "42{,}25", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["7", "42{,}25", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["49", "8{,}5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : doubles ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["49", "17", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : trois carrés ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "1",
+				"u": "2.5",
+				"v": "6",
+				"w": "7"
+			},
+			"answers": ["49", "91{,}25", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["169", "169", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conclusion fausse",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["169", "169", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : carré pris pour le double",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["26", "169", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré d'un autre côté",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["25", "169", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas le plus long côté : repère d'abord la plus grande des trois longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["13", "169", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur du plus long côté : il faut son **carré**."
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["169", "17", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les **carrés** des deux autres côtés, pas leurs longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : doubles ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["169", "34", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par **lui-même**, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : trois carrés ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"k": "1",
+				"p": "5",
+				"q": "12",
+				"hy": "13",
+				"nr": "0",
+				"s": "1",
+				"u": "5",
+				"v": "12",
+				"w": "13"
+			},
+			"answers": ["169", "338", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute que les carrés des **deux autres** côtés, sans celui du plus long côté."
+			}
+		}
+	]
+}
