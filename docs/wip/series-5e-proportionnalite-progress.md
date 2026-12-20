@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, rangement appliqué en prod._
+_Mis à jour le 2026-12-20, fichier des séries prêt._
 
-- **État** : 28 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié : 28/28) ; erreurs prévues des 3
-  publiés en prod. PR #4340 (lot) et #4342 (rangement) mergées.
-- **Prochaine action** : relecture des 28 brouillons par David ; puis `publier-lot.ts --dir
-scripts/questions/5e-series-proportionnalite --publier` par David ; puis le fichier des séries
-  (`series-5e-proportionnalite-fichier.py`, worktree `<sujet>-fichier`).
-- **En attente de David** : `publier-lot.ts --dir scripts/questions/5e-series-proportionnalite --publier` (relecture
-  validée le 2026-12-20).
+- **État** : 28 modèles publiés (`publier-lot --publier` par David, 28/28). Fichier
+  `scripts/series/chapitres/5-proportionnalite.json` (21 séries, 133 items) : simulation contre la prod verte, essai
+  local fait.
+- **Prochaine action** : `creer-series-chapitre --publier` par David sur le fichier de la branche
+  `feat/series-5e-proportionnalite-fichier` ; vérifier en prod ; PR ; puis fin du chantier (archive, journal d'année).
+- **En attente de David** : la commande `--publier` des séries.
 - **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
-- **Worktree** : aucun (journal sur `main`).
+- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite-fichier`.
 
 ---
 
@@ -249,3 +248,15 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 - David : « je valide » (relecture des 28 brouillons et écarts à la phase 0 ; P3 reste sans le total 40).
 - `publier-lot.ts` simulé depuis le dépôt principal : 28 brouillons passent le contrôle ; `--publier` par David.
+
+## Fichier des séries (2026-12-20)
+
+- `publier-lot --publier` par David : 28/28 publiés.
+- Générateur `docs/wip/questions/series-5e-proportionnalite-fichier.py` → 21 séries (20 typées + Préparation), 133 items
+  (bloc : 120 questions + 5 cartes ; Préparation : 6 questions + 2 cartes). Les 33 empruntés lus en prod : tous publiés.
+- Simulation contre la prod : 21 séries prêtes, 0 refus ; modèle de chapitre sans chapitre de classe lié.
+- Essai local : modèle « Proportionnalité 5e (essai) » `5e5e0000-…-0071`, chapitre `…-0072` de 6B West Bay,
+  Préparation `…-0073` ; 28 neufs publiés en SQL ; 10 empruntés absents en local ôtés de la copie (0875dd5f, 521bb830,
+  52b7b516, c1ff646a, cd20df0e, da43d9e0, dabfc4a5, e289a547, e862989b, f6b91980). 21 enregistrées, rattachées,
+  publiées ; relance : 0 écrit. Capture prof (`--ordi`) : Préparation dans sa section, deux parties, groupes, bilans en
+  fin de partie, 0 erreur de console.

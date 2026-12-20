@@ -1,0 +1,830 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Raisonner sur des parts : proportionnalité et pourcentages",
+		"id": "a703e2b8-7f74-4138-bda0-3cdc2a49183b"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6"],
+	"niveauxPreparation": ["6"],
+	"series": [
+		{
+			"title": "5e · Reconnaître une situation de proportionnalité · Cours",
+			"series_type": "course",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Reconnaître une situation de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : reconnaître une situation de proportionnalité",
+					"templateId": "e289a547-cf8e-4c24-95d3-5fdef24c2dc2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : reconnaître la proportionnalité avec les quotients",
+					"templateId": "2f031150-8033-4912-a964-190e90ee3eb8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les quotients d'un tableau",
+					"templateId": "d98b6e2e-1d94-47ff-9dac-3ca35eadbfea",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître une situation de proportionnalité · Méthodes",
+			"series_type": "methods",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Reconnaître une situation de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si un tableau est un tableau de proportionnalité",
+					"templateId": "c1ff646a-30be-49f4-9165-ed48a36f3995",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une situation n'est pas de proportionnalité",
+					"templateId": "521bb830-e068-4ec8-8116-54344551a8c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour tester un tableau avec les quotients",
+					"templateId": "05de4733-b8de-4af5-8247-49416cf569a6",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître une situation de proportionnalité · Applications",
+			"series_type": "applications",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Reconnaître une situation de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître des situations de proportionnalité",
+					"templateId": "06df72fd-21ad-4c0e-9f3b-13dcfa03a015",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la proportionnalité par les quotients",
+					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître si un tableau est un tableau de proportionnalité",
+					"templateId": "496ac62e-9ff1-44e5-b85d-0a16752cfcda",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître si un tableau est un tableau de proportionnalité",
+					"templateId": "d01e97d6-e65b-4526-8444-493bc46bc860",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Proportionnalité et graphique · Cours",
+			"series_type": "course",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Proportionnalité et graphique",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : proportionnalité et graphique",
+					"templateId": "a3422df8-36be-4dc7-9442-60865d0d796e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+					"templateId": "18f9ad8a-ab1f-40e2-b540-f23935c72bd5",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Proportionnalité et graphique · Méthodes",
+			"series_type": "methods",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Proportionnalité et graphique",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire ou placer les points d'une proportionnalité",
+					"templateId": "498651cb-1a43-4242-8430-4664d5a96709",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Proportionnalité et graphique · Applications",
+			"series_type": "applications",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Proportionnalité et graphique",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Représenter une proportionnalité par un graphique",
+					"templateId": "5ae1954a-0113-49dd-98e2-b2078eae0264",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la proportionnalité sur un graphique",
+					"templateId": "9567cb1d-40ab-4d89-8239-c102328c3af3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nuage de points et proportionnalité",
+					"templateId": "6191801f-cac0-4155-bcb3-98cede936c24",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique de proportionnalité pour compléter un tableau",
+					"templateId": "b93aef10-213a-42f7-8d16-9d9bd3fce276",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Le coefficient de proportionnalité · Cours",
+			"series_type": "course",
+			"notion": "coefficient de proportionnalité",
+			"notion_node_id": "71f16931-3821-4a2b-bdb3-ed785d2aedae",
+			"group_name": "Le coefficient de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le coefficient de proportionnalité",
+					"templateId": "8658f28c-d3d5-4424-9c9a-60a06833af3d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient de proportionnalité",
+					"templateId": "90b8c9be-2270-4eb8-bd2e-457f99192181",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Le coefficient de proportionnalité · Méthodes",
+			"series_type": "methods",
+			"notion": "coefficient de proportionnalité",
+			"notion_node_id": "71f16931-3821-4a2b-bdb3-ed785d2aedae",
+			"group_name": "Le coefficient de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : multiplier ou diviser avec l'échelle d'une carte",
+					"templateId": "0875dd5f-5b54-44ab-afc7-f29bfba7e6f0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : multiplier ou diviser par le coefficient",
+					"templateId": "d8186547-cd4d-4478-913f-d6e3ea8a68f7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel quotient donne le coefficient",
+					"templateId": "3d33654c-44ac-4a30-9073-98903f4cc160",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Le coefficient de proportionnalité · Applications",
+			"series_type": "applications",
+			"notion": "coefficient de proportionnalité",
+			"notion_node_id": "71f16931-3821-4a2b-bdb3-ed785d2aedae",
+			"group_name": "Le coefficient de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer le coefficient de proportionnalité",
+					"templateId": "8a3191ce-0c5a-488e-ad3f-d59d97cd6245",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Calculer une vitesse moyenne en km/h",
+					"templateId": "961e9745-b01f-416d-9c5d-bf467ab4705e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau avec le coefficient de proportionnalité",
+					"templateId": "a1096194-777d-405b-8729-c8649847fc92",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver l'échelle d'un plan ou d'une carte",
+					"templateId": "2894bb41-a1a3-495f-a4c7-f01be738f3f3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Le coefficient de proportionnalité · Problèmes",
+			"series_type": "problems",
+			"notion": "coefficient de proportionnalité",
+			"notion_node_id": "71f16931-3821-4a2b-bdb3-ed785d2aedae",
+			"group_name": "Le coefficient de proportionnalité",
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : quelle offre est la moins chère ?",
+					"templateId": "ae994710-45a4-4f8c-98b7-cac8d702c9b3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : vitesse moyenne, distance et durée",
+					"templateId": "b9cd5fca-8742-4ede-823a-88e994c667ff",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître et utiliser la proportionnalité · Bilan",
+			"series_type": "review",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": null,
+			"part_name": "Reconnaître et utiliser la proportionnalité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître des situations de proportionnalité",
+					"templateId": "06df72fd-21ad-4c0e-9f3b-13dcfa03a015",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Reconnaître la proportionnalité par les quotients",
+					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Nuage de points et proportionnalité",
+					"templateId": "6191801f-cac0-4155-bcb3-98cede936c24",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le coefficient de proportionnalité",
+					"templateId": "8a3191ce-0c5a-488e-ad3f-d59d97cd6245",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les quotients d'un tableau",
+					"templateId": "d98b6e2e-1d94-47ff-9dac-3ca35eadbfea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour tester un tableau avec les quotients",
+					"templateId": "05de4733-b8de-4af5-8247-49416cf569a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+					"templateId": "18f9ad8a-ab1f-40e2-b540-f23935c72bd5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire ou placer les points d'une proportionnalité",
+					"templateId": "498651cb-1a43-4242-8430-4664d5a96709",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique de proportionnalité pour compléter un tableau",
+					"templateId": "b93aef10-213a-42f7-8d16-9d9bd3fce276",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient de proportionnalité",
+					"templateId": "90b8c9be-2270-4eb8-bd2e-457f99192181",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : multiplier ou diviser par le coefficient",
+					"templateId": "d8186547-cd4d-4478-913f-d6e3ea8a68f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une vitesse moyenne en km/h",
+					"templateId": "961e9745-b01f-416d-9c5d-bf467ab4705e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau avec le coefficient de proportionnalité",
+					"templateId": "a1096194-777d-405b-8729-c8649847fc92",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver l'échelle d'un plan ou d'une carte",
+					"templateId": "2894bb41-a1a3-495f-a4c7-f01be738f3f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle offre est la moins chère ?",
+					"templateId": "ae994710-45a4-4f8c-98b7-cac8d702c9b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : vitesse moyenne, distance et durée",
+					"templateId": "b9cd5fca-8742-4ede-823a-88e994c667ff",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Exprimer une proportion en pourcentage · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : proportion et pourcentage",
+					"templateId": "f6b91980-c64d-4d04-99f5-bdd89d68e5a6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : exprimer une proportion quelconque en pourcentage",
+					"templateId": "60f64b55-6ceb-4d9e-9b67-b0649270795b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une proportion en pourcentage",
+					"templateId": "1f60f725-8fe8-4d41-a8c1-f2c93225e545",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Exprimer une proportion en pourcentage · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : exprimer une proportion en pourcentage",
+					"templateId": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier avant d'écrire un pourcentage",
+					"templateId": "e51b91df-7727-41d6-a851-bb1aafc6c829",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour écrire une proportion en pourcentage",
+					"templateId": "2a560ca0-5707-4513-9e26-6d39c1064f4f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Exprimer une proportion en pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Exprimer une proportion en pourcentage",
+					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout diviseur de 100)",
+					"templateId": "35754c24-2abf-4c9b-bebd-17b889f33d80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout multiple de 100)",
+					"templateId": "5c8a6da6-f99b-4d61-94cc-7147605ec7c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "8fd459da-05ef-4053-a52e-5bd2f2ac1a44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "5e · Exprimer une proportion en pourcentage · Problèmes",
+			"series_type": "problems",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : les pourcentages d'une élection",
+					"templateId": "46ee9412-4662-4599-9698-57948cde5a13",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle classe a la plus grande proportion ?",
+					"templateId": "f1ea69cf-d9ad-4bfa-ad37-19becceb44c6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Appliquer un pourcentage · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : appliquer un pourcentage",
+					"templateId": "e862989b-eb2b-4976-bf19-e9d17d2c8ac7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : appliquer un pourcentage quelconque",
+					"templateId": "ad17d4e6-68d0-4bf0-861c-8feb65ccffed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le pourcentage d'une quantité",
+					"templateId": "011711ba-cba7-423d-b495-370ff81b1528",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Appliquer un pourcentage · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer un pourcentage usuel de tête",
+					"templateId": "da43d9e0-9e55-4661-a65d-9b30ecbf66e2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Méthode : le calcul de p % d'une quantité",
+					"templateId": "e0d8749b-bdfa-4dc7-ac64-a195274617e0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le calcul d'un prix après une réduction",
+					"templateId": "15cd89e2-6632-46b8-82bf-eaf9ac89efba",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Appliquer un pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer 1 % d'une quantité",
+					"templateId": "950cfa36-7eb8-44ba-9912-21c5e42d3bd9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer un pourcentage en le décomposant",
+					"templateId": "f2ffb9fd-04b4-484e-afce-e05787e9e054",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Appliquer un pourcentage quelconque",
+					"templateId": "dfc918af-fb5d-46f9-ae7e-d9e431758008",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Appliquer un pourcentage · Problèmes",
+			"series_type": "problems",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Proportions et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Utiliser un pourcentage : réduction",
+					"templateId": "ef08a256-64ee-49d4-aad7-d87a8a9d7d02",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : une augmentation en pourcentage",
+					"templateId": "5a6e1af9-7528-416e-852d-93c977b6b7fb",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Proportions et pourcentages · Bilan",
+			"series_type": "review",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": null,
+			"part_name": "Proportions et pourcentages",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : exprimer une proportion en pourcentage",
+					"templateId": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage",
+					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : calculer un pourcentage usuel de tête",
+					"templateId": "da43d9e0-9e55-4661-a65d-9b30ecbf66e2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Calculer 1 % d'une quantité",
+					"templateId": "950cfa36-7eb8-44ba-9912-21c5e42d3bd9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Utiliser un pourcentage : réduction",
+					"templateId": "ef08a256-64ee-49d4-aad7-d87a8a9d7d02",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une proportion en pourcentage",
+					"templateId": "1f60f725-8fe8-4d41-a8c1-f2c93225e545",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : simplifier avant d'écrire un pourcentage",
+					"templateId": "e51b91df-7727-41d6-a851-bb1aafc6c829",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour écrire une proportion en pourcentage",
+					"templateId": "2a560ca0-5707-4513-9e26-6d39c1064f4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : les pourcentages d'une élection",
+					"templateId": "46ee9412-4662-4599-9698-57948cde5a13",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle classe a la plus grande proportion ?",
+					"templateId": "f1ea69cf-d9ad-4bfa-ad37-19becceb44c6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le pourcentage d'une quantité",
+					"templateId": "011711ba-cba7-423d-b495-370ff81b1528",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le calcul de p % d'une quantité",
+					"templateId": "e0d8749b-bdfa-4dc7-ac64-a195274617e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le calcul d'un prix après une réduction",
+					"templateId": "15cd89e2-6632-46b8-82bf-eaf9ac89efba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer un pourcentage quelconque",
+					"templateId": "dfc918af-fb5d-46f9-ae7e-d9e431758008",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une augmentation en pourcentage",
+					"templateId": "5a6e1af9-7528-416e-852d-93c977b6b7fb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Proportionnalité et pourcentages en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : trois procédures pour la proportionnalité",
+					"templateId": "dabfc4a5-3ce0-4bba-b21d-00e84f130062",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème par la linéarité additive",
+					"templateId": "057a1424-a50a-41d2-9164-a67e721d3f40",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Résoudre un problème par le retour à l'unité",
+					"templateId": "3cfccd63-1627-4ba5-9243-033aabb651a0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Compléter un tableau de proportionnalité",
+					"templateId": "33d2cad7-dbc4-43e5-80df-a95fd7bd6e48",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : un pourcentage",
+					"templateId": "52b7b516-54cc-423f-b73b-620a6f25787e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "892540a1-af39-4f66-b9b0-3d6d930f5d48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "0e4284e3-1275-4758-aeba-5194a6b406ba",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
