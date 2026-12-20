@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : PR #4345 mergée, `db:migrate` demandé._
+_Mis à jour le 2026-12-20 : rangement appliqué en prod, relecture demandée._
 
-- **État** : lot mergé (#4345) : 13 brouillons en prod, 4 publiés complétés ; migration de rangement
-  `20261220071045_questions_4_series_pythagore_rangement_tags.sql` seule en attente en prod · **Prochaine action** :
-  après le `db:migrate` de David, vérifier le rangement en prod (13 nœuds et tags), puis demander la relecture des
-  brouillons (`/dev/modeles?noeud=4&statut=draft`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt
-  principal · **Pièges** : le fichier des séries se fait dans un worktree neuf `series-4e-pythagore-fichier`
-  · **Worktree / branche** : aucun (retirés au merge).
+- **État** : 13 brouillons rangés en prod avec leur point (vérifié), 4 publiés complétés · **Prochaine action** : à la
+  validation de la relecture, simulation `publier-lot.ts --dir scripts/questions/4e-series-pythagore`, puis
+  `--publier` par David ; fichier des séries dans un worktree neuf `series-4e-pythagore-fichier`, essai local,
+  `creer-series-chapitre --publier` par David · **En attente de David** : relecture des 13 brouillons
+  (`/dev/modeles?noeud=4&statut=draft`) · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
 
 ---
 
@@ -154,3 +153,5 @@ qui la remplace par une autre vraie erreur.
 - 2026-12-20 : merge suspendu par un `deploy:prod`, puis conflit avec `main` dans la liste des lots de
   `update-published-questions.ts` (lot `parallelogrammes-erreurs-5` d'une autre session, les deux gardés) ; #4345
   mergée. `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
+- 2026-12-20 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
+  session ; lue dans `schema_migrations`, 13 brouillons rangés avec leur point (vérifié). Relecture demandée.
