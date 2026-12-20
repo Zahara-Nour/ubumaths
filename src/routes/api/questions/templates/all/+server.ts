@@ -22,7 +22,12 @@
  *
  * ⚠️ Une réponse en cache est servie à TOUS les visiteurs : elle est lue par un
  * client ANONYME, jamais par la session de l'appelant. Un échec répond 500,
- * sans en-tête de cache (une liste vide ne doit pas être servie 5 min).
+ * sans en-tête de cache (une liste vide ne doit pas être servie 5 min) ; Vercel
+ * sert alors la dernière liste bonne, 24 h au plus (V318).
+ *
+ * Modèles lus par pages de 250 : lignes lourdes (variations), et le compte
+ * anonyme est coupé à 3 s ; par 1000, une page dépassait le délai quand la
+ * base était chargée (V318, 2026-12-18).
  *
  * Les cas de test des modèles (`test_specs`, ~31 % du poids) ne sont pas lus :
  * seul l'éditeur s'en sert, et il charge le modèle complet par son id. Type de
@@ -37,6 +42,9 @@ import { createAnonymousSupabase } from '#lib/server/anonymous-supabase.ts';
 import { TEMPLATE_COLUMNS } from '#lib/server/question-template-columns.ts';
 import { PUBLIC_TEMPLATES_CACHE_HEADERS } from '#lib/server/templates-cache-headers.ts';
 import type { CatalogueProgrammePoint } from '#lib/questions/catalogue-programme.ts';
+
+/** Modèles par page : chaque lecture reste sous le délai du compte anonyme (V318) */
+const TEMPLATES_PAGE_SIZE = 250;
 
 /** Colonnes de l'arbre dont le catalogue a besoin (`CatalogueNode`) */
 const NODE_COLUMNS = 'id, kind, name, parent_id, position';
@@ -71,7 +79,8 @@ export const GET: RequestHandler = async ({ setHeaders }) => {
 						.eq('status', 'published')
 						.order('id')
 						.range(from, to),
-				'des modèles publiés'
+				'des modèles publiés',
+				TEMPLATES_PAGE_SIZE
 			),
 			readAllRows(
 				(from, to) =>

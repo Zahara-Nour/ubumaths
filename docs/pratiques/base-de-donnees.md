@@ -248,6 +248,7 @@ const rows = await readAllRows(
 ```
 
 - **Tri stable obligatoire**, terminé par `.order('id')` : sans lui, une ligne peut sauter ou être lue deux fois d'une page à l'autre (`created_at` est nullable et partagé par les imports en lot).
+- **Lignes lourdes : pages plus petites** (3ᵉ argument, `readAllRows(read, what, 250)`). Le compte anonyme est coupé à 3 s par lecture ; le 2026-12-18, base chargée, des pages de 1 000 modèles (variations comprises) dépassaient ce délai et la liste du catalogue répondait 500 (V318).
 - Cas vécu (2026-11-04) : 1 912 modèles publiés, la page de test et le panier n'en voyaient que 1 000 ; des séries sautaient des catégories (« Série : aucun modèle pour … »).
 - D'anciennes boucles recopiées à la main subsistent (`template-review`, `curriculum-coverage`, `dictionary`, `mathoux`…) : elles sont justes, à migrer vers `readAllRows` lors d'un ménage.
 

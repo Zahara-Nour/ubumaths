@@ -65,10 +65,12 @@ function requete(table: string, lignes: unknown[]) {
 			query
 		),
 		order: (colonne: string) => (filtres.push([table, 'order', colonne]), query),
-		range: async (from: number, to: number) =>
+		range: async (from: number, to: number) => (
+			filtres.push([table, 'range', [from, to]]),
 			tableEnEchec === table
 				? { data: null, error: { message: 'base indisponible' } }
 				: { data: lignes.slice(from, to + 1), error: null }
+		)
 	};
 	return query;
 }
@@ -225,14 +227,29 @@ describe('GET /api/questions/templates/all', () => {
 		);
 	});
 
-	it('gardée 5 min par Vercel seul, servie périmée pendant la relecture', async () => {
+	it('modèles lus par pages de 250 (V318) : chaque lecture reste sous le délai du compte anonyme', async () => {
+		const { event } = evenement();
+
+		await GET(event as never);
+
+		const pages = filtres.filter(([t, op]) => t === 'question_templates' && op === 'range');
+		// 2 modèles : une page, puis la page vide qui arrête la lecture
+		expect(pages.map(([, , bornes]) => bornes)).toEqual([
+			[0, 249],
+			[2, 251]
+		]);
+	});
+
+	it('gardée 5 min par Vercel seul, servie périmée pendant la relecture, et 24 h si la relecture échoue (V318)', async () => {
 		const { setHeaders, event } = evenement();
 
 		await GET(event as never);
 
 		expect(setHeaders).toHaveBeenCalledTimes(1);
 		const entetes = setHeaders.mock.calls[0][0] as Record<string, string>;
-		expect(entetes['vercel-cdn-cache-control']).toBe('max-age=300, stale-while-revalidate=300');
+		expect(entetes['vercel-cdn-cache-control']).toBe(
+			'max-age=300, stale-while-revalidate=300, stale-if-error=86400'
+		);
 	});
 
 	it('le navigateur relit toujours (E85) : ni s-maxage ni stale-while-revalidate pour lui', async () => {
