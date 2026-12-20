@@ -6,6 +6,21 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+L'outil **« Structure d'une expression »**, héritier d'Algebria : on tape une expression, et au
+survol (ou au toucher) la plus petite **sous-expression** sous le doigt s'encadre, avec sa
+**lecture en français** : `2+3y` se lit « la somme de 2 et du produit de 3 par y ». Les mots de la
+lecture mènent au dictionnaire, et survoler un mot encadre sa sous-expression. On peut aussi
+attraper un terme, un facteur ou un membre d'une égalité et le déplacer. Un élève de 6e ou
+d'avant reçoit un message quand l'expression demande les nombres relatifs ou les priorités de 5e.
+La vitrine est ouverte à tous à l'adresse `/demo/structure` ; les choix de David (Q1 à Q22) sont
+dans les détails techniques. Vue d'ensemble du moteur : [mathAST](README.md).
+
+<!-- capture: /demo/structure format=ordi -->
+
+![La vitrine « Structure d'une expression » : des exemples (priorités, somme algébrique, fractions, équation…), l'expression (√3 + 6a) × 2/7 et sa lecture entière, « le produit de la somme de la racine carrée de 3 et du produit de 6 par a et du quotient de 2 par 7 », mots soulignés vers le dictionnaire](../images/structure-expression-demo.webp)
+
 # Structure d'une expression
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).

@@ -4,6 +4,16 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Les règles de la **mise au propre** : ce que Chiphre fait à une expression qu'il affiche, sans en
+changer la forme. Il regroupe (`2x + 3x − x` → `4x`), calcule les nombres (`0,5 + 0,25` →
+`0,75`, un décimal reste décimal), enlève un `+0` ou un `1×` ; il ne **développe** ni ne
+**factorise** jamais : `(x+1)²` reste `(x+1)²`. Une grandeur s'écrit dans l'unité tapée, ou dans
+une unité scolaire adaptée (`12 000 m` → `12 km`). Cette mise au propre sert à **écrire**, jamais
+à **juger** une réponse d'élève. Décisions de David du 2026-09-20 et du 2026-10-22 dans les détails techniques. Vue
+d'ensemble : [mathAST](README.md).
+
 # `tidy()` — la mise au propre sans développement
 
 `tidy(node, options?)` (`src/lib/mathAST/tidy/`) met une expression au propre :

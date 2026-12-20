@@ -4,6 +4,15 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Un **tableau de référence** : pour une cinquantaine d'expressions (fractions, racines,
+puissances, exponentielles, trigonométrie…), ce que rend chacune des quatre consignes du moteur :
+réduire, développer, factoriser, et « le plus propre » (celle de `.simplifier` dans l'Atelier). Il
+sert à voir d'un coup d'œil où les consignes diffèrent, voulu ou non. Un test refait le tableau :
+si le moteur change, le test échoue tant que la page n'est pas mise à jour. Vue d'ensemble :
+[mathAST](README.md).
+
 # Panel de référence des simplifications
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`) : chaque ligne des tableaux recalculée.

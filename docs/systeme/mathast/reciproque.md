@@ -4,6 +4,15 @@ couvre:
 verifie: 2026-12-08
 ---
 
+## En clair
+
+Le calcul de la **réciproque** d'une fonction, derrière la commande `.réciproque` de l'Atelier :
+pour `f(x) = 2x + 3`, Chiphre répond `(x − 3)/2`, avec les ensembles de départ et d'arrivée, et les
+étapes du calcul. Quand la fonction n'est pas bijective (`x²` sur ℝ), il l'explique avec deux
+nombres qui ont la même image et propose un intervalle où elle l'est. Quand il ne sait pas faire,
+il le dit, sans inventer. Vue d'ensemble : [mathAST](README.md) ; la commande :
+[Atelier](../atelier.md).
+
 # La réciproque calculée (`reciprocal/`)
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
