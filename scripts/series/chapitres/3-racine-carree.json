@@ -389,6 +389,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la racine carrée d'un nombre (carte)",
+					"templateId": "62812376-ae70-4fb9-9234-9f528c8ba21b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Connaître les carrés",
 					"templateId": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
 					"quantity": 1,
