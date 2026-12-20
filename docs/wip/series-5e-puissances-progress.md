@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, lot écrit et essayé en local._
+_Mis à jour le 2026-12-20, brouillons créés en prod, migration de rangement écrite._
 
-- **État** : découpage et composition validés (David, 2026-12-20, « je valide » : questions 1 à 4 oui). Phase 0 du
-  lot (17 modèles neufs + erreurs prévues de 3 publiés) validée (« oui », 2026-12-20).
-- **Prochaine action** : PR du lot, merge, worktree de rangement, brouillons en prod
-  (David), migration de rangement, relecture.
-- **En attente de David** : rien (écarts du lot validés le 2026-12-20).
-- **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu’une classe n’est pas
-  liée) ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints aux exposants 2 et 3.
-- **Worktree** : `../ubumaths-wt-series-5e-puissances` (`feat/series-5e-puissances`, poussée, sans PR ; journal sur la
-  branche).
+- **État** : lot mergé (PR #4369) ; 17 brouillons en prod ; migration de rangement sur la branche
+  `feat/series-5e-puissances-rangement`.
+- **Prochaine action** : PR du rangement, merge, `db:migrate` par David, vérifier le rangement en prod, relecture dans
+  `/dev/modeles?noeud=5&statut=draft`.
+- **En attente de David** : `db:migrate` après le merge ; écrire le lot `puissances-erreurs-5`
+  (`update-published-questions.ts --lot puissances-erreurs-5 --publier`, depuis le dépôt principal) ; relecture.
+- **Pièges** : modèle de chapitre sans chapitre de classe lié ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints
+  aux exposants 2 et 3.
+- **Worktree** : `../ubumaths-wt-series-5e-puissances-rangement` (`feat/series-5e-puissances-rangement`).
 
 ---
 
@@ -203,3 +203,12 @@ Phase 0 du lot : oui ? Recommandation : oui.
 Question à David : ces écarts, oui ? Recommandation : oui.
 
 **Réponse de David (2026-12-20)** : « oui ». Écarts du lot validés.
+
+## Brouillons et rangement (2026-12-20)
+
+- PR #4369 (lot) mergée, après fusion de `main` (conflit dans la liste des lots d’`update-published-questions.ts` :
+  `calcul-litteral-erreurs-4` et `puissances-erreurs-5` gardés tous deux ; simulation du lot refaite, juste).
+- `create-questions --publier` par David depuis le worktree `series-5e-puissances-rangement` : 17 brouillons créés en
+  prod, ids écrits dans les fichiers de la branche.
+- Migration `20261220182400_questions_5_series_puissances_rangement_tags.sql` (17 modèles : 7 « définition », 3
+  « carrés », 7 « Puissances : calculs ») et sa fixture ; `migrations-rangement-tags.test.ts` vert.
