@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-028"
+	},
+	"title": "Problème : un cube de petits cubes",
+	"description": "Compter les petits cubes d’un grand cube (n de 2 à 5 par arête, figure) et d’une boîte de 10 cm ; erreurs prévues : une couche, triple, faces, six fois, 30, 100, 60",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On construit un grand cube avec des petits cubes : ${{n}}$ petits cubes sur chaque arête.\n\n```cubes\nhauteurs: {{H}}\n```\n\nIl faut $?$ petits cubes.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:n==2|2 2 / 2 2|{{if:n==3|3 3 3 / 3 3 3 / 3 3 3|{{if:n==4|4 4 4 4 / 4 4 4 4 / 4 4 4 4 / 4 4 4 4|5 5 5 5 5 / 5 5 5 5 5 / 5 5 5 5 5 / 5 5 5 5 5 / 5 5 5 5 5}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"message": "Tu as compté une seule couche : il y a {{n}} couches comme celle-là.",
+							"label": "une couche"
+						},
+						{
+							"answer": "{{if:n==3|{{eval:6*n^2}}|{{eval:3*n}}}}",
+							"message": "{{if:n==3|Tu as compté les carrés des 6 faces : on cherche tous les petits cubes, ceux de l’intérieur aussi.|Tu as multiplié par 3 : il faut multiplier {{n}} par lui-même trois fois.}}",
+							"label": "triple ; faces si n==3"
+						},
+						{
+							"answer": "{{eval:6*n}}",
+							"message": "Tu as multiplié par 6 : il faut multiplier {{n}} par lui-même trois fois.",
+							"label": "six fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une couche compte ${{n}} \\times {{n}} = {{eval:n^2}}$ petits cubes.",
+					"Il y a ${{n}}$ couches : ${{n}} \\times {{n}} \\times {{n}} = {{n}}^3 = {{eval:n^3}}$."
+				]
+			},
+			"hint": "Combien de petits cubes dans une couche ? Combien de couches ?"
+		},
+		{
+			"statement": "Une boîte en forme de cube a une arête de $10~\\text{cm}$. On la remplit de cubes de $1~\\text{cm}$ d'arête.\n\nLa boîte contient $?$ cubes.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:30}}",
+							"message": "Tu as multiplié 10 par 3 : il faut 10 × 10 × 10 cubes.",
+							"label": "10 × 3"
+						},
+						{
+							"answer": "{{eval:100}}",
+							"message": "Tu as rempli une seule couche : il y a 10 couches de 100 cubes.",
+							"label": "une couche"
+						},
+						{
+							"answer": "{{eval:60}}",
+							"message": "Tu as compté les cubes le long des 6 faces : il faut 10 × 10 × 10 cubes.",
+							"label": "6 × 10"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une couche compte $10 \\times 10 = 100$ cubes, et il y a $10$ couches.",
+					"$10 \\times 10 \\times 10 = 10^3 = 1\\,000$."
+				]
+			},
+			"hint": "Combien de cubes tiennent au fond de la boîte ? Combien de couches ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté une seule couche : il y a 4 couches comme celle-là.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule couche : il y a 4 couches comme celle-là."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : il faut multiplier 4 par lui-même trois fois.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : il faut multiplier 4 par lui-même trois fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 6 : il faut multiplier 4 par lui-même trois fois.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 6 : il faut multiplier 4 par lui-même trois fois."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté une seule couche : il y a 3 couches comme celle-là.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule couche : il y a 3 couches comme celle-là."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les carrés des 6 faces : on cherche tous les petits cubes, ceux de l’intérieur aussi.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carrés des 6 faces : on cherche tous les petits cubes, ceux de l’intérieur aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 6 : il faut multiplier 3 par lui-même trois fois.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 6 : il faut multiplier 3 par lui-même trois fois."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié 10 par 3 : il faut 10 × 10 × 10 cubes.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 10 par 3 : il faut 10 × 10 × 10 cubes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as rempli une seule couche : il y a 10 couches de 100 cubes.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as rempli une seule couche : il y a 10 couches de 100 cubes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les cubes le long des 6 faces : il faut 10 × 10 × 10 cubes.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cubes le long des 6 faces : il faut 10 × 10 × 10 cubes."
+			}
+		}
+	]
+}

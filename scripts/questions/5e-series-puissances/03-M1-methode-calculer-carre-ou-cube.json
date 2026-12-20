@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-028"
+	},
+	"title": "Méthode : calculer un carré ou un cube",
+	"description": "Choix : a³ et a² sont des produits de 3 (2) facteurs égaux à a ; pièges : a × 3, a + a + a, a facteurs égaux à 3",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}}^3$, que fait-on ?\n\n```choix\n- On multiplie trois facteurs égaux à ${{a}}$ : ${{a}} \\times {{a}} \\times {{a}}$.\n- On multiplie ${{a}}$ par $3$ : ${{a}} \\times 3$.\n- On additionne trois fois ${{a}}$ : ${{a}} + {{a}} + {{a}}$.\n- On multiplie ${{a}}$ facteurs égaux à $3$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a!=3"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant $3$ dit combien de facteurs égaux à ${{a}}$ on multiplie.",
+					"${{a}}^3 = {{a}} \\times {{a}} \\times {{a}}$. Multiplier par $3$ ou additionner trois fois donne le triple, pas le cube ; et ${{a}}$ facteurs égaux à $3$, c'est $3^{ {{a}} }$."
+				]
+			},
+			"hint": "Que veut dire l'exposant : un nombre de facteurs, ou un multiplicateur ?"
+		},
+		{
+			"statement": "Pour calculer ${{a}}^2$, que fait-on ?\n\n```choix\n- On multiplie deux facteurs égaux à ${{a}}$ : ${{a}} \\times {{a}}$.\n- On multiplie ${{a}}$ par $2$ : ${{a}} \\times 2$.\n- On additionne deux fois ${{a}}$ : ${{a}} + {{a}}$.\n- On multiplie ${{a}}$ facteurs égaux à $2$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["a!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant $2$ dit combien de facteurs égaux à ${{a}}$ on multiplie.",
+					"${{a}}^2 = {{a}} \\times {{a}}$. Multiplier par $2$ ou additionner deux fois donne le double, pas le carré ; et ${{a}}$ facteurs égaux à $2$, c'est $2^{ {{a}} }$."
+				]
+			},
+			"hint": "Que veut dire l'exposant : un nombre de facteurs, ou un multiplicateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a × a × a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + a + a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a facteurs égaux à 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a × a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a facteurs égaux à 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

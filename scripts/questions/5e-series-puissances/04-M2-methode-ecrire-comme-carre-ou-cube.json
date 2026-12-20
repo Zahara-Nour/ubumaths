@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-031"
+	},
+	"title": "Méthode : écrire un nombre comme un carré ou un cube",
+	"description": "Choix : pour écrire n comme un cube (un carré), chercher le nombre qui multiplié 3 (2) fois par lui-même donne n ; pièges : n ÷ 3, n − 3, chiffre des unités",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{eval:a^3}}$ comme le cube d'un nombre, que cherche-t-on ?\n\n```choix\n- Le nombre qui, multiplié trois fois par lui-même, donne ${{eval:a^3}}$.\n- Le quotient ${{eval:a^3}} \\div 3$.\n- La différence ${{eval:a^3}} - 3$.\n- Le chiffre des unités de ${{eval:a^3}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["mod(a^3,10)!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre dont le cube est ${{eval:a^3}}$.",
+					"${{a}} \\times {{a}} \\times {{a}} = {{eval:a^3}}$, donc ${{eval:a^3}} = {{a}}^3$."
+				]
+			},
+			"hint": "Que veut dire « le cube d'un nombre » ?"
+		},
+		{
+			"statement": "Pour écrire ${{eval:a^2}}$ comme le carré d'un nombre, que cherche-t-on ?\n\n```choix\n- Le nombre qui, multiplié par lui-même, donne ${{eval:a^2}}$.\n- Le quotient ${{eval:a^2}} \\div 2$.\n- La différence ${{eval:a^2}} - 2$.\n- Le chiffre des unités de ${{eval:a^2}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["mod(a^2,10)!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre dont le carré est ${{eval:a^2}}$.",
+					"${{a}} \\times {{a}} = {{eval:a^2}}$, donc ${{eval:a^2}} = {{a}}^2$."
+				]
+			},
+			"hint": "Que veut dire « le carré d'un nombre » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "le nombre multiplié trois fois par lui-même",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n ÷ 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffre des unités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le nombre multiplié par lui-même",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffre des unités",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

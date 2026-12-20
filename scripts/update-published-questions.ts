@@ -53,7 +53,7 @@
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
- *          pythagore-erreurs-4
+ *          pythagore-erreurs-4, puissances-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1516,6 +1516,12 @@ const PARALLELOGRAMMES_ERREURS_5: readonly string[] = [
 	'f628c809-526e-4a24-bbb2-2f1c28a3b5fc' // 5 « Problèmes de conversions d'aires »
 ];
 
+const PUISSANCES_ERREURS_5: readonly string[] = [
+	'7b08589b-c870-4632-9f36-50d6c441b15b', // 5 « Le cube de 10 »
+	'5edc1514-51d0-4905-8982-2205086e9ae8', // 5 « Trouver un nombre positif de carré donné »
+	'9d9b2301-700d-4613-bba3-5c62017fb193' // 5 « Calculer avec des carrés et des cubes »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1854,6 +1860,10 @@ const LOTS: Record<string, Lot> = {
 	'parallelogrammes-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-parallelogrammes-erreurs',
 		cibles: PARALLELOGRAMMES_ERREURS_5
+	},
+	'puissances-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-puissances-erreurs',
+		cibles: PUISSANCES_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

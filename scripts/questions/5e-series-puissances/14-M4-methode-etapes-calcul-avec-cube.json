@@ -1,0 +1,85 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Méthode : les étapes d’un calcul avec un cube",
+	"description": "Étapes à ranger pour a + b × c³ : le cube, puis le produit, puis la somme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}} + {{b}} \\times {{c}}^3$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{c}}^3 = {{eval:c^3}}$\n- ${{b}} \\times {{eval:c^3}} = {{eval:b*c^3}}$\n- ${{a}} + {{eval:b*c^3}} = {{eval:a+b*c^3}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On calcule d'abord le cube : ${{c}}^3 = {{eval:c^3}}$.",
+					"Puis la multiplication : ${{b}} \\times {{eval:c^3}} = {{eval:b*c^3}}$.",
+					"Enfin l'addition : ${{a}} + {{eval:b*c^3}} = {{eval:a+b*c^3}}$."
+				]
+			},
+			"hint": "Quel calcul passe avant la multiplication et l'addition ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > carrés",
+		"point": "5-029"
+	},
+	"title": "Problème : un carré de carreaux",
+	"description": "Nombre de carreaux d’un sol carré (n de 5 à 12) et côté d’un potager carré d’aire donnée ; erreurs prévues : tour, double, bord, aire ÷ 2, aire ÷ 4, aire recopiée",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le sol carré d'une pièce est couvert de carreaux carrés : ${{n}}$ carreaux le long de chaque côté.\n\nLe sol compte $?$ carreaux.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*n}}",
+							"message": "Tu as compté les carreaux du tour : on cherche tous les carreaux du sol.",
+							"label": "quatre côtés"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as multiplié par 2 : le sol a {{n}} rangées de {{n}} carreaux.",
+							"label": "double"
+						},
+						{
+							"answer": "{{eval:4*n-4}}",
+							"message": "Tu as compté les carreaux du bord : on cherche tous les carreaux du sol.",
+							"label": "bord"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sol a ${{n}}$ rangées de ${{n}}$ carreaux.",
+					"${{n}} \\times {{n}} = {{n}}^2 = {{eval:n^2}}$."
+				]
+			},
+			"hint": "Combien de rangées ? Combien de carreaux par rangée ?"
+		},
+		{
+			"statement": "Un potager carré a une aire de ${{eval:a^2}}~\\text{m}^2$.\n\nSon côté mesure $?~\\text{m}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2/2}}",
+							"message": "Tu as divisé l’aire par 2 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.",
+							"label": "moitié"
+						},
+						{
+							"answer": "{{eval:a^2/4}}",
+							"message": "Tu as divisé l’aire par 4 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.",
+							"label": "quart"
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"message": "Tu as recopié l’aire : on cherche le côté, le nombre dont le carré est {{eval:a^2}}.",
+							"label": "aire recopiée"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$ : on cherche le nombre dont le carré est ${{eval:a^2}}$.",
+					"${{a}} \\times {{a}} = {{eval:a^2}}$, donc le côté mesure ${{a}}~\\text{m}$."
+				]
+			},
+			"hint": "Quel nombre, multiplié par lui-même, donne ${{eval:a^2}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les carreaux du tour : on cherche tous les carreaux du sol.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux du tour : on cherche tous les carreaux du sol."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 2 : le sol a 7 rangées de 7 carreaux.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le sol a 7 rangées de 7 carreaux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les carreaux du bord : on cherche tous les carreaux du sol.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les carreaux du bord : on cherche tous les carreaux du sol."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé l’aire par 2 : on cherche le nombre qui, multiplié par lui-même, donne 81.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["40.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l’aire par 2 : on cherche le nombre qui, multiplié par lui-même, donne 81."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé l’aire par 4 : on cherche le nombre qui, multiplié par lui-même, donne 81.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["20.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l’aire par 4 : on cherche le nombre qui, multiplié par lui-même, donne 81."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié l’aire : on cherche le côté, le nombre dont le carré est 81.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’aire : on cherche le côté, le nombre dont le carré est 81."
+			}
+		}
+	]
+}

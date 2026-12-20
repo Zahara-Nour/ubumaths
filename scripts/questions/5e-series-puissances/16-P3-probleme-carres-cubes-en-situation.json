@@ -1,0 +1,291 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Problème : carrés et cubes en situation",
+	"description": "Aire d’un cadre carré (c² − d²), petits cubes de deux grands cubes (a³ + b³), aire de 3 dalles carrées (3 × c²) ; erreurs prévues : (c − d)², périmètres, (a + b)³, carrés au lieu des cubes, (3c)², double",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une plaque carrée de ${{c}}~\\text{cm}$ de côté, on découpe un trou carré de ${{d}}~\\text{cm}$ de côté.\n\nLe cadre qui reste a une aire de $?~\\text{cm}^2$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "6..12"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["c-d>=2", "c-d!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c^2-d^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c-d)^2}}",
+							"message": "Tu as calculé le carré de la différence des côtés : il faut enlever l’aire du petit carré à celle du grand.",
+							"label": "(c − d)²"
+						},
+						{
+							"answer": "{{eval:4*c-4*d}}",
+							"message": "Tu as calculé avec des périmètres : on cherche une aire.",
+							"label": "périmètres"
+						},
+						{
+							"answer": "{{eval:c^2}}",
+							"message": "Tu as oublié d’enlever l’aire du trou.",
+							"label": "trou oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du cadre = aire de la plaque − aire du trou.",
+					"$${{c}}^2 - {{d}}^2 = {{eval:c^2}} - {{eval:d^2}} = {{eval:c^2-d^2}}$$"
+				]
+			},
+			"hint": "Calcule l'aire de la plaque, puis celle du trou."
+		},
+		{
+			"statement": "On construit deux grands cubes avec des petits cubes : l'un a ${{a}}$ petits cubes sur chaque arête, l'autre ${{b}}$.\n\nOn utilise en tout $?$ petits cubes.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a<b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3+b^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)^3}}",
+							"message": "Tu as fait un seul grand cube : il y a deux cubes, compte chacun à part.",
+							"label": "(a + b)³"
+						},
+						{
+							"answer": "{{eval:3*a+3*b}}",
+							"message": "Tu as multiplié par 3 : un cube de {{a}} petits cubes d’arête en compte {{a}} × {{a}} × {{a}}.",
+							"label": "3a + 3b"
+						},
+						{
+							"answer": "{{eval:a^2+b^2}}",
+							"message": "Tu as compté une seule couche de chaque cube : calcule des cubes, pas des carrés.",
+							"label": "a² + b²"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier cube compte ${{a}}^3 = {{eval:a^3}}$ petits cubes, le second ${{b}}^3 = {{eval:b^3}}$.",
+					"$${{a}}^3 + {{b}}^3 = {{eval:a^3}} + {{eval:b^3}} = {{eval:a^3+b^3}}$$"
+				]
+			},
+			"hint": "Compte les petits cubes de chaque grand cube."
+		},
+		{
+			"statement": "Une terrasse est faite de $3$ dalles carrées de ${{c}}~\\text{dm}$ de côté.\n\nSon aire est $?~\\text{dm}^2$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*c^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(3*c)^2}}",
+							"message": "Tu as élevé au carré tout le côté de la terrasse : les 3 dalles sont posées côte à côte, pas en carré.",
+							"label": "(3c)²"
+						},
+						{
+							"answer": "{{eval:3*2*c}}",
+							"message": "Tu as multiplié le côté par 2 : l’aire d’une dalle est son côté multiplié par lui-même.",
+							"label": "3 × 2c"
+						},
+						{
+							"answer": "{{eval:c^2+3}}",
+							"message": "Tu as ajouté 3 : il faut multiplier l’aire d’une dalle par 3.",
+							"label": "c² + 3"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une dalle a une aire de ${{c}}^2 = {{eval:c^2}}~\\text{dm}^2$.",
+					"$$3 \\times {{c}}^2 = 3 \\times {{eval:c^2}} = {{eval:3*c^2}}$$"
+				]
+			},
+			"hint": "Calcule d'abord l'aire d'une dalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé le carré de la différence des côtés : il faut enlever l’aire du petit carré à celle du grand.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré de la différence des côtés : il faut enlever l’aire du petit carré à celle du grand."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé avec des périmètres : on cherche une aire.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec des périmètres : on cherche une aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié d’enlever l’aire du trou.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d’enlever l’aire du trou."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["91"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as fait un seul grand cube : il y a deux cubes, compte chacun à part.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["343"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un seul grand cube : il y a deux cubes, compte chacun à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 3 : un cube de 3 petits cubes d’arête en compte 3 × 3 × 3.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 3 : un cube de 3 petits cubes d’arête en compte 3 × 3 × 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté une seule couche de chaque cube : calcule des cubes, pas des carrés.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule couche de chaque cube : calcule des cubes, pas des carrés."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as élevé au carré tout le côté de la terrasse : les 3 dalles sont posées côte à côte, pas en carré.",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré tout le côté de la terrasse : les 3 dalles sont posées côte à côte, pas en carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié le côté par 2 : l’aire d’une dalle est son côté multiplié par lui-même.",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le côté par 2 : l’aire d’une dalle est son côté multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 3 : il faut multiplier l’aire d’une dalle par 3.",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 : il faut multiplier l’aire d’une dalle par 3."
+			}
+		}
+	]
+}

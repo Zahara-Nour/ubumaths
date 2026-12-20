@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-028"
+	},
+	"title": "Cours : vrai ou faux sur le carré et le cube",
+	"description": "Vrai ou faux : a² = 2 × a (faux) ; a³ = a × a × a (vrai) ; 10³ = 30 (faux) ; 1² = 2 (faux) ; la correction écrit le produit",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}^2 = {{eval:2*a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}^2$ est le produit de deux facteurs égaux à ${{a}}$, pas le double de ${{a}}$.",
+					"${{a}}^2 = {{a}} \\times {{a}} = {{eval:a*a}}$."
+				]
+			},
+			"hint": "Que veut dire l'exposant $2$ : multiplier par $2$, ou autre chose ?"
+		},
+		{
+			"statement": "${{a}}^3 = {{a}} \\times {{a}} \\times {{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le cube d'un nombre est le produit de trois facteurs égaux à ce nombre.",
+					"${{a}}^3 = {{a}} \\times {{a}} \\times {{a}} = {{eval:a^3}}$."
+				]
+			},
+			"hint": "Combien de facteurs égaux à ${{a}}$ l'exposant $3$ indique-t-il ?"
+		},
+		{
+			"statement": "$10^3 = 30$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$10^3$ est le produit de trois facteurs égaux à $10$, pas $10 \\times 3$.",
+					"$10^3 = 10 \\times 10 \\times 10 = 1\\,000$."
+				]
+			},
+			"hint": "Écris $10^3$ comme un produit."
+		},
+		{
+			"statement": "$1^2 = 2$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1^2$ est le produit de deux facteurs égaux à $1$.",
+					"$1^2 = 1 \\times 1 = 1$."
+				]
+			},
+			"hint": "Écris $1^2$ comme un produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

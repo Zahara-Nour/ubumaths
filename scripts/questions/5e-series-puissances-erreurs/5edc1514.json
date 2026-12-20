@@ -1,0 +1,181 @@
+{
+	"id": "5edc1514-51d0-4905-8982-2205086e9ae8",
+	"title": "Trouver un nombre positif de carré donné",
+	"description": "Entier de $1$ à $12$",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 10,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedRadicals": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|{{eval:2*a^2}}|{{eval:a^2/2}}}}",
+							"message": "{{if:a==2|Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.|Tu as divisé par 2 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.}}",
+							"label": "n ÷ 2 ; n × 2 si a==2"
+						},
+						{
+							"answer": "{{if:a==1|{{eval:2*a^2}}|{{eval:a^2}}}}",
+							"message": "{{if:a==1|Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.|Tu as recopié le nombre : on cherche le nombre dont le carré est {{eval:a^2}}.}}",
+							"label": "n recopié ; n × 2 si a==1"
+						},
+						{
+							"answer": "{{if:a==4|{{eval:2*a^2}}|{{eval:a^2/4}}}}",
+							"message": "{{if:a==4|Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.|Tu as divisé par 4 : on cherche le nombre qui, multiplié par lui-même, donne {{eval:a^2}}.}}",
+							"label": "n ÷ 4 ; n × 2 si a==4"
+						}
+					]
+				}
+			],
+			"statement": "Complète avec un nombre **positif**.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				},
+				{
+					"name": "expression1",
+					"expression": "?^2={{eval:a^2}}"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "?^2=81 : 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "borne 1 : ?^2=1 → 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "-9 refusé (nombre positif demandé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "81 (confusion avec le carré) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\sqrt{81}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedRadicals", "form"]
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "\\sqrt{81} non calculé : mauvaise forme",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue (n ÷ 2 ; n × 2 si a==2) : 12.5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : on cherche le nombre qui, multiplié par lui-même, donne 25."
+			}
+		},
+		{
+			"description": "Erreur prévue (n ÷ 2 ; n × 2 si a==2) : 8",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne 4."
+			}
+		},
+		{
+			"description": "Erreur prévue (n recopié ; n × 2 si a==1) : 25",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche le nombre dont le carré est 25."
+			}
+		},
+		{
+			"description": "Erreur prévue (n recopié ; n × 2 si a==1) : 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne 1."
+			}
+		},
+		{
+			"description": "Erreur prévue (n ÷ 4 ; n × 2 si a==4) : 6.25",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["6.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4 : on cherche le nombre qui, multiplié par lui-même, donne 25."
+			}
+		},
+		{
+			"description": "Erreur prévue (n ÷ 4 ; n × 2 si a==4) : 32",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : on cherche le nombre qui, multiplié par lui-même, donne 16."
+			}
+		}
+	]
+}

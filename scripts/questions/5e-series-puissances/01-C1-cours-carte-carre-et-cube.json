@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > définition",
+		"point": "5-028"
+	},
+	"title": "Carte : carré et cube d’un nombre",
+	"description": "Carte de cours : a² = a × a (« a au carré », aire du carré) ; a³ = a × a × a (« a au cube », volume du cube) ; 5² = 25, 10³ = 1 000 ; 3² n’est pas 3 × 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifient $a^2$ et $a^3$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a^2 = a \\times a$ se lit « $a$ au carré » : c'est l'aire d'un carré de côté $a$.",
+					"$a^3 = a \\times a \\times a$ se lit « $a$ au cube » : c'est le volume d'un cube d'arête $a$.",
+					"Par exemple $5^2 = 5 \\times 5 = 25$ et $10^3 = 10 \\times 10 \\times 10 = 1\\,000$.",
+					"Attention : $3^2 = 3 \\times 3 = 9$, ce n'est pas $3 \\times 2$."
+				]
+			},
+			"hint": "Combien de facteurs égaux à $a$ multiplie-t-on ?"
+		}
+	],
+	"testSpecs": []
+}

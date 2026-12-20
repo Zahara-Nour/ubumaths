@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "5-032"
+	},
+	"title": "Problème : quelle expression donne l’aire ?",
+	"description": "Choix de l’expression d’une aire : deux carrés côte à côte (a² + b²), carré au côté doublé ((2c)²) ; pièges : (a + b)², 2a + 2b, a × b, 2c², c² + 2, 2c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux carrés, de ${{a}}~\\text{cm}$ et de ${{b}}~\\text{cm}$ de côté, sont posés côte à côte sans se chevaucher.\n\nQuelle expression donne l'aire totale, en $\\text{cm}^2$ ?\n\n```choix\n- ${{a}}^2 + {{b}}^2$\n- $({{a}} + {{b}})^2$\n- $2 \\times {{a}} + 2 \\times {{b}}$\n- ${{a}} \\times {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a<b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire totale est la somme des aires des deux carrés : ${{a}}^2 + {{b}}^2$.",
+					"$({{a}} + {{b}})^2$ serait l'aire d'un seul carré de ${{eval:a+b}}~\\text{cm}$ de côté ; $2 \\times {{a}} + 2 \\times {{b}}$ double les côtés au lieu de les élever au carré ; ${{a}} \\times {{b}}$ serait l'aire d'un rectangle."
+				]
+			},
+			"hint": "Calcule l'aire de chaque carré."
+		},
+		{
+			"statement": "On double le côté d'un carré de ${{c}}~\\text{cm}$ de côté.\n\nQuelle expression donne l'aire du nouveau carré, en $\\text{cm}^2$ ?\n\n```choix\n- $(2 \\times {{c}})^2$\n- $2 \\times {{c}}^2$\n- ${{c}}^2 + 2$\n- $2 \\times {{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nouveau côté mesure $2 \\times {{c}}~\\text{cm}$ : l'aire est son carré, $(2 \\times {{c}})^2$.",
+					"$2 \\times {{c}}^2$ est le double de l'ancienne aire : en doublant le côté, l'aire est multipliée par $4$ ; ${{c}}^2 + 2$ ajoute $2$ ; $2 \\times {{c}}$ est une longueur."
+				]
+			},
+			"hint": "Quelle est la longueur du nouveau côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a² + b²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (a + b)²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2a + 2b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(2c)²",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2c²",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c² + 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2c",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
