@@ -8,19 +8,18 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : PR 1 de D56 mergée (#4351, 2026-12-20) : migration `20261220085603`, points 1GEN-065 à 067
-  reliés au chapitre 2410d7cc. **`db:migrate` pas encore joué.** Worktree et branche retirés.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal dès que David confirme la question
-  d'accès (conditions 2 à 4 réunies : fixture rouge sans la migration, audit sans bloquant, additive).
-  Puis PR 2 dans un worktree neuf : rattacher les modèles publiés des séries « Probabilité
-  conditionnelle » et « Arbres pondérés » (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`,
-  relevé en prod APRÈS le `db:migrate`). D57 : à barrer au registre comme « voulu » à la clôture.
-- **En attente de David** : « personne ne gagne d'accès » pour la migration des trois points (posée le
-  2026-12-20) ; la question d'accès de la PR 2 (modèles qui gagnent le niveau 1_GEN) viendra avant son SQL.
-- **Pièges** : MCP Supabase de prod « Unauthorized » (2026-12-20) ; le script de rangement lit la prod par
-  `.env`. `later-migrations.ts` : toute migration qui touche les points du lycée s'y ajoute en tête.
-  L229 (garde de suppression sans `student_beasts`) inscrit, hors lot.
-- **Worktree** : aucun pour l'instant (PR 2 : `../ubumaths-wt-ecarts-programmes-1gen`, branche neuve).
+- **État** : PR 1 de D56 mergée (#4351) et **migrée en prod** le 2026-12-20 (vérifié : 67 points 1_GEN, ordre
+  1 à 67, 065@13, 066@16, 067@17 ; chapitre 2410d7cc à 9 liens). Aucun worktree.
+- **Prochaine action** : PR 2 dans un worktree neuf (`../ubumaths-wt-ecarts-programmes-1gen`, branche neuve) :
+  rattacher les modèles publiés des séries « Probabilité conditionnelle » et « Arbres pondérés »
+  (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`, relevé en prod). D57 : à barrer au
+  registre comme « voulu » à la clôture.
+- **En attente de David** : question d'accès de la PR 2 (les modèles gagnent le niveau 1_GEN : proposés aux
+  élèves de 1re G, leurs réussites comptent pour 065 à 067), posée le 2026-12-20.
+- **Pièges** : MCP Supabase de prod « Unauthorized » : lire la prod par `createScriptClient(false)`
+  (`scripts/relecture/common.ts`, `.env`). `db:migrate` a demandé `--include-all` (migration Pythagore
+  mergée avant une autre déjà en prod).
+- **Worktree** : aucun.
 
 ## Vérification des écarts (2026-12-20)
 
@@ -78,3 +77,9 @@ Revues : `code-reviewer` (garde à valeur NULL → ordre exact des places 13 à 
 autre modèle de chapitre relie un point neuf ; tests de refus ajoutés) ; `security-auditor` sans finding
 bloquant (`student_beasts` ajouté à la garde du rollback ; trou général de
 `curriculum_point_reference_counts` inscrit en **L229**).
+
+## `db:migrate` (2026-12-20)
+
+« Oui » de David à la question d'accès, puis à un `db:migrate` qui appliquait aussi
+`20261220071045_questions_4_series_pythagore_rangement_tags.sql` (session `series-4e-pythagore`, qui
+l'attendait). `supabase db push --include-all` : les deux appliquées ; plus rien en attente.
