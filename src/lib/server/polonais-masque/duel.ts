@@ -70,6 +70,12 @@ import {
 	type WrongTrap
 } from '#lib/games/polonais-masque/referee.ts';
 import type { DuelAnnouncer } from '#lib/server/polonais-masque/announce.ts';
+import {
+	duelEndRewards,
+	duelRewardValue,
+	type CacheCacheReward
+} from '#lib/games/polonais-masque/reward.ts';
+import { creditCacheCacheWin, duelRewardOf } from '#lib/server/polonais-masque/reward.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/polonais-masque/duel');
@@ -100,6 +106,11 @@ export interface DuelEnd {
 	opponentSecret: number;
 	/** Bilan de fin (D4) : les cartes de MA trappe passées trop tôt */
 	wrongTraps: WrongTrap[];
+	/**
+	 * Ma gidouille (lot 6, D41) : seulement si j'ai gagné une partie jouée jusqu'au bout ;
+	 * null sinon, ou si rien n'a pu s'écrire
+	 */
+	reward: CacheCacheReward | null;
 }
 
 /** Ce que voit un joueur de sa partie */
@@ -418,15 +429,22 @@ async function view(actors: DuelActors, loaded: Loaded, me: PlayerIndex): Promis
 
 	let end: DuelEnd | null = null;
 	if (status === 'finished') {
+		const winner = parseStored(playerSchema, duel.winner, 'gagnant');
+		const reason = parseStored(
+			z.enum(['found', 'wrong_guess', 'timeout', 'resigned']),
+			duel.end_reason,
+			'raison'
+		);
+		const mine = loaded.players.find((p) => p.player === me);
 		end = {
-			winner: parseStored(playerSchema, duel.winner, 'gagnant'),
-			reason: parseStored(
-				z.enum(['found', 'wrong_guess', 'timeout', 'resigned']),
-				duel.end_reason,
-				'raison'
-			),
+			winner,
+			reason,
 			opponentSecret: secrets[other(me)],
-			wrongTraps: wrongTraps(state, me)
+			wrongTraps: wrongTraps(state, me),
+			reward:
+				winner === me && duelEndRewards(reason) && mine
+					? await duelRewardOf(actors.service, duel.id, mine.studentId)
+					: null
 		};
 	}
 
@@ -771,8 +789,30 @@ export async function playMove(
 
 	const fresh = await load(actors, duelId);
 	if (!fresh) throw new DuelError(404, MESSAGES.notFound);
+	await creditDuelWinner(actors, fresh);
 	await actors.announce(duelId, 'moved', { version: fresh.duel.version });
 	return view(actors, fresh, me);
+}
+
+/**
+ * Lot 6 (D41) : la gidouille du gagnant d'une partie jouée jusqu'au bout. Appelée par le seul
+ * coup qui a fini la partie (écriture gardée par la version) : jamais deux fois. Le gagnant
+ * peut être l'autre (devinette fausse) ; il lit le résultat en rechargeant sa partie.
+ */
+async function creditDuelWinner(actors: DuelActors, loaded: Loaded): Promise<void> {
+	const { duel } = loaded;
+	if (duel.status !== 'finished' || duel.winner === null || duel.end_reason === null) return;
+	const reason = z.enum(['found', 'wrong_guess', 'timeout', 'resigned']).safeParse(duel.end_reason);
+	if (!reason.success || !duelEndRewards(reason.data)) return;
+	const winner = loaded.players.find((p) => p.player === duel.winner);
+	if (!winner) return;
+	await creditCacheCacheWin({
+		service: actors.service,
+		studentId: winner.studentId,
+		schoolId: duel.school_id,
+		gameId: duel.id,
+		value: duelRewardValue(loaded.pack)
+	});
 }
 
 function applyMove(

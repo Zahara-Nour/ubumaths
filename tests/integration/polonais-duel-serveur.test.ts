@@ -641,7 +641,9 @@ describe('Le Polonais masqué — le serveur du duel', () => {
 				winner: 1,
 				reason: 'wrong_guess',
 				opponentSecret: secretTom,
-				wrongTraps: [{ card: secretTom, exchanges: [] }]
+				wrongTraps: [{ card: secretTom, exchanges: [] }],
+				// La gidouille (lot 6) va au gagnant, Tom : rien pour Léa
+				reward: null
 			});
 			const vueTom = (await readDuel(actors(tom), duelId)) as DuelView;
 			expect(vueTom.end?.opponentSecret).toBe(secretLea);

@@ -3,7 +3,12 @@
  * de la liste du pack (D5) ; le joueur n'est jamais reçu ; la trappe est bornée.
  */
 import { describe, expect, it } from 'vitest';
-import { duelCreateSchema, duelMoveSchema, duelTrapSchema } from '../polonais-masque.ts';
+import {
+	duelCreateSchema,
+	duelMoveSchema,
+	duelTrapSchema,
+	soloWinSchema
+} from '../polonais-masque.ts';
 import { FIGURE_CARDS, FIGURE_QUESTIONS } from '#lib/games/polonais-masque/figures.ts';
 import { FRACTION_CARDS, FRACTION_QUESTIONS } from '#lib/games/polonais-masque/fractions.ts';
 import { QUESTIONS_2_99, questionKey } from '#lib/games/polonais-masque/questions.ts';
@@ -128,5 +133,23 @@ describe('duelTrapSchema', () => {
 		expect(duelTrapSchema.safeParse({ cards: [FRACTION_CARDS.length] }).success).toBe(false);
 		expect(duelTrapSchema.safeParse({ cards: [-1] }).success).toBe(false);
 		expect(duelTrapSchema.safeParse({ cards: [3], player: 0 }).success).toBe(false);
+	});
+});
+
+describe('soloWinSchema (lot 6)', () => {
+	it('un pack et un adversaire', () => {
+		expect(soloWinSchema.parse({ pack: 'figures', level: 'czar' })).toEqual({
+			pack: 'figures',
+			level: 'czar'
+		});
+	});
+
+	it('refuse un pack ou un adversaire inconnus, un champ en trop, un corps vide', () => {
+		expect(soloWinSchema.safeParse({ pack: 'geometrie', level: 'czar' }).success).toBe(false);
+		expect(soloWinSchema.safeParse({ pack: 'fractions', level: 'roi' }).success).toBe(false);
+		expect(soloWinSchema.safeParse({ pack: 'fractions', level: 'czar', value: 1000 }).success).toBe(
+			false
+		);
+		expect(soloWinSchema.safeParse({}).success).toBe(false);
 	});
 });

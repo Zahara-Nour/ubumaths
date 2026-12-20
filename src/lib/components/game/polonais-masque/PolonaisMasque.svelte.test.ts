@@ -3,7 +3,7 @@
  * docs/wip/qui-est-ce-progress.md). La logique est testée dans src/lib/games/polonais-masque/.
  */
 import { createRawSnippet } from 'svelte';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
@@ -211,5 +211,106 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByText(figureQuestionFact(grid[1], question), { exact: false }))
 			.toBeVisible();
+	});
+});
+
+describe('PolonaisMasque — la gidouille d’une victoire (lot 6)', () => {
+	const ELEVE = { role: 'student', hasSchool: true, canPlay: true };
+
+	/** Partie gardée, à l'élève de jouer ; le Polonais de l'ordinateur est 42 */
+	function partieAGagner(level: 'galopin' | 'czar' = 'czar') {
+		localStorage.setItem(
+			SOLO_STORAGE_KEY,
+			serializeSoloSave({ version: 1, level, state: newGame(GRID, [7, 42]) })
+		);
+	}
+
+	async function devine(card: string) {
+		await page.getByRole('combobox', { name: /Est-ce/ }).click();
+		await page.getByRole('option', { name: `Est-ce ${card} ?`, exact: true }).click();
+		await page.getByRole('button', { name: 'Deviner' }).click();
+	}
+
+	function server(body: unknown, status = 200) {
+		const calls: { url: string; body: unknown }[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (url: string, init?: RequestInit) => {
+				calls.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null });
+				return new Response(JSON.stringify(body), { status });
+			})
+		);
+		return calls;
+	}
+
+	afterEach(() => vi.unstubAllGlobals());
+
+	it('un élève gagne : la victoire part au serveur (pack, adversaire), « +1 gidouille »', async () => {
+		const calls = server({ reward: 'versee' });
+		partieAGagner('galopin');
+		await render(PolonaisMasque, { player: ELEVE });
+		await devine('42');
+		await expect
+			.element(page.getByText('+1 gidouille : ta première victoire du jour à Cache-cache.'))
+			.toBeVisible();
+		expect(calls).toEqual([
+			{
+				url: '/api/games/polonais-masque/solo/win',
+				body: { pack: 'entiers-2-99', level: 'galopin' }
+			}
+		]);
+	});
+
+	it('gidouille déjà gagnée : il le lit', async () => {
+		server({ reward: 'deja_gagnee' });
+		partieAGagner();
+		await render(PolonaisMasque, { player: ELEVE });
+		await devine('42');
+		await expect.element(page.getByText('Ta gidouille du jour est déjà gagnée.')).toBeVisible();
+	});
+
+	it('le serveur en panne : « réessaie », et Réessayer renvoie', async () => {
+		const calls = server({ error: 'panne' }, 500);
+		partieAGagner();
+		await render(PolonaisMasque, { player: ELEVE });
+		await devine('42');
+		await expect.element(page.getByText(/Gidouille non enregistrée/)).toBeVisible();
+		await page.getByRole('button', { name: 'Réessayer' }).click();
+		await vi.waitFor(() => expect(calls).toHaveLength(2));
+	});
+
+	it('un visiteur gagne : invité à se connecter, rien n’est envoyé', async () => {
+		const calls = server({ reward: 'versee' });
+		partieAGagner();
+		await render(PolonaisMasque, { player: null });
+		await devine('42');
+		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: 'Connecte-toi' }))
+			.toHaveAttribute('href', '/auth/login');
+		expect(calls).toHaveLength(0);
+	});
+
+	it('perdu : ni envoi ni phrase de gidouille', async () => {
+		const calls = server({ reward: 'versee' });
+		partieAGagner();
+		await render(PolonaisMasque, { player: ELEVE });
+		await devine('3');
+		await expect.element(page.getByRole('heading', { name: 'Perdu…' })).toBeVisible();
+		expect(calls).toHaveLength(0);
+		expect(document.body.textContent ?? '').not.toMatch(/gidouille/i);
+	});
+
+	it('une partie gagnée relue après un rechargement n’est pas renvoyée', async () => {
+		const calls = server({ reward: 'versee' });
+		const state = {
+			...newGame(GRID, [7, 42]),
+			phase: 'finished' as const,
+			outcome: { winner: 0 as const, reason: 'found' as const }
+		};
+		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
+		await render(PolonaisMasque, { player: ELEVE });
+		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
+		expect(calls).toHaveLength(0);
 	});
 });

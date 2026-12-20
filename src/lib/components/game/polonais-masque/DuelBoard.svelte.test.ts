@@ -250,7 +250,7 @@ describe('DuelBoard — partie', () => {
 				duel({
 					status: 'finished',
 					phase: 'finished',
-					end: { winner: 1, reason: 'resigned', opponentSecret: 42, wrongTraps: [] }
+					end: { winner: 1, reason: 'resigned', opponentSecret: 42, wrongTraps: [], reward: null }
 				})
 			)
 		);
@@ -382,6 +382,37 @@ describe('DuelBoard — concurrence', () => {
 });
 
 describe('DuelBoard — fin', () => {
+	it('gagné en trouvant : la gidouille du jour est dite (lot 6, D43)', async () => {
+		await board(
+			duel({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: { winner: 0, reason: 'found', opponentSecret: 42, wrongTraps: [], reward: 'versee' }
+			})
+		);
+		await expect
+			.element(
+				page.getByText('+1 gidouille : ta première victoire du jour à Cache-cache.', {
+					exact: true
+				})
+			)
+			.toBeVisible();
+	});
+
+	it('sans gidouille (abandon, délai) : aucune phrase de gidouille', async () => {
+		await board(
+			duel({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: { winner: 0, reason: 'timeout', opponentSecret: 42, wrongTraps: [], reward: null }
+			})
+		);
+		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
+		expect(document.body.textContent ?? '').not.toMatch(/gidouille/i);
+	});
+
 	it('le texte de la raison, le Polonais de Tom dans la grille, et « Nouveau défi » (D22)', async () => {
 		const calls = server(
 			reply({ duelId: '00000000-0000-4000-8000-0000000000bb', existing: false })
@@ -391,7 +422,7 @@ describe('DuelBoard — fin', () => {
 				status: 'finished',
 				phase: 'finished',
 				deadline: null,
-				end: { winner: 0, reason: 'timeout', opponentSecret: 42, wrongTraps: [] }
+				end: { winner: 0, reason: 'timeout', opponentSecret: 42, wrongTraps: [], reward: null }
 			})
 		);
 		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
@@ -505,7 +536,7 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 				status: 'finished',
 				phase: 'finished',
 				deadline: null,
-				end: { winner: 0, reason: 'resigned', opponentSecret: 0, wrongTraps: [] }
+				end: { winner: 0, reason: 'resigned', opponentSecret: 0, wrongTraps: [], reward: null }
 			})
 		);
 		await expect
@@ -601,7 +632,13 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 				status: 'finished',
 				phase: 'finished',
 				deadline: null,
-				end: { winner: 0, reason: 'resigned', opponentSecret: FIGURES[1], wrongTraps: [] }
+				end: {
+					winner: 0,
+					reason: 'resigned',
+					opponentSecret: FIGURES[1],
+					wrongTraps: [],
+					reward: null
+				}
 			})
 		);
 		await expect
@@ -625,7 +662,8 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 					winner: 1,
 					reason: 'found',
 					opponentSecret: FIGURES[1],
-					wrongTraps: [{ card: FIGURES[1], exchanges: [] }]
+					wrongTraps: [{ card: FIGURES[1], exchanges: [] }],
+					reward: null
 				}
 			})
 		);

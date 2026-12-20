@@ -86,7 +86,7 @@ longueur ; questions « 4 côtés ? », « un angle droit ? », « un axe de sym
 losange ? »…). Une figure se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure
 K ? ») : son nom n'apparaît qu'aux corrections et en fin de partie, pour ne pas souffler les
 réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
-même valeur. Les figures ne se jouent encore que contre l'ordinateur. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
+même valeur. Les trois packs se jouent contre l'ordinateur et contre un camarade. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -301,15 +301,15 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                       | Gidouilles                                    |
-| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`          |
-| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`    |
-| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts` |
-| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | non (solo sans compte ; duel élève)           |
-| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`      |
-| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                           |
-| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`              |
+| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                       | Gidouilles                                      |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`            |
+| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`      |
+| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts`   |
+| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | oui, `src/lib/server/polonais-masque/reward.ts` |
+| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`        |
+| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                             |
+| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`                |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -372,6 +372,10 @@ le code, la base et l'API gardent `polonais` ; seules les pages ont changé d'ad
 (`/games/cache-cache`, `src/lib/games/polonais-masque/paths.ts`), et les anciennes
 (`/games/polonais-masque/**`) redirigent en 301 vers les nouvelles. Partie solo contre
 l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même école (lots 3b et 3c).
+Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gidouille du jour
+(type `cache_cache`) ; `src/lib/server/polonais-masque/reward.ts` la verse, la fin de partie dit
+« +1 gidouille », « déjà gagnée », ou invite le visiteur à se connecter (calcul de la valeur :
+§ Invariants).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
   et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 5c (un pack neuf en duel = sa valeur
@@ -395,7 +399,7 @@ l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même éc
 - L'arbitre fait confiance à son appelant : l'API du duel borne les entrées par Zod
   (`src/lib/server/validation/polonais-masque.ts` : une question est une **clé** de la liste d'un
   pack du duel ; une carte va de 0 à 161 ; le pack d'un défi est `{ pack }`, les entiers par
-  défaut, jamais les figures ; le
+  défaut ; le
   joueur n'est jamais reçu, il se déduit de la session ; trappe de 24 cartes au plus).
 - **Duel, le serveur** — `src/lib/server/polonais-masque/duel.ts` : créer (une invitation d'une
   heure ; l'élève qui en a déjà une la retrouve), lire, rejoindre, jouer, trappe, « Tes défis en
@@ -490,7 +494,7 @@ _Vérifié le 2026-12-19._
    « pas encore de victoire aujourd'hui » et versaient chacun leur gidouille (audit du
    2026-12-19 : 12 appels, 12 gidouilles ; preuve `tests/integration/comptes-mere-ubu.test.ts`).
    `record_game_reward` (baseline) n'accepte que
-   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`), et verse `1` à la première victoire du jour **de ce
+   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
    fonction : « 1 gidouille/day PER GAME TYPE »). Elle n'accepte que le **serveur** (client
@@ -524,6 +528,14 @@ _Vérifié le 2026-12-19._
      serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
      calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
      bonus de la semaine).
+   - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
+     solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures
+     (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
+     (`POST /api/games/polonais-masque/solo/win`, 20 par minute) ; seul le plafond borne la triche.
+     Duel : versé par `playMove` au coup qui finit la partie, au gagnant, seulement pour une carte
+     trouvée ou une devinette fausse de l'autre (ni abandon ni délai dépassé : un camarade
+     offrirait la gidouille) ; le gagnant relit son résultat dans `daily_game_rewards`
+     (`game_id` = la partie).
    - **Mathémo** : `calculateMathemoTheoreticalReward`, base selon la longueur du mot
      (0,5 jusqu'à 4 lettres … 6 au-delà de 12) × efficacité (1,5 au 1ᵉʳ essai → 0,8 au dernier), bornée par `REWARD_MATHEMO_MIN` / `REWARD_MATHEMO_MAX`
      (0,3 / 8).

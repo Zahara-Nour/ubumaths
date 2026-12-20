@@ -20,6 +20,7 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 		questionKey,
 		questionsOf,
 		questionText,
+		rewardText,
 		type TrapMark
 	} from '#lib/games/polonais-masque/index.ts';
 	import {
@@ -587,6 +588,9 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 			{#if end}
 				<h2 class="text-xl font-semibold" tabindex="-1">{end.won ? 'Gagné !' : 'Perdu…'}</h2>
 				<p>{end.text}</p>
+				{#if view.end?.reward}
+					<p class="text-muted-foreground">{rewardText(view.end.reward)}</p>
+				{/if}
 				<div class="flex flex-wrap gap-2">
 					{#if canPlay}
 						<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>

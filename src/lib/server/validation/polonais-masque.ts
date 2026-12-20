@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { FIGURE_CARDS } from '#lib/games/polonais-masque/figures.ts';
 import { FRACTION_CARDS } from '#lib/games/polonais-masque/fractions.ts';
 import { GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
-import { DEFAULT_PACK, DUEL_PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
+import { DEFAULT_PACK, DUEL_PACK_IDS, PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
 import { questionFromKey, type Question } from '#lib/games/polonais-masque/questions.ts';
 
 const versionSchema = z.number().int().min(0).max(1_000_000);
@@ -64,3 +64,17 @@ export const duelTrapSchema = z
 			.refine((cards) => new Set(cards).size === cards.length, 'Carte en double')
 	})
 	.strict();
+
+/**
+ * Une partie solo gagnée (lot 6, D40) : le pack et l'adversaire, rien d'autre. Le serveur ne
+ * peut pas prouver la victoire (la partie vit dans le navigateur) : le plafond d'une
+ * gidouille par jour borne la triche, comme pour 2048 et Mathémo.
+ */
+export const soloWinSchema = z
+	.object({ pack: z.enum(PACK_IDS), level: z.enum(['galopin', 'czar']) })
+	.strict();
+
+/** Réponse de POST /api/games/polonais-masque/solo/win */
+export const soloWinResponseSchema = z.object({
+	reward: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec'])
+});
