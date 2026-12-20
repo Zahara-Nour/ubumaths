@@ -7,9 +7,10 @@
  * méthodes HTTP, et l'y déclarer casse le build.
  *
  * Les URL partent du domaine canonique (`SITE_URL`), même servies depuis une
- * préproduction. Seuls les articles du Shtam (date de parution) et les exercices
- * (date de dernière modification) portent un `lastmod` : dater les pages fixes
- * du jour de la requête apprend à Google à ignorer ce signal.
+ * préproduction. Seules les pages qui ont une vraie date portent un `lastmod` :
+ * articles du Shtam (date de parution), exercices, termes du glossaire et
+ * constructions (date de dernière modification). Dater les pages fixes du jour
+ * de la requête apprend à Google à ignorer ce signal.
  *
  * Villes du Royaume : une page par ville (`/royaume/<ville>`), liste fixe du code, sans date.
  *

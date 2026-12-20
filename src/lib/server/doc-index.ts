@@ -124,6 +124,8 @@ export function splitFrontmatter(content: string): { frontmatter: DocFrontmatter
 		const item = line.match(/^\s+-\s+(.+)$/);
 		if (inCouvre && item) frontmatter.couvre.push(unquote(item[1]));
 	}
+	// Un chemin écrit deux fois ne compte qu'une : le doublon cassait la page de la doc (L197)
+	frontmatter.couvre = [...new Set(frontmatter.couvre)];
 	return { frontmatter, body: content.slice(match[0].length) };
 }
 

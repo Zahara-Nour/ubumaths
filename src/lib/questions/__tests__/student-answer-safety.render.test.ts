@@ -274,24 +274,42 @@ function mathliveCommands(source: string, from: string, to: string): string[] {
 	return [...new Set([...block.matchAll(/\\\\([a-zA-Z]+)/g)].map((m) => m[1]))];
 }
 
+/** Seule transformation admise : un `%` nu devient `\%` (même affichage, plus de commentaire) */
+function changedByNeutralizing(answers: readonly string[]): string[] {
+	const withEscapedPercent = (a: string) => a.replace(/(?<!\\)%/g, '\\%');
+	return [...new Set(answers)].filter((a) => neutralizeStudentLatex(a) !== withEscapedPercent(a));
+}
+
+/**
+ * Le corpus en paquets, un test par paquet (T51) : tirer six fois chaque variation
+ * des ~7 000 modèles prend ~50 s sur un poste, plus de 300 s sur une CI chargée en
+ * un seul test. Le temps total ne change pas ; chaque paquet garde sa marge.
+ */
+const CORPUS_CHUNKS = 12;
+const CORPUS_TEMPLATES = loadTemplates();
+const corpusChunks = Array.from({ length: CORPUS_CHUNKS }, (_, k) => ({
+	k: k + 1,
+	templates: CORPUS_TEMPLATES.filter((_, i) => i % CORPUS_CHUNKS === k)
+}));
+
 describe('liste blanche : aucune écriture légitime abîmée', () => {
-	it('chaque réponse attendue réelle passe inchangée', () => {
-		const answers = [...loadTemplates().flatMap(expectedAnswers), ...ENGINE_LATEX];
-		// Seule transformation admise : un `%` nu devient `\%` (même affichage, plus de commentaire)
-		const withEscapedPercent = (a: string) => a.replace(/(?<!\\)%/g, '\\%');
-		const changed = [...new Set(answers)].filter(
-			(a) => neutralizeStudentLatex(a) !== withEscapedPercent(a)
-		);
-		const commands = new Set(
-			answers.flatMap((a) => [...a.matchAll(/\\([a-zA-Z]+)/g)].map((m) => m[1]))
-		);
-		console.log(
-			`${answers.length} réponses, commandes rencontrées :`,
-			[...commands].sort().join(' ')
-		);
-		expect(answers.length).toBeGreaterThan(20_000);
-		expect(changed).toEqual([]);
-	}, 300_000);
+	it('le corpus est bien lu (modèles relus, écrits et de référence)', () => {
+		expect(CORPUS_TEMPLATES.length).toBeGreaterThan(1_000);
+	});
+
+	it('les réponses usuelles réécrites par le moteur passent inchangées', () => {
+		expect(changedByNeutralizing(ENGINE_LATEX)).toEqual([]);
+	});
+
+	it.each(corpusChunks)(
+		'chaque réponse attendue réelle passe inchangée (paquet $k)',
+		({ templates }) => {
+			const answers = templates.flatMap(expectedAnswers);
+			expect(answers.length).toBeGreaterThan(1_000);
+			expect(changedByNeutralizing(answers)).toEqual([]);
+		},
+		120_000
+	);
 
 	it('tout ce que le clavier MathLive et ses raccourcis insèrent est admis', () => {
 		const source = readFileSync(join(process.cwd(), 'node_modules/mathlive/mathlive.mjs'), 'utf-8');

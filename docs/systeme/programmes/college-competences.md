@@ -108,7 +108,7 @@ Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable de A acquis (appropriation partielle)
   • au moins 1 observable de B acquis (engagement amorcé)
 
-Insuffisante (◯) : niveau résiduel — aucune des conditions ci-dessus.
+Insuffisante (🔴) : niveau résiduel — aucune des conditions ci-dessus.
 ```
 
 ### Note d'observation
@@ -180,7 +180,7 @@ Satisfaisante (🟢) :
 Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable de B acquis (calcule mais partiel ou peu fiable)
 
-Insuffisante (◯) : niveau résiduel.
+Insuffisante (🔴) : niveau résiduel.
 ```
 
 ### Note d'observation
@@ -248,7 +248,7 @@ Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable parmi A1, B1, D1 acquis
     (amorce d'organisation, ou de justification, ou lucidité sur la valeur d'un exemple)
 
-Insuffisante (◯) : niveau résiduel.
+Insuffisante (🔴) : niveau résiduel.
 ```
 
 ### Note d'observation
@@ -305,7 +305,7 @@ Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable de B OU de A acquis
     (communique en partie : explication sans langage correct, ou langage correct sans explication aboutie)
 
-Insuffisante (◯) : niveau résiduel.
+Insuffisante (🔴) : niveau résiduel.
 ```
 
 ### Frontière avec les autres compétences
@@ -369,7 +369,7 @@ Satisfaisante (🟢) :
 Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable de A acquis (amorce une mathématisation)
 
-Insuffisante (◯) : niveau résiduel.
+Insuffisante (🔴) : niveau résiduel.
 ```
 
 ### Note d'observation
@@ -434,7 +434,7 @@ Satisfaisante (🟢) :
 Fragile (🟠) — Satisfaisante non atteint, ET :
   • au moins 1 observable de A OU de B acquis (lit ou produit partiellement)
 
-Insuffisante (◯) : niveau résiduel.
+Insuffisante (🔴) : niveau résiduel.
 ```
 
 ### Note d'observation

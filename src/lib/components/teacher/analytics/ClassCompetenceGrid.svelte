@@ -1,7 +1,7 @@
 <!--
 	Widget F — Grille élève × 6 compétences math (famille B).
 
-	Cellules : niveau visuel (◯ insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne).
+	Cellules : niveau visuel (🔴 insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne).
 	Chip de fraîcheur "dernière saisie il y a X jours".
 -->
 <script lang="ts">

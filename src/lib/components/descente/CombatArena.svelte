@@ -294,7 +294,7 @@
 				{#if !over}
 					<p class="text-muted-foreground" data-testid="combat-round">
 						Tour {fight.round}{#if fight.phase === 'attack'}
-							· coup {fight.actionsThisRound + 1} sur {ACTIONS_PER_ROUND}{/if}
+							{' '}· coup {fight.actionsThisRound + 1} sur {ACTIONS_PER_ROUND}{/if}
 					</p>
 				{/if}
 			</div>

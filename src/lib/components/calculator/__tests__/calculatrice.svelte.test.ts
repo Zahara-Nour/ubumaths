@@ -28,8 +28,12 @@ function readyField(container: HTMLElement): MathfieldElement | null {
 	return field !== null && field.menuItems.length === 0 ? field : null;
 }
 
+/**
+ * Attente large (10 s) : une CI chargée met plus de 2 s à poser le champ ou la
+ * question « Remplacer f ? » (K7-N3 rouge au hasard, L206) ; un poste, quelques ms.
+ */
 async function waitFor<T>(read: () => T | null | undefined): Promise<T> {
-	for (let i = 0; i < 100; i++) {
+	for (let i = 0; i < 500; i++) {
 		const value = read();
 		if (value !== null && value !== undefined) return value;
 		await new Promise((resolve) => setTimeout(resolve, 20));
@@ -202,7 +206,10 @@ describe('la calculatrice de la page publique', () => {
 		expect(question.textContent).toContain('est déjà définie');
 		expect(history.querySelectorAll('li')).toHaveLength(1);
 		await userEvent.click(button(question as HTMLElement, 'Annuler'));
-		expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull();
+		await vi.waitFor(
+			() => expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull(),
+			{ timeout: 10_000 }
+		);
 		expect(field.value.replace(/\s|\\left|\\right/g, '')).toBe('f(x)=0');
 
 		// Le champ corrigé pendant la question : elle se ferme (elle ne vaut que pour sa ligne)
@@ -211,8 +218,9 @@ describe('la calculatrice de la page publique', () => {
 		await waitFor(() => screen.container.querySelector('[aria-label="Remplacer f ?"]'));
 		await userEvent.click(field);
 		await userEvent.keyboard('{Backspace}');
-		await vi.waitFor(() =>
-			expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull()
+		await vi.waitFor(
+			() => expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull(),
+			{ timeout: 10_000 }
 		);
 		await userEvent.keyboard('0');
 
@@ -223,14 +231,18 @@ describe('la calculatrice de la page publique', () => {
 			screen.container.querySelector('[aria-label="Remplacer f ?"]')
 		);
 		await userEvent.click(button(again as HTMLElement, 'Remplacer f'));
-		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(2));
+		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(2), {
+			timeout: 10_000
+		});
 		expect(history.textContent).toContain('Remplacé dans la mémoire.');
 		expect(field.value).toBe('');
 
 		field.value = 'f(1)';
 		await userEvent.click(field);
 		await userEvent.keyboard('{Enter}');
-		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(3));
+		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(3), {
+			timeout: 10_000
+		});
 		expect(history.lastElementChild?.textContent).toMatch(/0\s*$/);
 		await screen.unmount();
 	});
