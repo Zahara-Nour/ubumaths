@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : lot pris le 2026-12-20 (L209, L210, V316). Causes de V316 et L210 trouvées, rien codé.
-- **Prochaine action** : L210 (latent, sans question) ; V316 après la réponse de David à sa phase 0.
-- **En attente de David** : phase 0 de V316 (ci-dessous). L209 : phase 0 à écrire, puis PR à part.
+- **État** : L210 corrigé et testé (commit sur la branche, pas de PR). V316 : cause trouvée.
+- **Prochaine action** : V316 après la réponse de David ; L209 selon son choix (A/B/C).
+- **En attente de David** : phase 0 de V316 et choix pour L209 (posés le 2026-12-20).
 - **Pièges** : L209 touche la sécurité (tests cachés des exercices) → revue `security-auditor`.
 - **Worktree** : `../ubumaths-wt-ecarts-python-2`, branche `fix/ecarts-python-2`.
 
@@ -29,10 +29,14 @@ Phase 0 posée à David le 2026-12-20.
 
 ### L210 — clonage d'un modèle d'élève par l'API
 
-Cause : `POST /api/python-notebooks/from-template/[templateId]` ne lit pas le rôle
-de l'auteur. Correctif prévu : même règle que la galerie (`filterGalleryTemplates`),
-un modèle refusé répond 404 comme un modèle introuvable.
+Corrigé : la route lit le rôle de l'auteur et applique `filterGalleryTemplates` ;
+modèle d'élève ou auteur illisible → 404 comme un modèle introuvable. Test rouge
+puis vert (`from-template/[templateId]/__tests__/server.test.ts`).
 
 ### L209 — tests cachés non secrets
 
-Pas commencé. Chantier à part (décision de David du 2026-12-18) : phase 0 à écrire.
+Les tests cachés ne peuvent être secrets que si on les fait tourner hors du
+navigateur de l'élève, donc Python côté serveur : déclaré NO-GO le 2026-08-27
+(`docs/archive/wip/python-server-recheck-progress.md`). Question posée à David :
+(A) Python côté serveur ; (B) boucher seulement la fuite par l'espace de noms
+(test caché dans un espace de noms jetable) et suspendre le reste ; (C) tout suspendre.
