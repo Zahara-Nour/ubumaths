@@ -424,3 +424,13 @@ Question posée :
 - **Tests** : intégration 66 verts, les 4 de figures rouges sans la migration (contrainte) ; logique et Zod 135, composants 51 verts ; test « aucun nom de figure dans la page pendant la partie » ; le test du bilan est rouge sans `grid` sur `EndReport` (mutation).
 - **Revues** : `security-auditor` et `code-reviewer`, rien de bloquant. Repris : tests du bilan de fin et de l'absence de nom, décision D34 écrite ci-dessus.
 - **Vu à l'écran** (Chromium, `localhost:5179`) : duel de figures entier, eleve01 sur iPhone, eleve02 sur ordinateur : choix du pack, attente, invitation, question, réponse (« ta figure : R » dessinée), réponse fausse corrigée, trappe, abandon, fin nommée des deux côtés ; console sans erreur.
+
+## Lot 6 — les gidouilles (D7), phase 0 (2026-12-20)
+
+David a choisi « gidouilles ». Modèle : les Comptes de Mère Ubu (`20261219210445`, `src/lib/server/games/comptes.ts`) : type de jeu ajouté à la liste blanche de `credit_daily_game_reward` et aux contraintes de `daily_game_rewards` / `weekly_best_rewards`, versement par `record_game_reward` (client service), libellés du journal et du bonus de la semaine. Questions posées :
+
+- **G1 — Quelles victoires rapportent ?** Reco : solo ET duel, une seule gidouille par jour pour Cache-cache (type `cache_cache`). Le solo se joue entièrement dans le navigateur : le serveur ne peut pas prouver la victoire (comme 2048 et Mathémo) ; le plafond limite la triche. Le duel, lui, est jugé par le serveur.
+- **G2 — Victoire en duel par abandon ou par délai dépassé ?** Reco : rien. Seules « carte trouvée » et « l'autre s'est trompé en devinant » rapportent ; sinon un camarade offre la gidouille en abandonnant tout de suite.
+- **G3 — Valeur d'une partie (bonus de la semaine)** : reco solo contre Galopin 1, solo contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures. Au plus 5 (Comptes : 6, Démineur : 8).
+- **G4 — Ce que voit l'élève** : reco comme les Comptes : en fin de partie gagnée « +1 gidouille », « Gidouille du jour déjà gagnée » ou, sans compte, « Connecte-toi pour gagner des gidouilles ».
+- **G5 — Question d'accès** : reco : rien de neuf à lire. Pas de table neuve ; les parties solo ne sont toujours pas gardées (D19). Une victoire laisse les mêmes lignes que les autres jeux (journal des gidouilles de l'élève, lu par lui et son prof).
