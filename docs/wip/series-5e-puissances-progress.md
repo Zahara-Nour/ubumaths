@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, phase 0 du lot proposée._
+_Mis à jour le 2026-12-20, phase 0 du lot validée._
 
 - **État** : découpage et composition validés (David, 2026-12-20, « je valide » : questions 1 à 4 oui). Phase 0 du
-  lot (17 modèles neufs + erreurs prévues de 3 publiés) proposée.
-- **Prochaine action** : réponse de David à la phase 0, puis worktree `series-5e-puissances`, générateur
+  lot (17 modèles neufs + erreurs prévues de 3 publiés) validée (« oui », 2026-12-20).
+- **Prochaine action** : worktree `series-5e-puissances`, générateur
   `docs/wip/questions/series-5e-puissances.py`, `question:specs`, essai local.
-- **En attente de David** : « oui » à la phase 0 du lot.
+- **En attente de David** : rien.
 - **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu’une classe n’est pas
   liée) ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints aux exposants 2 et 3.
 - **Worktree** : aucun (journal sur `main`).
@@ -160,3 +160,5 @@ David) :
 ### Question posée à David
 
 Phase 0 du lot : oui ? Recommandation : oui.
+
+**Réponse de David (2026-12-20)** : « oui ». Phase 0 du lot validée.
