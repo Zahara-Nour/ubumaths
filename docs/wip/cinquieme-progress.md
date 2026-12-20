@@ -175,7 +175,7 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 | 6   | Triangles                             | ✅ 28 séries, `5-triangles.json`              | `series-5e-triangles`        |
 | 7   | Fractions                             | ✅ 15 séries, `5-fractions.json`              | `series-5e-fractions`        |
 | 8   | Proportionnalité et pourcentages      | ✅ 21 séries, `5-proportionnalite.json`       | `series-5e-proportionnalite` |
-| 9   | Parallélogrammes                      | à faire                                       | `series-5e-parallelogrammes` |
+| 9   | Parallélogrammes                      | en cours                                      | `series-5e-parallelogrammes` |
 | 10  | Carrés et cubes                       | à faire                                       | `series-5e-puissances`       |
 | 11  | Calcul littéral                       | à faire                                       | `series-5e-calcul-litteral`  |
 | 12  | Statistiques et probabilités          | à faire                                       | `series-5e-statistiques`     |
