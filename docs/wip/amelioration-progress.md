@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-20, premier relevé sur nos mesures._
 
 - **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
-- **Phase 0 `NAV`** (temps des changements de page, section suivante) : validée le 2026-12-20 ; chantier `web-vitals-nav` (journal à son nom)
+- **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod au prochain `deploy:prod` (suite : journal `web-vitals-nav-progress.md`)
 - **Prochaine action** : choisir avec David les pages à traiter dans #4362 : `/cours/[token]` (262 mesures, FCP 3,1 s), `/automaths/test` (134, LCP 4,1 s), `/grand-prix/[id]` (LCP 6,0 s), `/dashboard` (LCP 4,8 s), fiche du prof `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register` (~400-500 ms)
 - **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
 - **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session

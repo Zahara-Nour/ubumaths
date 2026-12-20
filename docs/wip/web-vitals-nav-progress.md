@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, PR ouverte._
+_Mis à jour le 2026-12-20, après le merge de #4366._
 
-- **État** : phase 0 validée (journal `amelioration-progress.md`) ; tests, migration, collecte, réception, relevé et docs commités sur la branche ; revue faite (rien de bloquant), vérifié dans Chrome sur le build de prod ; PR ouverte
-- **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (conditions réunies : question d'accès tranchée, intégration rouge sans migration, additive)
-- **En attente de David** : rien
-- **Pièges** : une seule mesure `NAV` par visite, tirée au hasard (Q2 b) : jamais plusieurs, sinon le parcours d'une visite se lit dans la table ; seuils à nous (1 s / 3 s), pas de Google
-- **Worktree** : `../ubumaths-wt-web-vitals-nav`, branche `perf/web-vitals-nav`
+- **État** : PR #4366 mergée ; migration `20261220161251_web_vitals_nav.sql` **appliquée en prod** (contrainte vérifiée : `NAV` accepté) ; le code qui envoie `NAV` part avec le prochain `pnpm deploy:prod`
+- **Prochaine action** : après la mise en prod, attendre le relevé du 1er janvier (ou `gh workflow run web-vitals.yml` quelques jours après) et lire la colonne `NAV` ; puis verser le chantier (doc durable déjà dans `docs/systeme/` et `docs/pratiques/`, journal à archiver)
+- **En attente de David** : `pnpm deploy:prod`, quand il le décide
+- **Pièges** : une seule mesure `NAV` par visite (client) et par envoi (serveur) ; seuils à nous (1 s / 3 s) ; `NAV` un peu optimiste (changement lent interrompu par un changement d'onglet : perdu)
+- **Worktree** : aucun (retiré par `pr:merger`)
 
 ## Décisions (David, 2026-12-20)
 
