@@ -4,16 +4,14 @@
 
 _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : lot écrit et commité sur la branche (26 neufs : 9 010 tirages vérifiés, 26/26 `question:specs` code 0
-  sans avertissement ; 6 publiés : `parallelogrammes-erreurs-5`, simulation verte). Essai local : 26 brouillons créés,
-  page du lot relue à 390 px ; M6 corrigé (pièges qui suffisaient aussi).
-- **Prochaine action** : PR #4347 (lot) en CI, `pr:merger` lancé ; après le merge, worktree
-  `series-5e-parallelogrammes-rangement` depuis `origin/main`, puis `create-questions --dir <ce worktree>/… --publier`
-  par David, puis migration de rangement.
-- **En attente de David** : rien (écarts du lot validés le 2026-12-20).
+- **État** : PR #4347 (lot) mergée ; worktree de rangement ouvert, simulation de création : 26 à créer.
+- **Prochaine action** : vérifier les ids écrits dans les fichiers du worktree de rangement, puis migration de
+  rangement (`migration-rangement.ts --nom 5_series_parallelogrammes`), PR, `db:migrate` par David.
+- **En attente de David** : `create-questions --publier` (26 brouillons) depuis le worktree de rangement, et
+  `update-published-questions --lot parallelogrammes-erreurs-5 --publier` depuis le dépôt principal.
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
-- **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes`, branche `feat/series-5e-parallelogrammes`.
+- **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes-rangement`, branche `feat/series-5e-parallelogrammes-rangement`.
 
 ---
 
