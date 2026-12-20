@@ -294,7 +294,8 @@ const corpusChunks = Array.from({ length: CORPUS_CHUNKS }, (_, k) => ({
 
 describe('liste blanche : aucune écriture légitime abîmée', () => {
 	it('le corpus est bien lu (modèles relus, écrits et de référence)', () => {
-		expect(CORPUS_TEMPLATES.length).toBeGreaterThan(1_000);
+		// ~7 200 modèles le 2026-12-20 : une lecture qui en perdrait la moitié se voit
+		expect(CORPUS_TEMPLATES.length).toBeGreaterThan(6_000);
 	});
 
 	it('les réponses usuelles réécrites par le moteur passent inchangées', () => {
