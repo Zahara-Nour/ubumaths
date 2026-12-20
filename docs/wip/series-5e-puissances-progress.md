@@ -6,9 +6,9 @@ _Mis à jour le 2026-12-20, lot écrit et essayé en local._
 
 - **État** : découpage et composition validés (David, 2026-12-20, « je valide » : questions 1 à 4 oui). Phase 0 du
   lot (17 modèles neufs + erreurs prévues de 3 publiés) validée (« oui », 2026-12-20).
-- **Prochaine action** : après le « oui » aux écarts, PR du lot, merge, worktree de rangement, brouillons en prod
+- **Prochaine action** : PR du lot, merge, worktree de rangement, brouillons en prod
   (David), migration de rangement, relecture.
-- **En attente de David** : « oui » aux 9 écarts du lot (section « Lot écrit »).
+- **En attente de David** : rien (écarts du lot validés le 2026-12-20).
 - **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu’une classe n’est pas
   liée) ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints aux exposants 2 et 3.
 - **Worktree** : `../ubumaths-wt-series-5e-puissances` (`feat/series-5e-puissances`, poussée, sans PR ; journal sur la
@@ -201,3 +201,5 @@ Phase 0 du lot : oui ? Recommandation : oui.
    `question:specs` gardé pour cette raison).
 
 Question à David : ces écarts, oui ? Recommandation : oui.
+
+**Réponse de David (2026-12-20)** : « oui ». Écarts du lot validés.
