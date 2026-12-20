@@ -285,7 +285,9 @@ _Vérifié le 2026-12-08._
     l'insertion qu'à l'admin). Une erreur `critical` déclenche `notifyCriticalError` :
     notification urgente à tous les admins (`createSystemNotification`, événement
     `error_critical`), message et URL échappés (`escapeHtml`) : ils s'affichent comme du texte ;
-  - `getUserContext` ajoute `user_id` et `user_role` ;
+  - `getUserContext` ajoute `user_id` et `user_role` (relit `profiles`) : utilisé par
+    `hooks.server.ts` ; `POST /api/errors/log` prend plutôt le rôle de `locals.profile`,
+    déjà lu par le hook, pour ne pas ajouter un appel à la base par erreur reçue (L213) ;
   - lecture : `getErrorStats` (RPC `get_error_stats`),
     `getErrorOccurrences`, `getErrorLog` ;
   - résolution et purge : `resolveError` (RPC `resolve_error`),
@@ -665,7 +667,7 @@ _Vérifié le 2026-12-08._
   contexte et l'URL, jeton du carnet masqué dans l'URL et le message, message de l'alerte
   critique échappé.
 - `src/routes/api/errors/log/__tests__/log.test.ts` : `critical` ramené à `error` sans compte approuvé,
-  taille du contexte bornée.
+  taille du contexte bornée, rôle repris de `locals.profile` sans relire le profil.
 - `tests/integration/database/error-monitoring-triggers.test.ts` : empreinte SHA-256 et
   regroupement en base.
 - `tests/integration/resources-view-search.test.ts` : vue `resources` et `search_resources`
