@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : #4368 mergée, `db:migrate` demandé._
+_Mis à jour le 2026-12-20 : brouillons rangés en prod, relecture demandée._
 
 - **État** : 14 brouillons créés en prod (ids sur `main`), 9 publiés complétés (vérifié en prod) ; migration de
-  rangement mergée (#4368), seule en attente · **Prochaine action** : après `db:migrate`, vérifier le rangement en
-  prod, puis relecture des brouillons dans `/dev/modeles?noeud=4&statut=draft` · **En attente de David** :
-  `pnpm db:migrate`, puis la relecture · **Pièges** : à la relecture, nommer les brouillons d'autres chantiers ;
+  rangement appliquée et vérifiée (14 rangés, un point chacun) · **Prochaine action** : lire les verdicts de
+  relecture, corriger, puis `publier-lot.ts` en simulation · **En attente de David** : relecture des 14 brouillons
+  dans `/dev/modeles?noeud=4&statut=draft` (aucun autre brouillon de 4e) · **Pièges** : à la relecture, nommer les brouillons d'autres chantiers ;
   `publier-lot` puis le fichier des séries (`-fichier.py`) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -168,3 +168,4 @@ remplace par une autre vraie erreur ; les tirages sont parcourus par script.
 - 2026-12-20 : David crée les 14 brouillons en prod et lance `update-published-questions --lot
 calcul-litteral-erreurs-4 --publier` (9 modifiés, vérifiés en prod). Ids et migration de rangement : #4368 mergée.
   `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
+- 2026-12-20 : `db:migrate` de David ; vérifié en prod : 14 brouillons rangés sur leur nœud, un point chacun. Relecture demandée.
