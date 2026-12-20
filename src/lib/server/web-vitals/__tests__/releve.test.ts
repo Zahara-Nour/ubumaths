@@ -126,6 +126,21 @@ describe('summarize', () => {
 		});
 	});
 
+	it('compte le temps des changements de page (NAV) comme les autres indicateurs', () => {
+		const navs = [400, 800, 1200, 1600, 2000].map((value) => ({
+			route: '/(public)/automaths',
+			metric: 'NAV',
+			value
+		}));
+		const releve = summarize(navs, 28, false);
+
+		expect(releve.global.NAV).toEqual({ count: 5, p75: 1600 });
+		expect(releve.routes[0]).toEqual({
+			route: '/(public)/automaths',
+			metrics: { NAV: { count: 5, p75: 1600 } }
+		});
+	});
+
 	it('CLS arrondi au millième', () => {
 		const releve = summarize(
 			Array.from({ length: 5 }, () => ({ route: '/(public)', metric: 'CLS', value: 0.1234 })),

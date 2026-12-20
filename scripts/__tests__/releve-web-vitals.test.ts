@@ -25,6 +25,15 @@ describe('rate — seuils de Google au 75ᵉ centile', () => {
 	});
 });
 
+describe('rate — changements de page (NAV), seuils à nous', () => {
+	it('bon jusqu’à 1 s, mauvais au-delà de 3 s', () => {
+		expect(rate('nav_ms', 1000)).toBe('good');
+		expect(rate('nav_ms', 1001)).toBe('needs-improvement');
+		expect(rate('nav_ms', 3000)).toBe('needs-improvement');
+		expect(rate('nav_ms', 3001)).toBe('poor');
+	});
+});
+
 describe('formatValue', () => {
 	it('millisecondes sous la seconde, secondes à virgule au-delà, CLS à 3 décimales', () => {
 		expect(formatValue('inp_ms', 96)).toBe('96 ms');
@@ -81,6 +90,29 @@ describe('renderReport', () => {
 		expect(report).not.toContain('undefined');
 	});
 
+	it('NAV : ligne du tableau global, colonne par page, seuils dits « à nous »', () => {
+		const report = renderReport({
+			days: 28,
+			total: 40,
+			global: { nav_ms: 1200 },
+			routes: [
+				{
+					route: '/(protected)/grand-prix',
+					count: 30,
+					values: { nav_ms: 3500 },
+					counts: { nav_ms: 30 }
+				}
+			]
+		});
+		expect(report).toContain('| NAV | 🟠 1,2 s | ≤ 1,0 s / > 3,0 s (à nous) |');
+		expect(report).toContain('| Page | Mesures | LCP | INP | CLS | FCP | TTFB | NAV |');
+		expect(report).toContain('| `/(protected)/grand-prix` | 30 | — | — | — | — | — | 🔴 3,5 s |');
+		expect(report).toContain('- `/(protected)/grand-prix` (30 mesures)');
+		// Ce que mesure NAV, et la limite des indicateurs de Google
+		expect(report).toContain('changement de page');
+		expect(report).toContain('page d’arrivée');
+	});
+
 	it('aucune page au rouge : le dit explicitement', () => {
 		const report = renderReport({ days: 28, total: 10, global: {}, routes: [] });
 		expect(report).toContain('Aucune page au rouge');
@@ -126,6 +158,21 @@ describe('toReportInput — réponse de GET /api/web-vitals/releve', () => {
 			}
 		]
 	};
+
+	it('lit le temps des changements de page (NAV)', () => {
+		const input = toReportInput(
+			releveSchema.parse({
+				days: 28,
+				total: 12,
+				truncated: false,
+				global: { NAV: { p75: 900, count: 12 } },
+				routes: [{ route: '/(public)/atelier', metrics: { NAV: { p75: 900, count: 12 } } }]
+			})
+		);
+
+		expect(input.global).toEqual({ nav_ms: 900 });
+		expect(input.routes[0].values).toEqual({ nav_ms: 900 });
+	});
 
 	it('p75 et nombre de mesures par indicateur ; pages les plus mesurées d’abord', () => {
 		const input = toReportInput(releveSchema.parse(releve));

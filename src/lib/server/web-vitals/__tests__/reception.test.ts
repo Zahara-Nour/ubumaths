@@ -76,6 +76,12 @@ describe('keepValidSamples', () => {
 		expect(kept).toEqual([{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 }]);
 	});
 
+	it('garde le temps d’un changement de page (NAV)', () => {
+		expect(
+			keepValidSamples([{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 }], ROUTES)
+		).toEqual([{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 }]);
+	});
+
 	it('écarte une adresse réelle, même de la forme d’une route', () => {
 		// Un jeton en minuscules passe le filtre de la table : la liste l'arrête
 		expect(
@@ -95,6 +101,7 @@ describe('keepValidSamples', () => {
 	it.each([
 		['valeur absurde', { route: '/', metric: 'LCP', value: 5_648_992 }],
 		['valeur négative', { route: '/', metric: 'TTFB', value: -1 }],
+		['changement de page de plus de dix minutes', { route: '/', metric: 'NAV', value: 600_001 }],
 		['CLS au-delà de 100', { route: '/', metric: 'CLS', value: 101 }],
 		['valeur en texte', { route: '/', metric: 'LCP', value: '1200' }],
 		['valeur nulle (NaN sérialisé)', { route: '/', metric: 'LCP', value: null }],

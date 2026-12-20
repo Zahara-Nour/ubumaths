@@ -22,6 +22,7 @@ import {
 import { createInpTracker, type InteractionEntry } from '#lib/utils/inp-tracker.ts';
 import {
 	createClsTracker,
+	createNavigationTimer,
 	createSampleCollector,
 	WEB_VITALS_ENDPOINT,
 	type SampleCollector,
@@ -563,6 +564,8 @@ const webVitalsObservers: PerformanceObserver[] = [];
 let currentRouteId: string | null = null;
 /** Mesures de la visite à remettre à notre serveur ; `null` hors collecte */
 let sampleCollector: SampleCollector | null = null;
+/** Changement de page en cours (`noteNavigationStart` → `noteNavigationEnd`) */
+const navigationTimer = createNavigationTimer();
 
 /**
  * Sanitize URL by removing sensitive query parameters
@@ -658,6 +661,48 @@ function readFirstHiddenTime(): number {
 export function noteWebVitalsRoute(routeId: string | null): void {
 	currentRouteId = routeId;
 	sampleCollector?.noteRoute(routeId);
+}
+
+/**
+ * Début d'un changement de page dans le site (`beforeNavigate` du layout racine) :
+ * le chronomètre de `NAV` part. Rien si la page va être quittée (lien vers un autre
+ * site, rechargement) ou si seule l'adresse change, pas la page (`?onglet=…`, `#ancre`).
+ * Les chemins ne servent qu'à cette comparaison : ils ne sont jamais envoyés.
+ */
+export function noteNavigationStart(
+	fromPath: string | null,
+	toPath: string | null,
+	willUnload: boolean
+): void {
+	if (!sampleCollector || willUnload || !toPath || toPath === fromPath) return;
+	navigationTimer.start(performance.now());
+}
+
+/**
+ * Fin d'un changement de page (`afterNavigate` du layout racine) : la page visée est
+ * montée avec ses données du serveur ; le temps compte jusqu'au rendu suivant
+ * (décision du 2026-12-20 : ce que la page charge ensuite elle-même n'est pas compté).
+ * Onglet passé en arrière-plan entre-temps : la visite est déjà envoyée, la mesure
+ * est ignorée par le collecteur.
+ */
+export function noteNavigationEnd(
+	routeId: string | null,
+	fromPath: string | null,
+	toPath: string | null
+): void {
+	const collector = sampleCollector;
+	if (!collector) return;
+	const mountedAt = performance.now();
+	// Le chronomètre s'arrête toujours ; seule l'adresse a changé (ou redirection vers la
+	// page de départ) : rien n'est compté
+	const untilMounted = navigationTimer.end(mountedAt);
+	if (untilMounted === null || !toPath || toPath === fromPath) return;
+	// Rendu suivant : la frame qui peint la page, puis la fin de cette frame
+	requestAnimationFrame(() => {
+		setTimeout(() => {
+			collector.recordNavigation(routeId, untilMounted + (performance.now() - mountedAt));
+		}, 0);
+	});
 }
 
 /**

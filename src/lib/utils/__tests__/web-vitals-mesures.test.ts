@@ -8,15 +8,16 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
 	createClsTracker,
+	createNavigationTimer,
 	createSampleCollector,
 	isMeasuredRoute,
 	isPlausibleValue,
 	type WebVitalSample
 } from '../web-vitals-mesures.ts';
 
-function collecteur() {
+function collecteur(random?: () => number) {
 	const send = vi.fn<(samples: WebVitalSample[]) => void>();
-	return { send, collector: createSampleCollector(send) };
+	return { send, collector: createSampleCollector(send, random) };
 }
 
 describe('isMeasuredRoute', () => {
@@ -238,6 +239,149 @@ describe('createSampleCollector', () => {
 		collector.flush();
 
 		expect(send.mock.calls[0][0]).toEqual([{ route: '/', metric: 'CLS', value: 0.2 }]);
+	});
+});
+
+describe('createSampleCollector — changements de page (NAV)', () => {
+	it('envoie le temps d’un changement de page, sur la page d’arrivée de ce changement', () => {
+		const { send, collector } = collecteur();
+		collector.noteRoute('/(protected)/dashboard');
+		collector.noteRoute('/(protected)/dashboard/student/mon-travail');
+		collector.recordNavigation('/(protected)/dashboard/student/mon-travail', 1200.4);
+
+		collector.flush();
+
+		expect(send.mock.calls[0][0]).toEqual([
+			{ route: '/(protected)/dashboard/student/mon-travail', metric: 'NAV', value: 1200 }
+		]);
+	});
+
+	it('une seule mesure NAV par visite, même après plusieurs changements de page', () => {
+		const { send, collector } = collecteur();
+		collector.noteRoute('/');
+		collector.recordNavigation('/(public)/atelier', 300);
+		collector.recordNavigation('/(public)/automaths', 900);
+		collector.recordNavigation('/(protected)/grand-prix', 1500);
+
+		collector.flush();
+
+		const navs = send.mock.calls[0][0].filter((sample) => sample.metric === 'NAV');
+		expect(navs).toHaveLength(1);
+	});
+
+	it('tire la mesure au hasard : chaque changement de page a sa chance', () => {
+		// Tirage « toujours en dessous » : chaque nouveau changement remplace le précédent
+		const toujours = collecteur(() => 0);
+		// Tirage « jamais en dessous » : le premier reste
+		const jamais = collecteur(() => 0.999);
+		for (const { collector } of [toujours, jamais]) {
+			collector.noteRoute('/');
+			collector.recordNavigation('/(public)/atelier', 300);
+			collector.recordNavigation('/(public)/automaths', 900);
+			collector.recordNavigation('/(protected)/grand-prix', 1500);
+			collector.flush();
+		}
+
+		expect(toujours.send.mock.calls[0][0]).toEqual([
+			{ route: '/(protected)/grand-prix', metric: 'NAV', value: 1500 }
+		]);
+		expect(jamais.send.mock.calls[0][0]).toEqual([
+			{ route: '/(public)/atelier', metric: 'NAV', value: 300 }
+		]);
+	});
+
+	it('tirage équitable : le i-ième changement remplace le tiré avec une chance sur i', () => {
+		// 0,4 : sous 1/2 (le 2ᵉ remplace le 1ᵉʳ), pas sous 1/3 (le 3ᵉ ne remplace pas)
+		const { send, collector } = collecteur(() => 0.4);
+		collector.noteRoute('/');
+		collector.recordNavigation('/(public)/atelier', 300);
+		collector.recordNavigation('/(public)/automaths', 900);
+		collector.recordNavigation('/(protected)/grand-prix', 1500);
+
+		collector.flush();
+
+		expect(send.mock.calls[0][0]).toEqual([
+			{ route: '/(public)/automaths', metric: 'NAV', value: 900 }
+		]);
+	});
+
+	it('un changement vers une page d’admin, de /dev ou d’erreur ne prend pas part au tirage', () => {
+		const { send, collector } = collecteur(() => 0);
+		collector.noteRoute('/');
+		collector.recordNavigation('/(public)/atelier', 300);
+		collector.recordNavigation('/(protected)/dashboard/admin/users', 900);
+		collector.recordNavigation('/dev/essai', 900);
+		collector.recordNavigation(null, 900);
+
+		collector.flush();
+
+		expect(send.mock.calls[0][0]).toEqual([
+			{ route: '/(public)/atelier', metric: 'NAV', value: 300 }
+		]);
+	});
+
+	it('un temps absurde (plus de dix minutes) ne prend pas part au tirage', () => {
+		const { send, collector } = collecteur(() => 0);
+		collector.noteRoute('/');
+		collector.recordNavigation('/(public)/atelier', 300);
+		collector.recordNavigation('/(public)/automaths', 600_001);
+
+		collector.flush();
+
+		expect(send.mock.calls[0][0]).toEqual([
+			{ route: '/(public)/atelier', metric: 'NAV', value: 300 }
+		]);
+	});
+
+	it('un changement de page après l’envoi n’est ni gardé ni envoyé', () => {
+		const { send, collector } = collecteur();
+		collector.noteRoute('/');
+		collector.flush();
+		collector.recordNavigation('/(public)/atelier', 300);
+		collector.flush();
+
+		expect(send).not.toHaveBeenCalled();
+	});
+
+	it('sans changement de page, aucune mesure NAV', () => {
+		const { send, collector } = collecteur();
+		collector.noteRoute('/');
+		collector.recordLoad('LCP', 1000);
+
+		collector.flush();
+
+		expect(send.mock.calls[0][0]).toEqual([{ route: '/', metric: 'LCP', value: 1000 }]);
+	});
+});
+
+describe('createNavigationTimer', () => {
+	it('rend le temps entre le début du changement et l’affichage de la page', () => {
+		const timer = createNavigationTimer();
+		timer.start(1000);
+
+		expect(timer.end(2200)).toBe(1200);
+	});
+
+	it('arrivée sur le site (aucun début noté) : rien', () => {
+		const timer = createNavigationTimer();
+
+		expect(timer.end(500)).toBeNull();
+	});
+
+	it('deux clics rapides : seul le dernier compte, depuis son propre début', () => {
+		const timer = createNavigationTimer();
+		timer.start(1000);
+		timer.start(1300);
+
+		expect(timer.end(2000)).toBe(700);
+	});
+
+	it('une fin ne compte qu’une fois', () => {
+		const timer = createNavigationTimer();
+		timer.start(1000);
+		timer.end(1500);
+
+		expect(timer.end(1800)).toBeNull();
 	});
 });
 

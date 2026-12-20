@@ -26,8 +26,13 @@ type LoadMetric = 'LCP' | 'FCP' | 'TTFB';
 
 // Constantes
 
-/** Indicateurs gardés (`FID`, retiré par Google, n'en fait pas partie) */
-export const SAMPLE_METRICS = ['LCP', 'FCP', 'TTFB', 'INP', 'CLS'] as const;
+/**
+ * Indicateurs gardés (`FID`, retiré par Google, n'en fait pas partie). `NAV` est à
+ * nous, pas à Google : le temps d'un changement de page dans le site (chantier
+ * `web-vitals-nav`, 2026-12-20), que LCP, FCP et TTFB ne voient pas (page d'arrivée
+ * seule).
+ */
+export const SAMPLE_METRICS = ['LCP', 'FCP', 'TTFB', 'INP', 'CLS', 'NAV'] as const;
 export const SAMPLE_DEVICE_TYPES = ['mobile', 'tablet', 'desktop'] as const;
 
 /** Adresse de réception */
@@ -110,9 +115,20 @@ function roundValue(metric: SampleMetric, value: number): number {
  * - Chargement (TTFB, FCP, LCP) : sur la page d'arrivée ; le LCP retenu est le
  *   dernier observé avant l'envoi.
  * - CLS : rattaché à la page courante ; INP : à la page où l'interaction a commencé.
- * - Une mesure hors bornes ou d'une page non comptée est écartée.
+ * - NAV : **un seul** changement de page par visite, tiré au hasard parmi ceux de la
+ *   visite (décision du 2026-12-20). Plusieurs mesures d'une même visite, écrites
+ *   ensemble, laisseraient lire son parcours dans la table (« ni identifiant de
+ *   visite », registre des traitements). Tirage équitable : le i-ième changement
+ *   remplace le tiré avec une chance sur i.
+ * - Une mesure hors bornes ou d'une page non comptée est écartée (et ne prend pas
+ *   part au tirage).
+ *
+ * @param random - Tirage dans [0, 1) ; remplaçable pour les tests
  */
-export function createSampleCollector(send: (samples: WebVitalSample[]) => void) {
+export function createSampleCollector(
+	send: (samples: WebVitalSample[]) => void,
+	random: () => number = Math.random
+) {
 	/** Page d'arrivée (première route notée) et page courante */
 	let landingRoute: string | null = null;
 	/** Vrai dès la première page notée, même sans route (page d'erreur) */
@@ -122,6 +138,9 @@ export function createSampleCollector(send: (samples: WebVitalSample[]) => void)
 	const load = new Map<LoadMetric, number>();
 	let cls: number | null = null;
 	let inp: { value: number; route: string | null } | null = null;
+	/** Changement de page tiré, et nombre de changements mesurables vus */
+	let navigation: WebVitalSample | null = null;
+	let navigationCount = 0;
 	/** Vrai après l'envoi de la visite : plus rien n'est gardé ni envoyé */
 	let sent = false;
 
@@ -156,6 +175,15 @@ export function createSampleCollector(send: (samples: WebVitalSample[]) => void)
 			inp = { value, route: routeId };
 		},
 
+		/** Changement de page fini : la page d'arrivée et le temps mis à l'afficher */
+		recordNavigation(routeId: string | null, durationMs: number): void {
+			if (sent) return;
+			const candidate = sample(routeId, 'NAV', durationMs);
+			if (!candidate) return;
+			navigationCount += 1;
+			if (navigationCount === 1 || random() < 1 / navigationCount) navigation = candidate;
+		},
+
 		flush(): void {
 			// Tant qu'aucune page n'est notée (page pas encore démarrée), tout attend
 			if (sent || !landed) return;
@@ -173,6 +201,7 @@ export function createSampleCollector(send: (samples: WebVitalSample[]) => void)
 			load.clear();
 			if (cls !== null) keep(sample(currentRoute, 'CLS', cls));
 			if (inp !== null) keep(sample(inp.route, 'INP', inp.value));
+			keep(navigation);
 
 			if (samples.length > 0) send(samples);
 		}
@@ -180,3 +209,28 @@ export function createSampleCollector(send: (samples: WebVitalSample[]) => void)
 }
 
 export type SampleCollector = ReturnType<typeof createSampleCollector>;
+
+/**
+ * Chronomètre d'un changement de page dans le site : de son début (`start`, au
+ * `beforeNavigate`) à la page affichée (`end`, après `afterNavigate`).
+ *
+ * - Un nouveau début remplace le précédent (deux clics rapides : le dernier compte ;
+ *   un changement annulé est remplacé par le suivant).
+ * - Une redirection compte : l'élève attend jusqu'à la page finale.
+ * - Une fin sans début (arrivée sur le site) ne rend rien ; une fin ne sert qu'une fois.
+ */
+export function createNavigationTimer() {
+	let startedAt: number | null = null;
+
+	return {
+		start(time: number): void {
+			startedAt = time;
+		},
+		/** Durée du changement en cours, ou `null` s'il n'y en a pas */
+		end(time: number): number | null {
+			const start = startedAt;
+			startedAt = null;
+			return start === null ? null : time - start;
+		}
+	};
+}

@@ -13,6 +13,8 @@ import {
 	captureError,
 	flushErrors,
 	initWebVitals,
+	noteNavigationEnd,
+	noteNavigationStart,
 	noteWebVitalsRoute,
 	sendSamplesToServer
 } from '../errorMonitoring';
@@ -335,5 +337,96 @@ describe('Web Vitals — envoi à notre serveur', () => {
 		expect(fetch).toHaveBeenCalledTimes(1);
 		expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/api/web-vitals');
 		beacon.mockRestore();
+	});
+});
+
+describe('Web Vitals — temps des changements de page (NAV)', () => {
+	// Horloge et frames sous le contrôle des minuteurs simulés
+	beforeEach(() => {
+		vi.spyOn(performance, 'now').mockImplementation(() => Date.now());
+		vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
+			setTimeout(() => callback(Date.now()), 16)
+		);
+	});
+
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	/** Rendu suivant : la frame, puis la fin de la frame */
+	async function paint() {
+		await vi.advanceTimersByTimeAsync(20);
+	}
+
+	/** Un changement de page complet, de `from` à `to`, rendu compris */
+	async function navigate(fromPath: string, toPath: string, routeId: string) {
+		noteNavigationStart(fromPath, toPath, false);
+		vi.advanceTimersByTime(400);
+		noteWebVitalsRoute(routeId);
+		noteNavigationEnd(routeId, fromPath, toPath);
+		await paint();
+	}
+
+	it('remet le temps d’un changement de page, sur la route de la page affichée', async () => {
+		noteWebVitalsRoute('/(public)');
+		await navigate('/', '/atelier', '/(public)/atelier');
+		await hideAndShow();
+
+		const navs = samples.filter((sample) => sample.metric === 'NAV');
+		expect(navs).toHaveLength(1);
+		expect(navs[0].route).toBe('/(public)/atelier');
+		// 400 ms jusqu'à la page montée, puis la frame qui la peint
+		expect(navs[0].value).toBeGreaterThanOrEqual(400);
+		expect(navs[0].value).toBeLessThan(450);
+	});
+
+	it('une seule mesure NAV par visite', async () => {
+		noteWebVitalsRoute('/(public)');
+		await navigate('/', '/atelier', '/(public)/atelier');
+		await navigate('/atelier', '/automaths', '/(public)/automaths');
+		await navigate('/automaths', '/grapheur', '/(public)/grapheur');
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toHaveLength(1);
+	});
+
+	it('seule l’adresse change (onglet, ancre) : rien', async () => {
+		noteWebVitalsRoute('/(public)/atelier');
+		await navigate('/atelier', '/atelier', '/(public)/atelier');
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
+	});
+
+	it('page quittée (lien vers un autre site, rechargement) : rien', async () => {
+		noteWebVitalsRoute('/(public)/atelier');
+		noteNavigationStart('/atelier', '/automaths', true);
+		noteWebVitalsRoute('/(public)/automaths');
+		noteNavigationEnd('/(public)/automaths', '/atelier', '/automaths');
+		await paint();
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
+	});
+
+	it('arrivée sur le site : pas de mesure NAV (le chargement a LCP, FCP, TTFB)', async () => {
+		noteWebVitalsRoute('/(public)');
+		noteNavigationEnd('/(public)', null, '/');
+		await paint();
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
+	});
+
+	it('onglet passé en arrière-plan avant l’affichage : la mesure n’est pas envoyée', async () => {
+		noteWebVitalsRoute('/(public)');
+		noteNavigationStart('/', '/atelier', false);
+		await hideAndShow();
+		noteWebVitalsRoute('/(public)/atelier');
+		noteNavigationEnd('/(public)/atelier', '/', '/atelier');
+		await paint();
+		await hideAndShow();
+
+		expect(samples.filter((sample) => sample.metric === 'NAV')).toEqual([]);
 	});
 });
