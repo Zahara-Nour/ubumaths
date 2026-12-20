@@ -27,6 +27,13 @@ de temps avant de voir quelque chose, avant que le gros du contenu soit là, com
 page met à réagir à un clic, et si la page saute pendant qu'elle se charge. Google s'en sert pour
 classer les sites ; les élèves, eux, le sentent sur un vieux téléphone ou la Wi-Fi du collège.
 
+Ces mesures de Google ne voient que **la première page d'une visite**, celle qu'on ouvre par un
+lien, un favori ou un rechargement. Un élève qui passe ensuite de son tableau de bord à « Mon
+travail » n'est pas chronométré par elles. Chiphre ajoute donc sa propre mesure, `NAV` : le
+temps d'un changement de page dans le site, du clic à la page affichée. Exemple : l'élève clique
+« Mon travail », la page apparaît 1,2 s plus tard : `NAV` = 1,2 s, orange (bon jusqu'à 1 s,
+mauvais au-delà de 3 s).
+
 Chiphre mesure ces chiffres **chez les vrais visiteurs** : à chaque visite, le navigateur envoie
 ses mesures au serveur, avec le nom de la page et le type d'appareil, sans rien qui désigne le
 visiteur. Elles sont gardées 90 jours. Le 1er de chaque mois, une tâche automatique fait le bilan
@@ -60,6 +67,18 @@ fait jamais.
   aucune clé de la base.
 - **Pas de conclusion sur moins de 10 mesures** : sur une page peu visitée, une seule visite lente
   suffirait à la faire passer au rouge.
+- **Une seule mesure `NAV` par visite, tirée au hasard** (2026-12-20) : plusieurs mesures d'une
+  même visite, envoyées ensemble, laisseraient lire le chemin d'un élève dans le site (tableau
+  de bord, puis Mon travail, puis le Grand Prix), à l'heure près. Une par visite suffit : avec
+  quelques milliers de visites par mois, les pages fréquentées ont assez de mesures.
+- **`NAV` s'arrête quand la page est montée avec ses données du serveur** (2026-12-20) : ce
+  qu'une page charge ensuite elle-même (derrière un squelette) n'est pas compté. Mesurer jusqu'au
+  contenu final demanderait de toucher chaque page.
+- **`NAV` est un peu optimiste** : un changement de page pendant lequel l'élève passe sur un autre
+  onglet n'est pas compté (la visite est déjà envoyée), et c'est souvent un changement lent. Une
+  redirection compte, sauf celle qui ramène à la page de départ.
+- **Seuils de `NAV` à nous, 1 s et 3 s** (2026-12-20) : Google n'en donne pas. Au-delà d'une
+  seconde, l'élève sent qu'il attend ; au-delà de trois, il reclique ou décroche.
 
 ### Ce qu'on pourrait améliorer
 
@@ -72,7 +91,7 @@ fait jamais.
 
 ## Les vraies mesures : notre table
 
-Le navigateur de chaque visiteur envoie ses mesures (LCP, FCP, TTFB, INP, CLS) à
+Le navigateur de chaque visiteur envoie ses mesures (LCP, FCP, TTFB, INP, CLS, et `NAV`, à nous) à
 `/api/web-vitals`, sous l'identifiant de route de la page, sans rien qui désigne le visiteur ;
 le serveur les écrit dans `web_vital_samples`, gardées 90 jours (fonctionnement :
 [surveillance-des-erreurs.md](../systeme/surveillance-des-erreurs.md)). C'est la source qui fait
@@ -82,6 +101,10 @@ sur la Wi-Fi du collège.
 À savoir pour lire ces mesures :
 
 - `route` est l'identifiant SvelteKit : l'accueil est `/(public)`, pas `/` ;
+- **LCP, FCP et TTFB ne portent que sur la page d'arrivée** de la visite : une page qu'on
+  ouvre surtout depuis l'intérieur du site (Grand Prix, Mon travail) y a peu de mesures, et
+  celles-ci décrivent le démarrage du site sur cette page, pas son affichage habituel ;
+  `NAV` couvre les changements de page, une mesure par visite ;
 - une ligne par visite et par indicateur, envoyée au premier passage de l'onglet en
   arrière-plan ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ;
 - TTFB et CLS suivent la définition de Google ; le journal des erreurs ne reçoit plus TTFB,
@@ -99,7 +122,8 @@ WEB_VITALS_RELEVE_TOKEN=… npx tsx scripts/releve-web-vitals.ts 28   # 1 à 90 
 ## Le relevé mensuel
 
 `.github/workflows/web-vitals.yml`, le 1er du mois : `scripts/releve-web-vitals.ts` relève
-28 jours, classe chaque indicateur selon les seuils de Google (🟢 / 🟠 / 🔴) et publie une issue
+28 jours, classe chaque indicateur selon les seuils de Google, et `NAV` selon les nôtres
+(🟢 / 🟠 / 🔴), et publie une issue
 « Core Web Vitals — relevé AAAA-MM » (la précédente est refermée). Une page est **à regarder**
 si un indicateur est au rouge sur au moins 10 mesures de cet indicateur.
 

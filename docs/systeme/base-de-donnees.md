@@ -1492,7 +1492,7 @@ passent à NULL (`ON DELETE SET NULL`) ; aucune autre clé étrangère ne vise `
 au moins réussie ; `20261218235423`), `failed` ou `timeout` ; passages gardés **1 an** par
 `run_cleanup_expired_data`.
 `web_vital_samples` (`20261121205833`) : mesures de performance des visiteurs (LCP, FCP, TTFB, INP,
-CLS), **anonymes** : heure arrondie à l'heure, identifiant de ligne tiré au hasard (pas de
+CLS, et depuis `20261220161251` `NAV`, temps d'un changement de page, une mesure par visite au plus), **anonymes** : heure arrondie à l'heure, identifiant de ligne tiré au hasard (pas de
 compteur, qui garderait l'ordre des envois), page sous la forme de son identifiant de route
 (`/(public)/cours/[token]` ; chaque segment est un mot en minuscules, un groupe `(…)` ou un
 paramètre `[…]`, et un début d'UUID est refusé : un filet, la liste des routes connues étant

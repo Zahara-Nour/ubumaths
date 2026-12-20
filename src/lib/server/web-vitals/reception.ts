@@ -64,17 +64,24 @@ export const KNOWN_ROUTES: ReadonlySet<string> = new Set(
  * Mesures à écrire : bien formées, dans les bornes, d'une page du site qui est
  * comptée (ni admin ni `/dev`). Les autres sont écartées une à une : une valeur
  * absurde ne fait pas perdre le reste de l'envoi.
+ *
+ * **Une mesure par indicateur et par envoi** (la première valide) : c'est ce
+ * qu'envoie le navigateur (une visite, un envoi), et un client modifié ne peut pas
+ * glisser plusieurs `NAV`, donc un parcours, dans un même envoi.
  */
 export function keepValidSamples(
 	rawSamples: readonly unknown[],
 	knownRoutes: ReadonlySet<string> = KNOWN_ROUTES
 ): WebVitalSample[] {
 	const kept: WebVitalSample[] = [];
+	const seenMetrics = new Set<string>();
 	for (const raw of rawSamples) {
 		const parsed = sampleSchema.safeParse(raw);
 		if (!parsed.success) continue;
 		const { route, metric, value } = parsed.data;
 		if (!knownRoutes.has(route) || !isMeasuredRoute(route)) continue;
+		if (seenMetrics.has(metric)) continue;
+		seenMetrics.add(metric);
 		kept.push({ route, metric, value });
 	}
 	return kept;
