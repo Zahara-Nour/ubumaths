@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261220171858_questions_4e_series_calcul_litteral_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "45382e22-c75f-4494-a392-f4d02ba15a39",
+			"title": "Cours : développer avec la distributivité (carte)",
+			"fichier": "01-C1-carte-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["4-022"]
+		},
+		{
+			"id": "635ec7ab-fa68-4429-b821-3365264c69cb",
+			"title": "Cours : vrai ou faux sur le développement",
+			"fichier": "02-C2-vrai-faux-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["4-022"]
+		},
+		{
+			"id": "76045c26-6398-4d0a-ac52-7847d3e32dc0",
+			"title": "Méthode : développer une expression",
+			"fichier": "03-M1-methode-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["4-022"]
+		},
+		{
+			"id": "a8f699f8-294a-4984-8868-349dbf4de0ef",
+			"title": "Cours : factoriser avec un facteur commun (carte)",
+			"fichier": "04-C3-carte-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["4-070"]
+		},
+		{
+			"id": "9deafb19-aed3-4c4a-b02b-90097fd6550b",
+			"title": "Cours : vrai ou faux sur le facteur commun",
+			"fichier": "05-C4-vrai-faux-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["4-070"]
+		},
+		{
+			"id": "27dd6f35-ac9b-42fa-b0ad-83bfebdb16b8",
+			"title": "Méthode : factoriser une expression",
+			"fichier": "06-M2-methode-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["4-070"]
+		},
+		{
+			"id": "7e9edd05-1de1-458a-a7e5-86979b4cbdd0",
+			"title": "Problème : calculer vite en développant",
+			"fichier": "07-P1-calculer-vite-developpant.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["4-022"]
+		},
+		{
+			"id": "b51fa512-82ba-4ede-901f-316d5856d6e7",
+			"title": "Problème : calculer vite en factorisant",
+			"fichier": "08-P2-calculer-vite-factorisant.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["4-070"]
+		},
+		{
+			"id": "e7a258ed-a5a0-48d3-b540-b4ee440d3942",
+			"title": "Cours : écrire une formule avec des lettres (carte)",
+			"fichier": "09-C5-carte-formules.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-021"]
+		},
+		{
+			"id": "9ee4452f-b775-41a4-845d-e6a269f3cb5f",
+			"title": "Méthode : écrire et tester une formule",
+			"fichier": "10-M3-methode-formule.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-075"]
+		},
+		{
+			"id": "fc5c8b70-47bb-435d-a433-8b379b31c6b4",
+			"title": "Cours : démontrer avec des lettres (carte)",
+			"fichier": "11-C6-carte-demontrer.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-023"]
+		},
+		{
+			"id": "48ca376a-f9e4-45fb-9f74-15d70b881588",
+			"title": "Cours : vrai ou faux sur exemple et démonstration",
+			"fichier": "12-C7-vrai-faux-demonstration.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-023"]
+		},
+		{
+			"id": "62a3ba98-d148-4e7f-b364-94992f49c39d",
+			"title": "Méthode : écrire ce qu'on veut démontrer",
+			"fichier": "13-M4-methode-demontrer.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-023"]
+		},
+		{
+			"id": "df27bab0-3ae6-48c0-94c6-7c9cbdec858d",
+			"title": "Démontrer avec des lettres : étapes à ranger",
+			"fichier": "14-D1-demontrer-etapes.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["4-023"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

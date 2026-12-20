@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : lot écrit, PR ouverte._
+_Mis à jour le 2026-12-20 : #4367 mergée, écritures en prod demandées._
 
-- **État** : lot écrit (14 neufs, 9 publiés complétés), specs vertes, simulations prod, essai local ; PR ouverte
-  · **Prochaine action** : merge de la PR (CI verte), puis worktree de rangement et commande
-  `create-questions --dir <chemin absolu> --publier` à donner à David, et
-  `update-published-questions --lot calcul-litteral-erreurs-4 --publier` · **En attente de David** : ces deux
-  écritures en prod · **Pièges** : `--dir` absolu (worktree de rangement) ; migration de rangement après les ids
-  · **Worktree / branche** : `ubumaths-wt-series-4e-calcul-litteral`, `feat/series-4e-calcul-litteral`.
+- **État** : lot mergé (#4367) ; worktree de rangement ouvert · **Prochaine action** : après les deux commandes de
+  David, commiter les ids, vérifier les 9 publiés en prod, migration de rangement (`migration-rangement.ts`), PR
+  · **En attente de David** : `create-questions --dir <rangement>/scripts/questions/4e-series-calcul-litteral
+--publier` et `update-published-questions --lot calcul-litteral-erreurs-4 --publier` · **Pièges** : `--dir`
+  absolu ; `Doc-inchangée:` au commit de la migration · **Worktree / branche** :
+  `ubumaths-wt-series-4e-calcul-litteral-rangement`, `feat/series-4e-calcul-litteral-rangement`.
 
 ---
 
@@ -165,3 +165,4 @@ remplace par une autre vraie erreur ; les tirages sont parcourus par script.
   erreurs prévues ; gardées, et on n'ajoute que les manquantes (v16 « kx × ax pris pour 2kax », v17 « c oublié » ;
   « signe après − » de v17 existait déjà). Défaut relevé dans `54107079` v17 (repli qui rend la bonne réponse) :
   registre, L233. Registre : état « à faire » de L214 et L215 rétabli (sa perte bloquait `ecarts ajouter`).
+- 2026-12-20 : #4367 mergée. Worktree `series-4e-calcul-litteral-rangement` ; les deux écritures en prod demandées à David.
