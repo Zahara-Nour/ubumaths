@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : D59 codé et vérifié en local (2026-12-20) ; PR à ouvrir après la revue `code-reviewer`.
-- **Prochaine action** : revue, PR, `pnpm pr:merger <n>` ; puis clore le lot (D59 reste ouvert au
-  registre jusqu'au `deploy:prod` : « clos = disparu pour les utilisateurs »).
+- **État** : lot fini, PR #4365 mergée (2026-12-20), journal archivé.
+- **Prochaine action** : aucune ; barrer D59 au registre après le prochain `deploy:prod` (« clos =
+  disparu pour les utilisateurs »).
 - **En attente de David** : rien (phase 0 validée : polices commitées, wasm copiés au build).
 - **Pièges** : `preloadFontAssets` retire l'accès aux paquets `@preview` que typst.ts ajoute seul à
   `$typst` → `fetchPackageRegistry()` redonné explicitement ; `assetUrlPrefix` en objet `{ text }`,
