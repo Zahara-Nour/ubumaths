@@ -13,11 +13,11 @@
 	/** Docs d'un dossier sans README, d'après la navigation (titres déjà lus). */
 	const folderDocs = $derived(
 		data.kind === 'dossier'
-			? data.categories.flatMap((category) =>
-					category.docs
-						.map((doc) => ({ ...doc, full: `${category.path}/${doc.path}` }))
-						.filter((doc) => doc.full.startsWith(`${data.dir}/`))
-				)
+			? data.categories
+					.flatMap((category) => category.docs)
+					.filter((doc) => doc.key.startsWith(`${data.dir}/`))
+					.map((doc) => ({ ...doc, full: doc.key }))
+					.sort((a, b) => (a.full < b.full ? -1 : 1))
 			: []
 	);
 	const pageTitle = $derived(data.kind === 'doc' ? data.doc.title : data.dir);

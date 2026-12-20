@@ -106,13 +106,14 @@ describe('resolveDocHref : liens relatifs, depuis le dossier de la doc lue', () 
 });
 
 describe('splitFrontmatter : en-tête YAML', () => {
-	it('lit couvre (liste en bloc, guillemets ou non) et verifie', () => {
+	it('lit rubrique, couvre (liste en bloc, guillemets ou non) et verifie', () => {
 		const { frontmatter, body } = splitFrontmatter(
-			"---\ncouvre:\n  - 'src/lib/a/**'\n  - src/lib/b.ts\nverifie: 2026-12-08\n---\n\n# Titre\n"
+			"---\nrubrique: outils\ncouvre:\n  - 'src/lib/a/**'\n  - src/lib/b.ts\nverifie: 2026-12-08\n---\n\n# Titre\n"
 		);
 		expect(frontmatter).toEqual({
 			couvre: ['src/lib/a/**', 'src/lib/b.ts'],
-			verifie: '2026-12-08'
+			verifie: '2026-12-08',
+			rubrique: 'outils'
 		});
 		expect(body.trim()).toBe('# Titre');
 	});
@@ -131,7 +132,7 @@ describe('splitFrontmatter : en-tête YAML', () => {
 
 	it('sans en-tête : rien, texte intact', () => {
 		const { frontmatter, body } = splitFrontmatter('# Titre\n\n---\n\nsuite\n');
-		expect(frontmatter).toEqual({ couvre: [], verifie: null });
+		expect(frontmatter).toEqual({ couvre: [], verifie: null, rubrique: null });
 		expect(body).toBe('# Titre\n\n---\n\nsuite\n');
 	});
 });

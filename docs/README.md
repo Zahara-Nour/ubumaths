@@ -52,9 +52,20 @@ de la base (`base-de-donnees-tables.md`, juste par construction).
 
 `pnpm docs:a-reverifier` liste les docs dont le code (`couvre:`) a changé dans un commit d'un jour
 **après** leur date `verifie:`, la plus touchée d'abord ; la tâche de nuit en met les dix premières
-dans son bilan. Elle signale, ne bloque rien et ne retire rien de la prod (2026-12-13 : cinq jours
+dans son bilan, et la page Documentation la montre (« À revérifier », lue dans le commit de version
+en prod). Elle signale, ne bloque rien et ne retire rien de la prod (2026-12-13 : cinq jours
 après la revérification, 48 docs sur 98 avaient déjà du code modifié) : David décide d'un lot de
 revérification, mené comme ceux de la [méthode des lots](archive/wip/page-documentation-lots.md#méthode-consigne-de-chaque-lot).
+
+## Rubrique : `rubrique:`
+
+Chaque doc publiée de `systeme/` et de `pratiques/` porte `rubrique: <slug>` dans son en-tête : la
+rubrique où la range l'accueil de la page Documentation (chantier
+[accueil-doc](wip/accueil-doc-progress.md), 2026-12-20). Slugs, dans l'ordre de la page : `eleves`,
+`contenus`, `jeux`, `outils`, `site-public`, `sous-le-capot`, `claude` (toutes les docs de
+`pratiques/`) ; les ADR vont d'office dans « Décisions ». Une doc publiée sans rubrique, ou avec une
+rubrique inconnue, fait échouer les tests et le build (liste : `DOC_RUBRIQUES` de
+`src/lib/server/doc-index.ts`). Son `# Titre` est en mots simples : c'est lui que lit David.
 
 ## Gabarit d'une doc système
 

@@ -55,7 +55,10 @@ Pièges de forme (chantier `doc-en-clair`, 2026-12-20) : la section va du `## En
 suivant, et **tout ce qui suit est replié** sous « Détails techniques » : n'y renvoyer jamais par
 « ci-dessous », écrire « dans les détails techniques » ; un encadré ou un tableau destiné à David
 se place avant le `##` suivant. Une doc de `docs/systeme/` sans `verifie:` n'est **pas publiée** sur
-la page Documentation : son « En clair » ne se lit que dans le dépôt.
+la page Documentation : son « En clair » ne se lit que dans le dépôt. Une doc publiée porte aussi
+`rubrique:` (rangement de l'accueil, liste dans [docs/README.md § Rubrique](../../../docs/README.md#rubrique--rubrique)) :
+sans elle, tests et build échouent. Sa ligne de résumé est la première phrase de « Ce que ça fait » :
+qu'elle se lise seule.
 
 Une image déclarée (`<!-- capture: … -->` au-dessus d'elle) montre un écran que la PR change :
 `pnpm doc:captures <doc>` dans le worktree, image regardée, commitée avec la doc

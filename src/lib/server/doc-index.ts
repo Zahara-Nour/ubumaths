@@ -9,27 +9,96 @@
  * l'est toujours (une décision a un statut, elle ne se revérifie pas). Une doc générée depuis le
  * code (`GENERATED_DOCS`) est publiée d'office : elle est juste par construction (décision du
  * 2026-12-13).
+ *
+ * Rangement (chantier accueil-doc, décisions du 2026-12-20) : chaque doc publiée de `systeme/` et
+ * de `pratiques/` porte `rubrique: <slug>` dans son en-tête (`DOC_RUBRIQUES`) ; sans rubrique, ou
+ * avec une rubrique inconnue, l'index échoue en nommant la doc (test et build rouges). Une ADR va
+ * d'office dans « Décisions » ; la carte n'est dans aucune rubrique.
  */
 import { posix } from 'node:path';
 
 // Types
 
-/** En-tête YAML d'une doc : le code qu'elle décrit et sa date de revérification complète. */
+/** En-tête YAML d'une doc : le code qu'elle décrit, sa date de revérification, sa rubrique. */
 export interface DocFrontmatter {
 	couvre: string[];
 	verifie: string | null;
+	rubrique: string | null;
 }
+
+/** Une doc dont le code a changé depuis sa revérification (`pnpm docs:a-reverifier`). */
+export interface DocReverifyLine {
+	/** Chemin sous `docs/` (`systeme/atelier.md`). */
+	doc: string;
+	/** AAAA-MM-JJ */
+	verifie: string;
+	/** Nombre de fichiers de son `couvre:` modifiés depuis. */
+	count: number;
+}
+
+/**
+ * La liste « À revérifier » de la page : calculée sur l'historique complet (`historique`), ou lue
+ * dans le fichier écrit au moment de la version (`version`) ; cf. `scripts/docs-index/a-reverifier.ts`.
+ */
+export interface DocReverifyState {
+	source: 'historique' | 'version';
+	/** AAAA-MM-JJ */
+	calculeLe: string;
+	docs: DocReverifyLine[];
+}
+
+/** Une rubrique de la page Documentation, dans l'ordre d'affichage. */
+export interface DocRubrique {
+	slug: string;
+	name: string;
+	/** Ce qu'on y trouve, en quelques mots (affiché sous le nom), ou `null`. */
+	hint: string | null;
+	icon: string;
+}
+
+export type DocRubriqueSlug = (typeof DOC_RUBRIQUES)[number]['slug'];
 
 /** Une doc publiée : chemin sous `docs/`, titre, date de revérification (`null` : carte, ADR). */
 export interface DocIndexEntry {
 	key: string;
 	title: string;
 	verifie: string | null;
+	/** Rubrique de la page ; `null` pour la carte seulement. */
+	rubrique: DocRubriqueSlug | null;
+	/** Une ligne tirée de « Ce que ça fait » (`docSummary`), ou `null`. */
+	summary: string | null;
 	/** Générée depuis le code (`GENERATED_DOCS`) : publiée sans `verifie:`. */
 	generated?: true;
 }
 
 // Constantes
+
+/** Les rubriques, dans l'ordre de l'accueil et du menu (décision 5 du 2026-12-20). */
+export const DOC_RUBRIQUES = [
+	{ slug: 'eleves', name: 'Élèves et classes', hint: null, icon: '🎓' },
+	{
+		slug: 'contenus',
+		name: 'Contenus',
+		hint: 'questions, exercices, cours, fiches',
+		icon: '📚'
+	},
+	{ slug: 'jeux', name: 'Jeux et motivation', hint: null, icon: '🎲' },
+	{
+		slug: 'outils',
+		name: 'Outils de maths',
+		hint: 'calculatrice, géométrie, Python…',
+		icon: '🧮'
+	},
+	{ slug: 'site-public', name: 'Le site public', hint: null, icon: '🌐' },
+	{ slug: 'sous-le-capot', name: 'Sous le capot', hint: 'base, serveur, connexion', icon: '⚙️' },
+	{ slug: 'claude', name: 'Comment Claude travaille', hint: null, icon: '🤖' },
+	{ slug: 'decisions', name: 'Décisions', hint: 'ADR', icon: '📜' }
+] as const satisfies readonly DocRubrique[];
+
+const RUBRIQUE_SLUGS: readonly string[] = DOC_RUBRIQUES.map((rubrique) => rubrique.slug);
+
+/** Une ligne de résumé au plus ainsi longue (points de suspension compris). */
+const SUMMARY_MAX_LENGTH = 160;
 
 /** Dossiers de `docs/` embarqués, en plus de la carte. */
 export const EMBEDDED_DIRS = ['systeme', 'pratiques', 'adr'] as const;
@@ -42,6 +111,11 @@ const VERIFIED_ONLY_DIRS: readonly string[] = ['systeme', 'pratiques'];
  * `scripts/generate-db-doc.ts` (`pnpm db:types`), et la CI vérifie qu'elle suit les migrations.
  */
 const GENERATED_DOCS: readonly string[] = ['systeme/base-de-donnees-tables.md'];
+
+/** Rubrique d'une doc générée : son en-tête est écrit par le script, pas à la main. */
+const GENERATED_RUBRIQUES: Readonly<Record<string, DocRubriqueSlug>> = {
+	'systeme/base-de-donnees-tables.md': 'sous-le-capot'
+};
 
 /**
  * Formats d'image embarqués (chantier doc-en-clair). Pas de SVG : ouvert seul à son adresse,
@@ -101,7 +175,7 @@ function isPublished(key: string, frontmatter: DocFrontmatter): boolean {
 
 /** Sépare l'en-tête YAML (`couvre:`, `verifie:`) du texte de la doc. */
 export function splitFrontmatter(content: string): { frontmatter: DocFrontmatter; body: string } {
-	const frontmatter: DocFrontmatter = { couvre: [], verifie: null };
+	const frontmatter: DocFrontmatter = { couvre: [], verifie: null, rubrique: null };
 	const match = content.match(FRONTMATTER);
 	if (!match) return { frontmatter, body: content };
 
@@ -119,6 +193,7 @@ export function splitFrontmatter(content: string): { frontmatter: DocFrontmatter
 					.filter((item) => item.length > 0);
 			}
 			if (name === 'verifie') frontmatter.verifie = unquote(value) || null;
+			if (name === 'rubrique') frontmatter.rubrique = unquote(value) || null;
 			continue;
 		}
 		const item = line.match(/^\s+-\s+(.+)$/);
@@ -140,15 +215,127 @@ export function docTitle(body: string, key: string): string {
 	return title || posix.basename(key, '.md');
 }
 
-/** L'index des docs publiées parmi `files` (chemins sous `docs/`), trié par chemin. */
+const isRubriqueSlug = (value: string | null): value is DocRubriqueSlug =>
+	value !== null && RUBRIQUE_SLUGS.includes(value);
+
+/**
+ * La rubrique d'une doc publiée : « Décisions » pour une ADR, aucune pour la carte, sinon celle de
+ * son en-tête. Une doc de `systeme/` ou de `pratiques/` sans rubrique connue : un message d'erreur.
+ */
+function rubriqueOf(
+	key: string,
+	frontmatter: DocFrontmatter
+): { rubrique: DocRubriqueSlug | null } | { error: string } {
+	if (key === MAP_KEY) return { rubrique: null };
+	if (key.startsWith('adr/')) return { rubrique: 'decisions' };
+	if (Object.hasOwn(GENERATED_RUBRIQUES, key)) return { rubrique: GENERATED_RUBRIQUES[key] };
+	const { rubrique } = frontmatter;
+	if (isRubriqueSlug(rubrique)) return { rubrique };
+	return {
+		error:
+			rubrique === null
+				? `docs/${key} : publiée sans rubrique (ajouter « rubrique: » dans son en-tête)`
+				: `docs/${key} : rubrique inconnue « ${rubrique} »`
+	};
+}
+
+/**
+ * L'index des docs publiées parmi `files` (chemins sous `docs/`), trié par chemin. Lève une erreur
+ * qui nomme toutes les docs publiées sans rubrique connue.
+ */
 export function buildDocIndex(files: Iterable<{ key: string; content: string }>): DocIndexEntry[] {
 	const index: DocIndexEntry[] = [];
+	const errors: string[] = [];
 	for (const { key, content } of files) {
 		const { frontmatter, body } = splitFrontmatter(content);
 		if (!isPublished(key, frontmatter)) continue;
-		const entry: DocIndexEntry = { key, title: docTitle(body, key), verifie: frontmatter.verifie };
+		const placed = rubriqueOf(key, frontmatter);
+		if ('error' in placed) {
+			errors.push(placed.error);
+			continue;
+		}
+		const entry: DocIndexEntry = {
+			key,
+			title: docTitle(body, key),
+			verifie: frontmatter.verifie,
+			rubrique: placed.rubrique,
+			summary: docSummary(body)
+		};
 		if (GENERATED_DOCS.includes(key)) entry.generated = true;
 		index.push(entry);
 	}
+	if (errors.length > 0) {
+		throw new Error(
+			`Docs publiées mal rangées (rubriques : ${RUBRIQUE_SLUGS.join(', ')}) :\n- ${errors.sort().join('\n- ')}`
+		);
+	}
 	return index.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+}
+
+/**
+ * Le texte d'une section (`### Ce que ça fait`), sans son titre, jusqu'au titre suivant de même
+ * niveau ou de niveau supérieur ; `null` si elle manque ou est vide. Un titre dans un bloc de
+ * code ne compte pas.
+ */
+function sectionText(body: string, title: RegExp): string | null {
+	const lines = body.split('\n');
+	let level = 0;
+	let inCode = false;
+	const kept: string[] = [];
+	for (const line of lines) {
+		if (/^\s*(```|~~~)/.test(line)) inCode = !inCode;
+		const heading = inCode ? null : line.match(/^(#{1,6})\s+(.*?)\s*$/);
+		if (level === 0) {
+			if (heading && title.test(heading[2])) level = heading[1].length;
+			continue;
+		}
+		if (heading && heading[1].length <= level) break;
+		kept.push(line);
+	}
+	const text = kept.join('\n').trim();
+	return text === '' ? null : text;
+}
+
+/** Du markdown d'une ligne en texte simple : liens, gras, italique et code sans leurs marques. */
+function plainText(markdown: string): string {
+	return markdown
+		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/`([^`]*)`/g, '$1')
+		.replace(/(\*\*|__)(.+?)\1/g, '$2')
+		.replace(/(^|[\s(«'’])[*_](\S(?:.*?\S)?)[*_](?=[\s).,;:!?»]|$)/g, '$1$2')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+/** La première phrase de `text`, coupée au mot avec « … » au-delà de `SUMMARY_MAX_LENGTH`. */
+function firstSentence(text: string): string {
+	// Fin de phrase : « . », « ! », « ? » suivis d'une espace, ou « … » suivi d'une majuscule
+	const end = text.search(/[.!?](?=\s|$)|…(?=\s+\p{Lu})/u);
+	const sentence = end === -1 ? text : text.slice(0, end + 1);
+	if (sentence.length <= SUMMARY_MAX_LENGTH) return sentence;
+	const cut = sentence.slice(0, SUMMARY_MAX_LENGTH);
+	const lastSpace = cut.lastIndexOf(' ');
+	return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:–—«(-]+$/, '')}…`;
+}
+
+/**
+ * Une ligne qui dit ce que fait la doc : la première phrase de « Ce que ça fait », à défaut du
+ * premier paragraphe de « En clair », en texte simple ; `null` sans l'une ni l'autre.
+ */
+export function docSummary(body: string): string | null {
+	const section = sectionText(body, /^Ce que (ça|ca) fait$/) ?? sectionText(body, /^En clair$/);
+	if (section === null) return null;
+	// Le premier paragraphe, sans la liste qui le suit sans ligne vide
+	const lines: string[] = [];
+	for (const line of section.split('\n')) {
+		if (line.trim() === '' || /^\s*(#|[-*+]\s|\d+[.)]\s|\||>|```)/.test(line)) break;
+		lines.push(line);
+	}
+	const text = plainText(lines.join(' ')).replace(/\s*:$/, '…');
+	return text === '' ? null : firstSentence(text);
+}
+
+/** Le markdown de la liste « Ce qu'on pourrait améliorer » d'une doc, sans son titre, ou `null`. */
+export function docImprovements(body: string): string | null {
+	return sectionText(body, /^Ce qu['’]on pourrait améliorer$/);
 }
