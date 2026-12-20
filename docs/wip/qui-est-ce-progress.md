@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après #4350 (lot 5c, duel des figures, mergé)._
+_Mis à jour le 2026-12-20, après #4350 (lot 5c, duel des figures, mergé et migré)._
 
-- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (#4350).
-- **Prochaine action** : `pnpm db:migrate` de `20261220075041_polonais_duel_pack_figures.sql` (additive, 4 conditions remplies), **bloqué** : `20261220075946_questions_5_series_parallelogrammes_rangement_tags.sql` (autre session, #4347) attend aussi et partirait avec. Vérifier (`supabase migration list --linked`) qu'elle est passée, sinon attendre le go de David. Ensuite, demander le lot suivant.
-- **En attente de David** : go ou ordre pour le `db:migrate` partagé ; lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
+- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (#4350). Migration `20261220075041_polonais_duel_pack_figures.sql` appliquée en prod le 2026-12-20 (partie avec le `db:migrate` de la session cinquieme, lancé par David) ; le code qui écrit `figures` attend le prochain `deploy:prod`.
+- **Prochaine action** : demander à David le lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées).
+- **En attente de David** : lot suivant ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
