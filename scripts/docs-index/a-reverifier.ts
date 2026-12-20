@@ -97,7 +97,12 @@ export function reverifyState(sources: ReverifySources): DocReverifyState | null
 	}
 }
 
-const today = (): string => new Date().toISOString().slice(0, 10);
+/** La date du jour, à l'heure du Mac (AAAA-MM-JJ) : pas celle de Greenwich, la veille avant 1 h. */
+const today = (): string => {
+	const now = new Date();
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
 
 /** Les sources réelles, depuis la racine du dépôt `root`. */
 export function realSources(root: string): ReverifySources {

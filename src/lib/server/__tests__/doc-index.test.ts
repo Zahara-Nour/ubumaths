@@ -204,6 +204,12 @@ describe('docSummary : une ligne tirée de « Ce que ça fait »', () => {
 		);
 	});
 
+	it('« Ce que ça fait » qui commence par une liste : repli sur « En clair »', () => {
+		expect(
+			docSummary('## En clair\n\nLe texte clair. Suite.\n\n### Ce que ça fait\n\n- a\n- b\n')
+		).toBe('Le texte clair.');
+	});
+
 	it('ni l’un ni l’autre : null', () => {
 		expect(docSummary('# Titre\n\nTexte.\n')).toBeNull();
 	});

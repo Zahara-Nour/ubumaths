@@ -36,6 +36,12 @@ import { realSources, reverifyState } from './a-reverifier.ts';
 const VIRTUAL_ID = 'virtual:docs-index';
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 
+/**
+ * « À revérifier » ne dépend pas du texte des docs mais de l'historique (~1,7 s de `git log`) :
+ * gardé ce temps-là, il n'est pas recalculé à chaque doc enregistrée sur le serveur de dev.
+ */
+const REVERIFY_CACHE_MS = 5 * 60 * 1000;
+
 // Functions
 
 /** Les `.md` embarqués de `docsDir`, en chemins sous `docs/` (`systeme/atelier.md`). */
@@ -113,6 +119,16 @@ function invalidate(server: ViteDevServer): void {
 
 export function docsIndex(): Plugin {
 	let docsDir = '';
+	let reverifyCache: { at: number; state: DocReverifyState | null } | null = null;
+	const reverify = (): DocReverifyState | null => {
+		if (reverifyCache === null || Date.now() - reverifyCache.at > REVERIFY_CACHE_MS) {
+			reverifyCache = {
+				at: Date.now(),
+				state: reverifyState(realSources(resolve(docsDir, '..')))
+			};
+		}
+		return reverifyCache.state;
+	};
 	return {
 		name: 'chiphre:docs-index',
 		configResolved(config) {
@@ -123,7 +139,7 @@ export function docsIndex(): Plugin {
 		},
 		load(id) {
 			if (id !== RESOLVED_ID) return undefined;
-			return docsIndexModule(docsDir, reverifyState(realSources(resolve(docsDir, '..'))));
+			return docsIndexModule(docsDir, reverify());
 		},
 		configureServer(server) {
 			const onChange = (file: string) => {

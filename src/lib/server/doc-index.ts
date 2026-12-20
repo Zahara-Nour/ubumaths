@@ -323,12 +323,20 @@ function firstSentence(text: string): string {
  * premier paragraphe de « En clair », en texte simple ; `null` sans l'une ni l'autre.
  */
 export function docSummary(body: string): string | null {
-	const section = sectionText(body, /^Ce que (ça|ca) fait$/) ?? sectionText(body, /^En clair$/);
-	if (section === null) return null;
+	for (const title of [/^Ce que (ça|ca) fait$/, /^En clair$/]) {
+		const section = sectionText(body, title);
+		const summary = section === null ? null : paragraphSummary(section);
+		if (summary !== null) return summary;
+	}
+	return null;
+}
+
+/** La première phrase du premier paragraphe de `section`, ou `null` s'il commence par une liste. */
+function paragraphSummary(section: string): string | null {
 	// Le premier paragraphe, sans la liste qui le suit sans ligne vide
 	const lines: string[] = [];
 	for (const line of section.split('\n')) {
-		if (line.trim() === '' || /^\s*(#|[-*+]\s|\d+[.)]\s|\||>|```)/.test(line)) break;
+		if (line.trim() === '' || /^\s*(#|[-*+]\s|\d+[.)]\s|\||>|```|<)/.test(line)) break;
 		lines.push(line);
 	}
 	const text = plainText(lines.join(' ')).replace(/\s*:$/, '…');
