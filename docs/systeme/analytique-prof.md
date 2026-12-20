@@ -298,7 +298,7 @@ Bataillon n'est pas renseigné. » (et l'API rend une courbe vide).
 Onglet 🎯 Compétences :
 
 - **F — Grille élève × compétence** (`ClassCompetenceGrid.svelte`) : niveau
-  ◯ insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne, lu dans `student_competence_level`
+  🔴 insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne, lu dans `student_competence_level`
   (colonnes = lignes de `math_competences`) ; date de dernière saisie ; pied `% satisfaisante+`.
 - **G — Observables à consolider** (`TopObservablesToConsolidate.svelte`) : observables vus au moins
   une fois dans la classe, triés par part d'élèves dont `count_minus > count_plus`.

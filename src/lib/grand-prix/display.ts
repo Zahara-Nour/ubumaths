@@ -198,13 +198,47 @@ export function leaderOf(standings: readonly RaceStanding[]): number | null {
 	return first && first.strides > 0 ? first.teamIndex : null;
 }
 
-/** Écart du photo-finish entre le premier et le second */
-export function gapText(first: RaceStanding, second: RaceStanding | undefined): string {
-	if (!second) return 'seul en piste';
+/** Écart du photo-finish : encolure, longueur, plusieurs longueurs */
+export type PhotoFinishGap = 'neck' | 'length' | 'lengths';
+
+/**
+ * Écart du photo-finish entre le premier et le second.
+ * Individuelle : compté en foulées (V335, David, 2026-12-20). La course s'arrête au
+ * premier arrivé, le second a donc au moins une foulée de retard : 1 = encolure,
+ * 2 = longueur, 3 et plus = plusieurs longueurs. Par écuries : en part de piste
+ * (lignes d'arrivée de longueurs différentes selon le nombre de cavaliers).
+ */
+export function photoFinishGap(
+	format: RaceFormat,
+	first: RaceStanding,
+	second: RaceStanding
+): PhotoFinishGap {
+	if (format === 'solo') {
+		const strides = first.strides - second.strides;
+		if (strides <= 1) return 'neck';
+		if (strides === 2) return 'length';
+		return 'lengths';
+	}
 	const gap = progressOf(first) - progressOf(second);
-	if (gap < 0.04) return "d'une encolure";
-	if (gap < 0.1) return "d'une longueur";
-	return 'de plusieurs longueurs';
+	if (gap < 0.04) return 'neck';
+	if (gap < 0.1) return 'length';
+	return 'lengths';
+}
+
+const GAP_TEXT: Record<PhotoFinishGap, string> = {
+	neck: "d'une encolure",
+	length: "d'une longueur",
+	lengths: 'de plusieurs longueurs'
+};
+
+/** Écart du photo-finish en mots (« d'une encolure »…) */
+export function gapText(
+	format: RaceFormat,
+	first: RaceStanding,
+	second: RaceStanding | undefined
+): string {
+	if (!second) return 'seul en piste';
+	return GAP_TEXT[photoFinishGap(format, first, second)];
 }
 
 /** « 1re », « 2e »… */

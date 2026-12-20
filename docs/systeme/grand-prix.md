@@ -211,8 +211,6 @@ Décidé par David le 2026-12-10 (ADR 0051 et 0052), complété ensuite :
   de la nuit ; le prof peut l'abandonner lui-même pour en relancer une.
 - **Le rapport d'une question signalée ne contient pas la réponse de l'élève** : le serveur ne la
   garde pas.
-- **Une majuscule perdue** : en attendant le départ, l'élève lit « Tu cours pour l'écurie a ·
-  sandomir », tout en minuscules (relevé le 2026-12-15).
 
 ## Deux formes
 
@@ -404,7 +402,14 @@ la hauteur, à la place de l'ancien ciel ; chrono et « Grand Prix » sur le toi
 - **Bulles** (« Vas-y C ! », « Allez C, allez ! », « On a gagné ! ») : une à la fois, aux temps
   forts seulement, s'effacent après 3 s.
 - **Arrivée vue en direct avec un gagnant** : la piste reste `CELEBRATION_MS` (4 s) avant la
-  photo-finish. Page rechargée après l'arrivée : photo-finish directement. Une course **arrêtée
+  photo-finish. Page rechargée après l'arrivée : photo-finish directement.
+- **Photo-finish** (`RacePodium`, V335 et V336, David, 2026-12-19 et 2026-12-20) : les deux
+  premiers chevaux l'un au-dessus de l'autre dans leurs couloirs, tournés vers une ligne d'arrivée
+  verticale ; le gagnant a le nez sur la ligne, le second recule selon l'écart. L'écart
+  (`photoFinishGap`, `display.ts`) se compte en **foulées en individuelle** (la course s'arrête au
+  premier arrivé : 1 foulée = « d'une encolure », 2 = « d'une longueur », 3 et plus = « de
+  plusieurs longueurs ») et en **part de piste par écuries** (moins de 4 % = encolure, moins de
+  10 % = longueur). Une course **arrêtée
   par le prof** a un gagnant dès qu'un cheval a avancé (celui qui a parcouru la plus grande part de
   sa piste) : elle se fête comme une arrivée, comme le podium et le son le font déjà (décision de
   David, 2026-12-18).
