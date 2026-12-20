@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : chapitre 6 (programmes de calcul) fait._
+_Mis à jour le 2026-12-20 : chapitre 7 (Pythagore et racine carrée) fait._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries) et 6 (programmes de calcul, 16 séries) faits · **Prochaine
-  action** : `/series-chapitre 4`, chapitre 7 (Pythagore et racine carrée) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) et 7 (Pythagore, 16 séries) faits · **Prochaine
+  action** : `/series-chapitre 4`, chapitre 8 (calcul littéral) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -190,6 +190,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 4 · Inverse et division (`4-inverse.json`)        | 6e et 5e : « Additionner et soustraire des fractions » (1 carte de Cours de 6e en tête, 5 questions de 5e)      | quand la 5e aura un Cours d'addition de fractions (chantier `series-5e-fractions`) : l'ajouter en tête                                                           |
 | 5 · Puissances (`4-puissances.json`)              | 5e : « Carrés et cubes de 5e » (6 questions de 5e, sans Cours)                                                  | quand la 5e aura ses Cours des puissances (chantier `series-5e-puissances`) : en ajouter un en tête                                                              |
 | 6 · Programmes de calcul (`4-programmes.json`)    | 5e : « Programmes de calcul et formules de 5e » (7 questions de 5e, sans Cours)                                 | aucune carte de Cours de 5e sur les formules ni les programmes de calcul : en ajouter une en tête quand elle existera                                            |
+| 7 · Pythagore (`4-pythagore.json`)                | 6e et 5e : « Carrés, aire du carré et arrondis » (2 cartes de Cours de 6e en tête, 5 questions de 5e et 6e)     | aucune carte de Cours de 5e sur les carrés : en ajouter une en tête quand elle existera                                                                          |
 
 ## Remarques pour les chapitres suivants
 
