@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : avec David, la liste des **thèmes** (liste fermée à part de l'arbre), puis le lien thèmes ↔ arbre et le sort de `topic` ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : la question « comment construire la liste des thèmes ».
+- **Prochaine action** : avec David, Python/Tableur (thème ou tag ?), puis le lien thèmes ↔ arbre, le sort de `topic` et la relecture de la liste brouillon des thèmes ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : la question « Python et Tableur : thème ou tag ? ».
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -139,6 +139,17 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   doublons). **Nom tranché (David, 2026-12-20) : « thème »**, valeur d'une liste fermée, plusieurs par
   exercice ; l'arbre garde le contenu détaillé (niveau calculé, recherche fine, points du programme). Les mots
   « principale / secondaire » tombent. À rouvrir explicitement dans l'ADR : ADR 0020 point 1 (taxonomie
-  « unique »), ADR 0019 (qui remplaçait `topic`). Liste, lien avec l'arbre, sort de `topic` : en discussion.
+  « unique »), ADR 0019 (qui remplaçait `topic`). **Liste (David, 2026-12-20) : option (a)**, une liste neuve tirée de l'index du bac (19 mots de contenu)
+  et des bons « topic » actuels, au grain d'un titre de chapitre (ni « Fonctions », ni « discriminant »), sans
+  niveau (« Suites » sert en 1re et en Tle), ~40 thèmes pour le lycée, collège plus tard. Écartés : le niveau
+  notion de l'arbre (copie l'arbre et ses doublons) ; les chapitres par niveau (doublés, liés au programme).
+  Brouillon à relire branche par branche : Analyse (Second degré, Fonctions affines, Dérivation, Exponentielle,
+  Logarithme, Fonctions trigonométriques, Suites, Récurrence, Limites de suites, Limites de fonctions, Continuité
+  et TVI, Convexité, Primitives, Calcul intégral, Équations différentielles) · Calcul et algèbre (Calcul
+  littéral, Équations et inéquations, Pourcentages et évolutions) · Géométrie (Vecteurs, Géométrie repérée,
+  Produit scalaire, Trigonométrie, Géométrie dans l'espace) · Probabilités et statistiques (Statistiques,
+  Probabilités, Probabilités conditionnelles, Variables aléatoires, Loi binomiale, Loi géométrique, Dénombrement,
+  Concentration et loi des grands nombres) · Expertes (Nombres complexes, Arithmétique, Graphes et matrices).
+  Lien avec l'arbre, sort de `topic`, Python/Tableur : en discussion.
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
   l'arbre) et comprendre **le problème des doublons**.
