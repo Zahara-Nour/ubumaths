@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, lot 5c (duel des figures) en PR._
+_Mis à jour le 2026-12-20, après #4350 (lot 5c, duel des figures, mergé)._
 
-- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (lot 5c, `feat/qui-est-ce-duel-figures`).
-- **Prochaine action** : si la PR du lot 5c n'est pas mergée, la merger puis `pnpm db:migrate` depuis `main` (migration `20261220075041_polonais_duel_pack_figures.sql`, additive, conditions remplies). Ensuite, demander à David le lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées).
-- **En attente de David** : le lot suivant ; « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
+- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (#4350).
+- **Prochaine action** : `pnpm db:migrate` de `20261220075041_polonais_duel_pack_figures.sql` (additive, 4 conditions remplies), **bloqué** : `20261220075946_questions_5_series_parallelogrammes_rangement_tags.sql` (autre session, #4347) attend aussi et partirait avec. Vérifier (`supabase migration list --linked`) qu'elle est passée, sinon attendre le go de David. Ensuite, demander le lot suivant.
+- **En attente de David** : go ou ordre pour le `db:migrate` partagé ; lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : `ubumaths-wt-qui-est-ce-duel-figures`, `feat/qui-est-ce-duel-figures` (retirés au merge).
+- **Worktree / branche** : aucun (retirés au merge de #4350).
 
 ## Ce qu'on reprend de l'ancienne branche
 
