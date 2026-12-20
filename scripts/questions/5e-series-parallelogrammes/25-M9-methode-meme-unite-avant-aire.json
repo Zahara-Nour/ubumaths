@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "5-074"
+	},
+	"title": "Méthode : la même unité avant de calculer une aire",
+	"description": "Choix : convertir les longueurs dans la même unité avant de multiplier (aire en m², en cm²) ; pièges : sans convertir, conversion d'aire par 100, par 10",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle mesure $3$ m sur $80$ cm. On veut son aire en $\\unit{m^2}$.\n\nOn peut :\n\n```choix\n- convertir $80$ cm en $0{,}8$ m, puis calculer $3 \\times 0{,}8$\n- calculer $3 \\times 80$ : l'aire vaut $240~\\unit{m^2}$\n- convertir $3$ m en $300$ cm, calculer $300 \\times 80$, puis diviser par $100$\n- calculer $3 \\times 80$, puis diviser par $10$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux longueurs doivent être dans la **même unité**, ici le mètre : $3 \\times 0{,}8 = 2{,}4~\\unit{m^2}$.",
+					"$3 \\times 80$ mélange des mètres et des centimètres. $300 \\times 80 = 24\\,000~\\unit{cm^2}$, et $1~\\unit{m^2} = 10\\,000~\\unit{cm^2}$ : il faudrait diviser par $10\\,000$, pas par $100$. Diviser par $10$ ne convertit rien."
+				]
+			},
+			"hint": "Dans quelle unité doivent être les deux longueurs ?"
+		},
+		{
+			"statement": "Un rectangle mesure $1{,}5$ m sur $40$ cm. On veut son aire en $\\unit{cm^2}$.\n\nOn peut :\n\n```choix\n- convertir $1{,}5$ m en $150$ cm, puis calculer $150 \\times 40$\n- calculer $1{,}5 \\times 40$ : l'aire vaut $60~\\unit{cm^2}$\n- convertir $40$ cm en $0{,}4$ m, calculer $1{,}5 \\times 0{,}4$, puis multiplier par $100$\n- calculer $1{,}5 \\times 40$, puis multiplier par $10$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux longueurs doivent être dans la **même unité**, ici le centimètre : $150 \\times 40 = 6\\,000~\\unit{cm^2}$.",
+					"$1{,}5 \\times 40$ mélange des mètres et des centimètres. $1{,}5 \\times 0{,}4 = 0{,}6~\\unit{m^2}$, et $1~\\unit{m^2} = 10\\,000~\\unit{cm^2}$ : il faudrait multiplier par $10\\,000$, pas par $100$. Multiplier par $10$ ne convertit rien."
+				]
+			},
+			"hint": "Dans quelle unité doivent être les deux longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "convertir en m",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans convertir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 10",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "convertir en cm",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans convertir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 10",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

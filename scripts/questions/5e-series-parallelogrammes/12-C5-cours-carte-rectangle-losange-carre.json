@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-071"
+	},
+	"title": "Cours : rectangle, losange et carré",
+	"description": "Carte de cours : rectangle, losange, carré comme parallélogrammes particuliers ; leurs diagonales ; le carré est rectangle et losange",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sont le rectangle, le losange et le carré ? Que sait-on de leurs diagonales ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **rectangle** est un parallélogramme qui a un **angle droit**. Ses diagonales ont la **même longueur**.",
+					"Un **losange** est un parallélogramme qui a deux **côtés consécutifs** de même longueur. Ses diagonales sont **perpendiculaires**.\n\n```figure\nfenetre: -1 ; 14 ; -2.6 ; 4.5\ngrille: non\ndescription: À gauche, un rectangle ABCD et ses diagonales, codées de même longueur : O est leur milieu. À droite, un losange EFGH et ses diagonales, perpendiculaires en I.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(6, 3.5, etiquette=\"haut-droite\")\nD = point(0, 3.5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nangle(B, A, D, marque=\"carre\")\nsegment(A, C)\nsegment(B, D)\nO = point(3, 1.75, etiquette=\"bas\")\nmarque_segment(A, O)\nmarque_segment(O, C)\nmarque_segment(B, O)\nmarque_segment(O, D)\nE = point(8, 0.9, etiquette=\"gauche\")\nF = point(10.5, -0.8, etiquette=\"bas\")\nG = point(13, 0.9, etiquette=\"droite\")\nH = point(10.5, 2.6, etiquette=\"haut\")\npolygone(E, F, G, H)\nmarque_segment(E, F)\nmarque_segment(F, G)\nmarque_segment(G, H)\nmarque_segment(H, E)\nsegment(E, G)\nsegment(F, H)\nI = point(10.5, 0.9, etiquette=\"haut-droite\")\nangle(G, I, H, marque=\"carre\")\n```",
+					"Un **carré** est à la fois un rectangle et un losange : ses diagonales ont la même longueur **et** sont perpendiculaires."
+				]
+			},
+			"hint": "Chacune de ces figures est un parallélogramme : qu'a-t-elle de plus ?"
+		}
+	],
+	"testSpecs": []
+}

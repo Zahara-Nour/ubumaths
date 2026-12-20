@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-133"
+	},
+	"title": "Méthode : construire un parallélogramme par ses diagonales",
+	"description": "Étapes à ranger : placer A, B, O ; demi-droites [AO) et [BO) ; C et D au compas ; tracer les côtés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît deux sommets consécutifs $A$ et $B$ d'un parallélogramme $ABCD$ et son centre $O$. Range les étapes de la construction dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer les points $A$, $B$ et $O$.\n- Tracer les demi-droites $[AO)$ et $[BO)$.\n- Au compas, placer $C$ sur $[AO)$ avec $OC = OA$, et $D$ sur $[BO)$ avec $OD = OB$.\n- Tracer les côtés $[AB]$, $[BC]$, $[CD]$ et $[DA]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$O$ est le centre : c'est le milieu des deux diagonales $[AC]$ et $[BD]$.",
+					"$C$ est donc sur la demi-droite $[AO)$, au-delà de $O$, avec $OC = OA$ ; de même $D$ sur $[BO)$ avec $OD = OB$.",
+					"Les diagonales ont alors le même milieu $O$ : $ABCD$ est un parallélogramme, il ne reste qu'à tracer ses côtés."
+				]
+			},
+			"hint": "Où sont $C$ et $D$ par rapport au point $O$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

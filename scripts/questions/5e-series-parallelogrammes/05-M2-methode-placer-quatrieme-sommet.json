@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-068"
+	},
+	"title": "Méthode : placer le quatrième sommet d'un parallélogramme",
+	"description": "Choix : placer D au compas (DC = AB, AD = BC) ou par le milieu de [AC] ; pièges : symétrie par rapport à (AC), DC = BC, milieu de [AB]",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a placé trois points $A$, $B$ et $C$ non alignés. On veut placer $D$ pour que $ABCD$ soit un parallélogramme, au compas.\n\nComment place-t-on $D$ ?\n\n```choix\n- On reporte $AB$ depuis $C$ et $BC$ depuis $A$ : $DC = AB$ et $AD = BC$, du côté opposé à $B$.\n- On prend $D$ symétrique de $B$ par rapport à la droite $(AC)$.\n- On reporte $BC$ depuis $C$ et $AB$ depuis $A$ : $DC = BC$ et $AD = AB$.\n- On place le milieu $O$ de $[AB]$, puis $D$ symétrique de $C$ par rapport à $O$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $ABCD$, les côtés opposés ont la même longueur : $DC = AB$ et $AD = BC$. Les deux arcs de cercle se coupent en $D$.",
+					"La symétrie par rapport à $(AC)$ donne un quadrilatère qui n'est pas, en général, un parallélogramme. Avec $DC = BC$ et $AD = AB$, ce sont des côtés **consécutifs** qui sont égaux. Le milieu de $[AB]$ donne le parallélogramme $ACBD$, pas $ABCD$."
+				]
+			},
+			"hint": "Dans $ABCD$, quels côtés sont opposés à $[AB]$ et à $[BC]$ ?"
+		},
+		{
+			"statement": "On a placé trois points $A$, $B$ et $C$ non alignés. On veut placer $D$ pour que $ABCD$ soit un parallélogramme, avec le milieu des diagonales.\n\nComment place-t-on $D$ ?\n\n```choix\n- On place le milieu $O$ de $[AC]$, puis $D$ symétrique de $B$ par rapport à $O$.\n- On prend $D$ symétrique de $B$ par rapport à la droite $(AC)$.\n- On reporte $BC$ depuis $C$ et $AB$ depuis $A$ : $DC = BC$ et $AD = AB$.\n- On place le milieu $O$ de $[AB]$, puis $D$ symétrique de $C$ par rapport à $O$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diagonales de $ABCD$ sont $[AC]$ et $[BD]$ : elles doivent avoir le même milieu $O$. $D$ est donc le symétrique de $B$ par rapport au milieu de $[AC]$.",
+					"La symétrie par rapport à la **droite** $(AC)$ n'est pas la symétrie par rapport au point $O$. Avec $DC = BC$, ce sont des côtés consécutifs qui sont égaux. Le milieu de $[AB]$ donne le parallélogramme $ACBD$, pas $ABCD$."
+				]
+			},
+			"hint": "Quelles sont les diagonales de $ABCD$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "DC = AB et AD = BC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : symétrie axiale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : DC = BC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [AB]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "symétrique de B par rapport au milieu de [AC]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : symétrie axiale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : DC = BC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [AB]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

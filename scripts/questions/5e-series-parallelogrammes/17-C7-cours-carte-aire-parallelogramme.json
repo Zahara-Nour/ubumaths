@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > parallélogramme",
+		"point": "5-073"
+	},
+	"title": "Cours : l'aire d'un parallélogramme",
+	"description": "Carte de cours : aire = base × hauteur associée (pas le côté oblique), découpage en rectangle, diagonale et deux triangles de même aire ; figure",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on l'aire d'un parallélogramme ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\mathcal{A} = \\text{base} \\times \\text{hauteur associée}$. La hauteur est **perpendiculaire** à la base : ce n'est pas le côté oblique.\n\n```figure\nfenetre: -1 ; 9 ; -1 ; 4.4\ngrille: non\ndescription: Un parallélogramme ABCD ; la base [AB] et la hauteur associée [DH], perpendiculaire à (AB), en pointillés bleus. Le triangle AHD est colorié.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(8, 3.5, etiquette=\"haut-droite\")\nD = point(2, 3.5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nH = point(2, 0, etiquette=\"bas\")\npolygone(A, H, D, remplissage=\"orange\")\nsegment(D, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, D, marque=\"carre\")\ntexte(4, -0.6, \"base\")\ntexte(3.3, 1.75, \"hauteur\")\n```",
+					"Pourquoi : on découpe le triangle $AHD$ et on le recolle contre $[BC]$. On obtient un **rectangle** de même base et de même hauteur.",
+					"Une diagonale partage le parallélogramme en **deux triangles de même aire** : chacun a pour aire $\\text{base} \\times \\text{hauteur} \\div 2$."
+				]
+			},
+			"hint": "Pense à un rectangle : que devient un parallélogramme si on déplace un morceau ?"
+		}
+	],
+	"testSpecs": []
+}

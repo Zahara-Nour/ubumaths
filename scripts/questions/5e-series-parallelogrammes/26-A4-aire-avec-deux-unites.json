@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "5-074"
+	},
+	"title": "Aire avec deux unités de longueur",
+	"description": "Saisie : parallélogramme, base en m et hauteur en cm, aire en m² (erreurs : sans convertir, par 10, par 1 000) ; triangle, base en dm et hauteur en cm, aire en cm² (erreurs : sans convertir, oubli du ÷ 2, aire × 100)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un parallélogramme a une base de ${{eval:u/10;d}}$ m et une hauteur associée de ${{eval:10*k}}$ cm.\n\nAire $= ?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["mod(u,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*k/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u*k}}",
+							"message": "Tu as multiplié des mètres par des centimètres : convertis d'abord la hauteur en mètres.",
+							"label": "sans convertir"
+						},
+						{
+							"answer": "{{eval:u*k/10}}",
+							"message": "Tu as converti les centimètres en mètres en divisant par 10 : $1$ m $= 100$ cm, on divise par 100.",
+							"label": "conversion par 10"
+						},
+						{
+							"answer": "{{eval:u*k/1000}}",
+							"message": "Tu as divisé par 1 000 : $1$ m $= 100$ cm, la hauteur en mètres s'obtient en divisant par 100.",
+							"label": "conversion par 1 000"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur en mètres : ${{eval:10*k}}$ cm $= {{eval:k/10;d}}$ m.",
+					"$\\mathcal{A} = {{eval:u/10;d}} \\times {{eval:k/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:u*k/100;d}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Les deux longueurs sont-elles dans la même unité ?"
+		},
+		{
+			"statement": "Un triangle a une base de ${{b}}$ dm et une hauteur associée de ${{h}}$ cm.\n\nAire $= ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "h",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*b*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*h/2}}",
+							"message": "Tu as multiplié des décimètres par des centimètres : convertis d'abord la base en centimètres.",
+							"label": "sans convertir"
+						},
+						{
+							"answer": "{{eval:10*b*h}}",
+							"message": "Tu as oublié de diviser par 2 : l'aire d'un triangle est base × hauteur ÷ 2.",
+							"label": "oubli du ÷ 2"
+						},
+						{
+							"answer": "{{eval:50*b*h}}",
+							"message": "Tu as calculé sans convertir, puis multiplié l'aire par 100 : seule la base est en décimètres, il faut la convertir en centimètres avant de calculer.",
+							"label": "aire × 100"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La base en centimètres : ${{b}}$ dm $= {{eval:10*b}}$ cm.",
+					"$\\mathcal{A} = {{eval:10*b}} \\times {{h}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{eval:5*b*h}}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Les deux longueurs sont-elles dans la même unité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 0.93",
+			"variationIndex": 0,
+			"variables": {
+				"u": "31",
+				"k": "3"
+			},
+			"answers": ["0.93"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (sans convertir) : 36",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"k": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié des mètres par des centimètres : convertis d'abord la hauteur en mètres."
+			}
+		},
+		{
+			"description": "Erreur prévue (conversion par 10) : 3.6",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"k": "3"
+			},
+			"answers": ["3.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as converti les centimètres en mètres en divisant par 10 : $1$ m $= 100$ cm, on divise par 100."
+			}
+		},
+		{
+			"description": "Erreur prévue (conversion par 1 000) : 0.036",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"k": "3"
+			},
+			"answers": ["0.036"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 1 000 : $1$ m $= 100$ cm, la hauteur en mètres s'obtient en divisant par 100."
+			}
+		},
+		{
+			"description": "Réponse juste : 200",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"h": "10"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (sans convertir) : 4",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"h": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié des décimètres par des centimètres : convertis d'abord la base en centimètres."
+			}
+		},
+		{
+			"description": "Erreur prévue (oubli du ÷ 2) : 80",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"h": "4"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'aire d'un triangle est base × hauteur ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire × 100) : 400",
+			"variationIndex": 1,
+			"variables": {
+				"b": "2",
+				"h": "4"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé sans convertir, puis multiplié l'aire par 100 : seule la base est en décimètres, il faut la convertir en centimètres avant de calculer."
+			}
+		}
+	]
+}
