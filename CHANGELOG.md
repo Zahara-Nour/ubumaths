@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.162.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.161.0...v0.162.0) (2026-12-20)
+
+### ✨ Features
+
+- **jeux:** le Polonais masqué devient Cache-cache, anciennes adresses redirigées ([959e0f7](https://github.com/Zahara-Nour/ubumaths/commit/959e0f7f2c954197de29aa99d84861e2e7e89051))
+- **series:** ids de prod des séries de proportionnalité (5e), chantier clos ([0942c58](https://github.com/Zahara-Nour/ubumaths/commit/0942c58e69bc84aefc3d2f81f3e980a3b8e6c0f3))
+- **series:** séries de 5e, proportionnalité et pourcentages ([ca2e9da](https://github.com/Zahara-Nour/ubumaths/commit/ca2e9dae7e53ed962b8b189bad709132c04128b6))
+
+### 🐛 Bug Fixes
+
+- **jeux:** page du duel vers Cache-cache, redirection avec ses paramètres (revue) ([56b276a](https://github.com/Zahara-Nour/ubumaths/commit/56b276a4db2d65d2223923b03bdebedab849aebb))
+- **jeux:** variable inutile après « une erreur et tu perds » ([c905e1c](https://github.com/Zahara-Nour/ubumaths/commit/c905e1ce3b90df3e3aab90ef77ca10381027bfdc))
+
+### 📚 Documentation
+
+- **wip:** 5e parallélogrammes, composition et phase 0 validées ; écart V338 ([70d2c5b](https://github.com/Zahara-Nour/ubumaths/commit/70d2c5bf471d27a190bf05aea7b0b7d1b6a9563c))
+
 ## [0.161.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.160.0...v0.161.0) (2026-12-20)
 
 ### ✨ Features
