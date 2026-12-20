@@ -7,8 +7,7 @@ _Mis à jour le 2026-12-20 : relecture validée, simulation de publication verte
 - **État** : relecture des 13 brouillons validée ; simulation `publier-lot.ts` : 13 passent le contrôle ·
   **Prochaine action** : après le `--publier` de David, relire le statut (13 publiés), puis fichier des séries dans
   un worktree neuf `series-4e-pythagore-fichier`, essai local, `creer-series-chapitre --publier` par David ·
-  **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/4e-series-pythagore
---publier` · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
+  **En attente de David** : `publier-lot.ts --publier` sur le dossier du lot (commande dans le message) · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
 
 ---
 
