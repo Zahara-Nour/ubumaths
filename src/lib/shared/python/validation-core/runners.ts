@@ -243,6 +243,22 @@ _chiphre_json.dumps(_chiphre_payload)
 /** Message montré à l'élève quand un test caché plante (L173). */
 const HIDDEN_TEST_ERROR = 'Erreur pendant un test caché.';
 
+/** Un dictionnaire Python neuf, vide : un espace de noms jetable. */
+function newPyDict(pyodide: PyodideInterface): PyProxy {
+	return pyodide.runPython('dict()') as PyProxy;
+}
+
+/** Libère un PyProxy ; une valeur JS ordinaire passe sans rien faire. */
+function destroyIfProxy(value: unknown): void {
+	if (
+		typeof value === 'object' &&
+		value !== null &&
+		typeof (value as { destroy?: unknown }).destroy === 'function'
+	) {
+		(value as { destroy: () => void }).destroy();
+	}
+}
+
 /**
  * Retire d'un TestCaseResult les champs sensibles (input/expected/actual/diff)
  * quand le test est caché. Il ne reste que `passed`, `hidden: true` et, en cas
@@ -382,8 +398,8 @@ sys.stdout = _chiphre_old_stdout
  * Run the unit-test behavior layer.
  *
  * @param namespace Isolated Python dict where the student-defined function
- *   lives and is invoked. Test args/expected are also injected into this
- *   namespace via `namespace.set(...)` so they don't leak to globals.
+ *   lives. Test args and expected values are NEVER injected into it: each
+ *   test runs in throwaway dicts (L209).
  */
 async function runUnitTestBehavior(
 	pyodide: PyodideInterface,
@@ -421,16 +437,26 @@ async function runUnitTestBehavior(
 			};
 		}
 
-		// Run test cases
+		// Run test cases.
+		// L209 : la valeur attendue n'entre JAMAIS dans l'espace de noms de
+		// l'élève. L'appel se fait dans un premier dictionnaire jetable (la
+		// fonction et ses arguments), la comparaison dans un second (le résultat
+		// et la valeur attendue). La fonction garde `namespace` pour globales ;
+		// même en remontant la pile (`sys._getframe(1).f_globals`), elle n'atteint
+		// que le dictionnaire d'appel, qui ne reçoit jamais la valeur attendue :
+		// rien d'un test caché ne peut ressortir par un test visible.
 		for (const testCase of behavior.test_cases) {
+			const callScope = newPyDict(pyodide);
+			const compareScope = newPyDict(pyodide);
+			let studentFn: unknown = undefined;
 			try {
-				// Inject test args/expected into the isolated namespace
-				namespace.set('_chiphre_test_args', testCase.args);
-				namespace.set('_chiphre_test_expected', testCase.expected);
-				namespace.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
-				namespace.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
+				studentFn = namespace.get(behavior.function_name);
+				callScope.set('_chiphre_fn', studentFn);
+				callScope.set('_chiphre_test_args', testCase.args);
+				await pyodide.runPythonAsync('_chiphre_actual = _chiphre_fn(*_chiphre_test_args)', {
+					globals: callScope
+				});
 
-				// Call function and compare result, all within the namespace.
 				// Recursive comparison handles:
 				//   - tuple ↔ list (Pyodide tuples vs JSON arrays)
 				//   - dict ↔ dict (same keys, value-wise)
@@ -439,6 +465,13 @@ async function runUnitTestBehavior(
 				//     mandated correctly-rounded by IEEE 754 — bit-level drift
 				//     between Pyodide and the test author's environment).
 				//   - everything else: strict `==`.
+				const actual: unknown = callScope.get('_chiphre_actual');
+				compareScope.set('_chiphre_actual', actual);
+				compareScope.set('_chiphre_test_expected', testCase.expected);
+				compareScope.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
+				compareScope.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
+				destroyIfProxy(actual);
+
 				const result = (await pyodide.runPythonAsync(
 					`
 def _chiphre_to_py(v):
@@ -470,17 +503,13 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
         return diff <= threshold
     return a == b
 
-_args = _chiphre_test_args
-_expected = _chiphre_test_expected
-_actual = ${behavior.function_name}(*_args)
-_passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_rel)
 {
-    'passed': _passed,
-    'actual': _actual,
-    'expected': _expected
+    'passed': _chiphre_compare(_chiphre_actual, _chiphre_test_expected, _chiphre_eps_abs, _chiphre_eps_rel),
+    'actual': _chiphre_actual,
+    'expected': _chiphre_test_expected
 }
 `,
-					{ globals: namespace }
+					{ globals: compareScope }
 				)) as PyProxy;
 
 				const jsResult = result.toJs() as {
@@ -488,11 +517,7 @@ _passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_re
 					actual: unknown;
 					expected: unknown;
 				};
-
-				// Clean up PyProxy
-				if (typeof (result as { destroy?: () => void }).destroy === 'function') {
-					(result as { destroy: () => void }).destroy();
-				}
+				destroyIfProxy(result);
 
 				allPassed = allPassed && jsResult.passed;
 
@@ -507,12 +532,6 @@ _passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_re
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected from namespace
-				namespace.delete('_chiphre_test_args');
-				namespace.delete('_chiphre_test_expected');
-				namespace.delete('_chiphre_eps_abs');
-				namespace.delete('_chiphre_eps_rel');
 			} catch (error) {
 				allPassed = false;
 				testResults.push(
@@ -526,16 +545,10 @@ _passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_re
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected on error too
-				try {
-					namespace.delete('_chiphre_test_args');
-					namespace.delete('_chiphre_test_expected');
-					namespace.delete('_chiphre_eps_abs');
-					namespace.delete('_chiphre_eps_rel');
-				} catch {
-					// Ignore cleanup errors (key may not exist)
-				}
+			} finally {
+				destroyIfProxy(studentFn);
+				destroyIfProxy(callScope);
+				destroyIfProxy(compareScope);
 			}
 		}
 	} catch (error) {

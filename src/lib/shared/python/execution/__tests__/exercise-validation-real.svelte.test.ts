@@ -526,6 +526,41 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			},
 			TEST_TIMEOUT_MS
 		);
+
+		it(
+			"L209 : la valeur attendue d'un test caché, gardée en globale, ne ressort pas par un test visible",
+			async () => {
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'unit_test',
+						function_name: 'square',
+						test_cases: [
+							{ args: [42], expected: 1764, hidden: true },
+							{ args: [3], expected: 9 }
+						]
+					}
+				};
+				// Pendant le test caché, la fonction note tout ce qu'elle voit de la
+				// valeur attendue ; au test visible, elle le renvoie par son erreur.
+				const code = [
+					'_vu = []',
+					'def square(n):',
+					"    for nom in ('_chiphre_test_expected', '_expected'):",
+					'        if nom in globals():',
+					'            _vu.append(globals()[nom])',
+					'    if n == 3:',
+					'        raise Exception(repr(_vu))',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, config);
+				const visible = result.test_results[1];
+				expect(visible.passed).toBe(false);
+				expect(visible.error).toBeDefined();
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
 	});
 
 	// ===========================================================================
