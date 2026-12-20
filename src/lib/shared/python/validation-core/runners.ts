@@ -14,6 +14,7 @@ import type {
 	TestCaseResult
 } from '#lib/shared/python/index.ts';
 import { compareOutputs } from '#lib/shared/python/validation/output-compare.ts';
+import { unitTestValuesMatch } from '#lib/shared/python/validation/unit-test-compare.ts';
 import {
 	compareValue,
 	type VariableCompareOptions
@@ -46,9 +47,9 @@ type GeneratorCaseResult =
 // =============================================================================
 
 /**
- * Appel de la fonction de l'élève, dans une portée jetable qui ne reçoit
- * JAMAIS la valeur attendue (L209). Le résultat en ressort en JSON : la
- * comparaison ne voit que des valeurs natives, sans code de l'élève.
+ * Appel de la fonction de l'élève, dans une portée jetable (L209). Le résultat
+ * en ressort en JSON, comparé ensuite en JS : la valeur attendue n'entre
+ * jamais dans Python. Tout ce qui tourne ici est du domaine de l'élève.
  * Un argument renvoyé tel quel est un JsProxy : `to_py`. Les clés de
  * dictionnaire doivent être des chaînes (le JSON changerait `1` en `"1"`).
  */
@@ -283,6 +284,20 @@ function newPyDict(pyodide: PyodideInterface): PyProxy {
 	return pyodide.runPython('dict()') as PyProxy;
 }
 
+/**
+ * Le résultat de l'élève, sorti de Python en JSON. Une valeur que JSON ne sait
+ * pas lire (NaN, Infinity) ou un faux résultat (l'élève peut truquer `json`)
+ * fait échouer le test, avec un message.
+ */
+function parseStudentJson(raw: unknown): unknown {
+	if (typeof raw !== 'string') throw new Error('Valeur renvoyée impossible à comparer.');
+	try {
+		return JSON.parse(raw);
+	} catch {
+		throw new Error('Valeur renvoyée impossible à comparer (NaN ou infini ?).');
+	}
+}
+
 /** Vide un dictionnaire Python (méthode `dict.clear` exposée par le PyProxy). */
 function clearPyDict(scope: PyProxy): void {
 	(scope as unknown as { clear: () => void }).clear();
@@ -478,91 +493,36 @@ async function runUnitTestBehavior(
 		}
 
 		// Run test cases.
-		// L209 : la valeur attendue n'entre JAMAIS dans l'espace de noms de
-		// l'élève. L'appel se fait dans un premier dictionnaire jetable (la
-		// fonction et ses arguments), la comparaison dans un second (le résultat
-		// et la valeur attendue). La fonction garde `namespace` pour globales ;
-		// même en remontant la pile (`sys._getframe(1).f_globals`), elle n'atteint
-		// que le dictionnaire d'appel, qui ne reçoit jamais la valeur attendue :
-		// rien d'un test caché ne peut ressortir par un test visible.
+		// L209 : la valeur attendue n'entre JAMAIS dans l'interpréteur Python.
+		// L'appel se fait dans un dictionnaire jetable (la fonction et ses
+		// arguments), d'où le résultat sort en JSON ; la comparaison se fait en
+		// JS (`unitTestValuesMatch`). En Python, l'élève pouvait remplacer
+		// d'avance `json`, `isinstance`, `abs`… (modules et builtins partagés),
+		// ou renvoyer un objet dont `__eq__` espionne, et recevoir la valeur
+		// attendue d'un test caché pour la ressortir par un test visible.
 		for (const testCase of behavior.test_cases) {
+			const input = `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`;
 			const callScope = newPyDict(pyodide);
-			const compareScope = newPyDict(pyodide);
 			let studentFn: unknown = undefined;
 			try {
 				studentFn = namespace.get(behavior.function_name);
 				callScope.set('_chiphre_fn', studentFn);
 				callScope.set('_chiphre_test_args', testCase.args);
-				// Le résultat sort de la portée d'appel en JSON : tout code de
-				// l'élève (`__eq__`, `__getattr__`, sous-classes…) s'exécute ICI,
-				// où la valeur attendue n'est pas, jamais pendant la comparaison.
 				await pyodide.runPythonAsync(UNIT_TEST_CALL_PY, { globals: callScope });
 
-				// Recursive comparison handles:
-				//   - tuple ↔ list (Pyodide tuples vs JSON arrays)
-				//   - dict ↔ dict (same keys, value-wise)
-				//   - numeric tolerance (when behavior.tolerance is set, e.g.
-				//     for transcendentals like math.exp / math.log that aren't
-				//     mandated correctly-rounded by IEEE 754 — bit-level drift
-				//     between Pyodide and the test author's environment).
-				//   - everything else: strict `==`.
-				compareScope.set('_chiphre_actual_json', callScope.get('_chiphre_actual_json'));
-				compareScope.set('_chiphre_expected_json', JSON.stringify(testCase.expected));
-				compareScope.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
-				compareScope.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
-
-				const result = (await pyodide.runPythonAsync(
-					`
-import json as _chiphre_json
-
-def _chiphre_compare(a, b, eps_abs, eps_rel):
-    if isinstance(a, (tuple, list)) and isinstance(b, (tuple, list)):
-        if len(a) != len(b):
-            return False
-        return all(_chiphre_compare(x, y, eps_abs, eps_rel) for x, y in zip(a, b))
-    if isinstance(a, dict) and isinstance(b, dict):
-        if set(a.keys()) != set(b.keys()):
-            return False
-        return all(_chiphre_compare(a[k], b[k], eps_abs, eps_rel) for k in a)
-    # Booleans must be excluded from the numeric branch (bool is a subclass of int)
-    if (
-        isinstance(a, (int, float))
-        and isinstance(b, (int, float))
-        and not isinstance(a, bool)
-        and not isinstance(b, bool)
-    ):
-        diff = abs(a - b)
-        threshold = max(eps_abs, eps_rel * max(abs(a), abs(b)))
-        return diff <= threshold
-    return a == b
-
-_chiphre_actual = _chiphre_json.loads(_chiphre_actual_json)
-_chiphre_test_expected = _chiphre_json.loads(_chiphre_expected_json)
-{
-    'passed': _chiphre_compare(_chiphre_actual, _chiphre_test_expected, _chiphre_eps_abs, _chiphre_eps_rel),
-    'actual': _chiphre_actual,
-    'expected': _chiphre_test_expected
-}
-`,
-					{ globals: compareScope }
-				)) as PyProxy;
-
-				const jsResult = result.toJs() as {
-					passed: boolean;
-					actual: unknown;
-					expected: unknown;
-				};
-				destroyIfProxy(result);
-
-				allPassed = allPassed && jsResult.passed;
+				const actual = parseStudentJson(callScope.get('_chiphre_actual_json'));
+				// Tolérance (`behavior.tolerance`) pour les transcendantes comme
+				// math.exp / math.log, que IEEE 754 n'impose pas arrondies au plus près.
+				const passed = unitTestValuesMatch(actual, testCase.expected, behavior.tolerance);
+				allPassed = allPassed && passed;
 
 				testResults.push(
 					redactIfHidden(
 						{
-							passed: jsResult.passed,
-							expected: JSON.stringify(jsResult.expected),
-							actual: JSON.stringify(jsResult.actual),
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`
+							passed,
+							expected: JSON.stringify(testCase.expected),
+							actual: JSON.stringify(actual),
+							input
 						},
 						testCase.hidden === true
 					)
@@ -573,7 +533,7 @@ _chiphre_test_expected = _chiphre_json.loads(_chiphre_expected_json)
 					redactIfHidden(
 						{
 							passed: false,
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`,
+							input,
 							expected: JSON.stringify(testCase.expected),
 							error: error instanceof Error ? error.message : String(error)
 						},
@@ -581,15 +541,12 @@ _chiphre_test_expected = _chiphre_json.loads(_chiphre_expected_json)
 					)
 				);
 			} finally {
-				// Vider AVANT de libérer : les fonctions définies dans une portée
-				// la référencent (cycle), elle survivrait jusqu'au ramasse-miettes,
-				// que le code de l'élève peut couper (`gc.disable()`) avant de
-				// fouiller `gc.get_objects()` (L209).
+				// Vider AVANT de libérer : les fonctions définies dans la portée la
+				// référencent (cycle) ; elle survivrait jusqu'au ramasse-miettes,
+				// que l'élève peut couper (`gc.disable()`) pour la fouiller.
 				destroyIfProxy(studentFn);
 				clearPyDict(callScope);
-				clearPyDict(compareScope);
 				destroyIfProxy(callScope);
-				destroyIfProxy(compareScope);
 			}
 		}
 	} catch (error) {
