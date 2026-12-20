@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : 13 modèles publiés, fichier des séries prêt, écriture en prod demandée à David._
+_Mis à jour le 2026-12-20 : chantier clos, 16 séries en prod, journal archivé._
 
-- **État** : 13 neufs publiés en prod ; fichier `scripts/series/chapitres/4-pythagore.json` (16 séries, 94 q.
-  et 5 cartes) : simulation prod verte, essai local vert (relance sans écriture, page vue) · **Prochaine
-  action** : après l'écriture de David, vérifier en prod (16 séries, 16 rattachements), commiter les ids, PR, merge ·
-  **En attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree (commande dans le
-  message) · **Pièges** : aucun · **Worktree / branche** : `ubumaths-wt-series-4e-pythagore-fichier`,
-  `feat/series-4e-pythagore-fichier`.
+- **État** : clos. 16 séries en prod (15 du bloc, 1 de Préparation), rattachées au modèle de chapitre (aucune classe
+  liée) ; fichier `scripts/series/chapitres/4-pythagore.json` avec ses ids · **Prochaine action** : aucune ·
+  **En attente de David** : compléter les Préparations de 3e (ch. 11, 12, 14) par les cartes C1 et C3 ? ·
+  **Pièges** : aucun · **Worktree / branche** : aucun après le merge.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 7 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 7 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-19)
 
@@ -44,7 +42,7 @@ v0–v3 ; `8b6f9e98` v1–v3. Toutes les specs vertes. Écartés : `22d947f4` v9
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-20)
 
-Données : [`questions/series-4e-pythagore-composition.py`](questions/series-4e-pythagore-composition.py).
+Données : [`questions/series-4e-pythagore-composition.py`](../../wip/questions/series-4e-pythagore-composition.py).
 Page unique : https://claude.ai/artifact/LC41LFXkQBbG6s7f4PUz1p
 
 | Partie                | Groupe                               | Notion                       | Types                                       |
@@ -163,3 +161,8 @@ qui la remplace par une autre vraie erreur.
   simulation prod : 16 séries prêtes, 0 chapitre lié. Essai local (modèle « Pythagore 4e (essai) », chapitre de
   6B West Bay, 13 neufs publiés en local) : 16 enregistrées, rattachées, publiées ; relance : rien d'écrit ;
   `pnpm voir --compte prof` : Préparation dans sa section, deux parties, groupes et bilans dans l'ordre, 0 erreur.
+- 2026-12-20 : `creer-series-chapitre --publier` de David : 16 séries enregistrées, 16 rattachées au modèle,
+  0 chapitre lié. Vérifié en prod (lecture seule) : 16 séries, 1 de Préparation dans sa section, 16 rattachements,
+  aucune série typée sans notion ni partie. Ids commités. Journal d'année : chapitre 7 fait, ligne « Préparations à
+  revoir » ajoutée. Les cartes C1 (racine carrée) et C3 (Pythagore) comblent trois lignes du journal de 3e
+  (ch. 11, 12, 14) : proposé à David. Journal archivé.

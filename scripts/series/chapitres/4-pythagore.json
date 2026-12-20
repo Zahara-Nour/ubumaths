@@ -5,8 +5,10 @@
 	},
 	"grade": "4",
 	"niveauxPreparation": ["5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "17aef18e-6ccf-4dcf-9568-e76f539745ed",
 			"title": "4e · Racine carrée d'un nombre · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "4783862e-9cad-4b29-85f3-46aacb88d5cb",
 			"title": "4e · Racine carrée d'un nombre · Méthodes",
 			"series_type": "methods",
 			"notion": "définition",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "6d0e3963-9ed1-4f4d-9bb6-d7df5e294535",
 			"title": "4e · Racine carrée d'un nombre · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -86,6 +90,7 @@
 			]
 		},
 		{
+			"id": "3271a416-ebf0-4c2d-908d-2bfef3ba0793",
 			"title": "4e · Encadrer une racine carrée · Méthodes",
 			"series_type": "methods",
 			"notion": "définition",
@@ -103,6 +108,7 @@
 			]
 		},
 		{
+			"id": "001678ba-e408-4d32-a33d-9ddfa7bf8d12",
 			"title": "4e · Encadrer une racine carrée · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -121,6 +127,7 @@
 			]
 		},
 		{
+			"id": "03e580a4-7bb2-42e2-b9d1-5657fe3b617d",
 			"title": "4e · Racine carrée · Bilan",
 			"series_type": "review",
 			"notion": "définition",
@@ -185,6 +192,7 @@
 			]
 		},
 		{
+			"id": "72f75089-efa4-4544-a347-41a2ec7a0b30",
 			"title": "4e · Calculer une longueur avec Pythagore · Cours",
 			"series_type": "course",
 			"notion": "calcul de longueurs",
@@ -215,6 +223,7 @@
 			]
 		},
 		{
+			"id": "e155ba54-924f-472b-8e4f-d4e8c33699d1",
 			"title": "4e · Calculer une longueur avec Pythagore · Méthodes",
 			"series_type": "methods",
 			"notion": "calcul de longueurs",
@@ -232,6 +241,7 @@
 			]
 		},
 		{
+			"id": "4b1beb35-a2bd-4386-87a7-584226620ebb",
 			"title": "4e · Calculer une longueur avec Pythagore · Applications",
 			"series_type": "applications",
 			"notion": "calcul de longueurs",
@@ -250,6 +260,7 @@
 			]
 		},
 		{
+			"id": "2d33cabe-a29a-447a-8791-f2ced8581806",
 			"title": "4e · Calculer une longueur avec Pythagore · Problèmes",
 			"series_type": "problems",
 			"notion": "calcul de longueurs",
@@ -281,6 +292,7 @@
 			]
 		},
 		{
+			"id": "52c7e06e-429b-4458-b088-87e3226c4b49",
 			"title": "4e · Réciproque et contraposée · Cours",
 			"series_type": "course",
 			"notion": "réciproque",
@@ -311,6 +323,7 @@
 			]
 		},
 		{
+			"id": "03762cfa-aedc-459e-a080-a2690ded5edc",
 			"title": "4e · Réciproque et contraposée · Méthodes",
 			"series_type": "methods",
 			"notion": "réciproque",
@@ -335,6 +348,7 @@
 			]
 		},
 		{
+			"id": "a4731415-e8d7-46dc-8e2f-2a2ee8221bd3",
 			"title": "4e · Réciproque et contraposée · Applications",
 			"series_type": "applications",
 			"notion": "réciproque",
@@ -366,6 +380,7 @@
 			]
 		},
 		{
+			"id": "697bbb5f-2183-49c9-91f7-283f115e50c7",
 			"title": "4e · Tester un triangle avec un programme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "instructions conditionnelles",
@@ -397,6 +412,7 @@
 			]
 		},
 		{
+			"id": "50d12a69-ce98-49b1-8de4-5708494130f9",
 			"title": "4e · Théorème de Pythagore · Bilan",
 			"series_type": "review",
 			"notion": "Théorème de Pythagore",
@@ -472,6 +488,7 @@
 			]
 		},
 		{
+			"id": "39cc2791-5b61-4175-aac4-754c4d70e1d0",
 			"title": "4e · Préparation · Carrés, aire du carré et arrondis",
 			"section": "Préparation",
 			"items": [
