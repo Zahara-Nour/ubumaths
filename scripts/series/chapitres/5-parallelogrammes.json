@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6"],
 	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f04f7a79-5355-4603-aeeb-9d744e04cc59",
 			"title": "5e · Côtés et diagonales d'un parallélogramme · Cours",
 			"series_type": "course",
 			"notion": "parallélogrammes",
@@ -45,6 +47,7 @@
 			]
 		},
 		{
+			"id": "f4e71785-e74c-4d76-bc28-f9466ef00d58",
 			"title": "5e · Côtés et diagonales d'un parallélogramme · Méthodes",
 			"series_type": "methods",
 			"notion": "parallélogrammes",
@@ -62,6 +65,7 @@
 			]
 		},
 		{
+			"id": "11dfb6f5-218b-4d51-b684-193c65d26369",
 			"title": "5e · Côtés et diagonales d'un parallélogramme · Applications",
 			"series_type": "applications",
 			"notion": "parallélogrammes",
@@ -86,6 +90,7 @@
 			]
 		},
 		{
+			"id": "16448372-4336-4830-b0b4-6d572ff038de",
 			"title": "5e · Construire un parallélogramme · Méthodes",
 			"series_type": "methods",
 			"notion": "parallélogrammes",
@@ -109,6 +114,7 @@
 			]
 		},
 		{
+			"id": "9e120536-9f64-4a57-85fa-c65fdfa61593",
 			"title": "5e · Construire un parallélogramme · Applications",
 			"series_type": "applications",
 			"notion": "parallélogrammes",
@@ -132,6 +138,7 @@
 			]
 		},
 		{
+			"id": "2dd3a5a9-50e6-411e-90e4-24e69def8d98",
 			"title": "5e · Reconnaître un parallélogramme · Cours",
 			"series_type": "course",
 			"notion": "parallélogrammes",
@@ -155,6 +162,7 @@
 			]
 		},
 		{
+			"id": "7b015e3b-55d8-43a1-98ba-b633ce401192",
 			"title": "5e · Reconnaître un parallélogramme · Méthodes",
 			"series_type": "methods",
 			"notion": "parallélogrammes",
@@ -178,6 +186,7 @@
 			]
 		},
 		{
+			"id": "6f86f08b-65a9-46e5-951a-68107858fa1c",
 			"title": "5e · Reconnaître un parallélogramme · Applications",
 			"series_type": "applications",
 			"notion": "parallélogrammes",
@@ -195,6 +204,7 @@
 			]
 		},
 		{
+			"id": "c63f1dae-6d99-4bde-89d6-23b4e8146947",
 			"title": "5e · Reconnaître un parallélogramme · Problèmes",
 			"series_type": "problems",
 			"notion": "parallélogrammes",
@@ -212,6 +222,7 @@
 			]
 		},
 		{
+			"id": "b0db5dfb-5396-455b-a318-8a42680474df",
 			"title": "5e · Le parallélogramme · Bilan",
 			"series_type": "review",
 			"notion": "parallélogrammes",
@@ -304,6 +315,7 @@
 			]
 		},
 		{
+			"id": "794ac0db-7b4f-431d-aa48-6402d8cd5130",
 			"title": "5e · Rectangle, losange et carré · Cours",
 			"series_type": "course",
 			"notion": "parallélogrammes",
@@ -333,6 +345,7 @@
 			]
 		},
 		{
+			"id": "849bbd31-ec86-4d43-9e41-ab7233e45cc4",
 			"title": "5e · Rectangle, losange et carré · Méthodes",
 			"series_type": "methods",
 			"notion": "parallélogrammes",
@@ -350,6 +363,7 @@
 			]
 		},
 		{
+			"id": "14bf7945-d42f-47dc-84e9-8c55a6eb9296",
 			"title": "5e · Rectangle, losange et carré · Applications",
 			"series_type": "applications",
 			"notion": "parallélogrammes",
@@ -373,6 +387,7 @@
 			]
 		},
 		{
+			"id": "300e552f-35bc-435d-acd1-26781043ce3f",
 			"title": "5e · Rectangle, losange et carré · Problèmes",
 			"series_type": "problems",
 			"notion": "parallélogrammes",
@@ -390,6 +405,7 @@
 			]
 		},
 		{
+			"id": "59218237-f568-4861-9575-bd193f299670",
 			"title": "5e · Rectangle, losange et carré · Bilan",
 			"series_type": "review",
 			"notion": "parallélogrammes",
@@ -437,6 +453,7 @@
 			]
 		},
 		{
+			"id": "beb2f2b8-ee81-4249-97ab-ed47d8ad0bb9",
 			"title": "5e · Aire d'un parallélogramme · Cours",
 			"series_type": "course",
 			"notion": "parallélogramme",
@@ -460,6 +477,7 @@
 			]
 		},
 		{
+			"id": "b3887270-25a6-430c-ac4a-95213dcf2127",
 			"title": "5e · Aire d'un parallélogramme · Méthodes",
 			"series_type": "methods",
 			"notion": "parallélogramme",
@@ -477,6 +495,7 @@
 			]
 		},
 		{
+			"id": "660049c6-0837-4dd5-92cf-64127530657e",
 			"title": "5e · Aire d'un parallélogramme · Applications",
 			"series_type": "applications",
 			"notion": "parallélogramme",
@@ -515,6 +534,7 @@
 			]
 		},
 		{
+			"id": "a846e35f-d754-41c0-91c9-a02c567c4d43",
 			"title": "5e · Aire d'un parallélogramme · Problèmes",
 			"series_type": "problems",
 			"notion": "parallélogramme",
@@ -532,6 +552,7 @@
 			]
 		},
 		{
+			"id": "5a2d19c0-1e94-4267-ad18-f84256f68a64",
 			"title": "5e · Aire d'une figure complexe · Méthodes",
 			"series_type": "methods",
 			"notion": "Aires",
@@ -549,6 +570,7 @@
 			]
 		},
 		{
+			"id": "2046c7a0-5d43-48b7-8b32-5e1f9f932f09",
 			"title": "5e · Aire d'une figure complexe · Applications",
 			"series_type": "applications",
 			"notion": "Aires",
@@ -574,6 +596,7 @@
 			]
 		},
 		{
+			"id": "bf973846-178b-4b29-b253-031510d580eb",
 			"title": "5e · Aire d'une figure complexe · Problèmes",
 			"series_type": "problems",
 			"notion": "Aires",
@@ -591,6 +614,7 @@
 			]
 		},
 		{
+			"id": "fd121cd0-77a1-4c05-97a2-cfe825cd8af3",
 			"title": "5e · Convertir des longueurs et des aires · Cours",
 			"series_type": "course",
 			"notion": "unités et conversions",
@@ -621,6 +645,7 @@
 			]
 		},
 		{
+			"id": "d95251da-d035-4801-91c0-115acebe3503",
 			"title": "5e · Convertir des longueurs et des aires · Méthodes",
 			"series_type": "methods",
 			"notion": "unités et conversions",
@@ -644,6 +669,7 @@
 			]
 		},
 		{
+			"id": "fe41a117-7510-48f3-bf77-20cdd042829f",
 			"title": "5e · Convertir des longueurs et des aires · Applications",
 			"series_type": "applications",
 			"notion": "unités et conversions",
@@ -674,6 +700,7 @@
 			]
 		},
 		{
+			"id": "a3255069-e3eb-40d1-bfd1-37a0a5f23d18",
 			"title": "5e · Convertir des longueurs et des aires · Problèmes",
 			"series_type": "problems",
 			"notion": "unités et conversions",
@@ -691,6 +718,7 @@
 			]
 		},
 		{
+			"id": "a1bcfdfc-8faf-43e1-a394-5d1ab5100267",
 			"title": "5e · Aires et conversions · Bilan",
 			"series_type": "review",
 			"notion": "Aires",
@@ -797,6 +825,7 @@
 			]
 		},
 		{
+			"id": "7aee2433-dc7b-4fd5-9a96-256eee053ea6",
 			"title": "5e · Préparation · Quadrilatères usuels et aires avant la 5e",
 			"section": "Préparation",
 			"items": [
