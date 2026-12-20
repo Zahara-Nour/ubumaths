@@ -434,3 +434,11 @@ David a choisi « gidouilles ». Modèle : les Comptes de Mère Ubu (`2026121921
 - **G3 — Valeur d'une partie (bonus de la semaine)** : reco solo contre Galopin 1, solo contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures. Au plus 5 (Comptes : 6, Démineur : 8).
 - **G4 — Ce que voit l'élève** : reco comme les Comptes : en fin de partie gagnée « +1 gidouille », « Gidouille du jour déjà gagnée » ou, sans compte, « Connecte-toi pour gagner des gidouilles ».
 - **G5 — Question d'accès** : reco : rien de neuf à lire. Pas de table neuve ; les parties solo ne sont toujours pas gardées (D19). Une victoire laisse les mêmes lignes que les autres jeux (journal des gidouilles de l'élève, lu par lui et son prof).
+
+Réponse de David (2026-12-20) : « je valide » les cinq recos.
+
+- **D40 — Victoires qui rapportent** : solo et duel, type de jeu `cache_cache`, une gidouille par jour.
+- **D41 — Duel** : seules les fins `found` et `wrong_guess` rapportent au gagnant ; `resigned` et `timeout`, rien. Limite connue : un camarade peut encore se tromper exprès en devinant ; le plafond (1 par jour) borne le gain.
+- **D42 — Valeur** : Galopin 1, Czar 3, duel 4 ; +1 fractions ou figures (au plus 5).
+- **D43 — Fin de partie** : « +1 gidouille », « Gidouille du jour déjà gagnée », ou « Connecte-toi pour gagner des gidouilles ».
+- **D44 — Accès** : rien de neuf à lire ; aucune table neuve.
