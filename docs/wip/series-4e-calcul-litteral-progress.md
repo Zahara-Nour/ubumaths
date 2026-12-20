@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : phase 0 du lot validée, lot en cours._
+_Mis à jour le 2026-12-20 : lot écrit, PR ouverte._
 
-- **État** : phase 0 du lot validée (« oui ») ; lot en cours dans le worktree · **Prochaine action** : générateurs
-  `questions/series-4e-calcul-litteral.py` (14 neufs) et `-erreurs.py` (9 publiés, instantané
-  `scripts/questions/4e-series-calcul-litteral-publies/`), specs, simulations, essai local, PR · **En attente de
-  David** : rien · **Pièges** : titres neufs vérifiés libres en prod (C4 renommé) ; point d'un modèle sur son nœud
+- **État** : lot écrit (14 neufs, 9 publiés complétés), specs vertes, simulations prod, essai local ; PR ouverte
+  · **Prochaine action** : merge de la PR (CI verte), puis worktree de rangement et commande
+  `create-questions --dir <chemin absolu> --publier` à donner à David, et
+  `update-published-questions --lot calcul-litteral-erreurs-4 --publier` · **En attente de David** : ces deux
+  écritures en prod · **Pièges** : `--dir` absolu (worktree de rangement) ; migration de rangement après les ids
   · **Worktree / branche** : `ubumaths-wt-series-4e-calcul-litteral`, `feat/series-4e-calcul-litteral`.
 
 ---
@@ -156,3 +157,11 @@ remplace par une autre vraie erreur ; les tirages sont parcourus par script.
 - 2026-12-20 : phase 0 du lot proposée (14 neufs, 9 publiés à compléter ; listes d'erreurs de `3abfcd7b` et
   `dac2e771` corrigées d'après les variations en prod ; titre de C4 changé, l'autre existe en 3e).
 - 2026-12-20 : phase 0 validée (« oui »). Worktree `series-4e-calcul-litteral` ; instantané des 9 publiés exporté.
+- 2026-12-20 : générateurs `questions/series-4e-calcul-litteral.py` (14 neufs, 113 specs, erreurs de P1 et P2
+  vérifiées sur tous les tirages) et `-erreurs.py` (9 publiés, 98 specs ajoutées, seuls `expectedErrors` et specs
+  changent, vérifié par script ; écrit par un agent `pedagogy-expert`, relu). Simulations prod : 14 à créer, 9 à
+  modifier (specs ajoutées rouges sur le contenu actuel, vertes sur le nouveau). Essai local : 14 brouillons,
+  aperçus de P1, D1, C5 sans erreur de console. Écarts à la phase 0 : `54107079` v16 et v17 avaient déjà trois
+  erreurs prévues ; gardées, et on n'ajoute que les manquantes (v16 « kx × ax pris pour 2kax », v17 « c oublié » ;
+  « signe après − » de v17 existait déjà). Défaut relevé dans `54107079` v17 (repli qui rend la bonne réponse) :
+  registre, L233. Registre : état « à faire » de L214 et L215 rétabli (sa perte bloquait `ecarts ajouter`).
