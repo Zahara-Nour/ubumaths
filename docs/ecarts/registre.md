@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V348 · L232 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V349 · L232 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -770,3 +770,4 @@ Derniers numéros : V348 · L232 · M80 · C71 · D62 · T51 · E119
 - V346 · bug visible · palotins · En séance plein écran (/automaths/test, Contrôle blanc, depuis 633f5f0fbc du 2026-12-09), le Palotin ne se voit plus : le calque .series-fullscreen (z-index 50) recouvre PalotinPresence (fixed, z-40). La réaction après 5 réussites d'affilée se joue (entrée, réplique, sortie en ~3 s, la question suivante attend) mais l'élève voit seulement la question figée ; l'écusson de séance est caché aussi. Relevé par le lot verifs-mathoux-palotin (E115, #1580), 2026-12-20 · preuve : à la main · à faire
 - V347 · bug visible · palotins · Quiz de choix du Palotin sans accents : « Reponds a 4 questions pour decouvrir » (PalotinQuiz.svelte), « On te suggere », « Suggere », « tu preferes » (PalotinResult.svelte), « te resiste », « jusqu'a ce que ca passe », « ca coince » (src/lib/config/buddy-quiz.ts). Relevé par le lot verifs-mathoux-palotin (E115, #1580), 2026-12-20 · preuve : à la main · à faire
 - V348 · bug visible · palotins · Fenêtre « As-tu 15 ans ou plus ? » ouverte (élève sans âge déclaré) : le Palotin reste au-dessus du voile, non grisé, et sur une page de passage (Mes cours) sa bulle aussi, lien « Aller à la Chatterie » compris. Relevé par le lot verifs-mathoux-palotin (E115, #2544), 2026-12-20 · preuve : à la main · à faire
+- V349 · bug visible · révisions · Fin d'une séance de révision de l'élève : « Excellent travail ! Voici votre résumé. » (ReviewSession.svelte:455), au vouvoiement alors que l'appli tutoie l'élève partout ailleurs (carte du Palotin et « +2 gidouilles pour ta révision du jour » juste en dessous). Relevé par le lot verifs-mathoux-palotin (E115, #1471), 2026-12-20 · preuve : commande `! grep -q 'Voici votre résumé' src/lib/components/srs/ReviewSession.svelte` · à faire
