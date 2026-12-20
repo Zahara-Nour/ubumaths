@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après la migration du lot 6 en prod._
+_Mis à jour le 2026-12-20, phase 0 du lot 7 (courbes) proposée._
 
 - **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`.
-- **Prochaine action** : aucune en cours ; attendre le choix de David (lot suivant ou autre).
-- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; lot suivant (D6 : courbes, polyèdres…) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
+- **Prochaine action** : réponses de David à C1–C5 (section « Lot 7 — phase 0 »), puis worktree `ubumaths-wt-qui-est-ce-courbes` et lot 7a.
+- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; questions C1 à C5 du lot 7 (courbes) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
@@ -450,3 +450,47 @@ Réponse de David (2026-12-20) : « je valide » les cinq recos.
 - **Tests** : intégration 8 (rouges sans la migration : 5 sur 7 avant l'ajout du test de consentement), duel 41, Comptes ; logique et Zod 142, composants 59.
 - **Revues** : `code-reviewer` et `security-auditor`, rien de bloquant. Repris : débit du solo de 20 à 5 par minute (une ligne de `daily_game_rewards` par envoi) ; consentement du gagnant relu en duel (devinette fausse : le gagnant n'est pas celui qui joue). Assumé : une partie rechargée pendant l'envoi ne renvoie rien (la gidouille peut se perdre une fois) ; « Réessayer » après une réponse perdue peut dire « déjà gagnée » alors qu'elle vient d'être versée.
 - **Vu à l'écran** (Chromium, `localhost:5177`, base locale) : eleve01 gagne contre le Czar → « +1 gidouille : ta première victoire du jour à Cache-cache. » ; un visiteur → « Connecte-toi pour gagner des gidouilles. » ; console sans erreur. Duel : composant testé, pas de partie entière jouée à l'écran.
+
+## Lot 7 — le pack des courbes, phase 0 (proposée, 2026-12-20)
+
+David a dit « oui » à la suite dans l'ordre de D6 : les courbes. Rien de codé avant sa réponse aux questions C1 à C5.
+
+**Ce qui ne change pas** (comme les figures) : 24 cartes tirées d'un catalogue, sans deux cartes de même profil (mêmes réponses à toutes les questions) ; questions dans une liste ; réponses **calculées** depuis la formule, rien de déclaré à la main ; une lettre par carte (D34) ; un test qui vérifie que le nom dit vrai et qu'il y a au moins 28 profils.
+
+**Découpage** : 7a logique (catalogue, questions, corrections, tirage) · 7b solo (dessin, pack dans `PACK_IDS`, `PACK_BONUS`) · 7c duel (migration additive de `polonais_duels_pack_check`, `DB_PACKS`, `DUEL_PACK_IDS`). Question d'accès de 7c : personne ne lit rien de neuf, la contrainte accepte seulement une valeur de pack de plus.
+
+### C1. Pour quel niveau ?
+
+Proposition : **2de** (fonctions de référence, variations, signe, programme « Fonctions »), jouable en 1re. Exemple de partie : la courbe de x² − 2, celle de 1/x, une droite qui descend…
+
+### C2. Qu'y a-t-il sur une carte ?
+
+Proposition : **la courbe seule**, dans un repère fixe de −4 à 4 sur les deux axes, avec un quadrillage léger (il faut lire les coordonnées). La **formule** n'apparaît qu'aux corrections et au bilan (« la courbe K (y = x² − 2) »), comme le nom des figures. Montrer la formule pendant la partie ferait un autre jeu (calcul plutôt que lecture graphique).
+
+Catalogue (~40 courbes, coefficients simples pour que tout se lise sur le quadrillage) : droites (montantes, descendantes, horizontales, par l'origine ou non), carré et ses déplacements (x² − 2, −x² + 3, (x − 1)², …), inverse (1/x, −1/x, 1/x + 1), racine carrée, cube, valeur absolue (|x|, |x − 1| − 2, …).
+
+### C3. Quelles questions ?
+
+Proposition (11, chacune se voit sur le dessin) :
+
+1. Est-ce une droite ?
+2. Monte-t-elle tout le temps (de gauche à droite) ?
+3. Descend-elle tout le temps ?
+4. Descend-elle puis remonte-t-elle ? (un point le plus bas)
+5. Monte-t-elle puis redescend-elle ? (un point le plus haut)
+6. Passe-t-elle par l'origine ?
+7. Coupe-t-elle l'axe des abscisses ?
+8. Est-elle toujours au-dessus de l'axe des abscisses (ou dessus) ?
+9. Coupe-t-elle l'axe des ordonnées au-dessus de l'origine ?
+10. Est-elle symétrique par rapport à l'axe des ordonnées ?
+11. Est-elle d'un seul morceau ? (non pour 1/x)
+
+Exemple de correction : « cette courbe (y = x² − 2) descend puis remonte : son point le plus bas est (0 ; −2) ».
+
+### C4. Des questions avec un nombre à choisir ?
+
+Comme « divisible par … » pour les entiers : « Passe-t-elle par le point (1 ; … ) ? » ou « L'image de 2 est-elle positive ? ». Proposition : **pas au lot 7** ; les 11 questions suffisent à séparer 28 profils (à vérifier en 7a), on les ajoute si les parties sont trop longues.
+
+### C5. Hors du lot 7
+
+Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit avec des mots de 2de), exponentielle, sinus et cosinus, logarithme, asymptotes, nombre dérivé. Un pack « courbes de 1re/Terminale » pourra venir plus tard.
