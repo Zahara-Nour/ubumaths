@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : avec David, le lien thèmes ↔ arbre, le sort de `topic` et la relecture de la liste brouillon des thèmes ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : la question « lien entre thèmes et arbre ».
+- **Prochaine action** : avec David, le sort de `topic` et la relecture de la liste brouillon des thèmes ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : la question « que faire du `topic` actuel ».
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -154,6 +154,12 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   le chantier des tags les reprendra. Règle : le thème dit de quoi parle l'exercice, le tag ce qu'il fait faire
   en plus. Écartés : thème « Algorithmique et programmation » (Python n'y tient souvent que 1–2 questions sur
   10–17) ; case « contient du Python » (le tag fait ce travail).
-  Lien avec l'arbre, sort de `topic` : en discussion.
+  **Lien thèmes ↔ arbre (David, 2026-12-20) : table de correspondance qui sert seulement à PROPOSER.**
+  Chaque thème renvoie aux nœuds qui en relèvent (« Second degré » → ses trois endroits de l'arbre : les
+  doublons s'y résorbent). Les nœuds d'un exercice proposent ses thèmes (les plus fréquents précochés), David
+  valide sur la page de relecture ; pour les annales, les mots de l'index donnent aussi les thèmes. Le filtre
+  par thème ne lit que les thèmes CHOISIS. Contrôle possible : thème sans aucun nœud correspondant. Écartés :
+  aucun lien (double saisie, pas de contrôle) ; thèmes calculés (= « lecture 1 », catalogue au lieu de l'esprit).
+  Sort de `topic` : en discussion.
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
   l'arbre) et comprendre **le problème des doublons**.
