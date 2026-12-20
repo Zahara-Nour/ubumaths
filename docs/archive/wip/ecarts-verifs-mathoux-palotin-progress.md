@@ -1,14 +1,14 @@
 ---
 title: Écarts, lot verifs-mathoux-palotin (E114, E115) — journal
 date: 2026-12-20
-status: en cours
+status: clos (#4353)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, les 14 lignes regardées._
+_Mis à jour le 2026-12-20, lot clos._
 
-- **État** : E114 et E115 regardés en entier (constats ci-dessous) ; défauts inscrits : V346, V347, V348, V349 (à ranger par la prochaine session) ; spec `e2e/verifs/mathoux-palotin-ecran.spec.ts` (14 tests verts) + 2 tests #2595 dans `palotin-paquet7.spec.ts` · **Prochaine action** : PR des tests, merge, puis barrer E114 E115 au registre et clore le lot · **En attente de David** : rien · **Pièges** : la spec et `gamification.spec.ts` partagent eleve10 à eleve15 (verrou `eleves-10-15`) ; le décor FSRS endort tous les Mathoux d'eleve14 (`withNothingDue` repousse ses révisions) · **Worktree / branche** : `../ubumaths-wt-ecarts-verifs-mathoux-palotin`, `fix/ecarts-verifs-mathoux-palotin`, serveur port 5189
+- **État** : lot fini, #4353 mergé ; E114 et E115 barrés au registre ; défauts relevés V346, V347, V348, V349 (à ranger par la prochaine session) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges** : T51 (timeout de `student-answer-safety.render.test.ts`) a bloqué la CI deux fois, corrigé par #4356 · **Worktree / branche** : retirés
 
 ---
 
