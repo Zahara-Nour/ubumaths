@@ -179,8 +179,6 @@ qu'il se déconnecte.
   par David. En attendant, le prof réinitialise.
 - **Le bouton « Réinitialiser le mot de passe » n'apparaît pas** pour un élève trouvé par la
   recherche de la page des utilisateurs (écart V320).
-- Un mot de passe provisoire peut être posé, par un appel direct, à un compte en attente ou refusé
-  (écart L212) ; le bouton, lui, ne le propose qu'aux comptes approuvés.
 - **Reporté** (2026-10-22) : l'élève qui s'inscrit seul donnerait lui-même l'adresse de son parent,
   le lien d'accord partant après l'approbation du prof. Aujourd'hui, c'est le prof qui saisit cette
   adresse.
@@ -317,7 +315,7 @@ Routes :
 | `(protected)/dashboard/elevate`                                 | Écran de saisie du mot de passe admin.                                                                                                                                                                                                                                                                                         |
 | `api/admin/elevate`, `api/admin/elevate/revoke`                 | Pose / retire l'élévation.                                                                                                                                                                                                                                                                                                     |
 | `api/admin/search-users/pending`, `api/admin/users/[id]/status` | Approbation des comptes (prof **et** admin, via `requireRoles`) ; le prof n'approuve que des comptes d'élèves (403 sinon, T40).                                                                                                                                                                                                |
-| `api/admin/users/[id]/password`                                 | `POST` : mot de passe provisoire d'un **élève** (prof ou admin ; `verifyTeacherStudent`), rendu une fois, `Cache-Control: no-store`.                                                                                                                                                                                           |
+| `api/admin/users/[id]/password`                                 | `POST` : mot de passe provisoire d'un **élève approuvé** (prof ou admin ; `verifyTeacherStudent`, puis statut lu : `pending`/`rejected` → 409), rendu une fois, `Cache-Control: no-store`.                                                                                                                                     |
 | `api/google/auth/{connect,callback,disconnect,status}`          | Autorisation Google Classroom (prof seulement).                                                                                                                                                                                                                                                                                |
 
 `/login` n'existe pas : `redirectHandle` (`src/lib/server/redirectHandle.ts`) le renvoie en 308
