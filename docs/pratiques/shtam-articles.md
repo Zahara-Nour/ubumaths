@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 verifie: 2026-12-08
 ---
 

@@ -1,10 +1,11 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/conduite/**'
 verifie: 2026-12-08
 ---
 
-# La conduite d'une ligne (`src/lib/conduite/`)
+# Le chemin d'une ligne tapée dans un outil de calcul
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Chantier `conduite-commune` (2026-12-05). Décision : ADR

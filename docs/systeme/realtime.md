@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/lib/stores/{supabaseRealtime,presence,notificationsRealtime,achievementsRealtime,chat,tradeRealtime,multiplayer,friends}.svelte.ts'
   - src/lib/stores/pomodoro/broadcast.ts
@@ -14,7 +15,7 @@ couvre:
 verifie: 2026-12-10
 ---
 
-# Temps réel (Supabase Realtime)
+# Les pages qui bougent toutes seules (temps réel)
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

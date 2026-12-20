@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 title: Tokens de couleur CSS — `hsl(var(--x))` ne fonctionne pas
 date: 2026-09-04
 status: vivant
@@ -12,7 +13,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Tokens de couleur CSS
+# Les couleurs du site
 
 ## En clair
 

@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - supabase/migrations/20261210123758_grand_prix_effacement_nocturne.sql
   - supabase/migrations/20261210140238_grand_prix_effacement_echec_visible.sql
@@ -24,7 +25,7 @@ couvre:
 verifie: 2026-12-19
 ---
 
-# Le Grand Prix de Phynances — course de chevaux en classe
+# Le Grand Prix de Phynances
 
 > Décisions : [ADR 0051](../adr/0051-grand-prix-sixieme-forme-de-serie.md) (sixième forme de série,
 > course individuelle en complément), [ADR 0052](../adr/0052-grand-prix-correction-serveur-course-ephemere.md)

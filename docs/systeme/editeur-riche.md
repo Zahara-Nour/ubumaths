@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - src/lib/components/rich-text/ImageGalleryModal.svelte
   - src/lib/components/CodeEditor.svelte
@@ -16,7 +17,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Éditeur riche (TipTap) et affichage sûr du contenu écrit
+# L'éditeur de texte
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte aussi sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 > Voisins, non recopiés ici : l'usage de `RichTextEditor` et `RichTextDisplay` est dans

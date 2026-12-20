@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,template-preview,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
   - 'src/lib/server/validation/{chapter*,chapters,curriculum,journal,academic}.ts'

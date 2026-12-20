@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - 'src/lib/descente/**'
   - 'src/lib/server/descente/**'
@@ -9,7 +10,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# La Descente de la Vistule — le jeu de combats
+# La Descente de la Vistule
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Conception et
 > décisions de David : [navadra-progress.md](../wip/navadra-progress.md) (§ « Tranché », phases 0

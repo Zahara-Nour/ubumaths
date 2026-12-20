@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/api/{errors,bug-reports,search,openapi.json,web-vitals}/**'
   - 'src/routes/(protected)/dashboard/admin/{errors,bug-reports,docs,debug,integrite-donnees}/**'
@@ -21,7 +22,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Surveillance des erreurs, signalements, santé et outils admin
+# La surveillance des erreurs et des signalements
 
 > Ce que fait le code qui **remonte les erreurs** (navigateur et serveur) vers la table
 > `error_logs`, qui **détecte les gels** de l'interface, qui recueille les **signalements**

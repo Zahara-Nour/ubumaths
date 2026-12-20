@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/server/programmes/transcriptions/**'
   - 'static/programmes/**'
@@ -53,7 +54,7 @@ formule douteuse dans le PDF se demande à David, elle ne se tranche pas.
 - **Les documents d'accompagnement** (éduscol) ne sont pas dans la page : ils servent seulement à
   établir les bornes des points.
 
-# Le BO consultable : PDF et transcriptions
+# Les programmes officiels à lire dans Chiphre
 
 > Versement du chantier « programmes » (2026-10-24 : #1676, #1678, #1679, #1683, #1688). Journal archivé :
 > [programmes-progress](../../archive/wip/programmes-progress.md). Le code (page, composant, correspondance

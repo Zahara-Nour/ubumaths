@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - scripts/lib/lock.py
 verifie: 2026-12-08
 ---
 
-# Worktrees — règles de travail
+# Une copie du projet par session (worktrees)
 
 > Résumé impératif : [CLAUDE.md](../../CLAUDE.md) §Worktrees. Ici : le pourquoi,
 > la mise en place mesurée, les verrous et le dépannage.

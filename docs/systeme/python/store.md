@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/stores/{notebookStore,pythonPlayground,pythonDebug}.svelte.ts'
 verifie: 2026-12-08
@@ -12,7 +13,7 @@ le compte quand on est connecté, les fichiers en ligne et le partage par lien. 
 David : c'est le mode d'emploi pour qui modifie le Playground. Vue d'ensemble :
 [Python](README.md).
 
-# Python Playground — Store
+# Python : ce que le Playground retient
 
 Revérifiée en entier le 2026-12-08 (`verifie:`).
 

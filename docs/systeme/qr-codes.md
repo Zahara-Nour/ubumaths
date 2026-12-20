@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - src/lib/qr/qr-code.ts
   - src/lib/qr/qr-target.ts
@@ -13,7 +14,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# QR codes vers les pages et les ressources
+# Les QR codes
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Les mesures du 2026-10-19 (poids de `uqr`, redirection `chiph.re`) n'ont pas été refaites. Décisions : [qr-codes-phase0.md](../wip/qr-codes-phase0.md), [qr-codes-style-phase0.md](../wip/qr-codes-style-phase0.md), [liens-courts-phase0.md](../archive/wip/liens-courts-phase0.md).
 

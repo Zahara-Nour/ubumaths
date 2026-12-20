@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - pnpm-workspace.yaml
 verifie: 2026-12-08
 ---
 
-# Faille dans une dépendance : que faire quand le correctif est trop récent
+# Une faille dans une bibliothèque : que faire
 
 > Un avis de sécurité rend rouge la CI « Security Audit » (`pnpm audit --audit-level critical --prod`,
 > `.github/workflows/quality.yml`), et la version corrigée a moins de 3 jours : `minimumReleaseAge`

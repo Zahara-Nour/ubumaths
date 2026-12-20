@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
@@ -11,7 +12,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Statistiques et probabilités (`src/lib/statistics/`)
+# Les calculs de statistiques et de probabilités
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :

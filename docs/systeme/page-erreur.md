@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/routes/+error.svelte
   - 'src/lib/error-page/**'
@@ -9,7 +10,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Page d'erreur (404, 403, 500…)
+# La page d'erreur
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Les poids mesurés au build (chunk, page de maintenance) n'ont pas été remesurés.
 

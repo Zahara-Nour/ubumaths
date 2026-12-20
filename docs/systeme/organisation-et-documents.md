@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/routes/(protected)/organisation/*'
   - 'src/routes/(protected)/organisation/pomodoro/**'
@@ -10,7 +11,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Organisation (pomodoro) et documents du professeur
+# Le pomodoro et les documents du prof
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Sujets voisins, cités et non recopiés : le kanban de `/organisation` est dans

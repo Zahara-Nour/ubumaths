@@ -1,4 +1,5 @@
 ---
+rubrique: site-public
 couvre:
   - src/lib/seo/sitemap-pages.ts
   - 'src/routes/(public)/+page.svelte'
@@ -11,7 +12,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Carte des fonctionnalités : ce que Chiphre offre, à qui, par où
+# Tout ce que Chiphre offre, et à qui
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Inventaire **vu de l'utilisateur** :
 > chaque fonctionnalité sous son libellé réel, sa route, son accès, et la preuve de ses points forts.

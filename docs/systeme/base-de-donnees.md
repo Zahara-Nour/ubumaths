@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'supabase/migrations/**'
   - src/lib/types/database-helpers.ts
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-10
 ---
 
-# Base de données — ce que la liste des tables ne dit pas
+# La base de données
 
 ## En clair
 

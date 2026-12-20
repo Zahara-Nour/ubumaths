@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - 'src/lib/mathAST/units/**'
   - src/lib/mathAST/parser/custom/unit-writing.ts
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Notation des unités (grandeurs)
+# Écrire une grandeur avec son unité
 
 > Référence de la notation d'une **grandeur** (un nombre et son unité) dans les énoncés, les corrigés, les questions et l'atelier. Chaque comportement ci-dessous a été confronté au code (revérifiée en entier le 2026-12-08, `verifie:`) ; les tests qui le verrouillent sont listés en fin de page.
 

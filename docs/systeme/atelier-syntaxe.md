@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - src/lib/atelier/commands.ts
   - src/lib/mathAST/cli/core/law-commands.ts
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Syntaxe des commandes de Calcul (atelier)
+# Écrire une commande de l'Atelier
 
 > **Référence en service** (validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Revérifiée en entier le 2026-12-08 (`verifie:`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées.
 

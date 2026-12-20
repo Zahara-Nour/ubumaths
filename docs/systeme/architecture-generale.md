@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/hooks.server.ts
   - src/hooks.client.ts
@@ -11,7 +12,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Architecture générale
+# Comment le site est bâti
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

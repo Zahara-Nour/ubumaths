@@ -1,11 +1,12 @@
 ---
+rubrique: claude
 couvre:
   - scripts/surveillance-machine.sh
   - scripts/machine-commun.sh
 verifie: 2026-12-08
 ---
 
-# Alertes du Mac mini : que faire
+# Les alertes du Mac mini : que faire
 
 Guide pratique des notifications « Mac mini » reçues sur l'iPhone (ntfy). Le fonctionnement
 détaillé de la surveillance est dans [environnement-de-dev.md](environnement-de-dev.md) (§ « Surveillance du Mac mini »).

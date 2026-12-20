@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/routes/+layout.svelte
   - 'src/routes/(protected)/+layout.svelte'
@@ -16,7 +17,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Coquille de l'application et caches des tableaux de bord
+# Ce qui entoure les pages, et les caches
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Une section mise à jour porte sa date (« _Vérifié le AAAA-MM-JJ._ »).
 

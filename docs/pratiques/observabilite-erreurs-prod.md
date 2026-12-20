@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - .github/workflows/production-health.yml
   - .github/workflows/nightly-integration.yml
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Lire ce que la production a à dire
+# Savoir ce qui casse sur le site en ligne
 
 > Écrit le 2026-09-15, après une journée où **trois pannes de production ont été
 > trouvées par accident** — un décor de test qui butait dessus, pas un test, pas

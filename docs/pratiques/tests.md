@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - vitest.base.config.ts
   - vitest.integration.config.ts
@@ -12,7 +13,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Les tests de Chiphre
+# Les tests
 
 Doc unique du système de tests : où ranger un test, quel runner l'exécute, ce qui tourne où,
 comment écrire un test d'intégration contre la base. Les scripts pnpm sont résumés dans

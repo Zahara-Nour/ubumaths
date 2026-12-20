@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/components/python/**'
   - 'src/lib/components/notebook/**'
@@ -106,7 +107,7 @@ est juste.
 - **Pas d'écran pour donner un fichier du Playground à une classe** (les fichiers déjà donnés
   restent lisibles par les élèves).
 
-# Python Ecosystem — UbuMaths
+# Python dans le navigateur
 
 Documentation technique de l'écosystème Python d'UbuMaths : playground, notebook, debugger, exercices et bibliothèque d'exemples.
 

@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/server/email/capture.ts
   - src/lib/server/email/capture-index.ts
@@ -42,7 +43,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Environnement de dev : la carte
+# Les outils autour du code : la carte
 
 > Ce qui est en place autour du code, pourquoi, et où lire le détail. C'est une **carte** : elle
 > renvoie aux docs qui font foi au lieu de les recopier. Écrite le 2026-10-11. Revérifiée en entier

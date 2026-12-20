@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - .claude/hooks/garde-commandes.py
   - .claude/settings.json
@@ -15,7 +16,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Git Workflow — UbuMaths
+# Du code au site : branches, relectures, mise en ligne
 
 > **Process de développement OBLIGATOIRE** (bug fixes ET features), décidé avec David le 2026-06-17.
 > `main` = **branche de travail** ; Vercel ne déploie que `production`, avancée par `pnpm deploy:prod` ([ADR 0021](../adr/0021-branche-production-mise-en-prod-manuelle.md)), **sur demande explicite de David seulement**.

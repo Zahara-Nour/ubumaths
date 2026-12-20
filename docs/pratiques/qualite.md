@@ -1,8 +1,9 @@
 ---
+rubrique: claude
 verifie: 2026-12-08
 ---
 
-# Quality Standards
+# Les relecteurs automatiques du code
 
 Référence synthétique pour Claude : **linting/checks**, **validation Zod**, **tests**. Détail : [docs/pratiques/tests.md](tests.md) · règles condensées dans [CLAUDE.md](../../CLAUDE.md).
 

@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/(protected)/dashboard/+layout.svelte'
   - 'src/routes/(protected)/dashboard/+layout.server.ts'
@@ -13,7 +14,7 @@ couvre:
 verifie: 2026-12-13
 ---
 
-# Tableaux de bord et navigation
+# Les tableaux de bord et la navigation
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

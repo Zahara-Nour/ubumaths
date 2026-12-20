@@ -1,11 +1,12 @@
 ---
+rubrique: claude
 couvre:
   - scripts/releve-web-vitals.ts
   - src/lib/server/web-vitals/releve.ts
 verifie: 2026-12-08
 ---
 
-# Core Web Vitals : mesurer, relever, diagnostiquer
+# La vitesse des pages : la mesurer, l'améliorer
 
 > Écrit le 2026-10-11, après le premier diagnostic : FCP p75 de l'accueil à 3,4 s pour un TTFB de
 > 0,5 s, que personne n'avait vu (corrigé par #1073).

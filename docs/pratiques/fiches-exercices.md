@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/fiches/**'
 verifie: 2026-12-08
 ---
 
-# Créer des fiches d'exercices — démarche, choix et pièges
+# Créer des fiches d'exercices
 
 > Une **évaluation** (sujets A/B, type `assessment`) se crée par un dossier et `pnpm evaluation:creer` : [evaluations.md](evaluations.md).
 

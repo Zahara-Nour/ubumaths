@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/constructions-v2/**'
   - 'src/routes/(protected)/constructions/**'
@@ -27,7 +28,7 @@ range (niveau, groupe, ordre) et en ajoute une au cahier de texte. Vue d'ensembl
 
 ![La bibliothèque « Constructions géométriques » : le filtre des niveaux (Tous, CE–CM, 6e à 2de, Pour aller plus loin), puis les constructions, les manières d'un même tracé côte à côte (le milieu d'un segment à la règle graduée, au compas), chacune avec son niveau et un bouton « Visualiser »](../images/constructions-bibliotheque.webp)
 
-# Constructions animées (`constructions-v2`)
+# Les constructions animées
 
 Un script du DSL de géométrie, enrichi de **directives** `@…` et de **décorateurs** de chorégraphie,
 joué pas à pas avec des instruments virtuels (règle, compas, équerre, rapporteur, crayon) : le

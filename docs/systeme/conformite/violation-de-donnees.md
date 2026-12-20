@@ -1,8 +1,9 @@
 ---
+rubrique: sous-le-capot
 verifie: 2026-12-08
 ---
 
-# Procédure en cas de violation de données (RGPD art. 33-34)
+# Que faire si des données fuient
 
 > Rédigée le 2026-11-03 (écart T15, plan d'action de l'[AIPD](aipd-dpia.md) n° 6). **Brouillon à
 > relire par David** : tant qu'il ne l'a pas validée, elle sert de pense-bête, pas d'engagement.

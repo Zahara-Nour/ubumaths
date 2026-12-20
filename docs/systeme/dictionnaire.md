@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/dictionary/**'
   - 'src/lib/server/dictionary/**'
@@ -16,7 +17,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Dictionnaire, glossaire et mots cliquables
+# Le dictionnaire des mots des maths
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). L'état des lots de données et l'histoire de la reprise en
 > base sont dans [lexique-progress.md](../wip/lexique-progress.md),

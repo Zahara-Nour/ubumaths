@@ -1,11 +1,12 @@
 ---
+rubrique: claude
 couvre:
   - src/routes/+layout.ts
   - src/hooks.client.ts
 verifie: 2026-12-08
 ---
 
-# Safari/WebKit TDZ Bug - Root Layout Fix
+# L'erreur 500 sur iPhone et iPad, et sa correction
 
 ## En clair
 

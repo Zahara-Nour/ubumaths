@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/components/python/**'
   - 'src/lib/components/notebook/**'
@@ -13,7 +14,7 @@ panneaux du mode Debug, l'éditeur à trous des exercices, et ceux des Notebooks
 vérifications, sommaire, présentation). Rien à faire pour David : c'est le plan pour qui
 retouche ces écrans. Vue d'ensemble : [Python](README.md).
 
-# Python Ecosystem — Composants
+# Python : les morceaux d'écran
 
 Documentation des composants Svelte 5 de `src/lib/components/python/`. Tous utilisent **Svelte 5 runes** + Shadcn-svelte + Tailwind + MathLive.
 

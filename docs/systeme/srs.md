@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/srs/**'
   - 'src/lib/server/srs/**'
@@ -19,7 +20,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Révisions espacées (SRS / FSRS)
+# Les révisions espacées
 
 > Remplace les sept fichiers de [`srs/`](../archive/systeme-2026-06/srs/README.md) (juin 2026, archivés), écrits au temps de la
 > « famille A » du référentiel, abandonnée ([ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md)).

@@ -1,4 +1,5 @@
 ---
+rubrique: site-public
 couvre:
   - src/lib/seo/JsonLd.svelte
   - src/lib/seo/SeoHead.svelte
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Référencement (SEO) : en-tête des pages et données structurées
+# Être trouvé sur Google
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Voisins, non recopiés ici : la liste des pages proposées aux moteurs (`src/lib/seo/sitemap-pages.ts`)

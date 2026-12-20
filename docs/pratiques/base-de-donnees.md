@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/server/read-all-rows.ts
 verifie: 2026-12-08
 ---
 
-# Database (Supabase)
+# Travailler sur la base de données
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

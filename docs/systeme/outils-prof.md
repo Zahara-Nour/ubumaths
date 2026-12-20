@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/whiteboard/**'
   - 'src/lib/slides/**'
@@ -23,7 +24,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Outils du prof : tableau blanc, diaporamas, ancien tableur, kanban, anciennes constructions, Google Classroom
+# Les outils de classe du prof : tableau blanc, diaporamas…
 
 > Six outils périphériques, sans doc jusqu'ici. Écrit depuis le code, le schéma
 > (`supabase/migrations/20260616220000_baseline_schema.sql` et suivantes) et un comptage

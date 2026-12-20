@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/lien/**'
   - 'scripts/relais/**'
@@ -7,7 +8,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Tester sur l'iPhone ou le MacBook (Tailscale)
+# Tester sur l'iPhone ou le MacBook
 
 > Quand David demande « un lien pour tester sur mon téléphone / mon MacBook » : **`pnpm lien`**
 > dans le worktree (ci-dessous). Le reste de la page explique ce que fait la commande, et les

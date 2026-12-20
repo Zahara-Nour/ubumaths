@@ -1,4 +1,5 @@
 ---
+rubrique: site-public
 couvre:
   - 'src/lib/almanach/**'
   - 'src/lib/ciphers/**'
@@ -17,7 +18,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Univers Chiphre : Cabinet Noir, Almanach, Shtam, lore
+# L'univers de Chiphre : Cabinet Noir, Almanach, Shtam
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Le **contenu éditorial** (personnages, pays, voix, calendrier)
 > vit dans [docs/Chiphres/](../Chiphres/README.md) — le Compendium fait foi ; cette doc ne décrit que

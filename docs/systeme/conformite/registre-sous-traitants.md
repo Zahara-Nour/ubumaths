@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/lib/server/email/brevo.ts
   - src/lib/server/google/oauth.ts
@@ -8,7 +9,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Registre des Sous-Traitants - UbuMaths
+# Les entreprises qui traitent nos données
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`) : ce que fait le code (services appelés, données
 > envoyées, région des fonctions) est confronté ; ce qui relève du contrat ou du fournisseur (DPA,

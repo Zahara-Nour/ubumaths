@@ -1,10 +1,11 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/(public)/legal/confidentialite/**'
 verifie: 2026-12-08
 ---
 
-# Analyse d'Impact relative à la Protection des Données (AIPD / DPIA) — UbuMaths
+# L'analyse d'impact sur les données des élèves
 
 > Document de conformité RGPD (**article 35**). Méthodologie : guides **PIA de la CNIL**
 > (description → nécessité & proportionnalité → mesures protectrices des droits → appréciation des

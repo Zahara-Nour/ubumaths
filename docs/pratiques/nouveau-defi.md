@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/class-game/rules.ts
   - src/lib/descente/combat-templates.ts
@@ -7,7 +8,7 @@ couvre:
 verifie: 2026-12-20
 ---
 
-# Faire passer un nouveau défi par toute la chaîne
+# Ajouter un défi au site
 
 Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à rayer, labyrinthe,
 construction, portes à conditions. Cette page dit comment un défi neuf devient une question de

@@ -1,8 +1,9 @@
 ---
+rubrique: claude
 verifie: 2026-12-08
 ---
 
-# Procédure de sauvegarde et de restauration de la base, progression
+# Sauvegarder et restaurer la base
 
 > Ouvert le 2026-09-29 à la demande de David. **Procédure établie et testée
 > sur la pile LOCALE le 2026-09-29** (section « Procédure testée »). **Jamais

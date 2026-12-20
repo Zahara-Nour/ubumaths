@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/server/carnet/**'
   - src/lib/validation/carnet.ts
@@ -12,7 +13,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Carnet de liaison
+# Le carnet de liaison des parents
 
 > Écrite au fil du chantier `partage-parents` (PR #2718, #2724, #2731, #2736, #2737,
 > novembre 2026), versée à sa fin. Revérifiée en entier le 2026-12-08 (`verifie:`). Décision :

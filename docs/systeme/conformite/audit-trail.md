@@ -1,10 +1,11 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'supabase/migrations/*_security_audit_trigger_minimize.sql'
 verifie: 2026-12-08
 ---
 
-# Les journaux de la base : récompenses, modération, erreurs, écritures
+# Les journaux de la base
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`) contre le baseline et les migrations qui le
 > suivent. `audit_logs` trace les **écritures** sur `profiles`, `exercise_completions`,

@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/pedagogical-simplify/**'
 verifie: 2026-12-08
@@ -13,7 +14,7 @@ sert à voir d'un coup d'œil où les consignes diffèrent, voulu ou non. Un tes
 si le moteur change, le test échoue tant que la page n'est pas mise à jour. Vue d'ensemble :
 [mathAST](README.md).
 
-# Panel de référence des simplifications
+# Les simplifications de référence
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`) : chaque ligne des tableaux recalculée.
 >

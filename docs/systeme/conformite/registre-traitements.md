@@ -1,8 +1,9 @@
 ---
+rubrique: sous-le-capot
 verifie: 2026-12-08
 ---
 
-# Registre des activités de traitement — UbuMaths
+# Ce que Chiphre fait des données personnelles
 
 > **Document de conformité RGPD (article 30 du Règlement (UE) 2016/679).**
 > Modèle aligné sur le [registre simplifié de la CNIL](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement).

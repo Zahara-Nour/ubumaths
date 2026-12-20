@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/routes/(protected)/dashboard/teacher/{assessments,evaluation-tasks,presques-evaluations}/**'
   - 'src/routes/(protected)/dashboard/student/{assessments,competences,work}/**'
@@ -16,7 +17,7 @@ couvre:
 verifie: 2026-12-13
 ---
 
-# Séries, contrôles, observations
+# Séries, contrôles et observations
 
 > Première doc de référence de cette zone. Le **pourquoi** est dans les journaux archivés :
 > [series-formes-progress.md](../archive/wip/series-formes-progress.md) (décisions Q18-Q59, chantiers

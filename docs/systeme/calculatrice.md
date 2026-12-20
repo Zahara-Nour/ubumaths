@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/calculator/**'
   - 'src/lib/components/calculator/**'

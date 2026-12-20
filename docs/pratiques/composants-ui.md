@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - 'src/lib/components/ui/**'
   - 'src/lib/components/{MySelect,MyCheckbox,UserAvatar,IconActionButton}.svelte'
@@ -10,7 +11,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# UI Components
+# Les briques communes des pages
 
 Référence synthétique pour Claude : **composants UI obligatoires**, imports Shadcn-svelte, conventions Tailwind 4. Règles non négociables : [CLAUDE.md](../../CLAUDE.md#règles-de-code-non-négociables).
 

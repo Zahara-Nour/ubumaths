@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - supabase/migrations/20261213113628_czar_base.sql
   - tests/integration/czar-base.test.ts
@@ -21,7 +22,7 @@ couvre:
 verifie: 2026-12-19
 ---
 
-# La Bataille contre le Czar — toute la classe contre un monstre
+# La Bataille contre le Czar
 
 > Décision : [ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md) (septième
 > forme de série). Chantier `boss`, clos le 2026-12-13 (journal :

@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - '.claude/skills/**'
 verifie: 2026-12-08
 ---
 
-# Skills et commandes — mode d'emploi
+# Les marches à suivre de Claude (skills)
 
 Ce que tu peux taper dans Claude Code sur ce projet, et quand. Les fichiers eux-mêmes sont des
 consignes pour l'agent : `.claude/skills/<nom>/SKILL.md` pour les skills du projet (versionnés),

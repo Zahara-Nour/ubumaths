@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/doc-captures/**'
 verifie: 2026-12-18
 ---
 
-# `pnpm doc:captures` : les images de la doc, refaites par une commande
+# Les images de la doc, refaites par une commande
 
 > Une doc illustrée d'une capture d'écran dit **ce que montre l'image** ; quand l'écran change,
 > `pnpm doc:captures <doc>` la refait. Les images sont des fichiers du dépôt, à côté de la doc

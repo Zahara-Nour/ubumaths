@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/lib/utils/consent.ts
   - src/lib/utils/work-data.ts
@@ -17,7 +18,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Le RGPD : l'audit de janvier 2026 et les droits des élèves
+# L'audit RGPD de janvier 2026
 
 > ⚠️ **DOCUMENT HISTORIQUE (2026-01-16).** Revérifiée en entier le 2026-12-08 (`verifie:`) contre
 > le code et les migrations : les affirmations fausses sont corrigées sur place, les scores, le plan

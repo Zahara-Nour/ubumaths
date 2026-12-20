@@ -1,11 +1,12 @@
 ---
+rubrique: claude
 couvre:
   - scripts/check-incremental.sh
   - scripts/gros-process.sh
 verifie: 2026-12-08
 ---
 
-# Étape 5 — lever les contraintes « 8 Go » sur le Mac mini, progression
+# Le passage au Mac mini : les règles de prudence revues
 
 > Ouvert le 2026-09-29. Le poste de dev est passé d'un laptop M1 **8 Go** à un
 > **Mac mini 24 Go** (migration vérifiée de bout en bout le 2026-09-29).

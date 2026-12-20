@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/ubumark/**'
   - 'src/lib/components/markdown/**'
@@ -14,7 +15,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# ubumark — la notation des contenus
+# ubumark, la façon d'écrire les contenus
 
 > Doc de référence du module `src/lib/ubumark/` et de son rendu `src/lib/components/markdown/`.
 > Pratiques d'écriture (à ne pas dupliquer ici) : [notation-unites](../pratiques/notation-unites.md)
