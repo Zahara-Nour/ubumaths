@@ -2,6 +2,7 @@
 couvre:
   - 'src/lib/server/programmes/transcriptions/**'
   - 'static/programmes/**'
+verifie: 2026-12-20
 ---
 
 ## En clair

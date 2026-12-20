@@ -10,6 +10,7 @@ couvre:
   - 'supabase/migrations/*_passe_lycee_*.sql'
   - 'supabase/migrations/*_passe_points_lycee.sql'
   - 'supabase/migrations/*_tags_lycee.sql'
+verifie: 2026-12-20
 ---
 
 ## En clair
@@ -18,8 +19,7 @@ couvre:
 
 Tous les contenus de Chiphre (modèles de questions, exercices) sont rangés dans **un seul
 classement mathématique**, le même du CP à la Terminale : **branche > notion > sous-notion**.
-Par exemple « Fonctions > Second degré > Forme canonique ». Une vingtaine de branches, environ
-135 notions et 480 sous-notions (relevé du 2026-10-24).
+Par exemple « Fonctions > Second degré > Forme canonique ». 19 branches, 135 notions et 484 sous-notions (relevé en prod le 2026-12-20).
 
 Les **programmes officiels** ne sont pas des classements à part. Le programme d'un niveau est la
 liste de ses **points** : chaque phrase utile du BO (« Résoudre une équation du second degré »)
@@ -51,9 +51,9 @@ tague ses propres exercices.
 
 **L'élève** ne voit pas l'arbre ; il voit sa progression par point.
 
-**David, ou Claude pour lui** : l'arbre et les points des modèles de questions se changent
-seulement par l'admin, par une migration, après une page à cocher. Pour taguer un modèle, chaque
-variation doit rester dans les bornes du point.
+**David, ou Claude pour lui** : l'arbre se change seulement par l'admin ; les tags des modèles en
+masse, par une migration, après une page à cocher. Pour taguer un modèle, chaque variation doit
+rester dans les bornes du point.
 
 ### Les décisions et pourquoi
 
@@ -72,12 +72,16 @@ variation doit rester dans les bornes du point.
 
 ### Ce qu'on pourrait améliorer
 
-- **La couverture des programmes** était faible au relevé du 2026-10-24 (peu de modèles par point,
-  surtout au primaire, au collège et en Terminale technologique). Les lots de modèles faits depuis
-  l'ont augmentée ; le relevé n'a pas été refait.
-- **46 modèles valables pour un autre programme** que le leur restaient sans tag pour celui-là
+- **La couverture des programmes** a beaucoup monté : au 2026-12-20, presque tous les points ont
+  au moins un modèle de questions (la Seconde, les maths complémentaires et la 3e en entier). Restent
+  surtout les **maths expertes** (60 points sur 176), la **Terminale technologique** (73 sur 92) et la
+  **1re technologique** (115 sur 143).
+- **Qui peut taguer** : n'importe quel prof peut poser des points sur les modèles de questions et
+  sur les exercices, pas seulement l'admin ou l'auteur. Voulu ou à restreindre ? À trancher
+  (registre des écarts).
+- **46 modèles valables pour un autre programme** que le leur restaient sans tag au 2026-10-24 pour celui-là
   (surtout en 1re technologique et en enseignement scientifique).
-- **Une page pour gérer les modèles sans point** était annoncée le 2026-10-24, sans être lancée.
+- **Une page pour gérer les modèles sans point** était annoncée le 2026-10-24 ; aucune page dédiée au 2026-12-20.
 
 # L'arbre des notions et les points des programmes
 
@@ -88,7 +92,8 @@ variation doit rester dans les bornes du point.
 > [ADR 0020](../../adr/0020-arbre-central-programmes-pointeurs.md) (arbre central, points, tags) — **à lire avant
 > de toucher à l'arbre, aux points ou aux tags**. Le code qui les affiche est décrit dans
 > [cours-et-chapitres.md](../cours-et-chapitres.md) (programme, carte, avancement) et
-> [questions.md](../questions.md) (fiche d'un modèle). Vérifié contre la base de production le 2026-10-24.
+> [questions.md](../questions.md) (fiche d'un modèle). Vérifié contre la base de production le 2026-10-24 ; revérifiée le 2026-12-20 (arbre, points, couverture,
+> règles d'accès, tests ; la section « Points non vérifiés » garde son relevé du 2026-10-24).
 
 ## À quoi ça sert
 
@@ -115,9 +120,10 @@ un programme (un niveau scolaire) est un ensemble de **points** du BO, chacun po
 | Bornes des points (« seulement »)                        | [bornes/](bornes/) — voir plus bas                                                         |
 | PDF officiels                                            | `static/programmes/` (servis par le site)                                                  |
 
-Points actifs en prod le 2026-10-24 (avec au moins un modèle tagué / total) : CP 12/84, CE1 17/107, CE2 13/97,
-CM1 21/171, CM2 12/158, 6e 26/111, 5e 18/143, 4e 16/82, 3e 8/66, 2de 36/292, 1re spé 91/237, 1re ens. sci.
-14/64, 1re techno 31/143, Tle spé 135/326, Tle comp. 78/179, Tle exp. 60/176, Tle techno 1/92.
+Points actifs en prod le 2026-12-20 (avec au moins un modèle tagué / total) : CP 78/84, CE1 103/107, CE2 93/97,
+CM1 168/171, CM2 154/158, 6e 110/111, 5e 138/143, 4e 81/82, 3e 66/66, 2de 300/300, 1re spé 236/238, 1re ens.
+sci. 64/64, 1re techno 115/143, Tle spé 319/326, Tle comp. 179/179, Tle exp. 60/176, Tle techno 73/92 (le
+2026-10-24 : CP 12/84, 2de 36/292, Tle techno 1/92…).
 
 `arbre-notions.json` (dossier archivé) est une **copie figée** de l'arbre .16 (2026-10-10), toujours égale à la base
 à cette date-ci, mais plus tenue : la base fait foi. ⚠️ Aucun test ne la lit (les seeds ont leur copie sous
@@ -139,8 +145,11 @@ Toutes refusent par une exception en français (triggers, migrations `2026100712
 - **Un modèle a au plus un point par programme.**
 - **Automatismes** : une liste d'automatismes ne référence que des points du parcours du programme (niveaux
   antérieurs de la même voie), sans cycle de parcours.
-- **Écriture** : admin seul pour l'arbre et les tags de modèles ; l'auteur pour les tags de ses exercices.
-  **Lecture** : l'arbre est public (anon compris) ; les tags se lisent par tout connecté.
+- **Écriture** (policies relues en prod le 2026-12-20) : admin seul pour l'arbre ; prof ou admin
+  (`is_teacher_or_admin()`) pour les points, les tags de modèles et les tags d'exercices, sans
+  condition d'auteur (question ouverte : écart D62) ; l'auteur pour le rangement de ses exercices.
+  **Lecture** : l'arbre et les points sont publics (anon compris) ; les tags d'un modèle publié se
+  lisent par tous, anon compris ; les tags d'exercices, par prof ou admin seulement.
 
 ## Ranger et taguer : les conventions
 
@@ -207,9 +216,10 @@ Les écarts de cette zone sont au [registre des écarts](../../ecarts/registre.m
 
 ### Points non vérifiés
 
-État au 2026-10-24, rien ne touche un élève :
+État au 2026-10-24 (non refait le 2026-12-20, sauf la couverture), rien ne touche un élève :
 
-- **Couverture faible** des programmes (tableau plus haut), surtout primaire, collège et Tle techno. Points qui ont
+- **Couverture faible** des programmes au 2026-10-24 ; au 2026-12-20, elle reste basse en Tle exp.
+  (60/176), 1re techno (115/143) et Tle techno (73/92) (tableau plus haut). Points qui ont
   perdu leur seul exercice : 2-232, TSPE-432, TSPE-466, TSPE-596 notamment.
 - **46 modèles valables pour un autre programme** que le leur, laissés sans tag (39 MODIFIER, 7 TAG_PAR_VARIATION ;
   25 en 1re techno, 18 en 1re ens. sci.) : [modeles-autre-programme.csv](../../archive/wip/arbre-notions/modeles-autre-programme.csv),
@@ -222,7 +232,8 @@ Les écarts de cette zone sont au [registre des écarts](../../ecarts/registre.m
 
 Chantiers à venir, annoncés le 2026-10-24 (non lancés), ni au registre ni dans l'index du tri :
 
-1. Page programme : y inclure les programmes officiels (PDF + transcription ubumark).
+1. ~~Page programme : y inclure les programmes officiels (PDF + transcription ubumark).~~ Fait :
+   [transcriptions-du-bo.md](transcriptions-du-bo.md).
 2. Page de gestion des questions non taguées.
 3. Écriture des modèles qui complètent les programmes et les approfondissements.
 4. Vérification des modèles actuels (corrections, rendu…) — reprend la liste « Modèles à vérifier ».

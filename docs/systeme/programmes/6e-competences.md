@@ -1,3 +1,10 @@
+## En clair
+
+La **première version**, pour la 6e seule, de la liste des observables des six compétences
+mathématiques, proposée par Claude en juin 2026 et laissée à relire par David. Le référentiel
+commun du collège ([college-competences](college-competences.md)) l'a remplacée ; elle reste comme
+trace de la réflexion de départ.
+
 # Référentiel Mathématiques — 6ᵉ — **Famille B : Compétences mathématiques**
 
 > **Niveau scolaire** : 6ᵉ (cycle 3 — dernière année)
