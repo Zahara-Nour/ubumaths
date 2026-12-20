@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : chapitre 7 (Pythagore et racine carrée) fait._
+_Mis à jour le 2026-12-20 : chapitre 8 (développer et factoriser) en cours._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
   séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) et 7 (Pythagore, 16 séries) faits · **Prochaine
-  action** : `/series-chapitre 4`, chapitre 8 (calcul littéral) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  action** : chapitre 8 en cours (`series-4e-calcul-litteral`) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -170,8 +170,8 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 4   | Inverse et division           | ✅ 14    | `series-4e-inverse`         |
 | 5   | Puissances                    | ✅ 12    | `series-4e-puissances`      |
 | 6   | Programmes de calcul          | ✅ 16    | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | en cours | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | à faire  | `series-4e-calcul-litteral` |
+| 7   | Pythagore et racine carrée    | ✅ 16    | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | en cours | `series-4e-calcul-litteral` |
 | 9   | Statistiques                  | à faire  | `series-4e-statistiques`    |
 | 10  | Équations                     | à faire  | `series-4e-equations`       |
 | 11  | Droite des milieux et cercle  | à faire  | `series-4e-milieux`         |
