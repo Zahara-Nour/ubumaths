@@ -32,6 +32,28 @@ describe('readAllRows', () => {
 		]);
 	});
 
+	it('taille de page choisie par l’appelant : pages de cette taille', async () => {
+		const { read, calls } = pagedSource(600);
+		const rows = await readAllRows(read, 'des modèles', 250);
+		expect(rows).toHaveLength(600);
+		expect(calls).toEqual([
+			[0, 249],
+			[250, 499],
+			[500, 749],
+			[600, 849]
+		]);
+	});
+
+	it.each([0, -1, 2.5, 1001])(
+		'taille de page %s : erreur, jamais de liste vide en silence',
+		async (taille) => {
+			const { read } = pagedSource(10);
+			await expect(readAllRows(read, 'des modèles', taille)).rejects.toThrow(
+				'taille de page invalide'
+			);
+		}
+	);
+
 	it('serveur plafonné SOUS la taille demandée : lit quand même tout', async () => {
 		const { read } = pagedSource(1200, 500);
 		const rows = await readAllRows(read, 'des modèles');

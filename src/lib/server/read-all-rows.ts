@@ -27,17 +27,24 @@ export const READ_ALL_PAGE_SIZE = 1000;
 /**
  * @param read rend la page [from, to] (bornes incluses, celles de `.range()`)
  * @param what complément du message d'erreur (« lecture <what> impossible »)
- * @throws si une page échoue : jamais de liste partielle
+ * @param pageSize lignes par page (1000 au plus) : plus petite pour des lignes
+ *   lourdes, que chaque lecture reste sous le délai de la base (V318)
+ * @throws si une page échoue : jamais de liste partielle ; si `pageSize` n'est
+ *   pas un entier de 1 à 1000 (0 rendrait une liste vide, en silence)
  */
 export async function readAllRows<T>(
 	read: (from: number, to: number) => PageResult<T>,
-	what: string
+	what: string,
+	pageSize: number = READ_ALL_PAGE_SIZE
 ): Promise<T[]> {
+	if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > READ_ALL_PAGE_SIZE) {
+		throw new Error(`taille de page invalide (${pageSize}) pour la lecture ${what}`);
+	}
 	const rows: T[] = [];
 	for (;;) {
 		// La page suivante commence après la dernière ligne REÇUE, pas demandée
 		const from = rows.length;
-		const { data, error } = await read(from, from + READ_ALL_PAGE_SIZE - 1);
+		const { data, error } = await read(from, from + pageSize - 1);
 		if (error) throw new Error(`lecture ${what} impossible — ${error.message}`);
 		if (!data || data.length === 0) return rows;
 		rows.push(...data);

@@ -88,7 +88,9 @@ describe('GET /api/questions/templates/series', () => {
 	it('se garde chez Vercel comme la liste complète, et jamais dans le navigateur', async () => {
 		const { headers } = await appel(`?ids=${ID_1}`);
 		expect(headers['cache-control']).toBe('public, max-age=0');
-		expect(headers['vercel-cdn-cache-control']).toBe('max-age=300, stale-while-revalidate=300');
+		expect(headers['vercel-cdn-cache-control']).toBe(
+			'max-age=300, stale-while-revalidate=300, stale-if-error=86400'
+		);
 	});
 
 	it('refuse une liste absente, vide, ou un identifiant qui n’est pas un UUID (400)', async () => {
