@@ -168,13 +168,13 @@ describe('PolonaisMasque', () => {
 			.toHaveTextContent(fractionLabel(grid[0]));
 	});
 
-	it('les figures : 24 cartes dessinées, désignées par une lettre de A à X, sans défi (lot 5c)', async () => {
+	it('les figures : 24 cartes dessinées, désignées par une lettre de A à X, avec défi (lot 5c)', async () => {
 		const challenge = createRawSnippet(() => ({ render: () => '<p>Défier un camarade</p>' }));
 		await render(PolonaisMasque, { challenge });
 		await expect.element(page.getByText('Défier un camarade')).toBeVisible();
 		await page.getByRole('button', { name: /Les figures/ }).click();
-		await expect.element(page.getByText('Défier un camarade')).not.toBeInTheDocument();
-		await expect.element(page.getByText(/pas encore contre un camarade/)).toBeVisible();
+		await expect.element(page.getByText('Défier un camarade')).toBeVisible();
+		await expect.element(page.getByText(/pas encore contre un camarade/)).not.toBeInTheDocument();
 		await page.getByRole('button', { name: /Le Galopin/ }).click();
 		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
 		const names = cards()

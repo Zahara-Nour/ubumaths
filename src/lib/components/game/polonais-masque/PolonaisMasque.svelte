@@ -330,12 +330,9 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					</button>
 				{/each}
 			</div>
+			<!-- Tous les packs se jouent en duel depuis le lot 5c ; un pack neuf, solo seulement, n'a pas de défi -->
 			{#if isDuelPackId(packChoice)}
 				{@render challenge?.(packChoice)}
-			{:else if challenge !== undefined}
-				<p class="text-sm text-muted-foreground">
-					{PACKS[packChoice].title} ne se jouent pas encore contre un camarade, seulement contre l'ordinateur.
-				</p>
 			{/if}
 		</section>
 	{:else}

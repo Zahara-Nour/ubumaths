@@ -5,6 +5,7 @@
  * Une question est une clé de la liste d'un pack (D5) : rien d'autre ne passe.
  */
 import { z } from 'zod';
+import { FIGURE_CARDS } from '#lib/games/polonais-masque/figures.ts';
 import { FRACTION_CARDS } from '#lib/games/polonais-masque/fractions.ts';
 import { GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
 import { DEFAULT_PACK, DUEL_PACK_IDS } from '#lib/games/polonais-masque/packs.ts';
@@ -13,16 +14,16 @@ import { questionFromKey, type Question } from '#lib/games/polonais-masque/quest
 const versionSchema = z.number().int().min(0).max(1_000_000);
 
 /**
- * Une carte de l'un des packs : de 0 (première fraction) à 161 (dernière). La
- * route ne connaît pas la partie ; le serveur vérifie la carte dans SA grille.
+ * Une carte de l'un des packs : de 0 (première fraction ou figure) à 161 (dernière
+ * fraction). La route ne connaît pas la partie ; le serveur vérifie la carte dans SA grille.
  */
 const cardSchema = z
 	.number()
 	.int()
 	.min(0)
-	.max(Math.max(99, FRACTION_CARDS.length - 1));
+	.max(Math.max(99, FRACTION_CARDS.length - 1, FIGURE_CARDS.length - 1));
 
-/** Défier un camarade : le pack choisi, les entiers par défaut (D29) ; pas encore les figures */
+/** Défier un camarade : le pack choisi, les entiers par défaut (D29) ; les figures depuis le lot 5c */
 export const duelCreateSchema = z
 	.object({ pack: z.enum(DUEL_PACK_IDS).default(DEFAULT_PACK) })
 	.strict();

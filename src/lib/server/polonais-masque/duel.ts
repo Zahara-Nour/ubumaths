@@ -42,6 +42,7 @@ import { hasValidConsent } from '#lib/utils/consent.ts';
 import { drawGrid, drawSecrets, GRID_SIZE } from '#lib/games/polonais-masque/grid.ts';
 import {
 	DEFAULT_PACK,
+	DUEL_PACK_IDS,
 	isPackCard,
 	type DuelPackId,
 	type PackId
@@ -200,15 +201,18 @@ const MESSAGES = {
 
 const playerSchema = z.union([z.literal(0), z.literal(1)]);
 
-/** Le pack en base (identifiant SQL) et dans le code (`DuelPackId` : pas encore les figures) */
+/** Le pack en base (identifiant SQL, `polonais_duels_pack_check`) et dans le code (`DuelPackId`) */
 const DB_PACKS = {
 	'entiers-2-99': 'integers_2_99',
-	fractions: 'fractions'
+	fractions: 'fractions',
+	figures: 'figures'
 } as const satisfies Record<DuelPackId, string>;
 
 const storedPackSchema = z
-	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions])
-	.transform((value): DuelPackId => (value === DB_PACKS.fractions ? 'fractions' : 'entiers-2-99'));
+	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions, DB_PACKS.figures])
+	.transform(
+		(value): DuelPackId => DUEL_PACK_IDS.find((pack) => DB_PACKS[pack] === value) ?? DEFAULT_PACK
+	);
 
 /** Les lectures de la base, pour le pack de la partie */
 function storedSchemas(pack: PackId) {
