@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V338 · L228 · M80 · C71 · D61 · T51 · E119
+Derniers numéros : V338 · L228 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -755,3 +755,4 @@ Derniers numéros : V338 · L228 · M80 · C71 · D61 · T51 · E119
 - L228 · bug latent · interface · Règle 2 de CLAUDE.md (MySelect / MyCheckbox) sans garde : listes déroulantes ou cases à cocher natives dans le tableau blanc (WhiteboardToolbar, StylePanel), les énigmes (RiddleForm), l'import et l'export d'exercices, le Mode Test, la rédaction d'un message, les notifications prof et admin, l'admin des classes, des questions et de l'organisation d'une école, la création d'un deck SRS, le contenu exercices du prof (hors /dev et hors l'accueil du prof, déjà V303). Relevé par doc-en-clair (lot composants-ui), 2026-12-19 · preuve : commande `! grep -rlE --include='*.svelte' '<select\b|type="checkbox"' src | grep -vE '/ui/calendar/|__tests__|/dev/|TeacherDashboard'` · à faire
 - V337 · bug visible · interface · Accents manquants dans des libellés du prof : « Creez » (TagBadgeSelector, affectation d'une fiche, cours, tournois de démineur « Creez et gerez … demineur », partage d'un exercice « donner acces », fiches « Nouvelle feuille » et liste « gerez … evaluations »). Relevé par doc-en-clair (lot composants-ui), 2026-12-19 · preuve : commande `! grep -rqE --include='*.svelte' 'Creez|gerez|demineur' src` · à faire
 - V338 · bug visible · modèles de questions · Le modèle publié 95bea43b « Côtés opposés et diagonales d'un parallélogramme », variation 1, peut afficher AD = 0 cm (a = 3, w = 3 : b = a − w, aucune condition) ; il faudrait la condition b ≥ 1. Relevé par le chantier series-5e-parallelogrammes, 2026-12-20 · preuve : à la main · à faire
+- D62 · décision produit · arbre des notions · Les tags des modèles de questions (question_template_points) et des exercices (exercise_curriculum_points) s'écrivent par tout prof (is_teacher_or_admin), pas par l'admin seul ni par l'auteur de l'exercice seul comme le disait arbre-des-notions.md : voulu (doc à corriger, faite le 2026-12-20) ou à restreindre ? Relevé par doc-en-clair, 2026-12-20 · preuve : à la main · à faire
