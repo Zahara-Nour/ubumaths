@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts python-2
 date: 2026-12-20
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `python-2`
