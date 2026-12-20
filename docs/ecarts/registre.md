@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V345 · L232 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V348 · L232 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -767,3 +767,6 @@ Derniers numéros : V345 · L232 · M80 · C71 · D62 · T51 · E119
 - V343 · bug visible · fiches (lot) · onglet Lot : le ZIP des corrigés ne suit pas l'ordre mélangé de chaque élève (generateBatchPdfs tire une copie générique, sans mélange) ; la page « Copies par élève » suit cet ordre mais n'imprime pas le corrigé (constat de E117, #1348) · preuve : à la main · à faire
 - V344 · bug visible · jeux (2048) · à l'ordinateur (1280 px), la grille des pouvoirs de 2048 sort de son cadre : la deuxième rangée (5 pouvoirs) déborde à gauche et à droite du panneau sous « Nouvelle Partie » (constat de E119, #3012) · preuve : à la main · à faire
 - V345 · bug visible · rendu des formules · décimal écrit avec une virgule nue dans une formule ($-0,05x^2+1,8x+2$, $0,12345$) : « −0, 05 » à l'écran et au PDF, et les chiffres après la virgule groupés comme un entier (« 0, 12 345 ») ; cas réel : exercice « Lancer de javelot » de la fiche Second degré, Applications (constat de E117) · preuve : à la main · à faire
+- V346 · bug visible · palotins · En séance plein écran (/automaths/test, Contrôle blanc, depuis 633f5f0fbc du 2026-12-09), le Palotin ne se voit plus : le calque .series-fullscreen (z-index 50) recouvre PalotinPresence (fixed, z-40). La réaction après 5 réussites d'affilée se joue (entrée, réplique, sortie en ~3 s, la question suivante attend) mais l'élève voit seulement la question figée ; l'écusson de séance est caché aussi. Relevé par le lot verifs-mathoux-palotin (E115, #1580), 2026-12-20 · preuve : à la main · à faire
+- V347 · bug visible · palotins · Quiz de choix du Palotin sans accents : « Reponds a 4 questions pour decouvrir » (PalotinQuiz.svelte), « On te suggere », « Suggere », « tu preferes » (PalotinResult.svelte), « te resiste », « jusqu'a ce que ca passe », « ca coince » (src/lib/config/buddy-quiz.ts). Relevé par le lot verifs-mathoux-palotin (E115, #1580), 2026-12-20 · preuve : à la main · à faire
+- V348 · bug visible · palotins · Fenêtre « As-tu 15 ans ou plus ? » ouverte (élève sans âge déclaré) : le Palotin reste au-dessus du voile, non grisé, et sur une page de passage (Mes cours) sa bulle aussi, lien « Aller à la Chatterie » compris. Relevé par le lot verifs-mathoux-palotin (E115, #2544), 2026-12-20 · preuve : à la main · à faire
