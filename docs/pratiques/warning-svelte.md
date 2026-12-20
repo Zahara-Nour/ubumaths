@@ -14,6 +14,66 @@ _Vérifié le 2026-12-08._
 
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Quand Claude vérifie le code, l'outil de Svelte (le cadre dans lequel les pages sont écrites)
+signale des **avertissements** : pas des erreurs, des endroits qu'il juge douteux. Le code peut
+faire taire un avertissement précis, à un endroit précis, par une petite mention. Cette doc
+recense ces mentions et dit, pour chaque sorte, si elle est justifiée ou si elle cache une dette.
+
+Aujourd'hui, la vérification ne donne **aucun avertissement**. Les mentions sont de trois sortes :
+
+1. **Justifiées, et nombreuses** (environ 120 fichiers) : un formulaire de modification qui
+   reprend une fois les valeurs de départ, puis laisse le prof les changer librement. L'outil
+   croit à un oubli ; c'est voulu.
+2. **Une vraie dette, l'accessibilité** (une quarantaine de fichiers) : les figures de
+   géométrie, le tableau blanc, la roue, le jeu 2048, certaines briques de l'Atelier se manient
+   à la souris ou au doigt, pas au clavier, et un lecteur d'écran ne les annonce pas. L'outil le
+   signalait ; on l'a fait taire sans le corriger.
+3. **Inévitables** (deux éditeurs de code) : une construction que l'outil voudrait ailleurs,
+   mais qui ne peut être faite qu'après le chargement de l'éditeur.
+
+Exemple : un élève qui ne peut pas utiliser de souris ne peut pas déplacer un point d'une figure
+de géométrie, ni redimensionner une forme sur le tableau blanc.
+
+### Comment s'en servir
+
+**David** :
+
+- décide si et quand l'accessibilité devient une priorité : un élève qui en a besoin, ou une
+  certification (RGAA, la norme française), en seraient les déclencheurs.
+
+**Claude** :
+
+- garde la vérification à zéro avertissement ;
+- ne fait taire un avertissement que s'il entre dans une des sortes justifiées, jamais pour
+  avancer plus vite ;
+- quand il retouche un écran qui a un menu déroulant, lui donne un nom lu par le lecteur d'écran
+  (sinon celui-ci annonce « Choisir… » au lieu de ce que le menu règle) ;
+- relit toutes ces mentions avant chaque mise à jour majeure de Svelte.
+
+### Les décisions et pourquoi
+
+- **Zéro avertissement** : quand il n'y en a aucun, le premier nouveau se voit.
+- **Les menus déroulants nommés au fil des retouches**, pas d'un coup : un grand balayage
+  toucherait une centaine d'écrans pour un gain modeste ; le lecteur d'écran dit déjà quelque
+  chose.
+- **Les erreurs du dossier des sources extérieures sont écartées** : il n'existe que sur le Mac
+  mini, la CI ne le voit pas ; la vérification locale imite la CI.
+
+### Ce qu'on pourrait améliorer
+
+- **L'accessibilité des figures et du tableau blanc**, en trois marches : dire au lecteur
+  d'écran que la zone se manie à la souris ; ajouter un maniement au clavier (passer d'un point
+  à l'autre, le déplacer avec les flèches) ; décrire à voix haute ce qui change (« sommet A
+  déplacé »).
+- **Les menus déroulants** : environ 100 écrans sur 160 n'ont pas encore de nom pour le lecteur
+  d'écran.
+
+---
+
 ## 1. `state_referenced_locally` — pattern snapshot (LÉGITIME ✅)
 
 ### Contexte
@@ -43,7 +103,7 @@ Le `svelte-ignore` est **nécessaire** car la lecture de `template` (réactif) d
 
 ### Fichiers concernés
 
-~115 fichiers (2026-12-08), surtout des composants d'édition de formulaire (`*Form.svelte`, `*Editor.svelte`, `+page.svelte` initialisant des filtres depuis URL). La liste est trouvable avec :
+~120 fichiers (2026-12-20), surtout des composants d'édition de formulaire (`*Form.svelte`, `*Editor.svelte`, `+page.svelte` initialisant des filtres depuis URL). La liste est trouvable avec :
 
 ```bash
 grep -rln "svelte-ignore state_referenced_locally" src/ --include="*.svelte"
@@ -129,7 +189,7 @@ Trois niveaux de remédiation, du moins au plus ambitieux :
 
 Sans `triggerAriaLabel` (prop ajoutée par #615), le bouton d'un `MySelect` prend son texte
 d'invite (`placeholder`) comme nom accessible : le lecteur d'écran annonce « Choisir… » au lieu
-de ce que le menu règle. Imparfait, pas muet. Au 2026-12-08 : 97 fichiers sur 138 qui utilisent `MySelect` sans `triggerAriaLabel`.
+de ce que le menu règle. Imparfait, pas muet. Au 2026-12-20 : 96 fichiers sur 160 qui utilisent `MySelect` sans `triggerAriaLabel`.
 Décision Q53 : pas de balayage ; on ajoute `triggerAriaLabel` quand un écran est retouché.
 
 _Vérifié le 2026-12-08._
