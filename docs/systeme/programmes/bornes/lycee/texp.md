@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale mathématiques expertes : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : un polynôme de degré 3 n'arrive qu'avec une racine connue. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de terminale maths expertes
 
 Objectif : pour chaque point de programme actif de maths expertes (`T_EXP`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »), pour juger ensuite qu'un modèle de question reste entièrement dans le point. 176 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22). Maths expertes s'ajoute à la Tle spé : ce que la Tle spé (et avant elle la 1re spé, la 2de) apporte n'est pas recopié ici.

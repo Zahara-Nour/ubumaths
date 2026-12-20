@@ -6,7 +6,7 @@ Syntaxe ubumark : `docs/systeme/ubumark.md`. Modèle de disposition le plus réc
 `en/`, `sol-en/`, `generic.txt`, `verif/assert_all.py`). L'imiter (format des fichiers, style des
 corrigés, `plan.json`), pas son contenu.
 
-## Programme (Tle spé, § 4.4 de `docs/systeme/programmes/terminale-spe-programme.md`)
+## Programme (Tle spé, § 4.4 de `docs/archive/programmes-de-suivi/terminale-spe-programme.md`, archivé le 2026-12-20)
 
 - Au programme : continuité en un point (définition par les limites), sur un intervalle ; dérivable
   ⇒ continue ; image d'une suite convergente par une fonction continue ; théorème des valeurs

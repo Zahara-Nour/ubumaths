@@ -2,7 +2,56 @@
 couvre:
   - 'src/lib/server/programmes/transcriptions/**'
   - 'static/programmes/**'
+verifie: 2026-12-20
 ---
+
+## En clair
+
+### Ce que ça fait
+
+Le **texte officiel du programme** de chaque niveau se lit dans Chiphre, à côté des points : la
+page **« Programme »** du prof a deux vues pour lui.
+
+- **BO (PDF)** : le PDF officiel, dans la page, avec « Ouvrir le PDF dans un onglet » (l'aperçu est
+  médiocre sur iPhone et iPad) et « Télécharger ».
+- **BO (texte)** : le même texte **recopié mot à mot** dans le format des contenus de Chiphre :
+  il se lit comme une page du site, sur téléphone aussi, avec les formules mises en forme. Les
+  illustrations du PDF sont remplacées par un renvoi « voir le PDF, page P ».
+
+Au primaire et au collège, un BO couvre trois niveaux (un cycle). Le texte d'un niveau ne garde
+que ce qui le concerne : les principes du cycle, puis, domaine par domaine, l'introduction commune
+et la partie du niveau. Le PDF, lui, s'ouvre au sommaire.
+
+<!-- capture: /dashboard/teacher/programme?grade=2&vue=texte compte=prof -->
+
+![La page Programme du prof en Seconde, vue « BO (texte) » : les vues Liste, Carte, BO (PDF), BO (texte), les boutons « Ouvrir le PDF dans un onglet » et « Télécharger », puis le programme officiel recopié, à partir du Préambule](../images/programme-bo-texte.webp)
+
+### Comment s'en servir
+
+**Le prof** : page « Programme », choisir le niveau, puis la vue « BO (PDF) » ou « BO (texte) ».
+La Terminale du tronc commun n'a pas de texte (pas de maths au tronc commun).
+
+**David, ou Claude pour lui** : une transcription se corrige mot à mot contre le PDF ; une
+formule douteuse dans le PDF se demande à David, elle ne se tranche pas.
+
+### Les décisions et pourquoi
+
+- **Mot à mot, sans reformuler ni résumer** : c'est le texte officiel ; seuls manquent le
+  sommaire et le texte des illustrations.
+- **Le PDF garde sa place** : il fait foi et montre les illustrations ; le texte sert à lire
+  confortablement et à chercher.
+- **Un niveau de cycle ne montre que sa partie**, sans doublon, dans l'ordre du BO.
+- **Une seule couleur pour les titres** : une couleur par niveau a été essayée et jugée
+  excessive.
+
+### Ce qu'on pourrait améliorer
+
+- **Des choix restaient à confirmer par David** au 2026-10-24 (la vérification a quitté la liste
+  des vérifications manuelles le 2026-11-24, sans trace d'une réponse) : les tableaux du cycle 2 éclatés en listes, les renvois aux
+  illustrations, deux passages de Seconde (fractions p. 5, vecteurs p. 9), des titres ambigus en
+  1re et Terminale technologiques.
+- **Les documents d'accompagnement** (éduscol) ne sont pas dans la page : ils servent seulement à
+  établir les bornes des points.
 
 # Le BO consultable : PDF et transcriptions
 

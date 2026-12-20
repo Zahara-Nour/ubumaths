@@ -1,3 +1,11 @@
+## En clair
+
+La **version de travail** du [cadre des six compétences](cadre_evaluation_six_competences_mathematiques.md)
+pour le collège : la liste des observables de chaque compétence (56 en tout), leurs codes, et la
+règle qui donne le niveau. Les calculs de niveau de la base y renvoient. Écrite en juin 2026,
+avant le code, et pas revérifiée depuis : pour ce que fait l'appli, voir
+[Analytique prof](../analytique-prof.md).
+
 # Référentiel Mathématiques — Collège — **Famille B : Compétences mathématiques**
 
 > **Niveau scolaire** : collège (6ᵉ + cycle 4 — référentiel partagé pour V1, distinction à introduire ultérieurement).

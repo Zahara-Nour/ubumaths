@@ -1,3 +1,9 @@
+## En clair
+
+Le **texte d'introduction** qu'un script a recopié en tête de la page des bornes
+[1spe.md](../../1spe.md), quand il l'a produite. Ces scripts sont figés et ne tournent plus :
+c'est la page des bornes qu'il faut lire et corriger.
+
 # Bornes des points de première spécialité
 
 Objectif : pour chaque point de programme actif de la spécialité de mathématiques de 1re (`grade` = `1_SPE`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 237 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).

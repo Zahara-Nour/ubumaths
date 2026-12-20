@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : lot écrit, PR #4345 ouverte._
+_Mis à jour le 2026-12-20 : rangement appliqué en prod, relecture demandée._
 
-- **État** : phase 0 validée ; 13 neufs et 4 publiés complétés, specs vertes, simulations prod vertes, essai local
-  vu ; PR #4345 (non mergée) · **Prochaine action** : après les écritures de David, commiter les ids, migration de
-  rangement dans la PR, merge, `db:migrate` · **En attente de David** : avis sur l'erreur remplacée de `8b6f9e98` v2,
-  puis `create-questions --publier` et `update-published-questions --lot pythagore-erreurs-4 --publier` depuis le
-  worktree · **Pièges** : `8b6f9e98` v2, « les deux si appliqués » = toujours la bonne réponse (condition `q != r`)
-  · **Worktree / branche** : `../ubumaths-wt-series-4e-pythagore`, `feat/series-4e-pythagore`.
+- **État** : 13 brouillons rangés en prod avec leur point (vérifié), 4 publiés complétés · **Prochaine action** : à la
+  validation de la relecture, simulation `publier-lot.ts --dir scripts/questions/4e-series-pythagore`, puis
+  `--publier` par David ; fichier des séries dans un worktree neuf `series-4e-pythagore-fichier`, essai local,
+  `creer-series-chapitre --publier` par David · **En attente de David** : relecture des 13 brouillons
+  (`/dev/modeles?noeud=4&statut=draft`) · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
 
 ---
 
@@ -147,3 +146,12 @@ qui la remplace par une autre vraie erreur.
   brouillons, 5 aperçus sans erreur de console. Écart à la phase 0 : `8b6f9e98` v2, « les deux si appliqués sans
   test » égale la bonne réponse sur tous les tirages (la condition `q != r` force les deux « si ») ; remplacée par
   « premier si oublié » (n + d), soumise à David. PR #4345.
+- 2026-12-20 : David crée les 13 brouillons en prod et lance `update-published-questions --lot pythagore-erreurs-4
+--publier` (4 modifiés, erreurs prévues vérifiées en prod) ; le remplacement de l'erreur de `8b6f9e98` v2 est pris
+  comme accepté (commande lancée sans réponse écrite ; à reposer si David le conteste). Ids et migration de rangement
+  ajoutés à #4345 ; merge suspendu par un `deploy:prod` en cours.
+- 2026-12-20 : merge suspendu par un `deploy:prod`, puis conflit avec `main` dans la liste des lots de
+  `update-published-questions.ts` (lot `parallelogrammes-erreurs-5` d'une autre session, les deux gardés) ; #4345
+  mergée. `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
+- 2026-12-20 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
+  session ; lue dans `schema_migrations`, 13 brouillons rangés avec leur point (vérifié). Relecture demandée.

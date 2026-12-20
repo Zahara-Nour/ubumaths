@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de 1re spécialité : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : les limites restent intuitives, sans aucun calcul de limite de fonction. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de première spécialité
 
 Objectif : pour chaque point de programme actif de la spécialité de mathématiques de 1re (`grade` = `1_SPE`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 237 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).
