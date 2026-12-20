@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "4-022"
+	},
+	"title": "Méthode : développer une expression",
+	"description": "Choisir sans calculer : multiplier par chaque terme, signe du second produit, développer avant de réduire",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour développer ${{k}}(x + {{a}})$, on…\n\n```choix\n- multiplie ${{k}}$ par $x$, puis ${{k}}$ par ${{a}}$, et on ajoute les deux produits\n- multiplie ${{k}}$ par $x$ seulement\n- ajoute ${{k}}$ à $x$ et à ${{a}}$\n- multiplie $x$ par ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$k(a + b) = ka + kb$ : le facteur ${{k}}$ multiplie **chaque** terme de la parenthèse.",
+					"Multiplier $x$ seulement oublie le second terme ; ajouter ${{k}}$ ne développe pas ; $x$ et ${{a}}$ ne se multiplient pas entre eux."
+				]
+			},
+			"hint": "Combien de termes la parenthèse contient-elle ?"
+		},
+		{
+			"statement": "Quand on développe $-{{k}}(x - {{a}})$, le second produit est…\n\n```choix\n- $(-{{k}}) \\times (-{{a}})$, qui est positif\n- $-{{k}} \\times {{a}}$, qui est négatif\n- ${{k}} \\times (-{{a}})$, qui est négatif\n- $-{{k}} - {{a}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur est $-{{k}}$ et le second terme de la parenthèse est $-{{a}}$ : le second produit est $(-{{k}}) \\times (-{{a}})$.",
+					"Un produit de deux nombres négatifs est positif."
+				]
+			},
+			"hint": "Quel est le second terme de la parenthèse, avec son signe ?"
+		},
+		{
+			"statement": "Pour développer et réduire ${{k}}(x + {{a}}) + {{b}}x$, on…\n\n```choix\n- développe d'abord ${{k}}(x + {{a}})$, puis on regroupe les termes en $x$\n- ajoute d'abord ${{a}}$ et ${{b}}x$\n- multiplie ${{k}}$ par ${{b}}x$\n- réduit d'abord ${{k}} + {{b}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant l'addition : on développe d'abord ${{k}}(x + {{a}})$.",
+					"On obtient ${{k}}x + {{eval:k*a}} + {{b}}x$, puis on regroupe les termes en $x$."
+				]
+			},
+			"hint": "Dans cette expression, quelle opération faut-il faire en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Chaque terme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x seulement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x × a",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Produit de deux négatifs",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −k × a",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × (−a)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Développer puis réduire",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a + bx",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × bx",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k + b",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

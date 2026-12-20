@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "4-070"
+	},
+	"title": "Méthode : factoriser une expression",
+	"description": "Choisir sans calculer : repérer le facteur commun, vérifier en développant, le plus grand facteur commun",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour factoriser ${{eval:k*a}}x + {{eval:k*b}}$, on cherche d'abord…\n\n```choix\n- un facteur commun aux deux termes\n- le plus grand des deux nombres\n- la somme des coefficients\n- la lettre seulement\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(a, b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Factoriser, c'est écrire $ka + kb = k(a + b)$ : il faut d'abord repérer le facteur $k$ commun aux deux termes.",
+					"Ici, ${{eval:k*a}}x = {{k}} \\times {{a}}x$ et ${{eval:k*b}} = {{k}} \\times {{b}}$."
+				]
+			},
+			"hint": "Que doivent avoir en commun les deux termes ?"
+		},
+		{
+			"statement": "Pour vérifier qu'une factorisation est juste, on…\n\n```choix\n- développe le résultat et on le compare à l'expression de départ\n- remplace la lettre par $0$\n- vérifie que le résultat contient une parenthèse\n- factorise une seconde fois le résultat\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Développer défait la factorisation : si on retrouve l'expression de départ, elle est juste.",
+					"Remplacer la lettre par $0$ ne teste qu'une valeur ; une parenthèse ne prouve rien."
+				]
+			},
+			"hint": "Quelle opération défait une factorisation ?"
+		},
+		{
+			"statement": "Pour factoriser ${{eval:g*p}}x + {{eval:g*q}}$ le plus possible, on met en facteur…\n\n```choix\n- ${{g}}$, le plus grand diviseur commun de ${{eval:g*p}}$ et ${{eval:g*q}}$\n- ${{eval:g*p}}$\n- $x$\n- ${{eval:g*q}}$\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:g*p}} = {{g}} \\times {{p}}$ et ${{eval:g*q}} = {{g}} \\times {{q}}$ : ${{p}}$ et ${{q}}$ n'ont plus de facteur commun, donc ${{g}}$ est le plus grand.",
+					"$x$ n'est pas dans le second terme ; ${{eval:g*p}}$ ne divise pas ${{eval:g*q}}$."
+				]
+			},
+			"hint": "Quel est le plus grand nombre qui divise à la fois ${{eval:g*p}}$ et ${{eval:g*q}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Facteur commun",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lettre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Développer pour vérifier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : refactoriser",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Plus grand diviseur commun",
+			"variationIndex": 2,
+			"variables": {
+				"g": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gp",
+			"variationIndex": 2,
+			"variables": {
+				"g": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x",
+			"variationIndex": 2,
+			"variables": {
+				"g": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gq",
+			"variationIndex": 2,
+			"variables": {
+				"g": "3",
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

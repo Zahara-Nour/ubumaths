@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "4-070"
+	},
+	"title": "Cours : vrai ou faux sur le facteur commun",
+	"description": "Vrai ou faux : factoriser = somme → produit, le 1 oublié, le plus grand facteur commun",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Factoriser une somme, c'est l'écrire sous la forme d'un produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Factoriser transforme une somme, comme $3x + 6$, en un produit, comme $3(x + 2)$.",
+					"L'opération inverse, d'un produit vers une somme, s'appelle **développer**."
+				]
+			},
+			"hint": "Que devient $3x + 6$ quand on le factorise ?"
+		},
+		{
+			"statement": "${{a}}x + {{a}} = {{a}}x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}} = {{a}} \\times 1$ : on écrit ${{a}}x + {{a}} = {{a}} \\times x + {{a}} \\times 1 = {{a}}(x + 1)$.",
+					"Le $1$ ne disparaît pas : en développant ${{a}}x$, on ne retrouve pas ${{a}}x + {{a}}$."
+				]
+			},
+			"hint": "Développe ${{a}}x$ : retrouves-tu ${{a}}x + {{a}}$ ?"
+		},
+		{
+			"statement": "${{g}}({{eval:m*p}}x + {{eval:m*q}})$ est la factorisation la plus poussée de ${{eval:g*m*p}}x + {{eval:g*m*q}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "2|3"
+				},
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:m*p}}$ et ${{eval:m*q}}$ ont encore le facteur commun ${{m}}$ : la factorisation n'est pas finie.",
+					"Le plus grand facteur commun est ${{eval:g*m}}$ : ${{eval:g*m*p}}x + {{eval:g*m*q}} = {{eval:g*m}}({{p}}x + {{q}})$."
+				]
+			},
+			"hint": "Les nombres dans la parenthèse ont-ils encore un facteur commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"g": "2",
+				"m": "3",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"g": "2",
+				"m": "3",
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

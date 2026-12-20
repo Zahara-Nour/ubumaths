@@ -1,0 +1,197 @@
+{
+	"id": "d7f2568a-d8c5-44ef-9746-2a1c6e22e8f7",
+	"title": "Factoriser",
+	"description": "Le facteur commun est apparent dans un seul des produits",
+	"grades": ["4"],
+	"level": 7,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2|3|5|7"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{c}}+{{b}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{a}}{{c}}+{{eval:a*b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}}{{c}}+{{eval:a*b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{c}} + {{b}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}+{{c}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:a*b}}+{{a}}{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:a*b}}+{{a}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}} + {{c}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{c}}-{{b}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{a}}{{c}}-{{eval:a*b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}}{{c}}-{{eval:a*b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{c}} - {{b}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}-{{c}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{eval:a*b}}-{{a}}{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:a*b}}-{{a}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}} - {{c}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5(z+9)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(9+z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5(z-9)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5(9-z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5z+45"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "forme développée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(9+z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "5(9+z) ordre inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(z+8)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "mauvais quotient",
+			"variationIndex": 0
+		}
+	]
+}

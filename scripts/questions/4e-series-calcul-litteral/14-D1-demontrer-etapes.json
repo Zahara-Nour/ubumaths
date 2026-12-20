@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "4-023"
+	},
+	"title": "Démontrer avec des lettres : étapes à ranger",
+	"description": "Étapes à ranger : deux consécutifs (somme impaire), deux impairs (somme paire), deux programmes de calcul égaux (k(x + a) − ka = kx)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut démontrer que la somme de deux entiers consécutifs est impaire.\n\nRange les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soit $n$ un nombre entier : deux entiers consécutifs s'écrivent $n$ et $n + 1$.\n- Leur somme vaut $n + (n + 1)$.\n- On réduit : $n + (n + 1) = 2n + 1$.\n- $2n$ est pair, donc $2n + 1$ est impair : la somme de deux entiers consécutifs est impaire.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme d'abord les nombres avec une lettre, puis on écrit leur somme.",
+					"On transforme l'expression (ici, on réduit), puis on conclut."
+				]
+			},
+			"hint": "Par quoi commence une démonstration avec des lettres ?"
+		},
+		{
+			"statement": "On veut démontrer que la somme de deux nombres impairs est paire.\n\nRange les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soit $n$ et $m$ deux nombres entiers : deux nombres impairs s'écrivent $2n + 1$ et $2m + 1$.\n- Leur somme vaut $(2n + 1) + (2m + 1) = 2n + 2m + 2$.\n- On factorise par $2$ : $2n + 2m + 2 = 2(n + m + 1)$.\n- $n + m + 1$ est un entier, donc la somme est un multiple de $2$ : elle est paire.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme d'abord les deux nombres impairs, puis on écrit leur somme.",
+					"On factorise par $2$ pour faire apparaître $2 \\times (\\text{un entier})$, puis on conclut."
+				]
+			},
+			"hint": "Quel facteur faut-il faire apparaître pour prouver qu'un nombre est pair ?"
+		},
+		{
+			"statement": "**Programme A** : choisir un nombre ; lui ajouter ${{a}}$ ; multiplier le résultat par ${{k}}$ ; soustraire ${{eval:k*a}}$.\n\n**Programme B** : choisir un nombre ; le multiplier par ${{k}}$.\n\nOn veut démontrer que les deux programmes donnent toujours le même résultat.\n\nRange les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On appelle $x$ le nombre choisi au départ.\n- Le programme A donne ${{k}}(x + {{a}}) - {{eval:k*a}}$.\n- On développe : ${{k}}(x + {{a}}) - {{eval:k*a}} = {{k}}x + {{eval:k*a}} - {{eval:k*a}} = {{k}}x$.\n- Le programme B donne aussi ${{k}}x$ : pour tout nombre $x$, les deux programmes donnent le même résultat.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme le nombre de départ, puis on écrit le résultat du programme A en fonction de $x$.",
+					"On développe et on réduit, puis on compare avec le programme B."
+				]
+			},
+			"hint": "Comment parler de « n'importe quel nombre de départ » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

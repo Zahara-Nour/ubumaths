@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "4-075"
+	},
+	"title": "Méthode : écrire et tester une formule",
+	"description": "Choisir sans calculer : tester une formule d'aire sur un cas connu, une aire est un produit, écrire un nombre impair",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tester une formule d'aire qu'on te propose, tu…\n\n```choix\n- la calcules pour des valeurs dont tu connais déjà l'aire\n- vérifies qu'elle contient toutes les lettres\n- la développes\n- comptes ses termes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si la formule donne le bon résultat sur un cas connu (un carré de côté $1$, un rectangle de $2$ sur $3$), elle est vraisemblable ; sinon, elle est fausse.",
+					"Contenir toutes les lettres, être développée ou avoir peu de termes ne dit rien sur sa justesse."
+				]
+			},
+			"hint": "Connais-tu l'aire d'une figure simple, pour comparer ?"
+		},
+		{
+			"statement": "Pour l'aire d'un rectangle de côtés $a$ et $b$, Zoé propose $a + b$. Sa formule est fausse, car…\n\n```choix\n- une aire est le produit de deux longueurs\n- elle est trop courte\n- elle n'a pas de parenthèse\n- $a$ et $b$ sont des lettres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une aire s'obtient en **multipliant** deux longueurs : $\\unit{cm} \\times \\unit{cm} = \\unit{cm^2}$. Une somme de longueurs est une longueur.",
+					"Pour $a = 2$ et $b = 3$, $a + b = 5$, alors que le rectangle a une aire de $6$."
+				]
+			},
+			"hint": "Quelle est l'unité de $a + b$ si $a$ et $b$ sont en centimètres ?"
+		},
+		{
+			"statement": "$n$ désigne un nombre entier. Pour écrire un nombre impair quelconque, on écrit…\n\n```choix\n- $2n + 1$\n- $n + 1$\n- $3n$\n- $2n - 2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2n$ est pair ; le nombre qui le suit, $2n + 1$, est impair, quel que soit l'entier $n$.",
+					"$n + 1$ et $3n$ sont pairs pour certains $n$ ($n = 1$, $n = 2$) ; $2n - 2 = 2(n - 1)$ est toujours pair."
+				]
+			},
+			"hint": "Comment écrit-on un nombre pair ? Et celui qui le suit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Valeurs connues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : lettres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Produit de deux longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : courte",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lettres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2n + 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n + 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2n − 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

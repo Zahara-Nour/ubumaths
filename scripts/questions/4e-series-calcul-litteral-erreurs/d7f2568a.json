@@ -1,0 +1,433 @@
+{
+	"id": "d7f2568a-d8c5-44ef-9746-2a1c6e22e8f7",
+	"title": "Factoriser",
+	"description": "Le facteur commun est apparent dans un seul des produits",
+	"grades": ["4"],
+	"level": 7,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2|3|5|7"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{c}}+{{b}})",
+					"expectedErrors": [
+						{
+							"label": "Facteur gardé dans la parenthèse",
+							"answer": "{{a}}({{a}}{{c}}+{{eval:a*b}})",
+							"message": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+						},
+						{
+							"label": "Terme constant non divisé",
+							"answer": "{{a}}({{c}}+{{eval:a*b}})",
+							"message": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+						},
+						{
+							"label": "Signe changé",
+							"answer": "{{a}}({{c}}-{{b}})",
+							"message": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{a}}{{c}}+{{eval:a*b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}}{{c}}+{{eval:a*b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{c}} + {{b}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}+{{c}})",
+					"expectedErrors": [
+						{
+							"label": "Facteur gardé dans la parenthèse",
+							"answer": "{{a}}({{eval:a*b}}+{{a}}{{c}})",
+							"message": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+						},
+						{
+							"label": "Terme constant non divisé",
+							"answer": "{{a}}({{eval:a*b}}+{{c}})",
+							"message": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+						},
+						{
+							"label": "Signe changé",
+							"answer": "{{a}}({{b}}-{{c}})",
+							"message": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:a*b}}+{{a}}{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:a*b}}+{{a}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}} + {{c}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{c}}-{{b}})",
+					"expectedErrors": [
+						{
+							"label": "Facteur gardé dans la parenthèse",
+							"answer": "{{a}}({{a}}{{c}}-{{eval:a*b}})",
+							"message": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+						},
+						{
+							"label": "Terme constant non divisé",
+							"answer": "{{a}}({{c}}-{{eval:a*b}})",
+							"message": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+						},
+						{
+							"label": "Signe changé",
+							"answer": "{{a}}({{c}}+{{b}})",
+							"message": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{a}}{{c}}-{{eval:a*b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}}{{c}}-{{eval:a*b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{c}} - {{b}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}-{{c}})",
+					"expectedErrors": [
+						{
+							"label": "Facteur gardé dans la parenthèse",
+							"answer": "{{a}}({{eval:a*b}}-{{a}}{{c}})",
+							"message": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+						},
+						{
+							"label": "Terme constant non divisé",
+							"answer": "{{a}}({{eval:a*b}}-{{c}})",
+							"message": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+						},
+						{
+							"label": "Signe changé",
+							"answer": "{{a}}({{b}}+{{c}})",
+							"message": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{eval:a*b}}-{{a}}{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:a*b}}-{{a}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\ &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}} - {{c}}) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5(z+9)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(9+z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5(z-9)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5(9-z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5z+45"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "forme développée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(9+z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "5(9+z) ordre inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5(z+8)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "mauvais quotient",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v0, facteur gardé dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(5z+45)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, terme constant non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(z+45)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(z-9)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, facteur gardé dans la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(45+5z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, terme constant non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(45+z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(9-z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, facteur gardé dans la parenthèse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(5z-45)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, terme constant non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(z-45)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, signe changé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(z+9)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, facteur gardé dans la parenthèse",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(45-5z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur mis devant la parenthèse doit être retiré de chaque terme : divise chacun par ce facteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, terme constant non divisé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(45-z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as divisé qu'un des termes par le facteur commun : divise aussi l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, signe changé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["5(9+z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe dans la parenthèse : c'est le même que dans l'expression de départ."
+			}
+		}
+	]
+}
