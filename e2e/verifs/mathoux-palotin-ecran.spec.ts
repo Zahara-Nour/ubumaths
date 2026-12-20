@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { MATHOU_RACES, normalizeRaceIndex } from '../../src/lib/components/mathoux/mathou-races';
 import { calculateLevel, xpProgress } from '../../src/lib/utils/buddy-xp';
 import { buildSeriesLink } from '../../src/lib/validation/series';
@@ -42,8 +42,9 @@ const PREFIXE = 'Verifs ecran mathoux';
 const SNAPSHOT_TABLES = [
 	'student_buddies',
 	'student_last_visits',
-	'student_mathoux',
+	// Décorations avant les Mathoux : les effacer remet à vide les chapeaux et lunettes portés
 	'student_mathou_decorations',
+	'student_mathoux',
 	'student_point_state',
 	'student_observable_state'
 ] as const;
@@ -77,6 +78,14 @@ test.beforeAll(async () => {
 			rows.map((row) => row.r)
 		);
 	}
+	const stats = await sql<{ r: unknown }>(
+		`select to_jsonb(t) as r from srs_card_stats t where user_id = any($1)`,
+		[ALL_IDS]
+	);
+	snapshot.set(
+		'srs_card_stats',
+		stats.map((row) => row.r)
+	);
 	startGidouilles = await sql<{ id: string; gidouilles: string }>(
 		'select id, gidouilles::text from profiles where id = any($1)',
 		[ALL_IDS]
@@ -93,44 +102,64 @@ test.afterAll(async () => {
 
 async function restoreDecor(): Promise<void> {
 	if (!startedAt) return;
+	// Chaque étape est isolée : une erreur n'empêche pas les suivantes ; échec à la fin
+	const failures: string[] = [];
+	const step = async (label: string, run: () => Promise<unknown>): Promise<void> => {
+		try {
+			await run();
+		} catch (err) {
+			failures.push(`${label} : ${err instanceof Error ? err.message : String(err)}`);
+		}
+	};
 	for (const table of APPENDED_TABLES) {
-		await sql(`delete from ${table} where student_id = any($1) and created_at >= $2`, [
-			ALL_IDS,
-			startedAt
-		]);
+		await step(`ajouts de ${table}`, () =>
+			sql(`delete from ${table} where student_id = any($1) and created_at >= $2`, [
+				ALL_IDS,
+				startedAt
+			])
+		);
 	}
 	for (const table of SNAPSHOT_TABLES) {
 		// Table pas photographiée (beforeAll interrompu) : on n'y touche pas
 		const rows = snapshot.get(table);
 		if (rows === undefined) continue;
-		await sql(`delete from ${table} where student_id = any($1)`, [ALL_IDS]);
-		if (rows.length > 0) {
-			await sql(
-				`insert into ${table} select * from jsonb_populate_recordset(null::${table}, $1::jsonb)`,
-				[JSON.stringify(rows)]
-			);
+		await step(table, () => putBack(table, 'student_id', rows));
+	}
+	// Les séances jouées écrivent les stats de révision des vrais modèles (clé `user_id`)
+	const stats = snapshot.get('srs_card_stats');
+	if (stats !== undefined)
+		await step('srs_card_stats', () => putBack('srs_card_stats', 'user_id', stats));
+	await step('gidouilles', async () => {
+		for (const row of startGidouilles) {
+			await sql('update profiles set gidouilles = $2::numeric where id = $1', [
+				row.id,
+				row.gidouilles
+			]);
 		}
+	});
+	// Paquets du fichier (cartes et séances de révision en cascade), puis ses modèles
+	await step('paquets', () => sql(`delete from srs_decks where name like $1`, [`${PREFIXE} %`]));
+	await step('modèles', async () => {
+		await sql(
+			`delete from skill_attempts where template_id in (select id from question_templates where title like $1)`,
+			[`${PREFIXE} %`]
+		);
+		await sql(`delete from question_templates where title like $1`, [`${PREFIXE} %`]);
+	});
+	if (failures.length > 0) {
+		throw new Error(`Remise de l'état d'origine incomplète :\n${failures.join('\n')}`);
 	}
-	for (const row of startGidouilles) {
-		await sql('update profiles set gidouilles = $2::numeric where id = $1', [
-			row.id,
-			row.gidouilles
-		]);
+}
+
+/** Remet les lignes photographiées d'une table pour les élèves du fichier */
+async function putBack(table: string, key: string, rows: unknown[]): Promise<void> {
+	await sql(`delete from ${table} where ${key} = any($1)`, [ALL_IDS]);
+	if (rows.length > 0) {
+		await sql(
+			`insert into ${table} select * from jsonb_populate_recordset(null::${table}, $1::jsonb)`,
+			[JSON.stringify(rows)]
+		);
 	}
-	await sql(`delete from rate_limits where key like 'account_export:%'`);
-	// Paquets et révisions du fichier, puis ses modèles (les traces qui les citent sont parties)
-	await sql(`delete from srs_decks where name like $1`, [`${PREFIXE} %`]);
-	await sql(
-		`delete from srs_card_stats where card_reference_id::text in
-		   (select id::text from question_templates where title like $1)`,
-		[`${PREFIXE} %`]
-	);
-	// Modèles du fichier en dernier (les traces qui les citent sont parties)
-	await sql(
-		`delete from skill_attempts where template_id in (select id from question_templates where title like $1)`,
-		[`${PREFIXE} %`]
-	);
-	await sql(`delete from question_templates where title like $1`, [`${PREFIXE} %`]);
 }
 
 // Functions
@@ -227,47 +256,60 @@ test.describe('E115 · tableau du professeur', () => {
 		page
 	}, testInfo) => {
 		onlyDesktopChrome(testInfo);
-		// eleve12 : 3 semaines tenues, mais la dernière enregistrée date d'il y a deux
-		// semaines (la semaine passée n'a pas été tenue) ; eleve11 : 2 semaines, en cours
-		await sql(
-			`update student_buddies set current_streak = 3, longest_streak = greatest(longest_streak, 3),
-			   constance_week_start = date_trunc('week', now() at time zone 'utc')::date - 14,
-			   constance_days_this_week = 3
-			 where student_id = $1`,
-			[E12.id]
+		// Constance d'eleve11 et eleve12 remise à la fin du test (les suivants les reprennent)
+		const saved = await sql<{ r: unknown }>(
+			`select to_jsonb(t) as r from student_buddies t where student_id = any($1)`,
+			[[E11.id, E12.id]]
 		);
-		await sql(
-			`update student_buddies set current_streak = 2, longest_streak = greatest(longest_streak, 2),
-			   constance_week_start = date_trunc('week', now() at time zone 'utc')::date,
-			   constance_days_this_week = 1
-			 where student_id = $1`,
-			[E11.id]
-		);
-		await login(page, TEACHER.email, TEACHER.password);
-		await goto(page, '/dashboard/teacher/gamification/buddies');
-		// 2DE 3 (eleve12) et 1SPE-TEST (eleve11) : la moyenne de la classe compte la Constance affichée
-		await expect(
-			page.getByRole('button', { name: /^2DE 3 .*Constance moy\. 0 sem\./ })
-		).toBeVisible();
-		await expect(
-			page.getByRole('button', { name: /^1SPE-TEST .*Constance moy\. 0\.5 sem\./ })
-		).toBeVisible();
-		// Une seule classe ouverte à la fois
-		for (const [student, weeks, cls] of [
-			[E12, 0, '2DE 3'],
-			[E11, 2, '1SPE-TEST']
-		] as const) {
-			await expect(async () => {
-				await page.getByRole('button', { name: new RegExp(`^${cls} `) }).click();
-				await expect(page.getByText(await displayName(student.id))).toBeVisible({ timeout: 2000 });
-			}).toPass({ timeout: 20_000 });
-			const name = await displayName(student.id);
-			const row = page.getByText(name).locator('xpath=ancestor::div[contains(., "sem.")][1]');
-			await expect(row, name).toContainText(`${weeks} sem.`);
-			await page.screenshot({ path: `${SHOTS}/1484-prof-constance-${cls}.png`, fullPage: true });
+		try {
+			await constanceOnTeacherBoard(page);
+		} finally {
+			await sql(`delete from student_buddies where student_id = any($1)`, [[E11.id, E12.id]]);
+			await sql(
+				`insert into student_buddies select * from jsonb_populate_recordset(null::student_buddies, $1::jsonb)`,
+				[JSON.stringify(saved.map((row) => row.r))]
+			);
 		}
 	});
 });
+
+/** #1484 : eleve12 en Constance perdue, eleve11 en Constance tenue, sur le tableau du prof */
+async function constanceOnTeacherBoard(page: Page): Promise<void> {
+	// eleve12 : 3 semaines tenues, mais la dernière enregistrée date d'il y a deux
+	// semaines (la semaine passée n'a pas été tenue) ; eleve11 : 2 semaines, en cours
+	await sql(
+		`update student_buddies set current_streak = 3, longest_streak = greatest(longest_streak, 3),
+			   constance_week_start = date_trunc('week', now() at time zone 'utc')::date - 14,
+			   constance_days_this_week = 3
+			 where student_id = $1`,
+		[E12.id]
+	);
+	await sql(
+		`update student_buddies set current_streak = 2, longest_streak = greatest(longest_streak, 2),
+			   constance_week_start = date_trunc('week', now() at time zone 'utc')::date,
+			   constance_days_this_week = 1
+			 where student_id = $1`,
+		[E11.id]
+	);
+	await login(page, TEACHER.email, TEACHER.password);
+	await goto(page, '/dashboard/teacher/gamification/buddies');
+	// Une seule classe ouverte à la fois
+	for (const [student, weeks, cls] of [
+		[E12, 0, '2DE 3'],
+		[E11, 2, '1SPE-TEST']
+	] as const) {
+		await expect(async () => {
+			await page.getByRole('button', { name: new RegExp(`^${cls} `) }).click();
+			await expect(page.getByText(await displayName(student.id))).toBeVisible({ timeout: 2000 });
+		}).toPass({ timeout: 20_000 });
+		const name = await displayName(student.id);
+		const row = page.getByText(name).locator('xpath=ancestor::div[contains(., "sem.")][1]');
+		// La ligne de l'élève seul (un seul « sem. »), pas un conteneur de la classe
+		await expect(row, name).toContainText(new RegExp(`(^|\\D)${weeks} sem\\.`));
+		expect((await row.innerText()).match(/sem\./g)?.length, name).toBe(1);
+		await page.screenshot({ path: `${SHOTS}/1484-prof-constance-${cls}.png`, fullPage: true });
+	}
+}
 
 // ============================================================================
 // E115 · #2544 — maison et passages du Palotin
@@ -512,14 +554,19 @@ test.describe('E115 E114 · fin de la révision du jour', () => {
 			 where student_id = $1`,
 			[E13.id]
 		);
-		await sql(
-			`delete from srs_review_sessions where user_id = $1 and completed_at >= date_trunc('day', now())`,
+		// Ni révision ni gidouilles du jour dans le décor (celles d'un passage précédent du fichier
+		// sont retirées par l'afterAll) : rien n'est effacé ici
+		const [today] = await sql<{ sessions: number; gidouilles: number }>(
+			`select (select count(*)::int from srs_review_sessions
+			          where user_id = $1 and completed_at >= date_trunc('day', now())) as sessions,
+			        (select count(*)::int from gidouilles_activity
+			          where student_id = $1 and created_at >= date_trunc('day', now())) as gidouilles`,
 			[E13.id]
 		);
-		await sql(
-			`delete from gidouilles_activity where student_id = $1 and created_at >= date_trunc('day', now())`,
-			[E13.id]
-		);
+		expect(today, 'eleve13 sans révision ni gidouilles du jour').toEqual({
+			sessions: 0,
+			gidouilles: 0
+		});
 		const [deck] = await sql<{ id: string }>(
 			`insert into srs_decks (name, owner_id, deck_type) values ($1, $2, 'personal') returning id::text`,
 			[`${PREFIXE} 1471 paquet`, E13.id]
@@ -804,6 +851,11 @@ test.describe('E114 · scènes de fin de séance', () => {
 			});
 			console.log(`carte : ${text.replace(/\n/g, ' | ')}`);
 			expect(text).toMatch(/Radical s’est réveillé/);
+			// Fin de la scène : bonnet envolé, lunettes et béret revenus (opaques)
+			const avatar = page.getByTestId('mathou-news-card').locator('svg[role="img"]').first();
+			await expect
+				.poll(() => partOpacities(avatar), { timeout: 10_000 })
+				.toEqual({ bonnet: 0, chapeau: 1, lunettes: 1 });
 		});
 	});
 
@@ -823,6 +875,14 @@ test.describe('E114 · scènes de fin de séance', () => {
 				);
 			});
 			console.log(`carte : ${text.replace(/\n/g, ' | ')}`);
+			expect(text).toMatch(/Radical est devenu un grand matou/);
+			// Transformation jouée, et le béret gardé par le grand matou
+			const avatar = page.getByTestId('mathou-news-card').locator('svg[role="img"]').first();
+			await expect(avatar).toHaveAttribute('data-stage', 'grand_matou');
+			await expect(avatar.locator('[data-reaction="bond"][data-morph="true"]')).toBeAttached();
+			await expect
+				.poll(() => partOpacities(avatar), { timeout: 10_000 })
+				.toMatchObject({ chapeau: 1 });
 		});
 	});
 
@@ -844,3 +904,21 @@ test.describe('E114 · scènes de fin de séance', () => {
 		});
 	});
 });
+
+/** Opacité affichée (produit des ancêtres) du bonnet, du chapeau et des lunettes ; 0 si absents */
+async function partOpacities(avatar: Locator): Promise<Record<string, number>> {
+	return avatar.evaluate((svg) => {
+		const shown = (name: string): number => {
+			const part = svg.querySelector(`[data-part="${name}"]`);
+			if (!part) return 0;
+			let opacity = 1;
+			for (let el: Element | null = part; el && el !== svg.parentElement; el = el.parentElement) {
+				const style = getComputedStyle(el);
+				if (style.display === 'none' || style.visibility === 'hidden') return 0;
+				opacity *= Number(style.opacity);
+			}
+			return Math.round(opacity * 100) / 100;
+		};
+		return { bonnet: shown('bonnet'), chapeau: shown('chapeau'), lunettes: shown('lunettes') };
+	});
+}

@@ -83,3 +83,14 @@ port 5189 (`VERIFS_PORT=5189 pnpm test:verifs mathoux-palotin-ecran --project=or
   gagne l'étoile ★ 3e ! », un bond (planches d'images de la carte, ×4).
 - **#1747 ✓** : réveil d'un grand matou à lunettes rondes et béret : bonnet présent, il s'envole, les
   yeux s'ouvrent, le béret revient en fondu ; un matou à béret qui grandit garde son béret.
+
+## Revue (code-reviewer, Sonnet)
+
+Corrigé : `srs_card_stats` des élèves photographiées et remises (les séances jouées écrivent les
+stats des vrais modèles) ; remise par étapes isolées, échec à la fin ; décorations remises avant
+les Mathoux (sinon chapeaux et lunettes remis à vide) ; #1582 et #1747 assertent la scène (texte,
+`data-morph`, opacité finale du bonnet, du chapeau, des lunettes) ; #1484 sans moyennes de classe,
+ligne de l'élève seule, Constance d'eleve11 et eleve12 remise à la fin du test ; #1471 n'efface
+plus rien (il exige un jour sans révision ni gidouilles) ; ligne `rate_limits` retirée. Restes des
+passages d'avant le correctif nettoyés à la main (6 stats créées) ; une stat d'eleve11 modifiée par
+une vraie série reste (base locale fictive, `db:neuf` la remet).
