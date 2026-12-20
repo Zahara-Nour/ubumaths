@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > réciproque",
+		"point": "4-072"
+	},
+	"title": "Méthode : prouver qu'un triangle est rectangle ou non",
+	"description": "Choisir sans calculer : quoi comparer pour tester un triangle, quel énoncé selon ce qu'on sait et ce qu'on cherche",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les côtés d'un triangle mesurent ${{u}}$, ${{v}}$ et ${{w}}$. Pour savoir s'il est rectangle, on compare…\n\n```choix\n- le carré du plus long côté et la somme des carrés des deux autres\n- le plus long côté et la somme des deux autres\n- les carrés de deux côtés pris au hasard\n- les trois carrés entre eux, deux à deux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|6|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|8|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|10|}}"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si le triangle est rectangle, son plus long côté est l'hypoténuse, et son carré égale la somme des carrés des deux autres : on compare ${{w}}^2$ et ${{u}}^2 + {{v}}^2$.",
+					"On compare des carrés, pas des longueurs ; et le carré à mettre à part est celui du **plus long** côté."
+				]
+			},
+			"hint": "Quel côté serait l'hypoténuse si le triangle était rectangle ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, et on veut calculer la longueur $BC$. On utilise…\n\n```choix\n- le théorème de Pythagore\n- la réciproque du théorème de Pythagore\n- la contraposée du théorème de Pythagore\n- un encadrement de racine carrée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On **sait** que le triangle est rectangle et on cherche une longueur : c'est le théorème de Pythagore, $BC^2 = AB^2 + AC^2$.",
+					"La réciproque sert à prouver qu'un triangle est rectangle ; la contraposée, qu'il ne l'est pas."
+				]
+			},
+			"hint": "Que sait-on déjà du triangle ? Que cherche-t-on ?"
+		},
+		{
+			"statement": "On veut prouver que le triangle $ABC$ n'est **pas** rectangle. On utilise…\n\n```choix\n- la contraposée du théorème de Pythagore\n- la réciproque du théorème de Pythagore\n- le théorème de Pythagore\n- une mesure de l'angle au rapporteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si le carré du plus long côté n'égale pas la somme des carrés des deux autres, la **contraposée** du théorème de Pythagore dit que le triangle n'est pas rectangle.",
+					"La réciproque prouve qu'un triangle **est** rectangle ; le théorème suppose qu'il l'est déjà ; une mesure ne prouve rien."
+				]
+			},
+			"hint": "Lequel des trois énoncés a pour conclusion « n'est pas rectangle » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Carré du plus long côté",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au hasard",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux à deux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Théorème",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraposée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Contraposée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : théorème",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

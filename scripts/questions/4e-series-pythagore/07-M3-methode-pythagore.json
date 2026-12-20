@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > calcul de longueurs",
+		"point": "4-034"
+	},
+	"title": "Méthode : quel calcul pour une longueur avec Pythagore ?",
+	"description": "Choisir sans calculer : somme des carrés pour l'hypoténuse, différence pour un autre côté, repérer l'hypoténuse d'abord",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ ; on connaît $AB$ et $AC$. Pour calculer $BC$, on calcule…\n\n```choix\n- $\\sqrt{AB^2 + AC^2}$\n- $AB + AC$\n- $\\sqrt{AB^2 - AC^2}$\n- $AB^2 + AC^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[BC]$ est l'hypoténuse : $BC^2 = AB^2 + AC^2$, donc $BC = \\sqrt{AB^2 + AC^2}$.",
+					"On n'ajoute pas les longueurs, mais leurs carrés ; on ajoute pour l'hypoténuse, on ne soustrait pas ; et $AB^2 + AC^2$ est $BC^2$ : il reste à prendre la racine."
+				]
+			},
+			"hint": "$[BC]$ est-il l'hypoténuse ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ ; on connaît $BC$ et $AB$. Pour calculer $AC$, on calcule…\n\n```choix\n- $\\sqrt{BC^2 - AB^2}$\n- $\\sqrt{BC^2 + AB^2}$\n- $BC - AB$\n- $\\sqrt{AB^2 - BC^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$BC^2 = AB^2 + AC^2$, donc $AC^2 = BC^2 - AB^2$ et $AC = \\sqrt{BC^2 - AB^2}$.",
+					"$AC$ n'est pas l'hypoténuse : on soustrait, on n'ajoute pas ; on soustrait les carrés, pas les longueurs ; et $AB^2 - BC^2$ est négatif, puisque $BC$ est le plus long côté."
+				]
+			},
+			"hint": "Quel est le plus long côté ? Faut-il ajouter ou soustraire ?"
+		},
+		{
+			"statement": "Avant d'écrire l'égalité de Pythagore dans un triangle rectangle, on repère…\n\n```choix\n- l'hypoténuse, le côté opposé à l'angle droit\n- le plus petit côté\n- le côté dont on cherche la longueur\n- le côté horizontal de la figure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'égalité met à part le carré de l'**hypoténuse** : on la repère d'abord, en face de l'angle droit.",
+					"Le côté cherché n'est pas toujours l'hypoténuse ; la position de la figure ne compte pas."
+				]
+			},
+			"hint": "Quel côté est seul dans l'égalité de Pythagore ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Somme des carrés puis racine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Différence des carrés puis racine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs soustraites",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "L'hypoténuse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus petit côté",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté cherché",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté horizontal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > instructions conditionnelles",
+		"point": "4-066"
+	},
+	"title": "Programme qui teste un triangle rectangle",
+	"description": "Programme avec « si … sinon » qui applique la réciproque de Pythagore : ce qu'il dit pour trois longueurs, la condition à écrire",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme ($c$ est le plus long des trois côtés) :\n\n```\ndemander a, b et c\nsi a × a + b × b = c × c alors\n    dire « rectangle »\nsinon\n    dire « pas rectangle »\nfin si\n```\n\nOn saisit $a = {{u}}$, $b = {{v}}$ et $c = {{w}}$. Le lutin dit…\n\n```choix\nmelanger: non\n- « rectangle »\n- « pas rectangle »\n- rien\n```",
+			"blanks": [
+				{
+					"expectedAnswer": "{{nr}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule $a \\times a + b \\times b = {{eval:u^2}} + {{eval:v^2}} = {{eval:u^2+v^2}}$ et $c \\times c = {{eval:w^2}}$.",
+					"{{if:nr==0|Les deux nombres sont égaux : la condition est vraie, le lutin dit **« rectangle »**.|Les deux nombres sont différents : la condition est fausse, le lutin dit **« pas rectangle »**.}}",
+					"Le programme applique la réciproque et la contraposée du théorème de Pythagore."
+				]
+			},
+			"hint": "Calcule $a \\times a + b \\times b$, puis $c \\times c$ : sont-ils égaux ?",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|6|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|8|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|10|}}"
+				},
+				{
+					"name": "nr",
+					"expression": "0..1"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy+nr"
+				}
+			]
+		},
+		{
+			"statement": "Voici un programme ($c$ est le plus long des trois côtés) :\n\n```\ndemander a, b et c\nsi ??? alors\n    dire « rectangle »\nsinon\n    dire « pas rectangle »\nfin si\n```\n\nQuelle condition faut-il écrire à la place de `???` ?\n\n```choix\n- `a × a + b × b = c × c`\n- `a + b = c`\n- `a × a + b × b = c`\n- `c × c + a × a = b × b`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est rectangle si le carré du plus long côté $c$ égale la somme des carrés des deux autres : **`a × a + b × b = c × c`**.",
+					"`a + b = c` compare des longueurs, pas des carrés ; `a × a + b × b = c` oublie le carré de $c$ ; `c × c + a × a = b × b` met à part $b$, qui n'est pas le plus long côté."
+				]
+			},
+			"hint": "Quel côté met-on à part dans la réciproque du théorème de Pythagore ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Triangle rectangle : « rectangle »",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : « pas rectangle »",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "0",
+				"u": "3",
+				"v": "4",
+				"w": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Triangle non rectangle : « pas rectangle »",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "1",
+				"u": "3",
+				"v": "4",
+				"w": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "1",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"nr": "1",
+				"u": "3",
+				"v": "4",
+				"w": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Carrés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré de c oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvais côté à part",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

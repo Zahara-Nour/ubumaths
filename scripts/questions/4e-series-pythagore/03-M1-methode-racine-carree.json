@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : sens et écritures > définition",
+		"point": "4-019"
+	},
+	"title": "Méthode : calculer avec une racine carrée",
+	"description": "Choisir sans calculer : carré d'abord sous la racine, existence par le signe, côté d'un carré d'aire donnée",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\sqrt{(-{{k}})^2}$, on…\n\n```choix\n- calcule d'abord $(-{{k}})^2 = {{eval:k^2}}$, puis sa racine carrée : on trouve ${{k}}$\n- écrit $-{{k}}$ : la racine carrée et le carré s'annulent\n- dit que ce nombre n'existe pas, car il contient un nombre négatif\n- calcule d'abord $\\sqrt{-{{k}}}$, puis son carré\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sous la racine, il y a $(-{{k}})^2 = {{eval:k^2}}$, un nombre positif : on calcule d'abord ce carré, puis $\\sqrt{ {{eval:k^2}} } = {{k}}$.",
+					"Une racine carrée est toujours positive : $-{{k}}$ ne convient pas. Le nombre sous la racine est positif, donc la racine existe. Et $\\sqrt{-{{k}}}$ n'existe pas."
+				]
+			},
+			"hint": "Le nombre sous la racine est-il positif ou négatif ?"
+		},
+		{
+			"statement": "Pour savoir si le nombre $\\sqrt{ {{a}} - {{b}} }$ existe, on regarde…\n\n```choix\n- le signe du nombre sous la racine, ${{a}} - {{b}}$\n- le signe du résultat de la racine carrée\n- si ${{a}} - {{b}}$ est un carré parfait\n- si ${{a}}$ et ${{b}}$ sont des nombres entiers\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La racine carrée existe si, et seulement si, le nombre sous la racine est positif : on regarde le signe de ${{a}} - {{b}}$.",
+					"Une racine carrée, quand elle existe, est toujours positive. Un nombre qui n'est pas un carré parfait a quand même une racine (une valeur approchée)."
+				]
+			},
+			"hint": "De quels nombres la racine carrée n'existe-t-elle pas ?"
+		},
+		{
+			"statement": "Un carré a une aire de ${{a}}~\\unit{cm^2}$. Pour trouver la longueur de son côté, on calcule…\n\n```choix\n- $\\sqrt{ {{a}} }$\n- ${{a}} \\div 4$\n- ${{a}} \\div 2$\n- ${{a}}^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ vaut $c^2$ : on cherche le nombre positif dont le carré vaut ${{a}}$, c'est $\\sqrt{ {{a}} }$.",
+					"Diviser par $4$ donne le côté à partir du **périmètre**, pas de l'aire ; diviser par $2$ ne donne pas le côté ; ${{a}}^2$ élève au carré au lieu de prendre la racine."
+				]
+			},
+			"hint": "Comment calcule-t-on l'aire d'un carré à partir de son côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Carré puis racine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n'existe pas",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : √(−k) d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Signe sous la racine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe du résultat",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré parfait",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entiers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

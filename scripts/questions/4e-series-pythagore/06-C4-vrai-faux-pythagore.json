@@ -1,0 +1,169 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > calcul de longueurs",
+		"point": "4-034"
+	},
+	"title": "Cours : vrai ou faux sur le théorème de Pythagore",
+	"description": "Vrai ou faux : l'hypoténuse opposée à l'angle droit, les carrés et non les longueurs, l'hypoténuse plus long côté, le théorème seulement dans un triangle rectangle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$. Son hypoténuse est le côté ${{if:s==0|[BC]|}}{{if:s==1|[AC]|}}{{if:s==2|[AB]|}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'hypoténuse est le côté **opposé** à l'angle droit, ici l'angle de sommet ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$ : c'est ${{if:s==0|[BC]|}}{{if:s==1|[AC]|}}{{if:s==2|[AB]|}}$.",
+					"C'est le seul côté qui ne passe pas par ${{if:s==0|A|}}{{if:s==1|B|}}{{if:s==2|C|}}$."
+				]
+			},
+			"hint": "Quel côté ne passe pas par le sommet de l'angle droit ?"
+		},
+		{
+			"statement": "Si le triangle $ABC$ est rectangle en $A$, alors $BC = AB + AC$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le théorème de Pythagore porte sur les **carrés** des longueurs : $BC^2 = AB^2 + AC^2$.",
+					"D'ailleurs, dans un triangle, un côté est toujours plus court que la somme des deux autres."
+				]
+			},
+			"hint": "Que dit exactement le théorème de Pythagore ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, l'hypoténuse est le plus long des trois côtés.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$BC^2 = AB^2 + AC^2$ : $BC^2$ est plus grand que $AB^2$ et que $AC^2$, donc $BC$ est le plus long côté.",
+					"L'hypoténuse, opposée à l'angle droit, est toujours le plus long côté."
+				]
+			},
+			"hint": "Compare $BC^2$ à $AB^2$ dans l'égalité de Pythagore."
+		},
+		{
+			"statement": "Dans n'importe quel triangle $ABC$, on a $BC^2 = AB^2 + AC^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le théorème de Pythagore ne s'applique qu'à un triangle **rectangle** en $A$.",
+					"Dans un triangle équilatéral de côté $2$, par exemple, $BC^2 = 4$ alors que $AB^2 + AC^2 = 8$."
+				]
+			},
+			"hint": "Quelle condition le théorème de Pythagore demande-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

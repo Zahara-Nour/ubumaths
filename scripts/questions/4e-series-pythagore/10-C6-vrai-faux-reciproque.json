@@ -1,0 +1,227 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > réciproque",
+		"point": "4-072"
+	},
+	"title": "Cours : vrai ou faux sur la réciproque de Pythagore",
+	"description": "Vrai ou faux : égalité → rectangle (réciproque), inégalité → pas rectangle (contraposée), angle droit opposé au plus long côté",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, $[BC]$ est le plus long côté, et on a calculé $BC^2 = {{eval:w^2}}$ et $AB^2 + AC^2 = {{eval:w^2}}$. Le triangle $ABC$ est rectangle en $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|6|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|8|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|10|}}"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$BC^2 = AB^2 + AC^2$ : d'après la **réciproque** du théorème de Pythagore, le triangle est rectangle.",
+					"L'angle droit est en $A$, le sommet opposé au plus long côté $[BC]$."
+				]
+			},
+			"hint": "Les deux nombres calculés sont-ils égaux ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $[BC]$ est le plus long côté, et on a calculé $BC^2 = {{eval:w^2+1}}$ et $AB^2 + AC^2 = {{eval:w^2}}$. Le triangle $ABC$ peut quand même être rectangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:t==0|3|}}{{if:t==1|5|}}{{if:t==2|8|}}{{if:t==3|6|}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:t==0|4|}}{{if:t==1|12|}}{{if:t==2|15|}}{{if:t==3|8|}}"
+				},
+				{
+					"name": "hy",
+					"expression": "{{if:t==0|5|}}{{if:t==1|13|}}{{if:t==2|17|}}{{if:t==3|10|}}"
+				},
+				{
+					"name": "u",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:k*q"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*hy"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$BC^2 \neq AB^2 + AC^2$ : d'après la **contraposée** du théorème de Pythagore, le triangle n'est pas rectangle.",
+					"S'il était rectangle, ce serait en $A$, et on aurait $BC^2 = AB^2 + AC^2$."
+				]
+			},
+			"hint": "S'il était rectangle, quelle égalité serait vraie ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, l'angle droit est en face du plus long côté.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le plus long côté d'un triangle rectangle est l'hypoténuse, opposée à l'angle droit.",
+					"Pour tester un triangle, on met donc à part le carré du plus long côté."
+				]
+			},
+			"hint": "Comment s'appelle le plus long côté d'un triangle rectangle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"k": "2",
+				"p": "3",
+				"q": "4",
+				"hy": "5",
+				"u": "6",
+				"v": "8",
+				"w": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

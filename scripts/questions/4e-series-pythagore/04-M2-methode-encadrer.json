@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : sens et écritures > définition",
+		"point": "4-020"
+	},
+	"title": "Méthode : encadrer une racine carrée",
+	"description": "Choisir sans calculer : chercher les carrés parfaits qui entourent n, puis en déduire l'encadrement de √n",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour encadrer $\\sqrt{ {{n}} }$ entre deux nombres entiers consécutifs, on…\n\n```choix\n- cherche les deux carrés parfaits consécutifs qui entourent ${{n}}$\n- divise ${{n}}$ par $2$\n- prend ${{eval:n-1}}$ et ${{eval:n+1}}$\n- arrondit ${{n}}$ à la dizaine\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:2*m}}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m*m+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les carrés parfaits $1, 4, 9, 16, 25, 36\\ldots$ ont des racines entières : on cherche les deux qui entourent ${{n}}$, ici ${{eval:m^2}} < {{n}} < {{eval:(m+1)^2}}$.",
+					"Diviser par $2$ ne donne pas une racine ; ${{eval:n-1}}$ et ${{eval:n+1}}$ entourent ${{n}}$, pas sa racine ; arrondir ${{n}}$ ne dit rien de $\\sqrt{ {{n}} }$."
+				]
+			},
+			"hint": "Quels nombres ont une racine carrée entière ?"
+		},
+		{
+			"statement": "On sait que ${{eval:m^2}} < {{n}} < {{eval:(m+1)^2}}$. On en déduit que…\n\n```choix\n- ${{m}} < \\sqrt{ {{n}} } < {{eval:m+1}}$\n- ${{eval:m^2}} < \\sqrt{ {{n}} } < {{eval:(m+1)^2}}$\n- ${{eval:n-1}} < \\sqrt{ {{n}} } < {{eval:n+1}}$\n- $\\sqrt{ {{n}} } = {{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:2*m}}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m*m+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:m^2}} = {{m}}^2$ et ${{eval:(m+1)^2}} = {{eval:m+1}}^2$ : $\\sqrt{ {{n}} }$ est entre les racines de ces deux carrés, ${{m}}$ et ${{eval:m+1}}$.",
+					"L'encadrement porte sur ${{n}}$, pas sur sa racine ; $\\sqrt{ {{n}} }$ n'est pas entier, puisque ${{n}}$ n'est pas un carré parfait."
+				]
+			},
+			"hint": "De quels nombres ${{eval:m^2}}$ et ${{eval:(m+1)^2}}$ sont-ils les carrés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Carrés qui entourent",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − 1 et n + 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dizaine",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Racines des carrés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les carrés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − 1 et n + 1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égal à m",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "5",
+				"n": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
