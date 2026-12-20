@@ -1,21 +1,21 @@
 ---
 title: Lot d'écarts divers-4
 date: 2026-12-20
-status: en cours
+status: fini (#4356, 2026-12-20)
 ---
 
 # Lot d'écarts `divers-4`
 
 ## Reprendre ici
 
-- **État** : tous les écarts corrigés sauf L207 (laissé, cause dans vitest). V335/V336 faits
-  (règle validée par David le 2026-12-20). Revues `code-reviewer` + `security-auditor` : rien
-  de bloquant. PR ouverte, CI à surveiller (`pnpm pr:merger`).
-- **Prochaine action** : merge ; puis clore le lot (registre barré, L207 vers un lot neuf
-  `tests-client-mocks`, « Pris par » = fait, journal archivé).
+- **État** : lot fini, PR #4356 mergée le 2026-12-20. 14 écarts clos au registre ; L207 déplacé
+  dans le lot `tests-client-mocks` (cause dans vitest).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : la course individuelle s'arrête au premier arrivé (second ≥ 1 foulée derrière).
-- **Worktree** : `../ubumaths-wt-ecarts-divers-4`, branche `fix/ecarts-divers-4`.
+- **Pièges** : le seed de démonstration (L196) crée un modèle rangé dans la pile de test ; un test
+  qui rejoue `20261011200000_rangements_modeles_exercices` appelle `removeSeedDemoTemplate`
+  (`tests/helpers/database/seed-demo.ts`).
+- **Worktree** : retiré.
 
 ## Écarts du lot
 
@@ -59,3 +59,7 @@ L196, L197, V290, V306, V308, V309, E109, L206, L207, C71, V334, V335, V336, T51
   `security-auditor` : aucun accès gagné ou perdu ; à suivre si un tournoi dépasse 1 000 parties
   (RPC `count(distinct)`), une erreur de lecture fait échouer la liste (comme la requête
   principale).
+- CI : trois rouges causés par le lot, corrigés : test de la fenêtre de suppression (libellé
+  accentué), vérif de la démo du Grand Prix (« d'une encolure »), tests `rangements-modeles-exercices`
+  et `nettoyage-facettes` (modèle du seed déjà rangé → aide `removeSeedDemoTemplate`) ; 330 tests de
+  migration de données verts en local. Un rouge d'infrastructure (conteneur Postgres) relancé.
