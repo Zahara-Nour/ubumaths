@@ -1,5 +1,5 @@
 ---
-title: Caserne — ranger les Palotins par ordre de taille prend trois jours, Merdranpo reste coincé au milieu
+title: Le Capitaine Bordure range ses Palotins par taille, sa méthode n'est pas à la hauteur
 date: 2027-01-14
 author: cotice
 lede: Le Capitaine Bordure avait choisi une méthode simple, comparer les voisins deux à deux et les échanger s'ils sont mal placés. Simple, oui. Rapide, non.
@@ -9,7 +9,7 @@ L'ordre était clair : « Rangez-vous du plus petit au plus grand ! » Cent Palo
 
 Le premier passage a pris une heure. À la fin, le plus grand des Palotins était bien arrivé au bout de la rangée. Les autres, presque pas. « Encore une fois ! » Au deuxième passage, le deuxième plus grand a rejoint le premier. Le Capitaine a commencé à compter.
 
-Après trois jours, la rangée était enfin en ordre. Les cuisiniers avaient servi neuf repas dans la cour. Merdranpo, de taille parfaitement moyenne, a passé tout ce temps au milieu de la rangée, à reculer d'une place, puis à avancer d'une place. « Je n'ai jamais autant bougé pour rester au même endroit », a-t-il confié au Shtam.
+Après trois jours, la rangée était enfin en ordre. Les cuisiniers avaient servi neuf repas dans la cour. Cotice, de taille parfaitement moyenne, a passé tout ce temps au milieu de la rangée, à reculer d'une place, puis à avancer d'une place. « Je n'ai jamais autant bougé pour rester au même endroit », témoigne votre rédacteur en chef, qui était dans la rangée.
 
 Le Capitaine envisage une nouvelle méthode pour la prochaine fois. Les Palotins, eux, envisagent de tous mesurer la même taille.
 
