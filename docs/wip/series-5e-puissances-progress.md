@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, découpage et composition proposés._
+_Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : découpage + composition proposés (validations 1 et 2 réunies), page à cocher en artefact.
-- **Prochaine action** : réponse de David aux quatre questions ci-dessous, puis phase 0 du lot (17 modèles).
-- **En attente de David** : « oui » au découpage et à la composition (questions 1 à 4).
+- **État** : découpage et composition validés (David, 2026-12-20, « je valide » : questions 1 à 4 oui). Phase 0 du
+  lot (17 modèles neufs + erreurs prévues de 3 publiés) proposée.
+- **Prochaine action** : réponse de David à la phase 0, puis worktree `series-5e-puissances`, générateur
+  `docs/wip/questions/series-5e-puissances.py`, `question:specs`, essai local.
+- **En attente de David** : « oui » à la phase 0 du lot.
 - **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu’une classe n’est pas
   liée) ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints aux exposants 2 et 3.
 - **Worktree** : aucun (journal sur `main`).
@@ -71,3 +73,90 @@ Préparation la couvrent).
    Recommandation : oui.
 3. Erreurs prévues des 3 publiés de 5e repris (7b08589b, 5edc1514, 9d9b2301) dans ce chantier ? Recommandation : oui.
 4. Bilan de la partie 1 à 14 questions (deux groupes, une question par geste) : le garder entier ? Recommandation : oui.
+
+### Réponse de David (2026-12-20)
+
+« je valide », en réponse au message qui donnait une recommandation pour chacune des quatre questions (lu comme aux
+chapitres précédents) : composition validée ; **2. oui** (`niveauxPreparation: ["6", "CM2", "CM1"]`,
+`niveauxAcceptes: ["4"]`) ; **3. oui** (erreurs prévues de 7b08589b, 5edc1514, 9d9b2301) ; **4. oui** (bilan de la
+partie 1 à 14 questions).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-20)
+
+17 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (lu en prod :
+5-028 et 5-031 sur « définition » ; 5-029 sur « carrés » ; 5-032 sur « Puissances : calculs »). Formes : **Cours** =
+3 cartes (`courseCard`, chacune un modèle à part) et 3 vrai/faux, `intent: course` ; **Méthodes** = choix **simple**
+sans calcul ou étapes à ranger, `intent: method` ; Applications et Problèmes à saisie (P4 à choix). Chaque variation a un
+coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : formule seule avec sa case et consigne commune en
+`exerciseInstruction` (`Calcule.`, `Complète.`) pour A1, A2, A3 ; phrase à trou pour les problèmes ; `$$…$$` seulement
+seule ou en fin de phrase. Titres grepés en prod le 2026-12-20 : aucun pris. Erreurs prévues : trois par case à saisie,
+vérifiées par script sur tous les tirages (aucune n’égale la bonne réponse ni une autre erreur de la case ; garde
+`{{if}}` vers une autre vraie erreur sinon) ; les choix n’en reçoivent pas, le piège de chaque option va dans la
+correction. Question d’accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Carré et cube d’un nombre** (« définition »)
+
+1. C1 « Carte : carré et cube d’un nombre » : a² = a × a, « a au carré », aire du carré de côté a ; a³ = a × a × a,
+   « a au cube », volume du cube d’arête a ; 10³ = 1 000 ; 3² n’est pas 3 × 2. (5-028)
+2. C2 « Cours : vrai ou faux sur le carré et le cube », 4 var., nombres tirés : a² = 2 × a (faux) ; a³ = a × a × a
+   (vrai) ; 10³ = 30 (faux) ; 1² = 2 (faux). (5-028)
+3. M1 « Méthode : calculer un carré ou un cube », choix simple, 2 var. (a³ ; a²) : le produit de 3 (2) facteurs égaux à
+   a ; pièges : a × 3, a + a + a, 3 × 3 × … × 3 (a facteurs). (5-028)
+4. M2 « Méthode : écrire un nombre comme un carré ou un cube », choix simple, 2 var. (n = ?³ ; n = ?²) : chercher le
+   nombre qui, multiplié 3 (2) fois par lui-même, donne n ; pièges : n ÷ 3 (n ÷ 2), n − 3, prendre le chiffre des
+   unités. (5-031)
+5. A1 « Calculer le cube d’un nombre », `Calcule.`, `$$a^3 = ?$$`, 2 var. : a de 2 à 6 (erreurs : 3 × a, a², a⁴ ;
+   garde pour a = 3, où 3 × a = a²) ; 0,a avec a de 1 à 5 (erreurs : 0,a × 3, la virgule mal placée « 0,(a³) », le
+   carré 0,0(a²)). (5-028)
+6. A2 « Écrire un nombre comme un carré ou un cube », `Complète.`, 3 var. : `$$n = ?^3$$`, n = 8, 27, 64, 125 ou
+   1 000 (erreurs : 3, l’exposant ; n ÷ 3 ; le nombre dont le carré est n, 64 → 8 ; gardes quand l’une n’existe pas) ;
+   `$$n = a^?$$`, n = a² ou a³ (erreurs : l’autre exposant ; n ÷ a ; a) ; `$$100 = 10^?$$` ou `1\,000` (erreurs : le
+   nombre de chiffres ; le nombre de zéros + 1 ; l’autre exposant, gardé). (5-031)
+7. P1 « Problème : un cube de petits cubes », saisie, 2 var. : grand cube de n petits cubes par arête (n de 2 à 5),
+   figure `cubes`, « Il faut ? petits cubes. » (erreurs : n², une seule couche ; 3 × n ; 6 × n ; garde pour n = 3) ;
+   boîte cubique de 10 cm d’arête remplie de cubes de 1 cm (erreurs : 30 ; 100, une couche ; 60). (5-028)
+
+**B. Les carrés de 0 à 12** (« carrés »)
+
+8. C3 « Carte : les carrés de 0 à 12 » : le tableau des carrés 0, 1, 4, …, 144 ; un carré de n carreaux de côté en a n².
+   (5-029)
+9. C4 « Cours : vrai ou faux sur les carrés de 0 à 12 », 4 var. : 7² = 49 (vrai) ; 12² = 124 (faux) ; a² = 2 × a,
+   nombre tiré (faux) ; 11² = 121 (vrai). (5-029)
+10. P2 « Problème : un carré de carreaux », saisie, 2 var. : sol carré de n carreaux de côté (n de 5 à 12), nombre de
+    carreaux (erreurs : 4 × n, le tour ; 2 × n ; 4 × n − 4) ; potager carré de a² m² (a de 5 à 12), côté (erreurs :
+    aire ÷ 2, aire ÷ 4, aire). (5-029)
+
+**C. Calculer avec des carrés et des cubes** (« Puissances : calculs »)
+
+11. C5 « Carte : calculer avec des carrés et des cubes » : d’abord les parenthèses, puis les carrés et les cubes, puis
+    × et ÷, puis + et − ; 2 × 3² = 18, (2 × 3)² = 36, 2 + 3² = 11. (5-032)
+12. C6 « Cours : vrai ou faux sur les calculs avec des carrés et des cubes », 4 var. : k × a² = (k × a)², nombres tirés
+    (faux) ; (a + b)² = a² + b² (faux) ; 3² + 4² = 5² (vrai) ; 10³ + 1 = 1 001 (vrai). (5-032)
+13. M3 « Méthode : par où commencer un calcul avec un carré ou un cube », choix simple, 3 var. (k × a² ; a + b × c² ;
+    (a + b)²) ; pièges : de gauche à droite, la multiplication, l’addition. (5-032)
+14. M4 « Méthode : les étapes d’un calcul avec un cube », 3 étapes à ranger pour a + b × c³ (calculer c³ ; multiplier
+    par b ; ajouter a), nombres tirés. (5-032)
+15. A3 « Calculer une somme ou une différence de carrés et de cubes », `Calcule.`, 3 var. : a² + b² (erreurs : (a + b)²,
+    2 × a + 2 × b, a² + b) ; (a + b)², a + b ≤ 12 (erreurs : a² + b², 2 × (a + b), a + b²) ; a³ − b², a³ > b² (erreurs :
+    3 × a − 2 × b, a² − b², a³ − 2 × b). (5-032)
+16. P3 « Problème : carrés et cubes en situation », saisie, 3 var. : cadre carré, grand côté c, trou carré de côté d
+    (c² − d² ; erreurs (c − d)², 4 × c − 4 × d, c²) ; deux grands cubes de a et b petits cubes par arête (a³ + b³ ;
+    erreurs (a + b)³, 3 × a + 3 × b, a² + b²) ; terrasse de 3 dalles carrées de c dm de côté, aire en dm² (3 × c² ;
+    erreurs (3 × c)², 3 × 2 × c, c² + 3). (5-032)
+17. P4 « Problème : quelle expression donne l’aire ? », choix simple, 2 var. : deux carrés de côtés a et b côte à côte
+    (a² + b² ; pièges (a + b)², 2 × a + 2 × b, a × b) ; carré de côté c dont on double le côté ((2 × c)² ; pièges
+    2 × c², c² + 2, 2 × c). (5-032)
+
+**Erreurs prévues des publiés repris** (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par
+David) :
+
+- 7b08589b v0 (10³) : 30 ; 100 ; 10 000.
+- 5edc1514 v0 (?² = n) : n ÷ 2 ; n (recopié) ; n ÷ 4 (gardes : n = 4, 16).
+- 9d9b2301 v0 (a × b² − c) : (a × b)² − c ; a × b × 2 − c ; a × b² + c. v1 ((a × b)² − c) : a × b² − c ;
+  2 × a × b − c ; a² × b − c. v2 (a² + b³) : 2 × a + 3 × b ; a² + b² ; a³ + b². v3 (a + b × c²) : (a + b) × c² ;
+  a + b × 2 × c ; (a + b × c)².
+
+### Question posée à David
+
+Phase 0 du lot : oui ? Recommandation : oui.
