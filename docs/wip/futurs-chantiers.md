@@ -104,7 +104,7 @@
 - **Tags : chantier à reprendre entièrement** (David, 2026-12-20, pendant la phase 0 d'`annales-bac`) :
   les tags d'exercices font doublon avec le classement (les plus employés sont des notions :
   « polynômes du second degré » 34, « dérivée » 21, « intégration » 13). Important, à revoir
-  complètement, hors du chantier `annales-bac`. Mesures : [annales-bac](annales-bac-progress.md)
+  complètement, hors du chantier `annales-bac`. Mesures : journal `docs/wip/annales-bac-progress.md`
   (branche `feat/annales-bac` tant qu'elle n'est pas mergée). Le point précédent (tags des modèles)
   s'y rattache.
 - **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
