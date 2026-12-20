@@ -1,12 +1,20 @@
 /**
  * Le Polonais masqué : les questions fermées. Celles du pack des entiers de 2 à 99 (CM2, 6e)
- * sont ici ; celles des fractions dans `fractions.ts`, des figures dans `figures.ts`. Le genre (`kind`) d'une question dit à
+ * sont ici ; celles des fractions dans `fractions.ts`, des figures dans `figures.ts`, des courbes dans `curves.ts`. Le genre (`kind`) d'une question dit à
  * quel pack elle appartient, donc comment lire la carte (valeur, ou rang d'une fraction).
  *
  * Une question se choisit dans une liste, jamais en texte libre (D5 du journal
  * docs/wip/qui-est-ce-progress.md). « Premier » n'y est pas : c'est une notion de 5e.
  */
 
+import {
+	answerCurveQuestion,
+	curveQuestionFact,
+	curveQuestionKey,
+	curveQuestionText,
+	isCurveQuestion,
+	type CurveQuestion
+} from './curves.ts';
 import {
 	answerFigureQuestion,
 	FIGURE_QUESTIONS,
@@ -41,7 +49,7 @@ export type IntegerQuestion =
 	| { kind: 'units_digit'; digit: Digit }
 	| { kind: 'tens_digit'; digit: Digit };
 
-export type Question = IntegerQuestion | FractionQuestion | FigureQuestion;
+export type Question = IntegerQuestion | FractionQuestion | FigureQuestion | CurveQuestion;
 
 // ============================================================================
 // Constantes
@@ -79,6 +87,7 @@ export function questionsOf(pack: PackId): readonly Question[] {
 export function answerQuestion(n: number, question: Question): boolean {
 	if (isFractionQuestion(question)) return answerFractionQuestion(n, question);
 	if (isFigureQuestion(question)) return answerFigureQuestion(n, question);
+	if (isCurveQuestion(question)) return answerCurveQuestion(n, question);
 	switch (question.kind) {
 		case 'even':
 			return n % 2 === 0;
@@ -97,6 +106,7 @@ export function answerQuestion(n: number, question: Question): boolean {
 export function questionText(question: Question): string {
 	if (isFractionQuestion(question)) return fractionQuestionText(question);
 	if (isFigureQuestion(question)) return figureQuestionText(question);
+	if (isCurveQuestion(question)) return curveQuestionText(question);
 	switch (question.kind) {
 		case 'even':
 			return 'Ton nombre est-il pair ?';
@@ -115,6 +125,7 @@ export function questionText(question: Question): string {
 export function questionFact(n: number, question: Question): string {
 	if (isFractionQuestion(question)) return fractionQuestionFact(n, question);
 	if (isFigureQuestion(question)) return figureQuestionFact(n, question);
+	if (isCurveQuestion(question)) return curveQuestionFact(n, question);
 	const yes = answerQuestion(n, question);
 	const is = yes ? 'est' : 'n’est pas';
 	switch (question.kind) {
@@ -135,6 +146,7 @@ export function questionFact(n: number, question: Question): string {
 export function questionKey(question: Question): string {
 	if (isFractionQuestion(question)) return fractionQuestionKey(question);
 	if (isFigureQuestion(question)) return figureQuestionKey(question);
+	if (isCurveQuestion(question)) return curveQuestionKey(question);
 	switch (question.kind) {
 		case 'even':
 			return 'even';

@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, phase 0 du lot 7 (courbes) proposée._
+_Mis à jour le 2026-12-20, lot 7a (logique des courbes) en cours de PR._
 
 - **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`.
-- **Prochaine action** : réponses de David à C1–C5 (section « Lot 7 — phase 0 »), puis worktree `ubumaths-wt-qui-est-ce-courbes` et lot 7a.
-- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; questions C1 à C5 du lot 7 (courbes) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
+- **Prochaine action** : PR du lot 7a (`feat/qui-est-ce-courbes-logique`), puis 7b (solo : dessin de la courbe, `PACK_IDS`, `PACK_BONUS`).
+- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; fonction constante au catalogue (croissante et décroissante au sens large) ? correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4355).
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-courbes`, `feat/qui-est-ce-courbes-logique`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -516,3 +516,10 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
 
 - **D48 — Pas de question à nombre choisi** (C4) au lot 7.
 - **D49 — Hors du lot 7** (C5) : paire/impaire, exp, sin, cos, ln, asymptotes, nombre dérivé.
+
+## Lot 7a — la logique des courbes (2026-12-20)
+
+- **`curves.ts`** : une fonction = sa famille et ses coefficients (affine, carré, inverse, racine, cube, valeur absolue ; `a(x − h)² + k`…). Propriétés calculées **exactement** depuis les coefficients ; 48 courbes, **32 profils** ; 11 questions (D47) ; formule écrite à la française (« 0,5x² − 2 », « −|x − 2| − 1 », moins typographique) ; corrections avec un **exemple chiffré** (« f n’est pas positive : f(0) = −4 », « f(−1) = 1 et f(1) = 3 », pour 1/x « −1 < 1 et f(−1) < f(1) »).
+- **Contrôle du catalogue** : le test retrace chaque courbe point par point (8 001 points) et compare au calcul exact ; zéros et f(0) sur les demi-unités, sommet dans la fenêtre, f(0) entre −4 et 4.
+- **Pas de fonction constante** (test) : croissante et décroissante au sens large, la question est pour David avant d'en ajouter une.
+- `questions.ts` sait répondre aux questions des courbes ; le pack n'est pas encore dans `PACK_IDS` (7b).
