@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/api/account/**'
   - 'src/routes/api/consent/**'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Conformité au droit — UbuMaths
+# La conformité au droit
 
 Dossier central de la **conformité réglementaire** d'UbuMaths (RGPD, ePrivacy/cookies, LCEN, DSA).
 Il rassemble la documentation existante **et** confronte l'audit RGPD historique au **code actuel**.

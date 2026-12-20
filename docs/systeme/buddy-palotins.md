@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - 'src/lib/components/buddy/**'
   - src/lib/config/buddy-messages.ts
@@ -16,7 +17,7 @@ couvre:
 verifie: 2026-12-15
 ---
 
-# Buddy System — Les Palotins
+# Les Palotins, compagnons des élèves
 
 > Le compagnon virtuel des eleves : ce que fait le code. Revérifiée en entier le 2026-12-08 (`verifie:`). Les parties de la specification d'origine qui n'ont jamais ete construites sont listees en fin de document (« Specifie, jamais construit »).
 

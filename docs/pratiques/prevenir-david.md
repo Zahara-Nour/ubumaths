@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/prevenir/**'
 verifie: 2026-12-08
 ---
 
-# Prévenir David : `pnpm prevenir`
+# Comment Claude prévient David
 
 David travaille presque toujours à distance. Une session qui s'arrête pour l'attendre lui envoie
 une notification sur l'iPhone ; sinon il ne le sait qu'en revenant voir.

@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-20, premier relevé sur nos mesures._
 
 - **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
-- **Phase 0 `NAV`** (temps des changements de page, section suivante) : à valider par David (Q1 à Q4)
+- **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod au prochain `deploy:prod` (suite : journal `web-vitals-nav-progress.md`)
 - **Prochaine action** : choisir avec David les pages à traiter dans #4362 : `/cours/[token]` (262 mesures, FCP 3,1 s), `/automaths/test` (134, LCP 4,1 s), `/grand-prix/[id]` (LCP 6,0 s), `/dashboard` (LCP 4,8 s), fiche du prof `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register` (~400-500 ms)
 - **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
 - **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session
@@ -13,7 +13,9 @@ _Mis à jour le 2026-12-20, premier relevé sur nos mesures._
 - **Pièges en cours** : pour lire la table en PR 3 : l'accueil est `/(public)`, pas `/` ; lire sans ordre d'arrivée ; TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ; pages d'admin et `/dev` absentes ; page de moins de 10 mesures = « peu fiable » ; le serveur ne peut insérer que `route`, `metric`, `value`, `device_type` ; le projet Vercel s'appelle `chiphre` (`.vercel/project.json` garde l'ancien nom)
 - **Worktree / branche** : aucun (le reste se fait depuis `main`)
 
-## Temps des changements de page (`NAV`) : phase 0 (2026-12-20, à valider)
+## Temps des changements de page (`NAV`) : phase 0 (2026-12-20, validée)
+
+**Validé par David le 2026-12-20** (« je te suis », en réponse à « Valides-tu Q2 (b), Q3 1 s / 3 s et Q4 (a) ? ») : Q2 (b), **une seule mesure `NAV` par visite, tirée au hasard** parmi les changements de page de la visite (pas de parcours reconstituable, cf. registre : « ni identifiant de visite ») ; Q1 sans objet ; Q3 bon ≤ 1 s, mauvais > 3 s ; Q4 (a), fin = page montée avec ses données du serveur. Chantier : worktree `web-vitals-nav`, journal `docs/wip/web-vitals-nav-progress.md`.
 
 **Constat** (vérifié dans `web-vitals-mesures.ts` et `+layout.svelte`) : LCP, FCP et TTFB ne
 mesurent que la page d'arrivée d'une visite ; une page ouverte par un clic dans le site n'est

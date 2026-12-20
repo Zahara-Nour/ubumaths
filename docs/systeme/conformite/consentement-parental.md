@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/lib/utils/consent.ts
   - src/lib/stores/consent.svelte.ts
@@ -15,7 +16,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Parental Consent System - Progress Document
+# L'accord des parents
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`) contre le code et les migrations. Les phases
 > ci-dessous gardent le plan de janvier 2026 ; chaque ligne y dit l'état actuel.

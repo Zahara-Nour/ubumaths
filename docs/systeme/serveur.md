@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/hooks.server.ts
   - 'src/lib/server/{serviceRoleClient,rateLimiter,csp,csrfHandle,sanitization,validateRedirectUrl,env,supabase,confirmAction,anonymous-supabase,slowRequestGate,rate-limit-subject}.ts'
@@ -14,7 +15,7 @@ couvre:
 verifie: 2026-12-09
 ---
 
-# Le serveur : conventions et index de `src/lib/server/`
+# Le serveur
 
 > Ce que fait le code serveur (endpoints `+server.ts`, actions de formulaire, `src/lib/server/`) et où le trouver.
 > Les sujets déjà documentés ne sont **pas** recopiés ici, seulement cités : [auth.md](auth.md) (identité, rôles, élévation, service role), [base-de-donnees.md](base-de-donnees.md) (modèle d'accès RLS), [rls-echecs-silencieux.md](../pratiques/rls-echecs-silencieux.md), [qualite.md](../pratiques/qualite.md) (Zod), [observabilite-erreurs-prod.md](../pratiques/observabilite-erreurs-prod.md).

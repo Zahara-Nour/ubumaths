@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - scripts/gros-process.sh
   - scripts/with-db-lock.sh
@@ -7,7 +8,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Scripts pnpm — référence
+# Les commandes du projet
 
 Les commandes `pnpm <script>` de `package.json`, par usage. Revérifiée en entier le 2026-12-08 (`verifie:`).
 

@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/corrections/**'
 verifie: 2026-12-08
 ---
 
-# Rédiger une correction (mode A) — style maison et couleurs
+# Rédiger la correction d'un modèle de question
 
 Comment s'écrit la correction d'un modèle de question : style maison, trois couleurs, et l'outil
 `scripts/corrections/` qui en rédige en série.

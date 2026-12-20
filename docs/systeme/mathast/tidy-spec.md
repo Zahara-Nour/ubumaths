@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/tidy/**'
 verifie: 2026-12-08
@@ -14,7 +15,7 @@ une unité scolaire adaptée (`12 000 m` → `12 km`). Cette mise au propre sert
 à **juger** une réponse d'élève. Décisions de David du 2026-09-20 et du 2026-10-22 dans les détails techniques. Vue
 d'ensemble : [mathAST](README.md).
 
-# `tidy()` — la mise au propre sans développement
+# Mettre une expression au propre sans développer
 
 `tidy(node, options?)` (`src/lib/mathAST/tidy/`) met une expression au propre :
 AST en entrée, AST en sortie. `normalize` reste le seul juge de

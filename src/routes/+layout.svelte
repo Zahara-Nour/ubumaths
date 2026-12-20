@@ -50,7 +50,11 @@
 	import { initializeTemplates } from '#lib/stores/vipCardTemplates.svelte.ts';
 	import { page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { noteWebVitalsRoute } from '#lib/utils/errorMonitoring.ts';
+	import {
+		noteNavigationEnd,
+		noteNavigationStart,
+		noteWebVitalsRoute
+	} from '#lib/utils/errorMonitoring.ts';
 	import { shouldReloadOnNavigate } from '#lib/utils/app-version.ts';
 	import { showsInfoButton } from '#lib/utils/footer.ts';
 	import InfoPanel from '#lib/components/InfoPanel.svelte';
@@ -90,9 +94,16 @@
 	});
 
 	// Mesures de performance : la page affichée, par son identifiant de route (jamais son
-	// adresse réelle), à l'arrivée et à chaque navigation interne
-	afterNavigate(({ to }) => {
+	// adresse réelle), à l'arrivée et à chaque navigation interne ; et la fin du
+	// chronomètre d'un changement de page
+	afterNavigate(({ from, to }) => {
 		noteWebVitalsRoute(to?.route.id ?? null);
+		noteNavigationEnd(to?.route.id ?? null, from?.url.pathname ?? null, to?.url.pathname ?? null);
+	});
+
+	// Temps des changements de page (`NAV`) : le chronomètre part au début de chacun
+	beforeNavigate(({ from, to, willUnload }) => {
+		noteNavigationStart(from?.url.pathname ?? null, to?.url.pathname ?? null, willUnload);
 	});
 
 	// Check if we're in a dashboard route

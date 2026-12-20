@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/grapheur/**'
   - 'src/lib/components/grapheur/**'

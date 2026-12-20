@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/routes/api/admin/{add-to-class,annuaire,anti-fraud,class-composition-source,class-students,compose-class,elevate,exercises,health-stats,remove-from-class,schools,search-users,users,vip-cards}/**'
   - 'src/routes/api/{classes,students}/**'
@@ -29,7 +30,7 @@ couvre:
 verifie: 2026-12-11
 ---
 
-# Comptes, classes et écoles (admin et prof)
+# Comptes, classes et écoles
 
 > Ce que fait le code qui gère les comptes, les écoles, les classes et leurs élèves : écrans
 > d'administration, écrans du professeur, et les quelques routes que l'élève appelle pour son propre

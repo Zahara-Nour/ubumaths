@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/retours/**'
   - 'src/lib/dev/**'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Bouton « Signaler » : envoyer un retour depuis la page (serveur de dev)
+# Signaler un défaut depuis la page
 
 > Quand David teste sur l'iPhone ou le MacBook et dit « regarde mon retour » : **`pnpm retours`**
 > dans le worktree du serveur qu'il regardait. Le retour dit la page, l'écran, le compte et les

@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/shared/python/{config,index}.ts'
   - 'src/lib/shared/python/{worker,validation,validation-core,debug}/**'
@@ -14,7 +15,7 @@ vérifie les réponses des exercices, et enregistre l'exécution pour le mode De
 à la page. Rien à faire pour David : c'est le mode d'emploi pour qui modifie ce
 moteur. Vue d'ensemble : [Python](README.md).
 
-# Python Ecosystem — Web Worker
+# Python : le moteur qui exécute le code
 
 Revérifiée en entier le 2026-12-08 (`verifie:`).
 

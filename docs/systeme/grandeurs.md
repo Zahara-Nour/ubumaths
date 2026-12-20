@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - src/lib/mathAST/cli/quantities.ts
   - src/lib/mathAST/units/plural.ts

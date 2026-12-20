@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - scripts/create-questions.ts
   - scripts/questions/page-a-cocher.ts
@@ -25,7 +26,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Couvrir un niveau en modèles de questions — démarche, choix et pièges
+# Couvrir un niveau en modèles de questions
 
 > Rédigé le 2026-10-26 ; revérifiée en entier le 2026-12-08 (`verifie:`). Écrit après le chantier « questions » du CP (journal
 > [questions-progress.md](../wip/questions-progress.md)) : 84 points, 9 lots (A1-A6, H, B1-B3,

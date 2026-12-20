@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - scripts/check-incremental.sh
 verifie: 2026-12-08
 ---
 
-# `svelte-check` warnings — état et dette technique
+# Les avertissements de Svelte
 
 Ce document recense l'usage de `svelte-ignore` dans le code source et catégorise ce qui est **légitime** (pattern Svelte recommandé) vs ce qui est **dette technique à rembourser**.
 

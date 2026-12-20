@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/competences/**'
   - 'src/lib/server/competences/**'
@@ -7,7 +8,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Export des compétences vers l'ENT
+# L'export des compétences vers l'ENT
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`), sauf les marches à suivre côté Pronote / EcoleDirecte /
 > Sacoche : elles décrivent des logiciels tiers, relevées en juin 2026, non vérifiables dans ce

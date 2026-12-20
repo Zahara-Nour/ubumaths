@@ -1,4 +1,5 @@
 ---
+rubrique: site-public
 couvre:
   - 'src/lib/calculatrices/**'
   - 'src/lib/components/calculatrices/**'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Guides calculatrices
+# Les guides calculatrices
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Le chantier (décisions, sources, simulateur) est dans
 > [guides-calculatrices-progress.md](../wip/guides-calculatrices-progress.md) — cette doc ne le

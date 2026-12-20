@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - 'src/lib/mathoux/**'
   - 'src/lib/server/mathoux/**'
@@ -10,7 +11,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Mathoux — la Chatterie de Faustroll
+# Les Mathoux
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Spécification validée par David :
 > [mathoux-conception.md § 9](../wip/mathoux-conception.md).

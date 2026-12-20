@@ -1,8 +1,9 @@
 ---
+rubrique: claude
 verifie: 2026-12-08
 ---
 
-# CLAUDE.md — le pourquoi des règles
+# Le pourquoi des règles de Claude
 
 > [CLAUDE.md](../../CLAUDE.md) ne garde que les règles : il est rechargé à chaque session et par chaque agent (~12 k tokens avant l'allègement du 2026-10-19). Ici : les mesures, les incidents et les raisons qui les justifient, repris tels quels de l'ancienne version. Ils ne s'appliquent pas moins ; ils se lisent quand on doute d'une règle ou qu'on veut la changer.
 

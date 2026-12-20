@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/routes/(protected)/messages/**'
   - 'src/routes/api/{messages,moderation,notifications,warnings}/**'
@@ -23,7 +24,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Messagerie, modération, notifications, avertissements, amitiés
+# Messagerie, modération et amitiés
 
 > Décrit ce qui relie les personnes entre elles hors du chat : messages privés élève ↔ prof,
 > modération du chat (signalements, restrictions, suppression), notifications, avertissements

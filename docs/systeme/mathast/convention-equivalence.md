@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/math/**'
   - 'src/lib/mathAST/equivalence*.ts'
@@ -21,7 +22,7 @@ une inégalité écrite de droite à gauche, deux écritures d'une même racine,
 l'énoncé (« x > 0 »). La bonne **écriture** de la réponse est jugée à part. Vue d'ensemble du
 moteur : [mathAST](README.md).
 
-# Ce que `areEquivalent` veut dire
+# Quand deux expressions sont-elles égales ?
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 >

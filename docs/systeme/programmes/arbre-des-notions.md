@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'supabase/migrations/*_arbre_des_notions.sql'
   - 'supabase/migrations/*_seed_classification_nodes.sql'

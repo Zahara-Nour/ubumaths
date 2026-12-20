@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/nuit/**'
 verifie: 2026-12-08
 ---
 
-# La tâche de nuit : `pnpm nuit`
+# La tâche de nuit
 
 > **Une seule** tâche de nuit sur le Mac mini (décision de David du 2026-11-24). Elle rejoue ce
 > que personne ne rejoue le jour : les preuves des écarts, les vérifications à l'écran sur les six

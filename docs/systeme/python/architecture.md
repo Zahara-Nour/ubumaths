@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - src/lib/shared/python/types.ts
   - src/lib/utils/locked-zones.ts
@@ -17,7 +18,7 @@ vérifiés un à un. On y trouve aussi le partage par lien, l'autocomplétion, l
 verrouillées des exercices « à trous » et les Notebooks. Rien à faire pour David : c'est la carte
 pour qui modifie ce code. Vue d'ensemble : [Python](README.md).
 
-# Python Ecosystem - Architecture
+# Python : comment c'est bâti
 
 _Revérifiée en entier le 2026-12-08 (`verifie:`)._
 

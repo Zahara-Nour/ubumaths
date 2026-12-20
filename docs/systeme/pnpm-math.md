@@ -1,10 +1,11 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/math-terminal/**'
 verifie: 2026-12-08
 ---
 
-# `pnpm math` — le terminal (`src/lib/math-terminal/`)
+# L'Atelier dans le terminal
 
 > Chantier `registre-reference`, étape B (2026-12-02), branché sur la conduite de l'Atelier à
 > l'étape D (PR D1 pour les lignes, PR D2 pour les commandes, 2026-12-05). Décisions :

@@ -285,6 +285,7 @@ describe('mesures de performance chez nous', () => {
 			['indicateur inconnu', PAGE, 'FID', 100, 'mobile'],
 			['valeur négative', PAGE, 'LCP', -1, 'mobile'],
 			['valeur au-delà de dix minutes', PAGE, 'LCP', 600001, 'mobile'],
+			['changement de page au-delà de dix minutes', PAGE, 'NAV', 600001, 'mobile'],
 			['décalage de mise en page absurde', PAGE, 'CLS', 101, 'mobile'],
 			['valeur qui n’est pas un nombre', PAGE, 'LCP', 'NaN', 'mobile'],
 			['valeur infinie', PAGE, 'LCP', 'Infinity', 'mobile'],
@@ -309,6 +310,8 @@ describe('mesures de performance chez nous', () => {
 
 		it.each([
 			['dix minutes pile', PAGE, 'INP', 600000],
+			['changement de page (NAV)', PAGE, 'NAV', 1200],
+			['changement de page de dix minutes pile', PAGE, 'NAV', 600000],
 			['décalage de mise en page de 100 pile', PAGE, 'CLS', 100],
 			['page de 200 caractères pile', `/${'a'.repeat(199)}`, 'LCP', 100],
 			['l’accueil', '/', 'LCP', 100],

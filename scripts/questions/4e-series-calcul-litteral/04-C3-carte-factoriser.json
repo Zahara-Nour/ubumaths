@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "4-070"
+	},
+	"title": "Cours : factoriser avec un facteur commun (carte)",
+	"description": "Carte de cours : factoriser = somme → produit, ka + kb = k(a + b), le plus grand facteur commun, le 1 qui reste, vérifier en développant",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire **factoriser** une expression ? Comment factorise-t-on $ka + kb$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Factoriser**, c'est transformer une **somme** (ou une différence) en **produit**.",
+					"$ka + kb = k(a + b)$ et $ka - kb = k(a - b)$ : on repère le **facteur commun** $k$.",
+					"Factoriser **le plus possible** : on met en facteur le plus grand facteur commun. $12x + 18 = 6(2x + 3)$, et non $2(6x + 9)$.",
+					"Un terme égal au facteur commun laisse $1$ dans la parenthèse : $5x + 5 = 5(x + 1)$.",
+					"On vérifie en développant le résultat : on doit retrouver l'expression de départ."
+				]
+			},
+			"hint": "Quel facteur trouve-t-on dans les deux termes de $5x + 15$ ?"
+		}
+	],
+	"testSpecs": []
+}

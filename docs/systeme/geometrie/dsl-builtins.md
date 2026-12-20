@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/geometry-core/dsl/builtins*.ts'
   - scripts/lint-angle-builtins.ts
@@ -14,7 +15,7 @@ dessine. C'est la référence de qui écrit une figure, prof ou Claude ; pour ap
 l'exemple, la page « Aide à l'écriture », rubrique géométrie, est plus commode. Vue d'ensemble :
 [Géométrie](README.md).
 
-# DSL de géométrie — référence des builtins
+# Le langage des figures : tous les mots
 
 Référence de ce qu'on peut écrire dans un script de figure (éditeur `GeometryCanvas`, bloc
 ubumark ` ```figure `, constructions animées). Vue d'ensemble du système : [README.md](README.md).

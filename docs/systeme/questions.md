@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/questions/**'
   - 'src/lib/exercises/**'
@@ -40,7 +41,7 @@ couvre:
 verifie: 2026-12-13
 ---
 
-# Questions, exercices de fiche, validation des réponses
+# Les modèles de questions et la correction des réponses
 
 > Première doc de référence du module ; le savoir était éparpillé dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).

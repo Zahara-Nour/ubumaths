@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/server/{tutor,rag}/**'
   - 'src/lib/config/tutor-*.ts'
@@ -13,7 +14,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Le tuteur IA (Père Ubu) et sa recherche documentaire (RAG)
+# Le tuteur IA (Père Ubu)
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Sujets déjà documentés, cités et non recopiés : [auth.md](auth.md) (`requireAuth`, rôles),

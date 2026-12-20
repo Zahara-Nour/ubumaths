@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/voir/**'
 verifie: 2026-12-08
 ---
 
-# `pnpm voir` : regarder une page sans écran
+# Comment Claude regarde une page
 
 > Quand il faut **voir** une page du serveur de dev (rendu sur téléphone, erreurs de console) et
 > que David n'est pas devant le Mac mini : `pnpm voir <page>`, lire l'image, la lui envoyer.

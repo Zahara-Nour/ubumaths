@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/evaluations/**'
 verifie: 2026-12-08
 ---
 
-# Créer une évaluation — un dossier, trois commandes
+# Créer une évaluation sur papier
 
 > Rédigé le 2026-12-07, avec l'évaluation de probabilités conditionnelles de 1re spé
 > (`data/evaluations/probabilites-1spe/`). Les fiches d'exercices suivent leur propre démarche :

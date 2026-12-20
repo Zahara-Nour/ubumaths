@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/api/{errors,bug-reports,search,openapi.json,web-vitals}/**'
   - 'src/routes/(protected)/dashboard/admin/{errors,bug-reports,docs,debug,integrite-donnees}/**'
@@ -21,7 +22,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Surveillance des erreurs, signalements, santé et outils admin
+# La surveillance des erreurs et des signalements
 
 > Ce que fait le code qui **remonte les erreurs** (navigateur et serveur) vers la table
 > `error_logs`, qui **détecte les gels** de l'interface, qui recueille les **signalements**
@@ -252,6 +253,18 @@ _Vérifié le 2026-12-08._
     lire le relevé : un FCP ou un LCP arrivé après l'envoi est perdu ; le CLS est celui
     de toute la visite, rattaché à la page affichée au moment de l'envoi, pas à celle où le
     décalage a eu lieu ; une arrivée sur une page sans route (404) n'envoie pas son chargement.
+  - **Changements de page (`NAV`, indicateur à nous, chantier `web-vitals-nav`, 2026-12-20)** :
+    TTFB, FCP et LCP ne voient que la page d'arrivée. Le layout racine chronomètre chaque
+    changement de page dans le site : `beforeNavigate` → `noteNavigationStart`, `afterNavigate`
+    → `noteNavigationEnd`, puis le rendu suivant (une frame) ; durée rattachée à la page
+    affichée. Rien si la page est quittée (`willUnload`) ou si seule l'adresse change, pas le
+    chemin (`?onglet=…`, `#ancre`) ; une redirection compte (l'élève attend la page finale) ;
+    deux clics rapides : le dernier. Ce que la page charge ensuite elle-même n'est pas compté.
+    **Une seule mesure `NAV` par visite, tirée au hasard** (le i-ième changement remplace le
+    tiré avec une chance sur i, `recordNavigation`) : plusieurs, écrites ensemble, laisseraient
+    lire le parcours d'une visite. Le serveur ne garde qu'une mesure par indicateur et par
+    envoi (`keepValidSamples`). Un départ ignoré efface le chronomètre (`clear`). Les chemins ne servent qu'à la comparaison et ne partent
+    jamais.
   - **Page = identifiant de route SvelteKit** (`/(public)/cours/[token]`), noté par le layout
     racine (`afterNavigate` → `noteWebVitalsRoute`). Jamais `url.pathname` : l'adresse réelle
     peut porter un jeton.

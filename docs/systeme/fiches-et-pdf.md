@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/worksheets/**'
   - 'src/lib/typst/**'
@@ -25,7 +26,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Fiches d'exercices et production PDF
+# Les fiches d'exercices et leurs PDF
 
 > Première doc de référence du module ; le savoir était dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités pour le **pourquoi**, jamais pour le code).

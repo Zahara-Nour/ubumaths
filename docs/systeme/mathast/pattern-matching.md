@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/pattern/**'
   - src/lib/mathAST/parser/custom/pattern-parser.ts
@@ -12,7 +13,7 @@ nombre fois x, plus un nombre ») et de la chercher dans une expression. Il sert
 de calcul (`x + 0` → `x`) et à vérifier qu'une réponse a la forme demandée. La page est le mode
 d'emploi pour qui écrit du code dans le moteur. Vue d'ensemble : [mathAST](README.md).
 
-# Module `pattern` — motifs, règles, vérification de forme
+# Reconnaître la forme d'une expression
 
 > Source : `src/lib/mathAST/pattern/` (tests : `pattern/__tests__/`, `pattern/rule-sets/__tests__/`).
 > Parseurs de chaînes : `src/lib/mathAST/parser/custom/pattern-parser.ts`, `constraint-parser.ts`,

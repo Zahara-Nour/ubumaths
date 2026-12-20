@@ -1,8 +1,9 @@
 ---
+rubrique: claude
 verifie: 2026-12-08
 ---
 
-# Les échecs silencieux de la RLS
+# Les refus silencieux de la base
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

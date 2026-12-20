@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/shared/blockly/**'
   - 'src/lib/components/blockly/**'
@@ -13,7 +14,7 @@ couvre:
 verifie: 2026-12-13
 ---
 
-# Blockly — programmation par blocs
+# Programmer avec des blocs (Blockly)
 
 > Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
 > `blockly-playground`, `blockly-suites`, journaux archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).

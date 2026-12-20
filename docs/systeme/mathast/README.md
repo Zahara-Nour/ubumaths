@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/**'
 verifie: 2026-12-08
@@ -95,7 +96,7 @@ l'**Atelier** suffit.
   façon (certaines rendent une valeur vide, d'autres une erreur) : une règle commune reste à
   écrire.
 
-# mathAST — le moteur de calcul symbolique
+# Le moteur de maths (mathAST)
 
 > Code : `src/lib/mathAST/` · Agent spécialisé : `mathast-expert` (`.claude/agents/mathast-expert.md`).
 > Cette page remplace la vue d'ensemble de juin 2026 et le `README.md` de `src/lib/mathAST/`

@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/reciprocal/**'
 verifie: 2026-12-08
@@ -13,7 +14,7 @@ nombres qui ont la même image et propose un intervalle où elle l'est. Quand il
 il le dit, sans inventer. Vue d'ensemble : [mathAST](README.md) ; la commande :
 [Atelier](../atelier.md).
 
-# La réciproque calculée (`reciprocal/`)
+# La réciproque calculée
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 >

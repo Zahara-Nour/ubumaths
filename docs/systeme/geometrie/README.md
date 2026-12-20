@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/geometry-core/**'
   - 'src/lib/constructions-v2/**'
@@ -103,7 +104,7 @@ langage.
   plus de 7 000) : difficiles à relire et à modifier.
 - **Aucun écart ouvert** au registre pour la géométrie au 2026-12-20.
 
-# Géométrie : `geometry-core` et `constructions-v2`
+# Le moteur de géométrie
 
 Vue d'ensemble du moteur de géométrie de Chiphre. Référence du langage :
 [dsl-builtins.md](dsl-builtins.md). Règles courtes pour un agent qui code dans le module :

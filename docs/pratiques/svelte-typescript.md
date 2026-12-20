@@ -1,11 +1,12 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/utils/enhance-stay-on-page.ts
   - src/lib/utils/enhance.ts
 verifie: 2026-12-08
 ---
 
-# Best Practices
+# Écrire le code des pages
 
 Référence synthétique pour Claude : **Svelte 5 runes**, **TypeScript**, **SvelteKit patterns**, **organisation du code**. Règles non négociables dans [CLAUDE.md](../../CLAUDE.md). Tests/Zod : [quality-standards.md](qualite.md).
 

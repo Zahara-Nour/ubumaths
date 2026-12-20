@@ -1,4 +1,5 @@
 ---
+rubrique: eleves
 couvre:
   - 'src/lib/server/stats/**'
   - src/lib/server/validation/teacher-analytics.ts
@@ -11,7 +12,7 @@ couvre:
 verifie: 2026-12-19
 ---
 
-# Analytique prof — la page « analytics » d'une classe
+# Où en sont les élèves d'une classe
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
 > [teacher-analytics-progress.md](../archive/wip/teacher-analytics-progress.md) (archivé, ne décrit

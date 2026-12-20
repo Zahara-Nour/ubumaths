@@ -1,4 +1,5 @@
 ---
+rubrique: contenus
 couvre:
   - 'src/lib/components/exercises/**'
   - 'src/lib/server/{exercises,exercise-search,exercise-assignments,exercise-import-export,exercise-share-tokens,resource-tags,exercise-versions-access}.ts'
@@ -19,7 +20,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Exercices : éditeur, partage, affectation, maîtrise
+# Les exercices rédigés par le prof
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/cli/core/calculation-context.ts'
   - 'src/lib/mathAST/cli/core/assignment-refusal.ts'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Le contexte de calcul : le registre ne retient rien
+# Le registre des commandes de calcul
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Chantier `registre-reference`, étape C (PR C1 à C10, close le 2026-12-05 avec la PR C9b).

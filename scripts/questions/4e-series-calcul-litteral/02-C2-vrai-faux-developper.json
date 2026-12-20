@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "4-022"
+	},
+	"title": "Cours : vrai ou faux sur le développement",
+	"description": "Vrai ou faux : second terme oublié, développer = produit → somme, signe d'un produit de deux négatifs, x × x = x²",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{k}}(x + {{a}}) = {{k}}x + {{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie ${{k}}$ par **chaque** terme de la parenthèse : ${{k}}(x + {{a}}) = {{k}}x + {{eval:k*a}}$.",
+					"Le second terme, ${{a}}$, doit lui aussi être multiplié par ${{k}}$."
+				]
+			},
+			"hint": "Le nombre ${{a}}$ est-il multiplié par ${{k}}$ ?"
+		},
+		{
+			"statement": "Développer un produit, c'est l'écrire sous la forme d'une somme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Développer transforme un produit, comme $3(x + 2)$, en une somme, comme $3x + 6$.",
+					"L'opération inverse, d'une somme vers un produit, s'appelle **factoriser**."
+				]
+			},
+			"hint": "Que devient $3(x + 2)$ quand on le développe ?"
+		},
+		{
+			"statement": "$-{{k}}(x - {{a}}) = -{{k}}x - {{eval:k*a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le second produit est $(-{{k}}) \\times (-{{a}}) = +{{eval:k*a}}$ : un produit de deux nombres négatifs est positif.",
+					"Donc $-{{k}}(x - {{a}}) = -{{k}}x + {{eval:k*a}}$."
+				]
+			},
+			"hint": "Quel est le signe de $(-{{k}}) \\times (-{{a}})$ ?"
+		},
+		{
+			"statement": "$x(x + {{a}}) = x^2 + {{a}}x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x \\times x = x^2$ et $x \\times {{a}} = {{a}}x$.",
+					"Donc $x(x + {{a}}) = x^2 + {{a}}x$."
+				]
+			},
+			"hint": "Combien vaut $x \\times x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

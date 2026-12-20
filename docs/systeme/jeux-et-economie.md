@@ -1,4 +1,5 @@
 ---
+rubrique: jeux
 couvre:
   - 'src/lib/games/**'
   - 'src/lib/server/achievements/**'
@@ -43,7 +44,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Jeux et économie (gidouilles, cartes VIP, marché, classements)
+# Les gidouilles, les cartes et les classements
 
 > Remplace `vips/economy.md` (mars 2026), qui décrivait l'économie sans le code des jeux et citait
 > huit migrations antérieures au baseline `20260616220000`. Les catalogues de prix, les estimations

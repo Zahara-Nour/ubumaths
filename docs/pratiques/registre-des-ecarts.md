@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/ecarts/**'
   - 'scripts/lots/**'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Registre des écarts : `pnpm ecarts`
+# Le registre des défauts connus
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 

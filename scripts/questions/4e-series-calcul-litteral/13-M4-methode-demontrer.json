@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "4-023"
+	},
+	"title": "Méthode : écrire ce qu'on veut démontrer",
+	"description": "Choisir sans calculer : écrire un multiple de k, deux impairs quelconques, comparer deux programmes en fonction de x",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour prouver qu'un nombre $N$ est un multiple de ${{k}}$, on cherche à l'écrire…\n\n```choix\n- ${{k}} \\times (\\text{un entier})$\n- ${{k}} + (\\text{un entier})$\n- avec $n = {{k}}$\n- $N \\div {{k}}$ pour une valeur de $n$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un multiple de ${{k}}$ est un nombre de la forme ${{k}} \\times (\\text{un entier})$ : on transforme $N$ jusqu'à faire apparaître ce produit.",
+					"Une somme ne suffit pas, et un calcul pour une seule valeur n'est qu'un exemple."
+				]
+			},
+			"hint": "Qu'est-ce qu'un multiple de ${{k}}$ ?"
+		},
+		{
+			"statement": "Pour prouver que la somme de deux nombres impairs est paire, on écrit ces deux nombres…\n\n```choix\n- $2n + 1$ et $2m + 1$, avec $n$ et $m$ entiers\n- $3$ et $5$\n- $n$ et $n + 1$\n- $2n$ et $2m$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres impairs **quelconques** s'écrivent $2n + 1$ et $2m + 1$, avec deux lettres : ils ne sont pas forcément consécutifs.",
+					"$3$ et $5$ ne sont qu'un exemple ; $n$ et $n + 1$ sont consécutifs ; $2n$ et $2m$ sont pairs."
+				]
+			},
+			"hint": "Comment écrit-on un nombre impair quelconque ?"
+		},
+		{
+			"statement": "Pour prouver que deux programmes de calcul donnent toujours le même résultat, on…\n\n```choix\n- écrit chacun en fonction de $x$ et on compare les expressions réduites\n- les essaie avec $1$, $2$ et $3$\n- compare leurs nombres d'étapes\n- les essaie avec $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On appelle $x$ le nombre choisi, on écrit le résultat de chaque programme en fonction de $x$ et on réduit : si les deux expressions sont égales, les programmes donnent toujours le même résultat.",
+					"Des essais ne sont que des exemples ; le nombre d'étapes ne dit rien du résultat."
+				]
+			},
+			"hint": "Comment parler de « n'importe quel nombre de départ » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "k × entier",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n = k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une valeur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2n + 1 et 2m + 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exemple",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : consécutifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pairs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Expressions réduites",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : essais",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étapes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

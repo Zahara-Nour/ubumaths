@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - 'src/routes/(protected)/dev/+page.svelte'
   - 'src/routes/(protected)/dev/+layout.server.ts'
@@ -86,7 +87,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# Utilitaires, composants isolés et pages de démo
+# Pages de démo et petits outils
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 > Ce fichier **recense** : il dit ce que fait chaque fichier, qui l'appelle, et s'il est mort.

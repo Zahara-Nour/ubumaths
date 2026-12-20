@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/mathAST/structure/**'
   - 'src/lib/components/structure/**'
@@ -21,7 +22,7 @@ dans les détails techniques. Vue d'ensemble du moteur : [mathAST](README.md).
 
 ![La vitrine « Structure d'une expression » : des exemples (priorités, somme algébrique, fractions, équation…), l'expression (√3 + 6a) × 2/7 et sa lecture entière, « le produit de la somme de la racine carrée de 3 et du produit de 6 par a et du quotient de 2 par 7 », mots soulignés vers le dictionnaire](../images/structure-expression-demo.webp)
 
-# Structure d'une expression
+# Lire la structure d'une expression
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 >

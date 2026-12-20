@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/atelier/**'
   - 'src/lib/object-memory/**'
@@ -10,7 +11,7 @@ couvre:
 verifie: 2026-12-08
 ---
 
-# L'atelier (et `/grapheur`)
+# L'Atelier
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
 > [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Revérifiée en entier le 2026-12-08

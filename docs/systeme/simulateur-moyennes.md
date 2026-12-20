@@ -1,4 +1,5 @@
 ---
+rubrique: site-public
 couvre:
   - 'src/lib/averages/**'
   - 'src/lib/components/averages/**'
@@ -6,7 +7,7 @@ couvre:
 verifie: 2026-12-11
 ---
 
-# Simulateur de moyennes (`/moyennes`)
+# Le simulateur de moyennes
 
 > Page publique, sans compte, pour les élèves : comparer les façons de calculer une moyenne et
 > voir l'effet d'une nouvelle note. Phase 0 validée par David le 2026-12-11 (journal du chantier

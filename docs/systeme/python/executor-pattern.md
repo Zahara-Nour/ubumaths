@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/shared/python/execution/**'
 verifie: 2026-12-08
@@ -12,7 +13,7 @@ exécution) et pour les Notebooks (elles restent d'une cellule à l'autre). C'es
 d'ajouter les Notebooks et le mode Debug sans tout recopier (décembre 2025). Rien à faire pour
 David. Vue d'ensemble : [Python](README.md).
 
-# Python Executor Pattern
+# Python : la pièce qui lance le code
 
 Documentation du pattern d'abstraction qui sépare la **gestion du worker Pyodide** des **concerns UI/persistance** dans l'écosystème Python d'UbuMaths.
 

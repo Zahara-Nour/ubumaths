@@ -1,4 +1,5 @@
 ---
+rubrique: sous-le-capot
 couvre:
   - src/hooks.server.ts
   - src/app.d.ts
@@ -51,7 +52,7 @@ couvre:
 verifie: 2026-12-09
 ---
 
-# Authentification, profils et élévation admin
+# Connexion, comptes et droits
 
 > Remplace les 11 fichiers de [`auth/`](../archive/systeme-2026-06/auth/README.md) (juin 2026, archivés, antérieurs au modèle
 > mono-professeur). En cas de désaccord, **cette page et le code font foi**.

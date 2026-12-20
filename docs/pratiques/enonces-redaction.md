@@ -1,10 +1,11 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/questions/review/statement-style.ts
 verifie: 2026-12-15
 ---
 
-# Rédiger l'énoncé d'un modèle de question — au plus court
+# Rédiger l'énoncé d'un modèle de question
 
 Règle de rédaction des énoncés de modèles, décidée par David le 2026-12-15 (chantier
 `corrections-modeles`, décisions R2 et R10). Elle vaut pour **tout modèle neuf**, quelle que soit la skill qui
