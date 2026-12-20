@@ -122,6 +122,13 @@ describe('splitFrontmatter : en-tête YAML', () => {
 		expect(frontmatter.couvre).toEqual(['a.ts', 'b.ts']);
 	});
 
+	it('un chemin écrit deux fois ne compte qu’une (L197)', () => {
+		const { frontmatter } = splitFrontmatter(
+			"---\ncouvre:\n  - 'src/a/**'\n  - src/b.ts\n  - 'src/a/**'\n---\n# T\n"
+		);
+		expect(frontmatter.couvre).toEqual(['src/a/**', 'src/b.ts']);
+	});
+
 	it('sans en-tête : rien, texte intact', () => {
 		const { frontmatter, body } = splitFrontmatter('# Titre\n\n---\n\nsuite\n');
 		expect(frontmatter).toEqual({ couvre: [], verifie: null });

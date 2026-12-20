@@ -1,0 +1,201 @@
+{
+	"id": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+	"title": "Méthode : que calculer avec P(A) et P_A(B) ?",
+	"description": "Choisir la démarche sans calculer : de P(A) et P_A(B), on tire P(A ∩ B) par un produit, pas P(B).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"hint": "Pars de $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et demande-toi ce que tu peux isoler.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On connaît $P(A)$ et $P_A(B)$. Sans faire de calcul : que peut-on obtenir directement, et comment ?\n\n```choix\n- $P(A\\cap B)$, en multipliant $P(A)$ par $P_A(B)$\n- $P(B)$, en multipliant $P(A)$ par $P_A(B)$\n- $P(A\\cap B)$, en divisant $P_A(B)$ par $P(A)$\n- $P_B(A)$, en multipliant $P(A)$ par $P_A(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"De $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"Ce produit ne donne pas $P(B)$ : il ne compte que le chemin qui passe par $A$."
+				]
+			}
+		},
+		{
+			"hint": "Dessine l'arbre : combien de chemins mènent à $B$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On connaît $P(A)$ et $P_A(B)$, et l'on cherche $P(B)$. Que faut-il en penser ?\n\n```choix\n- Il manque une donnée, par exemple $P_{\\overline{A}}(B)$ : $B$ peut aussi se réaliser avec $\\overline{A}$.\n- C'est suffisant : $P(B)=P(A)\\times P_A(B)$.\n- C'est suffisant : $P(B)=P_A(B)$.\n- C'est suffisant : $P(B)=\\dfrac{P_A(B)}{P(A)}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$P(A)\\times P_A(B)=P(A\\cap B)$ : c'est seulement la part de $B$ qui passe par $A$.",
+					"D'après la formule des probabilités totales, $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$ : il faut aussi $P(\\overline{A}\\cap B)$, ou $P_{\\overline{A}}(B)$."
+				]
+			}
+		},
+		{
+			"hint": "« Parmi les clients qui prennent un dessert » donne une probabilité conditionnelle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un restaurant, ${{x}}\\,\\%$ des clients prennent un dessert. Parmi les clients qui prennent un dessert, ${{y}}\\,\\%$ prennent aussi un café.\n\nOn cherche la proportion de clients qui prennent un dessert **et** un café. Quel calcul faut-il faire ?\n\n```choix\n- ${{eval:x/100;d}}\\times{{eval:y/100;d}}$\n- $\\dfrac{ {{eval:y/100;d}} }{ {{eval:x/100;d}} }$\n- ${{eval:x/100;d}}+{{eval:y/100;d}}$\n- Aucun : la réponse est ${{eval:y/100;d}}$.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..45"
+				},
+				{
+					"name": "y",
+					"expression": "50..80"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On note $D$ « dessert » et $C$ « café » : $P(D)={{eval:x/100;d}}$ et, parmi les clients qui prennent un dessert, $P_D(C)={{eval:y/100;d}}$.",
+					"On cherche $P(D\\cap C)=P(D)\\times P_D(C)={{eval:x/100;d}}\\times{{eval:y/100;d}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "30",
+				"y": "60"
+			},
+			"description": "Bonne démarche",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "30",
+				"y": "60"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "30",
+				"y": "60"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "30",
+				"y": "60"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["1_GEN"],
+		"pointsAjoutes": ["1GEN-065"]
+	}
+}

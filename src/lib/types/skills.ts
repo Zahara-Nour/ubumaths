@@ -79,7 +79,8 @@ const MATH_COMPETENCE_LEVEL_LABELS: Record<MathCompetenceLevel, string> = {
 };
 
 const MATH_COMPETENCE_LEVEL_VISUALS: Record<MathCompetenceLevel, string> = {
-	insuffisante: '◯',
+	// Rouge, pas le cercle vide : ◯ reste « pas évalué » (V306)
+	insuffisante: '🔴',
 	fragile: '🟠',
 	satisfaisante: '🟢',
 	tres_bonne: '✨'

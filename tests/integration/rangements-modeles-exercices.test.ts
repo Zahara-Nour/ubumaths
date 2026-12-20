@@ -30,6 +30,7 @@ import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
 import { undoLaterMigrations } from '../helpers/database/later-migrations';
+import { removeSeedDemoTemplate } from '../helpers/database/seed-demo';
 
 // ============================================================================
 // TYPES
@@ -91,6 +92,7 @@ describe('Rangements des modèles et des exercices (migration de données)', () 
 		await pg.query('begin');
 		await undoLaterMigrations(pg);
 		await pg.query(extractRollback(NETTOYAGE));
+		await removeSeedDemoTemplate(pg);
 		// L'état de la prod : les modèles et exercices de la correspondance, plus « debug ».
 		await insertProdCopies(pg, {
 			templateIds: fixture.modeles.map((m) => m.id),
@@ -228,6 +230,7 @@ describe('Rangements : les branches d’échec de la migration', () => {
 		try {
 			await undoLaterMigrations(pg);
 			await pg.query(extractRollback(NETTOYAGE));
+			await removeSeedDemoTemplate(pg);
 			const presents = fixture.modeles.slice(1).map((m) => m.id);
 			await pg.query(
 				`insert into public.question_templates (id, type, grades, level, variations, status, title)

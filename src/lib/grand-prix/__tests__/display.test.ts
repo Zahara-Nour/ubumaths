@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	finalOrder,
 	gapText,
+	photoFinishGap,
 	hardestFirst,
 	laneLetter,
 	laneName,
@@ -56,13 +57,28 @@ describe('Grand Prix : écrans', () => {
 		expect(leaderOf([{ teamIndex: 0, strides: 0, finishLine: 5 }])).toBeNull();
 	});
 
-	it('photo-finish : encolure, longueur, plusieurs longueurs', () => {
+	it('photo-finish par écuries : encolure, longueur, plusieurs longueurs (part de piste)', () => {
 		const first = { teamIndex: 0, strides: 20, finishLine: 20 };
-		expect(gapText(first, { teamIndex: 1, strides: 98, finishLine: 100 })).toBe("d'une encolure");
-		expect(gapText(first, { teamIndex: 1, strides: 93, finishLine: 100 })).toBe("d'une longueur");
-		expect(gapText(first, { teamIndex: 1, strides: 50, finishLine: 100 })).toBe(
-			'de plusieurs longueurs'
-		);
+		const second = (strides: number) => ({ teamIndex: 1, strides, finishLine: 100 });
+		expect(gapText('teams', first, second(98))).toBe("d'une encolure");
+		expect(gapText('teams', first, second(93))).toBe("d'une longueur");
+		expect(gapText('teams', first, second(50))).toBe('de plusieurs longueurs');
+		expect(gapText('teams', first, undefined)).toBe('seul en piste');
+	});
+
+	it('photo-finish en individuelle : compté en foulées, 1 = encolure (V335)', () => {
+		for (const line of [5, 10, 15]) {
+			const first = { teamIndex: 0, strides: line, finishLine: line };
+			const second = (behind: number) => ({
+				teamIndex: 1,
+				strides: line - behind,
+				finishLine: line
+			});
+			expect(gapText('solo', first, second(1))).toBe("d'une encolure");
+			expect(gapText('solo', first, second(2))).toBe("d'une longueur");
+			expect(gapText('solo', first, second(3))).toBe('de plusieurs longueurs');
+			expect(photoFinishGap('solo', first, second(4))).toBe('lengths');
+		}
 		expect(placeLabel(1)).toBe('1re');
 		expect(placeLabel(3)).toBe('3e');
 	});

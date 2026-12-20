@@ -71,11 +71,13 @@
 	/** Annonce aux lecteurs d'écran (zone permanente) */
 	let announcement = $state('');
 
-	const teamLabel = $derived(
+	/** Couloir de l'élève, sans majuscule au premier mot : « écurie A · Sandomir », « couloir A » */
+	const laneInSentence = $derived(
 		rider.format === 'teams'
-			? `Écurie ${laneLetter(rider.teamIndex)} · ${TEAMS[rider.teamIndex]?.name ?? ''}`
-			: `Couloir ${laneLetter(rider.teamIndex)}`
+			? `écurie ${laneLetter(rider.teamIndex)} · ${TEAMS[rider.teamIndex]?.name ?? ''}`
+			: `couloir ${laneLetter(rider.teamIndex)}`
 	);
+	const teamLabel = $derived(laneInSentence.charAt(0).toUpperCase() + laneInSentence.slice(1));
 	const displayed = $derived(rider.question ? toDisplayInstance(rider.question) : null);
 	const summary = $derived(rider.summary);
 
@@ -302,11 +304,11 @@
 			<h1 class="gp-display text-3xl">{rider.raceName}</h1>
 			<p>
 				{#if rider.format === 'teams'}
-					Tu cours pour l'<b>{teamLabel.toLowerCase()}</b>. Chaque bonne réponse la fait avancer
-					d'une foulée.
+					Tu cours pour l'<b>{laneInSentence}</b>. Chaque bonne réponse la fait avancer d'une
+					foulée.
 				{:else}
-					Ton cheval court dans le <b>{teamLabel.toLowerCase()}</b>. Chaque bonne réponse le fait
-					avancer d'une foulée.
+					Ton cheval court dans le <b>{laneInSentence}</b>. Chaque bonne réponse le fait avancer
+					d'une foulée.
 				{/if}
 			</p>
 			<p class="font-bold" aria-live="polite">Attends le départ…</p>
