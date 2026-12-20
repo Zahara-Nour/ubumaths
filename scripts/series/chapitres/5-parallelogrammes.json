@@ -1,0 +1,854 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Reconnaître un quadrilatère : les parallélogrammes",
+		"id": "deb56f6d-79a3-435c-b0ce-ba3adf1fa4af"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6"],
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"series": [
+		{
+			"title": "5e · Côtés et diagonales d'un parallélogramme · Cours",
+			"series_type": "course",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Côtés et diagonales d'un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Définir le parallélogramme",
+					"templateId": "9920615f-cf91-46f6-a2ae-1daf52fd5f90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Côtés opposés et diagonales d'un parallélogramme",
+					"templateId": "95bea43b-c956-47f0-b66b-31c93a79fde6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : le parallélogramme",
+					"templateId": "c71b9765-c673-40cf-9e82-66032932c437",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les côtés et les diagonales d'un parallélogramme",
+					"templateId": "2be8209d-4cb3-4cd3-b508-dc071b5d1e0f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Côtés et diagonales d'un parallélogramme · Méthodes",
+			"series_type": "methods",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Côtés et diagonales d'un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété du parallélogramme pour une longueur",
+					"templateId": "128f48f7-0ac7-4e4c-84ae-de306465c66c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Côtés et diagonales d'un parallélogramme · Applications",
+			"series_type": "applications",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Côtés et diagonales d'un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Côtés opposés et diagonales d'un parallélogramme",
+					"templateId": "95bea43b-c956-47f0-b66b-31c93a79fde6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Longueurs dans un parallélogramme",
+					"templateId": "fce2d7d5-97be-41f9-a4a4-08ca424193f3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Construire un parallélogramme · Méthodes",
+			"series_type": "methods",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Construire un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : placer le quatrième sommet d'un parallélogramme",
+					"templateId": "b55124d4-a648-40ec-a52f-0b3d383825c0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire un parallélogramme par ses diagonales",
+					"templateId": "a1881f8e-990f-4e93-9a50-2ff598a6d033",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Construire un parallélogramme · Applications",
+			"series_type": "applications",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Construire un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer le 4e sommet d'un parallélogramme",
+					"templateId": "fc22e0ae-99fb-472c-9c83-7667ab45e8e7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un parallélogramme par ses diagonales",
+					"templateId": "fbe65ad1-dd95-4cf8-a5d3-d08c2546abe3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître un parallélogramme · Cours",
+			"series_type": "course",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Reconnaître un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : prouver qu'un quadrilatère est un parallélogramme",
+					"templateId": "3a8f0bdf-e7fe-4f09-9b3d-20cc4f09a7d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour reconnaître un parallélogramme",
+					"templateId": "2366370e-8bf2-43c9-81fc-2dd4818a30d5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître un parallélogramme · Méthodes",
+			"series_type": "methods",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Reconnaître un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété prouve que c'est un parallélogramme",
+					"templateId": "ceccb1d6-d12d-4c6e-a659-504dca8d971c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger la preuve d'un parallélogramme",
+					"templateId": "5bf2e39d-1cb9-487e-b02e-0d022c1f577e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître un parallélogramme · Applications",
+			"series_type": "applications",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Reconnaître un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Est-ce un parallélogramme ?",
+					"templateId": "b23f88b2-db8a-4934-90c4-438c5a3c6bb9",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Reconnaître un parallélogramme · Problèmes",
+			"series_type": "problems",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Reconnaître un parallélogramme",
+			"part_name": "Le parallélogramme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un parallélogramme caché",
+					"templateId": "786eb2b1-a546-4ba1-abba-07c3eb0e5c7e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Le parallélogramme · Bilan",
+			"series_type": "review",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": null,
+			"part_name": "Le parallélogramme",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Côtés opposés et diagonales d'un parallélogramme",
+					"templateId": "95bea43b-c956-47f0-b66b-31c93a79fde6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Placer le 4e sommet d'un parallélogramme",
+					"templateId": "fc22e0ae-99fb-472c-9c83-7667ab45e8e7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Construire un parallélogramme par ses diagonales",
+					"templateId": "fbe65ad1-dd95-4cf8-a5d3-d08c2546abe3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Est-ce un parallélogramme ?",
+					"templateId": "b23f88b2-db8a-4934-90c4-438c5a3c6bb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les côtés et les diagonales d'un parallélogramme",
+					"templateId": "2be8209d-4cb3-4cd3-b508-dc071b5d1e0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété du parallélogramme pour une longueur",
+					"templateId": "128f48f7-0ac7-4e4c-84ae-de306465c66c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Longueurs dans un parallélogramme",
+					"templateId": "fce2d7d5-97be-41f9-a4a4-08ca424193f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer le quatrième sommet d'un parallélogramme",
+					"templateId": "b55124d4-a648-40ec-a52f-0b3d383825c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire un parallélogramme par ses diagonales",
+					"templateId": "a1881f8e-990f-4e93-9a50-2ff598a6d033",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux pour reconnaître un parallélogramme",
+					"templateId": "2366370e-8bf2-43c9-81fc-2dd4818a30d5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété prouve que c'est un parallélogramme",
+					"templateId": "ceccb1d6-d12d-4c6e-a659-504dca8d971c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger la preuve d'un parallélogramme",
+					"templateId": "5bf2e39d-1cb9-487e-b02e-0d022c1f577e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un parallélogramme caché",
+					"templateId": "786eb2b1-a546-4ba1-abba-07c3eb0e5c7e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Rectangle, losange et carré · Cours",
+			"series_type": "course",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Rectangle, losange et carré",
+			"part_name": "Rectangle, losange et carré",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Rectangle, losange, carré : définitions",
+					"templateId": "a920904a-dc76-46fe-9c32-106bfbdf48d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : rectangle, losange et carré",
+					"templateId": "81613010-d227-46f0-abda-baad09a0b305",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le rectangle, le losange et le carré",
+					"templateId": "e3411959-069d-4f00-a8e7-ca1e974c7a7e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Rectangle, losange et carré · Méthodes",
+			"series_type": "methods",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Rectangle, losange et carré",
+			"part_name": "Rectangle, losange et carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : prouver un rectangle, un losange ou un carré",
+					"templateId": "3a73b395-6d9c-450c-a052-900a3544f0d1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Rectangle, losange et carré · Applications",
+			"series_type": "applications",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Rectangle, losange et carré",
+			"part_name": "Rectangle, losange et carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Rectangle, losange, carré : propriétés",
+					"templateId": "bd4bc904-6299-4c72-9a1f-08c839bdde0a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Longueurs dans un rectangle ou un losange",
+					"templateId": "6a0a7937-9feb-40ed-b269-becfdb4ba0f4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Rectangle, losange et carré · Problèmes",
+			"series_type": "problems",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": "Rectangle, losange et carré",
+			"part_name": "Rectangle, losange et carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : quelle est cette figure ?",
+					"templateId": "0968e410-5e52-43e2-8132-3890952058a0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Rectangle, losange et carré · Bilan",
+			"series_type": "review",
+			"notion": "parallélogrammes",
+			"notion_node_id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+			"group_name": null,
+			"part_name": "Rectangle, losange et carré",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Rectangle, losange, carré : définitions",
+					"templateId": "a920904a-dc76-46fe-9c32-106bfbdf48d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Rectangle, losange, carré : propriétés",
+					"templateId": "bd4bc904-6299-4c72-9a1f-08c839bdde0a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le rectangle, le losange et le carré",
+					"templateId": "e3411959-069d-4f00-a8e7-ca1e974c7a7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prouver un rectangle, un losange ou un carré",
+					"templateId": "3a73b395-6d9c-450c-a052-900a3544f0d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Longueurs dans un rectangle ou un losange",
+					"templateId": "6a0a7937-9feb-40ed-b269-becfdb4ba0f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quelle est cette figure ?",
+					"templateId": "0968e410-5e52-43e2-8132-3890952058a0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un parallélogramme · Cours",
+			"series_type": "course",
+			"notion": "parallélogramme",
+			"notion_node_id": "2e16dd97-faa3-4f3d-9bd5-e6a5ebcadd90",
+			"group_name": "Aire d'un parallélogramme",
+			"part_name": "Aires et conversions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'aire d'un parallélogramme",
+					"templateId": "6a04a52e-d7a4-4c3e-91b9-ba3eca3c52f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un parallélogramme",
+					"templateId": "2d894801-e6d9-47be-bb06-4f2897b44aad",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un parallélogramme · Méthodes",
+			"series_type": "methods",
+			"notion": "parallélogramme",
+			"notion_node_id": "2e16dd97-faa3-4f3d-9bd5-e6a5ebcadd90",
+			"group_name": "Aire d'un parallélogramme",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : la base et sa hauteur pour l'aire",
+					"templateId": "d25190af-b0ec-4e12-b2a7-db899da9eaff",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un parallélogramme · Applications",
+			"series_type": "applications",
+			"notion": "parallélogramme",
+			"notion_node_id": "2e16dd97-faa3-4f3d-9bd5-e6a5ebcadd90",
+			"group_name": "Aire d'un parallélogramme",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un parallélogramme.",
+					"templateId": "810fd3be-3d56-4638-bd8f-7e29c90deabd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Trouver la base d'un parallélogramme.",
+					"templateId": "5fb2d24b-a4d7-4513-a706-1077ace12e48",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Trouver la hauteur d'un parallélogramme.",
+					"templateId": "1de71a20-4bd4-4cb2-a0d3-369bef2e2afd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Aire d'un parallélogramme sur une figure",
+					"templateId": "01516340-8e7a-49a9-85bf-7c33434e6f1e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'un parallélogramme · Problèmes",
+			"series_type": "problems",
+			"notion": "parallélogramme",
+			"notion_node_id": "2e16dd97-faa3-4f3d-9bd5-e6a5ebcadd90",
+			"group_name": "Aire d'un parallélogramme",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un terrain en parallélogramme",
+					"templateId": "bdd65ab8-ace5-4a25-83fa-24c1a3c52224",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'une figure complexe · Méthodes",
+			"series_type": "methods",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire d'une figure complexe",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : ajouter ou retrancher des aires",
+					"templateId": "afea9cf3-7ba2-4997-935f-7c7326b114fb",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'une figure complexe · Applications",
+			"series_type": "applications",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire d'une figure complexe",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Aire d'une figure composée : ajouter",
+					"templateId": "dc220b3b-f555-44ba-8425-fcf24f7db10f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Aire d'une figure composée : retrancher",
+					"templateId": "e206964d-c612-43df-a086-33b6180bd14b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"title": "5e · Aire d'une figure complexe · Problèmes",
+			"series_type": "problems",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": "Aire d'une figure complexe",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : semer du gazon",
+					"templateId": "cfff7e0e-02a5-4e5e-9dac-b0e10ff63357",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des longueurs et des aires · Cours",
+			"series_type": "course",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Convertir des longueurs et des aires",
+			"part_name": "Aires et conversions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : convertir des aires",
+					"templateId": "c2949f9a-bd9d-420f-b23f-c5b901f58800",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les conversions d'aire",
+					"templateId": "2db887a1-c907-4617-9ff5-8d1f441f2640",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'hectare et les unités d'aire",
+					"templateId": "17629422-16f7-4f3c-9c02-71f0f2d2c3be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des longueurs et des aires · Méthodes",
+			"series_type": "methods",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Convertir des longueurs et des aires",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : convertir des m² en cm²",
+					"templateId": "8f25c7e9-1f67-49ad-8165-e881b62e5f1e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la même unité avant de calculer une aire",
+					"templateId": "f335f320-63ff-41a8-b5f5-55bfb9b0444f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des longueurs et des aires · Applications",
+			"series_type": "applications",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Convertir des longueurs et des aires",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir des aires en sautant une unité",
+					"templateId": "c88deb37-e151-459f-9c05-72875f2b3647",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un rectangle.",
+					"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [11]
+				},
+				{
+					"modele": "Aire avec deux unités de longueur",
+					"templateId": "f1767f4f-4431-4706-af75-a4d437042b8f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Convertir des longueurs et des aires · Problèmes",
+			"series_type": "problems",
+			"notion": "unités et conversions",
+			"notion_node_id": "918e4a82-0b8a-41f4-887d-c992a31f0c38",
+			"group_name": "Convertir des longueurs et des aires",
+			"part_name": "Aires et conversions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de conversions d'aires",
+					"templateId": "f628c809-526e-4a24-bbb2-2f1c28a3b5fc",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Aires et conversions · Bilan",
+			"series_type": "review",
+			"notion": "Aires",
+			"notion_node_id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+			"group_name": null,
+			"part_name": "Aires et conversions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un parallélogramme.",
+					"templateId": "810fd3be-3d56-4638-bd8f-7e29c90deabd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Trouver la hauteur d'un parallélogramme.",
+					"templateId": "1de71a20-4bd4-4cb2-a0d3-369bef2e2afd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Aire d'une figure composée : ajouter",
+					"templateId": "dc220b3b-f555-44ba-8425-fcf24f7db10f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Aire d'une figure composée : retrancher",
+					"templateId": "e206964d-c612-43df-a086-33b6180bd14b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Convertir des aires en sautant une unité",
+					"templateId": "c88deb37-e151-459f-9c05-72875f2b3647",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes de conversions d'aires",
+					"templateId": "f628c809-526e-4a24-bbb2-2f1c28a3b5fc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un parallélogramme",
+					"templateId": "2d894801-e6d9-47be-bb06-4f2897b44aad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la base et sa hauteur pour l'aire",
+					"templateId": "d25190af-b0ec-4e12-b2a7-db899da9eaff",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'un parallélogramme sur une figure",
+					"templateId": "01516340-8e7a-49a9-85bf-7c33434e6f1e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un terrain en parallélogramme",
+					"templateId": "bdd65ab8-ace5-4a25-83fa-24c1a3c52224",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ajouter ou retrancher des aires",
+					"templateId": "afea9cf3-7ba2-4997-935f-7c7326b114fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : semer du gazon",
+					"templateId": "cfff7e0e-02a5-4e5e-9dac-b0e10ff63357",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'hectare et les unités d'aire",
+					"templateId": "17629422-16f7-4f3c-9c02-71f0f2d2c3be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la même unité avant de calculer une aire",
+					"templateId": "f335f320-63ff-41a8-b5f5-55bfb9b0444f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire avec deux unités de longueur",
+					"templateId": "f1767f4f-4431-4706-af75-a4d437042b8f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Quadrilatères usuels et aires avant la 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Nommer une figure par sa définition",
+					"templateId": "273dce6f-950b-4379-a7e9-7cd9c937e362",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Côtés parallèles, côtés égaux : les figures usuelles",
+					"templateId": "20907b18-072c-417e-8a4b-7b863104cedc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Côtés parallèles, côtés égaux, angles droits : les figures usuelles",
+					"templateId": "5c13d53e-acb3-40ac-8b63-9c07bb836c6a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un rectangle.",
+					"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [7]
+				},
+				{
+					"modele": "Les relations entre m², dm² et cm²",
+					"templateId": "57720668-5451-43ed-b965-cbe225a1b257",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Méthode : convertir des aires, multiplier ou diviser",
+					"templateId": "f8606374-44e4-4462-a242-95d567f53bc5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
