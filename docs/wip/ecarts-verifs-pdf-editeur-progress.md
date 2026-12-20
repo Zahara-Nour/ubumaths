@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-20, ouverture._
 
-- **État** : E116 et E118 regardés (détail dans le journal) ; cinq défauts à inscrire au registre à la fin du lot. E117, E119 à faire.
-- **Prochaine action** : E117 (fiches), puis E119 (séances).
+- **État** : E116, E117, E118 regardés (détail dans le journal) ; sept défauts à inscrire au registre à la fin du lot. E119 à faire.
+- **Prochaine action** : E119 (séances), puis inscrire les défauts (`pnpm ecarts ajouter` depuis main), barrer E116 à E119, clore.
 - **En attente de David** : rien.
 - **Pièges** : lignes détaillées des vérifications : `git show ed589a513e:docs/wip/verifications-manuelles.md`. Ce qui se voit bien : barrer ; ce qui cloche : nouvel écart V ou L (`pnpm ecarts ajouter` depuis main). Base locale seulement, comptes fictifs. Serveur du worktree : port 5177 (`env -u PUBLIC_SUPABASE_URL pnpm dev --port 5177 --strictPort`). Outils de la session hors dépôt (scratchpad) : config Playwright `pw.config.ts` + `*.verif.ts` qui importent `e2e/verifs/helpers/` ; fiches « LotPdf … » du prof local.
 - **Worktree** : `../ubumaths-wt-ecarts-verifs-pdf-editeur`, branche `fix/ecarts-verifs-pdf-editeur`.
@@ -37,3 +37,10 @@ Fiches « LotPdf geste », « LotPdf operations », « LotPdf série », « LotP
 - **#2065** : message « Une horloge à placer doit être au premier niveau de l'énoncé (ni dans une liste, ni dans une citation) » dans l'aperçu et l'éditeur d'un modèle ; dans l'éditeur d'exercice (aperçu), `- ```cubes` et `1. ```horloge` s'affichent dans l'item. Éditeur de cours : même éditeur (`RichTextEditor`), pas ouvert à part. Les 4 modèles publiés (options de choix) : couverts par le test de #2065, pas rouverts.
 - **Outil 113** : « Fraction irréductible (−12/5 ; décimal refusé) » dans la liste « Forme requise » (surcharges de variation), enregistrée `reducedFraction` en base.
 - **Défauts** (à inscrire) : (4) un « @ » isolé au-dessus de « Aperçu de la question » dans l'éditeur de modèle (`QuestionPreview.svelte`, ligne `@ <Card.Root>`, depuis le commit « feat: SRS ») ; (5) l'éditeur d'exercice plante (500, `countExistingImages`, `ExerciseForm.svelte:162`) sur une variation sans `solution_md`, que le schéma de l'API permet (`solution_md` optionnel) ; prod non lue (MCP sans jeton).
+
+### 2026-12-20 — E117 (fiches)
+
+- **#1348, lot ZIP des corrigés** : NON. L'onglet « Lot » (`PdfPreview.svelte`, `generateBatchPdfs`) tire pour chaque élève `generateSimpleInstance(ws, level)` : copie générique, sans l'ordre mélangé de l'élève (`shuffle_exercises` n'est appliqué que par `worksheet-copy.ts`, portée affectation). La page « Copies par élève » suit l'ordre de chaque élève mais n'imprime que les énoncés. Défaut à inscrire (6). Vu dans le code, pas par un ZIP.
+- **#1389, #1396, cahier partagé à jeton** : `/cahier/<jeton>/fiche/d6c03510…` (« Second degré · Applications ») : fiche dans son style (Fiche élève, deux colonnes), menus Taille du texte et Lecture facilitée, bouton Télécharger, pas de « Fiche + corrigé ».
+- **#2505** : seul `JournalContent` pose `projectMediaOnly` (cahier élève, cahier public, travail à faire) ; une page de cours ne passe pas par lui : l'image externe y reste une image. Vu dans le code.
+- **Défaut** (7) : décimal écrit avec une virgule nue dans une formule (`$-0,05x^2+1,8x+2$`, `$0,12345$`) : « −0, 05 » à l'écran et au PDF, et les chiffres après la virgule groupés comme un entier (« 0, 12 345 » ; `toLocaleDecimal('0,12345')` → `0,12\,345`). Contenu concerné dans la base locale : la fiche « Second degré · Applications » (exercice « Lancer de javelot »).
