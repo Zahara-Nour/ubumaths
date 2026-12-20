@@ -1,6 +1,6 @@
 <!--
 @component
-Le Polonais masqué, partie solo contre l'ordinateur (lot 2, docs/wip/qui-est-ce-progress.md).
+Cache-cache, partie solo contre l'ordinateur (lot 2, docs/wip/qui-est-ce-progress.md).
 Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un rechargement.
 -->
 <script lang="ts">
@@ -112,7 +112,6 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const pack = $derived(game?.pack ?? packChoice);
 	/** « nombre » ou « figure », et ce qui s'accorde avec */
 	const words = $derived(PACK_WORDS[pack]);
-	const one = $derived(words.feminine ? 'une' : 'un');
 	const the = $derived(words.feminine ? 'la' : 'le');
 	const questionItems = $derived(
 		questionsOf(pack).map((question) => ({
@@ -148,13 +147,13 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	const outcomeText = $derived.by(() => {
 		if (game === null || game.outcome === null) return '';
 		const hidden = cardReveal(game.pack, game.grid, game.secrets[COMPUTER]);
-		if (game.outcome.winner === STUDENT) return `Tu as démasqué le Polonais : c'était ${hidden}.`;
+		if (game.outcome.winner === STUDENT) return `Tu as trouvé sa carte cachée : c'était ${hidden}.`;
 		if (game.outcome.reason === 'wrong_guess') {
 			const good = words.feminine ? 'la bonne' : 'le bon';
-			return `Ce n'était pas ${good} ${words.noun} : le Polonais était ${hidden}.`;
+			return `Ce n'était pas ${good} ${words.noun} : sa carte cachée était ${hidden}.`;
 		}
 		const mine = cardReveal(game.pack, game.grid, game.secrets[STUDENT]);
-		return `${opponent} a démasqué ton Polonais, ${mine}. Le sien était ${hidden}.`;
+		return `${opponent} a trouvé ta carte cachée, ${mine}. La sienne était ${hidden}.`;
 	});
 	/** La seule phrase lue par le lecteur d'écran à chaque changement de tour. */
 	const announcement = $derived.by(() => {
@@ -345,7 +344,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 				class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg bg-muted/50 px-3 py-2"
 			>
 				<p>
-					Ton Polonais :
+					Ta carte cachée :
 					<strong
 						class="ml-1 inline-flex items-center rounded bg-primary px-2 py-1 align-middle text-lg text-primary-foreground tabular-nums"
 						><CardFace
@@ -394,9 +393,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 						<Button onclick={handleAsk} disabled={questionChoice === undefined}>Demander</Button>
 					</div>
 					<p class="pt-1 text-sm text-muted-foreground">
-						Ou démasque-le, si tu penses l'avoir trouvé ({one}
-						{words.noun}
-						{words.feminine ? 'fausse' : 'faux'} et tu perds) :
+						Ou devine-la, si tu penses l'avoir trouvée (une erreur et tu perds) :
 					</p>
 					<div class="flex gap-2">
 						<div class="min-w-0 flex-1">
@@ -406,11 +403,11 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 								placeholder="Est-ce … ?"
 								triggerAriaLabel={guessChoice
 									? `Est-ce ${cardName(game.pack, game.grid, Number(guessChoice))} ?`
-									: `Est-ce … ? Choisis ${the} ${words.noun} à démasquer`}
+									: `Est-ce … ? Choisis ${the} ${words.noun} à deviner`}
 							/>
 						</div>
 						<Button variant="outline" onclick={handleGuess} disabled={guessChoice === undefined}
-							>Démasquer</Button
+							>Deviner</Button
 						>
 					</div>
 				{:else if game.turn === STUDENT && game.phase === 'trapping' && lastExchange !== null}
@@ -418,7 +415,9 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 						{opponent} répond : <span class="uppercase">{yesNo(lastExchange.truth)}</span>
 					</h2>
 					<p class="text-sm text-muted-foreground">{questionText(lastExchange.question)}</p>
-					<p>Passe à la trappe les {words.nouns} qui ne peuvent plus être le Polonais, puis :</p>
+					<p>
+						Passe à la trappe les {words.nouns} qui ne peuvent plus être sa carte cachée, puis :
+					</p>
 					<Button onclick={handleEndTurn}>Fin de mon tour</Button>
 				{:else if game.turn === COMPUTER && game.phase === 'answering' && game.pendingQuestion !== null}
 					<h2 class="font-semibold" tabindex="-1">{opponent} te demande :</h2>

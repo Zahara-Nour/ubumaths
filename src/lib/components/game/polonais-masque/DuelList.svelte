@@ -1,6 +1,6 @@
 <!--
 @component
-Le Polonais masqué : « Tes défis en cours » (D20, lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache : « Tes défis en cours » (D20, lot 3c, docs/wip/qui-est-ce-progress.md).
 L'invitation ouverte et les parties en cours (3 au plus), lues par l'API ; rien quand la liste
 est vide. Pour un élève seulement (`enabled`).
 -->
@@ -8,6 +8,7 @@ est vide. Pour un élève seulement (`enabled`).
 	import { onMount } from 'svelte';
 	import { summaryText } from '#lib/games/polonais-masque/duel-display.ts';
 	import type { DuelSummary } from '#lib/server/polonais-masque/duel.ts';
+	import { duelPath } from '#lib/games/polonais-masque/paths.ts';
 
 	interface Props {
 		enabled: boolean;
@@ -51,8 +52,7 @@ est vide. Pour un élève seulement (`enabled`).
 					</span>
 					<a
 						class="inline-block py-2 text-sm text-primary underline-offset-4 hover:underline"
-						href="/games/polonais-masque/duel/{duel.duelId}"
-						>Reprendre<span class="sr-only"> : {text.who}</span></a
+						href={duelPath(duel.duelId)}>Reprendre<span class="sr-only"> : {text.who}</span></a
 					>
 				</li>
 			{/each}
