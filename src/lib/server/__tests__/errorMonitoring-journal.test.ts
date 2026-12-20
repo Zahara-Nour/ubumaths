@@ -100,6 +100,26 @@ describe('logError — journal des erreurs', () => {
 		expect(insertedRow().message).toContain('/carnet/confirmer/[token]?/confirm');
 	});
 
+	it('masque le jeton dans la pile et le fichier d’une erreur de script inline (L214)', async () => {
+		const jeton = 'AbCdEfGhJkMnPqRsTuVwXyZ0123456789_-abcdefg';
+		const cours = 'Kq7Zt2Lm9Xw4Pb8Rn3Vy';
+		await logError(unusedClient, {
+			error_type: 'client_js',
+			severity: 'error',
+			message: 'x is not defined',
+			url: `https://chiph.re/carnet/${jeton}`,
+			stack_trace: `ReferenceError: x is not defined\n    at https://chiph.re/carnet/${jeton}:12:5\n    at https://chiph.re/cours/${cours}:3:1`,
+			file_path: `https://chiph.re/carnet/${jeton}`
+		});
+
+		const ligne = JSON.stringify(insertedRow());
+		expect(ligne).not.toContain(jeton);
+		expect(ligne).not.toContain(cours);
+		expect(insertedRow().stack_trace).toContain('https://chiph.re/carnet/[token]:12:5');
+		expect(insertedRow().stack_trace).toContain('https://chiph.re/cours/[token]:3:1');
+		expect(insertedRow().file_path).toBe('https://chiph.re/carnet/[token]');
+	});
+
 	it('masque une adresse courriel dans l’URL', async () => {
 		await logError(unusedClient, {
 			error_type: 'client_js',

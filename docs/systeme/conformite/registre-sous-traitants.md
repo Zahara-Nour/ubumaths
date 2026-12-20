@@ -44,8 +44,8 @@ Les prestataires :
 - **L'hébergeur du site** (Vercel) : le site tourne à **Paris** ; les fichiers sont servis par un
   réseau mondial. Il voit les journaux des visites (adresse IP, navigateur, page demandée). Il
   fait aussi la **mesure d'audience**, sans cookie ; avant l'envoi, le code secret des liens du
-  carnet de liaison, des invitations de cours particulier et de l'accord des parents est remplacé
-  par un mot neutre.
+  carnet de liaison, des invitations de cours particulier, de l'accord des parents et des cours et
+  cahiers partagés est remplacé par un mot neutre.
 - **Google** : la connexion avec Google, Google Classroom (classes, rubriques, devoirs, et l'export
   des supports de cours) et Google Drive (les tableaux blancs, seulement les fichiers créés par
   l'appli). Les clés d'accès à Google sont gardées chiffrées. **Gmail ne sert plus à rien** depuis
@@ -261,7 +261,8 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 - **Finalité** : mesure d'audience (pages vues) et de performance (temps de chargement).
 - **Jetons retirés** : `redactAnalyticsEvent` (`src/lib/utils/analytics-redact.ts`) remplace le
   jeton des liens du carnet de liaison, des invitations de cours particulier et du consentement
-  parental (`/consent/<jeton>`) par `[token]` avant l'envoi.
+  parental (`/consent/<jeton>`), des cours et cahiers partagés (`/cours/<jeton>`,
+  `/cahier/<jeton>`) par `[token]` avant l'envoi.
 - **Sans cookie** ni identifiant persistant : Vercel compte les visites par une empreinte
   quotidienne non réversible, renouvelée chaque jour (non vérifié le 2026-12-08).
 - **Données** : URL de la page, référent, pays, type d'appareil et de navigateur, métriques Web
