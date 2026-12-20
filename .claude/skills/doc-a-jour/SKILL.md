@@ -51,6 +51,12 @@ raconte (ce que ça fait, comment s'en servir, décisions, améliorations possib
 dans les mêmes mots simples : vocabulaire de l'écran et de `CONTEXT.md`, aucun nom de fichier, de
 table, de fonction ni de code d'écart. Une amélioration listée que la PR réalise en sort.
 
+Pièges de forme (chantier `doc-en-clair`, 2026-12-20) : la section va du `## En clair` au `##`
+suivant, et **tout ce qui suit est replié** sous « Détails techniques » : n'y renvoyer jamais par
+« ci-dessous », écrire « dans les détails techniques » ; un encadré ou un tableau destiné à David
+se place avant le `##` suivant. Une doc de `docs/systeme/` sans `verifie:` n'est **pas publiée** sur
+la page Documentation : son « En clair » ne se lit que dans le dépôt.
+
 Une image déclarée (`<!-- capture: … -->` au-dessus d'elle) montre un écran que la PR change :
 `pnpm doc:captures <doc>` dans le worktree, image regardée, commitée avec la doc
 ([captures-de-la-doc.md](../../../docs/pratiques/captures-de-la-doc.md)).

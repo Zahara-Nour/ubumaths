@@ -63,7 +63,8 @@ la page d'analyse d'une classe :
      « Dernière observation ».
 4. **Format des niveaux** : « Chiffre LSU (1-4) » (choix d'office, celui du livret scolaire),
    « Libellé » (« Maîtrise satisfaisante ») ou « Sigle » (MI / MF / MS / TBM). L'aperçu suit ce
-   choix.
+   choix ; il range les élèves comme le fichier (« Nom Prénom », `loadClassCompetenceExport`) et
+   montre 🔴 pour « insuffisante », ◯ pour une compétence pas encore évaluée (V306).
 5. « **Télécharger CSV** » (grisé si la classe n'a aucun élève).
 
 Ensuite, selon l'ENT :
@@ -121,9 +122,6 @@ Décidé le 2026-06-11, après une étude des trois ENT :
 - Prévus à la demande, jamais faits : un **récapitulatif PDF** par élève (utile surtout aux profs
   sous EcoleDirecte, qui recopient de toute façon), un **identifiant par élève** saisi par le prof
   si des homonymes gênent.
-- L'aperçu **ne range pas les élèves par ordre alphabétique**, alors que le fichier le fait : les
-  deux ne sont pas dans le même ordre. Et un niveau « insuffisante » a le même cercle vide qu'une
-  compétence pas encore évaluée ; seul le chiffre dessous (1 ou —) les distingue.
 - **Aucun test** ne vérifie la page ni le téléchargement lui-même, seulement la fabrication du
   fichier.
 - Les marches à suivre dans les ENT datent de juin 2026 : elles peuvent avoir changé.

@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Seconde : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : la valeur absolue se limite à |x| = k et |x| < k, pas |2x − 1| < 3. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de seconde
 
 Objectif : pour chaque point de programme actif de seconde générale et technologique (`grade` = `2`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 292 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).

@@ -227,7 +227,6 @@ se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour 
   messages tutoient ; les verdicts des tests en anglais (« bad_form »…) ; « Apercu » et
   « inserer » sans accents dans l'éditeur ; dans la relecture, « Tout retirer » qui retire en
   fait de nouvelles questions au sort.
-- « Export PDF », dans « Ma série », n'exporte rien : il annonce une fonction à venir.
 - Relecture : une durée laissée à « par défaut » compte pour 0 seconde dans les totaux d'une
   série.
 - Écrire un modèle : le message « Fonction inconnue » ne cite pas toutes les fonctions qui
@@ -556,8 +555,9 @@ _Vérifié le 2026-12-08._
   formes de série) ; l'adresse et le code (`questionCart`) gardent « panier ». Page « Ma série »
   (2026-12-09) : une **barre d'actions** sous le titre (« 10 questions · 2 modèles · 1 à 0 », puis
   des icônes seules, nom et description en infobulle, `IconActionButton` : Enregistrer comme série
-  (prof), Export PDF, Partager — fenêtre avec `SeriesLinkShare` —, Vider, et Commencer en couleur
-  d'accent) ; lignes toutes à 0 → Enregistrer, Export, Partager et Commencer indisponibles, la raison
+  (prof), Partager — fenêtre avec `SeriesLinkShare` —, Vider, et Commencer en couleur
+  d'accent ; plus d'« Export PDF », qui n'exportait rien, V290) ; lignes toutes à 0 → Enregistrer,
+  Partager et Commencer indisponibles, la raison
   en infobulle. Pour le prof (pas l'admin), « Commencer » propose aussi la carte « Grand Prix », qui
   lance une course depuis le panier sans l'enregistrer (indisponible pour un panier de cartes de
   cours seulement ; chantier `grand-prix-panier`, [grand-prix.md](grand-prix.md)), et la carte

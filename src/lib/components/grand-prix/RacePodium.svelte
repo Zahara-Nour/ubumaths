@@ -10,6 +10,8 @@ La démonstration (`/dev/grand-prix-demo`) remplace les boutons par les siens (`
 	import {
 		finalOrder,
 		gapText,
+		photoFinishGap,
+		type PhotoFinishGap,
 		laneLetter,
 		laneName,
 		placeLabel
@@ -39,6 +41,19 @@ La démonstration (`/dev/grand-prix-demo`) remplace les boutons par les siens (`
 		newRaceHref,
 		actions
 	}: Props = $props();
+
+	/**
+	 * Photo-finish (V336, David, 2026-12-19) : les deux chevaux l'un au-dessus de l'autre,
+	 * tournés vers la ligne d'arrivée verticale ; le gagnant a le nez sur la ligne, le
+	 * second recule selon l'écart. Retrait en part de la largeur de la photo.
+	 */
+	const SECOND_BEHIND: Record<PhotoFinishGap, string> = {
+		neck: '6%',
+		length: '18%',
+		lengths: '34%'
+	};
+	/** Ligne d'arrivée, depuis le bord droit de la photo */
+	const FINISH_FROM_RIGHT = '12%';
 
 	let showPhoto = $state(true);
 
@@ -70,14 +85,31 @@ La démonstration (`/dev/grand-prix-demo`) remplace les boutons par les siens (`
 			class="w-[min(90%,560px)] rounded-lg bg-[#f3ead7] p-5 text-center text-[#2a2116] shadow-2xl sepia-[.35]"
 		>
 			<h2 class="gp-display text-2xl">Photo-finish</h2>
-			<div class="my-3 grid grid-cols-2 gap-3">
-				{#each order.slice(0, 2) as s (s.teamIndex)}
-					<div class="rounded bg-[#e3d6bb] p-2"><Horse index={s.teamIndex} gait="idle" /></div>
+			<div
+				class="relative my-3 flex flex-col overflow-hidden rounded bg-[#e3d6bb]"
+				data-testid="photo-finish"
+			>
+				{#each order.slice(0, 2) as s, i (s.teamIndex)}
+					{@const behind = i === 0 ? '0%' : SECOND_BEHIND[photoFinishGap(format, order[0], s)]}
+					<div class="relative h-32 border-b border-[#2a2116]/20 last:border-b-0">
+						<div
+							class="absolute bottom-1 w-[26%]"
+							style:right="calc({FINISH_FROM_RIGHT} + {behind})"
+							data-photo-place={i + 1}
+						>
+							<Horse index={s.teamIndex} gait="idle" />
+						</div>
+					</div>
 				{/each}
+				<div
+					class="pointer-events-none absolute inset-y-0 w-1 bg-[repeating-linear-gradient(#2a2116_0_6px,#f3ead7_6px_12px)]"
+					style:right={FINISH_FROM_RIGHT}
+					aria-hidden="true"
+				></div>
 			</div>
 			<p class="font-extrabold">
 				{nameOf(order[0].teamIndex)} devance {nameOf(order[1].teamIndex)}
-				{gapText(order[0], order[1])}.
+				{gapText(format, order[0], order[1])}.
 			</p>
 			<Button class="gp-button-gold mt-4" onclick={() => (showPhoto = false)}>
 				Voir le podium

@@ -36,6 +36,7 @@ import { extractRollback, TRANSACTION_CONTROL } from '../helpers/database/migrat
 import { nodeIdByPath, readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
 import { undoLaterMigrations } from '../helpers/database/later-migrations';
+import { removeSeedDemoTemplate } from '../helpers/database/seed-demo';
 
 // ============================================================================
 // TYPES
@@ -195,6 +196,7 @@ async function readState(pg: Client): Promise<State> {
 async function prepareProdCopy(pg: Client, authorId: string): Promise<void> {
 	await undoLaterMigrations(pg);
 	await pg.query(extractRollback(MIGRATION));
+	await removeSeedDemoTemplate(pg);
 	await insertProdCopies(pg, {
 		templateIds: TEMPLATE_IDS,
 		exerciseIds: EXERCISE_IDS,

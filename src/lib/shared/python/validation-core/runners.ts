@@ -14,6 +14,7 @@ import type {
 	TestCaseResult
 } from '#lib/shared/python/index.ts';
 import { compareOutputs } from '#lib/shared/python/validation/output-compare.ts';
+import { unitTestValuesMatch } from '#lib/shared/python/validation/unit-test-compare.ts';
 import {
 	compareValue,
 	type VariableCompareOptions
@@ -40,6 +41,41 @@ type GeneratorCaseResult =
 			kind: 'teacher_error';
 			error: string;
 	  };
+
+// =============================================================================
+// Constants
+// =============================================================================
+
+/**
+ * Appel de la fonction de l'élève, dans une portée jetable (L209). Le résultat
+ * en ressort en JSON, comparé ensuite en JS : la valeur attendue n'entre
+ * jamais dans Python. Tout ce qui tourne ici est du domaine de l'élève.
+ * Un argument renvoyé tel quel est un JsProxy : `to_py`. Les clés de
+ * dictionnaire doivent être des chaînes (le JSON changerait `1` en `"1"`).
+ */
+const UNIT_TEST_CALL_PY = `
+import json as _chiphre_json
+
+def _chiphre_natif(o):
+    if hasattr(o, 'to_py'):
+        return o.to_py()
+    raise TypeError(f"valeur renvoyée de type {type(o).__name__} : impossible de la comparer")
+
+def _chiphre_cles_chaines(v):
+    v = _chiphre_natif(v) if hasattr(v, 'to_py') else v
+    if isinstance(v, dict):
+        for k, x in v.items():
+            if not isinstance(k, str):
+                raise TypeError(f"clé de dictionnaire {k!r} : seules les chaînes sont comparables")
+            _chiphre_cles_chaines(x)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            _chiphre_cles_chaines(x)
+
+_chiphre_actual = _chiphre_fn(*_chiphre_test_args)
+_chiphre_cles_chaines(_chiphre_actual)
+_chiphre_actual_json = _chiphre_json.dumps(_chiphre_actual, default=_chiphre_natif)
+`;
 
 // =============================================================================
 // Functions
@@ -243,6 +279,41 @@ _chiphre_json.dumps(_chiphre_payload)
 /** Message montré à l'élève quand un test caché plante (L173). */
 const HIDDEN_TEST_ERROR = 'Erreur pendant un test caché.';
 
+/** Un dictionnaire Python neuf, vide : un espace de noms jetable. */
+function newPyDict(pyodide: PyodideInterface): PyProxy {
+	return pyodide.runPython('dict()') as PyProxy;
+}
+
+/**
+ * Le résultat de l'élève, sorti de Python en JSON. Une valeur que JSON ne sait
+ * pas lire (NaN, Infinity) ou un faux résultat (l'élève peut truquer `json`)
+ * fait échouer le test, avec un message.
+ */
+function parseStudentJson(raw: unknown): unknown {
+	if (typeof raw !== 'string') throw new Error('Valeur renvoyée impossible à comparer.');
+	try {
+		return JSON.parse(raw);
+	} catch {
+		throw new Error('Valeur renvoyée impossible à comparer (NaN ou infini ?).');
+	}
+}
+
+/** Vide un dictionnaire Python (méthode `dict.clear` exposée par le PyProxy). */
+function clearPyDict(scope: PyProxy): void {
+	(scope as unknown as { clear: () => void }).clear();
+}
+
+/** Libère un PyProxy ; une valeur JS ordinaire passe sans rien faire. */
+function destroyIfProxy(value: unknown): void {
+	if (
+		typeof value === 'object' &&
+		value !== null &&
+		typeof (value as { destroy?: unknown }).destroy === 'function'
+	) {
+		(value as { destroy: () => void }).destroy();
+	}
+}
+
 /**
  * Retire d'un TestCaseResult les champs sensibles (input/expected/actual/diff)
  * quand le test est caché. Il ne reste que `passed`, `hidden: true` et, en cas
@@ -382,8 +453,8 @@ sys.stdout = _chiphre_old_stdout
  * Run the unit-test behavior layer.
  *
  * @param namespace Isolated Python dict where the student-defined function
- *   lives and is invoked. Test args/expected are also injected into this
- *   namespace via `namespace.set(...)` so they don't leak to globals.
+ *   lives. Test args and expected values are NEVER injected into it: each
+ *   test runs in throwaway dicts (L209).
  */
 async function runUnitTestBehavior(
 	pyodide: PyodideInterface,
@@ -421,121 +492,61 @@ async function runUnitTestBehavior(
 			};
 		}
 
-		// Run test cases
+		// Run test cases.
+		// L209 : la valeur attendue n'entre JAMAIS dans l'interpréteur Python.
+		// L'appel se fait dans un dictionnaire jetable (la fonction et ses
+		// arguments), d'où le résultat sort en JSON ; la comparaison se fait en
+		// JS (`unitTestValuesMatch`). En Python, l'élève pouvait remplacer
+		// d'avance `json`, `isinstance`, `abs`… (modules et builtins partagés),
+		// ou renvoyer un objet dont `__eq__` espionne, et recevoir la valeur
+		// attendue d'un test caché pour la ressortir par un test visible.
 		for (const testCase of behavior.test_cases) {
+			const input = `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`;
+			const callScope = newPyDict(pyodide);
+			let studentFn: unknown = undefined;
 			try {
-				// Inject test args/expected into the isolated namespace
-				namespace.set('_chiphre_test_args', testCase.args);
-				namespace.set('_chiphre_test_expected', testCase.expected);
-				namespace.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
-				namespace.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
+				studentFn = namespace.get(behavior.function_name);
+				callScope.set('_chiphre_fn', studentFn);
+				callScope.set('_chiphre_test_args', testCase.args);
+				await pyodide.runPythonAsync(UNIT_TEST_CALL_PY, { globals: callScope });
 
-				// Call function and compare result, all within the namespace.
-				// Recursive comparison handles:
-				//   - tuple ↔ list (Pyodide tuples vs JSON arrays)
-				//   - dict ↔ dict (same keys, value-wise)
-				//   - numeric tolerance (when behavior.tolerance is set, e.g.
-				//     for transcendentals like math.exp / math.log that aren't
-				//     mandated correctly-rounded by IEEE 754 — bit-level drift
-				//     between Pyodide and the test author's environment).
-				//   - everything else: strict `==`.
-				const result = (await pyodide.runPythonAsync(
-					`
-def _chiphre_to_py(v):
-    """Force-convert a Pyodide JsProxy (JS array/object) into a real
-    Python list/dict so that subsequent isinstance(..., (list, dict))
-    checks recognise it. Plain Python values pass through."""
-    return v.to_py() if hasattr(v, 'to_py') else v
-
-def _chiphre_compare(a, b, eps_abs, eps_rel):
-    a = _chiphre_to_py(a)
-    b = _chiphre_to_py(b)
-    if isinstance(a, (tuple, list)) and isinstance(b, (tuple, list)):
-        if len(a) != len(b):
-            return False
-        return all(_chiphre_compare(x, y, eps_abs, eps_rel) for x, y in zip(a, b))
-    if isinstance(a, dict) and isinstance(b, dict):
-        if set(a.keys()) != set(b.keys()):
-            return False
-        return all(_chiphre_compare(a[k], b[k], eps_abs, eps_rel) for k in a)
-    # Booleans must be excluded from the numeric branch (bool is a subclass of int)
-    if (
-        isinstance(a, (int, float))
-        and isinstance(b, (int, float))
-        and not isinstance(a, bool)
-        and not isinstance(b, bool)
-    ):
-        diff = abs(a - b)
-        threshold = max(eps_abs, eps_rel * max(abs(a), abs(b)))
-        return diff <= threshold
-    return a == b
-
-_args = _chiphre_test_args
-_expected = _chiphre_test_expected
-_actual = ${behavior.function_name}(*_args)
-_passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_rel)
-{
-    'passed': _passed,
-    'actual': _actual,
-    'expected': _expected
-}
-`,
-					{ globals: namespace }
-				)) as PyProxy;
-
-				const jsResult = result.toJs() as {
-					passed: boolean;
-					actual: unknown;
-					expected: unknown;
-				};
-
-				// Clean up PyProxy
-				if (typeof (result as { destroy?: () => void }).destroy === 'function') {
-					(result as { destroy: () => void }).destroy();
-				}
-
-				allPassed = allPassed && jsResult.passed;
+				const actual = parseStudentJson(callScope.get('_chiphre_actual_json'));
+				// Tolérance (`behavior.tolerance`) pour les transcendantes comme
+				// math.exp / math.log, que IEEE 754 n'impose pas arrondies au plus près.
+				const passed = unitTestValuesMatch(actual, testCase.expected, behavior.tolerance);
+				allPassed = allPassed && passed;
 
 				testResults.push(
 					redactIfHidden(
 						{
-							passed: jsResult.passed,
-							expected: JSON.stringify(jsResult.expected),
-							actual: JSON.stringify(jsResult.actual),
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`
+							passed,
+							expected: JSON.stringify(testCase.expected),
+							actual: JSON.stringify(actual),
+							input
 						},
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected from namespace
-				namespace.delete('_chiphre_test_args');
-				namespace.delete('_chiphre_test_expected');
-				namespace.delete('_chiphre_eps_abs');
-				namespace.delete('_chiphre_eps_rel');
 			} catch (error) {
 				allPassed = false;
 				testResults.push(
 					redactIfHidden(
 						{
 							passed: false,
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`,
+							input,
 							expected: JSON.stringify(testCase.expected),
 							error: error instanceof Error ? error.message : String(error)
 						},
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected on error too
-				try {
-					namespace.delete('_chiphre_test_args');
-					namespace.delete('_chiphre_test_expected');
-					namespace.delete('_chiphre_eps_abs');
-					namespace.delete('_chiphre_eps_rel');
-				} catch {
-					// Ignore cleanup errors (key may not exist)
-				}
+			} finally {
+				// Vider AVANT de libérer : les fonctions définies dans la portée la
+				// référencent (cycle) ; elle survivrait jusqu'au ramasse-miettes,
+				// que l'élève peut couper (`gc.disable()`) pour la fouiller.
+				destroyIfProxy(studentFn);
+				clearPyDict(callScope);
+				destroyIfProxy(callScope);
 			}
 		}
 	} catch (error) {

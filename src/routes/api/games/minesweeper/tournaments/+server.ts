@@ -4,6 +4,36 @@ import { requireAuth, requireRoles } from '#lib/server/middleware/auth.ts';
 import { createTournamentSchema } from '#lib/server/validation/minesweeper-tournament.ts';
 import { sanitizeRPCError, sanitizePostgresError } from '#lib/server/utils/error-handler.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '#lib/types/database.ts';
+
+// Constantes
+/** Lignes lues par page (plafond `max_rows` de PostgREST) */
+const GAMES_PAGE_SIZE = 1000;
+
+// Functions
+/**
+ * Nombre d'élèves DIFFÉRENTS qui ont joué au moins une partie du tournoi
+ * (E109 : un compte des lignes donnait le nombre de parties). Lu page par page :
+ * un tournoi peut dépasser le plafond de lignes d'une seule réponse.
+ */
+async function countParticipants(
+	supabase: SupabaseClient<Database>,
+	tournamentId: string
+): Promise<number> {
+	const students = new Set<string>();
+	for (let from = 0; ; from += GAMES_PAGE_SIZE) {
+		const { data, error: gamesError } = await supabase
+			.from('minesweeper_tournament_games')
+			.select('id, student_id')
+			.eq('tournament_id', tournamentId)
+			.order('id')
+			.range(from, from + GAMES_PAGE_SIZE - 1);
+		if (gamesError) sanitizePostgresError(gamesError, 'MINESWEEPER_TOURNAMENT_LIST');
+		for (const game of data ?? []) students.add(game.student_id);
+		if (!data || data.length < GAMES_PAGE_SIZE) return students.size;
+	}
+}
 
 /**
  * List tournaments for the authenticated user
@@ -97,15 +127,9 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		// For each tournament, get participant count
 		const tournamentsWithCount = await Promise.all(
 			(tournaments || []).map(async (tournament) => {
-				// Count unique students who have played in this tournament
-				const { count } = await locals.supabase
-					.from('minesweeper_tournament_games')
-					.select('student_id', { count: 'exact', head: true })
-					.eq('tournament_id', tournament.id);
-
 				return {
 					...tournament,
-					participant_count: count || 0,
+					participant_count: await countParticipants(locals.supabase, tournament.id),
 					is_creator: tournament.creator_id === profile.id
 				};
 			})

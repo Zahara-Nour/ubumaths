@@ -1,0 +1,229 @@
+{
+	"id": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+	"title": "Méthode : quelle probabilité est demandée ?",
+	"description": "Reconnaître dans une phrase P_M(T), P_T(M) ou P(M ∩ T) (test de dépistage).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"hint": "Cherche le groupe dans lequel on se place (« parmi », « sachant que », « une personne qui… ») : c'est la condition, écrite en indice.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est proposé à une population. On choisit une personne au hasard et on note $M$ l'évènement « la personne est malade » et $T$ l'évènement « le test de la personne est positif ».\n\nQuelle notation désigne la probabilité qu'**une personne malade** ait un test positif ?\n\n```choix\n- $P_M(T)$\n- $P_T(M)$\n- $P(M\\cap T)$\n- $P(T)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se place parmi les personnes malades : la condition est $M$. On cherche la probabilité de $T$ sachant $M$, notée $P_M(T)$."
+				]
+			}
+		},
+		{
+			"hint": "Cherche le groupe dans lequel on se place (« parmi », « sachant que », « une personne qui… ») : c'est la condition, écrite en indice.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est proposé à une population. On choisit une personne au hasard et on note $M$ l'évènement « la personne est malade » et $T$ l'évènement « le test de la personne est positif ».\n\nQuelle notation désigne la probabilité qu'**une personne dont le test est positif** soit malade ?\n\n```choix\n- $P_T(M)$\n- $P_M(T)$\n- $P(M\\cap T)$\n- $P(M)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se place parmi les personnes au test positif : la condition est $T$. On cherche $P_T(M)$.",
+					"Ce n'est pas $P_M(T)$ : les deux nombres sont en général très différents (faux positifs)."
+				]
+			}
+		},
+		{
+			"hint": "Dans cette phrase, se place-t-on dans un groupe particulier ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est proposé à une population. On choisit une personne au hasard et on note $M$ l'évènement « la personne est malade » et $T$ l'évènement « le test de la personne est positif ».\n\nQuelle notation désigne la probabilité qu'une personne soit malade **et** ait un test positif ?\n\n```choix\n- $P(M\\cap T)$\n- $P_M(T)$\n- $P_T(M)$\n- $P(T)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["« Et » sans groupe imposé : c'est l'intersection, $P(M\\cap T)$."]
+			}
+		},
+		{
+			"hint": "Cherche le groupe dans lequel on se place (« parmi », « sachant que », « une personne qui… ») : c'est la condition, écrite en indice.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est proposé à une population. On choisit une personne au hasard et on note $M$ l'évènement « la personne est malade » et $T$ l'évènement « le test de la personne est positif ».\n\nQuelle notation désigne la proportion de tests négatifs **parmi les personnes non malades** ?\n\n```choix\n- $P_{\\overline{M}}(\\overline{T})$\n- $P_{\\overline{T}}(\\overline{M})$\n- $P(\\overline{M}\\cap\\overline{T})$\n- $1-P_M(T)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se place parmi les personnes non malades : la condition est $\\overline{M}$. On cherche la probabilité de $\\overline{T}$ sachant $\\overline{M}$, notée $P_{\\overline{M}}(\\overline{T})$.",
+					"$1-P_M(T)=P_M(\\overline{T})$ concerne les malades, pas les non-malades."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne démarche",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["1_GEN"],
+		"pointsAjoutes": ["1GEN-065"]
+	}
+}

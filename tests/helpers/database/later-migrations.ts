@@ -73,8 +73,12 @@ export const AUTOMATISMES_LYCEE_PROBABILITES =
 /** Points TCOMP-221, 334-338 sur « limites usuelles », 354 sur « positivité et inégalités », chantier questions-tcomp (lot 0b). */
 export const QUESTIONS_TCOMP_0B =
 	'supabase/migrations/20261211102140_questions_tcomp_0b_points_et_retags.sql';
+/** Points 1GEN-065 à 067 (probabilité conditionnelle), les suivants de 1_GEN glissent : écart D56. */
+export const POINTS_1GEN_PROBABILITES_CONDITIONNELLES =
+	'supabase/migrations/20261220085603_points_1gen_probabilites_conditionnelles.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	POINTS_1GEN_PROBABILITES_CONDITIONNELLES,
 	QUESTIONS_TCOMP_0B,
 	AUTOMATISMES_LYCEE_PROBABILITES,
 	AUTOMATISMES_LYCEE_STATISTIQUES,

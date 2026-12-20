@@ -104,8 +104,6 @@ Toutes ces décisions sont de David, entre le 2026-11-09 et le 2026-11-18.
   dessins des Bêtes (7) ; le retrait de l'ancien portage de Navadra (8).
 - **Le bestiaire est provisoire** : trois Bêtes par Province aux noms d'attente (« Bête de
   Nombrilie n° 1 »), comme les noms des coups. Les vraies fiches attendent la relecture de David.
-- **Une faute de typographie** dans l'en-tête du combat : « Tour 1· coup 1 sur 3 », sans espace
-  avant le point (V308).
 - **La triche reste possible**, comme partout où la correction se fait dans le navigateur : le
   serveur ne vérifie pas que la question répondue est celle qu'il a posée. Une réponse forgée ne
   rapporte pas plus qu'ailleurs, et les gidouilles restent plafonnées.

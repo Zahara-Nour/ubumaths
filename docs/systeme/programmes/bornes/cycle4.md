@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme du cycle 4 (5e, 4e, 3e) : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : en 5e, on additionne et soustrait des relatifs ; le produit et le quotient attendent la 4e. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../arbre-des-notions.md).
+
 # Bornes des points du cycle 4 (5e, 4e, 3e)
 
 Objectif : pour chaque point de programme neuf (`curriculum_points`, `node_id` non nul, non archivé), dire jusqu'où vont les questions générées (« seulement »). 291 points lus en prod le 2026-10-18 : 143 en 5e, 82 en 4e, 66 en 3e.

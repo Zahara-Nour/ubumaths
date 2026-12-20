@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : lot écrit, PR #4345 ouverte._
+_Mis à jour le 2026-12-20 : chantier clos, 16 séries en prod, journal archivé._
 
-- **État** : phase 0 validée ; 13 neufs et 4 publiés complétés, specs vertes, simulations prod vertes, essai local
-  vu ; PR #4345 (non mergée) · **Prochaine action** : après les écritures de David, commiter les ids, migration de
-  rangement dans la PR, merge, `db:migrate` · **En attente de David** : avis sur l'erreur remplacée de `8b6f9e98` v2,
-  puis `create-questions --publier` et `update-published-questions --lot pythagore-erreurs-4 --publier` depuis le
-  worktree · **Pièges** : `8b6f9e98` v2, « les deux si appliqués » = toujours la bonne réponse (condition `q != r`)
-  · **Worktree / branche** : `../ubumaths-wt-series-4e-pythagore`, `feat/series-4e-pythagore`.
+- **État** : clos. 16 séries en prod (15 du bloc, 1 de Préparation), rattachées au modèle de chapitre (aucune classe
+  liée) ; fichier `scripts/series/chapitres/4-pythagore.json` avec ses ids · **Prochaine action** : aucune ·
+  **En attente de David** : compléter les Préparations de 3e (ch. 11, 12, 14) par les cartes C1 et C3 ? ·
+  **Pièges** : aucun · **Worktree / branche** : aucun après le merge.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 7 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 7 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-19)
 
@@ -44,7 +42,7 @@ v0–v3 ; `8b6f9e98` v1–v3. Toutes les specs vertes. Écartés : `22d947f4` v9
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-20)
 
-Données : [`questions/series-4e-pythagore-composition.py`](questions/series-4e-pythagore-composition.py).
+Données : [`questions/series-4e-pythagore-composition.py`](../../wip/questions/series-4e-pythagore-composition.py).
 Page unique : https://claude.ai/artifact/LC41LFXkQBbG6s7f4PUz1p
 
 | Partie                | Groupe                               | Notion                       | Types                                       |
@@ -147,3 +145,24 @@ qui la remplace par une autre vraie erreur.
   brouillons, 5 aperçus sans erreur de console. Écart à la phase 0 : `8b6f9e98` v2, « les deux si appliqués sans
   test » égale la bonne réponse sur tous les tirages (la condition `q != r` force les deux « si ») ; remplacée par
   « premier si oublié » (n + d), soumise à David. PR #4345.
+- 2026-12-20 : David crée les 13 brouillons en prod et lance `update-published-questions --lot pythagore-erreurs-4
+--publier` (4 modifiés, erreurs prévues vérifiées en prod) ; le remplacement de l'erreur de `8b6f9e98` v2 est pris
+  comme accepté (commande lancée sans réponse écrite ; à reposer si David le conteste). Ids et migration de rangement
+  ajoutés à #4345 ; merge suspendu par un `deploy:prod` en cours.
+- 2026-12-20 : merge suspendu par un `deploy:prod`, puis conflit avec `main` dans la liste des lots de
+  `update-published-questions.ts` (lot `parallelogrammes-erreurs-5` d'une autre session, les deux gardés) ; #4345
+  mergée. `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
+- 2026-12-20 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
+  session ; lue dans `schema_migrations`, 13 brouillons rangés avec leur point (vérifié). Relecture demandée.
+- 2026-12-20 : relecture validée par David (« je valide la relecture »). Simulation `publier-lot.ts` en prod :
+  13 brouillons passent le contrôle. `--publier` demandé à David.
+- 2026-12-20 : `publier-lot --publier` de David : 13/13 publiés (statut relu). Worktree
+  `series-4e-pythagore-fichier` ; générateur `questions/series-4e-pythagore-fichier.py` (ids et nœuds lus en prod) ;
+  simulation prod : 16 séries prêtes, 0 chapitre lié. Essai local (modèle « Pythagore 4e (essai) », chapitre de
+  6B West Bay, 13 neufs publiés en local) : 16 enregistrées, rattachées, publiées ; relance : rien d'écrit ;
+  `pnpm voir --compte prof` : Préparation dans sa section, deux parties, groupes et bilans dans l'ordre, 0 erreur.
+- 2026-12-20 : `creer-series-chapitre --publier` de David : 16 séries enregistrées, 16 rattachées au modèle,
+  0 chapitre lié. Vérifié en prod (lecture seule) : 16 séries, 1 de Préparation dans sa section, 16 rattachements,
+  aucune série typée sans notion ni partie. Ids commités. Journal d'année : chapitre 7 fait, ligne « Préparations à
+  revoir » ajoutée. Les cartes C1 (racine carrée) et C3 (Pythagore) comblent trois lignes du journal de 3e
+  (ch. 11, 12, 14) : proposé à David. Journal archivé.

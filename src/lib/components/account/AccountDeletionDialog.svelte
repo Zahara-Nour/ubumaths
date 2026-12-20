@@ -77,9 +77,9 @@
 
 			if (!response.ok) {
 				if (response.status === 429) {
-					error = 'Vous avez deja fait une demande de suppression. Reessayez dans 24 heures.';
+					error = 'Vous avez déjà fait une demande de suppression. Réessayez dans 24 heures.';
 				} else {
-					error = data.message || 'Une erreur est survenue. Veuillez reessayer.';
+					error = data.message || 'Une erreur est survenue. Veuillez réessayer.';
 				}
 				return;
 			}
@@ -94,7 +94,7 @@
 			}
 
 			// Success - close dialog and redirect
-			toaster.success('Votre compte a ete supprime avec succes.');
+			toaster.success('Votre compte a été supprimé avec succès.');
 			handleClose();
 
 			// Redirect to home after a short delay
@@ -103,7 +103,7 @@
 			}, 500);
 		} catch (err) {
 			console.error('Account deletion error:', err);
-			error = 'Une erreur reseau est survenue. Verifiez votre connexion.';
+			error = 'Une erreur réseau est survenue. Vérifiez votre connexion.';
 		} finally {
 			isDeleting = false;
 		}
@@ -120,25 +120,25 @@
 					Supprimer votre compte
 				</Dialog.Title>
 				<Dialog.Description>
-					Cette action est irreversible. Toutes vos donnees seront definitivement supprimees.
+					Cette action est irréversible. Toutes vos données seront définitivement supprimées.
 				</Dialog.Description>
 			</Dialog.Header>
 
 			<div class="space-y-4 py-4">
 				<div class="rounded-lg border border-destructive/20 bg-destructive/5 p-4">
-					<h4 class="mb-2 font-medium text-destructive">Ce qui sera supprime :</h4>
+					<h4 class="mb-2 font-medium text-destructive">Ce qui sera supprimé :</h4>
 					<ul class="space-y-1 text-sm text-muted-foreground">
 						<li>• Votre profil et informations personnelles</li>
 						<li>• Votre historique de progression</li>
 						<li>• Vos messages et conversations</li>
-						<li>• Vos fichiers et pieces jointes</li>
-						<li>• Vos recompenses et inventaire</li>
+						<li>• Vos fichiers et pièces jointes</li>
+						<li>• Vos récompenses et inventaire</li>
 					</ul>
 				</div>
 
 				<p class="text-sm text-muted-foreground">
-					Conformement au RGPD (Article 17), vous avez le droit de demander la suppression de vos
-					donnees personnelles. Cette suppression sera effective immediatement.
+					Conformément au RGPD (Article 17), vous avez le droit de demander la suppression de vos
+					données personnelles. Cette suppression sera effective immédiatement.
 				</p>
 			</div>
 
@@ -159,7 +159,7 @@
 					Confirmer la suppression
 				</Dialog.Title>
 				<Dialog.Description>
-					Pour confirmer la suppression definitive de votre compte, veuillez saisir la phrase
+					Pour confirmer la suppression définitive de votre compte, veuillez saisir la phrase
 					ci-dessous.
 				</Dialog.Description>
 			</Dialog.Header>
@@ -212,7 +212,7 @@
 						Suppression...
 					{:else}
 						<Trash2 class="mr-2 h-4 w-4" />
-						Supprimer definitivement
+						Supprimer définitivement
 					{/if}
 				</Button>
 			</Dialog.Footer>
