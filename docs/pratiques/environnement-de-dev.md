@@ -666,6 +666,10 @@ _Vérifié le 2026-12-08 (chiffres de runs et de durées mesurés ailleurs : non
   `sveltekit()` depuis SvelteKit 3 : `regions: ['cdg1']`, runtime `nodejs22.x`) ; le `iad1` des réglages du projet n'est qu'un défaut remplacé. Fluid Compute actif.
 - `vercel.json` pose les en-têtes de cache : 30 jours pour `/fonts/` et `/upsilon-simulator/`, 1 jour
   (+ `stale-while-revalidate` 7 jours) pour les images, sons et CSS de `static/`.
+  `/typst/` est gardé un an (`immutable`) : programme, wasm et polices de Typst, servis par
+  Chiphre sous des adresses qui portent leur version (écart D59). Le bundle et les wasm viennent de
+  `node_modules` par le plugin `typstAssets` de `vite.config.ts` (`scripts/typst-assets/plugin.ts`),
+  qui arrête le serveur et le build si un paquet `@myriaddreamin/*` n'est pas en `TYPST_VERSION`.
 - `vercel.json` déclare **cinq crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
   (énigme du jour), `/api/cron/deleted-account-files`, le dimanche à 04:00 UTC (fichiers des
   comptes supprimés), `/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC (signalements
