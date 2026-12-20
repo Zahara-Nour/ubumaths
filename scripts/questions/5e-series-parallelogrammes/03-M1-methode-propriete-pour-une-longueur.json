@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-069"
+	},
+	"title": "Méthode : quelle propriété du parallélogramme pour une longueur",
+	"description": "Choix : la propriété pour CD (côtés opposés), OC et BD (milieu des diagonales) ; pièges : diagonales de même longueur, côtés consécutifs égaux, mesurer",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme de centre $O$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD et ses diagonales [AC] et [BD], qui se coupent en O. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\n```\n\nOn connaît $AB$ et on cherche $CD$. Quelle propriété utilise-t-on ?\n\n```choix\n- Les côtés opposés d'un parallélogramme ont la même longueur.\n- Les diagonales d'un parallélogramme ont la même longueur.\n- Deux côtés consécutifs d'un parallélogramme ont la même longueur.\n- On mesure la longueur cherchée sur la figure.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$[AB]$ et $[CD]$ sont deux côtés **opposés** : $CD = AB$.",
+					"Les diagonales d'un parallélogramme n'ont pas, en général, la même longueur ; deux côtés consécutifs non plus. Et une mesure sur une figure n'est jamais une preuve."
+				]
+			},
+			"hint": "Les côtés $[AB]$ et $[CD]$ sont-ils opposés ou consécutifs ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme de centre $O$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD et ses diagonales [AC] et [BD], qui se coupent en O. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\n```\n\nOn connaît $OA$ et on cherche $OC$. Quelle propriété utilise-t-on ?\n\n```choix\n- Les diagonales d'un parallélogramme se coupent en leur milieu.\n- Les diagonales d'un parallélogramme ont la même longueur.\n- Deux côtés consécutifs d'un parallélogramme ont la même longueur.\n- On mesure la longueur cherchée sur la figure.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de la diagonale $[AC]$ : $OC = OA$.",
+					"Les diagonales d'un parallélogramme n'ont pas, en général, la même longueur ; deux côtés consécutifs non plus. Et une mesure sur une figure n'est jamais une preuve."
+				]
+			},
+			"hint": "Où est le point $O$ sur la diagonale $[AC]$ ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme de centre $O$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD et ses diagonales [AC] et [BD], qui se coupent en O. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\n```\n\nOn connaît $OB$ et on cherche $BD$. Quelle propriété utilise-t-on ?\n\n```choix\n- Les diagonales d'un parallélogramme se coupent en leur milieu.\n- Les diagonales d'un parallélogramme ont la même longueur.\n- Deux côtés consécutifs d'un parallélogramme ont la même longueur.\n- On mesure la longueur cherchée sur la figure.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est le milieu de la diagonale $[BD]$ : $BD = 2 \\times OB$.",
+					"Les diagonales d'un parallélogramme n'ont pas, en général, la même longueur ; deux côtés consécutifs non plus. Et une mesure sur une figure n'est jamais une preuve."
+				]
+			},
+			"hint": "Où est le point $O$ sur la diagonale $[BD]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "côtés opposés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diagonales égales",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côtés consécutifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "milieu des diagonales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diagonales égales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côtés consécutifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "milieu des diagonales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diagonales égales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côtés consécutifs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

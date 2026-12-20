@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	},
+	"title": "Méthode : prouver un rectangle, un losange ou un carré",
+	"description": "Choix : la propriété des diagonales qui prouve un rectangle, un losange, un carré ; pièges : la propriété d'une autre figure, côtés opposés parallèles",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **rectangle**, il suffit de prouver que :\n\n```choix\n- ses diagonales ont la même longueur\n- ses diagonales sont perpendiculaires\n- ses côtés opposés sont parallèles\n- ses diagonales ont la même longueur et sont perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un parallélogramme dont les diagonales ont la même longueur est un rectangle.",
+					"Des diagonales perpendiculaires en font un losange, pas un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus qu'il n'en faut."
+				]
+			},
+			"hint": "Quelle propriété des diagonales est celle du rectangle ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **losange**, il suffit de prouver que :\n\n```choix\n- ses diagonales sont perpendiculaires\n- ses diagonales ont la même longueur\n- ses côtés opposés sont parallèles\n- ses diagonales ont la même longueur et sont perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un parallélogramme dont les diagonales sont perpendiculaires est un losange.",
+					"Des diagonales de même longueur en font un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus qu'il n'en faut."
+				]
+			},
+			"hint": "Quelle propriété des diagonales est celle du losange ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **carré**, il suffit de prouver que :\n\n```choix\n- ses diagonales ont la même longueur et sont perpendiculaires\n- ses diagonales ont la même longueur\n- ses diagonales sont perpendiculaires\n- ses côtés opposés sont parallèles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est à la fois un rectangle et un losange : il faut les deux propriétés, diagonales de même longueur **et** perpendiculaires.",
+					"Une seule des deux ne prouve qu'un rectangle ou qu'un losange. Des côtés opposés parallèles, tout parallélogramme en a."
+				]
+			},
+			"hint": "Un carré est-il un rectangle, un losange, ou les deux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diagonales de même longueur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diagonales perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même longueur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les deux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même longueur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

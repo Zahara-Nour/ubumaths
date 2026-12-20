@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires",
+		"point": "5-115"
+	},
+	"title": "Problème : semer du gazon",
+	"description": "Saisie sur figure : jardin moins une allée en parallélogramme (erreurs : allée non retirée, côté oblique, allée seule) ; rectangle + triangle, nombre de sacs (erreurs : au-dessous, sans le triangle, sans ÷ 2)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un jardin rectangulaire est traversé par une allée en forme de parallélogramme. On sème du gazon partout sauf sur l'allée.\n\n```figure\nfenetre: -2.4 ; 11 ; -1.2 ; 6.2\ngrille: non\ndescription: Un jardin rectangulaire, en vert, traversé de bas en haut par une allée en forme de parallélogramme, en gris. La longueur et la largeur du jardin, la base de l'allée et son côté oblique sont marquées. La figure n'est pas en vraie grandeur.\n---\na = point(0, 0, visible=faux)\nb = point(10, 0, visible=faux)\nc = point(10, 5, visible=faux)\ng = point(0, 5, visible=faux)\npolygone(a, b, c, g, remplissage=\"vert\", opacite_fond=0.3)\np = point(4, 0, visible=faux)\nq = point(5.5, 0, visible=faux)\nr = point(7, 5, visible=faux)\ns = point(5.5, 5, visible=faux)\npolygone(p, q, r, s, remplissage=\"gris\", opacite_fond=0.6)\ntexte(2.5, 5.6, \"{{L}} m\")\ntexte(-1.3, 2.5, \"{{l}} m\")\ntexte(4.75, -0.6, \"{{a}} m\")\ntexte(7.2, 2.3, \"{{s}} m\")\n```\n\nAire à semer $= ?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "15..30"
+				},
+				{
+					"name": "l",
+					"expression": "8..12"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "s",
+					"expression": "9..15"
+				}
+			],
+			"conditions": ["s>l", "s<=l+3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l-a*l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu n'as pas retiré l'allée : on ne sème que le jardin moins l'allée.",
+							"label": "allée non retirée"
+						},
+						{
+							"answer": "{{eval:L*l-a*s}}",
+							"message": "Tu as calculé l'aire de l'allée avec son côté oblique : sa hauteur est la largeur du jardin, perpendiculaire à sa base.",
+							"label": "allée avec le côté oblique"
+						},
+						{
+							"answer": "{{eval:a*l}}",
+							"message": "Tu as calculé l'aire de l'allée seule : on sème le reste du jardin, il faut la retirer de l'aire du jardin.",
+							"label": "allée seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Jardin : ${{L}} \\times {{l}} = {{eval:L*l}}~\\unit{m^2}$.",
+					"Allée : sa base mesure ${{a}}$ m et sa hauteur est la largeur du jardin, ${{l}}$ m : ${{a}} \\times {{l}} = {{eval:a*l}}~\\unit{m^2}$.",
+					"Aire à semer : ${{eval:L*l}} - {{eval:a*l}} = \\textcolor{{{color:primary.0}}}{{{eval:L*l-a*l}}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Quelle est la hauteur de l'allée, perpendiculaire à sa base ?"
+		},
+		{
+			"statement": "Un terrain est formé d'un rectangle et d'un triangle. Un sac de graines permet de semer ${{eval:5*w}}~\\unit{m^2}$.\n\n```figure\nfenetre: -2.2 ; 12 ; -1.2 ; 5\ngrille: non\ndescription: Un terrain, en vert : un rectangle et, accolé à son côté droit, un triangle dont la hauteur, en pointillés, est perpendiculaire à ce côté. La figure n'est pas en vraie grandeur.\n---\na = point(0, 0, visible=faux)\nb = point(8, 0, visible=faux)\nc = point(11, 2, visible=faux)\nd = point(8, 4, visible=faux)\ng = point(0, 4, visible=faux)\npolygone(a, b, c, d, g, remplissage=\"vert\", opacite_fond=0.3)\nsegment(b, d, trait=\"tirets\")\nk = point(8, 2, visible=faux)\nsegment(k, c, trait=\"pointilles\")\nangle(c, k, d, marque=\"carre\")\ntexte(4, -0.6, \"{{L}} m\")\ntexte(-1.2, 2, \"{{l}} m\")\ntexte(9.5, 2.5, \"{{t}} m\")\n```\n\nNombre de sacs à acheter $= ?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "10..20"
+				},
+				{
+					"name": "l",
+					"expression": "6..12"
+				},
+				{
+					"name": "t",
+					"expression": "4..10"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["l*t>=20*w", "mod(l*t,2)==0", "mod(2*L*l+l*t,10*w)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ceil((L*l+l*t/2)/(5*w))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((L*l+l*t/2)/(5*w))}}",
+							"message": "Tu as arrondi au-dessous : avec ce nombre de sacs, une partie du terrain resterait sans gazon. Il faut un sac de plus.",
+							"label": "arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:ceil(L*l/(5*w))}}",
+							"message": "Tu n'as compté que le rectangle : il faut ajouter l'aire du triangle.",
+							"label": "sans le triangle"
+						},
+						{
+							"answer": "{{eval:ceil((L*l+l*t)/(5*w))}}",
+							"message": "Tu as oublié de diviser par 2 l'aire du triangle : base × hauteur ÷ 2.",
+							"label": "triangle sans ÷ 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rectangle : ${{L}} \\times {{l}} = {{eval:L*l}}~\\unit{m^2}$ ; triangle : ${{l}} \\times {{t}} \\div 2 = {{eval:l*t/2}}~\\unit{m^2}$.",
+					"Terrain : ${{eval:L*l}} + {{eval:l*t/2}} = {{eval:L*l+l*t/2}}~\\unit{m^2}$, et ${{eval:L*l+l*t/2}} \\div {{eval:5*w}}$ n'est pas un nombre entier : il est compris entre ${{eval:floor((L*l+l*t/2)/(5*w))}}$ et ${{eval:ceil((L*l+l*t/2)/(5*w))}}$.",
+					"On ne peut pas acheter un morceau de sac : il faut $\\textcolor{{{color:primary.0}}}{{{eval:ceil((L*l+l*t/2)/(5*w))}}}$ sacs."
+				]
+			},
+			"hint": "Calcule l'aire du terrain en deux morceaux, puis le nombre de sacs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 168",
+			"variationIndex": 0,
+			"variables": {
+				"L": "23",
+				"l": "8",
+				"a": "2",
+				"s": "9"
+			},
+			"answers": ["168"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (allée non retirée) : 120",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "8",
+				"a": "2",
+				"s": "9"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré l'allée : on ne sème que le jardin moins l'allée."
+			}
+		},
+		{
+			"description": "Erreur prévue (allée avec le côté oblique) : 102",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "8",
+				"a": "2",
+				"s": "9"
+			},
+			"answers": ["102"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire de l'allée avec son côté oblique : sa hauteur est la largeur du jardin, perpendiculaire à sa base."
+			}
+		},
+		{
+			"description": "Erreur prévue (allée seule) : 16",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "8",
+				"a": "2",
+				"s": "9"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire de l'allée seule : on sème le reste du jardin, il faut la retirer de l'aire du jardin."
+			}
+		},
+		{
+			"description": "Réponse juste : 10",
+			"variationIndex": 1,
+			"variables": {
+				"L": "15",
+				"l": "10",
+				"t": "8",
+				"w": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (arrondi au-dessous) : 8",
+			"variationIndex": 1,
+			"variables": {
+				"L": "10",
+				"l": "6",
+				"t": "7",
+				"w": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi au-dessous : avec ce nombre de sacs, une partie du terrain resterait sans gazon. Il faut un sac de plus."
+			}
+		},
+		{
+			"description": "Erreur prévue (sans le triangle) : 6",
+			"variationIndex": 1,
+			"variables": {
+				"L": "10",
+				"l": "6",
+				"t": "7",
+				"w": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le rectangle : il faut ajouter l'aire du triangle."
+			}
+		},
+		{
+			"description": "Erreur prévue (triangle sans ÷ 2) : 11",
+			"variationIndex": 1,
+			"variables": {
+				"L": "10",
+				"l": "6",
+				"t": "7",
+				"w": "2"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 l'aire du triangle : base × hauteur ÷ 2."
+			}
+		}
+	]
+}

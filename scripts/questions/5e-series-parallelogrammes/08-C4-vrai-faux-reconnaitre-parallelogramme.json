@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-070"
+	},
+	"title": "Cours : vrai ou faux pour reconnaître un parallélogramme",
+	"description": "Vrai ou faux : une paire de côtés parallèles (trapèze), diagonales de même milieu, diagonales de même longueur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un quadrilatère qui a deux côtés opposés parallèles est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il en faut **deux paires** : un quadrilatère qui n'a qu'une paire de côtés opposés parallèles est un **trapèze**, pas forcément un parallélogramme."
+				]
+			},
+			"hint": "Pense à la forme d'un trapèze."
+		},
+		{
+			"statement": "Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est une des propriétés qui prouvent qu'un quadrilatère est un parallélogramme : ses diagonales se coupent en leur milieu."
+				]
+			},
+			"hint": "Que sait-on des diagonales d'un parallélogramme ?"
+		},
+		{
+			"statement": "Un quadrilatère dont les diagonales ont la même longueur est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Des diagonales de même longueur ne suffisent pas : il faut qu'elles aient le **même milieu**.",
+					"Un trapèze isocèle a des diagonales de même longueur, et ce n'est pas un parallélogramme."
+				]
+			},
+			"hint": "Pense à un trapèze dont les deux côtés non parallèles ont la même longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

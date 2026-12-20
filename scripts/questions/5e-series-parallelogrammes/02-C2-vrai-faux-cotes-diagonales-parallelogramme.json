@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-069"
+	},
+	"title": "Cours : vrai ou faux sur les côtés et les diagonales d'un parallélogramme",
+	"description": "Vrai ou faux : diagonales de même longueur, côtés opposés égaux, centre de symétrie, côtés consécutifs égaux",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les diagonales d'un parallélogramme ont toujours la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les diagonales d'un parallélogramme se coupent en leur **milieu**, mais elles n'ont pas en général la même longueur.",
+					"Seul le parallélogramme qui est un **rectangle** a des diagonales de même longueur."
+				]
+			},
+			"hint": "Dessine un parallélogramme très « penché » et compare ses diagonales."
+		},
+		{
+			"statement": "Dans un parallélogramme, les côtés opposés ont la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}Dans le parallélogramme $ABCD$ : $AB = DC$ et $AD = BC$."]
+			},
+			"hint": "Pense aux côtés $[AB]$ et $[DC]$ d'un parallélogramme $ABCD$."
+		},
+		{
+			"statement": "Le point où se coupent les diagonales d'un parallélogramme est son centre de symétrie.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les diagonales se coupent en leur milieu $O$ : $C$ est le symétrique de $A$ par rapport à $O$, et $D$ celui de $B$.",
+					"Le parallélogramme est donc son propre symétrique : $O$ est son **centre de symétrie**."
+				]
+			},
+			"hint": "Où sont $A$ et $C$ par rapport au point $O$ ?"
+		},
+		{
+			"statement": "Dans un parallélogramme, deux côtés consécutifs ont toujours la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ce sont les côtés **opposés** qui ont la même longueur : $AB = DC$, mais $AB$ et $AD$ sont en général différents.",
+					"Un parallélogramme dont deux côtés consécutifs ont la même longueur est un **losange**."
+				]
+			},
+			"hint": "Pense à un rectangle long et étroit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

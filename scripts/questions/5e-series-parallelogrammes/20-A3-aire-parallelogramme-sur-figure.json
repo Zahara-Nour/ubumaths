@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > parallélogramme",
+		"point": "5-073"
+	},
+	"title": "Aire d'un parallélogramme sur une figure",
+	"description": "Saisie sur figure, côté oblique donné : base et hauteur (erreurs : b × s, ÷ 2, b + h) ; hauteur relative à l'autre côté (erreurs : b × h′, b × s, ÷ 2)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 50,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme ; les longueurs sont en centimètres.\n\n```figure\nfenetre: -1.2 ; 10.5 ; -1.2 ; 4.8\ngrille: non\ndescription: Un parallélogramme ABCD ; la base [AB], le côté [AD] et la hauteur [DH], perpendiculaire à (AB), sont marqués avec leurs longueurs. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(7, 0, etiquette=\"bas-droite\")\nC = point(9.5, 4, etiquette=\"haut-droite\")\nD = point(2.5, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nH = point(2.5, 0, etiquette=\"bas\")\nsegment(D, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, D, marque=\"carre\")\ntexte(4.75, -0.6, \"{{b}}\")\ntexte(0.45, 2.4, \"{{s}}\")\ntexte(3.2, 2, \"{{h}}\")\n```\n\nAire de $ABCD$ $= ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5..12"
+				},
+				{
+					"name": "h",
+					"expression": "4..9"
+				},
+				{
+					"name": "s",
+					"expression": "5..13"
+				}
+			],
+			"conditions": ["s>h", "s<=h+4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*s}}",
+							"message": "Tu as multiplié la base par le côté oblique $[AD]$ : la hauteur associée à la base $[AB]$ est $[DH]$, perpendiculaire à $(AB)$.",
+							"label": "b × s"
+						},
+						{
+							"answer": "{{eval:b*h/2}}",
+							"message": "Tu as divisé par 2 : c'est la formule du triangle. L'aire d'un parallélogramme est base × hauteur, sans ÷ 2.",
+							"label": "b × h ÷ 2"
+						},
+						{
+							"answer": "{{eval:b+h}}",
+							"message": "On multiplie la base par la hauteur, on ne les additionne pas.",
+							"label": "b + h"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[AB]$ est $[DH]$, perpendiculaire à $(AB)$ : $DH = {{h}}$ cm. Le côté $AD$ ne sert pas.",
+					"$\\mathcal{A} = {{b}} \\times {{h}} = \\textcolor{{{color:primary.0}}}{{{eval:b*h}}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Quelle longueur est perpendiculaire à la base $[AB]$ ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme ; les longueurs sont en centimètres.\n\n```figure\nfenetre: -1.2 ; 10.5 ; -1.2 ; 4.8\ngrille: non\ndescription: Un parallélogramme ABCD ; les longueurs AB et AD sont marquées, ainsi que la hauteur [BK] issue de B, perpendiculaire à (AD), en pointillés. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(7, 0, etiquette=\"bas-droite\")\nC = point(9.5, 4, etiquette=\"haut-droite\")\nD = point(2.5, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nK = point(1.97, 3.15, etiquette=\"gauche\")\nsegment(B, K, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(A, K, B, marque=\"carre\")\ntexte(3.5, -0.6, \"{{b}}\")\ntexte(0.55, 1.75, \"{{s}}\")\ntexte(4.9, 2.0, \"{{g}}\")\n```\n\nAire de $ABCD$ $= ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5..12"
+				},
+				{
+					"name": "s",
+					"expression": "4..9"
+				},
+				{
+					"name": "g",
+					"expression": "3..11"
+				}
+			],
+			"conditions": ["g<b", "g!=s", "s!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*g}}",
+							"message": "Tu as multiplié $AB$ par la hauteur tracée : elle est perpendiculaire à $(AD)$, c'est la hauteur associée à la base $[AD]$, pas à $[AB]$.",
+							"label": "b × h′"
+						},
+						{
+							"answer": "{{eval:b*s}}",
+							"message": "Tu as multiplié deux côtés : l'aire d'un parallélogramme est une base fois la hauteur associée, pas le produit de deux côtés.",
+							"label": "b × s"
+						},
+						{
+							"answer": "{{eval:s*g/2}}",
+							"message": "Tu as divisé par 2 : c'est la formule du triangle. L'aire d'un parallélogramme est base × hauteur, sans ÷ 2.",
+							"label": "s × h′ ÷ 2"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur tracée $[BK]$ est perpendiculaire à $(AD)$ : elle est associée à la base $[AD]$, de longueur ${{s}}$ cm.",
+					"$\\mathcal{A} = AD \\times BK = {{s}} \\times {{g}} = \\textcolor{{{color:primary.0}}}{{{eval:s*g}}}~\\unit{cm^2}$. La longueur $AB$ ne sert pas."
+				]
+			},
+			"hint": "À quel côté la hauteur tracée est-elle perpendiculaire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 36",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"h": "4",
+				"s": "5"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (b × s) : 25",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"h": "4",
+				"s": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par le côté oblique $\\left[ AD \\right]$ : la hauteur associée à la base $\\left[ AB \\right]$ est $\\left[ DH \\right]$, perpendiculaire à $\\left( AB \\right)$."
+			}
+		},
+		{
+			"description": "Erreur prévue (b × h ÷ 2) : 10",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"h": "4",
+				"s": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : c'est la formule du triangle. L'aire d'un parallélogramme est base × hauteur, sans ÷ 2."
+			}
+		},
+		{
+			"description": "Erreur prévue (b + h) : 9",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"h": "4",
+				"s": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie la base par la hauteur, on ne les additionne pas."
+			}
+		},
+		{
+			"description": "Réponse juste : 35",
+			"variationIndex": 1,
+			"variables": {
+				"b": "10",
+				"s": "7",
+				"g": "5"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (b × h′) : 15",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"s": "4",
+				"g": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $AB$ par la hauteur tracée : elle est perpendiculaire à $\\left( AD \\right)$, c'est la hauteur associée à la base $\\left[ AD \\right]$, pas à $\\left[ AB \\right]$."
+			}
+		},
+		{
+			"description": "Erreur prévue (b × s) : 20",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"s": "4",
+				"g": "3"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié deux côtés : l'aire d'un parallélogramme est une base fois la hauteur associée, pas le produit de deux côtés."
+			}
+		},
+		{
+			"description": "Erreur prévue (s × h′ ÷ 2) : 6",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"s": "4",
+				"g": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : c'est la formule du triangle. L'aire d'un parallélogramme est base × hauteur, sans ÷ 2."
+			}
+		}
+	]
+}

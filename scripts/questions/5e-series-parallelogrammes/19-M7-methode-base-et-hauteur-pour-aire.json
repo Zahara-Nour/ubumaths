@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > parallélogramme",
+		"point": "5-073"
+	},
+	"title": "Méthode : la base et sa hauteur pour l'aire",
+	"description": "Choix sur figure : base et hauteur associée, intérieure puis extérieure ; pièges : base × côté oblique, périmètre, ÷ 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme.\n\n```figure\nfenetre: -1 ; 9 ; -1 ; 4.4\ngrille: non\ndescription: Un parallélogramme ABCD ; la hauteur [DH], perpendiculaire à (AB), est en pointillés bleus, avec H sur [AB].\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(8, 3.5, etiquette=\"haut-droite\")\nD = point(2, 3.5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nH = point(2, 0, etiquette=\"bas\")\nsegment(D, H, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(B, H, D, marque=\"carre\")\n```\n\nAvec la base $[AB]$, l'aire de $ABCD$ se calcule par :\n\n```choix\n- $AB \\times DH$\n- $AB \\times AD$\n- $(AB + AD) \\times 2$\n- $AB \\times DH \\div 2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[AB]$ est $[DH]$, perpendiculaire à $(AB)$ : $\\mathcal{A} = AB \\times DH$.",
+					"$[AD]$ est le côté oblique, plus long que la hauteur. $(AB + AD) \\times 2$ est le périmètre. Le $\\div 2$ est celui de l'aire du triangle."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la base $[AB]$ ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme.\n\n```figure\nfenetre: -1 ; 8 ; -2.8 ; 4.8\ngrille: non\ndescription: Un parallélogramme ABCD ; la hauteur [AK] issue de A, perpendiculaire à (BC), est en pointillés bleus : K est sur le prolongement de [CB], au-delà de B.\n---\nA = point(0, 0, etiquette=\"gauche\")\nB = point(4, 0, etiquette=\"bas-droite\")\nC = point(7, 4, etiquette=\"haut-droite\")\nD = point(3, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nK = point(2.56, -1.92, etiquette=\"bas\")\nsegment(B, K, trait=\"pointilles\")\nsegment(A, K, couleur=\"bleu\", trait=\"pointilles\", epaisseur=2)\nangle(A, K, B, marque=\"carre\")\n```\n\nAvec la base $[BC]$, l'aire de $ABCD$ se calcule par :\n\n```choix\n- $BC \\times AK$\n- $BC \\times AB$\n- $(BC + AB) \\times 2$\n- $BC \\times AK \\div 2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur associée à la base $[BC]$ est $[AK]$, perpendiculaire à $(BC)$, même si son pied $K$ est en dehors de $[BC]$ : $\\mathcal{A} = BC \\times AK$.",
+					"$[AB]$ est un côté oblique, pas une hauteur. $(BC + AB) \\times 2$ est le périmètre. Le $\\div 2$ est celui de l'aire du triangle."
+				]
+			},
+			"hint": "Quel segment est perpendiculaire à la droite $(BC)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AB × DH",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : côté oblique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "BC × AK",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : côté oblique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

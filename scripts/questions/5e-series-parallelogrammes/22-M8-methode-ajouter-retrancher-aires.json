@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires",
+		"point": "5-115"
+	},
+	"title": "Méthode : ajouter ou retrancher des aires",
+	"description": "Choix sur figure : figure en L (ajouter deux rectangles), cadre (grande aire moins petite) ; pièges : multiplier les aires, périmètre, l'autre opération",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut l'aire de cette figure.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 6\ngrille: non\ndescription: Une figure en forme de L, coloriée : un grand rectangle couché en bas, et un rectangle plus étroit posé dessus, à gauche.\n---\na = point(0, 0, visible=faux)\nb = point(6, 0, visible=faux)\nc = point(6, 2, visible=faux)\nd = point(2.5, 2, visible=faux)\nf = point(2.5, 5, visible=faux)\ng = point(0, 5, visible=faux)\npolygone(a, b, c, d, f, g, remplissage=\"bleu\", opacite_fond=0.3)\n```\n\nPour la calculer, on peut :\n\n```choix\n- la découper en deux rectangles et ajouter leurs aires\n- la découper en deux rectangles et multiplier leurs aires\n- ajouter les longueurs de tous ses côtés\n- la découper en deux rectangles et retrancher une aire de l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La figure est faite de deux rectangles **accolés** : son aire est la **somme** de leurs aires.",
+					"Multiplier deux aires ne donne pas une aire. La somme des longueurs des côtés est le **périmètre**. On retranche une aire seulement quand on a **enlevé** un morceau."
+				]
+			},
+			"hint": "La figure est-elle faite de morceaux accolés, ou d'un morceau dont on a enlevé une partie ?"
+		},
+		{
+			"statement": "On veut l'aire de ce cadre.\n\n```figure\nfenetre: -1 ; 8 ; -1 ; 6\ngrille: non\ndescription: Un cadre colorié : un grand rectangle dont on a retiré un rectangle plus petit, au milieu.\n---\na = point(0, 0, visible=faux)\nb = point(7, 0, visible=faux)\nc = point(7, 5, visible=faux)\ng = point(0, 5, visible=faux)\npolygone(a, b, c, g, remplissage=\"bleu\", opacite_fond=0.3)\np = point(1.5, 1.2, visible=faux)\nq = point(5.5, 1.2, visible=faux)\nr = point(5.5, 3.8, visible=faux)\ns = point(1.5, 3.8, visible=faux)\npolygone(p, q, r, s, remplissage=\"blanc\", opacite_fond=1)\n```\n\nPour la calculer, on peut :\n\n```choix\n- calculer l'aire du grand rectangle, puis retrancher celle du petit\n- multiplier l'aire du grand rectangle par celle du petit\n- ajouter les longueurs de tous ses côtés\n- ajouter l'aire du grand rectangle et celle du petit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cadre est le grand rectangle dont on a **enlevé** le petit : son aire est la **différence** des deux aires.",
+					"Multiplier deux aires ne donne pas une aire. La somme des longueurs des côtés est le **périmètre**. Ajouter compterait le trou, qui n'est pas dans le cadre."
+				]
+			},
+			"hint": "Le cadre est-il fait de morceaux accolés, ou d'un morceau dont on a enlevé une partie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retrancher",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "retrancher",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

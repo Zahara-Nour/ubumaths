@@ -1,0 +1,381 @@
+{
+	"id": "f628c809-526e-4a24-bbb2-2f1c28a3b5fc",
+	"title": "Problèmes de conversions d'aires",
+	"description": "Résoudre un problème qui demande de convertir des longueurs ou des aires : carreaux pour un sol, aire d'un champ en hectares, d'une affiche en m²",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/100}}",
+							"message": "Tu as pris 1 m² = 100 cm² : un carré de 1 m de côté mesure 100 cm sur 100 cm, donc 1 m² = 10 000 cm².",
+							"label": "1 m² = 100 cm²"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as donné l'aire de la pièce en m² : il faut encore chercher combien de carreaux tiennent dans cette aire.",
+							"label": "aire en m²"
+						},
+						{
+							"answer": "{{if:100*L/c+100*l/c!=L*l|{{eval:100*L/c+100*l/c}}|{{eval:n/100}}}}",
+							"message": "{{if:100*L/c+100*l/c!=L*l|Tu as additionné le nombre de carreaux sur la longueur et sur la largeur : il faut les multiplier, car les carreaux remplissent toute la surface.|Tu as pris 1 m² = 100 cm² : un carré de 1 m de côté mesure 100 cm sur 100 cm, donc 1 m² = 10 000 cm².}}",
+							"label": "somme"
+						}
+					]
+				}
+			],
+			"statement": "Une pièce rectangulaire mesure ${{L}}~\\unit{m}$ sur ${{l}}~\\unit{m}$. Un carreau est un carré de ${{c}}~\\unit{cm}$ de côté.\n\nCombien de carreaux faut-il pour couvrir le sol ?\n\n$?$ carreaux",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..8"
+				},
+				{
+					"name": "l",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(100*L/c)*(100*l/c)"
+				}
+			],
+			"conditions": ["l<L", "mod(100*L,c)==0", "mod(100*l,c)==0"],
+			"correction": {
+				"steps": [
+					"**Conversions d'aires.** $1~\\unit{m^2} = 100~\\unit{dm^2} = 10\\,000~\\unit{cm^2}$ ; $1~\\unit{ha} = 10\\,000~\\unit{m^2}$. On convertit les longueurs **avant** de calculer l'aire.",
+					"En centimètres, la pièce mesure ${{eval:100*L}}~\\unit{cm}$ sur ${{eval:100*l}}~\\unit{cm}$.",
+					"Dans la longueur : ${{eval:100*L}} \\div {{c}} = {{eval:100*L/c}}$ carreaux ; dans la largeur : ${{eval:100*l}} \\div {{c}} = {{eval:100*l/c}}$ carreaux.",
+					"Il faut ${{eval:100*L/c}} \\times {{eval:100*l/c}} = \\textcolor{{{color:primary.0}}}{{{n}}}$ carreaux."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l/100}}",
+							"message": "Tu as pris 1 ha = 100 m² : 1 ha est l'aire d'un carré de 100 m de côté, soit 10 000 m².",
+							"label": "1 ha = 100 m²"
+						},
+						{
+							"answer": "{{eval:L*l/1000}}",
+							"message": "Tu as pris 1 ha = 1 000 m² : 1 ha est l'aire d'un carré de 100 m de côté, soit 10 000 m².",
+							"label": "1 ha = 1 000 m²"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as donné l'aire en m² : il faut la convertir en hectares, avec 1 ha = 10 000 m².",
+							"label": "en m²"
+						}
+					]
+				}
+			],
+			"statement": "Un champ rectangulaire mesure ${{L}}~\\unit{m}$ sur ${{l}}~\\unit{m}$.\n\nQuelle est son aire en hectares ?\n\n$?~\\unit{ha}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "100|200|250|400|500"
+				},
+				{
+					"name": "l",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "A",
+					"expression": "eval:L*l/10000;d"
+				}
+			],
+			"conditions": ["l<L"],
+			"correction": {
+				"steps": [
+					"**Conversions d'aires.** $1~\\unit{m^2} = 100~\\unit{dm^2} = 10\\,000~\\unit{cm^2}$ ; $1~\\unit{ha} = 10\\,000~\\unit{m^2}$. On convertit les longueurs **avant** de calculer l'aire.",
+					"Aire : ${{L}}~\\unit{m} \\times {{l}}~\\unit{m} = {{eval:L*l}}~\\unit{m^2}$.",
+					"${{eval:L*l}}~\\unit{m^2} = \\textcolor{{{color:primary.0}}}{{{A}}~\\unit{ha}}$ (on divise par $10\\,000$)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L*l/100}}",
+							"message": "Tu as pris 1 m² = 100 cm² : un carré de 1 m de côté mesure 100 cm sur 100 cm, donc 1 m² = 10 000 cm².",
+							"label": "1 m² = 100 cm²"
+						},
+						{
+							"answer": "{{eval:L*l/1000}}",
+							"message": "Tu as divisé par 1 000 : pour les aires, on passe de cm² à m² en divisant par 100 × 100 = 10 000.",
+							"label": "÷ 1 000"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as donné l'aire en cm² : il faut la convertir en m², avec 1 m² = 10 000 cm².",
+							"label": "en cm²"
+						}
+					]
+				}
+			],
+			"statement": "Une affiche rectangulaire mesure ${{L}}~\\unit{cm}$ sur ${{l}}~\\unit{cm}$.\n\nQuelle est son aire en mètres carrés ?\n\n$?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "50|60|80|100|120|150"
+				},
+				{
+					"name": "l",
+					"expression": "20|40|50|60"
+				},
+				{
+					"name": "A",
+					"expression": "eval:L*l/10000;d"
+				}
+			],
+			"conditions": ["l<L"],
+			"correction": {
+				"steps": [
+					"**Conversions d'aires.** $1~\\unit{m^2} = 100~\\unit{dm^2} = 10\\,000~\\unit{cm^2}$ ; $1~\\unit{ha} = 10\\,000~\\unit{m^2}$. On convertit les longueurs **avant** de calculer l'aire.",
+					"En mètres : ${{L}}~\\unit{cm} = {{eval:L/100;d}}~\\unit{m}$ et ${{l}}~\\unit{cm} = {{eval:l/100;d}}~\\unit{m}$.",
+					"${{eval:L/100;d}}~\\unit{m} \\times {{eval:l/100;d}}~\\unit{m} = \\textcolor{{{color:primary.0}}}{{{A}}~\\unit{m^2}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "4",
+				"c": "50",
+				"l": "3",
+				"n": "48"
+			},
+			"description": "Pièce 4 × 3, carreaux de 50 : 48",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"L": "4",
+				"c": "50",
+				"l": "3",
+				"n": "48"
+			},
+			"description": "Erreur : 12 (aire en m² seule)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "2",
+				"L": "200",
+				"l": "100"
+			},
+			"description": "Champ 200 × 100 : 2 ha",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["20000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "2",
+				"L": "200",
+				"l": "100"
+			},
+			"description": "Erreur : 20 000 (en m²)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "2",
+				"L": "200",
+				"l": "100"
+			},
+			"description": "Erreur : 200 (÷ 100)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "0.4",
+				"L": "80",
+				"l": "50"
+			},
+			"description": "Affiche 80 × 50 : 0,4 m²",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "0.4",
+				"L": "80",
+				"l": "50"
+			},
+			"description": "Erreur : 40 (÷ 100)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue (1 m² = 100 cm²) : 0{,}48",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "2",
+				"c": "50",
+				"n": "48"
+			},
+			"answers": ["0{,}48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris 1 m² = 100 cm² : un carré de 1 m de côté mesure 100 cm sur 100 cm, donc 1 m² = 10 000 cm²."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire en m²) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "2",
+				"c": "50",
+				"n": "48"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire de la pièce en m² : il faut encore chercher combien de carreaux tiennent dans cette aire."
+			}
+		},
+		{
+			"description": "Erreur prévue (somme) : 16",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "2",
+				"c": "50",
+				"n": "48"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de carreaux sur la longueur et sur la largeur : il faut les multiplier, car les carreaux remplissent toute la surface."
+			}
+		},
+		{
+			"description": "Erreur prévue (1 ha = 100 m²) : 250",
+			"variationIndex": 1,
+			"variables": {
+				"L": "250",
+				"l": "100",
+				"A": "2.5"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris 1 ha = 100 m² : 1 ha est l'aire d'un carré de 100 m de côté, soit 10 000 m²."
+			}
+		},
+		{
+			"description": "Erreur prévue (1 ha = 1 000 m²) : 25",
+			"variationIndex": 1,
+			"variables": {
+				"L": "250",
+				"l": "100",
+				"A": "2.5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris 1 ha = 1 000 m² : 1 ha est l'aire d'un carré de 100 m de côté, soit 10 000 m²."
+			}
+		},
+		{
+			"description": "Erreur prévue (en m²) : 25000",
+			"variationIndex": 1,
+			"variables": {
+				"L": "250",
+				"l": "100",
+				"A": "2.5"
+			},
+			"answers": ["25000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire en m² : il faut la convertir en hectares, avec 1 ha = 10 000 m²."
+			}
+		},
+		{
+			"description": "Erreur prévue (1 m² = 100 cm²) : 40",
+			"variationIndex": 2,
+			"variables": {
+				"L": "80",
+				"l": "50",
+				"A": "0.4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris 1 m² = 100 cm² : un carré de 1 m de côté mesure 100 cm sur 100 cm, donc 1 m² = 10 000 cm²."
+			}
+		},
+		{
+			"description": "Erreur prévue (÷ 1 000) : 4",
+			"variationIndex": 2,
+			"variables": {
+				"L": "80",
+				"l": "50",
+				"A": "0.4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 1 000 : pour les aires, on passe de cm² à m² en divisant par 100 × 100 = 10 000."
+			}
+		},
+		{
+			"description": "Erreur prévue (en cm²) : 4000",
+			"variationIndex": 2,
+			"variables": {
+				"L": "80",
+				"l": "50",
+				"A": "0.4"
+			},
+			"answers": ["4000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire en cm² : il faut la convertir en m², avec 1 m² = 10 000 cm²."
+			}
+		}
+	]
+}

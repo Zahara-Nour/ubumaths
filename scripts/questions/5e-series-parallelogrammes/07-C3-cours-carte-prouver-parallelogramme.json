@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-070"
+	},
+	"title": "Cours : prouver qu'un quadrilatère est un parallélogramme",
+	"description": "Carte de cours : trois façons de prouver un parallélogramme (définition, côtés opposés égaux non croisé, diagonales de même milieu), codages seulement, rédaction On sait que, Or, Donc",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment prouver qu'un quadrilatère est un parallélogramme ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On ne mesure pas : on s'appuie seulement sur les **codages** de la figure et sur l'énoncé.",
+					"Un quadrilatère est un parallélogramme si ses côtés opposés sont **parallèles** deux à deux (c'est la définition) ; ou si, **non croisé**, ses côtés opposés ont la **même longueur** deux à deux ; ou si ses diagonales ont le **même milieu**.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un quadrilatère ABCD et ses diagonales, qui se coupent en O ; OA = OC (un trait) et OB = OD (deux traits).\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\nmarque_segment(A, O)\nmarque_segment(O, C)\nmarque_segment(B, O, traits=2)\nmarque_segment(O, D, traits=2)\n```",
+					"On rédige en trois temps. **On sait que** $O$ est le milieu de $[AC]$ et de $[BD]$. **Or**, si les diagonales d'un quadrilatère ont le même milieu, c'est un parallélogramme. **Donc** $ABCD$ est un parallélogramme."
+				]
+			},
+			"hint": "Pense aux côtés opposés, puis aux diagonales."
+		}
+	],
+	"testSpecs": []
+}
