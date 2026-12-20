@@ -265,7 +265,6 @@ sont ouverts comme à tous.
   du démineur : aucun n'est dans le menu.
 - Les quatre cartes VIP de Mathémo s'affichent sans image (fichiers absents).
 - En prod, aucune énigme du jour : une seule énigme en base, en brouillon (contenu à publier).
-- Dans la liste des tournois du prof, « N participants » compte les parties, pas les élèves.
 - L'échange direct de cartes ne vérifie pas le consentement côté serveur, alors que la vente et
   l'usage le font (à vérifier).
 - Le démineur à deux n'a aucun lien dans l'interface, et ne rapportera rien tant qu'il n'a pas
