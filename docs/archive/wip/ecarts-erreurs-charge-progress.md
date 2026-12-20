@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot erreurs-charge (L213) — journal
 date: 2026-12-20
-status: A réduit et B faits, PR ouverte
+status: fini, #4363 mergée (2026-12-20)
 ---
 
 ## Reprendre ici
