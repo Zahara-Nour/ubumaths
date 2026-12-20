@@ -4,18 +4,17 @@
 
 _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : 26 modèles publiés (David, 26/26) ; fichier des séries écrit (worktree
-  `series-5e-parallelogrammes-fichier`, commité) : simulation contre la prod 28 prêtes ; essai local vert.
-- **Prochaine action** : après le `--publier` de David, vérifier en prod (28 séries, 28 rattachements), commiter les
-  ids, PR, merge ; puis cocher le ch. 9 dans `cinquieme-progress.md`, archiver ce journal.
-- **En attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree (chemins absolus).
+- **État** : chantier fini le 2026-12-20. 28 séries en prod (27 typées + Préparation), rattachées au modèle
+  `deb56f6d` ; fichier `scripts/series/chapitres/5-parallelogrammes.json` (#4359). Journal archivé.
+- **Prochaine action** : aucune ; chapitre suivant de 5e : `/series-chapitre 5`.
+- **En attente de David** : rien.
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
-- **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes-fichier`, branche `feat/series-5e-parallelogrammes-fichier`.
+- **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 9 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 9 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-20)
 
@@ -52,7 +51,7 @@ Export dans le scratchpad, lu variation par variation ; `question:specs --file` 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-20)
 
-Données : [`questions/series-5e-parallelogrammes-composition.py`](questions/series-5e-parallelogrammes-composition.py)
+Données : [`questions/series-5e-parallelogrammes-composition.py`](../../wip/questions/series-5e-parallelogrammes-composition.py)
 (totaux par script). Page à cocher : https://claude.ai/artifact/G2TAXxeUJYUXrwxAHjAMCq (capacité `db`).
 
 | Partie                         | Groupes (rangement) · types                                                                                                                                                                               | Séries | À écrire |
@@ -93,7 +92,7 @@ prod : 5-067 à 5-072 et 5-133 sur « parallélogrammes » ; 5-073 sur « parall
 « unités et conversions »). Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part) et 5 vrai/faux,
 `intent: course` ; **Méthodes** = choix **simple** sans calcul ou étapes à ranger, `intent: method` ; Applications et
 Problèmes à saisie (deux Problèmes à choix, P1 et P2), avec figure quand elle aide. Chaque variation a un coup de pouce.
-Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou (`$CD = ?$ cm`,
+Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou (`$CD = ?$ cm`,
 `$\mathcal{A} = ?~\unit{cm^2}$`), consigne courte de la liste fermée en `exerciseInstruction`, `$$…$$` seulement seule ou
 en fin de phrase. Figures : on ne se fie qu'aux codages ; hauteurs en pointillés avec l'angle droit. Titres grepés en
 prod le 2026-12-20 : aucun pris. Erreurs prévues : trois par case à saisie (deux quand une troisième ne serait pas une
@@ -231,3 +230,11 @@ David) :
 - Essai local (modèle « Parallélogrammes 5e (essai) » `5e5e0000-…-0081`, chapitre `…-0082` de 6B West Bay,
   Préparation `…-0083` ; 26 brouillons locaux publiés en SQL) : 28 enregistrées, rattachées, publiées ; relance :
   0 écrit ; capture prof : 0 erreur de console, parties, groupes et bilans en place.
+
+## Fin (2026-12-20)
+
+- `creer-series-chapitre --publier` par David : 28 enregistrées, 28 rattachées, 0 publication (aucun chapitre de classe
+  lié). Vérifié en prod : 28 séries rattachées, 27 typées avec notion et partie, 1 en Préparation. PR #4359 mergée
+  (premier passage de CI rouge sur T51, test de la liste blanche à 301 s ; fusion de `main`, qui avait son correctif
+  #4356, puis vert).
+- Préparations des niveaux suivants : aucune ligne de 4e ou de 3e n'attendait ce chapitre.

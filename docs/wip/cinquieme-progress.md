@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, modèles créés et points reliés en prod._
+_Mis à jour le 2026-12-20, chapitre 9 (Parallélogrammes) fini._
 
 - **État** : 15 modèles `5` en prod (`draft`), 143 points reliés (vérifié, 0 sans modèle) · **Prochaine action** :
-  `/series-chapitre 5` (premier chapitre non coché) · **En attente de David** : rien · **Pièges en cours** :
+  `/series-chapitre 5` (premier chapitre non coché : 10, Carrés et cubes) · **En attente de David** : rien · **Pièges en cours** :
   modèles sans chapitre de classe lié : leurs séries ne sont publiées nulle part tant qu’une classe n’est pas liée
   · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -175,7 +175,7 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 | 6   | Triangles                             | ✅ 28 séries, `5-triangles.json`              | `series-5e-triangles`        |
 | 7   | Fractions                             | ✅ 15 séries, `5-fractions.json`              | `series-5e-fractions`        |
 | 8   | Proportionnalité et pourcentages      | ✅ 21 séries, `5-proportionnalite.json`       | `series-5e-proportionnalite` |
-| 9   | Parallélogrammes                      | en cours                                      | `series-5e-parallelogrammes` |
+| 9   | Parallélogrammes                      | ✅ 28 séries, `5-parallelogrammes.json`       | `series-5e-parallelogrammes` |
 | 10  | Carrés et cubes                       | à faire                                       | `series-5e-puissances`       |
 | 11  | Calcul littéral                       | à faire                                       | `series-5e-calcul-litteral`  |
 | 12  | Statistiques et probabilités          | à faire                                       | `series-5e-statistiques`     |
@@ -197,3 +197,4 @@ Une ligne par chapitre fait : prérequis retenus (6e, CM2), niveaux antérieurs 
 | 6. Triangles (2026-12-19)                             | « Médiatrice, milieu, perpendiculaire et aire du rectangle en 6e » : 050cfad9 (v0), 7b64a012 (carte), 3ec74bbc (v1), 66b4d4ed, 2f8cec2b (carte), 15f9d78b (v1), 9e90342c (v3), 5969f1a7 (carte), ec11ca90 (v0), 1cc0d48a (carte), 6aef6255 ×2 (v1, v2) | rien : les prérequis de 6e existent (figure codée, milieu, perpendiculaire, médiatrice, cercle circonscrit, aire du rectangle)                                          |
 | 7. Fractions (2026-12-19)                             | « Fractions égales, comparer et additionner en 6e » : e4a21734 (carte), c6fe3cbf (v0), afebbb91 (v0), 228b1620, 7ff1ac44 (v0), 58bbee5d (v0), c99be374 (v0), ddf5d292 (v0)                                                                             | rien : les prérequis de 6e existent (fractions égales, comparer à même dénominateur et à dénominateurs multiples, encadrer, additionner et soustraire)                  |
 | 8. Proportionnalité et pourcentages (2026-12-20)      | « Proportionnalité et pourcentages en 6e » : dabfc4a5 (carte), 057a1424 (v0), 3cfccd63 (v0), 33d2cad7 (v0), 52b7b516 (carte), f9e9637c (v0), 892540a1, 0e4284e3                                                                                        | rien : les prérequis de 6e existent (trois procédures, linéarité, retour à l'unité, tableau, sens d'un pourcentage, 10 % et 50 %)                                       |
+| 9. Parallélogrammes (2026-12-20)                      | « Quadrilatères usuels et aires avant la 5e » : 273dce6f (v0, CM1), 20907b18 (v1, CM1), 5c13d53e (v2, CM2), 1cc0d48a (carte), fdd849f5 (v7), 57720668 (v1), f8606374 (v0)                                                                              | rien : les prérequis de CM et de 6e existent (figures usuelles par leurs côtés et angles, aire du rectangle, relations entre unités d'aire)                             |

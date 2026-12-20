@@ -508,6 +508,10 @@ Pièges propres à ces modèles :
   peut remettre `main` à jour à ce moment et la modification disparaît en silence. Commiter juste après l'édition,
   et vérifier (`grep` d'une ligne neuve dans `origin/main`) avant de dire « poussé ».
 
+- Vérification en prod des séries d'un modèle de chapitre : `chapter_series.template_id` (pas `chapter_template_id`),
+  jointe à `series` par `series_id`. CI rouge sur un test dont le correctif a été mergé après le push de la branche
+  (T51, 2026-12-20) : fusionner `origin/main` et pousser plutôt que relancer le job (Parallélogrammes de 5e).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
