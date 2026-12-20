@@ -4,10 +4,12 @@
 
 _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 
-- **État** : phase 0 du lot validée (David, 2026-12-20). Worktree ouvert ; lot des erreurs prévues des 6 publiés
-  écrit (`parallelogrammes-erreurs-5`, simulation verte) ; générateur des 26 neufs en cours.
-- **Prochaine action** : 26 neufs verts (`question:specs`, simulation `create-questions`), essai local, PR du lot.
-- **En attente de David** : rien.
+- **État** : lot écrit et commité sur la branche (26 neufs : 9 010 tirages vérifiés, 26/26 `question:specs` code 0
+  sans avertissement ; 6 publiés : `parallelogrammes-erreurs-5`, simulation verte). Essai local : 26 brouillons créés,
+  page du lot relue à 390 px ; M6 corrigé (pièges qui suffisaient aussi).
+- **Prochaine action** : sur le « oui » de David aux écarts ci-dessous, PR du lot (sans revue : contenu), merge, puis
+  brouillons en prod par David et migration de rangement.
+- **En attente de David** : validation des écarts du lot à la phase 0 (section « Écarts à la phase 0 »).
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
 - **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes`, branche `feat/series-5e-parallelogrammes`.
@@ -204,3 +206,17 @@ David) :
   `{{if}}` (6 × 3 en carreaux de 50 cm : 12 + 6 = 18 = L × l), repliée sur « 1 m² = 100 cm² ».
 - 95bea43b v0 peut tirer AD = 0 cm (a = 3, w = 3) : écart V338 au registre, hors lot ; l'erreur « AB + AD » y est
   repliée sur « 2 × AB ».
+- Lot des 26 neufs (relevés par l'agent, relus à l'écran) :
+  1. M3 : étapes « [AO) et OC = OA » et « [BO) et OD = OB » échangeables ; devenues « placer A, B, O · tracer [AO) et
+     [BO) · au compas, C et D · tracer les côtés ».
+  2. M4 v3 : la figure ne sait pas marquer des côtés parallèles : le parallélisme est dans l'énoncé.
+  3. M2 : pièges écrits en entier (« milieu O de [AB], puis D symétrique de C » ; « DC = BC et AD = AB »).
+  4. M7 : « les deux côtés » lu comme (AB + AD) × 2, le périmètre.
+  5. M8 : troisième piège, l'autre opération (retrancher pour la figure en L, ajouter pour le cadre).
+  6. M9 : « multiplier puis convertir par 100 » donnait le bon nombre (3 × 80 ÷ 100 = 2,4) ; devenu « convertir en cm,
+     multiplier, puis diviser par 100 » (en cm² : multiplier par 10, ou par 100 après conversion en m) ; nombres fixes
+     (3 m sur 80 cm ; 1,5 m sur 40 cm).
+  7. Tirages restreints pour que les erreurs ne se confondent pas (A1, A2, A3, P3, P4, A4).
+  8. Figures en plus : P1, P2, P3.
+  9. M6 (relu à l'écran) : « diagonales de même longueur et perpendiculaires » prouve aussi un rectangle (un losange) ;
+     remplacé par « deux côtés consécutifs de même longueur » (rectangle) et « il a un angle droit » (losange).
