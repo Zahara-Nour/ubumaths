@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : avec David, le sort de `topic` et la relecture de la liste brouillon des thèmes ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : la question « que faire du `topic` actuel ».
+- **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (Analyse d'abord) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : sa validation du groupe Analyse de la liste des thèmes.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -160,6 +160,13 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   valide sur la page de relecture ; pour les annales, les mots de l'index donnent aussi les thèmes. Le filtre
   par thème ne lit que les thèmes CHOISIS. Contrôle possible : thème sans aucun nœud correspondant. Écartés :
   aucun lien (double saisie, pas de contrôle) ; thèmes calculés (= « lecture 1 », catalogue au lieu de l'esprit).
-  Sort de `topic` : en discussion.
+  **Sort de `topic` (David, 2026-12-20) : convertir puis supprimer.** Une table « topic → thème » donne le
+  thème des 294 exercices au topic net (dont 97 sans nœud, pour qui c'est la seule information) ; les 193 au
+  topic trop large (Calcul, Fonctions, Géométrie, Algèbre, Automatismes, Optimisation, BAC…) reçoivent des
+  thèmes proposés par leurs nœuds ; 27 restent à faire à la main. La colonne est supprimée en dernier, dans
+  une PR à part, après le `deploy:prod` du code qui ne la lit plus (destructif : arrêt, explication, grep).
+  Écartés : l'ignorer (97 exercices sans proposition) ; la garder (deux champs pour une même chose).
+- **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
+  table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
   l'arbre) et comprendre **le problème des doublons**.
