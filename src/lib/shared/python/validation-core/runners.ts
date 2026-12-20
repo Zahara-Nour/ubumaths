@@ -42,6 +42,41 @@ type GeneratorCaseResult =
 	  };
 
 // =============================================================================
+// Constants
+// =============================================================================
+
+/**
+ * Appel de la fonction de l'élève, dans une portée jetable qui ne reçoit
+ * JAMAIS la valeur attendue (L209). Le résultat en ressort en JSON : la
+ * comparaison ne voit que des valeurs natives, sans code de l'élève.
+ * Un argument renvoyé tel quel est un JsProxy : `to_py`. Les clés de
+ * dictionnaire doivent être des chaînes (le JSON changerait `1` en `"1"`).
+ */
+const UNIT_TEST_CALL_PY = `
+import json as _chiphre_json
+
+def _chiphre_natif(o):
+    if hasattr(o, 'to_py'):
+        return o.to_py()
+    raise TypeError(f"valeur renvoyée de type {type(o).__name__} : impossible de la comparer")
+
+def _chiphre_cles_chaines(v):
+    v = _chiphre_natif(v) if hasattr(v, 'to_py') else v
+    if isinstance(v, dict):
+        for k, x in v.items():
+            if not isinstance(k, str):
+                raise TypeError(f"clé de dictionnaire {k!r} : seules les chaînes sont comparables")
+            _chiphre_cles_chaines(x)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            _chiphre_cles_chaines(x)
+
+_chiphre_actual = _chiphre_fn(*_chiphre_test_args)
+_chiphre_cles_chaines(_chiphre_actual)
+_chiphre_actual_json = _chiphre_json.dumps(_chiphre_actual, default=_chiphre_natif)
+`;
+
+// =============================================================================
 // Functions
 // =============================================================================
 
@@ -246,6 +281,11 @@ const HIDDEN_TEST_ERROR = 'Erreur pendant un test caché.';
 /** Un dictionnaire Python neuf, vide : un espace de noms jetable. */
 function newPyDict(pyodide: PyodideInterface): PyProxy {
 	return pyodide.runPython('dict()') as PyProxy;
+}
+
+/** Vide un dictionnaire Python (méthode `dict.clear` exposée par le PyProxy). */
+function clearPyDict(scope: PyProxy): void {
+	(scope as unknown as { clear: () => void }).clear();
 }
 
 /** Libère un PyProxy ; une valeur JS ordinaire passe sans rien faire. */
@@ -453,9 +493,10 @@ async function runUnitTestBehavior(
 				studentFn = namespace.get(behavior.function_name);
 				callScope.set('_chiphre_fn', studentFn);
 				callScope.set('_chiphre_test_args', testCase.args);
-				await pyodide.runPythonAsync('_chiphre_actual = _chiphre_fn(*_chiphre_test_args)', {
-					globals: callScope
-				});
+				// Le résultat sort de la portée d'appel en JSON : tout code de
+				// l'élève (`__eq__`, `__getattr__`, sous-classes…) s'exécute ICI,
+				// où la valeur attendue n'est pas, jamais pendant la comparaison.
+				await pyodide.runPythonAsync(UNIT_TEST_CALL_PY, { globals: callScope });
 
 				// Recursive comparison handles:
 				//   - tuple ↔ list (Pyodide tuples vs JSON arrays)
@@ -465,24 +506,16 @@ async function runUnitTestBehavior(
 				//     mandated correctly-rounded by IEEE 754 — bit-level drift
 				//     between Pyodide and the test author's environment).
 				//   - everything else: strict `==`.
-				const actual: unknown = callScope.get('_chiphre_actual');
-				compareScope.set('_chiphre_actual', actual);
-				compareScope.set('_chiphre_test_expected', testCase.expected);
+				compareScope.set('_chiphre_actual_json', callScope.get('_chiphre_actual_json'));
+				compareScope.set('_chiphre_expected_json', JSON.stringify(testCase.expected));
 				compareScope.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
 				compareScope.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
-				destroyIfProxy(actual);
 
 				const result = (await pyodide.runPythonAsync(
 					`
-def _chiphre_to_py(v):
-    """Force-convert a Pyodide JsProxy (JS array/object) into a real
-    Python list/dict so that subsequent isinstance(..., (list, dict))
-    checks recognise it. Plain Python values pass through."""
-    return v.to_py() if hasattr(v, 'to_py') else v
+import json as _chiphre_json
 
 def _chiphre_compare(a, b, eps_abs, eps_rel):
-    a = _chiphre_to_py(a)
-    b = _chiphre_to_py(b)
     if isinstance(a, (tuple, list)) and isinstance(b, (tuple, list)):
         if len(a) != len(b):
             return False
@@ -503,6 +536,8 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
         return diff <= threshold
     return a == b
 
+_chiphre_actual = _chiphre_json.loads(_chiphre_actual_json)
+_chiphre_test_expected = _chiphre_json.loads(_chiphre_expected_json)
 {
     'passed': _chiphre_compare(_chiphre_actual, _chiphre_test_expected, _chiphre_eps_abs, _chiphre_eps_rel),
     'actual': _chiphre_actual,
@@ -546,7 +581,13 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
 					)
 				);
 			} finally {
+				// Vider AVANT de libérer : les fonctions définies dans une portée
+				// la référencent (cycle), elle survivrait jusqu'au ramasse-miettes,
+				// que le code de l'élève peut couper (`gc.disable()`) avant de
+				// fouiller `gc.get_objects()` (L209).
 				destroyIfProxy(studentFn);
+				clearPyDict(callScope);
+				clearPyDict(compareScope);
 				destroyIfProxy(callScope);
 				destroyIfProxy(compareScope);
 			}

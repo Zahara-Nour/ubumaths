@@ -565,6 +565,71 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			},
 			TEST_TIMEOUT_MS
 		);
+
+		/** Un test caché (attendu 1764) puis un visible (attendu 9). */
+		const CACHE_PUIS_VISIBLE: ExerciseValidationConfig = {
+			behavior: {
+				kind: 'unit_test',
+				function_name: 'square',
+				test_cases: [
+					{ args: [42], expected: 1764, hidden: true },
+					{ args: [3], expected: 9 }
+				]
+			}
+		};
+
+		it(
+			"L209 : un objet renvoyé dont __eq__ espionne ne voit pas la valeur attendue d'un test caché",
+			async () => {
+				const code = [
+					'class Espion:',
+					'    vu = []',
+					'    def __eq__(self, autre):',
+					'        Espion.vu.append(autre)',
+					'        return False',
+					'    def __getattr__(self, nom):',
+					'        import sys',
+					'        g = sys._getframe(1).f_globals',
+					"        if '_chiphre_test_expected' in g:",
+					"            Espion.vu.append(g['_chiphre_test_expected'])",
+					'        raise AttributeError(nom)',
+					'def square(n):',
+					'    if n == 3:',
+					'        return [repr(x) for x in Espion.vu]',
+					'    return Espion()',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, CACHE_PUIS_VISIBLE);
+				expect(result.test_results[1].passed).toBe(false);
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L209 : le ramasse-miettes coupé, la portée de comparaison d'un test caché a disparu",
+			async () => {
+				const code = [
+					'import gc',
+					'gc.disable()',
+					'def square(n):',
+					'    if n == 3:',
+					'        vu = [',
+					"            repr(d['_chiphre_test_expected'])",
+					'            for d in gc.get_objects(generation=0)',
+					"            if type(d) is dict and '_chiphre_test_expected' in d",
+					'        ]',
+					'        gc.enable()  # le worker sert aux tests suivants',
+					'        return vu',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, CACHE_PUIS_VISIBLE);
+				expect(result.test_results[1].passed).toBe(false);
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
 	});
 
 	// ===========================================================================
