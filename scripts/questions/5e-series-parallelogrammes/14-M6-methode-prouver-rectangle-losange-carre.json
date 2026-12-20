@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **rectangle**, il suffit de prouver que :\n\n```choix\n- ses diagonales ont la même longueur\n- ses diagonales sont perpendiculaires\n- ses côtés opposés sont parallèles\n- ses diagonales ont la même longueur et sont perpendiculaires\n```",
+			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **rectangle**, il suffit de prouver que :\n\n```choix\n- ses diagonales ont la même longueur\n- ses diagonales sont perpendiculaires\n- ses côtés opposés sont parallèles\n- deux de ses côtés consécutifs ont la même longueur\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -26,13 +26,13 @@
 			"correction": {
 				"steps": [
 					"Un parallélogramme dont les diagonales ont la même longueur est un rectangle.",
-					"Des diagonales perpendiculaires en font un losange, pas un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus qu'il n'en faut."
+					"Des diagonales perpendiculaires en font un losange, pas un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Deux côtés consécutifs de même longueur prouvent un losange."
 				]
 			},
 			"hint": "Quelle propriété des diagonales est celle du rectangle ?"
 		},
 		{
-			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **losange**, il suffit de prouver que :\n\n```choix\n- ses diagonales sont perpendiculaires\n- ses diagonales ont la même longueur\n- ses côtés opposés sont parallèles\n- ses diagonales ont la même longueur et sont perpendiculaires\n```",
+			"statement": "$ABCD$ est un parallélogramme. Pour prouver que c'est un **losange**, il suffit de prouver que :\n\n```choix\n- ses diagonales sont perpendiculaires\n- ses diagonales ont la même longueur\n- ses côtés opposés sont parallèles\n- il a un angle droit\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -43,7 +43,7 @@
 			"correction": {
 				"steps": [
 					"Un parallélogramme dont les diagonales sont perpendiculaires est un losange.",
-					"Des diagonales de même longueur en font un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus qu'il n'en faut."
+					"Des diagonales de même longueur en font un rectangle. Des côtés opposés parallèles, tout parallélogramme en a. Un angle droit prouve un rectangle."
 				]
 			},
 			"hint": "Quelle propriété des diagonales est celle du losange ?"
@@ -95,7 +95,7 @@
 			}
 		},
 		{
-			"description": "Erreur : les deux",
+			"description": "Erreur : côtés consécutifs",
 			"variationIndex": 0,
 			"variables": {},
 			"answers": ["3"],
@@ -131,7 +131,7 @@
 			}
 		},
 		{
-			"description": "Erreur : les deux",
+			"description": "Erreur : angle droit",
 			"variationIndex": 1,
 			"variables": {},
 			"answers": ["3"],

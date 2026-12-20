@@ -725,19 +725,21 @@ D_EG = r'ses diagonales ont la même longueur'
 D_PERP = r'ses diagonales sont perpendiculaires'
 D_DEUX = r'ses diagonales ont la même longueur et sont perpendiculaires'
 D_PARA = r'ses côtés opposés sont parallèles'
+D_CONS = r'deux de ses côtés consécutifs ont la même longueur'
+D_DROIT = r'il a un angle droit'
 _m6_tete = r'$ABCD$ est un parallélogramme. Pour prouver que c\'est '
 ajouter('14-M6-methode-prouver-rectangle-losange-carre', modele(
     'Méthode : prouver un rectangle, un losange ou un carré', '5-072', N_PARA,
-    [choix(_m6_tete + r'un **rectangle**, il suffit de prouver que :', D_EG, [D_PERP, D_PARA, D_DEUX],
+    [choix(_m6_tete + r'un **rectangle**, il suffit de prouver que :', D_EG, [D_PERP, D_PARA, D_CONS],
            [r'Un parallélogramme dont les diagonales ont la même longueur est un rectangle.',
             r'Des diagonales perpendiculaires en font un losange, pas un rectangle. Des côtés opposés'
-            r' parallèles, tout parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus'
-            r' qu\'il n\'en faut.'],
+            r' parallèles, tout parallélogramme en a. Deux côtés consécutifs de même longueur prouvent un'
+            r' losange.'],
            r'Quelle propriété des diagonales est celle du rectangle ?'),
-     choix(_m6_tete + r'un **losange**, il suffit de prouver que :', D_PERP, [D_EG, D_PARA, D_DEUX],
+     choix(_m6_tete + r'un **losange**, il suffit de prouver que :', D_PERP, [D_EG, D_PARA, D_DROIT],
            [r'Un parallélogramme dont les diagonales sont perpendiculaires est un losange.',
             r'Des diagonales de même longueur en font un rectangle. Des côtés opposés parallèles, tout'
-            r' parallélogramme en a. Les deux propriétés ensemble prouvent un carré, plus qu\'il n\'en faut.'],
+            r' parallélogramme en a. Un angle droit prouve un rectangle.'],
            r'Quelle propriété des diagonales est celle du losange ?'),
      choix(_m6_tete + r'un **carré**, il suffit de prouver que :', D_DEUX, [D_EG, D_PERP, D_PARA],
            [r'Un carré est à la fois un rectangle et un losange : il faut les deux propriétés, diagonales de'
@@ -745,8 +747,8 @@ ajouter('14-M6-methode-prouver-rectangle-losange-carre', modele(
             r'Une seule des deux ne prouve qu\'un rectangle ou qu\'un losange. Des côtés opposés parallèles,'
             r' tout parallélogramme en a.'],
            r'Un carré est-il un rectangle, un losange, ou les deux ?')],
-    specs_choix(0, 'diagonales de même longueur', ['perpendiculaires', 'parallèles', 'les deux'])
-    + specs_choix(1, 'diagonales perpendiculaires', ['même longueur', 'parallèles', 'les deux'])
+    specs_choix(0, 'diagonales de même longueur', ['perpendiculaires', 'parallèles', 'côtés consécutifs'])
+    + specs_choix(1, 'diagonales perpendiculaires', ['même longueur', 'parallèles', 'angle droit'])
     + specs_choix(2, 'les deux', ['même longueur', 'perpendiculaires', 'parallèles']),
     'Choix : la propriété des diagonales qui prouve un rectangle, un losange, un carré ; pièges : la'
     ' propriété d\'une autre figure, côtés opposés parallèles', intent='method', delay=30))
