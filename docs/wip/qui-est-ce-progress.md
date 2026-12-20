@@ -413,4 +413,5 @@ Question posée :
 
 - Pages déplacées sous `src/routes/(public)/games/cache-cache/` ; adresses dans `src/lib/games/polonais-masque/paths.ts` (`GAME_PATH`, `duelPath`) ; redirections par deux `+server.ts` sous l'ancienne adresse (identifiant du duel encodé), testées.
 - Textes : solo, duel (`DuelBoard`, `duel-display.ts`), bilan, grille de fin (« la carte cachée »), catalogue des jeux, titres et descriptions pour les moteurs de recherche, plan du site, `CONTEXT.md`, docs système.
+- **Revue** (`code-reviewer`, Sonnet) : aucun bloquant ; trois liens de la page du duel pointaient encore vers l'ancienne adresse (corrigés), la redirection garde les paramètres de l'adresse. **Pour le lot 5c** : `DuelBoard` et `duel-display.ts` écrivent « nombre(s) » en dur (« Passe à la trappe les nombres… », « Choisis le nombre à deviner », « Ce n'était pas le bon nombre ») : juste pour les entiers et les fractions, faux pour les figures → `PACK_WORDS`.
 - Vu à l'écran (iPhone, Chromium) : l'ancienne adresse arrive sur `/games/cache-cache` ; en-tête, tour de jeu (« Deviner »), catalogue ; console sans erreur.

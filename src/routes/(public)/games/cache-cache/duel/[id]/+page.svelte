@@ -9,6 +9,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import DuelBoard from '#lib/components/game/polonais-masque/DuelBoard.svelte';
 	import { openDuelChannel } from '#lib/games/polonais-masque/duel-channel.ts';
+	import { duelPath, GAME_PATH } from '#lib/games/polonais-masque/paths.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { PageData } from './$types';
 
@@ -25,7 +26,7 @@
 			const response = await fetch('/api/games/polonais-masque/duel', { method: 'POST' });
 			const body = (await response.json().catch(() => ({}))) as { duelId?: string; error?: string };
 			if (response.ok && body.duelId) {
-				await goto(`/games/polonais-masque/duel/${body.duelId}`);
+				await goto(duelPath(body.duelId));
 				return;
 			}
 			toaster.error(body.error ?? UNAVAILABLE);
@@ -44,7 +45,7 @@
 
 <div class="container mx-auto max-w-3xl space-y-6 px-4 py-8">
 	<header class="space-y-2">
-		<BackLink href="/games/polonais-masque" label="Retour au jeu" />
+		<BackLink href={GAME_PATH} label="Retour au jeu" />
 		<h1 class="text-3xl font-bold">Cache-cache : duel</h1>
 	</header>
 
@@ -55,7 +56,7 @@
 				{#if data.failure.canRetry}
 					<Button onclick={newChallenge} disabled={sending}>Nouveau défi</Button>
 				{/if}
-				<Button variant="outline" href="/games/polonais-masque">Retour au jeu</Button>
+				<Button variant="outline" href={GAME_PATH}>Retour au jeu</Button>
 			</div>
 		</section>
 	{:else if 'state' in data && data.state}

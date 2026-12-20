@@ -21,11 +21,16 @@ function location(run: () => unknown): { status: number; location: string } {
 }
 
 describe('les anciennes adresses du Polonais masqué', () => {
-	it('la page du jeu redirige vers Cache-cache, pour de bon', () => {
-		expect(location(() => gameGet({} as Parameters<typeof gameGet>[0]))).toEqual({
+	it('la page du jeu redirige vers Cache-cache, pour de bon, paramètres compris', () => {
+		const event = (search: string) =>
+			({
+				url: new URL(`http://localhost/games/polonais-masque${search}`)
+			}) as unknown as Parameters<typeof gameGet>[0];
+		expect(location(() => gameGet(event('')))).toEqual({
 			status: 301,
 			location: '/games/cache-cache'
 		});
+		expect(location(() => gameGet(event('?a=1'))).location).toBe('/games/cache-cache?a=1');
 	});
 
 	it('un lien de défi mène au même duel, à sa nouvelle adresse', () => {

@@ -5,4 +5,4 @@ import { redirect } from '@sveltejs/kit';
 import { GAME_PATH } from '#lib/games/polonais-masque/paths.ts';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = () => redirect(301, GAME_PATH);
+export const GET: RequestHandler = ({ url }) => redirect(301, `${GAME_PATH}${url.search}`);
