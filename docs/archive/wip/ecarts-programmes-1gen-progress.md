@@ -1,22 +1,16 @@
 ---
 title: Lot d'écarts programmes-1gen (D56, D57)
 date: 2026-12-20
-status: phase 0 posée, en attente de David
+status: fini (2026-12-20)
 ---
 
 # Lot d'écarts `programmes-1gen`
 
 ## Reprendre ici
 
-- **État** : PR 1 migrée en prod. PR 2 codée sur `fix/ecarts-programmes-1gen-tags` : migration
-  `20261220113100_questions_ecarts_programmes_1gen_tags_rangement_tags.sql` (33 modèles publiés : + niveau
-  1_GEN, + un point 065/066/067), test de rangement vert ; audit `security-auditor` en cours.
-- **Prochaine action** : PR 2 → CI → merge → `db:migrate` (lister les migrations en attente d'abord) →
-  vérifier en prod ; puis barrer D56 et D57 (« voulu ») au registre et clore le lot.
-- **En attente de David** : rien (question d'accès de la PR 2 validée le 2026-12-20).
-- **Pièges** : MCP prod « Unauthorized » : lire par `createScriptClient(false)`. `db:migrate` peut demander
-  `--include-all`. Le filtre `-t` ne passe pas par `pnpm test:integration` : lancer le fichier entier.
-- **Worktree** : `../ubumaths-wt-ecarts-programmes-1gen`, branche `fix/ecarts-programmes-1gen-tags`.
+- **État** : lot fini le 2026-12-20. D56 : #4351 (points 1GEN-065 à 067) et #4354 (33 modèles rattachés),
+  migrés et vérifiés en prod ; D57 clos comme voulu. Journal archivé.
+- **Prochaine action** : aucune. **En attente de David** : rien. **Worktree** : aucun.
 
 ## Vérification des écarts (2026-12-20)
 
@@ -92,3 +86,10 @@ Question d'accès validée par David (« oui ») : les modèles gagnent le nivea
 notion) : notion Probabilités conditionnelles → 065 (10) ; tableaux croisés → 066 (6) ; arbres pondérés →
 067 (8) ; inversion du conditionnement (4) et probabilités totales (5) → 065, seul point permis (sur leur
 notion).
+
+## Clôture (2026-12-20)
+
+`db:migrate` de #4354 (seule migration en attente) ; relu en prod : 33 modèles avec `1_GEN` et un seul point
+(065 : 19, 066 : 6, 067 : 8). D56 et D57 barrés au registre ; lot `fait (#4351, #4354, 2026-12-20)`.
+Remarques faibles de l'audit de #4354 (générateur `migration-rangement.ts` : statut « publié » non gardé ;
+verrou du `disable trigger`) laissées : communes à tous les lots, sans effet d'accès.
