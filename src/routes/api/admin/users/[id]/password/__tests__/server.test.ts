@@ -27,11 +27,18 @@ type LectureStatut = { data: { status: string } | null; error: { message: string
 let lectureStatut: LectureStatut;
 
 /** Faux client : `from('profiles').select('status').eq('id', …).maybeSingle()`. */
+const lecture = {
+	from: vi.fn(),
+	select: vi.fn(),
+	eq: vi.fn()
+};
+
 function fauxClient() {
 	const maybeSingle = vi.fn(async () => lectureStatut);
-	const eq = vi.fn(() => ({ maybeSingle }));
-	const select = vi.fn(() => ({ eq }));
-	return { from: vi.fn(() => ({ select })) };
+	lecture.eq.mockReturnValue({ maybeSingle });
+	lecture.select.mockReturnValue({ eq: lecture.eq });
+	lecture.from.mockReturnValue({ select: lecture.select });
+	return { from: lecture.from };
 }
 
 function evenement(id = STUDENT): PostEvent {
@@ -57,6 +64,9 @@ describe('POST /api/admin/users/[id]/password', () => {
 		expect(res.headers.get('Cache-Control')).toBe('no-store');
 		expect(requireRoles).toHaveBeenCalledWith(expect.anything(), ['teacher', 'admin']);
 		expect(setProvisionalPassword).toHaveBeenCalledWith(expect.anything(), STUDENT);
+		expect(lecture.from).toHaveBeenCalledWith('profiles');
+		expect(lecture.select).toHaveBeenCalledWith('status');
+		expect(lecture.eq).toHaveBeenCalledWith('id', STUDENT);
 	});
 
 	it('cible qui n’est pas un élève (prof, admin, soi-même, inconnu) → 403, rien ne change', async () => {

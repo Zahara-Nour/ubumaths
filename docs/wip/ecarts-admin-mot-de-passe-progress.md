@@ -8,8 +8,8 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L212 vérifié (la route ne lit pas `profiles.status`) ; correctif en cours.
-- **Prochaine action** : test rouge, garde de statut dans la route, revue `code-reviewer` + `security-auditor`, PR.
+- **État** : L212 corrigé (garde de statut + 3 tests), revues `code-reviewer` + `security-auditor` sans finding bloquant ; PR ouverte.
+- **Prochaine action** : CI verte → merge, puis barrer L212 et clore le lot.
 - **En attente de David** : rien.
 - **Pièges** : ne pas mettre la garde dans `verifyTeacherStudent` (partagée, les élèves en attente doivent rester lisibles ailleurs).
 - **Worktree** : `../ubumaths-wt-ecarts-admin-mot-de-passe`, branche `fix/ecarts-admin-mot-de-passe`.
@@ -23,3 +23,9 @@ n'apparaît que pour un élève approuvé.
 Comportement retenu : statut lu avec le client de l'appelant ; `approved` seulement, sinon
 **409** « Ce compte n'est pas validé : le mot de passe ne peut pas être réinitialisé » ; ligne
 introuvable (RLS ou erreur) → refus, rien ne change.
+
+## Revues (2026-12-20)
+
+- `security-auditor` : aucun finding bloquant ; seul appelant de `setProvisionalPassword` = cette route ; liste blanche `approved`.
+- `code-reviewer` : rien de bloquant ; remarque appliquée (le test vérifie table, colonne et identifiant lus).
+- Non retenu : fusionner les deux lectures de `profiles` (rôle, statut) — optimisation, `verifyTeacherStudent` est partagée.
