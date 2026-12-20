@@ -137,6 +137,22 @@ Un élément qui n'a rien à faire sur une image de doc porte `data-hors-capture
 aujourd'hui le bouton « Signaler » du serveur de dev, le bouton des signalements de bug, les
 Mathoux et Palotins flottants, le bandeau des notifications.
 
+## Limites connues (chantier doc-en-clair)
+
+- **Une capture ne clique pas** : un écran qu'aucune adresse n'ouvre (une grille de jeu derrière un
+  bouton, une page des avertissements qui dépend de la classe retenue par le navigateur) ne se
+  photographie pas. Photographier l'écran d'avant, ou s'en passer.
+- **La classe retenue par le navigateur** : l'accueil du prof retient d'office une classe locale
+  (dont « 1SPE 1 », nom non fictif), qui apparaît aussi dans le travail d'`eleve01` sur ordinateur.
+  Viser la Seconde Locale par l'adresse, ou une `zone=` qui l'évite.
+- **Un SVG nu** (une figure seule, sans la page autour) ne se photographie pas.
+- **Une doc d'un sous-dossier** se désigne par son chemin sous `docs/`
+  (`pnpm doc:captures systeme/python/README.md`) : le nom court (`python/README`) est refusé.
+- **Un worktree neuf** a besoin de `.env` et `.env.local` (copiés du dépôt principal) : sans eux,
+  `pnpm dev` s'arrête (`env_invalid`) et il n'y a rien à photographier.
+
+_Vérifié le 2026-12-20._
+
 ## Code
 
 `scripts/doc-captures/logique.ts` (déclarations, docs demandées, options ; testé par
