@@ -386,7 +386,7 @@ Notebooks marqués `is_template = true` — réutilisables via clonage.
 **Défense en profondeur** :
 
 - Étudiants → 403 sur tous les endpoints templates
-- Gallery query narrower than RLS (`.or(own | public)`) et `filterGalleryTemplates` : un template partagé n'y figure que si son auteur est prof ou admin (`notebook-template-gallery.ts`)
+- Gallery query narrower than RLS (`.or(own | public)`) et `filterGalleryTemplates` : un template partagé n'y figure que si son auteur est prof ou admin (`notebook-template-gallery.ts`) ; la route de clonage applique la même règle (un modèle refusé répond 404, L210)
 - Clone défaut `is_public = false` (sharing opt-in)
 - `/share` refuse d'assigner un template à une classe (cloner d'abord)
 - « Save as template » = COPIE, pas conversion (le notebook source reste utilisable)
