@@ -1,0 +1,385 @@
+{
+	"calculeLe": "2026-12-20",
+	"docs": [
+		{
+			"doc": "systeme/base-de-donnees.md",
+			"verifie": "2026-12-10",
+			"count": 173
+		},
+		{
+			"doc": "systeme/questions.md",
+			"verifie": "2026-12-13",
+			"count": 164
+		},
+		{
+			"doc": "systeme/ubumark.md",
+			"verifie": "2026-12-08",
+			"count": 151
+		},
+		{
+			"doc": "systeme/mathast/README.md",
+			"verifie": "2026-12-08",
+			"count": 146
+		},
+		{
+			"doc": "systeme/cours-et-chapitres.md",
+			"verifie": "2026-12-08",
+			"count": 127
+		},
+		{
+			"doc": "systeme/geometrie/README.md",
+			"verifie": "2026-12-08",
+			"count": 88
+		},
+		{
+			"doc": "systeme/jeux-et-economie.md",
+			"verifie": "2026-12-08",
+			"count": 87
+		},
+		{
+			"doc": "systeme/fiches-et-pdf.md",
+			"verifie": "2026-12-08",
+			"count": 81
+		},
+		{
+			"doc": "systeme/atelier.md",
+			"verifie": "2026-12-08",
+			"count": 66
+		},
+		{
+			"doc": "systeme/mathast/panel-simplifications.md",
+			"verifie": "2026-12-08",
+			"count": 56
+		},
+		{
+			"doc": "systeme/srs.md",
+			"verifie": "2026-12-08",
+			"count": 49
+		},
+		{
+			"doc": "systeme/python/README.md",
+			"verifie": "2026-12-08",
+			"count": 48
+		},
+		{
+			"doc": "systeme/surveillance-des-erreurs.md",
+			"verifie": "2026-12-08",
+			"count": 48
+		},
+		{
+			"doc": "systeme/utilitaires-et-demos.md",
+			"verifie": "2026-12-08",
+			"count": 48
+		},
+		{
+			"doc": "systeme/auth.md",
+			"verifie": "2026-12-09",
+			"count": 33
+		},
+		{
+			"doc": "systeme/statistiques.md",
+			"verifie": "2026-12-08",
+			"count": 32
+		},
+		{
+			"doc": "systeme/outils-prof.md",
+			"verifie": "2026-12-08",
+			"count": 23
+		},
+		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 21
+		},
+		{
+			"doc": "systeme/messagerie-et-moderation.md",
+			"verifie": "2026-12-08",
+			"count": 21
+		},
+		{
+			"doc": "systeme/exercices.md",
+			"verifie": "2026-12-08",
+			"count": 16
+		},
+		{
+			"doc": "systeme/serveur.md",
+			"verifie": "2026-12-09",
+			"count": 16
+		},
+		{
+			"doc": "systeme/buddy-palotins.md",
+			"verifie": "2026-12-15",
+			"count": 13
+		},
+		{
+			"doc": "systeme/geometrie/constructions.md",
+			"verifie": "2026-12-10",
+			"count": 13
+		},
+		{
+			"doc": "systeme/carnet-de-liaison.md",
+			"verifie": "2026-12-08",
+			"count": 12
+		},
+		{
+			"doc": "systeme/grapheur.md",
+			"verifie": "2026-12-08",
+			"count": 11
+		},
+		{
+			"doc": "systeme/mathast/pattern-matching.md",
+			"verifie": "2026-12-08",
+			"count": 11
+		},
+		{
+			"doc": "pratiques/environnement-de-dev.md",
+			"verifie": "2026-12-08",
+			"count": 10
+		},
+		{
+			"doc": "pratiques/tests.md",
+			"verifie": "2026-12-08",
+			"count": 10
+		},
+		{
+			"doc": "systeme/conformite/rgpd.md",
+			"verifie": "2026-12-08",
+			"count": 10
+		},
+		{
+			"doc": "systeme/realtime.md",
+			"verifie": "2026-12-10",
+			"count": 10
+		},
+		{
+			"doc": "systeme/evaluations.md",
+			"verifie": "2026-12-13",
+			"count": 9
+		},
+		{
+			"doc": "systeme/python/components.md",
+			"verifie": "2026-12-08",
+			"count": 9
+		},
+		{
+			"doc": "pratiques/skills-claude.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
+			"doc": "systeme/mathoux.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
+			"doc": "systeme/python/executor-pattern.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
+			"doc": "systeme/univers-chiphre.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
+			"doc": "systeme/coquille-et-caches.md",
+			"verifie": "2026-12-08",
+			"count": 6
+		},
+		{
+			"doc": "systeme/grand-prix.md",
+			"verifie": "2026-12-19",
+			"count": 6
+		},
+		{
+			"doc": "systeme/page-erreur.md",
+			"verifie": "2026-12-08",
+			"count": 6
+		},
+		{
+			"doc": "pratiques/couvrir-un-niveau.md",
+			"verifie": "2026-12-08",
+			"count": 5
+		},
+		{
+			"doc": "systeme/conformite/README.md",
+			"verifie": "2026-12-08",
+			"count": 5
+		},
+		{
+			"doc": "systeme/python/architecture.md",
+			"verifie": "2026-12-08",
+			"count": 5
+		},
+		{
+			"doc": "systeme/python/worker.md",
+			"verifie": "2026-12-08",
+			"count": 5
+		},
+		{
+			"doc": "pratiques/composants-ui.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "pratiques/signaler-depuis-la-page.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "systeme/architecture-generale.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "systeme/blockly.md",
+			"verifie": "2026-12-13",
+			"count": 4
+		},
+		{
+			"doc": "systeme/calculatrice.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "systeme/carte-des-fonctionnalites.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "systeme/export-competences.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
+			"doc": "pratiques/css-color-tokens.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/atelier-syntaxe.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/conformite/consentement-parental.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/descente.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/mathast/tidy-spec.md",
+			"verifie": "2026-12-08",
+			"count": 3
+		},
+		{
+			"doc": "systeme/tableaux-de-bord-et-navigation.md",
+			"verifie": "2026-12-13",
+			"count": 3
+		},
+		{
+			"doc": "pratiques/observabilite-erreurs-prod.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "pratiques/tache-de-nuit.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "pratiques/voir-une-page.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "systeme/conformite/registre-sous-traitants.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "systeme/geometrie/dsl-builtins.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
+			"doc": "pratiques/base-de-donnees.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "pratiques/commandes.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "pratiques/core-web-vitals.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "pratiques/git-workflow.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "pratiques/safari-webkit-tdz.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "pratiques/svelte-typescript.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/analytique-prof.md",
+			"verifie": "2026-12-19",
+			"count": 1
+		},
+		{
+			"doc": "systeme/conduite.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/conformite/aipd-dpia.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/dictionnaire.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/editeur-riche.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/mathast/convention-equivalence.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/pnpm-math.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/python/store.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		},
+		{
+			"doc": "systeme/tuteur-ia.md",
+			"verifie": "2026-12-08",
+			"count": 1
+		}
+	]
+}
