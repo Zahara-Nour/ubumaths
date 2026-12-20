@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, brouillons créés en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-20, rangement appliqué en prod, relecture demandée._
 
-- **État** : lot mergé (PR #4369) ; 17 brouillons en prod ; migration de rangement sur la branche
-  `feat/series-5e-puissances-rangement`.
-- **Prochaine action** : PR du rangement, merge, `db:migrate` par David, vérifier le rangement en prod, relecture dans
-  `/dev/modeles?noeud=5&statut=draft`.
-- **En attente de David** : `db:migrate` après le merge ; écrire le lot `puissances-erreurs-5`
-  (`update-published-questions.ts --lot puissances-erreurs-5 --publier`, depuis le dépôt principal) ; relecture.
+- **État** : lot (#4369) et rangement (#4370) mergés ; `db:migrate` fait par David, vérifié en prod (7 définition,
+  3 carrés, 7 Puissances : calculs, 17 tags, tous brouillons) ; lot `puissances-erreurs-5` écrit en prod (3 modèles).
+- **Prochaine action** : après « je valide » de la relecture, `publier-lot.ts --dir
+scripts/questions/5e-series-puissances --publier` par David (dépôt principal) ; puis worktree
+  `series-5e-puissances-fichier` pour le fichier des séries.
+- **En attente de David** : relecture des 17 brouillons dans `/dev/modeles?noeud=5&statut=draft`.
 - **Pièges** : modèle de chapitre sans chapitre de classe lié ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints
   aux exposants 2 et 3.
-- **Worktree** : `../ubumaths-wt-series-5e-puissances-rangement` (`feat/series-5e-puissances-rangement`).
+- **Worktree** : aucun (rangement retiré par `pr:merger`).
 
 ---
 
