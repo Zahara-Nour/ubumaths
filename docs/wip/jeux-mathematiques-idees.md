@@ -292,7 +292,7 @@ blocs » fait chercher les boucles.
   trop longs pour leur rythme (1 à 5 min ; étapes 1 et 2 de `comptes-mere-ubu`, David, « oui »). Exception :
   la Trappe (Nim contre Ubu), qui n'est pas une question, reste un jeu de récréation.
 - **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
-  chantier `comptes-mere-ubu` ([journal](comptes-mere-ubu-progress.md)) : bloc ` ```rayer ` et 6 modèles
+  chantier `comptes-mere-ubu` ([journal archivé](../archive/wip/comptes-mere-ubu-progress.md)) : bloc ` ```rayer ` et 6 modèles
   publiés (outil n° 126), puis jeux de classe, Descente et récréation ; la démarche est dans
   [nouveau-defi.md](../pratiques/nouveau-defi.md), à suivre pour les défis suivants. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
 - **Compendium** : un nom n'y entre que quand son jeu est lancé, en phase 0.

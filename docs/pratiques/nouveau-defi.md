@@ -13,8 +13,7 @@ Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à 
 construction, portes à conditions. Cette page dit comment un défi neuf devient une question de
 série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
 essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
-[journal du bloc](../archive/wip/comptes-mere-ubu-progress.md),
-[journal de la chaîne](../wip/comptes-mere-ubu-progress.md)). Les suivants la suivent : les
+[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les suivants la suivent : les
 Épures d'Achras, puis les Péages d'Empoche-les-Bains
 ([pistes](../wip/jeux-mathematiques-idees.md)).
 

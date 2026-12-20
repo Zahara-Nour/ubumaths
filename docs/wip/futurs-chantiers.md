@@ -64,7 +64,11 @@
   Descente) : un coup à part, plus long (une grille à rayer…), qui ferait beaucoup de dégâts (par
   exemple la moitié des points de vie de la Bête) ; variante : un défi réservé à la grosse Bête.
   Aujourd'hui les défis sont écartés des combats. Détail :
-  [comptes-mere-ubu](comptes-mere-ubu-progress.md) § Étape 2.
+  [comptes-mere-ubu](../archive/wip/comptes-mere-ubu-progress.md) § Étape 2 : Descente.
+- **Jeu de classe grisé pour une série de défis seuls** (2026-12-19, suite possible de
+  `comptes-mere-ubu`, non demandée) : aujourd'hui le prof apprend au lancement que la série n'a
+  que des défis (refus nommé) ; on pourrait griser la carte du Czar et du Grand Prix avant, comme
+  pour les cartes de cours (`classGameDisabledReason`).
 
 ## Prof : contenus et suivi
 
