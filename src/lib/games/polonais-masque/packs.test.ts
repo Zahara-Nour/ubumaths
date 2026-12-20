@@ -49,10 +49,11 @@ describe('les packs', () => {
 		expect(PACKS.figures.title).toBe('Les figures');
 	});
 
-	it('les figures ne se jouent pas encore en duel (lot 5c)', () => {
-		expect(DUEL_PACK_IDS).toEqual(['entiers-2-99', 'fractions']);
+	it('les trois packs se jouent aussi en duel (lot 5c)', () => {
+		expect(DUEL_PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures']);
 		expect(isDuelPackId('fractions')).toBe(true);
-		expect(isDuelPackId('figures')).toBe(false);
+		expect(isDuelPackId('figures')).toBe(true);
+		expect(isDuelPackId('geometrie')).toBe(false);
 	});
 
 	it('chaque pack a sa liste de questions, et une clé ne se lit que dans son pack', () => {

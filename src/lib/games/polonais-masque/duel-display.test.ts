@@ -4,7 +4,10 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
+import { figureLabel, figureQuestionFact } from './figures.ts';
+import { answerQuestion } from './questions.ts';
 import { fractionCard } from './fractions.ts';
+import { drawGrid } from './grid.ts';
 import {
 	answerCorrection,
 	askerCorrection,
@@ -258,6 +261,63 @@ describe('pack des fractions (lot 4c)', () => {
 		expect(summaryText(summary, NOW).pack).toBe('Les fractions');
 		expect(summaryText({ ...summary, pack: 'entiers-2-99' }, NOW).pack).toBe(
 			'Les nombres de 2 à 99'
+		);
+	});
+});
+
+describe('pack des figures (lot 5c)', () => {
+	const grid = drawGrid(() => 0.37, 'figures');
+	// Mon Polonais : la figure A ; celui de Tom : la figure B
+	const fin = (reason: 'found' | 'wrong_guess', winner: 0 | 1) =>
+		endText(
+			view({
+				pack: 'figures',
+				grid,
+				mySecret: grid[0],
+				status: 'finished',
+				phase: 'finished',
+				end: { winner, reason, opponentSecret: grid[1], wrongTraps: [] }
+			})
+		);
+
+	it('la fin désigne les figures par leur lettre ET leur nom (D34)', () => {
+		expect(fin('found', 1).text).toBe(
+			`Tom a trouvé ta carte cachée, la figure A (${figureLabel(grid[0])}). La sienne était la figure B (${figureLabel(grid[1])}).`
+		);
+	});
+
+	it('une devinette fausse : « la bonne figure », pas « le bon nombre »', () => {
+		expect(fin('wrong_guess', 1).text).toBe(
+			`Ce n’était pas la bonne figure : la carte cachée de Tom était la figure B (${figureLabel(grid[1])}).`
+		);
+	});
+
+	it('les nombres gardent « le bon nombre »', () => {
+		const text = endText(
+			view({
+				status: 'finished',
+				phase: 'finished',
+				end: { winner: 1, reason: 'wrong_guess', opponentSecret: 12, wrongTraps: [] }
+			})
+		).text;
+		expect(text).toBe('Ce n’était pas le bon nombre : la carte cachée de Tom était 12.');
+	});
+
+	it('ma réponse fausse est corrigée par le fait sur MA figure, nommée (D34 : les corrections nomment)', () => {
+		const question = { kind: 'fig_sides', sides: 3 } as const;
+		const truth = answerQuestion(grid[0], question);
+		const text = answerCorrection(
+			view({
+				pack: 'figures',
+				grid,
+				mySecret: grid[0],
+				turn: 1,
+				phase: 'trapping',
+				exchanges: [{ asker: 1, question, given: !truth, truth }]
+			})
+		);
+		expect(text).toBe(
+			`Tu as répondu ${truth ? 'non' : 'oui'}, mais ${figureQuestionFact(grid[0], question)}. Tom rejoue.`
 		);
 	});
 });

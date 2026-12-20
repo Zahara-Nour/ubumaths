@@ -13,7 +13,8 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
-		cardLabel,
+		cardName,
+		PACK_WORDS,
 		PACKS,
 		questionFromKey,
 		questionKey,
@@ -126,11 +127,14 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 	const countdown = $derived(view ? countdownText(view, now) : null);
 	const myCorrection = $derived(view ? answerCorrection(view) : '');
 	const theirCorrection = $derived(view ? askerCorrection(view) : '');
-	// Lot 5c (figures en duel) : `cardName` ici, `cardLabel` donnerait le nom de la figure (D34)
+	/** « nombre » ou « figure » dans les phrases (lot 5c) */
+	const words = $derived(PACK_WORDS[pack]);
+	const the = $derived(words.feminine ? 'la' : 'le');
+	/** Une figure se désigne par sa lettre, jamais par son nom, qui soufflerait les réponses (D34) */
 	const guessItems = $derived(
 		(view?.grid ?? []).map((card) => ({
 			value: String(card),
-			label: `Est-ce ${cardLabel(pack, card)} ?`
+			label: `Est-ce ${cardName(pack, view?.grid ?? [], card)} ?`
 		}))
 	);
 
@@ -560,8 +564,8 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 			<p>
 				Ta carte cachée :
 				<strong
-					class="ml-1 rounded bg-primary px-2 py-0.5 text-lg text-primary-foreground tabular-nums"
-					><CardFace {pack} card={view.mySecret} /></strong
+					class="ml-1 inline-flex items-center rounded bg-primary px-2 py-0.5 align-middle text-lg text-primary-foreground tabular-nums"
+					><CardFace {pack} card={view.mySecret} grid={view.grid} small /></strong
 				>
 			</p>
 			<p class="text-sm text-muted-foreground">Contre {name}</p>
@@ -616,8 +620,8 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 							bind:value={guessChoice}
 							placeholder="Est-ce … ?"
 							triggerAriaLabel={guessChoice
-								? `Est-ce ${cardLabel(pack, Number(guessChoice))} ?`
-								: 'Est-ce … ? Choisis le nombre à deviner'}
+								? `Est-ce ${cardName(pack, view.grid, Number(guessChoice))} ?`
+								: `Est-ce … ? Choisis ${the} ${words.noun} à deviner`}
 						/>
 					</div>
 					<Button
@@ -634,7 +638,9 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 				{#if theirCorrection !== ''}
 					<p class="rounded-md border-l-4 border-primary bg-primary/10 p-2">{theirCorrection}</p>
 				{/if}
-				<p>Passe à la trappe les nombres qui ne peuvent plus être sa carte cachée, puis :</p>
+				<p>
+					Passe à la trappe les {words.nouns} qui ne peuvent plus être sa carte cachée, puis :
+				</p>
 				<Button onclick={() => play({ type: 'end_turn' })} disabled={sending}
 					>Fin de mon tour</Button
 				>
@@ -643,7 +649,9 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 				<p class="text-lg">
 					{questionText(view.pendingQuestion)}
 					<span class="text-sm text-muted-foreground"
-						>(ton nombre : <CardFace {pack} card={view.mySecret} />)</span
+						>({words.feminine ? 'ta' : 'ton'}
+						{words.noun} :
+						<CardFace {pack} card={view.mySecret} grid={view.grid} small />)</span
 					>
 				</p>
 				<div class="flex gap-2">
@@ -662,7 +670,7 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 			{:else}
 				<h2 class="font-normal text-muted-foreground" tabindex="-1">{name} réfléchit…</h2>
 				<p class="text-sm text-muted-foreground">
-					En attendant, tu peux passer des nombres à la trappe.
+					En attendant, tu peux passer des {words.nouns} à la trappe.
 				</p>
 			{/if}
 		</section>
@@ -679,6 +687,7 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 		{#if view.end}
 			<EndReport
 				{pack}
+				grid={view.grid}
 				wrongTraps={view.end.wrongTraps}
 				wrongAnswers={wrongAnswersOf(view)}
 				mySecret={view.mySecret}
