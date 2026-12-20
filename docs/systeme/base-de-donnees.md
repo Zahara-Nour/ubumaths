@@ -1251,6 +1251,11 @@ l'export RGPD. La même migration ferme une course de `credit_daily_game_reward`
 verrou consultatif par élève, jeu et jour avant de chercher la première victoire du jour. Le
 classement se lit, comme celui des énigmes, par tout compte connecté de l'école (prof compris).
 Test : `tests/integration/comptes-mere-ubu.test.ts`.
+Cache-cache (migration `20261220112436`, chantier `qui-est-ce`, lot 6) : type de jeu `cache_cache`
+de `record_game_reward`, ajouté aux mêmes endroits que `comptes` (liste blanche, deux contraintes,
+libellés « Cache-cache : … »). Aucune table ni policy : un duel gagné garde son identifiant dans
+`daily_game_rewards.game_id`, relu par le serveur pour dire au gagnant ce qu'il a reçu. Test :
+`tests/integration/cache-cache-gidouilles.test.ts`.
 `student_last_visits` (migration `20261021210000`) garde le jour UTC du dernier passage de l'élève
 (dernière page vue hors API, `studentPresenceHandle`) et, depuis la migration `20261022100000`, le
 jour du retour à fêter (`welcome_back_on`), pour le Palotin triste après une longue absence. Lisible
