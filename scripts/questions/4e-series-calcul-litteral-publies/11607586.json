@@ -1,0 +1,143 @@
+{
+	"id": "11607586-7b7b-404f-8e62-91ddefa75efa",
+	"title": "Factoriser",
+	"description": "Le plus grand facteur commun n'est pas apparent",
+	"grades": ["4"],
+	"level": 9,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(b)"
+			},
+			{
+				"name": "f",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}{{f}}+{{c}})"
+				}
+			],
+			"statement": "Factorise le plus possible :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{eval:a*b}}{{f}}+{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b}}{{f}}+{{eval:a*c}}               &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}{{f}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}}{{f}} + {{c}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}({{b}}{{f}}-{{c}})"
+				}
+			],
+			"statement": "Factorise le plus possible :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{eval:a*b}}{{f}}-{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b}}{{f}}-{{eval:a*c}}               &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}{{f}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{c}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times ({{b}}{{f}} - {{c}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7(9x+4)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4",
+				"f": "x|x"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7(9x-4)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4",
+				"f": "x|x"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2(12x+9)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "3",
+				"f": "x|x"
+			},
+			"description": "factorisation partielle 2(12x+9)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6(4x+3)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "3",
+				"f": "x|x"
+			},
+			"description": "6(4x+3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63x+28"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4",
+				"f": "x|x"
+			},
+			"description": "non factorisé",
+			"variationIndex": 0
+		}
+	]
+}

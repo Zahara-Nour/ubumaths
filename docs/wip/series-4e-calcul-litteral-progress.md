@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : phase 0 du lot proposée._
+_Mis à jour le 2026-12-20 : phase 0 du lot validée, lot en cours._
 
-- **État** : composition validée ; phase 0 du lot proposée (14 neufs, 9 publiés à compléter) · **Prochaine
-  action** : après validation, worktree `series-4e-calcul-litteral`, générateurs, specs, simulations, essai local
-  · **En attente de David** : validation de la phase 0 (section « Lot des modèles : phase 0 ») · **Pièges** :
-  titres neufs à greper en prod ; point d'un modèle sur son nœud ou sa notion · **Worktree / branche** : aucun
-  (journal sur `main`, worktree au premier fichier hors `docs/`).
+- **État** : phase 0 du lot validée (« oui ») ; lot en cours dans le worktree · **Prochaine action** : générateurs
+  `questions/series-4e-calcul-litteral.py` (14 neufs) et `-erreurs.py` (9 publiés, instantané
+  `scripts/questions/4e-series-calcul-litteral-publies/`), specs, simulations, essai local, PR · **En attente de
+  David** : rien · **Pièges** : titres neufs vérifiés libres en prod (C4 renommé) ; point d'un modèle sur son nœud
+  · **Worktree / branche** : `ubumaths-wt-series-4e-calcul-litteral`, `feat/series-4e-calcul-litteral`.
 
 ---
 
@@ -155,3 +155,4 @@ remplace par une autre vraie erreur ; les tirages sont parcourus par script.
 - 2026-12-20 : composition validée (« oui »). Prochaine étape : phase 0 du lot.
 - 2026-12-20 : phase 0 du lot proposée (14 neufs, 9 publiés à compléter ; listes d'erreurs de `3abfcd7b` et
   `dac2e771` corrigées d'après les variations en prod ; titre de C4 changé, l'autre existe en 3e).
+- 2026-12-20 : phase 0 validée (« oui »). Worktree `series-4e-calcul-litteral` ; instantané des 9 publiés exporté.
