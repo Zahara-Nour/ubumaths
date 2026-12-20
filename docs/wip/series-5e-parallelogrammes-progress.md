@@ -7,9 +7,10 @@ _Mis à jour le 2026-12-20, phase 0 du lot proposée._
 - **État** : lot écrit et commité sur la branche (26 neufs : 9 010 tirages vérifiés, 26/26 `question:specs` code 0
   sans avertissement ; 6 publiés : `parallelogrammes-erreurs-5`, simulation verte). Essai local : 26 brouillons créés,
   page du lot relue à 390 px ; M6 corrigé (pièges qui suffisaient aussi).
-- **Prochaine action** : sur le « oui » de David aux écarts ci-dessous, PR du lot (sans revue : contenu), merge, puis
-  brouillons en prod par David et migration de rangement.
-- **En attente de David** : validation des écarts du lot à la phase 0 (section « Écarts à la phase 0 »).
+- **Prochaine action** : PR #4347 (lot) en CI, `pr:merger` lancé ; après le merge, worktree
+  `series-5e-parallelogrammes-rangement` depuis `origin/main`, puis `create-questions --dir <ce worktree>/… --publier`
+  par David, puis migration de rangement.
+- **En attente de David** : rien (écarts du lot validés le 2026-12-20).
 - **Pièges** : le ch. 8 (Proportionnalité) est en cours dans une autre session ; ce chapitre-ci a été pris en
   parallèle. Variations au disque (dc220b3b v1, e206964d v1) hors chapitre (ch. 15).
 - **Worktree** : `../ubumaths-wt-series-5e-parallelogrammes`, branche `feat/series-5e-parallelogrammes`.
@@ -220,3 +221,5 @@ David) :
   8. Figures en plus : P1, P2, P3.
   9. M6 (relu à l'écran) : « diagonales de même longueur et perpendiculaires » prouve aussi un rectangle (un losange) ;
      remplacé par « deux côtés consécutifs de même longueur » (rectangle) et « il a un angle droit » (losange).
+
+Écarts du lot validés par David le 2026-12-20 (« oui »).
