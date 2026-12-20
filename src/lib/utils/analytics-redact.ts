@@ -11,6 +11,10 @@
  *
  * Et pour le lien de consentement parental (`/consent/<jeton>`) : il accorde
  * ou refuse le consentement pour un élève mineur.
+ *
+ * Et pour les liens de partage d'un cours (`/cours/<jeton>`) et d'un cahier
+ * (`/cahier/<jeton>`) : ils ouvrent le contenu d'une classe sans compte (L215).
+ * Les sous-pages (`/fiche/<id>`, `/document/<id>`) restent lisibles.
  */
 
 // Constantes
@@ -25,6 +29,13 @@ const INVITATION_PATH = /\/auth\/register\/invitation\/[A-Za-z0-9_-]+/g;
 const CONSENT_PATH =
 	/\/consent\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
 
+/**
+ * `/cours/<jeton>` et `/cahier/<jeton>` ; jeton alphanumérique de 16 à 64
+ * caractères. Un identifiant UUID (`/dashboard/student/cours/<uuid>`) a des
+ * tirets : il n'atteint jamais 16 caractères d'affilée et reste lisible.
+ */
+const SHARE_PATH = /\/(cours|cahier)\/[A-Za-z0-9]{16,}/g;
+
 // Functions
 
 export function redactSecretUrl(url: string): string {
@@ -33,7 +44,8 @@ export function redactSecretUrl(url: string): string {
 			confirmer ? '/carnet/confirmer/[token]' : '/carnet/[token]'
 		)
 		.replace(INVITATION_PATH, '/auth/register/invitation/[token]')
-		.replace(CONSENT_PATH, '/consent/[token]');
+		.replace(CONSENT_PATH, '/consent/[token]')
+		.replace(SHARE_PATH, (_m, page: string) => `/${page}/[token]`);
 }
 
 /** À passer en `beforeSend` à Analytics et à Speed Insights. */

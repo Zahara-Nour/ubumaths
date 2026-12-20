@@ -129,7 +129,8 @@ Le prof passé en mode administration a les mêmes pages.
   pas y lire des erreurs réservées à l'admin. Revers : un signalement de plus de 30 jours n'a plus
   d'erreurs jointes.
 - **Rien de secret dans le journal** : mots de passe, jetons, adresses mail et liens secrets
-  (carnet de liaison, invitations, consentement parental) sont masqués avant d'être écrits. Une erreur garde seulement qui
+  (carnet de liaison, invitations, consentement parental, cours et cahier partagés) sont masqués
+  avant d'être écrits, dans l'adresse comme dans la pile de l'erreur. Une erreur garde seulement qui
   l'a eue (le compte) et son rôle.
 - **Journal gardé 30 jours** (décision du 2026-10-11) ; mesures de vitesse 90 jours. Les
   signalements, eux, restent jusqu'à ce que l'admin les supprime.
@@ -153,8 +154,6 @@ Le prof passé en mode administration a les mêmes pages.
   `libelles-prof` (V321, V303).
 - **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
   décider).
-- Le lien de l'accord des parents n'est pas masqué dans le journal, comme le sont ceux du carnet
-  et des invitations (écart L175, à confirmer).
 - L'auteur d'un signalement n'est pas prévenu quand l'admin y répond : il doit aller voir « Mes
   Signalements ».
 - Tant qu'un signalement est en attente, son auteur aurait le droit d'en corriger le titre et la
@@ -583,7 +582,12 @@ _Vérifié le 2026-12-08._
   `/carnet/confirmer/<jeton>`), que `sanitizeUrl` ne voit pas : `logError` le remplace par
   `[token]` dans l'URL et le message (`redactSecretUrl`, `src/lib/utils/analytics-redact.ts`,
   depuis le 2026-11-16) ; de même le jeton d'une invitation de cours particulier
-  (`/auth/register/invitation/<jeton>`, depuis le 2026-11-25). Toutes les sources y passent : navigateur (`/api/errors/log`), requête
+  (`/auth/register/invitation/<jeton>`, depuis le 2026-11-25), du consentement parental
+  (`/consent/<jeton>`), d'un cours et d'un cahier partagés (`/cours/<jeton>`, `/cahier/<jeton>`,
+  sous-pages comprises, depuis le 2026-12-20, L215). La pile (`stack_trace`) et le fichier
+  (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
+  situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
+  (`referrer-policy.ts`) à son masque. Toutes les sources y passent : navigateur (`/api/errors/log`), requête
   lente et exception de `hooks.server.ts`.
 - Les valeurs texte du `context` passent aussi par `redactSecretUrl` (`redactValue` dans
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
