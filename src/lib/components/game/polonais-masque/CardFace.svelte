@@ -1,6 +1,6 @@
 <!--
 @component
-Le Polonais masqué : une carte telle que l'élève la lit. Un entier en clair ; une fraction avec sa
+Cache-cache : une carte telle que l'élève la lit. Un entier en clair ; une fraction avec sa
 barre horizontale (D28), lue « 3/4 » par le lecteur d'écran ; une figure dessinée et codée (D30),
 avec sa lettre (D34), lue « Figure K ».
 -->

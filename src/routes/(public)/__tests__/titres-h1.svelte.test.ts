@@ -16,10 +16,10 @@ import ParentResetPassword from '../auth/reset-password/parent/+page.svelte';
 import PendingApproval from '../auth/pending-approval/+page.svelte';
 import Game2048 from '../games/2048/+page.svelte';
 import Mathemo from '../games/mathemo/+page.svelte';
-import PolonaisMasque from '../games/polonais-masque/+page.svelte';
+import CacheCache from '../games/cache-cache/+page.svelte';
 
-// La connexion lit `?error=` dans l'URL (`page` de `$app/state`) ; le Polonais
-// masqué lit `page.data.profile` (vide : un visiteur)
+// La connexion lit `?error=` dans l'URL (`page` de `$app/state`) ; Cache-cache
+// lit `page.data.profile` (vide : un visiteur)
 vi.mock('$app/state', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$app/state')>()),
 	page: { url: new URL('http://localhost/auth/login'), data: {} }
@@ -83,7 +83,7 @@ const PAGES: [string, RenderPage, RegExp][] = [
 			}),
 		/Mathémo/
 	],
-	['Polonais masqué', async () => await render(PolonaisMasque), /Polonais masqué/]
+	['Cache-cache', async () => await render(CacheCache), /Cache-cache/]
 ];
 
 describe('titre de niveau 1 des pages publiques', () => {

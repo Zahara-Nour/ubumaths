@@ -1,6 +1,6 @@
 <!--
 @component
-Le Polonais masqué : le bilan de fin de partie de l'élève (D4) — les cartes passées à la trappe
+Cache-cache : le bilan de fin de partie de l'élève (D4) — les cartes passées à la trappe
 alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ordinateur.
 -->
 <script lang="ts">
@@ -22,7 +22,7 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 		wrongTraps: readonly WrongTrap[];
 		/** Les réponses fausses de l'élève aux questions de l'ordinateur. */
 		wrongAnswers: readonly Exchange[];
-		/** Le Polonais de l'élève, sur lequel portaient ses réponses. */
+		/** La carte cachée de l'élève, sur laquelle portaient ses réponses. */
 		mySecret: number;
 	}
 
@@ -56,7 +56,7 @@ alors qu'elles restaient possibles, et pourquoi ; ses réponses fausses à l'ord
 					: "qu'il pouvait"
 				: words.feminine
 					? "qu'elles pouvaient"
-					: "qu'ils pouvaient"} encore être le Polonais :
+					: "qu'ils pouvaient"} encore être sa carte cachée :
 		</p>
 		<ul class="space-y-2">
 			{#each wrongTraps as wrongTrap (wrongTrap.card)}

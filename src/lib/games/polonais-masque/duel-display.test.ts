@@ -97,32 +97,32 @@ describe('endText', () => {
 	it('gagné, pour chaque raison', () => {
 		expect(endText(finished(0, 'found'))).toEqual({
 			won: true,
-			text: 'Tu as démasqué le Polonais de Tom : c’était 42.'
+			text: 'Tu as trouvé la carte cachée de Tom : c’était 42.'
 		});
 		expect(endText(finished(0, 'wrong_guess')).text).toBe(
-			'Tom s’est trompé de Polonais : tu gagnes. Le sien était 42.'
+			'Tom s’est trompé de carte : tu gagnes. La sienne était 42.'
 		);
 		expect(endText(finished(0, 'timeout')).text).toBe(
-			'Tom n’a pas joué à temps : tu gagnes. Son Polonais était 42.'
+			'Tom n’a pas joué à temps : tu gagnes. Sa carte cachée était 42.'
 		);
 		expect(endText(finished(0, 'resigned')).text).toBe(
-			'Tom a abandonné : tu gagnes. Son Polonais était 42.'
+			'Tom a abandonné : tu gagnes. Sa carte cachée était 42.'
 		);
 	});
 
 	it('perdu, pour chaque raison', () => {
 		expect(endText(finished(1, 'found'))).toEqual({
 			won: false,
-			text: 'Tom a démasqué ton Polonais, 7. Le sien était 42.'
+			text: 'Tom a trouvé ta carte cachée, 7. La sienne était 42.'
 		});
 		expect(endText(finished(1, 'wrong_guess')).text).toBe(
-			'Ce n’était pas le bon nombre : le Polonais de Tom était 42.'
+			'Ce n’était pas le bon nombre : la carte cachée de Tom était 42.'
 		);
 		expect(endText(finished(1, 'timeout')).text).toBe(
-			'Tu n’as pas joué à temps : Tom gagne. Son Polonais était 42.'
+			'Tu n’as pas joué à temps : Tom gagne. Sa carte cachée était 42.'
 		);
 		expect(endText(finished(1, 'resigned')).text).toBe(
-			'Tu as abandonné. Le Polonais de Tom était 42.'
+			'Tu as abandonné. La carte cachée de Tom était 42.'
 		);
 	});
 });
@@ -221,7 +221,7 @@ describe('pack des fractions (lot 4c)', () => {
 				end: { winner: 1, reason: 'found', opponentSecret: CINQ_TIERS, wrongTraps: [] }
 			})
 		);
-		expect(fin.text).toBe('Tom a démasqué ton Polonais, 3/4. Le sien était 5/3.');
+		expect(fin.text).toBe('Tom a trouvé ta carte cachée, 3/4. La sienne était 5/3.');
 	});
 
 	it('ma réponse fausse est corrigée par le fait sur MA fraction', () => {

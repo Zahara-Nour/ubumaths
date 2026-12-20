@@ -66,29 +66,29 @@ export function endText(view: DuelView): { won: boolean; text: string } {
 			return {
 				won,
 				text: won
-					? `Tu as démasqué le Polonais de ${name} : c’était ${hidden}.`
-					: `${name} a démasqué ton Polonais, ${mine}. Le sien était ${hidden}.`
+					? `Tu as trouvé la carte cachée de ${name} : c’était ${hidden}.`
+					: `${name} a trouvé ta carte cachée, ${mine}. La sienne était ${hidden}.`
 			};
 		case 'wrong_guess':
 			return {
 				won,
 				text: won
-					? `${name} s’est trompé de Polonais : tu gagnes. Le sien était ${hidden}.`
-					: `Ce n’était pas le bon nombre : le Polonais de ${name} était ${hidden}.`
+					? `${name} s’est trompé de carte : tu gagnes. La sienne était ${hidden}.`
+					: `Ce n’était pas le bon nombre : la carte cachée de ${name} était ${hidden}.`
 			};
 		case 'timeout':
 			return {
 				won,
 				text: won
-					? `${name} n’a pas joué à temps : tu gagnes. Son Polonais était ${hidden}.`
-					: `Tu n’as pas joué à temps : ${name} gagne. Son Polonais était ${hidden}.`
+					? `${name} n’a pas joué à temps : tu gagnes. Sa carte cachée était ${hidden}.`
+					: `Tu n’as pas joué à temps : ${name} gagne. Sa carte cachée était ${hidden}.`
 			};
 		case 'resigned':
 			return {
 				won,
 				text: won
-					? `${name} a abandonné : tu gagnes. Son Polonais était ${hidden}.`
-					: `Tu as abandonné. Le Polonais de ${name} était ${hidden}.`
+					? `${name} a abandonné : tu gagnes. Sa carte cachée était ${hidden}.`
+					: `Tu as abandonné. La carte cachée de ${name} était ${hidden}.`
 			};
 	}
 }

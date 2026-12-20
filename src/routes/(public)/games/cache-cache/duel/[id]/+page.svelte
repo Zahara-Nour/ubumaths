@@ -1,5 +1,5 @@
 <!--
-	Le Polonais masqué, page d'un duel (lot 3c, docs/wip/qui-est-ce-progress.md).
+	Cache-cache, page d'un duel (lot 3c, docs/wip/qui-est-ce-progress.md).
 	La partie elle-même : DuelBoard ; ici, le titre, le retour au jeu et le canal.
 -->
 <script lang="ts">
@@ -38,14 +38,14 @@
 </script>
 
 <svelte:head>
-	<title>Le Polonais masqué, duel — Chiphre</title>
+	<title>Cache-cache, duel — Chiphre</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <div class="container mx-auto max-w-3xl space-y-6 px-4 py-8">
 	<header class="space-y-2">
 		<BackLink href="/games/polonais-masque" label="Retour au jeu" />
-		<h1 class="text-3xl font-bold">Le Polonais masqué : duel</h1>
+		<h1 class="text-3xl font-bold">Cache-cache : duel</h1>
 	</header>
 
 	{#if 'failure' in data && data.failure}
