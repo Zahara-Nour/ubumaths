@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, brouillons créés, migration de rangement en PR._
+_Mis à jour le 2026-12-20, rangement appliqué en prod._
 
-- **État** : 28 brouillons créés en prod par David (ids commités) ; erreurs prévues des 3 publiés écrites en prod
-  (`proportionnalite-erreurs-5 --publier`, 3 relus conformes) ; migration `20261219224734_…_rangement_tags.sql` écrite,
-  test d'intégration vert, `security-auditor` sans finding bloquant.
-- **Prochaine action** : PR de la migration, merge, `db:migrate` par David ; puis relecture des 28 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft`, `publier-lot --publier` par David ; puis le fichier des séries.
-- **En attente de David** : `db:migrate` après le merge ; dire les écarts à la phase 0 (section « Lot écrit »).
+- **État** : 28 brouillons en prod, rangés et tagués (`db:migrate` par David, vérifié : 28/28) ; erreurs prévues des 3
+  publiés en prod. PR #4340 (lot) et #4342 (rangement) mergées.
+- **Prochaine action** : relecture des 28 brouillons par David ; puis `publier-lot.ts --dir
+scripts/questions/5e-series-proportionnalite --publier` par David ; puis le fichier des séries
+  (`series-5e-proportionnalite-fichier.py`, worktree `<sujet>-fichier`).
+- **En attente de David** : relecture dans `/dev/modeles?noeud=5&statut=draft` ; avis sur les écarts à la phase 0
+  (section « Lot écrit »), dont le total 40 de P3.
 - **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
-- **Worktree** : `../ubumaths-wt-series-5e-proportionnalite-rangement` (retiré au merge).
+- **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -241,3 +242,5 @@ Phase 0 du lot : oui ? Recommandation : oui.
   points du phase 0). Question d'accès : personne ne lit rien de neuf (brouillons). Test
   `migrations-rangement-tags.test.ts` vert ; `security-auditor` (Opus) : aucun finding bloquant (un seul faible :
   trigger `updated_at` éteint le temps de l'UPDATE, comme la migration sœur des Fractions).
+- `db:migrate` lancé par David le 2026-12-20 (seule migration en attente) ; vérifié en prod : 28 modèles rangés,
+  28 tags, 28 toujours en brouillon.
