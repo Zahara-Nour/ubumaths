@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.164.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.163.0...v0.164.0) (2026-12-20)
+
+### ✨ Features
+
+- **questions:** 33 modèles publiés rattachés aux points 1GEN-065 à 067 (D56) ([2cc3c81](https://github.com/Zahara-Nour/ubumaths/commit/2cc3c81c9be393f70bff3ecb20a3c39348bf5f75))
+
+### 📚 Documentation
+
+- **ecarts:** lot programmes-1gen fini, d56 et d57 clos ([313ee72](https://github.com/Zahara-Nour/ubumaths/commit/313ee72b798cca6f294cd6c0b37e9406e349100d))
+
 ## [0.163.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.162.0...v0.163.0) (2026-12-20)
 
 ### ✨ Features
