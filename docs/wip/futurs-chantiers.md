@@ -101,6 +101,12 @@
   publiés sans aucun point ; années en trop non vérifiées. À faire avec le chantier suivant.
 - **Étiquettes (tags) sur les modèles de questions** (2026-11-26) : aucun sur les ~2 700 modèles ;
   servirait les recherches transversales (« lecture graphique »).
+- **Tags : chantier à reprendre entièrement** (David, 2026-12-20, pendant la phase 0 d'`annales-bac`) :
+  les tags d'exercices font doublon avec le classement (les plus employés sont des notions :
+  « polynômes du second degré » 34, « dérivée » 21, « intégration » 13). Important, à revoir
+  complètement, hors du chantier `annales-bac`. Mesures : [annales-bac](annales-bac-progress.md)
+  (branche `feat/annales-bac` tant qu'elle n'est pas mergée). Le point précédent (tags des modèles)
+  s'y rattache.
 - **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
   au registre des écarts à l'ouverture. Journal : [registre-reference](../archive/wip/registre-reference-progress.md).
 - **« Comment ? » de `.dériver (e^x)^2` ne s'ouvre pas** (2026-10-25) : étapes de même identifiant.
