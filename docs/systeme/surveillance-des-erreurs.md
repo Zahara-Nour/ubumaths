@@ -139,6 +139,11 @@ Le prof passé en mode administration a les mêmes pages.
 - **Les mesures de vitesse sont gardées chez nous** (novembre 2026) : Vercel a rendu payant le
   détail de ses mesures. Elles ne portent que le modèle de la page (« un cours »), jamais son
   adresse réelle, qui peut contenir un jeton.
+- **Les temps de chargement lents ne vont plus au journal** (David, 2026-12-20, écart L213) :
+  quand la base ralentissait, toutes les pages devenaient lentes et chaque élève écrivait ses
+  mesures lentes dans le journal, ce qui la chargeait encore. Elles restent toutes dans les
+  mesures de vitesse. Un clic lent (INP) ou une page qui saute (CLS) y va encore, avec le bouton
+  cliqué : c'est le seul endroit qui le dit.
 - **Plus de page publique « le site est-il en vie ? »** (David, 2026-10-13) : Vercel surveille le
   site.
 
@@ -149,8 +154,6 @@ Le prof passé en mode administration a les mêmes pages.
   `libelles-prof` (V321, V303).
 - **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
   décider).
-- Pendant un ralentissement de la base, chaque élève envoie au journal ses mesures lentes, ce qui
-  charge encore la base (écart L213).
 - L'auteur d'un signalement n'est pas prévenu quand l'admin y répond : il doit aller voir « Mes
   Signalements ».
 - Tant qu'un signalement est en attente, son auteur aurait le droit d'en corriger le titre et la
@@ -192,8 +195,10 @@ _Vérifié le 2026-12-08._
   - écoute `error` et `unhandledrejection` sur `window` ;
   - API manuelle : `captureError`, `captureValidationError`, `capturePerformance`,
     `flushErrors` ;
-  - `initWebVitals` : observe LCP, CLS, INP, etc. ; une valeur au-dessus du seuil part
-    en `performance` (rien n'est envoyé si la sévérité vaut `info`) ; l'URL passe par
+  - `initWebVitals` : observe LCP, CLS, INP, etc. ; une valeur de FID, CLS ou INP au-dessus
+    du seuil part en `performance` (rien n'est envoyé si la sévérité vaut `info`) ; TTFB,
+    FCP et LCP ne partent plus au journal (L213 : base lente → un envoi par élève), seulement
+    à la table des mesures ; l'URL passe par
     `sanitizeUrl` (paramètres `token`, `key`, `secret`, `password`, `auth`, `session`,
     `code` remplacés par `[REDACTED]`) ; un FCP ou un LCP mesuré après le premier passage
     de la page en arrière-plan est écarté (`web-vitals-visibilite.ts`, même règle que
@@ -233,7 +238,7 @@ _Vérifié le 2026-12-08._
 
 - **Mesures de performance gardées chez nous** (`web_vital_samples`, chantier `amelioration`,
   novembre 2026 : Vercel a rendu payant le détail de Speed Insights). Le journal des erreurs ne
-  reçoit que les mauvaises mesures, donc pas de quoi calculer un p75 ; cette table reçoit tout.
+  reçoit que les mauvais FID, CLS et INP, donc pas de quoi calculer un p75 ; cette table reçoit tout.
   - **Navigateur** (`web-vitals-mesures.ts`, branché dans `initWebVitals`) : TTFB, FCP et LCP
     sont rattachés à la page d'arrivée (le dernier LCP observé), le CLS (pire rafale de
     décalages, définition de Google) à la page courante, l'INP à la page où l'interaction a
@@ -284,7 +289,9 @@ _Vérifié le 2026-12-08._
     l'insertion qu'à l'admin). Une erreur `critical` déclenche `notifyCriticalError` :
     notification urgente à tous les admins (`createSystemNotification`, événement
     `error_critical`), message et URL échappés (`escapeHtml`) : ils s'affichent comme du texte ;
-  - `getUserContext` ajoute `user_id` et `user_role` ;
+  - `getUserContext` ajoute `user_id` et `user_role` (relit `profiles`) : utilisé par
+    `hooks.server.ts` ; `POST /api/errors/log` prend plutôt le rôle de `locals.profile`,
+    déjà lu par le hook, pour ne pas ajouter un appel à la base par erreur reçue (L213) ;
   - lecture : `getErrorStats` (RPC `get_error_stats`),
     `getErrorOccurrences`, `getErrorLog` ;
   - résolution et purge : `resolveError` (RPC `resolve_error`),
@@ -669,7 +676,7 @@ _Vérifié le 2026-12-08._
   contexte et l'URL, jeton du carnet masqué dans l'URL et le message, message de l'alerte
   critique échappé.
 - `src/routes/api/errors/log/__tests__/log.test.ts` : `critical` ramené à `error` sans compte approuvé,
-  taille du contexte bornée.
+  taille du contexte bornée, rôle repris de `locals.profile` sans relire le profil.
 - `tests/integration/database/error-monitoring-triggers.test.ts` : empreinte SHA-256 et
   regroupement en base.
 - `tests/integration/resources-view-search.test.ts` : vue `resources` et `search_resources`

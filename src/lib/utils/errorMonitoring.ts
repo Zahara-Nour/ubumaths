@@ -547,12 +547,10 @@ export function flushErrors(): Promise<void> {
  * Web Vitals thresholds (based on Google's recommendations)
  * @see https://web.dev/vitals/
  */
+// Seuils des seules mesures envoyées au journal : TTFB, FCP et LCP n'y vont plus (L213)
 const WEB_VITALS_THRESHOLDS = {
-	LCP: { good: 2500, needsImprovement: 4000 }, // Largest Contentful Paint (ms)
 	FID: { good: 100, needsImprovement: 300 }, // First Input Delay (ms)
 	CLS: { good: 0.1, needsImprovement: 0.25 }, // Cumulative Layout Shift (score)
-	FCP: { good: 1800, needsImprovement: 3000 }, // First Contentful Paint (ms)
-	TTFB: { good: 800, needsImprovement: 1800 }, // Time to First Byte (ms)
 	INP: { good: 200, needsImprovement: 500 } // Interaction to Next Paint (ms)
 };
 
@@ -694,9 +692,12 @@ function supportsEntryType(type: string): boolean {
  * Initialize Web Vitals collection using PerformanceObserver
  * Captures LCP, FID, CLS, FCP, TTFB, INP metrics
  *
- * Deux destinations : les mauvaises mesures vont dans le journal des erreurs
- * (`reportWebVital`) ; toutes, bonnes comprises, vont à notre table des mesures
- * (`sendSamples`), sauf en développement.
+ * Deux destinations : toutes les mesures, bonnes comprises, vont à notre table des
+ * mesures (`sendSamples`), sauf en développement. Les mauvaises FID, CLS et INP vont
+ * aussi au journal des erreurs (`reportWebVital`), avec leur détail (cible du clic,
+ * nombre de décalages). Les mesures de chargement (TTFB, FCP, LCP) n'y vont plus
+ * (écart L213) : une base lente les rendait toutes mauvaises à la fois, et chaque
+ * élève ajoutait une écriture au journal, ce qui chargeait encore la base.
  *
  * @param options.sendSamples - Remise des mesures (par défaut : envoi à notre serveur)
  * @see https://web.dev/vitals/
@@ -745,7 +746,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const lastEntry = entries[entries.length - 1] as PerformanceEntry & { startTime: number };
 			if (lastEntry && !isPaintAfterHidden(lastEntry.startTime, hiddenTime)) {
-				reportWebVital('LCP', lastEntry.startTime);
 				collector.recordLoad('LCP', lastEntry.startTime);
 			}
 		});
@@ -798,7 +798,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const fcpEntry = entries.find((e) => e.name === 'first-contentful-paint');
 			if (fcpEntry && !isPaintAfterHidden(fcpEntry.startTime, hiddenTime)) {
-				reportWebVital('FCP', fcpEntry.startTime);
 				collector.recordLoad('FCP', fcpEntry.startTime);
 			}
 		});
@@ -814,8 +813,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const navEntry = entries[0] as PerformanceNavigationTiming;
 			if (navEntry && navEntry.responseStart > 0) {
-				const ttfb = navEntry.responseStart - navEntry.requestStart;
-				reportWebVital('TTFB', ttfb);
 				// Table des mesures : TTFB au sens de Google, depuis le début de la navigation
 				collector.recordLoad('TTFB', navEntry.responseStart);
 			}

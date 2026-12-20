@@ -8,10 +8,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const logErrorMock = vi.fn();
+const getUserContextMock = vi.fn(async () => ({ user_id: 'u1', user_role: 'student' }));
 
 vi.mock('#lib/server/errorMonitoring.ts', () => ({
 	logError: (...args: unknown[]) => logErrorMock(...args),
-	getUserContext: async () => ({ user_id: 'u1', user_role: 'student' })
+	getUserContext: () => getUserContextMock()
 }));
 const rateLimitMock = vi.fn();
 vi.mock('#lib/server/middleware/rateLimit.ts', () => ({
@@ -36,7 +37,7 @@ function event(
 		locals: {
 			supabase: {},
 			safeGetSession: async () => ({ user }),
-			profile: status ? { id: user?.id, status } : null
+			profile: status ? { id: user?.id, status, role: 'teacher' } : null
 		},
 		getClientAddress: () => '127.0.0.1'
 	} as unknown as PostEvent;
@@ -89,6 +90,33 @@ describe('POST /api/errors/log', () => {
 
 		await expect(POST(illisible)).rejects.toMatchObject({ status: 400 });
 		expect(logErrorMock).not.toHaveBeenCalled();
+	});
+});
+
+describe('charge sur la base (écart L213)', () => {
+	beforeEach(() => {
+		logErrorMock.mockReset();
+		logErrorMock.mockResolvedValue({ success: true, id: 'e1' });
+		getUserContextMock.mockClear();
+	});
+
+	it('reprend le rôle lu par le hook, sans relire le profil', async () => {
+		await POST(event(CRITICAL, { id: 'u1' }));
+
+		expect(getUserContextMock).not.toHaveBeenCalled();
+		expect(logErrorMock.mock.calls.at(-1)?.[1]).toMatchObject({
+			user_id: 'u1',
+			user_role: 'teacher'
+		});
+	});
+
+	it('garde le compte sans rôle quand le hook n’a pas lu de profil', async () => {
+		await POST(event(CRITICAL, { id: 'u3' }, null));
+
+		expect(getUserContextMock).not.toHaveBeenCalled();
+		const logged = logErrorMock.mock.calls.at(-1)?.[1] as Record<string, unknown>;
+		expect(logged.user_id).toBe('u3');
+		expect(logged.user_role).toBeUndefined();
 	});
 });
 
