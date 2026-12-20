@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : trancher avec David le nom et la nature de « l'esprit » d'un exercice (liste à part de l'arbre), puis sa liste ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : sa réponse sur « l'esprit » d'un exercice (nom, liste fermée, lien avec l'arbre).
+- **Prochaine action** : avec David, la liste des **thèmes** (liste fermée à part de l'arbre), puis le lien thèmes ↔ arbre et le sort de `topic` ; ensuite doublons de l'arbre, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : la question « comment construire la liste des thèmes ».
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -136,6 +136,9 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
 - **Remarque de David (2026-12-20), qui rouvre Q9** : le vocabulaire est ambigu (« notions de l'exercice »
   contre notions de l'arbre). Les notions d'un exercice **ne doivent pas calquer l'arbre** : l'arbre est un
   **catalogue détaillé**, les notions d'un exercice en **saisissent l'esprit** (ce qui évite aussi les
-  doublons). Nom, nature et lien avec l'arbre : en discussion.
+  doublons). **Nom tranché (David, 2026-12-20) : « thème »**, valeur d'une liste fermée, plusieurs par
+  exercice ; l'arbre garde le contenu détaillé (niveau calculé, recherche fine, points du programme). Les mots
+  « principale / secondaire » tombent. À rouvrir explicitement dans l'ADR : ADR 0020 point 1 (taxonomie
+  « unique »), ADR 0019 (qui remplaçait `topic`). Liste, lien avec l'arbre, sort de `topic` : en discussion.
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
   l'arbre) et comprendre **le problème des doublons**.
