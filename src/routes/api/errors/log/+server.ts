@@ -5,7 +5,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { logError, getUserContext, type LogErrorData } from '#lib/server/errorMonitoring.ts';
+import { logError, type LogErrorData } from '#lib/server/errorMonitoring.ts';
 import { logErrorSchema } from '#lib/server/validation/errors.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
@@ -38,9 +38,12 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 		if (locals.profile?.status !== 'approved' && errorData.severity === 'critical') {
 			errorData.severity = 'error';
 		}
-		let userContext = {};
+		// Rôle déjà lu par le hook (`locals.profile`) : pas de second appel à la base
+		// pour chaque erreur reçue (écart L213, charge pendant un ralentissement)
+		const userContext: Pick<LogErrorData, 'user_id' | 'user_role'> = {};
 		if (user?.id) {
-			userContext = await getUserContext(locals.supabase, user.id);
+			userContext.user_id = user.id;
+			if (locals.profile?.id === user.id) userContext.user_role = locals.profile.role;
 		}
 
 		// Merge error data with user context
