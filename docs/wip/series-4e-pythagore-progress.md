@@ -2,17 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : brouillons créés en prod, publiés complétés, migration de rangement dans la PR._
+_Mis à jour le 2026-12-20 : PR #4345 mergée, `db:migrate` demandé._
 
-- **État** : 13 brouillons créés en prod par David (ids dans les fichiers de la PR) ; 4 publiés complétés par David
-  (vérifié en prod) ; migration `20261220071045_questions_4_series_pythagore_rangement_tags.sql` + fixture dans la PR
-  #4345 (test d'intégration vert), **non mergée** : `pnpm deploy:prod` en cours, `pr:merger` arrêté · **Prochaine
-  action** : à la fin du déploiement, `pnpm pr:merger 4345` ; puis `migration list --linked` (seule la nôtre en
-  attente ?), `db:migrate` par David, rangement vérifié en prod ; relecture des brouillons
-  (`/dev/modeles?noeud=4&statut=draft`) · **En attente de David** : rien avant le merge · **Pièges** : ce journal est
-  commité sur la branche de la PR (déploiement en cours), pas sur `main` ; après le merge, le fichier des séries se
-  fait dans un worktree neuf `series-4e-pythagore-fichier` · **Worktree / branche** :
-  `../ubumaths-wt-series-4e-pythagore`, `feat/series-4e-pythagore`.
+- **État** : lot mergé (#4345) : 13 brouillons en prod, 4 publiés complétés ; migration de rangement
+  `20261220071045_questions_4_series_pythagore_rangement_tags.sql` seule en attente en prod · **Prochaine action** :
+  après le `db:migrate` de David, vérifier le rangement en prod (13 nœuds et tags), puis demander la relecture des
+  brouillons (`/dev/modeles?noeud=4&statut=draft`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt
+  principal · **Pièges** : le fichier des séries se fait dans un worktree neuf `series-4e-pythagore-fichier`
+  · **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -154,3 +151,6 @@ qui la remplace par une autre vraie erreur.
 --publier` (4 modifiés, erreurs prévues vérifiées en prod) ; le remplacement de l'erreur de `8b6f9e98` v2 est pris
   comme accepté (commande lancée sans réponse écrite ; à reposer si David le conteste). Ids et migration de rangement
   ajoutés à #4345 ; merge suspendu par un `deploy:prod` en cours.
+- 2026-12-20 : merge suspendu par un `deploy:prod`, puis conflit avec `main` dans la liste des lots de
+  `update-published-questions.ts` (lot `parallelogrammes-erreurs-5` d'une autre session, les deux gardés) ; #4345
+  mergée. `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
