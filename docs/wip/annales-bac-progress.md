@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : consigner la réponse à Q9 ; puis ADR du classement, comportements attendus, découpage en PR.
-- **En attente de David** : sa réponse à Q9 (rangement d'une annale, une question à la fois, tenants et aboutissants).
+- **Prochaine action** : doublons de l'arbre expliqués à David ; s'accorder sur la liste des notions (= principales possibles). Puis relecture (page, validation en masse), ADR du classement, comportements attendus, découpage en PR.
+- **En attente de David** : décisions sur les doublons et la liste des notions.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -108,4 +108,24 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
     exercice).
   - **ADR à écrire en fin de phase 0** (classement des exercices : catégorie, format, sujet d'examen,
     niveau calculé).
-- Q9 (rangement d'une annale et des 124 exercices sans notion) posée seule.
+- **Q9 — notions d'un exercice (David, 2026-12-20)** : **principales + secondaires, « lecture 2 »** :
+  - **principales = des notions** (jamais une branche, ni une sous-notion), **choisies** comme le cœur de
+    l'exercice (titres des parties, objet étudié) ; **plusieurs** possibles ;
+  - **secondaires = des sous-notions**, une par contenu précis qu'une question mobilise, quel que soit le
+    nombre de questions ; **exception** : une notion sans sous-notion (15 sur 135, au lycée « Valeur
+    moyenne ») peut être secondaire ;
+  - rangement sur le nœud le plus précis ; un simple outil de calcul en passant ne compte pas ;
+  - filtre Notion : case **« principales seulement »** ; sur une sous-notion elle veut dire « sous-notion
+    présente **et** sa notion parente principale » ; tri : principales en tête ;
+  - **amende l'ADR 0019** (« une principale au plus ») : retirer l'index unique
+    `exercise_classifications_one_primary` (additif), adapter `ExerciseNotionsEditor` ; reprise des
+    exercices rangés : 319 des 363 principales sont des sous-notions → leur notion parente devient
+    principale, la sous-notion passe secondaire (migration de données, rien de perdu) ;
+  - exemple de référence : Bac 2025 Métropole J1 ex. 2 → principales Logarithmes · Convexité · Calcul
+    d'intégrales · Limites de fonctions ; secondaires point d'inflexion · inégalités de convexité ·
+    intégration par parties · aire entre deux courbes · nombre dérivé · tangente · se ramener au second degré.
+  - Écarté : une seule principale (choix arbitraire entre deux cœurs) ; principale = notions parentes
+    déduites (« lecture 1 » : ne dit plus rien du rôle, redit l'arbre) ; principale = branche (« Fonctions »
+    = la moitié des exercices ; contraire aux ADR 0019/0020) ; règle « une partie ou ≥ 2 questions ».
+- **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
+  l'arbre) et comprendre **le problème des doublons**.
