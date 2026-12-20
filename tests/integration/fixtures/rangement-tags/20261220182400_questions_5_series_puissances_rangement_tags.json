@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261220182400_questions_5_series_puissances_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ed1ad4f9-d0cd-494e-8da7-6c0c8e7e9a12",
+			"title": "Carte : carré et cube d’un nombre",
+			"fichier": "01-C1-cours-carte-carre-et-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-028"]
+		},
+		{
+			"id": "3ddf76b6-4a83-4299-8159-da71ffee0bda",
+			"title": "Cours : vrai ou faux sur le carré et le cube",
+			"fichier": "02-C2-vrai-faux-carre-et-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-028"]
+		},
+		{
+			"id": "76411fad-38dd-4ec9-81a6-313d82854b0a",
+			"title": "Méthode : calculer un carré ou un cube",
+			"fichier": "03-M1-methode-calculer-carre-ou-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-028"]
+		},
+		{
+			"id": "278d19c9-130b-43ca-ab50-0bf9ec0f5c23",
+			"title": "Méthode : écrire un nombre comme un carré ou un cube",
+			"fichier": "04-M2-methode-ecrire-comme-carre-ou-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-031"]
+		},
+		{
+			"id": "dd7cb7b8-92cd-4846-925d-45928557cffc",
+			"title": "Calculer le cube d’un nombre",
+			"fichier": "05-A1-calculer-le-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-028"]
+		},
+		{
+			"id": "2505b389-c834-4f25-9ede-b409eb7ab8fa",
+			"title": "Écrire un nombre comme un carré ou un cube",
+			"fichier": "06-A2-ecrire-comme-carre-ou-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-031"]
+		},
+		{
+			"id": "83478022-a426-410d-ad9a-0d00eced28e9",
+			"title": "Problème : un cube de petits cubes",
+			"fichier": "07-P1-probleme-cube-de-petits-cubes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["5-028"]
+		},
+		{
+			"id": "f3f33732-5060-4bd8-b85e-a1fe0b542840",
+			"title": "Carte : les carrés de 0 à 12",
+			"fichier": "08-C3-cours-carte-carres-0-a-12.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "carrés",
+			"points": ["5-029"]
+		},
+		{
+			"id": "813b973e-eda8-474b-a319-855f58192223",
+			"title": "Cours : vrai ou faux sur les carrés de 0 à 12",
+			"fichier": "09-C4-vrai-faux-carres-0-a-12.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "carrés",
+			"points": ["5-029"]
+		},
+		{
+			"id": "510cf90a-b5c2-44ac-bee3-81d61db64fff",
+			"title": "Problème : un carré de carreaux",
+			"fichier": "10-P2-probleme-carre-de-carreaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "carrés",
+			"points": ["5-029"]
+		},
+		{
+			"id": "08c5fddb-1de9-44e0-8273-a1f180df7482",
+			"title": "Carte : calculer avec des carrés et des cubes",
+			"fichier": "11-C5-cours-carte-calculer-carres-cubes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "876b21ab-14c5-465b-8132-a638bf6fcf32",
+			"title": "Cours : vrai ou faux sur les calculs avec des carrés et des cubes",
+			"fichier": "12-C6-vrai-faux-calculs-carres-cubes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "ccc34e00-80cc-4ca5-aa2c-91be411c6d20",
+			"title": "Méthode : par où commencer un calcul avec un carré ou un cube",
+			"fichier": "13-M3-methode-par-ou-commencer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "a399cfd4-c815-41f5-915b-b54416bbb821",
+			"title": "Méthode : les étapes d’un calcul avec un cube",
+			"fichier": "14-M4-methode-etapes-calcul-avec-cube.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "5f997db2-19ce-4f17-b5fc-23baf2df000f",
+			"title": "Calculer une somme ou une différence de carrés et de cubes",
+			"fichier": "15-A3-calculer-somme-difference-carres-cubes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "502bbf6d-ef24-4be4-8cc2-1fc1c4e5651c",
+			"title": "Problème : carrés et cubes en situation",
+			"fichier": "16-P3-probleme-carres-cubes-en-situation.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		},
+		{
+			"id": "8dc65371-f404-40b1-974b-d7448f0c27a0",
+			"title": "Problème : quelle expression donne l’aire ?",
+			"fichier": "17-P4-probleme-quelle-expression-aire.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["5-032"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
