@@ -160,12 +160,49 @@ describe('1re générale, probabilité conditionnelle : trois points (écart D56
 		expect(annule).toEqual(avant);
 	});
 
-	it('rejouée sur l’état d’après, la migration refuse sans rien écrire', async () => {
+	it('rejouée sur l’état d’après, la migration refuse', async () => {
 		await pg.query('savepoint rejeu');
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
+		await pg.query('savepoint refus');
 		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(
 			'points 1GEN-065 à 067 déjà présents'
 		);
 		await pg.query('rollback to savepoint rejeu');
+	});
+
+	it('ordre inattendu (1GEN-010 et 1GEN-011 permutés) : la migration refuse, rien n’est écrit', async () => {
+		await pg.query('savepoint ordre');
+		await pg.query(
+			`update public.curriculum_points set display_order = case code when '1GEN-010' then 15 else 14 end
+			  where code in ('1GEN-010', '1GEN-011')`
+		);
+		const permute = await lireEtat(pg);
+		await pg.query('savepoint refus');
+		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(
+			'ordre des points 1_GEN inattendu'
+		);
+		await pg.query('rollback to savepoint refus');
+		expect(await lireEtat(pg)).toEqual(permute);
+		await pg.query('rollback to savepoint ordre');
+	});
+
+	it('un point neuf relié à un autre modèle de chapitre : le rollback refuse', async () => {
+		await pg.query('savepoint autre');
+		await pg.query(readFileSync(MIGRATION, 'utf-8'));
+		const auteur = await pg.query<{ created_by: string }>(
+			'select created_by from public.chapter_templates where id = $1',
+			[MODELE]
+		);
+		await pg.query(
+			`with m as (insert into public.chapter_templates (title, created_by, grades)
+			            values ('Autre modèle', $1, array['1_GEN']) returning id)
+			 insert into public.chapter_template_points (template_id, point_id)
+			 select m.id, p.id from m, public.curriculum_points p where p.code = '1GEN-066'`,
+			[auteur.rows[0].created_by]
+		);
+		await expect(pg.query(extractRollback(MIGRATION))).rejects.toThrow(
+			'rollback : un point neuf est déjà utilisé'
+		);
+		await pg.query('rollback to savepoint autre');
 	});
 });

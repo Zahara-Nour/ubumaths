@@ -23,16 +23,17 @@
 -- n'existe pas : cette partie ne fait rien.
 --
 -- Gardes : les trois codes absents ; les 64 points `1_GEN` actifs aux places 1 à 64,
--- 1GEN-009 à la 13e et 1GEN-047 à la 18e ; les trois nœuds résolus strictement. Sinon :
--- exception, rien n'est écrit.
+-- de la 13e à la 18e exactement 009, 010, 011, 046, 012, 047 ; les trois nœuds résolus
+-- strictement. Sinon : exception, rien n'est écrit.
 --
 -- Accès (David, 2026-12-20) : aucune règle (policy) ne change ; personne ne gagne de
 -- lecture. Trois points du programme de plus, lisibles comme les autres ; les liens
 -- du modèle de chapitre se lisent par son auteur et l'admin, comme avant. Données
 -- d'élèves : aucune.
 --
--- Additive. Rollback (refuse si un point neuf est déjà utilisé : tag, exercice, suivi),
--- à jouer dans UNE transaction :
+-- Additive. Rollback (refuse si un point neuf est déjà utilisé : tag, exercice, suivi,
+-- Bête d'un élève, ou lien d'un autre modèle de chapitre que 2410d7cc), à jouer dans
+-- UNE transaction :
 -- ROLLBACK:BEGIN
 -- do $rollback$
 -- begin
@@ -40,6 +41,15 @@
 -- 		select 1 from public.curriculum_points p
 -- 		 where p.code in ('1GEN-065', '1GEN-066', '1GEN-067')
 -- 		   and public.curriculum_point_reference_counts(p.id) - 'chapter_templates' <> '{}'::jsonb
+-- 	) or exists (
+-- 		select 1 from public.chapter_template_points t
+-- 		  join public.curriculum_points p on p.id = t.point_id
+-- 		 where p.code in ('1GEN-065', '1GEN-066', '1GEN-067')
+-- 		   and t.template_id <> '2410d7cc-4c64-4937-b38f-fce28f6cb667'
+-- 	) or exists (
+-- 		select 1 from public.student_beasts b
+-- 		  join public.curriculum_points p on p.id = b.point_id
+-- 		 where p.code in ('1GEN-065', '1GEN-066', '1GEN-067')
 -- 	) then
 -- 		raise exception 'rollback : un point neuf est déjà utilisé';
 -- 	end if;
@@ -79,8 +89,9 @@ begin
 	  into v_actifs, v_ordres
 	  from public.curriculum_points where grade = '1_GEN' and archived_at is null;
 	if v_actifs <> 64 or v_ordres <> 64
-	   or (select display_order from public.curriculum_points where code = '1GEN-009') <> 13
-	   or (select display_order from public.curriculum_points where code = '1GEN-047') <> 18 then
+	   or (select array_agg(code order by display_order) from public.curriculum_points
+	        where grade = '1_GEN' and archived_at is null and display_order between 13 and 18)
+	      is distinct from array['1GEN-009', '1GEN-010', '1GEN-011', '1GEN-046', '1GEN-012', '1GEN-047'] then
 		raise exception 'ordre des points 1_GEN inattendu (% actifs, % places de 1 à 64)', v_actifs, v_ordres;
 	end if;
 
