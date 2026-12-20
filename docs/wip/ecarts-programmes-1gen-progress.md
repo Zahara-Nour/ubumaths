@@ -8,18 +8,19 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : PR 1 de D56 codée sur la branche (migration `20261220085603`, trois points 1GEN-065 à 067,
-  reliés au chapitre 2410d7cc ; tests verts) ; revues `code-reviewer` et `security-auditor` en cours.
-- **Prochaine action** : PR 1 → CI → merge → `db:migrate` (si la question d'accès est tranchée) ; puis
-  PR 2 : rattacher les modèles publiés des séries « Probabilité conditionnelle » et « Arbres pondérés »
-  (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`, relevé en prod APRÈS le `db:migrate`).
-  D57 : à barrer au registre comme « voulu » à la clôture du lot.
-- **En attente de David** : la question d'accès de la migration (personne ne gagne de lecture).
-- **Pièges** : le MCP Supabase de prod répond « Unauthorized » (2026-12-20) ; le script de rangement lit la
-  prod par `.env`. Partie « modèle de chapitre » no-op en local (modèle créé à la main en prod).
-  `tests/helpers/database/later-migrations.ts` : toute migration qui touche les points du lycée s'y
-  ajoute en tête (sinon `passe-points-lycee.test.ts` rougit).
-- **Worktree** : `../ubumaths-wt-ecarts-programmes-1gen`, branche `fix/ecarts-programmes-1gen`.
+- **État** : PR 1 de D56 mergée (#4351, 2026-12-20) : migration `20261220085603`, points 1GEN-065 à 067
+  reliés au chapitre 2410d7cc. **`db:migrate` pas encore joué.** Worktree et branche retirés.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal dès que David confirme la question
+  d'accès (conditions 2 à 4 réunies : fixture rouge sans la migration, audit sans bloquant, additive).
+  Puis PR 2 dans un worktree neuf : rattacher les modèles publiés des séries « Probabilité
+  conditionnelle » et « Arbres pondérés » (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`,
+  relevé en prod APRÈS le `db:migrate`). D57 : à barrer au registre comme « voulu » à la clôture.
+- **En attente de David** : « personne ne gagne d'accès » pour la migration des trois points (posée le
+  2026-12-20) ; la question d'accès de la PR 2 (modèles qui gagnent le niveau 1_GEN) viendra avant son SQL.
+- **Pièges** : MCP Supabase de prod « Unauthorized » (2026-12-20) ; le script de rangement lit la prod par
+  `.env`. `later-migrations.ts` : toute migration qui touche les points du lycée s'y ajoute en tête.
+  L229 (garde de suppression sans `student_beasts`) inscrit, hors lot.
+- **Worktree** : aucun pour l'instant (PR 2 : `../ubumaths-wt-ecarts-programmes-1gen`, branche neuve).
 
 ## Vérification des écarts (2026-12-20)
 
@@ -70,3 +71,10 @@ comme voulu) ? » :
 - Tests : `points-1gen-probabilites-conditionnelles.test.ts` (copie du modèle de chapitre, rejeu, rollback,
   refus du rejeu) ; fixture `seed-1gen-points.json` à 67 points (rouge sans la migration) ;
   `later-migrations.ts`. 47 fichiers d'intégration liés à la 1re générale : verts (515 tests).
+
+## PR 1 mergée (#4351, 2026-12-20)
+
+Revues : `code-reviewer` (garde à valeur NULL → ordre exact des places 13 à 18 ; rollback qui refuse si un
+autre modèle de chapitre relie un point neuf ; tests de refus ajoutés) ; `security-auditor` sans finding
+bloquant (`student_beasts` ajouté à la garde du rollback ; trou général de
+`curriculum_point_reference_counts` inscrit en **L229**).
