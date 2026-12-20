@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : #4367 mergée, écritures en prod demandées._
+_Mis à jour le 2026-12-20 : #4368 mergée, `db:migrate` demandé._
 
-- **État** : lot mergé (#4367) ; worktree de rangement ouvert · **Prochaine action** : après les deux commandes de
-  David, commiter les ids, vérifier les 9 publiés en prod, migration de rangement (`migration-rangement.ts`), PR
-  · **En attente de David** : `create-questions --dir <rangement>/scripts/questions/4e-series-calcul-litteral
---publier` et `update-published-questions --lot calcul-litteral-erreurs-4 --publier` · **Pièges** : `--dir`
-  absolu ; `Doc-inchangée:` au commit de la migration · **Worktree / branche** :
-  `ubumaths-wt-series-4e-calcul-litteral-rangement`, `feat/series-4e-calcul-litteral-rangement`.
+- **État** : 14 brouillons créés en prod (ids sur `main`), 9 publiés complétés (vérifié en prod) ; migration de
+  rangement mergée (#4368), seule en attente · **Prochaine action** : après `db:migrate`, vérifier le rangement en
+  prod, puis relecture des brouillons dans `/dev/modeles?noeud=4&statut=draft` · **En attente de David** :
+  `pnpm db:migrate`, puis la relecture · **Pièges** : à la relecture, nommer les brouillons d'autres chantiers ;
+  `publier-lot` puis le fichier des séries (`-fichier.py`) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -166,3 +165,6 @@ remplace par une autre vraie erreur ; les tirages sont parcourus par script.
   « signe après − » de v17 existait déjà). Défaut relevé dans `54107079` v17 (repli qui rend la bonne réponse) :
   registre, L233. Registre : état « à faire » de L214 et L215 rétabli (sa perte bloquait `ecarts ajouter`).
 - 2026-12-20 : #4367 mergée. Worktree `series-4e-calcul-litteral-rangement` ; les deux écritures en prod demandées à David.
+- 2026-12-20 : David crée les 14 brouillons en prod et lance `update-published-questions --lot
+calcul-litteral-erreurs-4 --publier` (9 modifiés, vérifiés en prod). Ids et migration de rangement : #4368 mergée.
+  `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
