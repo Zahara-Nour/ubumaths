@@ -6,19 +6,17 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, PR #4371 ouverte (lot 2), CI en cours._
+_Mis à jour le 2026-12-20, lot 1 et lot 2 mergés (#4371), chantier à clore._
 
-- **État** : lot 1 sur `main` (31324909f9). Lot 2 codé, tests verts, rendu vu (`pnpm voir`, ordi
-  et iPhone) : accueil par rubriques, menu, `ameliorations`, `a-reverifier`. Relecture faite
-  (findings corrigés ; « `--commit-all` = `git commit -a` » vérifié faux).
-- **Prochaine action** : #4371 verte → mergée par `pnpm pr:merger 4371` ; puis clore le chantier
-  (versement : journal → archive).
-- **En attente de David** : rien. Décision « À revérifier » prise le 2026-12-20 : option D
-  (liste écrite par `pnpm release` dans le commit de version, lue par le build de Vercel).
-- **Pièges** : `scripts/docs-index/a-reverifier.json` (première liste, 2026-12-20) est réécrit par
-  chaque `pnpm release` ; la page de prod affiche la liste du jour de la mise en prod.
-  Les docs de sous-dossiers (`mathast/`, `python/`…) ont leur `# Titre` APRÈS « En clair ».
-- **Worktree** : `../ubumaths-wt-accueil-doc`, branche `feat/accueil-doc`.
+- **État** : découpage fait. Lot 1 (`rubrique:` + titres simples) sur `main` (31324909f9) ; lot 2
+  (accueil, menu, `ameliorations`, `a-reverifier`, liste dans le commit de version) : #4371 mergée.
+  Rien en prod tant que David ne demande pas `pnpm deploy:prod`.
+- **Prochaine action** : sur go de David, clore : versement (journal → `docs/archive/wip/`).
+- **En attente de David** : son avis sur le classement des docs dans les rubriques (choix de
+  Claude : conformité → « Sous le capot » ; outils de classe du prof → « Élèves et classes » ;
+  carte des fonctionnalités → « Le site public ») ; puis le go pour clore.
+- **Pièges** : `scripts/docs-index/a-reverifier.json` est réécrit par chaque `pnpm release`.
+- **Worktree** : aucun (retiré par `pr:merger`).
 
 ## Le problème (2026-12-20)
 
