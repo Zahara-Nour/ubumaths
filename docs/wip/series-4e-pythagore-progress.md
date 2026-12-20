@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : découpage et composition proposés._
+_Mis à jour le 2026-12-20 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page (validations 1 et 2) · **Prochaine
-  action** : à la réponse de David, phase 0 du lot (13 neufs, 4 publiés à compléter) · **En attente de David** :
-  « oui » sur la page, et les 4 questions ci-dessous · **Pièges** : aucun encore · **Worktree / branche** : aucun
+- **État** : découpage et composition validés (« je valide ») ; phase 0 du lot proposée · **Prochaine action** : à
+  la validation, worktree `series-4e-pythagore`, générateurs du lot et des erreurs prévues · **En attente de
+  David** : validation de la phase 0 · **Pièges** : aucun encore · **Worktree / branche** : aucun
   (journal sur `main`).
 
 ---
@@ -70,7 +70,72 @@ Bilans : 10 et 13 questions, sans la série Algorithmes.
    `8b6f9e98` v1–v3), dans le même lot ? Recommandation : oui.
 4. Deux parties (Racine carrée, puis Théorème de Pythagore), faute de nœud commun ? Recommandation : oui.
 
+### Réponse de David (2026-12-20)
+
+« je valide » : découpage et composition validés tels que proposés sur la page, recommandations comprises
+(**1.** Préparation de 5e et 6e, **2.** variations écartées, **3.** erreurs prévues des publiés de 4e repris,
+**4.** deux parties).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-20)
+
+13 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu
+en base : `bb08fec7` « définition », `8e87ba03` « calcul de longueurs », `4d461e9a` « réciproque », `195147df`
+« instructions conditionnelles »). Titres libres en prod (vérifié). Question d'accès : personne ne lit rien de
+neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 3 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **A1** `intent:
+"algorithm"`. Énoncés : phrases à trou ; consigne commune seulement quand l'énoncé n'est qu'une formule (aucun cas
+ici) ; `$$…$$` seulement en fin de phrase. Les cases choix et vrai/faux n'ont pas d'erreur prévue (le piège de chaque
+option va dans la correction) ; chaque case numérique en a trois, vérifiées sur tous les tirages (aucune égale à
+la bonne réponse ni à une autre erreur de la case).
+
+| Id  | Titre                                                    | Point | Variations                                                                                                                         |
+| --- | -------------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : la racine carrée d'un nombre (carte)             | 4-019 | carte : √a positif de carré a ; pas de √ d'un négatif ; (√a)² = a, √(a²) = a ; côté d'un carré d'aire a ; encadrer par les carrés  |
+| C2  | Cours : vrai ou faux sur la racine carrée                | 4-019 | 4 : √(−a) n'existe pas (vrai) ; √(k²) = k ou −k (faux) ; √(2k) = k (faux) ; (√a)² = a (vrai)                                       |
+| M1  | Méthode : calculer avec une racine carrée                | 4-019 | 3 : √((−k)²), carré d'abord ; existence : signe du nombre sous la racine ; côté d'un carré d'aire a : √a                           |
+| M2  | Méthode : encadrer une racine carrée                     | 4-020 | 2 : chercher les carrés parfaits qui entourent n ; de m² < n < (m + 1)² conclure m < √n < m + 1                                    |
+| C3  | Cours : le théorème de Pythagore (carte)                 | 4-034 | carte : hypoténuse ; BC² = AB² + AC² ; ajouter pour l'hypoténuse, soustraire pour un autre côté ; valeur exacte ou arrondie        |
+| C4  | Cours : vrai ou faux sur le théorème de Pythagore        | 4-034 | 4 : hypoténuse opposée à l'angle droit (vrai) ; BC = AB + AC (faux) ; hypoténuse = plus long côté (vrai) ; tout triangle (faux)    |
+| M3  | Méthode : quel calcul pour une longueur avec Pythagore ? | 4-034 | 3 : √(AB² + AC²) pour l'hypoténuse ; √(BC² − AB²) pour un autre côté ; repérer l'hypoténuse d'abord                                |
+| P1  | Problème : Pythagore en situation                        | 4-034 | 3, arrondi au dixième : échelle contre un mur √(L² − d²) ; chemin en diagonale d'un terrain √(a² + b²) ; câble d'un mât √(h² + d²) |
+| C5  | Cours : réciproque et contraposée de Pythagore (carte)   | 4-072 | carte : plus long côté ; égalité → rectangle ; inégalité → pas rectangle ; calculer séparément ; contraposée toujours vraie        |
+| C6  | Cours : vrai ou faux sur la réciproque de Pythagore      | 4-072 | 3 : égalité → rectangle en A (vrai) ; inégalité mais peut-être rectangle (faux) ; angle droit opposé au plus long côté (vrai)      |
+| M4  | Méthode : prouver qu'un triangle est rectangle ou non    | 4-072 | 3 : quoi comparer ; calculer une longueur → théorème ; prouver « pas rectangle » → contraposée                                     |
+| R1  | Tester si un triangle est rectangle                      | 4-072 | 3 (entiers ; décimaux ; côtés dans le désordre) : case « carré du plus long côté », case « somme des deux autres », conclusion     |
+| A1  | Programme qui teste un triangle rectangle                | 4-066 | 2, choix : ce que dit le programme pour trois longueurs ; la condition à écrire à la place de « ??? »                              |
+
+Pièges des options : ceux de la composition (`questions/series-4e-pythagore-composition.py`).
+
+**Erreurs prévues des modèles neufs** (cases numériques) :
+
+| Modèle | Case                       | Erreurs prévues                                                                                                     |
+| ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| P1     | la longueur (3 situations) | longueurs ajoutées ou soustraites sans carré ; carrés ajoutés au lieu de soustraits (ou l'inverse) ; racine oubliée |
+| R1     | carré du plus long côté c² | 2c (carré pris pour le double) ; carré d'un autre côté ; c (carré oublié)                                           |
+| R1     | somme a² + b²              | a + b ; 2a + 2b ; a² + b² + c² (les trois carrés)                                                                   |
+
+**Erreurs prévues des publiés de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David) :
+
+| Modèle                     | Var. | Erreurs prévues                                                                         |
+| -------------------------- | ---- | --------------------------------------------------------------------------------------- |
+| `22d947f4` hypoténuse      | v1   | AB + AC ; AB² + AC² (racine oubliée) ; 2AB + 2AC (carré pris pour le double)            |
+| `22d947f4` côté            | v2   | BC − AC ; BC² − AC² (racine oubliée) ; 2BC − 2AC (carré pris pour le double)            |
+| `22d947f4` valeur exacte   | v5   | AB + AC ; AB² + AC² ; √(2AB + 2AC)                                                      |
+| `207d451a` côté d'un carré | v1   | case 1 : n ÷ 2 arrondi ; m − 1 ; m + 1 — case 2 : n ÷ 2 arrondi + 1 ; m ; m + 2         |
+| `4df558f0` √(a²)           | v1   | a² (racine oubliée) ; a² ÷ 2 (racine prise pour la moitié) ; 2a                         |
+| `4df558f0` √((−a)²)        | v2   | −a ; a² ; a² ÷ 2                                                                        |
+| `8b6f9e98` si … sinon      | v1   | mauvaise branche ; nombre saisi recopié ; les deux branches appliquées                  |
+| `8b6f9e98` deux « si »     | v2   | second test fait sur le nombre saisi ; nombre saisi recopié ; les deux « si » sans test |
+| `8b6f9e98` « Gagné ! »     | v3   | a − 1 ; a + 1 (deux seulement : aucune troisième erreur réelle)                         |
+
+Une erreur qui tomberait sur la bonne réponse pour certains tirages (2a = a² pour a = 2) est gardée par un `{{if}}`
+qui la remplace par une autre vraie erreur.
+
 ## Journal
 
 - 2026-12-20 : chapitre retrouvé (6 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 7 en cours.
+- 2026-12-20 : composition validée (« je valide ») ; phase 0 du lot proposée (13 neufs, 4 publiés à compléter).
