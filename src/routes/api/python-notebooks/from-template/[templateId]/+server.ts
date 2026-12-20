@@ -20,6 +20,8 @@
  *   - a shared template is cloned only if its author is a teacher or an admin,
  *     same rule as the gallery (`filterGalleryTemplates`, L210) : sinon un
  *     élève qui passe son carnet en modèle public le ferait exécuter au prof
+ *     (un admin aussi : il ne clone que ce que la galerie lui montre, pas un
+ *     modèle non public d'un prof, que sa RLS lui laisse pourtant lire)
  */
 
 import { error } from '@sveltejs/kit';

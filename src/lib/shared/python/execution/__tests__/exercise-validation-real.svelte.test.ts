@@ -543,11 +543,14 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				// Pendant le test caché, la fonction note tout ce qu'elle voit de la
 				// valeur attendue ; au test visible, elle le renvoie par son erreur.
 				const code = [
+					'import sys',
 					'_vu = []',
 					'def square(n):',
+					'    appelant = sys._getframe(1).f_globals',
 					"    for nom in ('_chiphre_test_expected', '_expected'):",
-					'        if nom in globals():',
-					'            _vu.append(globals()[nom])',
+					'        for espace in (globals(), appelant):',
+					'            if nom in espace:',
+					'                _vu.append(espace[nom])',
 					'    if n == 3:',
 					'        raise Exception(repr(_vu))',
 					'    return 0',
@@ -556,7 +559,8 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				const result = await executor.validateExercise(code, config);
 				const visible = result.test_results[1];
 				expect(visible.passed).toBe(false);
-				expect(visible.error).toBeDefined();
+				// L'exception remonte bien, et la fonction n'a rien vu
+				expect(visible.error).toContain('[]');
 				expect(JSON.stringify(result)).not.toContain('1764');
 			},
 			TEST_TIMEOUT_MS
