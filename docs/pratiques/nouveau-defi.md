@@ -1,0 +1,168 @@
+# Faire passer un nouveau défi par toute la chaîne
+
+Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à rayer, labyrinthe,
+construction, portes à conditions. Cette page dit comment un défi neuf devient une question de
+série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
+essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
+[journal du bloc](../archive/wip/comptes-mere-ubu-progress.md),
+[journal de la chaîne](../wip/comptes-mere-ubu-progress.md)). Les suivants la suivent : les
+Épures d'Achras, puis les Péages d'Empoche-les-Bains
+([pistes](../wip/jeux-mathematiques-idees.md)).
+
+## La règle de départ (David, 2026-12-19)
+
+- **Un défi = un bloc de question.** C'est d'abord une question que le prof met dans une série :
+  corrigée par le serveur, elle **compte comme du travail** (maîtrise, révisions, Mathoux,
+  pansées).
+- **Ni dans les jeux de classe, ni dans la Descente** : trop long pour leur rythme.
+- **Ensuite** seulement, il est repris en **récréation** dans « Jeux », où il ne compte pas comme du
+  travail mais rapporte des gidouilles.
+- Le décor (Mère Ubu, Achras…) ne va **que** dans la récréation : l'énoncé d'une question n'est
+  jamais déguisé. Un nom n'entre au Compendium que quand son jeu de récréation est lancé.
+
+## La chaîne en un coup d'œil
+
+| Étape                       | PR         | Ce qu'elle livre                                      | Pour les Comptes |
+| --------------------------- | ---------- | ----------------------------------------------------- | ---------------- |
+| 1. Le bloc                  | une        | tirage, juge, écran, corrigé, PDF, catalogue, éditeur | #4304            |
+| 2. Les modèles              | une, + une | modèles en brouillon, puis rangement (nœud, tags)     | #4309, #4319     |
+| 3. Jeux de classe, Descente | une        | le bloc ajouté à la liste des défis                   | #4333            |
+| 4. La récréation            | une        | page du jeu, gains, classement, migration             | #4338            |
+
+Entre les étapes, des **mises en prod par David** (`pnpm deploy:prod`) : les modèles ne se
+publient qu'une fois le bloc en prod, et le jeu ne s'ouvre qu'une fois sa page livrée.
+
+## Étape 1 : le bloc
+
+**Phase 0** (validée par David avant tout code). Les questions qui ont compté pour `rayer` :
+
+- **Le nom du bloc** : le geste de l'élève, court (` ```rayer `), et un libellé pour le catalogue
+  du prof (« Grille à rayer »).
+- **Les nombres ou objets du départ**, collés aux points du programme visés (entiers, relatifs en
+  5e, décimaux à un chiffre en 6e) ; le reste « plus tard, quand un point le demandera ».
+- **L'aide pendant qu'on cherche.** Le jeu d'origine allume un total quand sa ligne tombe juste.
+  Dans une question : **non**, sinon l'appli calcule à la place de l'élève et il gagne en essayant
+  au hasard. Cette aide peut revenir en récréation.
+- **Le découpage** : bloc, puis modèles, puis récréation avec sa propre phase 0.
+
+**Le bloc tire lui-même sa grille, d'une graine**, et ne garde qu'une grille à **solution unique**.
+C'est ce qui sert tout le reste : chaque élève a sa grille, le corrigé est sûr, et le serveur peut
+**retirer la même grille et rejuger** une victoire de récréation.
+
+**Pièges vus avec `rayer`.**
+
+- **Mesurer avant d'écrire** combien de grilles tirées ont une seule solution, par taille et par
+  sorte de nombres. Avec 1 à 9, plus de 9 sur 10 ; avec −3 à 3 en 6 × 6, 1 sur 7. D'où les
+  bornes du bloc (au moins 5 nombres possibles, 300 tirages au plus).
+- **Les cas qui cassent l'unicité** : rayer un 0 ne change rien (deux solutions), donc jamais
+  de 0.
+- **Le téléphone d'abord** : `pnpm voir <page> --petit` (iPhone SE) sur la grille la plus large
+  que le bloc accepte, et mesurer sa largeur. Seuils repris du labyrinthe (cases d'au moins 34 px).
+- **Regarder ce qu'on dessine** : un trait horizontal sur une case rayée se lisait comme un signe
+  moins (−9 rayé lu 9). Trait en diagonale, à l'écran et au PDF.
+- Le chemin d'un bloc neuf, fichier par fichier :
+  [ubumark.md § Comment étendre](../systeme/ubumark.md#comment-étendre--nouveau-bloc-spécial).
+  Le labyrinthe est le patron le plus proche d'un défi.
+
+**Revue** : `code-reviewer` en `model: opus` (juge des réponses). Pour `rayer`, une force brute
+(3 000 grilles comparées au compteur de solutions) a servi de preuve.
+
+## Étape 2 : les modèles
+
+Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est propre à un défi :
+
+- **Un modèle = un palier de difficulté** ; ses variations sont des grilles de même difficulté et
+  de formes différentes. Pour `rayer` : petite et grande grille par sorte de nombres, 6 modèles.
+- **Relevé des points en prod** (lecture seule) : un défi colle rarement à un point exact.
+  Sommes d'entiers en 6e : aucun point, et le nœud prévu était **archivé** ; David a choisi la
+  notion seule, sans tag. Vérifier qu'un nœud n'est pas archivé avant de le viser.
+- **Énoncé nu** (« Raye des nombres pour que chaque ligne et chaque colonne donne son total. »),
+  coup de pouce qui ne donne jamais la réponse, corrigé en deux ou trois étapes de méthode ; le
+  bloc ajoute la grille résolue.
+- **`testSpecs` à graine fixée** : la réponse juste et des réponses fausses se calculent avec
+  `scripts/questions/labyrinthe-chemins.ts` (à étendre au nouveau bloc).
+- **Garde de complexité des réponses** (`answer-complexity-corpus`) : elle mesurait l'attendu
+  d'une grille (JSON de 214 caractères), que l'élève n'écrit jamais. Un bloc à geste en est
+  exclu, comme `motif` ; y penser **avant** la CI.
+- **Durée** du modèle : la vraie (2 à 5 min). C'est ce qui le range parmi les défis.
+- Les modèles restent **brouillons** tant que le bloc n'est pas en prod ; relecture de David dans
+  `/dev/modeles`, puis publication.
+
+## Étape 3 : jeux de classe et Descente
+
+- **Bataille contre le Czar, Grand Prix** : leur tirage commun (`drawGameQuestions`,
+  `src/lib/server/class-game/questions.ts`) ne lit ni la durée ni le bloc. Il écarte toute
+  question qui a une case d'un bloc de **`CHALLENGE_KINDS`** (`src/lib/class-game/rules.ts`).
+  **Un nouveau défi s'ajoute à cette liste**, avec un test. Une série de défis seuls donne au
+  prof un refus nommé (« Cette série n'a que des défis… »).
+- Un modèle qui **montre** le bloc sans geste (30 à 60 s) n'est pas écarté, comme voulu.
+- **Descente** : rien à coder. Son combat prend une **liste blanche** de blocs
+  (`ALLOWED_FENCES`, `src/lib/descente/combat-templates.ts`) : tout bloc nouveau en est exclu
+  d'office. À vérifier seulement (une ligne au journal).
+- ⚠️ **Épures d'Achras** : une construction de la figure à compléter (bloc
+  ` ```figure-a-completer `, case `figure`) n'a pas de `construire`, donc `CHALLENGE_KINDS` ne la
+  voit pas. Relever comment le tirage des jeux de classe la traite avant de proposer quoi que ce
+  soit.
+
+## Étape 4 : la récréation
+
+**Le relevé d'abord** : catalogue (`src/routes/(public)/games/+page.svelte`), gidouilles
+(`record_game_reward` → `credit_daily_game_reward`), classements (`game_leaderboard`, classements
+de l'école). Le chemin pour un jeu qui rapporte :
+[jeux-et-economie.md § Comment étendre](../systeme/jeux-et-economie.md#comment-étendre).
+
+**Les cinq questions posées à David** (ses réponses pour les Comptes, à reposer pour chaque
+défi) :
+
+1. Compte comme du travail ? **Non** (c'est la série qui compte).
+2. Jouable sans compte ? **Oui** ; gains et classement réservés à l'élève connecté.
+3. Campagne : une suite fixe de grilles de plus en plus dures, **avancement dans le navigateur**
+   (aucune donnée de plus en base ; sur un autre appareil, on repart du début).
+4. Défi du jour : la même grille pour toute l'école, tirée de la date (Paris) ; classement de
+   l'école au **nombre de réussites du mois**, jamais au temps ni aux séries de jours.
+5. Gains : le type du jeu dans la liste blanche, **victoire rejugée par le serveur**.
+
+**La phase 0** dit ensuite le nominal, les limites (sans compte, sans consentement parental,
+prof ou parent connecté, deux réussites le même jour, défi d'hier validé après minuit), les
+erreurs (grille fausse, envoi forgé → 400, serveur en panne), la **question d'accès** et la ligne
+du Compendium.
+
+**Ce qui rend la victoire vérifiable.** Le navigateur envoie de quoi refaire la grille (numéro du
+registre, graine ou date) et le geste de l'élève ; le serveur retire la grille et la passe au
+**même juge que le bloc**. Pas de score déclaré, contrairement à 2048 ou Mathémo.
+
+**Base de données.**
+
+- Question d'accès avant le SQL. Pour les Comptes : un élève lit le prénom et le nombre de
+  réussites du mois des élèves de **son école**, et ses propres lignes ; personne d'une autre
+  école. Le classement ne rend que rang, prénom, nombre et `is_me`.
+- Table écrite **par le serveur seul** ; ajoutée à l'export RGPD (`GET /api/account/export`).
+- Toute fonction `SECURITY DEFINER` neuve appelable par un élève va dans
+  `tests/integration/fixtures/fonctions-definer-verifiees.ts`, sinon la garde casse.
+- Revues : `code-reviewer` **et** `security-auditor`, sans exception.
+
+**Pièges vus avec les Comptes.**
+
+- **Course sur la gidouille du jour** : 12 appels simultanés versaient 12 gidouilles (défaut
+  ancien, touchait aussi 2048, Mathémo, Démineur, énigmes). Corrigé par un verrou dans
+  `credit_daily_game_reward`. Une course ne se prouve qu'avec **plusieurs connexions Postgres
+  simultanées** (`tests/integration/comptes-mere-ubu.test.ts`), pas avec des appels en série.
+- **Route sans limite de débit** : en mettre une (20 par minute).
+- **Messages de la page** : n'afficher « réussi » qu'après la réponse du serveur ; dire quand la
+  gidouille n'a pas été enregistrée ; dire quand le défi est celui d'hier.
+- **Limite acceptée par David** : avec l'avancement dans le navigateur, le serveur ne sait pas
+  quels registres l'élève a ouverts. Un élève averti peut viser le dernier registre (meilleur
+  bonus de semaine) sans jouer la campagne. Gain borné (1 par jour, 6 par semaine), gardé tel
+  quel ; à reposer à David si un défi suivant rapporte plus.
+
+**Fin** : rendu vu à l'écran (iPhone, élève local : faux puis juste, gidouille, défi du jour,
+classement), `jeux-et-economie.md` mis à jour, puis `db:migrate` (additive, avec l'accord de David
+sur la question d'accès), et la mise en prod quand David la demande.
+
+## Ce qui changera pour les défis suivants
+
+- **Épures d'Achras** : le juge de la figure à compléter existe déjà ; la question neuve est la
+  graine (une construction tirée au hasard, ou des épures fixes ?) et le budget de gestes. Voir
+  aussi le piège de la figure à compléter, étape 3.
+- **Péages** : il faut d'abord un **solveur** qui prouve qu'une salle a une solution (l'équivalent
+  du compteur de solutions de `rayer`), avant tout écran.

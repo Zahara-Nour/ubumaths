@@ -8,15 +8,15 @@ suivants (Épures d'Achras, Péages). Rouvert le 2026-12-19.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19 : étape 3 mergée (#4338), migration en prod._
+_Mis à jour le 2026-12-20 : étape 4 faite (page de référence)._
 
-- **État** : étapes 1 (#4333), 2 et 3 (#4338, récréation `/games/comptes`) faites. Migration
-  `20261219210445` en prod le 2026-12-19 (`db:migrate` autorisé par David ; table, classement
-  et verrou vérifiés en lecture).
-- **Prochaine action** : étape 4, la page de référence `docs/pratiques/` tirée de l'essai
-  (un défi = un bloc, puis séries, puis récréation) ; elle sert ensuite aux Épures d'Achras et
-  aux Péages.
-- **En attente de David** : `pnpm deploy:prod` (livre #4333 et #4338) quand il le veut.
+- **État** : les quatre étapes faites : 1 (#4333), 2 (doc), 3 (#4338, `/games/comptes`,
+  migration `20261219210445` en prod), 4 (`docs/pratiques/nouveau-defi.md`, sur `main`).
+- **Prochaine action** : clôture si David la confirme (journal versé en archive, renvoi de
+  `jeux-mathematiques-idees.md` et `jeux-et-economie.md` vers l'archive). Suite possible notée,
+  non faite : griser la carte du jeu de classe pour un panier de défis seuls.
+- **En attente de David** : `pnpm deploy:prod` (livre #4333 et #4338) quand il le veut ; go de
+  clôture.
 - **Pièges** : un défi = une **case** du bloc (`CHALLENGE_KINDS`) ; course de
   `credit_daily_game_reward` prouvable seulement par connexions Postgres simultanées ; garde
   SECURITY DEFINER : toute fonction neuve appelable par un élève va dans
@@ -181,6 +181,7 @@ des gidouilles).
 
 ## Historique
 
+- 2026-12-20 : étape 4, page `docs/pratiques/nouveau-defi.md`.
 - 2026-12-19 : étape 2 tranchée, défis hors de la Descente (doc seule).
 - 2026-12-19 : étape 1 mergée (#4333).
 - 2026-12-19 : rouvert après la clôture (#4324).
