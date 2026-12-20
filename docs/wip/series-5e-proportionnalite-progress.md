@@ -9,8 +9,8 @@ _Mis à jour le 2026-12-20, rangement appliqué en prod._
 - **Prochaine action** : relecture des 28 brouillons par David ; puis `publier-lot.ts --dir
 scripts/questions/5e-series-proportionnalite --publier` par David ; puis le fichier des séries
   (`series-5e-proportionnalite-fichier.py`, worktree `<sujet>-fichier`).
-- **En attente de David** : relecture dans `/dev/modeles?noeud=5&statut=draft` ; avis sur les écarts à la phase 0
-  (section « Lot écrit »), dont le total 40 de P3.
+- **En attente de David** : `publier-lot.ts --dir scripts/questions/5e-series-proportionnalite --publier` (relecture
+  validée le 2026-12-20).
 - **Pièges** : `40a9edf0` (5-099) est relié au ch. 14 ; `8a3191ce` et `ae7a332e` n'ont aucun point.
 - **Worktree** : aucun (journal sur `main`).
 
@@ -244,3 +244,8 @@ Phase 0 du lot : oui ? Recommandation : oui.
   trigger `updated_at` éteint le temps de l'UPDATE, comme la migration sœur des Fractions).
 - `db:migrate` lancé par David le 2026-12-20 (seule migration en attente) ; vérifié en prod : 28 modèles rangés,
   28 tags, 28 toujours en brouillon.
+
+## Relecture (2026-12-20)
+
+- David : « je valide » (relecture des 28 brouillons et écarts à la phase 0 ; P3 reste sans le total 40).
+- `publier-lot.ts` simulé depuis le dépôt principal : 28 brouillons passent le contrôle ; `--publier` par David.
