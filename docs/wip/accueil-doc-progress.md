@@ -6,15 +6,19 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, phase 0 validée, rien codé._
+_Mis à jour le 2026-12-20, lot 1 sur `main` (31324909f9), lot 2 pas commencé._
 
-- **État** : phase 0 validée par David (2026-12-20, « je valide tes propositions »). Rien codé.
-- **Prochaine action** : lot 1 (doc seule, direct sur `main`) : `rubrique:` dans l'en-tête des
-  docs publiées et titres en mots simples ; puis lot 2 (PR de code) : accueil, menu, page des
-  améliorations, « À revérifier ». Vérifier d'abord le point ouvert « À revérifier en prod » ci-dessous.
-- **En attente de David** : rien.
+- **État** : lot 1 fait : `rubrique:` et titre simple sur les 111 docs publiées (slugs : `eleves`,
+  `contenus`, `jeux`, `outils`, `site-public`, `sous-le-capot`, `claude`). `base-de-donnees-tables.md`
+  (générée) n'a pas de rubrique : à fixer dans le code au lot 2 (`sous-le-capot`).
+- **Prochaine action** : lot 2 (PR), une fois la question ci-dessous tranchée.
+- **En attente de David** : « À revérifier » en prod : le build Vercel n'a que 10 commits
+  (`--depth=10`, cf. `scripts/vercel-ignore-build.sh`). Options : (A) le build approfondit le clone
+  (`git fetch --shallow-since=<plus ancien verifie:>`, borné 30 s, sinon « indisponible ») ;
+  (B) partie visible seulement sur le serveur de dev ; (C) la retirer. Reco : A.
 - **Pièges** : la page Documentation ne lit que les docs publiées (`verifie:`) ; l'index est produit
   au build par `scripts/docs-index/plugin.ts` (module sans dépendance `src/lib/server/doc-index.ts`).
+  Les docs de sous-dossiers (`mathast/`, `python/`…) ont leur `# Titre` APRÈS « En clair ».
 - **Worktree** : `../ubumaths-wt-accueil-doc`, branche `feat/accueil-doc`.
 
 ## Le problème (2026-12-20)
