@@ -4,6 +4,7 @@ import {
 	CURVE_CARDS,
 	CURVE_QUESTIONS,
 	curveLabel,
+	curveProperties,
 	curveOf,
 	curvePropertiesOf,
 	curveQuestionFact,
@@ -44,37 +45,46 @@ function fact(formula: string, kind: CurveQuestion['kind']): string {
 	return curveQuestionFact(cardOf(formula), { kind } as CurveQuestion);
 }
 
-/** Les abscisses de la fenêtre, au millième. */
-const XS = Array.from({ length: 8001 }, (_, i) => -4 + i / 1000);
+/** Les abscisses de −r à r, au millième. */
+function abscissas(r: number): number[] {
+	return Array.from({ length: 2000 * r + 1 }, (_, i) => -r + i / 1000);
+}
+
+/** La fenêtre de jeu. */
+const XS = abscissas(4);
+
+/** Bien plus large que la fenêtre : une réponse ne doit pas dépendre de la fenêtre (D47). */
+const WIDE = abscissas(20);
 
 /**
  * Les propriétés lues sur un tracé point par point, sans rien savoir de la famille : un second
  * calcul, indépendant du calcul exact de `curves.ts`.
  */
-function sampled(curve: Curve) {
-	const points = XS.map((x) => [x, evaluateCurve(curve, x)] as const).filter(([, y]) =>
-		Number.isFinite(y)
-	);
+function sampled(curve: Curve, xs: readonly number[] = XS) {
+	const points = xs
+		.map((x) => [x, evaluateCurve(curve, x)] as const)
+		.filter(([, y]) => Number.isFinite(y));
 	const ys = points.map(([, y]) => y);
-	const definedEverywhere = points.length === XS.length;
+	const definedEverywhere = points.length === xs.length;
 	const steps = ys.slice(1).map((y, i) => Math.sign(y - ys[i]));
 	const increasing = steps.every((s) => s > 0);
 	const decreasing = steps.every((s) => s < 0);
 	const turns = steps.filter((s, i) => i > 0 && s !== 0 && s !== steps[i - 1]).length;
-	const turnsOnce = definedEverywhere && turns === 1;
+	const turnsOnce = turns === 1;
 	// Un changement de signe ne compte qu'entre deux points voisins (pas de part et d'autre d'un trou)
-	const vanishes =
-		ys.some((y) => Math.abs(y) < 1e-9) ||
-		points.some(([x, y], i) => i > 0 && y * points[i - 1][1] < 0 && x - points[i - 1][0] < 0.0015);
+	const zeros =
+		ys.filter((y) => Math.abs(y) < 1e-12).length +
+		points.filter(([x, y], i) => i > 0 && y * points[i - 1][1] < 0 && x - points[i - 1][0] < 0.0015)
+			.length;
 	return {
 		definedEverywhere,
 		increasing,
 		decreasing,
 		decreasingThenIncreasing: turnsOnce && steps[0] < 0,
 		increasingThenDecreasing: turnsOnce && steps[0] > 0,
-		vanishes,
+		zeros,
 		positive: ys.every((y) => y >= -1e-12),
-		symmetric: XS.every((x) => {
+		symmetric: xs.every((x) => {
 			const a = evaluateCurve(curve, x);
 			const b = evaluateCurve(curve, -x);
 			return (Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) < 1e-9;
@@ -108,6 +118,18 @@ describe('le calcul exact des propriétés', () => {
 		expect(p.zeros).toEqual([]);
 	});
 
+	it('sommet hors de la fenêtre : le sens de variation du bon côté', () => {
+		const sense = (curve: Curve) => {
+			const p = curveProperties(curve);
+			return p.increasing ? 'croissante' : p.decreasing ? 'décroissante' : 'autre';
+		};
+		expect(sense({ family: 'square', a: 1, h: -5, k: 0 })).toBe('croissante');
+		expect(sense({ family: 'square', a: 1, h: -4, k: 0 })).toBe('croissante');
+		expect(sense({ family: 'square', a: 1, h: 5, k: 0 })).toBe('décroissante');
+		expect(sense({ family: 'abs', a: -1, h: 4, k: 0 })).toBe('croissante');
+		expect(sense({ family: 'abs', a: -1, h: -6, k: 0 })).toBe('décroissante');
+	});
+
 	it('√x : croissante sur [0 ; 4], positive, s’annule en 0, pas définie sur tout [−4 ; 4]', () => {
 		const p = curvePropertiesOf(cardOf('√x'));
 		expect(p).toMatchObject({
@@ -138,11 +160,29 @@ describe('le catalogue du pack des courbes', () => {
 				decreasing: exact.decreasing,
 				decreasingThenIncreasing: exact.decreasingThenIncreasing,
 				increasingThenDecreasing: exact.increasingThenDecreasing,
-				vanishes: exact.zeros.length > 0,
+				zeros: exact.zeros.length,
 				positive: exact.positive,
 				symmetric: exact.symmetric
 			});
 			for (const zero of exact.zeros) expect(evaluateCurve(curve, zero)).toBeCloseTo(0, 9);
+		}
+	});
+
+	it('les réponses ne dépendent pas de la fenêtre : même tracé sur [−20 ; 20]', () => {
+		for (const [card, curve] of CURVE_CARDS.entries()) {
+			const exact = curvePropertiesOf(card);
+			const { definedEverywhere: _, ...wide } = sampled(curve, WIDE);
+			const where = formulaText(curve);
+			expect({ where, ...wide }).toEqual({
+				where,
+				increasing: exact.increasing,
+				decreasing: exact.decreasing,
+				decreasingThenIncreasing: exact.decreasingThenIncreasing,
+				increasingThenDecreasing: exact.increasingThenDecreasing,
+				zeros: exact.zeros.length,
+				positive: exact.positive,
+				symmetric: exact.symmetric
+			});
 		}
 	});
 
@@ -155,7 +195,10 @@ describe('le catalogue du pack des courbes', () => {
 				expect(Math.abs(p.valueAtZero), where).toBeLessThanOrEqual(4);
 				expect(Number.isInteger(p.valueAtZero * 2), where).toBe(true);
 			}
-			if ('h' in curve && (curve.family === 'square' || curve.family === 'abs')) {
+			// Limites du calcul exact : trou de l'inverse et début de la racine dans la fenêtre
+			if (curve.family === 'inverse') expect(Math.abs(curve.h), where).toBeLessThanOrEqual(3);
+			if (curve.family === 'sqrt') expect(curve.h, where).toBeLessThanOrEqual(3);
+			if (curve.family === 'square' || curve.family === 'abs') {
 				expect(Math.abs(curve.h), where).toBeLessThanOrEqual(3);
 				expect(Math.abs(curve.k), where).toBeLessThanOrEqual(4);
 			}
@@ -179,7 +222,7 @@ describe('l’écriture des formules', () => {
 			expect.arrayContaining([
 				'x',
 				'−x + 1',
-				'0,5x + 3',
+				'2x − 3',
 				'x² − 4',
 				'−(x − 1)² + 1',
 				'0,5x² − 2',
@@ -219,13 +262,13 @@ describe('les questions du pack des courbes', () => {
 		const texts = CURVE_QUESTIONS.map(questionText);
 		expect(texts).toEqual([
 			'Ta fonction est-elle affine ?',
-			'Est-elle croissante sur [−4 ; 4] ?',
-			'Est-elle décroissante sur [−4 ; 4] ?',
+			'Est-elle croissante ?',
+			'Est-elle décroissante ?',
 			'Est-elle décroissante, puis croissante ?',
 			'Est-elle croissante, puis décroissante ?',
 			'A-t-on f(0) = 0 ?',
 			'Ta fonction s’annule-t-elle ?',
-			'Est-elle positive sur [−4 ; 4] ?',
+			'Est-elle positive ?',
 			'f(0) est-il strictement positif ?',
 			'Sa courbe est-elle symétrique par rapport à l’axe des ordonnées ?',
 			'Est-elle définie sur tout [−4 ; 4] ?'
@@ -254,6 +297,9 @@ describe('les corrections', () => {
 		expect(fact('x² − 4', 'curve_increasing')).toBe(
 			'pour f(x) = x² − 4, f est décroissante sur [−4 ; 0], puis croissante sur [0 ; 4]'
 		);
+		expect(fact('1/x', 'curve_increasing')).toBe(
+			'pour f(x) = 1/x, f est décroissante sur [−4 ; 0[ et sur ]0 ; 4]'
+		);
 		expect(fact('√x', 'curve_decreasing')).toBe('pour f(x) = √x, f est croissante sur [0 ; 4]');
 		expect(fact('1/x', 'curve_decreasing')).toBe(
 			'pour f(x) = 1/x, f est décroissante sur [−4 ; 0[ et sur ]0 ; 4], mais pas sur [−4 ; 0[ ∪ ]0 ; 4] : −1 < 1 et f(−1) < f(1)'
@@ -269,9 +315,7 @@ describe('les corrections', () => {
 
 	it('disent où f s’annule, ou qu’elle ne s’annule pas', () => {
 		expect(fact('x² − 4', 'curve_vanishes')).toBe('pour f(x) = x² − 4, f s’annule en −2 et en 2');
-		expect(fact('x² + 1', 'curve_vanishes')).toBe(
-			'pour f(x) = x² + 1, f ne s’annule pas sur [−4 ; 4]'
-		);
+		expect(fact('x² + 1', 'curve_vanishes')).toBe('pour f(x) = x² + 1, f ne s’annule jamais');
 	});
 
 	it('donnent un nombre où f est négative', () => {
@@ -313,7 +357,7 @@ describe('les questions des courbes passent par questions.ts', () => {
 		const question: CurveQuestion = { kind: 'curve_positive' };
 		const card = cardOf('x² + 1');
 		expect(answerQuestion(card, question)).toBe(true);
-		expect(questionText(question)).toBe('Est-elle positive sur [−4 ; 4] ?');
+		expect(questionText(question)).toBe('Est-elle positive ?');
 		expect(questionFact(card, question)).toBe(curveQuestionFact(card, question));
 		expect(questionKey(question)).toBe('curve_positive');
 	});

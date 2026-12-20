@@ -519,7 +519,13 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
 
 ## Lot 7a — la logique des courbes (2026-12-20)
 
-- **`curves.ts`** : une fonction = sa famille et ses coefficients (affine, carré, inverse, racine, cube, valeur absolue ; `a(x − h)² + k`…). Propriétés calculées **exactement** depuis les coefficients ; 48 courbes, **32 profils** ; 11 questions (D47) ; formule écrite à la française (« 0,5x² − 2 », « −|x − 2| − 1 », moins typographique) ; corrections avec un **exemple chiffré** (« f n’est pas positive : f(0) = −4 », « f(−1) = 1 et f(1) = 3 », pour 1/x « −1 < 1 et f(−1) < f(1) »).
+- **`curves.ts`** : une fonction = sa famille et ses coefficients (affine, carré, inverse, racine, cube, valeur absolue ; `a(x − h)² + k`…). Propriétés calculées **exactement** depuis les coefficients ; 46 courbes, **30 profils** ; 11 questions (D47) ; formule écrite à la française (« 0,5x² − 2 », « −|x − 2| − 1 », moins typographique) ; corrections avec un **exemple chiffré** (« f n’est pas positive : f(0) = −4 », « f(−1) = 1 et f(1) = 3 », pour 1/x « −1 < 1 et f(−1) < f(1) »).
 - **Contrôle du catalogue** : le test retrace chaque courbe point par point (8 001 points) et compare au calcul exact ; zéros et f(0) sur les demi-unités, sommet dans la fenêtre, f(0) entre −4 et 4.
 - **Pas de fonction constante** (test) : croissante et décroissante au sens large, la question est pour David avant d'en ajouter une.
 - `questions.ts` sait répondre aux questions des courbes ; le pack n'est pas encore dans `PACK_IDS` (7b).
+- **Revue** (`code-reviewer`, Opus) : les 48 cartes justes au sens du code, mais deux énoncés trompaient l'élève. Corrigé :
+  - « croissante / décroissante / positive **sur [−4 ; 4]** » était faux pour √x (pas définie sur [−4 ; 0[) : questions sans intervalle, **comme D47 les écrit** ; la fenêtre sera dite une fois à l'écran (7b) ;
+  - « s'annule-t-elle ? » disait non pour 0,5x + 3, qui s'annule en −6 : les deux droites 0,5x ± 3 retirées ; **règle** : une carte répond pareil sur [−4 ; 4] et sur tout son ensemble de définition (test sur [−20 ; 20], rouge si on remet 0,5x + 3) ; « f ne s'annule jamais » ;
+  - sens de variation d'un carré au sommet hors fenêtre inversé (aucune carte touchée) : corrigé et testé ; gardes du catalogue (trou de l'inverse et début de la racine dans [−3 ; 3]) ;
+  - le tracé compte maintenant les zéros (pas seulement « au moins un ») ; pour 1/x, le contre-exemple ne vient qu'à « décroissante ? ».
+  - Laissé : « f(3) ≠ 1 » plutôt que « f(3) = √7 » pour √(x + 4).

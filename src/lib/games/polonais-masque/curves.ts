@@ -10,6 +10,11 @@
  * Croissante / décroissante : au sens strict, sur tout l'ensemble de définition dans la fenêtre.
  * 1/x n'est donc ni l'une ni l'autre (elle l'est sur chaque intervalle). Pas de fonction
  * constante au catalogue : croissante ET décroissante au sens large, la question reste à trancher.
+ *
+ * Les questions ne nomment pas la fenêtre (D47) : le catalogue ne garde que des fonctions qui
+ * répondent pareil sur [−4 ; 4] et sur tout leur ensemble de définition (0,5x + 3 est positive
+ * sur [−4 ; 4], pas sur ℝ : exclue ; contrôlé par le test sur [−20 ; 20]). Limites du calcul :
+ * sommet d'inverse dans ]−4 ; 4[, début de racine avant 4 (gardes du test).
  */
 
 import { GRID_SIZE } from './pack-id.ts';
@@ -84,8 +89,6 @@ export const CURVE_CARDS: readonly Curve[] = [
 	{ family: 'affine', a: 1, b: -2 },
 	{ family: 'affine', a: -1, b: 1 },
 	{ family: 'affine', a: -1, b: -3 },
-	{ family: 'affine', a: 0.5, b: 3 },
-	{ family: 'affine', a: -0.5, b: 3 },
 	{ family: 'affine', a: 2, b: -3 },
 	{ family: 'affine', a: -2, b: -2 },
 	// Fonction carré, déplacée
@@ -247,7 +250,7 @@ export function curveProperties(curve: Curve): CurveProperties {
 	// Carré ou valeur absolue au sommet hors fenêtre : le sens dépend du côté
 	const rising =
 		curve.family === 'square' || curve.family === 'abs'
-			? curve.a * (MIN - curve.h) < 0
+			? curve.a * ((MIN + MAX) / 2 - curve.h) > 0
 			: curve.a > 0;
 	const turns = vertex !== undefined;
 	// Le minimum : aux bords de l'ensemble de définition, ou au sommet ; l'inverse descend à −∞
@@ -367,9 +370,9 @@ export function curveQuestionText(question: CurveQuestion): string {
 		case 'curve_affine':
 			return 'Ta fonction est-elle affine ?';
 		case 'curve_increasing':
-			return `Est-elle croissante sur ${WINDOW} ?`;
+			return 'Est-elle croissante ?';
 		case 'curve_decreasing':
-			return `Est-elle décroissante sur ${WINDOW} ?`;
+			return 'Est-elle décroissante ?';
 		case 'curve_down_up':
 			return 'Est-elle décroissante, puis croissante ?';
 		case 'curve_up_down':
@@ -379,7 +382,7 @@ export function curveQuestionText(question: CurveQuestion): string {
 		case 'curve_vanishes':
 			return 'Ta fonction s’annule-t-elle ?';
 		case 'curve_positive':
-			return `Est-elle positive sur ${WINDOW} ?`;
+			return 'Est-elle positive ?';
 		case 'curve_f0_positive':
 			return 'f(0) est-il strictement positif ?';
 		case 'curve_symmetric':
@@ -400,17 +403,23 @@ function valueText(curve: Curve, x: number): string {
 	return Number.isNaN(y) ? `f(${num(x)}) n’existe pas` : `f(${num(x)}) = ${num(y)}`;
 }
 
-/** Le sens de variation, en une phrase. */
-function variationsText(curve: Curve): string {
-	const p = curveProperties(curve);
+/**
+ * Le sens de variation, en une phrase. Pour une inverse, le contre-exemple ne vient qu'à la
+ * question qui demande le sens qu'elle a sur chaque intervalle (« décroissante ? » pour 1/x).
+ */
+function variationsText(curve: Curve, p: CurveProperties, asked: CurveQuestion['kind']): string {
 	if (p.increasing) return `f est croissante sur ${domainText(curve)}`;
 	if (p.decreasing) return `f est décroissante sur ${domainText(curve)}`;
 	if (curve.family === 'inverse') {
 		const [left, right] = [curve.h - 1, curve.h + 1];
 		const sense = curve.a > 0 ? 'décroissante' : 'croissante';
 		const order = curve.a > 0 ? '<' : '>';
+		const pieces = `f est ${sense} sur [${num(MIN)} ; ${num(curve.h)}[ et sur ]${num(curve.h)} ; ${num(MAX)}]`;
+		const askedSense = asked === 'curve_decreasing' ? 'décroissante' : 'croissante';
+		const counterExample = asked === 'curve_decreasing' || asked === 'curve_increasing';
+		if (!counterExample || askedSense !== sense) return pieces;
 		return (
-			`f est ${sense} sur [${num(MIN)} ; ${num(curve.h)}[ et sur ]${num(curve.h)} ; ${num(MAX)}], ` +
+			`${pieces}, ` +
 			`mais pas sur ${domainText(curve)} : ${num(left)} < ${num(right)} et ` +
 			`f(${num(left)}) ${order} f(${num(right)})`
 		);
@@ -482,7 +491,7 @@ export function curveQuestionFact(card: number, question: CurveQuestion): string
 		case 'curve_decreasing':
 		case 'curve_down_up':
 		case 'curve_up_down':
-			return subject + variationsText(curve);
+			return subject + variationsText(curve, p, question.kind);
 		case 'curve_f0_zero':
 		case 'curve_f0_positive':
 			return (
@@ -493,10 +502,7 @@ export function curveQuestionFact(card: number, question: CurveQuestion): string
 			);
 		case 'curve_vanishes':
 			return (
-				subject +
-				(p.zeros.length > 0
-					? `f s’annule ${zerosText(p.zeros)}`
-					: `f ne s’annule pas sur ${WINDOW}`)
+				subject + (p.zeros.length > 0 ? `f s’annule ${zerosText(p.zeros)}` : 'f ne s’annule jamais')
 			);
 		case 'curve_positive':
 			return (
