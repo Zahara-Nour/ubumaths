@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V338 · L231 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V345 · L232 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -759,3 +759,11 @@ Derniers numéros : V338 · L231 · M80 · C71 · D62 · T51 · E119
 - L229 · bug latent · programmes · curriculum_point_reference_counts ne compte pas student_beasts (FK on delete set null) : la garde de suppression d'un point laisse passer un point qui porte une Bête d'élève, dont le lien au programme est alors vidé en silence. Relevé par security-auditor, lot ecarts-programmes-1gen, 2026-12-20 · preuve : à la main · à faire
 - L230 · bug latent · python · Exercice Python à « solution de référence » (runOneFixedRefCase, runners.ts) : la valeur attendue d'un cas fixe caché (_chiphre_fc_expected) est posée dans l'espace de noms de l'élève et sa fonction y est appelée ; elle peut la garder en globale et la ressortir par un test visible. La solution du prof (_chiphre_ref_func) y est aussi : def f(*a): return _chiphre_ref_func(*a) réussit tout. Même remède que L209 pour unit_test (portées jetables, résultat en JSON, portées vidées). Relevé par la revue de sécurité de ecarts-python-2, 2026-12-20. · preuve : à la main · à faire
 - L231 · bug latent · python · Comparateur personnalisé des exercices Python à sortie (compareWithCustomScript, runners.ts) : _chiphre_cmp_expected n'est retiré qu'en cas de réussite ; après une erreur ou un dépassement de délai, la portée (cycle par la fonction compare) reste visible par gc.get_objects() au test suivant. Remède : vider la portée dans un finally. Relevé par la revue de sécurité de ecarts-python-2, 2026-12-20. · preuve : à la main · à faire
+- V339 · bug visible · fiches (PDF) · bloc collection : dans une fiche à deux colonnes (style par défaut), la collection déborde de sa colonne et de la page (« Comparer deux collections », construire: 1205) ; largeurs fixes en cm dans collection-typst.ts (constat de E116) · preuve : à la main · à faire
+- V340 · bug visible · séries (corrigé) · {{solution:html}} collé au texte qui suit dans le corrigé d'une série (« Faux« Le dé… », modèle 76489a29) ; 262 modèles locaux ont {{solution:html}} suivi d'un caractère (constat de E116) · preuve : à la main · à faire
+- V341 · bug visible · Atelier · groupement des chiffres absent des réponses de la console (12345*10 → 123450 ; 0,123456+1000 → 1000,123456) et des comptes de .simuler (« 20179 fois ») ; le tableur sans format garde la saisie, voulu (constat de E116, #1642) · preuve : à la main · à faire
+- V342 · bug visible · éditeur de modèles · un « @ » isolé s'affiche au-dessus de « Aperçu de la question » (QuestionPreview.svelte, « @ <Card.Root> », depuis le commit « feat: SRS ») (constat de E118) · preuve : à la main · à faire
+- L232 · bug latent · éditeur d'exercices · l'éditeur d'un exercice répond 500 quand une variation n'a pas de solution_md, ce que le schéma de l'API admet : countExistingImages (ExerciseForm.svelte:162) appelle v.solution_md.match sur undefined (constat de E118) · preuve : à la main · à faire
+- V343 · bug visible · fiches (lot) · onglet Lot : le ZIP des corrigés ne suit pas l'ordre mélangé de chaque élève (generateBatchPdfs tire une copie générique, sans mélange) ; la page « Copies par élève » suit cet ordre mais n'imprime pas le corrigé (constat de E117, #1348) · preuve : à la main · à faire
+- V344 · bug visible · jeux (2048) · à l'ordinateur (1280 px), la grille des pouvoirs de 2048 sort de son cadre : la deuxième rangée (5 pouvoirs) déborde à gauche et à droite du panneau sous « Nouvelle Partie » (constat de E119, #3012) · preuve : à la main · à faire
+- V345 · bug visible · rendu des formules · décimal écrit avec une virgule nue dans une formule ($-0,05x^2+1,8x+2$, $0,12345$) : « −0, 05 » à l'écran et au PDF, et les chiffres après la virgule groupés comme un entier (« 0, 12 345 ») ; cas réel : exercice « Lancer de javelot » de la fiche Second degré, Applications (constat de E117) · preuve : à la main · à faire
