@@ -635,7 +635,9 @@ _Vérifié le 2026-12-08._
   élèves en 5 à 10 min. Servie à tous : lue par un client **anonyme** (`createAnonymousSupabase`),
   jamais par la session ; un échec répond 500, sans cache, et Vercel sert alors la dernière liste
   bonne, **24 h au plus** (`stale-if-error`, V318 ; comportement de la prod, non vérifié le
-  2026-12-20). Modèles lus par **pages de 250** (`readAllRows(…, 250)`) : par 1000, une page
+  2026-12-20) : un modèle dépublié en urgence pendant une panne de la base reste donc visible
+  jusqu'à son retour, sauf purge du cache de Vercel depuis le tableau de bord du projet.
+  Modèles lus par **pages de 250** (`readAllRows(…, 250)`) : par 1000, une page
   dépassait le délai de 3 s du compte anonyme quand la base était chargée (2026-12-18). Le hook passe en `private, no-store`
   toute réponse qui pose un cookie. Le navigateur reçoit `Cache-Control: public, max-age=0` et
   relit donc toujours, en local comme en prod (un `stale-while-revalidate` dans `Cache-Control`

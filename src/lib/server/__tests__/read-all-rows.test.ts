@@ -44,6 +44,16 @@ describe('readAllRows', () => {
 		]);
 	});
 
+	it.each([0, -1, 2.5, 1001])(
+		'taille de page %s : erreur, jamais de liste vide en silence',
+		async (taille) => {
+			const { read } = pagedSource(10);
+			await expect(readAllRows(read, 'des modèles', taille)).rejects.toThrow(
+				'taille de page invalide'
+			);
+		}
+	);
+
 	it('serveur plafonné SOUS la taille demandée : lit quand même tout', async () => {
 		const { read } = pagedSource(1200, 500);
 		const rows = await readAllRows(read, 'des modèles');

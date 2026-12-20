@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, ouverture du lot._
+_Mis à jour le 2026-12-20, correctif codé._
 
-- **État** : lot pris (V318). Phase 0 écrite ci-dessous, **rien codé**.
-- **Prochaine action** : réponse de David à la phase 0, puis tests rouges
-  (`src/routes/api/questions/templates/all/__tests__/server.test.ts`,
-  `src/lib/server/read-all-rows.ts`), puis correctif.
-- **En attente de David** : les deux questions de la phase 0 (pages plus petites ? ancienne copie
-  resservie, et combien de temps ?).
-- **Pièges** : `readAllRows` sert à d'autres lectures que la liste : ne changer sa taille de page
-  que pour cet appel. Le cache de Vercel ne se voit pas en dev : vérifier les en-têtes, pas le
-  comportement.
+- **État** : phase 0 validée par David (« je te suis » : pages de 250, ancienne copie 24 h).
+  Correctif codé, tests verts, `check:incremental` 0 erreur, cliquet tenu, revues sans finding
+  bloquant. PR ouverte, CI en cours.
+- **Prochaine action** : PR verte → `pnpm pr:merger`, puis clore le lot (V318 barré, « Pris par »
+  = fait, journal archivé).
+- **En attente de David** : rien.
+- **Pièges** : `stale-if-error` chez Vercel n'est vérifiable qu'en prod (provoquer un 500) : écrit
+  « non vérifié » dans `docs/systeme/questions.md`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-liste-modeles`, `fix/ecarts-liste-modeles`.
 
 ## L'écart
@@ -33,7 +32,7 @@ créer une course. Un échec n'est pas gardé : chaque essai relit tout. Analyse
   header is now supported ») : quand la relecture rend un 500, il resservit la dernière bonne
   réponse au lieu de l'erreur, pendant la durée donnée. Ce n'est pas utilisé.
 
-## Phase 0 (en attente de David)
+## Phase 0 (validée par David le 2026-12-20)
 
 1. **Pages plus petites** : la liste serait lue par paquets de 250 modèles au lieu de 1 000.
    Chaque lecture est 4 fois plus courte et reste sous les 3 s même quand la base peine ; il y a
@@ -52,3 +51,13 @@ saturée → erreur comme aujourd'hui ; les pages plus petites rendent ce cas pl
 
 **Hors lot** : la cause de fond (machine Nano en swap) reste la décision de David ; V317 (badges)
 est clos par `badges-legers`.
+
+## Fait
+
+- `readAllRows(read, what, pageSize)` : taille de page au choix (entier de 1 à 1000, sinon
+  erreur) ; la liste lit les modèles par 250 (`TEMPLATES_PAGE_SIZE`).
+- `PUBLIC_TEMPLATES_CACHE_HEADERS` : `stale-if-error=86400` (liste complète et liste d'une série).
+- Serveur de dev (base locale, 4 650 modèles) : 200, en-tête attendu.
+- Revues : `code-reviewer` (garde de taille ajoutée) ; `security-auditor`, aucun accès gagné ni
+  perdu (mêmes données publiques, lues en anonyme ; une réponse qui pose un cookie n'entre pas dans
+  le cache). Geste de purge du cache de Vercel noté dans la doc.
