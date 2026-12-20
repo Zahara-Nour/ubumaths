@@ -2,17 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, correctif codé._
+_Mis à jour le 2026-12-20, lot clos._
 
-- **État** : phase 0 validée par David (« je te suis » : pages de 250, ancienne copie 24 h).
-  Correctif codé, tests verts, `check:incremental` 0 erreur, cliquet tenu, revues sans finding
-  bloquant. PR ouverte, CI en cours.
-- **Prochaine action** : PR verte → `pnpm pr:merger`, puis clore le lot (V318 barré, « Pris par »
-  = fait, journal archivé).
-- **En attente de David** : rien.
-- **Pièges** : `stale-if-error` chez Vercel n'est vérifiable qu'en prod (provoquer un 500) : écrit
-  « non vérifié » dans `docs/systeme/questions.md`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-liste-modeles`, `fix/ecarts-liste-modeles`.
+- **État** : **clos**. PR #4364 mergée ; V318 barré au registre ; lot `liste-modeles` fait.
+- **Reste** : rien. `stale-if-error` en prod reste non vérifié (seule une panne le montre).
+- **Worktree / branche** : retirés.
 
 ## L'écart
 
