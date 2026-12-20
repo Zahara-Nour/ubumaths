@@ -17,6 +17,11 @@
  *   - the caller must be a teacher (students can't clone)
  *   - the template must exist AND be visible to the caller (own or public);
  *     the RLS SELECT policy on `python_notebooks` enforces this
+ *   - a shared template is cloned only if its author is a teacher or an admin,
+ *     same rule as the gallery (`filterGalleryTemplates`, L210) : sinon un
+ *     élève qui passe son carnet en modèle public le ferait exécuter au prof
+ *     (un admin aussi : il ne clone que ce que la galerie lui montre, pas un
+ *     modèle non public d'un prof, que sa RLS lui laisse pourtant lire)
  */
 
 import { error } from '@sveltejs/kit';
@@ -28,6 +33,7 @@ import type { NotebookContent, NotebookCell } from '#lib/types/notebook.ts';
 import { asNotebookContent } from '#lib/types/notebook.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { filterGalleryTemplates } from '#lib/server/notebook-template-gallery.ts';
 
 const logger = createServerLogger('api/python-notebooks/from-template/[templateId]/+server');
 
@@ -73,7 +79,9 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	// Fetch the template — RLS rejects if the caller can't see it.
 	const { data: template, error: fetchError } = await locals.supabase
 		.from('python_notebooks')
-		.select('id, title, description, content, is_template')
+		.select(
+			'id, title, description, content, is_template, is_public, author_id, profiles!python_notebooks_author_id_fkey (role)'
+		)
 		.eq('id', templateId)
 		.maybeSingle();
 
@@ -81,7 +89,10 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		logger.error('Failed to fetch template for clone:', fetchError);
 		throw error(500, 'Impossible de charger le modèle de carnet');
 	}
-	if (!template) throw error(404, 'Modèle de carnet introuvable');
+	// Modèle d'un élève ou d'un auteur illisible : refusé comme introuvable (L210).
+	if (!template || filterGalleryTemplates([template], user.id).length === 0) {
+		throw error(404, 'Modèle de carnet introuvable');
+	}
 	if (!template.is_template) {
 		// The endpoint name is specific — refuse cloning a regular notebook
 		// here (use the duplicate flow if/when we add one).

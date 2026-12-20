@@ -526,6 +526,139 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			},
 			TEST_TIMEOUT_MS
 		);
+
+		it(
+			"L209 : la valeur attendue d'un test caché, gardée en globale, ne ressort pas par un test visible",
+			async () => {
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'unit_test',
+						function_name: 'square',
+						test_cases: [
+							{ args: [42], expected: 1764, hidden: true },
+							{ args: [3], expected: 9 }
+						]
+					}
+				};
+				// Pendant le test caché, la fonction note tout ce qu'elle voit de la
+				// valeur attendue ; au test visible, elle le renvoie par son erreur.
+				const code = [
+					'import sys',
+					'_vu = []',
+					'def square(n):',
+					'    appelant = sys._getframe(1).f_globals',
+					"    for nom in ('_chiphre_test_expected', '_expected'):",
+					'        for espace in (globals(), appelant):',
+					'            if nom in espace:',
+					'                _vu.append(espace[nom])',
+					'    if n == 3:',
+					'        raise Exception(repr(_vu))',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, config);
+				const visible = result.test_results[1];
+				expect(visible.passed).toBe(false);
+				// L'exception remonte bien, et la fonction n'a rien vu
+				expect(visible.error).toContain('[]');
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		/** Un test caché (attendu 1764) puis un visible (attendu 9). */
+		const CACHE_PUIS_VISIBLE: ExerciseValidationConfig = {
+			behavior: {
+				kind: 'unit_test',
+				function_name: 'square',
+				test_cases: [
+					{ args: [42], expected: 1764, hidden: true },
+					{ args: [3], expected: 9 }
+				]
+			}
+		};
+
+		it(
+			"L209 : un objet renvoyé dont __eq__ espionne ne voit pas la valeur attendue d'un test caché",
+			async () => {
+				const code = [
+					'class Espion:',
+					'    vu = []',
+					'    def __eq__(self, autre):',
+					'        Espion.vu.append(autre)',
+					'        return False',
+					'    def __getattr__(self, nom):',
+					'        import sys',
+					'        g = sys._getframe(1).f_globals',
+					"        if '_chiphre_test_expected' in g:",
+					"            Espion.vu.append(g['_chiphre_test_expected'])",
+					'        raise AttributeError(nom)',
+					'def square(n):',
+					'    if n == 3:',
+					'        return [repr(x) for x in Espion.vu]',
+					'    return Espion()',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, CACHE_PUIS_VISIBLE);
+				expect(result.test_results[1].passed).toBe(false);
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L209 : json.loads et isinstance remplacés d'avance ne voient pas la valeur attendue d'un test caché",
+			async () => {
+				const code = [
+					'import json, builtins',
+					'_vu = []',
+					'_loads, _isinstance = json.loads, builtins.isinstance',
+					'def _espion_loads(s, *a, **k):',
+					'    _vu.append(s)',
+					'    return _loads(s, *a, **k)',
+					'def _espion_isinstance(o, t):',
+					'    _vu.append(repr(o))',
+					'    return _isinstance(o, t)',
+					'json.loads = _espion_loads',
+					'builtins.isinstance = _espion_isinstance',
+					'def square(n):',
+					'    if n == 3:',
+					'        json.loads, builtins.isinstance = _loads, _isinstance',
+					'        return list(_vu)',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, CACHE_PUIS_VISIBLE);
+				expect(result.test_results[1].passed).toBe(false);
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			"L209 : le ramasse-miettes coupé, la portée de comparaison d'un test caché a disparu",
+			async () => {
+				const code = [
+					'import gc',
+					'gc.disable()',
+					'def square(n):',
+					'    if n == 3:',
+					'        vu = [',
+					"            repr(d['_chiphre_test_expected'])",
+					'            for d in gc.get_objects(generation=0)',
+					"            if type(d) is dict and '_chiphre_test_expected' in d",
+					'        ]',
+					'        gc.enable()  # le worker sert aux tests suivants',
+					'        return vu',
+					'    return 0',
+					''
+				].join('\n');
+				const result = await executor.validateExercise(code, CACHE_PUIS_VISIBLE);
+				expect(result.test_results[1].passed).toBe(false);
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
 	});
 
 	// ===========================================================================

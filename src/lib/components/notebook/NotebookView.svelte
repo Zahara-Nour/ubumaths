@@ -138,13 +138,25 @@
 		}
 	}
 
-	// Track cell content for autosave detection
-	let previousCellsHash = $state('');
+	// Empreinte des cellules, et le carnet auquel elle appartient. Pas de $state :
+	// ce sont des mémoires de l'effet, pas des dépendances.
+	let previousCellsHash = '';
+	let previousNotebookId: string | null = null;
 
 	// Setup autosave effect - watches for cell changes and schedules debounced save
 	$effect(() => {
 		// Create a snapshot of current cell content
 		const cellsHash = notebook.cells.map((c) => `${c.id}:${c.source}`).join('|');
+		const notebookId = notebook.notebook?.id ?? null;
+
+		// Carnet qu'on vient de charger : son contenu est la référence, pas un
+		// changement (V316 : sinon « Non enregistré » dès l'ouverture, et un
+		// enregistrement 5 s plus tard sans que rien n'ait bougé).
+		if (notebookId !== previousNotebookId) {
+			previousNotebookId = notebookId;
+			previousCellsHash = cellsHash;
+			return;
+		}
 
 		// Detect if cells have changed
 		if (cellsHash !== previousCellsHash) {
