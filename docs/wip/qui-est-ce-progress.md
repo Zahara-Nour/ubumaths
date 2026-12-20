@@ -401,3 +401,8 @@ Question posée :
 - **Tests** : 60 parties de figures jouées par deux ordinateurs finissent toutes par un Polonais trouvé ; écran (lettres A à X, SVG, pas de défi, nom et bilan en fin) ; Zod du duel refuse le pack et les questions des figures.
 - **Non changé** : le chapô de la page (« parmi 24 nombres ») et sa description pour les moteurs de recherche parlent encore de nombres.
 - **Revue** (`code-reviewer`, Sonnet) : aucun bloquant. Corrigé : `figureLetter` rend « ? » au lieu de lever une exception (une sauvegarde bricolée faisait planter l'écran) ; `createDuel` et l'invitation ouverte rendent un `DuelPackId`, et `DuelChallenge` le vérifie avec `isDuelPackId`. **Pour le lot 5c** : `DuelBoard` (liste « Est-ce … ? ») et `duel-display.ts` (fin) appellent `cardLabel`, qui donne le NOM d'une figure : passer à `cardName` / `cardReveal` (commentaire laissé aux deux endroits). Assumé : le dessin est muet pour un lecteur d'écran (« Figure K » seulement), car y lire le nom contredirait D34.
+
+## Le nom du jeu change (David, 2026-12-20)
+
+- **D36 — Nom : « Cache-cache »**, remplace le nom de D1. Raison (David) : mettre « les Polonais » en avant peut être vu comme méprisant, et « un Polonais » n'a aucun sens pour un nombre. Écartés : « À la trappe ! », « La Carte masquée », « Démasque-la ! », « Le Masque de Patatovie », « Le Palotin masqué », « L'Inconnue », « Le Suspect », « L'Enquête », « La Carte mystère ».
+- Phase 0 du renommage posée à David (vocabulaire de l'écran, adresse, reste du lore) : en attente.
