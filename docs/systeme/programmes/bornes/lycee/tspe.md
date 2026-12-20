@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale spécialité : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : aucun autre logarithme que ln. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de terminale spécialité
 
 Objectif : pour chaque point actif du programme de spécialité de terminale (`grade` = `T_SPE`, 325 points lus dans `points-lycee.csv`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes servent à juger qu'un modèle de question reste entièrement dans le point. Le programme hérite de la 1re spécialité : ce qui y est déjà borné ne se recopie pas, sauf quand la terminale le change.

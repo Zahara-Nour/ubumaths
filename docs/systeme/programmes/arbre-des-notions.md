@@ -12,6 +12,73 @@ couvre:
   - 'supabase/migrations/*_tags_lycee.sql'
 ---
 
+## En clair
+
+### Ce que ça fait
+
+Tous les contenus de Chiphre (modèles de questions, exercices) sont rangés dans **un seul
+classement mathématique**, le même du CP à la Terminale : **branche > notion > sous-notion**.
+Par exemple « Fonctions > Second degré > Forme canonique ». Une vingtaine de branches, environ
+135 notions et 480 sous-notions (relevé du 2026-10-24).
+
+Les **programmes officiels** ne sont pas des classements à part. Le programme d'un niveau est la
+liste de ses **points** : chaque phrase utile du BO (« Résoudre une équation du second degré »)
+devient un point, posé sur la notion qui lui correspond.
+
+Un contenu reçoit donc deux choses :
+
+- **son rangement** (sa place dans l'arbre) : c'est ce que lit le filtre quand on cherche un
+  modèle ou un exercice ;
+- **ses points** (au plus un par programme pour un modèle de questions, plusieurs pour un
+  exercice) : c'est ce que lisent la progression de l'élève, l'avancement du programme dans le
+  cahier de texte et les statistiques du prof.
+
+Un contenu rangé sans point est **hors programme** : il reste trouvable, et le prof peut le donner
+à ses élèves comme les autres.
+
+Pour chaque point, les **bornes** disent jusqu'où une question peut aller sans sortir du point (par
+exemple, au CM1, l'écriture décimale d'une fraction usuelle se limite à 1/10 et 1/100 ; 1/2, 1/4 et
+3/4 relèvent du CM2). Elles sont rangées par cycle et par
+niveau du lycée, avec leur source : le BO, un document d'accompagnement, une lecture expliquée, ou
+une décision de David.
+
+### Comment s'en servir
+
+**Le prof** lit les points dans la page **« Programme »** (choix du niveau ; vues liste, carte, et le
+BO en PDF ou en texte), les pose en pastille dans ses séances du cahier de texte, et suit la page
+**« Avancement »** (voir [Cours, chapitres et cahier de texte](../cours-et-chapitres.md)). Il range et
+tague ses propres exercices.
+
+**L'élève** ne voit pas l'arbre ; il voit sa progression par point.
+
+**David, ou Claude pour lui** : l'arbre et les points des modèles de questions se changent
+seulement par l'admin, par une migration, après une page à cocher. Pour taguer un modèle, chaque
+variation doit rester dans les bornes du point.
+
+### Les décisions et pourquoi
+
+- **Un arbre central, les programmes pointent dessus** (ADR 0019 du 2026-10-06, ADR 0020 du
+  2026-10-07) : un seul classement évite de ranger dix fois la même notion, une fois par niveau ;
+  il remplace les anciens « thèmes » et « objectifs » du programme, supprimés.
+- **Une sous-notion découpe par contenu mathématique**, jamais par activité ou par outil : ce que
+  l'élève fait, ce sont les points qui le disent.
+- **Le BO ne s'invente pas** : aucun point n'est créé pour accueillir un modèle. Un modèle
+  qu'aucun point ne décrit vraiment reste sans point pour ce programme.
+- **Inclusion stricte** : un modèle n'est tagué sur un point que si toutes ses variations restent
+  dans les bornes du point. Un modèle ne s'appauvrit pas pour coller au programme d'un autre
+  niveau (2026-10-23).
+- **Les règles sont tenues par la base** : un rangement ou un tag hors règle est refusé avec un
+  message en français, quel que soit l'écran qui l'envoie.
+
+### Ce qu'on pourrait améliorer
+
+- **La couverture des programmes** était faible au relevé du 2026-10-24 (peu de modèles par point,
+  surtout au primaire, au collège et en Terminale technologique). Les lots de modèles faits depuis
+  l'ont augmentée ; le relevé n'a pas été refait.
+- **46 modèles valables pour un autre programme** que le leur restaient sans tag pour celui-là
+  (surtout en 1re technologique et en enseignement scientifique).
+- **Une page pour gérer les modèles sans point** était annoncée le 2026-10-24, sans être lancée.
+
 # L'arbre des notions et les points des programmes
 
 > Versement du chantier « arbre des notions » (2026-10-06 → 2026-10-24) et de la passe lycée. Journaux

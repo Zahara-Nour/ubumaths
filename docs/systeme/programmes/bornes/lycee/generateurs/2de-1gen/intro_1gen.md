@@ -1,3 +1,9 @@
+## En clair
+
+Le **texte d'introduction** qu'un script a recopié en tête de la page des bornes
+[1gen.md](../../1gen.md), quand il l'a produite. Ces scripts sont figés et ne tournent plus :
+c'est la page des bornes qu'il faut lire et corriger.
+
 # Bornes des points de première, mathématiques de l'enseignement scientifique
 
 Objectif : pour chaque point de programme actif du programme de mathématiques intégré à l'enseignement scientifique de 1re générale (`grade` = `1_GEN`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 64 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).

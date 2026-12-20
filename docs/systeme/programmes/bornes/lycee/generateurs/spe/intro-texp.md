@@ -1,3 +1,9 @@
+## En clair
+
+Le **texte d'introduction** qu'un script a recopié en tête de la page des bornes
+[texp.md](../../texp.md), quand il l'a produite. Ces scripts sont figés et ne tournent plus :
+c'est la page des bornes qu'il faut lire et corriger.
+
 # Bornes des points de terminale maths expertes
 
 Objectif : pour chaque point de programme actif de maths expertes (`T_EXP`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »), pour juger ensuite qu'un modèle de question reste entièrement dans le point. 176 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22). Maths expertes s'ajoute à la Tle spé : ce que la Tle spé (et avant elle la 1re spé, la 2de) apporte n'est pas recopié ici.
