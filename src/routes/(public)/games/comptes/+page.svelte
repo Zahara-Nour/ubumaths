@@ -4,7 +4,7 @@
 
 	Deux entrées : la Campagne (15 registres, puis le registre libre ; avancement dans le
 	navigateur) et le Compte du jour (élève connecté ; la même grille pour tous, classement de
-	l'école). Phase 0 : docs/wip/comptes-mere-ubu-progress.md § Étape 3.
+	l'école). Phase 0 : docs/archive/wip/comptes-mere-ubu-progress.md § Étape 3.
 -->
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';

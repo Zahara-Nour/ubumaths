@@ -2,7 +2,7 @@
  * Les Comptes de Mère Ubu — les grilles du jeu de récréation
  * ===========================================================
  *
- * Chantier `comptes-mere-ubu`, étape 3 (journal `docs/wip/comptes-mere-ubu-progress.md`).
+ * Chantier `comptes-mere-ubu`, étape 3 (journal `docs/archive/wip/comptes-mere-ubu-progress.md`).
  * Une grille du bloc ```rayer (moteur `#lib/ubumark/utils/rayer-moteur.ts`) : l'élève raye
  * les nombres en trop jusqu'à ce que chaque ligne et chaque colonne donne son total.
  *
