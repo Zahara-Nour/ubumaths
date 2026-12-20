@@ -6,15 +6,18 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, phase 0 validée, rien codé._
+_Mis à jour le 2026-12-20, PR #4371 ouverte (lot 2), CI en cours._
 
-- **État** : phase 0 validée par David (2026-12-20, « je valide tes propositions »). Rien codé.
-- **Prochaine action** : lot 1 (doc seule, direct sur `main`) : `rubrique:` dans l'en-tête des
-  docs publiées et titres en mots simples ; puis lot 2 (PR de code) : accueil, menu, page des
-  améliorations, « À revérifier ». Vérifier d'abord le point ouvert « À revérifier en prod » ci-dessous.
-- **En attente de David** : rien.
-- **Pièges** : la page Documentation ne lit que les docs publiées (`verifie:`) ; l'index est produit
-  au build par `scripts/docs-index/plugin.ts` (module sans dépendance `src/lib/server/doc-index.ts`).
+- **État** : lot 1 sur `main` (31324909f9). Lot 2 codé, tests verts, rendu vu (`pnpm voir`, ordi
+  et iPhone) : accueil par rubriques, menu, `ameliorations`, `a-reverifier`. Relecture faite
+  (findings corrigés ; « `--commit-all` = `git commit -a` » vérifié faux).
+- **Prochaine action** : #4371 verte → mergée par `pnpm pr:merger 4371` ; puis clore le chantier
+  (versement : journal → archive).
+- **En attente de David** : rien. Décision « À revérifier » prise le 2026-12-20 : option D
+  (liste écrite par `pnpm release` dans le commit de version, lue par le build de Vercel).
+- **Pièges** : `scripts/docs-index/a-reverifier.json` (première liste, 2026-12-20) est réécrit par
+  chaque `pnpm release` ; la page de prod affiche la liste du jour de la mise en prod.
+  Les docs de sous-dossiers (`mathast/`, `python/`…) ont leur `# Titre` APRÈS « En clair ».
 - **Worktree** : `../ubumaths-wt-accueil-doc`, branche `feat/accueil-doc`.
 
 ## Le problème (2026-12-20)
@@ -53,7 +56,15 @@ L'accueil de `/dashboard/admin/docs` affiche `docs/README.md`, la carte écrite 
   nommant la doc ; historique git absent au build → « À revérifier » dit « indisponible » sans casser
   la page.
 
-## Point ouvert à vérifier avant le lot 2
+## Décision « À revérifier » (2026-12-20)
+
+Vérifié : le build Vercel est un clone superficiel (`--depth=10`). Options présentées : A (le build
+approfondit le clone), B (serveur de dev seulement), C (retirer), D (le Mac calcule la liste au
+`deploy:prod` et la joint au commit de version). **David : D** (« pourquoi passer par Vercel et pas
+par le dépôt au moment de la mise en prod ? » → « oui »). Codé dans `scripts/release.ts` +
+`scripts/docs-index/a-reverifier.ts` ; sur le Mac (historique complet), la page calcule sur place.
+
+## Point ouvert à vérifier avant le lot 2 (tranché, cf. ci-dessus)
 
 - **« À revérifier » en prod** : `docs-a-reverifier` lit `git log` ; il n'y a pas de git au moment
   de la requête sur Vercel. Le calculer au build (plugin `docs-index`) : vérifier que le build Vercel a

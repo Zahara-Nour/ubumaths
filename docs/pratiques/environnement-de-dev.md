@@ -610,7 +610,9 @@ _Vérifié le 2026-12-08 (chiffres de runs et de durées mesurés ailleurs : non
 
 - Seule la branche `production` déploie (`git.deploymentEnabled` de `vercel.json`), avancée par
   `pnpm deploy:prod` (`scripts/deploy-prod.sh`) : dernier commit de main vert → `pnpm release`
-  (numéro, CHANGELOG, tag, via `commit-and-tag-version`) → CI de la version → avance rapide de
+  (numéro, CHANGELOG, tag, via `commit-and-tag-version` ; le commit emporte aussi la liste
+  « À revérifier » de la page Documentation, `scripts/docs-index/a-reverifier.json`, que le build de
+  Vercel ne peut pas calculer sans l'historique git) → CI de la version → avance rapide de
   `production`. Jamais de mise en prod automatique (ADR 0021). `--essai` montre ce qui partirait.
   Le script pose `GIT_PAGER=cat` : la liste des commits à livrer s'affiche d'un trait, sans
   attendre de touche (une mise en prod est restée bloquée six heures dessus le 2026-11-28).

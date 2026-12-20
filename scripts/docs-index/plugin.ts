@@ -7,7 +7,9 @@
  *   `src/lib/server/doc-index.ts` ;
  * - `DOC_LOADERS` : un `import()` de chaque doc publiée (`?raw`), chargé à la demande ;
  * - `DOC_IMAGES` : l'adresse de chaque image citée par une doc publiée (`?url` : Vite émet le
- *   fichier dans les assets du build, servis par le site comme les autres ; chantier doc-en-clair).
+ *   fichier dans les assets du build, servis par le site comme les autres ; chantier doc-en-clair) ;
+ * - `DOC_A_REVERIFIER` : les docs dont le code a changé depuis leur revérification, ou `null`
+ *   (`./a-reverifier.ts` : calculée sur l'historique complet, ou lue dans le fichier de la version).
  *
  * Seules les docs publiées partent donc dans le build : ni `wip/`, ni les archives, ni une
  * doc pas encore revérifiée. Les titres ne sont plus lus à chaque visite.
@@ -21,16 +23,24 @@ import { join, relative, resolve, sep } from 'node:path';
 import { Lexer, type Token } from 'marked';
 import type { Plugin, ViteDevServer } from 'vite';
 import {
+	type DocReverifyState,
 	buildDocIndex,
 	isEmbeddedDoc,
 	resolveDocImageKey,
 	splitFrontmatter
 } from '../../src/lib/server/doc-index.ts';
+import { realSources, reverifyState } from './a-reverifier.ts';
 
 // Constantes
 
 const VIRTUAL_ID = 'virtual:docs-index';
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
+
+/**
+ * « À revérifier » ne dépend pas du texte des docs mais de l'historique (~1,7 s de `git log`) :
+ * gardé ce temps-là, il n'est pas recalculé à chaque doc enregistrée sur le serveur de dev.
+ */
+const REVERIFY_CACHE_MS = 5 * 60 * 1000;
 
 // Functions
 
@@ -65,8 +75,8 @@ export function docImageKeys(key: string, body: string): string[] {
 	return [...keys].sort();
 }
 
-/** Le code du module virtuel. */
-export function docsIndexModule(docsDir: string): string {
+/** Le code du module virtuel ; `reverify` : la liste « À revérifier » (`./a-reverifier.ts`). */
+export function docsIndexModule(docsDir: string, reverify: DocReverifyState | null = null): string {
 	const files = embeddedFiles(docsDir);
 	const index = buildDocIndex(files);
 	const published = new Set(index.map(({ key }) => key));
@@ -97,7 +107,7 @@ export function docsIndexModule(docsDir: string): string {
 				`\t${JSON.stringify(key)}: () => import(${JSON.stringify(`/docs/${key}?raw`)}).then((m) => m.default)`
 		)
 		.join(',\n');
-	return `${imports}export const DOC_INDEX = ${JSON.stringify(index)};\nexport const DOC_LOADERS = {\n${loaders}\n};\nexport const DOC_IMAGES = ${imageMap};\n`;
+	return `${imports}export const DOC_INDEX = ${JSON.stringify(index)};\nexport const DOC_LOADERS = {\n${loaders}\n};\nexport const DOC_IMAGES = ${imageMap};\nexport const DOC_A_REVERIFIER = ${JSON.stringify(reverify)};\n`;
 }
 
 function invalidate(server: ViteDevServer): void {
@@ -109,6 +119,16 @@ function invalidate(server: ViteDevServer): void {
 
 export function docsIndex(): Plugin {
 	let docsDir = '';
+	let reverifyCache: { at: number; state: DocReverifyState | null } | null = null;
+	const reverify = (): DocReverifyState | null => {
+		if (reverifyCache === null || Date.now() - reverifyCache.at > REVERIFY_CACHE_MS) {
+			reverifyCache = {
+				at: Date.now(),
+				state: reverifyState(realSources(resolve(docsDir, '..')))
+			};
+		}
+		return reverifyCache.state;
+	};
 	return {
 		name: 'chiphre:docs-index',
 		configResolved(config) {
@@ -118,7 +138,8 @@ export function docsIndex(): Plugin {
 			return id === VIRTUAL_ID ? RESOLVED_ID : undefined;
 		},
 		load(id) {
-			return id === RESOLVED_ID ? docsIndexModule(docsDir) : undefined;
+			if (id !== RESOLVED_ID) return undefined;
+			return docsIndexModule(docsDir, reverify());
 		},
 		configureServer(server) {
 			const onChange = (file: string) => {

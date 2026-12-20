@@ -1,69 +1,116 @@
 /**
- * Doc de l'admin : rubriques rangées d'après les vrais dossiers de `docs/`, lecture des docs
+ * Doc de l'admin : rubriques rangées d'après l'en-tête des docs (`rubrique:`), lecture des docs
  * publiées, recherche dans leur texte (la recherche elle-même : `doc-search.test.ts`).
  */
 import { describe, expect, it } from 'vitest';
 import { DOC_INDEX } from 'virtual:docs-index';
 import {
 	docCategories,
-	docCategoryName,
 	docIsGenerated,
 	docVerifiedOn,
+	docsToReverify,
+	improvementsByCategory,
 	readDocFile,
 	searchPublishedDocs,
-	orderDocCategories,
-	resolveDocPath,
-	type DocCategory
+	resolveDocPath
 } from '#lib/server/docs-scanner.ts';
+import type { DocIndexEntry } from '#lib/server/doc-index.ts';
 
 // Functions
 
-function category(path: string, docs: { path: string; title: string }[]): DocCategory {
-	return {
-		name: path,
-		icon: '📄',
-		path,
-		docs
-	};
+function entry(key: string, title: string, rubrique: DocIndexEntry['rubrique']): DocIndexEntry {
+	return { key, title, verifie: '2026-12-08', rubrique, summary: `Résumé de ${title}.` };
 }
 
-describe('orderDocCategories : ordre des rubriques', () => {
-	it('systeme, pratiques, adr en tête, dans cet ordre ; les autres après', () => {
-		const paths = ['ref', 'adr', 'pratiques', 'systeme'];
-		const ordered = orderDocCategories(paths.map((p) => category(p, [])));
-		expect(ordered.map((c) => c.path)).toEqual(['systeme', 'pratiques', 'adr', 'ref']);
+// Constantes
+
+const INDEX: DocIndexEntry[] = [
+	{ key: 'README.md', title: 'Carte', verifie: null, rubrique: null, summary: null },
+	entry('adr/0001-x.md', 'Décision', 'decisions'),
+	entry('systeme/b.md', 'Bêta', 'outils'),
+	entry('systeme/python/README.md', 'Python', 'outils'),
+	entry('systeme/python/a.md', 'Python : a', 'outils'),
+	entry('pratiques/c.md', 'Gamma', 'claude'),
+	entry('systeme/e.md', 'Élèves', 'eleves')
+];
+
+describe('docCategories : les rubriques de l’en-tête, dans l’ordre de la page', () => {
+	it('ordre des rubriques ; rubrique sans doc absente ; la carte nulle part', () => {
+		expect(docCategories(INDEX).map((c) => c.slug)).toEqual([
+			'eleves',
+			'outils',
+			'claude',
+			'decisions'
+		]);
+	});
+
+	it('dans une rubrique : par chemin, le README d’un dossier avant ses docs ; résumé gardé', () => {
+		const outils = docCategories(INDEX).find((c) => c.slug === 'outils');
+		expect(outils?.name).toBe('Outils de maths');
+		expect(outils?.docs).toEqual([
+			{ key: 'systeme/b.md', title: 'Bêta', summary: 'Résumé de Bêta.' },
+			{ key: 'systeme/python/README.md', title: 'Python', summary: 'Résumé de Python.' },
+			{ key: 'systeme/python/a.md', title: 'Python : a', summary: 'Résumé de Python : a.' }
+		]);
+	});
+
+	it('les vraies docs : chaque doc publiée, la carte exceptée, dans une rubrique', () => {
+		const rangees = docCategories().flatMap((c) => c.docs.map((d) => d.key));
+		expect(rangees.sort()).toEqual(
+			DOC_INDEX.map((e) => e.key)
+				.filter((k) => k !== 'README.md')
+				.sort()
+		);
 	});
 });
 
-describe('docCategories : rubriques tirées de l’index des docs publiées', () => {
-	it('range par premier dossier ; la carte n’est dans aucune rubrique ; README d’abord', () => {
-		const categories = docCategories([
-			{ key: 'README.md', title: 'Carte', verifie: null },
-			{ key: 'adr/0001-x.md', title: 'Décision', verifie: null },
-			{ key: 'systeme/b.md', title: 'Bêta', verifie: '2026-12-08' },
-			{ key: 'systeme/README.md', title: 'Système', verifie: '2026-12-08' },
-			{ key: 'systeme/a.md', title: 'Alpha', verifie: '2026-12-08' }
+describe('improvementsByCategory : « Ce qu’on pourrait améliorer », par rubrique puis par doc', () => {
+	it('seules les docs qui ont la liste ; rubriques et docs dans l’ordre de la page', () => {
+		const texts = new Map([
+			['systeme/b.md', "## En clair\n\n### Ce qu'on pourrait améliorer\n\n- Bêta mieux.\n"],
+			['systeme/e.md', "### Ce qu'on pourrait améliorer\n\n- Élèves mieux.\n"],
+			['pratiques/c.md', '# Gamma\n\nRien à améliorer.\n']
 		]);
-		expect(categories.map((c) => [c.path, c.name])).toEqual([
-			['systeme', 'Système'],
-			['adr', 'Décisions (ADR)']
+		expect(improvementsByCategory(INDEX, texts)).toEqual([
+			{
+				slug: 'eleves',
+				name: 'Élèves et classes',
+				icon: '🎓',
+				docs: [{ key: 'systeme/e.md', title: 'Élèves', markdown: '- Élèves mieux.' }]
+			},
+			{
+				slug: 'outils',
+				name: 'Outils de maths',
+				icon: '🧮',
+				docs: [{ key: 'systeme/b.md', title: 'Bêta', markdown: '- Bêta mieux.' }]
+			}
 		]);
-		expect(categories[0].docs.map((d) => d.path)).toEqual(['README.md', 'a.md', 'b.md']);
-	});
-
-	it('les vraies rubriques : systeme, pratiques, adr, rien d’autre', () => {
-		expect(docCategories().map((c) => c.path)).toEqual(['systeme', 'pratiques', 'adr']);
 	});
 });
 
-describe('docCategoryName', () => {
-	it('nomme en français les rubriques connues', () => {
-		expect(docCategoryName('systeme')).toBe('Système');
-		expect(docCategoryName('adr')).toBe('Décisions (ADR)');
+describe('docsToReverify : la liste avec les titres', () => {
+	it('titre de l’index ; une doc qui n’est plus publiée est écartée ; ordre gardé', () => {
+		const state = {
+			source: 'version' as const,
+			calculeLe: '2026-12-18',
+			docs: [
+				{ doc: 'systeme/e.md', verifie: '2026-12-08', count: 9 },
+				{ doc: 'systeme/retiree.md', verifie: '2026-12-08', count: 5 },
+				{ doc: 'systeme/b.md', verifie: '2026-12-10', count: 1 }
+			]
+		};
+		expect(docsToReverify(state, INDEX)).toEqual({
+			source: 'version',
+			calculeLe: '2026-12-18',
+			docs: [
+				{ key: 'systeme/e.md', title: 'Élèves', verifie: '2026-12-08', count: 9 },
+				{ key: 'systeme/b.md', title: 'Bêta', verifie: '2026-12-10', count: 1 }
+			]
+		});
 	});
 
-	it('une rubrique inconnue garde le nom de son dossier, avec une capitale', () => {
-		expect(docCategoryName('ref')).toBe('Ref');
+	it('indisponible : null', () => {
+		expect(docsToReverify(null, INDEX)).toBeNull();
 	});
 });
 

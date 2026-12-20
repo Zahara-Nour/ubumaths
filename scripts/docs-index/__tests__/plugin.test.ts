@@ -30,11 +30,11 @@ describe('docsIndexModule : images', () => {
 		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
 		write(
 			'systeme/a.md',
-			"---\nverifie: '2026-12-14'\n---\n# A\n\n![x](images/a.webp) ![y](images/a.webp)\n"
+			"---\nrubrique: outils\nverifie: '2026-12-14'\n---\n# A\n\n![x](images/a.webp) ![y](images/a.webp)\n"
 		);
 		write(
 			'systeme/b.md',
-			"---\nverifie: '2026-12-14'\n---\n# B\n\n![z](../pratiques/images/p.png)\n"
+			"---\nrubrique: outils\nverifie: '2026-12-14'\n---\n# B\n\n![z](../pratiques/images/p.png)\n"
 		);
 		write('systeme/brouillon.md', '# Pas revérifiée\n\n![n](images/n.png)\n');
 		write('systeme/images/a.webp', 'x');
@@ -52,7 +52,10 @@ describe('docsIndexModule : images', () => {
 
 	it('une image citée mais absente du disque : pas importée (la page ne tombe pas)', () => {
 		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
-		write('systeme/a.md', "---\nverifie: '2026-12-14'\n---\n# A\n\n![x](images/absente.png)\n");
+		write(
+			'systeme/a.md',
+			"---\nrubrique: outils\nverifie: '2026-12-14'\n---\n# A\n\n![x](images/absente.png)\n"
+		);
 		const code = docsIndexModule(dir);
 		expect(code).not.toContain('absente.png');
 		expect(code).toContain('export const DOC_IMAGES = {};');
@@ -60,8 +63,30 @@ describe('docsIndexModule : images', () => {
 
 	it('sans image : DOC_IMAGES vide', () => {
 		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
-		write('systeme/a.md', "---\nverifie: '2026-12-14'\n---\n# A\n");
+		write('systeme/a.md', "---\nrubrique: outils\nverifie: '2026-12-14'\n---\n# A\n");
 		expect(docsIndexModule(dir)).toContain('export const DOC_IMAGES = {};');
+	});
+});
+
+describe('docsIndexModule : « À revérifier »', () => {
+	it('la liste passée, ou null (« indisponible »)', () => {
+		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
+		write('systeme/a.md', "---\nrubrique: outils\nverifie: '2026-12-14'\n---\n# A\n");
+		const state = {
+			source: 'version' as const,
+			calculeLe: '2026-12-18',
+			docs: [{ doc: 'systeme/a.md', verifie: '2026-12-14', count: 2 }]
+		};
+		expect(docsIndexModule(dir, state)).toContain(
+			`export const DOC_A_REVERIFIER = ${JSON.stringify(state)};`
+		);
+		expect(docsIndexModule(dir)).toContain('export const DOC_A_REVERIFIER = null;');
+	});
+
+	it('une doc publiée sans rubrique : le module ne se construit pas', () => {
+		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
+		write('systeme/a.md', "---\nverifie: '2026-12-14'\n---\n# A\n");
+		expect(() => docsIndexModule(dir)).toThrow(/docs\/systeme\/a\.md/);
 	});
 });
 

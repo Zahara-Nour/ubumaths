@@ -193,7 +193,7 @@ _Vérifié le 2026-12-08._
 | `pnpm vercel:env`                                          | Variables d'env de production (lecture)                       |                                                                                                                                                                                                                                                                                                                                         |
 | `pnpm env:pull` / `env:pull:prod`                          | `.env.local` depuis Vercel                                    | ⚠️ vraies clés, ⚠️ secrets de prod                                                                                                                                                                                                                                                                                                      |
 
-`pnpm release` décide le niveau (`feat` → mineur, le reste → patch) puis délègue CHANGELOG, commit et tag à `commit-and-tag-version`, qui sous 1.0.0 rétrograde chaque niveau d'un cran.
+`pnpm release` décide le niveau (`feat` → mineur, le reste → patch) puis délègue CHANGELOG, commit et tag à `commit-and-tag-version`, qui sous 1.0.0 rétrograde chaque niveau d'un cran. Avant, il écrit la liste « À revérifier » de la page Documentation (`scripts/docs-index/a-reverifier.json`, depuis l'historique git du Mac) et l'indexe pour le commit de version (`--commit-all`) ; si des fichiers étaient déjà indexés, ou si l'écriture échoue, il s'en passe et le dit.
 
 _Vérifié le 2026-12-08._
 

@@ -1,7 +1,8 @@
 <!--
 @component
 Navigation de la page Documentation : champ de recherche (titre, chemin et texte des docs) et
-rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « Sommaire » au téléphone.
+rubriques repliables (celles de l'accueil, `rubrique:` des docs). Affichée à gauche sur grand
+écran, dans le panneau « Sommaire » au téléphone. Seule la rubrique de la doc ouverte est dépliée.
 -->
 <script lang="ts">
 	import { SvelteMap } from 'svelte/reactivity';
@@ -14,8 +15,6 @@ rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « S
 	// Constantes
 
 	const DOCS_BASE_URL = '/dashboard/admin/docs';
-	/** Rubriques ouvertes d'arrivée : les deux de travail. */
-	const OPEN_BY_DEFAULT = ['systeme', 'pratiques'];
 
 	// Variables
 
@@ -37,19 +36,20 @@ rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « S
 	/** Rubriques ouvertes ou fermées à la main ; les autres suivent `isOpenByDefault`. */
 	const toggled = new SvelteMap<string, boolean>();
 
-	const currentCategory = $derived(currentPath?.split('/')[0] ?? null);
+	/** La rubrique de la doc ouverte (dépliée d'arrivée). */
+	const currentCategory = $derived(
+		categories.find((category) => category.docs.some((doc) => doc.key === currentPath))?.slug ??
+			null
+	);
 
 	// Functions
 
-	function isOpen(categoryPath: string): boolean {
-		return (
-			toggled.get(categoryPath) ??
-			(OPEN_BY_DEFAULT.includes(categoryPath) || categoryPath === currentCategory)
-		);
+	function isOpen(slug: string): boolean {
+		return toggled.get(slug) ?? slug === currentCategory;
 	}
 
-	function toggleCategory(categoryPath: string) {
-		toggled.set(categoryPath, !isOpen(categoryPath));
+	function toggleCategory(slug: string) {
+		toggled.set(slug, !isOpen(slug));
 	}
 
 	function handleSearch(event: SubmitEvent) {
@@ -59,8 +59,8 @@ rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « S
 		goto(query ? `${DOCS_BASE_URL}?q=${encodeURIComponent(query)}` : DOCS_BASE_URL);
 	}
 
-	function docUrl(categoryPath: string, docPath: string): string {
-		return `${DOCS_BASE_URL}/${categoryPath}/${docPath.replace(/\.md$/, '')}`;
+	function docUrl(key: string): string {
+		return `${DOCS_BASE_URL}/${key.replace(/\.md$/, '')}`;
 	}
 </script>
 
@@ -78,12 +78,18 @@ rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « S
 	</form>
 
 	<nav class="space-y-1" aria-label="Docs">
-		{#each categories as category (category.path)}
+		<a
+			href={DOCS_BASE_URL}
+			onclick={() => onnavigate?.()}
+			class="block rounded-md p-2 text-sm font-medium hover:bg-accent"
+			>Accueil de la documentation</a
+		>
+		{#each categories as category (category.slug)}
 			<div>
 				<button
 					type="button"
-					onclick={() => toggleCategory(category.path)}
-					aria-expanded={isOpen(category.path)}
+					onclick={() => toggleCategory(category.slug)}
+					aria-expanded={isOpen(category.slug)}
 					class="flex w-full items-center justify-between rounded-md p-2 text-left hover:bg-accent"
 				>
 					<span class="flex items-center gap-2">
@@ -91,18 +97,16 @@ rubriques repliables. Affichée à gauche sur grand écran, dans le panneau « S
 						<span class="font-medium">{category.name}</span>
 					</span>
 					<span class="text-sm text-muted-foreground">
-						{isOpen(category.path) ? '▼' : '▶'}
+						{isOpen(category.slug) ? '▼' : '▶'}
 					</span>
 				</button>
 
-				{#if isOpen(category.path)}
+				{#if isOpen(category.slug)}
 					<div class="mt-1 ml-4 space-y-0.5">
-						{#each category.docs as doc (doc.path)}
-							{@const depth = (doc.path.match(/\//g) ?? []).length}
-							{@const isCurrent = currentPath === `${category.path}/${doc.path}`}
+						{#each category.docs as doc (doc.key)}
+							{@const isCurrent = currentPath === doc.key}
 							<a
-								href={docUrl(category.path, doc.path)}
-								style="padding-left: {depth * 0.75 + 0.5}rem"
+								href={docUrl(doc.key)}
 								aria-current={isCurrent ? 'page' : undefined}
 								onclick={() => onnavigate?.()}
 								class="block rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent {isCurrent

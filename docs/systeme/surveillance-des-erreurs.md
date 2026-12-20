@@ -472,13 +472,29 @@ _Vérifié le 2026-12-08._
   `searchQuerySchema` (`q` de 100 caractères au plus ; 2 caractères ou un tag ; 50 résultats
   au plus). La route est appelée par `src/lib/extensions/resource-link-extension.ts` ; la page
   `/dashboard/teacher/recherche` (prof seul) appelle `searchResources` sans passer par elle.
-- `/dashboard/admin/docs` (accueil : la carte `docs/README.md`) et `/dashboard/admin/docs/[...path]`
+- `/dashboard/admin/docs` (accueil, chantier accueil-doc du 2026-12-20 : recherche, liens vers
+  « À revérifier (n) » et « Ce qu'on pourrait améliorer », puis les rubriques dans l'ordre de
+  `DOC_RUBRIQUES`, chaque doc avec son titre et une ligne de résumé ; en bas, « Carte pour Claude »
+  mène à la carte `docs/README.md`) et `/dashboard/admin/docs/[...path]`
   (une doc, le README d'un dossier, ou la liste d'un dossier qui n'en a pas : `resolveDocPath`) ;
   la navigation (champ de recherche et rubriques, `DocsNav.svelte`) est dans le `+layout` commun :
   à gauche sur grand écran ; en dessous de `lg`, le texte vient d'abord et un bouton « Sommaire »
   (collé en haut) ouvre la navigation dans un panneau par-dessus, fermé avant toute navigation
-  (sinon il rendrait, en se fermant, la position de défilement d'avant). Le texte est dans
-  `DocArticle.svelte`. _Vérifié le 2026-12-13._
+  (sinon il rendrait, en se fermant, la position de défilement d'avant). Seule la rubrique de la doc
+  ouverte est dépliée. Le texte est dans `DocArticle.svelte`. Sur grand écran, l'accueil n'a pas
+  son propre champ de recherche (celui du menu suffit). _Vérifié le 2026-12-20._
+- `/dashboard/admin/docs/ameliorations` : la section « Ce qu'on pourrait améliorer » de chaque doc
+  publiée qui en a une (`docImprovements`, jusqu'au titre suivant de même niveau), par rubrique puis
+  par doc, rendue par `parseMarkdown` (`publishedImprovements`). _Vérifié le 2026-12-20._
+- `/dashboard/admin/docs/a-reverifier` : les docs dont le code a changé depuis leur `verifie:`, la
+  plus touchée d'abord, avec le nombre de fichiers changés (`docsToReverify`, titres de l'index).
+  La liste vient de `DOC_A_REVERIFIER` (`scripts/docs-index/a-reverifier.ts`) : le build de Vercel
+  n'a que 10 commits d'historique (clone superficiel), alors historique complet (le Mac) → calculée
+  au build ; sinon → lue dans `scripts/docs-index/a-reverifier.json`, écrit par `pnpm release`
+  (donc par `pnpm deploy:prod`, sur le Mac) dans le commit de version : la page dit « Liste de la
+  mise en prod du … » ; ni l'un ni l'autre → « indisponible », la page ne casse pas (décision de
+  David du 2026-12-20). `release.ts` n'écrit la liste que si rien n'était déjà indexé
+  (`--commit-all` emporterait le reste) ; un échec n'arrête pas la version. _Vérifié le 2026-12-20._
   **Docs publiées** (`src/lib/server/doc-index.ts`) : la carte, `systeme/`, `pratiques/` et `adr/` ;
   une doc de `systeme/` ou de `pratiques/` seulement si elle porte `verifie:` (revérifiée contre le
   code, date affichée sous le titre : « Revérifiée contre le code le … ») ; les ADR toutes ; une doc
@@ -493,8 +509,16 @@ _Vérifié le 2026-12-08._
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
   Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seules les docs publiées se lisent
   (`readDocFile`) : une autre adresse, ou un chemin qui sort de `docs/` (`..`), répond 404.
-  Rubriques = dossiers publiés, dans l'ordre systeme, pratiques, adr (`docCategories`), jamais
-  filtrées. **Recherche** (`?q=` sur l'accueil, Zod, 100 caractères au plus ;
+  **Rubriques** (`DOC_RUBRIQUES` de `doc-index.ts`, ordre de la page) : Élèves et classes,
+  Contenus, Jeux et motivation, Outils de maths, Le site public, Sous le capot, Comment Claude
+  travaille, Décisions. Chaque doc publiée de `systeme/` et `pratiques/` porte `rubrique: <slug>`
+  dans son en-tête ; sans rubrique ou avec une rubrique inconnue, `buildDocIndex` lève une erreur qui
+  nomme les docs fautives (tests et build rouges). Une ADR va d'office dans `decisions`, la doc
+  générée des tables dans `sous-le-capot` (`GENERATED_RUBRIQUES`) ; la carte n'est dans aucune.
+  Une rubrique sans doc est absente ; dans une rubrique, les docs suivent leur chemin (README d'un
+  dossier en tête). La **ligne de résumé** (`docSummary`) : la première phrase de « Ce que ça
+  fait », à défaut du premier paragraphe de « En clair », en texte simple, coupée au mot avec « … »
+  au-delà de 160 caractères ; ni l'un ni l'autre → titre seul. **Recherche** (`?q=` sur l'accueil, Zod, 100 caractères au plus ;
   `searchPublishedDocs` → `searchDocs` de `src/lib/server/doc-search.ts`) : côté serveur, dans le
   titre, le chemin et le texte des docs publiées (carte comprise, en-tête YAML exclu), sans accents
   ni majuscules ; une seule lettre ne fouille que titre et chemin. Rang : titre, chemin, puis nombre
@@ -702,12 +726,15 @@ _Vérifié le 2026-12-08._
   partent à la déconnexion, quand un autre compte prend l'onglet ou un autre onglet, restent pour
   le même compte ; une navigation est retenue sans ses paramètres.
 
-- `src/lib/server/__tests__/docs-scanner.test.ts` : ordre et noms des rubriques de la doc
-  admin, lecture des seules docs publiées, recherche sur les vraies docs ;
+- `src/lib/server/__tests__/docs-scanner.test.ts` : rubriques de la doc admin (ordre, docs
+  rangées, aucune doc oubliée), listes d'améliorations, « À revérifier » avec les titres, lecture
+  des seules docs publiées, recherche sur les vraies docs ;
   `src/lib/server/__tests__/doc-search.test.ts` : recherche dans le texte (accents, rang, phrase
   trouvée, en-tête YAML exclu, coupe des phrases longues) ;
   `src/lib/server/__tests__/doc-index.test.ts` : quelles docs sont publiées (`verifie:`, doc générée), titres,
-  index réel de `virtual:docs-index`.
+  garde des rubriques, ligne de résumé, section des améliorations, index réel de `virtual:docs-index` ;
+  `scripts/docs-index/__tests__/a-reverifier.test.ts` : d'où vient « À revérifier » (historique, fichier
+  de la version, indisponible) ; `scripts/__tests__/release.test.ts` : la liste dans le commit de version.
 
 - Autres tests des mesures : `src/lib/utils/__tests__/{web-vitals-mesures,web-vitals-visibilite,inp-tracker,errorMonitoring-web-vitals.svelte}.test.ts`,
   `src/lib/server/web-vitals/__tests__/{reception,releve}.test.ts`,

@@ -1,21 +1,52 @@
 import { posix } from 'node:path';
-import { DOC_IMAGES, DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
-import type { DocIndexEntry } from './doc-index.ts';
+import { DOC_A_REVERIFIER, DOC_IMAGES, DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
+import {
+	DOC_RUBRIQUES,
+	docImprovements,
+	splitFrontmatter,
+	type DocIndexEntry,
+	type DocReverifyState,
+	type DocRubriqueSlug
+} from './doc-index.ts';
 import { searchDocs, type SearchOutcome, type SearchableDoc } from './doc-search.ts';
 
 // Types
 
-/** Une doc de la navigation : chemin dans sa rubrique, titre. */
+/** Une doc de l'accueil et du menu : chemin sous `docs/`, titre, ligne de résumé. */
 export interface DocEntry {
-	path: string;
+	key: string;
 	title: string;
+	summary: string | null;
 }
 
+/** Une rubrique de l'accueil et du menu (`DOC_RUBRIQUES`), avec ses docs publiées. */
 export interface DocCategory {
+	slug: DocRubriqueSlug;
+	name: string;
+	hint: string | null;
+	icon: string;
+	docs: DocEntry[];
+}
+
+/** La liste « Ce qu'on pourrait améliorer » d'une doc (markdown, sans son titre). */
+export interface DocImprovement {
+	key: string;
+	title: string;
+	markdown: string;
+}
+
+export interface DocImprovementCategory {
+	slug: DocRubriqueSlug;
 	name: string;
 	icon: string;
-	path: string;
-	docs: DocEntry[];
+	docs: DocImprovement[];
+}
+
+/** « À revérifier » avec le titre de chaque doc. */
+export interface DocsToReverify {
+	source: DocReverifyState['source'];
+	calculeLe: string;
+	docs: { key: string; title: string; verifie: string; count: number }[];
 }
 
 /** Ce qu'une adresse de la page désigne : une doc, ou un dossier sans README. */
@@ -43,24 +74,15 @@ const VERIFIED_ON: ReadonlyMap<string, string> = new Map(
 	DOC_INDEX.flatMap((entry) => (entry.verifie ? [[entry.key, entry.verifie] as const] : []))
 );
 
-/** Rubriques : les dossiers embarqués de `docs/`, dans l'ordre de la barre de navigation. */
-const CATEGORY_CONFIG: Record<string, { name: string; icon: string; order: number }> = {
-	systeme: { name: 'Système', icon: '🏗️', order: 1 },
-	pratiques: { name: 'Pratiques', icon: '🛠️', order: 2 },
-	adr: { name: 'Décisions (ADR)', icon: '📜', order: 3 }
-};
-
 /** Docs générées depuis le code (« Générée depuis les migrations » sous le titre). */
 const GENERATED: ReadonlySet<string> = new Set(
 	DOC_INDEX.filter((entry) => entry.generated).map((entry) => entry.key)
 );
 
-const DEFAULT_CATEGORY_ORDER = 99;
-
 // Variables
 
-/** Texte de toutes les docs publiées, lu à la première recherche puis gardé en mémoire. */
-let searchableDocs: Promise<SearchableDoc[]> | null = null;
+/** Texte de toutes les docs publiées, lu à la première demande puis gardé en mémoire. */
+let publishedTexts: Promise<SearchableDoc[]> | null = null;
 
 // Functions
 
@@ -88,13 +110,62 @@ export function docIsGenerated(relativePath: string): boolean {
  * comprise. Les textes sont chargés une fois par instance du serveur.
  */
 export async function searchPublishedDocs(query: string): Promise<SearchOutcome> {
-	searchableDocs ??= Promise.all(
+	return searchDocs(await loadPublishedTexts(), query);
+}
+
+/** Le texte de toutes les docs publiées, chargé une fois par instance du serveur. */
+function loadPublishedTexts(): Promise<SearchableDoc[]> {
+	publishedTexts ??= Promise.all(
 		DOC_INDEX.map(async ({ key, title }) => ({ key, title, content: await DOC_LOADERS[key]() }))
 	).catch((cause: unknown) => {
-		searchableDocs = null;
+		publishedTexts = null;
 		throw cause;
 	});
-	return searchDocs(await searchableDocs, query);
+	return publishedTexts;
+}
+
+/** Les listes « Ce qu'on pourrait améliorer » des docs publiées, par rubrique. */
+export async function publishedImprovements(): Promise<DocImprovementCategory[]> {
+	const texts = new Map((await loadPublishedTexts()).map(({ key, content }) => [key, content]));
+	return improvementsByCategory(DOC_INDEX, texts);
+}
+
+/**
+ * Les listes « Ce qu'on pourrait améliorer » des docs de `index` dont le texte (`texts`) en a une,
+ * par rubrique puis par doc, dans l'ordre de l'accueil ; rubriques sans liste absentes.
+ */
+export function improvementsByCategory(
+	index: readonly DocIndexEntry[],
+	texts: ReadonlyMap<string, string>
+): DocImprovementCategory[] {
+	return docCategories(index).flatMap(({ slug, name, icon, docs }) => {
+		const improvements = docs.flatMap(({ key, title }) => {
+			const text = texts.get(key);
+			const markdown = text === undefined ? null : docImprovements(splitFrontmatter(text).body);
+			return markdown === null ? [] : [{ key, title, markdown }];
+		});
+		return improvements.length === 0 ? [] : [{ slug, name, icon, docs: improvements }];
+	});
+}
+
+/**
+ * « À revérifier » (`DOC_A_REVERIFIER`) avec le titre de chaque doc ; une doc qui n'est plus
+ * publiée est écartée. `null` : indisponible.
+ */
+export function docsToReverify(
+	state: DocReverifyState | null = DOC_A_REVERIFIER,
+	index: readonly DocIndexEntry[] = DOC_INDEX
+): DocsToReverify | null {
+	if (state === null) return null;
+	const titles = new Map(index.map(({ key, title }) => [key, title]));
+	return {
+		source: state.source,
+		calculeLe: state.calculeLe,
+		docs: state.docs.flatMap(({ doc, verifie, count }) => {
+			const title = titles.get(doc);
+			return title === undefined ? [] : [{ key: doc, title, verifie, count }];
+		})
+	};
 }
 
 /**
@@ -115,52 +186,18 @@ export function resolveDocPath(path: string, keys: readonly string[]): ResolvedD
 	return files.length > 0 ? { kind: 'dossier', dir: clean, files } : null;
 }
 
-/** Nom affiché d'une rubrique, d'après son dossier. */
-export function docCategoryName(dirName: string): string {
-	return CATEGORY_CONFIG[dirName]?.name ?? dirName.charAt(0).toUpperCase() + dirName.slice(1);
-}
-
-/** Rubriques connues d'abord, dans leur ordre ; les autres ensuite, par nom. */
-export function orderDocCategories(categories: DocCategory[]): DocCategory[] {
-	const order = (c: DocCategory) => CATEGORY_CONFIG[c.path]?.order ?? DEFAULT_CATEGORY_ORDER;
-	return [...categories].sort((a, b) => order(a) - order(b) || a.path.localeCompare(b.path));
-}
-
 /**
- * Les docs publiées `index`, rangées par rubrique (premier dossier de `docs/`). La carte,
- * à la racine, n'est dans aucune rubrique : elle est l'accueil de la page.
+ * Les docs publiées `index`, rangées par rubrique (`rubrique:` de leur en-tête), dans l'ordre de
+ * `DOC_RUBRIQUES` ; une rubrique sans doc est absente. La carte n'est dans aucune : elle est
+ * jointe par un lien de l'accueil. Dans une rubrique, les docs suivent leur chemin : celles d'un
+ * même dossier restent ensemble, son README en tête (`R` majuscule avant les minuscules).
  */
 export function docCategories(index: readonly DocIndexEntry[] = DOC_INDEX): DocCategory[] {
-	const byCategory = new Map<string, DocEntry[]>();
-	for (const { key, title } of index) {
-		const [categoryName, ...rest] = key.split('/');
-		if (rest.length === 0) continue;
-		const docs = byCategory.get(categoryName) ?? [];
-		docs.push({ path: rest.join('/'), title });
-		byCategory.set(categoryName, docs);
-	}
-
-	const categories = [...byCategory].map(([categoryName, docs]) => ({
-		name: docCategoryName(categoryName),
-		icon: CATEGORY_CONFIG[categoryName]?.icon ?? '📄',
-		path: categoryName,
-		docs: sortDocs(docs)
-	}));
-	return orderDocCategories(categories);
-}
-
-/** README d'abord, puis les moins profonds, puis par titre. */
-function sortDocs(docs: DocEntry[]): DocEntry[] {
-	return docs.sort((a, b) => {
-		const aIsReadme = a.path.endsWith('README.md');
-		const bIsReadme = b.path.endsWith('README.md');
-		if (aIsReadme && !bIsReadme) return -1;
-		if (!aIsReadme && bIsReadme) return 1;
-
-		const aDepth = (a.path.match(/\//g) || []).length;
-		const bDepth = (b.path.match(/\//g) || []).length;
-		if (aDepth !== bDepth) return aDepth - bDepth;
-
-		return a.title.localeCompare(b.title);
+	return DOC_RUBRIQUES.flatMap(({ slug, name, hint, icon }) => {
+		const docs = index
+			.filter((entry) => entry.rubrique === slug)
+			.map(({ key, title, summary }) => ({ key, title, summary }))
+			.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+		return docs.length === 0 ? [] : [{ slug, name, hint, icon, docs }];
 	});
 }

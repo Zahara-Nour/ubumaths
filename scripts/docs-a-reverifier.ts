@@ -176,6 +176,17 @@ export function parseArgs(args: string[]): { max: number; json: boolean } | null
 	return { max, json };
 }
 
+/**
+ * Les docs à revérifier du dépôt `root`, d'après son historique git (complet : sur un clone
+ * superficiel, la liste serait fausse ; cf. `scripts/docs-index/a-reverifier.ts`).
+ */
+export function computeDocsToReverify(root: string): DocToReverify[] {
+	const docs = loadDocs(root);
+	const oldest = docs.map((d) => d.verifie).sort()[0];
+	const commits = oldest === undefined ? [] : readCommits(root, oldest);
+	return docsToReverify(docs, commits);
+}
+
 function main(): void {
 	const root = resolve(import.meta.dirname, '..');
 	const options = parseArgs(process.argv.slice(2));
@@ -184,9 +195,7 @@ function main(): void {
 		process.exit(1);
 	}
 	const docs = loadDocs(root);
-	const oldest = docs.map((d) => d.verifie).sort()[0];
-	const commits = oldest === undefined ? [] : readCommits(root, oldest);
-	const list = docsToReverify(docs, commits);
+	const list = computeDocsToReverify(root);
 
 	const top = list.slice(0, options.max).map(summarize);
 	if (options.json) {
