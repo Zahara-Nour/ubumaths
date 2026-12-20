@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après #4355 (lot 6, gidouilles, mergé)._
+_Mis à jour le 2026-12-20, après la migration du lot 6 en prod._
 
-- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` (additive) **pas encore en prod** : seule en attente, la prod a des migrations plus récentes → `supabase db push --include-all` (simulation faite). Le code attend le prochain `deploy:prod`.
-- **Prochaine action** : David lance la migration (`! cd ~/Coding/js/ubumaths && pnpm exec supabase db push --include-all`), puis vérifier en prod (MCP lecture : contrainte `daily_game_rewards_game_type_check`) et mettre ce bloc à jour.
-- **En attente de David** : la migration ci-dessus ; lot suivant (D6 : courbes, polyèdres…) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
+- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`.
+- **Prochaine action** : aucune en cours ; attendre le choix de David (lot suivant ou autre).
+- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; lot suivant (D6 : courbes, polyèdres…) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
