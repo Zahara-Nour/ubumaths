@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L210, V316 et L209 (option B) corrigés, tests rouges puis verts, doc à jour, commités sur la branche. Revues `code-reviewer` + `security-auditor` lancées le 2026-12-20.
-- **Prochaine action** : traiter les findings des revues, pousser, ouvrir la PR, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md` : L209 reste ouvert dans « Suspendus » pour la partie « vraiment secret »).
+- **État** : L210, V316, L209 (B) corrigés et commités ; revue de code faite (suites traitées) ; audit de sécurité : deux tours de « à corriger » sur L209 traités (comparaison passée en JS), 3e vérification en cours.
+- **Prochaine action** : verdict de l'audit, puis pousser, ouvrir la PR, `pnpm pr:merger`, puis clore le lot (registre ; `ecarts-lots.md` : la partie « vraiment secret » de L209 dans « Suspendus »).
 - **En attente de David** : rien.
-- **Pièges** : `docs:check-a-jour` exige `Doc-inchangée:` pour `components.md` (fait dans le commit de doc).
+- **Pièges** : `docs:check-a-jour` exige `Doc-inchangée:` pour `components.md` (fait). Hors lot inscrits : L230 (fuite `reference_solution`), L231 (portée du comparateur personnalisé).
 - **Worktree** : `../ubumaths-wt-ecarts-python-2`, branche `fix/ecarts-python-2`.
 
 ## Écarts
@@ -52,3 +52,12 @@ et compare dans un second ; rien n'est plus injecté dans le namespace de l'él�
 Test réel Pyodide « L209 » (`exercise-validation-real.svelte.test.ts`) : rouge
 (1764 ressortait par l'erreur du test visible), puis vert. La partie « tests
 vraiment secrets » reste ouverte, à ranger dans « Suspendus » à la clôture.
+
+Audit de sécurité (2026-12-20), deux tours : (1) un objet renvoyé dont `__eq__`
+espionne, et la portée de comparaison gardée par le ramasse-miettes coupé
+(`gc.disable()` + `gc.get_objects()`), faisaient encore ressortir la valeur
+attendue → résultat sorti de la portée d'appel en JSON, portées vidées ;
+(2) l'élève pouvait remplacer d'avance `json.loads` ou `builtins.isinstance`,
+partagés avec la comparaison → comparaison en JS (`unit-test-compare.ts`), la
+valeur attendue n'entre plus jamais dans Python. Chaque voie a son test réel,
+rouge avant, vert après.
