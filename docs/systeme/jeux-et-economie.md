@@ -531,7 +531,7 @@ _Vérifié le 2026-12-19._
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
      solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures
      (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
-     (`POST /api/games/polonais-masque/solo/win`, 20 par minute) ; seul le plafond borne la triche.
+     (`POST /api/games/polonais-masque/solo/win`, 5 par minute) ; seul le plafond borne la triche.
      Duel : versé par `playMove` au coup qui finit la partie, au gagnant, seulement pour une carte
      trouvée ou une devinette fausse de l'autre (ni abandon ni délai dépassé : un camarade
      offrirait la gidouille) ; le gagnant relit son résultat dans `daily_game_rewards`

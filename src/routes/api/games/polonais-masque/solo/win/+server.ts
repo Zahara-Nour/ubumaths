@@ -10,7 +10,7 @@
  *
  * RÉPONSE : `{ reward: 'versee' | 'deja_gagnee' | 'sans_ecole' | 'echec' }`.
  *
- * ERREURS : 400 (corps invalide), 401, 403, 429 (plus de 20 victoires par minute).
+ * ERREURS : 400 (corps invalide), 401, 403, 429 (plus de 5 victoires par minute).
  */
 
 import { error, json } from '@sveltejs/kit';
@@ -27,9 +27,9 @@ import { validateJsonResponse } from '#lib/server/validation/response-utils.ts';
 export const POST: RequestHandler = async ({ request, locals }) => {
 	const { user, profile } = await requireRole(locals, 'student');
 	requireConsent(profile, 'play_games');
-	// Une partie dure au moins quelques coups : 20 par minute borne les rejeux d'un même corps
-	// (chacun écrit une ligne de daily_game_rewards)
-	await rateLimit(`cache-cache-solo:${user.id}`, 20, 60_000);
+	// Une partie dure au moins quelques coups : 5 par minute laisse jouer et borne les rejeux
+	// d'un même corps (chacun écrit une ligne de daily_game_rewards ; revue du lot 6)
+	await rateLimit(`cache-cache-solo:${user.id}`, 5, 60_000);
 
 	let body: unknown;
 	try {

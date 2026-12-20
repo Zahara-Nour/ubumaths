@@ -806,6 +806,9 @@ async function creditDuelWinner(actors: DuelActors, loaded: Loaded): Promise<voi
 	if (!reason.success || !duelEndRewards(reason.data)) return;
 	const winner = loaded.players.find((p) => p.player === duel.winner);
 	if (!winner) return;
+	// Sur une devinette fausse, le gagnant n'est pas celui qui joue : son consentement n'a pas
+	// été relu par `playMove` (audit du lot 6)
+	if (!hasValidConsent(await readProfile({ ...actors, userId: winner.studentId }))) return;
 	await creditCacheCacheWin({
 		service: actors.service,
 		studentId: winner.studentId,

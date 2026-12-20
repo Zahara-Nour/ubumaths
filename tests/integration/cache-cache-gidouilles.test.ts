@@ -202,6 +202,26 @@ describe('Cache-cache — les gidouilles', () => {
 			expect(vueTom.end?.reward).toBe('versee');
 		});
 
+		it('gagnant dont le consentement a été retiré en cours de partie : rien (audit)', async () => {
+			const lea = await eleve('Léa');
+			const tom = await eleve('Tom');
+			const duelId = await duelEnCours(lea, tom);
+			const retrait = await service
+				.from('profiles')
+				.update({
+					consent_required: true,
+					consent_granted_at: null,
+					consent_grace_period_ends: new Date(Date.now() - 86_400_000).toISOString()
+				})
+				.eq('id', tom);
+			expect(retrait.error).toBeNull();
+
+			// Léa se trompe : Tom gagne, mais ne peut plus gagner de gidouilles
+			const fin = await devine(lea, duelId, false);
+			expect(fin.end).toMatchObject({ winner: 1, reason: 'wrong_guess' });
+			expect(await gainsDe(tom)).toMatchObject({ gidouilles: 0, lignes: [] });
+		});
+
 		it('abandon : rien pour personne (D41)', async () => {
 			const lea = await eleve('Léa');
 			const tom = await eleve('Tom');

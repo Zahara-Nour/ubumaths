@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après #4350 (lot 5c, duel des figures, mergé et migré)._
+_Mis à jour le 2026-12-20, lot 6 (gidouilles) en PR._
 
-- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (#4350). Migration `20261220075041_polonais_duel_pack_figures.sql` appliquée en prod le 2026-12-20 (partie avec le `db:migrate` de la session cinquieme, lancé par David) ; le code qui écrit `figures` attend le prochain `deploy:prod`.
-- **Prochaine action** : demander à David le lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées).
-- **En attente de David** : lot suivant ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
+- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), PR ouverte sur `feat/cache-cache-gidouilles`, migration `20261220112436_cache_cache_gidouilles.sql` (additive) à pousser par `db:migrate` au merge.
+- **Prochaine action** : merger la PR (CI verte), `db:migrate` depuis `main`, mettre ce bloc à jour.
+- **En attente de David** : lot suivant (D6 : courbes, polyèdres…) ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écarts : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
-  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
+  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4350).
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce`, `feat/cache-cache-gidouilles`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -442,3 +442,11 @@ Réponse de David (2026-12-20) : « je valide » les cinq recos.
 - **D42 — Valeur** : Galopin 1, Czar 3, duel 4 ; +1 fractions ou figures (au plus 5).
 - **D43 — Fin de partie** : « +1 gidouille », « Gidouille du jour déjà gagnée », ou « Connecte-toi pour gagner des gidouilles ».
 - **D44 — Accès** : rien de neuf à lire ; aucune table neuve.
+
+## Lot 6 — les gidouilles (2026-12-20)
+
+- **Base** : `20261220112436_cache_cache_gidouilles.sql`, copie des trois fonctions de `20261219210445` avec `cache_cache` en plus (liste blanche de `credit_daily_game_reward`, contraintes de `daily_game_rewards` / `weekly_best_rewards`, libellés du journal et du bonus de la semaine). Rien de neuf à lire (D44).
+- **Code** : valeur `soloRewardValue` / `duelRewardValue`, `duelEndRewards`, `rewardText` (`src/lib/games/polonais-masque/reward.ts`) ; versement `creditCacheCacheWin`, relecture `duelRewardOf` (`src/lib/server/polonais-masque/reward.ts`) ; route `POST /api/games/polonais-masque/solo/win` (élève, consentement, Zod `{ pack, level }`, 5 par minute) ; duel : `creditDuelWinner` dans `playMove`, au seul coup qui finit la partie, gagnant relu avec son consentement ; `DuelEnd.reward` pour le gagnant. Écran : `PolonaisMasque` reçoit `player`, envoie la victoire au moment où elle arrive (jamais à la relecture d'une sauvegarde), « Réessayer » en cas de panne ; `DuelBoard` dit la gidouille.
+- **Tests** : intégration 8 (rouges sans la migration : 5 sur 7 avant l'ajout du test de consentement), duel 41, Comptes ; logique et Zod 142, composants 59.
+- **Revues** : `code-reviewer` et `security-auditor`, rien de bloquant. Repris : débit du solo de 20 à 5 par minute (une ligne de `daily_game_rewards` par envoi) ; consentement du gagnant relu en duel (devinette fausse : le gagnant n'est pas celui qui joue). Assumé : une partie rechargée pendant l'envoi ne renvoie rien (la gidouille peut se perdre une fois) ; « Réessayer » après une réponse perdue peut dire « déjà gagnée » alors qu'elle vient d'être versée.
+- **Vu à l'écran** (Chromium, `localhost:5177`, base locale) : eleve01 gagne contre le Czar → « +1 gidouille : ta première victoire du jour à Cache-cache. » ; un visiteur → « Connecte-toi pour gagner des gidouilles. » ; console sans erreur. Duel : composant testé, pas de partie entière jouée à l'écran.
