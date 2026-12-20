@@ -530,10 +530,20 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 		await board(figures());
 		const strip = page.getByText('Ta carte cachée :');
 		await expect.element(strip).toHaveTextContent(/Figure\s*C/);
-		await expect
-			.element(strip)
-			.not.toHaveTextContent(figureLabel(MINE).replace(/^(le |la |l’)/, ''));
 		expect(strip.element().querySelector('svg')).not.toBeNull();
+	});
+
+	/** Aucun nom de figure de la grille (« le carré »…) dans la page, tant que la partie dure */
+	function expectNoFigureName() {
+		const text = document.body.textContent ?? '';
+		for (const card of FIGURES) expect(text, figureLabel(card)).not.toContain(figureLabel(card));
+	}
+
+	it('pendant la partie, aucun nom de figure dans la page (D34)', async () => {
+		server();
+		await board(figures());
+		await expect.element(page.getByRole('button', { name: 'Demander' })).toBeVisible();
+		expectNoFigureName();
 	});
 
 	it('« Est-ce … ? » propose les figures par leur lettre, jamais par leur nom', async () => {
@@ -575,6 +585,7 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 		const question = document.querySelector('p.text-lg')?.textContent ?? '';
 		expect(question).toMatch(/\(ta\s+figure\s*:\s*Figure\s*C\s*\)/);
 		expect(document.querySelector('p.text-lg svg')).not.toBeNull();
+		expectNoFigureName();
 	});
 
 	it('en attendant : « tu peux passer des figures à la trappe »', async () => {
@@ -601,5 +612,26 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 				)
 			)
 			.toBeVisible();
+	});
+
+	it('le bilan de fin montre une trappe fautive par sa lettre et son dessin', async () => {
+		server();
+		await board(
+			figures({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: {
+					winner: 1,
+					reason: 'found',
+					opponentSecret: FIGURES[1],
+					wrongTraps: [{ card: FIGURES[1], exchanges: [] }]
+				}
+			})
+		);
+		await expect.element(page.getByText(/Une figure est passée/)).toBeVisible();
+		const item = document.querySelector('li.border-destructive\\/40');
+		expect(item?.textContent ?? '').toMatch(/Figure\s*B/);
+		expect(item?.querySelector('svg')).not.toBeNull();
 	});
 });

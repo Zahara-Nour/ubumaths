@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après #4344 (renommage en Cache-cache mergé)._
+_Mis à jour le 2026-12-20, lot 5c (duel des figures) en PR._
 
-- **État** : le jeu s'appelle **Cache-cache** (D36 à D39, #4344) ; packs entiers, fractions (solo + duel) et figures (solo seulement, #4334).
-- **Prochaine action** : lot 5c, le duel des figures. Migration additive : `figures` dans `polonais_duels_pack_check` ; `figures` dans `DUEL_PACK_IDS` et `DB_PACKS` ; `DuelBoard` et `duel-display.ts` : `cardLabel` → `cardName` / `cardReveal` (lettre, D34) et « nombre(s) » en dur → `PACK_WORDS`. Tests d'intégration, `code-reviewer` + `security-auditor`.
-- **En attente de David** : « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
+- **État** : **Cache-cache** (D36 à D39) ; les trois packs (entiers, fractions, figures) se jouent en solo ET en duel (lot 5c, `feat/qui-est-ce-duel-figures`).
+- **Prochaine action** : si la PR du lot 5c n'est pas mergée, la merger puis `pnpm db:migrate` depuis `main` (migration `20261220075041_polonais_duel_pack_figures.sql`, additive, conditions remplies). Ensuite, demander à David le lot suivant (D6 : courbes, polyèdres… ; D7 : gidouilles plafonnées).
+- **En attente de David** : le lot suivant ; « Partager » sur vrai téléphone (`verifications-manuelles.md`). Écarts au registre : V332, T51.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ;
-  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ;
+  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4344).
+- **Worktree / branche** : `ubumaths-wt-qui-est-ce-duel-figures`, `feat/qui-est-ce-duel-figures` (retirés au merge).
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -415,3 +415,12 @@ Question posée :
 - Textes : solo, duel (`DuelBoard`, `duel-display.ts`), bilan, grille de fin (« la carte cachée »), catalogue des jeux, titres et descriptions pour les moteurs de recherche, plan du site, `CONTEXT.md`, docs système.
 - **Revue** (`code-reviewer`, Sonnet) : aucun bloquant ; trois liens de la page du duel pointaient encore vers l'ancienne adresse (corrigés), la redirection garde les paramètres de l'adresse. **Pour le lot 5c** : `DuelBoard` et `duel-display.ts` écrivent « nombre(s) » en dur (« Passe à la trappe les nombres… », « Choisis le nombre à deviner », « Ce n'était pas le bon nombre ») : juste pour les entiers et les fractions, faux pour les figures → `PACK_WORDS`.
 - Vu à l'écran (iPhone, Chromium) : l'ancienne adresse arrive sur `/games/cache-cache` ; en-tête, tour de jeu (« Deviner »), catalogue ; console sans erreur.
+
+## Lot 5c — le duel des figures (2026-12-20)
+
+- **Migration** `20261220075041_polonais_duel_pack_figures.sql` : la contrainte `polonais_duels_pack_check` accepte aussi `figures`. Ni table, ni policy, ni fonction : aucun accès nouveau (D29).
+- **Code** : `figures` dans `DUEL_PACK_IDS` (= tous les packs) et `DB_PACKS` ; la phrase « … ne se jouent pas encore contre un camarade » est retirée (inaccessible). `DuelBoard` : « Est-ce la figure K ? » (`cardName`), carte cachée et « (ta figure : K) » dessinées en petit avec leur lettre, « nombre(s) » en dur → `PACK_WORDS` ; `EndReport` reçoit la grille. `duel-display.ts` : fin par `cardReveal` (« la figure K (le carré) »), « Ce n'était pas la bonne figure ».
+- **Assumé (D34)** : la correction de MA réponse fausse nomme ma propre figure (« ce carré a 4 côtés »), comme en solo ; elle ne dit rien de la carte de l'autre. Test dans `duel-display.test.ts`.
+- **Tests** : intégration 66 verts, les 4 de figures rouges sans la migration (contrainte) ; logique et Zod 135, composants 51 verts ; test « aucun nom de figure dans la page pendant la partie » ; le test du bilan est rouge sans `grid` sur `EndReport` (mutation).
+- **Revues** : `security-auditor` et `code-reviewer`, rien de bloquant. Repris : tests du bilan de fin et de l'absence de nom, décision D34 écrite ci-dessus.
+- **Vu à l'écran** (Chromium, `localhost:5179`) : duel de figures entier, eleve01 sur iPhone, eleve02 sur ordinateur : choix du pack, attente, invitation, question, réponse (« ta figure : R » dessinée), réponse fausse corrigée, trappe, abandon, fin nommée des deux côtés ; console sans erreur.

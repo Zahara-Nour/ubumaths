@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
-import { figureLabel } from './figures.ts';
+import { figureLabel, figureQuestionFact } from './figures.ts';
+import { answerQuestion } from './questions.ts';
 import { fractionCard } from './fractions.ts';
 import { drawGrid } from './grid.ts';
 import {
@@ -300,5 +301,23 @@ describe('pack des figures (lot 5c)', () => {
 			})
 		).text;
 		expect(text).toBe('Ce n’était pas le bon nombre : la carte cachée de Tom était 12.');
+	});
+
+	it('ma réponse fausse est corrigée par le fait sur MA figure, nommée (D34 : les corrections nomment)', () => {
+		const question = { kind: 'fig_sides', sides: 3 } as const;
+		const truth = answerQuestion(grid[0], question);
+		const text = answerCorrection(
+			view({
+				pack: 'figures',
+				grid,
+				mySecret: grid[0],
+				turn: 1,
+				phase: 'trapping',
+				exchanges: [{ asker: 1, question, given: !truth, truth }]
+			})
+		);
+		expect(text).toBe(
+			`Tu as répondu ${truth ? 'non' : 'oui'}, mais ${figureQuestionFact(grid[0], question)}. Tom rejoue.`
+		);
 	});
 });

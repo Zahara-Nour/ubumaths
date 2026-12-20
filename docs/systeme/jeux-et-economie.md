@@ -94,8 +94,9 @@ partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. 
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
 lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
-fractions » sur l'invitation), sauf les figures (pas encore de duel) ; un élève qui a déjà une invitation ouverte la retrouve, avec son
-pack. Le camarade l'ouvre et accepte, et la partie se joue en
+fractions » sur l'invitation), figures comprises : en duel aussi, une figure se désigne par sa
+lettre et n'est nommée qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
+avec son pack. Le camarade l'ouvre et accepte, et la partie se joue en
 direct, chacun sur son écran. Chaque élève voit sa carte cachée, sa trappe, les questions et les
 réponses, jamais celle de l'autre avant la fin. Un joueur qui ne joue pas pendant
 5 minutes perd ; la dernière minute est décomptée chez les deux. « Tes défis en cours » (3 parties
@@ -373,7 +374,8 @@ le code, la base et l'API gardent `polonais` ; seules les pages ont changé d'ad
 l'ordinateur, sans compte ni table. Duel par lien entre élèves d'une même école (lots 3b et 3c).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
-  et `DUEL_PACK_IDS`, les packs du duel, sans les figures ; `packs.ts` : titre, `PACK_WORDS` pour
+  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 5c (un pack neuf en duel = sa valeur
+  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `PACK_WORDS` pour
   accorder « nombre » / « figure », `cardName` « la figure K » pendant la partie, `cardReveal` avec
   le nom en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` : catalogue et
   questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les sommets ;
