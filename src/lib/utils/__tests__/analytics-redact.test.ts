@@ -62,6 +62,8 @@ describe('redactSecretUrl', () => {
 			'https://chiph.re/cahier/[token]'
 		);
 		expect(redactSecretUrl(`/cahier/${jeton}/fiche/7#haut`)).toBe('/cahier/[token]/fiche/7#haut');
+		// Suivi d'un tiret : masqué quand même (on se trompe du côté sûr).
+		expect(redactSecretUrl(`/cours/${jeton}-x`)).not.toContain(jeton);
 	});
 
 	it('laisse lisibles les pages de cours du tableau de bord', () => {

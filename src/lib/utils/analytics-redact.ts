@@ -34,7 +34,7 @@ const CONSENT_PATH =
  * caractères. Un identifiant UUID (`/dashboard/student/cours/<uuid>`) a des
  * tirets : il n'atteint jamais 16 caractères d'affilée et reste lisible.
  */
-const SHARE_PATH = /\/(cours|cahier)\/[A-Za-z0-9]{16,}(?![A-Za-z0-9_-])/g;
+const SHARE_PATH = /\/(cours|cahier)\/[A-Za-z0-9]{16,}/g;
 
 // Functions
 
