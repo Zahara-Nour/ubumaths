@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["6"],
 	"niveauxPreparation": ["6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "d1441a5f-4d5f-4f10-8647-a6ce5262eefd",
 			"title": "5e · Reconnaître une situation de proportionnalité · Cours",
 			"series_type": "course",
 			"notion": "caractérisation",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "42369e75-b68d-48b4-8534-97f4bbba8c01",
 			"title": "5e · Reconnaître une situation de proportionnalité · Méthodes",
 			"series_type": "methods",
 			"notion": "caractérisation",
@@ -67,6 +70,7 @@
 			]
 		},
 		{
+			"id": "abd351a1-cd05-41bc-8e34-87c8209a924e",
 			"title": "5e · Reconnaître une situation de proportionnalité · Applications",
 			"series_type": "applications",
 			"notion": "caractérisation",
@@ -102,6 +106,7 @@
 			]
 		},
 		{
+			"id": "2d7258d3-c9c2-429d-be94-800333bf8898",
 			"title": "5e · Proportionnalité et graphique · Cours",
 			"series_type": "course",
 			"notion": "Situations de proportionnalité",
@@ -125,6 +130,7 @@
 			]
 		},
 		{
+			"id": "941414f4-520d-41f5-b6b3-3eec74219b0a",
 			"title": "5e · Proportionnalité et graphique · Méthodes",
 			"series_type": "methods",
 			"notion": "Situations de proportionnalité",
@@ -142,6 +148,7 @@
 			]
 		},
 		{
+			"id": "8d426cc3-b022-48b3-86e8-b2f138bf10a0",
 			"title": "5e · Proportionnalité et graphique · Applications",
 			"series_type": "applications",
 			"notion": "Situations de proportionnalité",
@@ -184,6 +191,7 @@
 			]
 		},
 		{
+			"id": "0312b697-e32c-4c9f-a622-7515447deee2",
 			"title": "5e · Le coefficient de proportionnalité · Cours",
 			"series_type": "course",
 			"notion": "coefficient de proportionnalité",
@@ -214,6 +222,7 @@
 			]
 		},
 		{
+			"id": "c37b8dd0-043b-4229-b805-f437386b770f",
 			"title": "5e · Le coefficient de proportionnalité · Méthodes",
 			"series_type": "methods",
 			"notion": "coefficient de proportionnalité",
@@ -244,6 +253,7 @@
 			]
 		},
 		{
+			"id": "762d4321-dccc-4e93-aa97-cd7aa5e74327",
 			"title": "5e · Le coefficient de proportionnalité · Applications",
 			"series_type": "applications",
 			"notion": "coefficient de proportionnalité",
@@ -293,6 +303,7 @@
 			]
 		},
 		{
+			"id": "0cd0bea5-a5cb-4091-a7cc-d98acf6d6f05",
 			"title": "5e · Le coefficient de proportionnalité · Problèmes",
 			"series_type": "problems",
 			"notion": "coefficient de proportionnalité",
@@ -316,6 +327,7 @@
 			]
 		},
 		{
+			"id": "7290211e-5113-46bf-ac63-127d63c85908",
 			"title": "5e · Reconnaître et utiliser la proportionnalité · Bilan",
 			"series_type": "review",
 			"notion": "Situations de proportionnalité",
@@ -425,6 +437,7 @@
 			]
 		},
 		{
+			"id": "9ec00785-d1ba-4f20-a6a9-57baeb9a16fc",
 			"title": "5e · Exprimer une proportion en pourcentage · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -455,6 +468,7 @@
 			]
 		},
 		{
+			"id": "7bedd8c0-9120-4f42-8c95-88b42fb12efc",
 			"title": "5e · Exprimer une proportion en pourcentage · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -484,6 +498,7 @@
 			]
 		},
 		{
+			"id": "ad264a6f-f881-4c26-bcfe-4a93824932b5",
 			"title": "5e · Exprimer une proportion en pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -521,6 +536,7 @@
 			]
 		},
 		{
+			"id": "b777a1ff-7ccf-469c-8e57-cc7c49d2f3c0",
 			"title": "5e · Exprimer une proportion en pourcentage · Problèmes",
 			"series_type": "problems",
 			"notion": "calculs de pourcentages",
@@ -544,6 +560,7 @@
 			]
 		},
 		{
+			"id": "1209f27f-b206-4271-a874-f0d5d9ba2980",
 			"title": "5e · Appliquer un pourcentage · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -574,6 +591,7 @@
 			]
 		},
 		{
+			"id": "5ae2c1f0-2d82-4d75-aa87-49d5dd75cc18",
 			"title": "5e · Appliquer un pourcentage · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -604,6 +622,7 @@
 			]
 		},
 		{
+			"id": "80a4dae3-6f0b-4938-a3e2-836dd955e7b9",
 			"title": "5e · Appliquer un pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -634,6 +653,7 @@
 			]
 		},
 		{
+			"id": "f19d9592-c1e8-48e2-b295-3469c90dab35",
 			"title": "5e · Appliquer un pourcentage · Problèmes",
 			"series_type": "problems",
 			"notion": "calculs de pourcentages",
@@ -664,6 +684,7 @@
 			]
 		},
 		{
+			"id": "e08ae979-03ab-4ce0-a758-283d26de9eca",
 			"title": "5e · Proportions et pourcentages · Bilan",
 			"series_type": "review",
 			"notion": "calculs de pourcentages",
@@ -769,6 +790,7 @@
 			]
 		},
 		{
+			"id": "c98c43b6-f047-4fd7-a1c3-a7bc78bd2174",
 			"title": "5e · Préparation · Proportionnalité et pourcentages en 6e",
 			"section": "Préparation",
 			"items": [
