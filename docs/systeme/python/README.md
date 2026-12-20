@@ -96,10 +96,10 @@ est juste.
 ### Ce qu'on pourrait améliorer
 
 - **Les tests cachés d'un exercice ne sont pas secrets** : un élève curieux peut les lire en
-  interrogeant le site directement (registre des écarts, bug latent).
+  interrogeant le site directement (registre des écarts, L209 ; Python côté serveur jugé trop coûteux
+  le 2026-08-27).
 - **Une limite de tentatives** fixée par le prof peut être contournée quand l'exercice est fait
   hors d'une distribution (aucune limite utilisée en prod au 2026-12-09).
-- **Un notebook qu'on vient d'ouvrir** se dit « Non enregistré » sans aucun changement.
 - **Le mode Debug** n'est pas lisible au clavier ni par un lecteur d'écran.
 - **Les modèles de notebook** : aucun modèle fourni par Chiphre, pas d'aperçu, pas de recherche ;
   **le PDF** : pas d'export par élève ni de la classe entière.
@@ -247,7 +247,7 @@ Interface Jupyter/Colab-like avec cellules code+markdown+checkpoint, exécution 
 | Statuts                        | `In [ ]`, `In [*]`, `In [N]` style Jupyter                                                                              |
 | Outputs                        | stream / error+traceback / display_data / execute_result + PNG matplotlib                                               |
 | Reset kernel                   | Vide le namespace Python (bouton « Réinitialiser », sans confirmation)                                                  |
-| Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s)                                                        |
+| Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s) ; rien à l'ouverture (V316)                            |
 | Partage                        | `ShareNotebookDialog` enseignant→classes, toggle readonly                                                               |
 | Mode readonly                  | Seul l'auteur édite ; tout lecteur non auteur est en lecture seule (cellules, « Tout exécuter », « Vérifier » inactifs) |
 | Copie de l'élève               | Carnet assigné non verrouillé : l'élève est redirigé vers SA copie (créée à la 1re ouverture, retrouvée ensuite ; V265) |
@@ -550,7 +550,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 ### Tests cachés
 
-Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et, en cas de plantage, un message neutre « Erreur pendant un test caché. » (`redactIfHidden`, `validation-core/runners.ts`) : le message d'origine pouvait porter ce que le code de l'élève y mettait, la valeur attendue comprise (L173). Limite connue : la config de validation, tests cachés compris, part dans la page de l'élève (seul `solution_code` est retiré par `GET /api/python-exercises/[id]`) ; des tests vraiment secrets demandent une correction côté serveur. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
+Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et, en cas de plantage, un message neutre « Erreur pendant un test caché. » (`redactIfHidden`, `validation-core/runners.ts`) : le message d'origine pouvait porter ce que le code de l'élève y mettait, la valeur attendue comprise (L173). Limite connue : la config de validation, tests cachés compris, part dans la page de l'élève (seul `solution_code` est retiré par `GET /api/python-exercises/[id]`) ; des tests vraiment secrets demandent une correction côté serveur. Pour `unit_test`, la valeur attendue n'entre jamais dans l'espace de noms de l'élève : l'appel se fait dans un dictionnaire jetable, la comparaison dans un second (L209) ; une fonction qui garde en globale ce qu'elle voit pendant un test caché n'a rien à ressortir au test visible suivant. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
 
 ### Soumissions
 
