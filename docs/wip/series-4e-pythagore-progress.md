@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : rangement appliqué en prod, relecture demandée._
+_Mis à jour le 2026-12-20 : relecture validée, simulation de publication verte, `--publier` demandé à David._
 
-- **État** : 13 brouillons rangés en prod avec leur point (vérifié), 4 publiés complétés · **Prochaine action** : à la
-  validation de la relecture, simulation `publier-lot.ts --dir scripts/questions/4e-series-pythagore`, puis
-  `--publier` par David ; fichier des séries dans un worktree neuf `series-4e-pythagore-fichier`, essai local,
-  `creer-series-chapitre --publier` par David · **En attente de David** : relecture des 13 brouillons
-  (`/dev/modeles?noeud=4&statut=draft`) · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
+- **État** : relecture des 13 brouillons validée ; simulation `publier-lot.ts` : 13 passent le contrôle ·
+  **Prochaine action** : après le `--publier` de David, relire le statut (13 publiés), puis fichier des séries dans
+  un worktree neuf `series-4e-pythagore-fichier`, essai local, `creer-series-chapitre --publier` par David ·
+  **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/4e-series-pythagore
+--publier` · **Pièges** : aucun en cours · **Worktree / branche** : aucun.
 
 ---
 
@@ -155,3 +155,5 @@ qui la remplace par une autre vraie erreur.
   mergée. `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
 - 2026-12-20 : `db:migrate` de David : « up to date », la migration avait été poussée par le `db:migrate` d'une autre
   session ; lue dans `schema_migrations`, 13 brouillons rangés avec leur point (vérifié). Relecture demandée.
+- 2026-12-20 : relecture validée par David (« je valide la relecture »). Simulation `publier-lot.ts` en prod :
+  13 brouillons passent le contrôle. `--publier` demandé à David.
