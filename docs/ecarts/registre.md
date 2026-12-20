@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V338 · L229 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V338 · L231 · M80 · C71 · D62 · T51 · E119
 
 ## Écarts
 
@@ -757,3 +757,5 @@ Derniers numéros : V338 · L229 · M80 · C71 · D62 · T51 · E119
 - V338 · bug visible · modèles de questions · Le modèle publié 95bea43b « Côtés opposés et diagonales d'un parallélogramme », variation 1, peut afficher AD = 0 cm (a = 3, w = 3 : b = a − w, aucune condition) ; il faudrait la condition b ≥ 1. Relevé par le chantier series-5e-parallelogrammes, 2026-12-20 · preuve : à la main · à faire
 - D62 · décision produit · arbre des notions · Les tags des modèles de questions (question_template_points) et des exercices (exercise_curriculum_points) s'écrivent par tout prof (is_teacher_or_admin), pas par l'admin seul ni par l'auteur de l'exercice seul comme le disait arbre-des-notions.md : voulu (doc à corriger, faite le 2026-12-20) ou à restreindre ? Relevé par doc-en-clair, 2026-12-20 · preuve : à la main · à faire
 - L229 · bug latent · programmes · curriculum_point_reference_counts ne compte pas student_beasts (FK on delete set null) : la garde de suppression d'un point laisse passer un point qui porte une Bête d'élève, dont le lien au programme est alors vidé en silence. Relevé par security-auditor, lot ecarts-programmes-1gen, 2026-12-20 · preuve : à la main · à faire
+- L230 · bug latent · python · Exercice Python à « solution de référence » (runOneFixedRefCase, runners.ts) : la valeur attendue d'un cas fixe caché (_chiphre_fc_expected) est posée dans l'espace de noms de l'élève et sa fonction y est appelée ; elle peut la garder en globale et la ressortir par un test visible. La solution du prof (_chiphre_ref_func) y est aussi : def f(*a): return _chiphre_ref_func(*a) réussit tout. Même remède que L209 pour unit_test (portées jetables, résultat en JSON, portées vidées). Relevé par la revue de sécurité de ecarts-python-2, 2026-12-20. · preuve : à la main · à faire
+- L231 · bug latent · python · Comparateur personnalisé des exercices Python à sortie (compareWithCustomScript, runners.ts) : _chiphre_cmp_expected n'est retiré qu'en cas de réussite ; après une erreur ou un dépassement de délai, la portée (cycle par la fonction compare) reste visible par gc.get_objects() au test suivant. Remède : vider la portée dans un finally. Relevé par la revue de sécurité de ecarts-python-2, 2026-12-20. · preuve : à la main · à faire
