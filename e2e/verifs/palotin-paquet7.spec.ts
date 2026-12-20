@@ -649,6 +649,62 @@ test('#2595 — le même jour sans cinq réponses (4 traces) : rien à l’arriv
 	expect(await weekCelebratedOn(E17)).toBeNull();
 });
 
+test('#2595 — 5 réponses d’un Contrôle blanc le même jour : c’est du travail autonome (décision N3 de `regularite`), le Palotin fête la 1re activité de la semaine à l’accueil', async ({
+	page
+}) => {
+	test.setTimeout(300_000);
+	await baseline(E18);
+	const template = await makeTemplate('2595 contrôle blanc');
+	await loginAs(page, E18);
+	await playMockTest(page, template, 5);
+	await expect
+		.poll(
+			async () =>
+				(
+					await sql<{ n: string }>(
+						`select count(*)::text as n from skill_attempts
+						  where student_id = $1 and template_id = $2 and source = 'auto'
+						    and place is distinct from 'evaluation'`,
+						[E18.id, template]
+					)
+				)[0].n
+		)
+		.toBe('5');
+	await page.goto(HOME_PAGE);
+	await page.waitForLoadState('networkidle');
+	const said = await waitForLine(page, E18, 'week_first_activity');
+	expect(said).not.toMatch(FORBIDDEN_IN_BUBBLE);
+	await shootPage(page, '2595-controle-blanc-accueil');
+	await expect.poll(() => weekCelebratedOn(E18)).toBe(await mondayOfThisWeek());
+});
+
+test('#2595 — 5 réponses d’un contrôle le même jour (lieu `evaluation`, hors travail autonome) : rien à l’accueil ni sur une page de l’espace élève', async ({
+	page
+}) => {
+	test.setTimeout(120_000);
+	await baseline(E19);
+	// Les traces qu'écrit l'envoi d'une copie de contrôle (`evaluation-attempts.ts`)
+	await sql(
+		`insert into skill_attempts (student_id, template_id, success, source, place, created_at)
+		 select $1, $2::uuid, true, 'auto', 'evaluation', now() - (i * interval '1 minute')
+		   from generate_series(1, 5) i`,
+		[E19.id, await getMarkerTemplate()]
+	);
+	await loginAs(page, E19);
+	const weekLines = [
+		...(await lines(E19, 'week_first_activity')),
+		...(await lines(E19, 'active_weeks_3'))
+	];
+	const onHome = await watchBubble(page, 7000);
+	expect(onHome.filter((text) => weekLines.includes(text))).toEqual([]);
+	await shootPage(page, '2595-controle-accueil');
+	await visit(page, PASSAGE_PAGE);
+	await expect(page.getByTestId('palotin-presence')).toBeVisible();
+	const onPassage = await watchBubble(page, 7000);
+	expect(onPassage.filter((text) => weekLines.includes(text))).toEqual([]);
+	expect(await weekCelebratedOn(E19)).toBeNull();
+});
+
 for (const [weeks, context] of [
 	[3, 'active_weeks_3'],
 	[5, 'active_weeks_5'],

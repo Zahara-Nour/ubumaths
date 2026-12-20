@@ -35,3 +35,31 @@ Détail : `git show ed589a513e:docs/wip/verifications-manuelles.md`.
 6. #1484 : tableau du prof, Constance à 0 (semaine passée non tenue).
 
 ## Constats
+
+Spec du lot : `e2e/verifs/mathoux-palotin-ecran.spec.ts` (eleve10 à eleve15, verrou `eleves-10-15`,
+état remis après) ; #2595 ajouté à `e2e/verifs/palotin-paquet7.spec.ts`. Serveur du worktree :
+port 5189 (`VERIFS_PORT=5189 pnpm test:verifs mathoux-palotin-ecran --project=ordi-chrome`).
+
+### E115
+
+- **#1484 ✓** : eleve12, 3 semaines tenues mais dernière semaine enregistrée il y a deux semaines →
+  « 0 sem. » ; eleve11, 2 semaines en cours → « 2 sem. » ; moyennes de classe cohérentes (0 et 0,5).
+- **#2595 ✓, ligne corrigée** : la ligne restante disait « 5 réponses de Contrôle blanc… sans
+  fête ». Faux : la décision N3 de `regularite` compte le Contrôle blanc comme travail autonome
+  (la ligne d'origine du 2026-11-12 disait « hors contrôle »). Vérifié : 5 réponses de Contrôle
+  blanc → « La semaine démarre, et elle démarre fort ! » à l'accueil ; 5 traces de contrôle (lieu
+  `evaluation`) → rien, ni à l'accueil ni sur une page de passage. Deux tests ajoutés à
+  `palotin-paquet7.spec.ts`.
+- **#2544 ✓** : écusson Cotice (diagonale) lisible en clair et en sombre ; sieste réelle (eleve12,
+  7 Mathoux endormis) : « 7 Mathoux font la sieste. » + « Aller à la Chatterie » sur Mes cours ;
+  bulles de la maison : annonce de la sieste à l'accueil, salutation à la Chatterie.
+  **Défaut** : le Palotin (et sa bulle sur les pages de passage) passe au-dessus du voile de la
+  fenêtre « As-tu 15 ans ou plus ? » → écart à inscrire.
+- **#1580** : réaction en séance (5 réussites d'affilée, Contrôle blanc) : le Palotin entre
+  (`happy`, bond), dit sa réplique, repart en ~3 s, la question suivante attend. **Défaut** : rien
+  ne se voit, le calque `.series-fullscreen` (z 50, plein écran du 2026-12-09, `633f5f0fbc`)
+  recouvre `PalotinPresence` (z 40) ; l'écusson de séance est caché aussi → écart à inscrire.
+  « Déterminé après une Constance perdue » : périmé (R1/R2 du 2026-11-12 : aucune réplique de
+  semaine ratée, testé par `palotin-paquet7` #2589). Quiz de choix ✓ de bout en bout, mais
+  **accents manquants** (« Reponds a », « te resiste », « jusqu'a ce que ca », « suggere »,
+  « preferes » : `PalotinQuiz.svelte`, `PalotinResult.svelte`, `buddy-quiz.ts`) → écart à inscrire.
