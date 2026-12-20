@@ -32,9 +32,7 @@ describe('DuelChallenge', () => {
 			navigate
 		});
 		await page.getByRole('button', { name: 'Défier un camarade' }).click();
-		await vi.waitFor(() =>
-			expect(navigate).toHaveBeenCalledWith(`/games/polonais-masque/duel/${ID}`)
-		);
+		await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith(`/games/cache-cache/duel/${ID}`));
 		// Le pack choisi dans « Choisis tes cartes » part avec le défi (D29)
 		expect(fetchMock).toHaveBeenCalledWith('/api/games/polonais-masque/duel', {
 			method: 'POST',
@@ -56,9 +54,7 @@ describe('DuelChallenge', () => {
 			navigate
 		});
 		await page.getByRole('button', { name: 'Défier un camarade' }).click();
-		await vi.waitFor(() =>
-			expect(navigate).toHaveBeenCalledWith(`/games/polonais-masque/duel/${ID}`)
-		);
+		await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith(`/games/cache-cache/duel/${ID}`));
 		expect(info).toHaveBeenCalledWith('Tu as déjà un défi ouvert, avec les nombres de 2 à 99.');
 		info.mockRestore();
 	});
@@ -93,7 +89,7 @@ describe('DuelChallenge', () => {
 		await render(DuelChallenge, { player: null });
 		await expect
 			.element(page.getByRole('link', { name: 'Connecte-toi pour défier un camarade' }))
-			.toHaveAttribute('href', '/auth/login?redirectTo=%2Fgames%2Fpolonais-masque');
+			.toHaveAttribute('href', '/auth/login?redirectTo=%2Fgames%2Fcache-cache');
 	});
 
 	it('un prof ne voit pas le bouton', async () => {
@@ -134,7 +130,7 @@ describe('DuelList (D20)', () => {
 		await expect.element(page.getByText('Les fractions')).toBeVisible();
 		await expect
 			.element(page.getByRole('link', { name: /Reprendre/ }))
-			.toHaveAttribute('href', `/games/polonais-masque/duel/${ID}`);
+			.toHaveAttribute('href', `/games/cache-cache/duel/${ID}`);
 	});
 
 	it('rien du tout quand la liste est vide', async () => {

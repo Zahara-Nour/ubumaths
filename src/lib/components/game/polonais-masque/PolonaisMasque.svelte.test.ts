@@ -1,5 +1,5 @@
 /**
- * Le Polonais masqué, partie solo : ce que l'élève voit et touche (lot 2,
+ * Cache-cache, partie solo : ce que l'élève voit et touche (lot 2,
  * docs/wip/qui-est-ce-progress.md). La logique est testée dans src/lib/games/polonais-masque/.
  */
 import { createRawSnippet } from 'svelte';
@@ -69,7 +69,7 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByRole('button', { name: '3', exact: true }))
 			.toHaveAttribute('aria-pressed', 'true');
-		await expect.element(page.getByText('Ton Polonais :')).toHaveTextContent('7');
+		await expect.element(page.getByText('Ta carte cachée :')).toHaveTextContent('7');
 	});
 
 	it('une sauvegarde illisible est ignorée : retour au choix de l’adversaire', async () => {
@@ -131,7 +131,7 @@ describe('PolonaisMasque', () => {
 		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
 		expect(cards().elements()).toHaveLength(0);
 		await expect
-			.element(page.getByRole('listitem').filter({ hasText: 'le Polonais' }))
+			.element(page.getByRole('listitem').filter({ hasText: 'la carte cachée' }))
 			.toHaveTextContent(/^42/);
 	});
 
@@ -164,7 +164,7 @@ describe('PolonaisMasque', () => {
 			.element(page.getByRole('button', { name: fractionLabel(grid[2]), exact: true }))
 			.toHaveAttribute('aria-pressed', 'true');
 		await expect
-			.element(page.getByText('Ton Polonais :'))
+			.element(page.getByText('Ta carte cachée :'))
 			.toHaveTextContent(fractionLabel(grid[0]));
 	});
 
@@ -201,9 +201,9 @@ describe('PolonaisMasque', () => {
 		await render(PolonaisMasque);
 		await expect.element(page.getByRole('heading', { name: 'Perdu…' })).toBeVisible();
 		await expect
-			.element(page.getByText(/a démasqué ton Polonais/).last())
+			.element(page.getByText(/a trouvé ta carte cachée/).last())
 			.toHaveTextContent(
-				`Le Czar a démasqué ton Polonais, la figure A (${figureLabel(grid[0])}). Le sien était la figure B (${figureLabel(grid[1])}).`
+				`Le Czar a trouvé ta carte cachée, la figure A (${figureLabel(grid[0])}). La sienne était la figure B (${figureLabel(grid[1])}).`
 			);
 		await expect
 			.element(page.getByText(/Une figure est passée\s+à la trappe alors\s+qu'elle pouvait/))

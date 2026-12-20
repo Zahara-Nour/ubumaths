@@ -158,7 +158,7 @@ describe('DuelBoard — attente du créateur', () => {
 		await vi.waitFor(() =>
 			expect(
 				(page.getByRole('textbox', { name: 'Lien du défi' }).element() as HTMLInputElement).value
-			).toMatch(new RegExp(`/games/polonais-masque/duel/${ID}$`))
+			).toMatch(new RegExp(`/games/cache-cache/duel/${ID}$`))
 		);
 		await expect.element(page.getByRole('button', { name: 'Copier le lien' })).toBeVisible();
 		announce(1);
@@ -262,7 +262,7 @@ describe('DuelBoard — partie', () => {
 			.toBeVisible();
 		await page.getByRole('button', { name: 'Oui, abandonner' }).click();
 		await expect
-			.element(page.getByText('Tu as abandonné. Le Polonais de Tom était 42.', { exact: true }))
+			.element(page.getByText('Tu as abandonné. La carte cachée de Tom était 42.', { exact: true }))
 			.toBeVisible();
 		expect(calls[0].body).toEqual({ type: 'resign', version: 4 });
 	});
@@ -395,18 +395,18 @@ describe('DuelBoard — fin', () => {
 		await expect.element(page.getByRole('heading', { name: 'Gagné !' })).toBeVisible();
 		await expect
 			.element(
-				page.getByText('Tom n’a pas joué à temps : tu gagnes. Son Polonais était 42.', {
+				page.getByText('Tom n’a pas joué à temps : tu gagnes. Sa carte cachée était 42.', {
 					exact: true
 				})
 			)
 			.toBeVisible();
 		await expect
-			.element(page.getByRole('listitem').filter({ hasText: 'le Polonais' }))
+			.element(page.getByRole('listitem').filter({ hasText: 'la carte cachée' }))
 			.toHaveTextContent(/^42/);
 		await page.getByRole('button', { name: 'Nouveau défi' }).click();
 		await vi.waitFor(() =>
 			expect(navigate).toHaveBeenCalledWith(
-				'/games/polonais-masque/duel/00000000-0000-4000-8000-0000000000bb'
+				'/games/cache-cache/duel/00000000-0000-4000-8000-0000000000bb'
 			)
 		);
 		expect(calls[0]).toMatchObject({ url: '/api/games/polonais-masque/duel', method: 'POST' });
@@ -461,9 +461,9 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 		);
 		await board(duel({ pack: 'fractions', grid: FRACTIONS, mySecret: TROIS_QUARTS }));
 		// Le Polonais : lu « 3/4 », jamais son numéro de carte
-		await expect.element(page.getByText('Ton Polonais :')).toHaveTextContent(/3\/4/);
+		await expect.element(page.getByText('Ta carte cachée :')).toHaveTextContent(/3\/4/);
 		await expect
-			.element(page.getByText('Ton Polonais :'))
+			.element(page.getByText('Ta carte cachée :'))
 			.not.toHaveTextContent(new RegExp(`\\b${TROIS_QUARTS}\\b`));
 
 		await page.getByRole('combobox', { name: 'Choisis une question' }).click();
@@ -508,7 +508,7 @@ describe('DuelBoard — pack des fractions (lot 4c)', () => {
 		);
 		await expect
 			.element(
-				page.getByText('Tom a abandonné : tu gagnes. Son Polonais était 1/2.', { exact: true })
+				page.getByText('Tom a abandonné : tu gagnes. Sa carte cachée était 1/2.', { exact: true })
 			)
 			.toBeVisible();
 		await page.getByRole('button', { name: 'Nouveau défi' }).click();
