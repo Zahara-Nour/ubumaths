@@ -6,15 +6,17 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, lot 2 commité sur `feat/accueil-doc`, PR pas encore ouverte._
+_Mis à jour le 2026-12-20, PR #4371 ouverte (lot 2), CI en cours._
 
 - **État** : lot 1 sur `main` (31324909f9). Lot 2 codé, tests verts, rendu vu (`pnpm voir`, ordi
-  et iPhone) : accueil par rubriques, menu, `ameliorations`, `a-reverifier`. Relecture en cours.
-- **Prochaine action** : findings de la relecture → push → PR → `pnpm pr:merger`.
+  et iPhone) : accueil par rubriques, menu, `ameliorations`, `a-reverifier`. Relecture faite
+  (findings corrigés ; « `--commit-all` = `git commit -a` » vérifié faux).
+- **Prochaine action** : #4371 verte → mergée par `pnpm pr:merger 4371` ; puis clore le chantier
+  (versement : journal → archive).
 - **En attente de David** : rien. Décision « À revérifier » prise le 2026-12-20 : option D
   (liste écrite par `pnpm release` dans le commit de version, lue par le build de Vercel).
-- **Pièges** : premier `deploy:prod` après le merge : c'est lui qui crée
-  `scripts/docs-index/a-reverifier.json` ; avant, la page de prod dit « indisponible ».
+- **Pièges** : `scripts/docs-index/a-reverifier.json` (première liste, 2026-12-20) est réécrit par
+  chaque `pnpm release` ; la page de prod affiche la liste du jour de la mise en prod.
   Les docs de sous-dossiers (`mathast/`, `python/`…) ont leur `# Titre` APRÈS « En clair ».
 - **Worktree** : `../ubumaths-wt-accueil-doc`, branche `feat/accueil-doc`.
 
