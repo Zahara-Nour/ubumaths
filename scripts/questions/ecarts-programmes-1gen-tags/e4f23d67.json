@@ -1,0 +1,249 @@
+{
+	"id": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+	"title": "Cours : probabilité conditionnelle dans un tableau croisé",
+	"description": "Question de cours : quelle division donne une probabilité conditionnelle dans un tableau",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un tableau croisé d'effectifs, on note $n(A)$, $n(B)$ et $n(A\\cap B)$ les effectifs de $A$, de $B$ et de $A\\cap B$, et $N$ l'effectif total. On choisit un individu au hasard. Alors $P_A(B)$ est égal à :\n\n```choix\n- $\\dfrac{n(A\\cap B)}{n(A)}$\n- $\\dfrac{n(A\\cap B)}{N}$\n- $\\dfrac{n(A\\cap B)}{n(B)}$\n- $\\dfrac{n(A)}{N}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["On se place parmi les individus de $A$ : $P_A(B)=\\dfrac{n(A\\cap B)}{n(A)}$."]
+			}
+		},
+		{
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On choisit un élève au hasard dans le tableau d'effectifs suivant.\n\n| | Demi-pensionnaire ($D$) | Externe ($\\overline{D}$) | Total |\n|---|---|---|---|\n| Fille ($F$) | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon ($\\overline{F}$) | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\n$P_F(D)$ est égal à :\n\n```choix\n- $\\dfrac{ {{a}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+c}} }$\n- $\\dfrac{ {{eval:a+c}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "5..25"
+				},
+				{
+					"name": "c",
+					"expression": "5..25"
+				},
+				{
+					"name": "d",
+					"expression": "5..25"
+				}
+			],
+			"conditions": ["b != c", "a+b != b+d", "a+c != b+d"],
+			"correction": {
+				"steps": [
+					"Parmi les ${{eval:a+b}}$ filles, ${{a}}$ sont demi-pensionnaires : $P_F(D)=\\dfrac{ {{a}} }{ {{eval:a+b}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On choisit un élève au hasard dans le tableau d'effectifs suivant.\n\n| | Demi-pensionnaire ($D$) | Externe ($\\overline{D}$) | Total |\n|---|---|---|---|\n| Fille ($F$) | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon ($\\overline{F}$) | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\n$P_D(F)$ est égal à :\n\n```choix\n- $\\dfrac{ {{a}} }{ {{eval:a+c}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "5..25"
+				},
+				{
+					"name": "c",
+					"expression": "5..25"
+				},
+				{
+					"name": "d",
+					"expression": "5..25"
+				}
+			],
+			"conditions": ["b != c", "a+b != b+d", "a+c != b+d"],
+			"correction": {
+				"steps": [
+					"Parmi les ${{eval:a+c}}$ demi-pensionnaires, ${{a}}$ sont des filles : $P_D(F)=\\dfrac{ {{a}} }{ {{eval:a+c}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "n(A∩B)/n(A)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : sur le total",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : sur n(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : P(A)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "a/(a+b)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : sur le total",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : sur la colonne",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : P(D)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "a/(a+c)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : sur le total",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : sur la ligne",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"description": "Erreur : P(F)",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["1_GEN"],
+		"pointsAjoutes": ["1GEN-066"]
+	}
+}

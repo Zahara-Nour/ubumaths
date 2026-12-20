@@ -8,18 +8,15 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : PR 1 de D56 mergée (#4351) et **migrée en prod** le 2026-12-20 (vérifié : 67 points 1_GEN, ordre
-  1 à 67, 065@13, 066@16, 067@17 ; chapitre 2410d7cc à 9 liens). Aucun worktree.
-- **Prochaine action** : PR 2 dans un worktree neuf (`../ubumaths-wt-ecarts-programmes-1gen`, branche neuve) :
-  rattacher les modèles publiés des séries « Probabilité conditionnelle » et « Arbres pondérés »
-  (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`, relevé en prod). D57 : à barrer au
-  registre comme « voulu » à la clôture.
-- **En attente de David** : question d'accès de la PR 2 (les modèles gagnent le niveau 1_GEN : proposés aux
-  élèves de 1re G, leurs réussites comptent pour 065 à 067), posée le 2026-12-20.
-- **Pièges** : MCP Supabase de prod « Unauthorized » : lire la prod par `createScriptClient(false)`
-  (`scripts/relecture/common.ts`, `.env`). `db:migrate` a demandé `--include-all` (migration Pythagore
-  mergée avant une autre déjà en prod).
-- **Worktree** : aucun.
+- **État** : PR 1 migrée en prod. PR 2 codée sur `fix/ecarts-programmes-1gen-tags` : migration
+  `20261220113100_questions_ecarts_programmes_1gen_tags_rangement_tags.sql` (33 modèles publiés : + niveau
+  1_GEN, + un point 065/066/067), test de rangement vert ; audit `security-auditor` en cours.
+- **Prochaine action** : PR 2 → CI → merge → `db:migrate` (lister les migrations en attente d'abord) →
+  vérifier en prod ; puis barrer D56 et D57 (« voulu ») au registre et clore le lot.
+- **En attente de David** : rien (question d'accès de la PR 2 validée le 2026-12-20).
+- **Pièges** : MCP prod « Unauthorized » : lire par `createScriptClient(false)`. `db:migrate` peut demander
+  `--include-all`. Le filtre `-t` ne passe pas par `pnpm test:integration` : lancer le fichier entier.
+- **Worktree** : `../ubumaths-wt-ecarts-programmes-1gen`, branche `fix/ecarts-programmes-1gen-tags`.
 
 ## Vérification des écarts (2026-12-20)
 
@@ -83,3 +80,15 @@ bloquant (`student_beasts` ajouté à la garde du rollback ; trou général de
 « Oui » de David à la question d'accès, puis à un `db:migrate` qui appliquait aussi
 `20261220071045_questions_4_series_pythagore_rangement_tags.sql` (session `series-4e-pythagore`, qui
 l'attendait). `supabase db push --include-all` : les deux appliquées ; plus rien en attente.
+
+## PR 2 : rattacher les modèles publiés (2026-12-20)
+
+Question d'accès validée par David (« oui ») : les modèles gagnent le niveau 1_GEN (proposés aux élèves de
+1re G, réussites comptées pour 065 à 067) ; personne ne gagne de lecture (modèles déjà publiés).
+
+33 modèles des groupes « Probabilité conditionnelle » et « Arbres pondérés » (composition
+`docs/wip/questions/series-1gen-independance-composition.py`), exportés de la prod dans
+`scripts/questions/ecarts-programmes-1gen-tags/`. Point selon le nœud (règle : nœud du modèle ou sa
+notion) : notion Probabilités conditionnelles → 065 (10) ; tableaux croisés → 066 (6) ; arbres pondérés →
+067 (8) ; inversion du conditionnement (4) et probabilités totales (5) → 065, seul point permis (sur leur
+notion).
