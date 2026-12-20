@@ -8,13 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David (« je te suis », 2026-12-20). Corrigés et commités :
-  L196, L197, V290, V306, V308, V309, V334, C71, E109, T51, L226, L206 (attente élargie, échec
-  non reproduit en local). L207 laissé : cause dans vitest (voir journal), à déplacer.
-- **Prochaine action** : V335 + V336 (photo-finish) après la réponse de David ; vérifs à l'écran
-  (export des compétences, démineur, Grand Prix, Descente, suppression de compte) ; revue ; PR.
-- **En attente de David** : règle de V335 en individuelle (1 foulée = encolure, 2 = longueur,
-  3+ = plusieurs ; ma 1re proposition rendait « encolure » impossible).
+- **État** : tous les écarts corrigés sauf L207 (laissé, cause dans vitest). V335/V336 faits
+  (règle validée par David le 2026-12-20). Revues `code-reviewer` + `security-auditor` : rien
+  de bloquant. PR ouverte, CI à surveiller (`pnpm pr:merger`).
+- **Prochaine action** : merge ; puis clore le lot (registre barré, L207 vers un lot neuf
+  `tests-client-mocks`, « Pris par » = fait, journal archivé).
+- **En attente de David** : rien.
 - **Pièges** : la course individuelle s'arrête au premier arrivé (second ≥ 1 foulée derrière).
 - **Worktree** : `../ubumaths-wt-ecarts-divers-4`, branche `fix/ecarts-divers-4`.
 
@@ -47,3 +46,16 @@ L196, L197, V290, V306, V308, V309, E109, L206, L207, C71, V334, V335, V336, T51
   `$app/navigation`, servie en parallèle à 8 fichiers qui la simulent) ; vert avec
   `--no-file-parallelism` (88 tests, pas d'erreur). Fabrique synchrone par `await vi.hoisted`
   refusée (syntaxe). Laissé hors du lot.
+- V335 : règle validée par David (« je valide ») : individuelle en foulées (1 = encolure, 2 =
+  longueur, 3+ = plusieurs), écuries inchangées. V336 : chevaux superposés, ligne verticale.
+  Vu à l'écran sur `/dev/grand-prix-demo` (Individuelle serrée : encolure ; écrasée : longueur).
+  Remarqué, non inscrit (pas de cas réel) : écuries + « Courte » + « Arrivée serrée » de la démo
+  affiche « de plusieurs longueurs » (une foulée pèse lourd sur une ligne courte, règle d'avant).
+- L207 : sortir du lot, validé par David.
+- Vu à l'écran : tournois du prof (7 participants), export des compétences (tri, 🔴 / ◯),
+  fenêtre « Supprimer votre compte ». V308 : test (rouge sans le correctif). V309 : non vu à
+  l'écran (il faut une vraie course rejointe par un élève) ; libellé seul.
+- Revues : `code-reviewer` (taille du corpus T51 resserrée, > 6 000 modèles) ;
+  `security-auditor` : aucun accès gagné ou perdu ; à suivre si un tournoi dépasse 1 000 parties
+  (RPC `count(distinct)`), une erreur de lecture fait échouer la liste (comme la requête
+  principale).
