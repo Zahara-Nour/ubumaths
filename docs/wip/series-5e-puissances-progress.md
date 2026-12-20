@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, phase 0 du lot validée._
+_Mis à jour le 2026-12-20, lot écrit et essayé en local._
 
 - **État** : découpage et composition validés (David, 2026-12-20, « je valide » : questions 1 à 4 oui). Phase 0 du
   lot (17 modèles neufs + erreurs prévues de 3 publiés) validée (« oui », 2026-12-20).
-- **Prochaine action** : worktree `series-5e-puissances`, générateur
-  `docs/wip/questions/series-5e-puissances.py`, `question:specs`, essai local.
-- **En attente de David** : rien.
+- **Prochaine action** : après le « oui » aux écarts, PR du lot, merge, worktree de rangement, brouillons en prod
+  (David), migration de rangement, relecture.
+- **En attente de David** : « oui » aux 9 écarts du lot (section « Lot écrit »).
 - **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu’une classe n’est pas
   liée) ; 4e empruntés (3fe98dd9, d9f2003b, dfe8ca79) restreints aux exposants 2 et 3.
-- **Worktree** : aucun (journal sur `main`).
+- **Worktree** : `../ubumaths-wt-series-5e-puissances` (`feat/series-5e-puissances`, poussée, sans PR ; journal sur la
+  branche).
 
 ---
 
@@ -162,3 +163,41 @@ David) :
 Phase 0 du lot : oui ? Recommandation : oui.
 
 **Réponse de David (2026-12-20)** : « oui ». Phase 0 du lot validée.
+
+## Lot écrit (2026-12-20)
+
+- Worktree `../ubumaths-wt-series-5e-puissances`, branche `feat/series-5e-puissances` (journal tenu sur la branche :
+  le dépôt principal est occupé par une autre session).
+- Générateur [questions/series-5e-puissances.py](questions/series-5e-puissances.py) : 17 modèles dans
+  `scripts/questions/5e-series-puissances/`, 17/17 `question:specs` en code 0, sans avertissement ; 197 tirages des
+  saisies vérifiés (aucune erreur sur la bonne réponse, aucune paire d’erreurs d’une case égale).
+- Erreurs des publiés : [questions/series-5e-puissances-erreurs.py](questions/series-5e-puissances-erreurs.py),
+  instantané `5e-series-puissances-publies/`, sortie `5e-series-puissances-erreurs/`, lot `puissances-erreurs-5`
+  d’`update-published-questions.ts`. 826 tirages vérifiés ; 3/3 en code 0. Contrôle par script : seuls
+  `expectedErrors` et les specs ajoutées changent. Simulation contre la prod : specs rouges sur le contenu actuel
+  (7/10, 5/11, 11/31), vertes sur les fichiers.
+- Simulation `create-questions` contre la prod : 17 à créer, 0 déjà en base. Essai local (copie dans le scratchpad) :
+  17 brouillons. Aperçu admin (`pnpm voir`) : P1 et sa figure de 4 × 4 × 4 cubes, A2 « 64 = ?³ », carte C1, étapes
+  M4, choix P4 ; 0 erreur de console.
+
+### Écarts à la phase 0 (à valider)
+
+1. A1 v0 : la garde de a = 3 (3 × a = a²) se replie sur « a × a + a » (12).
+2. A2 v0 (n = ?³) : n ÷ 3 et « le nombre dont le carré est n » n’existent que pour 27 et 64. Erreurs par tirage :
+   8 → 3, 4 (n ÷ 2), 8 (recopié) ; 27 → 9 (n ÷ 3), 27 (recopié), 81 (3 × n) ; 64 → 3, 8 (carré), 32 (n ÷ 2) ;
+   125 → 3, 125 (recopié), 375 (3 × n). 1 000 n’y est pas (il est dans la variation 10^?).
+3. A2 v1 (n = a^?) : « n ÷ a » devient « n recopié » (pour le carré, n ÷ a = a, déjà une erreur).
+4. A2 v2 (100 ou 1 000 = 10^?) : « nombre de chiffres » et « nombre de zéros + 1 » sont le même nombre, et pour 100
+   l’autre exposant aussi. Erreurs : nombre de chiffres, 10 (la base), et 2 (autre exposant) pour 1 000 ou 50
+   (100 ÷ 2) pour 100.
+5. P1 v0 : la garde de n = 3 (3 × n = n²) se replie sur « les carrés des 6 faces » (6 × n² = 54).
+6. M2 v0 (cube) : 64 et 125 écartés, leur chiffre des unités étant la réponse (4, 5) ; tirages 8, 27, 343, 512.
+7. 5edc1514 : les gardes (a = 1, 2, 4) se replient sur « n × 2 ».
+8. 9d9b2301 : gardes de plus que la phase 0, toutes vers de vraies erreurs : v0 « a × b − c » (b = 2) et
+   « a + b² − c » quand (a × b)² − c = a × b² + c ; v1 « (a × b)² + c » (a = b), « a × b − c » (b = 2),
+   « a² + b² − c » (a = b = 2) ; v2 « a² × b³ » (a = b, et 2 × 3 : 2a + 3b = a² + b²) ; v3 « a + (b × c)² »
+   (c = 2), « a + b + c² » quand celle-ci égale (a + b) × c².
+9. 7b08589b v1 (10 × 10 × 10) reste sans erreur prévue : la série ne prend que la variation 0 (avertissement de
+   `question:specs` gardé pour cette raison).
+
+Question à David : ces écarts, oui ? Recommandation : oui.
