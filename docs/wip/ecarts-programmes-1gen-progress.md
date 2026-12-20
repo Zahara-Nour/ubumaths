@@ -8,14 +8,17 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : David a validé « D56 = A, D57 = B » (« je te suis », 2026-12-20, en réponse à la question A/B).
-  Phase 0 de détail de D56 posée (nombre de points, tags des modèles publiés) ; rien codé.
-- **Prochaine action** : selon ses réponses, migration additive (points et liens) ou clôture des
-  écarts au registre comme « voulu ».
-- **En attente de David** : D56, trois points ou deux ; tags des modèles publiés des séries.
-- **Pièges** : le MCP Supabase de prod répond « Unauthorized » (2026-12-20) : on travaille depuis
-  les migrations. Toute migration qui relie des modèles de chapitre est un no-op en local (modèles
-  créés à la main en prod) : voir `20261215113912_chapter_template_points_1gen.sql`.
+- **État** : PR 1 de D56 codée sur la branche (migration `20261220085603`, trois points 1GEN-065 à 067,
+  reliés au chapitre 2410d7cc ; tests verts) ; revues `code-reviewer` et `security-auditor` en cours.
+- **Prochaine action** : PR 1 → CI → merge → `db:migrate` (si la question d'accès est tranchée) ; puis
+  PR 2 : rattacher les modèles publiés des séries « Probabilité conditionnelle » et « Arbres pondérés »
+  (`migration-rangement.ts`, `pointsAjoutes` + `niveauxAjoutes`, relevé en prod APRÈS le `db:migrate`).
+  D57 : à barrer au registre comme « voulu » à la clôture du lot.
+- **En attente de David** : la question d'accès de la migration (personne ne gagne de lecture).
+- **Pièges** : le MCP Supabase de prod répond « Unauthorized » (2026-12-20) ; le script de rangement lit la
+  prod par `.env`. Partie « modèle de chapitre » no-op en local (modèle créé à la main en prod).
+  `tests/helpers/database/later-migrations.ts` : toute migration qui touche les points du lycée s'y
+  ajoute en tête (sinon `passe-points-lycee.test.ts` rougit).
 - **Worktree** : `../ubumaths-wt-ecarts-programmes-1gen`, branche `fix/ecarts-programmes-1gen`.
 
 ## Vérification des écarts (2026-12-20)
@@ -54,3 +57,16 @@ comme voulu) ? » :
 2. Taguer aussi les modèles publiés des séries « Probabilité conditionnelle » et « Arbres pondérés » (une
    trentaine, de 2de et 1re spé, qui gagneraient le niveau `1_GEN`) par `migration-rangement.ts`
    (`pointsAjoutes`, `niveauxAjoutes`) ? Recommandation : oui, sinon les points restent sans modèle.
+
+## Réponse de David (2026-12-20)
+
+« Je valide » : trois points ; modèles publiés des deux séries rattachés.
+
+## PR 1 : les trois points (2026-12-20)
+
+- Migration `20261220085603_points_1gen_probabilites_conditionnelles.sql` : 065 (notion Probabilités
+  conditionnelles, place 13), 066 (tableaux croisés, 16), 067 (arbres pondérés, 17) ; 009 et 010 glissent
+  de 1, les points à partir de 1GEN-011 de 3 ; liens au chapitre 2410d7cc s'il existe. Gardes et rollback.
+- Tests : `points-1gen-probabilites-conditionnelles.test.ts` (copie du modèle de chapitre, rejeu, rollback,
+  refus du rejeu) ; fixture `seed-1gen-points.json` à 67 points (rouge sans la migration) ;
+  `later-migrations.ts`. 47 fichiers d'intégration liés à la 1re générale : verts (515 tests).
