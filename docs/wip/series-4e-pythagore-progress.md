@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-20 : lot écrit, PR #4345 ouverte._
 
-- **État** : découpage et composition validés (« je valide ») ; phase 0 du lot proposée · **Prochaine action** : à
-  la validation, worktree `series-4e-pythagore`, générateurs du lot et des erreurs prévues · **En attente de
-  David** : validation de la phase 0 · **Pièges** : aucun encore · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : phase 0 validée ; 13 neufs et 4 publiés complétés, specs vertes, simulations prod vertes, essai local
+  vu ; PR #4345 (non mergée) · **Prochaine action** : après les écritures de David, commiter les ids, migration de
+  rangement dans la PR, merge, `db:migrate` · **En attente de David** : avis sur l'erreur remplacée de `8b6f9e98` v2,
+  puis `create-questions --publier` et `update-published-questions --lot pythagore-erreurs-4 --publier` depuis le
+  worktree · **Pièges** : `8b6f9e98` v2, « les deux si appliqués » = toujours la bonne réponse (condition `q != r`)
+  · **Worktree / branche** : `../ubumaths-wt-series-4e-pythagore`, `feat/series-4e-pythagore`.
 
 ---
 
@@ -139,3 +141,9 @@ qui la remplace par une autre vraie erreur.
 - 2026-12-20 : chapitre retrouvé (6 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 7 en cours.
 - 2026-12-20 : composition validée (« je valide ») ; phase 0 du lot proposée (13 neufs, 4 publiés à compléter).
+- 2026-12-20 : phase 0 validée (« oui »). Worktree `series-4e-pythagore` ; générateurs
+  `questions/series-4e-pythagore.py` et `-erreurs.py` (sur la branche) ; 13 neufs (120 specs) et 4 publiés complétés
+  (138 specs), 0 souci sur tous les tirages ; simulations prod : 13 à créer, 4 à modifier ; essai local : 13
+  brouillons, 5 aperçus sans erreur de console. Écart à la phase 0 : `8b6f9e98` v2, « les deux si appliqués sans
+  test » égale la bonne réponse sur tous les tirages (la condition `q != r` force les deux « si ») ; remplacée par
+  « premier si oublié » (n + d), soumise à David. PR #4345.
