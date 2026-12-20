@@ -494,3 +494,25 @@ Comme « divisible par … » pour les entiers : « Passe-t-elle par le point (1
 ### C5. Hors du lot 7
 
 Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit avec des mots de 2de), exponentielle, sinus et cosinus, logarithme, asymptotes, nombre dérivé. Un pack « courbes de 1re/Terminale » pourra venir plus tard.
+
+### Tranché (David, 2026-12-20 : « je valide, mais pour Q3 le vocabulaire mathématique : croissante, décroissante, positive… »)
+
+- **D45 — Niveau 2de** (C1), jouable en 1re.
+- **D46 — La courbe seule sur la carte** (C2), repère −4 à 4 avec quadrillage ; la formule aux corrections et au bilan seulement.
+- **D47 — Questions en vocabulaire mathématique** (C3), sur [−4 ; 4] :
+  1. La fonction est-elle affine ?
+  2. Est-elle croissante ?
+  3. Est-elle décroissante ?
+  4. Est-elle décroissante puis croissante ?
+  5. Est-elle croissante puis décroissante ?
+  6. A-t-on f(0) = 0 ?
+  7. La fonction s'annule-t-elle ?
+  8. Est-elle positive ?
+  9. f(0) est-il strictement positif ?
+  10. Sa courbe est-elle symétrique par rapport à l'axe des ordonnées ? (« paire » est de 1re, D49)
+  11. Est-elle définie sur tout [−4 ; 4] ?
+
+  Croissante / décroissante = sur tout son ensemble de définition dans la fenêtre : 1/x n'est **pas** décroissante (elle l'est sur chaque intervalle, la correction le dit : « décroissante sur [−4 ; 0[ et sur ]0 ; 4], mais pas sur [−4 ; 0[ ∪ ]0 ; 4] »). Une fonction constante n'est ni croissante ni décroissante au sens strict ? À trancher en 7a par le plus simple pour un élève de 2de : constante → « ni croissante, ni décroissante » n'est pas la définition du programme (croissante au sens large) ; proposer à David si le cas pose question.
+
+- **D48 — Pas de question à nombre choisi** (C4) au lot 7.
+- **D49 — Hors du lot 7** (C5) : paire/impaire, exp, sin, cos, ln, asymptotes, nombre dérivé.
