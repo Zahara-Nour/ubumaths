@@ -53,7 +53,7 @@
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
- *          pythagore-erreurs-4
+ *          pythagore-erreurs-4, calcul-litteral-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1395,6 +1395,20 @@ const PYTHAGORE_ERREURS_4: readonly string[] = [
 	'8b6f9e98-fb32-4dcb-857b-241890890f95' // 4 « Instruction conditionnelle »
 ];
 
+/** Chantier `series-4e-calcul-litteral` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Transformer une expression : développer et factoriser » ; rien d'autre ne change */
+const CALCUL_LITTERAL_ERREURS_4: readonly string[] = [
+	'050c8807-34ea-44fa-8bf0-a4f682d03b91', // 4 « Formule de l'aire d'un triangle »
+	'11607586-7b7b-404f-8e62-91ddefa75efa', // 4 « Factoriser »
+	'2120ce5f-57f3-45cb-bd76-dcf8f8b41e52', // 4 « Factoriser »
+	'3abfcd7b-cd0a-4035-970a-609b3e447369', // 4 « Trouver le plus grand facteur commun »
+	'43c4f21f-9ccd-45cf-94c3-7615285b3bce', // 4 « Démontrer avec le calcul littéral »
+	'54107079-218f-48dd-8df4-3cb4d1f5a801', // 4 « Développer »
+	'9a06de2e-ee18-42ef-bae2-7a99f5d51cf0', // 4 « Pairs et impairs »
+	'd7f2568a-d8c5-44ef-9746-2a1c6e22e8f7', // 4 « Factoriser »
+	'dac2e771-1de1-4379-82fd-0acb5af7d55c' // 4 « Factoriser »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1806,6 +1820,10 @@ const LOTS: Record<string, Lot> = {
 	'pythagore-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-pythagore-erreurs',
 		cibles: PYTHAGORE_ERREURS_4
+	},
+	'calcul-litteral-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-calcul-litteral-erreurs',
+		cibles: CALCUL_LITTERAL_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',
