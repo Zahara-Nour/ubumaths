@@ -55,8 +55,7 @@ Forme qui marche : **deux propositions parallèles qui se répondent**, même ve
 titres longs, explicatifs, ou qui donnent la réponse.
 
 Encore mieux (2026-12-21) : **un titre très court sur un seul mot à deux sens** — « La Garde joue
-les dominos » (les Palotins se prennent pour des dominos), « Achille court toujours » (« cours
-toujours »). En proposer d'abord une version courte.
+les dominos » (les Palotins se prennent pour des dominos), « La tortue partait favorite » (elle part devant et on la donne gagnante). En proposer d'abord une version courte.
 
 ### Chapôs
 
