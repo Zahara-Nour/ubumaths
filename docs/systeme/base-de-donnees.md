@@ -179,7 +179,9 @@ Ce qu'`anon` peut lire, d'après les policies des migrations (relevé statique, 
 les `question_templates` publiés (réponses comprises : `/automaths` génère dans le navigateur) ; tout
 `curriculum_points`, `curriculum_point_automatismes`, `grade_predecessors`, `classification_nodes`,
 `source_types` (contenu public des programmes, ADR 0020) et le rangement des exercices lisibles
-(`exercise_classifications`) ; les liens `question_template_points` des modèles **publiés** (recherche
+(`exercise_classifications`) ; la liste des thèmes d'exercice (`exercise_theme_groups`,
+`exercise_themes`, `exercise_theme_nodes`) et les thèmes des exercices lisibles
+(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
@@ -445,7 +447,7 @@ _Vérifié le 2026-12-08._
   `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
   modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
   `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
-- `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
+- `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`, `exercise_theme_links`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
   - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
@@ -458,6 +460,11 @@ _Vérifié le 2026-12-08._
   - `exercises.search_text` : colonne générée, titre et source repliés par `search_fold`
     (minuscules, sans accents ; IMMUTABLE, translittération à la main comme `tag_slug`), cherchée
     par `ilike` depuis la banque (L222, `20261219162725`).
+  - Thèmes d'exercice (ADR 0058, `20261221130337`) : `exercise_theme_groups` et `exercise_themes`
+    (liste fermée, écrite par l'admin), `exercise_theme_links` (thèmes choisis, policies calquées sur
+    `exercise_classifications`, trigger `exercise_theme_links_active_theme` qui refuse un thème
+    archivé en 23514), `exercise_theme_nodes` (correspondance dépliée, une ligne par nœud). Détail
+    dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le 2026-12-21._
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`

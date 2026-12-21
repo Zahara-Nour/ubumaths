@@ -326,7 +326,12 @@ exporté, en 2.0, se relit avec son `format` ; un ancien export dit `automatisme
 [ADR 0058](../adr/0058-classement-des-exercices.md) : `exerciseCategoryLabel` affiche une
 valeur inconnue « Non catégorisé » ; `fromFormerCategory` convertit l'ancien `automatisme` des
 vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lecture d'une ligne par
-`asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), la traduction
+`asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), leurs **thèmes proposés**
+(`themes.ts`, module sans import : `proposeThemes` compte, pour chaque thème, les nœuds de
+l'exercice qui le proposent, jamais un thème archivé, et ajoute « Géométrie sans coordonnées » quand
+l'exercice a des nœuds de géométrie sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
+un thème choisi qu'aucun nœud ne propose ; `initialThemeSelection` coche tous les proposés tant
+qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
 exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
