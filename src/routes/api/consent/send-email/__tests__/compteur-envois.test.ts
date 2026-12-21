@@ -151,7 +151,9 @@ function hashOf(token: string): string {
 
 /** Code du lien passé à Brevo. */
 function sentToken(): string {
-	return (sendConsentEmail.mock.calls[0]?.[1] as { consentToken: string }).consentToken;
+	const [call] = sendConsentEmail.mock.calls;
+	if (!call) throw new Error('aucun courriel envoyé');
+	return (call[1] as { consentToken: string }).consentToken;
 }
 
 /** Valeur finale de `email_count` écrite par l'endpoint (null si jamais écrite). */
