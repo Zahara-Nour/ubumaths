@@ -1,0 +1,605 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver l'inconnue : les équations du premier degré",
+		"id": "3e0374bf-1041-440b-a4ff-581188f879b6"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "4264ae7f-2346-4cbb-98f3-a9119b842127",
+			"title": "4e · Solution d'une équation · Cours",
+			"series_type": "course",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Solution d'une équation",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équation et solution (carte)",
+					"templateId": "b4174831-88cc-40dd-b8a5-9872bc855546",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la solution d'une équation",
+					"templateId": "68acaf68-3ca4-457e-99f7-3edc66620bde",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f6fbd2ac-3246-429f-add8-e4b4fa540e03",
+			"title": "4e · Solution d'une équation · Applications",
+			"series_type": "applications",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Solution d'une équation",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tester si un nombre est solution d'une équation",
+					"templateId": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Choisir la solution d'une équation parmi quatre nombres",
+					"templateId": "20d08525-9b5e-4f22-ac6d-14ba38ea6991",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b04f6a94-98da-4aa2-b79c-d54a61f121bc",
+			"title": "4e · Équations en une étape · Cours",
+			"series_type": "course",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Équations en une étape",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre une équation en une étape (carte)",
+					"templateId": "55c61224-f92b-42f3-9b59-4491bf64195f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les équations en une étape",
+					"templateId": "88c86f71-f1e4-423a-a5fd-6f44f251d754",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2c59e4ea-025a-4a61-aee2-25f50b648510",
+			"title": "4e · Équations en une étape · Méthodes",
+			"series_type": "methods",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Équations en une étape",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle opération pour résoudre en une étape ?",
+					"templateId": "9e1c3bfd-90df-438b-b2f5-7cd3cbaf4ee0",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0976bfd6-86cc-4f2b-860a-ac53fc1da159",
+			"title": "4e · Équations en une étape · Applications",
+			"series_type": "applications",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Équations en une étape",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiplication",
+					"templateId": "53b5e68d-28ae-4bd8-9cb0-a4335ca689a7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Multiplication",
+					"templateId": "6a60ed10-3090-4278-b39a-292a6601c5c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Division",
+					"templateId": "4466d293-33fd-4a47-b707-2e56297ed527",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Soustraction (2) $a-x=b$",
+					"templateId": "d80e2e02-b4eb-4170-84f3-ce4fcbe94875",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "f80bfd41-cac5-4cd1-ae2d-813a9e9e48ad",
+			"title": "4e · Résoudre ax + b = c · Cours",
+			"series_type": "course",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre ax + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre ax + b = c (carte)",
+					"templateId": "a0dab45c-6443-4d0b-b5e3-c871f69c4c14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax + b = c",
+					"templateId": "a77ddcf7-d9f4-4bd7-9835-8bdc9130045a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "49567aff-3f30-44a6-8b4a-7dcfb7171b95",
+			"title": "4e · Résoudre ax + b = c · Méthodes",
+			"series_type": "methods",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre ax + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : la première étape pour résoudre ax + b = c",
+					"templateId": "569e4dca-cdfd-4e9a-b586-447c96a77c4d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre ax + b = c, les étapes",
+					"templateId": "e038c0b1-3029-4510-958e-9033084932f4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6affe8d2-1eb7-4b78-9e3a-ff05bae8b935",
+			"title": "4e · Résoudre ax + b = c · Applications",
+			"series_type": "applications",
+			"notion": "ax + b = c",
+			"notion_node_id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+			"group_name": "Résoudre ax + b = c",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "c81c5852-9be1-4bd0-bc87-855faabb54f5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "dcf060e6-647c-40c7-b5e4-9bb680010bc6",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				}
+			]
+		},
+		{
+			"id": "0d665fe1-e0b7-4ddf-8549-e3b33b4a8e88",
+			"title": "4e · Résoudre ax + b = cx + d · Cours",
+			"series_type": "course",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Résoudre ax + b = cx + d",
+			"part_name": "Résoudre une équation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre ax + b = cx + d (carte)",
+					"templateId": "48b84d05-449a-43b2-8815-7e63636fb592",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax + b = cx + d",
+					"templateId": "18daeeb3-1866-46ba-938a-9d60ed1487e5",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fe00ad54-7c62-4403-8b58-912114a73387",
+			"title": "4e · Résoudre ax + b = cx + d · Méthodes",
+			"series_type": "methods",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Résoudre ax + b = cx + d",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : la première étape pour résoudre ax + b = cx + d",
+					"templateId": "3d5f3591-fd74-4a83-b3cc-225921c349c2",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre ax + b = cx + d, les étapes",
+					"templateId": "8b7e357e-386f-4db9-bbba-a291a3466fae",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c4d18765-ac34-4406-a033-f8e28ecf80a1",
+			"title": "4e · Résoudre ax + b = cx + d · Applications",
+			"series_type": "applications",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Résoudre ax + b = cx + d",
+			"part_name": "Résoudre une équation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "779ee55a-2fc4-4778-b7b0-4ea4b99e5646",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "8c173562-4cfe-4a98-9d03-ca33313ff4e2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "3f467006-adea-429f-a9e7-9e33b46ec496",
+			"title": "4e · Résoudre une équation · Bilan",
+			"series_type": "review",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"part_name": "Résoudre une équation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Tester si un nombre est solution d'une équation",
+					"templateId": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Multiplication",
+					"templateId": "53b5e68d-28ae-4bd8-9cb0-a4335ca689a7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Multiplication",
+					"templateId": "6a60ed10-3090-4278-b39a-292a6601c5c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "c81c5852-9be1-4bd0-bc87-855faabb54f5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "dcf060e6-647c-40c7-b5e4-9bb680010bc6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "779ee55a-2fc4-4778-b7b0-4ea4b99e5646",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la solution d'une équation",
+					"templateId": "68acaf68-3ca4-457e-99f7-3edc66620bde",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les équations en une étape",
+					"templateId": "88c86f71-f1e4-423a-a5fd-6f44f251d754",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle opération pour résoudre en une étape ?",
+					"templateId": "9e1c3bfd-90df-438b-b2f5-7cd3cbaf4ee0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax + b = c",
+					"templateId": "a77ddcf7-d9f4-4bd7-9835-8bdc9130045a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la première étape pour résoudre ax + b = c",
+					"templateId": "569e4dca-cdfd-4e9a-b586-447c96a77c4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur ax + b = cx + d",
+					"templateId": "18daeeb3-1866-46ba-938a-9d60ed1487e5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la première étape pour résoudre ax + b = cx + d",
+					"templateId": "3d5f3591-fd74-4a83-b3cc-225921c349c2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "56ecda2e-aadd-402b-bc54-0cfb09e4a26b",
+			"title": "4e · Mettre en équation · Cours",
+			"series_type": "course",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Mettre en équation",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : mettre un problème en équation (carte)",
+					"templateId": "105cef66-060e-4d1c-98fc-954a4a808119",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la mise en équation",
+					"templateId": "ceb83b15-ca3a-41e6-bdf4-3aaaa8e4ae0a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cdc1bfd2-e715-4edd-9bfd-3c9201e1c485",
+			"title": "4e · Mettre en équation · Méthodes",
+			"series_type": "methods",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Mettre en équation",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Mettre en équation ax + b = cx + d",
+					"templateId": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Méthode : mettre un problème en équation, les étapes",
+					"templateId": "1b6e8bdd-b832-4f6e-8f8c-df7b96da915c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : exprimer une quantité en fonction de x",
+					"templateId": "7ce8bdcc-1308-4a5b-8880-81e449d932f9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "48e77e49-3ff6-4564-9995-572cd1342813",
+			"title": "4e · Mettre en équation · Problèmes",
+			"series_type": "problems",
+			"notion": "ax + b = cx + d",
+			"notion_node_id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"group_name": "Mettre en équation",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Mettre en équation ax + b = cx + d",
+					"templateId": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 3, 4]
+				},
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				}
+			]
+		},
+		{
+			"id": "95fc0452-81d6-4419-8015-82dee2001f3c",
+			"title": "4e · Conjecturer avec le tableur · Applications",
+			"series_type": "applications",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Conjecturer avec le tableur",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableur : chercher la solution d'une équation",
+					"templateId": "c57f5de1-445d-4326-a5a4-eee37d2d5965",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableur : la formule pour tester une équation",
+					"templateId": "2dfcca8b-a9e2-47ae-bd5e-aec2a8607643",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7cffdc27-d4a0-4a1e-bb2f-a5f963fdbeb0",
+			"title": "4e · Chercher une solution par un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Chercher une solution par un programme",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Algorithme : un programme qui cherche la solution d'une équation",
+					"templateId": "68a601f6-80f4-4ac4-bf5d-6ed0a4ae6458",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Algorithme : compléter un programme qui cherche une solution",
+					"templateId": "038c3680-33cd-434b-b6b8-27e4bb3300b1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e4e8cb12-e6ee-49e0-946b-03538a755807",
+			"title": "4e · Mettre en équation et conjecturer · Bilan",
+			"series_type": "review",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"part_name": "Mettre en équation et conjecturer",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Mettre en équation ax + b = cx + d",
+					"templateId": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la mise en équation",
+					"templateId": "ceb83b15-ca3a-41e6-bdf4-3aaaa8e4ae0a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : mettre un problème en équation, les étapes",
+					"templateId": "1b6e8bdd-b832-4f6e-8f8c-df7b96da915c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : exprimer une quantité en fonction de x",
+					"templateId": "7ce8bdcc-1308-4a5b-8880-81e449d932f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableur : chercher la solution d'une équation",
+					"templateId": "c57f5de1-445d-4326-a5a4-eee37d2d5965",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableur : la formule pour tester une équation",
+					"templateId": "2dfcca8b-a9e2-47ae-bd5e-aec2a8607643",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "97999276-a151-4713-8c50-68b0c234c82d",
+			"title": "4e · Préparation · Équations et égalités à trou de 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Addition",
+					"templateId": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Multiplication $a \\times x=b$",
+					"templateId": "aca32223-37cb-4d05-8d4d-5fe27bb9b921",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "1cd9dc60-8fcf-4f8e-85e4-b5a66398f8cf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Quelle équation traduit le problème ?",
+					"templateId": "d4668b2d-5eba-4836-8661-b13776b9c422",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		}
+	]
+}
