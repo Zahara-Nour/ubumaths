@@ -2,16 +2,16 @@
 title: Achille court toujours
 date: 2027-01-25
 author: merdranpo
-lede: Depuis 2 500 ans, chaque fois qu'Achille arrive où était la tortue, elle a un peu avancé. Le Capitaine a perdu patience. La tortue, elle, négocie sa reddition.
+lede: Un philosophe avait démontré que la tortue ne pouvait pas perdre. Tout le Royaume a parié sur elle.
 ---
 
-C'est l'une des plus longues courses de l'histoire. Achille, champion de vitesse, a laissé cent mètres d'avance à une tortue. Puis il s'est élancé. Mais chaque fois qu'il atteint l'endroit où se trouvait la tortue, celle-ci a un peu avancé. Il atteint ce nouvel endroit, elle a encore avancé. Et ainsi de suite. Selon un philosophe nommé Zénon, il ne la rattrapera jamais.
+Le stade de Cracovenn affichait complet. Au programme : Achille, champion de vitesse, contre une tortue, à qui on avait laissé cent mètres d'avance. Juste avant le départ, le philosophe Zénon, invité d'honneur, a pris la parole : « Achille ne la rattrapera jamais. Quand il arrivera là où était la tortue, elle aura un peu avancé. Quand il arrivera à ce nouvel endroit, elle aura encore avancé. Et ainsi de suite, sans fin. »
 
-Le Capitaine Bordure, chargé d'assurer la sécurité de la course, a perdu patience après 2 500 ans. « Assez réfléchi ! » Il a ordonné l'assaut. Un bataillon de Palotins a encerclé la tortue. Celle-ci n'a opposé aucune résistance et a demandé à négocier.
+La démonstration a fait l'effet d'une bombe. Les Polonais se sont rués aux guichets pour parier sur la tortue. Mère Ubu, qui tenait les guichets, a accepté tous les paris. Elle a misé, elle, sur Achille.
 
-Les termes de la reddition sont en cours de discussion. La tortue exige « l'honneur des armes » et un plat de salade. Achille, épuisé, demande surtout qu'on arrête la course. Zénon, interrogé, maintient sa position : « Il ne peut pas la rattraper. Je l'ai démontré. »
+Le Docteur Faustroll a donné le départ, chronomètre en main. Achille a rattrapé la tortue en onze secondes et un dixième. Mère Ubu a encaissé la recette de l'année.
 
-Le Docteur Faustroll a fait chronométrer une nouvelle course, au stade de Cracovenn. Achille a rattrapé la tortue en onze secondes et un dixième. Zénon a demandé à revoir la course au ralenti, en coupant chaque seconde en deux, puis chaque moitié en deux. Il n'est toujours pas arrivé au bout de la première seconde.
+Zénon a demandé à revoir la course au ralenti, en coupant chaque seconde en deux, puis chaque moitié en deux. Il n'est toujours pas arrivé au bout de la première seconde. Pour lui, Achille court toujours.
 
 ## Le vrai du faux
 
