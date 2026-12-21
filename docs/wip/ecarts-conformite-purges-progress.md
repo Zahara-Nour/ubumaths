@@ -8,14 +8,30 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : lot ouvert le 2026-12-21 (L217, L218, L219, L220), les quatre vérifiés vrais ; rien codé.
-- **Prochaine action** : phase 0 posée à David (L217 : reprendre les suppressions en échec ou
-  vider IP et navigateur au-delà d'un an ; question d'accès de la migration).
-- **En attente de David** : réponses de phase 0.
-- **Pièges** : `run_cleanup_all` a pour dernière définition `20261219155650_polonais_effacement_nocturne.sql`
-  (pas celle que cite L219) ; migration = question d'accès, tests d'intégration rouges sans
-  elle, `security-auditor`.
+- **État** : code, migration `20261221111602_purges_conformite_suite.sql`, tests (rouges sans
+  elle : 8/12 ; verts avec : 95/95 sur 6 fichiers d'intégration) et doc commités ; revues
+  `code-reviewer` + `security-auditor` en cours ; PR pas encore ouverte.
+- **Prochaine action** : traiter les findings, `types:cliquet`, ouvrir la PR, merger au vert,
+  puis `db:migrate` (additive, question d'accès tranchée) depuis le dépôt principal.
+- **En attente de David** : rien. L217 A (TS) et L218 (1) (route) n'agissent qu'après le
+  prochain `deploy:prod`.
+- **Pièges** : `admin-suppression-eleve` (PR ouverte, en pause) déplace la route de suppression
+  dans `src/lib/server/account-deletion.ts` : son rebase devra garder le second appel de
+  `minimize_account_audit_logs` après `deleteUser` (et le faire aussi pour la suppression par
+  l'admin).
 - **Worktree** : `../ubumaths-wt-ecarts-conformite-purges`, branche `fix/ecarts-conformite-purges`.
+
+## Phase 0 (validée par David le 2026-12-21, « je te suis »)
+
+- L217 : A + B. A restreint ensuite (fait signalé à David) : une suppression `failed` qui
+  nomme des fichiers vient d'un `deleteUser` en échec, le compte VIT encore ; la tâche ne la
+  reprend que quand le compte n'existe plus. B : IP et navigateur vidés au-delà d'un an.
+- L218 : second vidage après `deleteUser` ; `status_changed_by` remis à NULL par
+  `delete_user_account`, lignes d'audit de ces profils qui le nomment vidées.
+- L219 : `partial` dans `run_cleanup_all` ; effacement d'élèves en échec reste `failed`.
+- L220 : index, même résultat.
+- Question d'accès : personne ne gagne d'accès ; l'admin perd IP/navigateur des traces de plus
+  d'un an et les valeurs des deux restes de L218.
 
 ## Journal
 
@@ -30,3 +46,8 @@ status: en cours
 - L219 vrai : `run_cleanup_all` (`20261219155650_polonais_effacement_nocturne.sql:157`) écrit
   encore `'success'  -- Partial success = success`.
 - L220 vrai : balayage de toute `audit_logs` dans `delete_user_account`, sans index.
+- Code : `minimize_account_audit_logs` (serveur seul) extrait de `delete_user_account` ;
+  route : second appel après `deleteUser`, non bloquant ; cron : `in(status, completed|failed)`,
+  compte lu dans `profiles`, compteur `kept`.
+- Reste connu, écrit dans `rgpd.md` : une modification de `student_exercise_mastery` par l'élève
+  entre les deux appels n'est pas vidée (seul `record_id` la rattache, la ligne part en cascade).
