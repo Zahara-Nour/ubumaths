@@ -714,10 +714,19 @@ par élève visé, jamais stocké :
 - **Élèves** : la liste de l'affectation, `GET /api/worksheets/assignments/[id]/students` (membres
   actifs des classes visées, l'archivé exclu, plus les élèves visés nommément ; réservée au créateur
   et à l'admin), triée en français, nom puis prénom, chacun une fois.
-- **Copie** : celle de l'aperçu « copie d'un élève » (`…/preview?studentId=`), au niveau de guidage de
-  l'affectation ; affectation commune (`per_student_copies` faux) : une seule demande, la même copie
-  pour tous.
-- **Rendu** : exactement le PDF de l'élève (énoncés seuls, mêmes cadres, même `worksheetHeader`) ;
+- **Copie** : celle de l'aperçu « copie d'un élève » (`…/preview?studentId=&corrections=toutes`), au
+  niveau de guidage de l'affectation, avec toutes ses corrections, même celles que l'élève ne voit pas
+  encore (`corrections=toutes`, route réservée au créateur et à l'admin, qui les voient déjà dans
+  l'aperçu sans élève) ; affectation commune (`per_student_copies` faux) : une seule demande, la
+  même copie pour tous.
+- **Forme** (V343, décision de David du 2026-12-21) : « Forme à imprimer », comme l'onglet PDF —
+  Énoncés (par défaut), Réponses, Corrigé, Fiche + corrigé (`studentCopyTypst(…, form)`, option
+  `form` de `generateStudentWorksheetTypst`). Chaque forme suit l'ordre mélangé et les valeurs de la
+  copie de l'élève : c'est le corrigé à rendre avec SA copie. Réponses et corrigé d'une copie
+  portent son nom (et sa classe si elle est connue) sous le titre (`namedCorrections` du
+  générateur) ; le corrigé commun garde le titre seul. L'onglet Lot de la page de la fiche, hors
+  affectation, donne à tous la même copie, sans mélange, et son corrigé général lui correspond.
+- **Rendu** : exactement le PDF de l'élève (forme Énoncés : énoncés seuls, mêmes cadres, même `worksheetHeader`) ;
   le nom (« Nom Prénom », jamais saisi) remplit la ligne « Nom » **toujours**, même sur une fiche
   d'exercices sans « Nom de l'élève » (décision de David, 2026-10-15 : l'option ne règle que la
   ligne à remplir du PDF commun) ; la classe, si elle est connue, sinon ligne
@@ -734,7 +743,8 @@ par élève visé, jamais stocké :
   d'en-tête (`renderDocumentPreamble`) ; dans un gabarit qui a sa case `{{instructions}}`, le
   générateur n'applique que `escapeTypst`. Test compilé : `texte-du-prof-typst.test.ts`.
 - **Compilations une à une** : elles partagent le compilateur et ses images (`resetShadow`) ;
-  le dernier choix du sélecteur gagne. Retour : la fiche, ou l'aperçu si l'on en vient
+  le dernier choix du sélecteur gagne (copie comme forme : une préparation de forme dépassée ne
+  réécrit rien, `buildToken`). Retour : la fiche, ou l'aperçu si l'on en vient
   (`?depuis=apercu`, `assignmentCopiesReturn`) ; une affectation d'une autre fiche que celle de
   l'adresse est refusée.
 - **Assemblage** (`assembleStudentCopies`) : un bloc `#[…]` par copie (ses réglages de page ne

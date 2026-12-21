@@ -3464,7 +3464,10 @@ décalage et toucher viennent de `utils/scene-commune.ts`, partagé avec la monn
 **toucher pour marquer** : un objet touché est barré (aide de comptage, non jugée, rien
 d'enregistré, effacée à la collection suivante ; « Effacer les marques ») — classe `SceneMarks`
 de `nodes/scene-marks.svelte.ts`, commune aux deux blocs. Nom accessible
-« Collection d'objets », **jamais le nombre**. PDF en Typst natif, noir sur blanc. Dans un choix d'une
+« Collection d'objets », **jamais le nombre**. PDF en Typst natif, noir sur blanc ; un dessin
+plus large que sa colonne (fiche à deux colonnes, ~8,5 cm) y est réduit en entier, proportions
+gardées, un dessin qui tient garde sa taille (`fitToColumn`, V339, décision de David du 2026-12-21 ;
+test compilé `collection-typst-colonne.test.ts`). Dans un choix d'une
 case choix : `--collection-taille: 3cm` (comme l'horloge) ; série figée : `withChoiceCollectionSize`.
 
 **Centaines et milliers** (chantier [collection-centaines](../archive/wip/collection-centaines-progress.md),
