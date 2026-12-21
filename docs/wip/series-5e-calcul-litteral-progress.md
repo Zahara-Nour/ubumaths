@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR #4374 mergée, création des brouillons demandée._
+_Mis à jour le 2026-12-21 : brouillons créés, publiés complétés, PR de rangement ouverte._
 
-- **État** : écarts validés, PR #4374 mergée ; worktree de rangement ouvert · **Prochaine action** : vérifier les
-  ids écrits par `create-questions`, puis migration de rangement (`--nom 5_series_calcul_litteral`, + point 5-039
-  sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : rien (fusion des nœuds décidée) · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+- **État** : 33 brouillons en prod, 17 publiés complétés ; PR de rangement (migration générée + fusion « écriture
+  simplifiée » → « réduction ») · **Prochaine action** : merge, puis `db:migrate` par David (part aussi
+  `20261221080554_polonais_duel_pack_courbes`, additive, chantier qui-est-ce : prévenir), vérifier en prod, relecture
+  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
 
 ---
@@ -247,3 +248,10 @@ Réponse de David (2026-12-21) : « oui ».
   simplifiée » (`ab358f48`) dans « réduction » (`59d5a739`, nom gardé)** : ses 8 modèles, ses 2 exercices et le point
   3-012 y passent, l'ancien nœud est archivé ; 5-039 posé sur les 4 modèles de 5e. Migration écrite à la main dans la
   PR de rangement.
+- 2026-12-21 : question d'accès tranchée par David (personne ne gagne ni ne perd d'accès). Migration générée
+  `20261221081601_…_rangement_tags` (33 brouillons + 5-039 sur `08a3f943`, `8af22815`) ; fusion écrite à la main
+  `20261221081901_…_rangement_fusion_ecriture_simplifiee` (8 modèles, 2 rangements d'exercices, point 3-012, nœud
+  archivé, 5-039 sur les 4 de 5e), test 18/18, rouge sans elle. La fusion cassait les tests qui rejouent d'anciennes
+  migrations sur l'arbre actuel : `treeOfItsTime` / `TREE_CHANGES` (`tests/helpers/database/later-migrations.ts`)
+  rejoue chacune dans l'arbre de son époque ; seeds retouchés (`ARCHIVES_DEPUIS`, `RERATTACHES_DEPUIS`).
+  `security-auditor` : rien de bloquant (écart L234 au registre, générateur) ; `code-reviewer` : corrigé.
