@@ -9660,7 +9660,6 @@ export type Database = {
 				Row: {
 					consent_given_at: string | null;
 					consent_ip: unknown;
-					consent_token: string;
 					consent_token_hash: string;
 					consent_user_agent: string | null;
 					created_at: string;
@@ -9678,7 +9677,6 @@ export type Database = {
 				Insert: {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
-					consent_token?: string;
 					consent_token_hash: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
@@ -9695,7 +9693,6 @@ export type Database = {
 				Update: {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
-					consent_token?: string;
 					consent_token_hash?: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
