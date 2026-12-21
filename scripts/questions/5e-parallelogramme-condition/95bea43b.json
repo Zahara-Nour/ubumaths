@@ -19,8 +19,8 @@
 						},
 						{
 							"label": "AB + AD",
-							"answer": "{{if:b!=0|{{eval:a+b}}|{{eval:2*a}}}}",
-							"message": "{{if:b!=0|Tu as additionné deux côtés : [CD] est opposé à [AB], il a simplement la même longueur que lui.|Tu as doublé AB : [CD] est opposé à [AB], il a la même longueur que lui, pas le double.}}"
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné deux côtés : [CD] est opposé à [AB], il a simplement la même longueur que lui."
 						},
 						{
 							"label": "2 × AB",
@@ -50,7 +50,8 @@
 					"**Propriété.** Dans un parallélogramme, les **côtés opposés** ont la même longueur.",
 					"$[CD]$ est le côté opposé à $[AB]$ (et non à $[AD]$) : $CD = AB = \\textcolor{{{color:primary.0}}}{{{a}}}$ cm."
 				]
-			}
+			},
+			"conditions": ["b >= 1"]
 		},
 		{
 			"blanks": [
