@@ -33,6 +33,7 @@ import { Node, mergeAttributes, InputRule } from '@tiptap/core';
 import type { NodeViewRendererProps } from '@tiptap/core';
 import { Plugin, PluginKey, Selection, NodeSelection, TextSelection } from '@tiptap/pm/state';
 import { parseCustomSafe, toLatex, parseLatexSafe, toCustom } from '#lib/mathAST/index.ts';
+import { bareDecimalCommasToLatex } from '#lib/utils/french-math.ts';
 import {
 	ajouterLigne,
 	aRelationARanger,
@@ -536,8 +537,10 @@ export const MathInline = Node.create({
 			// Create MathLive field (custom web component)
 			const mathfield = document.createElement('math-field') as MathFieldElement;
 
-			// Set initial LaTeX value
-			mathfield.value = node.attrs.latex as string;
+			// Valeur initiale. Virgule nue entre deux chiffres montrée en virgule
+			// décimale `{,}`, comme à l'aperçu (ADR 0059) ; le nœud n'est réécrit qu'à
+			// la prochaine modification (aucune transaction à l'ouverture).
+			mathfield.value = bareDecimalCommasToLatex(node.attrs.latex as string);
 
 			// Style as inline element (CSS handles styling via .math-inline-wrapper)
 			mathfield.style.display = 'inline-block';
@@ -699,8 +702,11 @@ export const MathInline = Node.create({
 
 					// Only update mathfield if the value actually differs
 					// (avoid updating when we're the source of the change)
-					if (updatedNode.attrs.latex !== mathfield.value) {
-						mathfield.value = updatedNode.attrs.latex as string;
+					// Comparés une fois les virgules décimales posées : le champ montre `{,}`
+					// là où le nœud a une virgule nue, sans que ce soit une modification.
+					const shown = bareDecimalCommasToLatex(updatedNode.attrs.latex as string);
+					if (shown !== bareDecimalCommasToLatex(mathfield.value)) {
+						mathfield.value = shown;
 					}
 
 					return true; // View can be reused
@@ -947,8 +953,9 @@ export const MathBlock = Node.create({
 			// Valeur initiale. Un calcul centré écrit avant les fractions au grand format
 			// est affiché dans la nouvelle forme ; le nœud, lui, n'est réécrit qu'à la
 			// prochaine modification (aucune transaction à l'ouverture d'un document).
+			// Virgule nue entre deux chiffres montrée en `{,}`, comme à l'aperçu (ADR 0059).
 			let latexRecu = node.attrs.latex as string;
-			mathfield.value = normaliserCalcul(latexRecu) ?? latexRecu;
+			mathfield.value = bareDecimalCommasToLatex(normaliserCalcul(latexRecu) ?? latexRecu);
 
 			// Use display mode for block math (renders fractions vertically, not inline)
 			mathfield.setAttribute('math-style', 'display');
@@ -1164,7 +1171,7 @@ export const MathBlock = Node.create({
 					// nouvelle forme diffère du nœud tant qu'il n'a pas été modifié.
 					const latex = updatedNode.attrs.latex as string;
 					if (latex !== mathfield.value && latex !== latexRecu) {
-						mathfield.value = normaliserCalcul(latex) ?? latex;
+						mathfield.value = bareDecimalCommasToLatex(normaliserCalcul(latex) ?? latex);
 					}
 					latexRecu = latex;
 

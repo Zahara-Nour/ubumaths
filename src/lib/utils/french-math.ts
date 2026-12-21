@@ -141,10 +141,11 @@ const TEXT_COMMAND = /\\text(?:bf|it|rm|sf|tt|normal)?\s*\{[^{}]*\}/g;
 /**
  * En français, « ; » sépare : une virgule nue entre deux chiffres (`0,05`) est
  * décimale et devient la virgule LaTeX `{,}` (sans espace après, contrairement
- * à la virgule de ponctuation). Le texte `\\text{…}` n'est pas touché. V345,
+ * à la virgule de ponctuation). Le texte `\\text{…}` n'est pas touché. Sert au
+ * rendu ({@link toLocaleDecimal}) et au champ de formule de l'éditeur. V345,
  * décision de David du 2026-12-21 (docs/systeme/ecriture-des-nombres.md).
  */
-function bareDecimalCommasToLatex(latex: string): string {
+export function bareDecimalCommasToLatex(latex: string): string {
 	let result = '';
 	let last = 0;
 	for (const match of latex.matchAll(TEXT_COMMAND)) {

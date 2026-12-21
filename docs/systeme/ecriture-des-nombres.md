@@ -74,6 +74,9 @@ Quelle que soit l'écriture de l'auteur (`0.05`, `0,05`, `0{,}05`), l'affichage 
   une ponctuation, LaTeX met une espace après (« 0, 05 ») ; `{,}` est un caractère ordinaire.
   `toLocaleDecimal` fait la conversion juste avant l'affichage, à l'écran
   (`components/markdown/utils/math-utils.ts`) comme au PDF (`ubumark/generators/typst-generator.ts`).
+- **Le champ de formule de l'éditeur** (`extensions/math-extension.ts`) montre lui aussi `{,}`
+  (`bareDecimalCommasToLatex`) ; le texte enregistré n'est réécrit que si l'auteur modifie la
+  formule.
 - **Espaces fines par groupes de trois dès 5 chiffres**, chaque côté de la virgule compté à part
   (BIPM) : `1024`, `30\,000`, `0{,}123\,45`. Dès 4 chiffres pour un modèle réglé « Espaces dès
   4 chiffres » (règle de l'école). Une seule fonction : `mathAST/digit-grouping.ts`.
@@ -87,6 +90,10 @@ Quelle que soit l'écriture de l'auteur (`0.05`, `0,05`, `0{,}05`), l'affichage 
 
 ## Code
 
+- `scripts/inventaire-virgules-enonces.ts` — relève, en lecture seule, les formules à virgule nue
+  de la base (listes probables à part).
+- `scripts/reecrire-listes-virgule-enonces.ts` — réécrit au « ; » les listes de la prod relevées
+  le 2026-12-21 (simulation par défaut ; à lancer avant le `deploy:prod` qui livre l'ADR 0059).
 - `src/lib/utils/french-math.ts` — `toLocaleDecimal` : virgule nue entre chiffres → `{,}` (français),
   point → `{,}` (français) ou `.` (anglais), groupement.
 - `src/lib/mathAST/decimal-comma.ts` — lecture de la virgule nue dans la saisie de l'élève et dans
