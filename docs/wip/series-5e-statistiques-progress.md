@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition proposés._
+_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (page à cocher), rien d'écrit hors `docs/` · **Prochaine action** :
-  phase 0 du lot (24 modèles neufs, erreurs prévues de 11 publiés) après la réponse de David · **En attente de
-  David** : les quatre questions de « Découpage et composition » · **Pièges** : 6e et 5e partagent presque tout le
-  programme de probabilités ; titres de 6e à ne pas reprendre (« Problème : quel sac choisir ? ») · **Worktree /
-  branche** : aucun (journal sur `main`).
+- **État** : composition validée (oui aux quatre questions) ; phase 0 du lot proposée, rien d'écrit hors `docs/` ·
+  **Prochaine action** : worktree `../ubumaths-wt-series-5e-statistiques`, générateurs du lot · **En attente de
+  David** : « Phase 0 du lot : oui ? » · **Pièges** : titres de 6e voisins (« Problème : quel sac choisir ? ») ;
+  pourcentages et angles tirés entiers · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -77,3 +76,103 @@ nom de son groupe.
 3. Erreurs prévues des 11 publiés de 5e repris, dans le lot de ce chapitre ? Recommandation : oui.
 4. Le prolongement « diagrammes de Florence Nightingale » : laissé de côté (pas de série « Pour aller plus loin ») ?
    Recommandation : oui.
+
+### Réponse de David (2026-12-21)
+
+« oui », en réponse au message qui donnait une recommandation pour chacune des quatre questions : composition validée ;
+**2. oui** (`niveauxPreparation: ["6", "CM2"]`, `niveauxAcceptes: ["6", "CM2"]`) ; **3. oui** (erreurs prévues des 11
+publiés de 5e dans ce lot) ; **4. oui** (Florence Nightingale laissée de côté, pas de série « Pour aller plus loin »).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-21)
+
+24 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangés sur le nœud de leur point (lu en
+prod, 2026-12-21) : « effectifs et fréquences » `e1dc7fcc` (5-134) ; « Représenter des données » `d5f49f81` (5-075,
+point sur la notion) ; « moyenne » `7855ef87` (5-080, 5-139) ; « tableaux » `5b23f7ba` (5-136) ; « diagrammes en
+barres » `47f43989` (5-112, 5-137) ; « diagrammes circulaires » `c128fb52` (5-113) ; « courbes et repères » `01588967`
+(5-135) ; « choisir une représentation » `ef6c2622` (5-079) ; « événements » `bf76cfc3` (5-082) ; « équiprobabilité »
+`52f15108` (5-083) ; « fréquences » `fee494e2` (5-084). **Titres grepés en prod le 2026-12-21 (tous statuts) : aucun
+pris** ; voisins évités : « Vrai ou faux : fréquence et probabilité » (6e), « Problème : quel sac choisir ? » (6e),
+« Angle d'un secteur d'un diagramme circulaire » (1re), « Méthode : quelle fréquence pour comparer deux groupes ? »
+(1re G). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 8 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 6 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; Applications et Problèmes à
+saisie (P1 et P4 finissent par un choix). Chaque variation a un coup de pouce et une correction en étapes (sans « 1. »
+en tête). Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune
+en `exerciseInstruction` seulement quand l'énoncé n'est que la formule ; `$$…$$` seulement seule ou en fin de phrase.
+Tableaux de plus de 4 colonnes vérifiés sur petit téléphone (`pnpm voir --petit`). Pourcentages et angles tirés
+entiers ; fractions attendues avec `acceptDecimal` quand le décimal est court. Variables : jamais `e` ni `i`. Erreurs
+prévues : trois par case à écrire, vérifiées par script sur tous les tirages (aucune n'égale la bonne réponse ni une
+autre erreur de la case ; sinon garde `{{if}}` vers une autre vraie erreur) ; les choix et vrai/faux n'en reçoivent
+pas, le piège de chaque option va dans la correction.
+
+| Id  | Titre                                                   | Point | Variations (détail : composition)                                     |
+| --- | ------------------------------------------------------- | ----- | --------------------------------------------------------------------- |
+| C1  | Carte : effectif et fréquence                           | 5-134 | carte                                                                 |
+| C2  | Cours : vrai ou faux sur les fréquences                 | 5-134 | 4 : fréquence 1,5 ; 1/4 = 0,25 = 25 % ; somme 1 ; effectifs comparés  |
+| M1  | Méthode : calculer une fréquence                        | 5-134 | 3 : quoi diviser ; passer au pourcentage ; comparer deux classes      |
+| P1  | Problème : comparer deux groupes avec les fréquences    | 5-134 | 2 : sport en club (deux classes) ; demi-pensionnaires (deux collèges) |
+| P2  | Problème : dépouiller une enquête                       | 5-075 | 2 : couleur préférée ; fruit préféré (20 réponses brutes)             |
+| C3  | Carte : la moyenne d'une série                          | 5-080 | carte                                                                 |
+| C4  | Cours : vrai ou faux sur la moyenne                     | 5-139 | 3 : valeur du milieu ; plus grande que le max ; + 1 à chaque note     |
+| M2  | Méthode : calculer une moyenne                          | 5-080 | 2 : la démarche ; une note au-dessus de la moyenne                    |
+| P3  | Problème : raisonner avec une moyenne                   | 5-080 | 3 : note manquante ; total d'une équipe ; deux groupes de même taille |
+| C5  | Carte : interpréter des données                         | 5-137 | carte                                                                 |
+| C6  | Cours : vrai ou faux sur l'interprétation des données   | 5-136 | 3 : âge le plus fréquent ; plus grand secteur ; plus forte hausse     |
+| M3  | Méthode : interpréter un graphique ou un diagramme      | 5-135 | 3 : plus forte hausse ; âge le plus fréquent ; part d'un secteur      |
+| C7  | Carte : représenter des données                         | 5-112 | carte                                                                 |
+| C8  | Cours : vrai ou faux sur les diagrammes                 | 5-113 | 3 : 25 % → 25° ; axe à 50 ; 360° en tout                              |
+| M4  | Méthode : construire un diagramme                       | 5-113 | 2 : angle d'un secteur ; échelle de l'axe                             |
+| A1  | Calculer l'angle d'un secteur                           | 5-113 | 3 : effectif sur 36, 60 ou 72 ; pourcentage donné ; angle restant     |
+| C9  | Carte : choisir une représentation                      | 5-079 | carte                                                                 |
+| C10 | Carte : le vocabulaire du hasard                        | 5-082 | carte                                                                 |
+| C11 | Cours : vrai ou faux sur expérience, issue et évènement | 5-082 | 4 : mesurer sa table ; obtenir 7 ; obtenir 5 ; nombre pair            |
+| C12 | Carte : calculer une probabilité                        | 5-083 | carte                                                                 |
+| C13 | Cours : vrai ou faux sur les probabilités               | 5-083 | 4 : une chance sur quatre ; loto ; dix fois 1 ; deux couleurs         |
+| P4  | Problème : comparer deux probabilités                   | 5-083 | 2 : deux sacs (3/8, 5/12) ; roue contre dé                            |
+| C14 | Carte : répéter une expérience                          | 5-084 | carte                                                                 |
+| A2  | Remplir un tableau d'effectifs et de fréquences         | 5-084 | 3 : effectif de la 6e face ; fréquence en décimal ; pile en %         |
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case                                   | Erreurs prévues                                                                                   |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| P1     | pourcentage de chaque groupe (×2)      | l'effectif pris pour un pourcentage ; la fréquence décimale sans × 100 ; la part des autres       |
+| P2     | effectif d'une réponse                 | une réponse oubliée (− 1) ; une réponse comptée deux fois (+ 1) ; 20 − effectif (les autres)      |
+| P2     | sa fréquence en pourcentage            | l'effectif écrit en % ; la fréquence décimale sans × 100 ; la part des autres                     |
+| P3     | note manquante (4m − s)                | la moyenne des trois notes ; la moyenne visée m ; le total visé 4m sans soustraire                |
+| P3     | total d'une équipe (m × n)             | m + n ; m ; m × (n − 1)                                                                           |
+| P3     | moyenne de deux groupes de même taille | m₁ + m₂ ; le total des deux groupes ; l'écart m₂ − m₁                                             |
+| A1     | angle depuis un effectif               | le pourcentage pris pour l'angle ; l'effectif ; l'angle sur 180°                                  |
+| A1     | angle depuis un pourcentage            | le pourcentage ; l'angle sur 180° (1,8 p) ; l'angle du reste                                      |
+| A1     | angle restant                          | 180° − somme ; la somme des autres ; 360° moins un angle oublié                                   |
+| A2     | effectif de la 6e face                 | la somme des cinq ; le nombre de lancers ; le nombre de lancers ÷ 6 (gardé s'il n'est pas entier) |
+| A2     | fréquence en décimal                   | l'effectif ; le pourcentage ; l'effectif ÷ 100                                                    |
+| A2     | pile en pourcentage                    | l'effectif ; la fréquence décimale ; le pourcentage de face                                       |
+| P4     | probabilité de chaque situation (×2)   | favorables ÷ défavorables ; fraction renversée ; la probabilité de l'autre couleur                |
+
+Écarts à la composition, voulus : P2 « effectif ÷ nombre de catégories » et A2 « effectif ÷ 6 », « essais ÷ effectif »
+remplacés (ils ne donnent pas un nombre qu'un élève écrit) ; P3 v2 précisée (deux groupes de même taille).
+
+**Erreurs prévues des 11 publiés de 5e** (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par
+David ; contrôle par script : seuls `expectedErrors` et les specs ajoutées changent) :
+
+| Modèle                            | Var.    | Erreurs prévues                                                                                          |
+| --------------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| `273050b8` compter des effectifs  | v0, v1  | n − 1 (une donnée oubliée) ; n + 1 (comptée deux fois) ; l'effectif total (20, 18)                       |
+| `d85ade81` ranger dans un tableau | v0, v1  | chaque case : n − 1 ; n + 1 ; l'effectif total (16, 15)                                                  |
+| `21ebfb57` calculer une fréquence | v1      | l'effectif ; le pourcentage ; l'effectif ÷ 100                                                           |
+| `c5aa0dd9` lire un tableau        | v0 · v1 | effectif de la colonne voisine, l'âge, le total · l'âge voisin, le rang de la colonne, l'effectif lu     |
+| `eeba38c7` lire un diagramme      | v0, v1  | la valeur lue graduation par graduation (÷ 2, ÷ 5) ; la graduation voisine (± 2, ± 5) ; la barre voisine |
+| `593cb70b` lire un circulaire     | v0, v1  | part ÷ autres ; fraction renversée ; sur le nombre de catégories (3 ou 4)                                |
+| `06c07f43` lire un graphique      | v0 · v1 | valeur de l'année voisine (± 1), l'année · l'année voisine (± 1), le rang de l'année, la valeur          |
+| `446c1b41` interpréter un tableau | v1 · v2 | 12 ans compté, 13 ans seul, moins de 12 ans · les âges additionnés (50), 4 (colonnes), trois colonnes    |
+| `0d7dca16` issues                 | v1      | 1 ; n − 1 ; n + 1                                                                                        |
+| `5d0dc0e5` issues équiprobables   | v0–v2   | favorables ÷ défavorables ; fraction renversée ; la probabilité du contraire (v1 : 1/3, trois couleurs)  |
+| `f4f0d076` décimal ou pourcentage | v0 · v1 | le pourcentage, l'effectif, l'effectif ÷ 100 · la fréquence décimale, le nombre de secteurs, perdre en % |
+
+Les modèles empruntés à la 6e ont déjà leurs erreurs prévues sur les cases à écrire, ou n'ont que des choix.
+
+### Question posée à David
+
+Phase 0 du lot : oui ? Recommandation : oui.
