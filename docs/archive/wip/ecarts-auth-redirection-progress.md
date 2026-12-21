@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, correctif écrit._
+_Mis à jour le 2026-12-21, après #4395 : lot fini, journal archivé._
 
-- **État** : V332 corrigé sur la branche (2 commits), tests verts, vu dans Chrome. `code-reviewer` fait (2 défauts corrigés) ; `security-auditor` en cours.
-- **Prochaine action** : finir l'audit, pousser, PR, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archive du journal).
-- **En attente de David** : rien (phase 0 tranchée).
+- **État** : lot fini. V332 corrigé par #4395, barré au registre. Défaut voisin de la garde partagée inscrit : V350.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : le formulaire poste sur `?/login` : le navigateur remplace la query, `redirectTo` est perdu avant même d'arriver au serveur. Il faut le porter dans le formulaire (champ caché) ou dans l'`action`. `validateRedirectUrl` retombe sur `/`, pas sur `/dashboard`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-auth-redirection`, `fix/ecarts-auth-redirection`.
 
@@ -35,3 +35,5 @@ _Mis à jour le 2026-12-21, correctif écrit._
   site a montré une autre 500 (`redirect()` de SvelteKit 3 refuse une URL absolue) → ramenée à son
   chemin. Limite connue, gardée : sans JavaScript, un échec de mot de passe perd `redirectTo`
   (l'action `?/login` efface la query).
+- #4395 mergée. Un rouge d'infrastructure en CI (conteneur Supabase qui ne démarre pas, job
+  « Garde SECURITY DEFINER ») relancé : vert. Lot clos.
