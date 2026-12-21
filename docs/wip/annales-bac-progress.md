@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; **liste des thèmes complète** (50 thèmes, 7 groupes de filtre, voir « Liste des thèmes validée ») ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : rien ; présenter les doublons de l'arbre et comment les résorber.
+- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
+- **Prochaine action** : trancher avec David Nombres complexes / Matrices / Graphes (groupes à part ? plusieurs thèmes chacun ?), puis faire valider la liste entière ; ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : groupes à part et thèmes pour Nombres complexes, Matrices, Graphes (réponse donnée le 2026-12-21, à trancher).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -212,11 +212,11 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   Probabilités conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle ·
   Loi de Poisson · Loi uniforme continue · Dénombrement · Concentration et loi des grands nombres ·
   Échantillonnage.
-- **Groupe Expertes (David, 2026-12-21) : pas de groupe « Expertes »** (nom d'un niveau). Nombres complexes
+- **Groupe Expertes, en discussion (David, 2026-12-21) : pas de groupe « Expertes »** (nom d'un niveau). Nombres complexes
   (un seul thème ; en géométrie, + thèmes de la grille) et Matrices → Calcul et algèbre ; Chaînes de Markov
   (thème à part) → Probabilités et statistiques ; **Graphes dans un groupe à part**. Données : 0 annale (les
   expertes ne sont pas à l'écrit), 1 exercice en prod ; décision appuyée sur le programme de Tle expertes.
-- **Liste des thèmes validée (2026-12-21), 50 thèmes, 7 groupes de filtre** :
+- **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
   1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
      degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
      trigonométrique · Suites · Récurrence · Limites de suites · Limites de fonctions · Continuité et TVI ·
