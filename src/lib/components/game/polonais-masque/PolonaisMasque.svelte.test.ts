@@ -216,11 +216,11 @@ describe('PolonaisMasque', () => {
 });
 
 describe('PolonaisMasque — le pack des courbes (lot 7b)', () => {
-	it('24 courbes tracées, une lettre de A à X, la fenêtre dite une fois ; pas de défi (7c)', async () => {
+	it('24 courbes tracées, une lettre de A à X, la fenêtre dite une fois ; avec défi (7c)', async () => {
 		const challenge = createRawSnippet(() => ({ render: () => '<p>Défier un camarade</p>' }));
 		await render(PolonaisMasque, { challenge });
 		await page.getByRole('button', { name: /Les courbes/ }).click();
-		await expect.element(page.getByText('Défier un camarade')).not.toBeInTheDocument();
+		await expect.element(page.getByText('Défier un camarade')).toBeVisible();
 		await page.getByRole('button', { name: /Le Galopin/ }).click();
 		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
 		const names = cards()

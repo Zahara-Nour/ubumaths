@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, après #4380 (lot 7b mergé)._
+_Mis à jour le 2026-12-21, lot 7c en cours (branche `feat/qui-est-ce-courbes-duel`)._
 
 - **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : mergé (#4380), attend le prochain `deploy:prod`.
-- **Prochaine action** : 7c, le duel des courbes : migration additive de `polonais_duels_pack_check` (question d'accès déjà tranchée au découpage : rien de neuf à lire), `DB_PACKS`, `DUEL_PACK_IDS`.
+- **Prochaine action** : 7c, le duel des courbes : codé et testé (voir « Lot 7c ») ; reste preuve rouge d'intégration, revues, écran, PR.
 - **En attente de David** : `deploy:prod` pour livrer les lots 6 et 7b ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-21, après #4380 (lot 7b mergé)._
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4380) ; 7c : `git worktree add -b feat/qui-est-ce-courbes-duel ../ubumaths-wt-qui-est-ce-courbes-duel origin/main`.
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-courbes-duel`, `feat/qui-est-ce-courbes-duel`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -544,3 +544,9 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
 - **Tests** : tracé (chaque point sur la courbe, morceaux de l'inverse, début de la racine, quadrillage), packs (lettre, mots, grilles, deux ordinateurs finissent 30 parties de courbes aux deux niveaux), gidouilles ; composant : 24 « Courbe A » à « Courbe X » tracées, phrase de la fenêtre une fois, pas de défi ; fin de partie nommée avec la formule.
 - **Revue** (`code-reviewer`, Sonnet) : rien de bloquant ; repris un commentaire périmé et le quadrillage calculé une fois (`<script module>`).
 - **Vu à l'écran** (Chromium, `localhost:5176`, script Playwright : choix des courbes, Galopin, une carte à la trappe) : ordi et iPhone 390 px, courbes lisibles, console sans erreur.
+
+## Lot 7c — le duel des courbes (2026-12-21)
+
+- **Migration** `20261221080554_polonais_duel_pack_courbes.sql` : la contrainte `polonais_duels_pack_check` accepte aussi `courbes`. Ni table, ni policy, ni fonction : aucun accès nouveau (question tranchée au découpage).
+- **Code** : `courbes` dans `DUEL_PACK_IDS` (= tous les packs) et `DB_PACKS` ; borne Zod des cartes avec `CURVE_CARDS`. L'affichage du duel était déjà générique depuis 7b (`cardName`, `cardReveal`, `PACK_WORDS`) : « Est-ce la courbe K ? », « la courbe K (y = …) » à la fin. Ajout : la phrase de la fenêtre (`PACKS[pack].note`) sous le panneau du tour du duel, comme en solo.
+- **Tests** : packs, Zod (création, 11 questions, trappe), `PolonaisMasque` (« Défier un camarade » offert pour les courbes), `DuelBoard` (24 tracés, fenêtre dite une fois, aucune formule pendant la partie, lettres dans « Est-ce … ? », ma courbe petite et lettrée, fin avec la formule), intégration (rangée `courbes`, partie entière, questions croisées refusées, carte hors grille refusée).

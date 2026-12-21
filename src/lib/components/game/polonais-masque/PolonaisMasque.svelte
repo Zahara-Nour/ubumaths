@@ -54,7 +54,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	interface Props {
 		/**
 		 * Sous le choix de l'adversaire : « Défier un camarade » (lot 3c), avec le pack choisi (lot 4c),
-		 * s'il se joue en duel (pas encore les courbes : lot 7c)
+		 * s'il se joue en duel (tous, les courbes depuis le lot 7c)
 		 */
 		challenge?: Snippet<[DuelPackId]>;
 		/** Lot 6 : ce qu'il faut savoir du compte pour la gidouille ; null pour un visiteur */

@@ -52,9 +52,9 @@ describe('les packs', () => {
 		expect(PACKS.figures.title).toBe('Les figures');
 	});
 
-	it('les trois premiers packs se jouent aussi en duel (lot 5c) ; les courbes, en solo seulement (7c)', () => {
-		expect(DUEL_PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures']);
-		expect(isDuelPackId('courbes')).toBe(false);
+	it('tous les packs se jouent aussi en duel, les courbes depuis le lot 7c', () => {
+		expect(DUEL_PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures', 'courbes']);
+		expect(isDuelPackId('courbes')).toBe(true);
 		expect(isDuelPackId('fractions')).toBe(true);
 		expect(isDuelPackId('figures')).toBe(true);
 		expect(isDuelPackId('geometrie')).toBe(false);

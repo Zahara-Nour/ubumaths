@@ -8,14 +8,15 @@ export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures', 'courbes'] as c
 export type PackId = (typeof PACK_IDS)[number];
 
 /**
- * Les packs qui se jouent aussi en duel : tous depuis le lot 5c, sauf les courbes (solo au lot 7b,
- * duel au lot 7c). Un pack neuf peut naître en solo
- * seulement ; pour le duel, il lui faut aussi sa valeur dans `polonais_duels_pack_check` et `DB_PACKS`.
+ * Les packs qui se jouent aussi en duel : tous, les courbes depuis le lot 7c. Un pack neuf peut
+ * naître en solo seulement ; pour le duel, il lui faut aussi sa valeur dans
+ * `polonais_duels_pack_check` et `DB_PACKS`.
  */
 export const DUEL_PACK_IDS = [
 	'entiers-2-99',
 	'fractions',
-	'figures'
+	'figures',
+	'courbes'
 ] as const satisfies readonly PackId[];
 
 export type DuelPackId = (typeof DUEL_PACK_IDS)[number];
