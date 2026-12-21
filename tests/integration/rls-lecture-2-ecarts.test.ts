@@ -17,7 +17,7 @@
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import {
 	cleanupAllTestData,
@@ -33,6 +33,16 @@ import type { Database } from '#lib/types/database.ts';
 // ============================================================================
 
 type Role = 'student' | 'teacher' | 'admin';
+
+// ============================================================================
+// CONSTANTS
+// ============================================================================
+
+const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
+// Clé anon de démonstration de la pile locale (publique, la même dans tous les tests anon).
+const ANON_KEY =
+	process.env.SUPABASE_TEST_ANON_KEY ||
+	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0';
 
 // ============================================================================
 // VARIABLES
@@ -63,9 +73,10 @@ beforeAll(async () => {
 
 	const notion = (
 		await pg.query<{ id: string }>(
-			`select id from public.classification_nodes where kind = 'notion' limit 1`
+			`select id from public.classification_nodes where kind = 'notion' order by id limit 1`
 		)
 	).rows[0];
+	if (!notion) throw new Error('décor : aucune notion dans classification_nodes');
 	pointId = (
 		await pg.query<{ id: string }>(
 			`insert into public.curriculum_points (code, name, kind, grade, display_order, node_id)
@@ -102,6 +113,17 @@ describe('curriculum_point_reference_counts : appelants', () => {
 			expect(error?.code).toBe('42501');
 		}
 	);
+
+	it('un visiteur sans connexion (anon) ne peut pas l’appeler', async () => {
+		const client = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+			auth: { persistSession: false, autoRefreshToken: false }
+		});
+		const { data, error } = await client.rpc('curriculum_point_reference_counts', {
+			p_point_id: pointId
+		});
+		expect(data).toBeNull();
+		expect(error?.code).toBe('42501');
+	});
 
 	it('le client service l’appelle toujours', async () => {
 		const { data, error } = await service.rpc('curriculum_point_reference_counts', {

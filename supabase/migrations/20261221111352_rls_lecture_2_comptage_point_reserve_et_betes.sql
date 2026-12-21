@@ -18,9 +18,22 @@
 -- Qui gagne quel accès : personne. Qui perd : élève, prof et admin connectés
 -- perdent l'appel direct de la fonction, qu'aucune page n'utilise.
 --
--- Additive (aucune donnée touchée). Rollback :
+-- Additive (aucune donnée touchée). Rollback (corps de 20261212122048, droit
+-- rendu à authenticated seul, plus fermé que l'origine qui avait aussi anon) :
 --   create or replace function public.curriculum_point_reference_counts(p_point_id uuid)
---   … corps de 20261212122048_chapter_template_points.sql (sans `student_beasts`) …;
+--   returns jsonb language sql stable security definer
+--   set search_path to 'public', 'pg_temp'
+--   as $function$
+--   	SELECT jsonb_strip_nulls(jsonb_build_object(
+--   		'question_templates', nullif((SELECT count(*) FROM public.question_template_points      WHERE point_id = p_point_id), 0),
+--   		'exercises',          nullif((SELECT count(*) FROM public.exercise_curriculum_points    WHERE point_id = p_point_id), 0),
+--   		'journal_entries',    nullif((SELECT count(*) FROM public.journal_entry_points          WHERE point_id = p_point_id), 0),
+--   		'student_states',     nullif((SELECT count(*) FROM public.student_point_state           WHERE point_id = p_point_id), 0),
+--   		'automatisme_lists',  nullif((SELECT count(*) FROM public.curriculum_point_automatismes WHERE point_id = p_point_id), 0),
+--   		'srs_flags',          nullif((SELECT count(*) FROM public.srs_anti_fraud_flags          WHERE capacity_point_id = p_point_id), 0),
+--   		'chapter_templates',  nullif((SELECT count(*) FROM public.chapter_template_points       WHERE point_id = p_point_id), 0)
+--   	));
+--   $function$;
 --   grant execute on function public.curriculum_point_reference_counts(uuid) to authenticated;
 -- ============================================================================
 

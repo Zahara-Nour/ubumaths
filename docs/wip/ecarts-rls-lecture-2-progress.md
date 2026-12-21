@@ -3,9 +3,9 @@
 ## Reprendre ici
 
 - **État** : phase 0 validée par David (2026-12-21, « oui »). Tests rouges puis verts, migration
-  `20261221111352` écrite ; revues `security-auditor` + `code-reviewer` en cours.
-- **Prochaine action** : revues, `db:types` (verrou pris par une autre session), PR, merge, puis
-  `db:migrate` depuis `main` (additive, conditions de `CLAUDE.md`).
+  `20261221111352` écrite, revues faites sans bloquant ; PR ouverte.
+- **Prochaine action** : merge, puis `db:migrate` depuis `main` (additive, conditions de
+  `CLAUDE.md` remplies), lire `proacl` en prod, barrer T48 et L229, clore L221, clore le lot.
 - **En attente de David** : rien.
 - **Pièges** : L221 se clôt sans code (décision #504 gardée) ; barrer au registre depuis `main`.
 - **Worktree** : `../ubumaths-wt-ecarts-rls-lecture-2`, branche `fix/ecarts-rls-lecture-2`.
@@ -53,3 +53,8 @@ David : « oui » aux trois propositions.
 - Fixture `fonctions-definer-verifiees.ts` : entrée retirée (fonction réservée au service).
   `garde-fonctions-security-definer` et `chapter-template-points` verts (29 tests en tout).
 - Doc : `base-de-donnees.md`.
+- Revues : `security-auditor` sans bloquant (ACL vérifiées sur la pile de test :
+  `postgres` et `service_role` seuls ; aucun appelant dans une policy, vue, trigger ou fonction) ;
+  rollback rendu exécutable. `code-reviewer` sans bloquant ; cas anon ajouté, décor durci, doc
+  nuancée. 30 tests verts sur 3 fichiers, `check:incremental` 0 erreur, cliquet tenu, `db:types`
+  sans changement.
