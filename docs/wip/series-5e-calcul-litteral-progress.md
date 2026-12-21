@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-21 : lot écrit, PR #4374, écarts soumis._
 
 - **État** : lot écrit et vérifié (33 neufs, 17 publiés complétés), PR #4374 ouverte · **Prochaine action** : après le
   « oui » aux écarts, merger #4374, worktree `-rangement`, création des brouillons et mise à jour des publiés par
-  David · **En attente de David** : validation des écarts à la phase 0 · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+  David · **En attente de David** : rien (écarts validés) ; ensuite la création des brouillons en prod · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral` (journal sur `main`).
 
 ---
@@ -226,6 +226,8 @@ Phase 0 du lot : oui ? Recommandation : oui.
 8. P4 rangé sous 5-039 seul (un point par modèle).
 
 Question à David : ces écarts, oui ? Recommandation : oui.
+
+Réponse de David (2026-12-21) : « oui ».
 
 ## Journal
 
