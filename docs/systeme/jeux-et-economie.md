@@ -507,6 +507,10 @@ _Vérifié le 2026-12-19._
    (`pg_advisory_xact_lock`) sérialise les appels : avant, des appels simultanés lisaient tous
    « pas encore de victoire aujourd'hui » et versaient chacun leur gidouille (audit du
    2026-12-19 : 12 appels, 12 gidouilles ; preuve `tests/integration/comptes-mere-ubu.test.ts`).
+   Côté prof, `validate_riddle_attempt` verrouille la tentative qu'il lit (`FOR UPDATE`,
+   `20261221111400`, L216) : deux validations simultanées de la même réponse (double clic, deux
+   onglets), la seconde attend, puis échoue sur « Attempt not found or already validated » au lieu
+   d'écraser le verdict (preuve `tests/integration/enigme-validee-a-la-main.test.ts`).
    `record_game_reward` (baseline) n'accepte que
    `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
