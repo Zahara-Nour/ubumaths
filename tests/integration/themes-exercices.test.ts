@@ -91,6 +91,7 @@ describe('thèmes d’exercice', () => {
 	let teacherId: string;
 	let teacher: LocalClient;
 	let adminId: string;
+	let studentId: string;
 	let student: LocalClient;
 	let admin: LocalClient;
 	let logarithm: string;
@@ -121,6 +122,7 @@ describe('thèmes d’exercice', () => {
 		const studentProfile = await TestData.profile().withRole('student').create();
 		const adminProfile = await TestData.profile().withRole('admin').create();
 		teacherId = teacherProfile.id;
+		studentId = studentProfile.id;
 		teacher = await clientFor(teacherProfile.email);
 		student = await clientFor(studentProfile.email);
 		adminId = adminProfile.id;
@@ -189,12 +191,43 @@ describe('thèmes d’exercice', () => {
 		});
 
 		it('l’admin modifie un thème', async () => {
-			const updated = await admin
+			const before = await service
 				.from('exercise_themes')
-				.update({ position: 8 })
+				.select('position')
 				.eq('id', logarithm)
+				.single();
+			try {
+				const updated = await admin
+					.from('exercise_themes')
+					.update({ position: 99 })
+					.eq('id', logarithm)
+					.select('position');
+				expect(updated.data).toEqual([{ position: 99 }]);
+			} finally {
+				await service
+					.from('exercise_themes')
+					.update({ position: before.data!.position })
+					.eq('id', logarithm);
+			}
+		});
+
+		it('un prof n’ajoute ni groupe ni ligne de correspondance', async () => {
+			const group = await teacher
+				.from('exercise_theme_groups')
+				.insert({ key: 'groupe-pirate', name: 'Groupe pirate', position: 99 })
 				.select('id');
-			expect(updated.data).toHaveLength(1);
+			expect(group.error?.code).toBe('42501');
+			const { data: node } = await service
+				.from('classification_nodes')
+				.select('id')
+				.eq('kind', 'notion')
+				.limit(1)
+				.single();
+			const link = await teacher
+				.from('exercise_theme_nodes')
+				.insert({ theme_id: logarithm, node_id: node!.id })
+				.select('theme_id');
+			expect(link.error?.code).toBe('42501');
 		});
 	});
 
@@ -358,6 +391,85 @@ describe('thèmes d’exercice', () => {
 				.insert({ exercise_id: id, theme_id: '00000000-0000-4000-8000-000000000000' })
 				.select('theme_id');
 			expect(error?.code).toBe('23503');
+		});
+
+		it('l’auteur pose ses thèmes par le chemin du serveur (upsert, doublon ignoré)', async () => {
+			const id = await exerciseOf(true);
+			await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+			const { error } = await teacher
+				.from('exercise_theme_links')
+				.upsert(
+					[
+						{ exercise_id: id, theme_id: logarithm },
+						{ exercise_id: id, theme_id: convexity }
+					],
+					{ onConflict: 'exercise_id,theme_id', ignoreDuplicates: true }
+				)
+				.select('theme_id');
+			expect(error).toBeNull();
+			expect((await storedLinks(id)).sort()).toEqual([logarithm, convexity].sort());
+		});
+
+		it('un lien ne se modifie pas (aucun droit UPDATE), même par l’auteur', async () => {
+			const id = await exerciseOf(true);
+			await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+			const { error } = await teacher
+				.from('exercise_theme_links')
+				.update({ theme_id: convexity })
+				.eq('exercise_id', id)
+				.select('theme_id');
+			expect(error?.code).toBe('42501');
+			expect(await storedLinks(id)).toEqual([logarithm]);
+		});
+
+		it('le prof ne décoche pas les thèmes d’un exercice dont il n’est pas l’auteur', async () => {
+			const id = await exerciseOf(true, 'admin');
+			await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+			const removed = await teacher
+				.from('exercise_theme_links')
+				.delete()
+				.eq('exercise_id', id)
+				.select('theme_id');
+			expect(removed.data ?? []).toHaveLength(0);
+			expect(await storedLinks(id)).toEqual([logarithm]);
+		});
+
+		it('sans compte, on ne coche rien', async () => {
+			const id = await exerciseOf(true);
+			const { error } = await anon
+				.from('exercise_theme_links')
+				.insert({ exercise_id: id, theme_id: logarithm })
+				.select('theme_id');
+			expect(error?.code).toBe('42501');
+			expect(await storedLinks(id)).toEqual([]);
+		});
+
+		it('l’auteur lit les thèmes de son exercice privé', async () => {
+			const id = await exerciseOf(false);
+			await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+			const { data } = await teacher
+				.from('exercise_theme_links')
+				.select('theme_id')
+				.eq('exercise_id', id);
+			expect(data).toEqual([{ theme_id: logarithm }]);
+		});
+
+		it('l’élève à qui l’exercice privé est donné en lit les thèmes', async () => {
+			const id = await exerciseOf(false);
+			await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+			const { error: assignError } = await service.from('exercise_assignments').insert({
+				exercise_id: id,
+				assigned_by: teacherId,
+				assigned_to_type: 'student',
+				student_id: studentId,
+				is_active: true
+			});
+			expect(assignError).toBeNull();
+			const { data } = await student
+				.from('exercise_theme_links')
+				.select('theme_id')
+				.eq('exercise_id', id);
+			expect(data).toEqual([{ theme_id: logarithm }]);
 		});
 
 		it('supprimer l’exercice retire ses thèmes', async () => {
