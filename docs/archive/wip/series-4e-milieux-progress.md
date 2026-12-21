@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-21 : chantier fini, 14 séries en prod, journal archivé
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 11 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 11 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
