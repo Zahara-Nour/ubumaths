@@ -399,10 +399,12 @@ _Vérifié le 2026-12-08._
 Decide par David le 2026-11-11 (chantier `palotins`, journal archive `docs/archive/palotins-progress.md`) :
 le Palotin n'est plus affiche en permanence. **Un seul composant**, `PalotinPresence.svelte`, monte
 par le layout racine (`src/routes/+layout.svelte`, import dynamique, eleve connecte seulement : ni
-le visiteur ni le prof ne telechargent son code). Il est monte **apres la page** et pose a z-50 :
-il passe devant le calque de la seance plein ecran (`.series-fullscreen`, z-50, V346) et derriere
-les fenetres et menus, rendus a la fin du `body` (fenetre « As-tu 15 ans ou plus ? » comprise,
-V348 ; garde : `e2e/verifs/palotins-2-ecran.spec.ts`). La zone se lit dans l'adresse
+le visiteur ni le prof ne telechargent son code). Il est monte **apres la page** ; en seance il est pose a z-50 : il
+passe devant le calque de la seance plein ecran (`.series-fullscreen`, z-50, V346) et derriere les
+fenetres et menus, rendus a la fin du `body` (garde : `e2e/verifs/palotins-2-ecran.spec.ts`). Ailleurs
+il reste a z-40, sous les fenetres que les pages posent elles-memes (z-50, non portalisees : echange
+de la boutique, demineur…), et sous le voile de « As-tu 15 ans ou plus ? » (V348). Il s'efface pendant
+que la calculatrice d'une question est ouverte (`data-sous-calculatrice`). La zone se lit dans l'adresse
 (`palotinZone`, `src/lib/components/buddy/palotin-presence.ts`) :
 
 | Zone        | Pages                                                                                             | Ce que voit l'eleve                                    |

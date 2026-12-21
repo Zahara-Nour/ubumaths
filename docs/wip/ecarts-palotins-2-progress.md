@@ -37,7 +37,7 @@ Vérifiés dans le code le 2026-12-21 : les trois sont toujours là (V348 à rev
 
 ## Fait (2026-12-21)
 
-- **V346** : `PalotinPresence` passe à `z-50` et le layout racine le monte **après** la page : à
+- **V346** : `PalotinPresence` passe à `z-50` **en séance seulement** et le layout racine le monte **après** la page : à
   z-index égal, il passe devant `.series-fullscreen` (z-50, dans la page) et derrière les fenêtres
   bits-ui, portalisées à la fin du `body`. Le seul `z-50` ne suffisait pas (Palotin monté avant la
   page). Rouge puis vert : `e2e/verifs/palotins-2-ecran.spec.ts` (écusson au-dessus, par
@@ -49,4 +49,10 @@ Vérifiés dans le code le 2026-12-21 : les trois sont toujours là (V348 à rev
 - **V347** : accents remis (`buddy-quiz.ts`, `PalotinQuiz.svelte`, `PalotinResult.svelte`) ; tests
   `buddy-quiz.test.ts`, `PalotinQuiz.svelte.test.ts`, `PalotinResult.svelte.test.ts` rouges puis
   verts.
+- **Revue `code-reviewer`** : (1) le Palotin à z-50 couvrait le panneau large de la calculatrice
+  (z-40, portalisé) → `data-sous-calculatrice` : il s'efface pendant qu'elle est ouverte, comme le
+  Palotin de l'accueil (test dans `PalotinPresence.svelte.test.ts`) ; (2) à z-50 partout, il
+  passait devant les fenêtres que les pages posent elles-mêmes (échange de la boutique, z-50 non
+  portalisé) → z-50 en séance seulement, z-40 ailleurs. Relevé à côté : **E121** (panneau large de
+  la calculatrice peut-être sous le calque plein écran ; à voir à l'écran), au registre.
 - Doc : `docs/systeme/buddy-palotins.md` (ordre de montage et z-index).

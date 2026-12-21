@@ -383,10 +383,17 @@
 			/>
 		{/key}
 	{:else if zone !== null}
-		<!-- z-50, et monté après la page par le layout racine : par-dessus le calque de la
-		     séance plein écran (`.series-fullscreen`, z-50, V346) ; les fenêtres et menus,
-		     rendus à la fin du `body`, passent encore devant (V348) -->
-		<div class="fixed right-6 bottom-20 z-50" data-testid="palotin-presence" data-hors-capture>
+		<!-- Monté après la page par le layout racine. En séance, z-50 : par-dessus le calque
+		     plein écran (`.series-fullscreen`, z-50, V346) ; les fenêtres et menus, rendus à
+		     la fin du `body`, passent encore devant (V348). Ailleurs, z-40 : sous les fenêtres
+		     que les pages posent elles-mêmes (z-50, non portalisées). Masqué pendant que la
+		     calculatrice d'une question est ouverte (`data-sous-calculatrice`), qu'il couvrirait -->
+		<div
+			class="fixed right-6 bottom-20 {zone === 'seance' ? 'z-50' : 'z-40'}"
+			data-testid="palotin-presence"
+			data-hors-capture
+			data-sous-calculatrice
+		>
 			<BuddySpeechBubble
 				message={current?.message ?? ''}
 				visible={current !== null && !statusOpen}

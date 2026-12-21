@@ -263,7 +263,7 @@
 </div>
 
 <!-- Palotin de l'élève : il décide lui-même des pages où il apparaît. Après la page dans le
-     DOM : à z-index égal, il passe devant le calque de la séance plein écran (V346) et
+     DOM : en séance (z-50, à égalité), il passe devant le calque plein écran (V346) et
      derrière les fenêtres et menus, rendus à la fin du `body` -->
 {#if PalotinPresence && isStudent}
 	<PalotinPresence />
