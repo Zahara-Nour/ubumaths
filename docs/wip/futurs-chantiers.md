@@ -86,6 +86,10 @@
   [suite-fleches](../archive/wip/suite-fleches-progress.md) (Q8).
 - **Formes de série** (2026-11-12) : saisie dans les séries de chapitre (si l'usage la demande) ;
   retirer `with_help` / `phase_blocage`. Journal : [formes-de-serie](../archive/wip/formes-de-serie-progress.md) § Suites.
+- **Doublons de l'arbre des notions** (David, 2026-12-21) : un même contenu rangeable à deux nœuds
+  (second degré à trois endroits, x² = k, division euclidienne, contraposée…). Sans effet sur les
+  thèmes (la table de correspondance les absorbe) ; gêne seulement le filtre Notion. À reprendre si
+  ce filtre le demande. Revue complète : journal `annales-bac` § « Doublons : revue complète ».
 
 ## Modèles de questions et programmes
 
