@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-21 : PR #4374 mergée, création des brouillons demandé
 
 - **État** : écarts validés, PR #4374 mergée ; worktree de rangement ouvert · **Prochaine action** : vérifier les
   ids écrits par `create-questions`, puis migration de rangement (`--nom 5_series_calcul_litteral`, + point 5-039
-  sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : `create-questions --publier` (worktree
-  `-rangement`) et `update-published-questions --lot calcul-litteral-erreurs-5 --publier` · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+  sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : `7410800b` sans point de 5e (recommandé) ou
+  déplacé sous « réduction » ? · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
 
 ---
@@ -240,3 +240,6 @@ Réponse de David (2026-12-21) : « oui ».
 - 2026-12-21 : lot écrit et vérifié (50/50 `question:specs` en code 0, simulations prod, essai local, aperçus). PR
   #4374. Écarts à la phase 0 soumis à David.
 - 2026-12-21 : écarts validés (« oui ») ; #4374 mergée à la main (diff > 20 000 lignes) ; worktree `-rangement`.
+- 2026-12-21 : David a créé les 33 brouillons en prod (ids dans les fichiers du worktree `-rangement`) et mis à jour
+  les 17 publiés (17 modifiés, relus conformes). `7410800b` est sous « écriture simplifiée » (pas « réduction ») :
+  5-039 y serait refusé ; question posée à David (recommandation : le laisser sans point de 5e).
