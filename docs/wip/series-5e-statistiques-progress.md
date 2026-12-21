@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : brouillons créés en prod, migration de rangement en PR._
+_Mis à jour le 2026-12-21 : rangement en prod, relecture à faire._
 
-- **État** : 24 brouillons créés en prod par David (ids dans les fichiers) ; migration
-  `20261221170102_questions_5_series_statistiques_rangement_tags.sql` (24 rangés), test d'intégration vert, en PR ·
-  **Prochaine action** : merge, puis `db:migrate` par David, relecture dans `/dev/modeles?noeud=5&statut=draft` ·
-  **En attente de David** : `db:migrate` après le merge · **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la
-  ferme trop tôt ; réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
-  `../ubumaths-wt-series-5e-statistiques-rangement`, `feat/series-5e-statistiques-rangement`.
+- **État** : 24 brouillons en prod, rangés et tagués (PR #4413, migration poussée par le `db:migrate` de la session
+  annales-bac, vérifié en prod : 24 rangés, 24 tags, migration `20261221170102` appliquée) · **Prochaine action** :
+  relecture par David, puis `publier-lot --publier` et `update-published-questions --lot statistiques-erreurs-5
+--publier` (David, depuis le dépôt principal), puis fichier des séries dans un worktree `series-5e-statistiques-fichier`
+  · **En attente de David** : relecture des 24 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** :
+  un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt ; réponse ou message d'erreur prévue ≤ 500 caractères ·
+  **Worktree** : aucun (le prochain : `../ubumaths-wt-series-5e-statistiques-fichier`).
 
 ---
 
