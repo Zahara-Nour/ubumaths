@@ -4,7 +4,7 @@
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
 - **Prochaine action** : ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : rien ; présenter les doublons de l'arbre et comment les résorber.
+- **En attente de David** : revue complète des doublons de l'arbre présentée (2026-12-21, section « Doublons : revue complète ») : valider les 7 fusions, les 5 renommages, le report du primaire/collège.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -239,6 +239,34 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   chemin (arbre dépliable en plus) ; plusieurs nœuds = **ET** (le OU est offert par les thèmes). Un nœud inclut
   tout ce qui est rangé dessous (Q7). La case « principales seulement » de Q9 tombe avec les mots principale /
   secondaire.
+- **Doublons : revue complète (2026-12-21, prod lecture seule, 638 nœuds ; e = exercices, q = modèles de
+  questions, niveaux des points du programme)**. Proposé à David, non validé :
+  - _Vrais doublons lycée → fusionner_ (on déplace points, exercices, modèles, séries, fiches, puis on archive
+    le nœud vide, rien n'est supprimé) :
+    1. Second degré, tout sous Fonctions › Second degré : racines (e8 q7) ← Algèbre › Équations : second degré
+       (discriminant e6 q16, se ramener au second degré e1, équations incomplètes vide, notion e2) ; signe (e4
+       q10) ← Algèbre › Inéquations : second degré (e5 q5) ; parabole (e5 q20) ← Géométrie repérée › parabole
+       (q2, sans point) ; y loger « degré 3 et factorisation » (point de 1re spé, approfondissement du second
+       degré, aujourd'hui sous Nombres complexes ; le point T_EXP reste).
+    2. Fonction carré › x² = k, x² < k (e2 q8) ← Algèbre › Équations : produit et quotient › x² = a (e3 q8).
+    3. Produit cartésien : le point 2nde (notation) reste sous Ensembles ; les points T_SPE/T_COMP passent sur
+       Dénombrement › k-uplets.
+    4. Division euclidienne : Entiers : division (q14, 6e) → Arithmétique › Divisibilité (q1, T_EXP).
+    5. Logique › Implication › contraposée (vide) → archivée, Raisonnements › par contraposée garde tout.
+    6. Repérage dans l'espace (1_TECHNO, vide) → Espace › coordonnées.
+    7. Vecteurs › translation et vecteur (vide, sans point) → archivé au profit de Translations.
+  - _Faux doublons (même mot, autre contenu) → renommer seulement_ : Statistiques › Échantillonnage ›
+    fluctuation (expérimentale, simulation) / Loi binomiale › intervalle de fluctuation (calculé) ; Sommes et
+    concentration › échantillons → « échantillon de variables aléatoires » ; tableaux croisés : Statistiques
+    (fréquences) / Probabilités conditionnelles → « probabilités lues dans un tableau croisé » ; Expériences
+    aléatoires › fréquences → « fréquence observée » ; loi uniforme discrète (loi d'une variable, T_COMP) ≠
+    équiprobabilité.
+  - _Parallèles voulus, on ne touche pas_ : limites de suites / de fonctions ; plan / espace (produit
+    scalaire, projeté orthogonal) ; espérance et variance par loi ; écart-type d'une série / d'une variable.
+  - _Voisins qui restent_ : primitives sous Équations différentielles › y′ = f (la table relie le thème
+    Primitives) ; épreuves indépendantes successives / schéma de Bernoulli ; récurrence sous Suites.
+  - _Primaire et collège, hors chantier_ (`futurs-chantiers.md`) : double et moitié (addition / multiplication),
+    Vitesse / Unités composées (vide).
 - **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
   1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
      degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
