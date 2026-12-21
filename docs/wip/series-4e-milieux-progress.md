@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR #4408 mergée (14 brouillons rangés par migration), `db:migrate` attendu._
+_Mis à jour le 2026-12-21 : migration de rangement en prod, relecture des 14 brouillons attendue._
 
-- **État** : 14 brouillons créés en prod par David, 3 publiés complétés (vérifié) ; PR #4408 mergée (ids, migration
-  `20261221163636_questions_4_series_milieux_rangement_tags.sql`) · **Prochaine action** : après `db:migrate`,
-  vérifier le rangement en prod, puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate`
-  (pousse aussi `20261221163158_consentement_jeton_empreinte`, chantier `ecarts-consentement-jeton`, mergée, additive,
-  qui attend la nôtre) · **Pièges** : lire `schema_migrations` avant de redemander `db:migrate` · **Worktree /
-  branche** : aucun (retiré par `pr:merger`).
+- **État** : 14 brouillons en prod, rangés et tagués (vérifié), 3 publiés complétés · **Prochaine action** : après
+  la relecture, simulation `publier-lot.ts --dir scripts/questions/4e-series-milieux`, puis `--publier` par David,
+  puis fichier des séries (worktree neuf `series-4e-milieux-fichier`) · **En attente de David** : relecture dans
+  `/dev/modeles?noeud=4&statut=draft` (les 14 brouillons de 4e sont tous de ce lot) · **Pièges** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -149,3 +148,6 @@ David) :
   vérifié : 6 cases, 10 + 20 + 12 specs). Ids et migration de rangement (test d'intégration vert) ajoutés à #4408 ;
   conflit avec `main` dans la liste des lots de `update-published-questions.ts` (lot `statistiques-erreurs-5`, les deux
   gardés) ; #4408 mergée. En attente en prod : notre migration et `20261221163158` (consentement, autre session).
+- 2026-12-21 : `20261221163636` poussée par le `db:migrate` de la session annales-bac (avec `20261221163158` du
+  consentement), sur décision de David ; lue dans `schema_migrations` ; 14 brouillons rangés avec leur point (7 sous
+  « droite des milieux », 7 sous « triangles »). Relecture demandée.
