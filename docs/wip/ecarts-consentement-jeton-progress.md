@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4411) mergée le 2026-12-21 (empreinte du lien, garde Q76 étendue). `db:migrate` de `20261221163158` : voir la dernière ligne du journal.
+- **État** : PR 1 (#4411) mergée le 2026-12-21 (empreinte du lien, garde Q76 étendue). `db:migrate` de `20261221163158` **pas fait** (d'autres migrations en attente, voir le journal) : en attente de David.
 - **Prochaine action** : PR 2 (destructive), **seulement après le `deploy:prod`** qui livre la PR 1 et le go de David : retirer `consent_token` ; recréer `guard_parental_consent_proof` sans `consent_token` (sinon tout UPDATE/INSERT du prof plante) ; retirer le trigger `parental_consents_fill_token_hash` ; T53 (demande créée par le serveur seul, garde qui refuse l'empreinte à l'insertion aux rôles de l'API) ; seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) ; tests qui créent par l'aide `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs`).
 - **En attente de David** : `deploy:prod` de la PR 1, puis son go pour la PR 2 (perte : les codes en clair des demandes créées avant le 2026-12-21, déjà doublés par leur empreinte).
 - **Pièges** : T52 reste ouvert jusqu'à la PR 2 ; `db:migrate` pousse TOUTES les migrations en attente.
@@ -28,3 +28,4 @@ Question d'accès : personne ne gagne de lecture ; le prof et l'admin **perdent*
 - 2026-12-21 : phase 0 validée. Tests rouges (5, colonne absente) → migration → verts ; 12 fichiers d'intégration du consentement verts (690 tests), tests serveur verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre. Vu à l'écran (`pnpm voir`, base locale) : lien neuf → page d'accord ; code en clair → « Lien invalide ».
 - 2026-12-21 : revues. Corrigé : envoi Brevo qui lève une exception → réservation et ancien lien remis ; garde Q76 étendue à `consent_token_hash` (un lien ne se déplace plus d'un élève à l'autre), renvoi par le client service ; test de l'ancien code (client du prof, sans empreinte). Accepté : course rare de deux envois lents qui échouent tous deux (empreinte d'un lien non envoyé remise). Inscrit : T53 (le prof choisit l'empreinte à la création, donc peut accorder lui-même ; statu quo d'avant), rangé dans ce lot pour la PR 2.
 - 2026-12-21 : PR #4411 mergée. `db:migrate` attendu : une autre migration (`20261221163636`, chantier series-4e-milieux) était aussi en attente ; attente qu'elle soit poussée par sa session.
+- 2026-12-21 18:36 : `db:migrate` PAS fait. Après 25 min d'attente, trois migrations en attente en prod (`20261221163158` la nôtre, `20261221163636` series-4e-milieux, `20261221170102`) : `db:migrate` les pousserait toutes ; décision laissée à David.
