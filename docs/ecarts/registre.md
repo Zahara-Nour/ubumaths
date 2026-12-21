@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V349 · L233 · M80 · C71 · D62 · T51 · E120
+Derniers numéros : V349 · L234 · M80 · C71 · D62 · T51 · E120
 
 ## Écarts
 
@@ -773,3 +773,4 @@ Derniers numéros : V349 · L233 · M80 · C71 · D62 · T51 · E120
 - V349 · bug visible · révisions · Fin d'une séance de révision de l'élève : « Excellent travail ! Voici votre résumé. » (ReviewSession.svelte:455), au vouvoiement alors que l'appli tutoie l'élève partout ailleurs (carte du Palotin et « +2 gidouilles pour ta révision du jour » juste en dessous). Relevé par le lot verifs-mathoux-palotin (E115, #1471), 2026-12-20 · preuve : commande `! grep -q 'Voici votre résumé' src/lib/components/srs/ReviewSession.svelte` · à faire
 - L233 · bug latent · questions · Modèle publié 54107079 « Développer » (4e) v17 : les erreurs prévues « Signe du second produit » et « priorité oubliée » ont un repli {{if:w==1|…|…}} qui rend la bonne réponse quand w = 0 (inoffensif : la bonne réponse est jugée d'abord, le QCM l'écarte ; contraire à la règle « jamais une erreur qui coïncide »). Relevé par le chantier series-4e-calcul-litteral. · preuve : à la main · à faire
 - E120 · vérification à l'écran · czar · Démonstration du Czar (/dev), écran de victoire sous WebKit : le Czar tombé (CzarFigure.svelte, svg en overflow-visible) recouvre le bouton « Rejouer » et capte le clic (« svg … subtree intercepts pointer events »), le bouton ne répond pas ; Chrome, Firefox et Android cliquent. Trouvé par la nuit du 2026-12-21 (czar-demo.spec.ts, ordi-safari et iphone), reproduit aux deux essais sur les deux projets ; pas rejoué de jour (WebKit interdit dans le tri). La vraie bataille (czar.spec.ts) reste verte sous WebKit · preuve : à la main · à faire
+- L234 · bug latent · migrations de rangement · Le générateur migration-rangement.ts ne garde pas le statut : son rollback retire nœud et tags d'un modèle publié depuis, et les tags ajoutés à un publié ne vérifient pas son statut (revue de sécurité, calcul littéral 5e) · preuve : à la main · à faire
