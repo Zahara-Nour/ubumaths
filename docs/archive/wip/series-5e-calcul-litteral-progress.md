@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : rangement et fusion appliqués en prod, relecture demandée._
+_Mis à jour le 2026-12-21 : chantier clos, journal archivé._
 
-- **État** : 33 brouillons rangés et tagués en prod, 17 publiés complétés, « écriture simplifiée » fusionnée dans
-  « réduction » (#4385 mergée, `db:migrate` fait) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
-scripts/questions/5e-series-calcul-litteral --publier` (David), puis le fichier des séries
-  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : `creer-series-chapitre --publier` (worktree `-fichier`) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
-  la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
-  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-fichier` ; journal sur `main`.
+- **État** : fini — 36 séries en prod (`5-calcul-litteral.json`), 33 modèles neufs publiés, 17 publiés complétés,
+  « écriture simplifiée » fusionnée dans « réduction », 6 cartes de 5e en tête de deux Préparations de 4e ·
+  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 5`) · **En attente de David** : rien ·
+  **Pièges** : une migration qui change l'arbre va dans `TREE_CHANGES` (`tests/helpers/database/later-migrations.ts`)
+  · **Worktree / branche** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 11 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 11 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -47,7 +46,7 @@ composition). **3 publiés de 5e sans point** (rangés sous « réduction ») : 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-5e-calcul-litteral-composition.py`](questions/series-5e-calcul-litteral-composition.py)
+Données : [`questions/series-5e-calcul-litteral-composition.py`](../../wip/questions/series-5e-calcul-litteral-composition.py)
 (totaux par script). Page à cocher : https://claude.ai/artifact/HwJgQQN3iprZLFZysJAGmL.
 
 | Partie                               | Groupes (rangement) · types                                                                                                                                                    | Séries |
@@ -92,7 +91,7 @@ Formes : **Cours** = 8 cartes (`courseCard`, chacune un modèle à part, non év
 `intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **D1** = étapes à ranger,
 `intent: "proof"` ; **AL1** = choix sur un bloc `scratch` (ou `tableur`), `intent: "algorithm"` ; Applications et
 Problèmes à saisie. Chaque variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés
-selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune (`Calcule.`,
+selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune (`Calcule.`,
 `Écris.`, `Développe.`) en `exerciseInstruction` seulement quand l'énoncé n'est que la formule ; `$$…$$` seulement
 seule ou en fin de phrase. Variables : jamais `e` ni `i`. Erreurs prévues : trois par case à écrire, vérifiées par
 script sur tous les tirages (aucune n'égale la bonne réponse ni une autre erreur de la case ; sinon garde `{{if}}` vers
@@ -265,3 +264,9 @@ Réponse de David (2026-12-21) : « oui ».
   `questions/series-5e-calcul-litteral-fichier.py`) : 36 séries, 179 items (163 questions + 8 cartes + Préparation 8) ; simulation prod : 36 prêtes, 0 refus, 0 chapitre lié ; essai local (« Calcul littéral 5e (essai) », classe
   6B West Bay) : 36 enregistrées, rattachées, publiées, relance sans écriture ; page du chapitre côté prof vue,
   0 erreur de console. Écriture en prod demandée à David.
+- 2026-12-21 : `--publier` par David : 36 séries enregistrées et rattachées au modèle (0 chapitre lié, donc 0
+  publication) ; vérifié en prod (36 rattachements, seule la Préparation sans notion). Fichier commité avec ses ids.
+- 2026-12-21 : Préparations de 4e complétées (« oui » de David) : `7be2717d`, `b97344e7` en tête de « Programmes de
+  calcul et formules de 5e » ; `1155fc26`, `51323225`, `85433dfd`, `f20431d6` en tête de « Réduire, développer et
+  factoriser en 5e » ; `--publier` par David (1 complétée chacune), vérifié en prod. `cinquieme-progress` coché,
+  `quatrieme-progress` à jour. Chantier clos, journal archivé.

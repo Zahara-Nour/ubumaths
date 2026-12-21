@@ -2,7 +2,7 @@
 series-5e-calcul-litteral (5e, chapitre « Calcul littéral ») dans le dossier donné
 (scripts/questions/5e-series-calcul-litteral), préfixes 28 à 33 : C15, C16, M7, D1, AL1, P7.
 
-Phase 0 validée par David le 2026-12-21 : docs/wip/series-5e-calcul-litteral-progress.md, section
+Phase 0 validée par David le 2026-12-21 : docs/archive/wip/series-5e-calcul-litteral-progress.md, section
 « Lot des modèles : phase 0 » ; détail des variations : series-5e-calcul-litteral-composition.py.
 
 Formes :

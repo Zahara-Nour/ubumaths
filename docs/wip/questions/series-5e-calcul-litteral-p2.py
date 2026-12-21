@@ -3,7 +3,7 @@ series-5e-calcul-litteral (5e, « Écrire une règle pour tous les nombres : le 
 scripts/questions/5e-series-calcul-litteral/ (préfixes 13 à 27 ; 01–12 et 28–33 viennent d'autres
 générateurs, dans le même dossier).
 
-Phase 0 validée par David le 2026-12-21 : docs/wip/series-5e-calcul-litteral-progress.md, section
+Phase 0 validée par David le 2026-12-21 : docs/archive/wip/series-5e-calcul-litteral-progress.md, section
 « Lot des modèles : phase 0 » (C7, C8, M3, C9, C10, M4, P4, C11, C12, M5, P5, C13, C14, M6, P6) ;
 textes des variations : docs/wip/questions/series-5e-calcul-litteral-composition.py.
 
