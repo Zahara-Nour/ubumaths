@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : phase 0 close (ADR 0058 accepté). PR 1 (catégorie Technique + format) commitée sur `feat/annales-bac` ; revues `code-reviewer` + `security-auditor` lancées le 2026-12-21 (à relancer sur `git show cc051af708` si leurs résultats sont perdus), puis PR, CI, merge, `db:migrate`.
-- **Prochaine action** : corriger les 3 points de la revue `code-reviewer` (section « Revue `code-reviewer` de la PR 1 » en fin de journal) ; relancer `security-auditor` si son résultat manque ; push bloqué par la garde doc (2026-12-21) → skill `doc-a-jour` pour base-de-donnees.md, comptes-classes-ecoles.md (sauvegarde : format), fiches-et-pdf.md, questions.md (catégories), surveillance-des-erreurs.md (`Doc-inchangée` si rien ne change) ; puis push, traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
+- **Prochaine action** : corriger les 3 points de la revue `code-reviewer` et les 2 de `security-auditor` (section « Revue `code-reviewer` de la PR 1 » en fin de journal) ; push bloqué par la garde doc (2026-12-21) → skill `doc-a-jour` pour base-de-donnees.md, comptes-classes-ecoles.md (sauvegarde : format), fiches-et-pdf.md, questions.md (catégories), surveillance-des-erreurs.md (`Doc-inchangée` si rien ne change) ; puis push, traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
 - **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
 - **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
@@ -400,4 +400,8 @@ bibliothèque est ignoré sans le convertir ; SQL de sauvegarde `ex.format ?? 'c
 (unifier) ; PR 1 bis : inverser le test d'intégration ligne 111 et les attentes `['technique','automatisme']`
 de `src/lib/server/__tests__/exercises.test.ts`.
 
-Revue `security-auditor` : lancée en même temps ; résultat perdu si `/clear` avant son retour → la relancer.
+Revue `security-auditor` (2026-12-21) : **aucun bloquant**, `db:migrate` permis côté sécurité (migration additive
+vérifiée contre la prod en lecture seule, policies inchangées, `save_exercise_with_version` en `security invoker`).
+À corriger : (a) `src/lib/server/validation/backup.ts:75` borner la catégorie restaurée
+(`z.enum([...EXERCISE_CATEGORY_VALUES, 'automatisme']).transform(...)`, rejoint le point 3 ci-dessus) ; (b) ajouter au
+test d'intégration le cas « format changé par `save_exercise_with_version` » (auteur OK, élève refusé).
