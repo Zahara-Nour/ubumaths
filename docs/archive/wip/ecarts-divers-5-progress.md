@@ -2,12 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : les quatre écarts corrigés sur la branche ; PR à ouvrir puis merger.
-- **Prochaine action** : PR, `pnpm pr:merger`, puis barrer V344, V349, V351, M81 et clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : la page Organisation demande l'onglet « Périodes académiques » avant le bouton
-  « Créer » ; script de vérification dans `.captures/v351/look.ts` (ignoré par git).
-- **Worktree** : `../ubumaths-wt-ecarts-divers-5`, branche `fix/ecarts-divers-5`, serveur 5176.
+- **État** : lot fini, PR #4419 mergée le 2026-12-21 ; V344, V349, V351, M81 barrés au registre.
+- **Worktree** : retiré.
 
 ## Écarts
 
