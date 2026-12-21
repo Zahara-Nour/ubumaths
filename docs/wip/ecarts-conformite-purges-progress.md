@@ -8,11 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : code, migration `20261221111602_purges_conformite_suite.sql`, tests (rouges sans
-  elle : 8/12 ; verts avec : 95/95 sur 6 fichiers d'intégration) et doc commités ; revues
-  `code-reviewer` + `security-auditor` en cours ; PR pas encore ouverte.
-- **Prochaine action** : traiter les findings, `types:cliquet`, ouvrir la PR, merger au vert,
-  puis `db:migrate` (additive, question d'accès tranchée) depuis le dépôt principal.
+- **État** : branche prête, revues faites (aucun bloquant) et traitées ; PR ouverte, merge
+  après la fin du `deploy:prod` en cours. L235 (reste de L218, revue) inscrit au registre et à
+  « Attend David » dans le dépôt principal, commit pas encore poussé (deploy en cours).
+- **Prochaine action** : pousser le commit L235 sur `main`, merger la PR au vert, puis
+  `db:migrate` depuis le dépôt principal (additive ; 4 index sur `audit_logs` : verrou d'écriture
+  le temps de la construction, taille prod non mesurée, vacances scolaires = moment calme).
 - **En attente de David** : rien. L217 A (TS) et L218 (1) (route) n'agissent qu'après le
   prochain `deploy:prod`.
 - **Pièges** : `admin-suppression-eleve` (PR ouverte, en pause) déplace la route de suppression
@@ -51,3 +52,6 @@ status: en cours
   compte lu dans `profiles`, compteur `kept`.
 - Reste connu, écrit dans `rgpd.md` : une modification de `student_exercise_mastery` par l'élève
   entre les deux appels n'est pas vidée (seul `record_id` la rattache, la ligne part en cascade).
+- Revues : `code-reviewer` (balayage affamé par les `failed` gardés → deux lectures ; test
+  d'ordre ; limites dites) ; `security-auditor` (aucun accès gagné ; trace reprise anonymisée ;
+  reste L218 → L235 ; verrou des index à noter au `db:migrate`).
