@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-21 : lot écrit, PR #4420 ouverte._
 - **État** : phase 0 validée ; lot écrit (15 neufs, erreurs de 6 publiés), vérifié, essayé en local ; PR #4420 (CI
   suivie par `pr:merger`) · **Prochaine action** : après le merge, worktree `../ubumaths-wt-series-5e-equations-rangement`
   (depuis `origin/main`), puis commande `create-questions --dir <ce worktree>/scripts/questions/5e-series-equations
---publier` donnée à David · **En attente de David** : rien avant le merge · **Pièges** : aucun ·
+--publier` donnée à David · **En attente de David** : création des 15 brouillons en prod · **Pièges** : aucun ·
   **Worktree** : `../ubumaths-wt-series-5e-equations` (retiré au merge).
 
 ---
@@ -156,3 +156,4 @@ une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c
 - 2026-12-21 : chapitre retrouvé, 5 points relevés, 24 modèles de 5e passés à `question:specs` ; page unique créée.
 - 2026-12-21 : découpage et composition validés (« je valide », 4 recommandations) ; phase 0 proposée.
 - 2026-12-21 : phase 0 validée (« oui ») ; lot écrit, essai local, PR #4420.
+- 2026-12-21 : PR #4420 mergée ; worktree de rangement ouvert, brouillons demandés à David.
