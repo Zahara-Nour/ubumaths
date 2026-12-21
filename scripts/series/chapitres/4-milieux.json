@@ -1,0 +1,426 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Démontrer avec les milieux : droite des milieux et cercle circonscrit",
+		"id": "202454c5-e192-44c3-a71f-9e31fd5d17d6"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["5"],
+	"niveauxPreparation": ["5", "6"],
+	"series": [
+		{
+			"title": "4e · Théorèmes des milieux · Cours",
+			"series_type": "course",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": "Théorèmes des milieux",
+			"part_name": "Droite des milieux",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la droite des milieux",
+					"templateId": "76e0c4c9-880e-4dee-b203-b38e72e188cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite des milieux",
+					"templateId": "54850220-af95-4e76-96dd-0eae03e23d6f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Théorèmes des milieux · Méthodes",
+			"series_type": "methods",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": "Théorèmes des milieux",
+			"part_name": "Droite des milieux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel théorème des milieux ?",
+					"templateId": "56e6dbcc-f26d-465c-8c0e-478c17238d5a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger avec la droite des milieux",
+					"templateId": "bc433b6d-36a8-4623-ac9a-ccb881fa5702",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Théorèmes des milieux · Applications",
+			"series_type": "applications",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": "Théorèmes des milieux",
+			"part_name": "Droite des milieux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Droite des milieux",
+					"templateId": "bdcc75c5-697a-44ae-824a-41ed7dd8ba81",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Le triangle des milieux",
+					"templateId": "2aa15caa-89bf-483c-81a2-1bc1248084bf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Théorèmes des milieux · Problèmes",
+			"series_type": "problems",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": "Théorèmes des milieux",
+			"part_name": "Droite des milieux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la droite des milieux en situation",
+					"templateId": "11e1044d-2017-4ee6-9839-cb96f93e9844",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Droite des milieux · Bilan",
+			"series_type": "review",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": null,
+			"part_name": "Droite des milieux",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Droite des milieux",
+					"templateId": "bdcc75c5-697a-44ae-824a-41ed7dd8ba81",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite des milieux",
+					"templateId": "54850220-af95-4e76-96dd-0eae03e23d6f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel théorème des milieux ?",
+					"templateId": "56e6dbcc-f26d-465c-8c0e-478c17238d5a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rédiger avec la droite des milieux",
+					"templateId": "bc433b6d-36a8-4623-ac9a-ccb881fa5702",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le triangle des milieux",
+					"templateId": "2aa15caa-89bf-483c-81a2-1bc1248084bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la droite des milieux en situation",
+					"templateId": "11e1044d-2017-4ee6-9839-cb96f93e9844",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Droite des milieux · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "droite des milieux",
+			"notion_node_id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Droite des milieux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : le parallélogramme des milieux",
+					"templateId": "f53aab87-7982-4499-accf-5be9760b363f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Cercle et triangle rectangle · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Cercle et triangle rectangle",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : triangle rectangle et cercle circonscrit",
+					"templateId": "90e44341-b214-416a-97f5-326556125e83",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le triangle rectangle et son cercle",
+					"templateId": "d4e15900-07e1-4edb-a9e2-ed28a29fce9b",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Cercle et triangle rectangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Cercle et triangle rectangle",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : où est le centre du cercle circonscrit ?",
+					"templateId": "a6b11e5f-7f37-480c-a386-82fc28800c22",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : cercle ou Pythagore pour prouver un angle droit ?",
+					"templateId": "1bd93dc4-d374-4b6c-99c8-f770403ad4c2",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Cercle et triangle rectangle · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Cercle et triangle rectangle",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Triangle inscrit dans un demi-cercle",
+					"templateId": "75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Centre du cercle circonscrit",
+					"templateId": "f7d802ae-0dfa-4bd9-ad31-44bfd9f68254",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "La médiane issue de l'angle droit",
+					"templateId": "7f227abb-b381-4ed8-92d3-fc8a81ae5dbd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Cercle et triangle rectangle · Problèmes",
+			"series_type": "problems",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Cercle et triangle rectangle",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : à égale distance de trois arbres",
+					"templateId": "6827dc2a-3656-4d83-8aee-ffc617e82f5e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : voir un segment sous un angle droit",
+					"templateId": "7c570983-3920-450e-8693-02f45add6a11",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Rectangle sans équerre · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Rectangle sans équerre",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire un rectangle sans équerre",
+					"templateId": "50090408-3f9d-412b-9a83-f19616232c9c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Rectangle sans équerre · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Rectangle sans équerre",
+			"part_name": "Triangle rectangle et cercle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un rectangle sans équerre",
+					"templateId": "a95aedfd-e91e-4eb4-91e6-3a440ecaa1d5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "La corde à treize nœuds",
+					"templateId": "c76c5dd3-798e-4d4a-989f-db3b22717cf3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Triangle rectangle et cercle · Bilan",
+			"series_type": "review",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": null,
+			"part_name": "Triangle rectangle et cercle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Triangle inscrit dans un demi-cercle",
+					"templateId": "75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Centre du cercle circonscrit",
+					"templateId": "f7d802ae-0dfa-4bd9-ad31-44bfd9f68254",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problème : à égale distance de trois arbres",
+					"templateId": "6827dc2a-3656-4d83-8aee-ffc617e82f5e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le triangle rectangle et son cercle",
+					"templateId": "d4e15900-07e1-4edb-a9e2-ed28a29fce9b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : cercle ou Pythagore pour prouver un angle droit ?",
+					"templateId": "1bd93dc4-d374-4b6c-99c8-f770403ad4c2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "La médiane issue de l'angle droit",
+					"templateId": "7f227abb-b381-4ed8-92d3-fc8a81ae5dbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : voir un segment sous un angle droit",
+					"templateId": "7c570983-3920-450e-8693-02f45add6a11",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire un rectangle sans équerre",
+					"templateId": "50090408-3f9d-412b-9a83-f19616232c9c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La corde à treize nœuds",
+					"templateId": "c76c5dd3-798e-4d4a-989f-db3b22717cf3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "4e · Préparation · Milieu, cercle circonscrit et rectangle",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : le milieu d'un segment",
+					"templateId": "7b64a012-8fa8-4a3b-b737-79f5d43ead66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le cercle circonscrit à un triangle",
+					"templateId": "5969f1a7-1f27-43d8-b7e5-f5376f5f6f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : rectangle, losange et carré",
+					"templateId": "81613010-d227-46f0-abda-baad09a0b305",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Milieu d'un segment",
+					"templateId": "3ec74bbc-fe33-4362-a3ad-184a6bac2649",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Le cercle circonscrit à un triangle",
+					"templateId": "ec11ca90-97a1-43b3-b36f-65a0e2f17fc8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Longueurs dans un rectangle ou un losange",
+					"templateId": "6a0a7937-9feb-40ed-b269-becfdb4ba0f4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : prouver un rectangle, un losange ou un carré",
+					"templateId": "3a73b395-6d9c-450c-a052-900a3544f0d1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
