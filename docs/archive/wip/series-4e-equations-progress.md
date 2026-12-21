@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : 22 brouillons créés et rangés en prod ; relecture demandée à David._
+_Mis à jour le 2026-12-21 : chantier clos, journal archivé._
 
-- **État** : lot (#4391) et rangement (#4396) mergés ; 22 brouillons en prod, rangés (lu en base) ; erreurs prévues des
-  9 publiés écrites en prod (`equations-erreurs-4`) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
-scripts/questions/4-series-equations --publier` par David, puis le fichier des séries (worktree
-  `series-4e-equations-fichier`) · **En attente de David** : relecture validée (« je valide ») ; `publier-lot --publier` · **Pièges** : le `db:migrate` du rangement a poussé aussi trois migrations d'autres sessions
-  (rls-lecture-2, gidouille-concurrence, conformite-purges), sessions prévenues · **Worktree / branche** : aucun.
+- **État** : chapitre 10 fait : 19 séries (18 du bloc + 1 de Préparation), `scripts/series/chapitres/4-equations.json`
+  (#4400) ; 22 modèles neufs publiés (#4391, rangement #4396) ; erreurs prévues de 9 publiés écrites en prod ·
+  **Prochaine action** : aucune · **En attente de David** : ajouts proposés aux Préparations de 3e (équations,
+  statistiques) et de 2de (équations), voir le journal d'année · **Worktree / branche** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 10 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 10 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -44,7 +43,7 @@ v4) ; Préparation `b5fb27b0`, `aca32223` → complétés dans le lot. Les choix
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-4e-equations-composition.py`](questions/series-4e-equations-composition.py)
+Données : [`questions/series-4e-equations-composition.py`](../../wip/questions/series-4e-equations-composition.py)
 (`--total` : 97 questions et 5 cartes, 19 séries dont 1 de Préparation, 22 modèles à écrire).
 Page unique : https://claude.ai/artifact/RhuHtGv5NiPvRsqa3kqGBH
 
@@ -190,3 +189,5 @@ changent.
 - 2026-12-21 : PR du lot #4391 mergée ; worktree de rangement ouvert, brouillons demandés à David.
 - 2026-12-21 : brouillons créés par David, rangement mergé (#4396) et migré (avec trois migrations d'autres sessions, prévenues), erreurs des 9 publiés écrites en prod ; relecture demandée.
 - 2026-12-21 : relecture validée par David (« je valide ») ; simulation de `publier-lot` : 22 brouillons passent le contrôle.
+- 2026-12-21 : 19 séries créées en prod par David (19 rattachées, 0 chapitre lié ; vérifié : aucune série typée sans notion
+  ni partie), PR #4400 mergée ; chantier clos, journal archivé.

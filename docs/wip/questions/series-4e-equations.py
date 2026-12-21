@@ -1,7 +1,7 @@
 """Écrit les 22 modèles neufs du chantier series-4e-equations (4e, « Trouver l'inconnue : les équations du
 premier degré ») dans le dossier donné (scripts/questions/4-series-equations).
 
-Phase 0 validée par David le 2026-12-21 : docs/wip/series-4e-equations-progress.md, section
+Phase 0 validée par David le 2026-12-21 : docs/archive/wip/series-4e-equations-progress.md, section
 « Lot des modèles : phase 0 ».
 
 Formes (comme le lot series-4e-statistiques) :
