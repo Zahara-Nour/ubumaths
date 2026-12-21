@@ -1,22 +1,22 @@
 ---
 title: Lot d'écarts modele-parallelogramme (V338)
 date: 2026-12-21
-status: PR ouverte
+status: mergé, migration en attente
 ---
 
 # Lot `modele-parallelogramme`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (« je te suis », 2026-12-21). Condition `b >= 1` ajoutée, `if:b!=0`
-  retiré ; migration `20261221130634_questions_5e_parallelogramme_condition_contenu.sql` générée,
-  `migrations-contenu-publie` vert (750 tests). Sonde de 2 000 tirages de la variation 1 :
-  AD = 0 sortait 88 fois avant, 0 après. PR ouverte.
-- **Prochaine action** : CI verte → merge → `db:migrate` depuis main (vérifier d'abord les
-  migrations en attente) → barrer V338 → clore le lot.
-- **En attente de David** : rien.
+- **État** : PR #4401 mergée le 2026-12-21. Migration
+  `20261221130634_questions_5e_parallelogramme_condition_contenu.sql` seule en attente en prod
+  (vérifié par `migration list --linked`), pas encore appliquée.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (après avoir revérifié que rien
+  d'autre n'attend), vérifier en prod que la variation 1 de 95bea43b porte `b >= 1`, barrer V338,
+  puis clore le lot (« Pris par », archivage du journal).
+- **En attente de David** : son accord pour `db:migrate` (refusé à la session par le mode auto).
 - **Pièges** : `db:migrate` pousse TOUTES les migrations en attente.
-- **Worktree** : `../ubumaths-wt-ecarts-modele-parallelogramme`, branche `fix/ecarts-modele-parallelogramme`.
+- **Worktree** : retiré par `pr:merger`.
 
 ## Phase 0 (2026-12-21)
 
