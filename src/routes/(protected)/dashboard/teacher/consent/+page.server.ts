@@ -20,7 +20,10 @@ import { requireRole, requireRoles } from '#lib/server/middleware/auth.ts';
 import { verifyTeacherStudent } from '#lib/server/middleware/student-access.ts';
 import { requiresParentalConsent } from '#lib/utils/consent.ts';
 import { isBrevoConfigured } from '#lib/server/email/brevo.ts';
-import { closePendingConsentRequest } from '#lib/server/parental-consent-requests.ts';
+import {
+	closePendingConsentRequest,
+	newConsentLink
+} from '#lib/server/parental-consent-requests.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/consent/+page.server');
@@ -415,7 +418,9 @@ export const actions: Actions = {
 				student_id: studentId,
 				parent_email: parentEmail,
 				status: 'pending',
-				email_count: 0
+				email_count: 0,
+				// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
+				consent_token_hash: newConsentLink().hash
 			});
 
 			if (insertError) {

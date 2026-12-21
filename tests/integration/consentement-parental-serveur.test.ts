@@ -25,6 +25,7 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { consentTokenHash, newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -62,20 +63,21 @@ async function clientFor(email: string): Promise<SupabaseClient<Database>> {
 
 /** Crée une demande de consentement en attente et rend son jeton. */
 async function demandeEnAttente(studentId: string): Promise<string> {
-	const { data, error } = await service
-		.from('parental_consents')
-		.insert({ student_id: studentId, parent_email: 'parent.zz-consent@example.com' })
-		.select('consent_token')
-		.single();
+	const lien = newConsentLink();
+	const { error } = await service.from('parental_consents').insert({
+		student_id: studentId,
+		parent_email: 'parent.zz-consent@example.com',
+		consent_token_hash: lien.hash
+	});
 	if (error) throw new Error(error.message);
-	return data.consent_token;
+	return lien.token;
 }
 
 async function etatDe(token: string) {
 	const { data, error } = await service
 		.from('parental_consents')
 		.select('status, consent_ip, consent_user_agent')
-		.eq('consent_token', token)
+		.eq('consent_token_hash', consentTokenHash(token))
 		.single();
 	if (error) throw new Error(error.message);
 	return data;

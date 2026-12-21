@@ -6,8 +6,13 @@
  * enfant (R1). Changer l'adresse d'une demande en attente ne réécrit donc jamais la ligne :
  * le lien déjà parti à l'ancienne adresse l'accorderait à la nouvelle, que personne n'a
  * confirmée (contre-revue de la PR 3). L'ancienne demande est fermée, une nouvelle part.
+ *
+ * Le code du lien (`/consent/<code>`) n'est jamais gardé : la base n'en a que l'empreinte
+ * SHA-256 (`consent_token_hash`), comme le carnet et les invitations (T52). Chaque envoi
+ * fabrique donc un code neuf ; le lien du courriel précédent cesse de marcher.
  */
 
+import { createHash, randomUUID } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -24,6 +29,17 @@ export type ConsentRequestPlan = 'reuse' | 'replace' | 'create';
 const logger = createServerLogger('server/parental-consent-requests');
 
 // Functions
+
+/** Empreinte du code d'un lien, telle que la cherchent `get_consent_info` et `grant_parental_consent`. */
+export function consentTokenHash(token: string): string {
+	return createHash('sha256').update(token).digest('hex');
+}
+
+/** Code neuf pour le lien envoyé au parent, et son empreinte, seule écrite en base. */
+export function newConsentLink(): { token: string; hash: string } {
+	const token = randomUUID();
+	return { token, hash: consentTokenHash(token) };
+}
 
 /**
  * Renvoi d'une demande (`/api/consent/send-email`) : le même lien ne repart que vers la même

@@ -8,15 +8,19 @@
  * jusqu'à bloquer l'élève (incident du 2026-11-11). Désormais l'envoi est réservé
  * sous condition (une seule requête simultanée passe), puis rendu si Brevo refuse.
  *
+ * Le lien : chaque envoi fabrique un code neuf, dont la base ne garde que l'empreinte
+ * (T52). Si rien ne part, l'ancienne empreinte est remise : l'ancien lien reste valable.
+ *
  * @module routes/api/consent/send-email/compteur-envois.test
  */
 
+import { createHash } from 'node:crypto';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const TEACHER_ID = '550e8400-e29b-41d4-a716-446655440001';
 const STUDENT_ID = '550e8400-e29b-41d4-a716-446655440002';
 const CONSENT_ID = '550e8400-e29b-41d4-a716-446655440003';
-const TOKEN = '550e8400-e29b-41d4-a716-446655440004';
+const OLD_HASH = 'a'.repeat(64);
 const PARENT_EMAIL = 'parent' + '@example.com';
 
 const sendConsentEmail = vi.fn();
@@ -33,6 +37,11 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 }));
 vi.mock('#lib/server/middleware/student-access.ts', () => ({
 	verifyTeacherStudent: async () => true
+}));
+/** Le client service (renvoi : réservation, empreinte) est le même faux client. */
+let serviceClient: unknown = null;
+vi.mock('#lib/server/serviceRoleClient.ts', () => ({
+	createServiceRoleClient: () => serviceClient
 }));
 
 interface Existing {
@@ -72,7 +81,7 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 		});
 		chain.single = vi.fn(async () => {
 			if (lastOp === 'insert') {
-				return { data: { consent_token: TOKEN, expires_at: future }, error: null };
+				return { data: { id: CONSENT_ID, expires_at: future }, error: null };
 			}
 			return existing
 				? {
@@ -80,7 +89,7 @@ function fakeSupabase(existing: Existing | null, updateRows: unknown[] = [{ id: 
 							id: CONSENT_ID,
 							email_count: existing.email_count,
 							status: 'pending',
-							consent_token: TOKEN,
+							consent_token_hash: OLD_HASH,
 							expires_at: future,
 							parent_email: PARENT_EMAIL
 						},
@@ -132,6 +141,7 @@ function post(client: unknown) {
 }
 
 async function call(client: unknown): Promise<{ status: number }> {
+	serviceClient = client;
 	const { POST } = await import('../+server');
 	try {
 		const res = await POST(post(client));
@@ -139,6 +149,17 @@ async function call(client: unknown): Promise<{ status: number }> {
 	} catch (err) {
 		return { status: (err as { status: number }).status };
 	}
+}
+
+function hashOf(token: string): string {
+	return createHash('sha256').update(token).digest('hex');
+}
+
+/** Code du lien passé à Brevo. */
+function sentToken(): string {
+	const [call] = sendConsentEmail.mock.calls;
+	if (!call) throw new Error('aucun courriel envoyé');
+	return (call[1] as { consentToken: string }).consentToken;
 }
 
 /** Valeur finale de `email_count` écrite par l'endpoint (null si jamais écrite). */
@@ -161,8 +182,20 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		expect(countWritten(writes)).toBe(3);
 		const reservation = writes.find((w) => w.payload.email_count === 3);
 		// Le compteur s'écrit sur la demande dont le lien part, et seulement s'il n'a pas bougé.
-		expect(reservation?.filters).toContainEqual(['consent_token', TOKEN]);
+		expect(reservation?.filters).toContainEqual(['id', CONSENT_ID]);
 		expect(reservation?.filters).toContainEqual(['email_count', 2]);
+	});
+
+	it('renvoi : lien neuf, seule son empreinte est écrite, jamais le code', async () => {
+		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
+		const { client, writes } = fakeSupabase({ email_count: 2 });
+
+		expect((await call(client)).status).toBe(200);
+		const token = sentToken();
+		expect(hashOf(token)).not.toBe(OLD_HASH);
+		const reservation = writes.find((w) => w.payload.email_count === 3);
+		expect(reservation?.payload.consent_token_hash).toBe(hashOf(token));
+		expect(JSON.stringify(writes)).not.toContain(token);
 	});
 
 	it('renvoi refusé par Brevo : la réservation est rendue, compteur revenu à 2', async () => {
@@ -171,6 +204,20 @@ describe('api/consent/send-email : compteur d’envois', () => {
 
 		expect((await call(client)).status).toBe(500);
 		expect(countWritten(writes)).toBe(2);
+		// L'ancien lien redevient valable, et seulement si l'empreinte est encore la nôtre.
+		const release = writes.find((w) => w.payload.email_count === 2);
+		expect(release?.payload.consent_token_hash).toBe(OLD_HASH);
+		expect(release?.filters).toContainEqual(['consent_token_hash', hashOf(sentToken())]);
+	});
+
+	it('envoi qui lève une exception : réservation rendue, ancien lien remis', async () => {
+		sendConsentEmail.mockRejectedValue(new Error('gabarit introuvable'));
+		const { client, writes } = fakeSupabase({ email_count: 2 });
+
+		expect((await call(client)).status).toBe(500);
+		expect(countWritten(writes)).toBe(2);
+		const release = writes.find((w) => w.payload.email_count === 2);
+		expect(release?.payload.consent_token_hash).toBe(OLD_HASH);
 	});
 
 	it('première demande acceptée par Brevo : compteur à 1', async () => {
@@ -178,7 +225,10 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		const { client, writes } = fakeSupabase(null);
 
 		expect((await call(client)).status).toBe(200);
-		expect(writes.find((w) => w.op === 'insert')?.payload.email_count).toBe(0);
+		const insert = writes.find((w) => w.op === 'insert');
+		expect(insert?.payload.email_count).toBe(0);
+		expect(insert?.payload.consent_token_hash).toBe(hashOf(sentToken()));
+		expect(insert?.payload).not.toHaveProperty('consent_token');
 		expect(countWritten(writes)).toBe(1);
 	});
 

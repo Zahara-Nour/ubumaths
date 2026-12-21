@@ -28,6 +28,7 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -389,7 +390,11 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 	it('le professeur crée et modifie toujours un consentement parental', async () => {
 		const created = await enseignant
 			.from('parental_consents')
-			.insert({ student_id: eleveId, parent_email: 'autre.parent.zz@example.com' })
+			.insert({
+				student_id: eleveId,
+				parent_email: 'autre.parent.zz@example.com',
+				consent_token_hash: newConsentLink().hash
+			})
 			.select('id');
 		expect(created.error).toBeNull();
 		expect(created.data).toHaveLength(1);
@@ -436,7 +441,11 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 
 		const consent = await anon
 			.from('parental_consents')
-			.insert({ student_id: eleveId, parent_email: 'anon.zz@example.com' })
+			.insert({
+				student_id: eleveId,
+				parent_email: 'anon.zz@example.com',
+				consent_token_hash: newConsentLink().hash
+			})
 			.select('id');
 		expect(consent.error).not.toBeNull();
 	});

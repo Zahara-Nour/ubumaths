@@ -23,7 +23,10 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { closePendingConsentRequest } from '#lib/server/parental-consent-requests.ts';
+import {
+	closePendingConsentRequest,
+	newConsentLink
+} from '#lib/server/parental-consent-requests.ts';
 import type { Database } from '#lib/types/database.ts';
 
 // ============================================================================
@@ -91,16 +94,21 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 	});
 
 	it('demande fermée par le prof → son jeton est refusé, rien n’est accordé', async () => {
+		const lien = newConsentLink();
 		const { data: ancienne, error } = await prof
 			.from('parental_consents')
-			.insert({ student_id: studentId, parent_email: 'a.zz-adresse@example.com' })
-			.select('id, consent_token')
+			.insert({
+				student_id: studentId,
+				parent_email: 'a.zz-adresse@example.com',
+				consent_token_hash: lien.hash
+			})
+			.select('id')
 			.single();
 		expect(error).toBeNull();
 
 		expect(await closePendingConsentRequest(prof, ancienne!.id)).toBe(true);
 
-		expect(await accorder(ancienne!.consent_token)).toMatchObject({
+		expect(await accorder(lien.token)).toMatchObject({
 			success: false,
 			error: 'TOKEN_EXPIRED'
 		});
@@ -113,13 +121,14 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 	});
 
 	it('la nouvelle demande, à jeton neuf, s’accorde à la nouvelle adresse', async () => {
-		const { data: nouvelle, error } = await prof
-			.from('parental_consents')
-			.insert({ student_id: studentId, parent_email: 'b.zz-adresse@example.com' })
-			.select('id, consent_token')
-			.single();
+		const lien = newConsentLink();
+		const { error } = await prof.from('parental_consents').insert({
+			student_id: studentId,
+			parent_email: 'b.zz-adresse@example.com',
+			consent_token_hash: lien.hash
+		});
 		expect(error).toBeNull();
-		expect(await accorder(nouvelle!.consent_token)).toMatchObject({ success: true });
+		expect(await accorder(lien.token)).toMatchObject({ success: true });
 	});
 
 	it('une demande déjà accordée ne se ferme pas', async () => {
