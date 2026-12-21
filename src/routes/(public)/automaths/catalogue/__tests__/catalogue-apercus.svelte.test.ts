@@ -12,16 +12,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
-const templatePreview = vi.hoisted(() => vi.fn());
-vi.mock('#lib/questions/catalogue.ts', async (importOriginal) => {
-	const original = await importOriginal<typeof import('#lib/questions/catalogue.ts')>();
-	templatePreview.mockImplementation(original.templatePreview);
-	return { ...original, templatePreview };
-});
+// Espion sur le vrai module (`spy: true`), pas une fabrique `importOriginal` :
+// la fabrique charge tout le catalogue pendant que Playwright tient la requête
+// du module ; lancés avec les autres fichiers, plus de 10 000 requêtes passent
+// entre-temps et Playwright jette la requête en attente (« route.fulfill: The
+// object has been collected », écart L207).
+vi.mock('#lib/questions/catalogue.ts', { spy: true });
 
 import Page from '../+page.svelte';
 import { notionButton, useWideScreen } from './catalogue-helpers.ts';
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
+import { templatePreview } from '#lib/questions/catalogue.ts';
 
 function modele(id: string, nodeId: string) {
 	return {
@@ -63,7 +64,7 @@ async function seedTemplatesCache() {
 }
 
 function calledIds(): string[] {
-	return templatePreview.mock.calls.map(([t]) => (t as { id: string }).id);
+	return vi.mocked(templatePreview).mock.calls.map(([t]) => (t as { id: string }).id);
 }
 
 // Observateurs simulés : chaque réserve de galerie observée, et son rappel
@@ -98,7 +99,7 @@ describe('Catalogue Automaths — aperçus à la demande', () => {
 		await useWideScreen();
 		// Le catalogue reprend la dernière adresse de la visite : chaque test part de zéro
 		sessionStorage.clear();
-		templatePreview.mockClear();
+		vi.mocked(templatePreview).mockClear();
 		await seedTemplatesCache();
 		observed.length = 0;
 		vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
@@ -170,7 +171,7 @@ describe('Catalogue Automaths — aperçus à la demande', () => {
 		await questionTemplatesCache.fetchTemplates();
 		vi.unstubAllGlobals();
 		vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
-		templatePreview.mockClear();
+		vi.mocked(templatePreview).mockClear();
 
 		await render(Page);
 
