@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts fiches-4 (V339, V343)
 date: 2026-12-21
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `fiches-4`
 
 ## Reprendre ici
 
-- **État** : V339 et V343 corrigés sur la branche, revus (code-reviewer, security-auditor sans finding bloquant), vus à l'écran ; PR ouverte, CI en cours.
-- **Prochaine action** : merger la PR une fois la CI verte, puis clore le lot (registre barré, « fait » dans `ecarts-lots.md`, journal archivé).
+- **État** : lot clos le 2026-12-21 (#4412 mergée) ; V339 et V343 barrés au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : `measure` de Typst borne la largeur à la place offerte, d'où le test V339 sur la hauteur ; la base locale a été remise comme avant (`shuffle_exercises` faux sur « Second degré · Applications »).
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-4`, branche `fix/ecarts-fiches-4`.
+- **Pièges** : `measure` de Typst borne la largeur à la place offerte (test V339 sur la hauteur).
+- **Worktree** : retiré par `pnpm pr:merger`.
 
 ## Écarts
 
