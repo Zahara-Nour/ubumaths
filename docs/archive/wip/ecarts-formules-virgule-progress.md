@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21._
+_Mis à jour le 2026-12-21, lot clos._
 
-- **État** : PR #4424 ouverte (rendu, champ de l'éditeur, doc `ecriture-des-nombres.md`, ADR 0059, script de réécriture des listes). **Pas encore mergée, volontairement.**
-- **Prochaine action** : David lance `scripts/reecrire-listes-virgule-enonces.ts --ecrire` (prod) ; ensuite seulement, merger #4424 (`pnpm pr:merger 4424`), CI verte, `deploy:prod` fini.
-- **En attente de David** : l'écriture en prod des listes au « ; » (6 contenus, dont le modèle publié « Entiers naturels, entiers relatifs »).
-- **Pièges** : sans la réécriture, le modèle publié afficherait « …, −2, −1,0,1,2, … » après la mise en prod. V345 reste ouvert jusqu'au `deploy:prod` qui livre #4424.
-- **Worktree** : `../ubumaths-wt-ecarts-formules-virgule`, branche `fix/ecarts-formules-virgule`.
+- **État** : lot clos. #4424 mergée (rendu, champ de l'éditeur, doc `docs/systeme/ecriture-des-nombres.md`, ADR 0059) ; listes de la prod réécrites au « ; » par David le 2026-12-21 (6 contenus, relu : plus rien à réécrire).
+- **Prochaine action** : aucune.
+- **En attente de David** : le `deploy:prod` qui livre #4424, puis la ligne de `verifications-manuelles.md` ; V345 se barre alors.
+- **Pièges** : la sauvegarde de la réécriture (`data/migration-output/backups/`, ignorée par git) est partie avec le worktree retiré par `pr:merger` ; la réécriture se défait à la main (`;` → `,` dans les formules listées par `scripts/reecrire-listes-virgule-enonces.ts`).
+- **Worktree** : retiré par `pnpm pr:merger`.
 
 ## Journal
 
@@ -31,3 +31,7 @@ Le champ de formule de l'éditeur (`math-field`, `src/lib/extensions/math-extens
 David : corriger aussi le champ de l'éditeur, et relever les listes en prod. Champ : `bareDecimalCommasToLatex` (exporté de `french-math.ts`) à l'affichage du champ, en ligne et centré ; le nœud n'est réécrit qu'à la modification suivante (comme `normaliserCalcul`). Test navigateur rouge puis vert (`math-extension-virgule.svelte.test.ts`) ; vu dans Chrome : « −0,05x² + 1,8x + 2 » dans le champ et dans l'aperçu, aucune modification signalée à l'ouverture.
 
 Relevé de la prod (lecture seule, `scripts/inventaire-virgules-enonces.ts`) : 111 formules décimales, 38 listes probables dont 3 faux positifs (`f(0,31)`, `f''(0,2)` : décimaux des sujets de bac). Restent 35 listes dans 6 contenus : « Deux dés : somme et produit », « Vocabulaire des probabilités », « Notations et vocabulaire », « Simuler et estimer une espérance », « Déterminer une loi », et le **modèle publié** « Entiers naturels, entiers relatifs » (`$\ldots,-2,-1,0,1,2,\ldots$`, dans sa correction). Script `scripts/reecrire-listes-virgule-enonces.ts` (remplacements exacts comptés, sauvegarde, simulation par défaut) : simulation sur la prod conforme. `pr:merger` arrêté : #4424 ne se merge qu'après l'écriture.
+
+### 2026-12-21 — clôture
+
+David a lancé la réécriture des listes en prod (6 lignes, décomptes conformes) ; relecture : 3 formules signalées, les décimaux des sujets de bac, rien d'autre. #4424 mergée. V345 en attente du `deploy:prod` (ligne ajoutée à `verifications-manuelles.md`).
