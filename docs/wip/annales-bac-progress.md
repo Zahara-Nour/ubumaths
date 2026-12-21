@@ -4,7 +4,7 @@
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
 - **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (Analyse, Calcul et algèbre validés ; Géométrie ensuite) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : sa validation du groupe Géométrie de la liste des thèmes.
+- **En attente de David** : sa validation de la grille de géométrie (cadre × coordonnées × objet) et du filtre « ET » entre thèmes.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -177,6 +177,10 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   raisonnement · Arithmétique (sert aussi en Tle expertes). Une équation du second degré prend le thème Second
   degré, jamais Équations et inéquations. Ensembles et produit cartésien → Dénombrement ; aires et périmètres →
   Géométrie. Constat : le topic « Calcul » désignait surtout de la technique (dérivation 19, second degré 17).
+- **Géométrie : brouillon refusé par David (2026-12-21)**. Son idée : choisir d'abord Plan / Espace, puis des
+  thèmes valables dans les deux (configurations, transformations, mesure) ; les vecteurs sont le cœur de la
+  géométrie du lycée, donc pas un thème ; distinguer avec / sans coordonnées ; questions : produit scalaire à
+  part ? représentations paramétriques et équations cartésiennes ? Grille proposée en réponse (en attente).
 - **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
   table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
