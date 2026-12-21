@@ -7,8 +7,7 @@ _Mis à jour le 2026-12-21 : rangement et fusion appliqués en prod, relecture d
 - **État** : 33 brouillons rangés et tagués en prod, 17 publiés complétés, « écriture simplifiée » fusionnée dans
   « réduction » (#4385 mergée, `db:migrate` fait) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
 scripts/questions/5e-series-calcul-litteral --publier` (David), puis le fichier des séries
-  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : relecture des 33 brouillons dans
-  `/dev/modeles?noeud=5&statut=draft` (les seuls brouillons de 5e) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
+  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : `publier-lot --publier` (relecture validée) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
   la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
   **Worktree / branche** : aucun (le prochain : `-fichier`, pour les séries) ; journal sur `main`.
 
@@ -260,3 +259,5 @@ Réponse de David (2026-12-21) : « oui ».
 - 2026-12-21 : #4385 mergée ; `db:migrate` par David (les deux migrations seules). Vérifié en prod : source archivée
   et vide, 3-012 sur « réduction », 2 exercices déplacés, 33 brouillons de 5e rangés et tagués, 13 modèles de
   « réduction » portent 5-039. Relecture demandée.
+- 2026-12-21 : relecture validée par David (« je valide ») ; simulation `publier-lot` : 33 brouillons passent ;
+  publication demandée à David.
