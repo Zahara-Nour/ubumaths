@@ -18391,6 +18391,7 @@ export type Database = {
 					user_id: string;
 				}[];
 			};
+			minimize_account_audit_logs: { Args: { p_user_id: string }; Returns: number };
 			move_message_to_folder: {
 				Args: { p_folder_id: string; p_message_id: string; p_user_id: string };
 				Returns: undefined;

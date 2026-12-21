@@ -443,6 +443,66 @@ describe('DELETE /api/account/delete', () => {
 			expect(client.auth.admin.deleteUser).toHaveBeenCalledWith(TEST_USER.id);
 		});
 
+		// Écart L218 : une ligne d'audit écrite par l'élève entre le RPC et deleteUser
+		// n'était jamais vidée.
+		test('vide une seconde fois le journal d’audit après auth.admin.deleteUser', async () => {
+			const { client } = setupSuccessfulDeletion();
+
+			const event = createMockEvent({
+				confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE
+			});
+
+			await DELETE(event as never);
+
+			expect(client.rpc).toHaveBeenCalledWith('minimize_account_audit_logs', {
+				p_user_id: TEST_USER.id
+			});
+			const indexVidage = client.rpc.mock.calls.findIndex(
+				(call: unknown[]) => call[0] === 'minimize_account_audit_logs'
+			);
+			const ordreVidage = client.rpc.mock.invocationCallOrder[indexVidage];
+			const ordreEffacement = client.auth.admin.deleteUser.mock.invocationCallOrder[0];
+			expect(ordreVidage).toBeGreaterThan(ordreEffacement);
+		});
+
+		test('un second vidage en échec ne fait pas échouer la suppression', async () => {
+			const { client } = setupSuccessfulDeletion();
+			client.rpc.mockImplementation(async (name: string) =>
+				name === 'minimize_account_audit_logs'
+					? { data: null, error: { message: 'panne' } }
+					: {
+							data: { storage_paths: { 'chat-attachments': [] } },
+							error: null
+						}
+			);
+
+			const event = createMockEvent({
+				confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE
+			});
+
+			const response = await DELETE(event as never);
+			expect(response.status).toBe(200);
+		});
+
+		test('suppression du compte en échec : pas de second vidage', async () => {
+			const { client } = setupSuccessfulDeletion();
+			client.auth.admin.deleteUser.mockResolvedValueOnce({
+				error: { message: 'Auth deletion failed' }
+			});
+
+			const event = createMockEvent({
+				confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE
+			});
+
+			try {
+				await DELETE(event as never);
+			} catch {
+				// La route rend 500 : seul compte ici l'absence du second vidage.
+			}
+
+			expect(client.rpc).not.toHaveBeenCalledWith('minimize_account_audit_logs', expect.anything());
+		});
+
 		test('returns success message on completion', async () => {
 			setupSuccessfulDeletion();
 

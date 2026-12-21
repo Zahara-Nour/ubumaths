@@ -1323,7 +1323,7 @@ seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'ad
 quoi les policies se liraient en boucle. Tables éphémères : effacées chaque nuit par
 `purge_grand_prix_races()` (courses finies depuis plus de 2 h, jamais finies créées depuis plus de
 4 h ; étape 4 de `run_cleanup_all`, migration `20261210123758` ; run noté `failed` si elle échoue,
-`20261210140238` ; test
+`20261210140238` ; `partial` si une autre étape de la nuit échoue, `20261221111602`, écart L219 ; test
 `grand-prix-effacement.test.ts`, [grand-prix.md](grand-prix.md#effacement-nocturne)), CASCADE
 depuis la course, l'élève, le prof ou la classe.
 
@@ -1534,10 +1534,17 @@ dépose aussi, par l'API du stockage, des fichiers qu'aucun rapport ne nomme.
 `delete_user_account` vide aussi (`20261218235423`, écart D50) `old_values`, `new_values`,
 `ip_address` et `user_agent` des lignes d'`audit_logs` de l'élève (même définition que la policy
 « Users can view audit logs for their own data », plus ses lignes d'exercices par `record_id`),
-avant ses effacements ; date, action, table, auteur et ligne visée restent. La purge du dimanche
+avant ses effacements ; date, action, table, auteur et ligne visée restent. Depuis
+`20261221111602` (écarts L218, L220), ce vidage est la fonction `minimize_account_audit_logs`
+(serveur seul) : la route de suppression la rejoue après `auth.admin.deleteUser`, pour une ligne
+écrite par l'élève entre les deux ; `delete_user_account` remet aussi à NULL
+`profiles.status_changed_by` quand il vaut l'élève, et vide les lignes d'audit de ces profils qui
+copient son identifiant. Index d'`audit_logs` : `user_id`, `(table_name, record_id)`, et
+`student_id` des valeurs (partiels), un par branche du vidage. La purge du dimanche
 efface `account_deletion_audit` à **1 an** (`cleanup_account_deletion_audit`), sauf les lignes à
-`storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers.
-Preuve : `tests/integration/purges-conformite.test.ts`.
+`storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers ; celles-ci
+perdent leur IP et leur navigateur (écart L217).
+Preuve : `tests/integration/purges-conformite.test.ts`, `purges-conformite-suite.test.ts`.
 
 _Vérifié le 2026-12-08._
 
