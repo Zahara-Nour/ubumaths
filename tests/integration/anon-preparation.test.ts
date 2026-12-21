@@ -259,7 +259,8 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		seeded.riddle_attempts = tentative;
 		consentement = await insert('parental_consents', {
 			student_id: eleveId,
-			parent_email: 'parent.zz@example.com'
+			parent_email: 'parent.zz@example.com',
+			consent_token_hash: newConsentLink().hash
 		});
 		seeded.parental_consents = consentement;
 
@@ -387,7 +388,7 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		expect(data).toHaveLength(1);
 	});
 
-	it('le professeur crée et modifie toujours un consentement parental', async () => {
+	it('le professeur modifie toujours un consentement parental (le serveur seul le crée, T53)', async () => {
 		const created = await enseignant
 			.from('parental_consents')
 			.insert({
@@ -396,8 +397,7 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 				consent_token_hash: newConsentLink().hash
 			})
 			.select('id');
-		expect(created.error).toBeNull();
-		expect(created.data).toHaveLength(1);
+		expect(created.error?.code).toBe('42501');
 
 		const updated = await enseignant
 			.from('parental_consents')

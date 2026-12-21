@@ -3,15 +3,14 @@
  * ===================================================================
  *
  * Qui crée la demande choisit l'empreinte du lien, donc connaîtrait le lien qui l'accorde.
- * La garde Q76 refusera toute création aux rôles de l'API (PR 2b) ; l'action « Modifier l'adresse du
+ * La garde Q76 refuse toute création aux rôles de l'API ; l'action « Modifier l'adresse du
  * parent » de la page prof crée la demande par le client service, après avoir vérifié
  * l'accès à l'élève.
  *
  * Ce que le fichier prouve, avec la vraie action et la vraie base de test :
  *   1. sans demande, l'action du prof crée une demande en attente à l'adresse donnée ;
- *   2. demande en attente à une autre adresse : l'ancienne est fermée, une nouvelle est créée.
- * Le refus de la création par le client du prof (garde Q76) vient avec la migration
- * `consentement_jeton_retrait_clair` (PR 2b) et son test.
+ *   2. demande en attente à une autre adresse : l'ancienne est fermée, une nouvelle est créée ;
+ *   3. le prof, par son propre client, ne crée toujours rien (42501).
  *
  * @vitest-environment node
  */
@@ -24,6 +23,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // Le client service des modules serveur lit process.env (qui peut viser la prod via .env) :
 // on le branche explicitement sur la base LOCALE de test.
@@ -132,5 +132,15 @@ describe('accord des parents : demande créée par le serveur seul (T53)', () =>
 			{ status: 'expired', parent_email: 'a.zz-serveur@example.com' },
 			{ status: 'pending', parent_email: 'b.zz-serveur@example.com' }
 		]);
+	});
+
+	it('le prof, par son propre client, ne crée toujours rien', async () => {
+		const { error } = await prof.from('parental_consents').insert({
+			student_id: studentId,
+			parent_email: 'c.zz-serveur@example.com',
+			consent_token_hash: newConsentLink().hash
+		});
+		expect(error?.code).toBe('42501');
+		expect(await demandes(studentId)).toHaveLength(2);
 	});
 });
