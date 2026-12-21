@@ -178,6 +178,7 @@
 			<Label for="exam-year">Année du sujet</Label>
 			<MySelect
 				id="exam-year"
+				triggerAriaLabel="Année du sujet"
 				type="single"
 				value={year}
 				onValueChange={chooseYear}
@@ -190,6 +191,7 @@
 			<Label for="exam-paper">Sujet d’examen</Label>
 			<MySelect
 				id="exam-paper"
+				triggerAriaLabel="Sujet d’examen"
 				type="single"
 				value={paperId ?? NONE}
 				onValueChange={choosePaper}
@@ -245,6 +247,7 @@
 					<Label for="new-exam-type">Examen</Label>
 					<MySelect
 						id="new-exam-type"
+						triggerAriaLabel="Examen"
 						type="single"
 						bind:value={newTypeId}
 						items={sourceTypes.map((t) => ({ value: t.id, label: t.name }))}
@@ -256,7 +259,13 @@
 				</div>
 				<div class="space-y-2">
 					<Label for="new-exam-month">Mois</Label>
-					<MySelect id="new-exam-month" type="single" bind:value={newMonth} items={MONTH_ITEMS} />
+					<MySelect
+						id="new-exam-month"
+						triggerAriaLabel="Mois"
+						type="single"
+						bind:value={newMonth}
+						items={MONTH_ITEMS}
+					/>
 				</div>
 				<div class="space-y-2">
 					<Label for="new-exam-centre">Centre (facultatif)</Label>
@@ -276,12 +285,19 @@
 				</div>
 				<div class="space-y-2">
 					<Label for="new-exam-day">Jour</Label>
-					<MySelect id="new-exam-day" type="single" bind:value={newDay} items={DAY_ITEMS} />
+					<MySelect
+						id="new-exam-day"
+						triggerAriaLabel="Jour"
+						type="single"
+						bind:value={newDay}
+						items={DAY_ITEMS}
+					/>
 				</div>
 				<div class="space-y-2">
 					<Label for="new-exam-variant">Précision</Label>
 					<MySelect
 						id="new-exam-variant"
+						triggerAriaLabel="Précision"
 						type="single"
 						bind:value={newVariant}
 						items={VARIANT_ITEMS}

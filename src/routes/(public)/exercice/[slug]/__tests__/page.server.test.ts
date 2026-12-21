@@ -33,6 +33,8 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags
 		title: 'Pythagore',
 		source: null,
 		source_type_id: null,
+		exam_paper_id: null,
+		exam_exercise_number: null,
 		search_text: null,
 		category: 'technique',
 		format: 'classic',

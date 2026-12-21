@@ -93,6 +93,24 @@ const THEMES = [
 ];
 const THEME_NODES = [{ theme_id: 't-calcul', node_id: 's-addition' }];
 
+// Sujets d'examen (ADR 0058, PR 3) : nom fabriqué par la base (`exam_paper_label`).
+const EXAM_PAPERS = [
+	{ id: 'p-2024', year: 2024, centre: 'Asie', exam_paper_label: 'Bac 2024 Asie juin J1' },
+	{
+		id: 'p-2025-b',
+		year: 2025,
+		centre: 'Métropole',
+		exam_paper_label: 'Bac 2025 Métropole juin J1'
+	},
+	{
+		id: 'p-2025-a',
+		year: 2025,
+		centre: 'Amérique du Nord',
+		exam_paper_label: 'Bac 2025 Amérique du Nord mai J1'
+	}
+];
+const SOURCE_TYPES = [{ id: 'st-bac', name: 'Bac' }];
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -127,6 +145,8 @@ async function loadWith(
 		if (table === 'exercise_theme_links') {
 			return { data: themeIds.map((theme_id) => ({ theme_id })) };
 		}
+		if (table === 'exam_papers') return { data: EXAM_PAPERS };
+		if (table === 'source_types') return { data: SOURCE_TYPES };
 		throw new Error(`Table inattendue : ${table}`);
 	});
 	const event = {
@@ -250,5 +270,17 @@ describe('édition d’un exercice — thèmes (ADR 0058)', () => {
 	it('non rangé : aucune proposition', async () => {
 		const result = await loadWith(['5'], []);
 		expect(result.themeProposals).toEqual([]);
+	});
+});
+
+describe('édition d’un exercice — sujet d’examen (ADR 0058, PR 3)', () => {
+	it('rend les sujets du plus récent au plus ancien, puis par nom, et les examens', async () => {
+		const result = await loadWith(['5'], []);
+		expect(result.examPapers.map((p) => p.label)).toEqual([
+			'Bac 2025 Amérique du Nord mai J1',
+			'Bac 2025 Métropole juin J1',
+			'Bac 2024 Asie juin J1'
+		]);
+		expect(result.sourceTypes).toEqual(SOURCE_TYPES);
 	});
 });
