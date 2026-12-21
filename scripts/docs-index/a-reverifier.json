@@ -1,15 +1,15 @@
 {
-	"calculeLe": "2026-12-20",
+	"calculeLe": "2026-12-21",
 	"docs": [
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 173
+			"count": 180
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 164
+			"count": 176
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -27,19 +27,19 @@
 			"count": 127
 		},
 		{
+			"doc": "systeme/jeux-et-economie.md",
+			"verifie": "2026-12-08",
+			"count": 91
+		},
+		{
 			"doc": "systeme/geometrie/README.md",
 			"verifie": "2026-12-08",
 			"count": 88
 		},
 		{
-			"doc": "systeme/jeux-et-economie.md",
-			"verifie": "2026-12-08",
-			"count": 87
-		},
-		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
-			"count": 81
+			"count": 84
 		},
 		{
 			"doc": "systeme/atelier.md",
@@ -52,17 +52,17 @@
 			"count": 56
 		},
 		{
+			"doc": "systeme/surveillance-des-erreurs.md",
+			"verifie": "2026-12-08",
+			"count": 50
+		},
+		{
 			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
 			"count": 49
 		},
 		{
 			"doc": "systeme/python/README.md",
-			"verifie": "2026-12-08",
-			"count": 48
-		},
-		{
-			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
 			"count": 48
 		},
@@ -82,13 +82,18 @@
 			"count": 32
 		},
 		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 24
+		},
+		{
 			"doc": "systeme/outils-prof.md",
 			"verifie": "2026-12-08",
 			"count": 23
 		},
 		{
-			"doc": "systeme/comptes-classes-ecoles.md",
-			"verifie": "2026-12-11",
+			"doc": "systeme/exercices.md",
+			"verifie": "2026-12-08",
 			"count": 21
 		},
 		{
@@ -97,14 +102,14 @@
 			"count": 21
 		},
 		{
-			"doc": "systeme/exercices.md",
-			"verifie": "2026-12-08",
-			"count": 16
-		},
-		{
 			"doc": "systeme/serveur.md",
 			"verifie": "2026-12-09",
 			"count": 16
+		},
+		{
+			"doc": "pratiques/tests.md",
+			"verifie": "2026-12-08",
+			"count": 13
 		},
 		{
 			"doc": "systeme/buddy-palotins.md",
@@ -133,11 +138,6 @@
 		},
 		{
 			"doc": "pratiques/environnement-de-dev.md",
-			"verifie": "2026-12-08",
-			"count": 10
-		},
-		{
-			"doc": "pratiques/tests.md",
 			"verifie": "2026-12-08",
 			"count": 10
 		},
@@ -282,6 +282,11 @@
 			"count": 3
 		},
 		{
+			"doc": "pratiques/evaluations.md",
+			"verifie": "2026-12-08",
+			"count": 2
+		},
+		{
 			"doc": "pratiques/observabilite-erreurs-prod.md",
 			"verifie": "2026-12-08",
 			"count": 2
@@ -338,6 +343,11 @@
 		},
 		{
 			"doc": "systeme/analytique-prof.md",
+			"verifie": "2026-12-19",
+			"count": 1
+		},
+		{
+			"doc": "systeme/bataille-czar.md",
 			"verifie": "2026-12-19",
 			"count": 1
 		},
