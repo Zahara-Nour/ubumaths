@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 et 1 bis livrées et migrées. **PR 2 (thèmes) en cours** sur `feat/annales-bac-themes`. Phase 0 de la PR 2 tranchée (§ « PR 2 — thèmes »). Arbre local = arbre de prod (637 nœuds actifs, mêmes id, md5 vérifié le 2026-12-21).
-- **Prochaine action** : migration (groupes, thèmes, liens, correspondance dépliée), tests d'intégration RLS, fonction de propositions, API, éditeur. Revue `code-reviewer` + `security-auditor`.
+- **État** : PR 2 (thèmes) prête sur `feat/annales-bac-themes` : migration `20261221130337` (10 groupes, 59 thèmes, liens, correspondance dépliée 585 lignes / 513 nœuds), API `PUT /api/exercises/[id]/themes`, bloc « Thèmes » de la page d'un exercice. Revues faites (§ « PR 2 — thèmes »). Arbre local = arbre de prod (637 nœuds actifs, md5 identique, 2026-12-21).
+- **Prochaine action** : PR ouverte → CI verte → merge (`pnpm pr:merger`) → `db:migrate` depuis `main` (4 conditions remplies ; revérifier avant l'arbre de prod et les migrations en attente). Puis PR 3 (sujet d'examen).
 - **En attente de David** : rien.
-- **Pièges** : `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-themes` (branche `feat/annales-bac-themes`).
+- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). La correspondance ne couvre que l'arbre actif : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
+- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-themes` (branche `feat/annales-bac-themes`), retiré au merge.
 
 ## But
 
@@ -427,3 +427,25 @@ test d'intégration le cas « format changé par `save_exercise_with_version` »
   nœud ajouté plus tard ne propose rien tant qu'il n'est pas ajouté ; contrôle des nœuds sans thème prévu.
   Écarté : héritage du parent (les « sauf » ne s'expriment pas → thèmes en trop précochés).
 - **Précochés** : **tous** les thèmes proposés arrivent cochés, triés du plus fréquent au moins fréquent.
+
+### Réalisé (2026-12-21)
+
+- Migration `20261221130337_themes_exercices.sql` : `exercise_theme_groups`, `exercise_themes` (`key` stable,
+  `archived_at`), `exercise_theme_links` (policies calquées sur `exercise_classifications`, pas d'UPDATE, trigger qui
+  refuse un thème archivé en 23514), `exercise_theme_nodes` (dépliée depuis la table validée : règles `tree`/`self`
+  et exceptions « sauf », arrêt si un chemin est introuvable ou ambigu). 105 nœuds sans thème : primaire et
+  collège, plus la notion « Probabilités › Autres lois » seule.
+- `src/lib/exercises/themes.ts` (propositions, signalement, précochage), `src/lib/server/exercise-themes.ts`,
+  route `PUT /api/exercises/[id]/themes`, `ExerciseThemesEditor.svelte` sous le bloc « Notions ».
+- **Règle « Géométrie sans coordonnées »** : « nœuds de géométrie » lus comme **les nœuds de la branche Géométrie**
+  de l'arbre (lecture de Claude, après la revue : sinon un exercice de complexes, « Interprétation géométrique », ou
+  de matrices, « Transformations du plan », recevait « sans coordonnées » coché d'office). À rouvrir si David
+  l'entend autrement.
+- Revues : `security-auditor` aucun bloquant, `db:migrate` permis ; tests de refus ajoutés. `code-reviewer` aucun
+  bloquant : règle géométrie (ci-dessus), relecture de la page après un échec d'enregistrement, ordre stable des
+  thèmes, `aria-live`, test du composant, test de `setExerciseThemes` contre la base, compte total de la
+  correspondance. Laissé : panne de lecture des thèmes = page en 500 (la migration passe avant le déploiement).
+- Doublon assumé de la table : « densité et aire », « fonction de répartition », « espérance et variance » de
+  Autres lois proposent Loi exponentielle **et** Loi uniforme continue (précochées toutes deux).
+- Vu à l'écran (Playwright, ordi et téléphone, compte prof) : proposés précochés, enregistrement, thème signalé,
+  liste complète par groupe ; 0 erreur de console.
