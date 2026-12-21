@@ -63,7 +63,6 @@ const RELATIONS_FERMEES = [
 	'daily_summaries',
 	'evaluation_task_perimeter',
 	'evaluation_tasks',
-	'exercise_curriculum_points',
 	'exercise_favorites',
 	'exercise_templates',
 	'game_2048_scores',
@@ -315,7 +314,10 @@ const TABLES_LUES_PAR_ANON = [
 	// copie des BO, documents publics — lecture anonyme voulue.
 	'curriculum_points',
 	'curriculum_point_automatismes',
-	'grade_predecessors'
+	'grade_predecessors',
+	// Niveau calculé (ADR 0058, 2026-12-21) : points et niveau des exercices lisibles
+	'exercise_curriculum_points',
+	'exercise_levels'
 ] as const;
 
 /** Échantillon : authenticated et service_role doivent garder ces droits. */
@@ -370,9 +372,11 @@ describe('(a) anon n’a plus aucun droit sur les objets fermés', () => {
 	// `user_favorite_templates` et leurs 3 fonctions de trigger supprimées
 	// → 126 relations, 128 fonctions.
 	// 2026-12-09 (cahier-de-texte) : `journal_entry_activities` supprimée → 125 relations, 128 fonctions.
-	it('l’inventaire compte 125 relations et 128 fonctions', () => {
-		expect(RELATIONS_FERMEES).toHaveLength(125);
-		expect(new Set(RELATIONS_FERMEES).size).toBe(125);
+	// 2026-12-21 (annales-bac, PR 4, ADR 0058) : `exercise_curriculum_points` rouverte en lecture à
+	// anon (points des exercices publics, question d'accès validée par David) → 124 relations.
+	it('l’inventaire compte 124 relations et 128 fonctions', () => {
+		expect(RELATIONS_FERMEES).toHaveLength(124);
+		expect(new Set(RELATIONS_FERMEES).size).toBe(124);
 		expect(FONCTIONS_REVOQUEES).toHaveLength(128);
 		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(128);
 	});
