@@ -155,9 +155,6 @@ douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous
 
 ### Ce qu'on pourrait améliorer
 
-- **L'éditeur ne sait pas écrire la couleur** du texte (`{.orange}`) : d'après le registre, un mot
-  coloré à la main dans le mode markdown la perd quand l'éditeur enregistre (écart V322 de
-  l'éditeur riche, en attente d'une phase 0).
 - **Un QCM dont une option est un geste** (une horloge à régler dans un choix) n'est ni refusé ni
   jugé : à trancher par David.
 - **Boîte à moustaches** : des choix faits en écrivant le geste attendent la confirmation de
@@ -533,8 +530,8 @@ la variante claire du nom (`namedColorTypst`, celle des figures ; noir et blanc 
 texte (il l'emporte sur le gris d'un calcul, dans le surlignage d'un rappel) ; une cellule de tableau
 lit ses marquages hors formules (`processTableCellContent`, un passage rendu à son tour) ; une classe
 inconnue y donne du texte normal. Rendu réel vérifié : `texte-colore-typst.test.ts` (couleurs de
-remplissage du PDF compilé). Limite connue : l'éditeur riche (TipTap) ne sait pas écrire ce marquage
-et perd `color` à l'enregistrement (`markdown-import.ts`) ; un `\textcolor` hors formule n'a pas de filet
+remplissage du PDF compilé). L'éditeur riche le relit et l'écrit (`text-color.ts`, écart V322) : il
+retient la valeur écran du nom, jamais une teinte. Limite connue : un `\textcolor` hors formule n'a pas de filet
 (LaTeX brut pour l'élève), `pnpm question:specs` le refuse.
 
 _Vérifié le 2026-12-08._

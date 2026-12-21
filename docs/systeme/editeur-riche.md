@@ -8,6 +8,7 @@ couvre:
   - src/lib/components/rich-text/editor-config.ts
   - src/lib/components/rich-text/markdown-detection.ts
   - src/lib/components/rich-text/markdown-paste-extension.ts
+  - src/lib/components/rich-text/text-color.ts
   - src/lib/components/rich-text/types.ts
   - src/lib/utils/sanitize.ts
   - src/lib/utils/sanitize-url.ts
@@ -40,9 +41,10 @@ qu'on tape comme dans une réponse d'élève.
 
 Une barre d'outils au-dessus, en sections qu'on ouvre une à une :
 
-- **T (texte)** : gras, italique, souligné, barré, code, indice, exposant ;
-- **¶ (paragraphe)** : titres, alignement ;
-- **+ (insertion)** : listes (à puces, numérotées, à cocher, en colonnes), couleurs, surlignage,
+- **T (texte)** : gras, italique, barré, code ;
+- **¶ (paragraphe)** : titres ;
+- **+ (insertion)** : listes (à puces, numérotées, à cocher, en colonnes), couleur du texte (là
+  où le texte s'enregistre en ubumark, voir plus bas), surlignage,
   lien, émojis, et les objets de maths : droite graduée, tableau de variations, arbre de
   probabilités, cercle trigonométrique, QR code ; une image, là où l'on peut en téléverser (les
   exercices) ;
@@ -125,6 +127,19 @@ deux usages (un message qu'on envoie, un texte qu'on enregistre), avec tous ses 
   adresses mail, pages de Chiphre) : une liste d'interdits oublie toujours une astuce.
 - **Coller depuis un traitement de texte garde la mise en forme** (correction de l'écart V118) :
   avant, une liste ou un mot en gras collés depuis Word devenaient du texte brut.
+- **La barre ne propose que ce que l'enregistrement garde** (David, 2026-12-21, écart V322) :
+  ni souligné, ni indice, ni exposant, ni alignement du paragraphe, qu'ubumark ne sait pas écrire
+  (avant, ils disparaissaient en silence à l'enregistrement). Pour H₂O ou x², une formule.
+- **La couleur du texte s'écrit `[mot]{.rouge}`**, avec les noms de la palette des figures
+  ([ADR 0042](../adr/0042-texte-colore-dans-la-prose.md)) : les 8 couleurs de la barre en font
+  partie. L'éditeur retient le nom, jamais une teinte : changer une teinte du thème ne touche à
+  aucun texte enregistré. Une couleur collée depuis Word, hors palette, s'enregistre sans couleur.
+  Une formule en ligne prise dans la sélection garde sa couleur (`[$x$]{.orange}`). Trois cas
+  s'enregistrent **sans couleur**, faute d'écriture qu'ubumark sache relire : un texte lié (le
+  lien relu ne porte pas de couleur), un texte ou une formule qui contient un crochet (`a]b`,
+  `$]0;1[$` : ubumark ne relit pas de crochet échappé).
+  Pas de bouton couleur dans un message ni dans le chat : leur affichage restreint n'en montre
+  aucune.
 - **Les encadrés du cahier n'ont pas de raccourci clavier** (David, 2026-12-08).
 - **Le nettoyeur de HTML, lourd, est tenu à l'écart des pages ordinaires** (mesuré le
   2026-11-21) : tant que l'affichage des contenus en dépendait, 79 pages sur 338 le chargeaient à
@@ -135,15 +150,6 @@ deux usages (un message qu'on envoie, un texte qu'on enregistre), avec tous ses 
 
 ### Ce qu'on pourrait améliorer
 
-- **Des mises en forme perdues à l'enregistrement** : la couleur du texte, le souligné, les
-  indices, les exposants et l'alignement du texte sont proposés par la barre, mais disparaissent quand le
-  texte est enregistré (cahier de texte, exercices, énigmes, kanban, tableau blanc) ou affiché en
-  mode restreint (messages, chat). Seuls le gras, l'italique, le barré, le surlignage, le code
-  et les liens restent. À trancher : les garder (la couleur s'écrirait avec les noms de la
-  palette, comme dans les modèles de questions) ou retirer ces boutons (écart V322).
-- **Des infobulles sans accents** (« Souligne », « Liste a puces », « Plein ecran ») et un bouton
-  qui dit « Retour à TipTap », le nom de la bibliothèque, au lieu de « Retour à l'éditeur »
-  (écart V323).
 - La fenêtre des images n'existe que pour les exercices : ni le cahier ni un message ne
   permettent de placer une image dans le texte (un message a seulement ses pièces jointes).
 
@@ -161,15 +167,16 @@ et la façon d'**afficher** sans risque un contenu écrit par quelqu'un d'autre.
 
 - `types.ts` : `RichTextMode` (`'chat' | 'form'`), `EditorPreset` (`minimal | standard | full`),
   `ToolbarConfig`, palettes, modèles de formules, `ImageUploadConfig`, `GalleryImageInfo`.
-- `config.ts` : palettes `TEXT_COLORS` (8) et `HIGHLIGHT_COLORS` (7 dont « Aucun »),
+- `config.ts` : palettes `TEXT_COLORS` (8 noms de la palette des figures, valeur
+  `var(--color-fig-…)`) et `HIGHLIGHT_COLORS` (7 dont « Aucun »),
   `EMOJI_CATEGORIES`, modèles de formules `MATH_TEMPLATES_FULL` (9) et `MATH_TEMPLATES_BASIC`
   (4), et `EDITOR_PRESETS`. Un preset choisit les sections de la barre d'outils et le jeu de
   modèles ; `RichTextEditor` prend `preset = 'full'` par défaut, une prop `toolbar` explicite
   l'emporte. Appelants : `minimal` (tableau blanc), `standard` (cahier de textes, cartes du kanban),
   `full` (exercices).
 - `editor-config.ts` : `createEditorExtensions({ headingLevels })` construit la liste des
-  extensions TipTap (StarterKit, listes, colonnes, code, liens, couleurs, alignement,
-  indices, tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
+  extensions TipTap (StarterKit sans souligné, listes, colonnes, code, liens, couleurs,
+  tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
   tableaux de variations, droites graduées, arbres de probabilité, cercles trigonométriques,
   encadrés `ActivityCallout`, pastilles `CurriculumPoint`, pastilles automatiques `ReferencePoints`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v33`) : les extensions
   qui portent un plugin ProseMirror ne doivent exister qu'une fois, sinon deux éditeurs sur la
