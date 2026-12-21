@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: 5 lots en cours (cahier-2, conformite-purges, editeur-riche, gidouille-concurrence, rls-lecture-2)
+status: 4 lots en cours (cahier-2, conformite-purges, gidouille-concurrence, rls-lecture-2)
 ---
 
 # Écarts ouverts : la seule liste de travail
