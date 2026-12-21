@@ -8,7 +8,7 @@ _Mis à jour le 2026-12-21 : PR #4374 mergée, création des brouillons demandé
   ids écrits par `create-questions`, puis migration de rangement (`--nom 5_series_calcul_litteral`, + point 5-039
   sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : `create-questions --publier` (worktree
   `-rangement`) et `update-published-questions --lot calcul-litteral-erreurs-5 --publier` · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
-  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral` (journal sur `main`).
+  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
 
 ---
 
@@ -192,7 +192,7 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 ## Lot écrit (2026-12-21)
 
-- Worktree `../ubumaths-wt-series-5e-calcul-litteral-rangement`, branche `feat/series-5e-calcul-litteral`, PR #4374 (CI en cours).
+- Worktree `../ubumaths-wt-series-5e-calcul-litteral`, branche `feat/series-5e-calcul-litteral`, PR #4374 (mergée).
 - Générateurs `questions/series-5e-calcul-litteral-p1.py`, `-p2.py`, `-p3.py` (écrits par trois agents
   `pedagogy-expert`, relus) : 33 modèles dans `scripts/questions/5e-series-calcul-litteral/`, **33/33
   `question:specs` en code 0**, sans avertissement ; tirages des saisies vérifiés (137 + 728 + 72 : aucune erreur
