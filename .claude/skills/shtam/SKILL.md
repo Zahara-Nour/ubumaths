@@ -54,6 +54,10 @@ Forme qui marche : **deux propositions parallèles qui se répondent**, même ve
 « Le Capitaine Bordure découvre la géométrie, Mère Ubu découvre la facture ». Refusés en série : les
 titres longs, explicatifs, ou qui donnent la réponse.
 
+Encore mieux (2026-12-21) : **un titre très court sur un seul mot à deux sens** — « La Garde joue
+les dominos » (les Palotins se prennent pour des dominos), « Achille court toujours » (« cours
+toujours »). En proposer d'abord une version courte.
+
 ### Chapôs
 
 Compréhensibles **sans avoir lu l'article**, sans calcul, ni trop explicatifs ni énigmatiques. Ce qui a
