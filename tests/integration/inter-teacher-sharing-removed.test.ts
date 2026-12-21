@@ -29,7 +29,7 @@ import type { Database } from '#lib/types/database.ts';
 function exerciseRow(createdBy: string, isPublic: boolean) {
 	return {
 		created_by: createdBy,
-		category: 'automatisme',
+		category: 'technique',
 		is_public: isPublic
 	};
 }

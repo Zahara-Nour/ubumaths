@@ -57,7 +57,7 @@ const ECOLE = '05668b78-e4d2-4d85-85b6-183e75d24204';
 const MODELE_FICHE_ELEVE = '00000000-0000-4000-8000-000000000012';
 const TOPIC = 'Fonctions affines';
 const GRADES = ['2'];
-const CATEGORIE = 'automatisme';
+const CATEGORIE = 'technique';
 const ARG_DOSSIER = process.argv.indexOf('--dossier');
 const DOSSIER = ARG_DOSSIER > 0 ? process.argv[ARG_DOSSIER + 1] : 'eval-fonctions-affines-2nde';
 if (!DOSSIER || !/^[a-z0-9-]+$/.test(DOSSIER)) throw new Error(`Dossier invalide : ${DOSSIER}`);

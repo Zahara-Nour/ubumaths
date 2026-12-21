@@ -108,7 +108,8 @@ describe('getExercises', () => {
 				title: 'Test Exercise',
 				source: 'Test Book',
 				source_type_id: null,
-				category: 'automatisme',
+				category: 'technique',
+				format: 'classic',
 				grades: ['3'],
 				topic: 'Algèbre',
 				created_at: '2024-01-01T00:00:00Z',
@@ -163,9 +164,12 @@ describe('getExercises', () => {
 		const mockSupabase = createMockSupabase() as any;
 		mockSupabase.__mockQuery.range.mockResolvedValue({ data: [], error: null, count: 0 });
 
-		await getExercises(mockSupabase, { category: 'automatisme' });
+		await getExercises(mockSupabase, { category: 'technique' });
 
-		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('category', 'automatisme');
+		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('category', [
+			'technique',
+			'automatisme'
+		]);
 	});
 
 	it('should apply tags filter via junction (fetchResourceIdsByAnyTag)', async () => {
@@ -224,7 +228,8 @@ describe('getExercise', () => {
 			title: 'Test Exercise',
 			source: 'Test Book',
 			source_type_id: null,
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			grades: ['3'],
 			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
@@ -291,7 +296,7 @@ describe('createExercise', () => {
 	it('should create a new exercise', async () => {
 		const mockSupabase = createMockSupabase() as any;
 		const newExercise = {
-			category: 'automatisme' as const,
+			category: 'technique' as const,
 			tags: ['algèbre'],
 			variations: [
 				{
@@ -304,7 +309,8 @@ describe('createExercise', () => {
 
 		const createdExercise: ExerciseRow = {
 			id: 'new-ex-123',
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			title: null,
 			source: null,
 			source_type_id: null,
@@ -384,7 +390,8 @@ describe('updateExercise', () => {
 			title: 'Original Title',
 			source: 'Original Source',
 			source_type_id: null,
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			grades: ['3'],
 			topic: 'Algèbre',
 			created_at: '2024-01-01T00:00:00Z',
@@ -414,7 +421,7 @@ describe('updateExercise', () => {
 		];
 		const updates = {
 			title: 'Updated Title',
-			category: 'automatisme' as const,
+			category: 'technique' as const,
 			variations: newVariations
 		};
 
@@ -440,7 +447,7 @@ describe('updateExercise', () => {
 
 		expect(result.error).toBeNull();
 		expect(result.data?.title).toBe('Updated Title');
-		expect(result.data?.category).toBe('automatisme');
+		expect(result.data?.category).toBe('technique');
 		// Identité ET contenu partent ensemble dans UN appel de la base (tout ou rien)...
 		const saveCalls = mockSupabase.rpc.mock.calls.filter(
 			(c: unknown[]) => c[0] === 'save_exercise_with_version'
@@ -499,7 +506,8 @@ describe('updateExercise', () => {
 			title: 'Test',
 			source: null,
 			source_type_id: null,
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			grades: null,
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
@@ -546,7 +554,8 @@ describe('deleteExercise', () => {
 			title: 'To Delete',
 			source: null,
 			source_type_id: null,
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			grades: null,
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
@@ -639,7 +648,8 @@ describe('deleteExercise', () => {
 			title: 'Protected',
 			source: null,
 			source_type_id: null,
-			category: 'automatisme',
+			category: 'technique',
+			format: 'classic',
 			grades: null,
 			topic: null,
 			created_at: '2024-01-01T00:00:00Z',
@@ -694,12 +704,15 @@ describe('getTeacherExercises', () => {
 		mockSupabase.__mockQuery.range.mockResolvedValue({ data: [], error: null, count: 0 });
 
 		await getTeacherExercises(mockSupabase, 'teacher-123', {
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['algèbre']
 		});
 
 		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('created_by', 'teacher-123');
-		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('category', 'automatisme');
+		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('category', [
+			'technique',
+			'automatisme'
+		]);
 		// Tags are resolved via the junction, not via .contains() on a column.
 		expect(fetchResourceIdsByAnyTag).toHaveBeenCalledWith(mockSupabase, 'exercise', ['algèbre']);
 		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('id', ['ex-1']);

@@ -26,9 +26,11 @@
 		ExerciseVariation,
 		SharedExerciseDefaults,
 		Exercise,
-		ExerciseCategory
+		ExerciseCategory,
+		ExerciseFormat
 	} from '#lib/exercises/types.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import { EXERCISE_CATEGORIES, EXERCISE_FORMATS } from '#lib/exercises/types.ts';
+	import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
 	import type { Variable } from '#lib/ubumark/index.ts';
 	import { Save, Loader2 } from '@lucide/svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
@@ -69,7 +71,12 @@
 	let englishTitle = $state(typeof storedEnglishTitle === 'string' ? storedEnglishTitle : '');
 	let slug = $state(initialExercise?.slug || '');
 	let source = $state(initialExercise?.source || '');
-	let category = $state<ExerciseCategory | ''>(initialExercise?.category || '');
+	// La page passe la ligne brute : une catégorie encore en `automatisme` se lit `technique`
+	// (ADR 0058), sinon le menu resterait vide et l'API refuserait l'enregistrement
+	let category = $state<ExerciseCategory | ''>(
+		initialExercise?.category ? asExerciseCategory(initialExercise.category) : ''
+	);
+	let format = $state<ExerciseFormat>(asExerciseFormat(initialExercise?.format));
 	let tags = $state<string[]>(initialExercise?.tags || []);
 	let topic = $state(initialExercise?.topic || '');
 	// Aperçus des versions : sens de `AB` selon le thème saisi (Q-J), comme à l'affichage
@@ -430,6 +437,7 @@
 			slug: slug.trim() || null,
 			source: source.trim() || null,
 			category: category as ExerciseCategory,
+			format,
 			tags,
 			topic: topic.trim() || null,
 			grades: gradeLevels,
@@ -590,22 +598,38 @@
 						</div>
 					</div>
 
-					<!-- Category, Slug & Topic -->
-					<div class="grid gap-4 md:grid-cols-3">
+					<!-- Catégorie, format, slug et thème -->
+					<div class="grid gap-4 md:grid-cols-4">
 						<div class="space-y-2">
 							<Label for="category">
-								Categorie <span class="text-destructive">*</span>
+								Catégorie <span class="text-destructive">*</span>
 							</Label>
 							<MySelect
 								type="single"
 								value={category}
-								onValueChange={(v) => (category = v as ExerciseCategory)}
+								onValueChange={(v) => {
+									category = v as ExerciseCategory;
+									markDirty();
+								}}
 								items={EXERCISE_CATEGORIES}
 								placeholder="Sélectionnez une catégorie…"
 							/>
 							{#if errors.category}
 								<p class="text-sm text-destructive">{errors.category}</p>
 							{/if}
+						</div>
+
+						<div class="space-y-2">
+							<Label for="format">Format</Label>
+							<MySelect
+								type="single"
+								value={format}
+								onValueChange={(v) => {
+									format = v as ExerciseFormat;
+									markDirty();
+								}}
+								items={EXERCISE_FORMATS}
+							/>
 						</div>
 
 						<div class="space-y-2">

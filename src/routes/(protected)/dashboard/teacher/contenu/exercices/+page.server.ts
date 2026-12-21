@@ -1,6 +1,7 @@
 import type { PageServerLoad, Actions } from './$types';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { ExerciseCategory } from '#lib/exercises/types.ts';
+import { EXERCISE_CATEGORY_VALUES, LEGACY_TECHNIQUE_CATEGORY } from '#lib/exercises/categories.ts';
 import { error, redirect, fail } from '@sveltejs/kit';
 import { z } from 'zod';
 import {
@@ -31,7 +32,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	}
 
 	// Parse query parameters for filters
-	const category = url.searchParams.get('category');
+	const categoryParam = url.searchParams.get('category');
+	// Une ancienne adresse dit encore « automatisme » : c'est « technique » (ADR 0058)
+	const category = categoryParam === LEGACY_TECHNIQUE_CATEGORY ? 'technique' : categoryParam;
 	const tags = url.searchParams.get('tags')?.split(',').filter(Boolean);
 	const topic = url.searchParams.get('topic');
 	const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
@@ -45,17 +48,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const sortBy: 'title' | 'updated_at' = sortByParam === 'title' ? 'title' : 'updated_at';
 	const sortOrder: 'asc' | 'desc' = url.searchParams.get('order') === 'asc' ? 'asc' : 'desc';
 
-	const validCategories = [
-		'automatisme',
-		'application',
-		'adaptation',
-		'recherche',
-		'tache_complexe',
-		'situation_probleme',
-		'challenge',
-		'mission',
-		'synthese'
-	];
+	const validCategories: readonly string[] = EXERCISE_CATEGORY_VALUES;
 
 	// Build filters
 	const filters: {

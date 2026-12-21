@@ -18,7 +18,7 @@ const VARIABLES = [{ name: 'a', expression: '{{1..9}}' }];
 function exercise(overrides: Partial<Exercise> = {}): Exercise {
 	return {
 		id: '550e8400-e29b-41d4-a716-446655440003',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		created_at: '2026-10-01T08:00:00Z',
 		updated_at: '2026-10-01T08:00:00Z',

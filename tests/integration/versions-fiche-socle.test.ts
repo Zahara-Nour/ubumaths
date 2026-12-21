@@ -164,7 +164,7 @@ async function idsLus(client: SupabaseClient, table: string, ids: string[]): Pro
 async function nouvelExercice(): Promise<{ id: string; version: string }> {
 	const exo = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[RUN, profId]
 	);
 	const version = await un<{ id: string }>(

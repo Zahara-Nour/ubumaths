@@ -54,7 +54,8 @@
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
- *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5
+ *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
+ *          equations-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1423,6 +1424,20 @@ const STATISTIQUES_ERREURS_4: readonly string[] = [
 	'e4d9eb0f-a896-45f4-af15-12a737b2da5a' // 4 « Interpréter une étendue »
 ];
 
+/** Chantier `series-4e-equations` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Équations » (4e) et sa Préparation (5e) ; rien d'autre ne change */
+const EQUATIONS_ERREURS_4: readonly string[] = [
+	'4466d293-33fd-4a47-b707-2e56297ed527', // 4 « Division »
+	'53b5e68d-28ae-4bd8-9cb0-a4335ca689a7', // 4 « Multiplication »
+	'5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf', // 4 « Mettre en équation ax + b = cx + d »
+	'6a60ed10-3090-4278-b39a-292a6601c5c6', // 4 « Multiplication »
+	'8c173562-4cfe-4a98-9d03-ca33313ff4e2', // 4 « Équation linéaire du premier degré »
+	'aca32223-37cb-4d05-8d4d-5fe27bb9b921', // 5 « Multiplication $a \times x=b$ »
+	'b5fb27b0-dd83-4d19-bb23-fec0f51c82bb', // 5 « Addition »
+	'd80e2e02-b4eb-4170-84f3-ce4fcbe94875', // 4 « Soustraction (2) $a-x=b$ »
+	'dcf060e6-647c-40c7-b5e4-9bb680010bc6' // 4 « Équation linéaire du premier degré »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1884,6 +1899,10 @@ const LOTS: Record<string, Lot> = {
 	'statistiques-erreurs-4': {
 		dossier: 'scripts/questions/4-series-statistiques-erreurs',
 		cibles: STATISTIQUES_ERREURS_4
+	},
+	'equations-erreurs-4': {
+		dossier: 'scripts/questions/4-series-equations-erreurs',
+		cibles: EQUATIONS_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

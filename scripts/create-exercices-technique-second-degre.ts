@@ -103,7 +103,7 @@ async function main() {
 		const charge = {
 			title,
 			topic: TOPIC,
-			category: 'automatisme' as const,
+			category: 'technique' as const,
 			grades: ['1_SPE'],
 			is_public: false,
 			variations: [

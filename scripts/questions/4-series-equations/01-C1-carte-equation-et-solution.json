@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Cours : équation et solution (carte)",
+	"description": "Carte de cours : équation, inconnue, membres, solution ; tester un nombre en calculant chaque membre",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une **solution** d'une équation ? Comment tester un nombre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **équation** est une égalité où figure un nombre inconnu, noté $x$ : l'**inconnue**. Elle a deux **membres**, de part et d'autre du signe $=$.",
+					"Une **solution** est un nombre qui, mis à la place de $x$, rend l'égalité **vraie**.",
+					"Pour tester un nombre : on le met à la place de $x$ dans **chaque** membre (entre parenthèses s'il est négatif), on calcule chaque membre à part, puis on compare.",
+					"Exemple : $2x + 1 = 7$ avec $x = 3$ : $2 \\times 3 + 1 = 7$ et le membre de droite vaut $7$. Les deux membres sont égaux : $3$ est solution."
+				]
+			},
+			"hint": "Que faut-il calculer pour savoir si un nombre est solution ?"
+		}
+	],
+	"testSpecs": []
+}

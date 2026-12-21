@@ -48,6 +48,7 @@ import type {
 } from '#lib/exercises/types.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import { validateAssignmentData } from '#lib/exercises/types.ts';
+import { asExerciseCategory } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withLatestVersions } from '#lib/server/exercise-versions.ts';
 
@@ -459,7 +460,7 @@ export async function getAssignmentsForExercise(
 				exercise_title: exercise?.title ?? '',
 				distribution_mode: exercise?.distribution_mode as DistributionMode,
 				exercise_is_public: exercise?.is_public ?? false,
-				category: exercise?.category as ExerciseCategory,
+				category: asExerciseCategory(exercise?.category ?? ''),
 				grades: exercise?.grades ?? null,
 				assigned_by_name: assigner?.full_name ?? '',
 				assigned_to_name: assignedToName

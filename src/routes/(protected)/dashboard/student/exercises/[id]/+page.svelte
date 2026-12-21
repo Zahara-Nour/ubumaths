@@ -11,7 +11,7 @@
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import { exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -20,7 +20,7 @@
 
 	// Libellés lisibles (V291) : jamais le code brut (`1_SPE`, `tache_complexe`)
 	const categoryLabel = $derived(
-		EXERCISE_CATEGORIES.find((c) => c.value === data.exercise.category)?.label ?? 'Non catégorisé'
+		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
 	);
 	const gradeLabels = $derived((data.exercise.grades ?? []).map(formatGradeShort).join(', '));
 

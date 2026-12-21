@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Méthode : résoudre ax + b = c, les étapes",
+	"description": "Étapes à ranger pour résoudre ax + b = c : enlever b, diviser par a, vérifier, conclure (a positif, puis négatif)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre l'équation $3x + 5 = 17$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soustraire $5$ aux deux membres : $3x = 12$\n- Diviser les deux membres par $3$ : $x = 4$\n- Vérifier : $3 \\times 4 + 5 = 17$\n- Conclure : la solution est $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On défait d'abord l'addition, puis la multiplication : on soustrait $5$, puis on divise par $3$.",
+					"On vérifie en remplaçant $x$ par $4$, puis on conclut."
+				]
+			},
+			"hint": "Quelle opération faut-il défaire en premier ?"
+		},
+		{
+			"statement": "On veut résoudre l'équation $7 - 2x = 1$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soustraire $7$ aux deux membres : $-2x = -6$\n- Diviser les deux membres par $-2$ : $x = 3$\n- Vérifier : $7 - 2 \\times 3 = 1$\n- Conclure : la solution est $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On enlève d'abord $7$ des deux membres, puis on divise par $-2$, avec son signe.",
+					"On vérifie en remplaçant $x$ par $3$, puis on conclut."
+				]
+			},
+			"hint": "Quel nombre faut-il enlever en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

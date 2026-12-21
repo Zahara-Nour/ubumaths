@@ -95,6 +95,7 @@ on:
       - 'src/lib/journal/**'
       - 'src/lib/server/**'
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
+      - 'src/lib/exercises/categories.ts'
       - 'src/lib/exercises/markdown-frontmatter.ts'
       - 'src/lib/exercises/slug-generator.ts'
       - 'src/lib/config/personalities.ts'
@@ -151,6 +152,7 @@ on:
       - 'src/lib/types/evaluation-breakdown.ts'
       - 'src/lib/types/duration-signals.ts'
       - 'src/lib/types/question-template.ts'
+      - 'src/lib/types/exercise-row.ts'
       - 'src/lib/validation/series.ts'
       - 'src/lib/validation/series-type.ts'
       - 'src/lib/types/buddy.ts'

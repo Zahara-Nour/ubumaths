@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-025"
+	},
+	"title": "Méthode : résoudre ax + b = cx + d, les étapes",
+	"description": "Étapes à ranger pour résoudre ax + b = cx + d : (développer), regrouper les x, les nombres, diviser, vérifier",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre l'équation $5x - 2 = 3x + 8$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soustraire $3x$ aux deux membres : $2x - 2 = 8$\n- Ajouter $2$ aux deux membres : $2x = 10$\n- Diviser les deux membres par $2$ : $x = 5$\n- Vérifier : $5 \\times 5 - 2 = 23$ et $3 \\times 5 + 8 = 23$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On regroupe d'abord les termes en $x$ dans un membre, puis les nombres dans l'autre, et on divise par le coefficient de $x$.",
+					"On vérifie dans les deux membres."
+				]
+			},
+			"hint": "Que faut-il faire d'abord quand $x$ figure des deux côtés ?"
+		},
+		{
+			"statement": "On veut résoudre l'équation $3(x - 1) = 2x + 4$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Développer : $3x - 3 = 2x + 4$\n- Soustraire $2x$ aux deux membres : $x - 3 = 4$\n- Ajouter $3$ aux deux membres : $x = 7$\n- Vérifier : $3 \\times (7 - 1) = 18$ et $2 \\times 7 + 4 = 18$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On développe d'abord, puis on regroupe les termes en $x$, puis les nombres.",
+					"On vérifie dans les deux membres."
+				]
+			},
+			"hint": "Que faire des parenthèses ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

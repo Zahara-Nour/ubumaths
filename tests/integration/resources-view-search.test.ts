@@ -79,7 +79,7 @@ function exercise(id: string, title: string | null, isPublic: boolean, createdBy
 		title,
 		slug: title === null ? 'exo-sans-titre-zz1' : null,
 		topic: 'Nombres et calculs',
-		category: 'automatisme',
+		category: 'technique',
 		is_public: isPublic,
 		created_by: createdBy,
 		grades: ['6'],

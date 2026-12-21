@@ -410,7 +410,7 @@ describe('écritures', () => {
 	it('création → v1 avec le contenu ; la ligne d’exercises ne le porte pas', async () => {
 		const created = await createExercise(
 			teacherClient,
-			{ title: 'Créé en test', category: 'automatisme', variations: V1 as never } as never,
+			{ title: 'Créé en test', category: 'technique', variations: V1 as never } as never,
 			teacherId
 		);
 		expect(created.error).toBeNull();
@@ -463,7 +463,7 @@ describe('écritures', () => {
 		const file = {
 			version: '2.0',
 			title: 'Importé en test',
-			category: 'automatisme',
+			category: 'technique',
 			statement_md: 'Énoncé importé',
 			solution_md: 'Corrigé importé',
 			variations: [

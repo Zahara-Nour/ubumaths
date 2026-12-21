@@ -76,7 +76,7 @@ type Variation = {
 };
 type Exo = {
 	title: string;
-	category: 'automatisme' | 'application';
+	category: 'technique' | 'application';
 	section?: string;
 	key: string;
 	generic: string[];
@@ -128,7 +128,7 @@ function exercicesTechniques(): Exo[] {
 				title,
 				key,
 				generic: lettres.get(key) ?? [],
-				category: 'automatisme' as const,
+				category: 'technique' as const,
 				variations: [variation(base, `${key}.md`, 'guided')]
 			};
 		});

@@ -1,0 +1,58 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-071"
+	},
+	"title": "Méthode : mettre un problème en équation, les étapes",
+	"description": "Étapes à ranger pour mettre un problème de tarifs en équation : inconnue, expressions, équation, résolution, vérification et conclusion",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Au cinéma, le tarif A coûte $8~\\unit{€}$ la séance ; le tarif B coûte une carte de $24~\\unit{€}$, puis $5~\\unit{€}$ la séance. On cherche pour combien de séances les deux tarifs coûtent le même prix. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Choisir l'inconnue : $x$ est le nombre de séances\n- Exprimer chaque prix en fonction de $x$ : $8x$ et $24 + 5x$\n- Écrire l'équation : $8x = 24 + 5x$\n- Résoudre : $3x = 24$, donc $x = 8$\n- Vérifier et conclure : $8 \\times 8 = 64$ et $24 + 5 \\times 8 = 64$ ; pour $8$ séances, les deux tarifs coûtent $64~\\unit{€}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On choisit l'inconnue, on exprime les quantités, on écrit l'équation, on la résout, puis on vérifie dans l'énoncé et on conclut."
+				]
+			},
+			"hint": "Que faut-il connaître avant d'exprimer les prix ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -465,6 +465,17 @@ _Vérifié le 2026-12-08._
     NULL = français seulement ; même forme que `worksheets.translations`. Suit les droits de la
     ligne (personne ne gagne d'accès, David, 2026-11-25) ; aucun CHECK, la lecture
     (`asRowTranslations`) écarte une forme inattendue.
+  - `exercises.category` et `exercises.format` ([ADR 0058](../adr/0058-classement-des-exercices.md),
+    `20261221094543`) : catégorie `technique`, `application`, `synthese`, `recherche` ; le temps de
+    la transition, le CHECK `exercises_category_check` accepte aussi `automatisme` (ancien nom de
+    `technique`, que le code ne fait plus que lire) et les anciennes valeurs jamais employées ; le
+    renommage des lignes et le CHECK réduit aux quatre valeurs viennent après le `deploy:prod`.
+    `format` : `classic` (défaut), `mcq`, `true_false`, CHECK `exercises_format_check` (23514), posé
+    exprès, jamais déduit d'un bloc `choix`. Suit les droits de la ligne (aucune policy neuve) ;
+    `save_exercise_with_version` l'écrit comme toute colonne d'identité.
+    `get_exercise_by_share_token` ne rend pas `format` : un exercice ouvert par jeton se lit
+    `classic` (sans effet tant que la page publique n'affiche pas le format).
+    Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
   **contenu** (`variations`, `shared`, `generic_functions`, mêmes CHECK que sur `exercises`) ; la

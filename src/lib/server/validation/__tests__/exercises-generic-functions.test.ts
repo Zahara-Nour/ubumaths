@@ -12,7 +12,7 @@ describe('generic_functions field validation', () => {
 	const validBaseExercise = {
 		statement_md: 'Test statement',
 		solution_md: 'Test solution',
-		category: 'automatisme' as const
+		category: 'technique' as const
 	};
 
 	describe('valid cases', () => {

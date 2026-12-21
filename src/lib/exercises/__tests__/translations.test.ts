@@ -28,7 +28,7 @@ function variation(overrides: Partial<ExerciseVariation> = {}): ExerciseVariatio
 function exercise(overrides: Partial<Exercise> = {}): Exercise {
 	return {
 		id: 'ex-1',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		title: 'Somme',
 		grades: ['2nde'],

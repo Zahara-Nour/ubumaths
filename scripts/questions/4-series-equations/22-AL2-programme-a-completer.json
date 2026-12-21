@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "4-026"
+	},
+	"title": "Algorithme : compléter un programme qui cherche une solution",
+	"description": "Compléter un programme qui cherche une solution : la condition d'arrêt, le pas pour une solution non entière",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ce programme doit chercher la solution de l'équation $2x + 9 = 5x$ :\n\n```\nx prend la valeur 0\ntant que …\n    x prend la valeur x + 1\nfin tant que\ndire x\n```\n\nOn remplace « … » par…\n\n```choix\n- `2 × x + 9 ≠ 5 × x`\n- `2 × x + 9 ≠ 0`\n- `x ≠ 5 × x`\n- `2 × x + 9 < 5 × x`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle doit tourner tant que les deux membres sont différents : `2 × x + 9 ≠ 5 × x`. Elle s'arrête dès qu'ils sont égaux.",
+					"Avec `<`, elle s'arrêterait dès $x = 0$, car $9 < 0$ est faux."
+				]
+			},
+			"hint": "Quand le programme doit-il s'arrêter ?"
+		},
+		{
+			"statement": "La solution de l'équation $2x + 1 = 4x - 6$ est $3{,}5$. Ce programme ne la trouve pas :\n\n```\nx prend la valeur 0\ntant que 2 × x + 1 ≠ 4 × x − 6\n    x prend la valeur x + 1\nfin tant que\ndire x\n```\n\nPour qu'il la trouve, on remplace « x prend la valeur x + 1 » par…\n\n```choix\n- `x prend la valeur x + 0,1`\n- `x prend la valeur x × 0,1`\n- `x prend la valeur 0,1`\n- `x prend la valeur x + 10`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec un pas de $1$, $x$ prend les valeurs $0$, $1$, $2$… et passe de $3$ à $4$ sans s'arrêter à $3{,}5$.",
+					"Avec un pas de $0{,}1$, $x$ prend aussi les valeurs $3{,}4$ puis $3{,}5$, où la boucle s'arrête."
+				]
+			},
+			"hint": "Quelles valeurs $x$ prend-il avec un pas de $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "La condition d'égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : second membre nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x à gauche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une inégalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Pas de 0,1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeur fixe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de 10",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

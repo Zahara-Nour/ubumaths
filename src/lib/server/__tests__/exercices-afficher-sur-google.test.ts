@@ -61,7 +61,8 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow {
 		source: null,
 		source_type_id: null,
 		search_text: null,
-		category: 'automatisme',
+		category: 'technique',
+		format: 'classic',
 		grades: null,
 		topic: null,
 		created_at: '2026-10-01T08:00:00+00:00',
@@ -197,7 +198,7 @@ describe('isSearchIndexedViolation', () => {
 describe('validation : search_indexed', () => {
 	it('création : non coché par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true
 		});
@@ -207,7 +208,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : public + Google accepté', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true,
 			search_indexed: true
@@ -218,7 +219,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privé + Google refusé, message en français', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: false,
 			search_indexed: true
@@ -250,7 +251,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privée par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS
 		});
 		expect(result.data?.is_public).toBe(false);
@@ -271,7 +272,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([{ data: exerciseRow(), error: null }]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(
@@ -285,7 +286,7 @@ describe('createExercise : search_indexed', () => {
 		]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(expect.objectContaining({ search_indexed: false }));
@@ -295,7 +296,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([]);
 		const result = await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: false, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: false, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(result.error).toBeInstanceOf(SearchIndexedRequiresPublicError);
@@ -463,7 +464,7 @@ function backupWith(record: Record<string, unknown>) {
 					slug: 'google-zz',
 					title: 'Google ZZ',
 					source: null,
-					category: 'automatisme',
+					category: 'technique',
 					tags: [],
 					statement_md: 'Q ?',
 					solution_md: 'R',
@@ -535,7 +536,7 @@ describe('import : search_indexed', () => {
 	 */
 	const forgedFile = {
 		version: '2.0',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		statement_md: 'Q ?',
 		solution_md: 'R',
