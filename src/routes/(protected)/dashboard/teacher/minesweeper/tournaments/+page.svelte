@@ -74,13 +74,13 @@
 	function getStatusLabel(status: TournamentStatus): string {
 		switch (status) {
 			case 'scheduled':
-				return 'Planifie';
+				return 'Planifié';
 			case 'active':
 				return 'En cours';
 			case 'completed':
-				return 'Termine';
+				return 'Terminé';
 			case 'cancelled':
-				return 'Annule';
+				return 'Annulé';
 			default:
 				return status;
 		}
@@ -100,7 +100,7 @@
 </script>
 
 <svelte:head>
-	<title>Tournois Demineur | Chiphre</title>
+	<title>Tournois Démineur | Chiphre</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-7xl px-4 py-8">
@@ -108,8 +108,8 @@
 	<BackLink href="/games/minesweeper" label="Retour au démineur" />
 	<div class="mb-8 flex items-center justify-between">
 		<div>
-			<h1 class="text-3xl font-bold tracking-tight">Tournois Demineur</h1>
-			<p class="mt-2 text-muted-foreground">Creez et gerez vos tournois de demineur</p>
+			<h1 class="text-3xl font-bold tracking-tight">Tournois Démineur</h1>
+			<p class="mt-2 text-muted-foreground">Créez et gérez vos tournois de démineur</p>
 		</div>
 		<Button onclick={handleCreateNew}>
 			<Plus class="mr-2 h-4 w-4" />
@@ -129,7 +129,7 @@
 				{/if}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="scheduled">
-				Planifies
+				Planifiés
 				{#if scheduled.length > 0}
 					<span class="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs dark:bg-blue-900">
 						{scheduled.length}
@@ -137,7 +137,7 @@
 				{/if}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="completed">
-				Termines
+				Terminés
 				{#if completed.length > 0}
 					<span class="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800">
 						{completed.length}
@@ -145,7 +145,7 @@
 				{/if}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="cancelled">
-				Annules
+				Annulés
 				{#if cancelled.length > 0}
 					<span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs dark:bg-red-900">
 						{cancelled.length}
@@ -160,7 +160,7 @@
 				<div class="py-12 text-center text-muted-foreground">
 					<Trophy class="mx-auto mb-4 h-12 w-12 opacity-50" />
 					<p>Aucun tournoi en cours</p>
-					<p class="mt-2 text-sm">Les tournois actifs apparaitront ici</p>
+					<p class="mt-2 text-sm">Les tournois actifs apparaîtront ici</p>
 				</div>
 			{:else}
 				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -211,11 +211,11 @@
 			{#if scheduled.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
 					<Calendar class="mx-auto mb-4 h-12 w-12 opacity-50" />
-					<p>Aucun tournoi planifie</p>
-					<p class="mt-2 text-sm">Creez un tournoi pour commencer</p>
+					<p>Aucun tournoi planifié</p>
+					<p class="mt-2 text-sm">Créez un tournoi pour commencer</p>
 					<Button onclick={handleCreateNew} class="mt-4">
 						<Plus class="mr-2 h-4 w-4" />
-						Creer un tournoi
+						Créer un tournoi
 					</Button>
 				</div>
 			{:else}
@@ -265,7 +265,7 @@
 			{#if completed.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
 					<Trophy class="mx-auto mb-4 h-12 w-12 opacity-50" />
-					<p>Aucun tournoi termine</p>
+					<p>Aucun tournoi terminé</p>
 				</div>
 			{:else}
 				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -311,7 +311,7 @@
 		<Tabs.Content value="cancelled" class="space-y-4">
 			{#if cancelled.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
-					<p>Aucun tournoi annule</p>
+					<p>Aucun tournoi annulé</p>
 				</div>
 			{:else}
 				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

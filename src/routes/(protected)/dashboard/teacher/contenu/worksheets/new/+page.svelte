@@ -80,7 +80,7 @@
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-				throw new Error(error.message || 'Erreur lors de la creation');
+				throw new Error(error.message || 'Erreur lors de la création');
 			}
 
 			const { worksheet } = await response.json();
@@ -89,7 +89,7 @@
 		} catch (error) {
 			console.error('Error creating worksheet:', error);
 			toaster.error(
-				error instanceof Error ? error.message : 'Erreur lors de la creation de la feuille'
+				error instanceof Error ? error.message : 'Erreur lors de la création de la feuille'
 			);
 		} finally {
 			submitting = false;
@@ -107,7 +107,7 @@
 		<BackLink href="/dashboard/teacher/contenu/worksheets" label="Retour aux fiches" />
 		<div>
 			<h1 class="text-3xl font-bold">Nouvelle feuille</h1>
-			<p class="text-muted-foreground">Creez une nouvelle feuille de {lore.learning.exercise}s</p>
+			<p class="text-muted-foreground">Créez une nouvelle feuille de {lore.learning.exercise}s</p>
 		</div>
 	</div>
 
@@ -122,7 +122,7 @@
 		<!-- Basic info card -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Informations generales</Card.Title>
+				<Card.Title>Informations générales</Card.Title>
 			</Card.Header>
 			<Card.Content class="space-y-4">
 				<!-- Title -->
@@ -131,7 +131,7 @@
 					<Input
 						id="title"
 						type="text"
-						placeholder="Ex: Equations du premier degre"
+						placeholder="Ex: Équations du premier degré"
 						bind:value={title}
 						required
 					/>
@@ -158,7 +158,7 @@
 
 					<!-- Estimated duration -->
 					<div class="space-y-2">
-						<Label for="duration">Duree estimee (minutes)</Label>
+						<Label for="duration">Durée estimée (minutes)</Label>
 						<Input
 							id="duration"
 							type="number"
@@ -173,7 +173,7 @@
 				<!-- Grade levels -->
 				<div class="space-y-2">
 					<Label>Niveaux scolaires</Label>
-					<GradeBadgeSelector bind:value={selectedGrades} placeholder="Selectionner les niveaux" />
+					<GradeBadgeSelector bind:value={selectedGrades} placeholder="Sélectionner les niveaux" />
 				</div>
 
 				<!-- Tags -->
@@ -219,7 +219,7 @@
 		<Card.Root class="border-dashed">
 			<Card.Content class="py-8 text-center">
 				<p class="text-muted-foreground">
-					Les {lore.learning.exercise}s seront ajoutes apres la creation de la feuille.
+					Les {lore.learning.exercise}s seront ajoutés après la création de la feuille.
 				</p>
 			</Card.Content>
 		</Card.Root>
@@ -232,10 +232,10 @@
 			<Button type="submit" disabled={!isValid || submitting}>
 				{#if submitting}
 					<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-					Creation...
+					Création...
 				{:else}
 					<Save class="mr-2 h-4 w-4" />
-					Creer le brouillon
+					Créer le brouillon
 				{/if}
 			</Button>
 		</div>

@@ -746,7 +746,7 @@
 				JSON de la {lore.learning.exercise}
 			</Dialog.Title>
 			<Dialog.Description class="flex items-center justify-between">
-				<span>Donnees brutes importees de la base de donnees</span>
+				<span>Données brutes importées de la base de données</span>
 				<Button variant="outline" size="sm" onclick={copyJson}>
 					{#if copied}
 						<Check class="mr-1 h-4 w-4 text-green-500" />
@@ -868,7 +868,7 @@
 				{#if data.exercise.is_public}
 					Cette {lore.learning.exercise} est publique. Copiez simplement le lien pour le partager.
 				{:else}
-					Creez des liens de partage pour donner acces a cette {lore.learning.exercise} sans authentification.
+					Créez des liens de partage pour donner accès à cette {lore.learning.exercise} sans authentification.
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>
@@ -898,8 +898,8 @@
 					</div>
 				</div>
 				<p class="text-xs text-muted-foreground">
-					Pas besoin de creer un token. Vous pouvez aussi creer des liens avec expiration ci-dessous
-					si necessaire.
+					Pas besoin de créer un token. Vous pouvez aussi créer des liens avec expiration ci-dessous
+					si nécessaire.
 				</p>
 			</div>
 			<Separator class="my-4" />
