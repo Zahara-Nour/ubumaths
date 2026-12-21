@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : lot pris le 2026-12-21 (session lancée par `pnpm ecarts lancer`). Écart : V337.
-- **Prochaine action** : PR ouverte, attendre la CI puis merger ; ensuite clore le lot
-  (`fait (#PR, date)` dans `ecarts-lots.md`, journal archivé).
-- **En attente de David** : rien (accents : choix évidents).
-- **Pièges** : ne toucher que le texte affiché, jamais les identifiants (`detail`, `Active`…) ni
-  les commentaires de code.
-- **Worktree** : `../ubumaths-wt-ecarts-libelles-prof-2`, branche `fix/ecarts-libelles-prof-2`.
+- **État** : lot fini. V337 corrigé par #4402 (mergée le 2026-12-21) ; la tâche de nuit barrera
+  la ligne au registre (preuve verte).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 
 ## Journal
 
