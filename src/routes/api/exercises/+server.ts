@@ -7,6 +7,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getExercises, createExercise, type ExerciseFilters } from '#lib/server/exercises.ts';
+import { parseExerciseFilters } from '#lib/exercises/filters.ts';
 import type { Database } from '#lib/types/database.ts';
 import {
 	validateListExercisesQuery,
@@ -47,30 +48,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		throw error(400, `Paramètres invalides : ${errorMsg}`);
 	}
 
-	const { page, limit, category, tags, topic, grades, search } = queryValidation.data;
+	const { page, limit } = queryValidation.data;
 
-	// Build filters
-	const filters: ExerciseFilters = {};
-
-	if (category !== undefined) {
-		filters.category = category;
-	}
-
-	if (tags) {
-		filters.tags = tags.split(',').filter(Boolean);
-	}
-
-	if (topic) {
-		filters.topic = topic;
-	}
-
-	if (grades) {
-		filters.grades = grades; // Already validated as GradeCode[] by schema
-	}
-
-	if (search) {
-		filters.search = search;
-	}
+	// Filtres de l'adresse (ADR 0058 point 9), les mêmes que la bibliothèque.
+	const filters: ExerciseFilters = parseExerciseFilters(url.searchParams);
 
 	// Fetch exercises
 	const result = await getExercises(locals.supabase, filters, { page, limit });
