@@ -24,7 +24,9 @@ const SPEC =
 function fichiers(): string[] {
 	return execFileSync('git', ['ls-files', 'src', 'tests', 'scripts'], {
 		cwd: RACINE,
-		encoding: 'utf8'
+		encoding: 'utf8',
+		// La liste dépasse le tampon par défaut (1 Mio) : ENOBUFS
+		maxBuffer: 64 * 1024 * 1024
 	})
 		.split('\n')
 		.filter((f) => CODE.test(f) && !EXCLUS.has(f) && existsSync(join(RACINE, f)));
