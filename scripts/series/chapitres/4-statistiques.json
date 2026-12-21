@@ -5,8 +5,10 @@
 	},
 	"grade": "4",
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "fd7fbb1c-1554-4d1d-ac91-720d8bbf8fbb",
 			"title": "4e · Moyenne · Cours",
 			"series_type": "course",
 			"notion": "moyenne",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "ebe4073f-3e9f-455b-b153-11a94ef722b7",
 			"title": "4e · Moyenne · Méthodes",
 			"series_type": "methods",
 			"notion": "moyenne",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "d446ad00-d5e3-4afb-a1d7-54da20b56d8f",
 			"title": "4e · Moyenne · Applications",
 			"series_type": "applications",
 			"notion": "moyenne",
@@ -65,6 +69,7 @@
 			]
 		},
 		{
+			"id": "7703d0e9-9c9e-4338-bcd0-c8225b7e4941",
 			"title": "4e · Médiane · Cours",
 			"series_type": "course",
 			"notion": "médiane",
@@ -95,6 +100,7 @@
 			]
 		},
 		{
+			"id": "b03e23b5-00d6-48b1-8cbe-2a65afb1e3f8",
 			"title": "4e · Médiane · Méthodes",
 			"series_type": "methods",
 			"notion": "médiane",
@@ -118,6 +124,7 @@
 			]
 		},
 		{
+			"id": "2481cf0e-cb4d-4d99-8277-d4f36ed46452",
 			"title": "4e · Médiane · Applications",
 			"series_type": "applications",
 			"notion": "médiane",
@@ -143,6 +150,7 @@
 			]
 		},
 		{
+			"id": "c123f95a-aa8a-4649-81c6-f1519423e393",
 			"title": "4e · Étendue · Cours",
 			"series_type": "course",
 			"notion": "étendue",
@@ -166,6 +174,7 @@
 			]
 		},
 		{
+			"id": "c06ccc63-b97a-4663-be90-0906748a4173",
 			"title": "4e · Étendue · Méthodes",
 			"series_type": "methods",
 			"notion": "étendue",
@@ -183,6 +192,7 @@
 			]
 		},
 		{
+			"id": "78233099-c849-4ec8-8723-351d9e6360ac",
 			"title": "4e · Étendue · Applications",
 			"series_type": "applications",
 			"notion": "étendue",
@@ -208,6 +218,7 @@
 			]
 		},
 		{
+			"id": "ec43af1e-15b6-4623-9279-e54ea4adf457",
 			"title": "4e · Avec le tableur · Applications",
 			"series_type": "applications",
 			"notion": "Indicateurs",
@@ -226,6 +237,7 @@
 			]
 		},
 		{
+			"id": "c1caf4fc-690f-4e0d-af9a-ba52ef57aeaf",
 			"title": "4e · Calculer les indicateurs · Bilan",
 			"series_type": "review",
 			"notion": "Indicateurs",
@@ -314,6 +326,7 @@
 			]
 		},
 		{
+			"id": "6154ab48-1d93-455b-b9f1-ced5ab0576da",
 			"title": "4e · Valeur extrême · Cours",
 			"series_type": "course",
 			"notion": "Indicateurs",
@@ -337,6 +350,7 @@
 			]
 		},
 		{
+			"id": "c7ef32bc-6a34-48bf-b81b-8631f4f2c28b",
 			"title": "4e · Valeur extrême · Applications",
 			"series_type": "applications",
 			"notion": "Indicateurs",
@@ -355,6 +369,7 @@
 			]
 		},
 		{
+			"id": "2666ae49-2676-42b2-a9bf-259e5034bb51",
 			"title": "4e · Comparer deux séries · Méthodes",
 			"series_type": "methods",
 			"notion": "Indicateurs",
@@ -372,6 +387,7 @@
 			]
 		},
 		{
+			"id": "20db2913-bf54-45c0-a8b2-a627c7fc1def",
 			"title": "4e · Comparer deux séries · Problèmes",
 			"series_type": "problems",
 			"notion": "Indicateurs",
@@ -403,6 +419,7 @@
 			]
 		},
 		{
+			"id": "bb08274f-3db1-47bd-bf24-11d16a4faaeb",
 			"title": "4e · Problèmes avec les indicateurs · Problèmes",
 			"series_type": "problems",
 			"notion": "Indicateurs",
@@ -427,6 +444,7 @@
 			]
 		},
 		{
+			"id": "f65cd80c-3dc2-4881-96a8-e3f2ab585d6f",
 			"title": "4e · Interpréter et comparer · Bilan",
 			"series_type": "review",
 			"notion": "Indicateurs",
@@ -489,6 +507,7 @@
 			]
 		},
 		{
+			"id": "8330e453-cbe7-45b7-af3d-ff652815e57b",
 			"title": "4e · Préparation · Moyenne et fréquences en 5e",
 			"section": "Préparation",
 			"items": [
