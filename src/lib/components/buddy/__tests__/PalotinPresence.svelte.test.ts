@@ -359,6 +359,18 @@ describe('PalotinPresence — séances', () => {
 		expect(calls(MATHOUX_URL)).toHaveLength(0);
 		expect(calls(WELCOME_BACK_URL)).toHaveLength(0);
 	});
+
+	// Au-dessus de la page depuis V346 : il s'efface sous la calculatrice d'une question
+	// ouverte, comme le Palotin de l'accueil (`data-sous-calculatrice`)
+	it('Entraînement : masqué pendant que la calculatrice est ouverte', async () => {
+		at('/automaths/test');
+		mockServer({ napping: 0, presence: { buddy, returnAfterPause: false } });
+		await render(PalotinPresence);
+
+		await vi.waitFor(() => expect(badge()).not.toBeNull());
+		const presence = document.querySelector('[data-testid="palotin-presence"]');
+		expect(presence?.hasAttribute('data-sous-calculatrice')).toBe(true);
+	});
 });
 
 describe('PalotinPresence — réactions en séance', () => {
