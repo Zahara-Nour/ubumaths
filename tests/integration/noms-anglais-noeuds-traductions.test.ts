@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { extractRollback } from '../helpers/database/migration-rollback';
 
 // ============================================================================
@@ -97,6 +98,7 @@ describe('Noms anglais des nœuds : le lot de traductions (migration de données
 	beforeAll(async () => {
 		pg = await getPostgresClient();
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		await poserEtatProd(pg);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
 		apres = await lireNoms(pg);
@@ -139,6 +141,7 @@ describe('Noms anglais des nœuds : la migration n’efface rien et refuse un ar
 
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		try {
 			await corps();
 		} finally {

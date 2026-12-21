@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
@@ -142,6 +143,7 @@ describe('Tags du lot 2 bis (migration de données)', () => {
 		pg = await getPostgresClient();
 
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		await poserEtatProd(pg, prof.id);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
 		apres = await lireEtat(pg);
@@ -227,6 +229,7 @@ describe('Tags du lot 2 bis : les branches d’échec de la migration', () => {
 
 	it('TOUT ou RIEN : un modèle manquant fait échouer la migration', async () => {
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		try {
 			await poserEtatProd(pg, auteur);
 			await pg.query('delete from public.question_templates where id = $1', [ids[0]]);
@@ -240,6 +243,7 @@ describe('Tags du lot 2 bis : les branches d’échec de la migration', () => {
 
 	it('un modèle déplacé depuis le relevé fait échouer la migration', async () => {
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		try {
 			await poserEtatProd(pg, auteur);
 			await pg.query(`update public.question_templates set grades = array['2'] where id = $1`, [
@@ -255,6 +259,7 @@ describe('Tags du lot 2 bis : les branches d’échec de la migration', () => {
 
 	it('un tag déjà posé sur un modèle du lot fait échouer la migration', async () => {
 		await pg.query('begin');
+		await treeOfItsTime(pg, MIGRATION);
 		try {
 			await poserEtatProd(pg, auteur);
 			const m = fixture.modeles.find(
