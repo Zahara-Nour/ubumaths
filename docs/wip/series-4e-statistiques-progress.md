@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition validés ; phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : phase 0 validée, lot écrit, PR #4384 en CI._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée, rien d'écrit · **Prochaine
-  action** : sur le « oui » de David, écrire le lot (worktree `series-4e-statistiques`) · **En attente de David** :
-  validation de la phase 0 · **Pièges** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit (15 neufs, 7 publiés complétés), PR #4384 ouverte, `pr:merger` en cours ·
+  **Prochaine action** : au merge, worktree `series-4e-statistiques-rangement` puis création des brouillons et mise
+  à jour des publiés par David · **En attente de David** : rien avant le merge · **Pièges** : `pr:merger` retire le
+  worktree du lot · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques`, `feat/series-4e-statistiques`.
 
 ---
 
@@ -146,8 +147,30 @@ Une erreur qui peut valoir la bonne réponse sur un tirage est gardée par un `{
 erreur) ou retirée, et le journal le dira. Un agent `pedagogy-expert` (Sonnet) pour les 7 publiés ; contrôle par
 script que seuls `expectedErrors` et les specs ajoutées changent.
 
+## Lot écrit (2026-12-21)
+
+- Générateurs : `questions/series-4e-statistiques.py` → 15 modèles dans `scripts/questions/4-series-statistiques/` ;
+  `questions/series-4e-statistiques-erreurs.py` → les 7 publiés exportés de la prod
+  (`scripts/questions/4-series-statistiques-publies/`) complétés dans `scripts/questions/4-series-statistiques-erreurs/`
+  (33 specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent), lot
+  `statistiques-erreurs-4` dans `update-published-questions.ts`.
+- `question:specs` : 22 importables, specs vertes ; plus d'avertissement « aucune erreur prévue » sur les variations
+  retenues (reste `21ebfb57` v1, non retenue). Erreurs vérifiées sur tous les tirages (jusqu'à 1,2 million par
+  variation) : aucune égale à la bonne réponse, à une autre erreur de la case, ni décimal illimité. Simulation contre
+  la prod : 15 à créer, 0 homonyme ; `update-published-questions --lot statistiques-erreurs-4` : 7 cibles prêtes,
+  preuves rouges sur le contenu actuel.
+- Base locale : 15 brouillons (copie) ; aperçu admin (`pnpm voir`) de P1, P2, M2, C5 : diagramme en barres, tableau
+  d'effectifs, tableau à effectif effacé, étapes à ranger rendus, 0 erreur de console.
+- **Écarts à la phase 0** : P2 v1 est un tableau (buts encaissés par une équipe), pas un diagramme à barre effacée :
+  le bloc ` ```barres ` n'a pas de barre inconnue. Gardes `{{if}}` (doublon inerte sur les tirages où l'erreur
+  tomberait juste, sur une autre erreur, ou sur un décimal illimité) : `c2497d96` v3 (sans coefficients, actif sur
+  180 tirages sur 840), `e4d9eb0f` v1 (la plus basse, sauf E = 2L), `410c104b` v0 (somme ÷ 6, quand 3 divise M),
+  `c73289f0` (÷ 3 et ÷ 6 quand le quotient est entier), `087c7c9c` v0 (÷ 3 quand la somme est multiple de 3),
+  `21ebfb57` v2 (le complément, sauf 50 %). Réponses de P1, P2 en `{{eval:a/b;d}}`, comme les publiés.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé, 9 points relevés, 18 modèles exportés et lus (14 retenus) ; erreurs prévues
   manquantes relevées ; page unique créée, validation demandée.
 - 2026-12-21 : découpage et composition validés (« oui », quatre recommandations) ; phase 0 du lot proposée.
+- 2026-12-21 : phase 0 du lot validée (« oui »). Lot écrit, essai local, PR #4384 ouverte.
