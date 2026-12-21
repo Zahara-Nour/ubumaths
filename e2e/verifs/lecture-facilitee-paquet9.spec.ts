@@ -592,7 +592,7 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 	const created = await sql<{ id: string }>(
 		withFirstVersion(
 			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ('Verifs9 couleurs', 'verifs9c', '{}', 'Verifs9', $1, 'automatisme') returning id`,
+			 values ('Verifs9 couleurs', 'verifs9c', '{}', 'Verifs9', $1, 'technique') returning id`,
 			{ variations: '$2::jsonb' }
 		),
 		[

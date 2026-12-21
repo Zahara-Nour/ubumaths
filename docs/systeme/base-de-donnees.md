@@ -470,10 +470,11 @@ _Vérifié le 2026-12-08._
     ligne (personne ne gagne d'accès, David, 2026-11-25) ; aucun CHECK, la lecture
     (`asRowTranslations`) écarte une forme inattendue.
   - `exercises.category` et `exercises.format` ([ADR 0058](../adr/0058-classement-des-exercices.md),
-    `20261221094543`) : catégorie `technique`, `application`, `synthese`, `recherche` ; le temps de
-    la transition, le CHECK `exercises_category_check` accepte aussi `automatisme` (ancien nom de
-    `technique`, que le code ne fait plus que lire) et les anciennes valeurs jamais employées ; le
-    renommage des lignes et le CHECK réduit aux quatre valeurs viennent après le `deploy:prod`.
+    `20261221094543`, `20261221121912`) : catégorie `technique`, `application`, `synthese`,
+    `recherche`, seules valeurs du CHECK `exercises_category_check` (23514) ; les lignes
+    `automatisme` (ancien nom de `technique`) ont été renommées, `updated_at` gardé. Un ancien
+    export ou une sauvegarde JSON en `automatisme` se convertit à la lecture (`fromFormerCategory`) ;
+    un vieux dump SQL rejoué tel quel serait refusé.
     `format` : `classic` (défaut), `mcq`, `true_false`, CHECK `exercises_format_check` (23514), posé
     exprès, jamais déduit d'un bloc `choix`. Suit les droits de la ligne (aucune policy neuve) ;
     `save_exercise_with_version` l'écrit comme toute colonne d'identité.
