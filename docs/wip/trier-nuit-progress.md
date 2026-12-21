@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, tri de la nuit du 2026-12-19 mergé (#4270)._
+_Mis à jour le 2026-12-21, tri de la nuit du 2026-12-21 en PR (branche `test/verifs-nuit-2026-12-21`)._
 
-- **État** : nuit du 2026-12-19 triée : 18 rouges nouveaux, cinq tests. Trois tests périmés par des changements voulus, recalés (`atelier-graphe` #1415, `atelier-paquet6` #2553, `base-locale-paquet9` #3011). `cahier-pastilles-auto` Android = E107. `chapitres` #1394 iPhone à surveiller.
-- **Prochaine action** : nuit du 2026-12-20 : les trois tests recalés verts sur les six navigateurs ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19).
-- **En attente de David** : rien. #1748 (`operations`, E113) et E107 restent rouges : à ne pas retrier.
-- **Pièges en cours** : le décor de la base locale bouge aussi par les captures de la doc (`captures-de-la-doc.md`) : compter en base, jamais en dur. Un second essai ne rejoue que le test rouge d'un bloc série (`chapitres` : `-g "#1394"` seul saute #1390 qui crée le modèle). WebKit interdit de jour.
-- **Worktree / branche** : aucun (celui du 2026-12-19 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-21 triée : 34 rouges nouveaux, neuf tests. Six tests recalés sur des changements voulus ou un artefact (#1630, #2551, #2643, #2980, Grand Prix démo, sons du Czar sous Firefox), #1579 lit la classe en base, #2986 vert après remise de la base locale (nuit du 20 arrêtée en plein `mathoux-decorations`). Czar démo WebKit = E120.
+- **Prochaine action** : nuit du 2026-12-22 : les sept tests touchés verts sur les six navigateurs (sauf Czar démo WebKit, E120) ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19 ; toujours rouge le 21, déjà connu).
+- **En attente de David** : merger la PR du tri. #1748 (E113), E107 et E120 restent rouges : à ne pas retrier.
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer. Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-21` (`test/verifs-nuit-2026-12-21`), retiré par `pr:merger`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,48 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-21
+
+_Main joué : b96281699e. 34 rouges nouveaux (neuf tests), 0 preuve cassée. La nuit du 2026-12-20
+était en panne (« arrêtées (délai dépassé) ») : deux jours de commits d'un coup. Rejoué sur
+b96281699e (Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-21`._
+
+- **atelier-proprietes › #1630 Propriétés** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** bfe4c4509e (V295, décision de David du 2026-12-19 : « Convertir » d'une
+  grandeur câblé, il prépare `.convertir ` dans la console). Le test attendait le bouton grisé
+  « prochain lot » ; il vérifie désormais le bouton actif et la commande préparée. Vert sur Chrome,
+  Firefox, Android.
+- **seances-paquet6 › #2551 Détail par élève**, **suivi-paquet7 › #2643 grille A**,
+  **base-locale-paquet9 › #2980 Analytics de la classe** (cinq navigateurs, deux essais) : **défaut
+  du test, changement voulu** af6887950a (V299, libellés en mots du prof : titre « Acquisition — »
+  au lieu de « Analytics — », courbe « Courbe de la mémoire » au lieu de « Courbe rétention »).
+  Libellés recalés, attendus inchangés. Verts sur Chrome, Firefox, Android.
+- **grand-prix-demo › démonstration du Grand Prix** (cinq navigateurs, deux essais) : **défaut du
+  test, attente vide**. L'attente « d'une encolure » ajoutée par 08a3e09682 (V335) ne passait
+  jamais : le paragraphe (`RacePodium.svelte`) garde un saut de ligne avant l'écart, que `.*` ne
+  traverse pas ; la capture de la trace montre « … devance … d'une encolure. ». Regex en `\s` et
+  drapeau `s`, attendu inchangé. Vert sur Chrome, Firefox, Android.
+- **czar-demo › démonstration du Czar** et **czar › une bataille entière** (Firefox, deux essais) :
+  **défaut du test, artefact du navigateur**. Reproduit seul : la fanfare et la clameur jouent,
+  mais Firefox les décode en 8,45 s et 9,96 s (fichiers de 8,4 et 9,9 s) ; l'espion
+  (`helpers/sons-czar.ts`) ne reconnaissait un son qu'à 0,04 s près. Il prend désormais le plus
+  proche à 0,1 s près. Verts sur Chrome, Firefox, Android.
+- **czar-demo › démonstration du Czar** (ordi-safari, iPhone, deux essais) : **vrai défaut, E120**.
+  Au clic sur « Rejouer » après la victoire, le Czar tombé (`CzarFigure.svelte`, svg en
+  `overflow-visible`) couvre le bouton et capte le clic (capture : le manteau déborde sur le
+  bouton). Pas rejoué (WebKit interdit de jour) ; test laissé rouge.
+- **base-locale-paquet9 › #2986 8 décorations** (cinq navigateurs, deux essais) : **décor sali par
+  la nuit du 20**, arrêtée en plein `mathoux-decorations` (achats du 2026-12-20 à 02 h 21 :
+  eleve14 avait les 12 décorations ; déclaration d'âge `15_plus` posée à 02 h 19 chez eleve10,
+  11, 13, 14) ; son `afterAll` n'a pas tourné. Base locale remise à la main (ces 12 achats retirés,
+  ces 4 déclarations d'âge remises à vide) ; test inchangé, vert sur Chrome, Firefox, Android.
+  Gidouilles et consentement de ces élèves non remis (valeurs d'origine inconnues ; les tests les
+  lisent en base).
+- **gamification › #1579 vue du professeur** (Chrome seul, deux essais ; sauté toutes les nuits
+  d'avant, premier passage) : **défaut du test, décor changé** par la remise à neuf du 2026-12-14 :
+  eleve11 est en « 1SPE-TEST » (inscrit le 14), le test dépliait « 1SPE 1 » (écrit le 24
+  novembre). La classe d'eleve11 est désormais lue en base. Vert sur Chrome.
 
 ## Nuit du 2026-12-19
 

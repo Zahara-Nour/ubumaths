@@ -1132,7 +1132,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		session.errors.errors.length = 0;
 		await visit(session, `/dashboard/teacher/classes/${CLASSE}/analytics`);
 		for (const text of [
-			'Analytics — 1SPE 2',
+			'Acquisition — 1SPE 2',
 			/Grille points × Galopins/,
 			/Entiers : addition et soustraction/
 		]) {

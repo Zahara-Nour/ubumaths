@@ -115,7 +115,8 @@ test('démonstration du Grand Prix : écuries, individuelle serrée, arrêt, san
 			timeout: 45_000
 		});
 		// Individuelle : l'écart se compte en foulées, une seule foulée = « d'une encolure » (V335)
-		await expect(page.getByText(/ devance .* d'une encolure\./)).toBeVisible();
+		// Le paragraphe garde le saut de ligne du gabarit avant l'écart : `\s` et le drapeau `s`
+		await expect(page.getByText(/ devance .*\sd'une encolure\./s)).toBeVisible();
 		await shoot(page, '6-photo-finish-serree');
 
 		// Arrêter la course avant la première foulée : sans confirmation, aucun cheval n'a avancé
