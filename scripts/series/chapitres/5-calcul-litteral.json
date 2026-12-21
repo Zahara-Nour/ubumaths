@@ -6,8 +6,10 @@
 	"grade": "5",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["6", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "5d69e800-24f7-4e0e-9de5-b1e8fcba84e3",
 			"title": "5e · Écrire une formule · Cours",
 			"series_type": "course",
 			"notion": "Calcul littéral",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "ba7cbde9-1cdf-4c8b-9759-6e29791f59d8",
 			"title": "5e · Écrire une formule · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -66,6 +69,7 @@
 			]
 		},
 		{
+			"id": "34914b29-c498-457d-9717-8ba5e7adaf37",
 			"title": "5e · Écrire une formule · Problèmes",
 			"series_type": "problems",
 			"notion": "Calcul littéral",
@@ -96,6 +100,7 @@
 			]
 		},
 		{
+			"id": "5546a441-1589-4e96-8370-3cad9451e79f",
 			"title": "5e · Calculer la valeur d’une expression · Cours",
 			"series_type": "course",
 			"notion": "substitution",
@@ -119,6 +124,7 @@
 			]
 		},
 		{
+			"id": "cf91f77f-2204-4474-89e7-b3bf0f696110",
 			"title": "5e · Calculer la valeur d’une expression · Méthodes",
 			"series_type": "methods",
 			"notion": "substitution",
@@ -136,6 +142,7 @@
 			]
 		},
 		{
+			"id": "ce7c7d33-8904-440a-a4e9-44224a95a2f8",
 			"title": "5e · Calculer la valeur d’une expression · Applications",
 			"series_type": "applications",
 			"notion": "substitution",
@@ -171,6 +178,7 @@
 			]
 		},
 		{
+			"id": "3627933c-0de5-458e-a88d-259cfb71a822",
 			"title": "5e · Calculer la valeur d’une expression · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "substitution",
@@ -194,6 +202,7 @@
 			]
 		},
 		{
+			"id": "19e12f89-7d83-4510-b460-fa5414bbe854",
 			"title": "5e · Calculer la valeur d’une expression · Problèmes",
 			"series_type": "problems",
 			"notion": "substitution",
@@ -211,6 +220,7 @@
 			]
 		},
 		{
+			"id": "c1443058-63c3-4ad2-b103-c762dbcda051",
 			"title": "5e · Tester une égalité · Cours",
 			"series_type": "course",
 			"notion": "substitution",
@@ -234,6 +244,7 @@
 			]
 		},
 		{
+			"id": "35b3b985-99b7-4d64-a43f-f7a270b05b08",
 			"title": "5e · Tester une égalité · Méthodes",
 			"series_type": "methods",
 			"notion": "substitution",
@@ -251,6 +262,7 @@
 			]
 		},
 		{
+			"id": "fd700d9b-95b6-4290-a36b-e2968dfa6b01",
 			"title": "5e · Tester une égalité · Applications",
 			"series_type": "applications",
 			"notion": "substitution",
@@ -274,6 +286,7 @@
 			]
 		},
 		{
+			"id": "464fa1c5-435f-4a8a-9fee-1c6e284513c6",
 			"title": "5e · Écrire et calculer une expression · Bilan",
 			"series_type": "review",
 			"notion": "Calcul littéral",
@@ -375,6 +388,7 @@
 			]
 		},
 		{
+			"id": "5aec5109-bac5-4a29-831a-9275c8f9b5b7",
 			"title": "5e · Somme ou produit · Cours",
 			"series_type": "course",
 			"notion": "Calcul littéral",
@@ -398,6 +412,7 @@
 			]
 		},
 		{
+			"id": "0d6e7f8e-8788-4978-a026-73cd76a0573d",
 			"title": "5e · Somme ou produit · Méthodes",
 			"series_type": "methods",
 			"notion": "Calcul littéral",
@@ -415,6 +430,7 @@
 			]
 		},
 		{
+			"id": "75371165-98bb-408b-988a-917ceeee63e5",
 			"title": "5e · Somme ou produit · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -432,6 +448,7 @@
 			]
 		},
 		{
+			"id": "0eaa0e19-20a7-41d3-9891-e7146eae132e",
 			"title": "5e · Réduire une expression · Cours",
 			"series_type": "course",
 			"notion": "réduction",
@@ -455,6 +472,7 @@
 			]
 		},
 		{
+			"id": "6d2c207d-1b22-4466-a881-14d741cbe55b",
 			"title": "5e · Réduire une expression · Méthodes",
 			"series_type": "methods",
 			"notion": "réduction",
@@ -472,6 +490,7 @@
 			]
 		},
 		{
+			"id": "6f726c37-f855-4212-af8c-7239568e7bc9",
 			"title": "5e · Réduire une expression · Applications",
 			"series_type": "applications",
 			"notion": "réduction",
@@ -519,6 +538,7 @@
 			]
 		},
 		{
+			"id": "30ee0f5c-dfaa-4910-b0a6-985098570426",
 			"title": "5e · Réduire une expression · Problèmes",
 			"series_type": "problems",
 			"notion": "réduction",
@@ -536,6 +556,7 @@
 			]
 		},
 		{
+			"id": "10db82db-f7e8-4999-8228-b0db190780a0",
 			"title": "5e · Développer · Cours",
 			"series_type": "course",
 			"notion": "développement",
@@ -559,6 +580,7 @@
 			]
 		},
 		{
+			"id": "d6f93448-7ead-4b87-8f89-9f492425d8b8",
 			"title": "5e · Développer · Méthodes",
 			"series_type": "methods",
 			"notion": "développement",
@@ -576,6 +598,7 @@
 			]
 		},
 		{
+			"id": "827892f0-ce27-4f51-ac3d-0f6120d37f2b",
 			"title": "5e · Développer · Applications",
 			"series_type": "applications",
 			"notion": "développement",
@@ -599,6 +622,7 @@
 			]
 		},
 		{
+			"id": "1ed64dc3-89e6-48b8-b739-16abf70f16eb",
 			"title": "5e · Développer · Problèmes",
 			"series_type": "problems",
 			"notion": "développement",
@@ -616,6 +640,7 @@
 			]
 		},
 		{
+			"id": "914f00c4-d3ea-4b65-9eb2-60b0ad3d1f96",
 			"title": "5e · Factoriser · Cours",
 			"series_type": "course",
 			"notion": "factorisation",
@@ -639,6 +664,7 @@
 			]
 		},
 		{
+			"id": "597d92d3-4a60-4c5b-a27c-0825428eb43e",
 			"title": "5e · Factoriser · Méthodes",
 			"series_type": "methods",
 			"notion": "factorisation",
@@ -656,6 +682,7 @@
 			]
 		},
 		{
+			"id": "680dcc0d-9fb6-41a5-8275-09d1ebf854b4",
 			"title": "5e · Factoriser · Applications",
 			"series_type": "applications",
 			"notion": "factorisation",
@@ -685,6 +712,7 @@
 			]
 		},
 		{
+			"id": "1be9818f-442c-4e86-a3b4-9b41d001abdd",
 			"title": "5e · Factoriser · Problèmes",
 			"series_type": "problems",
 			"notion": "factorisation",
@@ -702,6 +730,7 @@
 			]
 		},
 		{
+			"id": "ed53a1ea-648f-4748-addb-bb27c14d1802",
 			"title": "5e · Transformer une expression · Bilan",
 			"series_type": "review",
 			"notion": "Calcul littéral",
@@ -827,6 +856,7 @@
 			]
 		},
 		{
+			"id": "fa78e891-84a5-4675-96e6-a8baf8d894fa",
 			"title": "5e · Prouver ou réfuter · Cours",
 			"series_type": "course",
 			"notion": "Calcul littéral",
@@ -850,6 +880,7 @@
 			]
 		},
 		{
+			"id": "e93ce719-1668-4a57-beda-f8434f73eee3",
 			"title": "5e · Prouver ou réfuter · Méthodes",
 			"series_type": "methods",
 			"notion": "Calcul littéral",
@@ -867,6 +898,7 @@
 			]
 		},
 		{
+			"id": "a110f793-c62f-403b-a9f8-1c834aa3b913",
 			"title": "5e · Prouver ou réfuter · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Calcul littéral",
@@ -890,6 +922,7 @@
 			]
 		},
 		{
+			"id": "bcf5925a-4df7-4a6f-befc-6167033acb02",
 			"title": "5e · Prouver ou réfuter · Applications",
 			"series_type": "applications",
 			"notion": "Calcul littéral",
@@ -907,6 +940,7 @@
 			]
 		},
 		{
+			"id": "759100a0-c7eb-4cec-a6f6-4b52ff29b9b7",
 			"title": "5e · Prouver ou réfuter · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Calcul littéral",
@@ -924,6 +958,7 @@
 			]
 		},
 		{
+			"id": "4a5434c2-78fa-4409-bbb2-156672879498",
 			"title": "5e · Prouver ou réfuter · Problèmes",
 			"series_type": "problems",
 			"notion": "Calcul littéral",
@@ -941,6 +976,7 @@
 			]
 		},
 		{
+			"id": "cf57528e-e0a1-48f3-a9a2-e1289b9bc833",
 			"title": "5e · Prouver avec des lettres · Bilan",
 			"series_type": "review",
 			"notion": "Calcul littéral",
@@ -976,6 +1012,7 @@
 			]
 		},
 		{
+			"id": "e93e5e8c-3c0e-4c9b-9020-464382c93f23",
 			"title": "5e · Préparation · Formules, distributivité et motifs avant la 5e",
 			"section": "Préparation",
 			"items": [

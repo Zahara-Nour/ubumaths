@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : modèles publiés, fichier des séries prêt, écriture en prod demandée._
+_Mis à jour le 2026-12-21 : modèles publiés, fichier des séries prêt, séries écrites en prod._
 
 - **État** : 33 modèles neufs publiés, 17 publiés complétés, « écriture simplifiée » fusionnée dans « réduction » ;
   fichier `scripts/series/chapitres/5-calcul-litteral.json` (36 séries) commité sur
   `feat/series-5e-calcul-litteral-fichier`, simulation et essai local verts · **Prochaine action** : après le
   `--publier` de David, vérifier en prod (36 séries, 36 rattachements), commiter le fichier avec ses ids, PR, merge ;
   puis finir (journal archivé, `cinquieme-progress` coché, Préparation de 4e qui attend le Cours de 5e) · **En
-  attente de David** : `creer-series-chapitre.ts --fichier … --publier`, chemins absolus du worktree `-fichier` ·
+  attente de David** : rien ·
   **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
   la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-fichier` ; journal sur `main`.
@@ -268,3 +268,5 @@ Réponse de David (2026-12-21) : « oui ».
   `questions/series-5e-calcul-litteral-fichier.py`) : 36 séries, 179 items (163 questions + 8 cartes + Préparation 8) ; simulation prod : 36 prêtes, 0 refus, 0 chapitre lié ; essai local (« Calcul littéral 5e (essai) », classe
   6B West Bay) : 36 enregistrées, rattachées, publiées, relance sans écriture ; page du chapitre côté prof vue,
   0 erreur de console. Écriture en prod demandée à David.
+- 2026-12-21 : `--publier` par David : 36 séries enregistrées et rattachées au modèle (0 chapitre lié, donc 0
+  publication) ; vérifié en prod (36 rattachements, seule la Préparation sans notion). Fichier commité avec ses ids.
