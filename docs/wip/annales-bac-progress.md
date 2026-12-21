@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : revue complète des doublons de l'arbre présentée (2026-12-21, section « Doublons : revue complète ») : valider les 7 fusions, les 5 renommages, le report du primaire/collège.
+- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (4, définies) ; format ; filtres (Q7, filtre Notion par recherche, ET entre nœuds) ; niveau calculé (Q8) ; **thèmes** : liste fermée de ~61 thèmes en 10 groupes de filtre (OU dans un groupe, ET entre groupes), noms compréhensibles seuls, `topic` converti puis supprimé, Python/Tableur en tags. **Arbre non modifié** : les doublons sont absorbés par la table de correspondance.
+- **Prochaine action** : brouillon de la table de correspondance thèmes ↔ nœuds (chaque thème → tous ses nœuds, doublons compris), à faire valider ; ensuite relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : rien.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -240,7 +240,10 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   tout ce qui est rangé dessous (Q7). La case « principales seulement » de Q9 tombe avec les mots principale /
   secondaire.
 - **Doublons : revue complète (2026-12-21, prod lecture seule, 638 nœuds ; e = exercices, q = modèles de
-  questions, niveaux des points du programme)**. Proposé à David, non validé :
+  questions, niveaux des points du programme)**. **Décision de David : on ne modifie PAS l'arbre** ; la table
+  de correspondance absorbe les doublons pour les thèmes ; la revue reste un constat, inscrite dans
+  `futurs-chantiers.md` (gêne seulement le filtre Notion). Nœuds sans point du programme (ex. Géométrie
+  repérée › parabole) → liste de contrôle du niveau calculé (Q8). Constat :
   - _Vrais doublons lycée → fusionner_ (on déplace points, exercices, modèles, séries, fiches, puis on archive
     le nœud vide, rien n'est supprimé) :
     1. Second degré, tout sous Fonctions › Second degré : racines (e8 q7) ← Algèbre › Équations : second degré
