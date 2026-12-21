@@ -12,6 +12,10 @@
  * par l'API ; `record_game_reward` (client service) et `validate_riddle_attempt`
  * (prof) l'appellent.
  *
+ * Écart L216 (2026-12-21) : deux validations simultanées de la même tentative passaient
+ * toutes les deux, la seconde écrasant le verdict de la première. La lecture de la
+ * tentative la verrouille : la seconde attend, puis voit la tentative déjà validée.
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -21,7 +25,7 @@ import {
 	createServiceRoleClient
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
-import { getPostgresClient } from '../helpers/database/postgres-client';
+import { connectPostgresClient, getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 
@@ -214,6 +218,46 @@ describe('énigme validée à la main : 1 gidouille par jour au plus, au journal
 				eleve.id
 			]);
 		}
+	});
+
+	it('deux validations simultanées de la même tentative : la seconde est refusée (L216)', async () => {
+		const attemptId = await tentativeEnAttente(await enigme('zz-énigme double clic'));
+		const premiere = await connectPostgresClient();
+		const seconde = await connectPostgresClient();
+		const commeLeProf = async (c: typeof premiere) => {
+			await c.query('begin');
+			await c.query(`select set_config('request.jwt.claims', $1, true)`, [
+				JSON.stringify({ sub: prof.id, role: 'authenticated' })
+			]);
+			await c.query('set local role authenticated');
+		};
+		try {
+			// La première validation (« Juste ») tient la tentative, pas encore validée
+			await commeLeProf(premiere);
+			await premiere.query('select * from validate_riddle_attempt($1, true)', [attemptId]);
+			// La seconde (« Faux ») part pendant ce temps
+			await commeLeProf(seconde);
+			const resultat = seconde
+				.query('select * from validate_riddle_attempt($1, false)', [attemptId])
+				.then(
+					() => 'passée',
+					(e: unknown) => (e as { message?: string }).message ?? 'erreur'
+				);
+			await new Promise((r) => setTimeout(r, 300));
+			await premiere.query('commit');
+			expect(await resultat).toBe('Attempt not found or already validated');
+		} finally {
+			await seconde.query('rollback').catch(() => undefined);
+			await premiere.query('rollback').catch(() => undefined);
+			await seconde.end();
+			await premiere.end();
+		}
+		const pg = await getPostgresClient();
+		const { rows } = await pg.query<{ is_correct: boolean }>(
+			'select is_correct from riddle_attempts where id = $1',
+			[attemptId]
+		);
+		expect(rows).toEqual([{ is_correct: true }]);
 	});
 
 	it('la fonction interne ne s’appelle pas par l’API (élève, prof, client service)', async () => {
