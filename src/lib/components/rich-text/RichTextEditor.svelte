@@ -33,15 +33,8 @@
 	import {
 		Bold,
 		Italic,
-		Underline as UnderlineIcon,
 		Strikethrough,
 		Code,
-		Subscript as SubscriptIcon,
-		Superscript as SuperscriptIcon,
-		AlignLeft,
-		AlignCenter,
-		AlignRight,
-		AlignJustify,
 		List,
 		ListOrdered,
 		ListTodo,
@@ -232,6 +225,10 @@
 	let showPreview = $derived(resolvedToolbar.preview ?? false);
 	let showFullscreen = $derived(resolvedToolbar.fullscreen ?? true);
 
+	// L'éditeur écrit du markdown quand on lui passe `markdownValue` (même règle
+	// qu'à la création) : seul ce texte garde la couleur `[texte]{.nom}` (V322)
+	let writesMarkdown = $derived(mode === 'form' && markdownValue !== undefined);
+
 	// Computed defaults based on mode
 	let effectiveShowSendButton = $derived(showSendButton ?? mode === 'chat');
 
@@ -292,11 +289,8 @@
 	// Reactive formatting state
 	let isBold = $state(false);
 	let isItalic = $state(false);
-	let isUnderline = $state(false);
 	let isStrike = $state(false);
 	let isCode = $state(false);
-	let isSubscript = $state(false);
-	let isSuperscript = $state(false);
 	let isBulletList = $state(false);
 	let isOrderedList = $state(false);
 	/** Colonnes de la liste sous le curseur (1 = normale) ; null hors d'une liste */
@@ -305,7 +299,6 @@
 	let isBlockquote = $state(false);
 	let isCodeBlock = $state(false);
 	let currentHeading = $state<number | null>(null);
-	let currentAlignment = $state<string>('left');
 
 	// Table state
 	let isInTable = $state(false);
@@ -438,11 +431,8 @@
 		if (!editor) return;
 		isBold = editor.isActive('bold');
 		isItalic = editor.isActive('italic');
-		isUnderline = editor.isActive('underline');
 		isStrike = editor.isActive('strike');
 		isCode = editor.isActive('code');
-		isSubscript = editor.isActive('subscript');
-		isSuperscript = editor.isActive('superscript');
 		isBulletList = editor.isActive('bulletList');
 		isOrderedList = editor.isActive('orderedList');
 		listColumns = getListColumns(editor);
@@ -460,11 +450,6 @@
 		}
 
 		// Check alignment
-		if (editor.isActive({ textAlign: 'left' })) currentAlignment = 'left';
-		else if (editor.isActive({ textAlign: 'center' })) currentAlignment = 'center';
-		else if (editor.isActive({ textAlign: 'right' })) currentAlignment = 'right';
-		else if (editor.isActive({ textAlign: 'justify' })) currentAlignment = 'justify';
-		else currentAlignment = 'left';
 
 		// Check if in table and get table type
 		isInTable = editor.isActive('table');
@@ -1523,17 +1508,6 @@
 
 					<Button
 						type="button"
-						variant={isUnderline ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleUnderline().run()}
-						{disabled}
-						title="Souligné"
-					>
-						<UnderlineIcon class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
 						variant={isStrike ? 'secondary' : 'ghost'}
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleStrike().run()}
@@ -1552,30 +1526,6 @@
 						title="Code inline"
 					>
 						<Code class="h-4 w-4" />
-					</Button>
-
-					<div class="mx-1 h-6 w-px bg-border"></div>
-
-					<Button
-						type="button"
-						variant={isSubscript ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleSubscript().run()}
-						{disabled}
-						title="Indice"
-					>
-						<SubscriptIcon class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={isSuperscript ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleSuperscript().run()}
-						{disabled}
-						title="Exposant"
-					>
-						<SuperscriptIcon class="h-4 w-4" />
 					</Button>
 				</div>
 			{/if}
@@ -1615,53 +1565,6 @@
 							{/each}
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
-
-					<div class="mx-1 h-6 w-px bg-border"></div>
-
-					<!-- Text Alignment -->
-					<Button
-						type="button"
-						variant={currentAlignment === 'left' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('left').run()}
-						{disabled}
-						title="Aligner à gauche"
-					>
-						<AlignLeft class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'center' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('center').run()}
-						{disabled}
-						title="Centrer"
-					>
-						<AlignCenter class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'right' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('right').run()}
-						{disabled}
-						title="Aligner à droite"
-					>
-						<AlignRight class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'justify' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('justify').run()}
-						{disabled}
-						title="Justifier"
-					>
-						<AlignJustify class="h-4 w-4" />
-					</Button>
 				</div>
 			{/if}
 
@@ -1740,35 +1643,39 @@
 
 					<div class="mx-1 h-6 w-px bg-border"></div>
 
-					<!-- Color Picker -->
-					<DropdownMenu.Root>
-						<DropdownMenu.Trigger {disabled}>
-							{#snippet child({ props })}
-								<button
-									{...props}
-									type="button"
-									class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-								>
-									<Palette class="h-4 w-4" />
-								</button>
-							{/snippet}
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content>
-							<DropdownMenu.Label>Couleur du texte</DropdownMenu.Label>
-							<div class="grid grid-cols-4 gap-1 p-2">
-								{#each TEXT_COLORS as color (color.value)}
+					<!-- Couleur du texte : seulement si l'éditeur écrit du markdown (V322, ADR 0042) -->
+					{#if writesMarkdown}
+						<DropdownMenu.Root>
+							<DropdownMenu.Trigger {disabled}>
+								{#snippet child({ props })}
 									<button
+										{...props}
 										type="button"
-										onclick={() => setColor(color.value)}
-										class="h-8 w-8 rounded border-2 border-border transition-transform hover:scale-110"
-										style="background-color: {color.value}"
-										title={color.name}
-										aria-label={color.name}
-									></button>
-								{/each}
-							</div>
-						</DropdownMenu.Content>
-					</DropdownMenu.Root>
+										class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+										title="Couleur du texte"
+										aria-label="Couleur du texte"
+									>
+										<Palette class="h-4 w-4" />
+									</button>
+								{/snippet}
+							</DropdownMenu.Trigger>
+							<DropdownMenu.Content>
+								<DropdownMenu.Label>Couleur du texte</DropdownMenu.Label>
+								<div class="grid grid-cols-4 gap-1 p-2">
+									{#each TEXT_COLORS as color (color.value)}
+										<button
+											type="button"
+											onclick={() => setColor(color.value)}
+											class="h-8 w-8 rounded border-2 border-border transition-transform hover:scale-110"
+											style="background-color: {color.value}"
+											title={color.name}
+											aria-label={color.name}
+										></button>
+									{/each}
+								</div>
+							</DropdownMenu.Content>
+						</DropdownMenu.Root>
+					{/if}
 
 					<!-- Highlight Picker -->
 					<DropdownMenu.Root>
@@ -1778,6 +1685,8 @@
 									{...props}
 									type="button"
 									class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+									title="Surlignage"
+									aria-label="Surlignage"
 								>
 									<Highlighter class="h-4 w-4" />
 								</button>

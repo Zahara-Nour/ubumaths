@@ -475,14 +475,10 @@ The demo includes:
 
 - `@tiptap/core` - Core editor framework
 - `@tiptap/starter-kit` - Basic text editing (bold, italic, lists, etc.)
-- `@tiptap/extension-underline` - Underline text
-- `@tiptap/extension-text-align` - Text alignment
 - `@tiptap/extension-text-style` - Text styling foundation
 - `@tiptap/extension-color` - Text color
 - `@tiptap/extension-highlight` - Text highlighting
 - `@tiptap/extension-link` - Hyperlinks
-- `@tiptap/extension-subscript` - Subscript text
-- `@tiptap/extension-superscript` - Superscript text
 - `@tiptap/extension-task-list` - Task lists
 - `@tiptap/extension-task-item` - Task list items
 

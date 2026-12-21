@@ -726,11 +726,16 @@ li .code-block-wrapper {
 
 /* Override prose colors for better visibility */
 .ProseMirror p,
-.ProseMirror li,
-.ProseMirror span,
+.ProseMirror li {
+	color: var(--color-foreground) !important;
+}
+
+/* Les mots héritent de leur paragraphe, sauf un texte coloré depuis la barre
+   (`style="color: var(--color-fig-…)"`, écart V322) : sa couleur passe, gras compris */
+.ProseMirror span:not([style*='color']),
 .ProseMirror strong,
 .ProseMirror em {
-	color: var(--color-foreground) !important;
+	color: inherit !important;
 }
 
 /* Headings in TipTap editor - consistent sizing and dark mode support */

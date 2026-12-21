@@ -12,6 +12,7 @@ import type { JSONContent } from '@tiptap/core';
 import { ACTIVITY_KIND_WORDS, isActivityKind } from '#lib/ubumark/utils/activity-kinds.ts';
 import { CALLOUT_KIND_WORDS, isCalloutKind } from '#lib/ubumark/utils/detail-kinds.ts';
 import { pointMarkupLabel } from '#lib/resources/references.ts';
+import { namedColorFromEditor } from './text-color';
 
 // ============================================================================
 // MAIN CONVERTER
@@ -776,7 +777,7 @@ function convertInlineNodeToMarkdown(node: JSONContent): string {
 /**
  * Convert text node with marks to Markdown
  *
- * Handles marks in order: code > strikethrough > bold+italic > bold > italic > link
+ * Handles marks in order: code > strikethrough > bold+italic > bold > italic > color > link
  * Link mark wraps the entire formatted text.
  */
 function convertTextNodeToMarkdown(node: JSONContent): string {
@@ -815,6 +816,13 @@ function convertTextNodeToMarkdown(node: JSONContent): string {
 		} else if (hasItalic) {
 			result = `*${result}*`;
 		}
+	}
+
+	// Couleur (ADR 0042) : un nom de la palette, sinon le texte reste sans couleur
+	const colorMark = node.marks.find((m) => m.type === 'textStyle');
+	const namedColor = namedColorFromEditor(colorMark?.attrs?.color);
+	if (namedColor) {
+		result = `[${result}]{.${namedColor}}`;
 	}
 
 	// Link wraps the entire formatted text

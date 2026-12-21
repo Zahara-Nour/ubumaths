@@ -10,6 +10,7 @@
 
 import type { JSONContent } from '@tiptap/core';
 import { parseMarkdown } from '#lib/ubumark/parser/markdown-parser.ts';
+import { editorColorValue } from './text-color';
 import { parseCustomSafe, toLatex } from '#lib/mathAST/index.ts';
 import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 import type {
@@ -985,7 +986,6 @@ function convertTable(table: TableNode): JSONContent {
 				content: [
 					{
 						type: 'paragraph',
-						attrs: align !== 'left' ? { textAlign: align } : undefined,
 						content: parseInlineMarkdownString(cell.content)
 					}
 				]
@@ -1011,7 +1011,6 @@ function convertTable(table: TableNode): JSONContent {
 					content: [
 						{
 							type: 'paragraph',
-							attrs: align !== 'left' ? { textAlign: align } : undefined,
 							content: parseInlineMarkdownString(cell.content)
 						}
 					]
@@ -1139,12 +1138,15 @@ function convertTextNode(node: TextNode): JSONContent[] {
 				};
 
 				// Apply marks from the original node
-				const marks: Array<{ type: string }> = [];
+				const marks: NonNullable<JSONContent['marks']> = [];
 				if (node.bold) marks.push({ type: 'bold' });
 				if (node.italic) marks.push({ type: 'italic' });
 				if (node.code) marks.push({ type: 'code' });
 				if (node.strikethrough) marks.push({ type: 'strike' });
 				if (node.highlight) marks.push({ type: 'highlight' });
+				if (node.color) {
+					marks.push({ type: 'textStyle', attrs: { color: editorColorValue(node.color) } });
+				}
 
 				if (marks.length > 0) {
 					textNode.marks = marks;
