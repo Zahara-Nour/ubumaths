@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-21 : chantier clos, journal archivé._
 
 - **État** : chapitre 10 fait : 19 séries (18 du bloc + 1 de Préparation), `scripts/series/chapitres/4-equations.json`
   (#4400) ; 22 modèles neufs publiés (#4391, rangement #4396) ; erreurs prévues de 9 publiés écrites en prod ·
-  **Prochaine action** : aucune · **En attente de David** : ajouts proposés aux Préparations de 3e (équations,
-  statistiques) et de 2de (équations), voir le journal d'année · **Worktree / branche** : aucun.
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ---
 
@@ -191,3 +190,5 @@ changent.
 - 2026-12-21 : relecture validée par David (« je valide ») ; simulation de `publier-lot` : 22 brouillons passent le contrôle.
 - 2026-12-21 : 19 séries créées en prod par David (19 rattachées, 0 chapitre lié ; vérifié : aucune série typée sans notion
   ni partie), PR #4400 mergée ; chantier clos, journal archivé.
+- 2026-12-21 : Préparations des années suivantes complétées en prod (David, « oui ») : 3e équations (+ 3 cartes), 2de équations
+  (+ 2), 3e statistiques (+ 3 cartes du chapitre 9) ; branche `feat/preparations-cours-4e`.
