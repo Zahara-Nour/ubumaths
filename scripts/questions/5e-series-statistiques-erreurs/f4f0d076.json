@@ -1,0 +1,247 @@
+{
+	"id": "f4f0d076-e95e-4662-b0a4-d04b0b5416c9",
+	"title": "Probabilité en décimal ou en pourcentage",
+	"description": "Donner une probabilité sous forme décimale ou de pourcentage (7 billes rouges sur 20 : 0,35 ; 3 secteurs gagnants sur 5 : 60 %)",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/n;d}}",
+					"expectedErrors": [
+						{
+							"label": "Le pourcentage",
+							"answer": "{{eval:(100*r)/n;d}}",
+							"message": "C'est la probabilité en pourcentage : on la demande sous forme de nombre décimal."
+						},
+						{
+							"label": "L'effectif",
+							"answer": "{{r}}",
+							"message": "C'est le nombre de billes rouges : la probabilité est ce nombre divisé par le nombre total de billes."
+						},
+						{
+							"label": "L'effectif divisé par 100",
+							"answer": "{{eval:r/100;d}}",
+							"message": "Tu as divisé par 100 : on divise le nombre de billes rouges par le nombre total de billes."
+						}
+					]
+				}
+			],
+			"statement": "Un sac contient ${{n}}$ billes indiscernables au toucher, dont ${{r}}$ rouges. On tire une bille au hasard.\n\nQuelle est la probabilité de tirer une bille rouge ? Donne-la sous forme de nombre décimal.\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "r",
+					"expression": "1..n"
+				}
+			],
+			"conditions": ["r<n"],
+			"correction": {
+				"steps": [
+					"**Issues équiprobables.** Quand toutes les issues ont la même chance de sortir : $P = \\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}$.",
+					"$P = \\dfrac{{{r}}}{{{n}}} = {{r}} \\div {{n}} = \\textcolor{{{color:primary.0}}}{{{eval:r/n;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*g/n;d}}",
+					"expectedErrors": [
+						{
+							"label": "La fréquence décimale",
+							"answer": "{{eval:g/n;d}}",
+							"message": "C'est la probabilité en nombre décimal : multiplie-la par 100 pour l'avoir en pourcentage."
+						},
+						{
+							"label": "Le nombre de secteurs gagnants",
+							"answer": "{{g}}",
+							"message": "C'est le nombre de secteurs gagnants : divise-le par le nombre total de secteurs, puis multiplie par 100."
+						},
+						{
+							"label": "Perdre en pourcentage",
+							"answer": "{{if:((100*n-100*g)*n-((100*g)*n))*(100*n-100*g-(g*n))!=0|{{eval:(100*n-100*g)/n;d}}|{{eval:100/n;d}}}}",
+							"message": "{{if:((100*n-100*g)*n-((100*g)*n))*(100*n-100*g-(g*n))!=0|C'est la probabilité de perdre : on demande celle de gagner.|C'est la probabilité d'un seul secteur : compte tous les secteurs gagnants.}}"
+						}
+					]
+				}
+			],
+			"statement": "Une roue est partagée en ${{n}}$ secteurs égaux, dont ${{g}}$ sont gagnants. On la fait tourner.\n\nQuelle est la probabilité de gagner, **en pourcentage** ?\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|10|20|25"
+				},
+				{
+					"name": "g",
+					"expression": "1..n"
+				}
+			],
+			"conditions": ["g<n"],
+			"correction": {
+				"steps": [
+					"**Issues équiprobables.** Quand toutes les issues ont la même chance de sortir : $P = \\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}$.",
+					"$P = \\dfrac{{{g}}}{{{n}}} = {{eval:g/n;d}}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:100*g/n;d}}~\\%}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0,35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "7 sur 20 : 0,35",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "Erreur : 35 (pourcentage)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "Erreur : 0,7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "3 sur 5 : 60 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 0,6 (la fréquence)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "Erreur : 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité en pourcentage : on la demande sous forme de nombre décimal."
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "Erreur prévue : le pourcentage",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de billes rouges : la probabilité est ce nombre divisé par le nombre total de billes."
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "Erreur prévue : l'effectif",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 100 : on divise le nombre de billes rouges par le nombre total de billes."
+			},
+			"variables": {
+				"n": "20",
+				"r": "7"
+			},
+			"description": "Erreur prévue : l'effectif divisé par 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité en nombre décimal : multiplie-la par 100 pour l'avoir en pourcentage."
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "Erreur prévue : la fréquence décimale",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de secteurs gagnants : divise-le par le nombre total de secteurs, puis multiplie par 100."
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "Erreur prévue : le nombre de secteurs gagnants",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de perdre : on demande celle de gagner."
+			},
+			"variables": {
+				"g": "3",
+				"n": "5"
+			},
+			"description": "Erreur prévue : perdre en pourcentage",
+			"variationIndex": 1
+		}
+	]
+}

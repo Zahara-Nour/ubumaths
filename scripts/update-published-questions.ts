@@ -54,7 +54,7 @@
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
- *          calcul-litteral-erreurs-5, statistiques-erreurs-4
+ *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1529,6 +1529,22 @@ const FRACTIONS_ERREURS_5: readonly string[] = [
 	'79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd' // 5 « Additionner ou soustraire » (simplifier d'abord)
 ];
 
+/** Chantier `series-5e-statistiques` : erreurs prévues ajoutées aux 11 modèles publiés de 5e repris dans les
+ *  séries du chapitre de statistiques et probabilités (5e) ; rien d'autre ne change */
+const STATISTIQUES_ERREURS_5: readonly string[] = [
+	'06c07f43-dff7-40ba-ae44-2c414e76c8c9', // 5 « Lire un graphique »
+	'0d7dca16-40f1-4718-8e94-af13433dcf4f', // 5 « Expérience aléatoire, issue, évènement »
+	'21ebfb57-d44b-4be7-878e-d159fefda924', // 5 « Calculer une fréquence »
+	'273050b8-866b-45e4-8e78-25d39f585588', // 5 « Compter des effectifs »
+	'446c1b41-3c6c-4371-a955-817094e16e38', // 5 « Interpréter un tableau »
+	'593cb70b-4e39-4a9a-a971-35cc010f5f14', // 5 « Lire un diagramme circulaire »
+	'5d0dc0e5-2de4-4528-abd3-a6627f076af1', // 5 « Probabilité : issues équiprobables »
+	'c5aa0dd9-10e2-4d9d-93b7-1479c4308be6', // 5 « Lire un tableau »
+	'd85ade81-efb4-40ec-92f3-4d55f96fb9d1', // 5 « Ranger des données dans un tableau »
+	'eeba38c7-b5f2-47d5-a3ff-8d6f4bc19221', // 5 « Lire un diagramme en barres »
+	'f4f0d076-e95e-4662-b0a4-d04b0b5416c9' // 5 « Probabilité en décimal ou en pourcentage »
+];
+
 const PROPORTIONNALITE_ERREURS_5: readonly string[] = [
 	'950cfa36-7eb8-44ba-9912-21c5e42d3bd9', // 5 « Calculer 1 % d'une quantité »
 	'ade95ae4-5374-4bb3-b31b-02b61e3c1ccc', // 5 « Exprimer une proportion en pourcentage »
@@ -1908,6 +1924,10 @@ const LOTS: Record<string, Lot> = {
 	'fractions-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_5
+	},
+	'statistiques-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-statistiques-erreurs',
+		cibles: STATISTIQUES_ERREURS_5
 	},
 	'proportionnalite-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-proportionnalite-erreurs',

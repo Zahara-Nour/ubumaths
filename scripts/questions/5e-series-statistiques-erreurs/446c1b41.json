@@ -1,0 +1,331 @@
+{
+	"id": "446c1b41-3c6c-4371-a955-817094e16e38",
+	"title": "Interpréter un tableau",
+	"description": "Exploiter un tableau d'effectifs : la valeur la plus fréquente, combien au-delà d'une valeur, l'effectif total",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"statement": "Voici l'âge des élèves inscrits au club d'échecs.\n\n| Âge (ans) | 11 | 12 | 13 | 14 |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{a}}$ | ${{b}}$ | ${{c}}$ | ${{d}}$ |\n\nQuel âge est le plus fréquent ?\n\n```choix\nmelanger: non\n- $11$ ans\n- $12$ ans\n- $13$ ans\n- $14$ ans\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:a>b && a>c && a>d|0|{{if:b>a && b>c && b>d|1|{{if:c>a && c>b && c>d|2|3}}}}}}"
+				}
+			],
+			"conditions": [
+				"(a-b)*(a-b) > 0",
+				"(a-c)*(a-c) > 0",
+				"(a-d)*(a-d) > 0",
+				"(b-c)*(b-c) > 0",
+				"(b-d)*(b-d) > 0",
+				"(c-d)*(c-d) > 0"
+			],
+			"correction": {
+				"steps": [
+					"L'âge le plus fréquent est celui qui a le plus grand **effectif**.",
+					"Le plus grand effectif est ${{if:r==0|{{a}}|{{if:r==1|{{b}}|{{if:r==2|{{c}}|{{d}}}}}}}}$ : l'âge le plus fréquent est $\\textcolor{{{color:primary.0}}}{{{eval:11+r}}}$ ans."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c+d}}",
+					"expectedErrors": [
+						{
+							"label": "12 ans compté",
+							"answer": "{{eval:b+c+d}}",
+							"message": "Tu as compté les élèves de 12 ans : « plus de 12 ans », ce sont ceux de 13 et de 14 ans."
+						},
+						{
+							"label": "13 ans seul",
+							"answer": "{{c}}",
+							"message": "Tu n'as compté que les élèves de 13 ans : ceux de 14 ans ont aussi plus de 12 ans."
+						},
+						{
+							"label": "Moins de 12 ans",
+							"answer": "{{if:(a-(c+d))*(a-(b+c+d))*(a-c)!=0|{{a}}|{{eval:a+b+c+d}}}}",
+							"message": "{{if:(a-(c+d))*(a-(b+c+d))*(a-c)!=0|Tu as compté les élèves de moins de 12 ans : on demande ceux qui ont plus de 12 ans.|Tu as compté tous les élèves : on demande seulement ceux qui ont plus de 12 ans.}}"
+						}
+					]
+				}
+			],
+			"statement": "Voici l'âge des élèves inscrits au club d'échecs.\n\n| Âge (ans) | 11 | 12 | 13 | 14 |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{a}}$ | ${{b}}$ | ${{c}}$ | ${{d}}$ |\n\nCombien d'élèves ont **plus de** $12$ ans ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus de $12$ ans : $13$ ans et $14$ ans ($12$ ans ne compte pas).",
+					"${{c}} + {{d}} = \\textcolor{{{color:primary.0}}}{{{eval:c+d}}}$ élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b+c+d}}",
+					"expectedErrors": [
+						{
+							"label": "Les âges additionnés",
+							"answer": "{{if:(50-(a+b+c+d))!=0|50|{{if:(b+c+d-(a+b+c))!=0|{{eval:b+c+d}}|{{if:(a+c+d-(a+b+c))!=0|{{eval:a+c+d}}|{{eval:a+b+d}}}}}}}}",
+							"message": "{{if:(50-(a+b+c+d))!=0|Tu as additionné les âges : on additionne les effectifs, les nombres d'élèves.|Tu as oublié une colonne : additionne les effectifs des quatre âges.}}"
+						},
+						{
+							"label": "Le nombre de colonnes",
+							"answer": "4",
+							"message": "C'est le nombre de colonnes : on additionne les effectifs de toutes les colonnes."
+						},
+						{
+							"label": "Trois colonnes",
+							"answer": "{{eval:a+b+c}}",
+							"message": "Tu as oublié une colonne : additionne les effectifs des quatre âges."
+						}
+					]
+				}
+			],
+			"statement": "Voici l'âge des élèves inscrits au club d'échecs.\n\n| Âge (ans) | 11 | 12 | 13 | 14 |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{a}}$ | ${{b}}$ | ${{c}}$ | ${{d}}$ |\n\nCombien d'élèves sont inscrits au club ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'**effectif total** est la somme de tous les effectifs.",
+					"${{a}} + {{b}} + {{c}} + {{d}} = \\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d}}}$ élèves."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4",
+				"r": "1"
+			},
+			"description": "12 ans le plus fréquent",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4",
+				"r": "1"
+			},
+			"description": "Erreur : 11 ans (première colonne)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Plus de 12 : 13",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur : 12 ans compris",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Total : 30",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur : une colonne oubliée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les élèves de 12 ans : « plus de 12 ans », ce sont ceux de 13 et de 14 ans."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : 12 ans compté",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les élèves de 13 ans : ceux de 14 ans ont aussi plus de 12 ans."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : 13 ans seul",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les élèves de moins de 12 ans : on demande ceux qui ont plus de 12 ans."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : moins de 12 ans",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les âges : on additionne les effectifs, les nombres d'élèves."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : les âges additionnés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de colonnes : on additionne les effectifs de toutes les colonnes."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : le nombre de colonnes",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une colonne : additionne les effectifs des quatre âges."
+			},
+			"variables": {
+				"a": "6",
+				"b": "11",
+				"c": "9",
+				"d": "4"
+			},
+			"description": "Erreur prévue : trois colonnes",
+			"variationIndex": 2
+		}
+	]
+}
