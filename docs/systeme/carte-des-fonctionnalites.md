@@ -1,5 +1,5 @@
 ---
-rubrique: site-public
+rubrique: pour-commencer
 couvre:
   - src/lib/seo/sitemap-pages.ts
   - 'src/routes/(public)/+page.svelte'
