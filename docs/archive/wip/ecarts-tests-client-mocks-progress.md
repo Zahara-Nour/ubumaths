@@ -1,16 +1,15 @@
 ---
 title: Lot d'écarts tests-client-mocks
 date: 2026-12-21
-status: en cours
+status: fini
 ---
 
 # Lot `tests-client-mocks`
 
 ## Reprendre ici
 
-- **État** : L207 corrigé sur la branche (test seul), PR à ouvrir puis merger.
-- **Prochaine action** : après merge, barrer L207 au registre, `fait (#PR, date)` dans
-  `ecarts-lots.md`, archiver ce journal.
+- **État** : lot fini, PR #4407 mergée le 2026-12-21 ; L207 clos au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : la cause n'était pas le mock de `$app/navigation` (25 fichiers) mais la
   fabrique `importOriginal` du catalogue dans `catalogue-apercus` (voir ci-dessous).
