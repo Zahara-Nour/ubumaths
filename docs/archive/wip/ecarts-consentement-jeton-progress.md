@@ -2,11 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4411) en prod (v0.166.0). PR 2a (#4421, code seul : demande créée par le client service, `send-email` refuse après l'accord) **mergée**, pas encore en prod. PR 2b (migration destructive `20261221204718_consentement_jeton_retrait_clair` : colonne `consent_token`, trigger, garde T53) **ouverte, à ne pas merger** avant le `deploy:prod` de la 2a.
-- **Prochaine action** : après le `deploy:prod` de la 2a (demandé par David) : CI de la 2b verte → merger → `db:migrate` aussitôt (vérifier d'abord qu'aucune autre migration n'attend en prod) → barrer T52, T53.
-- **En attente de David** : `deploy:prod` de la PR 2a (go pour la PR 2 donné le 2026-12-21).
-- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente ; la 2b mergée avant le deploy casserait la création des demandes en prod (la v0.166.0 crée par le client du prof). T54, T55 au registre (relevés par l'audit, hors lot).
-- **Worktree** : `../ubumaths-wt-ecarts-consentement-jeton`, branche `fix/ecarts-consentement-jeton-2b` (l'ancienne branche locale `fix/ecarts-consentement-jeton-2`, jamais poussée, a servi de brouillon à 2a + 2b).
+- **État** : lot fini. PR 1 (#4411), 2a (#4421), 2b (#4423) en prod (v0.167.0) ; migration destructive `20261221204718` poussée le 2026-12-21 après le `deploy:prod` ; prod = dépôt. T52, T53 barrés.
+- **Prochaine action** : aucune. Suites hors lot au registre : T54, T55.
 
 ## Écarts
 
@@ -34,3 +31,4 @@ Question d'accès : personne ne gagne de lecture ; le prof et l'admin **perdent*
 - 2026-12-21 : revues. `code-reviewer` : rien de bloquant ; corrigé : `compteur-envois` distingue le client du prof du client service. `security-auditor` : rien de bloquant pour la migration ; corrigé : `send-email` créait une nouvelle demande vers n'importe quelle adresse après un accord déjà donné (redirection du lien « Mot de passe oublié » de l'enfant), élargi aux élèves hors classe par le client service → 409. Registre : T54 (garde sans `parent_email` d'une demande accordée ni réouverture), T55 (prof sans UPDATE sur les demandes des élèves hors classe). Doc : T53 protège la preuve, pas l'issue. Écart accepté : l'ancienne policy INSERT exigeait une classe ; le client service non (mono-prof, comme l'admin et `createParentRequest`).
 - 2026-12-21 : découpage en 2a / 2b (règle : migration destructive non mergée avant son `db:migrate`, et ici `db:migrate` seulement après le `deploy:prod` du code). 2a : 26 fichiers d'intégration verts sur la base actuelle (918 tests).
 - 2026-12-21 : PR 2a #4421 mergée. PR 2b sur `fix/ecarts-consentement-jeton-2b` (depuis `origin/main`) : migration, `database.ts`, tests qui exigent la migration, doc de conformité ; 26 fichiers d'intégration verts avec la migration (920 tests).
+- 2026-12-21 : `deploy:prod` v0.167.0 (2a en prod) ; PR 2b #4423 mergée (CI verte) ; aucune autre migration en attente ; `db:migrate` : `20261221204718` appliquée, prod = dépôt (9609 éléments). Vérification des données en prod non faite (connecteur en lecture seule refusé) : inutile, l'empreinte est NOT NULL depuis la PR 1 et seule lue. T52, T53 barrés. Lot fini.
