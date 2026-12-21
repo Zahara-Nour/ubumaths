@@ -53,7 +53,13 @@ const DATA = {
 	]
 };
 
-function view(studentId: string | null, perStudent: boolean, type = 'assessment') {
+/** `corrections` : la copie demandée avec toutes ses corrections (`corrections=toutes`) */
+function view(
+	studentId: string | null,
+	perStudent: boolean,
+	type = 'assessment',
+	corrections = false
+) {
 	return {
 		assignment_id: ASSIGNMENT_ID,
 		worksheet_id: WORKSHEET_ID,
@@ -77,9 +83,9 @@ function view(studentId: string | null, perStudent: boolean, type = 'assessment'
 				points: 2,
 				custom_instructions: null,
 				statement: perStudent ? `Énoncé de ${studentId}` : 'Énoncé commun',
-				correction: null,
-				correction_visible: false,
-				answers: null,
+				correction: corrections ? `Corrigé de ${studentId}` : null,
+				correction_visible: corrections,
+				answers: corrections ? `Réponse de ${studentId}` : null,
 				section_id: null,
 				is_essential: false
 			}
@@ -100,7 +106,14 @@ describe('copies par élève : l’aperçu avant d’imprimer', () => {
 			vi.fn(async (input: string) => {
 				const url = new URL(String(input));
 				requested.push(url);
-				return Response.json(view(url.searchParams.get('studentId'), perStudent, type));
+				return Response.json(
+					view(
+						url.searchParams.get('studentId'),
+						perStudent,
+						type,
+						url.searchParams.get('corrections') === 'toutes'
+					)
+				);
 			})
 		);
 	}
@@ -171,6 +184,43 @@ describe('copies par élève : l’aperçu avant d’imprimer', () => {
 		await expect.poll(() => compiled.active).toBe(0);
 		expect(shown()).not.toContain('Écureuil Élise');
 		expect(compiled.maxActive).toBe(1);
+	});
+
+	// V343 (décision de David, 2026-12-21) : le corrigé dans l'ordre de chaque élève
+	it('énoncés par défaut : aucune correction imprimée', async () => {
+		stubFetch(true);
+		await render(CopiesPage, { props: { data: DATA } as never });
+		await expect.poll(shown).toContain(`Énoncé de ${FELIX}`);
+		expect(shown()).not.toContain('Corrigé de');
+		expect(shown()).not.toContain('Réponse de');
+	});
+
+	it('forme « Corrigé » : le corrigé de chaque élève, à son nom, sans énoncé', async () => {
+		stubFetch(true);
+		await render(CopiesPage, { props: { data: DATA } as never });
+		await expect.poll(shown).toContain('Fougère Félix');
+		// Les copies sont demandées avec toutes leurs corrections, même masquées à l'élève
+		for (const url of requested) expect(url.searchParams.get('corrections')).toBe('toutes');
+
+		await page.getByRole('combobox', { name: 'Forme à imprimer' }).click();
+		await page.getByRole('option', { name: 'Corrigé', exact: true }).click();
+
+		await expect.poll(shown).toContain(`Corrigé de ${FELIX}`);
+		for (const id of [ONDINE, ELISE, FELIX]) expect(shown()).toContain(`Corrigé de ${id}`);
+		expect(shown()).toContain('Abricot Ondine');
+		expect(shown()).not.toContain('Énoncé de');
+	});
+
+	it('forme « Réponses » : les réponses seules de chaque élève', async () => {
+		stubFetch(true);
+		await render(CopiesPage, { props: { data: DATA } as never });
+		await expect.poll(shown).toContain('Fougère Félix');
+
+		await page.getByRole('combobox', { name: 'Forme à imprimer' }).click();
+		await page.getByRole('option', { name: 'Réponses', exact: true }).click();
+
+		await expect.poll(shown).toContain(`Réponse de ${ONDINE}`);
+		expect(shown()).not.toContain('Corrigé de');
 	});
 
 	it('fiche d’exercices sans « Nom de l’élève » : aucun avertissement, le nom s’imprime', async () => {

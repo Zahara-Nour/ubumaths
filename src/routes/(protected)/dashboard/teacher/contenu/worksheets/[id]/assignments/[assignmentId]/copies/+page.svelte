@@ -4,8 +4,10 @@
 	Une copie par élève visé, à son nom, dans l'ordre alphabétique : le prof
 	voit le PDF (toutes les copies à la suite, ou la copie d'un élève choisi)
 	avant de l'imprimer. Chaque copie est celle que l'élève reçoit (aperçu
-	`…/preview?studentId=`), au niveau de guidage de l'affectation. Le PDF est
-	fabriqué dans le navigateur, jamais stocké.
+	`…/preview?studentId=`), au niveau de guidage de l'affectation. Le prof
+	choisit la forme, comme dans l'onglet PDF : énoncés (par défaut), réponses,
+	corrigé ou fiche + corrigé, chacune dans l'ordre et avec les valeurs de la
+	copie de l'élève (V343). Le PDF est fabriqué dans le navigateur, jamais stocké.
 -->
 
 <script lang="ts">
@@ -32,7 +34,7 @@
 		clearTrackedExternalImages,
 		getTrackedExternalImages
 	} from '#lib/ubumark/generators/typst-generator.ts';
-	import { worksheetPdfFileName } from '#lib/worksheets/pdf-file-name.ts';
+	import { worksheetPdfFileName, type WorksheetPdfKind } from '#lib/worksheets/pdf-file-name.ts';
 	import {
 		assembleStudentCopies,
 		copyRecipientName,
@@ -51,6 +53,14 @@
 
 	/** Valeur du sélecteur pour « toutes les copies » */
 	const ALL = 'all';
+
+	/** Les formes à imprimer, comme l'onglet PDF de la fiche */
+	const FORM_ITEMS: { value: WorksheetPdfKind; label: string }[] = [
+		{ value: 'worksheet', label: 'Énoncés' },
+		{ value: 'answers', label: 'Réponses' },
+		{ value: 'correction', label: 'Corrigé' },
+		{ value: 'worksheet_correction', label: 'Fiche + corrigé' }
+	];
 
 	/** Ce que la page lit de la copie rendue par l'aperçu ; le reste passe tel quel */
 	const copyViewSchema = z
@@ -78,6 +88,7 @@
 	let compiler: TypstCompiler | null = null;
 
 	let selected = $state<string>(ALL);
+	let form = $state<WorksheetPdfKind>('worksheet');
 	let svg = $state('');
 	let pdfBlob = $state.raw<Blob | null>(null);
 	let pdfUrl = $state<string | null>(null);
@@ -116,6 +127,10 @@
 			window.location.origin
 		);
 		url.searchParams.set('studentId', studentId);
+		// Toutes ses corrections, même celles que l'élève ne voit pas encore : le
+		// corrigé de sa copie s'imprime au choix de la forme. Les énoncés n'en
+		// impriment aucune.
+		url.searchParams.set('corrections', 'toutes');
 		const response = await fetch(url.toString());
 		if (!response.ok) {
 			const body: unknown = await response.json().catch(() => null);
@@ -152,11 +167,7 @@
 			}
 			compiler = loaded;
 			copies = fetched;
-
-			// Le Typst de chaque copie ; les images externes, téléchargées une fois
-			clearTrackedExternalImages();
-			sources = fetched.map(({ view, recipient }) => studentCopyTypst(view, recipient));
-			images = await fetchExternalImages(getTrackedExternalImages());
+			await buildSources();
 			if (destroyed) return;
 			await compileSelection();
 		} catch (err) {
@@ -165,6 +176,19 @@
 			phase = 'error';
 			errorMessage = err instanceof Error ? err.message : 'Impossible de préparer les copies';
 		}
+	}
+
+	/**
+	 * Le Typst de chaque copie, dans la forme choisie ; les images externes
+	 * (celles des corrections comprises), téléchargées une fois par forme
+	 */
+	async function buildSources(): Promise<void> {
+		clearTrackedExternalImages();
+		const built = copies.map(({ view, recipient }) => studentCopyTypst(view, recipient, form));
+		const fetchedImages = await fetchExternalImages(getTrackedExternalImages());
+		if (destroyed) return;
+		sources = built;
+		images = fetchedImages;
 	}
 
 	/**
@@ -228,11 +252,31 @@
 		compileSelection();
 	}
 
+	async function handleFormChange(value: string) {
+		const chosen = FORM_ITEMS.find((item) => item.value === value);
+		if (!chosen || chosen.value === form) return;
+		form = chosen.value;
+		if (copies.length === 0) return;
+		phase = 'compiling';
+		try {
+			await buildSources();
+		} catch (err) {
+			if (destroyed) return;
+			console.error('Copies par élève, forme :', err);
+			phase = 'error';
+			errorMessage = 'Les images des copies n’ont pas pu être chargées';
+			return;
+		}
+		// Une autre forme a été choisie pendant le chargement des images : elle gagne
+		if (destroyed || chosen.value !== form) return;
+		await compileSelection();
+	}
+
 	function fileName(): string {
 		const title = copies[0]?.view.title ?? 'Fiche';
 		const recipient = copies.find((copy) => copy.recipient.id === selected)?.recipient;
 		const suffix = recipient ? (copyRecipientName(recipient) ?? 'eleve') : 'copies par eleve';
-		return worksheetPdfFileName(title, 'worksheet', suffix);
+		return worksheetPdfFileName(title, form, suffix);
 	}
 
 	function download() {
@@ -271,7 +315,8 @@
 		<h1 class="text-2xl font-bold">Copies par élève</h1>
 		<p class="text-muted-foreground">
 			Une copie au nom de chaque élève de l’affectation, dans l’ordre alphabétique, chacune sur une
-			nouvelle page. Le PDF est fabriqué dans votre navigateur, il n’est pas enregistré.
+			nouvelle page. Réponses et corrigé suivent l’ordre et les valeurs de la copie de chaque élève.
+			Le PDF est fabriqué dans votre navigateur, il n’est pas enregistré.
 		</p>
 	</div>
 
@@ -316,6 +361,17 @@
 					disabled={copies.length === 0}
 					triggerAriaLabel="Copie à afficher"
 					onValueChange={handleSelectionChange}
+				/>
+			</div>
+			<div class="min-w-48 space-y-2">
+				<Label>Forme à imprimer</Label>
+				<MySelect
+					type="single"
+					value={form}
+					items={FORM_ITEMS}
+					disabled={copies.length === 0}
+					triggerAriaLabel="Forme à imprimer"
+					onValueChange={handleFormChange}
 				/>
 			</div>
 			<div class="flex flex-wrap gap-2">

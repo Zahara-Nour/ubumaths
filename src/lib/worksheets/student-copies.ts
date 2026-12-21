@@ -22,6 +22,7 @@
 import type { StudentWorksheetView } from '#lib/types/worksheets.ts';
 import { generateStudentWorksheetTypst } from './student-worksheet-typst';
 import type { TextSize } from '#lib/typst/text-size.ts';
+import type { WorksheetPdfKind } from './pdf-file-name';
 
 // ============================================================================
 // TYPES
@@ -152,7 +153,8 @@ export async function fetchStudentCopyViews(
 }
 
 /**
- * Le Typst de la copie d'un élève : exactement son PDF (énoncés seuls), avec
+ * Le Typst de la copie d'un élève : exactement son PDF (énoncés seuls, ou la
+ * forme choisie : réponses, corrigé, fiche + corrigé, V343), avec
  * son nom à la ligne « Nom » et sa classe si elle est connue — sinon la ligne
  * reste à remplir (jamais les classes de toute l'affectation). Le reste de
  * l'en-tête est décidé par le type de la fiche (`worksheetHeader`), mais le
@@ -160,12 +162,17 @@ export async function fetchStudentCopyViews(
  * sur une fiche d'exercices sans l'option « Nom de l'élève » (décision de
  * David, 2026-10-15 ; l'option ne règle que la ligne à remplir du PDF commun).
  */
-export function studentCopyTypst(view: StudentCopyView, recipient: CopyRecipient): string {
+export function studentCopyTypst(
+	view: StudentCopyView,
+	recipient: CopyRecipient,
+	form: WorksheetPdfKind = 'worksheet'
+): string {
 	return generateStudentWorksheetTypst({ ...view, show_student_name: true }, 'none', {
 		studentName: copyRecipientName(recipient) ?? undefined,
 		className: recipient.class_name,
 		textSize: recipient.text_size,
-		easyReading: recipient.easy_reading
+		easyReading: recipient.easy_reading,
+		form
 	});
 }
 
