@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : brouillons créés, publiés complétés, PR de rangement ouverte._
+_Mis à jour le 2026-12-21 : rangement et fusion appliqués en prod, relecture demandée._
 
-- **État** : 33 brouillons en prod, 17 publiés complétés ; PR de rangement (migration générée + fusion « écriture
-  simplifiée » → « réduction ») · **Prochaine action** : merge, puis `db:migrate` par David (part aussi
-  `20261221080554_polonais_duel_pack_courbes`, additive, chantier qui-est-ce : prévenir), vérifier en prod, relecture
-  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
+- **État** : 33 brouillons rangés et tagués en prod, 17 publiés complétés, « écriture simplifiée » fusionnée dans
+  « réduction » (#4385 mergée, `db:migrate` fait) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
+scripts/questions/5e-series-calcul-litteral --publier` (David), puis le fichier des séries
+  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : relecture des 33 brouillons dans
+  `/dev/modeles?noeud=5&statut=draft` (les seuls brouillons de 5e) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
   la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
-  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
+  **Worktree / branche** : aucun (le prochain : `-fichier`, pour les séries) ; journal sur `main`.
 
 ---
 
@@ -256,3 +257,6 @@ Réponse de David (2026-12-21) : « oui ».
   migrations sur l'arbre actuel : `treeOfItsTime` / `TREE_CHANGES` (`tests/helpers/database/later-migrations.ts`)
   rejoue chacune dans l'arbre de son époque ; seeds retouchés (`ARCHIVES_DEPUIS`, `RERATTACHES_DEPUIS`).
   `security-auditor` : rien de bloquant (écart L234 au registre, générateur) ; `code-reviewer` : corrigé.
+- 2026-12-21 : #4385 mergée ; `db:migrate` par David (les deux migrations seules). Vérifié en prod : source archivée
+  et vide, 3-012 sur « réduction », 2 exercices déplacés, 33 brouillons de 5e rangés et tagués, 13 modèles de
+  « réduction » portent 5-039. Relecture demandée.
