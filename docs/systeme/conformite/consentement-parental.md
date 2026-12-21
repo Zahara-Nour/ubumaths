@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - src/lib/utils/consent.ts
   - src/lib/stores/consent.svelte.ts
