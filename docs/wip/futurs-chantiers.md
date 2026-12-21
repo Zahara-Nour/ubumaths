@@ -138,6 +138,12 @@
 - **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :
   `docs/Chiphres/lore-pataphysique.md` § VII. À trancher : qui voit le grade, galons au plus, points
   de l'année d'avant. Journal : [ordre-grande-passoire](../archive/wip/ordre-grande-passoire-progress.md).
+- **Cache-cache : le pack des polyèdres** (2026-12-21, clôture de `qui-est-ce`) : dernier pack de
+  l'ordre de D6 (entiers, fractions, figures, courbes faits). Phase 0 d'abord : niveau, ce que montre
+  la carte, liste des questions. Point de départ : `src/lib/utils/guess-who/polyhedron-properties.ts`
+  sur la branche `origin/claude/guess-who-math-game-hOQCl` (à relire, pas à copier tel quel), et
+  les autres packs qu'elle propose (expressions…). Détail :
+  [qui-est-ce](../archive/wip/qui-est-ce-progress.md).
 - **Messagerie privée** (2026-11-22, « délicat avec le RGPD », pas urgent) : cassée et sans lien qui
   y mène. Question d'abord : la réparer, la réparer et l'ouvrir, ou la retirer. Écarts :
   `docs/systeme/messagerie-et-moderation.md`.

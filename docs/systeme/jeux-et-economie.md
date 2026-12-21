@@ -371,7 +371,7 @@ _Vérifié le 2026-12-19._
 
 ### Cache-cache
 
-Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Ex-« Polonais masqué » :
+Devinette par élimination, chantier clos `docs/archive/wip/qui-est-ce-progress.md`. Ex-« Polonais masqué » :
 le code, la base et l'API gardent `polonais` ; seules les pages ont changé d'adresse
 (`/games/cache-cache`, `src/lib/games/polonais-masque/paths.ts`), et les anciennes
 (`/games/polonais-masque/**`) redirigent en 301 vers les nouvelles. Partie solo contre
@@ -397,6 +397,12 @@ Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gid
   jamais d'exception ; `wrongTraps` pour le bilan), ordinateur (`computer.ts`, niveaux `galopin`
   et `czar`), enchaînement de la partie solo (`solo.ts` : l'élève est le joueur 0 et commence) et
   sauvegarde (`storage.ts`).
+- **Ajouter un pack** : sa valeur dans `PACK_IDS` (et `DUEL_PACK_IDS`, `DB_PACKS`, la contrainte
+  `polonais_duels_pack_check` par migration pour le duel), sa ligne dans `PACK_BONUS`
+  (`src/lib/games/polonais-masque/reward.ts`), sa `note` éventuelle (dite en solo et en duel), et
+  `LETTERED_PACKS` si ses cartes portent une lettre (`CardFace` et `EndReport` ont alors besoin de
+  `grid`). Le tirage veut assez de **profils** distincts pour 24 cartes (figures : 28, courbes : 30) :
+  une carte retouchée qui en fusionne deux peut faire échouer le tirage, les tests le disent.
 - `src/lib/components/game/polonais-masque/` — `PolonaisMasque.svelte` (choix de l'adversaire,
   panneau du tour, minuterie de l'ordinateur), `CardGrid.svelte` (grille, boutons bascule de la
   trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure ou courbe en SVG avec sa lettre),

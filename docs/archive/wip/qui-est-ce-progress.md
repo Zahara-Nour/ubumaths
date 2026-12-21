@@ -1,19 +1,17 @@
+---
+status: clos
+---
+
 # Chantier « Qui est-ce ? » mathématique — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, après #4382 (lot 7c mergé)._
+_Mis à jour le 2026-12-21, chantier clos et archivé (David : « clôture »)._
 
-- **État** : **Cache-cache** ; quatre packs (entiers, fractions, figures, courbes) en solo et en duel. Lot 6 (gidouilles, #4355), 7b (solo des courbes, #4380) et 7c (duel des courbes, #4382) mergés, **attendent le prochain `deploy:prod`**. Migrations en prod (vérifiées) : `20261220112436_cache_cache_gidouilles.sql` et `20261221080554_polonais_duel_pack_courbes.sql` (contrainte `polonais_duels_pack_check` avec `courbes`).
-- **Prochaine action** : demander à David s'il veut la suite dans l'ordre de D6 (les polyèdres, phase 0 à proposer) ou clore le chantier.
-- **En attente de David** : `deploy:prod` pour livrer les lots 6, 7b et 7c ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
-- **Pièges** :
-  - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
-  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) et sa `note` éventuelle (dite en solo et en duel) ;
-  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, `FIGURE_CARDS` ou `CURVE_CARDS` ; lettre = place dans la grille (`cardLetter`, `LETTERED_PACKS`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
-  - figures : 28 profils pour 24 cartes, courbes 30 : une carte retouchée peut faire tomber le tirage ;
-  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours ; confirmation d'abandon = « Oui, abandonner ».
-- **Worktree / branche** : aucun (retirés au merge de #4382).
+- **État** : clos. **Cache-cache** a quatre packs (entiers, fractions, figures, courbes), en solo et en duel, avec les gidouilles. Lots 6 (#4355), 7b (#4380) et 7c (#4382) sur `main`, **pas en prod sans `pnpm deploy:prod`** ; leurs migrations sont en prod (vérifiées). Versé dans `docs/systeme/jeux-et-economie.md` (§ Cache-cache), `base-de-donnees.md` et `realtime.md`.
+- **Non fait** : le pack des polyèdres (fin de l'ordre de D6) et les autres packs de l'ancienne branche ; noté dans `docs/wip/futurs-chantiers.md` (§ Royaume, social).
+- **Restait à David** : « Partager » sur vrai téléphone ; écart V332 (retour au duel après connexion) au registre.
+- **Worktree** : aucun.
 
 ## Ce qu'on reprend de l'ancienne branche
 
