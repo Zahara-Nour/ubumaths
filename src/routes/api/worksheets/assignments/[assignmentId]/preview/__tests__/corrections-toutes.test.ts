@@ -64,6 +64,7 @@ const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
 const WE_ID = '550e8400-e29b-41d4-a716-446655440012';
 const TEACHER = '550e8400-e29b-41d4-a716-446655440001';
+const OTHER_TEACHER = '550e8400-e29b-41d4-a716-446655440002';
 const STUDENTS = [
 	'550e8400-e29b-41d4-a716-446655440021',
 	'550e8400-e29b-41d4-a716-446655440022',
@@ -182,6 +183,24 @@ describe('Aperçu d’un élève avec toutes ses corrections (V343)', () => {
 		expect(view.exercises[0].correction_visible).toBe(false);
 		expect(view.exercises[0].correction).toBeNull();
 		expect(view.exercises[0].answers).toBeNull();
+	});
+
+	it('un autre prof que l’auteur : 403, même avec corrections=toutes', async () => {
+		const mock = supabase('guided', true);
+		const { GET } = await import('../+server');
+		const url = new URL(
+			`http://localhost/api/worksheets/assignments/${ASSIGNMENT_ID}/preview?studentId=${STUDENTS[0]}&corrections=toutes`
+		);
+		await expect(
+			GET({
+				params: { assignmentId: ASSIGNMENT_ID },
+				url,
+				locals: {
+					supabase: mock.client,
+					safeGetSession: async () => ({ user: { id: OTHER_TEACHER }, session: {} })
+				} as unknown as App.Locals
+			} as never)
+		).rejects.toMatchObject({ status: 403 });
 	});
 
 	it('valeur inconnue du paramètre : 400', async () => {

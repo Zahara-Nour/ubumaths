@@ -103,6 +103,18 @@ describe('bloc ```collection dans une colonne étroite (V339)', () => {
 		60_000
 	);
 
+	it('dans une cellule de tableau : compile sans erreur ni avertissement', async () => {
+		const bloc = generateCollectionTypst(parseCollectionContent(DEUX_COLLECTIONS.join('\n')));
+		compilateur.addSource('/main.typ', `#table(columns: (4cm, 1fr), [${bloc}], [Texte])`);
+		await compilateur.runWithWorld({ mainFilePath: '/main.typ' }, async (monde) => {
+			const { diagnostics } = await monde.compile({ diagnostics: 'full' });
+			const signales = (diagnostics ?? []).filter(
+				(d: { message: string }) => !d.message.startsWith('unknown font family')
+			);
+			expect(signales).toEqual([]);
+		});
+	}, 60_000);
+
 	it('une collection qui tient garde sa taille', async () => {
 		const m = await mesurer(['dizaines: 3', 'unités: 7']);
 		expect(m.naturelle).toBeLessThan(ETROITE_CM);

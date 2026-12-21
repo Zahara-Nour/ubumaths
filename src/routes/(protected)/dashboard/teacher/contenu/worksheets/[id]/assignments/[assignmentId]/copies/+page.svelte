@@ -89,6 +89,10 @@
 
 	let selected = $state<string>(ALL);
 	let form = $state<WorksheetPdfKind>('worksheet');
+	/** La forme dans laquelle `sources` est écrit */
+	let sourcesForm: WorksheetPdfKind = 'worksheet';
+	/** Préparation de sources en cours : seule la dernière demandée est gardée */
+	let buildToken = 0;
 	let svg = $state('');
 	let pdfBlob = $state.raw<Blob | null>(null);
 	let pdfUrl = $state<string | null>(null);
@@ -182,13 +186,18 @@
 	 * Le Typst de chaque copie, dans la forme choisie ; les images externes
 	 * (celles des corrections comprises), téléchargées une fois par forme
 	 */
-	async function buildSources(): Promise<void> {
+	async function buildSources(): Promise<boolean> {
+		const token = ++buildToken;
+		const builtForm = form;
 		clearTrackedExternalImages();
-		const built = copies.map(({ view, recipient }) => studentCopyTypst(view, recipient, form));
+		const built = copies.map(({ view, recipient }) => studentCopyTypst(view, recipient, builtForm));
 		const fetchedImages = await fetchExternalImages(getTrackedExternalImages());
-		if (destroyed) return;
+		// Une autre forme a été demandée entre-temps : elle seule écrit les sources
+		if (destroyed || token !== buildToken) return false;
 		sources = built;
 		images = fetchedImages;
+		sourcesForm = builtForm;
+		return true;
 	}
 
 	/**
@@ -205,8 +214,10 @@
 	}
 
 	async function compileCurrentSelection(): Promise<void> {
-		if (destroyed || !compiler || sources.length === 0) return;
+		// Sources d'une autre forme que celle choisie : la nouvelle forme se prépare
+		if (destroyed || !compiler || sources.length === 0 || sourcesForm !== form) return;
 		const target = selected;
+		const targetForm = form;
 		const index = copies.findIndex((copy) => copy.recipient.id === target);
 		const document =
 			target === ALL || index < 0
@@ -220,8 +231,8 @@
 				svg: true,
 				compiler
 			});
-			// Un autre choix est arrivé pendant la compilation : il est dans la file
-			if (destroyed || target !== selected) return;
+			// Un autre choix (copie ou forme) est arrivé pendant la compilation
+			if (destroyed || target !== selected || targetForm !== form) return;
 			releasePdf();
 			svg = compiled.data.svg ?? '';
 			pdfBlob = new Blob([compiled.data.pdf as BlobPart], { type: 'application/pdf' });
@@ -230,7 +241,7 @@
 			phase = 'ready';
 			if (compiled.fallbackError) toaster.warning(fallbackWarning(compiled.fallbackError));
 		} catch (err) {
-			if (destroyed || target !== selected) return;
+			if (destroyed || target !== selected || targetForm !== form) return;
 			console.error('Copies par élève, compilation :', err);
 			phase = 'error';
 			errorMessage = 'Le PDF n’a pas pu être fabriqué';
@@ -257,19 +268,20 @@
 		if (!chosen || chosen.value === form) return;
 		form = chosen.value;
 		if (copies.length === 0) return;
+		// Le PDF affiché est d'une autre forme : plus rien à télécharger d'ici le nouveau
+		releasePdf();
 		phase = 'compiling';
+		let ready: boolean;
 		try {
-			await buildSources();
+			ready = await buildSources();
 		} catch (err) {
-			if (destroyed) return;
+			if (destroyed || chosen.value !== form) return;
 			console.error('Copies par élève, forme :', err);
 			phase = 'error';
 			errorMessage = 'Les images des copies n’ont pas pu être chargées';
 			return;
 		}
-		// Une autre forme a été choisie pendant le chargement des images : elle gagne
-		if (destroyed || chosen.value !== form) return;
-		await compileSelection();
+		if (ready) await compileSelection();
 	}
 
 	function fileName(): string {

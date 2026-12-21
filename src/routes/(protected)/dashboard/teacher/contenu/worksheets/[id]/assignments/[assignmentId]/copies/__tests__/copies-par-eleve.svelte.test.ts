@@ -223,6 +223,21 @@ describe('copies par élève : l’aperçu avant d’imprimer', () => {
 		expect(shown()).not.toContain('Corrigé de');
 	});
 
+	it('deux formes choisies très vite : la dernière gagne', async () => {
+		stubFetch(true);
+		await render(CopiesPage, { props: { data: DATA } as never });
+		await expect.poll(shown).toContain('Fougère Félix');
+
+		await page.getByRole('combobox', { name: 'Forme à imprimer' }).click();
+		await page.getByRole('option', { name: 'Réponses', exact: true }).click();
+		await page.getByRole('combobox', { name: 'Forme à imprimer' }).click();
+		await page.getByRole('option', { name: 'Corrigé', exact: true }).click();
+
+		await expect.poll(shown).toContain(`Corrigé de ${FELIX}`);
+		await expect.poll(() => compiled.active).toBe(0);
+		expect(shown()).not.toContain('Réponse de');
+	});
+
 	it('fiche d’exercices sans « Nom de l’élève » : aucun avertissement, le nom s’imprime', async () => {
 		stubFetch(false, 'worksheet');
 		await render(CopiesPage, { props: { data: DATA } as never });

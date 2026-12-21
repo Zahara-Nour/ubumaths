@@ -183,14 +183,15 @@ function buildTypst(spec: CollectionSpec, build: number, widthCm: number): strin
  * gardées) quand il est plus large que la place offerte : une colonne de fiche à
  * deux colonnes ne fait qu'environ 8,5 cm (V339, décision de David du
  * 2026-12-21). Un dessin qui tient garde sa taille. `layout` donne la largeur
- * de la colonne ; largeur infinie (boîte sans largeur) : rien n'est réduit.
+ * de la colonne ; largeur infinie (boîte sans largeur) ou nulle : rien n'est
+ * réduit (un dessin à l'échelle 0 disparaîtrait).
  */
 function fitToColumn(body: string): string {
 	return [
 		'#layout(size => {',
 		`  let drawing = [${body}]`,
 		'  let width = measure(drawing).width',
-		'  let ratio = if width > size.width { size.width / width } else { 1 }',
+		'  let ratio = if width > size.width and size.width > 0pt { size.width / width } else { 1 }',
 		'  align(center, block(breakable: false, scale(ratio * 100%, reflow: true, drawing)))',
 		'})'
 	].join('\n');
