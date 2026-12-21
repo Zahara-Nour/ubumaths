@@ -1,24 +1,22 @@
 ---
 title: Lot d'écarts gidouille-concurrence
 date: 2026-12-21
-status: phase 0 posée, attend David
+status: PR ouverte
 ---
 
 # Lot `gidouille-concurrence` (L216)
 
 ## Reprendre ici
 
-- **État** : L216 vérifié. La gidouille versée deux fois est **déjà corrigée** : verrou
-  consultatif dans `credit_daily_game_reward` (migration `20261219210445_comptes_mere_ubu_recreation`,
-  en prod), prouvé par `tests/integration/comptes-mere-ubu.test.ts` (12 connexions simultanées).
-  `validate_riddle_attempt` l'appelle, donc les deux chemins du registre sont couverts.
-- **Reste** : `validate_riddle_attempt` lit la tentative sans `FOR UPDATE` ; deux validations
-  simultanées de la même tentative passent toutes les deux (plus de gidouille en trop, mais la
-  seconde écrase le verdict et `gidouilles_awarded`).
-- **Prochaine action** : selon la réponse de David à la phase 0 ci-dessous.
-- **En attente de David** : phase 0 (corriger le reste ou clore L216).
-- **Pièges** : l'index UNIQUE partiel suggéré au registre n'est plus utile (le verrou suffit) ;
-  migration = question d'accès + test d'intégration rouge sans elle.
+- **État** : PR ouverte (migration `20261221111400_validation_enigme_verrou_tentative`,
+  `FOR UPDATE` sur la lecture de la tentative dans `validate_riddle_attempt`). La gidouille en
+  double était déjà fermée par le verrou consultatif de `credit_daily_game_reward`
+  (`20261219210445`, en prod).
+- **Prochaine action** : merge au vert, puis `db:migrate` depuis la branche mergée (additive ;
+  question d'accès « rien de neuf » ; test rouge sans la migration constaté le 2026-12-21 ;
+  `security-auditor` sans bloquant), puis barrer L216 au registre et clore le lot.
+- **En attente de David** : rien.
+- **Pièges** : la pile de test et le typecheck sont partagés (exit 2 = attendre).
 - **Worktree** : `../ubumaths-wt-ecarts-gidouille-concurrence`, branche `fix/ecarts-gidouille-concurrence`.
 
 ## Phase 0 (posée le 2026-12-21)
@@ -33,3 +31,16 @@ onglets) part au même moment.
   déjà existant). Migration additive : `FOR UPDATE` sur la lecture de la tentative, rien d'autre.
 - Alternative : clore L216 sans code (le dommage décrit au registre, des gidouilles en trop,
   n'existe plus).
+
+**Réponse de David (2026-12-21)** : « je te suis » : corriger le reste par le `FOR UPDATE`.
+
+## Fait
+
+- Test `tests/integration/enigme-validee-a-la-main.test.ts` (L216) : deux connexions, la
+  première tient sa validation, la seconde est attendue bloquée (`pg_stat_activity`), puis
+  doit échouer sur « Attempt not found or already validated ». Rouge sans la migration
+  (« passée »), vert avec ; garde-fou DEFINER vert, `types:cliquet` tenu.
+- Revues : `code-reviewer` et `security-auditor` sans bloquant. Appliqué : attente réelle du
+  verrou au lieu de 300 ms fixes, ordre des rollbacks. Non retenu : le second clic du prof
+  affiche l'erreur générique de la page (la tentative est bien validée) ; cas voisin, aucun
+  cas réel.

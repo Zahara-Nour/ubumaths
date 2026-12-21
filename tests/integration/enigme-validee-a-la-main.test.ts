@@ -237,18 +237,35 @@ describe('énigme validée à la main : 1 gidouille par jour au plus, au journal
 			await premiere.query('select * from validate_riddle_attempt($1, true)', [attemptId]);
 			// La seconde (« Faux ») part pendant ce temps
 			await commeLeProf(seconde);
+			const pidSeconde = (await seconde.query<{ pid: number }>('select pg_backend_pid() as pid'))
+				.rows[0].pid;
 			const resultat = seconde
 				.query('select * from validate_riddle_attempt($1, false)', [attemptId])
 				.then(
 					() => 'passée',
 					(e: unknown) => (e as { message?: string }).message ?? 'erreur'
 				);
-			await new Promise((r) => setTimeout(r, 300));
+			// Attendre que la seconde soit vraiment bloquée par la première (pas un délai fixe :
+			// partie après le commit, elle échouerait même sans verrou, faux vert)
+			const observateur = await getPostgresClient();
+			const bloquee = async () =>
+				(
+					await observateur.query<{ n: number }>(
+						`select count(*)::int as n from pg_stat_activity
+						  where pid = $1 and wait_event_type = 'Lock'`,
+						[pidSeconde]
+					)
+				).rows[0].n === 1;
+			for (let essai = 0; essai < 100 && !(await bloquee()); essai++) {
+				await new Promise((r) => setTimeout(r, 50));
+			}
+			expect(await bloquee()).toBe(true);
 			await premiere.query('commit');
 			expect(await resultat).toBe('Attempt not found or already validated');
 		} finally {
-			await seconde.query('rollback').catch(() => undefined);
+			// La première d'abord : la seconde, peut-être encore bloquée, attend son verrou
 			await premiere.query('rollback').catch(() => undefined);
+			await seconde.query('rollback').catch(() => undefined);
 			await seconde.end();
 			await premiere.end();
 		}
