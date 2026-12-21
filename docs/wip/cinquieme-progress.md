@@ -177,7 +177,7 @@ par le prof auteur du modèle (policies lues en prod) ; personne ne gagne ni ne 
 | 8   | Proportionnalité et pourcentages      | ✅ 21 séries, `5-proportionnalite.json`       | `series-5e-proportionnalite` |
 | 9   | Parallélogrammes                      | ✅ 28 séries, `5-parallelogrammes.json`       | `series-5e-parallelogrammes` |
 | 10  | Carrés et cubes                       | ✅ 14 séries, `5-puissances.json`             | `series-5e-puissances`       |
-| 11  | Calcul littéral                       | à faire                                       | `series-5e-calcul-litteral`  |
+| 11  | Calcul littéral                       | en cours (découpage proposé)                  | `series-5e-calcul-litteral`  |
 | 12  | Statistiques et probabilités          | à faire                                       | `series-5e-statistiques`     |
 | 13  | Équations                             | à faire                                       | `series-5e-equations`        |
 | 14  | Notion de fonction                    | à faire                                       | `series-5e-fonctions`        |
