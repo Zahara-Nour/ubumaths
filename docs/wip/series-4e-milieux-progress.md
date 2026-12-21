@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition proposés (page à cocher), validation attendue._
+_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page unique
-  (https://claude.ai/artifact/EBuGUUkqVkW5rgcwMZ29xf) · **Prochaine action** : à la validation, phase 0 du lot
-  (14 neufs, 3 publiés à compléter) · **En attente de David** : validation de la page et des 4 questions ci-dessous ·
+- **État** : découpage et composition validés (« oui », 2026-12-21) ; phase 0 du lot proposée (14 neufs, 3 publiés
+  à compléter) · **Prochaine action** : à la validation, worktree `series-4e-milieux`, générateurs du lot ·
+  **En attente de David** : validation de la phase 0 ·
   **Pièges** : `a95aedfd` (construction) a une alerte dans la page à cocher (solution non dessinée), à voir dans
   l'aperçu · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -66,7 +66,76 @@ questions.
    Recommandation : oui.
 4. Deux parties (Droite des milieux ; Triangle rectangle et cercle), faute de nœud commun ? Recommandation : oui.
 
+### Réponse de David (2026-12-21)
+
+« oui » : découpage et composition validés tels que proposés sur la page, recommandations comprises (**1.**
+Préparation de 5e et 6e, **2.** erreurs prévues des publiés de 4e repris, **3.** « Pour aller plus loin » Varignon,
+**4.** deux parties).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-21)
+
+14 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu en
+base : `08368588` « droite des milieux » pour 4-033 ; `892e4d01` « triangles » pour 4-036, 4-037, 4-038). Titres
+libres en prod (vérifié). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et
+prof).
+
+Formes : **Cours** = 2 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 2 vrai/faux, `intent:
+"course"` ; **Méthodes** = choix **simple** ou étapes à ranger, sans calcul, `intent: "method"`. Énoncés : phrases à
+trou, consigne commune seulement quand l'énoncé n'est qu'une formule (aucun cas ici), `$$…$$` seulement en fin de
+phrase. Figures : bloc `figure` (milieux codés, angle droit marqué), lettres tirées comme dans `bdcc75c5`. Les cases
+choix, vrai/faux et ranger n'ont pas d'erreur prévue (le piège de chaque option va dans la correction) ; chaque case
+numérique en a trois, vérifiées sur tous les tirages (aucune égale à la bonne réponse ni à une autre erreur de la
+case ; sinon gardée par un `{{if}}`).
+
+| Id  | Titre                                                        | Point | Variations                                                                                                                                   |
+| --- | ------------------------------------------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : la droite des milieux                                | 4-033 | carte : les trois théorèmes (milieux → parallèle ; milieux → moitié ; milieu + parallèle → milieu), à quoi sert chacun                       |
+| C2  | Cours : vrai ou faux sur la droite des milieux               | 4-033 | 4 : parallèle au troisième côté (vrai) ; le double (faux) ; toute droite par un milieu (faux) ; milieu + parallèle → milieu (vrai)           |
+| M1  | Méthode : quel théorème des milieux ?                        | 4-033 | 3, choix : prouver un parallélisme ; calculer MN ; ce qu'il faut savoir de plus pour prouver que N est un milieu                             |
+| M2  | Méthode : rédiger avec la droite des milieux                 | 4-033 | 2, étapes à ranger (données, propriété, conclusion) : (MN) // (BC) ; N milieu de [AC]                                                        |
+| A1  | Le triangle des milieux                                      | 4-033 | 2 : périmètre du triangle des milieux (côtés de ABC donnés) ; périmètre de ABC (celui des milieux donné)                                     |
+| P1  | Problème : la droite des milieux en situation                | 4-033 | 3 : largeur d'un étang (2d) ; écartement d'un escabeau (2c) ; traverse d'une charpente (L ÷ 2)                                               |
+| V1  | Problème : le parallélogramme des milieux                    | 4-033 | 3 : nature de IJKL (choix) ; périmètre de IJKL = AC + BD ; diagonales perpendiculaires → rectangle (choix)                                   |
+| C3  | Cours : triangle rectangle et cercle circonscrit             | 4-036 | carte : centre = milieu de l'hypoténuse, rayon = moitié, médiane = moitié ; réciproque (demi-cercle)                                         |
+| C4  | Cours : vrai ou faux sur le triangle rectangle et son cercle | 4-036 | 4 : centre au milieu de l'hypoténuse (vrai) ; au sommet de l'angle droit (faux) ; demi-cercle → rectangle (vrai) ; rayon = hypoténuse (faux) |
+| M3  | Méthode : cercle ou Pythagore pour prouver un angle droit ?  | 4-036 | 3, choix : trois longueurs → réciproque de Pythagore ; A sur le cercle de diamètre [BC] → demi-cercle ; OA = OB = OC → cercle                |
+| A3  | La médiane issue de l'angle droit                            | 4-037 | 2 : AM connaissant BC ; BC connaissant AM                                                                                                    |
+| P3  | Problème : voir un segment sous un angle droit               | 4-036 | 2 : distance au milieu de la façade (L ÷ 2) ; longueur AB vue sous un angle droit depuis C (Pythagore, triplets entiers)                     |
+| M4  | Méthode : construire un rectangle sans équerre               | 4-038 | 3 : étapes à ranger de la construction ; choix « pourquoi l'angle en B est droit » ; choix « diagonales égales de même milieu »              |
+| A4  | La corde à treize nœuds                                      | 4-038 | 2 : choix du triangle 3-4-5 ; distance entre les marques 3k et 4k (5k)                                                                       |
+
+Pièges des options : ceux de la composition (`questions/series-4e-milieux-composition.py`).
+
+**Erreurs prévues des modèles neufs** (cases numériques) :
+
+| Modèle | Case                             | Erreurs prévues                                                   |
+| ------ | -------------------------------- | ----------------------------------------------------------------- |
+| A1     | v0 périmètre des milieux         | a + b + c (recopié) ; 2(a + b + c) ; a ÷ 2 + b + c (un seul côté) |
+| A1     | v1 périmètre de ABC              | p (recopié) ; p ÷ 2 ; 4p                                          |
+| P1     | v0 largeur de l'étang (2d)       | d ; d ÷ 2 ; 4d                                                    |
+| P1     | v1 écartement de l'escabeau (2c) | c ; c ÷ 2 ; 4c                                                    |
+| P1     | v2 traverse (L ÷ 2)              | L ; 2L ; L ÷ 4                                                    |
+| V1     | v1 périmètre de IJKL (p + q)     | 2(p + q) ; (p + q) ÷ 2 ; (p + q) ÷ 4                              |
+| A3     | v0 AM (BC ÷ 2)                   | BC ; 2BC ; BC ÷ 4                                                 |
+| A3     | v1 BC (2AM)                      | AM ; AM ÷ 2 ; 4AM                                                 |
+| P3     | v0 distance au milieu (L ÷ 2)    | L ; 2L ; L ÷ 4                                                    |
+| P3     | v1 AB = √(d² + e²)               | d + e ; d² + e² (racine oubliée) ; e − d                          |
+| A4     | v1 distance (5k)                 | 7k (somme) ; 25k² (carré sans racine) ; 12k (toute la corde)      |
+
+**Erreurs prévues des publiés de 4e** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David) :
+
+| Modèle                   | Var. | Erreurs prévues                                     |
+| ------------------------ | ---- | --------------------------------------------------- |
+| `bdcc75c5` MN = BC ÷ 2   | v1   | BC (recopié) ; 2BC ; BC ÷ 4                         |
+| `bdcc75c5` BC = 2MN      | v2   | MN (recopié) ; MN ÷ 2 ; 4MN                         |
+| `bdcc75c5` AN = AC ÷ 2   | v3   | AC (recopié) ; 2AC ; AC ÷ 4                         |
+| `f7d802ae` rayon         | v1   | BC (le diamètre) ; 2BC ; BC ÷ 4                     |
+| `f7d802ae` Pythagore → r | v2   | BC (le diamètre) ; (AB + AC) ÷ 2 ; (AB² + AC²) ÷ 2  |
+| `75713f0c` AC            | v2   | √(BC² + AB²) ; BC − AB ; BC² − AB² (racine oubliée) |
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 11 en cours.
+- 2026-12-21 : composition validée (« oui ») ; phase 0 du lot proposée (14 neufs, 3 publiés à compléter).
