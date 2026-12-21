@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (catégorie Technique + format) **mergée** (#4390, 2026-12-21) et **migrée en prod** (`20261221094543` ; vérifié : 487 exercices en `classic`, 304 encore `automatisme`). **Livrée en prod** (v0.165.0, 2026-12-21, 62 chemins vérifiés). Aucun worktree ouvert.
-- **Prochaine action** : PR 1 bis dans un worktree neuf (`ubumaths-wt-annales-bac-renommage`) : renommage des lignes `automatisme` → `technique`, contrainte réduite aux quatre catégories, retrait de `LEGACY_TECHNIQUE_CATEGORY` / `categoryDbValues`, tests qui changent de sens (détail § « Découpage en PR », 1 bis). En attendant, la PR 2 (thèmes) peut s'ouvrir.
-- **En attente de David** : rien.
-- **Pièges** : tant que la PR 1 bis n'est pas passée, la base accepte `automatisme` ET `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git : depuis un worktree, chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **État** : PR 1 mergée (#4390), migrée et **livrée** (v0.165.0, 2026-12-21). **PR 1 bis en cours** (branche `refactor/annales-bac-renommage`) : migration `20261221121912` (304 lignes `automatisme` → `technique`, `updated_at` gardé, contrainte aux quatre catégories), `categoryDbValues` retiré (filtre `eq`), `LEGACY_TECHNIQUE_CATEGORY` → `fromFormerCategory`, gardé aux seules frontières (ancien export, sauvegarde, adresse).
+- **Prochaine action** : revue `code-reviewer`, rendu vu (bibliothèque filtre Technique), PR, merge, puis explication à David et `db:migrate`. Ensuite PR 2 (thèmes).
+- **En attente de David** : rien avant le `db:migrate` (modification de données en place : expliquer avant).
+- **Pièges** : la migration doit passer en prod **avant** le `deploy:prod` de ce code (sinon le filtre Technique perd 304 exercices). `categories.ts` sans import. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès.
+- **Worktree** : `ubumaths-wt-annales-bac-renommage`.
 
 ## But
 

@@ -8,7 +8,7 @@
  * page.
  *
  * Unknown values are not promoted: an unknown category becomes `technique`
- * (the former `automatisme` too, until the rows are renamed — ADR 0058), an
+ * (the former `automatisme` too — no row holds it any more, ADR 0058), an
  * unknown format becomes `classic`, and an unknown distribution mode becomes `on_demand`, the settings that
  * change nothing for the student (a fresh instance on each attempt) rather than
  * pinning a shared or per-student instance that was never asked for.

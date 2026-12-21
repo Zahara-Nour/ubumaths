@@ -2,15 +2,14 @@
  * Catégorie et format d'un exercice (ADR 0058, PR 1).
  *
  * - Quatre catégories : Technique (ex-« automatisme »), Application, Synthèse, Recherche.
- * - `automatisme` est encore en base jusqu'au renommage (après le `deploy:prod`) : à la lecture il
- *   devient `technique`, et le filtre « Technique » trouve aussi ces lignes.
+ * - `automatisme` n'est plus en base (renommé en `technique`, PR 1 bis) : il n'est plus lu que dans
+ *   les anciens fichiers (export, sauvegarde) et les anciennes adresses, qui le convertissent.
  * - Trois formats : Classique (défaut), QCM, Vrai ou faux.
  */
 import { describe, it, expect } from 'vitest';
 import {
 	EXERCISE_CATEGORIES,
 	EXERCISE_FORMATS,
-	categoryDbValues,
 	exerciseCategoryLabel,
 	exerciseFormatLabel
 } from '../types.ts';
@@ -32,36 +31,28 @@ describe('liste des catégories', () => {
 		]);
 	});
 
-	it('libellé d’une catégorie, ancienne valeur comprise', () => {
+	it('libellé d’une catégorie', () => {
 		expect(exerciseCategoryLabel('technique')).toBe('Technique');
-		expect(exerciseCategoryLabel('automatisme')).toBe('Technique');
 		expect(exerciseCategoryLabel('synthese')).toBe('Synthèse');
+	});
+
+	it('« automatisme » n’a plus de libellé : il n’est plus en base', () => {
+		expect(exerciseCategoryLabel('automatisme')).toBe('Non catégorisé');
 	});
 });
 
 describe('lecture de la catégorie en base', () => {
-	it('« automatisme » se lit « technique »', () => {
-		expect(asExerciseCategory('automatisme')).toBe('technique');
-	});
-
 	it('une valeur connue reste elle-même', () => {
 		expect(asExerciseCategory('recherche')).toBe('recherche');
 	});
 
 	it('une valeur inconnue se lit « technique »', () => {
 		expect(asExerciseCategory('tache_complexe')).toBe('technique');
+		expect(asExerciseCategory('automatisme')).toBe('technique');
 	});
 });
 
 describe('filtre par catégorie', () => {
-	it('« Technique » trouve aussi les lignes encore en « automatisme »', () => {
-		expect(categoryDbValues('technique')).toEqual(['technique', 'automatisme']);
-	});
-
-	it('les autres catégories ne cherchent qu’elles-mêmes', () => {
-		expect(categoryDbValues('application')).toEqual(['application']);
-	});
-
 	it('le paramètre d’adresse refuse « automatisme »', () => {
 		expect(listExercisesQuerySchema.safeParse({ category: 'automatisme' }).success).toBe(false);
 		expect(listExercisesQuerySchema.safeParse({ category: 'technique' }).success).toBe(true);
@@ -106,7 +97,7 @@ describe('création d’un exercice (API)', () => {
 });
 
 describe('réponse de l’API', () => {
-	it('une ligne encore en « automatisme » repart en « technique »', () => {
+	it('une valeur inconnue (ex. « automatisme ») repart en « technique »', () => {
 		const parsed = exerciseResponseSchema.safeParse({
 			id: '00000000-0000-4000-8000-000000000001',
 			category: 'automatisme',

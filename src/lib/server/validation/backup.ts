@@ -8,7 +8,7 @@
  */
 
 import { z } from 'zod';
-import { EXERCISE_FORMAT_VALUES, LEGACY_TECHNIQUE_CATEGORY } from '#lib/exercises/categories.ts';
+import { EXERCISE_FORMAT_VALUES, fromFormerCategory } from '#lib/exercises/categories.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -76,11 +76,7 @@ export const exerciseBackupRecordSchema = z.object({
 	// Volontairement souple (une vieille sauvegarde reste restaurable ; la contrainte de la base
 	// refuse ligne par ligne une valeur inconnue), mais bornée. L'ancien « automatisme » est
 	// restauré en « technique » (ADR 0058).
-	category: z
-		.string()
-		.min(1)
-		.max(50)
-		.transform((c) => (c === LEGACY_TECHNIQUE_CATEGORY ? 'technique' : c)),
+	category: z.string().min(1).max(50).transform(fromFormerCategory),
 	// Format (ADR 0058) : absent des sauvegardes antérieures à la colonne
 	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
 	tags: z.array(z.string()),

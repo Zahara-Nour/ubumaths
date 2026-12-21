@@ -323,9 +323,9 @@ export validé par Zod (`validation.ts`, `markdown-frontmatter.ts` ; le format v
 `format`, `generic_functions`, `resources` et `distribution_mode`, pas le slug ; le Markdown
 exporté, en 2.0, se relit avec son `format` ; un ancien export dit `automatisme`, importé en
 `technique`), leur **catégorie et format** (`categories.ts`, module sans import,
-[ADR 0058](../adr/0058-classement-des-exercices.md) : `exerciseCategoryLabel` affiche
-`automatisme` comme « Technique » et une valeur inconnue « Non catégorisé » ; `categoryDbValues`
-fait chercher les deux valeurs au filtre « Technique » ; lecture d'une ligne par
+[ADR 0058](../adr/0058-classement-des-exercices.md) : `exerciseCategoryLabel` affiche une
+valeur inconnue « Non catégorisé » ; `fromFormerCategory` convertit l'ancien `automatisme` des
+vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lecture d'une ligne par
 `asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un

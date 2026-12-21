@@ -107,9 +107,17 @@ describe('exercises.category et exercises.format', () => {
 		expect(error).toBeNull();
 	});
 
-	it('accepte encore « automatisme » pendant la transition', async () => {
-		const { error } = await insertByTeacher({ category: 'automatisme' });
-		expect(error).toBeNull();
+	// Après le renommage des lignes (PR 1 bis), plus aucune ancienne valeur n'entre en base
+	it.each([
+		'automatisme',
+		'adaptation',
+		'tache_complexe',
+		'situation_probleme',
+		'challenge',
+		'mission'
+	])('refuse l’ancienne catégorie « %s »', async (c) => {
+		const { error } = await insertByTeacher({ category: c });
+		expect(error?.code).toBe('23514');
 	});
 
 	it('refuse une catégorie inconnue', async () => {
