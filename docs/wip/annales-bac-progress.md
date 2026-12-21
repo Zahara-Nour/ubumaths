@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : PR 3 (sujet d'examen, #4414) **mergée** le 2026-12-21, migration `20261221170522` **pas encore en prod**. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406, #4414 (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : `db:migrate` de `20261221170522`, quand David a tranché (ci-dessous) ; vérifier ensuite en lecture seule (table `exam_papers`, 4 policies, trigger DEFINER gardé). Puis PR 4 (niveau calculé), worktree neuf.
-- **En attente de David** : `db:migrate` pousserait aussi 3 migrations d'autres sessions, en attente sur `main` : `20261221163158_consentement_jeton_empreinte` (consentement), `20261221163636_questions_4_series_milieux_rangement_tags`, `20261221170102_questions_5_series_statistiques_rangement_tags`. Les laisser à leurs sessions, ou tout pousser ?
+- **État** : PR 3 (sujet d'examen, #4414) **mergée et migrée en prod** le 2026-12-21 (`20261221170522`, poussée avec 3 migrations d'autres sessions sur décision de David : consentement, séries 4e milieux, séries 5e statistiques). Vérifié en lecture seule : `exam_papers` avec RLS et 4 policies, trigger DEFINER en `public, pg_temp`, 2 colonnes sur `exercises`, 2 triggers, anon sans INSERT, 0 sujet. Le code de #4399, #4403, #4406, #4414 n'est pas encore en prod (prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : PR 4 (niveau calculé), worktree neuf `ubumaths-wt-annales-bac-niveau` depuis `origin/main` (§ « Découpage en PR », 4). Phase 0 courte, comportements déjà validés.
+- **En attente de David** : rien.
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
 - **Worktree** : aucun (le prochain part d'`origin/main`).
 
