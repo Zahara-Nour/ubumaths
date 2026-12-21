@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4390) mergée, migrée, livrée (v0.165.0). **PR 1 bis (#4399) mergée** (2026-12-21) : migration `20261221121912` (304 `automatisme` → `technique`, `updated_at` gardé, contrainte aux quatre catégories) **pas encore jouée en prod**. Aucun worktree ouvert.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal **dès le go de David** (explication donnée : aucun accès changé, aucune donnée perdue), puis vérifier en prod (lecture seule) : 0 `automatisme`, 304 de plus en `technique`. Ensuite PR 2 (thèmes) dans un worktree neuf.
-- **En attente de David** : go pour `db:migrate` de `20261221121912`.
-- **Pièges** : la migration doit passer en prod **avant** tout `deploy:prod` (sinon le filtre Technique perd 304 exercices). `categories.ts` sans import. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès.
+- **État** : PR 1 (#4390) livrée (v0.165.0). **PR 1 bis (#4399) mergée et migrée en prod** (2026-12-21, `20261221121912`) ; vérifié en lecture seule : 304 `technique`, 168 `application`, 10 `synthese`, 5 `recherche`, 0 `automatisme` ; `updated_at` inchangés (max 2026-12-18) ; contrainte aux quatre catégories ; trigger `exercises_updated_at` réactivé. Code de #4399 pas encore en prod (au prochain `deploy:prod`, sans contrainte d'ordre désormais). Aucun worktree ouvert.
+- **Prochaine action** : PR 2 (thèmes) dans un worktree neuf (`ubumaths-wt-annales-bac-themes`) : tables liste/groupes/liens/correspondance remplies depuis `annales-bac-table-themes.md`, RLS, éditeur avec propositions (§ « Découpage en PR », 2). Revue `code-reviewer` + `security-auditor`. Question d'accès à poser à David avant le SQL.
+- **En attente de David** : rien.
+- **Pièges** : `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
 - **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
