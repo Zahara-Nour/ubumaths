@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`, poussée par `--include-all` après `20261221130634`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 585 lignes de correspondance sur 513 nœuds, 15 policies, liens sans UPDATE. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul). Aucun worktree ouvert.
-- **Prochaine action** : PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
-- **En attente de David** : rien. (À rouvrir s'il l'entend autrement : « Géométrie sans coordonnées » proposée seulement pour les nœuds de la branche Géométrie, § « PR 2 — thèmes ».)
+- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 15 policies, liens sans UPDATE. PR 2 bis (`feat/annales-bac-themes-coordonnees`, `20261221162159`) : la géométrie des complexes et des matrices propose « Géométrie avec coordonnées » (8 lignes, 585 → 593), décision de David du 2026-12-21. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : si la PR 2 bis n'est pas mergée et migrée, la finir (CI, `pr:merger`, `db:migrate` depuis `main`). Puis PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
+- **En attente de David** : rien.
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). Correspondance des thèmes = arbre actif du 2026-12-21 : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **Worktree** : `ubumaths-wt-annales-bac-coordonnees` tant que la PR 2 bis n'est pas mergée ; le suivant part d'`origin/main`.
 
 ## But
 
@@ -449,3 +449,7 @@ test d'intégration le cas « format changé par `save_exercise_with_version` »
   Autres lois proposent Loi exponentielle **et** Loi uniforme continue (précochées toutes deux).
 - Vu à l'écran (Playwright, ordi et téléphone, compte prof) : proposés précochés, enregistrement, thème signalé,
   liste complète par groupe ; 0 erreur de console.
+
+### PR 2 bis — complexes et matrices « avec coordonnées » (2026-12-21)
+
+David, après explication de la règle « sans coordonnées » (limitée à la branche Géométrie) : « je propose que les exercices de matrice et de nombres complexes liés à la géométrie proposent le thème de géométrie avec coordonnées », puis « oui » à la liste : Nombres complexes › Interprétation géométrique (et ses 5 sous-notions, « racines de l'unité » comprise) et Matrices › Transformations du plan (et « matrice d'une transformation »). Migration `20261221162159` (8 lignes, insertions seulement), aucun changement de code ni d'accès. Test d'intégration rouge sans elle (585 ≠ 593, thèmes du nœud), vert avec.
