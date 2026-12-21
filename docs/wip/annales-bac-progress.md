@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : trancher avec David Nombres complexes / Matrices / Graphes (groupes à part ? plusieurs thèmes chacun ?), puis faire valider la liste entière ; ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : groupes à part et thèmes pour Nombres complexes, Matrices, Graphes (réponse donnée le 2026-12-21, à trancher).
+- **Prochaine action** : noms des thèmes compréhensibles seuls (question posée, cf. « Groupes à part validés ») ; ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : règle « un nom de thème se comprend seul » et liste des renommages proposés.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -216,6 +216,15 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   (un seul thème ; en géométrie, + thèmes de la grille) et Matrices → Calcul et algèbre ; Chaînes de Markov
   (thème à part) → Probabilités et statistiques ; **Graphes dans un groupe à part**. Données : 0 annale (les
   expertes ne sont pas à l'écrit), 1 exercice en prod ; décision appuyée sur le programme de Tle expertes.
+- **Groupes à part validés (David, 2026-12-21)** : _Nombres complexes_ (Forme algébrique · Module, argument et
+  forme exponentielle · Équations polynomiales · Complexes et géométrie) ; _Matrices_ (Calcul matriciel ·
+  Systèmes linéaires · Suites et matrices) ; _Graphes_ (Vocabulaire et connexité · Matrice d'adjacence et
+  chemins · Chaînes de Markov, retirées de Probabilités) ; _Arithmétique_ (Divisibilité et division
+  euclidienne · Nombres premiers · Congruences · PGCD, Bézout et Gauss), retirée de Calcul et algèbre. Motif :
+  grain d'un titre de chapitre (un seul « Nombres complexes » serait aussi large que « Fonctions »). Matrice
+  d'une transformation : Transformations (grille) + Calcul matriciel. Total : 10 groupes, ~61 thèmes.
+  **Remarque de David** : certains noms ne se comprennent pas seuls (« Forme algébrique » n'évoque pas les
+  complexes) → noms à revoir.
 - **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
   1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
      degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
