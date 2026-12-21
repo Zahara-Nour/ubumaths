@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : lot écrit et vérifié, PR #4408 ouverte, brouillons à créer en prod par David._
+_Mis à jour le 2026-12-21 : PR #4408 mergée (14 brouillons rangés par migration), `db:migrate` attendu._
 
-- **État** : phase 0 validée (« oui ») ; 14 neufs (122 specs vertes) et 3 publiés complétés (18 specs) sur la
-  branche `feat/series-4e-milieux` ; simulations prod : 14 à créer, 3 à modifier ; essai local fait · **Prochaine
-  action** : ids dans les fichiers, migration de rangement (`migration-rangement.ts --nom 4_series_milieux`) dans la
-  PR #4408, merge · **En attente de David** : `create-questions --publier` et `update-published-questions --lot
-milieux-erreurs-4 --publier` depuis le worktree · **Pièges** : ne pas merger #4408 avant les ids ·
-  **Worktree / branche** : `../ubumaths-wt-series-4e-milieux`, `feat/series-4e-milieux`.
+- **État** : 14 brouillons créés en prod par David, 3 publiés complétés (vérifié) ; PR #4408 mergée (ids, migration
+  `20261221163636_questions_4_series_milieux_rangement_tags.sql`) · **Prochaine action** : après `db:migrate`,
+  vérifier le rangement en prod, puis relecture dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate`
+  (pousse aussi `20261221163158_consentement_jeton_empreinte`, chantier `ecarts-consentement-jeton`, mergée, additive,
+  qui attend la nôtre) · **Pièges** : lire `schema_migrations` avant de redemander `db:migrate` · **Worktree /
+  branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -145,3 +145,7 @@ David) :
   `expectedErrors` et specs changent), 0 souci sur tous les tirages ; simulations prod : 14 à créer, 3 à modifier ;
   essai local : 14 brouillons, 5 aperçus sans erreur de console. Écart à la phase 0 : quatre messages d'erreur disent
   les segments en mots (« la façade », « le côté opposé à C ») au lieu de `$[AB]$`, que le juge réécrit. PR #4408.
+- 2026-12-21 : David crée les 14 brouillons en prod et complète les 3 publiés (`--lot milieux-erreurs-4 --publier`,
+  vérifié : 6 cases, 10 + 20 + 12 specs). Ids et migration de rangement (test d'intégration vert) ajoutés à #4408 ;
+  conflit avec `main` dans la liste des lots de `update-published-questions.ts` (lot `statistiques-erreurs-5`, les deux
+  gardés) ; #4408 mergée. En attente en prod : notre migration et `20261221163158` (consentement, autre session).
