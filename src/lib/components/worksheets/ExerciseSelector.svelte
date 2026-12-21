@@ -56,7 +56,7 @@
 		X
 	} from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
-	import type { GradeCode } from '#lib/types/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 	import type { Exercise } from '#lib/exercises/types.ts';
 	import {
 		getExerciseContentSafe,
@@ -421,6 +421,7 @@
 							{@const selected = isSelected(exercise.id)}
 							{@const disabled = alreadyAdded || (!selected && !canSelectMore)}
 							{@const content = getExerciseContentSafe(exercise)}
+							{@const shownGrades = displayedGrades(exercise.level, exercise.grades)}
 
 							<div
 								class="flex items-start gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50 {selected &&
@@ -474,15 +475,15 @@
 											<Badge variant="outline">Parametrable</Badge>
 										{/if}
 
-										{#if exercise.grades && exercise.grades.length > 0}
-											{#each exercise.grades.slice(0, 2) as grade (grade)}
+										{#if shownGrades.length > 0}
+											{#each shownGrades.slice(0, 2) as grade (grade)}
 												<Badge variant="outline" class="text-xs">
-													{formatGradeShort(grade as GradeCode)}
+													{formatGradeShort(grade)}
 												</Badge>
 											{/each}
-											{#if exercise.grades.length > 2}
+											{#if shownGrades.length > 2}
 												<span class="text-xs text-muted-foreground">
-													+{exercise.grades.length - 2}
+													+{shownGrades.length - 2}
 												</span>
 											{/if}
 										{/if}

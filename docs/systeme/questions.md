@@ -497,7 +497,7 @@ _Vérifié le 2026-12-08._
   « Non classés » (jamais perdu). **Filtre par niveau** (`filterTemplatesByGrade`, appliqué avant le
   rangement) : menu « Niveau » (tous par défaut) et case « et niveaux inférieurs » (décochée au départ),
   qui descend l'arbre des prérequis (`getAccessibleGrades` : la 1re techno passe par la 2de, pas par la
-  1re spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
+  1re spé ; la Tle complémentaires passe par la 1re spé, les maths expertes par la Tle spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
   sont gardés dans l'adresse (`?niveau=4&inferieurs=1&notion=<id>`, sans entrée d'historique ; la
   notion désigne aussi sa branche ; notion inconnue ou absente au niveau choisi → première notion), et
   retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths/catalogue`
@@ -558,8 +558,8 @@ _Vérifié le 2026-12-08._
   « Ajouter à ma série » —, puis « Dans ma série » qui retire la question entière, répétitions et
   durée comprises). Au-dessus de la carte des deux tuiles, catalogue et Ma série (`TileCard`, phase 0 du
   2026-11-26) : une ligne fine, à gauche les niveaux du modèle (`formatGradeBadge`,
-  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct,
-  sinon « CM1 · 6e »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
+  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct
+  d'une année plus tôt, sinon « CM1 · 6e », et « Term Spé · Term Exp »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
   montré (`variationExample`, graine fixe ; l'aperçu du modèle pour sa propre variation). Dans le
   catalogue, et dans Ma série pour un élève ou un visiteur, elles ne changent jamais la série (Ma série :
   les seules variations choisies défilent). La difficulté (`level`) reste dans l'intitulé, nommée

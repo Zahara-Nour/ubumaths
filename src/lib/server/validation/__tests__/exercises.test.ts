@@ -173,6 +173,42 @@ describe('exercise validation schemas', () => {
 			const result = updateExerciseSchema.safeParse({});
 			expect(result.success).toBe(true);
 		});
+
+		it('une mise à jour qui ne parle pas des niveaux ne les vide pas', () => {
+			const result = updateExerciseSchema.safeParse({ title: 'Titre' });
+			expect(result.success && 'grades' in result.data).toBe(false);
+		});
+
+		it('une création sans niveaux les écrit vides (le défaut vit dans la création)', () => {
+			const result = createExerciseSchema.safeParse({
+				category: 'application',
+				variations: [{ label: 'guided', statement_md: 'É', solution_md: 'S' }]
+			});
+			expect(result.success && result.data.grades).toEqual([]);
+		});
+
+		it('la réponse garde le niveau calculé et « possible aussi en… »', () => {
+			const level = { basis: 'nodes', computed: ['1_SPE'], extra: ['T_EXP'], unlinkedNodeIds: [] };
+			const result = exerciseResponseSchema.safeParse({
+				id: '550e8400-e29b-41d4-a716-446655440003',
+				category: 'application',
+				is_public: false,
+				search_indexed: false,
+				created_by: '550e8400-e29b-41d4-a716-446655440001',
+				created_at: '2026-12-21T00:00:00+00:00',
+				updated_at: '2026-12-21T00:00:00+00:00',
+				extra_grades: ['T_EXP'],
+				level
+			});
+			expect(result.success && result.data).toMatchObject({ extra_grades: ['T_EXP'], level });
+		});
+
+		it('« possible aussi en… » : niveaux connus, sans doublon', () => {
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['T_EXP', '2'] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: [] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['1re'] }).success).toBe(false);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['2', '2'] }).success).toBe(false);
+		});
 	});
 
 	// ============================================================================

@@ -97,6 +97,7 @@ on:
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
       - 'src/lib/exercises/exam-papers.ts'
       - 'src/lib/exercises/categories.ts'
+      - 'src/lib/exercises/level.ts'
       - 'src/lib/exercises/markdown-frontmatter.ts'
       - 'src/lib/exercises/slug-generator.ts'
       - 'src/lib/config/personalities.ts'

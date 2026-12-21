@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-265 tables · 24 vues · 414 fonctions. Colonne suivie de `?` : peut être nulle.
+265 tables · 25 vues · 414 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (29)
 
@@ -332,7 +332,7 @@ Liens : `created_by` → `profiles` · `exercise_id` → `exercises`
 
 ### `exercises`
 
-`category` · `created_at` · `created_by` · `distribution_mode` · `exam_exercise_number?` · `exam_paper_id?` · `format` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
+`category` · `created_at` · `created_by` · `distribution_mode` · `exam_exercise_number?` · `exam_paper_id?` · `extra_grades` · `format` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
 
 Liens : `created_by` → `profiles` · `exam_paper_id` → `exam_papers` · `source_type_id` → `source_types`
 
@@ -1560,9 +1560,9 @@ Liens : `teacher_id` → `profiles`
 
 `created_at` · `device_type` · `id` · `metric` · `route` · `value`
 
-## Vues (24)
+## Vues (25)
 
-`active_student_warnings` · `admin_content_stats` · `admin_error_stats_24h` · `admin_job_failures` · `admin_job_status` · `admin_online_users` · `admin_pg_cron_jobs` · `admin_user_activity` · `deck_stats_view` · `game_scores_unified` · `minesweeper_achievements_compat` · `minesweeper_leaderboard` · `minesweeper_multiplayer_leaderboard` · `minesweeper_student_achievement_progress` · `minesweeper_student_achievements_compat` · `minesweeper_tournament_standings` · `resources` · `riddle_progress` · `riddle_stats` · `riddle_student_history` · `student_achievement_stats` · `student_coursework_view` · `student_point_state_v` · `user_conversations_view`
+`active_student_warnings` · `admin_content_stats` · `admin_error_stats_24h` · `admin_job_failures` · `admin_job_status` · `admin_online_users` · `admin_pg_cron_jobs` · `admin_user_activity` · `deck_stats_view` · `exercise_levels` · `game_scores_unified` · `minesweeper_achievements_compat` · `minesweeper_leaderboard` · `minesweeper_multiplayer_leaderboard` · `minesweeper_student_achievement_progress` · `minesweeper_student_achievements_compat` · `minesweeper_tournament_standings` · `resources` · `riddle_progress` · `riddle_stats` · `riddle_student_history` · `student_achievement_stats` · `student_coursework_view` · `student_point_state_v` · `user_conversations_view`
 
 ## Fonctions (414)
 

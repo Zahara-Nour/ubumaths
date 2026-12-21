@@ -190,6 +190,8 @@ const exerciseExportSchemaV2 = z.object({
 
 	// Additional metadata
 	grades: gradesSchema,
+	// « Possible aussi en… » (ADR 0058) : absent des exports antérieurs
+	extra_grades: z.array(gradeCodeSchema).max(18).optional(),
 	topic: z.string().trim().optional(),
 
 	// Variations system
