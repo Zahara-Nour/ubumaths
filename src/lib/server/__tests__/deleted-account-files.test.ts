@@ -5,7 +5,9 @@
  * Le SQL ne peut pas retirer un fichier du storage. La purge de conservation (C11) ne
  * fait que consigner les chemins, et la route de suppression les retire « au mieux ».
  * La tâche hebdomadaire reprend chaque suppression TERMINÉE dont `storage_removed_at`
- * est nul, retire ses fichiers, et ne date la ligne que si tout a été retiré.
+ * est nul, retire ses fichiers, et ne date la ligne que si tout a été retiré. Elle reprend
+ * aussi une suppression EN ÉCHEC, seulement quand le compte n'existe plus (écart L217,
+ * David, 2026-12-21) : tant qu'il existe, les fichiers sont encore les siens.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { removeAccountFiles, sweepDeletedAccountFiles } from '../deleted-account-files';
@@ -32,6 +34,8 @@ interface Call {
 let calls: Call[] = [];
 let pending: Result = { data: [], error: null };
 let updateResult: Result = { data: [{ id: 'a1' }], error: null };
+/** Profil lu pour savoir si le compte d'une suppression en échec existe encore. */
+let profileResult: Result = { data: [], error: null };
 let removeResults: Record<string, Result> = {};
 /** Numéro (à partir de 1) de l'appel à `remove` qui échoue, ou `null`. */
 let failingRemoveCall: number | null = null;
@@ -43,12 +47,12 @@ let failingRemoveCall: number | null = null;
 /** Faux client service : notes chaque appel, rend les résultats configurés. */
 function serviceClient() {
 	return {
-		from: vi.fn(() => {
+		from: vi.fn((table: string) => {
 			let isUpdate = false;
 			const chain: Record<string, unknown> = {};
-			for (const op of ['select', 'eq', 'is', 'not', 'order', 'limit']) {
+			for (const op of ['select', 'eq', 'in', 'is', 'not', 'order', 'limit']) {
 				chain[op] = vi.fn((...args: unknown[]) => {
-					calls.push({ op, args });
+					calls.push({ op, args: table === 'profiles' ? ['profiles', ...args] : args });
 					return chain;
 				});
 			}
@@ -58,7 +62,9 @@ function serviceClient() {
 				return chain;
 			});
 			chain.then = (onFulfilled: (v: Result) => unknown) =>
-				Promise.resolve(isUpdate ? updateResult : pending).then(onFulfilled);
+				Promise.resolve(
+					table === 'profiles' ? profileResult : isUpdate ? updateResult : pending
+				).then(onFulfilled);
 			return chain;
 		}),
 		storage: {
@@ -95,6 +101,7 @@ beforeEach(() => {
 	calls = [];
 	pending = { data: [], error: null };
 	updateResult = { data: [{ id: 'a1' }], error: null };
+	profileResult = { data: [], error: null };
 	removeResults = {};
 	failingRemoveCall = null;
 });
@@ -162,15 +169,59 @@ describe('removeAccountFiles', () => {
 });
 
 describe('sweepDeletedAccountFiles', () => {
-	it('ne reprend que les suppressions terminées dont les fichiers ne sont pas retirés', async () => {
+	it('ne reprend que les suppressions terminées ou en échec dont les fichiers ne sont pas retirés', async () => {
 		await sweepDeletedAccountFiles(serviceClient());
 
 		expect(calls).toEqual(
 			expect.arrayContaining([
-				{ op: 'eq', args: ['status', 'completed'] },
+				{ op: 'in', args: ['status', ['completed', 'failed']] },
 				{ op: 'is', args: ['storage_removed_at', null] }
 			])
 		);
+	});
+
+	describe('suppression en échec (écart L217)', () => {
+		const ECHEC = { id: 'a1', status: 'failed', user_id: 'zz-eleve', cleanup_result: FILES };
+
+		it('compte disparu (l’élève a recommencé et réussi) : fichiers retirés, ligne datée', async () => {
+			pending = { data: [ECHEC], error: null };
+
+			const result = await sweepDeletedAccountFiles(serviceClient());
+
+			expect(calls).toContainEqual({ op: 'eq', args: ['profiles', 'id', 'zz-eleve'] });
+			expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3, kept: 0 });
+			expect(opsNamed('update')).toHaveLength(1);
+		});
+
+		it('compte encore là : rien n’est retiré, la ligne attend', async () => {
+			pending = { data: [ECHEC], error: null };
+			profileResult = { data: [{ id: 'zz-eleve' }], error: null };
+
+			const result = await sweepDeletedAccountFiles(serviceClient());
+
+			expect(result).toEqual({ checked: 1, cleared: 0, failed: 0, files: 0, kept: 1 });
+			expect(opsNamed('remove')).toEqual([]);
+			expect(opsNamed('update')).toEqual([]);
+		});
+
+		it('lecture du profil en erreur : rien n’est retiré, compté en échec', async () => {
+			pending = { data: [ECHEC], error: null };
+			profileResult = { data: null, error: { message: 'panne' } };
+
+			const result = await sweepDeletedAccountFiles(serviceClient());
+
+			expect(result).toMatchObject({ cleared: 0, failed: 1, kept: 0 });
+			expect(opsNamed('remove')).toEqual([]);
+		});
+
+		it('compte inconnu (aucun identifiant) : rien n’est retiré, la ligne attend', async () => {
+			pending = { data: [{ ...ECHEC, user_id: null }], error: null };
+
+			const result = await sweepDeletedAccountFiles(serviceClient());
+
+			expect(result).toMatchObject({ cleared: 0, failed: 0, kept: 1 });
+			expect(opsNamed('remove')).toEqual([]);
+		});
 	});
 
 	it('date la ligne quand tous ses fichiers sont retirés', async () => {
@@ -178,7 +229,7 @@ describe('sweepDeletedAccountFiles', () => {
 
 		const result = await sweepDeletedAccountFiles(serviceClient());
 
-		expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3 });
+		expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3, kept: 0 });
 		const [update] = opsNamed('update');
 		expect(update.args[0]).toEqual({ storage_removed_at: expect.any(String) });
 	});
