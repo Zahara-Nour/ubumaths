@@ -26,6 +26,4 @@
   « Voici ton résumé » et « Retourne la carte pour voir la correction, puis dis si tu avais
   réussi. » Pas vu à l'écran (la série de la base locale n'est pas à l'élève fictif) : deux
   chaînes seulement. La page de démonstration `SpacedReviewDemo.svelte` garde son vouvoiement
-  (hors lot). Même fichier, ligne
-  586 : « Retournez la carte pour révéler la correction, puis dites si vous aviez réussi », même
-  vouvoiement.
+  (hors lot).
