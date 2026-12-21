@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : phase 0 du lot validée._
 
-- **État** : composition validée (oui aux quatre questions) ; phase 0 du lot proposée, rien d'écrit hors `docs/` ·
-  **Prochaine action** : worktree `../ubumaths-wt-series-5e-statistiques`, générateurs du lot · **En attente de
-  David** : « Phase 0 du lot : oui ? » · **Pièges** : titres de 6e voisins (« Problème : quel sac choisir ? ») ;
-  pourcentages et angles tirés entiers · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée (oui aux quatre questions) ; phase 0 du lot **validée** ; générateurs en cours ·
+  **Prochaine action** : générateurs du lot (agents), `question:specs`, simulation, essai local, PR · **En attente
+  de David** : rien · **Pièges** : titres de 6e voisins (« Problème : quel sac choisir ? ») ;
+  pourcentages et angles tirés entiers · **Worktree / branche** : `../ubumaths-wt-series-5e-statistiques`,
+  `feat/series-5e-statistiques`.
 
 ---
 
@@ -176,3 +177,5 @@ Les modèles empruntés à la 6e ont déjà leurs erreurs prévues sur les cases
 ### Question posée à David
 
 Phase 0 du lot : oui ? Recommandation : oui.
+
+**Réponse de David (2026-12-21)** : « oui ». Phase 0 du lot validée.
