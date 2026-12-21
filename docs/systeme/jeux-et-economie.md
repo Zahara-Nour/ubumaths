@@ -84,10 +84,15 @@ une barre ; questions « plus grande que 1 ? », « égale à un entier ? », «
 « peut-on la simplifier ? »…) ou **les figures** (triangles, quadrilatères, polygones jusqu'à 12
 côtés, dessinés et codés : petit carré sur chaque angle droit, traits sur les côtés de même
 longueur ; questions « 4 côtés ? », « un angle droit ? », « un axe de symétrie ? », « est-ce un
-losange ? »…). Une figure se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure
-K ? ») : son nom n'apparaît qu'aux corrections et en fin de partie, pour ne pas souffler les
-réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
-même valeur. Les trois packs se jouent contre l'ordinateur et contre un camarade. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
+losange ? »…) ou **les courbes** (2de : droites, carré, inverse, racine, cube et valeur absolue,
+déplacés ; tracées seules dans un quadrillage, pour x et y de −4 à 4, phrase dite une fois sous la
+grille ; questions « affine ? », « croissante ? », « décroissante puis croissante ? »,
+« s'annule-t-elle ? », « symétrique par rapport à l'axe des ordonnées ? »…). Une figure ou une
+courbe se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure K ? », « la courbe
+K ») : son nom, ou sa formule (« y = x² − 4 »), n'apparaît qu'aux corrections et en fin de partie,
+pour ne pas souffler les réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
+même valeur. Les quatre packs se jouent contre l'ordinateur ; les trois premiers aussi contre un
+camarade (les courbes pas encore, lot 7c). L'élève cherche la carte cachée de l'ordinateur en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -378,12 +383,16 @@ Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gid
 § Invariants).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
-  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 5c (un pack neuf en duel = sa valeur
-  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `PACK_WORDS` pour
-  accorder « nombre » / « figure », `cardName` « la figure K » pendant la partie, `cardReveal` avec
-  le nom en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` : catalogue et
-  questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les sommets ;
-  `figure-drawing.ts` : le dessin codé, des mêmes calculs que les réponses), questions du pack 2-99
+  et `DUEL_PACK_IDS`, les packs du duel, tous sauf les courbes (un pack neuf en duel = sa valeur
+  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `note`
+  dite sous la grille, `PACK_WORDS` pour accorder « nombre » / « figure » / « courbe »,
+  `cardLetter` (figures et courbes), `cardName` « la figure K » pendant la partie, `cardReveal`
+  avec le nom ou la formule en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` :
+  catalogue et questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les
+  sommets ; `figure-drawing.ts` : le dessin codé, des mêmes calculs que les réponses), courbes
+  (`curves.ts` : catalogue par famille et coefficients, réponses calculées exactement ;
+  `curve-drawing.ts` : tracé échantillonné depuis `evaluateCurve`, coupé aux trous, et
+  quadrillage), questions du pack 2-99
   (`questions.ts`, avec `questionFact` pour les phrases de correction et `questionKey`), tirage
   (`grid.ts`), arbitre en fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus,
   jamais d'exception ; `wrongTraps` pour le bilan), ordinateur (`computer.ts`, niveaux `galopin`
@@ -391,7 +400,7 @@ Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gid
   sauvegarde (`storage.ts`).
 - `src/lib/components/game/polonais-masque/` — `PolonaisMasque.svelte` (choix de l'adversaire,
   panneau du tour, minuterie de l'ordinateur), `CardGrid.svelte` (grille, boutons bascule de la
-  trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure en SVG avec sa lettre),
+  trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure ou courbe en SVG avec sa lettre),
   `EndReport.svelte` (bilan).
 - Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
   (cartes cachées dans la grille et distinctes, questions de la liste seulement, phase cohérente) ; une
@@ -529,8 +538,8 @@ _Vérifié le 2026-12-19._
      calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
      bonus de la semaine).
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
-     solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures
-     (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
+     solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
+     les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
      (`POST /api/games/polonais-masque/solo/win`, 5 par minute) ; seul le plafond borne la triche.
      Duel : versé par `playMove` au coup qui finit la partie, au gagnant, seulement pour une carte
      trouvée ou une devinette fausse de l'autre (ni abandon ni délai dépassé : un camarade
