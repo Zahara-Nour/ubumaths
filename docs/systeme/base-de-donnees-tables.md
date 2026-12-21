@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-260 tables · 24 vues · 413 fonctions. Colonne suivie de `?` : peut être nulle.
+264 tables · 24 vues · 413 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (29)
 
@@ -252,7 +252,7 @@ Liens : `point_id` → `curriculum_points` · `student_id` → `profiles`
 
 `created_at` · `created_by?` · `id` · `name` · `slug?`
 
-## Questions et exercices (15)
+## Questions et exercices (19)
 
 ### `exercise_assignments`
 
@@ -295,6 +295,28 @@ Liens : `created_by` → `profiles` · `exercise_id` → `exercises`
 `created_at` · `created_by?` · `description?` · `id` · `is_system` · `template_data` · `title` · `updated_at`
 
 Liens : `created_by` → `profiles`
+
+### `exercise_theme_groups`
+
+`created_at` · `id` · `key` · `name` · `position`
+
+### `exercise_theme_links`
+
+`created_at` · `exercise_id` · `theme_id`
+
+Liens : `exercise_id` → `exercises` · `theme_id` → `exercise_themes`
+
+### `exercise_theme_nodes`
+
+`node_id` · `theme_id`
+
+Liens : `node_id` → `classification_nodes` · `theme_id` → `exercise_themes`
+
+### `exercise_themes`
+
+`archived_at?` · `created_at` · `group_id` · `id` · `key` · `name` · `position`
+
+Liens : `group_id` → `exercise_theme_groups`
 
 ### `exercise_versions`
 
