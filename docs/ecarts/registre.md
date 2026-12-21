@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V349 · L233 · M80 · C71 · D62 · T51 · E119
+Derniers numéros : V349 · L233 · M80 · C71 · D62 · T51 · E120
 
 ## Écarts
 
@@ -772,3 +772,4 @@ Derniers numéros : V349 · L233 · M80 · C71 · D62 · T51 · E119
 - V348 · bug visible · palotins · Fenêtre « As-tu 15 ans ou plus ? » ouverte (élève sans âge déclaré) : le Palotin reste au-dessus du voile, non grisé, et sur une page de passage (Mes cours) sa bulle aussi, lien « Aller à la Chatterie » compris. Relevé par le lot verifs-mathoux-palotin (E115, #2544), 2026-12-20 · preuve : à la main · à faire
 - V349 · bug visible · révisions · Fin d'une séance de révision de l'élève : « Excellent travail ! Voici votre résumé. » (ReviewSession.svelte:455), au vouvoiement alors que l'appli tutoie l'élève partout ailleurs (carte du Palotin et « +2 gidouilles pour ta révision du jour » juste en dessous). Relevé par le lot verifs-mathoux-palotin (E115, #1471), 2026-12-20 · preuve : commande `! grep -q 'Voici votre résumé' src/lib/components/srs/ReviewSession.svelte` · à faire
 - L233 · bug latent · questions · Modèle publié 54107079 « Développer » (4e) v17 : les erreurs prévues « Signe du second produit » et « priorité oubliée » ont un repli {{if:w==1|…|…}} qui rend la bonne réponse quand w = 0 (inoffensif : la bonne réponse est jugée d'abord, le QCM l'écarte ; contraire à la règle « jamais une erreur qui coïncide »). Relevé par le chantier series-4e-calcul-litteral. · preuve : à la main · à faire
+- E120 · vérification à l'écran · czar · Démonstration du Czar (/dev), écran de victoire sous WebKit : le Czar tombé (CzarFigure.svelte, svg en overflow-visible) recouvre le bouton « Rejouer » et capte le clic (« svg … subtree intercepts pointer events »), le bouton ne répond pas ; Chrome, Firefox et Android cliquent. Trouvé par la nuit du 2026-12-21 (czar-demo.spec.ts, ordi-safari et iphone), reproduit aux deux essais sur les deux projets ; pas rejoué de jour (WebKit interdit dans le tri). La vraie bataille (czar.spec.ts) reste verte sous WebKit · preuve : à la main · à faire
