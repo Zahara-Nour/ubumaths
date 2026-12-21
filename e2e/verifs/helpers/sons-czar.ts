@@ -57,9 +57,12 @@ export async function playedSounds(page: Page): Promise<string[]> {
 	);
 	return played.map((p) => {
 		if (p.kind === 'osc') return 'tick';
-		const name = Object.entries(SOUND_DURATIONS).find(
-			([, seconds]) => Math.abs(seconds - p.duration) < 0.04
-		)?.[0];
+		// Le plus proche à 0,1 s près : Firefox décode la fanfare en 8,45 s et la clameur
+		// en 9,96 s (nuit du 2026-12-21), l'écart à 0,04 s près ne les reconnaissait pas
+		const name = Object.entries(SOUND_DURATIONS)
+			.map(([sound, seconds]) => ({ sound, gap: Math.abs(seconds - p.duration) }))
+			.filter(({ gap }) => gap < 0.1)
+			.sort((a, b) => a.gap - b.gap)[0]?.sound;
 		return `${name ?? `?${p.duration.toFixed(2)}`}${p.loop ? ' (boucle)' : ''}`;
 	});
 }

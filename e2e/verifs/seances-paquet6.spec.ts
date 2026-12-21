@@ -1594,7 +1594,7 @@ test('#2551 — prof, analyse de la classe, « Détail par élève » : la courb
 	await expect(heading).toBeVisible();
 	const retention = page.locator('[data-slot="card"]', { hasText: /^Rétention de / }).last();
 	await expect(retention).toBeVisible();
-	const curve = retention.getByRole('img', { name: 'Courbe rétention' });
+	const curve = retention.getByRole('img', { name: 'Courbe de la mémoire' });
 	await expect(curve).toBeVisible();
 	// Le « Détail » n'a que cette carte : ni histogramme ni autre graphique
 	const detail = page.locator('[data-slot="card"]', { has: retention }).first();
