@@ -24,6 +24,9 @@ const PIEGES = [
 	'/\\site-pirate.example',
 	'javascript:alert(1)',
 	'/a\nb',
+	'http://localhost/exercices',
+	'http://localhost//site-pirate.example',
+	'http://localhost/\\site-pirate.example',
 	'/a\tb',
 	'/' + 'a'.repeat(3000)
 ];
@@ -68,12 +71,6 @@ describe('/auth/login — retour à la page demandée (V332)', () => {
 
 	it('garde la query de la page demandée', async () => {
 		expect(await locationAfterLogin('/exercices/blockly?page=2')).toBe('/exercices/blockly?page=2');
-	});
-
-	it('adresse absolue du même site : n’en garde que le chemin', async () => {
-		expect(await locationAfterLogin('http://localhost/exercices?page=2#fin')).toBe(
-			'/exercices?page=2#fin'
-		);
 	});
 
 	it('sans page demandée : tableau de bord', async () => {

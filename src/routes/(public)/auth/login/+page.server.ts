@@ -66,20 +66,18 @@ const redirectToSchema = z
 	.regex(/^[^\u0000-\u001f\u007f]+$/);
 
 /**
- * Page où renvoyer l'utilisateur connecté : `redirectTo` s'il reste sur le site,
- * sinon le tableau de bord (absent, trop long, autre site → jamais d'erreur).
+ * Page où renvoyer l'utilisateur connecté : `redirectTo` si c'est un chemin du site,
+ * sinon le tableau de bord (absent, trop long, adresse absolue, autre site → jamais d'erreur).
  */
 function destinationAfterLogin(rawRedirectTo: unknown, origin: string): string {
 	const parsed = redirectToSchema.safeParse(rawRedirectTo);
 	if (!parsed.success) return DEFAULT_DESTINATION;
 	// La garde partagée rend `/` pour une adresse refusée : ici, on retombe sur le tableau de bord.
 	const validated = validateRedirectUrl(parsed.data, origin);
-	if (validated !== parsed.data) return DEFAULT_DESTINATION;
-	if (validated.startsWith('/')) return validated;
-	// Adresse absolue du même site : `redirect()` de SvelteKit 3 la refuse sans `external`,
-	// on n'en garde que le chemin.
-	const sameOrigin = new URL(validated);
-	return sameOrigin.pathname + sameOrigin.search + sameOrigin.hash;
+	// Chemins seulement : les liens du site n'envoient que des chemins, et le chemin tiré
+	// d'une adresse absolue « du même site » peut redevenir `//autre-site`.
+	if (validated !== parsed.data || !validated.startsWith('/')) return DEFAULT_DESTINATION;
+	return validated;
 }
 
 /**
