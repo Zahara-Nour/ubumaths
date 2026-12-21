@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "4-026"
+	},
+	"title": "Algorithme : un programme qui cherche la solution d'une équation",
+	"description": "Faire tourner un programme qui essaie x = 0, 1, 2… jusqu'à l'égalité (erreurs : valeur des membres, un tour de trop, un de moins), puis dire ce qu'il cherche",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme :\n\n```\nx prend la valeur 0\ntant que 2 × x + 9 ≠ 5 × x − 3\n    x prend la valeur x + 1\nfin tant que\ndire x\n```\n\nLe programme dit $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "17",
+							"message": "$17$ est la valeur des deux membres quand ils sont égaux : le programme dit $x$.",
+							"label": "la valeur commune des deux membres"
+						},
+						{
+							"answer": "5",
+							"message": "Tu as fait un tour de trop : la boucle s'arrête dès que les deux membres sont égaux, sans ajouter $1$ à $x$.",
+							"label": "un tour de trop"
+						},
+						{
+							"answer": "3",
+							"message": "Pour cette valeur de $x$, l'égalité est encore fausse : le programme fait un tour de plus.",
+							"label": "un tour de moins"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x = 0$ : $9 \\neq -3$ ; $x = 1$ : $11 \\neq 2$ ; $x = 2$ : $13 \\neq 7$ ; $x = 3$ : $15 \\neq 12$.",
+					"$x = 4$ : $17 = 17$, la boucle s'arrête et le programme dit $\\textcolor{{{color:primary}}}{4}$."
+				]
+			},
+			"hint": "Fais tourner le programme : calcule les deux membres pour x = 0, puis 1, puis 2…"
+		},
+		{
+			"statement": "Voici un programme :\n\n```\nx prend la valeur 0\ntant que 3 × x + 4 ≠ x + 10\n    x prend la valeur x + 1\nfin tant que\ndire x\n```\n\nCe programme cherche…\n\n```choix\n- la solution de l'équation $3x + 4 = x + 10$, en essayant $0$, $1$, $2$…\n- la valeur des deux membres de l'équation $3x + 4 = x + 10$\n- le nombre de solutions de l'équation $3x + 4 = x + 10$\n- la plus grande valeur de $3x + 4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme essaie $x = 0$, $1$, $2$… et s'arrête dès que $3x + 4 = x + 10$ : il dit alors $x$, une solution de l'équation ($3$ ici).",
+					"Il dit $x$, pas la valeur des membres ; il s'arrête à la première solution trouvée."
+				]
+			},
+			"hint": "Que vaut $x$ quand la boucle s'arrête ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la valeur commune des deux membres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$17$ est la valeur des deux membres quand ils sont égaux : le programme dit $x$."
+			}
+		},
+		{
+			"description": "Erreur : un tour de trop",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un tour de trop : la boucle s'arrête dès que les deux membres sont égaux, sans ajouter $1$ à $x$."
+			}
+		},
+		{
+			"description": "Erreur : un tour de moins",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur de $x$, l'égalité est encore fausse : le programme fait un tour de plus."
+			}
+		},
+		{
+			"description": "La solution",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la valeur des membres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le nombre de solutions",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la plus grande valeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

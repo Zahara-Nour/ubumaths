@@ -1,0 +1,102 @@
+{
+	"id": "aca32223-37cb-4d05-8d4d-5fe27bb9b921",
+	"title": "Multiplication $a \\times x=b$",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x={{eval:a*b}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}x={{eval:a*b}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:a*b}}}{{{a}}}\\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x*{{a}}={{eval:a*b}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x \\times {{a}}={{eval:a*b}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:a*b}}}{{{a}}}\\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "produit au lieu du quotient",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "bonne réponse x×a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{63}{7}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "quotient non calculé",
+			"variationIndex": 1
+		}
+	]
+}

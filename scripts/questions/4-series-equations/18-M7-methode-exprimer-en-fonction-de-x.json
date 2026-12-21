@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-071"
+	},
+	"title": "Méthode : exprimer une quantité en fonction de x",
+	"description": "Choisir sans calculer l'expression d'une quantité en fonction de x : longueur qui dépasse la largeur, âge dans x ans",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle a une largeur de $x~\\unit{cm}$. Sa longueur dépasse sa largeur de ${{n}}~\\unit{cm}$. Sa longueur, en $\\unit{cm}$, est…\n\n```choix\n- $x + {{n}}$\n- ${{n}}x$\n- $x - {{n}}$\n- ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Dépasser de ${{n}}$ », c'est avoir ${{n}}$ de plus : la longueur est $x + {{n}}$.",
+					"${{n}}x$ serait ${{n}}$ fois la largeur ; $x - {{n}}$ serait plus court que la largeur."
+				]
+			},
+			"hint": "La longueur est-elle plus grande ou plus petite que la largeur ? De combien ?"
+		},
+		{
+			"statement": "Léa a ${{n}}$ ans aujourd'hui. Dans $x$ ans, elle aura…\n\n```choix\n- ${{n}} + x$ ans\n- ${{n}}x$ ans\n- ${{n}} - x$ ans\n- $x$ ans\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $x$ ans, son âge aura augmenté de $x$ : ${{n}} + x$ ans.",
+					"${{n}} - x$ était son âge il y a $x$ ans."
+				]
+			},
+			"hint": "Son âge augmente-t-il ou diminue-t-il ? De combien ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x + n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n fois x",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x − n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n seul",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n + x",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n fois x",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n − x",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x seul",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

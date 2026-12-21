@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition validés ; phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : phase 0 validée, lot écrit, PR du lot ouverte._
 
-- **État** : découpage et composition validés (« je valide », les 5 recommandations) · **Prochaine action** : réponse
-  de David sur la phase 0 → worktree `../ubumaths-wt-series-4e-equations`, lot (22 neufs, 9 publiés à compléter) ·
-  **En attente de David** : validation de la phase 0 ci-dessous · **Pièges** : aucun · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : 22 modèles neufs et 9 publiés complétés, specs vertes, essai local fait ; PR du lot ouverte · **Prochaine
+  action** : merge de la PR, puis worktree `series-4e-equations-rangement`, brouillons créés en prod par David, migration
+  de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : programme
+  en pseudo-code trop large sur téléphone avec « répéter jusqu'à ce que … » → « tant que … ≠ … » · **Worktree /
+  branche** : `../ubumaths-wt-series-4e-equations`, `feat/series-4e-equations`.
 
 ---
 
@@ -155,8 +156,34 @@ tirage est gardée par un `{{if}}` (repli sur une autre vraie erreur) ou retiré
 `pedagogy-expert` (Sonnet) pour les 9 publiés ; contrôle par script que seuls `expectedErrors` et les specs ajoutées
 changent.
 
+## Lot écrit (2026-12-21)
+
+- Générateurs : `questions/series-4e-equations.py` → 22 modèles dans `scripts/questions/4-series-equations/` ;
+  `questions/series-4e-equations-erreurs.py` (agent `pedagogy-expert`, Sonnet) → les 9 publiés exportés de la prod
+  (`scripts/questions/4-series-equations-publies/`) complétés dans `scripts/questions/4-series-equations-erreurs/`
+  (86 specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent), lot
+  `equations-erreurs-4` dans `update-published-questions.ts`.
+- `question:specs` : 31 fichiers importables, specs vertes, aucun avertissement « aucune erreur prévue » sur les
+  variations retenues. Erreurs vérifiées sur tous les tirages (`soucis : 0`). Simulation contre la prod : 22 à créer,
+  0 homonyme ; `update-published-questions --lot equations-erreurs-4` : 9 cibles prêtes.
+- Base locale : 22 brouillons (copie) ; aperçus admin (`pnpm voir`) de T1, T2, AL1 (iPhone et SE), AL2 : feuille de
+  tableur verticale, programme, formules rendus, 0 erreur de console.
+- **Écarts à la phase 0** :
+  - AL1, AL2 : boucle écrite « tant que … ≠ … » au lieu de « répéter jusqu'à ce que … = … » : la ligne de la
+    condition sortait du cadre sur téléphone. AL2 v0 : options `≠` (piège `<` au lieu de `>`).
+  - `5e2db3d1` v1 et v4 : une quatrième erreur prévue, en tête (v1 « b non divisé », v4 l'erreur de signe, comme v3) :
+    sans elle, des tirages n'avaient aucune erreur valide (26 sur 504 en v1).
+  - Ordre des erreurs revu (les erreurs sans garde d'abord, pour que chaque repli vise une erreur placée avant) ;
+    contenus inchangés. `dcf060e6` : troisième erreur « σb − a », σ selon le signe de l'écriture.
+  - Gardes `{{if}}` (doublon inerte sur les tirages où l'erreur tomberait juste, sur une autre erreur, ou sur un décimal
+    illimité) : `53b5e68d` et `aca32223` (ab − a, a = b = 2) ; `4466d293` (a + b ; b/a quand le quotient est illimité,
+    49 tirages sur 128) ; `d80e2e02` (2a + b et a, quand b = −a ou a = b) ; `b5fb27b0` (2a + b, a + b) ; `dcf060e6`
+    (a = 2, b = 4) ; `5e2db3d1` v1, v3, v4 (quotients non entiers, très fréquents : la réponse attendue est un nombre
+    de séances ou de minutes). `6a60ed10`, `8c173562` : aucune garde.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé, 4 points relevés, 31 modèles exportés et lus (15 retenus) ; erreurs prévues
   manquantes relevées ; page unique créée, validation demandée.
 - 2026-12-21 : découpage et composition validés (« je valide », les 5 recommandations) ; phase 0 du lot proposée.
+- 2026-12-21 : phase 0 validée (« oui ») ; lot écrit (22 neufs, 9 publiés complétés), essai local, PR du lot.

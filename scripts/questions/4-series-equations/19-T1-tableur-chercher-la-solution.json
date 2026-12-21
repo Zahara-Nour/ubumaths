@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "4-026"
+	},
+	"title": "Tableur : chercher la solution d'une équation",
+	"description": "Lire une feuille de tableur (x de 0 à 8, les deux membres en colonnes) : la solution entière, puis les deux entiers qui encadrent une solution non entière (erreurs : valeur des membres, numéro de ligne, ligne décalée, bornes échangées)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche la solution de l'équation $2x + 9 = 5x - 3$ avec un tableur. En colonne B, on calcule le membre de gauche ; en colonne C, le membre de droite.\n\n|   | A | B | C |\n|---|---|---|---|\n| 1 | $x$ | $2x + 9$ | $5x - 3$ |\n| 2 | $0$ | $9$ | $-3$ |\n| 3 | $1$ | $11$ | $2$ |\n| 4 | $2$ | $13$ | $7$ |\n| 5 | $3$ | $15$ | $12$ |\n| 6 | $4$ | $17$ | $17$ |\n| 7 | $5$ | $19$ | $22$ |\n| 8 | $6$ | $21$ | $27$ |\n| 9 | $7$ | $23$ | $32$ |\n| 10 | $8$ | $25$ | $37$ |\n\nLa solution de l'équation est $x = ?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "17",
+							"message": "$17$ est la valeur des deux membres : la solution est la valeur de $x$ sur cette ligne.",
+							"label": "la valeur commune des deux membres"
+						},
+						{
+							"answer": "6",
+							"message": "$6$ est le numéro de la ligne de la feuille : lis la valeur de $x$ dans la colonne A.",
+							"label": "le numéro de la ligne"
+						},
+						{
+							"answer": "5",
+							"message": "Pour cette valeur de $x$, les deux colonnes ne sont pas égales : regarde la ligne où B et C donnent le même nombre.",
+							"label": "la valeur de x suivante"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la ligne $6$, B et C donnent tous deux $17$ : pour $x = 4$, $2 \\times 4 + 9 = 17$ et $5 \\times 4 - 3 = 17$.",
+					"La solution est $x = \\textcolor{{{color:primary}}}{4}$."
+				]
+			},
+			"hint": "Cherche la ligne où les colonnes B et C affichent le même nombre."
+		},
+		{
+			"statement": "On cherche la solution de l'équation $3x + 4 = 5x - 5$ avec un tableur. En colonne B, on calcule le membre de gauche ; en colonne C, le membre de droite.\n\n|   | A | B | C |\n|---|---|---|---|\n| 1 | $x$ | $3x + 4$ | $5x - 5$ |\n| 2 | $0$ | $4$ | $-5$ |\n| 3 | $1$ | $7$ | $0$ |\n| 4 | $2$ | $10$ | $5$ |\n| 5 | $3$ | $13$ | $10$ |\n| 6 | $4$ | $16$ | $15$ |\n| 7 | $5$ | $19$ | $20$ |\n| 8 | $6$ | $22$ | $25$ |\n| 9 | $7$ | $25$ | $30$ |\n| 10 | $8$ | $28$ | $35$ |\n\nAucune ligne ne donne deux nombres égaux. La solution est comprise entre $?$ et $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Tu as échangé les deux nombres : écris d'abord le plus petit.",
+							"label": "les bornes échangées"
+						},
+						{
+							"answer": "3",
+							"message": "Pour $x = 3$, B est encore plus grand que C, comme pour $x = 4$ : cherche les deux lignes entre lesquelles l'ordre de B et C change.",
+							"label": "l'encadrement décalé d'une ligne"
+						},
+						{
+							"answer": "16",
+							"message": "$16$ est une valeur de la colonne B : la solution est une valeur de $x$, lue dans la colonne A.",
+							"label": "une valeur de la colonne B"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"message": "Tu as échangé les deux nombres : écris le plus grand en second.",
+							"label": "les bornes échangées"
+						},
+						{
+							"answer": "6",
+							"message": "Pour $x = 6$, C est déjà plus grand que B, comme pour $x = 5$ : cherche les deux lignes entre lesquelles l'ordre de B et C change.",
+							"label": "l'encadrement décalé d'une ligne"
+						},
+						{
+							"answer": "20",
+							"message": "$20$ est une valeur de la colonne C : la solution est une valeur de $x$, lue dans la colonne A.",
+							"label": "une valeur de la colonne C"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x = 4$, B vaut $16$ et C vaut $15$ : le membre de gauche est le plus grand.",
+					"Pour $x = 5$, B vaut $19$ et C vaut $20$ : c'est le membre de droite.",
+					"Les deux membres sont égaux entre les deux : la solution est comprise entre $\\textcolor{{{color:primary}}}{4}$ et $\\textcolor{{{color:primary}}}{5}$."
+				]
+			},
+			"hint": "Compare B et C sur chaque ligne : où le plus grand des deux change-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la valeur commune des deux membres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$17$ est la valeur des deux membres : la solution est la valeur de $x$ sur cette ligne."
+			}
+		},
+		{
+			"description": "Erreur : le numéro de la ligne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6$ est le numéro de la ligne de la feuille : lis la valeur de $x$ dans la colonne A."
+			}
+		},
+		{
+			"description": "Erreur : la valeur de x suivante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur de $x$, les deux colonnes ne sont pas égales : regarde la ligne où B et C donnent le même nombre."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les bornes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : écris d'abord le plus petit."
+			}
+		},
+		{
+			"description": "Erreur : l'encadrement décalé d'une ligne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 3$, B est encore plus grand que C, comme pour $x = 4$ : cherche les deux lignes entre lesquelles l'ordre de B et C change."
+			}
+		},
+		{
+			"description": "Erreur : une valeur de la colonne B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["16", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$16$ est une valeur de la colonne B : la solution est une valeur de $x$, lue dans la colonne A."
+			}
+		},
+		{
+			"description": "Erreur : les bornes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : écris le plus grand en second."
+			}
+		},
+		{
+			"description": "Erreur : l'encadrement décalé d'une ligne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 6$, C est déjà plus grand que B, comme pour $x = 5$ : cherche les deux lignes entre lesquelles l'ordre de B et C change."
+			}
+		},
+		{
+			"description": "Erreur : une valeur de la colonne C",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$20$ est une valeur de la colonne C : la solution est une valeur de $x$, lue dans la colonne A."
+			}
+		}
+	]
+}

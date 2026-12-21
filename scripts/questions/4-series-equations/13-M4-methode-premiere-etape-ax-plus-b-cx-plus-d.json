@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-025"
+	},
+	"title": "Méthode : la première étape pour résoudre ax + b = cx + d",
+	"description": "Choisir sans calculer la première étape : regrouper les x (soustraire cx, ajouter x), développer d'abord",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour regrouper les termes en $x$ dans le membre de gauche de l'équation ${{a}}x - {{b}} = {{c}}x + {{d}}$, on…\n\n```choix\n- soustrait ${{c}}x$ aux deux membres\n- ajoute ${{c}}x$ aux deux membres\n- soustrait ${{a}}x$ au seul membre de gauche\n- soustrait ${{c}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait ${{c}}x$ aux deux membres : ${{a}}x - {{c}}x - {{b}} = {{d}}$, et il n'y a plus de $x$ à droite.",
+					"Soustraire ${{c}}$ n'enlève pas ${{c}}x$ : ${{c}}x$ est ${{c}}$ fois $x$."
+				]
+			},
+			"hint": "Quel terme en $x$ faut-il faire disparaître à droite ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation ${{k}}(x - {{b}}) = {{c}}x + {{d}}$, on commence par…\n\n```choix\n- développer ${{k}}(x - {{b}})$\n- soustraire ${{b}}$ aux deux membres\n- ajouter ${{b}}$ aux deux membres\n- soustraire ${{k}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!k"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!k"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe d'abord : ${{k}}(x - {{b}}) = {{k}}x - {{eval:k*b}}$.",
+					"Puis on regroupe les termes en $x$ dans un membre."
+				]
+			},
+			"hint": "Que faire des parenthèses ?"
+		},
+		{
+			"statement": "Pour regrouper les termes en $x$ dans le membre de droite de l'équation ${{b}} - x = {{c}}x + {{d}}$, on…\n\n```choix\n- ajoute $x$ aux deux membres\n- soustrait $x$ aux deux membres\n- ajoute $x$ au seul membre de droite\n- soustrait ${{c}}x$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "10..20"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute $x$ aux deux membres : ${{b}} = {{c}}x + x + {{d}}$, et il n'y a plus de $x$ à gauche.",
+					"Soustraire ${{c}}x$ regrouperait les $x$ à gauche, pas à droite."
+				]
+			},
+			"hint": "Quelle opération fait disparaître $-x$ à gauche ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Soustraire cx",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3",
+				"b": "2",
+				"d": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter cx",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3",
+				"b": "2",
+				"d": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3",
+				"b": "2",
+				"d": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3",
+				"b": "2",
+				"d": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "1",
+				"c": "2",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire b",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "1",
+				"c": "2",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter b",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "1",
+				"c": "2",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "1",
+				"c": "2",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Ajouter x",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire x",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire cx",
+			"variationIndex": 2,
+			"variables": {
+				"b": "12",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

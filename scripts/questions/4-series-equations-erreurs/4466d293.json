@@ -1,0 +1,225 @@
+{
+	"id": "4466d293-33fd-4a47-b707-2e56297ed527",
+	"title": "Division",
+	"grades": ["4"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$"
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(b)}}",
+					"expectedErrors": [
+						{
+							"label": "−ab",
+							"answer": "{{eval:-a*b}}",
+							"message": "Il y a une erreur de signe : quand tu multiplies, le signe du produit suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "a + b",
+							"answer": "{{if:a+b!=a*b|{{if:a+b!=-a*b|{{eval:a+b}}|{{eval:-a*b}}}}|{{eval:-a*b}}}}",
+							"message": "Tu as ajouté les deux nombres : pour supprimer la division par le nombre, on multiplie les deux membres par ce nombre."
+						},
+						{
+							"label": "b/a",
+							"answer": "{{if:mod((b)*10000,a)==0|{{if:b/a!=a+b|{{eval:b/a;d}}|{{eval:-a*b}}}}|{{eval:-a*b}}}}",
+							"message": "Tu as divisé le second membre par le nombre qui divise x : pour isoler x, il faut multiplier les deux membres par ce nombre."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{x}{{{a}}}={{b}}                & \\quad \\lrArr \\quad x={{b}} \\times {{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(b)}}",
+					"expectedErrors": [
+						{
+							"label": "−ab",
+							"answer": "{{eval:-a*b}}",
+							"message": "Il y a une erreur de signe : quand tu multiplies, le signe du produit suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "a + b",
+							"answer": "{{if:a+b!=a*b|{{if:a+b!=-a*b|{{eval:a+b}}|{{eval:-a*b}}}}|{{eval:-a*b}}}}",
+							"message": "Tu as ajouté les deux nombres : pour supprimer la division par le nombre, on multiplie les deux membres par ce nombre."
+						},
+						{
+							"label": "b/a",
+							"answer": "{{if:mod((b)*10000,a)==0|{{if:b/a!=a+b|{{eval:b/a;d}}|{{eval:-a*b}}}}|{{eval:-a*b}}}}",
+							"message": "Tu as divisé le second membre par le nombre qui divise x : pour isoler x, il faut multiplier les deux membres par ce nombre."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{x}{{{a}}}={{b}}                & \\quad \\lrArr \\quad x={{b}} \\times ({{a}}) \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-21"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-36"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "a négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu multiplies, le signe du produit suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "2",
+				"b": "-9"
+			},
+			"description": "Erreur prévue : −ab",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux nombres : pour supprimer la division par le nombre, on multiplie les deux membres par ce nombre."
+			},
+			"variables": {
+				"a": "2",
+				"b": "-9"
+			},
+			"description": "Erreur prévue : a + b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le second membre par le nombre qui divise x : pour isoler x, il faut multiplier les deux membres par ce nombre."
+			},
+			"variables": {
+				"a": "2",
+				"b": "-9"
+			},
+			"description": "Erreur prévue : b/a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu multiplies, le signe du produit suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −ab",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux nombres : pour supprimer la division par le nombre, on multiplie les deux membres par ce nombre."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : a + b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2,25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le second membre par le nombre qui divise x : pour isoler x, il faut multiplier les deux membres par ce nombre."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : b/a",
+			"variationIndex": 1
+		}
+	]
+}

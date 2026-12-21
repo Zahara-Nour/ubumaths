@@ -1,0 +1,124 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "4-026"
+	},
+	"title": "Tableur : la formule pour tester une équation",
+	"description": "Choisir la formule de tableur : un membre en fonction de la cellule de x, l'écart entre les deux membres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une feuille de calcul, la valeur de $x$ est dans la cellule A2. Pour calculer $3x + 5$ dans la cellule B2, on écrit la formule…\n\n```choix\n- `=3*A2+5`\n- `=3A2+5`\n- `=3*x+5`\n- `3*A2+5`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une formule commence par `=`, désigne $x$ par sa cellule `A2`, et écrit la multiplication avec `*`.",
+					"`=3A2+5` oublie le `*` ; `=3*x+5` : le tableur ne connaît pas $x$ ; sans `=`, le tableur affiche le texte sans calculer."
+				]
+			},
+			"hint": "Comment le tableur sait-il où est $x$ ? Par quoi commence une formule ?"
+		},
+		{
+			"statement": "Dans une feuille de calcul, B2 contient le membre de gauche d'une équation et C2 le membre de droite. Pour calculer l'écart entre les deux membres dans la cellule D2, on écrit la formule…\n\n```choix\n- `=B2-C2`\n- `=B2=C2`\n- `=B-C`\n- `=C2+B2`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart est la différence des deux membres : `=B2-C2`. Il vaut $0$ pour la solution.",
+					"`=B-C` ne désigne aucune cellule ; `=C2+B2` est une somme."
+				]
+			},
+			"hint": "Quelle opération donne l'écart entre deux nombres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "=3*A2+5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans *",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x au lieu de A2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans =",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "=B2-C2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : = au lieu de -",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans numéro de ligne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Choisir la solution d'une équation parmi quatre nombres",
+	"description": "Choisir parmi quatre nombres la solution de ax + b = c, puis de ax + b = cx + d (pièges : l'opposé, le nombre suivant, la valeur de ax)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un seul de ces nombres est solution de cette équation :\n\n$${{a}}x + {{b}} = {{eval:a*s+b}}$$\n\nLe nombre solution est…\n\n```choix\n- ${{s}}$\n- $-{{s}}$\n- ${{eval:s+1}}$\n- ${{eval:a*s}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par chaque nombre et on calcule le membre de gauche : ${{a}} \\times {{s}} + {{b}} = {{eval:a*s+b}}$, qui est bien le membre de droite.",
+					"${{eval:a*s}}$ est la valeur de ${{a}}x$, pas celle de $x$ ; avec $-{{s}}$ ou ${{eval:s+1}}$, le membre de gauche ne vaut pas ${{eval:a*s+b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre dans le membre de gauche."
+		},
+		{
+			"statement": "Un seul de ces nombres est solution de cette équation :\n\n$${{a}}x + {{b}} = {{c}}x + {{eval:(a-c)*s+b}}$$\n\nLe nombre solution est…\n\n```choix\n- ${{s}}$\n- $-{{s}}$\n- ${{eval:s+1}}$\n- ${{eval:(a-c)*s}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{s}}$ dans les **deux** membres : ${{a}} \\times {{s}} + {{b}} = {{eval:a*s+b}}$ et ${{c}} \\times {{s}} + {{eval:(a-c)*s+b}} = {{eval:a*s+b}}$. Les deux membres sont égaux.",
+					"${{eval:(a-c)*s}}$ est la valeur de ${{eval:a-c}}x$, pas celle de $x$ ; avec $-{{s}}$ ou ${{eval:s+1}}$, les deux membres ne sont pas égaux."
+				]
+			},
+			"hint": "Calcule les deux membres pour chaque nombre, et compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "La solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "4",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'opposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "4",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le nombre suivant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "4",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la valeur de ax",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"s": "4",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "3",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "3",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le nombre suivant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "3",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la valeur de (a − c)x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "2",
+				"s": "3",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
