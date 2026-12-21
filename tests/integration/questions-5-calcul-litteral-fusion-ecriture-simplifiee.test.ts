@@ -396,6 +396,44 @@ describe('series-5e-calcul-litteral : les branches d’échec de la fusion', () 
 		});
 	});
 
+	/** La migration échoue sur sa garde, et rien n'est écrit : tout reste sous la source. */
+	async function echoueSansRienEcrire(motif: RegExp): Promise<void> {
+		await pg.query('savepoint s');
+		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(motif);
+		await pg.query('rollback to savepoint s');
+		const etat = await lireEtat(pg);
+		expect(LOT.map((m) => etat.noeuds.get(m.id))).toEqual(LOT.map(() => SOURCE));
+		expect(LOT.map((m) => etat.tags.get(m.id))).toEqual(LOT.map((m) => tagsAttendus(m, false)));
+		expect(EXOS.map((e) => etat.rangements.get(e))).toEqual(EXOS.map(() => rangementsSur(SOURCE)));
+		expect(etat.points.get('3-012')).toBe(SOURCE);
+		expect(etat.sourceArchivee).toBe(false);
+	}
+
+	it('un modèle repassé en brouillon fait échouer la migration, sans rien écrire', async () => {
+		await enTransaction(async () => {
+			await poserEtatProd(pg, auteur);
+			await pg.query(`update public.question_templates set status = 'draft' where id = $1`, [
+				ids[2]
+			]);
+			await echoueSansRienEcrire(
+				/modèle\(s\) changé\(s\) depuis le relevé \(statut, niveaux, nœud ou tags\) : 7 sur 8 conformes/
+			);
+		});
+	});
+
+	it('un modèle aux niveaux changés fait échouer la migration, sans rien écrire', async () => {
+		await enTransaction(async () => {
+			await poserEtatProd(pg, auteur);
+			await pg.query(
+				`update public.question_templates set grades = array['5', '4']::text[] where id = $1`,
+				[ids[0]]
+			);
+			await echoueSansRienEcrire(
+				/modèle\(s\) changé\(s\) depuis le relevé \(statut, niveaux, nœud ou tags\) : 7 sur 8 conformes/
+			);
+		});
+	});
+
 	it('un tag posé depuis le relevé fait échouer la migration', async () => {
 		await enTransaction(async () => {
 			await poserEtatProd(pg, auteur);
