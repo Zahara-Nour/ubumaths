@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 3 (sujet d'examen, #4414) **mergée et migrée en prod** le 2026-12-21 (`20261221170522`, poussée avec 3 migrations d'autres sessions sur décision de David : consentement, séries 4e milieux, séries 5e statistiques). Vérifié en lecture seule : `exam_papers` avec RLS et 4 policies, trigger DEFINER en `public, pg_temp`, 2 colonnes sur `exercises`, 2 triggers, anon sans INSERT, 0 sujet. Le code de #4399, #4403, #4406, #4414 n'est pas encore en prod (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : PR 4 (niveau calculé), worktree neuf `ubumaths-wt-annales-bac-niveau` depuis `origin/main` (§ « Découpage en PR », 4). Phase 0 courte, comportements déjà validés.
-- **En attente de David** : rien.
-- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **État** : PR 4 (niveau calculé), phase 0 posée le 2026-12-21 (§ « PR 4 — niveau calculé ») : mesure prod et 4 questions. Rien codé. PR 1 à 3 mergées ; la migration de la PR 3 est en prod, leur code pas encore (`deploy:prod` demandé par David seul).
+- **Prochaine action** : selon les réponses, tests rouges (vue du niveau, `extra_grades`, points proposés d'après les nœuds) puis migration additive.
+- **En attente de David** : Q1 à Q4 de la PR 4 (chemins entre niveaux, niveaux parallèles, portée, signalement).
+- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger. Aucun exercice n'a encore de point du programme en prod : le niveau passe partout par les nœuds.
+- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-niveau`, branche `feat/annales-bac-niveau`.
 
 ## But
 
