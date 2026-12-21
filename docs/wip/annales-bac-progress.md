@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) commencée le 2026-12-21 : phase 0 posée (§ « PR 3 — sujet d'examen »), rien codé. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : attendre les réponses de David aux questions Q1 à Q4 de la PR 3, puis tests rouges, migration `exam_papers`, éditeur de la source, texte déduit. Revue `code-reviewer` + `security-auditor`.
-- **En attente de David** : Q1 (précision : secours, groupe, dévoilé, sujet zéro), Q2 (mois dans le texte), Q3 (centre facultatif, texte libre), Q4 (question d'accès).
+- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) commencée le 2026-12-21 : phase 0 tranchée (§ « PR 3 — sujet d'examen »). v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : PR 3 : tests rouges, migration `exam_papers`, éditeur de la source, texte écrit en base (§ « Réponses de David »). Revue `code-reviewer` + `security-auditor`.
+- **En attente de David** : rien.
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `ubumaths-wt-annales-bac-sujets`, branche `feat/annales-bac-sujets`.
 
@@ -484,3 +484,15 @@ centre, jour) ne suffisent pas à distinguer tous les sujets.
   un prof choisit dans la liste). Le sujet et le numéro d'un exercice se lisent quand on lit l'exercice et
   s'écrivent par qui écrit l'exercice. Un sujet qui a des exercices ne se supprime pas. Aucune donnée
   d'élève lue en plus.
+
+### Réponses de David (2026-12-21)
+
+- Q1 à Q4 : « je valide », telles que proposées.
+- **Q4 corrigée** : l'éditeur ne s'ouvre qu'à l'auteur (compte prof, jamais admin), donc « créer un sujet » réservé
+  à l'admin ne s'afficherait jamais. David : **le prof crée aussi un sujet** depuis l'éditeur ; modifier et supprimer
+  restent à l'admin.
+- **Texte déduit écrit en base** (David suit la recommandation) : choisir un sujet fait écrire par la base « Bac 2025
+  Métropole juin J1 · exercice 2 » dans `exercises.source` ; l'admin qui corrige un sujet fait réécrire le texte de
+  ses exercices. Les lectures de `source` (page élève, PDF, bibliothèque, recherche, sauvegarde) restent telles
+  quelles. Écarté : texte calculé à chaque lecture (chaque lecture à changer, recherche par mots aveugle jusqu'à la
+  PR 5).
