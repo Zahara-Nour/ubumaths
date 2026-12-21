@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-036"
+	},
+	"title": "Méthode : cercle ou Pythagore pour prouver un angle droit ?",
+	"description": "Choisir sans calculer comment prouver un angle droit : trois longueurs (réciproque de Pythagore), point sur le cercle de diamètre [BC], OA = OB = OC",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut prouver que le triangle $ABC$ est rectangle, et on connaît les longueurs de ses trois côtés. On utilise…\n\n```choix\n- la réciproque du théorème de Pythagore\n- la propriété du triangle inscrit dans un demi-cercle\n- la droite des milieux\n- une mesure de l'angle au rapporteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec trois longueurs, on compare le carré du plus long côté et la somme des carrés des deux autres : c'est la réciproque du théorème de Pythagore.",
+					"Le demi-cercle demande de savoir que $A$ est sur un cercle ; la droite des milieux ne donne pas d'angle droit ; une mesure ne prouve rien."
+				]
+			},
+			"hint": "Avec des longueurs, quel théorème du chapitre de Pythagore prouve un angle droit ?"
+		},
+		{
+			"statement": "On veut prouver que le triangle $ABC$ est rectangle, et on sait que $A$ est sur le cercle de diamètre $[BC]$. On utilise…\n\n```choix\n- la propriété du triangle inscrit dans un demi-cercle\n- le théorème de Pythagore\n- la contraposée du théorème de Pythagore\n- la droite des milieux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un triangle inscrit dans un cercle qui a pour diamètre l'un de ses côtés est rectangle : $ABC$ est rectangle en $A$.",
+					"Le théorème de Pythagore suppose déjà le triangle rectangle ; la contraposée prouve qu'il ne l'est **pas** ; aucune longueur n'est donnée."
+				]
+			},
+			"hint": "Que dit le cours d'un point placé sur un cercle de diamètre $[BC]$ ?"
+		},
+		{
+			"statement": "$O$ est le milieu de $[BC]$ et $OA = OB$. Pour prouver que le triangle $ABC$ est rectangle, on remarque que…\n\n```choix\n- $A$ est sur le cercle de diamètre $[BC]$\n- le triangle $ABC$ est isocèle\n- le triangle $ABC$ est équilatéral\n- on ne peut rien conclure sans rapporteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$OA = OB = OC$ : les trois sommets sont sur le cercle de centre $O$ et de rayon $OB$, dont $[BC]$ est un diamètre.",
+					"Donc $ABC$ est inscrit dans un demi-cercle : il est rectangle en $A$. Les triangles isocèles $OAB$ et $OAC$ ne disent pas que $ABC$ est isocèle."
+				]
+			},
+			"hint": "$O$ est le milieu de $[BC]$ : que vaut $OC$ ? Sur quel cercle sont $A$, $B$ et $C$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réciproque de Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : demi-cercle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite des milieux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Demi-cercle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraposée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite des milieux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Cercle de diamètre [BC]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : isocèle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équilatéral",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

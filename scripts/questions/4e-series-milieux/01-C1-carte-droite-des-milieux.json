@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Cours : la droite des milieux",
+	"description": "Carte de cours : les trois théorèmes de la droite des milieux (parallèle, moitié, milieu) et ce que prouve chacun",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que disent les trois théorèmes de la droite des milieux ? À quoi sert chacun ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Triangle ABC ; M est le milieu de [AB], N est le milieu de [AC].\n---\nA = point(4, 7.5, etiquette=\"haut\")\nB = point(1, 1, etiquette=\"bas-gauche\")\nC = point(9, 1.5, etiquette=\"bas-droite\")\nM = milieu(A, B)\nN = milieu(A, C)\nstyle(M, etiquette=\"gauche\")\nstyle(N, etiquette=\"droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(M, N)\nmarque_segment(A, M)\nmarque_segment(M, B)\nmarque_segment(A, N, traits=2)\nmarque_segment(N, C, traits=2)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABC$, $M$ est le milieu de $[AB]$ et $N$ est le milieu de $[AC]$.",
+					"**1.** La droite $(MN)$ est **parallèle** à $(BC)$ : il sert à prouver que deux droites sont parallèles.",
+					"**2.** $MN = \\dfrac{BC}{2}$ : il sert à calculer une longueur (ou, dans l'autre sens, $BC = 2 \\times MN$).",
+					"**3.** Si $M$ est le milieu de $[AB]$ et si la parallèle à $(BC)$ qui passe par $M$ coupe $[AC]$ en $N$, alors $N$ est le **milieu** de $[AC]$ : il sert à prouver qu'un point est un milieu.",
+					"Pour le troisième, il faut un milieu **et** une parallèle ; un milieu seul ne suffit pas."
+				]
+			},
+			"hint": "Quelles droites et quelles longueurs la figure permet-elle de comparer ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-037"
+	},
+	"title": "La médiane issue de l'angle droit",
+	"description": "Triangle rectangle : la médiane issue de l'angle droit mesure la moitié de l'hypoténuse (AM connaissant BC, puis BC connaissant AM)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, et $M$ est le milieu de l'hypoténuse $[BC]$. On donne $BC = {{x}}~\\unit{cm}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Triangle ABC rectangle en A ; M est le milieu de l'hypoténuse [BC] ; médiane [AM]. La figure n'est pas en vraie grandeur.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(1, 7, etiquette=\"haut-gauche\")\nM = milieu(B, C)\nstyle(M, etiquette=\"haut-droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(A, M)\nangle(B, A, C, marque=\"carre\")\nmarque_segment(B, M)\nmarque_segment(M, C)\n```\n\n$AM = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Hypoténuse recopiée",
+							"answer": "{{x}}",
+							"message": "$AM$ n'est pas l'hypoténuse : c'est un **rayon** du cercle circonscrit, dont l'hypoténuse est un diamètre."
+						},
+						{
+							"label": "Double au lieu de la moitié",
+							"answer": "{{eval:2*x}}",
+							"message": "La médiane issue de $A$ est plus **courte** que l'hypoténuse : elle en mesure la moitié."
+						},
+						{
+							"label": "Moitié de la moitié",
+							"answer": "{{eval:x/4;d}}",
+							"message": "On ne divise qu'une fois par $2$ : $AM = MB$, la moitié de $BC$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle circonscrit au triangle rectangle $ABC$ a pour centre $M$, milieu de l'hypoténuse : $MA$, $MB$ et $MC$ en sont des rayons.",
+					"$AM = MB = \\dfrac{BC}{2} = \\dfrac{ {{x}} }{2} = \\textcolor{{{color:primary}}}{ {{eval:x/2;d}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Quel cercle passe par $A$, $B$ et $C$ ? Où est son centre ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, et $M$ est le milieu de l'hypoténuse $[BC]$. On donne $AM = {{y}}~\\unit{cm}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Triangle ABC rectangle en A ; M est le milieu de l'hypoténuse [BC] ; médiane [AM]. La figure n'est pas en vraie grandeur.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(1, 7, etiquette=\"haut-gauche\")\nM = milieu(B, C)\nstyle(M, etiquette=\"haut-droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(A, M)\nangle(B, A, C, marque=\"carre\")\nmarque_segment(B, M)\nmarque_segment(M, C)\n```\n\n$BC = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "y",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*y}}",
+					"expectedErrors": [
+						{
+							"label": "Médiane recopiée",
+							"answer": "{{y}}",
+							"message": "$BC$ est un **diamètre** du cercle circonscrit, $AM$ un rayon : $BC$ est plus long."
+						},
+						{
+							"label": "Moitié au lieu du double",
+							"answer": "{{eval:y/2;d}}",
+							"message": "C'est $AM$ qui mesure la moitié de $BC$ : $BC$ en est le **double**."
+						},
+						{
+							"label": "Doublé deux fois",
+							"answer": "{{eval:4*y}}",
+							"message": "On ne double qu'une fois : $BC = MB + MC = 2 \\times AM$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est le centre du cercle circonscrit au triangle rectangle $ABC$ : $MA = MB = MC$, et $[BC]$ est un diamètre.",
+					"$BC = 2 \\times AM = 2 \\times {{y}} = \\textcolor{{{color:primary}}}{ {{eval:2*y}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "$MB$ et $MC$ sont-ils égaux à $AM$ ? Pourquoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 6{,}5",
+			"variationIndex": 0,
+			"variables": {
+				"x": "13"
+			},
+			"answers": ["6{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : hypoténuse recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$AM$ n'est pas l'hypoténuse : c'est un **rayon** du cercle circonscrit, dont l'hypoténuse est un diamètre."
+			}
+		},
+		{
+			"description": "Erreur prévue : double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "13"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiane issue de $A$ est plus **courte** que l'hypoténuse : elle en mesure la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "13"
+			},
+			"answers": ["3{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise qu'une fois par $2$ : $AM = MB$, la moitié de $BC$."
+			}
+		},
+		{
+			"description": "Juste : 14",
+			"variationIndex": 1,
+			"variables": {
+				"y": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : médiane recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"y": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$BC$ est un **diamètre** du cercle circonscrit, $AM$ un rayon : $BC$ est plus long."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié au lieu du double",
+			"variationIndex": 1,
+			"variables": {
+				"y": "7"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $AM$ qui mesure la moitié de $BC$ : $BC$ en est le **double**."
+			}
+		},
+		{
+			"description": "Erreur prévue : doublé deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"y": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne double qu'une fois : $BC = MB + MC = 2 \\times AM$."
+			}
+		}
+	]
+}

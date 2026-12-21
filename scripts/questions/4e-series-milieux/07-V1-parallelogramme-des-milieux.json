@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Problème : le parallélogramme des milieux",
+	"description": "Théorème de Varignon par la droite des milieux : les milieux d'un quadrilatère forment un parallélogramme, de périmètre AC + BD, rectangle si les diagonales sont perpendiculaires",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un quadrilatère quelconque. $I$, $J$, $K$ et $L$ sont les milieux de $[AB]$, $[BC]$, $[CD]$ et $[DA]$. Le quadrilatère $IJKL$ est…\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Quadrilatère ABCD ; I, J, K, L milieux de ses côtés ; quadrilatère IJKL ; diagonales [AC] et [BD]. La figure n'est pas en vraie grandeur.\n---\nA = point(1, 2, etiquette=\"bas-gauche\")\nB = point(7, 1, etiquette=\"bas-droite\")\nC = point(9, 6, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\nI = milieu(A, B)\nJ = milieu(B, C)\nK = milieu(C, D)\nL = milieu(D, A)\nstyle(I, etiquette=\"bas\")\nstyle(J, etiquette=\"droite\")\nstyle(K, etiquette=\"haut\")\nstyle(L, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, D)\nsegment(D, A)\nsegment(I, J)\nsegment(J, K)\nsegment(K, L)\nsegment(L, I)\nsegment(A, C)\nsegment(B, D)\n```\n\n```choix\n- un parallélogramme\n- un rectangle\n- un losange\n- un quadrilatère dont on ne peut rien dire\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABC$, $(IJ)$ joint deux milieux : elle est parallèle à $(AC)$. Dans le triangle $ADC$, $(LK)$ est parallèle à $(AC)$ aussi.",
+					"Donc $(IJ) \\parallel (LK)$ ; de même $(JK) \\parallel (IL)$, parallèles à $(BD)$ : $IJKL$ est un **parallélogramme** (théorème de Varignon). Rien ne dit que ses angles sont droits ou ses côtés égaux."
+				]
+			},
+			"hint": "Dans le triangle $ABC$, que dit la droite des milieux de $(IJ)$ ?"
+		},
+		{
+			"statement": "$ABCD$ est un quadrilatère ; ses diagonales mesurent $AC = {{p}}~\\unit{cm}$ et $BD = {{q}}~\\unit{cm}$. $I$, $J$, $K$ et $L$ sont les milieux de $[AB]$, $[BC]$, $[CD]$ et $[DA]$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Quadrilatère ABCD ; I, J, K, L milieux de ses côtés ; quadrilatère IJKL ; diagonales [AC] et [BD]. La figure n'est pas en vraie grandeur.\n---\nA = point(1, 2, etiquette=\"bas-gauche\")\nB = point(7, 1, etiquette=\"bas-droite\")\nC = point(9, 6, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\nI = milieu(A, B)\nJ = milieu(B, C)\nK = milieu(C, D)\nL = milieu(D, A)\nstyle(I, etiquette=\"bas\")\nstyle(J, etiquette=\"droite\")\nstyle(K, etiquette=\"haut\")\nstyle(L, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, D)\nsegment(D, A)\nsegment(I, J)\nsegment(J, K)\nsegment(K, L)\nsegment(L, I)\nsegment(A, C)\nsegment(B, D)\n```\n\nPérimètre du quadrilatère $IJKL$ : $P = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..15"
+				},
+				{
+					"name": "q",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+q}}",
+					"expectedErrors": [
+						{
+							"label": "Double",
+							"answer": "{{eval:2*(p+q)}}",
+							"message": "Chaque côté de $IJKL$ mesure la **moitié** d'une diagonale, pas une diagonale entière."
+						},
+						{
+							"label": "Moitié de la somme",
+							"answer": "{{eval:(p+q)/2;d}}",
+							"message": "$IJKL$ a **quatre** côtés : deux mesurent la moitié de $AC$, deux la moitié de $BD$."
+						},
+						{
+							"label": "Quart de la somme",
+							"answer": "{{eval:(p+q)/4;d}}",
+							"message": "On ne divise qu'une fois par $2$, et il y a quatre côtés : deux moitiés de $AC$, deux moitiés de $BD$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABC$ : $IJ = \\dfrac{AC}{2}$ ; dans le triangle $ADC$ : $LK = \\dfrac{AC}{2}$. De même $JK = IL = \\dfrac{BD}{2}$.",
+					"$P = 2 \\times \\dfrac{ {{p}} }{2} + 2 \\times \\dfrac{ {{q}} }{2} = {{p}} + {{q}} = \\textcolor{{{color:primary}}}{ {{eval:p+q}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Dans quel triangle $[IJ]$ joint-il deux milieux ? Quelle longueur en mesure-t-il la moitié ?"
+		},
+		{
+			"statement": "$ABCD$ est un quadrilatère dont les diagonales $[AC]$ et $[BD]$ sont perpendiculaires. $I$, $J$, $K$ et $L$ sont les milieux de ses côtés. Le quadrilatère $IJKL$ est…\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Quadrilatère ABCD aux diagonales perpendiculaires ; I, J, K, L milieux de ses côtés ; quadrilatère IJKL.\n---\nA = point(4, 1, etiquette=\"bas\")\nB = point(9, 4, etiquette=\"droite\")\nC = point(4, 8, etiquette=\"haut\")\nD = point(1, 4, etiquette=\"gauche\")\nI = milieu(A, B)\nJ = milieu(B, C)\nK = milieu(C, D)\nL = milieu(D, A)\nstyle(I, etiquette=\"bas\")\nstyle(J, etiquette=\"droite\")\nstyle(K, etiquette=\"haut\")\nstyle(L, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, D)\nsegment(D, A)\nsegment(I, J)\nsegment(J, K)\nsegment(K, L)\nsegment(L, I)\nsegment(A, C)\nsegment(B, D)\n```\n\n```choix\n- un rectangle\n- un losange\n- un carré\n- un parallélogramme qui n'a pas d'angle droit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$IJKL$ est un parallélogramme ; ses côtés sont parallèles aux diagonales : $(IJ) \\parallel (AC)$ et $(JK) \\parallel (BD)$.",
+					"Comme $(AC) \\perp (BD)$, on a $(IJ) \\perp (JK)$ : un parallélogramme qui a un angle droit est un **rectangle**. Ce serait un losange si les diagonales avaient la même **longueur**."
+				]
+			},
+			"hint": "À quelles droites les côtés de $IJKL$ sont-ils parallèles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Parallélogramme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : losange",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Juste : 15",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"q": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : double",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"q": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque côté de $IJKL$ mesure la **moitié** d'une diagonale, pas une diagonale entière."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"q": "6"
+			},
+			"answers": ["7{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$IJKL$ a **quatre** côtés : deux mesurent la moitié de $AC$, deux la moitié de $BD$."
+			}
+		},
+		{
+			"description": "Erreur prévue : quart de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"q": "6"
+			},
+			"answers": ["3{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise qu'une fois par $2$, et il y a quatre côtés : deux moitiés de $AC$, deux moitiés de $BD$."
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : losange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas d'angle droit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

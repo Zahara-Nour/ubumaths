@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-038"
+	},
+	"title": "La corde à treize nœuds",
+	"description": "Angle droit sans équerre par le triangle 3-4-5 : la corde à treize nœuds, la distance entre deux marques",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une corde à treize nœuds est partagée en $12$ intervalles égaux. Pour obtenir un angle droit, les bâtisseurs la tendaient en triangle, avec des côtés de…\n\n```choix\n- $3$, $4$ et $5$ intervalles\n- $4$, $4$ et $4$ intervalles\n- $2$, $5$ et $5$ intervalles\n- $3$, $3$ et $6$ intervalles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3^2 + 4^2 = 9 + 16 = 25 = 5^2$ : d'après la réciproque du théorème de Pythagore, le triangle est rectangle.",
+					"$4$, $4$, $4$ donne un triangle équilatéral ; $2^2 + 5^2 \neq 5^2$ ; et $3 + 3 = 6$ : la corde serait toute à plat, sans triangle."
+				]
+			},
+			"hint": "Pour chaque proposition, compare le carré du plus long côté et la somme des carrés des deux autres."
+		},
+		{
+			"statement": "Pour tracer un angle droit au coin d'un potager, un jardinier marque un point à ${{eval:3*k}}~\\unit{m}$ du coin sur un côté, et un point à ${{eval:4*k}}~\\unit{m}$ du coin sur l'autre côté.\n\nDistance entre les deux marques quand l'angle est droit : $d = ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*k}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:7*k}}",
+							"message": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+						},
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:25*k^2}}",
+							"message": "Tu as calculé $d^2$ : il reste à prendre sa racine carrée."
+						},
+						{
+							"label": "Toute la corde",
+							"answer": "{{eval:12*k}}",
+							"message": "Ce nombre est le tour complet du triangle, pas la distance entre les deux marques."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle au coin est droit : le coin et les deux marques forment un triangle rectangle, d'hypoténuse le segment qui joint les marques.",
+					"$d^2 = {{eval:3*k}}^2 + {{eval:4*k}}^2 = {{eval:25*k^2}}$, donc $d = \\textcolor{{{color:primary}}}{ {{eval:5*k}} }~\\unit{m}$. C'est le triangle $3$, $4$, $5$ de la corde à treize nœuds, agrandi."
+				]
+			},
+			"hint": "Si l'angle est droit, quel triangle forment le coin et les deux marques ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3, 4 et 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4, 4, 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2, 5, 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3, 3, 6",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Juste : 10",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $d^2$ : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : toute la corde",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est le tour complet du triangle, pas la distance entre les deux marques."
+			}
+		}
+	]
+}

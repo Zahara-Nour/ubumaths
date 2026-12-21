@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Cours : vrai ou faux sur la droite des milieux",
+	"description": "Vrai ou faux : la droite des milieux est parallèle, le segment mesure la moitié (pas le double), il faut une parallèle pour conclure à un milieu",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est le premier théorème de la droite des milieux.",
+					"Il sert à prouver que deux droites sont parallèles."
+				]
+			},
+			"hint": "Trace un triangle, place les milieux de deux côtés : que remarques-tu ?"
+		},
+		{
+			"statement": "Dans un triangle, le segment qui joint les milieux de deux côtés mesure le double du troisième côté.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il mesure la **moitié** du troisième côté : $MN = \\dfrac{BC}{2}$.",
+					"C'est le troisième côté qui mesure le double du segment des milieux."
+				]
+			},
+			"hint": "Le segment des milieux est-il plus court ou plus long que le troisième côté ?"
+		},
+		{
+			"statement": "Dans un triangle $ABC$, une droite qui passe par le milieu de $[AB]$ coupe toujours $[AC]$ en son milieu.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut aussi que cette droite soit **parallèle** à $(BC)$.",
+					"Une droite qui passe par le milieu de $[AB]$ peut couper $[AC]$ n'importe où."
+				]
+			},
+			"hint": "Que faut-il savoir de plus sur la droite pour utiliser le troisième théorème ?"
+		},
+		{
+			"statement": "Dans un triangle $ABC$, $M$ est le milieu de $[AB]$, le point $N$ est sur $[AC]$ et les droites $(MN)$ et $(BC)$ sont parallèles. Alors $N$ est le milieu de $[AC]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On a un milieu et une parallèle au troisième côté : c'est le troisième théorème de la droite des milieux.",
+					"Donc $N$ est le milieu de $[AC]$."
+				]
+			},
+			"hint": "Quel théorème part d'un milieu et d'une parallèle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

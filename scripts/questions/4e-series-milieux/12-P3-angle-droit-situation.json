@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-036"
+	},
+	"title": "Problème : voir un segment sous un angle droit",
+	"description": "Triangle inscrit dans un demi-cercle en situation : distance au milieu d'une façade vue sous un angle droit, longueur d'un segment vu sous un angle droit (Pythagore)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une photographe veut voir les deux extrémités $A$ et $B$ d'une façade de ${{L}}~\\unit{m}$ « sous un angle droit » : l'angle $\\widehat{APB}$ doit être droit, $P$ étant sa place devant la façade. $O$ est le milieu de $[AB]$.\n\nDistance entre la photographe et le milieu de la façade : $OP = ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "12..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L/2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Façade recopiée",
+							"answer": "{{L}}",
+							"message": "La façade est un **diamètre** du cercle où se place la photographe ; $OP$ en est un rayon."
+						},
+						{
+							"label": "Double au lieu de la moitié",
+							"answer": "{{eval:2*L}}",
+							"message": "Le rayon est plus **court** que le diamètre : il en mesure la moitié."
+						},
+						{
+							"label": "Moitié de la moitié",
+							"answer": "{{eval:L/4;d}}",
+							"message": "On ne divise qu'une fois par $2$ : $OP = OA$, la moitié de $AB$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $APB$ est rectangle en $P$ : $P$ est sur le cercle de diamètre $[AB]$, de centre $O$.",
+					"$OP$ est un rayon : $OP = \\dfrac{AB}{2} = \\dfrac{ {{L}} }{2} = \\textcolor{{{color:primary}}}{ {{eval:L/2;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Où sont tous les points $P$ tels que le triangle $APB$ soit rectangle en $P$ ?"
+		},
+		{
+			"statement": "Lina se tient au point $C$, à ${{u}}~\\unit{m}$ d'un arbre $A$ et à ${{w}}~\\unit{m}$ d'un arbre $B$. Elle est sur le cercle de diamètre $[AB]$.\n\nDistance entre les deux arbres : $AB = ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..5"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:t==0|3|}}{{if:t==1|6|}}{{if:t==2|5|}}{{if:t==3|8|}}{{if:t==4|9|}}{{if:t==5|12|}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:t==0|4|}}{{if:t==1|8|}}{{if:t==2|12|}}{{if:t==3|15|}}{{if:t==4|12|}}{{if:t==5|16|}}"
+				},
+				{
+					"name": "z",
+					"expression": "{{if:t==0|5|}}{{if:t==1|10|}}{{if:t==2|13|}}{{if:t==3|17|}}{{if:t==4|15|}}{{if:t==5|20|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{z}}",
+					"expectedErrors": [
+						{
+							"label": "Distances ajoutées",
+							"answer": "{{eval:u+w}}",
+							"message": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+						},
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:u^2+w^2}}",
+							"message": "Tu as calculé $AB^2$ : il reste à prendre sa racine carrée."
+						},
+						{
+							"label": "Distances soustraites",
+							"answer": "{{eval:w-u}}",
+							"message": "Le triangle $ABC$ est rectangle en $C$ : le côté opposé à $C$ est l'hypoténuse, le plus long côté. On ajoute les carrés des deux autres côtés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est sur le cercle de diamètre $[AB]$ : le triangle $ABC$ est **rectangle en $C$**, d'hypoténuse $[AB]$.",
+					"D'après le théorème de Pythagore : $AB^2 = {{u}}^2 + {{w}}^2 = {{eval:u^2+w^2}}$, donc $AB = \\sqrt{ {{eval:u^2+w^2}} } = \\textcolor{{{color:primary}}}{ {{z}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Que dit la position de Lina sur l'angle $\\widehat{ACB}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 12{,}5",
+			"variationIndex": 0,
+			"variables": {
+				"L": "25"
+			},
+			"answers": ["12{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : façade recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"L": "25"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La façade est un **diamètre** du cercle où se place la photographe ; $OP$ en est un rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"L": "25"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon est plus **court** que le diamètre : il en mesure la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"L": "25"
+			},
+			"answers": ["6{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise qu'une fois par $2$ : $OP = OA$, la moitié de $AB$."
+			}
+		},
+		{
+			"description": "Juste : 13",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : distances ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["169"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $AB^2$ : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : distances soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle $ABC$ est rectangle en $C$ : le côté opposé à $C$ est l'hypoténuse, le plus long côté. On ajoute les carrés des deux autres côtés."
+			}
+		}
+	]
+}

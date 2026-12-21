@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-038"
+	},
+	"title": "Méthode : construire un rectangle sans équerre",
+	"description": "Construire un rectangle sans équerre : l'ordre de la construction par le cercle de diamètre la diagonale, et les propriétés qui la justifient",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire, sans équerre, le rectangle $ABCD$ dont on connaît le côté $AB$ et la diagonale $AC$. Range les étapes de la construction dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la diagonale $[AC]$.\n- Placer le milieu $O$ de $[AC]$.\n- Tracer le cercle de centre $O$ qui passe par $A$.\n- Placer $B$ sur ce cercle, à la distance $AB$ de $A$ (au compas).\n- Placer $D$ sur la droite $(BO)$, de l'autre côté de $O$, avec $OD = OB$, puis tracer les côtés.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les diagonales d'un rectangle ont le **même milieu** et la **même longueur** : on part de $[AC]$ et de son milieu $O$.",
+					"$B$ est sur le cercle de diamètre $[AC]$ : l'angle en $B$ est droit. Ce cercle se trace avant de placer $B$, et $D$ se place après $B$, symétrique de $B$ par rapport à $O$."
+				]
+			},
+			"hint": "Pour placer $B$ sur le cercle, de quoi a-t-on besoin d'abord ?"
+		},
+		{
+			"statement": "Dans la construction du rectangle $ABCD$, sans équerre, on a placé $B$ sur le cercle de diamètre $[AC]$. L'angle en $B$ est droit parce que…\n\n```choix\n- $B$ est sur le cercle de diamètre $[AC]$\n- $AB$ est plus court que $AC$\n- $OB = OA$, donc le triangle $OAB$ est isocèle\n- on l'a vérifié à l'œil sur la figure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un triangle inscrit dans un cercle qui a pour diamètre l'un de ses côtés est rectangle : $ABC$ est rectangle en $B$.",
+					"Être plus court ne donne pas d'angle droit ; $OAB$ isocèle ne parle pas de l'angle $\\widehat{ABC}$ ; l'œil ne prouve rien."
+				]
+			},
+			"hint": "Quelle propriété du cours relie un cercle et un angle droit ?"
+		},
+		{
+			"statement": "Deux segments $[AC]$ et $[BD]$ ont la même longueur et le même milieu. Le quadrilatère $ABCD$ est…\n\n```choix\n- un rectangle\n- un losange\n- un carré\n- un trapèze\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Des diagonales qui ont le même milieu : $ABCD$ est un parallélogramme. Un parallélogramme dont les diagonales ont la même longueur est un **rectangle**.",
+					"Le losange demande des diagonales **perpendiculaires** ; le carré, les deux à la fois ; rien ne dit ici que les diagonales sont perpendiculaires."
+				]
+			},
+			"hint": "Que dit le cours d'un parallélogramme dont les diagonales ont la même longueur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AC]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus court",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isocèle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : losange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : trapèze",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Problème : la droite des milieux en situation",
+	"description": "Problèmes en situation : largeur d'un étang par les milieux, écartement d'un escabeau, traverse d'une charpente",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour mesurer la largeur $AB$ d'un étang, sans le traverser, Naïm choisit un point $S$ sur la rive. Il plante un piquet $M$ au milieu de $[SA]$ et un piquet $N$ au milieu de $[SB]$, puis il mesure $MN = {{d}}~\\unit{m}$.\n\n$AB = ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "12..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueur recopiée",
+							"answer": "{{d}}",
+							"message": "Dans le triangle $SAB$, $MN$ joint deux milieux : le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté. L'étang est donc plus large."
+						},
+						{
+							"label": "Moitié au lieu du double",
+							"answer": "{{eval:d/2;d}}",
+							"message": "$MN$ est la moitié de $AB$ : c'est $AB$ qui mesure le **double** de $MN$, pas la moitié."
+						},
+						{
+							"label": "Doublé deux fois",
+							"answer": "{{eval:4*d}}",
+							"message": "On ne double qu'une fois : $AB = 2 \\times MN$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $SAB$, $M$ est le milieu de $[SA]$ et $N$ celui de $[SB]$ : dans un triangle, le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté.",
+					"$MN = \\dfrac{AB}{2}$, donc $AB = 2 \\times {{d}} = \\textcolor{{{color:primary}}}{ {{eval:2*d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Dans quel triangle les points $M$ et $N$ sont-ils des milieux de côtés ?"
+		},
+		{
+			"statement": "Les deux montants d'un escabeau ouvert ont la même longueur. Une corde tendue relie leurs milieux ; elle est parallèle au sol et mesure ${{c}}~\\unit{cm}$.\n\nÉcartement des pieds de l'escabeau sur le sol : $d = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "30..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*c}}",
+					"expectedErrors": [
+						{
+							"label": "Longueur recopiée",
+							"answer": "{{c}}",
+							"message": "La corde joint les milieux des deux montants : elle mesure la moitié de l'écartement, qui est donc plus grand."
+						},
+						{
+							"label": "Moitié au lieu du double",
+							"answer": "{{eval:c/2;d}}",
+							"message": "C'est la corde qui mesure la moitié de l'écartement : l'écartement en est le **double**."
+						},
+						{
+							"label": "Doublé deux fois",
+							"answer": "{{eval:4*c}}",
+							"message": "On ne double qu'une fois : l'écartement vaut deux fois la corde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux montants et le sol forment un triangle ; la corde joint les milieux de deux de ses côtés : dans un triangle, le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté.",
+					"L'écartement vaut donc le double de la corde : $d = 2 \\times {{c}} = \\textcolor{{{color:primary}}}{ {{eval:2*c}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Quel triangle forment les deux montants et le sol ?"
+		},
+		{
+			"statement": "Le pignon d'un abri de jardin a la forme d'un triangle : deux chevrons partent du faîte et reposent sur les murs, distants de ${{L}}~\\unit{m}$. Une traverse relie les milieux des deux chevrons.\n\nLongueur de la traverse : $\\ell = ?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L/2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Largeur recopiée",
+							"answer": "{{L}}",
+							"message": "La traverse est plus courte que la largeur de l'abri : elle joint les milieux de deux côtés, elle mesure la moitié du troisième."
+						},
+						{
+							"label": "Double au lieu de la moitié",
+							"answer": "{{eval:2*L}}",
+							"message": "La traverse est plus **courte** que la largeur : elle en mesure la moitié, pas le double."
+						},
+						{
+							"label": "Moitié de la moitié",
+							"answer": "{{eval:L/4;d}}",
+							"message": "On ne divise qu'une fois par $2$ : la traverse mesure la moitié de la largeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux chevrons et le segment qui relie leurs pieds forment un triangle ; la traverse joint les milieux de deux de ses côtés : dans un triangle, le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté.",
+					"$\\ell = \\dfrac{ {{L}} }{2} = \\textcolor{{{color:primary}}}{ {{eval:L/2;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Quel triangle forment les deux chevrons et le sol de l'abri ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 46",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueur recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le triangle $SAB$, $MN$ joint deux milieux : le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté. L'étang est donc plus large."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié au lieu du double",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23"
+			},
+			"answers": ["11{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$MN$ est la moitié de $AB$ : c'est $AB$ qui mesure le **double** de $MN$, pas la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : doublé deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"d": "23"
+			},
+			"answers": ["92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne double qu'une fois : $AB = 2 \\times MN$."
+			}
+		},
+		{
+			"description": "Juste : 74",
+			"variationIndex": 1,
+			"variables": {
+				"c": "37"
+			},
+			"answers": ["74"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueur recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "37"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La corde joint les milieux des deux montants : elle mesure la moitié de l'écartement, qui est donc plus grand."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié au lieu du double",
+			"variationIndex": 1,
+			"variables": {
+				"c": "37"
+			},
+			"answers": ["18{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la corde qui mesure la moitié de l'écartement : l'écartement en est le **double**."
+			}
+		},
+		{
+			"description": "Erreur prévue : doublé deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"c": "37"
+			},
+			"answers": ["148"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne double qu'une fois : l'écartement vaut deux fois la corde."
+			}
+		},
+		{
+			"description": "Juste : 2{,}5",
+			"variationIndex": 2,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["2{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : largeur recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La traverse est plus courte que la largeur de l'abri : elle joint les milieux de deux côtés, elle mesure la moitié du troisième."
+			}
+		},
+		{
+			"description": "Erreur prévue : double au lieu de la moitié",
+			"variationIndex": 2,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La traverse est plus **courte** que la largeur : elle en mesure la moitié, pas le double."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié de la moitié",
+			"variationIndex": 2,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["1{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise qu'une fois par $2$ : la traverse mesure la moitié de la largeur."
+			}
+		}
+	]
+}

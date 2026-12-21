@@ -54,7 +54,8 @@
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
- *          calcul-litteral-erreurs-5, statistiques-erreurs-4, equations-erreurs-4
+ *          calcul-litteral-erreurs-5, statistiques-erreurs-4, equations-erreurs-4,
+ *          milieux-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1437,6 +1438,14 @@ const EQUATIONS_ERREURS_4: readonly string[] = [
 	'dcf060e6-647c-40c7-b5e4-9bb680010bc6' // 4 « Équation linéaire du premier degré »
 ];
 
+/** Chantier `series-4e-milieux` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Démontrer avec les milieux : droite des milieux et cercle circonscrit » ; rien d'autre ne change */
+const MILIEUX_ERREURS_4: readonly string[] = [
+	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
+	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
+	'f7d802ae-0dfa-4bd9-ad31-44bfd9f68254' // 4 « Centre du cercle circonscrit »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1886,6 +1895,10 @@ const LOTS: Record<string, Lot> = {
 	'equations-erreurs-4': {
 		dossier: 'scripts/questions/4-series-equations-erreurs',
 		cibles: EQUATIONS_ERREURS_4
+	},
+	'milieux-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-milieux-erreurs',
+		cibles: MILIEUX_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

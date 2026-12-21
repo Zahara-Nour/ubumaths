@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Méthode : quel théorème des milieux ?",
+	"description": "Choisir sans calculer le théorème des milieux selon le but : prouver un parallélisme, calculer une longueur, prouver un milieu",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. Pour prouver que $(MN)$ et $(BC)$ sont parallèles, on utilise le théorème…\n\n```choix\n- « la droite qui passe par les milieux de deux côtés est parallèle au troisième côté »\n- « la parallèle à un côté qui passe par un milieu coupe le troisième côté en son milieu »\n- de Pythagore\n- qui dit qu'il suffit de mesurer les angles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît **deux milieux** et on veut une **parallèle** : c'est le premier théorème.",
+					"Le théorème « parallèle et milieu » part d'une parallèle, qu'on ne connaît pas encore ; Pythagore calcule une longueur ; une mesure ne prouve rien."
+				]
+			},
+			"hint": "Que sait-on, et que veut-on prouver ?"
+		},
+		{
+			"statement": "$M$ et $N$ sont les milieux de $[AB]$ et $[AC]$, et on connaît la longueur $BC$. Pour calculer $MN$, on…\n\n```choix\n- divise $BC$ par $2$\n- multiplie $BC$ par $2$\n- écrit $MN = BC$\n- utilise le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le segment qui joint les milieux de deux côtés mesure la **moitié** du troisième côté : $MN = \\dfrac{BC}{2}$.",
+					"Multiplier par $2$ donne le troisième côté à partir de $MN$, pas l'inverse ; rien ne dit que le triangle est rectangle."
+				]
+			},
+			"hint": "Le segment $[MN]$ est-il plus court ou plus long que $[BC]$ ?"
+		},
+		{
+			"statement": "$M$ est le milieu de $[AB]$ et $N$ est un point de $[AC]$. Pour prouver que $N$ est le milieu de $[AC]$, il faut savoir de plus que…\n\n```choix\n- $(MN)$ est parallèle à $(BC)$\n- rien de plus : $N$ est sur $[AC]$\n- $MN = AM$\n- $MN = BC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le troisième théorème demande un **milieu** et une **parallèle** au troisième côté : avec $(MN) \\parallel (BC)$, on conclut que $N$ est le milieu de $[AC]$.",
+					"Un point de $[AC]$ n'en est pas forcément le milieu ; $MN = AM$ ne dit rien de $N$ ; et $MN$ vaut la moitié de $BC$, pas $BC$."
+				]
+			},
+			"hint": "Quel théorème a pour conclusion « est le milieu » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Premier théorème",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : troisième théorème",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : double",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Parallèle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien de plus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MN = AM",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MN = BC",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

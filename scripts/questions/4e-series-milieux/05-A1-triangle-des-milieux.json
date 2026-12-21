@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Le triangle des milieux",
+	"description": "Le triangle formé par les milieux des trois côtés : son périmètre est la moitié de celui du triangle, et l'inverse",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ a pour côtés $BC = {{a}}~\\unit{cm}$, $CA = {{b}}~\\unit{cm}$ et $AB = {{c}}~\\unit{cm}$. $I$, $J$ et $K$ sont les milieux de $[BC]$, $[CA]$ et $[AB]$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Triangle ABC ; I, J et K sont les milieux de [BC], [CA] et [AB] ; triangle IJK. La figure n'est pas en vraie grandeur.\n---\nA = point(4, 7.5, etiquette=\"haut\")\nB = point(1, 1, etiquette=\"bas-gauche\")\nC = point(9, 1.5, etiquette=\"bas-droite\")\nI = milieu(B, C)\nJ = milieu(C, A)\nK = milieu(A, B)\nstyle(I, etiquette=\"bas\")\nstyle(J, etiquette=\"droite\")\nstyle(K, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(I, J)\nsegment(J, K)\nsegment(K, I)\nmarque_segment(B, I)\nmarque_segment(I, C)\nmarque_segment(C, J, traits=2)\nmarque_segment(J, A, traits=2)\nmarque_segment(A, K, traits=3)\nmarque_segment(K, B, traits=3)\n```\n\nPérimètre du triangle $IJK$ : $p = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..15"
+				},
+				{
+					"name": "b",
+					"expression": "4..15"
+				},
+				{
+					"name": "c",
+					"expression": "4..15"
+				}
+			],
+			"conditions": ["a < b + c", "b < a + c", "c < a + b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b+c)/2;d}}",
+					"expectedErrors": [
+						{
+							"label": "Périmètre de ABC recopié",
+							"answer": "{{eval:a+b+c}}",
+							"message": "C'est le périmètre du triangle $ABC$. Chaque côté de $IJK$ joint deux milieux : il mesure la **moitié** d'un côté de $ABC$."
+						},
+						{
+							"label": "Double au lieu de la moitié",
+							"answer": "{{eval:2*(a+b+c)}}",
+							"message": "Les côtés de $IJK$ sont plus **courts** que ceux de $ABC$ : chacun en mesure la moitié, pas le double."
+						},
+						{
+							"label": "Un seul côté divisé",
+							"answer": "{{eval:a/2+b+c;d}}",
+							"message": "Les **trois** côtés de $IJK$ joignent des milieux : chacun mesure la moitié d'un côté de $ABC$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque côté du triangle $IJK$ joint les milieux de deux côtés de $ABC$ : il mesure la **moitié** du troisième côté. Par exemple $JK = \\dfrac{BC}{2}$.",
+					"$p = \\dfrac{ {{a}} }{2} + \\dfrac{ {{b}} }{2} + \\dfrac{ {{c}} }{2} = \\dfrac{ {{eval:a+b+c}} }{2} = \\textcolor{{{color:primary}}}{ {{eval:(a+b+c)/2;d}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Quel côté de $ABC$ le segment $[JK]$ fait-il penser ? Quelle fraction en mesure-t-il ?"
+		},
+		{
+			"statement": "$I$, $J$ et $K$ sont les milieux des côtés du triangle $ABC$. Le triangle $IJK$ a pour périmètre ${{p}}~\\unit{cm}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 9\ndescription: Triangle ABC ; I, J et K sont les milieux de [BC], [CA] et [AB] ; triangle IJK. La figure n'est pas en vraie grandeur.\n---\nA = point(4, 7.5, etiquette=\"haut\")\nB = point(1, 1, etiquette=\"bas-gauche\")\nC = point(9, 1.5, etiquette=\"bas-droite\")\nI = milieu(B, C)\nJ = milieu(C, A)\nK = milieu(A, B)\nstyle(I, etiquette=\"bas\")\nstyle(J, etiquette=\"droite\")\nstyle(K, etiquette=\"gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(I, J)\nsegment(J, K)\nsegment(K, I)\nmarque_segment(B, I)\nmarque_segment(I, C)\nmarque_segment(C, J, traits=2)\nmarque_segment(J, A, traits=2)\nmarque_segment(A, K, traits=3)\nmarque_segment(K, B, traits=3)\n```\n\nPérimètre du triangle $ABC$ : $P = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*p}}",
+					"expectedErrors": [
+						{
+							"label": "Périmètre recopié",
+							"answer": "{{p}}",
+							"message": "C'est le périmètre du triangle $IJK$. Le triangle $ABC$ est plus grand : chacun de ses côtés mesure le **double** d'un côté de $IJK$."
+						},
+						{
+							"label": "Moitié au lieu du double",
+							"answer": "{{eval:p/2;d}}",
+							"message": "Le triangle $ABC$ est plus **grand** que $IJK$ : chacun de ses côtés mesure le double, pas la moitié."
+						},
+						{
+							"label": "Doublé deux fois",
+							"answer": "{{eval:4*p}}",
+							"message": "On ne double qu'une fois : chaque côté de $ABC$ mesure le double du côté de $IJK$ qui lui est parallèle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque côté de $IJK$ mesure la moitié d'un côté de $ABC$ : chaque côté de $ABC$ mesure donc le **double** d'un côté de $IJK$.",
+					"$P = 2 \\times {{p}} = \\textcolor{{{color:primary}}}{ {{eval:2*p}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Les côtés de $ABC$ sont-ils plus longs ou plus courts que ceux de $IJK$ ? Combien de fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 12{,}5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "10"
+			},
+			"answers": ["12{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre de ABC recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "10"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du triangle $ABC$. Chaque côté de $IJK$ joint deux milieux : il mesure la **moitié** d'un côté de $ABC$."
+			}
+		},
+		{
+			"description": "Erreur prévue : double au lieu de la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "10"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés de $IJK$ sont plus **courts** que ceux de $ABC$ : chacun en mesure la moitié, pas le double."
+			}
+		},
+		{
+			"description": "Erreur prévue : un seul côté divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"c": "10"
+			},
+			"answers": ["21{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les **trois** côtés de $IJK$ joignent des milieux : chacun mesure la moitié d'un côté de $ABC$."
+			}
+		},
+		{
+			"description": "Juste : 26",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : périmètre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du triangle $IJK$. Le triangle $ABC$ est plus grand : chacun de ses côtés mesure le **double** d'un côté de $IJK$."
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié au lieu du double",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13"
+			},
+			"answers": ["6{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle $ABC$ est plus **grand** que $IJK$ : chacun de ses côtés mesure le double, pas la moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : doublé deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"p": "13"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne double qu'une fois : chaque côté de $ABC$ mesure le double du côté de $IJK$ qui lui est parallèle."
+			}
+		}
+	]
+}

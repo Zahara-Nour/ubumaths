@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "4-036"
+	},
+	"title": "Cours : triangle rectangle et cercle circonscrit",
+	"description": "Carte de cours : cercle circonscrit d'un triangle rectangle (diamètre = hypoténuse, centre au milieu, rayon = moitié), médiane, triangle inscrit dans un demi-cercle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sait-on du cercle circonscrit à un triangle rectangle ? Comment prouver qu'un triangle est rectangle avec un cercle ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Triangle ABC rectangle en A ; M est le milieu de l'hypoténuse [BC] ; médiane [AM]. La figure n'est pas en vraie grandeur.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(9, 1, etiquette=\"bas-droite\")\nC = point(1, 7, etiquette=\"haut-gauche\")\nM = milieu(B, C)\nstyle(M, etiquette=\"haut-droite\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nsegment(A, M)\nangle(B, A, C, marque=\"carre\")\nmarque_segment(B, M)\nmarque_segment(M, C)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si le triangle $ABC$ est rectangle en $A$, son cercle circonscrit a pour **diamètre** l'hypoténuse $[BC]$.",
+					"Son **centre** est le milieu $M$ de $[BC]$, son **rayon** vaut $\\dfrac{BC}{2}$.",
+					"Donc la médiane $[AM]$ mesure la moitié de l'hypoténuse : $AM = MB = MC = \\dfrac{BC}{2}$.",
+					"Réciproquement, si le point $A$ est sur le cercle de diamètre $[BC]$ (et distinct de $B$ et $C$), alors le triangle $ABC$ est **rectangle en $A$** : il est inscrit dans un demi-cercle."
+				]
+			},
+			"hint": "Où est le centre du cercle qui passe par les trois sommets d'un triangle rectangle ?"
+		}
+	],
+	"testSpecs": []
+}

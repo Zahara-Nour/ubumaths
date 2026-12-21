@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > droite des milieux",
+		"point": "4-033"
+	},
+	"title": "Méthode : rédiger avec la droite des milieux",
+	"description": "Ranger les étapes d'une démonstration courte (on sait que, or, donc) : la droite des milieux est parallèle ; le milieu par la parallèle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range les étapes de la démonstration dans l'ordre.\n\nDans le triangle $ABC$, $M$ est le milieu de $[AB]$ et $N$ est le milieu de $[AC]$. On veut prouver que $(MN)$ et $(BC)$ sont parallèles.\n\n```ranger\nsigne: aucun\n- On sait que $M$ est le milieu de $[AB]$ et que $N$ est le milieu de $[AC]$.\n- Or, dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.\n- Donc $(MN)$ et $(BC)$ sont parallèles.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une démonstration part de ce qu'on **sait** (les données), cite une **propriété** du cours, puis **conclut**.",
+					"On sait que $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. Or dans un triangle, la droite qui passe par les milieux de deux côtés est **parallèle** au troisième côté. Donc $(MN) \\parallel (BC)$."
+				]
+			},
+			"hint": "Par quoi commence une démonstration : la conclusion, la propriété ou les données ?"
+		},
+		{
+			"statement": "Range les étapes de la démonstration dans l'ordre.\n\nDans le triangle $ABC$, $M$ est le milieu de $[AB]$ ; la parallèle à $(BC)$ qui passe par $M$ coupe $[AC]$ en $N$. On veut prouver que $N$ est le milieu de $[AC]$.\n\n```ranger\nsigne: aucun\n- On sait que $M$ est le milieu de $[AB]$ et que $(MN)$ est parallèle à $(BC)$.\n- Or, dans un triangle, la droite qui passe par le milieu d'un côté et qui est parallèle à un deuxième côté coupe le troisième côté en son milieu.\n- Donc $N$ est le milieu de $[AC]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une démonstration part de ce qu'on **sait** (les données), cite une **propriété** du cours, puis **conclut**.",
+					"On sait que $M$ est le milieu de $[AB]$ et que $(MN) \\parallel (BC)$. Or dans un triangle, la droite qui passe par le milieu d'un côté et qui est **parallèle** à un deuxième côté coupe le troisième côté **en son milieu**. Donc $N$ est le milieu de $[AC]$."
+				]
+			},
+			"hint": "Quelle phrase commence par « Or » ? Quelle phrase commence par « Donc » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
