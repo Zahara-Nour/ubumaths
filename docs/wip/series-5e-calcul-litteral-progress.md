@@ -7,9 +7,9 @@ _Mis à jour le 2026-12-21 : rangement et fusion appliqués en prod, relecture d
 - **État** : 33 brouillons rangés et tagués en prod, 17 publiés complétés, « écriture simplifiée » fusionnée dans
   « réduction » (#4385 mergée, `db:migrate` fait) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
 scripts/questions/5e-series-calcul-litteral --publier` (David), puis le fichier des séries
-  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : `publier-lot --publier` (relecture validée) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
+  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : `creer-series-chapitre --publier` (worktree `-fichier`) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
   la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
-  **Worktree / branche** : aucun (le prochain : `-fichier`, pour les séries) ; journal sur `main`.
+  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-fichier` ; journal sur `main`.
 
 ---
 
@@ -261,3 +261,7 @@ Réponse de David (2026-12-21) : « oui ».
   « réduction » portent 5-039. Relecture demandée.
 - 2026-12-21 : relecture validée par David (« je valide ») ; simulation `publier-lot` : 33 brouillons passent ;
   publication demandée à David.
+- 2026-12-21 : 33 modèles publiés (statut relu). Fichier des séries (worktree `-fichier`, générateur
+  `questions/series-5e-calcul-litteral-fichier.py`) : 36 séries, 179 items (163 questions + 8 cartes + Préparation 8) ; simulation prod : 36 prêtes, 0 refus, 0 chapitre lié ; essai local (« Calcul littéral 5e (essai) », classe
+  6B West Bay) : 36 enregistrées, rattachées, publiées, relance sans écriture ; page du chapitre côté prof vue,
+  0 erreur de console. Écriture en prod demandée à David.
