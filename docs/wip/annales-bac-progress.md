@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : point 1 tranché (case « principale » supprimée ; points du programme d'un exercice GARDÉS pour le suivi).
-- **Prochaine action** : poser à David le point 2 de la relecture, puis le point 3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : point 2 de la relecture.
+- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : points 1 et 2 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
+- **Prochaine action** : poser à David le point 3 de la relecture (+ conséquence sur Q8.3 à confirmer) ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
+- **En attente de David** : point 3 de la relecture.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -296,6 +296,16 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
     et énoncé, validés par David en relecture) — avec le point 3 ci-dessous.
 - Topics « BAC » et « Concours général » → donnent aussi une **source**, pas seulement des thèmes.
 - Collège : 1 seul exercice en prod (3e, topic « Calcul ») → thème Calcul numérique, rien de perdu.
-- **Points encore ouverts** (un par un, avec David) : 2. Q8 « corriger les points du programme mal placés » contre « arbre non modifié » ; exercice rangé sur un
-  nœud sans point du programme (ex. Géométrie repérée › parabole) → pas de niveau calculé. 3. Qui range les 445 annales sur l'arbre et leur pose des points du programme (niveau calculé, filtre
+- **Niveau calculé, révisé (David, 2026-12-21) — amende Q8.1** : le niveau d'un exercice se lit sur **ses
+  points du programme** (premier niveau de la filière où tous ses points ont été vus) ; **repli sur ses nœuds**
+  (règle de Q8) seulement tant qu'il n'a pas de points. Motifs : un nœud porte souvent des points de plusieurs
+  niveaux (« Second degré » : 2nde et 1re spé) ; 48 nœuds sur 638 n'ont aucun point (relevé prod 2026-12-21 :
+  la plupart sont au programme avec le point sur la notion parente, ex. Limites de suites › limites usuelles ;
+  une poignée hors programme, ex. Autres lois › loi de Poisson). Un exercice rangé sur un nœud sans point et sans
+  point du programme correspondant = **hors programme ou pas encore relié** → signalé ; niveau donné à la main
+  par l'exception « possible aussi en… » (Q8.2). La mesure des 89 % de Q8 valait pour la règle par les nœuds.
+  - Conséquence à confirmer avec David : la correction des ~13 points mal placés (Q8.3) ne sert plus au niveau
+    des exercices qui ont des points ; elle sert encore au repli par les nœuds et aux points proposés à la
+    saisie (points du nœud ou de sa notion).
+- **Points encore ouverts** (un par un, avec David) : 3. Qui range les 445 annales sur l'arbre et leur pose des points du programme (niveau calculé, filtre
   Notion, suivi) ?
