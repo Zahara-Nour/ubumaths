@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (catégorie Technique + format) prête : revues traitées (commit `a71368ace2`), doc à jour, rendu vu à l'écran (éditeur, bibliothèque). PR ouverte le 2026-12-21, CI en cours.
-- **Prochaine action** : merger au vert (`pnpm pr:merger`), puis `db:migrate` depuis `main` (additive, conditions remplies : `security-auditor` sans bloquant, tests d'intégration rouges sans la migration). Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
-- **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
-- **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
-- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
+- **État** : PR 1 (catégorie Technique + format) **mergée** (#4390, 2026-12-21) et **migrée en prod** (`20261221094543` ; vérifié : 487 exercices en `classic`, 304 encore `automatisme`). Aucun worktree ouvert.
+- **Prochaine action** : ⚠️ **David a demandé (2026-12-21) de lancer `pnpm deploy:prod` dès la reprise** (livre la PR 1 ; vérifier d'abord `--essai`). Puis, PR 1 bis dans un worktree neuf (`ubumaths-wt-annales-bac-renommage`) : renommage des lignes `automatisme` → `technique`, contrainte réduite aux quatre catégories, retrait de `LEGACY_TECHNIQUE_CATEGORY` / `categoryDbValues`, tests qui changent de sens (détail § « Découpage en PR », 1 bis). En attendant, la PR 2 (thèmes) peut s'ouvrir.
+- **En attente de David** : rien (déploiement demandé, voir ci-dessus).
+- **Pièges** : tant que la PR 1 bis n'est pas passée, la base accepte `automatisme` ET `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git : depuis un worktree, chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
+- **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
 
