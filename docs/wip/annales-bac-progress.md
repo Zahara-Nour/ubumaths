@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : définitions des 4 catégories (proposées, à valider) et forme du filtre Notion ; puis ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : définitions des catégories et réglages du filtre Notion (posés le 2026-12-21).
+- **Prochaine action** : ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : rien ; présenter les doublons de l'arbre et comment les résorber.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -231,6 +231,14 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   et connexité · Systèmes linéaires et matrices (les systèmes 2×2 de 2nde/1re vont en Équations et inéquations)
   · Géométrie : configurations · Géométrie : transformations · Géométrie : mesures · Géométrie avec coordonnées ·
   Géométrie sans coordonnées.
+- **Catégories définies (David, 2026-12-21)** : Technique = savoir-faire isolé, sans contexte ; Application = une
+  notion en situation guidée, un seul domaine ; Synthèse = plusieurs chapitres, guidé ; Recherche = chemin à
+  trouver. Une annale d'un seul domaine (probabilités conditionnelles + loi binomiale) est une Application, pas
+  une Synthèse. Définitions reportées dans `CONTEXT.md`.
+- **Filtre Notion (David, 2026-12-21)** : choix par un champ de recherche par mot qui propose les nœuds avec leur
+  chemin (arbre dépliable en plus) ; plusieurs nœuds = **ET** (le OU est offert par les thèmes). Un nœud inclut
+  tout ce qui est rangé dessous (Q7). La case « principales seulement » de Q9 tombe avec les mots principale /
+  secondaire.
 - **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
   1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
      degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
