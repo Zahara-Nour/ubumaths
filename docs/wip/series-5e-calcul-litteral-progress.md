@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-21 : PR #4374 mergée, création des brouillons demandé
 
 - **État** : écarts validés, PR #4374 mergée ; worktree de rangement ouvert · **Prochaine action** : vérifier les
   ids écrits par `create-questions`, puis migration de rangement (`--nom 5_series_calcul_litteral`, + point 5-039
-  sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : `7410800b` sans point de 5e (recommandé) ou
-  déplacé sous « réduction » ? · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+  sur 08a3f943, 7410800b, 8af22815) · **En attente de David** : rien (fusion des nœuds décidée) · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
 
 ---
@@ -243,3 +242,8 @@ Réponse de David (2026-12-21) : « oui ».
 - 2026-12-21 : David a créé les 33 brouillons en prod (ids dans les fichiers du worktree `-rangement`) et mis à jour
   les 17 publiés (17 modifiés, relus conformes). `7410800b` est sous « écriture simplifiée » (pas « réduction ») :
   5-039 y serait refusé ; question posée à David (recommandation : le laisser sans point de 5e).
+- 2026-12-21 : David refuse 5-034 (modélisation) ; pour lui les 4 modèles de 5e sans point d'« écriture simplifiée »
+  (`7410800b`, `6fbf1ab2`, `077c01e0`, `33b1b496`) sont de la réduction. **Décision (« oui ») : fusionner « écriture
+  simplifiée » (`ab358f48`) dans « réduction » (`59d5a739`, nom gardé)** : ses 8 modèles, ses 2 exercices et le point
+  3-012 y passent, l'ancien nœud est archivé ; 5-039 posé sur les 4 modèles de 5e. Migration écrite à la main dans la
+  PR de rangement.
