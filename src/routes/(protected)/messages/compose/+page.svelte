@@ -591,11 +591,11 @@
 									{:else}
 										<div class="space-y-2">
 											{#each privateMessages.recipients as recipient (recipient.user_id)}
-												<div class="rounded p-2 transition-colors hover:bg-muted/50">
+												<div class="rounded px-2 transition-colors hover:bg-muted/50">
 													<MyCheckbox
 														checked={selectedRecipients.includes(recipient.user_id)}
 														onchange={() => toggleRecipient(recipient.user_id)}
-														labelClass="flex flex-1 items-center gap-2"
+														labelClass="flex flex-1 items-center gap-2 py-2"
 													>
 														<UserAvatar
 															avatar_url={recipient.avatar_url}

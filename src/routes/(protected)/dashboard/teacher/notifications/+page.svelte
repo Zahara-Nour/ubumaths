@@ -221,11 +221,11 @@
 							</Label>
 							<div class="grid gap-2 sm:grid-cols-2">
 								{#each classFilters as cls (cls.id)}
-									<div class="rounded border p-2 hover:bg-muted">
+									<div class="rounded border px-2 hover:bg-muted">
 										<MyCheckbox
 											checked={selectedClassIds.includes(cls.id)}
 											onchange={() => toggleClass(cls.id)}
-											labelClass="flex-1 leading-normal"
+											labelClass="flex-1 py-2 leading-normal"
 										>
 											<span>{cls.name}</span>
 										</MyCheckbox>
@@ -250,11 +250,11 @@
 									{#if availableStudents.length > 0}
 										<div class="grid gap-2 sm:grid-cols-2">
 											{#each availableStudents as student (student.id)}
-												<div class="rounded p-2 hover:bg-muted">
+												<div class="rounded px-2 hover:bg-muted">
 													<MyCheckbox
 														checked={selectedUserIds.includes(student.id)}
 														onchange={() => toggleStudent(student.id)}
-														labelClass="flex-1 leading-normal"
+														labelClass="flex-1 py-2 leading-normal"
 													>
 														<span>{student.firstname} {student.lastname}</span>
 													</MyCheckbox>

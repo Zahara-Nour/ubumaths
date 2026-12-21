@@ -230,11 +230,11 @@
 								>
 								<div class="grid gap-2 sm:grid-cols-3">
 									{#each ['admin', 'teacher', 'student'] as role (role)}
-										<div class="rounded border p-2 hover:bg-muted">
+										<div class="rounded border px-2 hover:bg-muted">
 											<MyCheckbox
 												checked={selectedRoles.includes(role)}
 												onchange={() => toggleRole(role)}
-												labelClass="flex-1 leading-normal"
+												labelClass="flex-1 py-2 leading-normal"
 											>
 												<span>{roleLabels[role]}</span>
 											</MyCheckbox>
@@ -259,11 +259,11 @@
 								<div class="max-h-48 overflow-y-auto rounded border p-2">
 									<div class="grid gap-2 sm:grid-cols-2">
 										{#each data.classes as cls (cls.id)}
-											<div class="rounded p-2 hover:bg-muted">
+											<div class="rounded px-2 hover:bg-muted">
 												<MyCheckbox
 													checked={selectedClassIds.includes(cls.id)}
 													onchange={() => toggleClass(cls.id)}
-													labelClass="flex-1 leading-normal"
+													labelClass="flex-1 py-2 leading-normal"
 												>
 													<span>{cls.name}</span>
 												</MyCheckbox>
@@ -288,21 +288,19 @@
 									{#if availableUsers.length > 0}
 										<div class="grid gap-2 sm:grid-cols-2">
 											{#each availableUsers as user (user.id)}
-												<div class="rounded p-2 text-sm hover:bg-muted">
+												<div class="rounded px-2 text-sm hover:bg-muted">
 													<MyCheckbox
 														checked={selectedUserIds.includes(user.id)}
 														onchange={() => toggleUser(user.id)}
-														labelClass="flex-1 leading-normal"
+														labelClass="flex-1 py-2 leading-normal"
 													>
-														<div class="flex-1">
-															<div class="font-medium">
-																{user.firstname || ''}
-																{user.lastname || user.email}
-															</div>
-															<div class="text-xs text-muted-foreground">
-																{roleLabels[user.role]}
-															</div>
-														</div>
+														<span class="block font-medium">
+															{user.firstname || ''}
+															{user.lastname || user.email}
+														</span>
+														<span class="block text-xs text-muted-foreground">
+															{roleLabels[user.role]}
+														</span>
 													</MyCheckbox>
 													<input
 														type="hidden"
