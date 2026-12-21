@@ -2,12 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : rangement et fusion appliqués en prod, relecture demandée._
+_Mis à jour le 2026-12-21 : modèles publiés, fichier des séries prêt, écriture en prod demandée._
 
-- **État** : 33 brouillons rangés et tagués en prod, 17 publiés complétés, « écriture simplifiée » fusionnée dans
-  « réduction » (#4385 mergée, `db:migrate` fait) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
-scripts/questions/5e-series-calcul-litteral --publier` (David), puis le fichier des séries
-  `scripts/series/chapitres/5-calcul-litteral.json` · **En attente de David** : `creer-series-chapitre --publier` (worktree `-fichier`) · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
+- **État** : 33 modèles neufs publiés, 17 publiés complétés, « écriture simplifiée » fusionnée dans « réduction » ;
+  fichier `scripts/series/chapitres/5-calcul-litteral.json` (36 séries) commité sur
+  `feat/series-5e-calcul-litteral-fichier`, simulation et essai local verts · **Prochaine action** : après le
+  `--publier` de David, vérifier en prod (36 séries, 36 rattachements), commiter le fichier avec ses ids, PR, merge ;
+  puis finir (journal archivé, `cinquieme-progress` coché, Préparation de 4e qui attend le Cours de 5e) · **En
+  attente de David** : `creer-series-chapitre.ts --fichier … --publier`, chemins absolus du worktree `-fichier` ·
+  **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
   la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-fichier` ; journal sur `main`.
 
