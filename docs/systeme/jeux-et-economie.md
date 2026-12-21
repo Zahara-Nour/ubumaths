@@ -91,8 +91,7 @@ grille ; questions « affine ? », « croissante ? », « décroissante puis cro
 courbe se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure K ? », « la courbe
 K ») : son nom, ou sa formule (« y = x² − 4 »), n'apparaît qu'aux corrections et en fin de partie,
 pour ne pas souffler les réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
-même valeur. Les quatre packs se jouent contre l'ordinateur ; les trois premiers aussi contre un
-camarade (les courbes pas encore, lot 7c). L'élève cherche la carte cachée de l'ordinateur en posant des questions de
+même valeur. Les quatre packs se jouent contre l'ordinateur et contre un camarade. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -100,8 +99,8 @@ partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. 
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
 lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
-fractions » sur l'invitation), figures comprises : en duel aussi, une figure se désigne par sa
-lettre et n'est nommée qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
+fractions » sur l'invitation), figures et courbes comprises : en duel aussi, une figure ou une
+courbe se désigne par sa lettre et n'est nommée (ou sa formule dite) qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
 avec son pack. Le camarade l'ouvre et accepte, et la partie se joue en
 direct, chacun sur son écran. Chaque élève voit sa carte cachée, sa trappe, les questions et les
 réponses, jamais celle de l'autre avant la fin. Un joueur qui ne joue pas pendant
@@ -383,9 +382,9 @@ Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gid
 § Invariants).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
-  et `DUEL_PACK_IDS`, les packs du duel, tous sauf les courbes (un pack neuf en duel = sa valeur
+  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 7c (un pack neuf en duel = sa valeur
   dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `note`
-  dite sous la grille, `PACK_WORDS` pour accorder « nombre » / « figure » / « courbe »,
+  dite au-dessus de la grille en solo comme en duel, `PACK_WORDS` pour accorder « nombre » / « figure » / « courbe »,
   `cardLetter` (figures et courbes), `cardName` « la figure K » pendant la partie, `cardReveal`
   avec le nom ou la formule en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` :
   catalogue et questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les
