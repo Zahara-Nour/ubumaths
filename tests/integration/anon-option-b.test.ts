@@ -316,8 +316,7 @@ const TABLES_LUES_PAR_ANON = [
 	'curriculum_point_automatismes',
 	'grade_predecessors',
 	// Niveau calculé (ADR 0058, 2026-12-21) : points et niveau des exercices lisibles
-	'exercise_curriculum_points',
-	'exercise_levels'
+	'exercise_curriculum_points'
 ] as const;
 
 /** Échantillon : authenticated et service_role doivent garder ces droits. */
@@ -456,6 +455,11 @@ describe('(b) authenticated et service_role gardent leurs droits', () => {
 describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 	it.each(TABLES_LUES_PAR_ANON)('anon lit %s sans erreur', async (table) => {
 		const { error } = await anonClient().from(table).select('*').limit(1);
+		expect(error).toBeNull();
+	});
+
+	it('anon lit la vue exercise_levels sans erreur', async () => {
+		const { error } = await anonClient().from('exercise_levels').select('*').limit(1);
 		expect(error).toBeNull();
 	});
 
