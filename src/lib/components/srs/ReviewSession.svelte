@@ -452,7 +452,7 @@
 				<Trophy class="h-16 w-16 text-yellow-500" />
 				<Card.Title class="text-center text-2xl">Session terminée !</Card.Title>
 				<Card.Description class="text-center">
-					Excellent travail ! Voici votre résumé.
+					Excellent travail ! Voici ton résumé.
 				</Card.Description>
 			</div>
 		</Card.Header>
@@ -583,7 +583,7 @@
 			</div>
 		{:else if !isFlipped}
 			<div class="text-center text-sm text-muted-foreground">
-				<p>Retournez la carte pour révéler la correction, puis dites si vous aviez réussi</p>
+				<p>Retourne la carte pour voir la correction, puis dis si tu avais réussi.</p>
 			</div>
 		{/if}
 	</div>
