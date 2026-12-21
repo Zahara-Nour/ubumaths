@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : migration de rangement en prod, relecture des 14 brouillons attendue._
+_Mis à jour le 2026-12-21 : chantier fini, 14 séries en prod, journal archivé._
 
-- **État** : 14 brouillons en prod, rangés et tagués (vérifié), 3 publiés complétés · **Prochaine action** : après
-  la relecture, simulation `publier-lot.ts --dir scripts/questions/4e-series-milieux`, puis `--publier` par David,
-  puis fichier des séries (worktree neuf `series-4e-milieux-fichier`) · **En attente de David** : relecture dans
-  `/dev/modeles?noeud=4&statut=draft` (les 14 brouillons de 4e sont tous de ce lot) · **Pièges** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : fini. 14 modèles neufs publiés, 3 publiés complétés, 14 séries (13 typées en deux parties, 1 de
+  Préparation) enregistrées et rattachées au modèle de chapitre (0 chapitre lié) ; fichier
+  `scripts/series/chapitres/4-milieux.json` avec ses ids · **Prochaine action** : aucune ; chapitre suivant :
+  `/series-chapitre 4` (chapitre 12) · **En attente de David** : rien (proposé : carte C1 en tête de la Préparation
+  « Droite des milieux » de Thalès en 3e) · **Pièges** : aucun · **Worktree / branche** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 11 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 11 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -39,7 +39,7 @@ Toutes les specs vertes. Écartés : voir `COMPLETER`/`ECARTES` de la compositio
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-4e-milieux-composition.py`](questions/series-4e-milieux-composition.py).
+Données : [`questions/series-4e-milieux-composition.py`](../../wip/questions/series-4e-milieux-composition.py).
 Page unique : https://claude.ai/artifact/EBuGUUkqVkW5rgcwMZ29xf
 
 | Partie                       | Groupe                       | Notion             | Types                                       |
@@ -151,3 +151,15 @@ David) :
 - 2026-12-21 : `20261221163636` poussée par le `db:migrate` de la session annales-bac (avec `20261221163158` du
   consentement), sur décision de David ; lue dans `schema_migrations` ; 14 brouillons rangés avec leur point (7 sous
   « droite des milieux », 7 sous « triangles »). Relecture demandée.
+- 2026-12-21 : relecture validée par David. Worktree `series-4e-milieux-fichier` ; générateur
+  `questions/series-4e-milieux-fichier.py` : 14 séries, 82 items (77 questions et 5 cartes). Simulation prod :
+  a6b11e5f et 6827dc2a refusés pour leur niveau (5e, emprunt écrit dans la composition validée) → `niveauxAcceptes:
+['5']`. Essai local (modèle « Milieux 4e (essai) », chapitre de 6B West Bay, 14 neufs publiés en local, 6 empruntés
+  absents ôtés de la copie) : 14 enregistrées, rattachées, publiées ; relance : rien d'écrit ; `pnpm voir --compte prof
+--ordi` : Préparation dans sa section, deux parties dans l'ordre, rien en « Non classé », 0 erreur de console.
+- 2026-12-21 : `publier-lot --publier` de David : 14/14 publiés (statut relu). Simulation : 14 séries prêtes, 0
+  chapitre lié. `creer-series-chapitre --publier` de David : 14 enregistrées, 14 rattachées. Vérifié en prod (lecture
+  seule) : 14 séries, 13 typées toutes avec notion et partie, 1 de Préparation dans sa section. Ids commités (PR
+  #4415). Journal d'année : chapitre 11 fait, ligne « Préparations à revoir » ajoutée. La carte C1 (`76e0c4c9`,
+  « Cours : la droite des milieux ») pourrait ouvrir la Préparation « Droite des milieux » de Thalès en 3e (5
+  questions `bdcc75c5`, sans Cours) : proposé à David. Journal archivé.

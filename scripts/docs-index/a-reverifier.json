@@ -4,17 +4,17 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 180
+			"count": 192
 		},
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 176
+			"count": 181
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 151
+			"count": 154
 		},
 		{
 			"doc": "systeme/mathast/README.md",
@@ -29,17 +29,17 @@
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
+			"count": 95
+		},
+		{
+			"doc": "systeme/fiches-et-pdf.md",
+			"verifie": "2026-12-08",
 			"count": 91
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
 			"verifie": "2026-12-08",
 			"count": 88
-		},
-		{
-			"doc": "systeme/fiches-et-pdf.md",
-			"verifie": "2026-12-08",
-			"count": 84
 		},
 		{
 			"doc": "systeme/atelier.md",
@@ -52,14 +52,14 @@
 			"count": 56
 		},
 		{
-			"doc": "systeme/surveillance-des-erreurs.md",
+			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
 			"count": 50
 		},
 		{
-			"doc": "systeme/srs.md",
+			"doc": "systeme/surveillance-des-erreurs.md",
 			"verifie": "2026-12-08",
-			"count": 49
+			"count": 50
 		},
 		{
 			"doc": "systeme/python/README.md",
@@ -72,9 +72,14 @@
 			"count": 48
 		},
 		{
+			"doc": "systeme/exercices.md",
+			"verifie": "2026-12-08",
+			"count": 40
+		},
+		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 33
+			"count": 35
 		},
 		{
 			"doc": "systeme/statistiques.md",
@@ -84,7 +89,7 @@
 		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 24
+			"count": 26
 		},
 		{
 			"doc": "systeme/outils-prof.md",
@@ -92,14 +97,14 @@
 			"count": 23
 		},
 		{
-			"doc": "systeme/exercices.md",
-			"verifie": "2026-12-08",
-			"count": 21
-		},
-		{
 			"doc": "systeme/messagerie-et-moderation.md",
 			"verifie": "2026-12-08",
-			"count": 21
+			"count": 22
+		},
+		{
+			"doc": "systeme/buddy-palotins.md",
+			"verifie": "2026-12-15",
+			"count": 18
 		},
 		{
 			"doc": "systeme/serveur.md",
@@ -107,13 +112,18 @@
 			"count": 16
 		},
 		{
-			"doc": "pratiques/tests.md",
+			"doc": "systeme/conformite/rgpd.md",
 			"verifie": "2026-12-08",
-			"count": 13
+			"count": 14
 		},
 		{
-			"doc": "systeme/buddy-palotins.md",
-			"verifie": "2026-12-15",
+			"doc": "systeme/univers-chiphre.md",
+			"verifie": "2026-12-08",
+			"count": 14
+		},
+		{
+			"doc": "pratiques/tests.md",
+			"verifie": "2026-12-08",
 			"count": 13
 		},
 		{
@@ -142,11 +152,6 @@
 			"count": 10
 		},
 		{
-			"doc": "systeme/conformite/rgpd.md",
-			"verifie": "2026-12-08",
-			"count": 10
-		},
-		{
 			"doc": "systeme/realtime.md",
 			"verifie": "2026-12-10",
 			"count": 10
@@ -167,17 +172,22 @@
 			"count": 8
 		},
 		{
+			"doc": "systeme/conformite/consentement-parental.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
+			"doc": "systeme/conformite/README.md",
+			"verifie": "2026-12-08",
+			"count": 8
+		},
+		{
 			"doc": "systeme/mathoux.md",
 			"verifie": "2026-12-08",
 			"count": 8
 		},
 		{
 			"doc": "systeme/python/executor-pattern.md",
-			"verifie": "2026-12-08",
-			"count": 8
-		},
-		{
-			"doc": "systeme/univers-chiphre.md",
 			"verifie": "2026-12-08",
 			"count": 8
 		},
@@ -198,11 +208,6 @@
 		},
 		{
 			"doc": "pratiques/couvrir-un-niveau.md",
-			"verifie": "2026-12-08",
-			"count": 5
-		},
-		{
-			"doc": "systeme/conformite/README.md",
 			"verifie": "2026-12-08",
 			"count": 5
 		},
@@ -247,6 +252,11 @@
 			"count": 4
 		},
 		{
+			"doc": "systeme/editeur-riche.md",
+			"verifie": "2026-12-08",
+			"count": 4
+		},
+		{
 			"doc": "systeme/export-competences.md",
 			"verifie": "2026-12-08",
 			"count": 4
@@ -258,11 +268,6 @@
 		},
 		{
 			"doc": "systeme/atelier-syntaxe.md",
-			"verifie": "2026-12-08",
-			"count": 3
-		},
-		{
-			"doc": "systeme/conformite/consentement-parental.md",
 			"verifie": "2026-12-08",
 			"count": 3
 		},
@@ -363,11 +368,6 @@
 		},
 		{
 			"doc": "systeme/dictionnaire.md",
-			"verifie": "2026-12-08",
-			"count": 1
-		},
-		{
-			"doc": "systeme/editeur-riche.md",
 			"verifie": "2026-12-08",
 			"count": 1
 		},

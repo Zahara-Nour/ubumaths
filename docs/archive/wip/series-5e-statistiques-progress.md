@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : rangement en prod, relecture à faire._
+_Mis à jour le 2026-12-21 : chantier fini, journal archivé._
 
-- **État** : 24 brouillons en prod, rangés et tagués (PR #4413, migration poussée par le `db:migrate` de la session
-  annales-bac, vérifié en prod : 24 rangés, 24 tags, migration `20261221170102` appliquée) · **Prochaine action** :
-  relecture par David, puis `publier-lot --publier` et `update-published-questions --lot statistiques-erreurs-5
---publier` (David, depuis le dépôt principal), puis fichier des séries dans un worktree `series-5e-statistiques-fichier`
-  · **En attente de David** : relecture des 24 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** :
-  un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt ; réponse ou message d'erreur prévue ≤ 500 caractères ·
-  **Worktree** : aucun (le prochain : `../ubumaths-wt-series-5e-statistiques-fichier`).
+- **État** : fini. 24 modèles neufs publiés, erreurs prévues de 11 publiés écrites en prod, 33 séries enregistrées et
+  rattachées au modèle de chapitre (vérifié en prod : 33 rattachements, seule la Préparation sans notion ; 0 chapitre
+  lié, donc 0 publication) ; fichier `scripts/series/chapitres/5-statistiques.json` commité avec ses ids ·
+  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 5`, ch. 13) · **En attente de David** : rien (Préparation de 4e « Moyenne et fréquences en 5e » complétée par les cartes
+  2c4bb8ea et 4a53c856, « oui » de David, PR #4417) · **Worktree** : aucun.
 
 ---
 
-Skill `series-chapitre`, niveau `5`, chapitre 12 du [journal d'année](cinquieme-progress.md).
+Skill `series-chapitre`, niveau `5`, chapitre 12 du [journal d'année](../../wip/cinquieme-progress.md).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -54,7 +52,7 @@ saisie (liste `SANS_ERREUR` de la composition). Tous les publiés de 5e ont un p
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-5e-statistiques-composition.py`](questions/series-5e-statistiques-composition.py)
+Données : [`questions/series-5e-statistiques-composition.py`](../../wip/questions/series-5e-statistiques-composition.py)
 (totaux par script). Page à cocher : https://claude.ai/artifact/RvjPRGjMoPtWLH6evUqCHh.
 
 | Partie                              | Groupes (rangement) · types                                                                                                                                                                           | Séries |
@@ -101,7 +99,7 @@ pris** ; voisins évités : « Vrai ou faux : fréquence et probabilité » (6e)
 Formes : **Cours** = 8 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 6 vrai/faux,
 `intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; Applications et Problèmes à
 saisie (P1 et P4 finissent par un choix). Chaque variation a un coup de pouce et une correction en étapes (sans « 1. »
-en tête). Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune
+en tête). Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune
 en `exerciseInstruction` seulement quand l'énoncé n'est que la formule ; `$$…$$` seulement seule ou en fin de phrase.
 Tableaux de plus de 4 colonnes vérifiés sur petit téléphone (`pnpm voir --petit`). Pourcentages et angles tirés
 entiers ; fractions attendues avec `acceptDecimal` quand le décimal est court. Variables : jamais `e` ni `i`. Erreurs
