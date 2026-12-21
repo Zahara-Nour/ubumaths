@@ -96,9 +96,11 @@ l'accord des parents, les journaux, les erreurs et les prestataires.
 - **L'analyse d'impact** est en brouillon et ne couvre ni le carnet de liaison ni les cours
   particuliers (T15, T49) ; la marche à suivre en cas de fuite attend la relecture de David.
 - **L'intelligence artificielle** : contrat et promesse de ne rien garder à confirmer (T13).
-- **Des restes rares** : une suppression de compte en échec n'est jamais reprise (L217), quelques
-  lignes du journal des écritures survivent à l'effacement (L218), et le nettoyage du dimanche se
-  dit réussi quand une partie seulement a marché (L219).
+- **Des restes rares, corrigés le 2026-12-21** (L217 à L220, en ligne au prochain déploiement) :
+  une suppression de compte en échec est reprise quand le compte n'existe plus, et perd IP et
+  navigateur au bout d'un an ; le journal des écritures est vidé une seconde fois après
+  l'effacement du compte ; le nettoyage de chaque nuit se dit « partiel » quand une partie
+  seulement a marché.
 - **Des adresses secrètes qui fuient** : celles des cours et cahiers partagés par lien partent en
   clair vers la mesure d'audience (L215), et le détail technique d'une erreur n'est pas nettoyé
   (L214).
@@ -196,7 +198,8 @@ _Vérifié le 2026-12-08._
 > Fichiers du storage : retirés par la route, et repris chaque dimanche par
 > `/api/cron/deleted-account-files` tant que `account_deletion_audit.storage_removed_at` est nul
 > (purge C11 comprise, 2026-10-13). Lignes d'`audit_logs` de l'élève vidées de leurs valeurs, IP et
-> navigateur (D50) ; `account_deletion_audit` purgée à 1 an, sauf fichiers encore à retirer (D51).
+> navigateur (D50), une seconde fois après l'effacement du compte (L218) ; `account_deletion_audit`
+> purgée à 1 an, sauf fichiers encore à retirer (D51), qui perdent alors IP et navigateur (L217).
 
 _Vérifié le 2026-12-08._
 

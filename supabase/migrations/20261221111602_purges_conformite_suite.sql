@@ -218,8 +218,9 @@ BEGIN
 	-- 0 ter. Profils dont l'élève a changé le statut (écart L218) : la cascade
 	--    profiles_status_changed_by_fkey (SET NULL) de deleteUser écrivait une ligne
 	--    d'audit UPDATE avec son identifiant dans old_values. On remet la colonne à NULL
-	--    ici, puis on vide la ligne que cette modification vient d'écrire (et elle seule :
-	--    les autres modifications de ces profils gardent leurs valeurs).
+	--    ici, puis on vide la ligne que cette modification vient d'écrire, et celles qui
+	--    avaient posé son identifiant dans ces profils (les autres modifications de ces
+	--    profils gardent leurs valeurs).
 	--    La garde guard_profile_reserved_fields laisse passer : current_user n'est ni
 	--    authenticated ni anon dans cette fonction SECURITY DEFINER.
 	WITH changed AS (
@@ -233,7 +234,8 @@ BEGIN
 	SET old_values = NULL, new_values = NULL, ip_address = NULL, user_agent = NULL
 	WHERE table_name = 'profiles'
 	  AND record_id = ANY (v_status_profiles)
-	  AND old_values ->> 'status_changed_by' = p_user_id::text;
+	  AND (old_values ->> 'status_changed_by' = p_user_id::text
+	       OR new_values ->> 'status_changed_by' = p_user_id::text);
 	v_result := v_result || jsonb_build_object(
 		'profiles_status_changed_by_nullified', cardinality(v_status_profiles));
 

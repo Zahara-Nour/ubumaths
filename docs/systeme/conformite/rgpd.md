@@ -454,7 +454,9 @@ _Vérifié le 2026-12-08._
 > pas retires par le SQL (chemins consignes dans `cleanup_result`) : une tache hebdomadaire
 > (`/api/cron/deleted-account-files`, cron Vercel du dimanche) les retire, et date la ligne
 > d'audit (`storage_removed_at`) une fois tout retire. Elle reprend aussi les retraits echoues
-> de la suppression par l'eleve. Le meme passage retire les pieces jointes de la messagerie restees
+> de la suppression par l'eleve, et ses suppressions en echec (base nettoyee, identifiant pas
+> efface) une fois le compte disparu : tant qu'il existe, ses fichiers sont encore les siens
+> (ecart L217, 2026-12-21). Le meme passage retire les pieces jointes de la messagerie restees
 > sans ligne en base (message purge apres 3 ans, piece jointe retiree). Autres durees reelles :
 > `error_logs` 30 j, `audit_logs` 60 j, `user_presence` 30 j, `friendships` refusees 2 ans,
 > `messages` / `private_messages` 3 ans.
@@ -802,7 +804,8 @@ correspond plus au code et a été retiré. Ordre actuel :
    3 ans et `private_messages` 3 ans (HARD delete) ; `audit_logs` 60 j ; `error_occurrences` 30 j ;
    `background_job_runs` 1 an ; `account_deletion_audit` 1 an (`cleanup_account_deletion_audit`),
    sauf les lignes dont les fichiers ne sont pas encore retirés du stockage (`storage_removed_at`
-   nul et `cleanup_result.storage_paths` non vide : la seule liste de ce qui reste à retirer) ;
+   nul et `cleanup_result.storage_paths` non vide : la seule liste de ce qui reste à retirer),
+   qui perdent leur IP et leur navigateur (écart L217, `20261221111602`) ;
 3. compteurs par table dans `background_job_runs` (job `retention_cleanup`), statut `success`,
    `partial` (une étape au moins en échec) ou `failed`.
 
@@ -898,10 +901,17 @@ annulée — rien n'a été effacé à moitié, la route rend 500 et l'audit gar
   `user_agent` des lignes de l'élève (ce qu'il a fait, son profil quel que soit l'auteur, les
   lignes qui le nomment par `student_id`, ses lignes d'exercices) ; date, action, table, auteur et
   ligne visée restent jusqu'à la purge à 60 jours. Les lignes écrites ensuite par l'effacement et
-  la cascade sont des `DELETE`, déjà sans valeurs ;
+  la cascade sont des `DELETE`, déjà sans valeurs. Écart L218 (`20261221111602`) : la route rejoue
+  le vidage (`minimize_account_audit_logs`) après `auth.admin.deleteUser`, pour une ligne écrite
+  par l'élève entre les deux ; `delete_user_account` remet à NULL `profiles.status_changed_by` qui
+  le nomme et vide les lignes d'audit de ces profils qui copient son identifiant. Reste : une
+  modification par l'élève de sa maîtrise d'un exercice (`student_exercise_mastery`) entre les
+  deux appels, que seul `record_id` rattache à lui, n'est pas vidée (la ligne part avec la
+  cascade) ;
 - `account_deletion_audit` : hash SHA-256 **sans sel** de l'e-mail, IP, navigateur ; purgée à
   **1 an** par la purge du dimanche (écart D51), sauf les lignes dont les fichiers restent à
-  retirer du stockage.
+  retirer du stockage, qui perdent alors IP et navigateur (écart L217) ; l'empreinte de l'e-mail
+  et la liste des fichiers restent.
 
 _Vérifié le 2026-12-08._
 
