@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 15 policies, liens sans UPDATE. PR 2 bis (`feat/annales-bac-themes-coordonnees`, `20261221162159`) : la géométrie des complexes et des matrices propose « Géométrie avec coordonnées » (8 lignes, 585 → 593), décision de David du 2026-12-21. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : si la PR 2 bis n'est pas mergée et migrée, la finir (CI, `pr:merger`, `db:migrate` depuis `main`). Puis PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
+- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 15 policies, liens sans UPDATE. PR 2 bis (#4406, `20261221162159`, **mergée et migrée en prod** le 2026-12-21, vérifié : 593 lignes) : la géométrie des complexes et des matrices propose « Géométrie avec coordonnées » (8 lignes, 585 → 593), décision de David du 2026-12-21. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
 - **En attente de David** : rien.
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). Correspondance des thèmes = arbre actif du 2026-12-21 : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : `ubumaths-wt-annales-bac-coordonnees` tant que la PR 2 bis n'est pas mergée ; le suivant part d'`origin/main`.
+- **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
 
