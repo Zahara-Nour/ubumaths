@@ -82,7 +82,11 @@ export const POINTS_1GEN_PROBABILITES_CONDITIONNELLES =
  */
 export const FUSION_ECRITURE_SIMPLIFIEE =
 	'supabase/migrations/20261221081901_questions_5_calcul_litteral_rangement_fusion_ecriture_simplifiee.sql';
-/** Du plus récent au plus ancien. */
+/**
+ * Du plus récent au plus ancien. Une migration qui change l'arbre APRÈS coup (nœud archivé, point
+ * re-rattaché) va AUSSI dans `TREE_CHANGES` (plus bas), pour les tests qui rejouent une migration
+ * plus ancienne.
+ */
 const LATER = [
 	FUSION_ECRITURE_SIMPLIFIEE,
 	POINTS_1GEN_PROBABILITES_CONDITIONNELLES,
@@ -122,13 +126,21 @@ export async function undoLaterMigrations(pg: Client, after?: string): Promise<v
  * Migrations qui changent l'arbre APRÈS coup (nœud archivé, point re-rattaché), dans l'ordre
  * chronologique. La pile de test les porte toutes : le test d'une migration plus ANCIENNE ne
  * retrouverait plus le nœud ou le point de son époque. Chacune doit avoir un rollback qui passe sur
- * une base sans les contenus (forme de la CI), prouvé par son propre test.
+ * une base sans les contenus (forme de la CI), prouvé par son propre test. Chacune va AUSSI dans
+ * `LATER` (plus haut), pour les tests qui défont toutes les migrations postérieures.
  */
 const TREE_CHANGES = [FUSION_ECRITURE_SIMPLIFIEE];
 
-/** Horodatage (14 chiffres) d'une migration de `supabase/migrations/` ; `null` sinon. */
+/**
+ * Horodatage (14 chiffres) d'une migration ; `null` hors de `supabase/migrations/` (migration
+ * synthétique d'un test). Un chemin de `supabase/migrations/` sans horodatage reconnu lève : il ne
+ * doit pas passer en silence pour une migration synthétique.
+ */
 function timestampOf(migration: string): string | null {
-	return /^supabase\/migrations\/(\d{14})_/.exec(migration)?.[1] ?? null;
+	if (!migration.includes('supabase/migrations')) return null;
+	const match = /^supabase\/migrations\/(\d{14})_[^/]+\.sql$/.exec(migration);
+	if (!match) throw new Error(`migration sans horodatage reconnu : ${migration}`);
+	return match[1];
 }
 
 /**
@@ -140,6 +152,10 @@ function timestampOf(migration: string): string | null {
 export async function treeOfItsTime(pg: Client, migration: string): Promise<void> {
 	const own = timestampOf(migration);
 	if (own === null) return;
-	const later = TREE_CHANGES.filter((m) => (timestampOf(m) ?? '') > own);
+	const later = TREE_CHANGES.filter((m) => {
+		const theirs = timestampOf(m);
+		if (theirs === null) throw new Error(`TREE_CHANGES hors de supabase/migrations : ${m}`);
+		return theirs > own;
+	});
 	for (const m of [...later].reverse()) await pg.query(extractRollback(m));
 }

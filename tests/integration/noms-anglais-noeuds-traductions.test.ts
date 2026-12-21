@@ -98,13 +98,19 @@ describe('Noms anglais des nœuds : le lot de traductions (migration de données
 	beforeAll(async () => {
 		pg = await getPostgresClient();
 		await pg.query('begin');
-		await treeOfItsTime(pg, MIGRATION);
-		await poserEtatProd(pg);
-		await pg.query(readFileSync(MIGRATION, 'utf-8'));
-		apres = await lireNoms(pg);
-		actifs = await lireCheminsActifs(pg);
-		await pg.query(extractRollback(MIGRATION));
-		annule = await lireNoms(pg);
+		try {
+			await treeOfItsTime(pg, MIGRATION);
+			await poserEtatProd(pg);
+			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			apres = await lireNoms(pg);
+			actifs = await lireCheminsActifs(pg);
+			await pg.query(extractRollback(MIGRATION));
+			annule = await lireNoms(pg);
+		} catch (erreur) {
+			// un échec referme la transaction (afterAll la retrouverait ouverte)
+			await pg.query('rollback');
+			throw erreur;
+		}
 	}, 60_000);
 
 	afterAll(async () => {
@@ -141,8 +147,8 @@ describe('Noms anglais des nœuds : la migration n’efface rien et refuse un ar
 
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
-		await treeOfItsTime(pg, MIGRATION);
 		try {
+			await treeOfItsTime(pg, MIGRATION);
 			await corps();
 		} finally {
 			await pg.query('rollback');
