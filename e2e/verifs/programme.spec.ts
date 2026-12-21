@@ -496,7 +496,7 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
 				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'automatisme') returning id`,
+				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[
@@ -573,7 +573,7 @@ test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le 
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
 				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'automatisme') returning id`,
+				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[

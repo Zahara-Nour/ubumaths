@@ -166,10 +166,7 @@ describe('getExercises', () => {
 
 		await getExercises(mockSupabase, { category: 'technique' });
 
-		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('category', [
-			'technique',
-			'automatisme'
-		]);
+		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('category', 'technique');
 	});
 
 	it('should apply tags filter via junction (fetchResourceIdsByAnyTag)', async () => {
@@ -709,10 +706,7 @@ describe('getTeacherExercises', () => {
 		});
 
 		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('created_by', 'teacher-123');
-		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('category', [
-			'technique',
-			'automatisme'
-		]);
+		expect(mockSupabase.__mockQuery.eq).toHaveBeenCalledWith('category', 'technique');
 		// Tags are resolved via the junction, not via .contains() on a column.
 		expect(fetchResourceIdsByAnyTag).toHaveBeenCalledWith(mockSupabase, 'exercise', ['algèbre']);
 		expect(mockSupabase.__mockQuery.in).toHaveBeenCalledWith('id', ['ex-1']);

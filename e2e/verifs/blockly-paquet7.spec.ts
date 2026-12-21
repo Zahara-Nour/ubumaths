@@ -800,7 +800,7 @@ async function exercice(titre: string, enonce: string): Promise<{ id: string; ti
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
 			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, $4, '{}', 'Verifs7', $2, 'automatisme') returning id`,
+			 values ($1, $4, '{}', 'Verifs7', $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[

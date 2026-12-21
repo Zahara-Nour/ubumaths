@@ -480,7 +480,7 @@ async function createFicheDecor(): Promise<FicheDecor> {
 	const exercise = await sql<{ id: string }>(
 		withFirstVersion(
 			`insert into exercises (title, created_by, is_public, slug, category)
-			 values ('Verifs QR', $1, true, $2, 'automatisme') returning id`,
+			 values ('Verifs QR', $1, true, $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[

@@ -465,9 +465,10 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   sans version (incohérence) est exporté sans contenu, avec `versions: []`, au lieu d'interrompre
   l'export.
   Catégorie et format ([ADR 0058](../adr/0058-classement-des-exercices.md)) : l'export garde la
-  catégorie telle qu'en base ; à la restauration, l'ancienne `automatisme` devient `technique`, toute
-  autre valeur passe telle quelle (1 à 50 caractères ; la contrainte de la base refuse ligne par
-  ligne une valeur inconnue). Le `format` est sauvegardé ; une sauvegarde antérieure à la colonne
+  catégorie telle qu'en base ; à la restauration JSON, l'ancienne `automatisme` (sauvegarde d'avant
+  le renommage des lignes) devient `technique` (`fromFormerCategory`), toute autre valeur passe
+  telle quelle (1 à 50 caractères ; la contrainte, réduite aux quatre catégories, refuse ligne par
+  ligne une valeur inconnue). Un vieux dump SQL en `automatisme`, rejoué tel quel, serait refusé. Le `format` est sauvegardé ; une sauvegarde antérieure à la colonne
   laisse le format en place. _Vérifié le 2026-12-21._
   Ce n'est **pas** une sauvegarde de la base : voir
   [procedure-restauration.md](../pratiques/procedure-restauration.md).

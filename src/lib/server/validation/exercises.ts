@@ -606,7 +606,7 @@ const exerciseVariationResponseSchema = z.object({
 export const exerciseResponseSchema = z.object({
 	id: z.string().uuid(),
 	slug: z.string().nullable().optional(),
-	// Une ligne encore en `automatisme` (avant le renommage, ADR 0058) repart en `technique`
+	// Une valeur inconnue repart en `technique` (ADR 0058)
 	category: z.string().transform(asExerciseCategory),
 	format: z.string().optional().transform(asExerciseFormat),
 	tags: z.array(z.string()).optional(),

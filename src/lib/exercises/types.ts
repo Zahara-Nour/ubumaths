@@ -30,8 +30,8 @@ export type { ExerciseCategory, ExerciseFormat } from './categories.ts';
 export {
 	EXERCISE_CATEGORY_VALUES,
 	EXERCISE_CATEGORIES,
-	LEGACY_TECHNIQUE_CATEGORY,
-	categoryDbValues,
+	FORMER_TECHNIQUE_CATEGORY,
+	fromFormerCategory,
 	exerciseCategoryLabel,
 	EXERCISE_FORMAT_VALUES,
 	EXERCISE_FORMATS,

@@ -29,23 +29,23 @@ export const EXERCISE_CATEGORIES: { value: ExerciseCategory; label: string }[] =
 ];
 
 /**
- * Ancienne valeur encore en base jusqu'au renommage des lignes (après le `deploy:prod` de la
- * PR qui écrit `technique`). À retirer avec ce renommage.
+ * Ancien nom de « technique » (avant l'ADR 0058). Plus jamais en base (lignes renommées) :
+ * on ne le rencontre plus que dans les fichiers d'avant (export, sauvegarde) et les anciennes
+ * adresses, qui le convertissent à la lecture.
  */
-export const LEGACY_TECHNIQUE_CATEGORY = 'automatisme';
+export const FORMER_TECHNIQUE_CATEGORY = 'automatisme';
 
-/** Valeurs de `exercises.category` que cherche le filtre d'une catégorie. */
-export function categoryDbValues(category: ExerciseCategory): string[] {
-	return category === 'technique' ? ['technique', LEGACY_TECHNIQUE_CATEGORY] : [category];
+/** Catégorie lue dans un ancien fichier ou une ancienne adresse : l'ancien nom devient « technique ». */
+export function fromFormerCategory(category: string): string {
+	return category === FORMER_TECHNIQUE_CATEGORY ? 'technique' : category;
 }
 
 /**
- * Libellé d'une catégorie lue en base (ancienne valeur comprise). Jamais le code brut : une
- * valeur inconnue s'affiche « Non catégorisé » (V291).
+ * Libellé d'une catégorie lue en base. Jamais le code brut : une valeur inconnue s'affiche
+ * « Non catégorisé » (V291).
  */
 export function exerciseCategoryLabel(category: string): string {
-	const value = category === LEGACY_TECHNIQUE_CATEGORY ? 'technique' : category;
-	return EXERCISE_CATEGORIES.find((c) => c.value === value)?.label ?? 'Non catégorisé';
+	return EXERCISE_CATEGORIES.find((c) => c.value === category)?.label ?? 'Non catégorisé';
 }
 
 /**

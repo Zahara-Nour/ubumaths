@@ -12,7 +12,8 @@ import { GRADE_CODES } from '#lib/types/grades.ts';
 import {
 	EXERCISE_CATEGORY_VALUES,
 	EXERCISE_FORMAT_VALUES,
-	LEGACY_TECHNIQUE_CATEGORY,
+	FORMER_TECHNIQUE_CATEGORY,
+	fromFormerCategory,
 	type ExerciseCategory
 } from './categories.ts';
 
@@ -41,9 +42,9 @@ const gradeCodeSchema = z.enum(GRADE_CODES);
  * ```
  */
 const categorySchema = z
-	.enum([...EXERCISE_CATEGORY_VALUES, LEGACY_TECHNIQUE_CATEGORY])
+	.enum([...EXERCISE_CATEGORY_VALUES, FORMER_TECHNIQUE_CATEGORY])
 	// Un ancien export dit encore « automatisme » : il s'importe en « technique » (ADR 0058)
-	.transform((c): ExerciseCategory => (c === LEGACY_TECHNIQUE_CATEGORY ? 'technique' : c));
+	.transform((c) => fromFormerCategory(c) as ExerciseCategory);
 
 /**
  * Schema for tags array

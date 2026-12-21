@@ -13,7 +13,6 @@ import type {
 	ExerciseCategory,
 	InstanceGenerationResult
 } from '#lib/exercises/types.ts';
-import { categoryDbValues } from '#lib/exercises/categories.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { Variable } from '#lib/ubumark/index.ts';
 import {
@@ -158,7 +157,7 @@ export async function getExercises(
 
 	// Apply filters
 	if (filters.category) {
-		query = query.in('category', categoryDbValues(filters.category));
+		query = query.eq('category', filters.category);
 	}
 
 	if (filters.tags && filters.tags.length > 0) {
@@ -702,7 +701,7 @@ export async function getTeacherExercises(
 
 	// Apply filters (same as getExercises)
 	if (filters.category) {
-		query = query.in('category', categoryDbValues(filters.category));
+		query = query.eq('category', filters.category);
 	}
 
 	if (filters.tags && filters.tags.length > 0) {

@@ -71,7 +71,7 @@
 	let englishTitle = $state(typeof storedEnglishTitle === 'string' ? storedEnglishTitle : '');
 	let slug = $state(initialExercise?.slug || '');
 	let source = $state(initialExercise?.source || '');
-	// La page passe la ligne brute : une catégorie encore en `automatisme` se lit `technique`
+	// La page passe la ligne brute : une catégorie inconnue se lit `technique`
 	// (ADR 0058), sinon le menu resterait vide et l'API refuserait l'enregistrement
 	let category = $state<ExerciseCategory | ''>(
 		initialExercise?.category ? asExerciseCategory(initialExercise.category) : ''
