@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR du lot #4422 mergée, worktree de rangement ouvert._
+_Mis à jour le 2026-12-21 : brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : lot mergé (19 neufs, lot `ratios-erreurs-4`) · **Prochaine action** : après la création des brouillons,
-  `migration-rangement.ts --nom 4_series_ratios`, PR de rangement ; puis relecture dans `/dev/modeles` · **En attente
-  de David** : `create-questions --dir <worktree rangement>/scripts/questions/4e-series-ratios --publier` ;
-  `update-published-questions --lot ratios-erreurs-4 --publier` (depuis le dépôt principal) · **Pièges** : `{{eval}}`
+- **État** : lot mergé ; 19 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement
+  écrite · **Prochaine action** : PR de rangement verte → merge → `db:migrate` par David ; relecture dans
+  `/dev/modeles` · **En attente de David** : `update-published-questions --lot ratios-erreurs-4 --publier` (depuis le
+  dépôt principal) ; `db:migrate` après le merge · **Pièges** : `{{eval}}`
   sans espace des milliers · **Worktree / branche** : `ubumaths-wt-series-4e-ratios-rangement`,
   `feat/series-4e-ratios-rangement`.
 
@@ -170,3 +170,5 @@ David) :
   5 cibles. Essai local : aperçus (choix tirés, ranger, tableau, 2 et 3 cases, carte) sans erreur de console.
 - 2026-12-21 : PR #4422 mergée (conflit de la liste des lots résolu en gardant `equations-erreurs-5`). Worktree
   `series-4e-ratios-rangement` ouvert ; simulation `create-questions` : 19 à créer.
+- 2026-12-21 : 19 brouillons créés en prod par David. Migration `20261221215958_questions_4_series_ratios_rangement_tags`
+  (19 rangés), test d'intégration `migrations-rangement-tags` vert.
