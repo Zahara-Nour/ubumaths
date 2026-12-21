@@ -1,6 +1,6 @@
-# Table de correspondance thèmes ↔ nœuds de l'arbre (brouillon)
+# Table de correspondance thèmes ↔ nœuds de l'arbre
 
-> Chantier `annales-bac`, phase 0. Brouillon du 2026-12-21, **à valider groupe par groupe par David**.
+> Chantier `annales-bac`, phase 0. Validée par David groupe par groupe le 2026-12-21.
 > Sert seulement à **proposer** des thèmes : les nœuds d'un exercice proposent les thèmes qui y
 > renvoient, David coche. Le filtre Thèmes ne lit que les thèmes choisis.
 >
