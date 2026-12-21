@@ -8,7 +8,8 @@
  *
  * Échelle : `taille:` (8 cm par défaut, 12 cm pour un grand bloc à centaines
  * ou milliers) est la largeur d'une collection pleine largeur ; une collection plus étroite garde la même échelle. Plusieurs
- * collections côte à côte, réduites ensemble si elles dépassent la page.
+ * collections côte à côte, réduites ensemble si elles dépassent la page. Le
+ * dessin entier est encore réduit s'il dépasse sa colonne (`fitToColumn`).
  *
  * Noir sur blanc (photocopie) : objets gris clair cernés de noir.
  * Légendes en chaînes Typst littérales : rien n'y est lu comme du balisage.
@@ -164,14 +165,34 @@ function itemsTypst(items: CollectionItem[], k: number): string[] {
 function buildTypst(spec: CollectionSpec, build: number, widthCm: number): string {
 	const reserve = reserveScene(spec.drawing, build);
 	const k = (widthCm / COLLECTION_VIEW.fullWidth) * RESERVE_SCALE;
+	return fitToColumn(
+		[
+			'#align(center)[',
+			`#box(width: ${cm(reserve.width * k)}, height: ${cm(reserve.height * k)})[`,
+			...itemsTypst(reserve.items, k),
+			']',
+			'#v(4pt)',
+			`#box(width: ${cm(widthCm)}, height: ${cm(widthCm * (spec.large ? LARGE_BUILD_FRAME_RATIO : BUILD_FRAME_RATIO))}, stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"), radius: 3pt)`,
+			']'
+		].join('\n')
+	);
+}
+
+/**
+ * Le dessin, centré, insécable et réduit EN ENTIER (traits compris, proportions
+ * gardées) quand il est plus large que la place offerte : une colonne de fiche à
+ * deux colonnes ne fait qu'environ 8,5 cm (V339, décision de David du
+ * 2026-12-21). Un dessin qui tient garde sa taille. `layout` donne la largeur
+ * de la colonne ; largeur infinie (boîte sans largeur) : rien n'est réduit.
+ */
+function fitToColumn(body: string): string {
 	return [
-		'#align(center)[#block(breakable: false)[',
-		`#box(width: ${cm(reserve.width * k)}, height: ${cm(reserve.height * k)})[`,
-		...itemsTypst(reserve.items, k),
-		']',
-		'#v(4pt)',
-		`#box(width: ${cm(widthCm)}, height: ${cm(widthCm * (spec.large ? LARGE_BUILD_FRAME_RATIO : BUILD_FRAME_RATIO))}, stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"), radius: 3pt)`,
-		']]'
+		'#layout(size => {',
+		`  let drawing = [${body}]`,
+		'  let width = measure(drawing).width',
+		'  let ratio = if width > size.width { size.width / width } else { 1 }',
+		'  align(center, block(breakable: false, scale(ratio * 100%, reflow: true, drawing)))',
+		'})'
 	].join('\n');
 }
 
@@ -206,9 +227,5 @@ export function generateCollectionTypst(node: CollectionNode): string {
 		return `[#stack(dir: ttb, spacing: 4pt, align(center, text(size: 9pt, weight: "bold", ${typstString(caption)})), [${frame}])]`;
 	});
 
-	return [
-		'#align(center)[#block(breakable: false)[',
-		`#stack(dir: ltr, spacing: ${cm(GAP_CM)}, ${cells.join(', ')})`,
-		']]'
-	].join('\n');
+	return fitToColumn(`#stack(dir: ltr, spacing: ${cm(GAP_CM)}, ${cells.join(', ')})`);
 }
