@@ -4,7 +4,7 @@
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse (+ Cercle trigonométrique), Calcul et algèbre, Géométrie validés ; filtre par thèmes OU dans un groupe, ET entre groupes.
 - **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (reste : Probabilités et statistiques, puis Expertes : Nombres complexes, Graphes et matrices) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : rien ; présenter le groupe Probabilités et statistiques (brouillon : Statistiques · Probabilités · Probabilités conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Dénombrement (+ ensembles, produit cartésien) · Concentration et loi des grands nombres), en le confrontant aux données comme pour les autres groupes.
+- **En attente de David** : valider le groupe Probabilités et statistiques (12 thèmes, voir « Groupe Probabilités et statistiques, en cours ») : Probabilités simples, Échantillonnage, loi uniforme continue.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -194,6 +194,19 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
 - **Trois points de géométrie validés (David, 2026-12-21)** : Produit scalaire, pas un thème (outil → Mesures /
   Configurations) ; représentations paramétriques et équations cartésiennes, pas un thème (= Avec coordonnées) ;
   Cercle trigonométrique, un thème rangé en Analyse (19 thèmes en Analyse).
+- **Groupe Probabilités et statistiques, en cours (2026-12-21)**. Données : 123 annales sur 429 ont un mot
+  de probabilités (Probabilités conditionnelles 92, Loi binomiale 90, Variables aléatoires 43, Bienaymé-Tchebychev
+  25, Dénombrement 23 ; « Probabilités conditionnelles + Loi binomiale » 44) ; aucune annale de statistiques, loi
+  géométrique ou uniforme. Prod (`topic`) : Variables aléatoires 29 et Probabilités 23 (1re spé, ces dernières
+  rangées en fait en probabilités conditionnelles) ; Loi binomiale 23 et Loi géométrique 16 (Tle complémentaires,
+  sans nœud). Nœuds Dénombrement, Loi binomiale, Sommes et concentration, Autres lois : 0 exercice.
+  **Décidé par David** : **un thème par loi** (refus d'un thème « Lois de temps d'attente » regroupant géométrique
+  et exponentielle) ; **ajouter Statistiques à deux variables**.
+  Liste proposée : Statistiques · Statistiques à deux variables · Probabilités simples · Probabilités
+  conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle · Loi de Poisson ·
+  Dénombrement · Concentration et loi des grands nombres · Échantillonnage. Non encore validés : « Probabilités
+  simples » (au lieu de « Probabilités », trop large), « Échantillonnage » (doublon de l'arbre, 2nde et Tle
+  complémentaires), loi uniforme continue (thème à part ou non).
 - **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
   table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
