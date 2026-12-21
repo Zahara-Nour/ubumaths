@@ -94,6 +94,11 @@
   (second degré à trois endroits, x² = k, division euclidienne, contraposée…). Sans effet sur les
   thèmes (la table de correspondance les absorbe) ; gêne seulement le filtre Notion. À reprendre si
   ce filtre le demande. Revue complète : journal `annales-bac` § « Doublons : revue complète ».
+- **Points du programme mal placés dans l'arbre** (David, 2026-12-21, ex-Q8.3 du chantier `annales-bac`) :
+  ~13 points accrochés au mauvais nœud (point de 1re sur la notion parente, sous-notion qui ne porte que le
+  point de Terminale ; cas « suite auxiliaire » en 1re). Ne sert plus au niveau des exercices (lu sur leurs
+  points) ; sert encore aux points proposés à la saisie et au repli par les nœuds. Liste : journal
+  `annales-bac` § Q8.
 
 ## Modèles de questions et programmes
 
