@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V351 · L235 · M81 · C71 · D62 · T52 · E120
+Derniers numéros : V351 · L235 · M81 · C71 · D62 · T52 · E121
 
 ## Écarts
 
@@ -779,3 +779,4 @@ Derniers numéros : V351 · L235 · M81 · C71 · D62 · T52 · E120
 - T52 · RGPD · conformite · accord des parents (parental_consents) : le jeton du lien envoyé au parent (consent_token) est gardé en clair dans la base et lisible par le prof et l'admin, alors que les liens du carnet et des invitations ne sont gardés que hachés ; une copie de la base permettrait de donner l'accord à la place du parent tant que la demande est en attente. Relevé par le lot conformite-registres, 2026-12-21 · preuve : à la main · à faire
 - M81 · code mort · tableau blanc · WhiteboardToolbar.svelte (src/lib/whiteboard/components/) n'est importé nulle part : la barre du tableau blanc est FloatingToolbar, les réglages de flèche vivent dans StylePanel. Relevé par le lot selects-natifs, 2026-12-21 · preuve : commande `! test -e src/lib/whiteboard/components/WhiteboardToolbar.svelte` · à faire
 - V351 · bug visible · interface · Page Organisation d'une école (admin) : les fenêtres natives (année, période, vacances, duplication, <dialog> ouvert par showModal) s'affichent collées en haut à gauche de l'écran au lieu d'être centrées. Vu à l'écran (Chromium, 1440 px) par le lot selects-natifs, 2026-12-21 · preuve : à la main · à faire
+- E121 · vérification à l'écran · calculatrice · Séance plein écran (/automaths/test, calque .series-fullscreen z-50) sur grand écran : le panneau large de la calculatrice d'une question (QuestionCalculatorPanel, fixed z-40, portalisé) passerait SOUS le calque, donc invisible, si la séance propose la calculatrice. Déduit des classes par la revue du lot palotins-2, pas vu à l'écran : ouvrir la calculatrice dans une séance plein écran sur ordinateur · preuve : à la main · à faire
