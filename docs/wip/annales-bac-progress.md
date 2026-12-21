@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : points 1 et 2 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
-- **Prochaine action** : réponse de David sur titre / résumé des annales ; puis Q8.3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : titre et résumé des annales.
+- **Prochaine action** : Q8.3 (points mal placés) ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
+- **En attente de David** : Q8.3, correction des ~13 points mal placés.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -319,5 +319,6 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   l'import (rédigée par nous, jamais reprise d'un corrigé existant ; calculs vérifiés). La liste « annales sans
   correction » et le filtre Correction restent utiles pour les autres exercices.
 - Titre : 461 exercices sur 487 ont un titre (prod, ex. « La surréservation », « Les crêpes au plafond ») ; un
-  seul recopie la source (« EAM Sujet 0 (2025) Ex 2 »). Aucun champ résumé. Question posée à David : titre et
-  résumé des annales.
+  seul recopie la source (« EAM Sujet 0 (2025) Ex 2 »). Aucun champ résumé. **Décision (David, 2026-12-21)** :
+  chaque annale reçoit un **titre qui évoque son sujet, jamais sa source** (ex. « Connexions stables à un
+  réseau ») ; **pas de résumé** : titre + thèmes suffisent.
