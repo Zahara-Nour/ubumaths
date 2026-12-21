@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, lot 7c en cours (branche `feat/qui-est-ce-courbes-duel`)._
+_Mis à jour le 2026-12-21, après #4382 (lot 7c mergé)._
 
-- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : mergé (#4380), attend le prochain `deploy:prod`.
-- **Prochaine action** : 7c, le duel des courbes : codé et testé (voir « Lot 7c ») ; PR ouverte, puis `db:migrate` au merge.
-- **En attente de David** : `deploy:prod` pour livrer les lots 6 et 7b ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
+- **État** : **Cache-cache** ; quatre packs (entiers, fractions, figures, courbes) en solo et en duel. Lot 6 (gidouilles, #4355), 7b (solo des courbes, #4380) et 7c (duel des courbes, #4382) mergés, **attendent le prochain `deploy:prod`**. Migrations en prod (vérifiées) : `20261220112436_cache_cache_gidouilles.sql` et `20261221080554_polonais_duel_pack_courbes.sql` (contrainte `polonais_duels_pack_check` avec `courbes`).
+- **Prochaine action** : demander à David s'il veut la suite dans l'ordre de D6 (les polyèdres, phase 0 à proposer) ou clore le chantier.
+- **En attente de David** : `deploy:prod` pour livrer les lots 6, 7b et 7c ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
-  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
-  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
-  - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
-  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-courbes-duel`, `feat/qui-est-ce-courbes-duel`.
+  - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) et sa `note` éventuelle (dite en solo et en duel) ;
+  - carte = valeur (2-99), rang dans `FRACTION_CARDS`, `FIGURE_CARDS` ou `CURVE_CARDS` ; lettre = place dans la grille (`cardLetter`, `LETTERED_PACKS`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
+  - figures : 28 profils pour 24 cartes, courbes 30 : une carte retouchée peut faire tomber le tirage ;
+  - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours ; confirmation d'abandon = « Oui, abandonner ».
+- **Worktree / branche** : aucun (retirés au merge de #4382).
 
 ## Ce qu'on reprend de l'ancienne branche
 
