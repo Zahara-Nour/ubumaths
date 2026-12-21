@@ -383,7 +383,10 @@
 			/>
 		{/key}
 	{:else if zone !== null}
-		<div class="fixed right-6 bottom-20 z-40" data-testid="palotin-presence" data-hors-capture>
+		<!-- z-50, et monté après la page par le layout racine : par-dessus le calque de la
+		     séance plein écran (`.series-fullscreen`, z-50, V346) ; les fenêtres et menus,
+		     rendus à la fin du `body`, passent encore devant (V348) -->
+		<div class="fixed right-6 bottom-20 z-50" data-testid="palotin-presence" data-hors-capture>
 			<BuddySpeechBubble
 				message={current?.message ?? ''}
 				visible={current !== null && !statusOpen}

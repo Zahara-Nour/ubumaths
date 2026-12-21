@@ -199,11 +199,6 @@
 <!-- « Fermer le clavier » au-dessus du clavier virtuel MathLive, tant qu'il est ouvert -->
 <MathKeyboardClose />
 
-<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît -->
-{#if PalotinPresence && isStudent}
-	<PalotinPresence />
-{/if}
-
 <!-- Bouton « signaler » : serveur de dev seulement -->
 {#if SignalerButton}
 	<SignalerButton account={feedbackAccount} />
@@ -266,3 +261,10 @@
 		</div>
 	{/if}
 </div>
+
+<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît. Après la page dans le
+     DOM : à z-index égal, il passe devant le calque de la séance plein écran (V346) et
+     derrière les fenêtres et menus, rendus à la fin du `body` -->
+{#if PalotinPresence && isStudent}
+	<PalotinPresence />
+{/if}

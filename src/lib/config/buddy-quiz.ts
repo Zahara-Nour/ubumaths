@@ -15,23 +15,23 @@ export interface QuizQuestion {
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
 	{
-		question: 'Un exercice te resiste. Tu fais quoi ?',
+		question: 'Un exercice te résiste. Tu fais quoi ?',
 		answers: [
-			{ text: "Je fonce, je teste des trucs jusqu'a ce que ca passe", palotin: 'giron' },
-			{ text: "Je prends du recul, j'essaie de comprendre pourquoi ca coince", palotin: 'pile' },
+			{ text: "Je fonce, je teste des trucs jusqu'à ce que ça passe", palotin: 'giron' },
+			{ text: "Je prends du recul, j'essaie de comprendre pourquoi ça coince", palotin: 'pile' },
 			{ text: 'Je demande un coup de main ou je regarde un exemple', palotin: 'cotice' }
 		]
 	},
 	{
 		question: "Qu'est-ce qui te donne le plus envie de continuer ?",
 		answers: [
-			{ text: 'Battre mon record ou aller plus vite que la derniere fois', palotin: 'giron' },
+			{ text: 'Battre mon record ou aller plus vite que la dernière fois', palotin: 'giron' },
 			{ text: 'Comprendre un truc que je comprenais pas avant', palotin: 'pile' },
 			{ text: 'Voir que je progresse avec les autres', palotin: 'cotice' }
 		]
 	},
 	{
-		question: 'Tes potes diraient que tu es plutot...',
+		question: 'Tes potes diraient que tu es plutôt...',
 		answers: [
 			{ text: 'Celui/celle qui fonce en premier', palotin: 'giron' },
 			{ text: 'Celui/celle qui pose les questions bizarres', palotin: 'pile' },
@@ -41,9 +41,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 	{
 		question: "Les maths pour toi c'est...",
 		answers: [
-			{ text: 'Un defi a relever', palotin: 'giron' },
-			{ text: 'Un mystere a explorer', palotin: 'pile' },
-			{ text: 'Plus sympa quand on est bien accompagne', palotin: 'cotice' }
+			{ text: 'Un défi à relever', palotin: 'giron' },
+			{ text: 'Un mystère à explorer', palotin: 'pile' },
+			{ text: 'Plus sympa quand on est bien accompagné', palotin: 'cotice' }
 		]
 	}
 ];
@@ -55,7 +55,7 @@ export const PALOTIN_INFO: Record<
 	giron: {
 		name: 'Giron',
 		subtitle: 'Le triangle qui fonce',
-		description: 'Fonceur et enthousiaste, il voit les maths comme un defi !'
+		description: 'Fonceur et enthousiaste, il voit les maths comme un défi !'
 	},
 	pile: {
 		name: 'Pile',
@@ -65,6 +65,6 @@ export const PALOTIN_INFO: Record<
 	cotice: {
 		name: 'Cotice',
 		subtitle: 'La diagonale qui relie',
-		description: 'Chaleureux et motivant, il est toujours la pour toi !'
+		description: 'Chaleureux et motivant, il est toujours là pour toi !'
 	}
 };
