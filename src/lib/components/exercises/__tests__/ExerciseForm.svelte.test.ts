@@ -23,7 +23,7 @@ const EXERCISE = {
 
 describe('ExerciseForm', () => {
 	it('L232 : une version sans correction s’ouvre, correction exigée à l’enregistrement', async () => {
-		render(ExerciseForm, { exercise: EXERCISE, onsubmit: () => {} });
+		await render(ExerciseForm, { exercise: EXERCISE, onsubmit: () => {} });
 
 		await expect
 			.element(page.getByPlaceholder('Ex. : Équations du premier degré'))
