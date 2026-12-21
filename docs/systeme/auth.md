@@ -428,6 +428,15 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   par son parent (`noelie042`) : une saisie sans `@` est ramenée à `[a-z0-9]` (sans accent ni
   majuscule) puis changée en `noelie042@eleves.chiph.re` par `loginFormSchema`
   (`normalizeLoginIdentifier`). Le formulaire réaffiche la saisie brute, jamais l'adresse fictive.
+  **Retour à la page demandée** : une page qui envoie à `/auth/login?redirectTo=<chemin>` (duel,
+  Père Ubu, exercices Blockly) y est rejointe après la connexion. Le formulaire porte
+  `redirectTo` dans un champ caché (son action `?/login` efface la query de la page) ;
+  `destinationAfterLogin` le passe à `validateRedirectUrl` et retombe sur `/dashboard` pour un
+  chemin absent, trop long (> 2 048), avec un caractère de contrôle (un saut de ligne casse
+  l'en-tête `Location` : 500) ou vers un autre site (`//…`, `https://…`, `/\…`). Seuls les
+  chemins passent : une adresse absolue, même du site, aussi (son chemin peut redevenir `//…`). Même
+  règle pour un utilisateur déjà connecté qui ouvre la page de connexion (V332, tests :
+  `login-redirection.test.ts`).
 - **Google** : `googleSignIn` et `/auth/callback` sont **coupés côté serveur** tant que
   `GOOGLE_LOGIN_ENABLED` vaut `false` (la plateforme a quitté le domaine Google Workspace de
   l'ancienne école). La plomberie reste : domaine `@voltairedoha.com` imposé, profil manquant

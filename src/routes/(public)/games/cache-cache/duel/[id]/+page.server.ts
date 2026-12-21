@@ -1,8 +1,8 @@
 /**
  * Le Polonais masqué, page d'un duel (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
  *
- * Visiteur → connexion (`redirectTo` ; la connexion par identifiant ne le suit pas
- * encore : écart V332). Un compte qui n'est pas élève, ou pas approuvé, lit
+ * Visiteur → connexion (`redirectTo`, suivi aussi par la connexion par identifiant
+ * depuis V332). Un compte qui n'est pas élève, ou pas approuvé, lit
  * « Seuls les élèves jouent en duel. ». Un élève reçoit ce que rend le serveur
  * du duel (lot 3b) : sa partie, ou l'invitation d'un camarade de son école ;
  * sinon le refus du serveur (même message pour une partie inconnue et pour une
