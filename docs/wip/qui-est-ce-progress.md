@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-20, après #4372 (lot 7a, logique des courbes, mergé)._
+_Mis à jour le 2026-12-21, après #4372 (lot 7a mergé) et D50._
 
 - **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils, pas encore jouable.
 - **Prochaine action** : lot 7b, le solo des courbes : dessin (repère −4 à 4, quadrillage), fenêtre dite une fois à l'écran, `PACK_IDS`, `PACK_BONUS`, `PACK_WORDS` (« courbe », féminin), lettre par carte ; puis 7c (duel, migration additive de `polonais_duels_pack_check`).
-- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; fonction constante au catalogue (croissante et décroissante au sens large) ? ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
+- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
@@ -529,3 +529,7 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
   - sens de variation d'un carré au sommet hors fenêtre inversé (aucune carte touchée) : corrigé et testé ; gardes du catalogue (trou de l'inverse et début de la racine dans [−3 ; 3]) ;
   - le tracé compte maintenant les zéros (pas seulement « au moins un ») ; pour 1/x, le contre-exemple ne vient qu'à « décroissante ? ».
   - Laissé : « f(3) ≠ 1 » plutôt que « f(3) = √7 » pour √(x + 4).
+
+### Tranché (David, 2026-12-21 : « je te suis »)
+
+- **D50 — Pas de fonction constante au catalogue** : au sens large du programme, une constante est croissante ET décroissante ; l'élève répondrait « non » et perdrait sur une subtilité, alors que le jeu n'en a pas besoin (30 profils pour 24 cartes). Le test « pas de fonction constante » reste.
