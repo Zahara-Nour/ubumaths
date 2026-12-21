@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : phase 0 validée, lot en cours d'écriture._
 
-- **État** : composition validée ; phase 0 du lot (33 neufs, 17 publiés à compléter) proposée · **Prochaine action** :
-  après le « oui », worktree `series-5e-calcul-litteral`, générateurs du lot · **En attente de David** : validation de
-  la phase 0 · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; worktree `series-5e-calcul-litteral` (branche `feat/series-5e-calcul-litteral`), instantané
+  des 17 publiés exporté ; générateurs en cours (`-p1`, `-p2`, `-p3` pour les 33 neufs, `-erreurs-p1`, `-erreurs-p2`
+  pour les publiés) · **Prochaine action** : relire les générateurs, `question:specs`, simulations, essai local, PR du
+  lot · **En attente de David** : rien · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+  **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral` (journal sur `main`).
 
 ---
 
@@ -187,8 +188,12 @@ Les modèles empruntés à la 4e (`43c4f21f`, `050c8807`) ont déjà leurs erreu
 
 Phase 0 du lot : oui ? Recommandation : oui.
 
+**Réponse de David (2026-12-21)** : « oui ». Phase 0 du lot validée.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé (14 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 11 en cours.
 - 2026-12-21 : composition validée (« je valide », recommandations comprises). Phase 0 du lot proposée.
+- 2026-12-21 : phase 0 validée (« oui »). Worktree ouvert, instantané des 17 publiés ; cinq agents `pedagogy-expert`
+  écrivent les générateurs (trois pour les neufs, deux pour les erreurs des publiés).
