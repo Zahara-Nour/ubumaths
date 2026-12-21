@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : chantier ouvert le 2026-12-21. Étape 1 (le bloc), **phase 0 posée à David**, rien codé.
-- **Prochaine action** : réponses de David aux questions Q1 à Q7 (§ Phase 0 de l'étape 1).
+- **Prochaine action** : réponses de David aux questions de phase 0 (§ Phase 0 de l'étape 1) ; relevé et deux vérifications faits.
 - **En attente de David** : Q1 à Q7.
 - **Pièges** : la case `figure` n'est pas dans `CHALLENGE_KINDS` (une construction courte doit
   rester dans les jeux de classe) : il faudra un marqueur « épure » (Q2) ; le juge rend déjà
@@ -68,6 +68,30 @@ Ce qui en découle pour les épures :
   sur papier uni pour une épure (à vérifier : pourquoi la liste est fermée aujourd'hui).
 - **Descente** : la liste blanche (`figure` seul, nom exact) écarte déjà `figure-a-completer`.
   **Jeux de classe** : la figure à compléter n'est pas écartée (Q2).
+
+### Les deux vérifications (2026-12-21, essai jetable, non commité)
+
+Test lancé sur le vrai juge (`judgeConstruction`), figure (d) oblique, A hors de (d) :
+
+| Essai                                                                     | Résultat                                                                                                                                                               |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Perpendiculaire au compas seul, `outils: droite, compas`                  | **refusée à l'écriture** : « la perpendiculaire se trace à l'équerre » (`construction-parser.ts`)                                                                      |
+| Même tracé, équerre dans la palette mais pas utilisée                     | **juste** (4 gestes : 3 cercles, 1 droite)                                                                                                                             |
+| Même chose en 3 gestes (cercles centrés sur les points **cachés** de (d)) | **juste** : un point caché compte comme point de départ (piège pour une épure)                                                                                         |
+| Droite bien placée, à l'œil                                               | faux, « tracée à l'œil »                                                                                                                                               |
+| Tangente : `droite t = perpendiculaire(A, droite(O, A))`                  | **attendu faux** : le juge prend la droite intérieure (OA) pour l'attendu (le nom interne est posé sur l'appel imbriqué, comme pour `distance`) ; (OA) est jugée juste |
+| Tangente par une droite cachée de la figure, `perpendiculaire(A, oa)`     | juste au compas (5 gestes), (OA) refusée ; mais la garde d'auteur refuse (« oa n'est pas tracée, l'élève ne peut pas y poser l'équerre »)                              |
+
+Pourquoi la liste des droites est fermée (`assertLines`, `line.ts` ; journal archivé
+`controles-figure-progress.md`) : **pas le juge**, qui est générique (« une droite construite qui
+recouvre l'attendue »). Ce sont les **gardes de faisabilité** propres à chaque construction (la
+médiatrice a 2 unités dans la fenêtre, les cercles s'y coupent…), les **messages sur mesure** et le
+**dessin du corrigé**. Une expression quelconque n'a aucune garde qui dise si l'élève peut la
+construire dans la fenêtre.
+
+Piste qui en découle : **l'épure porte sa solution** (les gestes de la plus courte construction
+connue, écrits par l'auteur) ; la garde la fait passer au juge (preuve qu'elle est faisable dans la
+fenêtre), son nombre de traits donne le budget, et elle sert de corrigé.
 
 ## Phase 0 de l'étape 1 (le bloc)
 
