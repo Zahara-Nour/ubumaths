@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse (+ Cercle trigonométrique), Calcul et algèbre, Géométrie validés ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (reste : Probabilités et statistiques, puis Expertes : Nombres complexes, Graphes et matrices) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : valider le groupe Probabilités et statistiques (12 thèmes, voir « Groupe Probabilités et statistiques, en cours ») : Probabilités simples, Échantillonnage, loi uniforme continue.
+- **Prochaine action** : fixer avec David la liste des thèmes du dernier groupe, Expertes (Nombres complexes, Graphes et matrices ; Arithmétique est déjà en Calcul et algèbre) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : rien ; présenter le groupe Expertes, confronté aux données.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -207,6 +207,11 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   Dénombrement · Concentration et loi des grands nombres · Échantillonnage. Non encore validés : « Probabilités
   simples » (au lieu de « Probabilités », trop large), « Échantillonnage » (doublon de l'arbre, 2nde et Tle
   complémentaires), loi uniforme continue (thème à part ou non).
+- **Groupe Probabilités et statistiques validé (David, 2026-12-21), 13 thèmes** : Statistiques ·
+  Statistiques à deux variables · Probabilités simples (dont loi uniforme discrète = équiprobabilité) ·
+  Probabilités conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle ·
+  Loi de Poisson · Loi uniforme continue · Dénombrement · Concentration et loi des grands nombres ·
+  Échantillonnage.
 - **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
   table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
