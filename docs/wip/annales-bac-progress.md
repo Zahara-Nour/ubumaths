@@ -521,3 +521,42 @@ centre, jour) ne suffisent pas à distinguer tous les sujets.
   `DECLENCHEURS_DEFINER_VERIFIES` (M1), centre sans caractère de contrôle ni bidi (F1). Avis : `db:migrate` permis
   une fois B1 corrigé. Laissé (F2, F3, F4) : numéro déjà pris révélé par le 409 (seul le prof écrit), renommer un
   examen ne réécrit pas les textes, `created_at` lisible.
+
+## PR 4 — niveau calculé
+
+Worktree `ubumaths-wt-annales-bac-niveau`, branche `feat/annales-bac-niveau` (depuis `origin/main`, 2026-12-21).
+
+### Phase 0 (2026-12-21) : mesure en prod (lecture seule)
+
+Règle appliquée aux 363 exercices rangés (aucun n'a encore de point du programme : tous passent par le repli sur
+les nœuds). Un niveau G est **possible** si chaque nœud de l'exercice porte, dans sa descendance, un point vu au plus
+tard en G (G lui-même ou un niveau qui le précède dans la filière) ; le niveau calculé = les niveaux possibles les
+plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → expertes ; 1re spé → Tle complémentaires ;
+2nde → 1re générale → Tle générale ; 2nde → 1re techno → Tle techno.
+
+| Niveau coché | Niveau calculé (nombre d'exercices)                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 1re spé      | 1re spé 89 · 1re spé + 1re techno 73 · 1re gén + 1re spé + 1re techno 27 · 1re gén + 1re spé 12 · 2nde 13 · sans 11 … |
+| 2nde         | 2nde 26 · 3e 14 · 4e 3 · 5e 1                                                                                         |
+| Tle spé      | Tle spé + Tle comp 49 · Tle spé 5 · Tle comp 2 · 1re spé 1 · expertes 1                                               |
+
+- **Plusieurs niveaux parallèles à la fois : ~180 exercices sur 363** (un nœud comme « Dérivation » porte des points de
+  1re spé et de 1re techno).
+- `grades.ts` dit autre chose sur deux chemins : Tle complémentaires après 1re **générale**, expertes après 1re spé
+  (sans Tle spé). Le dictionnaire s'en sert.
+- 11 exercices de 1re spé sans niveau : un de leurs nœuds n'a aucun point (« hors programme ou pas encore relié »).
+
+### Questions à David
+
+- **Q1 — chemins entre niveaux.** Proposé : la filière ci-dessus (Tle comp après 1re spé, expertes après Tle spé),
+  écrite pour le niveau calculé seulement, sans toucher `grades.ts` (le dictionnaire) ; l'écart de `grades.ts` va au
+  registre. Ou corriger `grades.ts` pour tous ?
+- **Q2 — niveaux parallèles.** Proposé : le niveau calculé est **une liste** (« 1re spé · 1re techno »), un exercice
+  apparaît dans le filtre de chacun. Ou un seul niveau, voie générale d'abord ?
+- **Q3 — portée de la PR.** Proposé : sur la page d'édition, la case « Niveaux » cède la place au niveau calculé (lu,
+  avec d'où il vient : points ou nœuds) et à « Possible aussi en… » ; les badges de niveau (bibliothèque, sélecteur,
+  aperçu, page élève, page publique, PDF) lisent le niveau calculé, **à défaut `grades`** (les 124 non rangés gardent
+  leur niveau jusqu'à la PR 7) ; le filtre Niveau de la bibliothèque change avec les autres filtres (PR 5).
+- **Q4 — signalement.** Proposé : un bandeau sur la page d'édition (« Hors programme ou pas encore relié : le nœud X
+  n'a aucun point du programme » ; « aucun niveau commun » si les nœuds ne se rejoignent dans aucune filière). La
+  liste des exercices signalés vient avec les filtres (PR 5 : Niveau « non calculé »).
