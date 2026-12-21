@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : PR 4 (niveau calculé), phase 0 posée le 2026-12-21 (§ « PR 4 — niveau calculé ») : mesure prod et 4 questions. Rien codé. PR 1 à 3 mergées ; la migration de la PR 3 est en prod, leur code pas encore (`deploy:prod` demandé par David seul).
-- **Prochaine action** : selon les réponses, tests rouges (vue du niveau, `extra_grades`, points proposés d'après les nœuds) puis migration additive.
-- **En attente de David** : Q1 à Q4 de la PR 4 (chemins entre niveaux, niveaux parallèles, portée, signalement).
-- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger. Aucun exercice n'a encore de point du programme en prod : le niveau passe partout par les nœuds.
+- **État** : PR 4 (niveau calculé), phase 0 tranchée (Q1 à Q4, § « PR 4 — niveau calculé »). Fait et poussé : hiérarchie `grades.ts` corrigée (Tle comp après 1re spé, expertes après Tle spé), tests et `docs/systeme/questions.md`. PR pas encore ouverte. Reste : migration (ligne `grade_predecessors` T_EXP ← T_SPE, `exercises.extra_grades`, vue du niveau `security_invoker`), tests d'intégration rouges d'abord, chargement du niveau (`src/lib/server/exercises.ts` : `getExercises`, `getExercise`, `getExerciseBySlug`, `getTeacherExercises`), page d'édition (niveau, « Possible aussi en… », bandeau, points proposés d'après les nœuds au lieu de `gradesToShow`), badges (sélecteur, aperçu, bibliothèque, page élève, page publique, PDF : niveau calculé, à défaut `grades`).
+- **Prochaine action** : selon la réponse de David à la question d'accès, migration + tests rouges.
+- **En attente de David** : question d'accès posée le 2026-12-21 : « les points du programme d'un exercice (`exercise_curriculum_points`, lisibles aujourd'hui par prof et admin seulement) deviennent lisibles par tous ceux qui lisent l'exercice (élèves, visiteurs d'un exercice public), comme ses nœuds ? » Sans cela, la vue `security_invoker` donnerait à l'élève un niveau par les nœuds, différent de celui du prof. Alternative écartée par Claude : fonction DEFINER.
+- **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Mesure SQL de la phase 0 (règle sur `grade_predecessors` + sous-arbre des nœuds) : à reprendre pour la vue.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-niveau`, branche `feat/annales-bac-niveau`.
 
 ## But
@@ -557,6 +557,11 @@ plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → 
   niveaux inférieurs », entraînement libre ; badge : « Term Spé · Term Exp » reste sans tiret (même année). La base a
   sa propre copie, `grade_predecessors` (lue par `grade_ancestors`) : Tle comp y suit déjà la 1re spé ; il lui manque
   expertes après Tle spé → ligne ajoutée par la migration de la PR (additive, la ligne expertes ← 1re spé reste).
+- **Q2, Q3, Q4 tranchées (David, 2026-12-21) : recommandations validées.** Q2 : le niveau calculé est une liste
+  (« 1re spé · 1re techno »), l'exercice paraît sous chacun. Q3 : la page d'édition montre le niveau calculé (et d'où il
+  vient) et « Possible aussi en… », la case « Niveaux » disparaît ; les badges lisent le niveau calculé, à défaut
+  `grades` ; le filtre Niveau change en PR 5. Q4 : bandeau sur la page d'édition (nœud sans point : « hors programme
+  ou pas encore relié » ; « aucun niveau commun ») ; la liste des signalés vient avec la PR 5.
 - **Q2 — niveaux parallèles.** Proposé : le niveau calculé est **une liste** (« 1re spé · 1re techno »), un exercice
   apparaît dans le filtre de chacun. Ou un seul niveau, voie générale d'abord ?
 - **Q3 — portée de la PR.** Proposé : sur la page d'édition, la case « Niveaux » cède la place au niveau calculé (lu,
