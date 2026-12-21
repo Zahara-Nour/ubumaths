@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David (2026-12-21, « oui »). Tests rouges puis verts, migration
-  `20261221111352` écrite, revues faites sans bloquant ; PR ouverte.
-- **Prochaine action** : merge, puis `db:migrate` depuis `main` (additive, conditions de
-  `CLAUDE.md` remplies), lire `proacl` en prod, barrer T48 et L229, clore L221, clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : L221 se clôt sans code (décision #504 gardée) ; barrer au registre depuis `main`.
-- **Worktree** : `../ubumaths-wt-ecarts-rls-lecture-2`, branche `fix/ecarts-rls-lecture-2`.
+- **État** : PR #4392 mergée le 2026-12-21. Migration `20261221111352` **pas encore en prod**.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies), puis
+  lire `proacl` en prod (`postgres` et `service_role` seuls), barrer T48 et L229, clore L221 (#504
+  gardée), `fait (#4392, date)` dans `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : `20261221111400` (lot `gidouille-concurrence`, mergée, additive) attend
+  aussi la prod, et sa session attend que la nôtre passe d'abord ; `db:migrate` pousserait les deux.
+  Question posée à David le 2026-12-21.
+- **Pièges** : `db:migrate` pousse toutes les migrations en attente.
+- **Worktree** : retiré au merge ; reprise depuis le dépôt principal.
 
 ## Constat (vérifié dans le code, 2026-12-21)
 
