@@ -28,6 +28,8 @@ overrides:
   fast-xml-parser@<=5.12.0: ^5.12.1
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
   tar@<8.0.2: ^8.0.2
+  semver@<5.7.3: ^5.7.3
+  semver@>=7.0.0 <7.8.6: ^7.8.6
 
 # Âge minimal d'une version avant de l'installer : 3 jours (en minutes). Une
 # version piégée est presque toujours retirée en quelques heures (audit du
