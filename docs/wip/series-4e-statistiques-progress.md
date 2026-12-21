@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : phase 0 validée, lot écrit, PR #4384 en CI._
+_Mis à jour le 2026-12-21 : PR #4384 mergée ; brouillons et publiés à écrire par David._
 
-- **État** : phase 0 validée ; lot écrit (15 neufs, 7 publiés complétés), PR #4384 ouverte, `pr:merger` en cours ·
-  **Prochaine action** : au merge, worktree `series-4e-statistiques-rangement` puis création des brouillons et mise
-  à jour des publiés par David · **En attente de David** : rien avant le merge · **Pièges** : `pr:merger` retire le
-  worktree du lot · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques`, `feat/series-4e-statistiques`.
+- **État** : lot mergé (#4384) ; rien d'écrit en prod · **Prochaine action** : après les deux commandes de David,
+  vérifier les ids et les publiés en prod, puis migration de rangement · **En attente de David** : `create-questions
+--publier` (worktree de rangement) et `update-published-questions --lot statistiques-erreurs-4 --publier` (dépôt
+  principal) · **Pièges** : aucun · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques-rangement`,
+  `data/series-4e-statistiques-rangement`.
 
 ---
 
@@ -174,3 +175,4 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   manquantes relevées ; page unique créée, validation demandée.
 - 2026-12-21 : découpage et composition validés (« oui », quatre recommandations) ; phase 0 du lot proposée.
 - 2026-12-21 : phase 0 du lot validée (« oui »). Lot écrit, essai local, PR #4384 ouverte.
+- 2026-12-21 : #4384 mergée. Worktree de rangement ouvert ; simulations refaites (15 à créer, 7 cibles) ; création des brouillons et mise à jour des publiés demandées à David.
