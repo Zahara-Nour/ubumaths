@@ -65,15 +65,16 @@ export function levelFromRow(row: ExerciseLevelRow): ExerciseLevel {
 }
 
 /**
- * Les niveaux à afficher sur un badge : niveau calculé et « possible aussi en… »,
- * dans l'ordre des niveaux ; à défaut, les niveaux cochés à la main.
+ * Les niveaux à afficher sur un badge : le niveau calculé (à défaut, les niveaux
+ * cochés à la main) et « possible aussi en… », dans l'ordre des niveaux, sans doublon.
+ * L'exception s'AJOUTE au repli : elle ne cache jamais les niveaux cochés.
  */
 export function displayedGrades(
 	level: ExerciseLevel | null | undefined,
 	fallback: readonly string[] | null | undefined
 ): GradeCode[] {
-	const fromLevel = level ? inGradeOrder([...level.computed, ...level.extra]) : [];
-	return fromLevel.length > 0 ? fromLevel : knownGrades(fallback);
+	const base = level && level.computed.length > 0 ? level.computed : knownGrades(fallback);
+	return inGradeOrder([...base, ...(level?.extra ?? [])]);
 }
 
 /** Pourquoi il n'y a pas de niveau calculé ; `null` s'il y en a un. */

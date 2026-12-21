@@ -270,6 +270,7 @@ export async function exportBackupJSON(
 			statement_md: firstVariation?.statement_md || '',
 			solution_md: firstVariation?.solution_md || '',
 			grades: ex.grades,
+			extra_grades: ex.extra_grades,
 			topic: ex.topic,
 			is_public: ex.is_public,
 			search_indexed: ex.search_indexed,
@@ -411,7 +412,7 @@ export async function exportBackupSQL(
 			// les INSERT INTO exercise_versions qui suivent (ADR 0044).
 			lines.push(`INSERT INTO exercises (
   id, slug, title, source, category, format,
-  grades, topic, is_public, search_indexed, distribution_mode, variables,
+  grades, extra_grades, topic, is_public, search_indexed, distribution_mode, variables,
   resources, translations, created_at, updated_at, created_by
 ) VALUES (
   ${escapeSQL(ex.id)},
@@ -421,6 +422,7 @@ export async function exportBackupSQL(
   ${escapeSQL(ex.category)},
   ${escapeSQL(asExerciseFormat(ex.format))},
   ${escapeTextArray(ex.grades)},
+  ${escapeTextArray(ex.extra_grades ?? [])},
   ${escapeSQL(ex.topic)},
   ${ex.is_public},
   ${consistentSearchIndexed(ex.is_public, ex.search_indexed)},
@@ -438,6 +440,7 @@ export async function exportBackupSQL(
   category = EXCLUDED.category,
   format = EXCLUDED.format,
   grades = EXCLUDED.grades,
+  extra_grades = EXCLUDED.extra_grades,
   topic = EXCLUDED.topic,
   is_public = EXCLUDED.is_public,
   search_indexed = EXCLUDED.search_indexed,
@@ -909,6 +912,8 @@ async function restoreExercises(
 						// Sauvegarde antérieure à la colonne : le format en place reste
 						...(record.format !== undefined && { format: record.format }),
 						grades: record.grades,
+						// Sauvegarde antérieure à la colonne : l'exception en place reste
+						...(record.extra_grades !== undefined && { extra_grades: record.extra_grades }),
 						topic: record.topic,
 						is_public: record.is_public,
 						// Même écriture que is_public : la base refuse « privé + Google »,
@@ -945,6 +950,7 @@ async function restoreExercises(
 					category: record.category,
 					...(record.format !== undefined && { format: record.format }),
 					grades: record.grades,
+					...(record.extra_grades !== undefined && { extra_grades: record.extra_grades }),
 					topic: record.topic,
 					is_public: record.is_public,
 					search_indexed: consistentSearchIndexed(record.is_public, record.search_indexed),

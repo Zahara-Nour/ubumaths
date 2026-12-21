@@ -7,7 +7,8 @@
 	`ExerciseLevelWarning`, hors de la carte repliable.
 
 	Props:
-	- level: niveau calculé lu par la page (absent : exercice pas encore créé)
+	- level: niveau calculé lu par la page
+	- saved: l'exercice existe en base (sinon il n'a pas encore de niveau)
 	- extraGrades: « Possible aussi en… » (bindable)
 -->
 
@@ -24,12 +25,13 @@
 
 	interface Props {
 		level?: ExerciseLevel | null;
+		saved?: boolean;
 		extraGrades: GradeCode[];
 	}
 
 	// Variables
 
-	let { level = null, extraGrades = $bindable() }: Props = $props();
+	let { level = null, saved = false, extraGrades = $bindable() }: Props = $props();
 
 	let problem = $derived(level ? levelProblem(level) : null);
 	let basisText = $derived(
@@ -49,6 +51,10 @@
 				{/each}
 				<span class="text-sm text-muted-foreground">{basisText}</span>
 			</div>
+		{:else if !level && saved}
+			<p class="text-sm text-muted-foreground">
+				Niveau illisible pour l’instant : rechargez la page.
+			</p>
 		{:else if !level || problem === 'no_basis'}
 			<p class="text-sm text-muted-foreground">
 				Calculé une fois cette {lore.learning.exercise} rangée dans une notion.

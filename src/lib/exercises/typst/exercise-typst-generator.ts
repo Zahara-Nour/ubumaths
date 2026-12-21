@@ -28,6 +28,8 @@
 
 import type { Exercise, ExerciseInstance } from '#lib/exercises/types.ts';
 import { exerciseCategoryLabel } from '#lib/exercises/categories.ts';
+import { displayedGrades } from '#lib/exercises/level.ts';
+import { formatGradeShort } from '#lib/utils/grades.ts';
 import { generateExerciseInstance } from '#lib/exercises/generator/instance-generator.ts';
 import { generateTypst, escapeTypst } from '#lib/ubumark/generators/typst-generator.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
@@ -281,9 +283,10 @@ function generateHeader(
 			meta.push(`Catégorie : ${exerciseCategoryLabel(exercise.category)}`);
 		}
 
-		// Grade levels
-		if (exercise.grades?.length) {
-			meta.push(`Niveaux : ${exercise.grades.join(', ')}`);
+		// Niveau calculé et « possible aussi en… », à défaut les niveaux cochés (ADR 0058)
+		const grades = displayedGrades(exercise.level, exercise.grades);
+		if (grades.length > 0) {
+			meta.push(`Niveaux : ${grades.map(formatGradeShort).join(', ')}`);
 		}
 
 		// Source

@@ -1223,6 +1223,8 @@ export interface ExerciseExportV2 {
 
 	// Additional metadata
 	grades?: GradeCode[];
+	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
+	extra_grades?: GradeCode[];
 	topic?: string;
 
 	// Variations system

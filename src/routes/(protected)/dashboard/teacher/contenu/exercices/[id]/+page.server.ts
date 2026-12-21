@@ -192,11 +192,14 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		const allowed = taggableNodeIds(placementNodes.filter((n) => placementIds.includes(n.id)));
 		const grades = await gradesToShow(locals.supabase, [...allowed], taggedPointIds);
 		const tagged = new Set(taggedPointIds);
-		for (const g of grades) {
-			const full = await getProgrammeTreeKeeping(locals.supabase, g, taggedPointIds);
-			const tree = filterTreePoints(full, (p) => allowed.has(p.node_id) || tagged.has(p.id));
+		// Un arbre par niveau, lus ensemble (jusqu'à 9 niveaux pour un nœud large)
+		const trees = await Promise.all(
+			grades.map((g) => getProgrammeTreeKeeping(locals.supabase, g, taggedPointIds))
+		);
+		grades.forEach((g, i) => {
+			const tree = filterTreePoints(trees[i], (p) => allowed.has(p.node_id) || tagged.has(p.id));
 			if (tree.length > 0) curriculumByGrade.push({ grade: g, tree });
-		}
+		});
 	}
 
 	return {

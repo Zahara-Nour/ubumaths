@@ -5,6 +5,8 @@
 -- Le niveau d'un exercice n'est plus coché à la main : il se CALCULE à la
 -- lecture, jamais stocké (vue `exercise_levels`).
 --
+--   Les points archivés (sortis du programme) ne comptent pas.
+--
 --   Règle : un niveau G est possible si chaque point du programme de
 --   l'exercice est vu au plus tard en G (G lui-même ou un niveau qui le
 --   précède dans `grade_predecessors`). Repli, sans point : la même règle sur
@@ -134,12 +136,13 @@ cross join lateral (
 			select ecp.point_id, cp.grade
 			from public.exercise_curriculum_points ecp
 			join public.curriculum_points cp on cp.id = ecp.point_id
-			where ecp.exercise_id = e.id and cp.grade is not null
+			where ecp.exercise_id = e.id and cp.grade is not null and cp.archived_at is null
 		),
 		node_items (item_id, grade) as (
 			select st.root_id, cp.grade
 			from subtree st
-			left join public.curriculum_points cp on cp.node_id = st.node_id and cp.grade is not null
+			left join public.curriculum_points cp
+				on cp.node_id = st.node_id and cp.grade is not null and cp.archived_at is null
 			where not exists (select 1 from point_items)
 		),
 		items (item_id, grade) as (

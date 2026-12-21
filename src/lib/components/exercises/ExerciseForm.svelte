@@ -721,7 +721,7 @@
 							/>
 						</div>
 
-						<ExerciseLevelField {level} bind:extraGrades />
+						<ExerciseLevelField {level} saved={!!exercise?.id} bind:extraGrades />
 					</div>
 
 					<!-- Visibilité : publique, puis « Afficher sur Google » -->

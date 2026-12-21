@@ -81,7 +81,7 @@ describe('niveau calculé des exercices', () => {
 		return data.id;
 	}
 
-	async function point(nodeId: string, grade: GradeCode): Promise<string> {
+	async function point(nodeId: string, grade: GradeCode, archived = false): Promise<string> {
 		const { data, error } = await service
 			.from('curriculum_points')
 			.insert({
@@ -89,7 +89,8 @@ describe('niveau calculé des exercices', () => {
 				name: `Point ${grade}`,
 				kind: 'savoir_faire',
 				grade,
-				node_id: nodeId
+				node_id: nodeId,
+				archived_at: archived ? new Date().toISOString() : null
 			})
 			.select('id')
 			.single();
@@ -267,6 +268,17 @@ describe('niveau calculé des exercices', () => {
 				basis: 'nodes',
 				computed_grades: [],
 				unlinked_node_ids: [empty]
+			});
+		});
+
+		it('un point archivé (sorti du programme) ne compte pas', async () => {
+			const notion = await node('notion', branchId);
+			await point(notion, '5', true);
+			const id = await exercise([notion]);
+
+			expect(await levelOf(id)).toMatchObject({
+				computed_grades: [],
+				unlinked_node_ids: [notion]
 			});
 		});
 

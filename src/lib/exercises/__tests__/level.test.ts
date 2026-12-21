@@ -49,8 +49,9 @@ describe('displayedGrades', () => {
 		expect(displayedGrades(null, null)).toEqual([]);
 	});
 
-	it('« possible aussi en… » seul suffit', () => {
-		expect(displayedGrades(level({ extra: ['T_EXP'] }), ['1_SPE'])).toEqual(['T_EXP']);
+	it('« possible aussi en… » s’ajoute aux niveaux cochés quand il n’y a pas de niveau calculé', () => {
+		expect(displayedGrades(level({ extra: ['T_EXP'] }), ['2'])).toEqual(['2', 'T_EXP']);
+		expect(displayedGrades(level({ extra: ['T_EXP'] }), [])).toEqual(['T_EXP']);
 	});
 });
 

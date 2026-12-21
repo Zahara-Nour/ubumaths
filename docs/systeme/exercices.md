@@ -269,7 +269,7 @@ qu'il reçoit : une ligne brute en `automatisme` s'y affiche et s'y enregistre e
 rend que les exercices lisibles). Un niveau G est possible si chaque point du programme de
 l'exercice est vu au plus tard en G (G ou un niveau qui le précède dans `grade_predecessors`) ;
 sans point, même règle sur ses nœuds, un nœud comptant les points de toute sa descendance (le plus
-bas suffit). `computed_grades` = les niveaux possibles les plus tôt, en liste (niveaux parallèles) ;
+bas suffit). Les points archivés ne comptent pas. `computed_grades` = les niveaux possibles les plus tôt, en liste (niveaux parallèles) ;
 `basis` = `points`, `nodes` ou `null` (ni point ni nœud) ; `unlinked_node_ids` = nœuds sans aucun
 point ; `extra_grades` = colonne de `exercises`, l'exception « possible aussi en… » (codes de
 niveau connus, contrainte `exercises_extra_grades_valid`). Parcours : les expertes suivent la Tle
@@ -277,8 +277,8 @@ spé et la Tle complémentaires la 1re spé, comme `grades.ts`. Lecture groupée
 `fetchExerciseLevels` (`src/lib/server/exercise-levels.ts`, une requête par page ; illisible →
 carte vide journalisée, les badges retombent sur `grades`), appelée par `getExercises`,
 `getTeacherExercises`, `getExercise`, `getExerciseBySlug`, `updateExercise` et la page élève ; le
-type `ExerciseLevel` et `displayedGrades` (niveau calculé + exception dans l'ordre des niveaux, à
-défaut `grades`) vivent dans `src/lib/exercises/level.ts`. `exercises.grades` reste en base, lu en
+type `ExerciseLevel` et `displayedGrades` (niveau calculé, à défaut `grades`, plus l'exception,
+dans l'ordre des niveaux) vivent dans `src/lib/exercises/level.ts`. `exercises.grades` reste en base, lu en
 repli, et n'est plus écrit par l'éditeur (plus de `.default([])` sous `.partial()` : une mise à
 jour qui ne l'envoie pas ne le vide plus ; défaut `[]` à la création seulement). Garde :
 `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
@@ -443,8 +443,8 @@ Il fournit aussi aux formules le sens de `AB` (voir plus bas) et les fonctions g
 l'exercice. Ses utilisateurs : liste et aperçus du prof, page publique, page élève.
 
 **Badges de niveau** (bibliothèque du prof, sélecteur et aperçu de l'éditeur de fiche, page élève,
-page publique) : `displayedGrades(exercise.level, exercise.grades)`, le niveau calculé et
-l'exception, à défaut les niveaux cochés ; le tri « Niveau » de la bibliothèque aussi. Le filtre
+page publique, ligne « Niveaux » du PDF d'un exercice) : `displayedGrades(exercise.level,
+exercise.grades)`, le niveau calculé (à défaut les niveaux cochés) plus l'exception ; le tri « Niveau » de la bibliothèque aussi. Le filtre
 Niveau lit encore `grades` (il change avec les autres filtres, PR 5). Le schéma de réponse de
 `GET /api/exercises` déclare `level` et `extra_grades`, sinon Zod les retirerait. _Vérifié le
 2026-12-21._
@@ -513,7 +513,8 @@ Deux sélecteurs partagés vivent à la racine de `src/lib/components/` :
 ## Import, export, sauvegarde
 
 `src/lib/server/exercise-import-export.ts` : export JSON **v2.0** (`exerciseToExportV2` : titre,
-source, catégorie, format, étiquettes, niveaux scolaires, `topic`, `variations`, `shared`,
+source, catégorie, format, étiquettes, niveaux scolaires et « possible aussi en… » (`extra_grades`,
+relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), `topic`, `variations`, `shared`,
 `generic_functions`, `resources`, `distribution_mode`, plus `statement_md` / `solution_md`
 recopiés du premier niveau de guidage ; **pas** le slug, qui doit rester unique) ou Markdown ;
 import JSON (v1.0 migré vers les variations, champs relus par Zod : noms de fonction, ressources
