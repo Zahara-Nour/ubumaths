@@ -551,6 +551,12 @@ plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → 
 - **Q1 — chemins entre niveaux.** Proposé : la filière ci-dessus (Tle comp après 1re spé, expertes après Tle spé),
   écrite pour le niveau calculé seulement, sans toucher `grades.ts` (le dictionnaire) ; l'écart de `grades.ts` va au
   registre. Ou corriger `grades.ts` pour tous ?
+- **Q1 tranchée (David, 2026-12-21) : corriger les deux liens de `grades.ts` pour tout le site.** Tle complémentaires
+  après 1re spé, expertes après Tle spé. Effets : lexique (un élève de Tle comp voit les mots de 1re spé et plus ceux
+  de la seule 1re générale, 7 mots ; un élève d'expertes voit les 50 mots de Tle spé), catalogue des modèles « avec
+  niveaux inférieurs », entraînement libre ; badge : « Term Spé · Term Exp » reste sans tiret (même année). La base a
+  sa propre copie, `grade_predecessors` (lue par `grade_ancestors`) : Tle comp y suit déjà la 1re spé ; il lui manque
+  expertes après Tle spé → ligne ajoutée par la migration de la PR (additive, la ligne expertes ← 1re spé reste).
 - **Q2 — niveaux parallèles.** Proposé : le niveau calculé est **une liste** (« 1re spé · 1re techno »), un exercice
   apparaît dans le filtre de chacun. Ou un seul niveau, voie générale d'abord ?
 - **Q3 — portée de la PR.** Proposé : sur la page d'édition, la case « Niveaux » cède la place au niveau calculé (lu,

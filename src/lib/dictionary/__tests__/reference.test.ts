@@ -730,7 +730,8 @@ describe('dictionnaire de référence', () => {
 			expect(gradeMetBy(find('nombre dérivé'), '1_TECHNO')).toBe('1_TECHNO');
 			expect(gradeMetBy(find('nombre dérivé'), 'T_TECHNO')).toBe('1_TECHNO');
 			expect(gradeMetBy(find('nombre dérivé'), '1_SPE')).toBe('1_SPE');
-			expect(gradeMetBy(find('seuil'), 'T_COMP')).toBe('1_GEN');
+			// La Tle complémentaires suit la 1re spé : elle y a rencontré le mot
+			expect(gradeMetBy(find('seuil'), 'T_COMP')).toBe('1_SPE');
 			expect(gradeMetBy(find('croissance linéaire'), 'T_SPE')).toBe('1_SPE');
 			expect(gradeMetBy(find('seuil'), '2')).toBeUndefined();
 		});
