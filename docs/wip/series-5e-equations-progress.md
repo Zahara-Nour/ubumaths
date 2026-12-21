@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition proposés._
+_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait ; découpage et composition proposés sur une seule page (validations 1 et 2) ·
-  **Prochaine action** : selon la réponse de David, phase 0 du lot (15 modèles neufs, erreurs prévues de 6 publiés) ·
-  **En attente de David** : « oui » sur la composition et les 4 questions ci-dessous · **Pièges** : aucun encore ·
-  **Worktree** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« je valide », 4 recommandations suivies) ; phase 0 du lot proposée
+  (15 modèles neufs, erreurs prévues de 6 publiés) · **Prochaine action** : selon la réponse de David, ouvrir le worktree
+  `../ubumaths-wt-series-5e-equations` et écrire le générateur du lot · **En attente de David** : « oui » sur la phase 0 ·
+  **Pièges** : aucun encore · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -64,3 +64,65 @@ fraction), 2 Problèmes (P1 addition à trou, P2 multiplication à trou). Chaque
 3. Erreurs prévues des 6 publiés de 5e repris (2c695c23, 60274461, 91d67722, 8ad66c77, 1a6ff542, 59ac62a2), dans le lot
    de ce chapitre ? Recommandation : oui.
 4. Le prolongement « Al Khwarizmi » : laissé de côté (pas de série « Pour aller plus loin ») ? Recommandation : oui.
+
+### Réponse de David (2026-12-21)
+
+« je valide », en réponse au message qui donnait une recommandation pour chacune des quatre questions : composition
+validée ; **2. oui** (`niveauxAcceptes: ["6"]`, `niveauxPreparation: ["6", "CM2"]`) ; **3. oui** (erreurs prévues des 6
+publiés dans ce lot) ; **4. oui** (Al Khwarizmi laissé de côté, pas de série « Pour aller plus loin »).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-21)
+
+15 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle. Les 5 points sont sur la notion
+« Équations : premier degré » (`f4d9a099`, lu en prod) ; chaque modèle se range sur le nœud de son groupe, enfant de
+cette notion : `f4d9a099` (C1, C2, A1), « ax + b = c » `603fba3a` (C3, C4, M1), « ax = b » `78b687d6` (C5, C6, M2, A2),
+« mettre en équation » `d77439a1` (C7, C8, M3, P1, P2). Titres libres en prod (vérifié, les 15). Question d'accès :
+personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 4 cartes (`courseCard`, chacune un modèle à part) et 4 vrai/faux, `intent: "course"` ;
+**Méthodes** = choix **simple** sans calcul, ou étapes à ranger (bloc `ranger`), `intent: "method"` ; A1, A2, P1, P2
+sans intention. Énoncés : phrases à trou (« La solution est $?$. ») ; A2 est une formule seule : consigne commune
+`Résous.` en `exerciseInstruction`, case `x = ?` (collège) ; `$$…$$` seulement en fin de phrase ; données tirées sans
+±1 ni coefficient qui rend la question triviale. Les cases choix, vrai/faux et à ranger n'ont pas d'erreur prévue (le
+piège de chaque option va dans la correction) ; chaque case à écrire en a trois, vérifiées par script sur tous les
+tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais égales entre elles).
+
+| Id  | Titre                                                       | Point | Variations                                                                                                                                             |
+| --- | ----------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| C1  | Cours : équation, inconnue et solution (carte)              | 5-043 | carte : inconnue, deux membres, solution ; tester = remplacer x et calculer ; 7 et x + 5 = 12                                                          |
+| C2  | Cours : vrai ou faux sur l'inconnue et la solution          | 5-043 | 4 : x désigne un nombre cherché (vrai) ; a solution de ax = ab (vrai) ; c + b solution de x + b = c (faux) ; dans ax = c, x vaut a (faux)              |
+| A1  | Trouver la solution d'une équation parmi quatre nombres     | 5-043 | 3 (x + b = c ; x − b = c ; ax = c) : choix simple ; pièges c + b, c, b / c − b, c, b − c / c − a, c × a, a                                             |
+| C3  | Cours : résoudre x + b = c (carte)                          | 5-045 | carte : opération inverse de « ajouter b » ; x + 7 = 12 → 12 − 7 ; x − 4 = 9 → 9 + 4 ; vérifier                                                        |
+| C4  | Cours : vrai ou faux sur x + b = c                          | 5-045 | 3 : x + 8 = 15 donc x = 15 + 8 (faux) ; x − 6 = 10 donc x = 10 + 6 (vrai) ; 9 + x = 4 sans solution (faux)                                             |
+| M1  | Méthode : l'opération inverse pour résoudre x + b = c       | 5-045 | 3 (x + b = c ; x − b = c ; b + x = c) : choix simple de l'opération, sans calcul                                                                       |
+| C5  | Cours : résoudre ax = c (carte)                             | 5-126 | carte : 3x = 3 × x ; opération inverse de « multiplier par 3 » ; 3x = 12 → 12 ÷ 3 ; x ÷ 5 = 2 → 2 × 5 ; 3x = 7 → 7/3                                   |
+| C6  | Cours : vrai ou faux sur ax = c                             | 5-126 | 3 : 4x = 20 donc x = 20 − 4 (faux) ; 3x = 7 a pour solution 7/3 (vrai) ; x ÷ 2 = 6 donc x = 3 (faux)                                                   |
+| M2  | Méthode : l'opération inverse pour résoudre ax = c          | 5-126 | 3 (ax = c ; x ÷ a = c ; x × a = c) : choix simple de l'opération, sans calcul                                                                          |
+| A2  | Résoudre ax = c quand la division ne tombe pas juste        | 5-126 | 2 (ax = c ; x × a = c), a de 2 à 9, c non multiple de a et c > a : réponse en fraction (une case)                                                      |
+| C7  | Cours : traduire un problème par une équation (carte)       | 5-044 | carte : choisir l'inconnue et dire ce qu'elle représente ; addition à trou → x + b = c ; multiplication à trou → ax = c ; résoudre, vérifier, répondre |
+| C8  | Cours : vrai ou faux sur la traduction d'un problème        | 5-125 | 3 : 5 cahiers à 12 € → x + 5 = 12 (faux) ; dire ce que représente x (vrai) ; l'équation est x = 12 − 5 (faux)                                          |
+| M3  | Méthode : résoudre un problème par une équation, les étapes | 5-044 | 2 (un âge, un prix) : étapes à ranger                                                                                                                  |
+| P1  | Problème : une addition à trou mise en équation             | 5-044 | 3 (billes gagnées, âge dans b ans, planche sciée) : l'équation (choix), puis la solution (saisie)                                                      |
+| P2  | Problème : une multiplication à trou mise en équation       | 5-125 | 3 (cahiers identiques, aire d'un rectangle, paquet de sachets) : l'équation (choix), puis la solution (saisie)                                         |
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case     | Erreurs prévues                                                                                    |
+| ------ | -------- | -------------------------------------------------------------------------------------------------- |
+| A2     | x        | a/c (quotient renversé) ; c − a (soustrait) ; le quotient entier de c par a (division euclidienne) |
+| P1     | solution | c + b (opération non inversée) ; c (second membre recopié) ; b (le nombre de l'énoncé)             |
+| P2     | solution | c × a (opération non inversée) ; c − a (soustrait) ; a/c (quotient renversé)                       |
+
+**Erreurs prévues des publiés repris** (`export-question-templates.ts`, puis `update-published-questions.ts` par David) :
+
+| Modèle                          | Var.   | Énoncé (réponse)         | Erreurs prévues                                                                         |
+| ------------------------------- | ------ | ------------------------ | --------------------------------------------------------------------------------------- |
+| `2c695c23` x − a = b            | v0     | a 5..9, b 2..9 (a + b)   | b − a (soustrait) ; b (recopié) ; −(a + b) (signe)                                      |
+| `60274461` x − a = b, b négatif | v0     | a 2..9, b −9..−2 (a + b) | b − a (soustrait) ; b (recopié) ; a − b (signe de b perdu)                              |
+| `91d67722` x + b/a = (b + c)/a  | v0, v1 | (c/a)                    | (2b + c)/a (ajouté) ; (b + c)/a (recopié) ; c (dénominateur oublié)                     |
+| `8ad66c77` x − b/a = c/a        | v0     | ((b + c)/a)              | (c − b)/a (soustrait) ; c/a (recopié) ; (b + c)/(2a) (dénominateurs ajoutés)            |
+| `1a6ff542` x ÷ a = b            | v0     | (a × b)                  | b ÷ a (divisé) ; b (recopié) ; a + b (ajouté)                                           |
+| `59ac62a2` ? × 0,1 = c × 0,1    | v0, v1 | (c, décimal)             | c × 0,01 (encore multiplié par 0,1) ; c × 0,1 (recopié) ; c × 10 (décalé de deux rangs) |
+
+Une erreur qui égale la bonne réponse ou une autre erreur sur un tirage est gardée par un `{{if}}` qui la remplace par
+une autre vraie erreur (`b − a` de `60274461` ne peut pas égaler `a + b` ; `c` de `91d67722` peut égaler `(b + c)/a`).
