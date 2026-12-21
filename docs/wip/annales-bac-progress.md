@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 (thèmes) prête sur `feat/annales-bac-themes` : migration `20261221130337` (10 groupes, 59 thèmes, liens, correspondance dépliée 585 lignes / 513 nœuds), API `PUT /api/exercises/[id]/themes`, bloc « Thèmes » de la page d'un exercice. Revues faites (§ « PR 2 — thèmes »). Arbre local = arbre de prod (637 nœuds actifs, md5 identique, 2026-12-21).
-- **Prochaine action** : PR ouverte → CI verte → merge (`pnpm pr:merger`) → `db:migrate` depuis `main` (4 conditions remplies ; revérifier avant l'arbre de prod et les migrations en attente). Puis PR 3 (sujet d'examen).
-- **En attente de David** : rien.
-- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). La correspondance ne couvre que l'arbre actif : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-themes` (branche `feat/annales-bac-themes`), retiré au merge.
+- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`, poussée par `--include-all` après `20261221130634`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 585 lignes de correspondance sur 513 nœuds, 15 policies, liens sans UPDATE. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul). Aucun worktree ouvert.
+- **Prochaine action** : PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
+- **En attente de David** : rien. (À rouvrir s'il l'entend autrement : « Géométrie sans coordonnées » proposée seulement pour les nœuds de la branche Géométrie, § « PR 2 — thèmes ».)
+- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). Correspondance des thèmes = arbre actif du 2026-12-21 : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
+- **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
 
