@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : points 1 et 2 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
-- **Prochaine action** : retour de David sur les deux annales d'exemple (méthode de rattachement) ; puis Q8.3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : avis sur les deux annales d'exemple (2025 Amérique du Nord J1 ex. 1 et 2).
+- **Prochaine action** : réponse de David sur titre / résumé des annales ; puis Q8.3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
+- **En attente de David** : titre et résumé des annales.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -312,3 +312,12 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   rien à la main pour l'instant (**validation automatique**). Il voit seulement **les deux premières annales**
   (2025 Amérique du Nord J1 ex. 1 et 2, montrées le 2026-12-21), ensuite Claude continue seul.
 - Reste à confirmer : correction des ~13 points mal placés (Q8.3), voir plus haut.
+- **Méthode de rattachement validée (David, 2026-12-21)** sur les deux exemples : un point du programme par
+  savoir-faire vraiment travaillé ; le nœud le plus précis où vit ce point ; un thème quand une partie ou plusieurs
+  questions en relèvent (un outil utilisé une fois n'en donne pas) ; catégorie selon `CONTEXT.md`.
+- **Correction (David, 2026-12-21) — amende la décision E** : Claude **rédige la correction de chaque annale** à
+  l'import (rédigée par nous, jamais reprise d'un corrigé existant ; calculs vérifiés). La liste « annales sans
+  correction » et le filtre Correction restent utiles pour les autres exercices.
+- Titre : 461 exercices sur 487 ont un titre (prod, ex. « La surréservation », « Les crêpes au plafond ») ; un
+  seul recopie la source (« EAM Sujet 0 (2025) Ex 2 »). Aucun champ résumé. Question posée à David : titre et
+  résumé des annales.
