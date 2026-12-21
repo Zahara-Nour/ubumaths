@@ -929,10 +929,6 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'non-personnel',
 		justification: 'lit un drapeau de app_config'
 	},
-	'curriculum_point_reference_counts(p_point_id uuid)': {
-		categorie: 'non-personnel',
-		justification: 'compteurs de références d’un point du référentiel'
-	},
 	'get_error_stats(p_hours integer)': {
 		categorie: 'non-personnel',
 		justification: 'agrégats des journaux d’erreurs : ni identifiant, ni message'

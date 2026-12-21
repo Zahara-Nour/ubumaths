@@ -326,7 +326,11 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   identifiant lisible et stable d'un environnement à l'autre. Un point se retire par `archived_at`, pas
   par DELETE : l'application n'expose plus de suppression (C5 étape 3) ; seuls le libellé et
   l'archivage d'un point se modifient (PATCH `/api/teacher/curriculum/points/[pointId]`).
-  `curriculum_point_reference_counts` (DEFINER) reste en base, sans appelant.
+  `curriculum_point_reference_counts` (DEFINER) reste en base pour les blocs de suppression de
+  point qu'une migration écrirait (aucun ne l'appelle aujourd'hui hors rollback commenté) :
+  réservée au client service et à `postgres` depuis `20261221111352` (T48), elle compte aussi les
+  Bêtes d'élève (`student_beasts`, clé `student_beasts`, L229), dont le lien au point est
+  vidé (SET NULL) à la suppression.
 - **Arbre et programme (ADR 0019, 0020)** : `classification_nodes` (branche > notion > sous-notion),
   `source_types`, `exercise_classifications`, `grade_predecessors` (parcours, `grade_ancestors()`), et
   sur `curriculum_points` les colonnes `node_id` (obligatoire), `grade`, `rubrique` ; `rang` est ignoré.
