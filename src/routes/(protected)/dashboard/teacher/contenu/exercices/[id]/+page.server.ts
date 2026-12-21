@@ -18,6 +18,8 @@ import {
 } from '#lib/utils/programme-tree.ts';
 import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
 import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
+import { listExerciseThemeIds, loadThemeCatalog } from '#lib/server/exercise-themes.ts';
+import { GEOMETRY_BRANCH_NAME, nodesUnderBranch, proposeThemes } from '#lib/exercises/themes.ts';
 import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -132,18 +134,28 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 	// Rangement de l'exercice (D41) : ses notions, principale d'abord, et l'arbre
 	// pour en ajouter. La base n'accepte que les points posés sur l'un de ses
 	// nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
+	// Thèmes (ADR 0058) : ceux choisis, et ceux que ses nœuds proposent.
 	let placements: Awaited<ReturnType<typeof listExerciseNotions>>;
 	let activeNodes: Awaited<ReturnType<typeof loadActiveNodes>>;
+	let themeCatalog: Awaited<ReturnType<typeof loadThemeCatalog>>;
+	let themeIds: string[];
 	try {
-		[placements, activeNodes] = await Promise.all([
+		[placements, activeNodes, themeCatalog, themeIds] = await Promise.all([
 			listExerciseNotions(locals.supabase, id),
-			loadActiveNodes(locals.supabase)
+			loadActiveNodes(locals.supabase),
+			loadThemeCatalog(locals.supabase),
+			listExerciseThemeIds(locals.supabase, id)
 		]);
 	} catch (e) {
 		logger.error('Lecture impossible :', e);
 		throw error(500, 'Impossible de charger les données');
 	}
 	const placementIds = placements.map((r) => r.node_id);
+	const themeProposals = proposeThemes(
+		placementIds,
+		themeCatalog,
+		nodesUnderBranch(activeNodes, GEOMETRY_BRANCH_NAME)
+	);
 	const exerciseUnranked = placementIds.length === 0;
 	// Noms lus avec les ancêtres : une notion archivée garde son nom (on peut la retirer).
 	const placementNodes = await loadNodesWithAncestors(locals.supabase, placementIds);
@@ -186,6 +198,10 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		exerciseUnranked,
 		taggedPointIds,
 		notions,
-		nodes: activeNodes
+		nodes: activeNodes,
+		themeGroups: themeCatalog.groups,
+		themes: themeCatalog.themes,
+		themeIds,
+		themeProposals
 	};
 };

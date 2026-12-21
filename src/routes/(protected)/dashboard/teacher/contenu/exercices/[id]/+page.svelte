@@ -32,7 +32,8 @@
 		ListTodo,
 		ChevronRight,
 		ChevronDown,
-		FolderTree
+		FolderTree,
+		Tags
 	} from '@lucide/svelte';
 	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
@@ -55,6 +56,7 @@
 	import { getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
 	import ExerciseNotionsEditor from '#lib/components/exercises/ExerciseNotionsEditor.svelte';
+	import ExerciseThemesEditor from '#lib/components/exercises/ExerciseThemesEditor.svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
@@ -652,6 +654,32 @@
 				nodes={data.nodes}
 				notions={data.notions}
 			/>
+		</Card.Content>
+	</Card.Root>
+
+	<!-- Thèmes (ADR 0058) : de quoi parle l'exercice ; ses notions en proposent -->
+	<Card.Root class="mt-6">
+		<Card.Header>
+			<Card.Title class="flex items-center gap-2">
+				<Tags class="h-5 w-5 text-primary" />
+				Thèmes
+			</Card.Title>
+			<Card.Description>
+				De quoi parle cette {lore.learning.exercise}, comme le dirait un prof qui la feuillette.
+				Coche un thème quand une partie ou plusieurs questions en relèvent, jamais pour un outil
+				utilisé une fois.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			{#key JSON.stringify([[...data.themeIds].sort(), data.themeProposals])}
+				<ExerciseThemesEditor
+					exerciseId={data.exercise.id}
+					groups={data.themeGroups}
+					themes={data.themes}
+					savedIds={data.themeIds}
+					proposals={data.themeProposals}
+				/>
+			{/key}
 		</Card.Content>
 	</Card.Root>
 

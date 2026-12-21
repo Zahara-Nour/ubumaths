@@ -4391,6 +4391,135 @@ export type Database = {
 					}
 				];
 			};
+			exercise_theme_groups: {
+				Row: {
+					created_at: string;
+					id: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					id?: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				Update: {
+					created_at?: string;
+					id?: string;
+					key?: string;
+					name?: string;
+					position?: number;
+				};
+				Relationships: [];
+			};
+			exercise_theme_links: {
+				Row: {
+					created_at: string;
+					exercise_id: string;
+					theme_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					exercise_id: string;
+					theme_id: string;
+				};
+				Update: {
+					created_at?: string;
+					exercise_id?: string;
+					theme_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_theme_links_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'exercise_theme_links_theme_id_fkey';
+						columns: ['theme_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_themes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			exercise_theme_nodes: {
+				Row: {
+					node_id: string;
+					theme_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					node_id: string;
+					theme_id: string;
+				};
+				Update: {
+					node_id?: string;
+					theme_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_theme_nodes_node_id_fkey';
+						columns: ['node_id'];
+						isOneToOne: false;
+						referencedRelation: 'classification_nodes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'exercise_theme_nodes_theme_id_fkey';
+						columns: ['theme_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_themes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			exercise_themes: {
+				Row: {
+					archived_at: string | null;
+					created_at: string;
+					group_id: string;
+					id: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					archived_at?: string | null;
+					created_at?: string;
+					group_id: string;
+					id?: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				Update: {
+					archived_at?: string | null;
+					created_at?: string;
+					group_id?: string;
+					id?: string;
+					key?: string;
+					name?: string;
+					position?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_themes_group_id_fkey';
+						columns: ['group_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_theme_groups';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			exercise_versions: {
 				Row: {
 					created_at: string;

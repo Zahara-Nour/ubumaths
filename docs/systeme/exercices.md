@@ -6,6 +6,7 @@ couvre:
   - 'src/lib/server/validation/{exercises,exercise-mastery,image-upload,tags,exercise-versions}.ts'
   - src/lib/exercises/edited-version.ts
   - src/lib/server/exercise-notions.ts
+  - src/lib/server/exercise-themes.ts
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
   - 'src/routes/api/teacher/exercises/**'
@@ -52,6 +53,9 @@ Ce qu'un exercice peut porter :
 - **Des notions** : le prof range l'exercice sur une ou plusieurs notions du programme (une
   principale, marquée d'une étoile), puis coche les points du programme qu'il travaille. Un
   exercice peut rester hors programme : la liste le marque « Non rangée ».
+- **Des thèmes** : ce dont parle l'exercice, comme le dirait un prof qui le feuillette
+  (« Logarithme », « Convexité »), choisis dans une liste fermée de 59 thèmes en 10 groupes.
+  Plusieurs par exercice. Les notions de l'exercice en **proposent** ; le prof coche.
 - **Sa visibilité** : un exercice est **privé** (seuls les élèves à qui on l'a donné, et ceux qui
   ont un lien de partage, l'ouvrent) ou **public** (tout le monde, par son adresse). Un exercice
   public peut en plus être **affiché sur Google**.
@@ -88,6 +92,12 @@ Corvées ») :
   n'est permis que si aucune fiche ne l'utilise et qu'il en reste une autre.
 - **« Notions »** et **« Points de programme »** : ranger l'exercice, puis cocher ses points (ils se
   cochent ensuite tout seuls dans le cahier de texte quand on cite l'exercice).
+- **« Thèmes »** : sous les notions, les thèmes qu'elles proposent, le plus fréquent d'abord. Un
+  exercice qui n'a encore aucun thème les reçoit tous **cochés d'avance, mais pas enregistrés** : le
+  prof décoche ce qui n'est qu'un outil utilisé une fois, puis « Enregistrer les thèmes ». « Tous les
+  thèmes » déplie la liste entière, groupe par groupe. Un thème coché qu'aucune notion ne propose est
+  signalé (« aucune de ses notions ne renvoie à ce thème »), pas refusé. Les thèmes ne servent pas
+  encore à chercher : les filtres de la Banque viendront avec le chantier `annales-bac`.
 - En haut : voir le JSON ou le Markdown, **« Télécharger en PDF »** (avec ou sans correction).
 - **« Partager »** : pour un exercice public, son lien et un QR code ; pour tout exercice, des
   **liens de partage** qui l'ouvrent sans compte, pour 7, 30 ou 90 jours, ou sans fin (utiles
@@ -219,6 +229,9 @@ de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » 
 | `student_exercise_mastery`                 | Auto-évaluation de l'élève par exercice : `not_worked` / `mastered` / `needs_review` (`MASTERY_STATUSES`, `src/lib/types/exercise-mastery.ts`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `exercise_curriculum_points`               | Points du programme rattachés à l'exercice (page `exercices/[id]`, API `/api/teacher/curriculum/exercise-tags`). Points neufs seulement, posés sur un nœud de rangement de l'exercice (`exercise_classifications`) ou sur sa notion — règle en base ; détail dans [cours-et-chapitres.md](cours-et-chapitres.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `exercise_classifications`                 | Rangement de l'exercice sur une ou plusieurs notions (ou sous-notions) de l'arbre, dont une principale au plus. Écrit par le bloc « Notions » de la page `exercices/[id]` (`ExerciseNotionsEditor.svelte` → `/api/exercises/[id]/notions`, `src/lib/server/exercise-notions.ts`) ; droits en base : prof **et** auteur de l'exercice. Sans rangement, l'exercice reste hors programme (permis).                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `exercise_themes`, `exercise_theme_groups` | Liste fermée des thèmes d'exercice (ADR 0058) : 59 thèmes en 10 groupes (`key` stable lue par le code, `name` unique sans casse, `position`, `archived_at` pour retirer un thème des listes sans perdre les liens posés). Lecture publique, écriture admin. Migration `20261221130337`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `exercise_theme_links`                     | Thèmes **choisis** d'un exercice (le futur filtre ne lira qu'eux). Écrit par le bloc « Thèmes » de la page `exercices/[id]` (`ExerciseThemesEditor.svelte` → `PUT /api/exercises/[id]/themes`, `src/lib/server/exercise-themes.ts`) ; droits en base : prof **et** auteur de l'exercice, comme `exercise_classifications`. Un thème archivé ne se coche plus (trigger, 23514 ; le serveur refuse avant, en 400).                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `exercise_theme_nodes`                     | Correspondance thème ↔ nœud de l'arbre, **dépliée** (une ligne par nœud et par thème, 585 lignes sur 513 nœuds) : la table validée (« un nœud et sa descendance », avec des « sauf ») est lue une fois par la migration. Sert seulement à **proposer** des thèmes (`proposeThemes`, `src/lib/exercises/themes.ts`, avec la règle « Géométrie sans coordonnées », qui n'a pas de nœud). Un nœud ajouté plus tard à l'arbre ne propose rien tant qu'on ne l'y ajoute pas.                                                                                                                                                                                                                                                                                                                                                                                 |
 | `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 `src/lib/types/exercise-row.ts` (`toExercise`) convertit la ligne brute en type métier `Exercise` :
@@ -267,6 +280,12 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   `callExerciseAccess` (`exercise-assignments.ts`), seul contournement de typage du module.
   `studentHasAccess` répond « non » sur panne ; `readStudentExerciseAccess` lève (« Mon travail »
   distingue « pas encore ouvert » de « illisible », mon-travail PR 8).
+- **Thèmes** (ADR 0058, question d'accès tranchée par David le 2026-12-21) : groupes, thèmes et
+  correspondance lus par tous, anonyme compris, écrits par l'admin ; thèmes d'un exercice lus quand
+  on lit l'exercice, posés ou retirés par le prof auteur (pas d'UPDATE). La route
+  `PUT /api/exercises/[id]/themes` exige le rôle prof et `created_by === user.id`, valide le corps
+  par Zod (UUID, 100 au plus) et relit le DELETE (zéro ligne avec le thème encore posé → 403).
+  Garde : `tests/integration/themes-exercices.test.ts`. _Vérifié le 2026-12-21._
 - **Maîtrise** : l'élève lit et écrit ses lignes ; le prof (et l'admin) **lit** celles des élèves
   de ses classes (`is_teacher_of_student`, migration 20261012120000).
 - **API** : `requireRole(locals, 'teacher')` sur l'écriture et le partage, puis contrôle
