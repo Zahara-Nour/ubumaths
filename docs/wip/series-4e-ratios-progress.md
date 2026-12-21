@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-21 : PR du lot #4422 mergée, worktree de rangement ouvert._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit dans le worktree : 19 modèles neufs
-  (`scripts/questions/4e-series-ratios/`, specs vertes) et erreurs prévues de 5 publiés
-  (`scripts/questions/4e-series-ratios-erreurs/`, lot `ratios-erreurs-4`) ; simulations propres ; aperçus vus en local
-  · **Prochaine action** : PR du lot verte → merge ; puis worktree `series-4e-ratios-rangement`, brouillons créés par
-  David, migration de rangement · **En attente de David** : rien avant le merge · **Pièges** : `{{eval}}` sans espace
-  des milliers (nombres affichés < 1 000) · **Worktree / branche** : `ubumaths-wt-series-4e-ratios`,
-  `feat/series-4e-ratios`.
+- **État** : lot mergé (19 neufs, lot `ratios-erreurs-4`) · **Prochaine action** : après la création des brouillons,
+  `migration-rangement.ts --nom 4_series_ratios`, PR de rangement ; puis relecture dans `/dev/modeles` · **En attente
+  de David** : `create-questions --dir <worktree rangement>/scripts/questions/4e-series-ratios --publier` ;
+  `update-published-questions --lot ratios-erreurs-4 --publier` (depuis le dépôt principal) · **Pièges** : `{{eval}}`
+  sans espace des milliers · **Worktree / branche** : `ubumaths-wt-series-4e-ratios-rangement`,
+  `feat/series-4e-ratios-rangement`.
 
 ---
 
@@ -169,3 +168,5 @@ David) :
   `1dd4d0ea` garde sans erreur ses variations 2, 5 et 6 (écartées des séries). Specs : 19/19 modèles verts, 5/5 publiés
   verts. Simulations : `create-questions` 19 à créer, 0 refus ; `update-published-questions --lot ratios-erreurs-4`
   5 cibles. Essai local : aperçus (choix tirés, ranger, tableau, 2 et 3 cases, carte) sans erreur de console.
+- 2026-12-21 : PR #4422 mergée (conflit de la liste des lots résolu en gardant `equations-erreurs-5`). Worktree
+  `series-4e-ratios-rangement` ouvert ; simulation `create-questions` : 19 à créer.
