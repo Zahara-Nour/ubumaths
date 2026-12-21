@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : points 1 et 2 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
-- **Prochaine action** : Q8.3 (points mal placés) ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : Q8.3, correction des ~13 points mal placés.
+- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble terminée (section en fin de journal) : points 1 à 3 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
+- **Prochaine action** : écrire l'ADR (classement des exercices : catégorie, format, sujet d'examen, thèmes, niveau calculé par les points du programme, case « principale » supprimée ; rouvre ADR 0019 et 0020 point 1), puis les comportements attendus (nominal / limite / erreur) et le découpage en PR, à faire valider par David. Ajouter la ligne Q8.3 à `futurs-chantiers.md` sur `main` dès qu'il est libre.
+- **En attente de David** : rien (relecture de la phase 0 terminée ; points 1 à 3 tranchés, Q8.3 retirée).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -311,7 +311,12 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   points du programme, catégorie, format, tags, source) **méticuleusement, en prenant le temps** ; David ne valide
   rien à la main pour l'instant (**validation automatique**). Il voit seulement **les deux premières annales**
   (2025 Amérique du Nord J1 ex. 1 et 2, montrées le 2026-12-21), ensuite Claude continue seul.
-- Reste à confirmer : correction des ~13 points mal placés (Q8.3), voir plus haut.
+- **Q8.3 retirée du chantier (David, 2026-12-21)** : Claude pose aussi les **points du programme des 487
+  exercices existants** (même méthode, validation automatique) ; le niveau se lit donc partout sur les points, le
+  repli par les nœuds ne sert presque plus, et la correction des ~13 points mal placés devient un constat. ⏳ À
+  ajouter à `docs/wip/futurs-chantiers.md` (§ Doublons de l'arbre) par un commit sur `main` : le 2026-12-21 le
+  dépôt principal portait un fichier indexé d'une autre session (`series-5e-calcul-litteral-progress.md`),
+  `git pull --rebase` refusé, rien touché.
 - **Méthode de rattachement validée (David, 2026-12-21)** sur les deux exemples : un point du programme par
   savoir-faire vraiment travaillé ; le nœud le plus précis où vit ce point ; un thème quand une partie ou plusieurs
   questions en relèvent (un outil utilisé une fois n'en donne pas) ; catégorie selon `CONTEXT.md`.
