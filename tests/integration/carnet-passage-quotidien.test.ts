@@ -195,7 +195,8 @@ describe('carnet de liaison — passage quotidien (base locale)', () => {
 			student_id: consenti,
 			parent_email: `p-agathe@${DOMAINE}`,
 			status: 'granted',
-			consent_given_at: new Date().toISOString()
+			consent_given_at: new Date().toISOString(),
+			consent_token_hash: sha256(randomBytes(16).toString('hex'))
 		});
 		const inactif = await nouvelEleve('Benoît');
 		const contact = await parentConfirme(inactif, `p-benoit@${DOMAINE}`);
@@ -263,7 +264,8 @@ describe('carnet de liaison — passage quotidien (base locale)', () => {
 			student_id: consenti,
 			parent_email: `p-fanny@${DOMAINE}`,
 			status: 'granted',
-			consent_given_at: new Date().toISOString()
+			consent_given_at: new Date().toISOString(),
+			consent_token_hash: sha256(randomBytes(16).toString('hex'))
 		});
 		const inactif = await nouvelEleve('Gilles');
 		await parentConfirme(inactif, `p-gilles@${DOMAINE}`);

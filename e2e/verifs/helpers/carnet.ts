@@ -214,8 +214,8 @@ export async function prepareCarnetDecor(): Promise<CarnetDecor> {
 				c: `parent-c-${run}@local.test`
 			};
 			await db.query(
-				`insert into parental_consents (student_id, parent_email, status, consent_given_at)
-				 values ($1, $2, 'granted', now())`,
+				`insert into parental_consents (student_id, parent_email, status, consent_given_at, consent_token_hash)
+				 values ($1, $2, 'granted', now(), encode(extensions.digest(gen_random_uuid()::text, 'sha256'), 'hex'))`,
 				[ids[0], parents.a]
 			);
 			await db.query(

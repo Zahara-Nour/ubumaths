@@ -24,6 +24,7 @@ import {
 	closePendingConsentRequest,
 	newConsentLink
 } from '#lib/server/parental-consent-requests.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/consent/+page.server');
@@ -414,14 +415,19 @@ export const actions: Actions = {
 				return fail(409, { error: "L'adresse n'a pas pu être changée." });
 			}
 		} else {
-			const { error: insertError } = await supabase.from('parental_consents').insert({
-				student_id: studentId,
-				parent_email: parentEmail,
-				status: 'pending',
-				email_count: 0,
-				// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
-				consent_token_hash: newConsentLink().hash
-			});
+			// Client service : seul le serveur crée une demande, l'accès à l'élève vient
+			// d'être vérifié (T53 : qui crée la demande choisit l'empreinte, donc
+			// connaîtrait le lien qui l'accorde).
+			const { error: insertError } = await createServiceRoleClient()
+				.from('parental_consents')
+				.insert({
+					student_id: studentId,
+					parent_email: parentEmail,
+					status: 'pending',
+					email_count: 0,
+					// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
+					consent_token_hash: newConsentLink().hash
+				});
 
 			if (insertError) {
 				logger.error('[Consent Page] Insert error:', insertError);

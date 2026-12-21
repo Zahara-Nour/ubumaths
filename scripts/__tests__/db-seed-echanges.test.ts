@@ -483,11 +483,11 @@ describe('planEchanges — famille', () => {
 		expect(etats.filter((e) => e === 'pending').length).toBe(4);
 		expect(etats.filter((e) => e === 'expired').length).toBe(2);
 		const enAttente = new Set(
-			plan.consentements.filter((x) => x.status === 'pending').map((x) => x.consent_token)
+			plan.consentements.filter((x) => x.status === 'pending').map((x) => x.consent_token_hash)
 		);
 		expect(plan.consentementsAccordes).toHaveLength(2);
 		for (const a of plan.consentementsAccordes) {
-			expect(enAttente.has(a.jeton)).toBe(true);
+			expect(enAttente.has(empreinte(a.jeton))).toBe(true);
 			expect(a.ip).toMatch(/^192\.0\.2\.\d+$/);
 		}
 		const maintenant = contexte().maintenant.toISOString();
