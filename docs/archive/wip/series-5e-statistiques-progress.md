@@ -7,8 +7,8 @@ _Mis à jour le 2026-12-21 : chantier fini, journal archivé._
 - **État** : fini. 24 modèles neufs publiés, erreurs prévues de 11 publiés écrites en prod, 33 séries enregistrées et
   rattachées au modèle de chapitre (vérifié en prod : 33 rattachements, seule la Préparation sans notion ; 0 chapitre
   lié, donc 0 publication) ; fichier `scripts/series/chapitres/5-statistiques.json` commité avec ses ids ·
-  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 5`, ch. 13) · **En attente de David** :
-  Préparation de 4e « Moyenne et fréquences en 5e » à compléter avec les cartes de 5e ? · **Worktree** : aucun.
+  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 5`, ch. 13) · **En attente de David** : rien (Préparation de 4e « Moyenne et fréquences en 5e » complétée par les cartes
+  2c4bb8ea et 4a53c856, « oui » de David, PR #4417) · **Worktree** : aucun.
 
 ---
 
