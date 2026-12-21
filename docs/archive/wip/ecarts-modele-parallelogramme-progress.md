@@ -1,22 +1,18 @@
 ---
 title: Lot d'écarts modele-parallelogramme (V338)
 date: 2026-12-21
-status: mergé, migration en attente
+status: fini
 ---
 
 # Lot `modele-parallelogramme`
 
 ## Reprendre ici
 
-- **État** : PR #4401 mergée le 2026-12-21. Migration
-  `20261221130634_questions_5e_parallelogramme_condition_contenu.sql` seule en attente en prod
-  (vérifié par `migration list --linked`), pas encore appliquée.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (après avoir revérifié que rien
-  d'autre n'attend), vérifier en prod que la variation 1 de 95bea43b porte `b >= 1`, barrer V338,
-  puis clore le lot (« Pris par », archivage du journal).
-- **En attente de David** : son accord pour `db:migrate` (refusé à la session par le mode auto).
-- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente.
-- **Worktree** : retiré par `pr:merger`.
+- **État** : lot fini le 2026-12-21. #4401 mergée, migration appliquée en prod (contenu relu par
+  `export-question-templates.ts` : identique au fichier corrigé, `conditions: ["b >= 1"]`). V338 barré.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree** : aucun.
 
 ## Phase 0 (2026-12-21)
 
