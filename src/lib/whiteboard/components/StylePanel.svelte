@@ -16,6 +16,7 @@
 
 	import { whiteboardStore } from '../stores/whiteboard.svelte';
 	import { Slider } from '#lib/components/ui/slider/index.ts';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import ColorPicker from './toolbar/ColorPicker.svelte';
 	import StyleSection from './toolbar/StyleSection.svelte';
 	import DraggablePanel from './DraggablePanel.svelte';
@@ -25,6 +26,9 @@
 		ELBOW_DIRECTION_LABELS,
 		ARROW_TYPE_LABELS,
 		ARROWHEAD_LABELS,
+		ARROW_TYPE_ITEMS,
+		ARROWHEAD_ITEMS,
+		ELBOW_DIRECTION_ITEMS,
 		type StrokeStyle,
 		type FillMode,
 		type ElbowDirection,
@@ -434,34 +438,30 @@
 					<!-- Arrow type -->
 					<div>
 						<span class="mb-1.5 block text-xs text-muted-foreground">Type</span>
-						<select
+						<MySelect
+							type="single"
 							value={currentArrowType}
-							onchange={(e) =>
-								handleArrowTypeChange((e.target as HTMLSelectElement).value as ArrowType)}
-							class="h-8 w-full rounded-md border border-border bg-background px-2 text-xs"
-						>
-							{#each Object.entries(ARROW_TYPE_LABELS) as [value, label] (value)}
-								<option {value}>{label}</option>
-							{/each}
-						</select>
+							items={ARROW_TYPE_ITEMS}
+							onValueChange={(value) => handleArrowTypeChange(value as ArrowType)}
+							triggerClass="h-8 w-full px-2 select-trigger inline-flex items-center justify-between gap-1 rounded-md border border-border bg-background text-xs whitespace-nowrap"
+							triggerAriaLabel="Type de flèche : {ARROW_TYPE_LABELS[currentArrowType]}"
+						/>
 					</div>
 
 					<!-- Elbow direction (only for elbow type) -->
 					{#if currentArrowType === 'elbow'}
 						<div>
 							<span class="mb-1.5 block text-xs text-muted-foreground">Direction coude</span>
-							<select
+							<MySelect
+								type="single"
 								value={currentElbowDirection}
-								onchange={(e) =>
-									handleElbowDirectionChange(
-										(e.target as HTMLSelectElement).value as ElbowDirection
-									)}
-								class="h-8 w-full rounded-md border border-border bg-background px-2 text-xs"
-							>
-								{#each Object.entries(ELBOW_DIRECTION_LABELS) as [value, label] (value)}
-									<option {value}>{label}</option>
-								{/each}
-							</select>
+								items={ELBOW_DIRECTION_ITEMS}
+								onValueChange={(value) => handleElbowDirectionChange(value as ElbowDirection)}
+								triggerClass="h-8 w-full px-2 select-trigger inline-flex items-center justify-between gap-1 rounded-md border border-border bg-background text-xs whitespace-nowrap"
+								triggerAriaLabel="Direction du coude : {ELBOW_DIRECTION_LABELS[
+									currentElbowDirection
+								]}"
+							/>
 						</div>
 					{/if}
 
@@ -469,31 +469,26 @@
 					<div>
 						<span class="mb-1.5 block text-xs text-muted-foreground">Pointes</span>
 						<div class="flex items-center gap-2">
-							<select
+							<MySelect
+								type="single"
 								value={currentStartArrowhead ?? 'none'}
-								onchange={(e) => {
-									const value = (e.target as HTMLSelectElement).value;
-									handleStartArrowheadChange(value === 'none' ? null : (value as Arrowhead));
-								}}
-								class="h-8 flex-1 rounded-md border border-border bg-background px-2 text-xs"
-								title="Pointe début"
-							>
-								{#each Object.entries(ARROWHEAD_LABELS) as [value, label] (value)}
-									<option {value}>{label}</option>
-								{/each}
-							</select>
+								items={ARROWHEAD_ITEMS}
+								onValueChange={(value) =>
+									handleStartArrowheadChange(value === 'none' ? null : (value as Arrowhead))}
+								triggerClass="h-8 min-w-0 flex-1 px-2 select-trigger inline-flex items-center justify-between gap-1 rounded-md border border-border bg-background text-xs whitespace-nowrap"
+								triggerAriaLabel="Pointe début : {ARROWHEAD_LABELS[
+									currentStartArrowhead ?? 'none'
+								]}"
+							/>
 							<span class="text-xs text-muted-foreground">→</span>
-							<select
+							<MySelect
+								type="single"
 								value={currentEndArrowhead ?? 'arrow'}
-								onchange={(e) =>
-									handleEndArrowheadChange((e.target as HTMLSelectElement).value as Arrowhead)}
-								class="h-8 flex-1 rounded-md border border-border bg-background px-2 text-xs"
-								title="Pointe fin"
-							>
-								{#each Object.entries(ARROWHEAD_LABELS) as [value, label] (value)}
-									<option {value}>{label}</option>
-								{/each}
-							</select>
+								items={ARROWHEAD_ITEMS}
+								onValueChange={(value) => handleEndArrowheadChange(value as Arrowhead)}
+								triggerClass="h-8 min-w-0 flex-1 px-2 select-trigger inline-flex items-center justify-between gap-1 rounded-md border border-border bg-background text-xs whitespace-nowrap"
+								triggerAriaLabel="Pointe fin : {ARROWHEAD_LABELS[currentEndArrowhead ?? 'arrow']}"
+							/>
 						</div>
 					</div>
 				</div>

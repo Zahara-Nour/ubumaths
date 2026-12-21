@@ -655,14 +655,11 @@
 							<!-- Type filter -->
 							<div class="space-y-2">
 								<Label class="text-sm font-medium">Type de question</Label>
-								<select
+								<MySelect
+									items={questionTypes}
 									bind:value={selectedType}
-									class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-								>
-									{#each questionTypes as type (type.value)}
-										<option value={type.value}>{type.label}</option>
-									{/each}
-								</select>
+									triggerAriaLabel="Filtrer par type de question"
+								/>
 							</div>
 
 							<!-- Grade filter -->
@@ -748,14 +745,13 @@
 							<div class="space-y-2">
 								<Label class="text-sm font-medium">Trier par</Label>
 								<div class="flex gap-2">
-									<select
-										bind:value={sortField}
-										class="flex h-10 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-									>
-										{#each sortFields as field (field.value)}
-											<option value={field.value}>{field.label}</option>
-										{/each}
-									</select>
+									<div class="flex-1">
+										<MySelect
+											items={sortFields}
+											bind:value={sortField}
+											triggerAriaLabel="Trier par"
+										/>
+									</div>
 									<Button
 										onclick={() => {
 											sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';

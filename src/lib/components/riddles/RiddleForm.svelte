@@ -34,6 +34,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
 	import AnswerConfigEditor from '#lib/components/riddles/AnswerConfigEditor.svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import { Lightbulb, Image as ImageIcon, Save, X } from '@lucide/svelte';
 
 	// Props
@@ -44,11 +45,29 @@
 		loading?: boolean;
 	}
 
+	const DIFFICULTY_ITEMS: { value: string; label: string }[] = [
+		{ value: '1', label: 'Facile (1)' },
+		{ value: '2', label: 'Moyen (2)' },
+		{ value: '3', label: 'Difficile (3)' }
+	];
+
+	const STATUS_ITEMS = [
+		{ value: 'draft', label: 'Brouillon' },
+		{ value: 'published', label: 'Publiée' }
+	];
+
 	let { riddle = null, onSubmit, onCancel, loading = false }: Props = $props();
 
 	// Snapshot of the initial riddle prop for $state initializers below.
 	// svelte-ignore state_referenced_locally
 	const initialRiddle = riddle;
+
+	/** Valeur de la liste « Difficulté » → difficulté (1 par défaut). */
+	function toDifficulty(value: string): RiddleDifficulty {
+		if (value === '2') return 2;
+		if (value === '3') return 3;
+		return 1;
+	}
 
 	// ============================================================================
 	// FORM STATE
@@ -175,17 +194,14 @@
 
 				<!-- Difficulty -->
 				<div class="space-y-2">
-					<Label for="difficulty">Difficulté *</Label>
-					<select
-						id="difficulty"
-						bind:value={difficulty}
-						class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-						required
-					>
-						<option value={1}>Facile (1)</option>
-						<option value={2}>Moyen (2)</option>
-						<option value={3}>Difficile (3)</option>
-					</select>
+					<Label>Difficulté *</Label>
+					<MySelect
+						type="single"
+						value={String(difficulty)}
+						items={DIFFICULTY_ITEMS}
+						onValueChange={(value) => (difficulty = toDifficulty(value))}
+						triggerAriaLabel="Difficulté : {DIFFICULTY_ITEMS[difficulty - 1].label}"
+					/>
 				</div>
 			</div>
 
@@ -269,15 +285,15 @@
 			<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 				<!-- Status -->
 				<div class="space-y-2">
-					<Label for="status">Statut</Label>
-					<select
-						id="status"
-						bind:value={status}
-						class="flex h-10 w-[200px] rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-					>
-						<option value="draft">Brouillon</option>
-						<option value="published">Publiée</option>
-					</select>
+					<Label>Statut</Label>
+					<MySelect
+						type="single"
+						value={status}
+						items={STATUS_ITEMS}
+						onValueChange={(value) => (status = value === 'published' ? 'published' : 'draft')}
+						triggerClass="select-trigger h-10 w-[200px] rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
+						triggerAriaLabel="Statut : {status === 'published' ? 'Publiée' : 'Brouillon'}"
+					/>
 				</div>
 
 				<!-- Action Buttons -->

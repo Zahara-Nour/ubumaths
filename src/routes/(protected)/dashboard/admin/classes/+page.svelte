@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
 	import { enhance } from '#lib/utils/enhance.ts';
@@ -532,19 +533,12 @@
 
 							<!-- Active Status (only for editing) -->
 							{#if editingClass}
-								<div class="flex items-center gap-2">
-									<input
-										type="checkbox"
-										name="is_active"
-										id="is_active"
-										value="true"
-										bind:checked={formData.is_active}
-										class="h-4 w-4 rounded border-input"
-									/>
-									<label for="is_active" class="text-sm text-foreground">
-										Le {lore.entities.class} est actif
-									</label>
-								</div>
+								<MyCheckbox
+									name="is_active"
+									value="true"
+									bind:checked={formData.is_active}
+									label="Le {lore.entities.class} est actif"
+								/>
 							{/if}
 						</div>
 					</div>

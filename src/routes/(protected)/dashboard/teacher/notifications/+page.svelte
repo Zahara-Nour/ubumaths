@@ -6,6 +6,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -220,14 +221,14 @@
 							</Label>
 							<div class="grid gap-2 sm:grid-cols-2">
 								{#each classFilters as cls (cls.id)}
-									<label class="flex items-center gap-2 rounded border p-2 hover:bg-muted">
-										<input
-											type="checkbox"
+									<div class="rounded border px-2 hover:bg-muted">
+										<MyCheckbox
 											checked={selectedClassIds.includes(cls.id)}
 											onchange={() => toggleClass(cls.id)}
-											class="h-4 w-4"
-										/>
-										<span>{cls.name}</span>
+											labelClass="flex-1 py-2 leading-normal"
+										>
+											<span>{cls.name}</span>
+										</MyCheckbox>
 										{#if targetType === 'classes'}
 											<input
 												type="hidden"
@@ -236,7 +237,7 @@
 												disabled={!selectedClassIds.includes(cls.id)}
 											/>
 										{/if}
-									</label>
+									</div>
 								{/each}
 							</div>
 						</div>
@@ -249,21 +250,21 @@
 									{#if availableStudents.length > 0}
 										<div class="grid gap-2 sm:grid-cols-2">
 											{#each availableStudents as student (student.id)}
-												<label class="flex items-center gap-2 rounded p-2 hover:bg-muted">
-													<input
-														type="checkbox"
+												<div class="rounded px-2 hover:bg-muted">
+													<MyCheckbox
 														checked={selectedUserIds.includes(student.id)}
 														onchange={() => toggleStudent(student.id)}
-														class="h-4 w-4"
-													/>
-													<span>{student.firstname} {student.lastname}</span>
+														labelClass="flex-1 py-2 leading-normal"
+													>
+														<span>{student.firstname} {student.lastname}</span>
+													</MyCheckbox>
 													<input
 														type="hidden"
 														name="userIds"
 														value={student.id}
 														disabled={!selectedUserIds.includes(student.id)}
 													/>
-												</label>
+												</div>
 											{/each}
 										</div>
 									{:else}

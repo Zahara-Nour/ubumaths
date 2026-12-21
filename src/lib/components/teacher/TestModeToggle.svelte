@@ -23,6 +23,7 @@
 	 */
 
 	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 
 	// Props
 	let {
@@ -71,16 +72,13 @@
 
 {#if !currentUserIsTest}
 	<div class="flex items-center gap-3 rounded-lg border border-border bg-card p-3">
-		<label for="test-mode-toggle" class="flex items-center gap-2">
-			<span class="text-sm font-medium">Mode Test</span>
-			<input
-				type="checkbox"
-				id="test-mode-toggle"
-				checked={shown}
-				onchange={handleToggle}
-				class="h-5 w-5 rounded border-border text-primary focus:ring-2 focus:ring-ring"
-			/>
-		</label>
+		<MyCheckbox
+			id="test-mode-toggle"
+			checked={shown}
+			onchange={handleToggle}
+			label="Mode Test"
+			labelClass="font-medium"
+		/>
 
 		{#if shown}
 			<Badge class="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200">

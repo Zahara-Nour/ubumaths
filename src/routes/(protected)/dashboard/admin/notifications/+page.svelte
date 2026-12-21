@@ -6,6 +6,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -229,14 +230,14 @@
 								>
 								<div class="grid gap-2 sm:grid-cols-3">
 									{#each ['admin', 'teacher', 'student'] as role (role)}
-										<label class="flex items-center gap-2 rounded border p-2 hover:bg-muted">
-											<input
-												type="checkbox"
+										<div class="rounded border px-2 hover:bg-muted">
+											<MyCheckbox
 												checked={selectedRoles.includes(role)}
 												onchange={() => toggleRole(role)}
-												class="h-4 w-4"
-											/>
-											<span>{roleLabels[role]}</span>
+												labelClass="flex-1 py-2 leading-normal"
+											>
+												<span>{roleLabels[role]}</span>
+											</MyCheckbox>
 											{#if targetType === 'role'}
 												<input
 													type="hidden"
@@ -245,7 +246,7 @@
 													disabled={!selectedRoles.includes(role)}
 												/>
 											{/if}
-										</label>
+										</div>
 									{/each}
 								</div>
 							</div>
@@ -258,21 +259,21 @@
 								<div class="max-h-48 overflow-y-auto rounded border p-2">
 									<div class="grid gap-2 sm:grid-cols-2">
 										{#each data.classes as cls (cls.id)}
-											<label class="flex items-center gap-2 rounded p-2 hover:bg-muted">
-												<input
-													type="checkbox"
+											<div class="rounded px-2 hover:bg-muted">
+												<MyCheckbox
 													checked={selectedClassIds.includes(cls.id)}
 													onchange={() => toggleClass(cls.id)}
-													class="h-4 w-4"
-												/>
-												<span>{cls.name}</span>
+													labelClass="flex-1 py-2 leading-normal"
+												>
+													<span>{cls.name}</span>
+												</MyCheckbox>
 												<input
 													type="hidden"
 													name="classIds"
 													value={cls.id}
 													disabled={!selectedClassIds.includes(cls.id)}
 												/>
-											</label>
+											</div>
 										{/each}
 									</div>
 								</div>
@@ -287,27 +288,27 @@
 									{#if availableUsers.length > 0}
 										<div class="grid gap-2 sm:grid-cols-2">
 											{#each availableUsers as user (user.id)}
-												<label class="flex items-center gap-2 rounded p-2 text-sm hover:bg-muted">
-													<input
-														type="checkbox"
+												<div class="rounded px-2 text-sm hover:bg-muted">
+													<MyCheckbox
 														checked={selectedUserIds.includes(user.id)}
 														onchange={() => toggleUser(user.id)}
-														class="h-4 w-4"
-													/>
-													<div class="flex-1">
-														<div class="font-medium">
+														labelClass="flex-1 py-2 leading-normal"
+													>
+														<span class="block font-medium">
 															{user.firstname || ''}
 															{user.lastname || user.email}
-														</div>
-														<div class="text-xs text-muted-foreground">{roleLabels[user.role]}</div>
-													</div>
+														</span>
+														<span class="block text-xs text-muted-foreground">
+															{roleLabels[user.role]}
+														</span>
+													</MyCheckbox>
 													<input
 														type="hidden"
 														name="userIds"
 														value={user.id}
 														disabled={!selectedUserIds.includes(user.id)}
 													/>
-												</label>
+												</div>
 											{/each}
 										</div>
 									{:else}

@@ -109,6 +109,7 @@ de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse 
 | `triggerAriaLabel`                                                           | `string`                                                 | `placeholder`                                  | Nom accessible du déclencheur (voir ci-dessous) |
 | `class`                                                                      | `string`                                                 | —                                              |                                                 |
 | `onValueChange`                                                              | `(value) => void`                                        | —                                              | Callback à préférer                             |
+| `portalTo`                                                                   | `HTMLElement \| string`                                  | `body`                                         | Où accrocher la liste ouverte (voir ci-dessous) |
 | `onchange`                                                                   | `(value) => void`                                        | —                                              | Alias rétro-compatible                          |
 | `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —                                              | Passés à Bits UI                                |
 
@@ -116,6 +117,14 @@ de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse 
 jamais de son contenu. Il vaut `triggerAriaLabel`, sinon `placeholder`, sinon la valeur affichée.
 `triggerAriaLabel` doit contenir la valeur choisie (« Avec la liste M ») : le `placeholder` seul ne
 l'annonce pas. Dans un test : `page.getByRole('combobox', { name: … })`, jamais `'button'`.
+
+**Dans un `<dialog>` natif ouvert par `showModal()`** : passer le dialog à `portalTo`
+(`let dialog = $state<HTMLDialogElement>()`, `bind:this={dialog}`). Accrochée à `body`, la liste
+s'ouvre sous la couche du dialog et ne se clique pas (page d'organisation d'une école, lot
+`selects-natifs`).
+
+**Garde** : `pnpm lint` (règle `no-restricted-syntax` d'`eslint.config.js`) refuse `<select>` et
+`<input type="checkbox">` natifs dans les `.svelte`, hors `ui/` (Shadcn) et pages `/dev/`.
 
 ### Usages canoniques
 

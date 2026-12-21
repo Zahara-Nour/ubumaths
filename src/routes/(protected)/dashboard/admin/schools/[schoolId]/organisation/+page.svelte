@@ -18,6 +18,7 @@
 	import { Plus, Pencil, Trash2, MoveUp, MoveDown, Calendar, Copy, Check } from '@lucide/svelte';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import TypedConfirmDialog from '#lib/components/admin/TypedConfirmDialog.svelte';
 
 	// Types for the new academic tables
@@ -56,6 +57,13 @@
 		created_at: string;
 		updated_at: string;
 	};
+
+	const PERIOD_TYPE_ITEMS = [
+		{ value: 'trimester', label: 'Trimestre' },
+		{ value: 'semester', label: 'Semestre' },
+		{ value: 'quarter', label: 'Quadrimestre' },
+		{ value: 'custom', label: 'Personnalisé' }
+	];
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
@@ -96,7 +104,8 @@
 
 	// Dialog references
 	let yearDialog: HTMLDialogElement;
-	let periodDialog: HTMLDialogElement;
+	// $state : la liste « Type » s'y accroche (`portalTo`) une fois le dialog monté
+	let periodDialog = $state<HTMLDialogElement>();
 	let holidayDialog: HTMLDialogElement;
 	let duplicateDialog: HTMLDialogElement;
 
@@ -1046,17 +1055,13 @@
 					</div>
 				</div>
 
-				<div class="flex items-center gap-2">
-					<input
-						type="checkbox"
-						id="year-active"
-						name="is_active"
-						value="true"
-						checked={editingYear?.is_active ?? false}
-						class="h-4 w-4 rounded border-border"
-					/>
-					<label for="year-active" class="text-sm text-foreground"> Année active </label>
-				</div>
+				<MyCheckbox
+					id="year-active"
+					name="is_active"
+					value="true"
+					checked={editingYear?.is_active ?? false}
+					label="Année active"
+				/>
 			</div>
 
 			<div class="mt-6 flex items-center justify-end">
@@ -1100,28 +1105,16 @@
 
 				<div class="space-y-4">
 					<div>
-						<label for="period-type" class="mb-1 block text-sm font-medium text-foreground">
-							Type *
-						</label>
-						<select
-							id="period-type"
+						<p class="mb-1 block text-sm font-medium text-foreground">Type *</p>
+						<MySelect
+							type="single"
 							name="type"
 							required
-							class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
-						>
-							<option value="trimester" selected={editingAcademicPeriod?.type === 'trimester'}
-								>Trimestre</option
-							>
-							<option value="semester" selected={editingAcademicPeriod?.type === 'semester'}
-								>Semestre</option
-							>
-							<option value="quarter" selected={editingAcademicPeriod?.type === 'quarter'}
-								>Quadrimestre</option
-							>
-							<option value="custom" selected={editingAcademicPeriod?.type === 'custom'}
-								>Personnalisé</option
-							>
-						</select>
+							value={editingAcademicPeriod?.type ?? 'trimester'}
+							items={PERIOD_TYPE_ITEMS}
+							triggerAriaLabel="Type de période"
+							portalTo={periodDialog}
+						/>
 					</div>
 
 					<div>
@@ -1349,32 +1342,20 @@
 				<div class="space-y-2">
 					<p class="text-sm font-medium text-foreground">Éléments à dupliquer:</p>
 					<div class="space-y-2">
-						<div class="flex items-center gap-2">
-							<input
-								type="checkbox"
-								id="include-periods"
-								name="include_periods"
-								value="true"
-								checked
-								class="h-4 w-4 rounded border-border"
-							/>
-							<label for="include-periods" class="text-sm text-foreground">
-								Périodes d'enseignement
-							</label>
-						</div>
-						<div class="flex items-center gap-2">
-							<input
-								type="checkbox"
-								id="include-holidays"
-								name="include_holidays"
-								value="true"
-								checked
-								class="h-4 w-4 rounded border-border"
-							/>
-							<label for="include-holidays" class="text-sm text-foreground">
-								Vacances scolaires
-							</label>
-						</div>
+						<MyCheckbox
+							id="include-periods"
+							name="include_periods"
+							value="true"
+							checked={true}
+							label="Périodes d'enseignement"
+						/>
+						<MyCheckbox
+							id="include-holidays"
+							name="include_holidays"
+							value="true"
+							checked={true}
+							label="Vacances scolaires"
+						/>
 					</div>
 				</div>
 			</div>

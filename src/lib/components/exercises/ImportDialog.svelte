@@ -3,6 +3,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { refreshAll } from '$app/navigation';
 	import type { ImportResult } from '#lib/exercises/types.ts';
@@ -12,6 +13,14 @@
 		onOpenChange?: (open: boolean) => void;
 		onSuccess?: () => void;
 	}
+
+	type DuplicateMode = 'skip' | 'replace' | 'create-copy';
+
+	const DUPLICATE_ITEMS: { value: DuplicateMode; label: string }[] = [
+		{ value: 'skip', label: 'Ignorer (recommandé)' },
+		{ value: 'create-copy', label: 'Créer une copie' },
+		{ value: 'replace', label: "Remplacer l'existant" }
+	];
 
 	let { open = $bindable(false), onOpenChange, onSuccess }: Props = $props();
 
@@ -24,7 +33,12 @@
 	let importResult = $state<ImportResult | null>(null);
 
 	// Options
-	let onDuplicate = $state<'skip' | 'replace' | 'create-copy'>('skip');
+	let onDuplicate = $state<DuplicateMode>('skip');
+
+	/** Valeur de la liste « En cas de doublon » → mode connu (« Ignorer » par défaut). */
+	function toDuplicateMode(value: string): DuplicateMode {
+		return DUPLICATE_ITEMS.find((item) => item.value === value)?.value ?? 'skip';
+	}
 
 	/**
 	 * Handle file selection
@@ -288,14 +302,16 @@
 			<!-- Duplicate handling -->
 			<div class="space-y-3">
 				<Label>En cas de doublon</Label>
-				<select
-					bind:value={onDuplicate}
-					class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-				>
-					<option value="skip">Ignorer (recommandé)</option>
-					<option value="create-copy">Créer une copie</option>
-					<option value="replace">Remplacer l'existant</option>
-				</select>
+				<MySelect
+					type="single"
+					value={onDuplicate}
+					items={DUPLICATE_ITEMS}
+					onValueChange={(value) => (onDuplicate = toDuplicateMode(value))}
+					triggerClass="select-trigger h-10 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
+					triggerAriaLabel="En cas de doublon : {DUPLICATE_ITEMS.find(
+						(item) => item.value === onDuplicate
+					)?.label}"
+				/>
 			</div>
 
 			<!-- Import result -->
