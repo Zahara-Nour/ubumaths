@@ -102,8 +102,14 @@
 	 * New exercises start with a single empty 'guided' variation.
 	 * Existing exercises must have variations (legacy fields are deprecated).
 	 */
+	// La page passe la ligne de la base sans schéma : une version ancienne ou écrite hors API
+	// peut n'avoir pas de `solution_md`, malgré le type. On la lit vide, sinon `.match` /
+	// `.trim` font tomber l'éditeur (écart L232) ; `validate()` exige ensuite la correction.
 	let variations = $state<ExerciseVariation[]>(
-		initialExercise?.variations ?? [
+		initialExercise?.variations?.map((v) => ({
+			...v,
+			solution_md: (v.solution_md as string | undefined) ?? ''
+		})) ?? [
 			{
 				label: 'guided',
 				statement_md: '',
