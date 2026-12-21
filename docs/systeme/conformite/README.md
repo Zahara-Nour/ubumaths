@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - 'src/routes/api/account/**'
   - 'src/routes/api/consent/**'

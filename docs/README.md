@@ -62,8 +62,8 @@ revérification, mené comme ceux de la [méthode des lots](archive/wip/page-doc
 Chaque doc publiée de `systeme/` et de `pratiques/` porte `rubrique: <slug>` dans son en-tête : la
 rubrique où la range l'accueil de la page Documentation (chantier
 [accueil-doc](wip/accueil-doc-progress.md), 2026-12-20). Slugs, dans l'ordre de la page : `eleves`,
-`contenus`, `jeux`, `outils`, `site-public`, `sous-le-capot`, `claude` (toutes les docs de
-`pratiques/`) ; les ADR vont d'office dans « Décisions ». Une doc publiée sans rubrique, ou avec une
+`rgpd` (les docs de `systeme/conformite/`), `contenus`, `jeux`, `outils`, `site-public`,
+`sous-le-capot`, `claude` (toutes les docs de `pratiques/`) ; les ADR vont d'office dans « Décisions ». Une doc publiée sans rubrique, ou avec une
 rubrique inconnue, fait échouer les tests et le build (liste : `DOC_RUBRIQUES` de
 `src/lib/server/doc-index.ts`). Son `# Titre` est en mots simples : c'est lui que lit David.
 

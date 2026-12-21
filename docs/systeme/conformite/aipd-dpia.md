@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - 'src/routes/(public)/legal/confidentialite/**'
 verifie: 2026-12-08

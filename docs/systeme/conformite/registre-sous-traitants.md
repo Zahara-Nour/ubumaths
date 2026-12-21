@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - src/lib/server/email/brevo.ts
   - src/lib/server/google/oauth.ts
