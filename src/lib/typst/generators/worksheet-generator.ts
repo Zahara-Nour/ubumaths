@@ -129,6 +129,13 @@ export interface WorksheetGeneratorOptions {
 	 */
 	inlineCorrections?: boolean;
 	/**
+	 * Réponses et Corrigé d'une copie par élève (V343) : le nom de l'élève (et
+	 * sa classe, si elle est connue) sous le titre, pour rendre à chacun le
+	 * corrigé de SA copie. Sans effet sans nom, ni sur la fiche ; le corrigé
+	 * commun garde le titre seul (décision de David, 2026-10-15).
+	 */
+	namedCorrections?: boolean;
+	/**
 	 * Taille du texte (accessibilité, `text-size.ts`) : les tailles du gabarit
 	 * grandissent, ses colonnes et ses marges ne changent pas. Normale par défaut.
 	 */
@@ -403,7 +410,13 @@ export class WorksheetGenerator extends BaseTypstGenerator<WorksheetGeneratorInp
 		const header =
 			mode === 'worksheet'
 				? worksheetHeader(worksheet.type, this.worksheetConfig)
-				: TITLE_ONLY_HEADER;
+				: this.options.namedCorrections && this.context.studentName
+					? {
+							...TITLE_ONLY_HEADER,
+							studentName: true,
+							className: Boolean(this.context.className)
+						}
+					: TITLE_ONLY_HEADER;
 		const flag = (value: boolean) => (value ? 'true' : '');
 		const dueDate = this.worksheetConfig.due_date;
 		const duration = worksheet.estimated_duration_minutes?.toString() ?? '';
