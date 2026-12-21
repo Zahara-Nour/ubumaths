@@ -1,16 +1,11 @@
 # Lot `rls-lecture-2` : journal
 
-## Reprendre ici
+## Reprendre ici (lot clos le 2026-12-21)
 
-- **État** : PR #4392 mergée le 2026-12-21. Migration `20261221111352` **pas encore en prod**.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies), puis
-  lire `proacl` en prod (`postgres` et `service_role` seuls), barrer T48 et L229, clore L221 (#504
-  gardée), `fait (#4392, date)` dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : `20261221111400` (lot `gidouille-concurrence`, mergée, additive) attend
-  aussi la prod, et sa session attend que la nôtre passe d'abord ; `db:migrate` pousserait les deux.
-  Question posée à David le 2026-12-21.
-- **Pièges** : `db:migrate` pousse toutes les migrations en attente.
-- **Worktree** : retiré au merge ; reprise depuis le dépôt principal.
+- **État** : lot fini. PR #4392 mergée ; migration `20261221111352` en prod le 2026-12-21 (lancée
+  par David depuis la session équations 4e, avec `20261221111400`, `20261221111602` et
+  `20261221112555`). Vérifié en prod (`db dump` du schéma) : `REVOKE ALL … FROM PUBLIC`, `GRANT` à
+  `service_role` seul, clé `student_beasts` présente. T48 et L229 barrés, L221 clos sans code.
 
 ## Constat (vérifié dans le code, 2026-12-21)
 
