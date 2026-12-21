@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : relecture validée par David, publication demandée._
+_Mis à jour le 2026-12-21 : chantier clos, 16 séries en prod._
 
-- **État** : 14 brouillons en prod, rangés ; David valide la relecture (« je valide », aucun verdict en base) ;
-  simulation `publier-lot` : 14 passent · **Prochaine action** : vérifier en prod les 14 publiés, puis le fichier
-  des séries (`-fichier.py`) · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/4e-series-calcul-litteral --publier` (dépôt principal) · **Pièges** : `publier-lot` puis le
-  fichier des séries · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : clos. 14 modèles publiés ; 16 séries enregistrées et rattachées au modèle de chapitre `80ac6ea5`
+  (0 chapitre de classe lié) ; fichier `scripts/series/chapitres/4-calcul-litteral.json` avec ses ids · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges** : Préparation de 5e sans Cours (journal d'année,
+  « Préparations à revoir ») · **Worktree / branche** : retirés au merge.
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 8 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 8 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-20)
 
@@ -42,7 +41,7 @@ dans le lot. Toutes leurs specs vertes.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-20)
 
-Données : [`questions/series-4e-calcul-litteral-composition.py`](questions/series-4e-calcul-litteral-composition.py).
+Données : [`questions/series-4e-calcul-litteral-composition.py`](../../wip/questions/series-4e-calcul-litteral-composition.py).
 Page unique : https://claude.ai/artifact/3rYdqDwV4YzRx32o26yYuU
 
 | Partie                   | Groupe                     | Notion          | Types                             |
@@ -170,3 +169,12 @@ calcul-litteral-erreurs-4 --publier` (9 modifiés, vérifiés en prod). Ids et m
   `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
 - 2026-12-20 : `db:migrate` de David ; vérifié en prod : 14 brouillons rangés sur leur nœud, un point chacun. Relecture demandée.
 - 2026-12-21 : aucun verdict en base ; David : « je valide ». Simulation `publier-lot` : 14 brouillons passent. Publication demandée.
+- 2026-12-21 : `publier-lot --publier` par David : 14/14 publiés (vérifié en prod). Fichier des séries
+  ([`questions/series-4e-calcul-litteral-fichier.py`](../../wip/questions/series-4e-calcul-litteral-fichier.py)) : 16 séries,
+  93 items (89 questions + 4 cartes) ; simulation prod : 16 prêtes, 0 chapitre lié ; essai local (modèle
+  « Développer et factoriser 4e (essai) », chapitre dans « 6B West Bay ») : 16 enregistrées, rattachées, publiées,
+  relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de partie), 0 erreur de console.
+- 2026-12-21 : `creer-series-chapitre --publier` par David : 16 enregistrées, 16 rattachées, 0 publication (aucun
+  chapitre lié). Vérifié en prod : 16 séries, 16 rattachements, 48 entrées de modèles (= le fichier), aucune série
+  sans notion ni partie, Préparation dans sa section. Ids commités. Journal d'année : chapitre 8 coché, Préparation
+  inscrite à revoir. Chantier clos, journal archivé.

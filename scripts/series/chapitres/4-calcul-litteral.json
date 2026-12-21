@@ -1,0 +1,508 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Transformer une expression : développer et factoriser",
+		"id": "80ac6ea5-c3cd-4dc5-8b40-c43dee7be090"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["5"],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "407306cc-b101-443a-96d3-52a2cba0da63",
+			"title": "4e · Développer · Cours",
+			"series_type": "course",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Développer",
+			"part_name": "Développer et factoriser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : développer avec la distributivité (carte)",
+					"templateId": "45382e22-c75f-4494-a392-f4d02ba15a39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le développement",
+					"templateId": "635ec7ab-fa68-4429-b821-3365264c69cb",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dbedb822-1624-4460-bb56-cd5f5bff3bbd",
+			"title": "4e · Développer · Méthodes",
+			"series_type": "methods",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Développer",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : développer une expression",
+					"templateId": "76045c26-6398-4d0a-ac52-7847d3e32dc0",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cab17af0-cd57-413c-8497-73413faabecd",
+			"title": "4e · Développer · Applications",
+			"series_type": "applications",
+			"notion": "développement",
+			"notion_node_id": "f5dfa3d0-00e2-48aa-97ac-f4e20559e203",
+			"group_name": "Développer",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Développer",
+					"templateId": "54107079-218f-48dd-8df4-3cb4d1f5a801",
+					"quantity": 8,
+					"delay": 0,
+					"variations": [0, 2, 4, 6, 8, 12, 16, 17]
+				}
+			]
+		},
+		{
+			"id": "0d3febd3-67c5-4432-a75c-6af55d52cc81",
+			"title": "4e · Factoriser · Cours",
+			"series_type": "course",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : factoriser avec un facteur commun (carte)",
+					"templateId": "a8f699f8-294a-4984-8868-349dbf4de0ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le facteur commun",
+					"templateId": "9deafb19-aed3-4c4a-b02b-90097fd6550b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e9df8765-786a-438d-885e-731173ae58ea",
+			"title": "4e · Factoriser · Méthodes",
+			"series_type": "methods",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : factoriser une expression",
+					"templateId": "27dd6f35-ac9b-42fa-b0ad-83bfebdb16b8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cb425f4a-5c40-455a-b429-8088c5d6d613",
+			"title": "4e · Factoriser · Applications",
+			"series_type": "applications",
+			"notion": "factorisation",
+			"notion_node_id": "2c0359a2-edd8-4827-9dcc-b36e5de3d43f",
+			"group_name": "Factoriser",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trouver le plus grand facteur commun ",
+					"templateId": "3abfcd7b-cd0a-4035-970a-609b3e447369",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "d7f2568a-d8c5-44ef-9746-2a1c6e22e8f7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "dac2e771-1de1-4379-82fd-0acb5af7d55c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "11607586-7b7b-404f-8e62-91ddefa75efa",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "2120ce5f-57f3-45cb-bd76-dcf8f8b41e52",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "7249ff69-c7dc-4f22-b817-ee80ea4febed",
+			"title": "4e · Calculer astucieusement · Problèmes",
+			"series_type": "problems",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Calculer astucieusement",
+			"part_name": "Développer et factoriser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : calculer vite en développant",
+					"templateId": "7e9edd05-1de1-458a-a7e5-86979b4cbdd0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : calculer vite en factorisant",
+					"templateId": "b51fa512-82ba-4ede-901f-316d5856d6e7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ea8a0039-e364-4a9e-aba3-890b83a557c0",
+			"title": "4e · Développer et factoriser · Bilan",
+			"series_type": "review",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"part_name": "Développer et factoriser",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Développer",
+					"templateId": "54107079-218f-48dd-8df4-3cb4d1f5a801",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2, 4, 6, 8, 12, 16, 17]
+				},
+				{
+					"modele": "Trouver le plus grand facteur commun ",
+					"templateId": "3abfcd7b-cd0a-4035-970a-609b3e447369",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "d7f2568a-d8c5-44ef-9746-2a1c6e22e8f7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "dac2e771-1de1-4379-82fd-0acb5af7d55c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "2120ce5f-57f3-45cb-bd76-dcf8f8b41e52",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le développement",
+					"templateId": "635ec7ab-fa68-4429-b821-3365264c69cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer une expression",
+					"templateId": "76045c26-6398-4d0a-ac52-7847d3e32dc0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le facteur commun",
+					"templateId": "9deafb19-aed3-4c4a-b02b-90097fd6550b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : factoriser une expression",
+					"templateId": "27dd6f35-ac9b-42fa-b0ad-83bfebdb16b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : calculer vite en développant",
+					"templateId": "7e9edd05-1de1-458a-a7e5-86979b4cbdd0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : calculer vite en factorisant",
+					"templateId": "b51fa512-82ba-4ede-901f-316d5856d6e7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a4f0c936-dab6-452a-a6cb-c798c7c1a8c3",
+			"title": "4e · Pairs, impairs et aires · Cours",
+			"series_type": "course",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Pairs, impairs et aires",
+			"part_name": "Formules et preuves",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : écrire une formule avec des lettres (carte)",
+					"templateId": "e7a258ed-a5a0-48d3-b540-b4ee440d3942",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Pairs et impairs",
+					"templateId": "9a06de2e-ee18-42ef-bae2-7a99f5d51cf0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Formule de l'aire d'un triangle",
+					"templateId": "050c8807-34ea-44fa-8bf0-a4f682d03b91",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "151bd907-c582-46ea-a14b-90d507dce458",
+			"title": "4e · Pairs, impairs et aires · Méthodes",
+			"series_type": "methods",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Pairs, impairs et aires",
+			"part_name": "Formules et preuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : écrire et tester une formule",
+					"templateId": "9ee4452f-b775-41a4-845d-e6a269f3cb5f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bb455c1-b9d4-4074-8cae-a471030d45f1",
+			"title": "4e · Pairs, impairs et aires · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Pairs, impairs et aires",
+			"part_name": "Formules et preuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Pairs et impairs",
+					"templateId": "9a06de2e-ee18-42ef-bae2-7a99f5d51cf0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [2, 3, 4]
+				},
+				{
+					"modele": "Formule de l'aire d'un triangle",
+					"templateId": "050c8807-34ea-44fa-8bf0-a4f682d03b91",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				}
+			]
+		},
+		{
+			"id": "f2b4bae7-5b37-435c-a559-2c5c9f551d05",
+			"title": "4e · Démontrer avec des lettres · Cours",
+			"series_type": "course",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Démontrer avec des lettres",
+			"part_name": "Formules et preuves",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : démontrer avec des lettres (carte)",
+					"templateId": "fc5c8b70-47bb-435d-a433-8b379b31c6b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur exemple et démonstration",
+					"templateId": "48ca376a-f9e4-45fb-9f74-15d70b881588",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "86d07afa-566c-4f60-a6fb-8d83df1a31a8",
+			"title": "4e · Démontrer avec des lettres · Méthodes",
+			"series_type": "methods",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Démontrer avec des lettres",
+			"part_name": "Formules et preuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trouver un contre-exemple",
+					"templateId": "c18da717-bf32-4034-8ab4-5558ef1511b9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3, 4, 5]
+				},
+				{
+					"modele": "Méthode : écrire ce qu'on veut démontrer",
+					"templateId": "62a3ba98-d148-4e7f-b364-94992f49c39d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b4a7b8c5-1fb3-4ec3-91fb-e9253de83b4e",
+			"title": "4e · Démontrer avec des lettres · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Démontrer avec des lettres",
+			"part_name": "Formules et preuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer avec le calcul littéral",
+					"templateId": "43c4f21f-9ccd-45cf-94c3-7615285b3bce",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Démontrer avec des lettres : étapes à ranger",
+					"templateId": "df27bab0-3ae6-48c0-94c6-7c9cbdec858d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8aa6fa01-083f-4a6d-b079-4761e42fe49c",
+			"title": "4e · Formules et preuves · Bilan",
+			"series_type": "review",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"part_name": "Formules et preuves",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Pairs et impairs",
+					"templateId": "9a06de2e-ee18-42ef-bae2-7a99f5d51cf0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Formule de l'aire d'un triangle",
+					"templateId": "050c8807-34ea-44fa-8bf0-a4f682d03b91",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				},
+				{
+					"modele": "Trouver un contre-exemple",
+					"templateId": "c18da717-bf32-4034-8ab4-5558ef1511b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3, 4, 5]
+				},
+				{
+					"modele": "Méthode : écrire et tester une formule",
+					"templateId": "9ee4452f-b775-41a4-845d-e6a269f3cb5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur exemple et démonstration",
+					"templateId": "48ca376a-f9e4-45fb-9f74-15d70b881588",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire ce qu'on veut démontrer",
+					"templateId": "62a3ba98-d148-4e7f-b364-94992f49c39d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9f7b68b2-520e-413f-b8a9-698da2067d80",
+			"title": "4e · Préparation · Réduire, développer et factoriser en 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Somme ou produit ?",
+					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3, 4]
+				},
+				{
+					"modele": "Réduire une somme",
+					"templateId": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire un produit",
+					"templateId": "08a3f943-6c02-448b-b157-32b19c568e76",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4, 5]
+				},
+				{
+					"modele": "Développer",
+					"templateId": "d4679e2d-e8dc-4577-b7c4-1ef739189f8e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "9231b54b-4e3d-4eef-9382-f27f18544c66",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		}
+	]
+}
