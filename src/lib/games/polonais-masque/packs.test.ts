@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { computerAnswer, computerMove, computerTraps, type ComputerLevel } from './computer.ts';
+import { CURVE_CARDS, CURVE_QUESTIONS, formulaText, curveOf } from './curves.ts';
 import { FIGURE_CARDS, FIGURE_QUESTIONS, figureLetter } from './figures.ts';
 import { FRACTION_QUESTIONS, fractionCard } from './fractions.ts';
 import { drawGrid, drawSecrets } from './grid.ts';
 import {
 	cardLabel,
+	cardLetter,
 	cardName,
 	cardReveal,
 	DUEL_PACK_IDS,
@@ -42,15 +44,17 @@ function lehmer(seed: number): () => number {
 }
 
 describe('les packs', () => {
-	it('trois packs : les entiers de 2 à 99, les fractions, puis les figures', () => {
-		expect(PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures']);
+	it('quatre packs : les entiers de 2 à 99, les fractions, les figures, puis les courbes', () => {
+		expect(PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures', 'courbes']);
+		expect(PACKS.courbes.title).toBe('Les courbes');
 		expect(PACKS['entiers-2-99'].title).toBe('Les nombres de 2 à 99');
 		expect(PACKS.fractions.title).toBe('Les fractions');
 		expect(PACKS.figures.title).toBe('Les figures');
 	});
 
-	it('les trois packs se jouent aussi en duel (lot 5c)', () => {
+	it('les trois premiers packs se jouent aussi en duel (lot 5c) ; les courbes, en solo seulement (7c)', () => {
 		expect(DUEL_PACK_IDS).toEqual(['entiers-2-99', 'fractions', 'figures']);
+		expect(isDuelPackId('courbes')).toBe(false);
 		expect(isDuelPackId('fractions')).toBe(true);
 		expect(isDuelPackId('figures')).toBe(true);
 		expect(isDuelPackId('geometrie')).toBe(false);
@@ -78,6 +82,24 @@ describe('les packs', () => {
 		expect(isPackCard('fractions', 1.5)).toBe(false);
 		expect(isPackCard('figures', 0)).toBe(true);
 		expect(isPackCard('figures', FIGURE_CARDS.length)).toBe(false);
+		expect(isPackCard('courbes', 0)).toBe(true);
+		expect(isPackCard('courbes', CURVE_CARDS.length)).toBe(false);
+	});
+
+	it('une courbe se désigne par sa lettre ; sa formule n’apparaît qu’à la fin (D46)', () => {
+		const grid = drawGrid(lehmer(5), 'courbes');
+		const card = grid[10];
+		expect(cardLetter('courbes', grid, card)).toBe('K');
+		expect(cardName('courbes', grid, card)).toBe('la courbe K');
+		expect(cardReveal('courbes', grid, card)).toBe(
+			`la courbe K (y = ${formulaText(curveOf(card))})`
+		);
+		// une lettre pour les figures et les courbes seulement
+		expect(cardLetter('figures', grid, grid[0])).toBe('A');
+		expect(cardLetter('fractions', [], 3)).toBeNull();
+		expect(cardLetter('entiers-2-99', [7, 42], 42)).toBeNull();
+		// sauvegarde bricolée
+		expect(cardLetter('courbes', grid, -1)).toBe('?');
 	});
 
 	it('une figure se désigne par sa lettre dans la grille ; son nom n’apparaît qu’à la fin (D34)', () => {
@@ -98,6 +120,7 @@ describe('les packs', () => {
 	it('les mots de l’écran suivent le pack : une figure, un nombre', () => {
 		expect(PACK_WORDS.figures.noun).toBe('figure');
 		expect(PACK_WORDS.figures.feminine).toBe(true);
+		expect(PACK_WORDS.courbes).toEqual({ noun: 'courbe', nouns: 'courbes', feminine: true });
 		expect(PACK_WORDS.fractions.noun).toBe('nombre');
 		expect(PACK_WORDS['entiers-2-99'].feminine).toBe(false);
 	});
@@ -112,6 +135,16 @@ describe('les packs', () => {
 		expect(questionsOf('figures')).toBe(FIGURE_QUESTIONS);
 	});
 
+	it('une grille de courbes : 24 cartes du catalogue, rangées, avec les questions des courbes', () => {
+		for (let seed = 1; seed <= 20; seed++) {
+			const grid = drawGrid(lehmer(seed), 'courbes');
+			expect(grid).toHaveLength(24);
+			expect([...grid].sort((a, b) => a - b)).toEqual(grid);
+			for (const card of grid) expect(isPackCard('courbes', card)).toBe(true);
+		}
+		expect(questionsOf('courbes')).toBe(CURVE_QUESTIONS);
+	});
+
 	it('une partie porte son pack ; sans pack, ce sont les entiers', () => {
 		const grid = drawGrid(lehmer(3), 'fractions');
 		const game = newGame(grid, drawSecrets(grid, lehmer(4)), 'fractions');
@@ -124,7 +157,7 @@ describe('les packs', () => {
 function playOut(
 	seed: number,
 	level: ComputerLevel,
-	pack: 'fractions' | 'figures' = 'fractions'
+	pack: 'fractions' | 'figures' | 'courbes' = 'fractions'
 ): { state: GameState; turns: number } {
 	const rng = lehmer(seed);
 	const grid = drawGrid(rng, pack);
@@ -165,6 +198,18 @@ describe('deux ordinateurs jouent une partie de figures', () => {
 		for (let seed = 1; seed <= 30; seed++) {
 			for (const level of ['galopin', 'czar'] as const) {
 				const { state, turns } = playOut(seed, level, 'figures');
+				expect(state.outcome?.reason, `graine ${seed}, ${level}`).toBe('found');
+				expect(turns, `graine ${seed}, ${level}`).toBeLessThanOrEqual(46);
+			}
+		}
+	});
+});
+
+describe('deux ordinateurs jouent une partie de courbes', () => {
+	it('elle se termine toujours par une carte trouvée, aux deux niveaux', () => {
+		for (let seed = 1; seed <= 30; seed++) {
+			for (const level of ['galopin', 'czar'] as const) {
+				const { state, turns } = playOut(seed, level, 'courbes');
 				expect(state.outcome?.reason, `graine ${seed}, ${level}`).toBe('found');
 				expect(turns, `graine ${seed}, ${level}`).toBeLessThanOrEqual(46);
 			}

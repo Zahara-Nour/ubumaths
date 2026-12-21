@@ -4,6 +4,8 @@
  */
 
 export * from './computer.ts';
+export * from './curve-drawing.ts';
+export * from './curves.ts';
 export * from './figure-drawing.ts';
 export * from './figure-geometry.ts';
 export * from './figures.ts';

@@ -518,6 +518,10 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 				{/if}
 			</section>
 
+			{#if PACKS[game.pack].note}
+				<p class="text-sm text-muted-foreground">{PACKS[game.pack].note}</p>
+			{/if}
+
 			<CardGrid
 				pack={game.pack}
 				grid={game.grid}

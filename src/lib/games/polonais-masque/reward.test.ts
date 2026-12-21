@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { duelEndRewards, duelRewardValue, rewardText, soloRewardValue } from './reward.ts';
 
 describe('Cache-cache : valeur d’une partie gagnée (D42)', () => {
-	it('solo : Galopin 1, Czar 3, +1 pour les fractions et les figures', () => {
+	it('solo : Galopin 1, Czar 3, +1 pour les fractions, les figures et les courbes', () => {
 		expect(soloRewardValue('entiers-2-99', 'galopin')).toBe(1);
 		expect(soloRewardValue('entiers-2-99', 'czar')).toBe(3);
 		expect(soloRewardValue('fractions', 'galopin')).toBe(2);
 		expect(soloRewardValue('figures', 'czar')).toBe(4);
+		expect(soloRewardValue('courbes', 'galopin')).toBe(2);
+		expect(soloRewardValue('courbes', 'czar')).toBe(4);
 	});
 
 	it('duel : 4, 5 pour les fractions et les figures ; jamais plus de 5', () => {
