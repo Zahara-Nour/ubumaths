@@ -97,7 +97,7 @@ async function connecte(email: string): Promise<SupabaseClient<Database>> {
 async function nouvelleFiche(type = 'worksheet', titre = `Fiche ${RUN}`): Promise<string> {
 	const exo = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[RUN, profId]
 	);
 	const exoVersion = await un<{ id: string }>(

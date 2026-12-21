@@ -365,7 +365,7 @@ export async function insertTestExercise(params: { createdBy: string; type?: str
 	const exercise = {
 		id: generateTestId('exercise'),
 		created_by: params.createdBy,
-		category: 'automatisme',
+		category: 'technique',
 		// L'énoncé et la solution vivent dans `variations` : `statement_md` /
 		// `solution_md` ne sont pas des colonnes d'`exercises`.
 		variations: [{ label: 'default', statement_md: 'Test question?', solution_md: '42' }],

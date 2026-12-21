@@ -9,6 +9,12 @@
 
 import { z } from 'zod';
 import { GRADE_CODES } from '#lib/types/grades.ts';
+import {
+	EXERCISE_CATEGORY_VALUES,
+	EXERCISE_FORMAT_VALUES,
+	LEGACY_TECHNIQUE_CATEGORY,
+	type ExerciseCategory
+} from './categories.ts';
 
 // Grade validation schema - uses centralized GRADE_CODES from unified grade system
 const gradeCodeSchema = z.enum(GRADE_CODES);
@@ -22,9 +28,9 @@ const gradeCodeSchema = z.enum(GRADE_CODES);
  *
  * @example Valid values
  * ```typescript
- * categorySchema.parse('automatisme');  // ✅
+ * categorySchema.parse('technique');    // ✅
  * categorySchema.parse('application');  // ✅
- * categorySchema.parse('challenge');    // ✅
+ * categorySchema.parse('automatisme');  // ✅ → 'technique' (ancien export)
  * ```
  *
  * @example Invalid values
@@ -34,17 +40,10 @@ const gradeCodeSchema = z.enum(GRADE_CODES);
  * categorySchema.parse('');        // ❌ Throws ZodError
  * ```
  */
-const categorySchema = z.enum([
-	'automatisme',
-	'application',
-	'adaptation',
-	'recherche',
-	'tache_complexe',
-	'situation_probleme',
-	'challenge',
-	'mission',
-	'synthese'
-]);
+const categorySchema = z
+	.enum([...EXERCISE_CATEGORY_VALUES, LEGACY_TECHNIQUE_CATEGORY])
+	// Un ancien export dit encore « automatisme » : il s'importe en « technique » (ADR 0058)
+	.transform((c): ExerciseCategory => (c === LEGACY_TECHNIQUE_CATEGORY ? 'technique' : c));
 
 /**
  * Schema for tags array
@@ -181,6 +180,7 @@ const exerciseExportSchemaV2 = z.object({
 	title: z.string().trim().optional(),
 	source: z.string().trim().optional(),
 	category: categorySchema,
+	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
 	tags: tagsSchema,
 
 	// Content (required - preserved for backward compatibility)
@@ -410,7 +410,7 @@ export function validateExerciseExport(data: unknown): {
  * const exercises = [
  *   {
  *     version: '1.0',
- *     category: 'automatisme',
+ *     category: 'technique',
  *     tags: ['géométrie'],
  *     statement_md: 'Calculate the area of a square with side 5cm',
  *     solution_md: 'Area = 5 × 5 = 25 cm²'
@@ -434,7 +434,7 @@ export function validateExerciseExport(data: unknown): {
  * @example Failed validation (one bad exercise)
  * ```typescript
  * const exercises = [
- *   { version: '1.0', category: 'automatisme', statement_md: 'Q1', solution_md: 'A1' },
+ *   { version: '1.0', category: 'technique', statement_md: 'Q1', solution_md: 'A1' },
  *   { version: '1.0', category: 'invalid', statement_md: 'Q2', solution_md: 'A2' }, // ❌ Invalid category
  *   { version: '1.0', category: 'application', statement_md: 'Q3', solution_md: 'A3' }
  * ];

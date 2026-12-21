@@ -13,7 +13,7 @@ describe('validateExerciseExport', () => {
 	it('should validate a valid exercise export', () => {
 		const validExport: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['algèbre', 'équations'],
 			statement_md: 'Résoudre $x^2 = 4$',
 			solution_md: '$x = \\pm 2$',
@@ -33,7 +33,7 @@ describe('validateExerciseExport', () => {
 	it('should validate minimal valid exercise (only required fields)', () => {
 		const minimalExport: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Simple question',
 			solution_md: 'Simple answer'
@@ -48,7 +48,7 @@ describe('validateExerciseExport', () => {
 	it('should reject invalid version', () => {
 		const invalidExport = {
 			version: '3.0', // Invalid version (only 1.0 and 2.0 are valid)
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Test',
 			solution_md: 'Test'
@@ -65,8 +65,8 @@ describe('validateExerciseExport', () => {
 	it('should reject invalid category', () => {
 		const invalidExport = {
 			version: '1.0',
-			// `category` is a string enum (automatisme, application, …); a value
-			// outside the enum must be rejected. (`'automatisme'` is now VALID.)
+			// `category` is a string enum (technique, application, …); a value
+			// outside the enum must be rejected. (`'technique'` is valid.)
 			category: 'not_a_real_category',
 			tags: [],
 			statement_md: 'Test',
@@ -84,7 +84,7 @@ describe('validateExerciseExport', () => {
 	it('should reject empty statement', () => {
 		const invalidExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: '   ', // Empty after trim
 			solution_md: 'Test'
@@ -100,7 +100,7 @@ describe('validateExerciseExport', () => {
 	it('should reject empty solution', () => {
 		const invalidExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Test',
 			solution_md: '' // Empty
@@ -116,7 +116,7 @@ describe('validateExerciseExport', () => {
 	it('should reject non-array tags', () => {
 		const invalidExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: 'not an array',
 			statement_md: 'Test',
 			solution_md: 'Test'
@@ -131,7 +131,7 @@ describe('validateExerciseExport', () => {
 	it('should trim whitespace from strings', () => {
 		const exportWithWhitespace = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['  algèbre  ', 'équations'],
 			statement_md: '  Test question  ',
 			solution_md: '  Test answer  ',
@@ -151,7 +151,7 @@ describe('validateExerciseExport', () => {
 	it('should handle optional fields as undefined when not provided', () => {
 		const minimalExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Test',
 			solution_md: 'Test'
@@ -172,14 +172,14 @@ describe('validateExercisesArray', () => {
 		const exercises: ExerciseExport[] = [
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Question 1',
 				solution_md: 'Answer 1'
 			},
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: ['test'],
 				statement_md: 'Question 2',
 				solution_md: 'Answer 2'
@@ -196,7 +196,7 @@ describe('validateExercisesArray', () => {
 	it('should reject non-array input', () => {
 		const notAnArray = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Test',
 			solution_md: 'Test'
@@ -213,7 +213,7 @@ describe('validateExercisesArray', () => {
 		const exercises = [
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Valid',
 				solution_md: 'Valid'

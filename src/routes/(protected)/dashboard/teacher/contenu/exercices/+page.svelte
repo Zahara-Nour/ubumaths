@@ -19,7 +19,11 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
 	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import {
+		EXERCISE_CATEGORIES,
+		exerciseCategoryLabel,
+		exerciseFormatLabel
+	} from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import { formatGradeShort, getMinGradeOrder } from '#lib/utils/grades.ts';
@@ -268,9 +272,8 @@
 	/**
 	 * Get category label from category value
 	 */
-	function getCategoryLabel(category: ExerciseCategory): string {
-		const found = EXERCISE_CATEGORIES.find((c) => c.value === category);
-		return found?.label || category;
+	function getCategoryLabel(category: string): string {
+		return exerciseCategoryLabel(category);
 	}
 
 	/**
@@ -501,9 +504,14 @@
 									</div>
 								</Table.Cell>
 								<Table.Cell>
-									<Badge variant="secondary">
-										{getCategoryLabel(exercise.category as ExerciseCategory)}
-									</Badge>
+									<div class="flex flex-wrap gap-1">
+										<Badge variant="secondary">
+											{getCategoryLabel(exercise.category)}
+										</Badge>
+										{#if exercise.format && exercise.format !== 'classic'}
+											<Badge variant="outline">{exerciseFormatLabel(exercise.format)}</Badge>
+										{/if}
+									</div>
 								</Table.Cell>
 								<Table.Cell>
 									<div class="flex flex-wrap gap-1">

@@ -411,7 +411,7 @@ describe('Backup Validation', () => {
 							slug: null,
 							title: null,
 							source: null,
-							category: 'automatisme',
+							category: 'technique',
 							tags: [],
 							statement_md: 'Test',
 							solution_md: 'Test',
@@ -523,7 +523,7 @@ describe('Template Record Validation', () => {
 						description: 'A system template for equations',
 						template_data: {
 							version: '1.0',
-							category: 'automatisme',
+							category: 'technique',
 							tags: [],
 							statement_md: '',
 							solution_md: ''

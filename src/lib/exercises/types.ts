@@ -26,45 +26,18 @@ import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/ty
 // EXERCISE CATEGORY
 // ============================================================================
 
-/**
- * Exercise category - replaces the old difficulty (1-3) system
- *
- * Categories represent different types of mathematical exercises:
- * - automatisme: Quick computational exercises for automatization
- * - application: Direct application of a concept
- * - adaptation: Applying concepts in slightly different contexts
- * - recherche: Open-ended research problems
- * - tache_complexe: Complex multi-step tasks
- * - situation_probleme: Real-world problem-solving situations
- * - challenge: Extra challenging problems
- * - mission: Gamified mission-style exercises
- * - synthese: Review/synthesis exercises
- */
-export type ExerciseCategory =
-	| 'automatisme'
-	| 'application'
-	| 'adaptation'
-	| 'recherche'
-	| 'tache_complexe'
-	| 'situation_probleme'
-	| 'challenge'
-	| 'mission'
-	| 'synthese';
-
-/**
- * Exercise categories with French labels for UI display
- */
-export const EXERCISE_CATEGORIES: { value: ExerciseCategory; label: string }[] = [
-	{ value: 'automatisme', label: 'Automatisme' },
-	{ value: 'application', label: 'Application' },
-	{ value: 'adaptation', label: 'Adaptation' },
-	{ value: 'recherche', label: 'Recherche' },
-	{ value: 'tache_complexe', label: 'Tâche complexe' },
-	{ value: 'situation_probleme', label: 'Situation-problème' },
-	{ value: 'challenge', label: 'Challenge' },
-	{ value: 'mission', label: 'Mission' },
-	{ value: 'synthese', label: 'Synthèse' }
-];
+export type { ExerciseCategory, ExerciseFormat } from './categories.ts';
+export {
+	EXERCISE_CATEGORY_VALUES,
+	EXERCISE_CATEGORIES,
+	LEGACY_TECHNIQUE_CATEGORY,
+	categoryDbValues,
+	exerciseCategoryLabel,
+	EXERCISE_FORMAT_VALUES,
+	EXERCISE_FORMATS,
+	exerciseFormatLabel
+} from './categories.ts';
+import type { ExerciseCategory, ExerciseFormat } from './categories.ts';
 
 // Re-export AST types from ubumark for backwards compatibility
 export type {
@@ -304,7 +277,7 @@ export interface InstanceGenerationResult {
  *   statement_md: 'Calculate $2 + 3$',
  *   solution_md: 'The answer is $5$',
  *   distribution_mode: 'on_demand',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition'],
  *   created_by: 'teacher-id',
  *   // ... other fields
@@ -323,7 +296,7 @@ export interface InstanceGenerationResult {
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition'],
  *   created_by: 'teacher-id',
  *   // ... other fields
@@ -353,6 +326,8 @@ export interface Exercise {
 
 	/** Exercise category */
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 
 	/** Tags for categorization (e.g., ['algèbre', 'équations', '3ème']) */
 	tags: string[];
@@ -774,7 +749,7 @@ export type ParameterizedExercise = Exercise;
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'per_student',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   // ... other fields
  * };
  *
@@ -782,7 +757,7 @@ export type ParameterizedExercise = Exercise;
  * const instance: ExerciseInstance = {
  *   exerciseId: 'ex-123',
  *   title: undefined,
- *   category: 'automatisme',
+ *   category: 'technique',
  *   seed: 54321, // Generated from student_id
  *   resolvedVariables: [
  *     { name: 'a', value: '7' },
@@ -803,7 +778,7 @@ export type ParameterizedExercise = Exercise;
  *   statement_md: 'Calculate $2 + 3$',
  *   solution_md: 'The answer is $5$',
  *   distribution_mode: 'on_demand',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   // ... other fields
  * };
  *
@@ -811,7 +786,7 @@ export type ParameterizedExercise = Exercise;
  * const instance: ExerciseInstance = {
  *   exerciseId: 'ex-456',
  *   title: undefined,
- *   category: 'automatisme',
+ *   category: 'technique',
  *   seed: 0, // No randomization needed
  *   resolvedVariables: [], // No variables
  *   statement_md: 'Calculate $2 + 3$', // Unchanged
@@ -950,7 +925,7 @@ export interface ExerciseInstance {
  * ```typescript
  * const newExercise: ExerciseCreate = {
  *   title: 'Addition Practice',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition', 'arithmetic'],
  *   variables: [
  *     { name: 'a', expression: '{{1..20}}' },
@@ -1221,6 +1196,8 @@ export interface ExerciseExportV2 {
 	title?: string;
 	source?: string;
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 	tags: string[];
 
 	// Content - preserved for legacy compatibility and as fallbacks

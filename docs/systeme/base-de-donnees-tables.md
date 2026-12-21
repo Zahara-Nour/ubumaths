@@ -304,7 +304,7 @@ Liens : `created_by` → `profiles` · `exercise_id` → `exercises`
 
 ### `exercises`
 
-`category` · `created_at` · `created_by` · `distribution_mode` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
+`category` · `created_at` · `created_by` · `distribution_mode` · `format` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
 
 Liens : `created_by` → `profiles` · `source_type_id` → `source_types`
 
@@ -916,7 +916,7 @@ Liens : `offered_by` → `profiles` · `trade_id` → `marketplace_trades`
 
 Liens : `initiator_id` → `profiles` · `last_offer_by` → `profiles` · `listing_id` → `marketplace_listings` · `partner_id` → `profiles` · `proposal_id` → `marketplace_proposals`
 
-## Jeux, défis et récompenses (68)
+## Jeux, défis et récompenses (69)
 
 ### `achievement_events`
 
@@ -955,6 +955,12 @@ Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` 
 ### `buddy_skins`
 
 `description?` · `id` · `image_path` · `is_enabled` · `name` · `palotin_type` · `sort_order` · `unlock_method` · `unlock_requirement`
+
+### `comptes_daily_wins`
+
+`created_at` · `played_on` · `student_id`
+
+Liens : `student_id` → `profiles`
 
 ### `czar_battles`
 
@@ -1525,14 +1531,6 @@ Liens : `teacher_id` → `profiles`
 ### `web_vital_samples`
 
 `created_at` · `device_type` · `id` · `metric` · `route` · `value`
-
-## ⚠️ Sans domaine (1)
-
-### `comptes_daily_wins`
-
-`created_at` · `played_on` · `student_id`
-
-Liens : `student_id` → `profiles`
 
 ## Vues (24)
 

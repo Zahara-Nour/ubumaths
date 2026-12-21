@@ -229,7 +229,7 @@ beforeAll(async () => {
 	profId = p.id;
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[`${RUN}-exo`, profId]
 	);
 	const v = await un<{ id: string }>(
@@ -435,7 +435,7 @@ describe('le service, les migrations et les cascades ne sont pas gardés', () =>
 		const fiche = await nouvelleFiche();
 		const autre = await un<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, false) returning id`,
+			 values ($1, 'technique', $2, false) returning id`,
 			[`${RUN}-tete`, profId]
 		);
 		const version = await un<{ id: string }>(

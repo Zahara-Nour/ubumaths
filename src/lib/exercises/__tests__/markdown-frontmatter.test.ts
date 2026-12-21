@@ -47,7 +47,7 @@ $x = \\pm 2$
 	it('should parse markdown with only required fields', () => {
 		const markdown = `---
 version: "1.0"
-category: automatisme
+category: technique
 tags: []
 ---
 
@@ -63,7 +63,7 @@ Simple answer
 		const result = parseMarkdownWithFrontmatter(markdown);
 
 		expect(result.success).toBe(true);
-		expect(result.data?.category).toBe('automatisme');
+		expect(result.data?.category).toBe('technique');
 		expect(result.data?.tags).toEqual([]);
 		expect(result.data?.statement_md).toBe('Simple question');
 		expect(result.data?.solution_md).toBe('Simple answer');
@@ -101,7 +101,7 @@ Line 3 ends here
 	it('should handle optional fields in frontmatter', () => {
 		const markdown = `---
 version: "1.0"
-category: adaptation
+category: synthese
 tags:
   - algèbre
 title: "Advanced Algebra"
@@ -229,7 +229,7 @@ Answer
 	it('should handle empty content between sections', () => {
 		const markdown = `---
 version: "1.0"
-category: automatisme
+category: technique
 tags: []
 ---
 
@@ -276,7 +276,7 @@ describe('serializeToMarkdown', () => {
 	it('should serialize minimal exercise to markdown', () => {
 		const exercise: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Simple question',
 			solution_md: 'Simple answer'
@@ -286,7 +286,7 @@ describe('serializeToMarkdown', () => {
 
 		expect(markdown).toContain('---');
 		expect(markdown).toContain('version: "1.0"');
-		expect(markdown).toContain('category: automatisme');
+		expect(markdown).toContain('category: technique');
 		expect(markdown).toContain('tags: []');
 		expect(markdown).toContain('# Énoncé');
 		expect(markdown).toContain('Simple question');
@@ -338,7 +338,7 @@ describe('serializeToMarkdown', () => {
 	it('should handle multiline content', () => {
 		const exercise: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Line 1\nLine 2\nLine 3',
 			solution_md: 'Answer line 1\nAnswer line 2'
@@ -387,7 +387,7 @@ describe('round-trip serialization', () => {
 	it('should handle round-trip with minimal data', () => {
 		const original: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Q',
 			solution_md: 'A'

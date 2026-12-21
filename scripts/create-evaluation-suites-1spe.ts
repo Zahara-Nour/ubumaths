@@ -83,7 +83,7 @@ const DAVID = '97c1d5e4-5fa0-44ce-be83-ed5467f3a424';
 const MODELE_FICHE_ELEVE = '00000000-0000-4000-8000-000000000012';
 const TOPIC = 'Suites';
 const GRADES = ['1_SPE'];
-const CATEGORIE = 'automatisme';
+const CATEGORIE = 'technique';
 const DUREE_MIN = 60;
 /**
  * Cadre d'une question à rédiger, en lignes de 0,8 cm : 5 (4 cm) pour toutes — des calculs

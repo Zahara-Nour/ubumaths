@@ -1,6 +1,7 @@
 import type { PageServerLoad, Actions } from './$types';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { ExerciseCategory } from '#lib/exercises/types.ts';
+import { EXERCISE_CATEGORY_VALUES } from '#lib/exercises/categories.ts';
 import { error, redirect, fail } from '@sveltejs/kit';
 import { z } from 'zod';
 import {
@@ -45,17 +46,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const sortBy: 'title' | 'updated_at' = sortByParam === 'title' ? 'title' : 'updated_at';
 	const sortOrder: 'asc' | 'desc' = url.searchParams.get('order') === 'asc' ? 'asc' : 'desc';
 
-	const validCategories = [
-		'automatisme',
-		'application',
-		'adaptation',
-		'recherche',
-		'tache_complexe',
-		'situation_probleme',
-		'challenge',
-		'mission',
-		'synthese'
-	];
+	const validCategories: readonly string[] = EXERCISE_CATEGORY_VALUES;
 
 	// Build filters
 	const filters: {

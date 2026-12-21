@@ -27,6 +27,7 @@
  */
 
 import type { Exercise, ExerciseInstance } from '#lib/exercises/types.ts';
+import { exerciseCategoryLabel } from '#lib/exercises/categories.ts';
 import { generateExerciseInstance } from '#lib/exercises/generator/instance-generator.ts';
 import { generateTypst, escapeTypst } from '#lib/ubumark/generators/typst-generator.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
@@ -277,18 +278,7 @@ function generateHeader(
 
 		// Category
 		if (exercise.category) {
-			const categoryLabels: Record<string, string> = {
-				automatisme: 'Automatisme',
-				application: 'Application',
-				adaptation: 'Adaptation',
-				recherche: 'Recherche',
-				tache_complexe: 'Tâche complexe',
-				situation_probleme: 'Situation-problème',
-				challenge: 'Challenge',
-				mission: 'Mission',
-				synthese: 'Synthèse'
-			};
-			meta.push(`Catégorie : ${categoryLabels[exercise.category] || exercise.category}`);
+			meta.push(`Catégorie : ${exerciseCategoryLabel(exercise.category)}`);
 		}
 
 		// Grade levels

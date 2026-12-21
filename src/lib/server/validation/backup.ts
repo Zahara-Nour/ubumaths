@@ -73,6 +73,8 @@ export const exerciseBackupRecordSchema = z.object({
 	title: z.string().nullable(),
 	source: z.string().nullable(),
 	category: z.string(),
+	// Format (ADR 0058) : absent des sauvegardes antérieures à la colonne
+	format: z.enum(['classic', 'mcq', 'true_false']).optional(),
 	tags: z.array(z.string()),
 
 	// Content

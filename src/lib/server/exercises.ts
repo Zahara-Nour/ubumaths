@@ -7,7 +7,13 @@
 import { searchTextPattern } from '#lib/server/exercise-search.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
+import type {
+	Exercise,
+	DistributionMode,
+	ExerciseCategory,
+	InstanceGenerationResult
+} from '#lib/exercises/types.ts';
+import { categoryDbValues } from '#lib/exercises/categories.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { Variable } from '#lib/ubumark/index.ts';
 import {
@@ -46,20 +52,6 @@ type ExerciseInsert = Database['public']['Tables']['exercises']['Insert'] &
 	Partial<ExerciseVersionContent>;
 type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'] &
 	Partial<ExerciseVersionContent>;
-
-/**
- * Exercise category type
- */
-type ExerciseCategory =
-	| 'automatisme'
-	| 'application'
-	| 'adaptation'
-	| 'recherche'
-	| 'tache_complexe'
-	| 'situation_probleme'
-	| 'challenge'
-	| 'mission'
-	| 'synthese';
 
 /**
  * Filters for listing exercises
@@ -166,7 +158,7 @@ export async function getExercises(
 
 	// Apply filters
 	if (filters.category) {
-		query = query.eq('category', filters.category);
+		query = query.in('category', categoryDbValues(filters.category));
 	}
 
 	if (filters.tags && filters.tags.length > 0) {
@@ -710,7 +702,7 @@ export async function getTeacherExercises(
 
 	// Apply filters (same as getExercises)
 	if (filters.category) {
-		query = query.eq('category', filters.category);
+		query = query.in('category', categoryDbValues(filters.category));
 	}
 
 	if (filters.tags && filters.tags.length > 0) {

@@ -78,7 +78,7 @@ type Variation = {
 };
 type Exo = {
 	title: string;
-	category: 'automatisme' | 'application';
+	category: 'technique' | 'application';
 	section: string;
 	key: string;
 	generic: string[];
@@ -156,7 +156,7 @@ async function main() {
 	const supabase = createClient<Database>(url, cle);
 	console.log(`${PUBLIER ? '✍️  ÉCRITURE' : '🔍 SIMULATION'} — ${url}\n`);
 
-	const ficheTech = lireFiche('technique', 'automatisme');
+	const ficheTech = lireFiche('technique', 'technique');
 	const ficheApp = lireFiche('applications', 'application');
 	const tech = ficheTech.exos;
 	const app = ficheApp.exos;

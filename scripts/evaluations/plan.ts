@@ -16,19 +16,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { EXERCISE_CATEGORY_VALUES } from '#lib/exercises/categories.ts';
 
 // Catégories d'exercice acceptées par l'application (createExerciseSchema)
-const CATEGORIES = [
-	'automatisme',
-	'application',
-	'adaptation',
-	'recherche',
-	'tache_complexe',
-	'situation_probleme',
-	'challenge',
-	'mission',
-	'synthese'
-] as const;
+const CATEGORIES = EXERCISE_CATEGORY_VALUES;
 
 // Titre libre, sans guillemet droit : il passe dans un filtre `in` de PostgREST (creer.ts)
 const titreSchema = z
