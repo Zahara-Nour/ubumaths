@@ -2,12 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : lot écrit, PR du lot ouverte._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée (19 neufs, 5 publiés à compléter)
-  · **Prochaine action** : à la validation, worktree `series-4e-ratios`, générateurs `questions/series-4e-ratios.py`
-  et `-erreurs.py`, specs, simulation, essai local, PR du lot · **En attente de David** : validation 3 (phase 0
-  ci-dessous) · **Pièges** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; lot écrit dans le worktree : 19 modèles neufs
+  (`scripts/questions/4e-series-ratios/`, specs vertes) et erreurs prévues de 5 publiés
+  (`scripts/questions/4e-series-ratios-erreurs/`, lot `ratios-erreurs-4`) ; simulations propres ; aperçus vus en local
+  · **Prochaine action** : PR du lot verte → merge ; puis worktree `series-4e-ratios-rangement`, brouillons créés par
+  David, migration de rangement · **En attente de David** : rien avant le merge · **Pièges** : `{{eval}}` sans espace
+  des milliers (nombres affichés < 1 000) · **Worktree / branche** : `ubumaths-wt-series-4e-ratios`,
+  `feat/series-4e-ratios`.
 
 ---
 
@@ -156,3 +159,13 @@ David) :
 - 2026-12-21 : composition validée par David (« oui »), recommandations comprises (**1.** deux parties ; **2.**
   Préparation de 5e et 6e, `ae994710` en Problèmes, `niveauxAcceptes: ["5"]` ; **3.** erreurs prévues des cinq publiés
   de 4e repris, dans le même lot). Phase 0 du lot proposée.
+- 2026-12-21 : phase 0 validée par David (« oui »). Worktree `series-4e-ratios`. Générateurs `questions/series-4e-ratios.py`
+  (19 modèles, erreurs vérifiées sur tous les tirages) et `questions/series-4e-ratios-erreurs.py` (5 publiés ; seuls
+  `expectedErrors` et specs ajoutées changent, contrôlé par script). Écarts de tirage à la phase 0, sans changer les
+  erreurs : A3 v1 écarte les tirages où deux erreurs tombent sur le même nombre ; A5 v1 prend b − a ≥ 3 (au lieu de 2,
+  l'écart doublé égalait l'écart multiplié) ; P1 v0 parle de villages (populations < 1 000, sans espace des milliers
+  sinon) ; P5 v1 prime < 1 000. Erreurs gardées par `{{if}}` (repli sur une autre vraie erreur) : `342cff76` v1
+  (k = 2, c = k), `21c79ea0` v0 (q = p·k²) et v1, `0c5f6039` v1 (N ÷ 3 non décimal ou égal à une part) et v2.
+  `1dd4d0ea` garde sans erreur ses variations 2, 5 et 6 (écartées des séries). Specs : 19/19 modèles verts, 5/5 publiés
+  verts. Simulations : `create-questions` 19 à créer, 0 refus ; `update-published-questions --lot ratios-erreurs-4`
+  5 cibles. Essai local : aperçus (choix tirés, ranger, tableau, 2 et 3 cases, carte) sans erreur de console.

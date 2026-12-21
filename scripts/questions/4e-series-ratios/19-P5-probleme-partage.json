@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-059"
+	},
+	"title": "Problème : partager selon un ratio",
+	"description": "Partages proportionnels : le sable d'un béton 1 : 2 : 3, une prime partagée selon les heures",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un béton est fait de ciment, de sable et de gravier dans le ratio $1 : 2 : 3$ (en masse).\n\nPour ${{m}}~\\unit{kg}$ de béton, il faut $?~\\unit{kg}$ de sable.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "60|120|180|240|300|600|900"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/3}}",
+					"expectedErrors": [
+						{
+							"label": "Moitié du total",
+							"answer": "{{eval:m/2}}",
+							"message": "Le sable fait $2$ parts sur $1 + 2 + 3 = 6$ : ce n'est pas la moitié du béton."
+						},
+						{
+							"label": "Ratio lu comme deux tiers",
+							"answer": "{{eval:2*m/3}}",
+							"message": "Il y a $6$ parts en tout, pas $3$ : le sable fait les $\\dfrac{2}{6}$ du béton."
+						},
+						{
+							"label": "Une seule part",
+							"answer": "{{eval:m/6}}",
+							"message": "C'est la masse d'**une** part (le ciment) : le sable en compte $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $1 + 2 + 3 = 6$ parts : une part vaut ${{m}} \\div 6 = {{eval:m/6}}~\\unit{kg}$.",
+					"Le sable compte $2$ parts : $2 \\times {{eval:m/6}} = \\textcolor{{{color:primary}}}{ {{eval:m/3}} }~\\unit{kg}$."
+				]
+			},
+			"hint": "Combien de parts y a-t-il en tout ?"
+		},
+		{
+			"statement": "Lou a travaillé ${{h1}}~\\unit{h}$ et Sam ${{h2}}~\\unit{h}$. Ils se partagent une prime de ${{eval:(h1+h2)*u}}~€$ proportionnellement à leurs heures.\n\nLa part de Lou est de $?~€$.",
+			"variables": [
+				{
+					"name": "h1",
+					"expression": "6..20"
+				},
+				{
+					"name": "h2",
+					"expression": "6..20"
+				},
+				{
+					"name": "u",
+					"expression": "5..20"
+				}
+			],
+			"conditions": ["h1!=h2", "mod(h1*h1*u,h2)==0", "(h1+h2)*u<1000"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h1*u}}",
+					"expectedErrors": [
+						{
+							"label": "Partage égal",
+							"answer": "{{eval:(h1+h2)*u/2;d}}",
+							"message": "Le partage n'est pas égal : il est proportionnel aux heures, et Lou n'a pas travaillé autant que Sam."
+						},
+						{
+							"label": "Rapport aux heures de Sam",
+							"answer": "{{eval:h1*h1*u/h2;d}}",
+							"message": "Il y a ${{h1}} + {{h2}}$ heures en tout : on divise la prime par le total des heures, pas par les heures de Sam."
+						},
+						{
+							"label": "Part de Sam",
+							"answer": "{{eval:h2*u}}",
+							"message": "C'est la part de **Sam**, qui a travaillé ${{h2}}~\\unit{h}$. Lou a travaillé ${{h1}}~\\unit{h}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{h1}} + {{h2}} = {{eval:h1+h2}}$ heures : une heure rapporte ${{eval:(h1+h2)*u}} \\div {{eval:h1+h2}} = {{u}}~€$.",
+					"Lou reçoit ${{h1}} \\times {{u}} = \\textcolor{{{color:primary}}}{ {{eval:h1*u}} }~€$."
+				]
+			},
+			"hint": "Combien rapporte une heure de travail ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 60",
+			"variationIndex": 0,
+			"variables": {
+				"m": "180"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : moitié du total",
+			"variationIndex": 0,
+			"variables": {
+				"m": "180"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sable fait $2$ parts sur $1 + 2 + 3 = 6$ : ce n'est pas la moitié du béton."
+			}
+		},
+		{
+			"description": "Erreur prévue : ratio lu comme deux tiers",
+			"variationIndex": 0,
+			"variables": {
+				"m": "180"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $6$ parts en tout, pas $3$ : le sable fait les $\\dfrac{2}{6}$ du béton."
+			}
+		},
+		{
+			"description": "Erreur prévue : une seule part",
+			"variationIndex": 0,
+			"variables": {
+				"m": "180"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la masse d'**une** part (le ciment) : le sable en compte $2$."
+			}
+		},
+		{
+			"description": "Juste : 120",
+			"variationIndex": 1,
+			"variables": {
+				"h1": "12",
+				"h2": "8",
+				"u": "10"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : partage égal",
+			"variationIndex": 1,
+			"variables": {
+				"h1": "12",
+				"h2": "8",
+				"u": "10"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le partage n'est pas égal : il est proportionnel aux heures, et Lou n'a pas travaillé autant que Sam."
+			}
+		},
+		{
+			"description": "Erreur prévue : rapport aux heures de Sam",
+			"variationIndex": 1,
+			"variables": {
+				"h1": "12",
+				"h2": "8",
+				"u": "10"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $12 + 8$ heures en tout : on divise la prime par le total des heures, pas par les heures de Sam."
+			}
+		},
+		{
+			"description": "Erreur prévue : part de Sam",
+			"variationIndex": 1,
+			"variables": {
+				"h1": "12",
+				"h2": "8",
+				"u": "10"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part de **Sam**, qui a travaillé $8~\\unit{h}$. Lou a travaillé $12~\\unit{h}$."
+			}
+		}
+	]
+}

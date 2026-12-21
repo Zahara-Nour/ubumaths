@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-059"
+	},
+	"title": "Partage proportionnel à l'envers",
+	"description": "Partage proportionnel à l'envers : une part connue donne l'autre et le total ; l'écart des parts donne le total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Inès et Tom se partagent une somme dans le ratio ${{a}} : {{b}}$. Inès reçoit ${{eval:a*u}}~€$.\n\nTom reçoit $?~€$ et la somme partagée est de $?~€$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "u",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["a!=b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*u}}",
+					"expectedErrors": [
+						{
+							"label": "Ratio inversé",
+							"answer": "{{eval:a*a*u/b;d}}",
+							"message": "Le ratio Inès : Tom est ${{a}} : {{b}}$ : Tom reçoit ${{b}}$ parts, Inès ${{a}}$."
+						},
+						{
+							"label": "Écart ajouté",
+							"answer": "{{eval:a*u+b-a}}",
+							"message": "On n'ajoute pas l'écart entre ${{a}}$ et ${{b}}$ : cherche d'abord la valeur d'une part."
+						},
+						{
+							"label": "Multiplié sans diviser",
+							"answer": "{{eval:a*u*b}}",
+							"message": "La part d'Inès vaut ${{a}}$ parts, pas une seule : divise-la par ${{a}}$ avant de multiplier."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(a+b)*u}}",
+					"expectedErrors": [
+						{
+							"label": "Part d'Inès multipliée par le nombre de parts",
+							"answer": "{{eval:a*u*(a+b)}}",
+							"message": "La part d'Inès vaut déjà ${{a}}$ parts : une part vaut sa part divisée par ${{a}}$."
+						},
+						{
+							"label": "Ratio ajouté",
+							"answer": "{{eval:a*u+b}}",
+							"message": "On n'ajoute pas le nombre ${{b}}$ du ratio : on ajoute la **part** de Tom."
+						},
+						{
+							"label": "Avec la part inversée de Tom",
+							"answer": "{{eval:a*u+a*a*u/b;d}}",
+							"message": "Tom reçoit plus de parts qu'Inès si ${{b}} > {{a}}$ : sa part vaut ${{b}}$ parts, pas ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Inès reçoit ${{a}}$ parts : une part vaut ${{eval:a*u}} \\div {{a}} = {{u}}~€$.",
+					"Tom reçoit ${{b}}$ parts : ${{b}} \\times {{u}} = \\textcolor{{{color:primary}}}{ {{eval:b*u}} }~€$.",
+					"La somme partagée fait ${{eval:a+b}}$ parts : ${{eval:a+b}} \\times {{u}} = \\textcolor{{{color:primary}}}{ {{eval:(a+b)*u}} }~€$."
+				]
+			},
+			"hint": "Combien vaut une part ?"
+		},
+		{
+			"statement": "Deux associés se partagent un bénéfice dans le ratio ${{a}} : {{b}}$. La seconde part dépasse la première de ${{eval:(b-a)*u}}~€$.\n\nLe bénéfice total est de $?~€$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "u",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["b-a>=3", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)*u}}",
+					"expectedErrors": [
+						{
+							"label": "Écart multiplié par toutes les parts",
+							"answer": "{{eval:(b-a)*u*(a+b)}}",
+							"message": "L'écart vaut ${{b}} - {{a}}$ parts, pas une seule : divise-le par ce nombre pour trouver une part."
+						},
+						{
+							"label": "Écart multiplié par l'écart des parts",
+							"answer": "{{eval:(b-a)*(b-a)*u}}",
+							"message": "L'écart vaut ${{b}} - {{a}}$ parts : on le **divise** par ce nombre, puis on compte toutes les parts."
+						},
+						{
+							"label": "Écart doublé",
+							"answer": "{{eval:2*(b-a)*u}}",
+							"message": "Le bénéfice ne vaut pas deux écarts : il compte ${{a}} + {{b}}$ parts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart vaut ${{b}} - {{a}} = {{eval:b-a}}$ parts : une part vaut ${{eval:(b-a)*u}} \\div {{eval:b-a}} = {{u}}~€$.",
+					"Le bénéfice compte ${{eval:a+b}}$ parts : ${{eval:a+b}} \\times {{u}} = \\textcolor{{{color:primary}}}{ {{eval:(a+b)*u}} }~€$."
+				]
+			},
+			"hint": "Combien de parts l'écart représente-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 28 ; 49",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["28", "49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : ratio inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["15{,}75", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le ratio Inès : Tom est $3 : 4$ : Tom reçoit $4$ parts, Inès $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : écart ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["22", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas l'écart entre $3$ et $4$ : cherche d'abord la valeur d'une part."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : multiplié sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["84", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part d'Inès vaut $3$ parts, pas une seule : divise-la par $3$ avant de multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : part d'Inès multipliée par le nombre de parts",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["28", "147"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part d'Inès vaut déjà $3$ parts : une part vaut sa part divisée par $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : ratio ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["28", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas le nombre $4$ du ratio : on ajoute la **part** de Tom."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : avec la part inversée de Tom",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"u": "7"
+			},
+			"answers": ["28", "36{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tom reçoit plus de parts qu'Inès si $4 > 3$ : sa part vaut $4$ parts, pas $3$."
+			}
+		},
+		{
+			"description": "Juste : 56",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "8"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart multiplié par toutes les parts",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "8"
+			},
+			"answers": ["168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart vaut $5 - 2$ parts, pas une seule : divise-le par ce nombre pour trouver une part."
+			}
+		},
+		{
+			"description": "Erreur prévue : écart multiplié par l'écart des parts",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "8"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart vaut $5 - 2$ parts : on le **divise** par ce nombre, puis on compte toutes les parts."
+			}
+		},
+		{
+			"description": "Erreur prévue : écart doublé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "8"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bénéfice ne vaut pas deux écarts : il compte $2 + 5$ parts."
+			}
+		}
+	]
+}

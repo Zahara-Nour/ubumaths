@@ -1,0 +1,166 @@
+{
+	"id": "6b44d220-2485-4d2c-aa35-70e74abec66e",
+	"title": "Calculer une vitesse moyenne",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:b;[km.h^{-1}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a1*c1*c1)[km.h^{-1}]}}",
+							"message": "Pour une vitesse, on **divise** la distance par la durée : on ne les multiplie pas.",
+							"label": "Distance multipliée par la durée"
+						},
+						{
+							"answer": "{{eval:(10*a1*c1)[km.h^{-1}]}}",
+							"message": "C'est la distance parcourue en ${{c1}}$ heures : la vitesse est la distance parcourue en **une** heure.",
+							"label": "Distance recopiée"
+						},
+						{
+							"answer": "\\frac{1}{{{a}}}\\unit{km.h^{-1}}",
+							"message": "Tu as divisé la durée par la distance : la vitesse est la **distance** divisée par la durée.",
+							"label": "Durée divisée par la distance"
+						}
+					]
+				}
+			],
+			"statement": "Quelle est la vitesse moyenne d'une voiture parcourant ${{eval:{b}*{c};[km]}}$ en ${{c}}$ ? (n'oublie pas l'unité)\n\nLa vitesse est de $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*10 "
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)[km.h^{-1}]"
+				},
+				{
+					"name": "c1",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "c1[h]"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vitesse d'une voiture parcourant ${{eval:{b}*{c};[km]}}$ en ${{c}}$ est de $\\dfrac{ {{eval:{b}*{c};[km]}} }{ {{eval:c;[h]}} } = {{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["70\\unit{km.h^{-1}}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"description": "70 km/h (écriture \\unit)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{70\\operatorname{\\mathrm{km}}}{h}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"description": "70 km/h tapé au clavier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"description": "sans unité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["490\\unit{km}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"description": "distance recopiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["70\\unit{km}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"description": "unité de longueur",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v0, distance multipliée par la durée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"answers": ["3430\\unit{km.h^{-1}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une vitesse, on **divise** la distance par la durée : on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, distance recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"answers": ["490\\unit{km.h^{-1}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue en $7$ heures : la vitesse est la distance parcourue en **une** heure."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, durée divisée par la distance",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "7",
+				"c1": "7"
+			},
+			"answers": ["\\frac{1}{70}\\unit{km.h^{-1}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé la durée par la distance : la vitesse est la **distance** divisée par la durée."
+			}
+		}
+	]
+}

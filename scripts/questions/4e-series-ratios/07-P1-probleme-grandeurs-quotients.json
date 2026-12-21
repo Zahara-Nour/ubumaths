@@ -1,0 +1,381 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Problème : des grandeurs quotients de la vie courante",
+	"description": "Problèmes de grandeurs quotients : densité de population, consommation aux 100 km, durée de remplissage d'une piscine, comparer des vitesses en m/s et en km/h",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le village A compte ${{eval:dA*sA}}$ habitants sur ${{sA}}~\\unit{km^2}$. Le village B compte ${{eval:dB*sB}}$ habitants sur ${{sB}}~\\unit{km^2}$.\n\nLe village le plus densément peuplé (le plus d'habitants par $\\unit{km^2}$) est…\n\n```choix\nmelanger: non\n- le village A\n- le village B\n- aucun : ils ont la même densité\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "d1",
+					"expression": "80|90|120|150"
+				},
+				{
+					"name": "d2",
+					"expression": "30|40|50|60"
+				},
+				{
+					"name": "sA",
+					"expression": "2..9"
+				},
+				{
+					"name": "sB",
+					"expression": "2..9"
+				},
+				{
+					"name": "dA",
+					"expression": "eval:(1-k)*d1+k*d2"
+				},
+				{
+					"name": "dB",
+					"expression": "eval:k*d1+(1-k)*d2"
+				}
+			],
+			"conditions": ["(dA-dB)*(dA*sA-dB*sB) < 0", "dA*sA<1000", "dB*sB<1000"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La densité de population est le nombre d'habitants **par** $\\unit{km^2}$ : on divise les habitants par l'aire.",
+					"Village A : ${{eval:dA*sA}} \\div {{sA}} = {{dA}}$ habitants par $\\unit{km^2}$. Village B : ${{eval:dB*sB}} \\div {{sB}} = {{dB}}$ habitants par $\\unit{km^2}$.",
+					"{{if:k==0|Le village A est le plus densément peuplé, même s'il compte moins d'habitants en tout.|Le village B est le plus densément peuplé, même s'il compte moins d'habitants en tout.}}"
+				]
+			},
+			"hint": "Combien d'habitants vivent sur un $\\unit{km^2}$ dans chaque village ?"
+		},
+		{
+			"statement": "Une voiture consomme ${{c}}~\\unit{L}$ de carburant aux $100~\\unit{km}$.\n\nPour un trajet de ${{d}}~\\unit{km}$, elle consomme $?~\\unit{L}$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..9"
+				},
+				{
+					"name": "d",
+					"expression": "150|250|300|350|400|450"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*d/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Distance multipliée sans diviser par 100",
+							"answer": "{{eval:c*d}}",
+							"message": "${{c}}~\\unit{L}$, c'est pour $100~\\unit{km}$, pas pour un seul : divise aussi par $100$."
+						},
+						{
+							"label": "Divisé par 10 au lieu de 100",
+							"answer": "{{eval:c*d/10;d}}",
+							"message": "La consommation est donnée pour $100~\\unit{km}$ : on divise par $100$, pas par $10$."
+						},
+						{
+							"label": "Consommation ajoutée",
+							"answer": "{{eval:c+d/100;d}}",
+							"message": "On n'ajoute pas : un trajet plus long que $100~\\unit{km}$ consomme plus, dans la même proportion que la distance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}~\\unit{L}$ pour $100~\\unit{km}$, c'est ${{c}} \\div 100 = {{eval:c/100;d}}~\\unit{L}$ par kilomètre.",
+					"Pour ${{d}}~\\unit{km}$ : ${{eval:c/100;d}} \\times {{d}} = \\textcolor{{{color:primary}}}{ {{eval:c*d/100;d}} }~\\unit{L}$."
+				]
+			},
+			"hint": "Combien de fois $100~\\unit{km}$ le trajet fait-il ?"
+		},
+		{
+			"statement": "Une piscine de ${{eval:q*t}}~\\unit{m^3}$ se remplit avec un débit de ${{q}}~\\unit{m^3/h}$.\n\nElle est pleine au bout de $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4|5|6|8|10|12"
+				},
+				{
+					"name": "t",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"label": "Volume multiplié par le débit",
+							"answer": "{{eval:q*q*t}}",
+							"message": "Pour une durée, on **divise** le volume par le débit : on ne les multiplie pas."
+						},
+						{
+							"label": "Durée en minutes",
+							"answer": "{{eval:60*t}}",
+							"message": "Ce nombre est la durée en **minutes**. Le débit est en $\\unit{m^3}$ par **heure** : la question demande des heures."
+						},
+						{
+							"label": "Débit soustrait",
+							"answer": "{{eval:q*t-q}}",
+							"message": "On ne soustrait pas : on cherche combien de fois ${{q}}~\\unit{m^3}$ tiennent dans le volume."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque heure, il entre ${{q}}~\\unit{m^3}$ d'eau : on cherche combien de fois ${{q}}$ tient dans ${{eval:q*t}}$.",
+					"$t = \\dfrac{V}{q} = \\dfrac{ {{eval:q*t}} }{ {{q}} } = \\textcolor{{{color:primary}}}{ {{t}} }~\\unit{h}$."
+				]
+			},
+			"hint": "Combien de mètres cubes entrent en une heure ?"
+		},
+		{
+			"statement": "Un guépard court à ${{g}}~\\unit{m/s}$. Une voiture roule à ${{v}}~\\unit{km/h}$.\n\nLe plus rapide est…\n\n```choix\nmelanger: non\n- le guépard\n- la voiture\n- aucun : ils vont aussi vite\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "g",
+					"expression": "20|25|30|35"
+				},
+				{
+					"name": "d",
+					"expression": "10|20"
+				},
+				{
+					"name": "v",
+					"expression": "eval:18*g/5-d*(1-k)*(2-k)/2+d*k*(2-k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare dans la **même** unité : ${{g}}~\\unit{m/s} = {{g}} \\times 3{,}6 = {{eval:18*g/5}}~\\unit{km/h}$.",
+					"{{if:k==0|$ {{eval:18*g/5}}~\\unit{km/h} > {{v}}~\\unit{km/h}$ : le guépard est le plus rapide.|{{if:k==1|$ {{eval:18*g/5}}~\\unit{km/h} < {{v}}~\\unit{km/h}$ : la voiture est la plus rapide.|$ {{eval:18*g/5}}~\\unit{km/h} = {{v}}~\\unit{km/h}$ : ils vont aussi vite.}}}}",
+					"Comparer ${{g}}$ et ${{v}}$ sans convertir ne veut rien dire : ce ne sont pas les mêmes unités."
+				]
+			},
+			"hint": "Écris la vitesse du guépard en $\\unit{km/h}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Village A",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"d1": "150",
+				"d2": "60",
+				"sA": "2",
+				"sB": "8",
+				"dA": "150",
+				"dB": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : village B (le plus peuplé)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"d1": "150",
+				"d2": "60",
+				"sA": "2",
+				"sB": "8",
+				"dA": "150",
+				"dB": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même densité",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"d1": "150",
+				"d2": "60",
+				"sA": "2",
+				"sB": "8",
+				"dA": "150",
+				"dB": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Juste : 15",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"d": "250"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : distance multipliée sans diviser par 100",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"d": "250"
+			},
+			"answers": ["1500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6~\\unit{L}$, c'est pour $100~\\unit{km}$, pas pour un seul : divise aussi par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"d": "250"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La consommation est donnée pour $100~\\unit{km}$ : on divise par $100$, pas par $10$."
+			}
+		},
+		{
+			"description": "Erreur prévue : consommation ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"d": "250"
+			},
+			"answers": ["8{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas : un trajet plus long que $100~\\unit{km}$ consomme plus, dans la même proportion que la distance."
+			}
+		},
+		{
+			"description": "Juste : 9",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"t": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : volume multiplié par le débit",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"t": "9"
+			},
+			"answers": ["576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une durée, on **divise** le volume par le débit : on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : durée en minutes",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"t": "9"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est la durée en **minutes**. Le débit est en $\\unit{m^3}$ par **heure** : la question demande des heures."
+			}
+		},
+		{
+			"description": "Erreur prévue : débit soustrait",
+			"variationIndex": 2,
+			"variables": {
+				"q": "8",
+				"t": "9"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas : on cherche combien de fois $8~\\unit{m^3}$ tiennent dans le volume."
+			}
+		},
+		{
+			"description": "La voiture",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"g": "30",
+				"d": "10",
+				"v": "118"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le guépard",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"g": "30",
+				"d": "10",
+				"v": "118"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aussi vite",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"g": "30",
+				"d": "10",
+				"v": "118"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
