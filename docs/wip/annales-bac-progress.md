@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : points 1 et 2 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
-- **Prochaine action** : poser à David le point 3 de la relecture (+ conséquence sur Q8.3 à confirmer) ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : point 3 de la relecture.
+- **Prochaine action** : retour de David sur les deux annales d'exemple (méthode de rattachement) ; puis Q8.3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
+- **En attente de David** : avis sur les deux annales d'exemple (2025 Amérique du Nord J1 ex. 1 et 2).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -307,5 +307,8 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   - Conséquence à confirmer avec David : la correction des ~13 points mal placés (Q8.3) ne sert plus au niveau
     des exercices qui ont des points ; elle sert encore au repli par les nœuds et aux points proposés à la
     saisie (points du nœud ou de sa notion).
-- **Points encore ouverts** (un par un, avec David) : 3. Qui range les 445 annales sur l'arbre et leur pose des points du programme (niveau calculé, filtre
-  Notion, suivi) ?
+- **Point 3 — rattachement des annales (David, 2026-12-21)** : **Claude fait tout le travail** (thèmes, nœuds,
+  points du programme, catégorie, format, tags, source) **méticuleusement, en prenant le temps** ; David ne valide
+  rien à la main pour l'instant (**validation automatique**). Il voit seulement **les deux premières annales**
+  (2025 Amérique du Nord J1 ex. 1 et 2, montrées le 2026-12-21), ensuite Claude continue seul.
+- Reste à confirmer : correction des ~13 points mal placés (Q8.3), voir plus haut.
