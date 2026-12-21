@@ -63,7 +63,7 @@ const redirectToSchema = z
 	.string()
 	.min(1)
 	.max(2048)
-	.regex(/^[^\u0000-\u001f\u007f]+$/);
+	.refine((value) => !/\p{Cc}/u.test(value));
 
 /**
  * Page où renvoyer l'utilisateur connecté : `redirectTo` si c'est un chemin du site,
