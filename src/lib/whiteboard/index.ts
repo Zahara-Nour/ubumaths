@@ -111,5 +111,4 @@ export {
 // Components
 export { default as Whiteboard } from './components/Whiteboard.svelte';
 export { default as WhiteboardCanvas } from './components/WhiteboardCanvas.svelte';
-export { default as WhiteboardToolbar } from './components/WhiteboardToolbar.svelte';
 export { default as InstrumentLayer } from './components/InstrumentLayer.svelte';
