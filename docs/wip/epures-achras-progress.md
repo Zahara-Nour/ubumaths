@@ -31,9 +31,7 @@ Ce que la figure à compléter (` ```figure-a-completer `, case `figure`) fait d
 Ce qui manque pour une épure :
 
 - compter les gestes, un budget, les étoiles ;
-- des constructions pas encore jugées sur papier uni : perpendiculaire et parallèle **au compas
-  et à la règle seuls**, centre d'un cercle donné, tangente, triangle équilatéral, carré sur un
-  côté, report d'angle… ;
+- des constructions pas encore jugées sur papier uni (voir le relevé ci-dessous) ;
 - un marqueur qui dit « défi » au tirage des jeux de classe (Q2).
 
 ### Relevé des outils de géométrie (2026-12-21, demandé par David avant ses réponses)
