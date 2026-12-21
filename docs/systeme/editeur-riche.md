@@ -141,9 +141,6 @@ deux usages (un message qu'on envoie, un texte qu'on enregistre), avec tous ses 
   mode restreint (messages, chat). Seuls le gras, l'italique, le barré, le surlignage, le code
   et les liens restent. À trancher : les garder (la couleur s'écrirait avec les noms de la
   palette, comme dans les modèles de questions) ou retirer ces boutons (écart V322).
-- **Des infobulles sans accents** (« Souligne », « Liste a puces », « Plein ecran ») et un bouton
-  qui dit « Retour à TipTap », le nom de la bibliothèque, au lieu de « Retour à l'éditeur »
-  (écart V323).
 - La fenêtre des images n'existe que pour les exercices : ni le cahier ni un message ne
   permettent de placer une image dans le texte (un message a seulement ses pièces jointes).
 

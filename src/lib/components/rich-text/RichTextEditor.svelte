@@ -1478,8 +1478,8 @@
 						size="icon"
 						onclick={toggleFullscreen}
 						{disabled}
-						title={isFullscreen ? 'Quitter plein ecran' : 'Plein ecran'}
-						aria-label={isFullscreen ? 'Quitter plein ecran' : 'Plein ecran'}
+						title={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+						aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
 					>
 						{#if isFullscreen}
 							<Minimize class="h-4 w-4" aria-hidden="true" />
@@ -1527,7 +1527,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleUnderline().run()}
 						{disabled}
-						title="Souligne"
+						title="Souligné"
 					>
 						<UnderlineIcon class="h-4 w-4" />
 					</Button>
@@ -1538,7 +1538,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleStrike().run()}
 						{disabled}
-						title="Barre"
+						title="Barré"
 					>
 						<Strikethrough class="h-4 w-4" />
 					</Button>
@@ -1625,7 +1625,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().setTextAlign('left').run()}
 						{disabled}
-						title="Aligner a gauche"
+						title="Aligner à gauche"
 					>
 						<AlignLeft class="h-4 w-4" />
 					</Button>
@@ -1647,7 +1647,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().setTextAlign('right').run()}
 						{disabled}
-						title="Aligner a droite"
+						title="Aligner à droite"
 					>
 						<AlignRight class="h-4 w-4" />
 					</Button>
@@ -1675,7 +1675,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleBulletList().run()}
 						{disabled}
-						title="Liste a puces"
+						title="Liste à puces"
 					>
 						<List class="h-4 w-4" />
 					</Button>
@@ -1697,7 +1697,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleTaskList().run()}
 						{disabled}
-						title="Liste de taches"
+						title="Liste de tâches"
 					>
 						<ListTodo class="h-4 w-4" />
 					</Button>
@@ -2051,7 +2051,7 @@
 						size="sm"
 						onclick={() => insertMathBlock()}
 						{disabled}
-						title="Bloc de formule (centre)"
+						title="Bloc de formule (centré)"
 						class="font-mono"
 					>
 						$$...$$
@@ -2149,8 +2149,8 @@
 					class="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background shadow-sm transition-colors hover:bg-muted {isMarkdownEditMode
 						? 'bg-secondary'
 						: ''}"
-					title={isMarkdownEditMode ? 'Retour à TipTap' : 'Éditer le markdown'}
-					aria-label={isMarkdownEditMode ? 'Retour à TipTap' : 'Éditer le markdown brut'}
+					title={isMarkdownEditMode ? 'Retour à l’éditeur' : 'Éditer le markdown'}
+					aria-label={isMarkdownEditMode ? 'Retour à l’éditeur' : 'Éditer le markdown brut'}
 					disabled={disabled || chargement !== 'pret'}
 				>
 					<FileCode class="h-4 w-4" />
