@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : le pack des fractions (6e, CM2 pour la comparaison à 1). Décisions de
- * David D27 et D28 du journal docs/wip/qui-est-ce-progress.md.
+ * David D27 et D28 du journal docs/archive/wip/qui-est-ce-progress.md.
  *
  * Une carte est un NUMÉRO : son rang dans `FRACTION_CARDS`, qui liste toutes les fractions
  * num/den de dénominateur 2 à 10 et de valeur au plus 3 (6/2 compris). Les réponses se calculent

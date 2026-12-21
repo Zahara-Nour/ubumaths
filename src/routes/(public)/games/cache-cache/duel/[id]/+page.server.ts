@@ -1,5 +1,5 @@
 /**
- * Le Polonais masqué, page d'un duel (lot 3c, docs/wip/qui-est-ce-progress.md).
+ * Le Polonais masqué, page d'un duel (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
  *
  * Visiteur → connexion (`redirectTo` ; la connexion par identifiant ne le suit pas
  * encore : écart V332). Un compte qui n'est pas élève, ou pas approuvé, lit

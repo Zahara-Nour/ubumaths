@@ -2,7 +2,7 @@
  * Le Polonais masqué, duel (lot 3c) : ce que voit et touche chaque joueur.
  * Le serveur (lot 3b) est remplacé par un faux `fetch` ; le canal, par une fonction
  * qui garde l'écouteur pour simuler une annonce `moved`.
- * Décisions : docs/wip/qui-est-ce-progress.md (D3, D21, D22, D24 à D26).
+ * Décisions : docs/archive/wip/qui-est-ce-progress.md (D3, D21, D22, D24 à D26).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';

@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : le dessin codé d'une figure du pack des figures (D30 du journal
- * docs/wip/qui-est-ce-progress.md). Petit carré sur chaque angle droit, traits sur les côtés de
+ * docs/archive/wip/qui-est-ce-progress.md). Petit carré sur chaque angle droit, traits sur les côtés de
  * même longueur ; ni quadrillage, ni codage des parallèles (ils se voient).
  *
  * Le dessin vit dans un carré de DRAWING_SIZE de côté (y vers le bas, comme le SVG) : la figure y

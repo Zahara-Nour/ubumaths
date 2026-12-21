@@ -2,7 +2,7 @@
  * Le Polonais masqué, duel (lot 3c) : les textes que voit chaque joueur, en
  * fonctions pures. La vue vient du serveur (`DuelView`, lot 3b) ; rien ici ne
  * connaît le Polonais de l'autre avant la fin (D8).
- * Décisions : docs/wip/qui-est-ce-progress.md (D3, D12, D20, D21).
+ * Décisions : docs/archive/wip/qui-est-ce-progress.md (D3, D12, D20, D21).
  */
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';
 import { cardReveal, PACK_WORDS, PACKS } from './packs.ts';

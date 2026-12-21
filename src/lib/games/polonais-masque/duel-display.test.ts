@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué, duel (lot 3c) : les textes que voit chaque joueur.
- * Décisions : docs/wip/qui-est-ce-progress.md (D3, D12, D17, D21, D22).
+ * Décisions : docs/archive/wip/qui-est-ce-progress.md (D3, D12, D17, D21, D22).
  */
 import { describe, expect, it } from 'vitest';
 import type { DuelSummary, DuelView } from '#lib/server/polonais-masque/duel.ts';

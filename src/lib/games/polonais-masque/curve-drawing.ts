@@ -1,6 +1,6 @@
 /**
  * Cache-cache (code `polonais-masque`) : le dessin d'une courbe du pack des courbes (D46 du
- * journal docs/wip/qui-est-ce-progress.md). La fenêtre [−4 ; 4] × [−4 ; 4] remplit tout le
+ * journal docs/archive/wip/qui-est-ce-progress.md). La fenêtre [−4 ; 4] × [−4 ; 4] remplit tout le
  * carré du dessin (y vers le bas, comme le SVG) ; le SVG coupe ce qui en sort.
  *
  * Le tracé est échantillonné depuis `evaluateCurve`, la même fonction que l'arbitre : le dessin

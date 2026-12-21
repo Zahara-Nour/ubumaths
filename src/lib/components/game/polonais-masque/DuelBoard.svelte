@@ -1,6 +1,6 @@
 <!--
 @component
-Cache-cache, duel par lien (lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache, duel par lien (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
 Invitation (« Léa te défie »), attente du créateur (lien, Copier, Partager sur téléphone),
 partie, fin. Chaque coup passe par l'API (lot 3b) ; la page de l'autre relit la partie à
 l'annonce `moved`, toutes les 30 s (D21) et quand le délai de 5 minutes est passé.

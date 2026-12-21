@@ -1,6 +1,6 @@
 /**
  * Cache-cache (code `polonais-masque`) : le pack des courbes (2de). Lot 7 du journal
- * docs/wip/qui-est-ce-progress.md (D45 à D49) : la courbe seule sur la carte, dans la fenêtre
+ * docs/archive/wip/qui-est-ce-progress.md (D45 à D49) : la courbe seule sur la carte, dans la fenêtre
  * [−4 ; 4] ; questions dans le vocabulaire mathématique ; la formule aux corrections seulement.
  *
  * Une carte est un NUMÉRO : son rang dans `CURVE_CARDS`. Chaque fonction n'est rangée qu'avec sa

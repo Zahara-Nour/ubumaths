@@ -1,6 +1,6 @@
 <!--
 @component
-Cache-cache, partie solo contre l'ordinateur (lot 2, docs/wip/qui-est-ce-progress.md).
+Cache-cache, partie solo contre l'ordinateur (lot 2, docs/archive/wip/qui-est-ce-progress.md).
 Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un rechargement.
 -->
 <script lang="ts">
