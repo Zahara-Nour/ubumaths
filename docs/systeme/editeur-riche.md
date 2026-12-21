@@ -134,6 +134,10 @@ deux usages (un message qu'on envoie, un texte qu'on enregistre), avec tous ses 
   ([ADR 0042](../adr/0042-texte-colore-dans-la-prose.md)) : les 8 couleurs de la barre en font
   partie. L'éditeur retient le nom, jamais une teinte : changer une teinte du thème ne touche à
   aucun texte enregistré. Une couleur collée depuis Word, hors palette, s'enregistre sans couleur.
+  Une formule en ligne prise dans la sélection garde sa couleur (`[$x$]{.orange}`). Trois cas
+  s'enregistrent **sans couleur**, faute d'écriture qu'ubumark sache relire : un texte lié (le
+  lien relu ne porte pas de couleur), un texte ou une formule qui contient un crochet (`a]b`,
+  `$]0;1[$` : ubumark ne relit pas de crochet échappé).
   Pas de bouton couleur dans un message ni dans le chat : leur affichage restreint n'en montre
   aucune.
 - **Les encadrés du cahier n'ont pas de raccourci clavier** (David, 2026-12-08).

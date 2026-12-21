@@ -104,6 +104,52 @@ describe('Texte coloré — réouverture', () => {
 	});
 });
 
+describe('Texte coloré — cas que l’écriture ne sait pas relire', () => {
+	it('n’écrit pas de couleur sur un texte qui contient un crochet (R1)', () => {
+		// ubumark ne relit aucun crochet échappé : `[a]b]{.rouge}` serait relu en texte brut
+		for (const text of ['a]b', 'a[b', ']0;1[', '[x]']) {
+			expect(tipTapToMarkdown(paragraph(colored(text, 'var(--color-fig-rouge)')))).toBe(text);
+		}
+	});
+
+	it('n’écrit pas de couleur sur un texte lié, que la relecture perdrait (R2)', () => {
+		const md = tipTapToMarkdown(
+			paragraph(
+				colored('le site', 'var(--color-fig-rouge)', [
+					{ type: 'link', attrs: { href: 'https://example.org' } }
+				])
+			)
+		);
+		expect(md).toBe('[le site](https://example.org)');
+	});
+
+	it('écrit et relit la couleur d’une formule en ligne (R3)', () => {
+		const md = tipTapToMarkdown(
+			paragraph(
+				{ type: 'text', text: 'Soit ' },
+				{
+					type: 'mathInline',
+					attrs: { latex: 'x', syntax: 'latex', originalExpression: 'x' },
+					marks: [{ type: 'textStyle', attrs: { color: 'var(--color-fig-orange)' } }]
+				}
+			)
+		);
+		expect(md).toBe('Soit [$x$]{.orange}');
+		expect(tipTapToMarkdown(markdownToTipTap(md))).toBe(md);
+	});
+
+	it('n’écrit pas de couleur sur une formule à crochet (R1)', () => {
+		const md = tipTapToMarkdown(
+			paragraph({
+				type: 'mathInline',
+				attrs: { latex: ']0;1[', syntax: 'latex', originalExpression: ']0;1[' },
+				marks: [{ type: 'textStyle', attrs: { color: 'var(--color-fig-orange)' } }]
+			})
+		);
+		expect(md).toBe('$]0;1[$');
+	});
+});
+
 describe('Texte coloré — couleurs de la barre', () => {
 	it('chaque couleur de la barre est un nom de la palette, relu tel quel', () => {
 		for (const color of TEXT_COLORS) {

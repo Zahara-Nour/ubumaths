@@ -449,8 +449,6 @@
 			}
 		}
 
-		// Check alignment
-
 		// Check if in table and get table type
 		isInTable = editor.isActive('table');
 		if (isInTable) {

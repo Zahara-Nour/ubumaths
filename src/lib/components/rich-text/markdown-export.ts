@@ -818,11 +818,9 @@ function convertTextNodeToMarkdown(node: JSONContent): string {
 		}
 	}
 
-	// Couleur (ADR 0042) : un nom de la palette, sinon le texte reste sans couleur
-	const colorMark = node.marks.find((m) => m.type === 'textStyle');
-	const namedColor = namedColorFromEditor(colorMark?.attrs?.color);
-	if (namedColor) {
-		result = `[${result}]{.${namedColor}}`;
+	// Couleur (ADR 0042) ; jamais sur un texte lié : le lien relu ne porte pas de couleur
+	if (!linkMark) {
+		result = withNamedColor(result, node.marks);
 	}
 
 	// Link wraps the entire formatted text
@@ -853,11 +851,21 @@ function convertMathInlineToMarkdown(node: JSONContent): string {
 	const expression = originalExpression || latex || '';
 
 	// Use appropriate delimiters based on syntax
-	if (syntax === 'custom') {
-		return `~${expression}~`;
-	} else {
-		return `$${expression}$`;
-	}
+	const math = syntax === 'custom' ? `~${expression}~` : `$${expression}$`;
+	return withNamedColor(math, node.marks);
+}
+
+/**
+ * Entoure `markdown` de `[…]{.nom}` si les marques portent une couleur de la
+ * palette (ADR 0042) ; une autre teinte (collée depuis Word…) n'est pas écrite.
+ * Un crochet dans le texte ou la formule (`a]b`, `$]0;1[$`) : pas de couleur,
+ * ubumark ne relit aucun crochet échappé et le marquage serait cassé.
+ */
+function withNamedColor(markdown: string, marks: JSONContent['marks']): string {
+	if (/[[\]]/.test(markdown)) return markdown;
+	const colorMark = marks?.find((m) => m.type === 'textStyle');
+	const namedColor = namedColorFromEditor(colorMark?.attrs?.color);
+	return namedColor ? `[${markdown}]{.${namedColor}}` : markdown;
 }
 
 /**

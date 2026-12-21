@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : V323 et V322 codés et poussés (branche à jour), relecture `code-reviewer` faite : **à corriger** (findings ci-dessous, § Relecture). PR pas encore ouverte.
-- **Prochaine action** : tests rouges d'abord pour R1 et R2, corriger R1 à R5, `check:incremental`, pousser, ouvrir la PR, `pnpm pr:merger <n>`, clore le lot (skill `prendre-lot` § 7).
-- **En attente de David** : rien, sauf si R2 demande de toucher au parseur ubumark (le lien qui porte une couleur étend l'ADR 0042) : alors phase 0, mots simples.
+- **État** : V323 et V322 codés, findings R1 à R5 de la relecture corrigés (§ Relecture), PR ouverte.
+- **Prochaine action** : `pnpm pr:merger <n>` jusqu'au merge, puis clore le lot (skill `prendre-lot` § 7).
+- **En attente de David** : rien.
 - **Pièges** : la section « Texte » de la barre est ouverte d'office (un clic la referme). Une entrée `git stash` de cette session (app.css, déjà récupéré) reste dans la pile commune : à laisser à David.
 - **Worktree** : `../ubumaths-wt-ecarts-editeur-riche`, branche `fix/ecarts-editeur-riche`.
 
@@ -15,6 +15,7 @@
 - **R3 (mineur)** : formule en ligne sélectionnée avec le texte : couleur perdue à l'export (le parseur sait `color` sur `math-inline`, l'export ne l'écrit que sur le texte). Traiter ou documenter comme limite.
 - **R4 (mineur)** : `@tiptap/extension-underline` encore dans `package.json`, importé nulle part → `pnpm remove`.
 - **R5 (mineur)** : commentaires périmés : `types.ts:36-38` (Underline, Subscript, Superscript, Text alignment), `// Check alignment` orphelin dans `RichTextEditor.svelte` (~l. 452), `editor-config.ts:52`.
+- **Corrigés le 2026-12-21** : R1 et R2 → pas de couleur écrite sur un texte lié ni sur un texte ou une formule à crochet (limites dites dans `editeur-riche.md`, aucune extension de l'ADR 0042) ; R3 → la formule en ligne colorée s'écrit `[$x$]{.nom}` et se relit ; R4 → dépendance retirée ; R5 → commentaires. Tests dans `texte-colore.test.ts` (rouges avant).
 - Vérifiés sans problème : contenus HTML existants (`<u>`, `<sub>` ignorés, sans erreur), alignement des cellules de tableau, règle `app.css` (puces, liens, titres, mode sombre), bouton couleur selon `writesMarkdown`.
 
 ## Écarts

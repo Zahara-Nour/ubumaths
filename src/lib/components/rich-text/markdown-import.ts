@@ -1255,7 +1255,11 @@ function convertMathInline(node: MathInlineNode): JSONContent {
 			latex,
 			syntax: node.syntax,
 			originalExpression: node.expression
-		}
+		},
+		// Formule dans un texte coloré `[$x$]{.orange}` (ADR 0042)
+		...(node.color && {
+			marks: [{ type: 'textStyle', attrs: { color: editorColorValue(node.color) } }]
+		})
 	};
 }
 

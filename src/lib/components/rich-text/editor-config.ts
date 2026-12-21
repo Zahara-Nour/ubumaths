@@ -49,7 +49,7 @@ import { TrigCircleExtension } from '#lib/extensions/trig-circle-extension.ts';
 import { CustomListItem } from '#lib/extensions/list-item-extension.ts';
 import { ListColumns } from '#lib/extensions/list-columns-extension.ts';
 
-// Note: Underline is included in StarterKit v3 (disabled: V322)
+// Note: Underline is included in StarterKit v3 and disabled (V322: ubumark cannot write it)
 // Link is disabled in StarterKit and replaced with CustomLink to preserve title attribute
 // Code and CodeBlock are disabled and replaced with CustomCode/CustomCodeBlock for input rules
 // Strike is disabled and replaced with CustomStrike for ==text== input rule
