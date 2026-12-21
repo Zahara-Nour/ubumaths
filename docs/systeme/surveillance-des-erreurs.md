@@ -509,9 +509,10 @@ _Vérifié le 2026-12-08._
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
   Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seules les docs publiées se lisent
   (`readDocFile`) : une autre adresse, ou un chemin qui sort de `docs/` (`..`), répond 404.
-  **Rubriques** (`DOC_RUBRIQUES` de `doc-index.ts`, ordre de la page) : Élèves et classes,
-  Contenus, Jeux et motivation, Outils de maths, Le site public, Sous le capot, Comment Claude
-  travaille, Décisions. Chaque doc publiée de `systeme/` et `pratiques/` porte `rubrique: <slug>`
+  **Rubriques** (`DOC_RUBRIQUES` de `doc-index.ts`, ordre de la page) : Pour commencer (la carte
+  des fonctionnalités seule), Élèves et classes, Données personnelles (RGPD) (les docs de
+  `systeme/conformite/`), Contenus, Jeux et motivation, Outils de maths, Le site public, Sous le
+  capot, Comment Claude travaille, Décisions (2026-12-21). Chaque doc publiée de `systeme/` et `pratiques/` porte `rubrique: <slug>`
   dans son en-tête ; sans rubrique ou avec une rubrique inconnue, `buildDocIndex` lève une erreur qui
   nomme les docs fautives (tests et build rouges). Une ADR va d'office dans `decisions`, la doc
   générée des tables dans `sous-le-capot` (`GENERATED_RUBRIQUES`) ; la carte n'est dans aucune.

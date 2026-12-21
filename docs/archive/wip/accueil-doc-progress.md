@@ -1,24 +1,20 @@
 ---
-status: en cours
+status: clos
 ---
 
 # Chantier `accueil-doc` — un accueil de la page Documentation utile à David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, « Pour commencer » en tête (PR fix/accueil-doc-pour-commencer)._
+_Mis à jour le 2026-12-21, chantier clos et archivé._
 
-- **État** : lots 1 et 2 (#4371), rubrique RGPD à part (#4379) sur `main`. 2026-12-21 : la carte
-  des fonctionnalités quitte « Le site public » pour une rubrique `pour-commencer` en tête (choix
-  de David). Rien en prod sans `pnpm deploy:prod`.
-- **Prochaine action** : merger la PR, puis attendre David sur le point ouvert ci-dessous.
-- **En attente de David** : où ranger les outils d'organisation. « Les outils de classe du prof »
-  (tableau blanc, diaporamas, kanban) et « Le pomodoro et les documents du prof » sont dans « Élèves
-  et classes » ; David : « à réfléchir », à relier à la réflexion
-  [outils-organisation-idees.md](outils-organisation-idees.md) (Kanban, Pomodoro introuvables
-  pour l'élève). Puis le go pour clore (versement → `docs/archive/wip/`).
-- **Pièges** : `scripts/docs-index/a-reverifier.json` est réécrit par chaque `pnpm release`.
-- **Worktree** : `ubumaths-wt-accueil-doc-commencer` (retiré par `pr:merger`).
+- **État** : clos. Lots 1 et 2 (#4371), rubrique RGPD à part (#4379), « Pour commencer » en tête
+  (#4383) sur `main` ; rien en prod sans `pnpm deploy:prod`. Versé dans
+  `docs/systeme/surveillance-des-erreurs.md` (§ Recherche, doc admin) et `docs/README.md`
+  (§ Rubrique).
+- **Suite** : le rangement des docs des outils d'organisation (outils de classe du prof, pomodoro)
+  passe au futur chantier « Outils d'organisation pour les élèves » (`docs/wip/futurs-chantiers.md`).
+- **Worktree** : aucun.
 
 ## Le problème (2026-12-20)
 

@@ -56,7 +56,11 @@
 - **Limite de temps sur les jeux** (2026-11-16) : aucune limite aujourd'hui. Journal :
   [presentation-parents](../archive/wip/presentation-parents-progress.md).
 - **Outils d'organisation pour les élèves** (réflexion, 2026-11-20, rien de tranché) : 40 idées
-  classées dans [outils-organisation-idees.md](outils-organisation-idees.md).
+  classées dans [outils-organisation-idees.md](outils-organisation-idees.md). Y joindre le **rangement
+  de leurs docs** sur l'accueil de la Documentation (« à réfléchir », David, 2026-12-21) : « Les
+  outils de classe du prof » (tableau blanc, diaporamas, kanban) et « Le pomodoro et les documents
+  du prof » sont dans « Élèves et classes », faute de mieux ; une rubrique « organisation » est une
+  piste. Contexte : [accueil-doc](../archive/wip/accueil-doc-progress.md).
 - **Jeux mathématiques inspirés d'ailleurs** (réflexion, 2026-12-19, rien de tranché) : recherche
   sur le web, 9 pistes détaillées (lore, moteurs, outils à créer, intérêt, attrait) et 3 questions dans
   [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).

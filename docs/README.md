@@ -61,7 +61,7 @@ revérification, mené comme ceux de la [méthode des lots](archive/wip/page-doc
 
 Chaque doc publiée de `systeme/` et de `pratiques/` porte `rubrique: <slug>` dans son en-tête : la
 rubrique où la range l'accueil de la page Documentation (chantier
-[accueil-doc](wip/accueil-doc-progress.md), 2026-12-20). Slugs, dans l'ordre de la page :
+[accueil-doc](archive/wip/accueil-doc-progress.md), 2026-12-20). Slugs, dans l'ordre de la page :
 `pour-commencer` (la carte des fonctionnalités seule), `eleves`, `rgpd` (les docs de
 `systeme/conformite/`), `contenus`, `jeux`, `outils`, `site-public`, `sous-le-capot`, `claude`
 (toutes les docs de `pratiques/`) ; les ADR vont d'office dans « Décisions ». Une doc publiée sans

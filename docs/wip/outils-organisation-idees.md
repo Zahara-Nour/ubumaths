@@ -8,6 +8,7 @@ _Mis à jour le 2026-11-20, réflexion seulement, aucun chantier ouvert._
 - **Prochaine action** : David valide (ou non) la § Sélection, puis phase 0 (comportements en français) avant tout code.
 - **En attente de David** : le choix de la piste, et la question d'accès pour toute idée sociale ou partagée (« qui pourra voir quoi ? »).
 - **Pièges** : le Kanban et le Pomodoro existent déjà, mais aucun élève ne peut les trouver (cf. § Existant).
+- **À joindre** (2026-12-21) : où ranger les docs de ces outils sur l'accueil de la Documentation (aujourd'hui « Élèves et classes ») ; cf. [futurs-chantiers.md](futurs-chantiers.md).
 
 ## Existant (vérifié dans le code le 2026-11-20)
 
