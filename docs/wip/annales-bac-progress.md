@@ -4,7 +4,7 @@
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (4, définies) ; format ; filtres (Q7, filtre Notion par recherche, ET entre nœuds) ; niveau calculé (Q8) ; **thèmes** : liste fermée de ~61 thèmes en 10 groupes de filtre (OU dans un groupe, ET entre groupes), noms compréhensibles seuls, `topic` converti puis supprimé, Python/Tableur en tags. **Arbre non modifié** : les doublons sont absorbés par la table de correspondance.
 - **Prochaine action** : brouillon de la table de correspondance thèmes ↔ nœuds (chaque thème → tous ses nœuds, doublons compris), à faire valider ; ensuite relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : rien.
+- **En attente de David** : valider le brouillon de table `docs/wip/annales-bac-table-themes.md`, groupe par groupe (Analyse présenté le 2026-12-21).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
