@@ -95,7 +95,8 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 
 	it('demande fermée par le prof → son jeton est refusé, rien n’est accordé', async () => {
 		const lien = newConsentLink();
-		const { data: ancienne, error } = await prof
+		// Demande créée par le serveur (client service, T53) ; le prof la ferme.
+		const { data: ancienne, error } = await service
 			.from('parental_consents')
 			.insert({
 				student_id: studentId,
@@ -122,7 +123,8 @@ describe('changer l’adresse du parent invalide l’ancien lien', () => {
 
 	it('la nouvelle demande, à jeton neuf, s’accorde à la nouvelle adresse', async () => {
 		const lien = newConsentLink();
-		const { error } = await prof.from('parental_consents').insert({
+		// Ce que fait le serveur après la fermeture : création par le client service (T53).
+		const { error } = await service.from('parental_consents').insert({
 			student_id: studentId,
 			parent_email: 'b.zz-adresse@example.com',
 			consent_token_hash: lien.hash

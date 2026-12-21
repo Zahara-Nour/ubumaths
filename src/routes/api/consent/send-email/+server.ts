@@ -130,7 +130,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// 6. Check total emails sent for this student (across ALL consent records)
 	const { data: allConsents, error: allConsentsError } = await supabase
 		.from('parental_consents')
-		.select('email_count')
+		.select('email_count, status')
 		.eq('student_id', student_id);
 
 	// ⚠️ Ce décompte borne un quota. Une panne le ramenait à zéro, donc à
@@ -138,6 +138,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	if (allConsentsError) {
 		logger.error('Quota illisible :', allConsentsError);
 		throw error(500, 'Impossible de vérifier le quota');
+	}
+
+	// Accord déjà donné : l'adresse confirmée est celle où part le lien « Mot de passe oublié »
+	// de l'enfant. Une nouvelle demande, vers une autre adresse, la remplacerait (audit de la
+	// PR 2 du lot consentement-jeton ; même refus que `updateParentEmail`, audit de la PR 3, M1).
+	if ((allConsents || []).some((c) => c.status === 'granted')) {
+		throw error(409, 'Le parent a déjà donné son accord : aucune nouvelle demande ne part.');
 	}
 
 	const totalEmailsSent = (allConsents || []).reduce((sum, c) => sum + (c.email_count || 0), 0);
@@ -188,6 +195,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		}
 	}
 
+	// Client service : la demande et l'empreinte de son lien ne sont écrites que par le
+	// serveur (garde Q76 et T53 : qui crée la demande choisit l'empreinte, donc connaîtrait le
+	// lien ; un lien reçu pour un élève ne se déplace pas sur un autre). L'accès à l'élève est
+	// déjà vérifié, et la demande a été lue avec le client du prof (RLS).
+	const service = createServiceRoleClient();
+
 	if (plan === 'reuse' && existingConsent) {
 		requestId = existingConsent.id;
 		previousHash = existingConsent.consent_token_hash;
@@ -195,7 +208,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		sentBefore = existingConsent.email_count;
 	} else {
 		// Create new consent record
-		const { data: newConsent, error: insertError } = await supabase
+		const { data: newConsent, error: insertError } = await service
 			.from('parental_consents')
 			.insert({
 				student_id,
@@ -222,10 +235,6 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// n'ait pas bougé : deux requêtes simultanées (double clic) ne passent pas toutes
 	// les deux. Zéro ligne rendue (course perdue, ou RLS qui refuse en silence) →
 	// rien ne part, sinon l'envoi échapperait au quota.
-	// Client service : l'empreinte du lien n'est changée que par le serveur (garde Q76,
-	// sinon un lien reçu pour un élève pourrait être déplacé sur un autre). L'accès à
-	// l'élève est déjà vérifié, et la demande a été lue avec le client du prof (RLS).
-	const service = createServiceRoleClient();
 	const { data: reserved, error: reserveError } = await service
 		.from('parental_consents')
 		.update({ email_count: sentBefore + 1, consent_token_hash: link.hash })

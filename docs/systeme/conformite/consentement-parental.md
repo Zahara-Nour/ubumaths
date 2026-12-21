@@ -60,6 +60,18 @@ verifie: 2026-12-08
 > d'un autre. Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
 > encore. L'ancienne colonne en clair `consent_token` n'est plus lue ; elle sera retirée après la
 > mise en prod. Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
+>
+> **Demande créée par le serveur seul** (T53, 2026-12-21) : qui crée la demande choisit
+> l'empreinte, donc connaîtrait le lien qui l'accorde. Le serveur crée la demande par le client
+> service, après avoir vérifié l'accès à l'élève (`updateParentEmail` de la page prof,
+> `/api/consent/send-email`, `createParentRequest`) ; la garde Q76 refusera la création aux rôles
+> de l'API avec le retrait de la colonne en clair. Limite : le prof choisit toujours l'adresse du
+> parent ; en mettant la sienne, il recevrait le lien. T53 protège donc la **preuve** (l'accord
+> forgé laisse une trace : envoi Brevo, adresse enregistrée), pas l'issue : le prof peut de toute
+> façon écrire `profiles.consent_granted_at` ou dispenser l'élève. Après l'accord, `send-email`
+> refuse toute nouvelle demande (409), comme `updateParentEmail`. Preuve :
+> `tests/integration/consentement-creation-serveur.test.ts`,
+> `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
