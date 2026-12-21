@@ -1,0 +1,1039 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résumer des données et prévoir le hasard : statistiques et probabilités",
+		"id": "033b3463-da20-4af4-ae33-d30e08a0f462"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6", "CM2"],
+	"niveauxPreparation": ["6", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "4be574b9-4e49-42af-8122-5a2614144e68",
+			"title": "5e · Effectifs et fréquences · Cours",
+			"series_type": "course",
+			"notion": "effectifs et fréquences",
+			"notion_node_id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"group_name": "Effectifs et fréquences",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : effectif et fréquence",
+					"templateId": "4a53c856-ba33-4cce-bafd-16f1456385d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fréquences",
+					"templateId": "e837c613-6a74-4fe4-80c9-2e6800e3753b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "da93b4b4-9b1f-4cad-98b9-d7a58ae9ceac",
+			"title": "5e · Effectifs et fréquences · Méthodes",
+			"series_type": "methods",
+			"notion": "effectifs et fréquences",
+			"notion_node_id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"group_name": "Effectifs et fréquences",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une fréquence",
+					"templateId": "9a657d5d-6411-41ed-8920-badccce611e8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "11369d05-d68f-4b7c-baee-94e0758dbf23",
+			"title": "5e · Effectifs et fréquences · Applications",
+			"series_type": "applications",
+			"notion": "effectifs et fréquences",
+			"notion_node_id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"group_name": "Effectifs et fréquences",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compter des effectifs",
+					"templateId": "273050b8-866b-45e4-8e78-25d39f585588",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des données dans un tableau",
+					"templateId": "d85ade81-efb4-40ec-92f3-4d55f96fb9d1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence",
+					"templateId": "21ebfb57-d44b-4be7-878e-d159fefda924",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "83ef864d-771f-45a9-adcc-ca9655a415c8",
+			"title": "5e · Effectifs et fréquences · Problèmes",
+			"series_type": "problems",
+			"notion": "effectifs et fréquences",
+			"notion_node_id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"group_name": "Effectifs et fréquences",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : comparer deux groupes avec les fréquences",
+					"templateId": "45eea655-ca17-414d-9bcb-f795ea055820",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : dépouiller une enquête",
+					"templateId": "ba3b82f4-56ee-48dc-8e95-9f150d7e1859",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae6d3bf6-c414-4b05-879b-912e4e6ac0ed",
+			"title": "5e · Moyenne · Cours",
+			"series_type": "course",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Interpréter une moyenne",
+					"templateId": "8190200a-4e24-41b2-b53d-e317a1fb1d7e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Carte : la moyenne d'une série",
+					"templateId": "2c4bb8ea-1af3-4155-b542-35dfa457614b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la moyenne",
+					"templateId": "820ae201-3db9-4f07-82f3-5dede0a744f6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5dfe2404-d843-4b12-9e74-f387867578f5",
+			"title": "5e · Moyenne · Méthodes",
+			"series_type": "methods",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une moyenne",
+					"templateId": "7a7382cc-2a4b-4ca0-bc6a-454785fac79f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "014b9568-fea7-4be2-9891-9fffff8919a8",
+			"title": "5e · Moyenne · Applications",
+			"series_type": "applications",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une moyenne",
+					"templateId": "c73289f0-0dbc-44d4-b66b-f88afb4960d4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une moyenne non entière",
+					"templateId": "087c7c9c-e359-4f9a-8ef8-7cf7b29c1730",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5b31fed3-b3e4-488e-97f1-9c899ff0c548",
+			"title": "5e · Moyenne · Problèmes",
+			"series_type": "problems",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : raisonner avec une moyenne",
+					"templateId": "6f4881b0-67ae-4a2a-bd9c-5f1e1936198f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "76c10d87-b5ae-4577-88da-895527ba5e0f",
+			"title": "5e · Effectifs, fréquences et moyenne · Bilan",
+			"series_type": "review",
+			"notion": "Statistiques",
+			"notion_node_id": "e00fbb8a-3363-4fdf-9881-420651325080",
+			"group_name": null,
+			"part_name": "Effectifs, fréquences et moyenne",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Compter des effectifs",
+					"templateId": "273050b8-866b-45e4-8e78-25d39f585588",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des données dans un tableau",
+					"templateId": "d85ade81-efb4-40ec-92f3-4d55f96fb9d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence",
+					"templateId": "21ebfb57-d44b-4be7-878e-d159fefda924",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une moyenne",
+					"templateId": "8190200a-4e24-41b2-b53d-e317a1fb1d7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une moyenne",
+					"templateId": "c73289f0-0dbc-44d4-b66b-f88afb4960d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une moyenne non entière",
+					"templateId": "087c7c9c-e359-4f9a-8ef8-7cf7b29c1730",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fréquences",
+					"templateId": "e837c613-6a74-4fe4-80c9-2e6800e3753b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une fréquence",
+					"templateId": "9a657d5d-6411-41ed-8920-badccce611e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux groupes avec les fréquences",
+					"templateId": "45eea655-ca17-414d-9bcb-f795ea055820",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : dépouiller une enquête",
+					"templateId": "ba3b82f4-56ee-48dc-8e95-9f150d7e1859",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la moyenne",
+					"templateId": "820ae201-3db9-4f07-82f3-5dede0a744f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une moyenne",
+					"templateId": "7a7382cc-2a4b-4ca0-bc6a-454785fac79f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : raisonner avec une moyenne",
+					"templateId": "6f4881b0-67ae-4a2a-bd9c-5f1e1936198f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ec92a22f-673f-4fc6-9d20-3414de9ee887",
+			"title": "5e · Lire une donnée · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire une donnée",
+			"part_name": "Lire et représenter des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : lire un tableau, un diagramme, une courbe",
+					"templateId": "8435e844-9a25-415e-b34d-b036b2cd5470",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+					"templateId": "bc331c81-f11e-4289-b411-909be31c4438",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "927b45eb-7746-4c8e-8eaf-b92a18139eb5",
+			"title": "5e · Lire une donnée · Méthodes",
+			"series_type": "methods",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire une donnée",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le pas d'une graduation",
+					"templateId": "df574c92-c53c-48f3-89f8-29b47cc96c02",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a3a8421a-67cd-457d-91ae-090b6af99249",
+			"title": "5e · Lire une donnée · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire une donnée",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire un tableau",
+					"templateId": "c5aa0dd9-10e2-4d9d-93b7-1479c4308be6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un diagramme en barres",
+					"templateId": "eeba38c7-b5f2-47d5-a3ff-8d6f4bc19221",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un diagramme circulaire",
+					"templateId": "593cb70b-4e39-4a9a-a971-35cc010f5f14",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique",
+					"templateId": "06c07f43-dff7-40ba-ae44-2c414e76c8c9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "919ce8a6-4eb9-4ad5-b082-7af922129cf0",
+			"title": "5e · Interpréter des données · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Interpréter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : interpréter des données",
+					"templateId": "8b93f131-7136-4881-9dc9-e043991c0010",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l’interprétation des données",
+					"templateId": "ec56497d-bc68-44ef-8348-33c1a4f33389",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "83f39de8-c0e1-4028-b04f-1d863c2e5e55",
+			"title": "5e · Interpréter des données · Méthodes",
+			"series_type": "methods",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Interpréter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : interpréter un graphique ou un diagramme",
+					"templateId": "d0a0b660-742b-47ac-b196-445a3aecd2be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b24b99ae-d907-497a-811c-5e0ce7d5070c",
+			"title": "5e · Interpréter des données · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Interpréter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpréter un tableau",
+					"templateId": "446c1b41-3c6c-4371-a955-817094e16e38",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un diagramme en barres",
+					"templateId": "98db0948-cb05-4802-9099-e9395541580f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 3, 4, 5]
+				},
+				{
+					"modele": "Interpréter un diagramme circulaire",
+					"templateId": "86e43598-c030-41bb-8f06-3db0bbc51d1b",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Interpréter un graphique",
+					"templateId": "927b676b-e483-44f8-9fab-865d8af44202",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "caa5411c-c051-4968-abbb-4df1170f2e1b",
+			"title": "5e · Représenter des données · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Représenter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : représenter des données",
+					"templateId": "3f034bc8-80b0-4b76-b8a5-83f42aa5fba5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les diagrammes",
+					"templateId": "4b82d91a-7d73-4c97-b3be-44bd74cbfbad",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1565541a-5294-4fe3-830d-a67ce5ad04c0",
+			"title": "5e · Représenter des données · Méthodes",
+			"series_type": "methods",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Représenter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire un diagramme",
+					"templateId": "4c062037-304e-4eba-8e7d-de804f0f3651",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d327bef8-2853-4f3c-b5ef-bdbc11fd2f05",
+			"title": "5e · Représenter des données · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Représenter des données",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un diagramme en barres",
+					"templateId": "79b46762-3fbe-4992-a365-0b1ae36c400d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter des données par un graphique cartésien",
+					"templateId": "324e90e2-c378-407e-8c25-494230250e19",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer l’angle d’un secteur",
+					"templateId": "4331c481-4e33-47a5-b6ea-303258db4362",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4e9500e7-9c1e-4dc0-8ece-3a688316d6f7",
+			"title": "5e · Choisir une représentation · Cours",
+			"series_type": "course",
+			"notion": "choisir une représentation",
+			"notion_node_id": "ef6c2622-e0de-437d-9856-df01cc0a597e",
+			"group_name": "Choisir une représentation",
+			"part_name": "Lire et représenter des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : choisir une représentation",
+					"templateId": "ed97cbac-a602-44e7-8bfe-391dd6eb8212",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "95d7ac51-7a98-49d0-b9e4-a4e318220818",
+			"title": "5e · Choisir une représentation · Applications",
+			"series_type": "applications",
+			"notion": "choisir une représentation",
+			"notion_node_id": "ef6c2622-e0de-437d-9856-df01cc0a597e",
+			"group_name": "Choisir une représentation",
+			"part_name": "Lire et représenter des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Choisir une représentation adaptée",
+					"templateId": "ccb8407b-ca23-4329-af89-513b613361ce",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bd0c9b12-b0a2-41e9-857a-d593bd2ba753",
+			"title": "5e · Lire et représenter des données · Bilan",
+			"series_type": "review",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": null,
+			"part_name": "Lire et représenter des données",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+					"templateId": "bc331c81-f11e-4289-b411-909be31c4438",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le pas d'une graduation",
+					"templateId": "df574c92-c53c-48f3-89f8-29b47cc96c02",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un tableau",
+					"templateId": "c5aa0dd9-10e2-4d9d-93b7-1479c4308be6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un diagramme en barres",
+					"templateId": "eeba38c7-b5f2-47d5-a3ff-8d6f4bc19221",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un diagramme circulaire",
+					"templateId": "593cb70b-4e39-4a9a-a971-35cc010f5f14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique",
+					"templateId": "06c07f43-dff7-40ba-ae44-2c414e76c8c9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un tableau",
+					"templateId": "446c1b41-3c6c-4371-a955-817094e16e38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un diagramme en barres",
+					"templateId": "98db0948-cb05-4802-9099-e9395541580f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4, 5]
+				},
+				{
+					"modele": "Interpréter un diagramme circulaire",
+					"templateId": "86e43598-c030-41bb-8f06-3db0bbc51d1b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Interpréter un graphique",
+					"templateId": "927b676b-e483-44f8-9fab-865d8af44202",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un diagramme en barres",
+					"templateId": "79b46762-3fbe-4992-a365-0b1ae36c400d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter des données par un graphique cartésien",
+					"templateId": "324e90e2-c378-407e-8c25-494230250e19",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir une représentation adaptée",
+					"templateId": "ccb8407b-ca23-4329-af89-513b613361ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l’interprétation des données",
+					"templateId": "ec56497d-bc68-44ef-8348-33c1a4f33389",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : interpréter un graphique ou un diagramme",
+					"templateId": "d0a0b660-742b-47ac-b196-445a3aecd2be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les diagrammes",
+					"templateId": "4b82d91a-7d73-4c97-b3be-44bd74cbfbad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire un diagramme",
+					"templateId": "4c062037-304e-4eba-8e7d-de804f0f3651",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer l’angle d’un secteur",
+					"templateId": "4331c481-4e33-47a5-b6ea-303258db4362",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dec3d6f2-ef1a-42f1-a17e-0cdd301166cb",
+			"title": "5e · Expérience, issue, évènement · Cours",
+			"series_type": "course",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Expérience, issue, évènement",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : le vocabulaire du hasard",
+					"templateId": "c62697f1-d528-49ca-9f73-e2ed3e5c67da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur expérience, issue et évènement",
+					"templateId": "77991712-64b4-4238-a36b-e66c7c0a13f3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a6517315-ae34-49e1-b226-2098502fd35d",
+			"title": "5e · Expérience, issue, évènement · Applications",
+			"series_type": "applications",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Expérience, issue, évènement",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Expérience aléatoire, issue, évènement",
+					"templateId": "0d7dca16-40f1-4718-8e94-af13433dcf4f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "54efbb52-f625-404f-bfda-bbb910c4b227",
+			"title": "5e · Calculer une probabilité · Cours",
+			"series_type": "course",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : calculer une probabilité",
+					"templateId": "18f354de-ba1e-40c8-b859-e17bd915e060",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les probabilités",
+					"templateId": "739dc56a-d7c3-456d-8727-4ba0d9ffa92e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bd3fa312-01f1-4f79-af2a-cfbfdff6f40d",
+			"title": "5e · Calculer une probabilité · Méthodes",
+			"series_type": "methods",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une probabilité, que divise-t-on ?",
+					"templateId": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les issues ont-elles autant de chances ?",
+					"templateId": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "27b55656-fae0-464e-9b22-5cc2315c3fa7",
+			"title": "5e · Calculer une probabilité · Applications",
+			"series_type": "applications",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité : issues équiprobables",
+					"templateId": "5d0dc0e5-2de4-4528-abd3-a6627f076af1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité en décimal ou en pourcentage",
+					"templateId": "f4f0d076-e95e-4662-b0a4-d04b0b5416c9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				}
+			]
+		},
+		{
+			"id": "8e14374a-a877-41cd-956b-c41b16325f30",
+			"title": "5e · Calculer une probabilité · Problèmes",
+			"series_type": "problems",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : comparer deux probabilités",
+					"templateId": "d28bea74-3a4e-44f0-a0c9-836d224b5d97",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0026c888-9fc3-4823-928f-966069d1886d",
+			"title": "5e · Répéter une expérience · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Répéter une expérience",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : fréquence et probabilité",
+					"templateId": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : répéter une expérience",
+					"templateId": "a3d686e2-28e5-4ae2-b7ea-551ca50e10fa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a84f55b3-931c-433e-86c0-fa615380bfee",
+			"title": "5e · Répéter une expérience · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Répéter une expérience",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le dé est-il truqué ?",
+					"templateId": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9cb6aac1-e4fe-4d2b-b695-947bfb1f0450",
+			"title": "5e · Répéter une expérience · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Répéter une expérience",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Remplir un tableau d’effectifs et de fréquences",
+					"templateId": "573e296b-a1f1-46f9-ba73-6f2c63b212b7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c9c612bf-4f96-4da5-803c-c385393cb1da",
+			"title": "5e · Répéter une expérience · Problèmes",
+			"series_type": "problems",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Répéter une expérience",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : le dé de la classe",
+					"templateId": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2855809b-685f-48c8-9ca3-ec0c8a3824b4",
+			"title": "5e · Probabilités · Bilan",
+			"series_type": "review",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": null,
+			"part_name": "Probabilités",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Expérience aléatoire, issue, évènement",
+					"templateId": "0d7dca16-40f1-4718-8e94-af13433dcf4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une probabilité, que divise-t-on ?",
+					"templateId": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les issues ont-elles autant de chances ?",
+					"templateId": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité : issues équiprobables",
+					"templateId": "5d0dc0e5-2de4-4528-abd3-a6627f076af1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité en décimal ou en pourcentage",
+					"templateId": "f4f0d076-e95e-4662-b0a4-d04b0b5416c9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Vrai ou faux : fréquence et probabilité",
+					"templateId": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le dé est-il truqué ?",
+					"templateId": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le dé de la classe",
+					"templateId": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur expérience, issue et évènement",
+					"templateId": "77991712-64b4-4238-a36b-e66c7c0a13f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les probabilités",
+					"templateId": "739dc56a-d7c3-456d-8727-4ba0d9ffa92e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux probabilités",
+					"templateId": "d28bea74-3a4e-44f0-a0c9-836d224b5d97",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Remplir un tableau d’effectifs et de fréquences",
+					"templateId": "573e296b-a1f1-46f9-ba73-6f2c63b212b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "28ff3f7b-9c5e-4fd8-a42b-34626c6ea33f",
+			"title": "5e · Préparation · Lire des données et calculer une probabilité en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Lis un tableau (grands nombres, décimaux, double entrée)",
+					"templateId": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Lis le diagramme en barres (axe de 100, 200 ou 500)",
+					"templateId": "9d601156-86e1-4b56-ac11-f6cbf96182b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Lis le diagramme circulaire",
+					"templateId": "d8a1484c-3a3c-46ca-8396-5aaacd8c261f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Lis la courbe (heure par heure, kg, km)",
+					"templateId": "4e196673-02f1-43e1-b895-394185bad8d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : une probabilité est un nombre de 0 à 1",
+					"templateId": "c1da3261-7fc4-4678-9966-3e47aa03a87c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité simple",
+					"templateId": "101cd4bd-b042-44cc-8065-d27bed53454b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Fréquence",
+					"templateId": "4290259a-df97-4cd9-a932-a1c22dbf12e7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}
