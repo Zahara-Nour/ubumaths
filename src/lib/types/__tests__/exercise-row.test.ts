@@ -47,8 +47,8 @@ describe('toExercise', () => {
 		);
 	});
 
-	it('retombe sur automatisme devant une catégorie inconnue', () => {
-		expect(toExercise(row({ category: 'defi_maison' })).category).toBe('automatisme');
+	it('retombe sur technique devant une catégorie inconnue', () => {
+		expect(toExercise(row({ category: 'defi_maison' })).category).toBe('technique');
 	});
 
 	it('écarte un niveau que l’application ne connaît pas', () => {
@@ -81,7 +81,7 @@ describe('toExercise', () => {
 
 describe('asExerciseCategory / asDistributionMode', () => {
 	it('acceptent les valeurs connues', () => {
-		expect(asExerciseCategory('tache_complexe')).toBe('tache_complexe');
+		expect(asExerciseCategory('recherche')).toBe('recherche');
 		expect(asDistributionMode('per_group')).toBe('per_group');
 	});
 });

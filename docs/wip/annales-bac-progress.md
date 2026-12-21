@@ -1,0 +1,416 @@
+# Chantier annales-bac — importer les annales du bac et revoir le classement des exercices
+
+## Reprendre ici
+
+- **État** : PR 1 (catégorie Technique + format) prête : revues traitées (commit `a71368ace2`), doc à jour, rendu vu à l'écran (éditeur, bibliothèque). PR ouverte le 2026-12-21, CI en cours.
+- **Prochaine action** : merger au vert (`pnpm pr:merger`), puis `db:migrate` depuis `main` (additive, conditions remplies : `security-auditor` sans bloquant, tests d'intégration rouges sans la migration). Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
+- **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
+- **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
+- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
+
+## But
+
+1. Importer dans Chiphre les exercices des annales du bac (spécialité Terminale, 2021–2026, 445 exercices découpés).
+2. En profiter pour revoir le classement des exercices, que David trouve bancal.
+
+## Matière première
+
+- Énoncés : `extern/banque-bac/<année>/tex/` (LaTeX) et `typ/` (Typst), sujets entiers dans `archives/`.
+  Transcription d'origine : APMEP. Corrigés retirés (décision E).
+- Index et tags par thème : `extern/banque-exercices/src/json/dictionnaireBAC.ts`.
+
+## Décisions (David, 2026-12-20)
+
+| Sujet                  | Décision                                                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B. Source d'une annale | Une fiche **sujet d'examen** structurée (examen, année, mois, centre, jour) qui regroupe ses exercices numérotés ; le texte de source s'en déduit. Texte libre gardé pour les sources sans sujet. |
+| D. Volume              | **2025 d'abord** (76 exercices) pour roder, puis le reste par gros lots.                                                                                                                          |
+| E. Correction          | Import **sans correction**, en brouillon visible du prof seulement ; corrections rédigées par nous au fil de l'eau, avec une liste « annales sans correction ».                                   |
+| F. Texte               | Mots et formules repris (texte officiel du sujet), vérifiés contre le PDF officiel ; mise en forme recréée dans notre format ; **figures refaites** avec nos outils.                              |
+| A. Classement          | **À étudier ensemble en détail** (pas de reclassement décidé).                                                                                                                                    |
+| C. Catégorie           | **À réfléchir en profondeur** pour qu'elle soit cohérente et vraiment utile.                                                                                                                      |
+
+## Mesures (prod, lecture seule, 2026-12-20)
+
+- 487 exercices. Catégories : automatisme 304, application 168, synthèse 10, recherche 5. Le code en
+  propose 9 (`EXERCISE_CATEGORIES`, `src/lib/exercises/types.ts`) ; 5 ne servent jamais (adaptation,
+  tâche complexe, situation-problème, challenge, mission).
+- Rien ne dépend de la catégorie, sauf l'affichage (page élève, PDF, bibliothèque) et un filtre.
+- Catégorie d'exercice et catégorie de la fiche qui l'utilise : « Entraînement technique » ← automatisme
+  240, application 28, recherche 4 ; « Applications » ← application 125 ; « Automatismes » ←
+  automatisme 71 ; « Révisions » ← application 24, automatisme 16. **« Automatisme » a donc deux sens**
+  pour un exercice : exercice technique d'entraînement, ou automatisme au sens des fiches d'automatismes.
+- `topic` (texte libre) encore rempli sur les 487 exercices ; 124 exercices sans notion de l'arbre
+  (88 automatismes, 36 applications) ; « BAC » et « Concours général » employés comme `topic`.
+- Tags d'exercices surtout de contenu (« polynômes du second degré » 34, « dérivée » 21, « intégration »
+  13), contre l'ADR 0019 (tag = mot transversal).
+- Source : 11 exercices sur 487 ; types de source : Bac, Concours, Épreuve anticipée.
+- **Ni la bibliothèque** (`/dashboard/teacher/contenu/exercices`) **ni le sélecteur d'exercices d'une
+  fiche** (`ExerciseSelector.svelte`) ne filtrent par notion ni par source : l'arbre est saisi mais ne
+  sert pas à retrouver un exercice.
+
+## Phase 0 — tour 1 (réponses de David, 2026-12-20)
+
+| Question                      | Réponse                                                                                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1. À quoi sert le classement | **Retrouver vite un exercice en composant une fiche** d'abord ; bilans en bonus ; presque rien pour l'élève.                                                                                                                 |
+| Q2. La catégorie répond à     | **Le genre de tâche** (pas le moment dans le chapitre, pas de suppression).                                                                                                                                                  |
+| Q3. Liste des catégories      | **Technique** (l'actuel « automatisme », renommé) · **Application** · **Synthèse** · **Recherche** ; les 5 valeurs jamais employées disparaissent. David veut aussi **pouvoir filtrer les QCM** : comment le noter → tour 2. |
+| Q4. Tags                      | **Hors de ce chantier** : rouvrir un chantier dédié aux tags, à revoir complètement (doublons avec le classement). Inscrit dans `futurs-chantiers.md`.                                                                       |
+| Q5. Difficulté d'un exercice  | **Non** : la difficulté est subjective.                                                                                                                                                                                      |
+
+## Phase 0 — tour 2
+
+Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice, rangement d'une annale dans l'arbre.
+
+- **Q6 (David, 2026-12-20)** : le besoin est de repérer les exercices officiels du bac **en forme de QCM**
+  (transversaux, entraînement particulier), pas « contient un bloc `choix` ». Décision : un champ
+  **format** posé exprès — **Classique** (défaut) · **QCM** · **Vrai ou faux** ; filtre « Format ».
+  À l'import : QCM si tag `QCM` de l'index (42 annales) ou énoncé « questionnaire à choix multiples » ;
+  Vrai ou faux si « indiquer si elle est vraie ou fausse » (~46 énoncés) ; David vérifie à la relecture.
+  Terme ajouté à `CONTEXT.md`.
+- **Méthode (David)** : les questions suivantes **une par une**, en expliquant les tenants et aboutissants.
+- **Q7 — filtres (David, 2026-12-20 : propositions validées)**. Bibliothèque **et** sélecteur de fiche,
+  **mêmes filtres**, **gardés dans l'adresse** :
+  1. **Notion** (arbre ; un nœud inclut tout ce qui est rangé dessous ; tous les nœuds d'un exercice
+     comptent ; choix par recherche, plusieurs nœuds = ET — voir « Filtre Notion » plus bas) ;
+  2. **Thèmes** (ajouté depuis : OU dans un groupe, ET entre groupes) ;
+  3. **Niveau** (calculé, Q8) ; 4. **Catégorie** (nouvelle liste) ; 5. **Format** ;
+  4. **Source** : type (Bac, Brevet, Concours, Épreuve anticipée, « Sans source »), puis année et centre
+     pour un sujet d'examen ;
+  5. **Correction** : avec / sans / toutes (suivi des annales à corriger) ;
+  6. **Recherche par mots étendue à l'énoncé** (aujourd'hui `search_text` = titre + source seulement) ;
+  7. **Pas encore donné à [classe]** (fiche affectée à la classe, ou exercice affecté seul) — **dans ce
+     chantier, en deuxième PR** après les autres filtres ;
+  8. **Tags** : inchangés en attendant leur chantier.
+- **Q8 — niveau d'un exercice (David, 2026-12-20 : option (d) réaliste validée ; « je ne peux pas tout faire à la main »)** :
+  1. Le niveau est **calculé** depuis les notions de l'exercice : **« possible à partir de »** = le premier
+     niveau de la filière (générale : 2nde → 1re spé → Terminale spé) où toutes ses notions ont été vues,
+     d'après les points du programme qui pointent chaque nœud (un nœud large hérite du niveau le plus bas
+     de ce qu'il contient). Plus de niveau coché à la main.
+  2. **Exception manuelle rare** « possible aussi en… » pour les approfondissements voulus (~5 sur 360).
+  3. **Travail fait une fois** : corriger les points du programme mal placés dans l'arbre (point de 1re
+     accroché à la notion parente, sous-notion ne portant que le point de Terminale), d'après une liste
+     de contrôle. Cas à trancher avec David : « suite auxiliaire » en 1re (sujet 0 de l'EAM).
+  4. **Filtre** : les exercices dont le niveau calculé est exactement le niveau choisi en tête ; case
+     « seulement ce qui est nouveau à ce niveau » (effet d'escalier).
+  5. Une annale garde son niveau d'épreuve dans la **source** (filtre Source « Bac ») : rien à saisir.
+  6. `exercises.grades` disparaît au profit du calcul : **migration destructive**, s'arrêter et expliquer
+     le moment venu ; tous les exercices doivent être rangés avant (les 124 sans notion n'auraient plus
+     de niveau).
+  - Mesure à l'appui (prod) : sur 360 exercices de voie générale rangés, la règle donne le niveau coché
+    pour **322 (89 %)** ; 19 « plus tôt » (notions de 2nde revues en 1re : pas une perte, « à partir
+    de ») ; 19 « plus tard » : ~13 points du programme mal placés, ~5 approfondissements voulus, aucun
+    exercice mal rangé. Une erreur de rangement (oubli, nœud trop large) produit du **bruit**, pas du
+    silence ; seule une notion ajoutée à tort cache un exercice.
+  - Écarté : (a) à la main (silence, figé aux réformes, trop de gestes) ; (b) points du programme par
+    exercice (0 sur 487 aujourd'hui, effort énorme, double classement) ; (c) tous les niveaux des
+    notions (« Probabilités conditionnelles » → 7 niveaux) ; (e) main + garde-fou (encore un geste par
+    exercice).
+  - **ADR à écrire en fin de phase 0** (classement des exercices : catégorie, format, sujet d'examen,
+    niveau calculé).
+- **Q9 — notions d'un exercice (David, 2026-12-20)** : **principales + secondaires, « lecture 2 »** :
+  - **principales = des notions** (jamais une branche, ni une sous-notion), **choisies** comme le cœur de
+    l'exercice (titres des parties, objet étudié) ; **plusieurs** possibles ;
+  - **secondaires = des sous-notions**, une par contenu précis qu'une question mobilise, quel que soit le
+    nombre de questions ; **exception** : une notion sans sous-notion (15 sur 135, au lycée « Valeur
+    moyenne ») peut être secondaire ;
+  - rangement sur le nœud le plus précis ; un simple outil de calcul en passant ne compte pas ;
+  - filtre Notion : case **« principales seulement »** ; sur une sous-notion elle veut dire « sous-notion
+    présente **et** sa notion parente principale » ; tri : principales en tête ;
+  - **amende l'ADR 0019** (« une principale au plus ») : retirer l'index unique
+    `exercise_classifications_one_primary` (additif), adapter `ExerciseNotionsEditor` ; reprise des
+    exercices rangés : 319 des 363 principales sont des sous-notions → leur notion parente devient
+    principale, la sous-notion passe secondaire (migration de données, rien de perdu) ;
+  - exemple de référence : Bac 2025 Métropole J1 ex. 2 → principales Logarithmes · Convexité · Calcul
+    d'intégrales · Limites de fonctions ; secondaires point d'inflexion · inégalités de convexité ·
+    intégration par parties · aire entre deux courbes · nombre dérivé · tangente · se ramener au second degré.
+  - Écarté : une seule principale (choix arbitraire entre deux cœurs) ; principale = notions parentes
+    déduites (« lecture 1 » : ne dit plus rien du rôle, redit l'arbre) ; principale = branche (« Fonctions »
+    = la moitié des exercices ; contraire aux ADR 0019/0020) ; règle « une partie ou ≥ 2 questions ».
+- **Doublons de l'arbre expliqués** (2026-12-20) : un doublon = un même contenu rangeable à deux endroits
+  (pas un même mot). Trouvés au lycée : second degré (Fonctions › Second degré › racines / signe / parabole
+  contre Algèbre › Équations : second degré › discriminant, Inéquations : second degré, Géométrie repérée ›
+  parabole) ; produit cartésien (Ensembles) contre principe multiplicatif, k-uplets (Dénombrement) ;
+  échantillons (Statistiques › Échantillonnage contre Probabilités › Sommes et concentration). Voisins : « degré 3
+  et factorisation » (1re spé) rangé sous Nombres complexes ; primitives sous « y′ = f ».
+- **Remarque de David (2026-12-20), qui rouvre Q9** : le vocabulaire est ambigu (« notions de l'exercice »
+  contre notions de l'arbre). Les notions d'un exercice **ne doivent pas calquer l'arbre** : l'arbre est un
+  **catalogue détaillé**, les notions d'un exercice en **saisissent l'esprit** (ce qui évite aussi les
+  doublons). **Nom tranché (David, 2026-12-20) : « thème »**, valeur d'une liste fermée, plusieurs par
+  exercice ; l'arbre garde le contenu détaillé (niveau calculé, recherche fine, points du programme). Les mots
+  « principale / secondaire » tombent. À rouvrir explicitement dans l'ADR : ADR 0020 point 1 (taxonomie
+  « unique »), ADR 0019 (qui remplaçait `topic`). **Liste (David, 2026-12-20) : option (a)**, une liste neuve tirée de l'index du bac (19 mots de contenu)
+  et des bons « topic » actuels, au grain d'un titre de chapitre (ni « Fonctions », ni « discriminant »), sans
+  niveau (« Suites » sert en 1re et en Tle), ~40 thèmes pour le lycée, collège plus tard. Écartés : le niveau
+  notion de l'arbre (copie l'arbre et ses doublons) ; les chapitres par niveau (doublés, liés au programme).
+  Brouillon à relire branche par branche : Analyse (Second degré, Fonctions affines, Dérivation, Exponentielle,
+  Logarithme, Fonctions trigonométriques, Suites, Récurrence, Limites de suites, Limites de fonctions, Continuité
+  et TVI, Convexité, Primitives, Calcul intégral, Équations différentielles) · Calcul et algèbre (Calcul
+  littéral, Équations et inéquations, Pourcentages et évolutions) · Géométrie (Vecteurs, Géométrie repérée,
+  Produit scalaire, Trigonométrie, Géométrie dans l'espace) · Probabilités et statistiques (Statistiques,
+  Probabilités, Probabilités conditionnelles, Variables aléatoires, Loi binomiale, Loi géométrique, Dénombrement,
+  Concentration et loi des grands nombres) · Expertes (Nombres complexes, Arithmétique, Graphes et matrices).
+  **Python et Tableur (David, 2026-12-20) : des tags** (`python`, `tableur`), posés à l'import d'après l'index ;
+  le chantier des tags les reprendra. Règle : le thème dit de quoi parle l'exercice, le tag ce qu'il fait faire
+  en plus. Écartés : thème « Algorithmique et programmation » (Python n'y tient souvent que 1–2 questions sur
+  10–17) ; case « contient du Python » (le tag fait ce travail).
+  **Lien thèmes ↔ arbre (David, 2026-12-20) : table de correspondance qui sert seulement à PROPOSER.**
+  Chaque thème renvoie aux nœuds qui en relèvent (« Second degré » → ses trois endroits de l'arbre : les
+  doublons s'y résorbent). Les nœuds d'un exercice proposent ses thèmes (les plus fréquents précochés), David
+  valide sur la page de relecture ; pour les annales, les mots de l'index donnent aussi les thèmes. Le filtre
+  par thème ne lit que les thèmes CHOISIS. Contrôle possible : thème sans aucun nœud correspondant. Écartés :
+  aucun lien (double saisie, pas de contrôle) ; thèmes calculés (= « lecture 1 », catalogue au lieu de l'esprit).
+  **Sort de `topic` (David, 2026-12-20) : convertir puis supprimer.** Une table « topic → thème » donne le
+  thème des 294 exercices au topic net (dont 97 sans nœud, pour qui c'est la seule information) ; les 193 au
+  topic trop large (Calcul, Fonctions, Géométrie, Algèbre, Automatismes, Optimisation, BAC…) reçoivent des
+  thèmes proposés par leurs nœuds ; 27 restent à faire à la main. La colonne est supprimée en dernier, dans
+  une PR à part, après le `deploy:prod` du code qui ne la lit plus (destructif : arrêt, explication, grep).
+  Écartés : l'ignorer (97 exercices sans proposition) ; la garder (deux champs pour une même chose).
+- **Groupe Analyse validé (David, 2026-12-21), 18 thèmes** : Généralités sur les fonctions · Fonctions de
+  référence · Fonctions affines · Second degré · Dérivation · Optimisation · Exponentielle · Logarithme ·
+  Fonctions trigonométriques · Suites · Récurrence · Limites de suites · Limites de fonctions · Continuité et
+  TVI · Convexité · Primitives · Calcul intégral · Équations différentielles. « Limites de suites » reste à part
+  (exercices centrés sur la convergence) ; « Récurrence » est un thème, pas un tag. Optimisation n'a pas de
+  nœud propre : la correspondance renverra aux extremums.
+- **Groupe Calcul et algèbre validé (David, 2026-12-21), 7 thèmes** : Calcul numérique · Calcul littéral ·
+  Équations et inéquations · Nombres réels et intervalles · Pourcentages et évolutions · Logique et
+  raisonnement · Arithmétique (sert aussi en Tle expertes). Une équation du second degré prend le thème Second
+  degré, jamais Équations et inéquations. Ensembles et produit cartésien → Dénombrement ; aires et périmètres →
+  Géométrie. Constat : le topic « Calcul » désignait surtout de la technique (dérivation 19, second degré 17).
+- **Géométrie : brouillon refusé par David (2026-12-21)**. Son idée : choisir d'abord Plan / Espace, puis des
+  thèmes valables dans les deux (configurations, transformations, mesure) ; les vecteurs sont le cœur de la
+  géométrie du lycée, donc pas un thème ; distinguer avec / sans coordonnées ; questions : produit scalaire à
+  part ? représentations paramétriques et équations cartésiennes ? Grille proposée en réponse (en attente).
+  David refuse un nombre imposé de thèmes par question de la grille (ex. Bac 2025 Asie sept. ex. 2 : droite
+  d'Euler d'un triangle, étudiée dans un cube avec repère → plan ET espace) ; il demande pourquoi un filtre en ET.
+- **Grille de géométrie validée (David, 2026-12-21), sans nombre imposé** : trois groupes de filtre, _Où_
+  (Géométrie plane · Géométrie dans l'espace), _Avec quoi_ (Avec coordonnées · Sans coordonnées), _Pour faire
+  quoi_ (Configurations · Transformations · Mesures). On coche tous les thèmes qui disent l'esprit. Vecteurs :
+  pas un thème (langage de toute la géométrie). « Géométrie repérée » disparaît comme thème.
+- **Filtre par thèmes (David, 2026-12-21) : OU à l'intérieur d'un groupe, ET entre les groupes** (règle des
+  sites marchands). Les groupes ont donc un rôle de filtre, pas seulement d'affichage. Écartés : toujours ET
+  (« exponentielle ou logarithme » impossible) ; toujours OU (la grille ne trie plus). Limite acceptée :
+  « Suites ET Récurrence » se cherche par le filtre Notion.
+- **Trois points de géométrie validés (David, 2026-12-21)** : Produit scalaire, pas un thème (outil → Mesures /
+  Configurations) ; représentations paramétriques et équations cartésiennes, pas un thème (= Avec coordonnées) ;
+  Cercle trigonométrique, un thème rangé en Analyse (19 thèmes en Analyse).
+- **Groupe Probabilités et statistiques, en cours (2026-12-21)**. Données : 123 annales sur 429 ont un mot
+  de probabilités (Probabilités conditionnelles 92, Loi binomiale 90, Variables aléatoires 43, Bienaymé-Tchebychev
+  25, Dénombrement 23 ; « Probabilités conditionnelles + Loi binomiale » 44) ; aucune annale de statistiques, loi
+  géométrique ou uniforme. Prod (`topic`) : Variables aléatoires 29 et Probabilités 23 (1re spé, ces dernières
+  rangées en fait en probabilités conditionnelles) ; Loi binomiale 23 et Loi géométrique 16 (Tle complémentaires,
+  sans nœud). Nœuds Dénombrement, Loi binomiale, Sommes et concentration, Autres lois : 0 exercice.
+  **Décidé par David** : **un thème par loi** (refus d'un thème « Lois de temps d'attente » regroupant géométrique
+  et exponentielle) ; **ajouter Statistiques à deux variables**.
+  Liste proposée : Statistiques · Statistiques à deux variables · Probabilités simples · Probabilités
+  conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle · Loi de Poisson ·
+  Dénombrement · Concentration et loi des grands nombres · Échantillonnage. Non encore validés : « Probabilités
+  simples » (au lieu de « Probabilités », trop large), « Échantillonnage » (doublon de l'arbre, 2nde et Tle
+  complémentaires), loi uniforme continue (thème à part ou non).
+- **Groupe Probabilités et statistiques validé (David, 2026-12-21), 13 thèmes** : Statistiques ·
+  Statistiques à deux variables · Probabilités simples (dont loi uniforme discrète = équiprobabilité) ·
+  Probabilités conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle ·
+  Loi de Poisson · Loi uniforme continue · Dénombrement · Concentration et loi des grands nombres ·
+  Échantillonnage.
+- **Groupe Expertes, en discussion (David, 2026-12-21) : pas de groupe « Expertes »** (nom d'un niveau). Nombres complexes
+  (un seul thème ; en géométrie, + thèmes de la grille) et Matrices → Calcul et algèbre ; Chaînes de Markov
+  (thème à part) → Probabilités et statistiques ; **Graphes dans un groupe à part**. Données : 0 annale (les
+  expertes ne sont pas à l'écrit), 1 exercice en prod ; décision appuyée sur le programme de Tle expertes.
+- **Groupes à part validés (David, 2026-12-21)** : _Nombres complexes_ (Forme algébrique · Module, argument et
+  forme exponentielle · Équations polynomiales · Complexes et géométrie) ; _Matrices_ (Calcul matriciel ·
+  Systèmes linéaires · Suites et matrices) ; _Graphes_ (Vocabulaire et connexité · Matrice d'adjacence et
+  chemins · Chaînes de Markov, retirées de Probabilités) ; _Arithmétique_ (Divisibilité et division
+  euclidienne · Nombres premiers · Congruences · PGCD, Bézout et Gauss), retirée de Calcul et algèbre. Motif :
+  grain d'un titre de chapitre (un seul « Nombres complexes » serait aussi large que « Fonctions »). Matrice
+  d'une transformation : Transformations (grille) + Calcul matriciel. Total : 10 groupes, ~61 thèmes.
+  **Remarque de David** : certains noms ne se comprennent pas seuls (« Forme algébrique » n'évoque pas les
+  complexes) → noms à revoir.
+- **Noms des thèmes (David, 2026-12-21) : règle « un nom de thème se comprend sans son groupe »** (il paraît seul
+  sur la carte d'un exercice, en relecture, dans une fiche). Renommages validés : Complexes : forme algébrique ·
+  Complexes : module, argument, forme exponentielle · Complexes : équations polynomiales · Graphes : vocabulaire
+  et connexité · Systèmes linéaires et matrices (les systèmes 2×2 de 2nde/1re vont en Équations et inéquations)
+  · Géométrie : configurations · Géométrie : transformations · Géométrie : mesures · Géométrie avec coordonnées ·
+  Géométrie sans coordonnées.
+- **Catégories définies (David, 2026-12-21)** : Technique = savoir-faire isolé, sans contexte ; Application = une
+  notion en situation guidée, un seul domaine ; Synthèse = plusieurs chapitres, guidé ; Recherche = chemin à
+  trouver. Une annale d'un seul domaine (probabilités conditionnelles + loi binomiale) est une Application, pas
+  une Synthèse. Définitions reportées dans `CONTEXT.md`.
+- **Filtre Notion (David, 2026-12-21)** : choix par un champ de recherche par mot qui propose les nœuds avec leur
+  chemin (arbre dépliable en plus) ; plusieurs nœuds = **ET** (le OU est offert par les thèmes). Un nœud inclut
+  tout ce qui est rangé dessous (Q7). La case « principales seulement » de Q9 tombe avec les mots principale /
+  secondaire.
+- **Doublons : revue complète (2026-12-21, prod lecture seule, 638 nœuds ; e = exercices, q = modèles de
+  questions, niveaux des points du programme)**. **Décision de David : on ne modifie PAS l'arbre** ; la table
+  de correspondance absorbe les doublons pour les thèmes ; la revue reste un constat, inscrite dans
+  `futurs-chantiers.md` (gêne seulement le filtre Notion). Nœuds sans point du programme (ex. Géométrie
+  repérée › parabole) → liste de contrôle du niveau calculé (Q8). Constat :
+  - _Vrais doublons lycée → fusionner_ (on déplace points, exercices, modèles, séries, fiches, puis on archive
+    le nœud vide, rien n'est supprimé) :
+    1. Second degré, tout sous Fonctions › Second degré : racines (e8 q7) ← Algèbre › Équations : second degré
+       (discriminant e6 q16, se ramener au second degré e1, équations incomplètes vide, notion e2) ; signe (e4
+       q10) ← Algèbre › Inéquations : second degré (e5 q5) ; parabole (e5 q20) ← Géométrie repérée › parabole
+       (q2, sans point) ; y loger « degré 3 et factorisation » (point de 1re spé, approfondissement du second
+       degré, aujourd'hui sous Nombres complexes ; le point T_EXP reste).
+    2. Fonction carré › x² = k, x² < k (e2 q8) ← Algèbre › Équations : produit et quotient › x² = a (e3 q8).
+    3. Produit cartésien : le point 2nde (notation) reste sous Ensembles ; les points T_SPE/T_COMP passent sur
+       Dénombrement › k-uplets.
+    4. Division euclidienne : Entiers : division (q14, 6e) → Arithmétique › Divisibilité (q1, T_EXP).
+    5. Logique › Implication › contraposée (vide) → archivée, Raisonnements › par contraposée garde tout.
+    6. Repérage dans l'espace (1_TECHNO, vide) → Espace › coordonnées.
+    7. Vecteurs › translation et vecteur (vide, sans point) → archivé au profit de Translations.
+  - _Faux doublons (même mot, autre contenu) → renommer seulement_ : Statistiques › Échantillonnage ›
+    fluctuation (expérimentale, simulation) / Loi binomiale › intervalle de fluctuation (calculé) ; Sommes et
+    concentration › échantillons → « échantillon de variables aléatoires » ; tableaux croisés : Statistiques
+    (fréquences) / Probabilités conditionnelles → « probabilités lues dans un tableau croisé » ; Expériences
+    aléatoires › fréquences → « fréquence observée » ; loi uniforme discrète (loi d'une variable, T_COMP) ≠
+    équiprobabilité.
+  - _Parallèles voulus, on ne touche pas_ : limites de suites / de fonctions ; plan / espace (produit
+    scalaire, projeté orthogonal) ; espérance et variance par loi ; écart-type d'une série / d'une variable.
+  - _Voisins qui restent_ : primitives sous Équations différentielles › y′ = f (la table relie le thème
+    Primitives) ; épreuves indépendantes successives / schéma de Bernoulli ; récurrence sous Suites.
+  - _Primaire et collège, hors chantier_ (`futurs-chantiers.md`) : double et moitié (addition / multiplication),
+    Vitesse / Unités composées (vide).
+- **Liste des thèmes : celle de la table** `docs/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
+  **59 thèmes en 10 groupes** : Analyse 19 · Calcul et algèbre 6 · Arithmétique 4 · Nombres complexes 4 ·
+  Matrices 3 · Graphes 3 · Probabilités et statistiques 13 · géométrie _Où_ 2, _Avec quoi_ 2, _Pour faire
+  quoi_ 3.
+
+## Relecture d'ensemble de la phase 0 (2026-12-21)
+
+- **Rangement d'un exercice dans l'arbre (David, 2026-12-21)** : un exercice garde **plusieurs nœuds, sans
+  rôle**, sur le nœud le plus précis. La case « principale » (`exercise_classifications.is_primary` et l'index
+  `exercise_classifications_one_primary`) **disparaît** : le cœur de l'exercice passe par les thèmes. La
+  migration de données prévue en Q9 (sous-notion principale → notion parente) est **abandonnée**. Retrait de la
+  colonne dans la PR destructive finale (avec `topic` et `exercises.grades`), après le `deploy:prod` du code qui
+  ne la lit plus : arrêt, explication, grep.
+- **Points du programme d'un exercice : on les GARDE (David, 2026-12-21)**. `exercise_curriculum_points` (0 ligne
+  en prod, personne n'en a encore posé) alimente le **suivi du programme** : une séance du cahier de textes qui
+  cite un exercice ou une fiche compte ses points comme vus (`curriculum-coverage.ts`). Choix des points sur la
+  page d'édition parmi ceux des nœuds de l'exercice ou de leur notion (règle en base). L'option (b) de Q8 n'a été
+  écartée que pour **calculer le niveau**, pas pour le suivi. Exercice et modèle fonctionnent donc pareil (arbre
+  - points propres), un exercice pouvant avoir plusieurs nœuds.
+  * ⚠️ Lien caché : la page d'édition propose les points **par niveau coché** (`exercises.grades`) → à remplacer
+    quand `grades` disparaît (Q8.6).
+  * Travail à prévoir : points du programme des 445 annales et des exercices existants (proposés d'après nœuds
+    et énoncé, validés par David en relecture) — avec le point 3 ci-dessous.
+- Topics « BAC » et « Concours général » → donnent aussi une **source**, pas seulement des thèmes.
+- Collège : 1 seul exercice en prod (3e, topic « Calcul ») → thème Calcul numérique, rien de perdu.
+- **Niveau calculé, révisé (David, 2026-12-21) — amende Q8.1** : le niveau d'un exercice se lit sur **ses
+  points du programme** (premier niveau de la filière où tous ses points ont été vus) ; **repli sur ses nœuds**
+  (règle de Q8) seulement tant qu'il n'a pas de points. Motifs : un nœud porte souvent des points de plusieurs
+  niveaux (« Second degré » : 2nde et 1re spé) ; 48 nœuds sur 638 n'ont aucun point (relevé prod 2026-12-21 :
+  la plupart sont au programme avec le point sur la notion parente, ex. Limites de suites › limites usuelles ;
+  une poignée hors programme, ex. Autres lois › loi de Poisson). Un exercice rangé sur un nœud sans point et sans
+  point du programme correspondant = **hors programme ou pas encore relié** → signalé ; niveau donné à la main
+  par l'exception « possible aussi en… » (Q8.2). La mesure des 89 % de Q8 valait pour la règle par les nœuds.
+  - Conséquence à confirmer avec David : la correction des ~13 points mal placés (Q8.3) ne sert plus au niveau
+    des exercices qui ont des points ; elle sert encore au repli par les nœuds et aux points proposés à la
+    saisie (points du nœud ou de sa notion).
+- **Point 3 — rattachement des annales (David, 2026-12-21)** : **Claude fait tout le travail** (thèmes, nœuds,
+  points du programme, catégorie, format, tags, source) **méticuleusement, en prenant le temps** ; David ne valide
+  rien à la main pour l'instant (**validation automatique**). Il voit seulement **les deux premières annales**
+  (2025 Amérique du Nord J1 ex. 1 et 2, montrées le 2026-12-21), ensuite Claude continue seul.
+- **Q8.3 retirée du chantier (David, 2026-12-21)** : Claude pose aussi les **points du programme des 487
+  exercices existants** (même méthode, validation automatique) ; le niveau se lit donc partout sur les points, le
+  repli par les nœuds ne sert presque plus, et la correction des ~13 points mal placés devient un constat. ✅ Ajouté le 2026-12-21 à `docs/wip/futurs-chantiers.md` (§ Doublons de l'arbre) par un commit sur `main` : le 2026-12-21 le
+  dépôt principal portait un fichier indexé d'une autre session (`series-5e-calcul-litteral-progress.md`),
+  `git pull --rebase` refusé, rien touché.
+- **Méthode de rattachement validée (David, 2026-12-21)** sur les deux exemples : un point du programme par
+  savoir-faire vraiment travaillé ; le nœud le plus précis où vit ce point ; un thème quand une partie ou plusieurs
+  questions en relèvent (un outil utilisé une fois n'en donne pas) ; catégorie selon `CONTEXT.md`.
+- **Correction (David, 2026-12-21) — amende la décision E** : Claude **rédige la correction de chaque annale** à
+  l'import (rédigée par nous, jamais reprise d'un corrigé existant ; calculs vérifiés). La liste « annales sans
+  correction » et le filtre Correction restent utiles pour les autres exercices.
+- Titre : 461 exercices sur 487 ont un titre (prod, ex. « La surréservation », « Les crêpes au plafond ») ; un
+  seul recopie la source (« EAM Sujet 0 (2025) Ex 2 »). Aucun champ résumé. **Décision (David, 2026-12-21)** :
+  chaque annale reçoit un **titre qui évoque son sujet, jamais sa source** (ex. « Connexions stables à un
+  réseau ») ; **pas de résumé** : titre + thèmes suffisent.
+
+## ADR et comportements attendus (validés par David le 2026-12-21)
+
+ADR écrit : `docs/adr/0058-classement-des-exercices.md` (acceptée, stockage, lecture du filtre Niveau, cas limites et découpage compris).
+
+### Comportements attendus
+
+- **Thèmes (édition d'un exercice)** — _nominal_ : les nœuds de l'exercice proposent leurs thèmes
+  d'après la table, les plus fréquents précochés ; on coche ou décoche, plusieurs possibles. _Limite_ : un
+  exercice sans nœud n'a aucune proposition, la liste entière reste choisissable ; un thème coché sans
+  aucun nœud correspondant est signalé (pas refusé). _Erreur_ : un thème archivé ou inconnu est refusé
+  (400).
+- **Catégorie et format** — _nominal_ : Technique · Application · Synthèse · Recherche ; Classique (défaut)
+  · QCM · Vrai ou faux. _Limite_ : les 304 « automatisme » deviennent « Technique » sans geste. _Erreur_ :
+  toute autre valeur est refusée (Zod et contrainte en base).
+- **Sujet d'examen** — _nominal_ : choisir ou créer un sujet (examen, année, mois, centre, jour) et donner
+  le numéro de l'exercice ; la source affichée se déduit (« Bac 2025 Métropole J1 · exercice 2 »).
+  _Limite_ : sans sujet, le texte libre reste ; le jour est facultatif (sujets en un seul jour). _Erreur_ :
+  deux exercices avec le même numéro dans un même sujet sont refusés ; un sujet en double (mêmes cinq
+  champs) aussi.
+- **Niveau calculé** — _nominal_ : le premier niveau de la filière où tous ses points ont été vus
+  (points de 2nde et de 1re spé → 1re spé). _Limite_ : sans point, règle par les nœuds ; sans point ni
+  nœud pointé → « hors programme ou pas encore relié », signalé ; exception « possible aussi en… »
+  ajoutée à la main. _Erreur_ : aucune (le calcul ne refuse rien, il signale).
+- **Filtres** — _nominal_ : chaque filtre restreint la liste, ils se combinent en ET, l'adresse les garde
+  (recharger ou partager l'adresse redonne la même liste). _Limite_ : aucun résultat → message et bouton
+  « retirer les filtres » ; Thèmes : OU dans un groupe, ET entre groupes ; Notion : un nœud inclut sa
+  descendance, plusieurs nœuds = ET. _Erreur_ : paramètre d'adresse invalide (valeur inconnue, UUID
+  faux) → ignoré, la page s'affiche sans ce filtre.
+- **Pas encore donné à [classe]** — _nominal_ : cache les exercices d'une fiche affectée à la classe ou
+  affectés seuls. _Limite_ : une classe sans affectation → tout s'affiche. _Erreur_ : une classe qui
+  n'est pas au prof → refus (aucune affectation d'une autre classe lue).
+
+### Découpage en PR (proposé)
+
+1. **Catégorie et format** : renommage `automatisme` → `technique` (migration de données), 4 valeurs,
+   champ format, éditeur, affichage (page élève, PDF, bibliothèque). Petit, sans RLS neuve.
+   1 bis. **Renommage des lignes `automatisme` → `technique`** (migration de données) et contrainte réduite aux
+   quatre catégories, **après le `deploy:prod` de la PR 1** (sinon le code de prod, qui écrit encore
+   `automatisme`, serait refusé). Retirer alors `LEGACY_TECHNIQUE_CATEGORY` et `categoryDbValues` ; la
+   restauration d'une sauvegarde admin (`exercise-backup.ts`) devra convertir `automatisme` → `technique` ;
+   les tests d'intégration qui insèrent encore `automatisme` exprès (`exercices-categorie-format.test.ts`)
+   changent de sens.
+2. **Thèmes** : tables (liste, groupes, liens, correspondance) remplies par migration depuis
+   `annales-bac-table-themes.md`, RLS, éditeur avec propositions. Revue : `code-reviewer` + `security-auditor`.
+3. **Sujet d'examen** : table, liens, éditeur de la source, texte déduit. Revue : idem.
+4. **Niveau calculé** : vue, exception « possible aussi en… », points du programme proposés d'après les
+   nœuds (plus d'après `grades`), signalement des exercices hors programme.
+5. **Filtres** de la bibliothèque et du sélecteur de fiche (adresse, recherche dans l'énoncé).
+6. **Filtre « Pas encore donné à [classe] »**. Revue : `security-auditor` (affectations).
+7. **Données des exercices existants** : conversion `topic` → thèmes et sources, points du programme
+   des 487 exercices (Claude, validation automatique), par migrations de données.
+8. **Import 2025** (76 annales, script gardé, `--publier` lancé par David) : David voit les deux
+   premières, puis lots suivants (2021–2024, 2026) dans d'autres PR.
+9. **PR destructive finale**, après le `deploy:prod` du code qui ne lit plus `topic`, `grades`,
+   `is_primary` : arrêt, explication, grep.
+
+### Revue `code-reviewer` de la PR 1 (commit `cc051af708`, 2026-12-21) : aucun bloquant
+
+À corriger avant d'ouvrir la PR :
+
+1. Export/import **Markdown** perd le `format` (`src/lib/exercises/markdown-frontmatter.ts` ~100 et ~176,
+   schéma de frontmatter de `validation.ts`) : l'ajouter.
+2. Page publique `/exercice/[slug]/+page.server.ts:38` (`dbRowToExercise`) : catégorie brute castée, pas de
+   `format` → passer par `asExerciseCategory` / `asExerciseFormat` (ou `toExercise`). Idem
+   `instance-generator.ts:360`.
+3. Sauvegarde/restauration (`exercise-backup.ts` 267, 421, 908, 945) : catégorie brute → `asExerciseCategory`
+   à la restauration (sinon une vieille sauvegarde est refusée après la PR 1 bis).
+
+Mineurs : `asExerciseCategory` dans `exerciseToExport(V2)` ; `?category=automatisme` dans l'adresse de la
+bibliothèque est ignoré sans le convertir ; SQL de sauvegarde `ex.format ?? 'classic'` vs `asExerciseFormat`
+(unifier) ; PR 1 bis : inverser le test d'intégration ligne 111 et les attentes `['technique','automatisme']`
+de `src/lib/server/__tests__/exercises.test.ts`.
+
+Revue `security-auditor` (2026-12-21) : **aucun bloquant**, `db:migrate` permis côté sécurité (migration additive
+vérifiée contre la prod en lecture seule, policies inchangées, `save_exercise_with_version` en `security invoker`).
+À corriger : (a) `src/lib/server/validation/backup.ts:75` borner la catégorie restaurée
+(`z.enum([...EXERCISE_CATEGORY_VALUES, 'automatisme']).transform(...)`, rejoint le point 3 ci-dessus) ; (b) ajouter au
+test d'intégration le cas « format changé par `save_exercise_with_version` » (auteur OK, élève refusé).
+
+### Revues traitées (2026-12-21, commit `a71368ace2`)
+
+- Point 1 : le Markdown porte le `format` ; un export Markdown 2.0 ne se relisait **pas du tout** (frontmatter limité à `1.0`) : corrigé, test d'aller-retour.
+- Point 2 : page publique par `asExerciseCategory` / `asExerciseFormat` (test rouge sans le correctif). `instance-generator.ts` reçoit l'exercice déjà converti : rien à changer. `get_exercise_by_share_token` ne rend pas `format` (exercice par jeton lu `classic`) : sans effet tant que la page publique n'affiche pas le format ; à reprendre si un jour elle l'affiche.
+- Point 3 et sécurité (a) : restauration `automatisme` → `technique`, catégorie bornée 1–50 **sans** `z.enum` : la souplesse voulue par un test existant (vieille sauvegarde restaurable, contrainte de la base ligne par ligne) est gardée. SQL de sauvegarde : `asExerciseFormat`.
+- Mineurs : `?category=automatisme` → filtre Technique. `exerciseToExport(V2)` laissé tel quel (un export `automatisme` se réimporte en `technique`).
+- Sécurité (b) : trois cas `save_exercise_with_version` (auteur, format inconnu 23514, élève) au test d'intégration.
+- Rendu vu (`pnpm voir`, ordi, prof) : éditeur d'un exercice `automatisme` → « Technique », menu à 4 catégories, format « Classique » ; bibliothèque `?category=automatisme` → filtre Technique, 278 exercices, badge QCM ; 0 erreur de console.

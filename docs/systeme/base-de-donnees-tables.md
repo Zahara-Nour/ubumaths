@@ -304,7 +304,7 @@ Liens : `created_by` → `profiles` · `exercise_id` → `exercises`
 
 ### `exercises`
 
-`category` · `created_at` · `created_by` · `distribution_mode` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
+`category` · `created_at` · `created_by` · `distribution_mode` · `format` · `grades?` · `id` · `is_public` · `resources?` · `search_indexed` · `search_text?` · `slug?` · `source?` · `source_type_id?` · `title?` · `topic?` · `translations?` · `updated_at` · `variables`
 
 Liens : `created_by` → `profiles` · `source_type_id` → `source_types`
 

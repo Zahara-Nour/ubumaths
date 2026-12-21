@@ -276,7 +276,7 @@ async function main() {
 		const donnees = {
 			title: serie.title,
 			topic: TOPIC,
-			category: 'automatisme' as const,
+			category: 'technique' as const,
 			grades: NIVEAUX,
 			is_public: false,
 			variations: [{ label: 'guided', statement_md: statement, solution_md: solution, hints: [] }]

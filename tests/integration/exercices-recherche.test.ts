@@ -48,7 +48,7 @@ let prof: SupabaseClient<Database>;
 async function exercice(title: string, source: string | null = null): Promise<void> {
 	const { rows } = await pg.query<{ id: string }>(
 		`insert into public.exercises (title, source, category, created_by, is_public)
-		 values ($1, $2, 'automatisme', $3, true) returning id`,
+		 values ($1, $2, 'technique', $3, true) returning id`,
 		[title, source, profId]
 	);
 	// La banque ne montre que les exercices qui ont une version

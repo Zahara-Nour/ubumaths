@@ -9,6 +9,8 @@
 import { z } from 'zod';
 import { gradeCodeSchema, gradeFlexibleSchema } from './grades';
 import { SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE } from '#lib/server/exercise-search-indexed.ts';
+import { EXERCISE_CATEGORY_VALUES, EXERCISE_FORMAT_VALUES } from '#lib/exercises/categories.ts';
+import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
 
 // ============================================================================
 // RE-EXPORT EXISTING VALIDATION
@@ -228,20 +230,8 @@ const exerciseBaseSchema = z.object({
 	// Statement and solution are optional when using variations system
 	statement_md: z.string().trim().max(50000, 'Énoncé trop long').optional(),
 	solution_md: z.string().trim().max(50000, 'Correction trop longue').optional(),
-	category: z.enum(
-		[
-			'automatisme',
-			'application',
-			'adaptation',
-			'recherche',
-			'tache_complexe',
-			'situation_probleme',
-			'challenge',
-			'mission',
-			'synthese'
-		],
-		{ message: 'Catégorie invalide' }
-	),
+	category: z.enum(EXERCISE_CATEGORY_VALUES, { message: 'Catégorie invalide' }),
+	format: z.enum(EXERCISE_FORMAT_VALUES, { message: 'Format invalide' }).optional(),
 	slug: z
 		.string()
 		.trim()
@@ -380,19 +370,7 @@ export const listExercisesQuerySchema = z.object({
 		.positive('La limite doit être positive')
 		.max(100, '100 éléments au maximum par page')
 		.default(50),
-	category: z
-		.enum([
-			'automatisme',
-			'application',
-			'adaptation',
-			'recherche',
-			'tache_complexe',
-			'situation_probleme',
-			'challenge',
-			'mission',
-			'synthese'
-		])
-		.optional(),
+	category: z.enum(EXERCISE_CATEGORY_VALUES).optional(),
 	grades: z
 		.string()
 		.max(200)
@@ -628,17 +606,9 @@ const exerciseVariationResponseSchema = z.object({
 export const exerciseResponseSchema = z.object({
 	id: z.string().uuid(),
 	slug: z.string().nullable().optional(),
-	category: z.enum([
-		'automatisme',
-		'application',
-		'adaptation',
-		'recherche',
-		'tache_complexe',
-		'situation_probleme',
-		'challenge',
-		'mission',
-		'synthese'
-	]),
+	// Une ligne encore en `automatisme` (avant le renommage, ADR 0058) repart en `technique`
+	category: z.string().transform(asExerciseCategory),
+	format: z.string().optional().transform(asExerciseFormat),
 	tags: z.array(z.string()).optional(),
 	grades: z.array(gradeCodeSchema).optional(),
 	topic: z.string().nullable().optional(),

@@ -25,7 +25,7 @@ function planValide() {
 						key: 'A1',
 						title: 'Questions (sujet A)',
 						title_en: 'Questions (version A)',
-						category: 'automatisme'
+						category: 'technique'
 					}
 				]
 			},

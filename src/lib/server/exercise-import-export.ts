@@ -85,6 +85,7 @@ export function exerciseToExportV2(exercise: Exercise): ExerciseExportV2 {
 		title: exercise.title,
 		source: exercise.source,
 		category: exercise.category,
+		format: exercise.format,
 		tags: exercise.tags,
 		// Legacy fields populated from variations for backward compatibility
 		statement_md: content.statement_md,

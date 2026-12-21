@@ -28,8 +28,8 @@
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
-	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
-	import { getExerciseContentSafe, EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import type { Exercise } from '#lib/exercises/types.ts';
+	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
 
 	// Props
 	interface Props {
@@ -51,9 +51,8 @@
 	/**
 	 * Get category label from category value
 	 */
-	function getCategoryLabel(category: ExerciseCategory): string {
-		const found = EXERCISE_CATEGORIES.find((c) => c.value === category);
-		return found?.label || category;
+	function getCategoryLabel(category: string): string {
+		return exerciseCategoryLabel(category);
 	}
 </script>
 
@@ -68,7 +67,7 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<!-- Category -->
 			<Badge variant="secondary">
-				{getCategoryLabel(exercise.category as ExerciseCategory)}
+				{getCategoryLabel(exercise.category)}
 			</Badge>
 
 			<!-- Parameterized indicator -->

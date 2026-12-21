@@ -4466,6 +4466,7 @@ export type Database = {
 					created_at: string;
 					created_by: string;
 					distribution_mode: string;
+					format: string;
 					grades: string[] | null;
 					id: string;
 					is_public: boolean;
@@ -4487,6 +4488,7 @@ export type Database = {
 					created_at?: string;
 					created_by: string;
 					distribution_mode?: string;
+					format?: string;
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;
@@ -4507,6 +4509,7 @@ export type Database = {
 					created_at?: string;
 					created_by?: string;
 					distribution_mode?: string;
+					format?: string;
 					grades?: string[] | null;
 					id?: string;
 					is_public?: boolean;

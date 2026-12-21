@@ -131,7 +131,7 @@ beforeAll(async () => {
 	exoId = (
 		await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, false) returning id`,
+			 values ($1, 'technique', $2, false) returning id`,
 			[RUN, prof.id]
 		)
 	)[0].id;

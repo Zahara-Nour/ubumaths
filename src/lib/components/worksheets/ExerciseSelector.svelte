@@ -58,7 +58,11 @@
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import type { Exercise } from '#lib/exercises/types.ts';
-	import { getExerciseContentSafe, EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import {
+		getExerciseContentSafe,
+		EXERCISE_CATEGORIES,
+		exerciseCategoryLabel
+	} from '#lib/exercises/types.ts';
 	import type { ExerciseCategory } from '#lib/exercises/types.ts';
 	import ExercisePreview from './ExercisePreview.svelte';
 
@@ -276,9 +280,8 @@
 	/**
 	 * Get category label from category value
 	 */
-	function getCategoryLabel(category: ExerciseCategory): string {
-		const found = EXERCISE_CATEGORIES.find((c) => c.value === category);
-		return found?.label || category;
+	function getCategoryLabel(category: string): string {
+		return exerciseCategoryLabel(category);
 	}
 
 	// Cleanup on unmount
@@ -464,7 +467,7 @@
 									<!-- Metadata -->
 									<div class="mt-2 flex flex-wrap items-center gap-2">
 										<Badge variant="secondary">
-											{getCategoryLabel(exercise.category as ExerciseCategory)}
+											{getCategoryLabel(exercise.category)}
 										</Badge>
 
 										{#if exercise.variables && exercise.variables.length > 0}

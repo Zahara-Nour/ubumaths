@@ -24,9 +24,14 @@ vi.mock('#lib/server/exercises.ts', async (importOriginal) => ({
 	worksheetsLosingExercise: vi.fn()
 }));
 
-const { deleteExercise, EXERCISE_NOT_DELETED, ExerciseInWorksheetError, worksheetsLosingExercise } =
-	await import('#lib/server/exercises.ts');
-const { actions } = await import('../+page.server');
+const {
+	deleteExercise,
+	EXERCISE_NOT_DELETED,
+	ExerciseInWorksheetError,
+	getTeacherExercises,
+	worksheetsLosingExercise
+} = await import('#lib/server/exercises.ts');
+const { actions, load } = await import('../+page.server');
 
 type DeleteAction = (event: unknown) => Promise<unknown>;
 
@@ -139,5 +144,30 @@ describe('action deletePreview (L198)', () => {
 
 		expect(result).toMatchObject({ status: 400 });
 		expect(worksheetsLosingExercise).not.toHaveBeenCalled();
+	});
+});
+
+describe('load : filtre de catégorie (ADR 0058)', () => {
+	it('une ancienne adresse ?category=automatisme filtre sur « technique »', async () => {
+		vi.mocked(getTeacherExercises).mockResolvedValue({
+			data: [],
+			error: null,
+			count: 0,
+			page: 1,
+			limit: 50,
+			totalPages: 0
+		} as never);
+		const result = (await (load as unknown as (e: unknown) => Promise<unknown>)({
+			locals: {
+				supabase: {},
+				safeGetSession: async () => ({ user: { id: TEACHER_ID } })
+			},
+			url: new URL('http://localhost/dashboard/teacher/contenu/exercices?category=automatisme')
+		})) as { filters: { category: string | null } };
+
+		expect(vi.mocked(getTeacherExercises).mock.calls[0][2]).toMatchObject({
+			category: 'technique'
+		});
+		expect(result.filters.category).toBe('technique');
 	});
 });

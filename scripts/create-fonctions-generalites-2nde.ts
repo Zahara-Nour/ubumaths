@@ -89,7 +89,7 @@ type Variation = {
 	hints: [];
 	translations: { en: { statement_md: string; solution_md: string } };
 };
-type Categorie = 'automatisme' | 'application';
+type Categorie = 'technique' | 'application';
 type Exo = {
 	title: string;
 	category: Categorie;
@@ -146,7 +146,7 @@ function lettresDeclarees(): Map<string, string[]> {
 function exercices(plan: Plan): Exo[] {
 	const lettres = lettresDeclarees();
 	return plan.exercises.map((e) => {
-		if (e.category !== 'automatisme' && e.category !== 'application')
+		if (e.category !== 'technique' && e.category !== 'application')
 			throw new Error(`${e.key} : catégorie inattendue « ${e.category} »`);
 		const variations = [variation(`${e.key}-guided.md`, 'guided')];
 		if (existsSync(join(DIR, 'md', `${e.key}-autonomous.md`))) {

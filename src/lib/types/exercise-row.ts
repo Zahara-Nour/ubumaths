@@ -7,21 +7,23 @@
  * a schema change surfaces in one place instead of being cast away at each
  * page.
  *
- * Unknown values are not promoted: an unknown category becomes `automatisme`
- * and an unknown distribution mode becomes `on_demand`, the two settings that
+ * Unknown values are not promoted: an unknown category becomes `technique`
+ * (the former `automatisme` too, until the rows are renamed — ADR 0058), an
+ * unknown format becomes `classic`, and an unknown distribution mode becomes `on_demand`, the settings that
  * change nothing for the student (a fresh instance on each attempt) rather than
  * pinning a shared or per-student instance that was never asked for.
  */
 import type {
 	Exercise,
 	ExerciseCategory,
+	ExerciseFormat,
 	ExerciseResource,
 	ExerciseVariation,
 	DistributionMode,
 	SharedExerciseDefaults,
 	Variable
 } from '#lib/exercises/types.ts';
-import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+import { EXERCISE_CATEGORIES, EXERCISE_FORMATS } from '#lib/exercises/categories.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import { isGradeCode } from '#lib/types/grades.ts';
 import type { Json } from '#lib/types/database.ts';
@@ -34,6 +36,8 @@ export interface ExerciseRow {
 	source: string | null;
 	topic: string | null;
 	category: string;
+	/** Absent des lectures qui ne le demandent pas : lu `classic`. */
+	format?: string;
 	distribution_mode: string;
 	is_public: boolean;
 	grades: string[] | null;
@@ -49,7 +53,12 @@ export interface ExerciseRow {
 
 export function asExerciseCategory(value: string): ExerciseCategory {
 	const known = EXERCISE_CATEGORIES.find((c) => c.value === value);
-	return known ? known.value : 'automatisme';
+	return known ? known.value : 'technique';
+}
+
+export function asExerciseFormat(value: string | undefined): ExerciseFormat {
+	const known = EXERCISE_FORMATS.find((f) => f.value === value);
+	return known ? known.value : 'classic';
 }
 
 export function asDistributionMode(value: string): DistributionMode {
@@ -73,6 +82,7 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		source: row.source ?? undefined,
 		topic: row.topic ?? undefined,
 		category: asExerciseCategory(row.category),
+		format: asExerciseFormat(row.format),
 		tags,
 		distribution_mode: asDistributionMode(row.distribution_mode),
 		is_public: row.is_public,

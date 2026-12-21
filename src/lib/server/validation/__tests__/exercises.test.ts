@@ -28,7 +28,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: '# Problem\nSolve for x: 2x + 3 = 7',
 				solution_md: '# Solution\nx = 2',
-				category: 'automatisme',
+				category: 'technique',
 				tags: ['algebra', 'equations'],
 				grades: ['6eme', '5eme'],
 				topic: 'Linear Equations',
@@ -57,7 +57,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: 'Problem',
 				solution_md: 'Solution',
-				category: 'automatisme'
+				category: 'technique'
 			};
 
 			const result = createExerciseSchema.safeParse(data);
@@ -72,7 +72,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: '   ',
 				solution_md: 'Solution',
-				category: 'automatisme'
+				category: 'technique'
 			};
 
 			const result = createExerciseSchema.safeParse(data);
@@ -83,7 +83,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: 'Problem',
 				solution_md: '   ',
-				category: 'automatisme'
+				category: 'technique'
 			};
 
 			const result = createExerciseSchema.safeParse(data);
@@ -105,7 +105,7 @@ describe('exercise validation schemas', () => {
 		});
 
 		it('should accept all valid categories', () => {
-			const validCategories = ['automatisme', 'application', 'adaptation', 'recherche'];
+			const validCategories = ['technique', 'application', 'synthese', 'recherche'];
 			validCategories.forEach((category) => {
 				const data = {
 					statement_md: 'Problem',
@@ -122,7 +122,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: 'Problem',
 				solution_md: 'Solution',
-				category: 'automatisme',
+				category: 'technique',
 				tags: Array.from({ length: 21 }, (_, i) => `tag${i}`)
 			};
 
@@ -134,7 +134,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: 'Problem',
 				solution_md: 'Solution',
-				category: 'automatisme',
+				category: 'technique',
 				tags: ['a'.repeat(51)]
 			};
 
@@ -146,7 +146,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				statement_md: 'a'.repeat(50001),
 				solution_md: 'Solution',
-				category: 'automatisme'
+				category: 'technique'
 			};
 
 			const result = createExerciseSchema.safeParse(data);
@@ -158,7 +158,7 @@ describe('exercise validation schemas', () => {
 		it('should accept partial updates', () => {
 			const partialUpdates = [
 				{ title: 'Updated Title' },
-				{ category: 'adaptation' },
+				{ category: 'synthese' },
 				{ is_public: true },
 				{ tags: ['new-tag'] }
 			];
@@ -184,7 +184,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				page: 2,
 				limit: 25,
-				category: 'automatisme',
+				category: 'technique',
 				grades: '6eme,5eme',
 				topic: 'Algebra',
 				tags: 'equations,linear',
@@ -208,7 +208,7 @@ describe('exercise validation schemas', () => {
 			const data = {
 				page: '3',
 				limit: '10',
-				category: 'automatisme'
+				category: 'technique'
 			};
 
 			const result = listExercisesQuerySchema.safeParse(data);
@@ -216,7 +216,7 @@ describe('exercise validation schemas', () => {
 			if (result.success) {
 				expect(typeof result.data.page).toBe('number');
 				expect(typeof result.data.limit).toBe('number');
-				expect(result.data.category).toBe('automatisme');
+				expect(result.data.category).toBe('technique');
 			}
 		});
 
@@ -729,7 +729,7 @@ describe('exercise validation schemas', () => {
 				id: '550e8400-e29b-41d4-a716-446655440000',
 				statement_md: 'Problem',
 				solution_md: 'Solution',
-				category: 'automatisme',
+				category: 'technique',
 				tags: ['algebra'],
 				grades: ['6'],
 				topic: 'Equations',
@@ -773,7 +773,7 @@ describe('exercise validation schemas', () => {
 						id: '550e8400-e29b-41d4-a716-446655440000',
 						statement_md: 'Problem',
 						solution_md: 'Solution',
-						category: 'automatisme',
+						category: 'technique',
 						is_public: true,
 						search_indexed: false,
 						created_by: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
@@ -808,7 +808,7 @@ describe('exercise validation schemas', () => {
 // `z.string().url()` seul laissait passer `javascript:alert(1)`.
 describe('ressources : adresse http(s) seulement (écriture)', () => {
 	const base = {
-		category: 'automatisme',
+		category: 'technique',
 		variations: [{ label: 'default', statement_md: 'Q', solution_md: 'R' }]
 	};
 	const withUrl = (url: string) => ({

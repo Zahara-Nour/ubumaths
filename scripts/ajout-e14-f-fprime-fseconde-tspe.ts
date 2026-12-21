@@ -85,7 +85,7 @@ const planSchema = z.object({
 				section: z.string().min(1).max(40),
 				title: z.string().min(1).max(200),
 				en_title: z.string().min(1).max(200),
-				category: z.enum(['automatisme', 'application']),
+				category: z.enum(['technique', 'application']),
 				subnotion: z.enum(['derivee-seconde', 'inflexion']).nullable()
 			})
 		)

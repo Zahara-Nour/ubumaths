@@ -29,6 +29,7 @@ import {
 } from '#lib/server/validation/backup.ts';
 import { fetchTagNamesForResources, syncResourceTags } from '#lib/server/resource-tags.ts';
 import { consistentSearchIndexed } from '#lib/server/exercise-search-indexed.ts';
+import { asExerciseFormat } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/admin/exercise-backup');
@@ -264,6 +265,7 @@ export async function exportBackupJSON(
 			title: ex.title,
 			source: ex.source,
 			category: ex.category,
+			format: asExerciseFormat(ex.format),
 			tags: tagsByExercise.get(ex.id) ?? [],
 			statement_md: firstVariation?.statement_md || '',
 			solution_md: firstVariation?.solution_md || '',
@@ -408,7 +410,7 @@ export async function exportBackupSQL(
 			// Le contenu (variations, shared, generic_functions) ne vit plus sur `exercises` : il part dans
 			// les INSERT INTO exercise_versions qui suivent (ADR 0044).
 			lines.push(`INSERT INTO exercises (
-  id, slug, title, source, category,
+  id, slug, title, source, category, format,
   grades, topic, is_public, search_indexed, distribution_mode, variables,
   resources, translations, created_at, updated_at, created_by
 ) VALUES (
@@ -417,6 +419,7 @@ export async function exportBackupSQL(
   ${escapeSQL(ex.title)},
   ${escapeSQL(ex.source)},
   ${escapeSQL(ex.category)},
+  ${escapeSQL(asExerciseFormat(ex.format))},
   ${escapeTextArray(ex.grades)},
   ${escapeSQL(ex.topic)},
   ${ex.is_public},
@@ -433,6 +436,7 @@ export async function exportBackupSQL(
   title = EXCLUDED.title,
   source = EXCLUDED.source,
   category = EXCLUDED.category,
+  format = EXCLUDED.format,
   grades = EXCLUDED.grades,
   topic = EXCLUDED.topic,
   is_public = EXCLUDED.is_public,
@@ -902,6 +906,8 @@ async function restoreExercises(
 						title: record.title,
 						source: record.source,
 						category: record.category,
+						// Sauvegarde antérieure à la colonne : le format en place reste
+						...(record.format !== undefined && { format: record.format }),
 						grades: record.grades,
 						topic: record.topic,
 						is_public: record.is_public,
@@ -937,6 +943,7 @@ async function restoreExercises(
 					title: record.title,
 					source: record.source,
 					category: record.category,
+					...(record.format !== undefined && { format: record.format }),
 					grades: record.grades,
 					topic: record.topic,
 					is_public: record.is_public,

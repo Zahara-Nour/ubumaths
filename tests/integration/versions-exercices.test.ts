@@ -180,7 +180,7 @@ beforeAll(async () => {
 	exoPrive = (
 		await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, false) returning id`,
+			 values ($1, 'technique', $2, false) returning id`,
 			[RUN, prof.id]
 		)
 	)[0].id;
@@ -201,7 +201,7 @@ beforeAll(async () => {
 	exoPublic = (
 		await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, true) returning id`,
+			 values ($1, 'technique', $2, true) returning id`,
 			[RUN, prof.id]
 		)
 	)[0].id;
@@ -356,14 +356,14 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			const exo = (
 				await sql<{ id: string }>(
 					`insert into public.exercises (title, category, created_by, variations, shared, generic_functions)
-					 values ($1, 'automatisme', $2, $3, $4, $5) returning id`,
+					 values ($1, 'technique', $2, $3, $4, $5) returning id`,
 					[RUN, auteurId, JSON.stringify(V1.variations), JSON.stringify(V1.shared), ['h']]
 				)
 			)[0].id;
 			const vide = (
 				await sql<{ id: string }>(
 					`insert into public.exercises (title, category, created_by)
-					 values ($1, 'automatisme', $2) returning id`,
+					 values ($1, 'technique', $2) returning id`,
 					[RUN, auteurId]
 				)
 			)[0].id;
