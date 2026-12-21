@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 mergée (#4390), migrée et **livrée** (v0.165.0, 2026-12-21). **PR 1 bis en cours** (branche `refactor/annales-bac-renommage`) : migration `20261221121912` (304 lignes `automatisme` → `technique`, `updated_at` gardé, contrainte aux quatre catégories), `categoryDbValues` retiré (filtre `eq`), `LEGACY_TECHNIQUE_CATEGORY` → `fromFormerCategory`, gardé aux seules frontières (ancien export, sauvegarde, adresse).
-- **Prochaine action** : revue `code-reviewer`, rendu vu (bibliothèque filtre Technique), PR, merge, puis explication à David et `db:migrate`. Ensuite PR 2 (thèmes).
-- **En attente de David** : rien avant le `db:migrate` (modification de données en place : expliquer avant).
-- **Pièges** : la migration doit passer en prod **avant** le `deploy:prod` de ce code (sinon le filtre Technique perd 304 exercices). `categories.ts` sans import. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès.
-- **Worktree** : `ubumaths-wt-annales-bac-renommage`.
+- **État** : PR 1 (#4390) mergée, migrée, livrée (v0.165.0). **PR 1 bis (#4399) mergée** (2026-12-21) : migration `20261221121912` (304 `automatisme` → `technique`, `updated_at` gardé, contrainte aux quatre catégories) **pas encore jouée en prod**. Aucun worktree ouvert.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal **dès le go de David** (explication donnée : aucun accès changé, aucune donnée perdue), puis vérifier en prod (lecture seule) : 0 `automatisme`, 304 de plus en `technique`. Ensuite PR 2 (thèmes) dans un worktree neuf.
+- **En attente de David** : go pour `db:migrate` de `20261221121912`.
+- **Pièges** : la migration doit passer en prod **avant** tout `deploy:prod` (sinon le filtre Technique perd 304 exercices). `categories.ts` sans import. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès.
+- **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
 
