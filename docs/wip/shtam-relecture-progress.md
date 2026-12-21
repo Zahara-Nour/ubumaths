@@ -5,10 +5,10 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, après l'article 37._
+_Mis à jour le 2026-12-21, après l'article 38._
 
-- **État** : articles 1 à 37 relus (36 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 38, `nombrilie-base-douze` (parution 2027-01-28), puis les 16 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
+- **État** : articles 1 à 38 relus (37 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
+- **Prochaine action** : article 39, `nombrilie-e-jaloux-de-pi` (parution 2027-02-01), puis les 15 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
 - **En attente de David** : animation du tri à bulles pour l'article 34 (nouveau bloc ubumark `tri`, sur le modèle d'`engrenages`) : la veut-il, et chantier tout de suite (phase 0) ou ligne dans `outils-manquants.md` ?
 - **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « La tortue partait favorite ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
@@ -53,6 +53,7 @@ _Mis à jour le 2026-12-21, après l'article 37._
 | 35  | 2027-01-18 | Le ruban vert (`patatovie-contraposee-bordure`)                                                 | ✅ validé — réécrit (l'ancien « n'avait ni queue ni tête ») : ruban vert de l'impôt, contraposée juste puis réciproque fausse (rubans vendus au marché), titre « suit la règle / suit la mode », chute ruban rouge ; vrai du faux : multiples de 4, paradoxe du corbeau (Hempel) ; « phynanciers russes » retiré                                                                                                                                                                              |
 | 36  | 2027-01-21 | La Garde joue les dominos (`patatovie-chute-des-palotins`, ex-`patatovie-dominos`)              | ✅ validé — réécrit : plus de dominos qui parlent ; Merdranpo trébuche en queue de file, la Garde tombe, Bordure interroge un par un (quatorzième), Faustroll = initialisation + hérédité, chute « de sa propre initiative » ; titre « joue les dominos » (David) ; vrai du faux : n = 100, les deux étapes indispensables                                                                                                                                                                    |
 | 37  | 2027-01-25 | La tortue partait favorite (`patatovie-achille-tortue`)                                         | ✅ validé — réécrit (l'ancien mêlait une course de 2 500 ans et une course de 11 s) : une seule course au stade, Zénon annonce qu'Achille ne rattrapera jamais la tortue, tout le Royaume parie sur elle, Mère Ubu sur Achille ; épisode de la Garde retiré ; titre « La tortue partait favorite » (part devant et donnée gagnante) ; chute : Zénon revoit la course au ralenti, « pour lui, Achille court toujours » ; vrai du faux : un peu d'histoire (Zénon d'Élée, la flèche, la limite) |
+| 38  | 2027-01-28 | On ne peut plus compter sur ses doigts (`nombrilie-base-douze`)                                 | ✅ validé — titre « compter sur ses doigts », chute de Bordure remplacée par l'impôt de « 10 » gidouilles (même chiffre, douze en base 12) ; Mère Ubu vend des doigts gardé (David) ; vrai du faux : 12 mois retirés (lunes), « 25 » = 29, point sur l'impôt, 60 a 12 diviseurs                                                                                                                                                                                                               |
 
 ## Outillage ajouté pendant la relecture
 
