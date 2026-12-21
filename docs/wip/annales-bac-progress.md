@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble terminée (section en fin de journal) : points 1 à 3 tranchés (case « principale » supprimée ; points du programme d'un exercice GARDÉS ; niveau calculé par ses points, repli sur ses nœuds).
-- **Prochaine action** : écrire l'ADR (classement des exercices : catégorie, format, sujet d'examen, thèmes, niveau calculé par les points du programme, case « principale » supprimée ; rouvre ADR 0019 et 0020 point 1), puis les comportements attendus (nominal / limite / erreur) et le découpage en PR, à faire valider par David. Ajouter la ligne Q8.3 à `futurs-chantiers.md` sur `main` dès qu'il est libre.
-- **En attente de David** : rien (relecture de la phase 0 terminée ; points 1 à 3 tranchés, Q8.3 retirée).
+- **État** : phase 0, rien n'est codé. ADR 0058 écrit (statut « proposée »), comportements attendus et découpage en 9 PR écrits (section en fin de journal).
+- **Prochaine action** : après le go de David, passer l'ADR en « acceptée » et ouvrir la PR 1 (catégorie et format), tests d'abord. Ajouter la ligne Q8.3 à `futurs-chantiers.md` sur `main` dès qu'il est libre.
+- **En attente de David** : validation de l'ADR 0058 (dont la partie Stockage), des comportements attendus et du découpage en PR.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -327,3 +327,53 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   seul recopie la source (« EAM Sujet 0 (2025) Ex 2 »). Aucun champ résumé. **Décision (David, 2026-12-21)** :
   chaque annale reçoit un **titre qui évoque son sujet, jamais sa source** (ex. « Connexions stables à un
   réseau ») ; **pas de résumé** : titre + thèmes suffisent.
+
+## ADR et comportements attendus (proposés le 2026-12-21, à valider par David)
+
+ADR écrit : `docs/adr/0058-classement-des-exercices.md` (statut « proposée » ; partie **Stockage** à valider).
+
+### Comportements attendus
+
+- **Thèmes (édition d'un exercice)** — _nominal_ : les nœuds de l'exercice proposent leurs thèmes
+  d'après la table, les plus fréquents précochés ; on coche ou décoche, plusieurs possibles. _Limite_ : un
+  exercice sans nœud n'a aucune proposition, la liste entière reste choisissable ; un thème coché sans
+  aucun nœud correspondant est signalé (pas refusé). _Erreur_ : un thème archivé ou inconnu est refusé
+  (400).
+- **Catégorie et format** — _nominal_ : Technique · Application · Synthèse · Recherche ; Classique (défaut)
+  · QCM · Vrai ou faux. _Limite_ : les 304 « automatisme » deviennent « Technique » sans geste. _Erreur_ :
+  toute autre valeur est refusée (Zod et contrainte en base).
+- **Sujet d'examen** — _nominal_ : choisir ou créer un sujet (examen, année, mois, centre, jour) et donner
+  le numéro de l'exercice ; la source affichée se déduit (« Bac 2025 Métropole J1 · exercice 2 »).
+  _Limite_ : sans sujet, le texte libre reste ; le jour est facultatif (sujets en un seul jour). _Erreur_ :
+  deux exercices avec le même numéro dans un même sujet sont refusés ; un sujet en double (mêmes cinq
+  champs) aussi.
+- **Niveau calculé** — _nominal_ : le premier niveau de la filière où tous ses points ont été vus
+  (points de 2nde et de 1re spé → 1re spé). _Limite_ : sans point, règle par les nœuds ; sans point ni
+  nœud pointé → « hors programme ou pas encore relié », signalé ; exception « possible aussi en… »
+  ajoutée à la main. _Erreur_ : aucune (le calcul ne refuse rien, il signale).
+- **Filtres** — _nominal_ : chaque filtre restreint la liste, ils se combinent en ET, l'adresse les garde
+  (recharger ou partager l'adresse redonne la même liste). _Limite_ : aucun résultat → message et bouton
+  « retirer les filtres » ; Thèmes : OU dans un groupe, ET entre groupes ; Notion : un nœud inclut sa
+  descendance, plusieurs nœuds = ET. _Erreur_ : paramètre d'adresse invalide (valeur inconnue, UUID
+  faux) → ignoré, la page s'affiche sans ce filtre.
+- **Pas encore donné à [classe]** — _nominal_ : cache les exercices d'une fiche affectée à la classe ou
+  affectés seuls. _Limite_ : une classe sans affectation → tout s'affiche. _Erreur_ : une classe qui
+  n'est pas au prof → refus (aucune affectation d'une autre classe lue).
+
+### Découpage en PR (proposé)
+
+1. **Catégorie et format** : renommage `automatisme` → `technique` (migration de données), 4 valeurs,
+   champ format, éditeur, affichage (page élève, PDF, bibliothèque). Petit, sans RLS neuve.
+2. **Thèmes** : tables (liste, groupes, liens, correspondance) remplies par migration depuis
+   `annales-bac-table-themes.md`, RLS, éditeur avec propositions. Revue : `code-reviewer` + `security-auditor`.
+3. **Sujet d'examen** : table, liens, éditeur de la source, texte déduit. Revue : idem.
+4. **Niveau calculé** : vue, exception « possible aussi en… », points du programme proposés d'après les
+   nœuds (plus d'après `grades`), signalement des exercices hors programme.
+5. **Filtres** de la bibliothèque et du sélecteur de fiche (adresse, recherche dans l'énoncé).
+6. **Filtre « Pas encore donné à [classe] »**. Revue : `security-auditor` (affectations).
+7. **Données des exercices existants** : conversion `topic` → thèmes et sources, points du programme
+   des 487 exercices (Claude, validation automatique), par migrations de données.
+8. **Import 2025** (76 annales, script gardé, `--publier` lancé par David) : David voit les deux
+   premières, puis lots suivants (2021–2024, 2026) dans d'autres PR.
+9. **PR destructive finale**, après le `deploy:prod` du code qui ne lit plus `topic`, `grades`,
+   `is_primary` : arrêt, explication, grep.
