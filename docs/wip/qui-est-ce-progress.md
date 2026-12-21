@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, lot 7b en cours (branche `feat/qui-est-ce-courbes-solo`)._
+_Mis à jour le 2026-12-21, après #4380 (lot 7b mergé)._
 
-- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : codé, vu à l'écran, PR à ouvrir.
-- **Prochaine action** : merger la PR du lot 7b (CI) ; puis 7c, le duel des courbes : migration additive de `polonais_duels_pack_check` (question d'accès déjà tranchée au découpage : rien de neuf à lire), `DB_PACKS`, `DUEL_PACK_IDS`.
-- **En attente de David** : `deploy:prod` pour livrer le lot 6 ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
+- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : mergé (#4380), attend le prochain `deploy:prod`.
+- **Prochaine action** : 7c, le duel des courbes : migration additive de `polonais_duels_pack_check` (question d'accès déjà tranchée au découpage : rien de neuf à lire), `DB_PACKS`, `DUEL_PACK_IDS`.
+- **En attente de David** : `deploy:prod` pour livrer les lots 6 et 7b ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
   - pack en base `integers_2_99`, dans le code `entiers-2-99` ; un pack neuf en duel = `polonais_duels_pack_check` + `DB_PACKS` + `DUEL_PACK_IDS` ; un pack neuf = aussi sa ligne dans `PACK_BONUS` (`reward.ts`) ;
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-courbes`, `feat/qui-est-ce-courbes-solo`.
+- **Worktree / branche** : aucun (retirés au merge de #4380) ; 7c : `git worktree add -b feat/qui-est-ce-courbes-duel ../ubumaths-wt-qui-est-ce-courbes-duel origin/main`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
