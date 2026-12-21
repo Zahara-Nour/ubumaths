@@ -126,6 +126,27 @@ async function accountState(
 	return data.length > 0 ? 'exists' : 'gone';
 }
 
+/** Suppressions d'un statut dont les fichiers ne sont pas encore retirés, plus anciennes d'abord. */
+async function readPending(
+	serviceClient: SupabaseClient<Database>,
+	status: 'completed' | 'failed'
+) {
+	const { data, error: readError } = await serviceClient
+		.from('account_deletion_audit')
+		.select('id, status, user_id, cleanup_result')
+		.eq('status', status)
+		.is('storage_removed_at', null)
+		.not('cleanup_result', 'is', null)
+		.order('completed_at', { ascending: true })
+		.limit(SWEEP_LIMIT);
+
+	// Une lecture en panne ne doit pas passer pour « rien à retirer ».
+	if (readError || !data) {
+		throw new Error(`Suppressions de compte illisibles : ${readError?.message ?? 'aucune donnée'}`);
+	}
+	return data;
+}
+
 /**
  * Reprend les suppressions de compte terminées (ou en échec, compte disparu) dont les
  * fichiers ne sont pas encore retirés. Une ligne n'est datée que si tous ses fichiers ont
@@ -134,22 +155,16 @@ async function accountState(
 export async function sweepDeletedAccountFiles(
 	serviceClient: SupabaseClient<Database>
 ): Promise<SweepResult> {
-	const { data: rows, error: readError } = await serviceClient
-		.from('account_deletion_audit')
-		.select('id, status, user_id, cleanup_result')
-		.in('status', ['completed', 'failed'])
-		.is('storage_removed_at', null)
-		.not('cleanup_result', 'is', null)
-		.order('completed_at', { ascending: true })
-		.limit(SWEEP_LIMIT);
-
-	// Une lecture en panne ne doit pas passer pour « rien à retirer ».
-	if (readError) {
-		throw new Error(`Suppressions de compte illisibles : ${readError.message}`);
-	}
+	// Deux lectures, chacune sa limite : une suppression en échec dont le compte vit
+	// encore reste en attente sans fin ; mêlées aux terminées, cent d'entre elles
+	// suffiraient à ne plus jamais reprendre une suppression terminée.
+	const rows = [
+		...(await readPending(serviceClient, 'completed')),
+		...(await readPending(serviceClient, 'failed'))
+	];
 
 	const result: SweepResult = { checked: 0, cleared: 0, failed: 0, files: 0, kept: 0 };
-	for (const row of rows ?? []) {
+	for (const row of rows) {
 		result.checked += 1;
 		if (row.status === 'failed') {
 			const state = await accountState(serviceClient, row.user_id);

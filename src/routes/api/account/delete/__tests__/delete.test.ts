@@ -457,7 +457,10 @@ describe('DELETE /api/account/delete', () => {
 			expect(client.rpc).toHaveBeenCalledWith('minimize_account_audit_logs', {
 				p_user_id: TEST_USER.id
 			});
-			const ordreVidage = client.rpc.mock.invocationCallOrder.at(-1) ?? 0;
+			const indexVidage = client.rpc.mock.calls.findIndex(
+				(call: unknown[]) => call[0] === 'minimize_account_audit_logs'
+			);
+			const ordreVidage = client.rpc.mock.invocationCallOrder[indexVidage];
 			const ordreEffacement = client.auth.admin.deleteUser.mock.invocationCallOrder[0];
 			expect(ordreVidage).toBeGreaterThan(ordreEffacement);
 		});
@@ -491,7 +494,11 @@ describe('DELETE /api/account/delete', () => {
 				confirmation: ACCOUNT_DELETION_CONFIRMATION_PHRASE
 			});
 
-			await DELETE(event as never).catch(() => undefined);
+			try {
+				await DELETE(event as never);
+			} catch {
+				// La route rend 500 : seul compte ici l'absence du second vidage.
+			}
 
 			expect(client.rpc).not.toHaveBeenCalledWith('minimize_account_audit_logs', expect.anything());
 		});
