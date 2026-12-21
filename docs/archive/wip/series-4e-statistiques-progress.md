@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : séries écrites en prod ; PR #4389 du fichier en CI._
+_Mis à jour le 2026-12-21 : chantier clos, journal archivé._
 
-- **État** : 15 modèles neufs publiés, 7 publiés complétés, 18 séries écrites en prod et rattachées (vérifié) ;
-  PR #4389 (fichier avec ids) en CI, `pr:merger` lancé · **Prochaine action** : #4389 mergée → `git mv` du journal
-  vers `docs/archive/wip/` (liens à réécrire en `../../wip/…`), commit avec `quatrieme-progress.md` (ch. 9 coché,
-  déjà édité) ; dire à David que la Préparation 3e « Moyenne, médiane, étendue » peut prendre les cartes C1, C3, C5
-  (`9dc7c5b6`, `81861649`, `b4c64f82`) · **En attente de David** : rien · **Pièges** : aucun · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques-fichier`.
+- **État** : clos. 15 modèles neufs publiés, 7 publiés complétés, 18 séries en prod et rattachées ; PR #4389 (fichier
+  avec ids) mergée · **Prochaine action** : aucune ; la Préparation 3e « Moyenne, médiane, étendue » peut prendre les
+  cartes C1, C3, C5 (`9dc7c5b6`, `81861649`, `b4c64f82`) · **En attente de David** : rien · **Pièges** : aucun ·
+  **Worktree / branche** : aucun (retiré).
 
 ---
 
-Skill `series-chapitre`, niveau `4`, chapitre 9 du journal d'année ([quatrieme-progress.md](quatrieme-progress.md)).
+Skill `series-chapitre`, niveau `4`, chapitre 9 du journal d'année ([quatrieme-progress.md](../../wip/quatrieme-progress.md)).
 
 ## Chapitre (prod, lecture seule, 2026-12-21)
 
@@ -46,7 +45,7 @@ retenues (numéros depuis 0) : `c2497d96` v3, `e4d9eb0f` v1, `410c104b` v0, v1, 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-21)
 
-Données : [`questions/series-4e-statistiques-composition.py`](questions/series-4e-statistiques-composition.py)
+Données : [`questions/series-4e-statistiques-composition.py`](../../wip/questions/series-4e-statistiques-composition.py)
 (`--total` : 90 questions et 4 cartes, 18 séries dont 1 de Préparation, 15 modèles à écrire).
 Page unique : https://claude.ai/artifact/FbMrWB1etJRRQ2uJExiVLU
 

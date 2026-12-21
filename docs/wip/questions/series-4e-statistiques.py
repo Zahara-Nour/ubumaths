@@ -1,7 +1,7 @@
 """Écrit les 15 modèles neufs du chantier series-4e-statistiques (4e, « Comparer des séries : moyenne,
 médiane, étendue ») dans le dossier donné (scripts/questions/4-series-statistiques).
 
-Phase 0 validée par David le 2026-12-21 : docs/wip/series-4e-statistiques-progress.md, section
+Phase 0 validée par David le 2026-12-21 : docs/archive/wip/series-4e-statistiques-progress.md, section
 « Lot des modèles : phase 0 ».
 
 Formes (comme le lot series-4e-calcul-litteral) :
