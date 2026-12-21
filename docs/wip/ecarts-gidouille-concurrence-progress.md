@@ -1,23 +1,23 @@
 ---
 title: Lot d'écarts gidouille-concurrence
 date: 2026-12-21
-status: PR ouverte
+status: mergé, migration en attente
 ---
 
 # Lot `gidouille-concurrence` (L216)
 
 ## Reprendre ici
 
-- **État** : PR ouverte (migration `20261221111400_validation_enigme_verrou_tentative`,
-  `FOR UPDATE` sur la lecture de la tentative dans `validate_riddle_attempt`). La gidouille en
-  double était déjà fermée par le verrou consultatif de `credit_daily_game_reward`
-  (`20261219210445`, en prod).
-- **Prochaine action** : merge au vert, puis `db:migrate` depuis la branche mergée (additive ;
-  question d'accès « rien de neuf » ; test rouge sans la migration constaté le 2026-12-21 ;
-  `security-auditor` sans bloquant), puis barrer L216 au registre et clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : la pile de test et le typecheck sont partagés (exit 2 = attendre).
-- **Worktree** : `../ubumaths-wt-ecarts-gidouille-concurrence`, branche `fix/ecarts-gidouille-concurrence`.
+- **État** : PR #4393 mergée le 2026-12-21 (migration `20261221111400_validation_enigme_verrou_tentative`,
+  `FOR UPDATE` sur la lecture de la tentative). Migration **pas encore en prod**.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies),
+  **seulement quand plus aucune autre migration n'attend** (`supabase migration list --linked`) ;
+  puis barrer L216 au registre, `fait (#4393, date)` dans `ecarts-lots.md`, archiver ce journal.
+- **En attente** : `20261221111352_rls_lecture_2_comptage_point_reserve_et_betes` (lot
+  `rls-lecture-2`) attendait aussi la prod le 2026-12-21 : `db:migrate` l'aurait poussée. À sa
+  session (ou à David) de la migrer d'abord.
+- **Pièges** : `db:migrate` pousse toutes les migrations en attente.
+- **Worktree** : retiré au merge ; reprise depuis le dépôt principal.
 
 ## Phase 0 (posée le 2026-12-21)
 
