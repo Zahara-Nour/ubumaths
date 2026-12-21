@@ -24,6 +24,12 @@
 		 * 2026-10-02) : give a name that includes it, e.g. « Avec la liste M ».
 		 */
 		triggerAriaLabel?: string;
+		/**
+		 * Où accrocher la liste ouverte (`body` par défaut). Dans un `<dialog>`
+		 * ouvert par `showModal()`, donner le dialog : accrochée à `body`, la
+		 * liste passerait sous la couche du dialog, invisible.
+		 */
+		portalTo?: HTMLElement | string;
 	};
 
 	type SingleSelectProps = BaseProps & {
@@ -56,6 +62,7 @@
 		type = 'single',
 		fitContent = false,
 		triggerAriaLabel,
+		portalTo,
 		...restProps
 	}: Props = $props();
 
@@ -107,7 +114,7 @@
 </script>
 
 {#snippet selectContent()}
-	<Select.Portal>
+	<Select.Portal to={portalTo}>
 		<Select.Content
 			class="z-[200] max-h-96 w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md"
 			sideOffset={4}

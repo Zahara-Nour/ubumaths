@@ -17,6 +17,7 @@
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
 	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
 	import {
@@ -48,6 +49,8 @@
 	let sortBy = $state<SortByField>((initialData.sortBy as SortByField) || 'updated_at');
 	let sortOrder = $state<'asc' | 'desc'>(initialData.sortOrder || 'desc');
 	let isLoading = $state(false);
+
+	const CATEGORY_FILTER_ITEMS = [{ value: 'all', label: 'Toutes' }, ...EXERCISE_CATEGORIES];
 
 	// Filter state
 	let searchQuery = $state(initialData.filters.search);
@@ -336,17 +339,18 @@
 
 				<!-- Category -->
 				<div class="space-y-2">
-					<Label for="category">Catégorie</Label>
-					<select
-						id="category"
-						bind:value={selectedCategory}
-						class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-					>
-						<option value="">Toutes</option>
-						{#each EXERCISE_CATEGORIES as cat (cat.value)}
-							<option value={cat.value}>{cat.label}</option>
-						{/each}
-					</select>
+					<Label>Catégorie</Label>
+					<MySelect
+						type="single"
+						value={selectedCategory || 'all'}
+						items={CATEGORY_FILTER_ITEMS}
+						onValueChange={(value) =>
+							(selectedCategory =
+								EXERCISE_CATEGORIES.find((cat) => cat.value === value)?.value ?? '')}
+						triggerAriaLabel="Catégorie : {CATEGORY_FILTER_ITEMS.find(
+							(item) => item.value === (selectedCategory || 'all')
+						)?.label}"
+					/>
 				</div>
 
 				<!-- Grade Level -->
@@ -404,11 +408,10 @@
 				<Table.Header>
 					<Table.Row>
 						<Table.Head class="w-12">
-							<input
-								type="checkbox"
+							<MyCheckbox
 								checked={selectedExercises.size === exercises.length && exercises.length > 0}
 								onchange={toggleSelectAll}
-								class="h-4 w-4 cursor-pointer"
+								aria-label="Tout sélectionner"
 							/>
 						</Table.Head>
 						<Table.Head>
@@ -474,11 +477,10 @@
 						{#each exercises as exercise (exercise.id)}
 							<Table.Row>
 								<Table.Cell>
-									<input
-										type="checkbox"
+									<MyCheckbox
 										checked={selectedExercises.has(exercise.id)}
 										onchange={() => toggleExercise(exercise.id)}
-										class="h-4 w-4 cursor-pointer"
+										aria-label="Sélectionner « {exercise.title || '(Sans titre)'} »"
 									/>
 								</Table.Cell>
 								<Table.Cell class="font-medium">

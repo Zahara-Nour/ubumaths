@@ -225,6 +225,12 @@ export const ARROW_TYPE_LABELS: Record<ArrowType, string> = {
 	elbow: 'Flèche coudée'
 };
 
+/** Choix de `ARROW_TYPE_LABELS` pour une liste déroulante (`MySelect`). */
+export const ARROW_TYPE_ITEMS = Object.entries(ARROW_TYPE_LABELS).map(([value, label]) => ({
+	value,
+	label
+}));
+
 /**
  * Arrowhead style types (like Excalidraw)
  * Used for both start and end of arrows
@@ -246,6 +252,12 @@ export const ARROWHEAD_LABELS: Record<Arrowhead, string> = {
 	diamond: 'Losange',
 	none: 'Aucun'
 };
+
+/** Choix de `ARROWHEAD_LABELS` pour une liste déroulante (`MySelect`). */
+export const ARROWHEAD_ITEMS = Object.entries(ARROWHEAD_LABELS).map(([value, label]) => ({
+	value,
+	label
+}));
 
 /** Default arrowheads for new arrows */
 export const DEFAULT_START_ARROWHEAD: Arrowhead | null = null;
@@ -296,6 +308,11 @@ export const ELBOW_DIRECTION_LABELS: Record<ElbowDirection, string> = {
 	'horizontal-first': "Horizontal d'abord",
 	'vertical-first': "Vertical d'abord"
 };
+
+/** Choix de `ELBOW_DIRECTION_LABELS` pour une liste déroulante (`MySelect`). */
+export const ELBOW_DIRECTION_ITEMS = Object.entries(ELBOW_DIRECTION_LABELS).map(
+	([value, label]) => ({ value, label })
+);
 
 /**
  * Waypoint for curved arrows.
