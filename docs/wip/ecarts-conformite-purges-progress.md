@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : branche prête, revues faites (aucun bloquant) et traitées ; PR ouverte, merge
-  après la fin du `deploy:prod` en cours. L235 (reste de L218, revue) inscrit au registre et à
-  « Attend David » dans le dépôt principal, commit pas encore poussé (deploy en cours).
-- **Prochaine action** : pousser le commit L235 sur `main`, merger la PR au vert, puis
-  `db:migrate` depuis le dépôt principal (additive ; 4 index sur `audit_logs` : verrou d'écriture
-  le temps de la construction, taille prod non mesurée, vacances scolaires = moment calme).
-- **En attente de David** : rien. L217 A (TS) et L218 (1) (route) n'agissent qu'après le
-  prochain `deploy:prod`.
+- **État** : PR #4398 mergée le 2026-12-21 ; L235 (reste de L218) au registre et dans « Attend
+  David ». Migration `20261221111602` PAS encore en prod.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, quand
+  `supabase migration list --linked` ne montre plus d'autre migration en attente que la nôtre
+  (au 2026-12-21 : `20261221111352` rls-lecture-2, `20261221111400` L216,
+  `20261221112555` équations 4e, à leurs sessions). Puis états du registre (L219, L220, L217 B,
+  L218 (2) clos ; L217 A et L218 (1) en attente du `deploy:prod`), puis clôture du lot.
+- **En attente de David** : décider si je migre avec les trois autres ou si j'attends leurs
+  sessions ; `deploy:prod` pour le volet TypeScript.
 - **Pièges** : `admin-suppression-eleve` (PR ouverte, en pause) déplace la route de suppression
   dans `src/lib/server/account-deletion.ts` : son rebase devra garder le second appel de
   `minimize_account_audit_logs` après `deleteUser` (et le faire aussi pour la suppression par
