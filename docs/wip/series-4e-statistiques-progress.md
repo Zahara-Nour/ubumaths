@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR #4384 mergée ; brouillons et publiés à écrire par David._
+_Mis à jour le 2026-12-21 : brouillons rangés en prod ; relecture demandée._
 
-- **État** : lot mergé (#4384) ; rien d'écrit en prod · **Prochaine action** : après les deux commandes de David,
-  vérifier les ids et les publiés en prod, puis migration de rangement · **En attente de David** : `create-questions
---publier` (worktree de rangement) et `update-published-questions --lot statistiques-erreurs-4 --publier` (dépôt
-  principal) · **Pièges** : aucun · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques-rangement`,
-  `data/series-4e-statistiques-rangement`.
+- **État** : 15 brouillons créés et rangés en prod (#4387, `db:migrate` passé), 7 publiés complétés ·
+  **Prochaine action** : sur « je valide », `publier-lot` (simulation puis `--publier` par David), puis fichier des
+  séries (worktree `series-4e-statistiques-fichier`) · **En attente de David** : relecture des 15 brouillons dans
+  `/dev/modeles?noeud=4&statut=draft` · **Pièges** : aucun · **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -177,3 +176,4 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
 - 2026-12-21 : phase 0 du lot validée (« oui »). Lot écrit, essai local, PR #4384 ouverte.
 - 2026-12-21 : #4384 mergée. Worktree de rangement ouvert ; simulations refaites (15 à créer, 7 cibles) ; création des brouillons et mise à jour des publiés demandées à David.
 - 2026-12-21 : 15 brouillons créés en prod par David (C1 `9dc7c5b6` … P2 `9b450250`, ids dans les fichiers) ; 7 publiés mis à jour (`statistiques-erreurs-4`, 7/7 relus conformes). Migration de rangement `20261221090625_questions_4_series_statistiques_rangement_tags.sql` (15/15 rangés) ; `migrations-rangement-tags.test.ts` vert avec (963 passés), rouge sans (5 échecs). PR #4387 ouverte.
+- 2026-12-21 : #4387 mergée ; security-auditor : aucun finding bloquant ; `db:migrate` passé par David (seule migration en attente). Vérifié en prod : 15 brouillons rangés et tagués (3 « moyenne » 4-039, 4 « médiane » 4-040, 3 « étendue » 4-041/4-078, 5 « Indicateurs » 4-042/4-043/4-044). Relecture demandée.
