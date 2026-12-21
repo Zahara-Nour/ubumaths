@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : phase 0 close (ADR 0058 accepté). PR 1 (catégorie Technique + format) commitée sur `feat/annales-bac` ; revues `code-reviewer` + `security-auditor` lancées le 2026-12-21 (à relancer sur `git show cc051af708` si leurs résultats sont perdus), puis PR, CI, merge, `db:migrate`.
-- **Prochaine action** : push bloqué par la garde doc (2026-12-21) → skill `doc-a-jour` pour base-de-donnees.md, comptes-classes-ecoles.md (sauvegarde : format), fiches-et-pdf.md, questions.md (catégories), surveillance-des-erreurs.md (`Doc-inchangée` si rien ne change) ; puis push, traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
+- **Prochaine action** : corriger les 3 points de la revue `code-reviewer` (section « Revue `code-reviewer` de la PR 1 » en fin de journal) ; relancer `security-auditor` si son résultat manque ; push bloqué par la garde doc (2026-12-21) → skill `doc-a-jour` pour base-de-donnees.md, comptes-classes-ecoles.md (sauvegarde : format), fiches-et-pdf.md, questions.md (catégories), surveillance-des-erreurs.md (`Doc-inchangée` si rien ne change) ; puis push, traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
 - **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
 - **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
@@ -382,3 +382,22 @@ ADR écrit : `docs/adr/0058-classement-des-exercices.md` (acceptée, stockage, l
    premières, puis lots suivants (2021–2024, 2026) dans d'autres PR.
 9. **PR destructive finale**, après le `deploy:prod` du code qui ne lit plus `topic`, `grades`,
    `is_primary` : arrêt, explication, grep.
+
+### Revue `code-reviewer` de la PR 1 (commit `cc051af708`, 2026-12-21) : aucun bloquant
+
+À corriger avant d'ouvrir la PR :
+
+1. Export/import **Markdown** perd le `format` (`src/lib/exercises/markdown-frontmatter.ts` ~100 et ~176,
+   schéma de frontmatter de `validation.ts`) : l'ajouter.
+2. Page publique `/exercice/[slug]/+page.server.ts:38` (`dbRowToExercise`) : catégorie brute castée, pas de
+   `format` → passer par `asExerciseCategory` / `asExerciseFormat` (ou `toExercise`). Idem
+   `instance-generator.ts:360`.
+3. Sauvegarde/restauration (`exercise-backup.ts` 267, 421, 908, 945) : catégorie brute → `asExerciseCategory`
+   à la restauration (sinon une vieille sauvegarde est refusée après la PR 1 bis).
+
+Mineurs : `asExerciseCategory` dans `exerciseToExport(V2)` ; `?category=automatisme` dans l'adresse de la
+bibliothèque est ignoré sans le convertir ; SQL de sauvegarde `ex.format ?? 'classic'` vs `asExerciseFormat`
+(unifier) ; PR 1 bis : inverser le test d'intégration ligne 111 et les attentes `['technique','automatisme']`
+de `src/lib/server/__tests__/exercises.test.ts`.
+
+Revue `security-auditor` : lancée en même temps ; résultat perdu si `/clear` avant son retour → la relancer.
