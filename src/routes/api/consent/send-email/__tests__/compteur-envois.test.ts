@@ -204,6 +204,16 @@ describe('api/consent/send-email : compteur d’envois', () => {
 		expect(release?.filters).toContainEqual(['consent_token_hash', hashOf(sentToken())]);
 	});
 
+	it('envoi qui lève une exception : réservation rendue, ancien lien remis', async () => {
+		sendConsentEmail.mockRejectedValue(new Error('gabarit introuvable'));
+		const { client, writes } = fakeSupabase({ email_count: 2 });
+
+		expect((await call(client)).status).toBe(500);
+		expect(countWritten(writes)).toBe(2);
+		const release = writes.find((w) => w.payload.email_count === 2);
+		expect(release?.payload.consent_token_hash).toBe(OLD_HASH);
+	});
+
 	it('première demande acceptée par Brevo : compteur à 1', async () => {
 		sendConsentEmail.mockResolvedValue({ success: true, messageId: 'm1' });
 		const { client, writes } = fakeSupabase(null);

@@ -240,24 +240,32 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			? `${profile.firstname} ${profile.lastname}`
 			: profile.firstname || null;
 
-	// 9. Send consent email via Brevo
-	const result = await sendConsentEmail(
-		parent_email,
-		{
-			studentFirstname: student.firstname,
-			studentLastname: student.lastname,
-			studentGrade: student.grade,
-			schoolName,
-			teacherName,
-			consentToken: link.token,
-			expiresAt
-		},
-		teacherEmail // Reply-to teacher's email
-	);
+	// 9. Send consent email via Brevo. Une exception compte comme un refus : sans
+	// courriel parti, la réservation est rendue et l'ancien lien redevient valable.
+	let result: Awaited<ReturnType<typeof sendConsentEmail>>;
+	try {
+		result = await sendConsentEmail(
+			parent_email,
+			{
+				studentFirstname: student.firstname,
+				studentLastname: student.lastname,
+				studentGrade: student.grade,
+				schoolName,
+				teacherName,
+				consentToken: link.token,
+				expiresAt
+			},
+			teacherEmail // Reply-to teacher's email
+		);
+	} catch (sendError) {
+		result = {
+			success: false,
+			error: sendError instanceof Error ? sendError.message : 'erreur inconnue'
+		};
+	}
 
 	if (!result.success) {
 		logger.error('[Send Consent Email] Brevo error:', result.error);
-		// Rien n'est parti : la réservation est rendue, et l'ancien lien redevient valable.
 		const { data: released, error: releaseError } = await supabase
 			.from('parental_consents')
 			.update({ email_count: sentBefore, consent_token_hash: previousHash })
