@@ -19,7 +19,7 @@ import {
 import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
 import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
 import { listExerciseThemeIds, loadThemeCatalog } from '#lib/server/exercise-themes.ts';
-import { proposeThemes } from '#lib/exercises/themes.ts';
+import { GEOMETRY_BRANCH_NAME, nodesUnderBranch, proposeThemes } from '#lib/exercises/themes.ts';
 import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -151,7 +151,11 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		throw error(500, 'Impossible de charger les données');
 	}
 	const placementIds = placements.map((r) => r.node_id);
-	const themeProposals = proposeThemes(placementIds, themeCatalog);
+	const themeProposals = proposeThemes(
+		placementIds,
+		themeCatalog,
+		nodesUnderBranch(activeNodes, GEOMETRY_BRANCH_NAME)
+	);
 	const exerciseUnranked = placementIds.length === 0;
 	// Noms lus avec les ancêtres : une notion archivée garde son nom (on peut la retirer).
 	const placementNodes = await loadNodesWithAncestors(locals.supabase, placementIds);

@@ -105,6 +105,9 @@
 			if (!res.ok) {
 				const body: unknown = await res.json().catch(() => null);
 				toaster.error(errorOf(body) ?? 'Les thèmes n’ont pas pu être enregistrés');
+				// Une partie a pu être écrite (retraits faits, ajout en échec) : la page
+				// relue montre ce qui est réellement enregistré.
+				if (res.status >= 500) await refreshAll();
 				return;
 			}
 			toaster.success('Thèmes enregistrés');
@@ -130,7 +133,7 @@
 		{/if}
 		{#if unmatched.has(id)}
 			<span class="flex items-center gap-1 text-xs text-amber-700 dark:text-amber-400">
-				<TriangleAlert class="h-3 w-3" />
+				<TriangleAlert class="h-3 w-3" aria-hidden="true" />
 				aucune de ses notions ne renvoie à ce thème
 			</span>
 		{/if}
@@ -195,8 +198,8 @@
 
 	<div class="flex items-center gap-3">
 		<Button onclick={save} disabled={busy || !dirty}>Enregistrer les thèmes</Button>
-		{#if dirty && !initial.fromProposals}
-			<span class="text-xs text-muted-foreground">Modifications non enregistrées</span>
-		{/if}
+		<span class="text-xs text-muted-foreground" aria-live="polite">
+			{dirty && !initial.fromProposals ? 'Modifications non enregistrées' : ''}
+		</span>
 	</div>
 </div>

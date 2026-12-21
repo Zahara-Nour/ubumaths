@@ -22,6 +22,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { setExerciseThemes } from '#lib/server/exercise-themes.ts';
 
 type LocalClient = SupabaseClient<Database>;
 
@@ -139,10 +140,13 @@ describe('thèmes d’exercice', () => {
 		it('sans compte, on lit les 10 groupes, les 59 thèmes et la correspondance', async () => {
 			const groups = await anon.from('exercise_theme_groups').select('id');
 			const themes = await anon.from('exercise_themes').select('id');
-			const nodes = await anon.from('exercise_theme_nodes').select('theme_id').limit(1);
+			const nodes = await anon
+				.from('exercise_theme_nodes')
+				.select('theme_id', { count: 'exact', head: true });
 			expect(groups.data).toHaveLength(10);
 			expect(themes.data).toHaveLength(59);
-			expect(nodes.data).toHaveLength(1);
+			// 585 lignes sur l'arbre de 2026-12-21 (même arbre en prod, vérifié)
+			expect(nodes.count).toBe(585);
 		});
 
 		it('un prof ne crée ni ne modifie un thème', async () => {
@@ -470,6 +474,41 @@ describe('thèmes d’exercice', () => {
 				.select('theme_id')
 				.eq('exercise_id', id);
 			expect(data).toEqual([{ theme_id: logarithm }]);
+		});
+
+		describe('par setExerciseThemes (chemin de la route)', () => {
+			it('l’auteur remplace ses thèmes', async () => {
+				const id = await exerciseOf(true);
+				await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+				const change = await setExerciseThemes(teacher, id, [convexity]);
+				expect(change).toEqual({ ok: true, themeIds: [convexity] });
+				expect(await storedLinks(id)).toEqual([convexity]);
+			});
+
+			it('le prof sur l’exercice de l’admin : refusé, rien ne bouge', async () => {
+				const id = await exerciseOf(true, 'admin');
+				await service.from('exercise_theme_links').insert({ exercise_id: id, theme_id: logarithm });
+				const removing = await setExerciseThemes(teacher, id, []);
+				expect(removing).toMatchObject({ ok: false, status: 403 });
+				const adding = await setExerciseThemes(teacher, id, [logarithm, convexity]);
+				expect(adding).toMatchObject({ ok: false, status: 403 });
+				expect(await storedLinks(id)).toEqual([logarithm]);
+			});
+
+			it('un thème archivé à ajouter : 400, rien ne bouge', async () => {
+				const id = await exerciseOf(true);
+				await service
+					.from('exercise_themes')
+					.update({ archived_at: new Date().toISOString() })
+					.eq('id', convexity);
+				try {
+					const change = await setExerciseThemes(teacher, id, [convexity]);
+					expect(change).toMatchObject({ ok: false, status: 400 });
+				} finally {
+					await service.from('exercise_themes').update({ archived_at: null }).eq('id', convexity);
+				}
+				expect(await storedLinks(id)).toEqual([]);
+			});
 		});
 
 		it('supprimer l’exercice retire ses thèmes', async () => {

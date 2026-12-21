@@ -11,6 +11,11 @@
  *
  * Chaque écriture lit les lignes rendues : un refus RLS d'un DELETE rend zéro
  * ligne, sans erreur.
+ *
+ * Remplacement en deux écritures (retrait, puis ajout), sans transaction : un
+ * échec de l'ajout laisse les retraits faits (l'éditeur relit alors la page).
+ * Le calcul se fait d'après la liste lue au départ : un thème posé entre-temps
+ * par un autre onglet reste posé, et figure dans la liste rendue.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -96,7 +101,8 @@ export async function listExerciseThemeIds(
 	const { data, error } = await supabase
 		.from('exercise_theme_links')
 		.select('theme_id')
-		.eq('exercise_id', exerciseId);
+		.eq('exercise_id', exerciseId)
+		.order('theme_id');
 	if (error) throw new Error(`Thèmes de l’exercice illisibles : ${error.message}`);
 	return (data ?? []).map((row) => row.theme_id);
 }

@@ -56,12 +56,37 @@ export interface ThemeProposal {
 export const NO_COORDINATES_THEME_KEY = 'geometrie-sans-coordonnees';
 const WITH_COORDINATES_THEME_KEY = 'geometrie-avec-coordonnees';
 
-/** Groupes dont un thème fait d'un nœud un « nœud de géométrie ». */
-const GEOMETRY_GROUP_KEYS = new Set(['geometrie-ou', 'geometrie-avec-quoi', 'geometrie-pour-quoi']);
+/** Branche de l'arbre dont les nœuds sont les « nœuds de géométrie » de la règle. */
+export const GEOMETRY_BRANCH_NAME = 'Géométrie';
 
 // ============================================================================
 // Fonctions
 // ============================================================================
+
+/**
+ * Identifiants des nœuds rangés sous la branche `branchName` (branche exclue).
+ * `nodes` : l'arbre actif, chaque nœud avec son parent.
+ */
+export function nodesUnderBranch(
+	nodes: readonly { id: string; parent_id: string | null; name: string }[],
+	branchName: string
+): Set<string> {
+	const parentOf = new Map(nodes.map((n) => [n.id, n.parent_id]));
+	const root = nodes.find((n) => n.parent_id === null && n.name === branchName);
+	const under = new Set<string>();
+	if (!root) return under;
+	for (const node of nodes) {
+		let parent = parentOf.get(node.id) ?? null;
+		while (parent !== null) {
+			if (parent === root.id) {
+				under.add(node.id);
+				break;
+			}
+			parent = parentOf.get(parent) ?? null;
+		}
+	}
+	return under;
+}
 
 /**
  * Thèmes proposés par les nœuds d'un exercice, du plus fréquent au moins
@@ -69,33 +94,38 @@ const GEOMETRY_GROUP_KEYS = new Set(['geometrie-ou', 'geometrie-avec-quoi', 'geo
  * archivé.
  *
  * Règle « Géométrie sans coordonnées » (table validée, 2026-12-21) : proposée
- * quand l'exercice a des nœuds de géométrie et qu'aucun ne propose « Géométrie
- * avec coordonnées » ; sa fréquence est le nombre de nœuds de géométrie.
+ * quand l'exercice a des nœuds de géométrie (`geometryNodeIds` : ceux de la
+ * branche Géométrie de l'arbre, pas les complexes ni les matrices, qui renvoient
+ * aussi à des thèmes de géométrie) et qu'aucun de ses nœuds ne propose
+ * « Géométrie avec coordonnées » ; sa fréquence est le nombre de nœuds de
+ * géométrie.
  */
-export function proposeThemes(nodeIds: readonly string[], catalog: ThemeCatalog): ThemeProposal[] {
+export function proposeThemes(
+	nodeIds: readonly string[],
+	catalog: ThemeCatalog,
+	geometryNodeIds: ReadonlySet<string>
+): ThemeProposal[] {
 	const themesById = new Map(catalog.themes.map((t) => [t.id, t]));
 	const groupsById = new Map(catalog.groups.map((g) => [g.id, g]));
 	const nodes = new Set(nodeIds);
 
 	const counts = new Map<string, number>();
-	const geometryNodes = new Set<string>();
 	let withCoordinates = false;
 
 	for (const link of catalog.links) {
 		if (!nodes.has(link.node_id)) continue;
 		const theme = themesById.get(link.theme_id);
 		if (!theme) continue;
-		const group = groupsById.get(theme.group_id);
-		if (group && GEOMETRY_GROUP_KEYS.has(group.key)) geometryNodes.add(link.node_id);
 		if (theme.key === WITH_COORDINATES_THEME_KEY) withCoordinates = true;
 		if (theme.archived) continue;
 		counts.set(theme.id, (counts.get(theme.id) ?? 0) + 1);
 	}
 
-	if (geometryNodes.size > 0 && !withCoordinates) {
+	const geometryNodes = [...nodes].filter((id) => geometryNodeIds.has(id));
+	if (geometryNodes.length > 0 && !withCoordinates) {
 		const noCoordinates = catalog.themes.find((t) => t.key === NO_COORDINATES_THEME_KEY);
 		if (noCoordinates && !noCoordinates.archived) {
-			counts.set(noCoordinates.id, geometryNodes.size);
+			counts.set(noCoordinates.id, geometryNodes.length);
 		}
 	}
 

@@ -671,7 +671,7 @@
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
-			{#key JSON.stringify([data.themeIds, data.themeProposals])}
+			{#key JSON.stringify([[...data.themeIds].sort(), data.themeProposals])}
 				<ExerciseThemesEditor
 					exerciseId={data.exercise.id}
 					groups={data.themeGroups}

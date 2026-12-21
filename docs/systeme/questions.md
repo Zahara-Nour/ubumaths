@@ -329,7 +329,7 @@ vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lectur
 `asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), leurs **thèmes proposés**
 (`themes.ts`, module sans import : `proposeThemes` compte, pour chaque thème, les nœuds de
 l'exercice qui le proposent, jamais un thème archivé, et ajoute « Géométrie sans coordonnées » quand
-l'exercice a des nœuds de géométrie sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
+l'exercice a des nœuds de la branche Géométrie de l'arbre (`nodesUnderBranch` ; pas ceux des complexes ni des matrices, qui renvoient aussi à des thèmes de géométrie) sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
 un thème choisi qu'aucun nœud ne propose ; `initialThemeSelection` coche tous les proposés tant
 qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
