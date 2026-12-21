@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse (+ Cercle trigonométrique), Calcul et algèbre, Géométrie validés ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : fixer avec David la liste des thèmes du dernier groupe, Expertes (Nombres complexes, Graphes et matrices ; Arithmétique est déjà en Calcul et algèbre) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : rien ; présenter le groupe Expertes, confronté aux données.
+- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; **liste des thèmes complète** (50 thèmes, 7 groupes de filtre, voir « Liste des thèmes validée ») ; filtre par thèmes OU dans un groupe, ET entre groupes.
+- **Prochaine action** : doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : rien ; présenter les doublons de l'arbre et comment les résorber.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -212,6 +212,23 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   Probabilités conditionnelles · Variables aléatoires · Loi binomiale · Loi géométrique · Loi exponentielle ·
   Loi de Poisson · Loi uniforme continue · Dénombrement · Concentration et loi des grands nombres ·
   Échantillonnage.
+- **Groupe Expertes (David, 2026-12-21) : pas de groupe « Expertes »** (nom d'un niveau). Nombres complexes
+  (un seul thème ; en géométrie, + thèmes de la grille) et Matrices → Calcul et algèbre ; Chaînes de Markov
+  (thème à part) → Probabilités et statistiques ; **Graphes dans un groupe à part**. Données : 0 annale (les
+  expertes ne sont pas à l'écrit), 1 exercice en prod ; décision appuyée sur le programme de Tle expertes.
+- **Liste des thèmes validée (2026-12-21), 50 thèmes, 7 groupes de filtre** :
+  1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
+     degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
+     trigonométrique · Suites · Récurrence · Limites de suites · Limites de fonctions · Continuité et TVI ·
+     Convexité · Primitives · Calcul intégral · Équations différentielles ;
+  2. _Calcul et algèbre_ (9) : Calcul numérique · Calcul littéral · Équations et inéquations · Nombres réels et
+     intervalles · Pourcentages et évolutions · Logique et raisonnement · Arithmétique · Nombres complexes ·
+     Matrices ;
+  3. _Où_ (2) : Géométrie plane · Géométrie dans l'espace ;
+  4. _Avec quoi_ (2) : Avec coordonnées · Sans coordonnées ;
+  5. _Pour faire quoi_ (3) : Configurations · Transformations · Mesures ;
+  6. _Probabilités et statistiques_ (14) : les 13 thèmes validés + Chaînes de Markov ;
+  7. _Graphes_ (1) : Graphes.
 - **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
   table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
 - **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
