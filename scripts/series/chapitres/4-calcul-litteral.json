@@ -470,6 +470,30 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : somme ou produit",
+					"templateId": "1155fc26-fb27-42c7-a0eb-4fb22f35200a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : réduire une expression",
+					"templateId": "51323225-a919-4642-8ae3-bb3696c6e858",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : développer avec k(a + b)",
+					"templateId": "85433dfd-acf0-47ba-9f3d-fb43c245ffec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : factoriser avec k(a + b)",
+					"templateId": "f20431d6-1734-424c-9305-925d9eaee058",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Somme ou produit ?",
 					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
 					"quantity": 2,

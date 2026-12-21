@@ -431,6 +431,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : écrire une formule avec une lettre",
+					"templateId": "7be2717d-a527-4f92-98df-c867ccb4ad8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : calculer une expression pour une valeur",
+					"templateId": "b97344e7-e0f6-4b8e-beb8-3d1d7d720619",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Que représente cette formule ?",
 					"templateId": "eca43ba8-85bd-4a8e-8434-67490428e3ee",
 					"quantity": 2,
