@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > étendue",
+		"point": "4-078"
+	},
+	"title": "Cours : vrai ou faux sur l'étendue",
+	"description": "Vrai ou faux : l'étendue se calcule avec les valeurs, même moyenne n'implique pas même étendue, étendue nulle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour une série donnée par un tableau d'effectifs, l'étendue est le plus grand effectif moins le plus petit effectif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'étendue se calcule avec les **valeurs** : la plus grande valeur moins la plus petite.",
+					"Les effectifs disent combien de fois chaque valeur apparaît ; ils ne changent pas l'étendue."
+				]
+			},
+			"hint": "L'étendue parle-t-elle des valeurs ou du nombre de fois qu'elles apparaissent ?"
+		},
+		{
+			"statement": "Deux séries qui ont la même moyenne ont la même étendue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$9$ ; $10$ ; $11$ et $2$ ; $10$ ; $18$ ont la même moyenne, $10$.",
+					"Leurs étendues sont $2$ et $16$ : la seconde est bien plus dispersée."
+				]
+			},
+			"hint": "Cherche deux séries de trois nombres de moyenne $10$."
+		},
+		{
+			"statement": "Si l'étendue d'une série vaut $0$, toutes les valeurs de la série sont égales.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Étendue nulle : la plus grande valeur est égale à la plus petite.",
+					"Toutes les valeurs, comprises entre les deux, sont donc égales."
+				]
+			},
+			"hint": "Que vaut la plus grande valeur si elle est égale à la plus petite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

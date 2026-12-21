@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "4-044"
+	},
+	"title": "Problème : comparer les moyennes de deux classes",
+	"description": "Deux classes, deux tableaux d'effectifs (ou un tableau et un diagramme en barres) : la moyenne de chacune (erreurs : sans les effectifs, divisée par le nombre de notes, moyenne des effectifs)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux classes de 4e ont passé le même contrôle, noté sur $20$.\n\nVoici les notes de la classe A :\n\n```effectifs\ntitre: Note sur 20\n8 = 2\n10 = 4\n12 = 6\n14 = 5\n16 = 3\nlignes: effectifs\n```\n\nVoici les notes de la classe B :\n\n```effectifs\ntitre: Note sur 20\n8 = 3\n10 = 5\n12 = 4\n14 = 6\n16 = 2\nlignes: effectifs\n```\n\nLa moyenne de la classe A est $?$.\n\nLa moyenne de la classe B est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:123/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:12;d}}",
+							"message": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune.",
+							"label": "moyenne des notes sans les effectifs"
+						},
+						{
+							"answer": "{{eval:246/5;d}}",
+							"message": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes.",
+							"label": "somme pondérée divisée par le nombre de notes différentes"
+						},
+						{
+							"answer": "{{eval:4;d}}",
+							"message": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note.",
+							"label": "moyenne des effectifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:119/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:12;d}}",
+							"message": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune.",
+							"label": "moyenne des notes sans les effectifs"
+						},
+						{
+							"answer": "{{eval:238/5;d}}",
+							"message": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes.",
+							"label": "somme pondérée divisée par le nombre de notes différentes"
+						},
+						{
+							"answer": "{{eval:4;d}}",
+							"message": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note.",
+							"label": "moyenne des effectifs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque note compte autant de fois que son effectif ; on divise par le nombre d'élèves de la classe.",
+					"Classe A : $\\dfrac{8 \\times 2 + 10 \\times 4 + 12 \\times 6 + 14 \\times 5 + 16 \\times 3}{20} = \\dfrac{246}{20} = \\textcolor{{{color:primary}}}{12{,}3}$.",
+					"Classe B : $\\dfrac{8 \\times 3 + 10 \\times 5 + 12 \\times 4 + 14 \\times 6 + 16 \\times 2}{20} = \\dfrac{238}{20} = \\textcolor{{{color:primary}}}{11{,}9}$.",
+					"La classe A a la meilleure moyenne."
+				]
+			},
+			"hint": "Pour chaque classe : multiplie chaque note par son effectif, ajoute, puis divise par le nombre d'élèves."
+		},
+		{
+			"statement": "Deux classes de 4e ont passé le même contrôle, noté sur $10$.\n\nLe diagramme donne les notes de la classe A :\n\n```barres\ntitre: Notes de la classe A\naxes: Note ; Nombre d'élèves\naxe: 0 à 8, de 1 en 1\n5 = 2\n6 = 4\n7 = 7\n8 = 5\n9 = 2\ndescription: Diagramme en barres des effectifs de chaque note, de 5 à 9.\n```\n\nVoici les notes de la classe B :\n\n```effectifs\ntitre: Note sur 10\n5 = 4\n6 = 3\n7 = 3\n8 = 5\n9 = 5\nlignes: effectifs\n```\n\nLa moyenne de la classe A est $?$.\n\nLa moyenne de la classe B est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:141/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7;d}}",
+							"message": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune.",
+							"label": "moyenne des notes sans les effectifs"
+						},
+						{
+							"answer": "{{eval:141/5;d}}",
+							"message": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes.",
+							"label": "somme pondérée divisée par le nombre de notes différentes"
+						},
+						{
+							"answer": "{{eval:4;d}}",
+							"message": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note.",
+							"label": "moyenne des effectifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:36/5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7;d}}",
+							"message": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune.",
+							"label": "moyenne des notes sans les effectifs"
+						},
+						{
+							"answer": "{{eval:144/5;d}}",
+							"message": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes.",
+							"label": "somme pondérée divisée par le nombre de notes différentes"
+						},
+						{
+							"answer": "{{eval:4;d}}",
+							"message": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note.",
+							"label": "moyenne des effectifs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque note compte autant de fois que son effectif ; on divise par le nombre d'élèves de la classe.",
+					"Classe A : $\\dfrac{5 \\times 2 + 6 \\times 4 + 7 \\times 7 + 8 \\times 5 + 9 \\times 2}{20} = \\dfrac{141}{20} = \\textcolor{{{color:primary}}}{7{,}05}$.",
+					"Classe B : $\\dfrac{5 \\times 4 + 6 \\times 3 + 7 \\times 3 + 8 \\times 5 + 9 \\times 5}{20} = \\dfrac{144}{20} = \\textcolor{{{color:primary}}}{7{,}2}$.",
+					"La classe B a la meilleure moyenne."
+				]
+			},
+			"hint": "Pour chaque classe : multiplie chaque note par son effectif, ajoute, puis divise par le nombre d'élèves."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12,3", "11,9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des notes sans les effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "11,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de notes différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["49,2", "11,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "11,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des notes sans les effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12,3", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de notes différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12,3", "47,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12,3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7,05", "7,2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des notes sans les effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7", "7,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de notes différentes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["28,2", "7,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "7,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des notes sans les effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7,05", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des notes écrites dans le tableau, sans tenir compte du nombre d'élèves qui ont eu chacune."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de notes différentes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7,05", "28,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque note par son effectif, mais il faut diviser par le nombre total d'élèves, pas par le nombre de notes différentes."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7,05", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des effectifs : la moyenne cherchée est une note."
+			}
+		}
+	]
+}

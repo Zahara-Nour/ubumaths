@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > étendue",
+		"point": "4-041"
+	},
+	"title": "Méthode : calculer et interpréter une étendue",
+	"description": "Choisir sans calculer : l'étendue d'un tableau d'effectifs (valeurs, pas effectifs), l'indicateur de la dispersion",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs. Pour calculer son étendue, on soustrait…\n\n```choix\n- la plus petite valeur de la plus grande valeur\n- le plus petit effectif du plus grand effectif\n- la valeur de la première colonne de celle de la dernière, sans regarder si elles sont rangées\n- $0$ de la plus grande valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'étendue est la plus grande valeur moins la plus petite : on lit les **valeurs**, pas les effectifs.",
+					"Les colonnes ne sont pas toujours rangées : on cherche vraiment la plus grande et la plus petite valeur."
+				]
+			},
+			"hint": "L'étendue parle-t-elle des valeurs ou des effectifs ?"
+		},
+		{
+			"statement": "Pour savoir laquelle de deux classes a les notes les plus dispersées, on compare…\n\n```choix\n- leurs étendues\n- leurs moyennes\n- leurs médianes\n- leurs effectifs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'étendue mesure l'écart entre la plus haute et la plus basse note : c'est un indicateur de dispersion.",
+					"La moyenne et la médiane disent le niveau de la classe, pas l'écart entre les notes."
+				]
+			},
+			"hint": "Quel indicateur mesure l'écart entre les notes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Valeurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : colonnes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étendues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyennes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médianes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

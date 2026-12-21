@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "4-040"
+	},
+	"title": "Méthode : trouver la médiane d'une petite série, les étapes",
+	"description": "Étapes à ranger pour trouver une médiane : ranger, compter, repérer le milieu, conclure (effectif impair, puis pair)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut trouver la médiane d'une série de $9$ valeurs, écrites dans le désordre.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Ranger les valeurs dans l'ordre croissant\n- Compter les valeurs : l'effectif total ($9$, un nombre impair)\n- Repérer la valeur du milieu : la $5^{\\text{e}}$, avec $4$ valeurs avant et $4$ après\n- Conclure : la médiane est cette $5^{\\text{e}}$ valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range d'abord : le milieu n'a de sens que dans une série rangée.",
+					"$9$ est impair : une seule valeur au milieu, la $5^{\\text{e}}$."
+				]
+			},
+			"hint": "Quelle étape faut-il faire avant de chercher le milieu ?"
+		},
+		{
+			"statement": "On veut trouver la médiane d'une série de $10$ valeurs, écrites dans le désordre.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Ranger les valeurs dans l'ordre croissant\n- Compter les valeurs : l'effectif total ($10$, un nombre pair)\n- Repérer les deux valeurs du milieu : la $5^{\\text{e}}$ et la $6^{\\text{e}}$\n- Conclure : la médiane est la moyenne de ces deux valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range d'abord : le milieu n'a de sens que dans une série rangée.",
+					"$10$ est pair : deux valeurs au milieu, la $5^{\\text{e}}$ et la $6^{\\text{e}}$ ; la médiane est leur moyenne."
+				]
+			},
+			"hint": "Quelle étape faut-il faire avant de chercher le milieu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

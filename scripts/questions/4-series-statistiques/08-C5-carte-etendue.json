@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > étendue",
+		"point": "4-041"
+	},
+	"title": "Cours : l'étendue d'une série (carte)",
+	"description": "Carte de cours : étendue = max − min, valeurs et non effectifs, l'étendue mesure la dispersion, même moyenne et étendues différentes",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que l'**étendue** d'une série ? Que mesure-t-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Étendue** $=$ plus grande valeur $-$ plus petite valeur.",
+					"Avec un tableau d'effectifs, on prend les **valeurs**, pas les effectifs.",
+					"L'étendue mesure la **dispersion** : plus elle est grande, plus les valeurs sont écartées les unes des autres.",
+					"Deux séries de même moyenne peuvent avoir des étendues très différentes : $9$ ; $10$ ; $11$ (étendue $2$) et $2$ ; $10$ ; $18$ (étendue $16$) ont toutes deux pour moyenne $10$."
+				]
+			},
+			"hint": "Quelles sont les deux valeurs qui servent à calculer l'étendue ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -54,7 +54,7 @@
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
- *          calcul-litteral-erreurs-5
+ *          calcul-litteral-erreurs-5, statistiques-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1410,6 +1410,19 @@ const CALCUL_LITTERAL_ERREURS_4: readonly string[] = [
 	'dac2e771-1de1-4379-82fd-0acb5af7d55c' // 4 « Factoriser »
 ];
 
+/** Chantier `series-4e-statistiques` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Comparer des séries : moyenne, médiane, étendue » (4e) et sa Préparation (5e) ; rien d'autre
+ *  ne change */
+const STATISTIQUES_ERREURS_4: readonly string[] = [
+	'087c7c9c-e359-4f9a-8ef8-7cf7b29c1730', // 5 « Calculer une moyenne non entière »
+	'21ebfb57-d44b-4be7-878e-d159fefda924', // 5 « Calculer une fréquence »
+	'410c104b-81cd-4a6b-8796-01a303d88f54', // 4 « Ajouter une valeur extrême »
+	'7bb351d0-be4f-4b90-a70c-471560537518', // 4 « Problèmes avec les indicateurs »
+	'c2497d96-498e-463a-82a0-611705a6e249', // 4 « Moyenne pondérée »
+	'c73289f0-0dbc-44d4-b66b-f88afb4960d4', // 5 « Calculer une moyenne »
+	'e4d9eb0f-a896-45f4-af15-12a737b2da5a' // 4 « Interpréter une étendue »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1851,6 +1864,10 @@ const LOTS: Record<string, Lot> = {
 	'calcul-litteral-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-calcul-litteral-erreurs',
 		cibles: CALCUL_LITTERAL_ERREURS_4
+	},
+	'statistiques-erreurs-4': {
+		dossier: 'scripts/questions/4-series-statistiques-erreurs',
+		cibles: STATISTIQUES_ERREURS_4
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "4-040"
+	},
+	"title": "Méthode : la place de la médiane dans une série rangée",
+	"description": "Choisir sans calculer : la place de la médiane dans une série rangée d'effectif impair, puis pair",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série de ${{n}}$ valeurs est rangée dans l'ordre croissant. Sa médiane est…\n\n```choix\n- la ${{eval:(n+1)/2}}^{\\text{e}}$ valeur\n- la ${{eval:(n-1)/2}}^{\\text{e}}$ valeur\n- la ${{eval:(n-1)/2}}{,}5^{\\text{e}}$ valeur\n- la moyenne des ${{n}}$ valeurs\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ est impair : la médiane est la valeur du milieu, avec ${{eval:(n-1)/2}}$ valeurs avant et ${{eval:(n-1)/2}}$ après.",
+					"C'est la ${{eval:(n+1)/2}}^{\\text{e}}$ valeur. La moyenne des valeurs est un autre indicateur."
+				]
+			},
+			"hint": "Combien de valeurs doit-il y avoir avant la médiane, et combien après ?"
+		},
+		{
+			"statement": "Une série de ${{n}}$ valeurs est rangée dans l'ordre croissant. Sa médiane est…\n\n```choix\n- la moyenne de la ${{eval:n/2}}^{\\text{e}}$ et de la ${{eval:n/2+1}}^{\\text{e}}$ valeur\n- la ${{eval:n/2}}^{\\text{e}}$ valeur\n- la ${{eval:n/2}}{,}5^{\\text{e}}$ valeur\n- la moyenne de la première et de la dernière valeur\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6|8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ est pair : il y a deux valeurs au milieu, la ${{eval:n/2}}^{\\text{e}}$ et la ${{eval:n/2+1}}^{\\text{e}}$.",
+					"La médiane est leur moyenne. La moyenne de la première et de la dernière valeur ne tient compte que des extrêmes."
+				]
+			},
+			"hint": "Avec un effectif pair, combien de valeurs y a-t-il au milieu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Valeur du milieu",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une place avant",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rang en demi",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Moyenne des deux du milieu",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : la première des deux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rang en demi",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : extrêmes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

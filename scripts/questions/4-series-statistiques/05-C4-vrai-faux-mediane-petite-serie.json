@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "4-040"
+	},
+	"title": "Cours : vrai ou faux sur la médiane d'une petite série",
+	"description": "Vrai ou faux : ranger d'abord, la médiane n'est pas toujours une valeur de la série, médiane et moyenne ne sont pas toujours égales",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver la médiane d'une série, on commence par ranger ses valeurs dans l'ordre croissant.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La médiane est la valeur du milieu de la série **rangée** : sans ranger, le milieu de la liste ne veut rien dire.",
+					"On range, on compte, puis on cherche le milieu."
+				]
+			},
+			"hint": "Le milieu d'une liste en désordre a-t-il un sens ?"
+		},
+		{
+			"statement": "La médiane d'une série est toujours une des valeurs de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec un effectif pair, la médiane est la moyenne des deux valeurs du milieu.",
+					"Par exemple, pour $3$ ; $5$ ; $8$ ; $10$, la médiane est $\\dfrac{5 + 8}{2} = 6{,}5$, qui n'est pas une valeur de la série."
+				]
+			},
+			"hint": "Que se passe-t-il quand l'effectif est pair ?"
+		},
+		{
+			"statement": "La médiane et la moyenne d'une série sont toujours égales.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $2$ ; $3$ ; $10$, la médiane est $3$ et la moyenne est $\\dfrac{2 + 3 + 10}{3} = 5$.",
+					"La médiane est la valeur du milieu ; la moyenne tient compte de la taille de chaque valeur."
+				]
+			},
+			"hint": "Essaie avec trois nombres dont un très grand."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
