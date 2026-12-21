@@ -1252,6 +1252,10 @@ l'export RGPD. La même migration ferme une course de `credit_daily_game_reward`
 verrou consultatif par élève, jeu et jour avant de chercher la première victoire du jour. Le
 classement se lit, comme celui des énigmes, par tout compte connecté de l'école (prof compris).
 Test : `tests/integration/comptes-mere-ubu.test.ts`.
+Validation d'énigme à la main (migration `20261221111400`, L216) : `validate_riddle_attempt` lit
+la tentative en `FOR UPDATE` ; une seconde validation simultanée de la même tentative attend la
+première, puis ne la trouve plus en attente et échoue. Aucun droit ni policy changé. Test :
+`tests/integration/enigme-validee-a-la-main.test.ts`.
 Cache-cache (migration `20261220112436`, chantier `qui-est-ce`, lot 6) : type de jeu `cache_cache`
 de `record_game_reward`, ajouté aux mêmes endroits que `comptes` (liste blanche, deux contraintes,
 libellés « Cache-cache : … »). Aucune table ni policy : un duel gagné garde son identifiant dans
