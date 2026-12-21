@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts gidouille-concurrence
 date: 2026-12-21
-status: mergé, migration en attente
+status: fini (#4393, migration en prod le 2026-12-21)
 ---
 
 # Lot `gidouille-concurrence` (L216)
