@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR du lot #4391 mergée ; brouillons à créer par David._
+_Mis à jour le 2026-12-21 : 22 brouillons créés et rangés en prod ; relecture demandée à David._
 
-- **État** : lot mergé (#4391) · **Prochaine action** : après la création des brouillons (ids écrits dans ce
-  worktree), migration de rangement (`migration-rangement.ts --nom 4_series_equations`), PR, `db:migrate` par David,
-  relecture dans `/dev/modeles` · **En attente de David** : `create-questions --publier` (22 brouillons, depuis ce
-  worktree) et `update-published-questions --lot equations-erreurs-4 --publier` (depuis le dépôt principal) ·
-  **Pièges** : programme en pseudo-code trop large sur téléphone avec « répéter jusqu'à ce que » → « tant que … ≠ … » ·
-  **Worktree / branche** : `../ubumaths-wt-series-4e-equations-rangement`, `feat/series-4e-equations-rangement`.
+- **État** : lot (#4391) et rangement (#4396) mergés ; 22 brouillons en prod, rangés (lu en base) ; erreurs prévues des
+  9 publiés écrites en prod (`equations-erreurs-4`) · **Prochaine action** : après la relecture, `publier-lot.ts --dir
+scripts/questions/4-series-equations --publier` par David, puis le fichier des séries (worktree
+  `series-4e-equations-fichier`) · **En attente de David** : relecture des 22 brouillons dans `/dev/modeles` (niveau 4,
+  brouillons) · **Pièges** : le `db:migrate` du rangement a poussé aussi trois migrations d'autres sessions
+  (rls-lecture-2, gidouille-concurrence, conformite-purges), sessions prévenues · **Worktree / branche** : aucun.
 
 ---
 
@@ -189,3 +189,4 @@ changent.
 - 2026-12-21 : découpage et composition validés (« je valide », les 5 recommandations) ; phase 0 du lot proposée.
 - 2026-12-21 : phase 0 validée (« oui ») ; lot écrit (22 neufs, 9 publiés complétés), essai local, PR du lot.
 - 2026-12-21 : PR du lot #4391 mergée ; worktree de rangement ouvert, brouillons demandés à David.
+- 2026-12-21 : brouillons créés par David, rangement mergé (#4396) et migré (avec trois migrations d'autres sessions, prévenues), erreurs des 9 publiés écrites en prod ; relecture demandée.
