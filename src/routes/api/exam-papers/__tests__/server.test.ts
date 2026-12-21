@@ -24,6 +24,7 @@ const BODY = {
 const ROW = {
 	id: 'p1',
 	year: 2025,
+	month: 6,
 	centre: 'Métropole',
 	exam_paper_label: 'Bac 2025 Métropole juin J1'
 };
@@ -73,7 +74,13 @@ describe('POST /api/exam-papers', () => {
 		);
 		expect(response.status).toBe(201);
 		expect(await response.json()).toEqual({
-			paper: { id: 'p1', year: 2025, centre: 'Métropole', label: 'Bac 2025 Métropole juin J1' },
+			paper: {
+				id: 'p1',
+				year: 2025,
+				month: 6,
+				centre: 'Métropole',
+				label: 'Bac 2025 Métropole juin J1'
+			},
 			existed: false
 		});
 	});

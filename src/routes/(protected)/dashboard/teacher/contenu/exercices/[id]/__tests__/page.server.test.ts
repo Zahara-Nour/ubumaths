@@ -95,16 +95,18 @@ const THEME_NODES = [{ theme_id: 't-calcul', node_id: 's-addition' }];
 
 // Sujets d'examen (ADR 0058, PR 3) : nom fabriqué par la base (`exam_paper_label`).
 const EXAM_PAPERS = [
-	{ id: 'p-2024', year: 2024, centre: 'Asie', exam_paper_label: 'Bac 2024 Asie juin J1' },
+	{ id: 'p-2024', year: 2024, month: 6, centre: 'Asie', exam_paper_label: 'Bac 2024 Asie juin J1' },
 	{
 		id: 'p-2025-b',
 		year: 2025,
+		month: 6,
 		centre: 'Métropole',
 		exam_paper_label: 'Bac 2025 Métropole juin J1'
 	},
 	{
 		id: 'p-2025-a',
 		year: 2025,
+		month: 5,
 		centre: 'Amérique du Nord',
 		exam_paper_label: 'Bac 2025 Amérique du Nord mai J1'
 	}

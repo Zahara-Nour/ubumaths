@@ -356,6 +356,7 @@ export const createExerciseSchema = exerciseBaseSchema
 		{ message: 'Il faut des niveaux de guidage, ou un énoncé et une correction' }
 	)
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
+	.refine(examPaperWithNumber.check, examPaperWithNumber.params)
 	// Non coché à la création tant que le professeur ne le demande pas.
 	.transform((data) => ({
 		...data,

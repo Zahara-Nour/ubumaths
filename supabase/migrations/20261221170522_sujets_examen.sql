@@ -73,7 +73,9 @@ create table public.exam_papers (
 	constraint exam_papers_day_range check (day between 1 and 3),
 	constraint exam_papers_centre_format check (
 		centre is null
-		or (btrim(centre) <> '' and centre = btrim(centre) and char_length(centre) <= 60)
+		or (btrim(centre) <> '' and centre = btrim(centre) and char_length(centre) <= 60
+			-- ni caractère de contrôle ni renversement de sens (texte lu sans compte)
+			and centre !~ '[[:cntrl:]\u200e\u200f\u202a-\u202e\u2066-\u2069]')
 	),
 	constraint exam_papers_variant_valid check (
 		variant in ('secours', 'groupe-1', 'groupe-2', 'devoile', 'sujet-zero')
@@ -179,14 +181,20 @@ create trigger exercises_exam_source
 
 -- Sujet corrigé par l'admin : le texte de ses exercices suit. DEFINER : l'admin
 -- n'a pas le droit d'écrire les exercices du prof ; la fonction ne touche que
--- `source` des exercices de CE sujet, sans paramètre venu de l'appelant.
+-- `source` des exercices de CE sujet, sans paramètre venu de l'appelant. Garde
+-- d'appelant : un compte connecté qui n'est pas admin est refusé, même si une
+-- policy UPDATE venait un jour à s'élargir (service et migrations passent).
 create function public.exam_papers_rewrite_sources()
 returns trigger
 language plpgsql
 security definer
-set search_path = ''
+set search_path = public, pg_temp
 as $$
 begin
+	if coalesce(auth.role(), '') in ('anon', 'authenticated') and not public.is_admin() then
+		raise exception 'Correction du sujet refusée : droits insuffisants.'
+			using errcode = 'insufficient_privilege';
+	end if;
 	update public.exercises e
 	   set source = public.exam_paper_label(new) || ' · exercice ' || e.exam_exercise_number::text
 	 where e.exam_paper_id = new.id;
@@ -194,6 +202,7 @@ begin
 end;
 $$;
 
+alter function public.exam_papers_rewrite_sources() owner to postgres;
 revoke execute on function public.exam_papers_rewrite_sources() from public, anon, authenticated;
 
 create trigger exam_papers_rewrite_sources

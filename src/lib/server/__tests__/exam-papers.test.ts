@@ -26,6 +26,7 @@ const INPUT: ExamPaperInput = {
 const ROW = {
 	id: 'p1',
 	year: 2025,
+	month: 6,
 	centre: 'Métropole',
 	exam_paper_label: 'Bac 2025 Métropole juin J1'
 };
@@ -47,6 +48,8 @@ describe('examPaperInputSchema', () => {
 		['précision inconnue', { variant: 'pirate' }],
 		['examen sans UUID', { source_type_id: 'bac' }],
 		['centre trop long', { centre: 'x'.repeat(61) }],
+		['centre avec retour à la ligne', { centre: 'Métro\npole' }],
+		['centre avec renversement de sens', { centre: 'Métropole\u202e' }],
 		['clé en trop', { created_by: BAC }]
 	])('refuse : %s', (_name, fields) => {
 		expect(examPaperInputSchema.safeParse({ ...INPUT, ...fields }).success).toBe(false);
@@ -60,7 +63,13 @@ describe('createExamPaper', () => {
 		expect(result).toEqual({
 			ok: true,
 			existed: false,
-			paper: { id: 'p1', year: 2025, centre: 'Métropole', label: 'Bac 2025 Métropole juin J1' }
+			paper: {
+				id: 'p1',
+				year: 2025,
+				month: 6,
+				centre: 'Métropole',
+				label: 'Bac 2025 Métropole juin J1'
+			}
 		});
 	});
 
@@ -95,9 +104,15 @@ describe('listExamPapers', () => {
 	it('du plus récent au plus ancien, puis par nom', async () => {
 		const fake = createFakeSupabase(() => ({
 			data: [
-				{ id: 'a', year: 2024, centre: 'Asie', exam_paper_label: 'Bac 2024 Asie juin J1' },
+				{
+					id: 'a',
+					year: 2024,
+					month: 6,
+					centre: 'Asie',
+					exam_paper_label: 'Bac 2024 Asie juin J1'
+				},
 				ROW,
-				{ id: 'b', year: 2025, centre: 'Asie', exam_paper_label: 'Bac 2025 Asie juin J1' }
+				{ id: 'b', year: 2025, month: 6, centre: 'Asie', exam_paper_label: 'Bac 2025 Asie juin J1' }
 			]
 		}));
 		const papers = await listExamPapers(fake.client);

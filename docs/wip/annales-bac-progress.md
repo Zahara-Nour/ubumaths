@@ -2,8 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) commencée le 2026-12-21 : phase 0 tranchée (§ « PR 3 — sujet d'examen »). v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : PR 3 : tests rouges, migration `exam_papers`, éditeur de la source, texte écrit en base (§ « Réponses de David »). Revue `code-reviewer` + `security-auditor`.
+- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) codée, testée, revue (`code-reviewer` + `security-auditor`, findings traités), PR ouverte depuis `feat/annales-bac-sujets`. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : PR 3 verte → merger, puis `db:migrate` depuis le dépôt principal à jour (migration additive `20261221170522`, conditions remplies : accès tranché, tests rouges sans elle, audit sans bloquant restant), vérifier en lecture seule. Ensuite PR 4 (niveau calculé).
 - **En attente de David** : rien.
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `ubumaths-wt-annales-bac-sujets`, branche `feat/annales-bac-sujets`.
@@ -514,3 +514,10 @@ centre, jour) ne suffisent pas à distinguer tous les sujets.
   la base a écrit « Bac 2021 Amérique du Nord mai · exercice 2 » ; 0 erreur de console.
 - Laissé : renommer un type de source (`source_types.name`) ne réécrit pas les textes déjà écrits (rare, admin) ;
   la sauvegarde admin (`exercise-backup.ts`) garde le texte, pas le sujet.
+- Revues (2026-12-21) : `code-reviewer` aucun bloquant ; corrigé : retirer le sujet met son texte dans le champ libre
+  (visible), l'année ne fait que filtrer (le sujet choisi reste), sujet sans numéro refusé aussi à la création, année
+  hors bornes refusée avant l'envoi, tri par mois, refus 409/400 aussi au POST. `security-auditor` : bloquant B1
+  (search_path du DEFINER sans `pg_temp`, garde de la CI) corrigé, plus garde d'appelant admin et déclaration dans
+  `DECLENCHEURS_DEFINER_VERIFIES` (M1), centre sans caractère de contrôle ni bidi (F1). Avis : `db:migrate` permis
+  une fois B1 corrigé. Laissé (F2, F3, F4) : numéro déjà pris révélé par le 409 (seul le prof écrit), renommer un
+  examen ne réécrit pas les textes, `created_at` lisible.

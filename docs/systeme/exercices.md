@@ -306,7 +306,12 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   avec `existed: true`) ; corrigée et supprimée par l'admin seul ; un sujet qui a des exercices ne se
   supprime pas (clé étrangère RESTRICT, 23503). Le sujet d'un exercice se lit et s'écrit comme
   l'exercice (`PUT /api/exercises/[id]`, numéro déjà pris → 409). Garde :
-  `tests/integration/sujets-examen.test.ts`. _Vérifié le 2026-12-21._
+  `tests/integration/sujets-examen.test.ts`. Le trigger `exam_papers_rewrite_sources` (DEFINER)
+  refuse tout compte connecté non admin (garde d'appelant, déclaré dans
+  `DECLENCHEURS_DEFINER_VERIFIES`) ; le centre refuse caractères de contrôle et renversements de
+  sens (texte lu sans compte). Limites assumées : renommer un examen (`source_types.name`) ne
+  réécrit pas les textes déjà écrits ; la sauvegarde admin et l'export gardent le texte de la
+  source, pas le lien au sujet. _Vérifié le 2026-12-21._
 - **Maîtrise** : l'élève lit et écrit ses lignes ; le prof (et l'admin) **lit** celles des élèves
   de ses classes (`is_teacher_of_student`, migration 20261012120000).
 - **API** : `requireRole(locals, 'teacher')` sur l'écriture et le partage, puis contrôle

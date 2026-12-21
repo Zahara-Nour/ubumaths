@@ -852,4 +852,16 @@ describe('sujet d’examen d’un exercice (ADR 0058, PR 3)', () => {
 	])('refuse : %s', (_name, body) => {
 		expect(updateExerciseSchema.safeParse(body).success).toBe(false);
 	});
+
+	it('à la création aussi, un sujet demande son numéro', () => {
+		const base = {
+			category: 'application',
+			variations: [{ label: 'guided', statement_md: 'É', solution_md: 'C' }]
+		};
+		expect(createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER }).success).toBe(false);
+		expect(
+			createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER, exam_exercise_number: 1 })
+				.success
+		).toBe(true);
+	});
 });

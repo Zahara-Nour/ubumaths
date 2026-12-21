@@ -11,9 +11,9 @@ import ExamSourceField from '../ExamSourceField.svelte';
  */
 
 const papers = [
-	{ id: 'p-met', year: 2025, centre: 'Métropole', label: 'Bac 2025 Métropole juin J1' },
-	{ id: 'p-asie', year: 2025, centre: 'Asie', label: 'Bac 2025 Asie juin J1' },
-	{ id: 'p-old', year: 2024, centre: 'Métropole', label: 'Bac 2024 Métropole juin J1' }
+	{ id: 'p-met', year: 2025, month: 6, centre: 'Métropole', label: 'Bac 2025 Métropole juin J1' },
+	{ id: 'p-asie', year: 2025, month: 6, centre: 'Asie', label: 'Bac 2025 Asie juin J1' },
+	{ id: 'p-old', year: 2024, month: 6, centre: 'Métropole', label: 'Bac 2024 Métropole juin J1' }
 ];
 const sourceTypes = [{ id: 'st-bac', name: 'Bac' }];
 
@@ -72,6 +72,52 @@ describe('ExamSourceField', () => {
 		expect(onchange).toHaveBeenCalled();
 	});
 
+	it('changer d’année ne détache pas le sujet choisi', async () => {
+		await render(ExamSourceField, {
+			papers,
+			sourceTypes,
+			paperId: 'p-met',
+			exerciseNumber: 2,
+			source: ''
+		});
+		await page.getByRole('combobox', { name: 'Année du sujet' }).click();
+		await page.getByRole('option', { name: '2024' }).click();
+		await expect
+			.element(page.getByText('Bac 2025 Métropole juin J1 · exercice 2'))
+			.toBeInTheDocument();
+	});
+
+	it('retirer le sujet : son texte devient le texte libre, visible et modifiable', async () => {
+		await render(ExamSourceField, {
+			papers,
+			sourceTypes,
+			paperId: 'p-met',
+			exerciseNumber: 2,
+			source: 'Ancien texte'
+		});
+		await page.getByRole('combobox', { name: 'Sujet d’examen' }).click();
+		await page.getByRole('option', { name: 'Aucun (texte libre)' }).click();
+		await expect
+			.element(page.getByLabelText('Source (texte libre)'))
+			.toHaveValue('Bac 2025 Métropole juin J1 · exercice 2');
+	});
+
+	it('nouveau sujet : une année hors des bornes ne part pas', async () => {
+		const fetchMock = vi.fn();
+		vi.stubGlobal('fetch', fetchMock);
+		await render(ExamSourceField, {
+			papers,
+			sourceTypes,
+			paperId: null,
+			exerciseNumber: null,
+			source: ''
+		});
+		await page.getByRole('button', { name: 'Nouveau sujet' }).click();
+		await userEvent.fill(page.getByRole('spinbutton', { name: 'Année' }), '');
+		await page.getByRole('button', { name: 'Créer et choisir' }).click();
+		expect(fetchMock).not.toHaveBeenCalled();
+	});
+
 	it('nouveau sujet : créé par l’API, puis choisi', async () => {
 		const fetchMock = vi.fn(async () =>
 			Response.json(
@@ -79,6 +125,7 @@ describe('ExamSourceField', () => {
 					paper: {
 						id: 'p-new',
 						year: 2026,
+						month: 6,
 						centre: 'Polynésie',
 						label: 'Bac 2026 Polynésie juin J1'
 					},

@@ -244,7 +244,9 @@ describe('sujets d’examen', () => {
 				{ year: 1999 },
 				{ variant: 'pirate' },
 				{ centre: '   ' },
-				{ centre: ' Métropole' }
+				{ centre: ' Métropole' },
+				{ centre: 'Métro\npole' },
+				{ centre: 'Métropole\u202e' }
 			];
 			for (const fields of cases) {
 				const { error } = await teacher

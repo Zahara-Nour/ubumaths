@@ -49,6 +49,7 @@ export const EXAM_EXERCISE_NUMBER_MAX = 20;
 export interface ExamPaperOption {
 	id: string;
 	year: number;
+	month: number;
 	centre: string | null;
 	label: string;
 }
@@ -65,6 +66,13 @@ export function knownCentres(papers: readonly ExamPaperOption[]): string[] {
 		if (p.centre && !byKey.has(p.centre.toLowerCase())) byKey.set(p.centre.toLowerCase(), p.centre);
 	}
 	return [...byKey.values()].sort((a, b) => a.localeCompare(b, 'fr'));
+}
+
+/** Du plus récent au plus ancien : année, puis mois (septembre après juin), puis nom. */
+export function sortPapers(papers: readonly ExamPaperOption[]): ExamPaperOption[] {
+	return [...papers].sort(
+		(a, b) => b.year - a.year || a.month - b.month || a.label.localeCompare(b.label, 'fr')
+	);
 }
 
 /** Années des sujets, la plus récente d'abord. */

@@ -20,6 +20,7 @@ import {
 	SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE,
 	isSearchIndexedViolation
 } from '#lib/server/exercise-search-indexed.ts';
+import { examPaperWriteRefusal } from '#lib/server/exam-papers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/exercises/+server');
@@ -133,6 +134,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		if (isSearchIndexedViolation(result.error)) {
 			throw error(400, SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE);
 		}
+		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
+		const examRefusal = examPaperWriteRefusal(result.error as { code?: string; message: string });
+		if (examRefusal) throw error(examRefusal.status, examRefusal.message);
 		logger.error('Failed to create exercise:', result.error);
 		throw error(500, 'Impossible de créer l’exercice');
 	}

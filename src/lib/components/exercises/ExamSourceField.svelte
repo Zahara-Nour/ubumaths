@@ -20,8 +20,11 @@
 		EXAM_PAPER_MONTHS,
 		EXAM_PAPER_VARIANTS,
 		examSourceText,
+		EXAM_PAPER_YEAR_MAX,
+		EXAM_PAPER_YEAR_MIN,
 		knownCentres,
 		paperYears,
+		sortPapers,
 		type ExamPaperOption
 	} from '#lib/exercises/exam-papers.ts';
 	import { Plus } from '@lucide/svelte';
@@ -85,7 +88,8 @@
 	let newVariant = $state(NONE);
 
 	let years = $derived(paperYears(papers));
-	let papersOfYear = $derived(papers.filter((p) => String(p.year) === year));
+	// L'année filtre la liste, sans jamais détacher le sujet choisi : il y reste
+	let papersOfYear = $derived(papers.filter((p) => String(p.year) === year || p.id === paperId));
 	let paper = $derived(papers.find((p) => p.id === paperId));
 	let preview = $derived(
 		paper && exerciseNumber ? examSourceText(paper.label, exerciseNumber) : null
@@ -98,6 +102,8 @@
 
 	function choosePaper(id: string) {
 		if (id === NONE) {
+			// Le texte que la base avait écrit devient le texte libre, sous les yeux du prof
+			if (preview) source = preview;
 			paperId = null;
 			exerciseNumber = null;
 		} else {
@@ -109,7 +115,6 @@
 
 	function chooseYear(value: string) {
 		year = value;
-		if (paper && String(paper.year) !== value) choosePaper(NONE);
 	}
 
 	function setNumber(event: Event) {
@@ -126,7 +131,12 @@
 
 	async function createPaper() {
 		const yearValue = Number(newYear);
-		if (!newTypeId || !Number.isInteger(yearValue)) {
+		if (
+			!newTypeId ||
+			!Number.isInteger(yearValue) ||
+			yearValue < EXAM_PAPER_YEAR_MIN ||
+			yearValue > EXAM_PAPER_YEAR_MAX
+		) {
 			toaster.error('Choisis l’examen et l’année du sujet');
 			return;
 		}
@@ -155,9 +165,7 @@
 			}
 			const created = body.paper;
 			if (!papers.some((p) => p.id === created.id)) {
-				papers = [...papers, created].sort(
-					(a, b) => b.year - a.year || a.label.localeCompare(b.label, 'fr')
-				);
+				papers = sortPapers([...papers, created]);
 			}
 			year = String(created.year);
 			choosePaper(created.id);
