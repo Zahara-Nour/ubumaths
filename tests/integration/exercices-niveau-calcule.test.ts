@@ -59,6 +59,7 @@ describe('niveau calculé des exercices', () => {
 	let teacherId: string;
 	let teacher: LocalClient;
 	let student: LocalClient;
+	let studentId: string;
 	let branchId: string;
 
 	/** Nœuds créés par un test, du plus profond au moins profond pour le ménage. */
@@ -146,6 +147,7 @@ describe('niveau calculé des exercices', () => {
 		teacherId = teacherProfile.id;
 		teacher = await clientFor(teacherProfile.email);
 		student = await clientFor(studentProfile.email);
+		studentId = studentProfile.id;
 		const { data, error } = await service
 			.from('classification_nodes')
 			.insert({ kind: 'branch', name: `TEST branche ${crypto.randomUUID().slice(0, 8)}` })
@@ -321,6 +323,31 @@ describe('niveau calculé des exercices', () => {
 				.in('exercise_id', [pub, priv]);
 			expect(error).toBeNull();
 			expect(data).toEqual([{ exercise_id: pub, point_id: p }]);
+		});
+
+		it('un élève lit les points et le niveau d’un exercice qui lui est donné', async () => {
+			const notion = await node('notion', branchId);
+			const p = await point(notion, '2');
+			const given = await exercise([notion], [p], false);
+			const { error: aErr } = await service.from('exercise_assignments').insert({
+				exercise_id: given,
+				assigned_by: teacherId,
+				assigned_to_type: 'student',
+				student_id: studentId,
+				is_active: true
+			});
+			if (aErr) throw new Error(`affectation impossible : ${aErr.message}`);
+
+			const { data, error } = await student
+				.from('exercise_curriculum_points')
+				.select('point_id')
+				.eq('exercise_id', given);
+			expect(error).toBeNull();
+			expect(data).toEqual([{ point_id: p }]);
+			expect(await levelOf(given, student)).toMatchObject({
+				basis: 'points',
+				computed_grades: ['2']
+			});
 		});
 
 		it('un élève ne lit pas les points d’un exercice qui ne lui est pas donné', async () => {
