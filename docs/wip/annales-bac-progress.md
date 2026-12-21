@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. ADR 0058 écrit (statut « proposée »), comportements attendus et découpage en 9 PR écrits (section en fin de journal).
-- **Prochaine action** : après le go de David, passer l'ADR en « acceptée » et ouvrir la PR 1 (catégorie et format), tests d'abord. Ajouter la ligne Q8.3 à `futurs-chantiers.md` sur `main` dès qu'il est libre.
+- **Prochaine action** : après le go de David, passer l'ADR en « acceptée » et ouvrir la PR 1 (catégorie et format), tests d'abord.
 - **En attente de David** : validation de l'ADR 0058 (dont la partie Stockage), des comportements attendus et du découpage en PR.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
@@ -313,8 +313,7 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   (2025 Amérique du Nord J1 ex. 1 et 2, montrées le 2026-12-21), ensuite Claude continue seul.
 - **Q8.3 retirée du chantier (David, 2026-12-21)** : Claude pose aussi les **points du programme des 487
   exercices existants** (même méthode, validation automatique) ; le niveau se lit donc partout sur les points, le
-  repli par les nœuds ne sert presque plus, et la correction des ~13 points mal placés devient un constat. ⏳ À
-  ajouter à `docs/wip/futurs-chantiers.md` (§ Doublons de l'arbre) par un commit sur `main` : le 2026-12-21 le
+  repli par les nœuds ne sert presque plus, et la correction des ~13 points mal placés devient un constat. ✅ Ajouté le 2026-12-21 à `docs/wip/futurs-chantiers.md` (§ Doublons de l'arbre) par un commit sur `main` : le 2026-12-21 le
   dépôt principal portait un fichier indexé d'une autre session (`series-5e-calcul-litteral-progress.md`),
   `git pull --rebase` refusé, rien touché.
 - **Méthode de rattachement validée (David, 2026-12-21)** sur les deux exemples : un point du programme par
