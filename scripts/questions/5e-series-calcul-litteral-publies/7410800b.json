@@ -1,0 +1,108 @@
+{
+	"id": "7410800b-83d3-40a3-8a2d-dc4b16a4679d",
+	"title": "Simplifier à l'aide d'un carré ou d'un cube",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c|x|y"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}^2"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression littérale :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{p}}}$ est écrit $\\textcolor{{{color:primary.1}}}{2}$ fois : c’est ${{p}}^{\\textcolor{{{color:primary.1}}}{2}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}^3"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression littérale :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "p*p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{p}}}$ est écrit $\\textcolor{{{color:primary.1}}}{3}$ fois : c’est ${{p}}^{\\textcolor{{{color:primary.1}}}{3}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "bonne réponse y^2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y*y"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "expression recopiée y*y",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y^3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "bonne réponse y^3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y*y*y"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "expression recopiée y*y*y",
+			"variationIndex": 1
+		}
+	]
+}

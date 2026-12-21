@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "5-039"
+	},
+	"title": "Méthode : réduire une somme",
+	"description": "Choisir sans calculer : regrouper les termes en x et les nombres ; x = 1x ; pièges : tout additionner, de gauche à droite, on ne peut pas, x = 0",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour réduire ${{a}}x + {{b}} + {{c}}x + {{d}}$, on…\n\n```choix\n- regroupe les termes en $x$ d'une part, les nombres d'autre part\n- additionne tous les nombres : ${{eval:a+b+c+d}}x$\n- calcule de gauche à droite : ${{eval:a+b}}x + {{c}}x + {{d}}$\n- ne peut pas : il y a des $x$ et des nombres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regroupe ${{a}}x + {{c}}x = {{eval:a+c}}x$ d'une part, ${{b}} + {{d}} = {{eval:b+d}}$ d'autre part : on obtient ${{eval:a+c}}x + {{eval:b+d}}$.",
+					"Tout additionner mélange les $x$ et les nombres ; ${{a}}x + {{b}}$ ne donne pas ${{eval:a+b}}x$ ; et on peut réduire, à condition de ne pas mélanger les deux sortes de termes."
+				]
+			},
+			"hint": "Quels termes peut-on additionner entre eux ?"
+		},
+		{
+			"statement": "Pour réduire ${{a}}x - x$, on pense que…\n\n```choix\n- $x = 1x$\n- $x = 0$\n- on ne peut pas : il n'y a pas de nombre devant $x$\n- $x = x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Devant $x$, le nombre $1$ est sous-entendu : $x = 1x$. Donc ${{a}}x - x = {{a}}x - 1x = {{eval:a-1}}x$.",
+					"$x$ n'est pas nul ; l'absence de nombre devant $x$ veut dire $1$, pas « rien » ; et $x^2 = x \\times x$ n'a rien à voir ici."
+				]
+			},
+			"hint": "Quel nombre est sous-entendu devant $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Regrouper",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout additionner",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : de gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x = 1x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x = 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = x²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

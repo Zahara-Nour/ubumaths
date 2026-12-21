@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-040"
+	},
+	"title": "Méthode : prouver ou réfuter",
+	"description": "Choisir sans calculer : un contre-exemple pour réfuter, une lettre pour prouver « pour tout nombre », écrire un programme avec x et réduire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour prouver qu'une affirmation est fausse, on…\n\n```choix\n- cherche un contre-exemple : un seul nombre pour lequel elle est fausse\n- l'essaie sur trois nombres\n- l'écrit avec une lettre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une affirmation « pour tout nombre » est fausse dès qu'un seul nombre ne la vérifie pas : un contre-exemple suffit.",
+					"Trois essais où elle marche ne prouvent rien ; écrire avec une lettre sert à prouver qu'une affirmation est **vraie** pour tout nombre."
+				]
+			},
+			"hint": "Combien de nombres suffit-il de trouver pour qu'une affirmation soit fausse ?"
+		},
+		{
+			"statement": "Pour prouver qu'une affirmation est vraie pour tout nombre, on…\n\n```choix\n- l'écrit avec une lettre et on transforme l'expression (réduire, développer, factoriser)\n- l'essaie sur dix nombres\n- cherche un contre-exemple\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La lettre désigne **n'importe quel** nombre : ce qu'on prouve avec elle vaut pour tous les nombres.",
+					"Dix essais ne sont que des exemples ; un contre-exemple sert à prouver qu'une affirmation est **fausse**."
+				]
+			},
+			"hint": "Comment parler de « n'importe quel nombre » ?"
+		},
+		{
+			"statement": "Pour prouver qu'un programme de calcul donne toujours le double du nombre choisi, on…\n\n```choix\n- écrit le programme avec $x$, le nombre choisi, et on réduit l'expression obtenue\n- le lance avec $1$, $2$ et $3$\n- dessine un schéma du programme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On appelle $x$ le nombre choisi, on écrit le résultat en fonction de $x$ et on réduit : si on obtient $2x$, le programme donne toujours le double.",
+					"Trois essais ne sont que des exemples ; un schéma ne calcule rien."
+				]
+			},
+			"hint": "Comment écrire le résultat pour n'importe quel nombre choisi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Contre-exemple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois essais",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : avec une lettre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Lettre et transformation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dix essais",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contre-exemple",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Programme écrit avec x et réduit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : essais 1, 2, 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : schéma",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

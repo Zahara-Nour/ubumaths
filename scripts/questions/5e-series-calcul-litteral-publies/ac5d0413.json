@@ -1,0 +1,123 @@
+{
+	"id": "ac5d0413-2eee-4bed-998b-d540701667a0",
+	"title": "Réduire une somme",
+	"description": "Coefficients relatifs",
+	"grades": ["5"],
+	"level": 5,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:qp+rp}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:qp}}{{eval:rp;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{expression1}} &= ({{q}}{{eval:r;+}}) \\times {{p}} \\\\ &= {{eval:q+r}} \\times {{p}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-13c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "-7",
+				"r": "-6"
+			},
+			"description": "bonne réponse -13c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7c-6c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "-7",
+				"r": "-6"
+			},
+			"description": "expression recopiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "-7",
+				"r": "-6"
+			},
+			"description": "signe faux -c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "5",
+				"r": "-3"
+			},
+			"description": "bonne réponse 2c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "5",
+				"r": "-3"
+			},
+			"description": "8c (signe de -3 ignoré)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "5",
+				"r": "-5"
+			},
+			"description": "somme nulle : 0",
+			"variationIndex": 0
+		}
+	]
+}

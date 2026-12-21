@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-040"
+	},
+	"title": "Prouver avec des lettres : étapes à ranger",
+	"description": "Étapes à ranger : un programme (ajouter a, multiplier par 2, soustraire 2a) donne toujours le double ; la somme de trois entiers consécutifs est un multiple de 3",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "proof"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "**Programme** : choisir un nombre ; lui ajouter ${{a}}$ ; multiplier le résultat par $2$ ; soustraire ${{b}}$.\n\nOn veut prouver que ce programme donne toujours le double du nombre choisi. Range les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- On appelle $x$ le nombre choisi.\n- On lui ajoute ${{a}}$ : on obtient $x + {{a}}$.\n- On multiplie par $2$ et on développe : $2(x + {{a}}) = 2x + {{b}}$.\n- On soustrait ${{b}}$ : $2x + {{b}} - {{b}} = 2x$, le double du nombre choisi, pour tout nombre $x$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:2*a}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme d'abord le nombre choisi avec une lettre, puis on suit le programme étape par étape.",
+					"On développe $2(x + {{a}})$, puis on réduit : on trouve $2x$, quel que soit $x$."
+				]
+			},
+			"hint": "Par quoi commence une preuve avec des lettres ?"
+		},
+		{
+			"statement": "On veut prouver que la somme de trois entiers consécutifs est un multiple de $3$. Range les étapes de la preuve dans l'ordre.\n\n```ranger\nsigne: aucun\n- Soit $n$ un nombre entier : trois entiers consécutifs s'écrivent $n$, $n + 1$ et $n + 2$.\n- Leur somme vaut $n + (n + 1) + (n + 2)$.\n- On réduit : $n + (n + 1) + (n + 2) = 3n + 3$.\n- On factorise : $3n + 3 = 3(n + 1)$, donc la somme est un multiple de $3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme d'abord les trois nombres avec une lettre, puis on écrit leur somme.",
+					"On réduit, puis on factorise par $3$ pour faire apparaître $3 \\times (\\text{un entier})$."
+				]
+			},
+			"hint": "Comment écrit-on trois entiers qui se suivent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

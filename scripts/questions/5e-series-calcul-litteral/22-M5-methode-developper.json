@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "5-107"
+	},
+	"title": "Méthode : développer avec k(a + b)",
+	"description": "Choisir sans calculer : multiplier k par chaque terme ; le second terme de k(x − a) est − k × a ; pièges : x seulement, tout ajouter, − a, + ka",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour développer ${{k}}(x + {{a}})$, on…\n\n```choix\n- multiplie ${{k}}$ par $x$, puis ${{k}}$ par ${{a}}$, et on ajoute les deux produits\n- multiplie ${{k}}$ par $x$ seulement\n- ajoute ${{k}}$, $x$ et ${{a}}$\n- calcule ${{k}} \\times x \\times {{a}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$k(a + b) = ka + kb$ : ${{k}}$ multiplie **chaque** terme de la parenthèse, et on ajoute les produits : ${{k}}x + {{eval:k*a}}$.",
+					"Multiplier $x$ seulement oublie le second terme ; ajouter ${{k}}$ ne développe pas ; et $x$ et ${{a}}$ sont ajoutés dans la parenthèse, pas multipliés."
+				]
+			},
+			"hint": "Combien de termes la parenthèse contient-elle ?"
+		},
+		{
+			"statement": "Quand on développe ${{k}}(x - {{a}})$, le second terme est…\n\n```choix\n- $- {{k}} \\times {{a}}$, c'est-à-dire $- {{eval:k*a}}$\n- $- {{a}}$\n- $+ {{eval:k*a}}$\n- ${{k}} - {{a}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k!=a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie ${{k}}$ par ${{a}}$ et on garde la soustraction : ${{k}}(x - {{a}}) = {{k}}x - {{eval:k*a}}$.",
+					"$- {{a}}$ oublie de multiplier par ${{k}}$ ; $+ {{eval:k*a}}$ change la soustraction en addition ; ${{k}} - {{a}}$ soustrait au lieu de multiplier."
+				]
+			},
+			"hint": "Que devient ${{a}}$ quand on le multiplie par ${{k}}$ ? Et le signe $-$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Chaque terme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x seulement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × x × a",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "− k × a",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − a",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + ka",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k − a",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

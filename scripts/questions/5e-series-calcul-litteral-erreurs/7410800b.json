@@ -1,0 +1,214 @@
+{
+	"id": "7410800b-83d3-40a3-8a2d-dc4b16a4679d",
+	"title": "Simplifier à l'aide d'un carré ou d'un cube",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c|x|y"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}^2",
+					"expectedErrors": [
+						{
+							"label": "Le double",
+							"answer": "2{{p}}",
+							"message": "Tu as calculé le double : une lettre multipliée par elle-même donne son carré."
+						},
+						{
+							"label": "La lettre seule",
+							"answer": "{{p}}",
+							"message": "La lettre ne reste pas seule : multipliée par elle-même, elle donne son carré."
+						},
+						{
+							"label": "Lettre plus 2",
+							"answer": "{{p}}+2",
+							"message": "Tu as ajouté $2$ : une lettre multipliée par elle-même donne son carré."
+						}
+					]
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression littérale :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{p}}}$ est écrit $\\textcolor{{{color:primary.1}}}{2}$ fois : c’est ${{p}}^{\\textcolor{{{color:primary.1}}}{2}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}^3",
+					"expectedErrors": [
+						{
+							"label": "Le triple",
+							"answer": "3{{p}}",
+							"message": "Tu as calculé le triple : le produit de trois facteurs égaux à la lettre est son cube."
+						},
+						{
+							"label": "Le carré",
+							"answer": "{{p}}^2",
+							"message": "Tu as compté deux facteurs : il y en a trois, c'est le cube de la lettre."
+						},
+						{
+							"label": "Lettre plus 3",
+							"answer": "{{p}}+3",
+							"message": "Tu as ajouté $3$ : le produit de trois facteurs égaux à la lettre est son cube."
+						}
+					]
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression littérale :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "p*p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{p}}}$ est écrit $\\textcolor{{{color:primary.1}}}{3}$ fois : c’est ${{p}}^{\\textcolor{{{color:primary.1}}}{3}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "bonne réponse y^2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y*y"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "expression recopiée y*y",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y^3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "bonne réponse y^3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y*y*y"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y"
+			},
+			"description": "expression recopiée y*y*y",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : v0, le double",
+			"variationIndex": 0,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["2y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le double : une lettre multipliée par elle-même donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, la lettre seule",
+			"variationIndex": 0,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La lettre ne reste pas seule : multipliée par elle-même, elle donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettre plus 2",
+			"variationIndex": 0,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["y+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $2$ : une lettre multipliée par elle-même donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, le triple",
+			"variationIndex": 1,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["3y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le triple : le produit de trois facteurs égaux à la lettre est son cube."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, le carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["y^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux facteurs : il y en a trois, c'est le cube de la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre plus 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "y|y"
+			},
+			"answers": ["y+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $3$ : le produit de trois facteurs égaux à la lettre est son cube."
+			}
+		}
+	]
+}

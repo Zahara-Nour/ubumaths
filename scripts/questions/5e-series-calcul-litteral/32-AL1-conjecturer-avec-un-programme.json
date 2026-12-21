@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-042"
+	},
+	"title": "Conjecturer avec un programme",
+	"description": "Choisir la conjecture d’un programme Scratch d’après ses résultats pour 1, 2, 3, 4 : toujours le double ; toujours le nombre choisi plus 5 ; pièges : toujours pair, plus 2, k fois, plus 1, la liste des résultats",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\ndemander [Choisis un nombre.] et attendre\nmettre [x v] à (réponse)\nmettre [résultat v] à ((x) + ({{a}}))\nmettre [résultat v] à ((résultat) * (2))\nmettre [résultat v] à ((résultat) - ({{b}}))\ndire (résultat)\n```\n\nOn le lance avec $1$, $2$, $3$ et $4$.\n\n| Nombre choisi | Résultat dit |\n| --- | --- |\n| $1$ | ${{r1}}$ |\n| $2$ | ${{r2}}$ |\n| $3$ | ${{r3}}$ |\n| $4$ | ${{r4}}$ |\n\nQuelle conjecture permet de prévoir le résultat pour n'importe quel nombre choisi ?\n\n```choix\n- Le résultat est toujours le double du nombre choisi.\n- Le résultat est toujours un nombre pair.\n- Le résultat est toujours le nombre choisi plus $2$.\n- Les résultats sont $2$, $4$, $6$ et $8$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:2*a}}"
+				},
+				{
+					"name": "r1",
+					"expression": "2"
+				},
+				{
+					"name": "r2",
+					"expression": "4"
+				},
+				{
+					"name": "r3",
+					"expression": "6"
+				},
+				{
+					"name": "r4",
+					"expression": "8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le tableau, chaque résultat est le double du nombre choisi : $2 = 2 \\times 1$, $4 = 2 \\times 2$, $6 = 2 \\times 3$, $8 = 2 \\times 4$.",
+					"« Toujours pair » est vrai ici, mais ne dit pas quel résultat on obtient (et avec $2{,}5$, le résultat $5$ n'est pas pair) ; « plus $2$ » ne marche que pour $2$ ; la liste des résultats n'est faite que d'exemples.",
+					"La conjecture se prouve avec une lettre : $2(x + {{a}}) - {{b}} = 2x + {{b}} - {{b}} = 2x$."
+				]
+			},
+			"hint": "Compare chaque résultat au nombre choisi sur la même ligne."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\ndemander [Choisis un nombre.] et attendre\nmettre [x v] à (réponse)\nmettre [résultat v] à ((x) * ({{k}}))\nmettre [résultat v] à ((résultat) + (5))\nmettre [résultat v] à ((résultat) - ((x) * ({{m}})))\ndire (résultat)\n```\n\nOn le lance avec $1$, $2$, $3$ et $4$.\n\n| Nombre choisi | Résultat dit |\n| --- | --- |\n| $1$ | ${{r1}}$ |\n| $2$ | ${{r2}}$ |\n| $3$ | ${{r3}}$ |\n| $4$ | ${{r4}}$ |\n\nQuelle conjecture permet de prévoir le résultat pour n'importe quel nombre choisi ?\n\n```choix\n- Le résultat est toujours égal au nombre choisi plus $5$.\n- Le résultat est toujours égal à ${{k}}$ fois le nombre choisi.\n- Le résultat est toujours égal au nombre choisi plus $1$.\n- Les résultats sont $6$, $7$, $8$ et $9$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:k-1}}"
+				},
+				{
+					"name": "r1",
+					"expression": "6"
+				},
+				{
+					"name": "r2",
+					"expression": "7"
+				},
+				{
+					"name": "r3",
+					"expression": "8"
+				},
+				{
+					"name": "r4",
+					"expression": "9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le tableau, chaque résultat est le nombre choisi plus $5$ : $6 = 1 + 5$, $7 = 2 + 5$, $8 = 3 + 5$, $9 = 4 + 5$.",
+					"« ${{k}}$ fois le nombre choisi » ne regarde que la première étape du programme ; « plus $1$ » confond avec l'écart entre deux résultats qui se suivent ; la liste des résultats n'est faite que d'exemples.",
+					"La conjecture se prouve avec une lettre : ${{k}}x + 5 - {{m}}x = x + 5$."
+				]
+			},
+			"hint": "Compare chaque résultat au nombre choisi sur la même ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Le double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours pair",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : liste des résultats",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Plus 5",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k fois",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : liste des résultats",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,242 @@
+{
+	"id": "e66089e0-b7bd-49fe-a968-9a8df3d325fd",
+	"title": "Trouver un facteur commun",
+	"description": "Facteur commun apparent - littéral",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2|3|5|7"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}*{{b}}+{{a}}{{c}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans $\\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}$ et dans $\\textcolor{{{color:primary.0}}}{{{a}}}{{c}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} + \\textcolor{{{color:primary.0}}}{{{a}}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\left( {{b}} + {{c}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}{{c}}+{{a}}*{{b}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans $\\textcolor{{{color:primary.0}}}{{{a}}}{{c}}$ et dans $\\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}}{{c}} + \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\left( {{c}} + {{b}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}*{{b}}-{{a}}{{c}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans $\\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}$ et dans $\\textcolor{{{color:primary.0}}}{{{a}}}{{c}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} - \\textcolor{{{color:primary.0}}}{{{a}}}{{c}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\left( {{b}} - {{c}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}{{c}}-{{a}}*{{b}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans $\\textcolor{{{color:primary.0}}}{{{a}}}{{c}}$ et dans $\\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}}{{c}} - \\textcolor{{{color:primary.0}}}{{{a}}} \\times {{b}} &= \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\left( {{c}} - {{b}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}{{c}}+{{b}}{{c}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans ${{a}}\\textcolor{{{color:primary.0}}}{{{c}}}$ et dans ${{b}}\\textcolor{{{color:primary.0}}}{{{c}}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{c}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} {{a}}\\textcolor{{{color:primary.0}}}{{{c}}} + {{b}}\\textcolor{{{color:primary.0}}}{{{c}}} &= \\textcolor{{{color:primary.0}}}{{{c}}} \\times \\left( {{a}} + {{b}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "Trouve un facteur commun (autre que $1$).\n\n$${{a}}{{c}}-{{b}}{{c}}$$\n\nUn facteur commun est $?$.",
+			"correction": {
+				"steps": [
+					"**Facteur commun.** Un facteur commun est un facteur présent dans CHAQUE terme de la somme (ou de la différence).",
+					"Dans ${{a}}\\textcolor{{{color:primary.0}}}{{{c}}}$ et dans ${{b}}\\textcolor{{{color:primary.0}}}{{{c}}}$, le facteur $\\textcolor{{{color:primary.0}}}{{{c}}}$ apparaît dans chaque terme.",
+					"$$\\begin{align} {{a}}\\textcolor{{{color:primary.0}}}{{{c}}} - {{b}}\\textcolor{{{color:primary.0}}}{{{c}}} &= \\textcolor{{{color:primary.0}}}{{{c}}} \\times \\left( {{a}} - {{b}} \\right) \\end{align}$$",
+					"Un facteur commun est donc $\\textcolor{{{color:primary.2}}}{{{solution}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v4 bonne réponse",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v5 bonne réponse",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "5×9+5z : 5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "z n'est pas commun",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "5z+9z : z",
+			"variationIndex": 4
+		}
+	]
+}

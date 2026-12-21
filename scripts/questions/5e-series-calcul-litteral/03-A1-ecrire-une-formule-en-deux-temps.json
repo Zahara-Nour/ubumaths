@@ -1,0 +1,259 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-034"
+	},
+	"title": "Écrire une formule en deux temps",
+	"description": "Écrire une formule en deux temps : le triple du successeur 3(n + 1), le double augmenté de 5 2n + 5, le carré du successeur (n + 1)² ; erreurs prévues : parenthèses oubliées ou en trop, triple ou double ajouté, n² + 1",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triple du successeur de $n$ s'écrit $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3(n+1)",
+					"expectedErrors": [
+						{
+							"answer": "3n+1",
+							"message": "Tu as oublié les parenthèses : c'est tout le successeur $n + 1$ qui est multiplié par $3$.",
+							"label": "parenthèses oubliées"
+						},
+						{
+							"answer": "3+n+1",
+							"message": "Tu as ajouté $3$ : le triple, c'est multiplier par $3$.",
+							"label": "triple ajouté"
+						},
+						{
+							"answer": "n+3",
+							"message": "Tu as ajouté $3$ à $n$ : le triple, c'est multiplier par $3$, et le successeur, c'est ajouter $1$.",
+							"label": "n + 3"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le successeur de $n$ est $n + 1$.",
+					"Son triple est $3 \\times (n + 1)$, qui s'écrit $\\textcolor{{{color:primary}}}{3(n + 1)}$."
+				]
+			},
+			"hint": "Écris d'abord le successeur de $n$."
+		},
+		{
+			"statement": "Le double de $n$, augmenté de $5$, s'écrit $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2n+5",
+					"expectedErrors": [
+						{
+							"answer": "2(n+5)",
+							"message": "Tu as mis des parenthèses en trop : on double $n$, puis on ajoute $5$ au résultat.",
+							"label": "parenthèses en trop"
+						},
+						{
+							"answer": "2+n+5",
+							"message": "Tu as ajouté $2$ : le double, c'est multiplier par $2$.",
+							"label": "double ajouté"
+						},
+						{
+							"answer": "7n",
+							"message": "Tu as ajouté $2$ et $5$ : $2n + 5$ ne se regroupe pas en $7n$, car $5$ ne multiplie pas $n$.",
+							"label": "7n"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le double de $n$ est $2n$.",
+					"On l'augmente de $5$ : $\\textcolor{{{color:primary}}}{2n + 5}$."
+				]
+			},
+			"hint": "Écris d'abord le double de $n$."
+		},
+		{
+			"statement": "Le carré du successeur de $n$ s'écrit $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(n+1)^2",
+					"expectedErrors": [
+						{
+							"answer": "n^2+1",
+							"message": "Tu as élevé seulement $n$ au carré : c'est tout le successeur $n + 1$ qui est au carré.",
+							"label": "n² + 1"
+						},
+						{
+							"answer": "n+1^2",
+							"message": "Tu as élevé seulement $1$ au carré : c'est tout le successeur $n + 1$ qui est au carré.",
+							"label": "n + 1²"
+						},
+						{
+							"answer": "2(n+1)",
+							"message": "Tu as doublé : le carré, c'est multiplier le nombre par lui-même, pas par $2$.",
+							"label": "double"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le successeur de $n$ est $n + 1$.",
+					"Son carré est $(n + 1) \\times (n + 1)$, qui s'écrit $\\textcolor{{{color:primary}}}{(n + 1)^2}$ : les parenthèses sont indispensables."
+				]
+			},
+			"hint": "Écris d'abord le successeur de $n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3(n+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, autre écriture",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les parenthèses : c'est tout le successeur $n + 1$ qui est multiplié par $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : triple ajouté",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3+n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $3$ : le triple, c'est multiplier par $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $3$ à $n$ : le triple, c'est multiplier par $3$, et le successeur, c'est ajouter $1$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, autre écriture",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5+2n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèses en trop",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2(n+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis des parenthèses en trop : on double $n$, puis on ajoute $5$ au résultat."
+			}
+		},
+		{
+			"description": "Erreur prévue : double ajouté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2+n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $2$ : le double, c'est multiplier par $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 7n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $2$ et $5$ : $2 n + 5$ ne se regroupe pas en $7 n$, car $5$ ne multiplie pas $n$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["(n+1)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : n² + 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["n^2+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé seulement $n$ au carré : c'est tout le successeur $n + 1$ qui est au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 1²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["n+1^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé seulement $1$ au carré : c'est tout le successeur $n + 1$ qui est au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : double",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2(n+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé : le carré, c'est multiplier le nombre par lui-même, pas par $2$."
+			}
+		}
+	]
+}

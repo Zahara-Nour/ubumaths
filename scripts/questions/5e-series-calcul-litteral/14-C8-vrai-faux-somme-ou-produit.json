@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-037"
+	},
+	"title": "Cours : vrai ou faux sur somme ou produit",
+	"description": "Vrai ou faux : k(x + a) est une somme parce qu'il y a un + (faux) ; kx + a est une somme (vrai) ; (x + a) × k est un produit (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{k}}(x + {{a}})$ est une somme, parce qu'il y a un signe $+$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On calcule d'abord $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
+					"${{k}}(x + {{a}})$ est donc un **produit**, de facteurs ${{k}}$ et $x + {{a}}$. Le signe $+$ est dans la parenthèse : ce n'est pas la dernière opération."
+				]
+			},
+			"hint": "Quelle opération fait-on en dernier ?"
+		},
+		{
+			"statement": "${{k}}x + {{a}}$ est une somme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On calcule d'abord ${{k}}x = {{k}} \\times x$, puis on ajoute ${{a}}$ : la dernière opération est une addition.",
+					"${{k}}x + {{a}}$ est donc une **somme**, de termes ${{k}}x$ et ${{a}}$."
+				]
+			},
+			"hint": "Quelle opération fait-on en dernier ?"
+		},
+		{
+			"statement": "$(x + {{a}}) \\times {{k}}$ est un produit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On calcule d'abord la parenthèse $x + {{a}}$, puis on multiplie par ${{k}}$ : la dernière opération est une multiplication.",
+					"$(x + {{a}}) \\times {{k}}$ est donc un **produit**, de facteurs $x + {{a}}$ et ${{k}}$."
+				]
+			},
+			"hint": "Quelle opération fait-on en dernier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

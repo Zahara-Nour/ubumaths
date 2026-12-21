@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "5-038"
+	},
+	"title": "Problème : factoriser pour calculer vite",
+	"description": "Calcul mental n × a + n × (10 − a) = 10n ; prix de k classeurs à a € et k trousses à b € (a + b = 10) ; erreurs prévues : second produit oublié, facteur ajouté, facteurs multipliés, nombre d'objets oublié, tout ajouté",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En factorisant, ce calcul se fait de tête :\n\n$${{n}} \\times {{a}} + {{n}} \\times {{eval:10-a}} = ?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..98"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a+10-a}}",
+							"message": "Le nombre ${{eval:10-a}}$ est lui aussi multiplié par ${{n}}$ : ne l'ajoute pas seul.",
+							"label": "second produit oublié"
+						},
+						{
+							"answer": "{{eval:n+10}}",
+							"message": "${{n}}$ multiplie la somme : ${{n}} \\times ({{a}} + {{eval:10-a}})$, pas ${{n}} + 10$.",
+							"label": "facteur ajouté"
+						},
+						{
+							"answer": "{{eval:n*a*(10-a)}}",
+							"message": "Avec le facteur commun ${{n}}$, on ajoute ${{a}}$ et ${{eval:10-a}}$, on ne les multiplie pas.",
+							"label": "facteurs multipliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ est un facteur commun aux deux produits : ${{n}} \\times {{a}} + {{n}} \\times {{eval:10-a}} = {{n}} \\times ({{a}} + {{eval:10-a}})$.",
+					"${{n}} \\times 10 = \\textcolor{{{color:primary}}}{ {{eval:10*n}} }$."
+				]
+			},
+			"hint": "Quel nombre se trouve dans les deux produits ?"
+		},
+		{
+			"statement": "Une classe commande ${{k}}$ classeurs à ${{a}}$ € et ${{k}}$ trousses à ${{b}}$ €.\n\nLe prix total est $?$ €.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:10-a}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*a+b}}",
+							"message": "Les ${{k}}$ trousses coûtent ${{k}} \\times {{b}}$ €, pas ${{b}}$ €.",
+							"label": "second produit oublié"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as le prix d'un classeur et d'une trousse : il y en a ${{k}}$ de chaque.",
+							"label": "nombre d'objets oublié"
+						},
+						{
+							"answer": "{{eval:k+a+b}}",
+							"message": "${{k}}$ est un nombre d'objets : on multiplie le prix d'un objet par ${{k}}$.",
+							"label": "tout ajouté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix total : ${{k}} \\times {{a}} + {{k}} \\times {{b}}$.",
+					"${{k}}$ est un facteur commun : ${{k}} \\times ({{a}} + {{b}}) = {{k}} \\times 10 = \\textcolor{{{color:primary}}}{ {{eval:10*k}} }$ €."
+				]
+			},
+			"hint": "Combien coûtent un classeur et une trousse ensemble ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["370"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["298"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $2$ est lui aussi multiplié par $37$ : ne l'ajoute pas seul."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$37$ multiplie la somme : $37 \\times (8 + 2)$, pas $37 + 10$."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteurs multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "37",
+				"a": "8"
+			},
+			"answers": ["592"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le facteur commun $37$, on ajoute $8$ et $2$, on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $3$ trousses coûtent $3 \\times 6$ €, pas $6$ €."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre d'objets oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as le prix d'un classeur et d'une trousse : il y en a $3$ de chaque."
+			}
+		},
+		{
+			"description": "Erreur prévue : tout ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ est un nombre d'objets : on multiplie le prix d'un objet par $3$."
+			}
+		}
+	]
+}

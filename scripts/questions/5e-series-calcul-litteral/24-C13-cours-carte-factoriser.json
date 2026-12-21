@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "5-038"
+	},
+	"title": "Carte : factoriser avec k(a + b)",
+	"description": "Carte de cours : factoriser = somme → produit ; ka + kb = k(a + b), ka − kb = k(a − b) ; facteur commun ; 5x + 15 = 5(x + 3) ; vérifier en développant",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment factorise-t-on $ka + kb$ et $ka - kb$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Factoriser**, c'est transformer une **somme** en **produit**.",
+					"$ka + kb = k(a + b)$ et $ka - kb = k(a - b)$ : on repère le **facteur commun** $k$.",
+					"Exemple : $5x + 15 = 5 \\times x + 5 \\times 3 = 5(x + 3)$.",
+					"On vérifie en développant : $5(x + 3) = 5x + 15$."
+				]
+			},
+			"hint": "Quel nombre se trouve dans les deux termes de $5x + 15$ ?"
+		}
+	],
+	"testSpecs": []
+}

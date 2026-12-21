@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "5-038"
+	},
+	"title": "Méthode : factoriser avec k(a + b)",
+	"description": "Choisir sans calculer : chercher le facteur commun ; vérifier en développant ; pièges : plus grand nombre, additionner, développer, x = 0, refaire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour factoriser ${{k}}x + {{k}} \\times {{a}}$, on cherche d'abord…\n\n```choix\n- le facteur commun aux deux termes\n- le plus grand nombre de l'expression\n- la somme de ${{k}}x$ et ${{eval:k*a}}$\n- le développement de l'expression\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Factoriser, c'est écrire $ka + kb = k(a + b)$ : on repère d'abord le facteur commun, ici ${{k}}$, puis ${{k}}x + {{k}} \\times {{a}} = {{k}}(x + {{a}})$.",
+					"Le plus grand nombre n'est pas forcément commun aux deux termes ; ${{k}}x$ et ${{eval:k*a}}$ ne s'additionnent pas ; développer, c'est l'opération inverse."
+				]
+			},
+			"hint": "Quel nombre se trouve dans les deux termes ?"
+		},
+		{
+			"statement": "Pour vérifier une factorisation, on…\n\n```choix\n- développe le résultat et on le compare à l'expression de départ\n- remplace $x$ par $0$ seulement\n- refait la factorisation de la même façon\n- vérifie que le résultat contient une parenthèse\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Développer défait la factorisation : si on retrouve l'expression de départ, elle est juste.",
+					"Remplacer $x$ par $0$ ne teste qu'une valeur ; refaire le même calcul refait souvent la même erreur ; une parenthèse ne prouve rien."
+				]
+			},
+			"hint": "Quelle opération défait une factorisation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Facteur commun",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus grand nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développement",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6",
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Développer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : refaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "5-035"
+	},
+	"title": "Carte : calculer une expression pour une valeur",
+	"description": "Carte de cours : remplacer la lettre par le nombre et rétablir le signe × (3x = 3 × 4 = 12, pas 34) ; respecter les priorités (2x² = 2 × 4², (2x)² = 8²)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on une expression comme $3x$ ou $2x^2$ pour une valeur de $x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On remplace la lettre par le nombre et on rétablit le signe $\\times$ : pour $x = 4$, $3x = 3 \\times 4 = 12$ (et non $34$).",
+					"On respecte les priorités : pour $x = 4$, $2x^2 = 2 \\times 4^2 = 2 \\times 16 = 32$ (le carré d'abord).",
+					"Avec des parenthèses, on les calcule d'abord : $(2x)^2 = (2 \\times 4)^2 = 8^2 = 64$."
+				]
+			},
+			"hint": "Que devient $3x$ quand on remplace $x$ par un nombre ?"
+		}
+	],
+	"testSpecs": []
+}

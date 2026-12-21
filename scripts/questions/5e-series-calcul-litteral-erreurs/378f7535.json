@@ -1,0 +1,783 @@
+{
+	"id": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",
+	"title": "Réduire une somme",
+	"description": "Coefficients positifs, $2$ littéraux identiques + un entier",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+q+r)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{eval:(q+r)*p^2+s}}",
+							"message": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{s}}+{{eval:qp}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{s}}+{{eval:qp}}+{{eval:rp}}               &= {{s}} + ({{q}}+{{r}}) \\times {{p}} \\\\               &= {{s}} + {{eval:q+r}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+q+r)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{eval:(q+r)*p^2+s}}",
+							"message": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "{{eval:qp}}+{{s}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:qp}}+{{s}}+{{eval:rp}}               &= {{s}} + ({{q}}+{{r}}) \\times {{p}} \\\\               &= {{s}} + {{eval:q+r}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+q+r)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{eval:(q+r)*p^2+s}}",
+							"message": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression3",
+					"expression": "{{eval:qp}}+{{eval:rp}}+{{s}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:qp}}+{{eval:rp}} + {{s}}              &= ({{q}}+{{r}}) \\times {{p}} + {{s}}\\\\               &= {{eval:q+r}} \\times {{p}}  + {{s}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+r-q)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{if:r!=q|{{eval:(r-q)*p^2+s}}|{{eval:(s+r-q)*p}}}}",
+							"message": "{{if:r!=q|Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant.|Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part.}}"
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(r-q)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				},
+				{
+					"name": "r",
+					"expression": "q..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression4",
+					"expression": "{{s}}+{{eval:rp}}-{{eval:qp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{s}}+{{eval:rp}}-{{eval:qp}}               &= {{s}} + ({{r}}-{{q}}) \\times {{p}} \\\\               &= {{s}} + {{eval:r-q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression5}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+r-q)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{if:r!=q|{{eval:(r-q)*p^2+s}}|{{eval:(s+r-q)*p}}}}",
+							"message": "{{if:r!=q|Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant.|Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part.}}"
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(r-q)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				},
+				{
+					"name": "r",
+					"expression": "q..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression5",
+					"expression": "{{eval:rp}}+{{s}}-{{eval:qp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:rp}} + {{s}} -{{eval:qp}}               &= {{s}} + ({{r}}-{{q}}) \\times {{p}} \\\\               &= {{s}} + {{eval:r-q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression6}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout additionné",
+							"answer": "{{eval:(s+r-q)*p}}",
+							"message": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+						},
+						{
+							"label": "Lettre au carré",
+							"answer": "{{if:r!=q|{{eval:(r-q)*p^2+s}}|{{eval:(s+r-q)*p}}}}",
+							"message": "{{if:r!=q|Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant.|Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part.}}"
+						},
+						{
+							"label": "Nombre seul oublié",
+							"answer": "{{eval:(r-q)*p}}",
+							"message": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				},
+				{
+					"name": "r",
+					"expression": "q..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression6",
+					"expression": "{{eval:rp}}-{{eval:qp}}+{{s}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:rp}}-{{eval:qp}} + {{s}}              &= ({{r}}-{{q}}) \\times {{p}}  + {{s}} \\\\               &= {{eval:r-q}} \\times {{p}}  + {{s}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "bonne réponse 4c+5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5+2c+2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "expression recopiée 5+2c+2c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5+4c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "5+4c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "bonne réponse 4c+5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2c+5+2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "expression recopiée 2c+5+2c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "bonne réponse 4c+5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2c+2c+5"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2",
+				"s": "5"
+			},
+			"description": "expression recopiée 2c+2c+5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "bonne réponse c+5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5+3c-2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "expression recopiée 5+3c-2c",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "bonne réponse c+5",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3c+5-2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "expression recopiée 3c+5-2c",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["c+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "bonne réponse c+5",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["3c-2c+5"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "expression recopiée 3c-2c+5",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue : v0, tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["15c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettre au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, tout additionné",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["15c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre au carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, nombre seul oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, tout additionné",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["15c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, lettre au carré",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, nombre seul oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["10c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, tout additionné",
+			"variationIndex": 3,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["9c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, lettre au carré",
+			"variationIndex": 3,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, nombre seul oublié",
+			"variationIndex": 3,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, tout additionné",
+			"variationIndex": 4,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["9c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, lettre au carré",
+			"variationIndex": 4,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, nombre seul oublié",
+			"variationIndex": 4,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, tout additionné",
+			"variationIndex": 5,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["9c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre seul aux nombres devant la lettre : il n'a pas de lettre, il reste à part."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, lettre au carré",
+			"variationIndex": 5,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, nombre seul oublié",
+			"variationIndex": 5,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "7",
+				"s": "5"
+			},
+			"answers": ["4c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre seul : il reste dans le résultat, à côté du terme avec la lettre."
+			}
+		}
+	]
+}
