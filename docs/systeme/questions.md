@@ -320,7 +320,13 @@ Les **exercices** (table `exercises`, contenu dans `exercise_versions`, ADR 0044
 de question. Ils ont leur propre générateur (`src/lib/exercises/generator/instance-generator.ts`,
 syntaxe `{{}}` d'ubumark, résolue dans l'énoncé, la correction et les réponses `answers_md`), leur export Typst (`typst/exercise-typst-generator.ts`), leur import /
 export validé par Zod (`validation.ts`, `markdown-frontmatter.ts` ; le format v2.0 porte aussi
-`generic_functions`, `resources` et `distribution_mode`, pas le slug), la traduction
+`format`, `generic_functions`, `resources` et `distribution_mode`, pas le slug ; le Markdown
+exporté, en 2.0, se relit avec son `format` ; un ancien export dit `automatisme`, importé en
+`technique`), leur **catégorie et format** (`categories.ts`, module sans import,
+[ADR 0058](../adr/0058-classement-des-exercices.md) : `exerciseCategoryLabel` affiche
+`automatisme` comme « Technique » et une valeur inconnue « Non catégorisé » ; `categoryDbValues`
+fait chercher les deux valeurs au filtre « Technique » ; lecture d'une ligne par
+`asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
 exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
@@ -333,7 +339,7 @@ de cocher). La case exige « public » : contrainte en base (23514), refine Zod,
 rend un exercice privé écrit `search_indexed: false` dans la même requête
 (`src/lib/server/exercise-search-indexed.ts` ; formulaire, restauration, import).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-21._
 
 ### `src/lib/validation/` — schémas partagés client / serveur
 

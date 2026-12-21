@@ -1271,7 +1271,9 @@ _Vérifié le 2026-12-08._
    l'impression**, juste avant Typst, par `correctionForPrint(…, 'detailed')`
    (`questions/correction-detail.ts`) : dans `printedCorrection` de `render-exercise.ts`, commun au
    PDF du prof, à celui de l'élève et à l'aperçu markdown de `PdfPreview.svelte`. Le PDF d'un
-   exercice seul (`exercise-typst-generator.ts`, sans fiche) imprime la version détaillée. Une série d'automatismes **garde** ses marqueurs de détail ; les
+   exercice seul (`exercise-typst-generator.ts`, sans fiche) imprime la version détaillée, et sa
+   catégorie par `exerciseCategoryLabel` (« Technique » pour l'ancien `automatisme`, ADR 0058 ;
+   même libellé dans `ExercisePreview` et `ExerciseSelector`). Une série d'automatismes **garde** ses marqueurs de détail ; les
    écrans qui affichent un corrigé d'exercice montrent la version détaillée (`detailedCorrection`).
    Aucun marqueur brut n'atteint Typst. Encadrés et détails en ligne mis en forme au PDF : voir
    [ubumark.md](ubumark.md) (« Détails d'une correction au PDF »). Tests : `src/lib/worksheets/__tests__/correction-imprimee.test.ts`.
@@ -1287,7 +1289,7 @@ _Vérifié le 2026-12-08._
     français. Garde : `src/lib/utils/__tests__/type-de-fiche-controle.test.ts`, qui refuse aussi
     toute table recopiée.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-21._
 
 ## Comment étendre
 

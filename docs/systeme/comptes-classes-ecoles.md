@@ -462,6 +462,11 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   v1 qu'une fiche peut pointer, et rien si son contenu est déjà celui de la dernière. Un exercice
   sans version (incohérence) est exporté sans contenu, avec `versions: []`, au lieu d'interrompre
   l'export.
+  Catégorie et format ([ADR 0058](../adr/0058-classement-des-exercices.md)) : l'export garde la
+  catégorie telle qu'en base ; à la restauration, l'ancienne `automatisme` devient `technique`, toute
+  autre valeur passe telle quelle (1 à 50 caractères ; la contrainte de la base refuse ligne par
+  ligne une valeur inconnue). Le `format` est sauvegardé ; une sauvegarde antérieure à la colonne
+  laisse le format en place. _Vérifié le 2026-12-21._
   Ce n'est **pas** une sauvegarde de la base : voir
   [procedure-restauration.md](../pratiques/procedure-restauration.md).
 - Page `src/routes/(protected)/dashboard/admin/settings/+page.svelte` : version de l'application et
