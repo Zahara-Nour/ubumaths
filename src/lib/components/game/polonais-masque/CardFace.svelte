@@ -2,14 +2,25 @@
 @component
 Cache-cache : une carte telle que l'élève la lit. Un entier en clair ; une fraction avec sa
 barre horizontale (D28), lue « 3/4 » par le lecteur d'écran ; une figure dessinée et codée (D30),
-avec sa lettre (D34), lue « Figure K ».
+avec sa lettre (D34), lue « Figure K » ; une courbe tracée dans son quadrillage (D46), avec sa
+lettre, lue « Courbe K ».
 -->
+<script lang="ts" module>
+	import { curveGridLines } from '#lib/games/polonais-masque/index.ts';
+
+	/** Le quadrillage, le même pour toutes les courbes : calculé une fois. */
+	const GRID_LINES = curveGridLines();
+</script>
+
 <script lang="ts">
 	import {
 		cardLabel,
+		cardLetter,
+		CURVE_DRAWING_SIZE,
+		curveDrawing,
+		curveOf,
 		DRAWING_SIZE,
 		figureDrawing,
-		figureLetter,
 		figureOf,
 		fractionOf,
 		type PackId
@@ -19,9 +30,9 @@ avec sa lettre (D34), lue « Figure K ».
 	interface Props {
 		pack: PackId;
 		card: number;
-		/** La grille de la partie : elle donne sa lettre à une figure (D34). */
+		/** La grille de la partie : elle donne sa lettre à une figure ou à une courbe (D34). */
 		grid?: readonly number[];
-		/** Une figure en petit, dans une phrase (« ta figure : … ») */
+		/** Une figure ou une courbe en petit, dans une phrase (« ta figure : … ») */
 		small?: boolean;
 	}
 
@@ -29,25 +40,55 @@ avec sa lettre (D34), lue « Figure K ».
 
 	const fraction = $derived(pack === 'fractions' ? fractionOf(card) : null);
 	const drawing = $derived(pack === 'figures' ? figureDrawing(figureOf(card).points) : null);
-	const letter = $derived(
-		pack === 'figures' && grid.includes(card) ? figureLetter(grid, card) : null
-	);
+	const curve = $derived(pack === 'courbes' ? curveDrawing(curveOf(card)) : null);
+	const letter = $derived(grid.includes(card) ? cardLetter(pack, grid, card) : null);
+	const spoken = $derived(pack === 'courbes' ? 'Courbe' : 'Figure');
 </script>
 
-{#if drawing !== null}
+{#snippet label()}
+	{#if letter === null}
+		<span class="sr-only">{spoken}</span>
+	{:else}
+		<span class={cn('leading-none font-semibold', small ? 'text-base' : 'pl-0.5 text-sm')}
+			><span class="sr-only">{spoken}&nbsp;</span>{letter}</span
+		>
+	{/if}
+{/snippet}
+
+{#if curve !== null}
 	<span
 		class={cn(
 			'align-middle',
 			small ? 'inline-flex items-center gap-1' : 'flex size-full flex-col items-start'
 		)}
 	>
-		{#if letter === null}
-			<span class="sr-only">Figure</span>
-		{:else}
-			<span class={cn('leading-none font-semibold', small ? 'text-base' : 'pl-0.5 text-sm')}
-				><span class="sr-only">Figure&nbsp;</span>{letter}</span
-			>
-		{/if}
+		{@render label()}
+		<svg
+			viewBox="0 0 {CURVE_DRAWING_SIZE} {CURVE_DRAWING_SIZE}"
+			class={cn('overflow-hidden', small ? 'size-10' : 'min-h-0 w-full flex-1')}
+			fill="none"
+			stroke="currentColor"
+			aria-hidden="true"
+		>
+			{#each GRID_LINES.grid as line, i (i)}
+				<line {...line} stroke-width="0.6" stroke-opacity="0.2" />
+			{/each}
+			{#each GRID_LINES.axes as line, i (i)}
+				<line {...line} stroke-width="1" stroke-opacity="0.6" />
+			{/each}
+			{#each curve as piece, i (i)}
+				<polyline points={piece} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+			{/each}
+		</svg>
+	</span>
+{:else if drawing !== null}
+	<span
+		class={cn(
+			'align-middle',
+			small ? 'inline-flex items-center gap-1' : 'flex size-full flex-col items-start'
+		)}
+	>
+		{@render label()}
 		<svg
 			viewBox="0 0 {DRAWING_SIZE} {DRAWING_SIZE}"
 			class={small ? 'size-10' : 'min-h-0 w-full flex-1'}

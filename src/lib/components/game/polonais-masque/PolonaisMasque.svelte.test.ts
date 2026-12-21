@@ -8,6 +8,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import {
+	cardLabel,
 	drawGrid,
 	figureLabel,
 	figureQuestionFact,
@@ -211,6 +212,40 @@ describe('PolonaisMasque', () => {
 		await expect
 			.element(page.getByText(figureQuestionFact(grid[1], question), { exact: false }))
 			.toBeVisible();
+	});
+});
+
+describe('PolonaisMasque — le pack des courbes (lot 7b)', () => {
+	it('24 courbes tracées, une lettre de A à X, la fenêtre dite une fois ; pas de défi (7c)', async () => {
+		const challenge = createRawSnippet(() => ({ render: () => '<p>Défier un camarade</p>' }));
+		await render(PolonaisMasque, { challenge });
+		await page.getByRole('button', { name: /Les courbes/ }).click();
+		await expect.element(page.getByText('Défier un camarade')).not.toBeInTheDocument();
+		await page.getByRole('button', { name: /Le Galopin/ }).click();
+		await expect.element(page.getByRole('heading', { name: 'À toi de jouer' })).toBeVisible();
+		const names = cards()
+			.elements()
+			.map((el) => el.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+		expect(names).toEqual([...'ABCDEFGHIJKLMNOPQRSTUVWX'].map((l) => `Courbe ${l}`));
+		expect(cards().first().element().querySelector('svg polyline')).not.toBeNull();
+		await expect.element(page.getByText(/Il reste 24\s+courbes/)).toBeVisible();
+		expect(page.getByText(/tracée pour x de −4 à 4/).elements()).toHaveLength(1);
+	});
+
+	it('à la fin, les courbes sont nommées par leur lettre et leur formule', async () => {
+		const grid = drawGrid(() => 0.37, 'courbes');
+		const state: GameState = {
+			...newGame(grid, [grid[0], grid[1]], 'courbes'),
+			phase: 'finished',
+			outcome: { winner: 1, reason: 'found' }
+		};
+		localStorage.setItem(SOLO_STORAGE_KEY, serializeSoloSave({ version: 1, level: 'czar', state }));
+		await render(PolonaisMasque);
+		await expect
+			.element(page.getByText(/a trouvé ta carte cachée/).last())
+			.toHaveTextContent(
+				`Le Czar a trouvé ta carte cachée, la courbe A (${cardLabel('courbes', grid[0])}). La sienne était la courbe B (${cardLabel('courbes', grid[1])}).`
+			);
 	});
 });
 

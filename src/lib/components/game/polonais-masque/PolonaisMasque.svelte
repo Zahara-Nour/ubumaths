@@ -54,7 +54,7 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 	interface Props {
 		/**
 		 * Sous le choix de l'adversaire : « Défier un camarade » (lot 3c), avec le pack choisi (lot 4c),
-		 * s'il se joue en duel (pas encore les figures : lot 5c)
+		 * s'il se joue en duel (pas encore les courbes : lot 7c)
 		 */
 		challenge?: Snippet<[DuelPackId]>;
 		/** Lot 6 : ce qu'il faut savoir du compte pour la gidouille ; null pour un visiteur */
@@ -517,6 +517,10 @@ Sans compte : la partie est gardée dans le navigateur (D9) et reprise après un
 					</h2>
 				{/if}
 			</section>
+
+			{#if PACKS[game.pack].note}
+				<p class="text-sm text-muted-foreground">{PACKS[game.pack].note}</p>
+			{/if}
 
 			<CardGrid
 				pack={game.pack}

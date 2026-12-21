@@ -9,6 +9,7 @@
 
 import {
 	answerCurveQuestion,
+	CURVE_QUESTIONS,
 	curveQuestionFact,
 	curveQuestionKey,
 	curveQuestionText,
@@ -75,7 +76,8 @@ export const QUESTIONS_2_99: readonly IntegerQuestion[] = [
 const PACK_QUESTIONS: Record<PackId, readonly Question[]> = {
 	'entiers-2-99': QUESTIONS_2_99,
 	fractions: FRACTION_QUESTIONS,
-	figures: FIGURE_QUESTIONS
+	figures: FIGURE_QUESTIONS,
+	courbes: CURVE_QUESTIONS
 };
 
 /** La liste des questions d'un pack. */

@@ -3,12 +3,13 @@
  * docs/wip/qui-est-ce-progress.md). Un pack = une liste de cartes et sa liste de questions.
  */
 
-export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures'] as const;
+export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures', 'courbes'] as const;
 
 export type PackId = (typeof PACK_IDS)[number];
 
 /**
- * Les packs qui se jouent aussi en duel : tous depuis le lot 5c. Un pack neuf peut naître en solo
+ * Les packs qui se jouent aussi en duel : tous depuis le lot 5c, sauf les courbes (solo au lot 7b,
+ * duel au lot 7c). Un pack neuf peut naître en solo
  * seulement ; pour le duel, il lui faut aussi sa valeur dans `polonais_duels_pack_check` et `DB_PACKS`.
  */
 export const DUEL_PACK_IDS = [

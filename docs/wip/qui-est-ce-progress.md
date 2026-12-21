@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, après #4372 (lot 7a mergé) et D50._
+_Mis à jour le 2026-12-21, lot 7b en cours (branche `feat/qui-est-ce-courbes-solo`)._
 
-- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils, pas encore jouable.
-- **Prochaine action** : lot 7b, le solo des courbes : dessin (repère −4 à 4, quadrillage), fenêtre dite une fois à l'écran, `PACK_IDS`, `PACK_BONUS`, `PACK_WORDS` (« courbe », féminin), lettre par carte ; puis 7c (duel, migration additive de `polonais_duels_pack_check`).
+- **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : codé, vu à l'écran, PR à ouvrir.
+- **Prochaine action** : merger la PR du lot 7b (CI) ; puis 7c, le duel des courbes : migration additive de `polonais_duels_pack_check` (question d'accès déjà tranchée au découpage : rien de neuf à lire), `DB_PACKS`, `DUEL_PACK_IDS`.
 - **En attente de David** : `deploy:prod` pour livrer le lot 6 ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-21, après #4372 (lot 7a mergé) et D50._
   - carte = valeur (2-99), rang dans `FRACTION_CARDS`, rang dans `FIGURE_CARDS` ; lettre d'une figure = place dans la grille (`figureLetter`) ; `CardFace` et `EndReport` ont besoin de `grid` pour la lettre ;
   - figures : 28 profils pour 24 cartes, une figure retouchée peut faire tomber le tirage ;
   - le canal `polonais:<id>` refuse quiconque n'est pas joueur ; eleve01 et eleve02 (base locale) : limite de 3 parties en cours.
-- **Worktree / branche** : aucun (retirés au merge de #4372) ; 7b : `git worktree add -b feat/qui-est-ce-courbes-solo ../ubumaths-wt-qui-est-ce-courbes origin/main`.
+- **Worktree / branche** : `../ubumaths-wt-qui-est-ce-courbes`, `feat/qui-est-ce-courbes-solo`.
 
 ## Ce qu'on reprend de l'ancienne branche
 
@@ -533,3 +533,14 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
 ### Tranché (David, 2026-12-21 : « je te suis »)
 
 - **D50 — Pas de fonction constante au catalogue** : au sens large du programme, une constante est croissante ET décroissante ; l'élève répondrait « non » et perdrait sur une subtilité, alors que le jeu n'en a pas besoin (30 profils pour 24 cartes). Le test « pas de fonction constante » reste.
+
+## Lot 7b — les courbes en solo (2026-12-21)
+
+- **Pack** `courbes` dans `PACK_IDS` (pas dans `DUEL_PACK_IDS` : 7c) ; titre « Les courbes » ; `PACK_WORDS` « courbe », féminin ; `PACK_BONUS` +1 comme les fractions et les figures (Galopin 2, Czar 4).
+- **Lettre** : `cardLetter(pack, grid, card)` dans `packs.ts`, commune aux figures et aux courbes (`LETTERED_PACKS`) ; « la courbe K » pendant la partie, « la courbe K (y = x² − 4) » à la fin (`cardLabel` = « y = … »).
+- **Dessin** (`curve-drawing.ts`) : la fenêtre [−4 ; 4]² remplit le carré du SVG (qui coupe ce qui sort) ; 321 points depuis `evaluateCurve` (le même calcul que l'arbitre), tracé coupé là où f n'est pas définie ou |f| > 8 (inverse : deux morceaux) ; quadrillage d'unité 1, axes plus marqués.
+- **Fenêtre dite une fois** : `PACKS.courbes.note`, « Chaque courbe est tracée pour x de −4 à 4, dans un quadrillage d'unité 1. », sous le panneau du tour.
+- **Page** : titre et description « … et les courbes », « du CM2 à la 2de ».
+- **Tests** : tracé (chaque point sur la courbe, morceaux de l'inverse, début de la racine, quadrillage), packs (lettre, mots, grilles, deux ordinateurs finissent 30 parties de courbes aux deux niveaux), gidouilles ; composant : 24 « Courbe A » à « Courbe X » tracées, phrase de la fenêtre une fois, pas de défi ; fin de partie nommée avec la formule.
+- **Revue** (`code-reviewer`, Sonnet) : rien de bloquant ; repris un commentaire périmé et le quadrillage calculé une fois (`<script module>`).
+- **Vu à l'écran** (Chromium, `localhost:5176`, script Playwright : choix des courbes, Galopin, une carte à la trappe) : ordi et iPhone 390 px, courbes lisibles, console sans erreur.
