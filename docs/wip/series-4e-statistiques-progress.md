@@ -176,3 +176,4 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
 - 2026-12-21 : découpage et composition validés (« oui », quatre recommandations) ; phase 0 du lot proposée.
 - 2026-12-21 : phase 0 du lot validée (« oui »). Lot écrit, essai local, PR #4384 ouverte.
 - 2026-12-21 : #4384 mergée. Worktree de rangement ouvert ; simulations refaites (15 à créer, 7 cibles) ; création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-21 : 15 brouillons créés en prod par David (C1 `9dc7c5b6` … P2 `9b450250`, ids dans les fichiers) ; 7 publiés mis à jour (`statistiques-erreurs-4`, 7/7 relus conformes). Migration de rangement `20261221090625_questions_4_series_statistiques_rangement_tags.sql` (15/15 rangés) ; `migrations-rangement-tags.test.ts` vert avec (963 passés), rouge sans (5 échecs). PR #4387 ouverte.
