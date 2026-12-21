@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261221163636_questions_4_series_milieux_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "76e0c4c9-880e-4dee-b203-b38e72e188cf",
+			"title": "Cours : la droite des milieux",
+			"fichier": "01-C1-carte-droite-des-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "54850220-af95-4e76-96dd-0eae03e23d6f",
+			"title": "Cours : vrai ou faux sur la droite des milieux",
+			"fichier": "02-C2-vrai-faux-droite-des-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "56e6dbcc-f26d-465c-8c0e-478c17238d5a",
+			"title": "Méthode : quel théorème des milieux ?",
+			"fichier": "03-M1-methode-quel-theoreme.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "bc433b6d-36a8-4623-ac9a-ccb881fa5702",
+			"title": "Méthode : rédiger avec la droite des milieux",
+			"fichier": "04-M2-methode-rediger.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "2aa15caa-89bf-483c-81a2-1bc1248084bf",
+			"title": "Le triangle des milieux",
+			"fichier": "05-A1-triangle-des-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "11e1044d-2017-4ee6-9839-cb96f93e9844",
+			"title": "Problème : la droite des milieux en situation",
+			"fichier": "06-P1-probleme-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "f53aab87-7982-4499-accf-5be9760b363f",
+			"title": "Problème : le parallélogramme des milieux",
+			"fichier": "07-V1-parallelogramme-des-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Théorème de Thalès",
+			"sousNotion": "droite des milieux",
+			"points": ["4-033"]
+		},
+		{
+			"id": "90e44341-b214-416a-97f5-326556125e83",
+			"title": "Cours : triangle rectangle et cercle circonscrit",
+			"fichier": "08-C3-carte-cercle-triangle-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-036"]
+		},
+		{
+			"id": "d4e15900-07e1-4edb-a9e2-ed28a29fce9b",
+			"title": "Cours : vrai ou faux sur le triangle rectangle et son cercle",
+			"fichier": "09-C4-vrai-faux-cercle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-036"]
+		},
+		{
+			"id": "1bd93dc4-d374-4b6c-99c8-f770403ad4c2",
+			"title": "Méthode : cercle ou Pythagore pour prouver un angle droit ?",
+			"fichier": "10-M3-methode-angle-droit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-036"]
+		},
+		{
+			"id": "7f227abb-b381-4ed8-92d3-fc8a81ae5dbd",
+			"title": "La médiane issue de l'angle droit",
+			"fichier": "11-A3-mediane-angle-droit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-037"]
+		},
+		{
+			"id": "7c570983-3920-450e-8693-02f45add6a11",
+			"title": "Problème : voir un segment sous un angle droit",
+			"fichier": "12-P3-angle-droit-situation.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-036"]
+		},
+		{
+			"id": "50090408-3f9d-412b-9a83-f19616232c9c",
+			"title": "Méthode : construire un rectangle sans équerre",
+			"fichier": "13-M4-methode-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-038"]
+		},
+		{
+			"id": "c76c5dd3-798e-4d4a-989f-db3b22717cf3",
+			"title": "La corde à treize nœuds",
+			"fichier": "14-A4-corde-treize-noeuds.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["4-038"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
