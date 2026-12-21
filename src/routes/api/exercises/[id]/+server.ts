@@ -106,6 +106,13 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		const code = (result.error as { code?: string }).code;
 		if (code === 'P0002') throw error(404, 'Version introuvable');
 		if (code === '42501') throw error(403, 'Seul l’auteur de l’exercice peut le modifier');
+		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
+		if (code === '23505' && result.error.message.includes('exercises_exam_exercise_unique')) {
+			throw error(409, 'Ce sujet d’examen a déjà un exercice avec ce numéro');
+		}
+		if (code === '23503' && result.error.message.includes('exam_paper')) {
+			throw error(400, 'Sujet d’examen introuvable');
+		}
 		// « Privé + Google » : refus métier ou contrainte de la base (23514)
 		if (isSearchIndexedViolation(result.error)) {
 			throw error(400, SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE);

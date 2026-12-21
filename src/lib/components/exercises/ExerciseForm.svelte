@@ -10,6 +10,8 @@
 	import VariationEditor from './VariationEditor.svelte';
 	import BareGreekWarning from './BareGreekWarning.svelte';
 	import ExerciseVisibilityFields from './ExerciseVisibilityFields.svelte';
+	import ExamSourceField from './ExamSourceField.svelte';
+	import type { ExamPaperOption } from '#lib/exercises/exam-papers.ts';
 	import { hasEnglishStatement } from '#lib/exercises/translation-draft.ts';
 	import LaTeXImportDialog from './LaTeXImportDialog.svelte';
 	import GenericFunctionInput from './GenericFunctionInput.svelte';
@@ -48,6 +50,10 @@
 		initialVariation?: string;
 		/** Callback when variation tab changes */
 		onvariationchange?: (label: string) => void;
+		/** Sujets d'examen à proposer (ADR 0058) ; absents : la source reste un texte libre */
+		examPapers?: ExamPaperOption[];
+		/** Examens (Bac, Concours…) pour créer un sujet */
+		sourceTypes?: { id: string; name: string }[];
 	}
 
 	let {
@@ -57,7 +63,9 @@
 		supabase,
 		userId,
 		initialVariation,
-		onvariationchange
+		onvariationchange,
+		examPapers = undefined,
+		sourceTypes = []
 	}: Props = $props();
 
 	// Snapshot of the initial exercise prop for $state initializers below.
@@ -71,6 +79,10 @@
 	let englishTitle = $state(typeof storedEnglishTitle === 'string' ? storedEnglishTitle : '');
 	let slug = $state(initialExercise?.slug || '');
 	let source = $state(initialExercise?.source || '');
+	// svelte-ignore state_referenced_locally
+	let papers = $state<ExamPaperOption[]>(examPapers ?? []);
+	let examPaperId = $state<string | null>(initialExercise?.exam_paper_id ?? null);
+	let examExerciseNumber = $state<number | null>(initialExercise?.exam_exercise_number ?? null);
 	// La page passe la ligne brute : une catégorie inconnue se lit `technique`
 	// (ADR 0058), sinon le menu resterait vide et l'API refuserait l'enregistrement
 	let category = $state<ExerciseCategory | ''>(
@@ -395,6 +407,11 @@
 			errors.category = 'La catégorie est requise';
 		}
 
+		if (examPaperId && !examExerciseNumber) {
+			errors.examExerciseNumber = 'Donne le numéro de l’exercice dans son sujet';
+			toaster.error(errors.examExerciseNumber);
+		}
+
 		// Validate slug format if provided
 		if (slug.trim()) {
 			const slugRegex = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
@@ -442,6 +459,13 @@
 			translations: englishTitle.trim() ? { en: { title: englishTitle.trim() } } : null,
 			slug: slug.trim() || null,
 			source: source.trim() || null,
+			// Avec un sujet, la base réécrit `source` d'après lui
+			...(examPapers
+				? {
+						exam_paper_id: examPaperId,
+						exam_exercise_number: examPaperId ? examExerciseNumber : null
+					}
+				: {}),
 			category: category as ExerciseCategory,
 			format,
 			tags,
@@ -593,16 +617,29 @@
 								Imprimé dans les fiches en anglais ; vide, c’est le titre français.
 							</p>
 						</div>
-						<div class="space-y-2">
-							<Label for="source">Source</Label>
-							<Input
-								id="source"
-								type="text"
-								placeholder="Ex: Livre de 3eme, p. 42"
-								bind:value={source}
-							/>
-						</div>
+						{#if !examPapers}
+							<div class="space-y-2">
+								<Label for="source">Source</Label>
+								<Input
+									id="source"
+									type="text"
+									placeholder="Ex: Livre de 3eme, p. 42"
+									bind:value={source}
+								/>
+							</div>
+						{/if}
 					</div>
+
+					{#if examPapers}
+						<ExamSourceField
+							bind:papers
+							{sourceTypes}
+							bind:paperId={examPaperId}
+							bind:exerciseNumber={examExerciseNumber}
+							bind:source
+							onchange={markDirty}
+						/>
+					{/if}
 
 					<!-- Catégorie, format, slug et thème -->
 					<div class="grid gap-4 md:grid-cols-4">

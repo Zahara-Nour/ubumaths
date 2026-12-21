@@ -3980,6 +3980,49 @@ export type Database = {
 					}
 				];
 			};
+			exam_papers: {
+				Row: {
+					centre: string | null;
+					created_at: string;
+					day: number | null;
+					id: string;
+					month: number;
+					source_type_id: string;
+					variant: string | null;
+					year: number;
+					exam_paper_label: string | null;
+				};
+				ComputedFields: 'exam_paper_label';
+				Insert: {
+					centre?: string | null;
+					created_at?: string;
+					day?: number | null;
+					id?: string;
+					month: number;
+					source_type_id: string;
+					variant?: string | null;
+					year: number;
+				};
+				Update: {
+					centre?: string | null;
+					created_at?: string;
+					day?: number | null;
+					id?: string;
+					month?: number;
+					source_type_id?: string;
+					variant?: string | null;
+					year?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exam_papers_source_type_id_fkey';
+						columns: ['source_type_id'];
+						isOneToOne: false;
+						referencedRelation: 'source_types';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			exercise_assignments: {
 				Row: {
 					assigned_at: string;
@@ -4595,6 +4638,8 @@ export type Database = {
 					created_at: string;
 					created_by: string;
 					distribution_mode: string;
+					exam_exercise_number: number | null;
+					exam_paper_id: string | null;
 					format: string;
 					grades: string[] | null;
 					id: string;
@@ -4617,6 +4662,8 @@ export type Database = {
 					created_at?: string;
 					created_by: string;
 					distribution_mode?: string;
+					exam_exercise_number?: number | null;
+					exam_paper_id?: string | null;
 					format?: string;
 					grades?: string[] | null;
 					id?: string;
@@ -4638,6 +4685,8 @@ export type Database = {
 					created_at?: string;
 					created_by?: string;
 					distribution_mode?: string;
+					exam_exercise_number?: number | null;
+					exam_paper_id?: string | null;
 					format?: string;
 					grades?: string[] | null;
 					id?: string;
@@ -4675,6 +4724,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'exercises_exam_paper_id_fkey';
+						columns: ['exam_paper_id'];
+						isOneToOne: false;
+						referencedRelation: 'exam_papers';
+						referencedColumns: ['id'];
 					},
 					{
 						foreignKeyName: 'exercises_source_type_id_fkey';
@@ -17583,6 +17639,15 @@ export type Database = {
 				Returns: Json;
 			};
 			ensure_player_stats_exist: { Args: { p_student_id: string }; Returns: undefined };
+			exam_paper_label: {
+				Args: {
+					paper: Omit<
+						Database['public']['Tables']['exam_papers']['Row'],
+						Database['public']['Tables']['exam_papers']['ComputedFields']
+					>;
+				};
+				Returns: string;
+			};
 			execute_trade: { Args: { p_trade_id: string }; Returns: Json };
 			exercise_has_valid_share_token: { Args: { exercise_uuid: string }; Returns: boolean };
 			exercises_search_vector: {

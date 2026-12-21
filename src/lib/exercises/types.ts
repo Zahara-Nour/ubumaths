@@ -321,8 +321,12 @@ export interface Exercise {
 	/** Titre traduit (`exercises.translations`) ; le français reste dans `title` */
 	translations?: ExerciseTitleTranslations | null;
 
-	/** Source reference (e.g., book name, author) */
+	/** Source reference (e.g., book name, author) ; écrite par la base quand l'exercice a un sujet d'examen */
 	source?: string;
+
+	/** Sujet d'examen (ADR 0058) et numéro de l'exercice dans ce sujet ; absents ensemble */
+	exam_paper_id?: string | null;
+	exam_exercise_number?: number | null;
 
 	/** Exercise category */
 	category: ExerciseCategory;

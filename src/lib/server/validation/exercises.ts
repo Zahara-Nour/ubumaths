@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { gradeCodeSchema, gradeFlexibleSchema } from './grades';
 import { SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE } from '#lib/server/exercise-search-indexed.ts';
 import { EXERCISE_CATEGORY_VALUES, EXERCISE_FORMAT_VALUES } from '#lib/exercises/categories.ts';
+import { EXAM_EXERCISE_NUMBER_MAX } from '#lib/exercises/exam-papers.ts';
 import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
 
 // ============================================================================
@@ -226,6 +227,17 @@ export const exerciseRowTranslationsSchema = z
 	})
 	.strict();
 
+/** Sujet d'examen et numéro : tous deux donnés, ou tous deux absents (contrainte en base). */
+const examPaperWithNumber = {
+	check: (data: { exam_paper_id?: string | null; exam_exercise_number?: number | null }) =>
+		(data.exam_paper_id == null) === (data.exam_exercise_number == null) &&
+		(data.exam_paper_id === undefined) === (data.exam_exercise_number === undefined),
+	params: {
+		message: 'Un sujet d’examen demande le numéro de l’exercice, et inversement',
+		path: ['exam_exercise_number']
+	}
+};
+
 const exerciseBaseSchema = z.object({
 	// Statement and solution are optional when using variations system
 	statement_md: z.string().trim().max(50000, 'Énoncé trop long').optional(),
@@ -257,6 +269,15 @@ const exerciseBaseSchema = z.object({
 		.default([]),
 	topic: z.string().trim().max(100, 'Notion trop longue').optional().nullable(),
 	source: z.string().trim().max(200, 'Source trop longue').optional().nullable(),
+	// Sujet d'examen (ADR 0058) : avec lui, la base écrit `source` ; les deux vont ensemble
+	exam_paper_id: z.string().uuid('Sujet d’examen invalide').optional().nullable(),
+	exam_exercise_number: z
+		.number()
+		.int()
+		.min(1, 'Numéro d’exercice invalide')
+		.max(EXAM_EXERCISE_NUMBER_MAX, 'Numéro d’exercice invalide')
+		.optional()
+		.nullable(),
 	title: z.string().trim().max(200, 'Titre trop long').optional().nullable(),
 	// Titre traduit, même borne que le titre français ; null efface la traduction
 	translations: exerciseRowTranslationsSchema.optional().nullable(),
@@ -349,7 +370,8 @@ export const createExerciseSchema = exerciseBaseSchema
  */
 export const updateExerciseSchema = exerciseBaseSchema
 	.partial()
-	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params);
+	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
+	.refine(examPaperWithNumber.check, examPaperWithNumber.params);
 
 /** Texte de recherche de la banque d'exercices (`?search=`) */
 export const exerciseSearchSchema = z.string().trim().max(200, 'Recherche trop longue');

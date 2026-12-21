@@ -633,6 +633,8 @@
 			userId={data.user?.id}
 			{initialVariation}
 			onvariationchange={handleVariationChange}
+			examPapers={data.examPapers}
+			sourceTypes={data.sourceTypes}
 		/>
 	{/key}
 
