@@ -13,6 +13,9 @@
  * l'arbre et les points de la base locale, pour éprouver le générateur lui-même (résolution
  * stricte, gardes, tout ou rien, deux points de deux programmes, tag ajouté à un modèle rangé).
  * Les fixtures d'avant l'outil 66 (`point` au lieu de `points`) sont relues par `lireFixture`.
+ * Une fixture plus ancienne qu'une migration qui change l'arbre après coup
+ * est rejouée dans l'arbre de son époque : le rollback de ces migrations est joué d'abord
+ * (`treeOfItsTime`, tests/helpers/database/later-migrations.ts).
  *
  * @vitest-environment node
  */
@@ -24,6 +27,7 @@ import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { nodeIdByPath, readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
 import {
@@ -212,6 +216,18 @@ async function enTransaction(pg: Client, corps: () => Promise<void>): Promise<vo
 	}
 }
 
+/** `enTransaction`, l'arbre d'abord remis dans l'état de l'époque de la migration du lot. */
+async function enTransactionDansSonArbre(
+	pg: Client,
+	cas: Cas,
+	corps: () => Promise<void>
+): Promise<void> {
+	await enTransaction(pg, async () => {
+		await treeOfItsTime(pg, cas.migration);
+		await corps();
+	});
+}
+
 /**
  * Les comportements que TOUTE migration générée doit tenir. `lot` (fixture, connue à la déclaration) :
  * un cas sans objet pour ce lot est SAUTÉ, pas vide (vitest exige au moins une assertion) ; sans
@@ -220,7 +236,7 @@ async function enTransaction(pg: Client, corps: () => Promise<void>): Promise<vo
 function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 	it('migration : chaque modèle EXACTEMENT sur son nœud, avec ses points ; niveaux et tags ajoutés posés ; `updated_at` préservé ; rollback : l’état d’avant', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await poserEtatProd(pg, cas);
 			const avant = await lireEtat(pg, cas);
 			expect(cas.niveaux.every((m) => avant.noeuds.get(m.id) !== '∅')).toBe(true);
@@ -254,7 +270,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 
 	it('modèles absents (base locale) : la migration ne touche rien et passe', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await pg.query('delete from public.question_templates where id = any($1::uuid[])', [
 				idsDe(cas)
 			]);
@@ -266,7 +282,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 		'TOUT ou RIEN : un modèle à ranger manquant fait échouer la migration',
 		async () => {
 			const { pg, cas } = obtenir();
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_templates where id = $1', [cas.ranges[0].id]);
 				await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
@@ -282,7 +298,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 		'un modèle rangé à la main depuis le relevé fait échouer la migration',
 		async () => {
 			const { pg, cas } = obtenir();
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(
 					`update public.question_templates
@@ -300,7 +316,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 
 	it('migration déjà jouée : la rejouer refuse', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await poserEtatProd(pg, cas);
 			await pg.query(readFileSync(cas.migration, 'utf-8'));
 			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
@@ -315,7 +331,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.niveaux.at(-1);
 			if (!dernier) throw new Error('lot sans niveau ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(
 					`update public.question_templates set grades = grades || array['CE1'] where id = $1`,
@@ -339,7 +355,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.tags.at(-1);
 			if (!dernier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await sansHorodatage(pg, async () => {
 					await pg.query(
@@ -362,7 +378,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const premier = cas.tags[0];
 			if (!premier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_templates where id = $1', [premier.id]);
 				const autres = cas.tags.length - 1;
@@ -384,7 +400,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.tags.at(-1);
 			if (!dernier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_template_points where template_id = $1', [
 					dernier.id
@@ -414,7 +430,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const deplace = cas.ranges.find((m) => m.points.length === 0);
 			if (!deplace) throw new Error('lot sans modèle rangé sans point');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(readFileSync(cas.migration, 'utf-8'));
 				await pg.query(
@@ -444,7 +460,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const premier = cas.niveaux[0];
 			if (!premier) throw new Error('lot sans niveau ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(readFileSync(cas.migration, 'utf-8'));
 				const retouche = [...premier.apres, 'CE1'];

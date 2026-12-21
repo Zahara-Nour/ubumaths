@@ -24,7 +24,9 @@
  * 20261114021510 « Suites récurrentes > récurrence linéaire d'ordre 2 » → 482 ; puis
  * 20261114111511 « Autres lois > loi de Poisson » → 483 ; puis
  * 20261118071618 « Aires > aires sur quadrillage » → 484 ; puis 20261127110709 la notion
- * « Géométrie > Agrandissement et réduction » → 135 notions actives.
+ * « Géométrie > Agrandissement et réduction » → 135 notions actives ; puis 20261221081901 a fusionné
+ * « Calcul littéral > écriture simplifiée » dans « réduction » et l'a ARCHIVÉE → 483 sous-notions
+ * actives (`ARCHIVES_DEPUIS` : la copie figée reste celle du seed .16).
  *
  * La preuve est INTÉGRALE, pas un échantillon : l'ensemble exact des chemins
  * « branche > notion > sous-notion » du JSON source
@@ -79,7 +81,16 @@ const arbre: ArbreJson = JSON.parse(
 	readFileSync('tests/integration/fixtures/arbre-notions-seed.json', 'utf-8')
 );
 
-/** Tous les chemins attendus, préfixés par leur genre. */
+/**
+ * Nœuds de la copie figée archivés par une migration postérieure (genre|chemin) : attendus parmi les
+ * archivés, plus parmi les actifs.
+ */
+const ARCHIVES_DEPUIS = [
+	// 20261221081901 : fusion dans « réduction »
+	'subnotion|Algèbre > Calcul littéral > écriture simplifiée'
+];
+
+/** Tous les chemins attendus ACTIFS, préfixés par leur genre. */
 function expectedPaths(): Set<string> {
 	const paths = new Set<string>();
 	for (const b of arbre.branches) {
@@ -91,6 +102,7 @@ function expectedPaths(): Set<string> {
 			}
 		}
 	}
+	for (const p of ARCHIVES_DEPUIS) paths.delete(p);
 	return paths;
 }
 
@@ -127,7 +139,7 @@ describe("Seed de l'arbre des notions (classification_nodes)", () => {
 		expect(arbre.archives).toHaveLength(74);
 	});
 
-	it("l'arbre ACTIF correspond EXACTEMENT au JSON (638 chemins), les archivés à sa liste (74)", () => {
+	it("l'arbre ACTIF correspond EXACTEMENT au JSON (637 chemins), les archivés à sa liste (74 + archivés depuis)", () => {
 		const byId = new Map(rows.map((r) => [r.id, r]));
 		const branchNames = new Set(arbre.branches.map((b) => b.nom));
 
@@ -154,8 +166,10 @@ describe("Seed de l'arbre des notions (classification_nodes)", () => {
 		const extra = [...actual].filter((p) => !expected.has(p));
 		expect(missing, `chemins du JSON absents de la base`).toEqual([]);
 		expect(extra, `chemins en base absents du JSON`).toEqual([]);
-		expect(actual.size).toBe(19 + 135 + 484);
-		expect([...archived].sort()).toEqual(arbre.archives.map((a) => `${a.kind}|${a.chemin}`).sort());
+		expect(actual.size).toBe(19 + 135 + 483);
+		expect([...archived].sort()).toEqual(
+			[...arbre.archives.map((a) => `${a.kind}|${a.chemin}`), ...ARCHIVES_DEPUIS].sort()
+		);
 	});
 
 	it("les positions suivent l'ordre du JSON (branches et notions actives)", () => {

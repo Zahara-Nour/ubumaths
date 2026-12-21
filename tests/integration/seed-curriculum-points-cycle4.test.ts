@@ -20,6 +20,9 @@
  * docs/archive/wip/arbre-notions/c5-scissions-generer.py. Depuis le lot 2 bis des tags (migration
  * `20261020233600_tags_lot_2bis_primaire_college`, décision de David du 2026-10-20), 4-004 et
  * sa moitié 4-073 sont rangés sous Entiers : priorités opératoires > écriture d'une expression.
+ * Depuis la fusion de « écriture simplifiée » dans « réduction » (migration
+ * `20261221081901_questions_5_calcul_litteral_rangement_fusion_ecriture_simplifiee`), 3-012 est sur
+ * « Algèbre > Calcul littéral > réduction » (`RERATTACHES_DEPUIS` ; la fixture reste celle du seed).
  *
  * @vitest-environment node
  */
@@ -79,6 +82,12 @@ const fixture: {
 	points: FixturePoint[];
 	references: { code: string; grade: string }[];
 } = JSON.parse(readFileSync('tests/integration/fixtures/seed-cycle4-points.json', 'utf-8'));
+
+/** Points re-rattachés par une migration postérieure à la fixture : code → chemin du nœud aujourd'hui. */
+const RERATTACHES_DEPUIS = new Map([
+	// 20261221081901 : « écriture simplifiée » fusionnée dans « réduction »
+	['3-012', 'Algèbre > Calcul littéral > réduction']
+]);
 
 /** Signature complète d'un point, chemin du nœud compris. */
 function signature(p: {
@@ -186,7 +195,9 @@ describe('Seed des points du cycle 4 (points + références d’automatismes)', 
 			fixture.points.map((p) =>
 				signature({
 					...p,
-					path: [p.branche, p.notion, ...(p.sous_notion ? [p.sous_notion] : [])].join(' > ')
+					path:
+						RERATTACHES_DEPUIS.get(p.code) ??
+						[p.branche, p.notion, ...(p.sous_notion ? [p.sous_notion] : [])].join(' > ')
 				})
 			)
 		);
