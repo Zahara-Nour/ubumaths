@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : lot écrit et vérifié, écarts à valider._
+_Mis à jour le 2026-12-21 : PR du lot #4394 mergée, écarts validés._
 
-- **État** : 24 modèles neufs et erreurs de 11 publiés écrits, vérifiés (35/35 `question:specs` en code 0), PR du
-  lot · **Prochaine action** : après le « oui » aux écarts, worktree `series-5e-statistiques-rangement`, brouillons
-  créés en prod par David, migration de rangement · **En attente de David** : « Écarts à la phase 0 : oui ? » ·
-  **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt (`question:specs` ne le voit pas) ;
-  réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
-  `../ubumaths-wt-series-5e-statistiques`, `feat/series-5e-statistiques`.
+- **État** : 24 modèles neufs et erreurs de 11 publiés sur `main` (PR #4394) ; écarts à la phase 0 validés ·
+  **Prochaine action** : David crée les 24 brouillons en prod (`create-questions --publier`, `--dir` du worktree de
+  rangement), puis vérifier les ids écrits, migration de rangement (`--nom 5_series_statistiques`) · **En attente de
+  David** : la création des brouillons · **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt
+  (`question:specs` ne le voit pas) ; réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
+  `../ubumaths-wt-series-5e-statistiques-rangement`, `feat/series-5e-statistiques-rangement`.
 
 ---
 
@@ -224,3 +224,5 @@ Phase 0 du lot : oui ? Recommandation : oui.
    caractères l'impose (`eeba38c7`, `06c07f43`).
 
 Question à David : ces écarts, oui ? Recommandation : oui.
+
+**Réponse de David (2026-12-21)** : « oui ». Écarts validés. PR #4394 mergée le même jour.
