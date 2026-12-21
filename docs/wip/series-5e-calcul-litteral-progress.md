@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : phase 0 validée, lot en cours d'écriture._
+_Mis à jour le 2026-12-21 : lot écrit, PR #4374, écarts soumis._
 
-- **État** : phase 0 validée ; worktree `series-5e-calcul-litteral` (branche `feat/series-5e-calcul-litteral`), instantané
-  des 17 publiés exporté ; générateurs en cours (`-p1`, `-p2`, `-p3` pour les 33 neufs, `-erreurs-p1`, `-erreurs-p2`
-  pour les publiés) · **Prochaine action** : relire les générateurs, `question:specs`, simulations, essai local, PR du
-  lot · **En attente de David** : rien · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+- **État** : lot écrit et vérifié (33 neufs, 17 publiés complétés), PR #4374 ouverte · **Prochaine action** : après le
+  « oui » aux écarts, merger #4374, worktree `-rangement`, création des brouillons et mise à jour des publiés par
+  David · **En attente de David** : validation des écarts à la phase 0 · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral` (journal sur `main`).
 
 ---
@@ -190,6 +189,44 @@ Phase 0 du lot : oui ? Recommandation : oui.
 
 **Réponse de David (2026-12-21)** : « oui ». Phase 0 du lot validée.
 
+## Lot écrit (2026-12-21)
+
+- Worktree `../ubumaths-wt-series-5e-calcul-litteral`, branche `feat/series-5e-calcul-litteral`, PR #4374 (CI en cours).
+- Générateurs `questions/series-5e-calcul-litteral-p1.py`, `-p2.py`, `-p3.py` (écrits par trois agents
+  `pedagogy-expert`, relus) : 33 modèles dans `scripts/questions/5e-series-calcul-litteral/`, **33/33
+  `question:specs` en code 0**, sans avertissement ; tirages des saisies vérifiés (137 + 728 + 72 : aucune erreur
+  sur la bonne réponse, aucune paire d'erreurs d'une case égale).
+- Erreurs des publiés : `-erreurs-p1.py`, `-erreurs-p2.py`, instantané `5e-series-calcul-litteral-publies/`, sortie
+  `5e-series-calcul-litteral-erreurs/`, lot `calcul-litteral-erreurs-5` d'`update-published-questions.ts`. 75 723 +
+  20 102 tirages vérifiés ; **17/17 en code 0** ; seul avertissement : `1e68327e` cases 1 et 2 (validé). Contrôle par
+  script : seuls `expectedErrors` et les specs ajoutées changent. Simulation contre la prod : 17 à modifier, specs
+  ajoutées rouges sur le contenu actuel, vertes sur les fichiers.
+- Simulation `create-questions` contre la prod : 33 à créer, 0 déjà en base. Essai local (copie dans le scratchpad) :
+  33 brouillons ; aperçu admin (`pnpm voir`) de P2 (motif d'allumettes), P4 (rectangle et ses côtés), AL1 (programme
+  Scratch et tableau), D1 (étapes à ranger) : 0 erreur de console.
+
+### Écarts à la phase 0 (à valider)
+
+1. A1, P1, P2 : toute écriture juste acceptée (`form: 'off'`, réglage du modèle entier) : 3n + 3 pour 3(n + 1). Donc
+   le périmètre de P1 v2 est juste même non réduit, 2(2x + 3) : la réduction vient en partie 2 ; la correction montre
+   la forme réduite. (`3 × (n + 1)` reste « forme non optimale » : le × se sous-entend.)
+2. `9815bed5` : « 2 + n » et « 3 + n » valent n + 2 et n + 3 (jamais lues) ; remplacées par n/2 et n/3.
+3. P5 v0 : k × 102 avec k tiré de 3 à 9 (7 × 102 est un des tirages), une seule case (le total) ; P6 v0 et v1 tirés
+   (n de 12 à 98 ; a de 3 à 7, b = 10 − a, sinon deux erreurs égales).
+4. AL1 : programme en bloc Scratch, résultats pour 1 à 4 dans un tableau (le bloc tableur ne sait pas seulement
+   afficher) ; pièges retouchés pour ne pas être vrais (« toujours pair » l'est pour 1 à 4 : la question demande la
+   conjecture qui prévoit le résultat pour tout nombre) ; v1 : k x + 5 − (k − 1)x = x + 5.
+5. P7 v0 : le programme B (multiplier par k) est montré à côté du programme A.
+6. Pièges des choix complétés là où la composition en donnait deux (M1, M2, M3, M4) ; M7 garde trois options.
+7. Erreurs des publiés précisées : `08a3f943` complété à trois erreurs ; `9231b54b` « la mauvaise lettre en facteur »
+   devient « un facteur qui n'est que dans un terme » (une seule lettre dans ces expressions) ; `1e68327e` v0
+   (entiers) : deux erreurs seulement, la virgule mal placée n'existe pas pour un entier ; gardes `{{if}}` vers une
+   autre vraie erreur là où deux erreurs ou une erreur et la réponse coïncident sur un tirage (`9356e80e`,
+   `378f7535`, `ac5d0413`, `08a3f943`, `1e68327e`, `d0e52256`, `6f196b0c`, `027d1e21`, `e1f18ff5`).
+8. P4 rangé sous 5-039 seul (un point par modèle).
+
+Question à David : ces écarts, oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé (14 points, 0 classe liée), inventaire, découpage et composition proposés (page à
@@ -197,3 +234,5 @@ Phase 0 du lot : oui ? Recommandation : oui.
 - 2026-12-21 : composition validée (« je valide », recommandations comprises). Phase 0 du lot proposée.
 - 2026-12-21 : phase 0 validée (« oui »). Worktree ouvert, instantané des 17 publiés ; cinq agents `pedagogy-expert`
   écrivent les générateurs (trois pour les neufs, deux pour les erreurs des publiés).
+- 2026-12-21 : lot écrit et vérifié (50/50 `question:specs` en code 0, simulations prod, essai local, aperçus). PR
+  #4374. Écarts à la phase 0 soumis à David.
