@@ -663,6 +663,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : développer avec la distributivité (carte)",
+					"templateId": "45382e22-c75f-4494-a392-f4d02ba15a39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : factoriser avec un facteur commun (carte)",
+					"templateId": "a8f699f8-294a-4984-8868-349dbf4de0ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Développer",
 					"templateId": "54107079-218f-48dd-8df4-3cb4d1f5a801",
 					"quantity": 2,
