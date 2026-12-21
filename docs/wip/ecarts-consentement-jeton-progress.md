@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 posée à David le 2026-12-21, rien codé.
-- **Prochaine action** : selon sa réponse, tests d'intégration rouges, puis migration additive (empreinte du jeton), puis code.
-- **En attente de David** : les trois questions de la phase 0 ci-dessous.
-- **Pièges** : le renvoi du lien réutilise aujourd'hui le même jeton (`send-email/+server.ts`, plan `reuse`) ; haché, il ne peut plus être renvoyé tel quel. Retirer la colonne en clair = destructive, seulement après le `deploy:prod` du code qui ne la lit plus.
+- **État** : phase 0 validée par David (2026-12-21, « je valide » : les 3 propositions). PR 1 codée sur la branche (migration additive `20261221163158_consentement_jeton_empreinte`, code, tests verts, doc), revues en cours.
+- **Prochaine action** : revues → PR 1 → CI → merge → `db:migrate` (additive, conditions du CLAUDE.md). Puis PR 2 (destructive) **après** le `deploy:prod` de la PR 1, go de David.
+- **En attente de David** : rien pour la PR 1 ; pour la PR 2, son go et le `deploy:prod`.
+- **Pièges** : PR 2 = retirer `consent_token`, le trigger `parental_consents_fill_token_hash`, et adapter le seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) et les tests qui créent par l'aide générique `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs` « le lien du parent accorde toujours »). T52 reste ouvert jusqu'à la PR 2.
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-jeton`, branche `fix/ecarts-consentement-jeton`.
 
 ## Écarts
 
 - T52 : jeton du lien d'accord des parents (`parental_consents.consent_token`) gardé en clair, lisible par le prof et l'admin.
 
-## Phase 0 (question à David, 2026-12-21)
+## Phase 0 (validée par David le 2026-12-21)
 
 Aujourd'hui, le lien envoyé au parent (`/consent/<jeton>`) contient un jeton gardé tel quel dans la base. Le carnet et les invitations ne gardent que son empreinte (SHA-256) : la base seule ne permet pas de refaire le lien.
 
@@ -25,3 +25,4 @@ Question d'accès : personne ne gagne de lecture ; le prof et l'admin **perdent*
 ## Journal
 
 - 2026-12-21 : lot pris (session lancée par `pnpm ecarts lancer`). Usages du jeton relevés : `send-email/+server.ts`, `child-registration.ts`, `get_consent_info`, `grant_parental_consent`, page `/consent/[token]`, `private-lessons/redeem.ts`, seed riche, 7 tests d'intégration.
+- 2026-12-21 : phase 0 validée. Tests rouges (5, colonne absente) → migration → verts ; 12 fichiers d'intégration du consentement verts (690 tests), tests serveur verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre. Vu à l'écran (`pnpm voir`, base locale) : lien neuf → page d'accord ; code en clair → « Lien invalide ».
