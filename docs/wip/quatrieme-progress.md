@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : chapitre 8 (développer et factoriser) fait, 16 séries._
+_Mis à jour le 2026-12-21 : chapitre 9 (statistiques) fait, 18 séries._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) et 8 (développer et factoriser, 16 séries) faits · **Prochaine
-  action** : chapitre 9 (`/series-chapitre 4`, statistiques) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) 8 (développer et factoriser, 16 séries) et 9 (statistiques, 18 séries) faits · **Prochaine
+  action** : chapitre 10 (`/series-chapitre 4`, équations) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -172,7 +172,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 6   | Programmes de calcul          | ✅ 16   | `series-4e-programmes`      |
 | 7   | Pythagore et racine carrée    | ✅ 16   | `series-4e-pythagore`       |
 | 8   | Développer et factoriser      | ✅ 16   | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | à faire | `series-4e-statistiques`    |
+| 9   | Statistiques                  | ✅ 18   | `series-4e-statistiques`    |
 | 10  | Équations                     | à faire | `series-4e-equations`       |
 | 11  | Droite des milieux et cercle  | à faire | `series-4e-milieux`         |
 | 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
@@ -192,6 +192,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 6 · Programmes de calcul (`4-programmes.json`)          | 5e : « Programmes de calcul et formules de 5e » (7 questions de 5e, sans Cours)                                 | aucune carte de Cours de 5e sur les formules ni les programmes de calcul : en ajouter une en tête quand elle existera                                            |
 | 7 · Pythagore (`4-pythagore.json`)                      | 6e et 5e : « Carrés, aire du carré et arrondis » (2 cartes de Cours de 6e en tête, 5 questions de 5e et 6e)     | ✅ fait (2026-12-20, `series-5e-puissances`) : carte de 5e « les carrés de 0 à 12 » (`f3f33732`) en n° 3, après les deux cartes de 6e                            |
 | 8 · Développer et factoriser (`4-calcul-litteral.json`) | 5e : « Réduire, développer et factoriser en 5e » (7 questions de 5e, sans Cours)                                | aucun Cours de 5e de calcul littéral (chapitre 11 de 5e, `series-5e-calcul-litteral`) : en ajouter un en tête quand il existera                                  |
+| 9 · Statistiques (`4-statistiques.json`)                | 5e : « Moyenne et fréquences en 5e » (6 questions de 5e, sans Cours)                                            | aucun Cours de 5e de statistiques (chapitre 12 de 5e) : en ajouter un en tête quand il existera                                                                  |
 
 ## Remarques pour les chapitres suivants
 

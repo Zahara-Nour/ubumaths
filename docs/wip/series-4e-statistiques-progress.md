@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : brouillons rangés en prod ; relecture demandée._
+_Mis à jour le 2026-12-21 : séries écrites en prod ; PR #4389 du fichier en CI._
 
-- **État** : 15 brouillons créés et rangés en prod (#4387, `db:migrate` passé), 7 publiés complétés ·
-  **Prochaine action** : sur « je valide », `publier-lot` (simulation puis `--publier` par David), puis fichier des
-  séries (worktree `series-4e-statistiques-fichier`) · **En attente de David** : relecture des 15 brouillons dans
-  `/dev/modeles?noeud=4&statut=draft` · **Pièges** : aucun · **Worktree / branche** : aucun (retirés au merge).
+- **État** : 15 modèles neufs publiés, 7 publiés complétés, 18 séries écrites en prod et rattachées (vérifié) ;
+  PR #4389 (fichier avec ids) en CI, `pr:merger` lancé · **Prochaine action** : #4389 mergée → `git mv` du journal
+  vers `docs/archive/wip/` (liens à réécrire en `../../wip/…`), commit avec `quatrieme-progress.md` (ch. 9 coché,
+  déjà édité) ; dire à David que la Préparation 3e « Moyenne, médiane, étendue » peut prendre les cartes C1, C3, C5
+  (`9dc7c5b6`, `81861649`, `b4c64f82`) · **En attente de David** : rien · **Pièges** : aucun · **Worktree / branche** : `../ubumaths-wt-series-4e-statistiques-fichier`.
 
 ---
 
@@ -177,3 +178,9 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
 - 2026-12-21 : #4384 mergée. Worktree de rangement ouvert ; simulations refaites (15 à créer, 7 cibles) ; création des brouillons et mise à jour des publiés demandées à David.
 - 2026-12-21 : 15 brouillons créés en prod par David (C1 `9dc7c5b6` … P2 `9b450250`, ids dans les fichiers) ; 7 publiés mis à jour (`statistiques-erreurs-4`, 7/7 relus conformes). Migration de rangement `20261221090625_questions_4_series_statistiques_rangement_tags.sql` (15/15 rangés) ; `migrations-rangement-tags.test.ts` vert avec (963 passés), rouge sans (5 échecs). PR #4387 ouverte.
 - 2026-12-21 : #4387 mergée ; security-auditor : aucun finding bloquant ; `db:migrate` passé par David (seule migration en attente). Vérifié en prod : 15 brouillons rangés et tagués (3 « moyenne » 4-039, 4 « médiane » 4-040, 3 « étendue » 4-041/4-078, 5 « Indicateurs » 4-042/4-043/4-044). Relecture demandée.
+- 2026-12-21 : relecture validée par David ; `publier-lot --publier` par David (15/15 publiés). Fichier des séries
+  (`scripts/series/chapitres/4-statistiques.json`, générateur `questions/series-4e-statistiques-fichier.py`) : 18
+  séries, 94 items (90 questions + 4 cartes). Essai local (modèle « Statistiques 4e (essai) », chapitre dans « 6B West
+  Bay ») : 18 enregistrées, rattachées, publiées, relance sans écriture, page du chapitre vue (0 erreur de console).
+  Simulation prod : 18 prêtes ; `--publier` par David : 18 enregistrées, 18 rattachées, 0 chapitre lié. Vérifié en
+  prod : 18 rattachements, aucune série sans notion ni partie. PR #4389. Chapitre 9 coché dans le journal d'année.
