@@ -6,8 +6,10 @@
 	"grade": "4",
 	"niveauxAcceptes": ["5"],
 	"niveauxPreparation": ["5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "2066eec7-1d47-47b2-a67e-feb302f23ffe",
 			"title": "4e · Théorèmes des milieux · Cours",
 			"series_type": "course",
 			"notion": "droite des milieux",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "04db3b04-08e7-4629-8b60-aff0970ebb1a",
 			"title": "4e · Théorèmes des milieux · Méthodes",
 			"series_type": "methods",
 			"notion": "droite des milieux",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "4577eb6b-a5b2-4da9-9831-11fdd8ad9e5d",
 			"title": "4e · Théorèmes des milieux · Applications",
 			"series_type": "applications",
 			"notion": "droite des milieux",
@@ -78,6 +82,7 @@
 			]
 		},
 		{
+			"id": "02966362-b070-4aae-bb0a-39ab4f9798ef",
 			"title": "4e · Théorèmes des milieux · Problèmes",
 			"series_type": "problems",
 			"notion": "droite des milieux",
@@ -95,6 +100,7 @@
 			]
 		},
 		{
+			"id": "2851690f-8b61-45ac-8489-2fc2d596c0ea",
 			"title": "4e · Droite des milieux · Bilan",
 			"series_type": "review",
 			"notion": "droite des milieux",
@@ -143,6 +149,7 @@
 			]
 		},
 		{
+			"id": "33fb3bc8-74a5-419d-b08b-a20f40ebb319",
 			"title": "4e · Droite des milieux · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "droite des milieux",
@@ -160,6 +167,7 @@
 			]
 		},
 		{
+			"id": "3b09fc5c-3b55-4fdd-9e42-934fae5ce99c",
 			"title": "4e · Cercle et triangle rectangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -183,6 +191,7 @@
 			]
 		},
 		{
+			"id": "d929e31e-d509-47fd-bb3d-d79d40b925c3",
 			"title": "4e · Cercle et triangle rectangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -207,6 +216,7 @@
 			]
 		},
 		{
+			"id": "a6487b5d-afac-425b-acf0-a4c01054023e",
 			"title": "4e · Cercle et triangle rectangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -238,6 +248,7 @@
 			]
 		},
 		{
+			"id": "a5171685-c310-4ec7-b5cc-a99eb8416728",
 			"title": "4e · Cercle et triangle rectangle · Problèmes",
 			"series_type": "problems",
 			"notion": "triangles",
@@ -262,6 +273,7 @@
 			]
 		},
 		{
+			"id": "8302d61e-46c8-462e-993c-4bda4b2aa13f",
 			"title": "4e · Rectangle sans équerre · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -279,6 +291,7 @@
 			]
 		},
 		{
+			"id": "77848e7a-d0a2-4bd3-848e-410403ecb3d2",
 			"title": "4e · Rectangle sans équerre · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -303,6 +316,7 @@
 			]
 		},
 		{
+			"id": "59e12c41-3f60-4292-b889-534dedf0423c",
 			"title": "4e · Triangle rectangle et cercle · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -371,6 +385,7 @@
 			]
 		},
 		{
+			"id": "e00d872b-fa43-4096-8f5d-04dca16ebcac",
 			"title": "4e · Préparation · Milieu, cercle circonscrit et rectangle",
 			"section": "Préparation",
 			"items": [
