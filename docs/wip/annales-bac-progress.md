@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) codée, testée, revue (`code-reviewer` + `security-auditor`, findings traités), PR ouverte depuis `feat/annales-bac-sujets`. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : PR 3 verte → merger, puis `db:migrate` depuis le dépôt principal à jour (migration additive `20261221170522`, conditions remplies : accès tranché, tests rouges sans elle, audit sans bloquant restant), vérifier en lecture seule. Ensuite PR 4 (niveau calculé).
-- **En attente de David** : rien.
+- **État** : PR 3 (sujet d'examen, #4414) **mergée** le 2026-12-21, migration `20261221170522` **pas encore en prod**. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406, #4414 (prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : `db:migrate` de `20261221170522`, quand David a tranché (ci-dessous) ; vérifier ensuite en lecture seule (table `exam_papers`, 4 policies, trigger DEFINER gardé). Puis PR 4 (niveau calculé), worktree neuf.
+- **En attente de David** : `db:migrate` pousserait aussi 3 migrations d'autres sessions, en attente sur `main` : `20261221163158_consentement_jeton_empreinte` (consentement), `20261221163636_questions_4_series_milieux_rangement_tags`, `20261221170102_questions_5_series_statistiques_rangement_tags`. Les laisser à leurs sessions, ou tout pousser ?
 - **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : `ubumaths-wt-annales-bac-sujets`, branche `feat/annales-bac-sujets`.
+- **Worktree** : aucun (le prochain part d'`origin/main`).
 
 ## But
 
