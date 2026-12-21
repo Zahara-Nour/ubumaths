@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > choisir une représentation",
+		"point": "5-079"
+	},
+	"title": "Carte : choisir une représentation",
+	"description": "Carte de cours : diagramme circulaire pour les parts d’un tout ; diagramme en barres pour comparer des effectifs ; graphique pour une évolution dans le temps ; tableau pour les valeurs exactes",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle représentation choisir pour des données ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **diagramme circulaire** montre la part de chaque catégorie dans un tout.",
+					"Le **diagramme en barres** compare les effectifs des catégories.",
+					"Le **graphique** dans un repère montre une évolution, le plus souvent dans le temps.",
+					"Le **tableau** donne les valeurs exactes."
+				]
+			},
+			"hint": "Veut-on voir des parts, comparer, suivre une évolution ou lire des valeurs exactes ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > courbes et repères",
+		"point": "5-135"
+	},
+	"title": "Méthode : interpréter un graphique ou un diagramme",
+	"description": "Choix sans calcul : la plus forte hausse se trouve en comparant les écarts d’une année à la suivante ; l’âge le plus fréquent a le plus grand effectif ; la part d’un secteur de 90° est 90 ÷ 360",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un graphique donne le nombre de visiteurs d'un musée chaque année. Pour savoir entre quelles années ce nombre a le plus augmenté, on…\n\n```choix\n- calcule l'écart d'une année à la suivante et on prend le plus grand\n- cherche l'année où la courbe est la plus haute\n- compare la première et la dernière année\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une hausse se mesure par l'écart entre deux années qui se suivent : on calcule chaque écart et on garde le plus grand (le segment qui monte le plus).",
+					"Le point le plus haut dit l'année du plus grand nombre de visiteurs, pas la plus forte hausse ; la première et la dernière année ne disent rien des années entre les deux."
+				]
+			},
+			"hint": "Une hausse, c'est la différence entre quelles valeurs ?"
+		},
+		{
+			"statement": "Pour trouver l'âge le plus fréquent dans un tableau des âges, on cherche…\n\n```choix\n- l'âge qui a le plus grand effectif\n- le plus grand âge du tableau\n- l'âge écrit au milieu du tableau\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'âge le plus fréquent est celui qu'ont le plus d'élèves : on cherche le plus grand effectif, puis on lit l'âge de sa colonne.",
+					"Le plus grand âge et l'âge du milieu ne dépendent pas des effectifs : ils ne disent pas combien d'élèves ont cet âge."
+				]
+			},
+			"hint": "« Fréquent » veut-il dire « grand » ou « nombreux » ?"
+		},
+		{
+			"statement": "Dans un diagramme circulaire, un secteur mesure $90°$. Pour trouver la part qu'il représente, on calcule…\n\n```choix\n- $90 \\div 360$\n- $90 \\div 100$\n- $360 \\div 90$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque entier, $360°$, représente le tout : la part du secteur est $\\dfrac{90}{360} = \\dfrac{1}{4}$, soit $25\\,\\%$.",
+					"Diviser par $100$ confond les degrés et les pourcentages ; $360 \\div 90 = 4$ dit combien de fois le secteur tient dans le disque, pas sa part."
+				]
+			},
+			"hint": "Combien de degrés fait le disque entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Écarts d’une année à la suivante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : courbe la plus haute",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : première et dernière",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Plus grand effectif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus grand âge",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : âge du milieu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "90 ÷ 360",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 90 ÷ 100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 360 ÷ 90",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

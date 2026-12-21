@@ -1,0 +1,415 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > diagrammes circulaires",
+		"point": "5-113"
+	},
+	"title": "Calculer l’angle d’un secteur",
+	"description": "Calculer l’angle d’un secteur : n élèves sur 36, 60 ou 72 (360 n / N) ; un pourcentage multiple de 5 (3,6 p) ; l’angle restant quand trois angles sont donnés ; erreurs prévues : pourcentage ou effectif pris pour l’angle, disque de 180°, angle du reste, somme des autres, angle oublié",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}$ des ${{N}}$ élèves interrogés viennent au collège à pied.\n\nDans le diagramme circulaire des moyens de transport, le secteur « À pied » mesure $?°$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "36|60|72"
+				},
+				{
+					"name": "n",
+					"expression": "2..27"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:360*n/N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:mod(100*n,N)==0|{{eval:100*n/N}}|{{eval:360*n}}}}",
+							"message": "{{if:mod(100*n,N)==0|Tu as calculé le pourcentage, ${{eval:100*n/N}}\\,\\%$ : l'angle est la fréquence multipliée par $360°$, pas par $100$.|Tu as multiplié l'effectif par $360°$ sans diviser par l'effectif total, ${{N}}$.}}",
+							"label": "effectif × 360 ; pourcentage pris pour l’angle si mod(100*n,N)==0"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as pris l'effectif pour l'angle : il faut d'abord calculer la fréquence, ${{n}}$ sur ${{N}}$.",
+							"label": "effectif pris pour l’angle"
+						},
+						{
+							"answer": "{{if:mod(180*n,N)==0|{{eval:180*n/N}}|{{eval:360-360*n/N}}}}",
+							"message": "{{if:mod(180*n,N)==0|Tu as multiplié la fréquence par $180°$ : le disque entier fait $360°$.|Tu as calculé l'angle des autres secteurs : on demande celui des élèves qui viennent à pied.}}",
+							"label": "angle des autres ; angle sur 180° si mod(180*n,N)==0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence des élèves qui viennent à pied est $\\dfrac{ {{n}} }{ {{N}} }$.",
+					"L'angle du secteur est cette fréquence multipliée par $360°$ : $\\dfrac{ {{n}} }{ {{N}} } \\times 360° = \\textcolor{{{color:primary}}}{ {{eval:360*n/N}}° }$."
+				]
+			},
+			"hint": "Quelle est la fréquence des élèves qui viennent à pied ?"
+		},
+		{
+			"statement": "Dans un sondage, ${{p}}\\,\\%$ des personnes interrogées préfèrent la montagne.\n\nDans le diagramme circulaire du sondage, le secteur « Montagne » mesure $?°$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..18"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:5*k}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:18*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Tu as gardé le pourcentage : $100\\,\\%$ correspond à $360°$, pas à $100°$.",
+							"label": "pourcentage pris pour l’angle"
+						},
+						{
+							"answer": "{{eval:9*k}}",
+							"message": "Tu as pris $180°$ pour le disque entier : $100\\,\\%$ correspond à $360°$.",
+							"label": "angle sur 180°"
+						},
+						{
+							"answer": "{{if:k==10|{{eval:180*k}}|{{eval:360-18*k}}}}",
+							"message": "{{if:k==10|Tu as multiplié par $36$ : $1\\,\\%$ correspond à $\\dfrac{360}{100} = 3{,}6°$.|Tu as calculé l'angle des autres secteurs : celui demandé représente ${{p}}\\,\\%$.}}",
+							"label": "angle du reste ; multiplié par 36 si k==10"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque entier, $360°$, représente $100\\,\\%$ : $1\\,\\%$ correspond à $\\dfrac{360}{100} = 3{,}6°$.",
+					"$${{p}} \\times 3{,}6 = \\textcolor{{{color:primary}}}{ {{eval:18*k}} }$$",
+					"Le secteur « Montagne » mesure $\\textcolor{{{color:primary}}}{ {{eval:18*k}}° }$."
+				]
+			},
+			"hint": "Combien de degrés correspondent à $1\\,\\%$ ?"
+		},
+		{
+			"statement": "Un diagramme circulaire a quatre secteurs. Les secteurs « Football », « Basket » et « Danse » mesurent ${{a}}°$, ${{b}}°$ et ${{c}}°$.\n\nLe secteur « Natation » mesure $?°$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "7..18"
+				},
+				{
+					"name": "y",
+					"expression": "7..18"
+				},
+				{
+					"name": "z",
+					"expression": "7..18"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:5*x}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:5*y}}"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:5*z}}"
+				}
+			],
+			"conditions": ["a+b+c<=175"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:360-a-b-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-a-b-c}}",
+							"message": "Tu as soustrait à $180°$ : le disque entier fait $360°$.",
+							"label": "180° − somme"
+						},
+						{
+							"answer": "{{eval:a+b+c}}",
+							"message": "Tu as additionné les trois angles : il reste à soustraire leur somme de $360°$.",
+							"label": "somme des autres"
+						},
+						{
+							"answer": "{{eval:360-a-b}}",
+							"message": "Tu as oublié un secteur : il faut soustraire les trois angles donnés de $360°$.",
+							"label": "un angle oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre secteurs remplissent le disque : leurs angles font $360°$ en tout.",
+					"$$360 - {{a}} - {{b}} - {{c}} = \\textcolor{{{color:primary}}}{ {{eval:360-a-b-c}} }$$",
+					"Le secteur « Natation » mesure $\\textcolor{{{color:primary}}}{ {{eval:360-a-b-c}}° }$."
+				]
+			},
+			"hint": "Combien de degrés font les quatre secteurs ensemble ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "60",
+				"n": "15"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif × 360 ; pourcentage pris pour l’angle si mod(100*n,N)==0",
+			"variationIndex": 0,
+			"variables": {
+				"N": "60",
+				"n": "15"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage, $25\\,\\%$ : l'angle est la fréquence multipliée par $360 °$, pas par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour l’angle",
+			"variationIndex": 0,
+			"variables": {
+				"N": "60",
+				"n": "15"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'effectif pour l'angle : il faut d'abord calculer la fréquence, $15$ sur $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle des autres ; angle sur 180° si mod(180*n,N)==0",
+			"variationIndex": 0,
+			"variables": {
+				"N": "60",
+				"n": "15"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la fréquence par $180 °$ : le disque entier fait $360 °$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "36",
+				"n": "10"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif × 360 ; pourcentage pris pour l’angle si mod(100*n,N)==0",
+			"variationIndex": 0,
+			"variables": {
+				"N": "36",
+				"n": "10"
+			},
+			"answers": ["3600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'effectif par $360 °$ sans diviser par l'effectif total, $36$."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour l’angle",
+			"variationIndex": 0,
+			"variables": {
+				"N": "36",
+				"n": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'effectif pour l'angle : il faut d'abord calculer la fréquence, $10$ sur $36$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle des autres ; angle sur 180° si mod(180*n,N)==0",
+			"variationIndex": 0,
+			"variables": {
+				"N": "36",
+				"n": "10"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la fréquence par $180 °$ : le disque entier fait $360 °$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage pris pour l’angle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le pourcentage : $100\\,\\%$ correspond à $360 °$, pas à $100 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle sur 180°",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $180 °$ pour le disque entier : $100\\,\\%$ correspond à $360 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle du reste ; multiplié par 36 si k==10",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["270"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'angle des autres secteurs : celui demandé représente $25\\,\\%$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : pourcentage pris pour l’angle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le pourcentage : $100\\,\\%$ correspond à $360 °$, pas à $100 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle sur 180°",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $180 °$ pour le disque entier : $100\\,\\%$ correspond à $360 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : angle du reste ; multiplié par 36 si k==10",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["1800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $36$ : $1\\,\\%$ correspond à $\\dfrac{360}{100} = 3{,}6°$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"x": "8",
+				"y": "10",
+				"z": "12"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 180° − somme",
+			"variationIndex": 2,
+			"variables": {
+				"x": "8",
+				"y": "10",
+				"z": "12"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait à $180 °$ : le disque entier fait $360 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des autres",
+			"variationIndex": 2,
+			"variables": {
+				"x": "8",
+				"y": "10",
+				"z": "12"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les trois angles : il reste à soustraire leur somme de $360 °$."
+			}
+		},
+		{
+			"description": "Erreur prévue : un angle oublié",
+			"variationIndex": 2,
+			"variables": {
+				"x": "8",
+				"y": "10",
+				"z": "12"
+			},
+			"answers": ["270"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un secteur : il faut soustraire les trois angles donnés de $360 °$."
+			}
+		}
+	]
+}
