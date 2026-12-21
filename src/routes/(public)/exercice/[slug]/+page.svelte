@@ -22,7 +22,7 @@
 	import { isVariationsExercise, getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import { generateExerciseInstance } from '#lib/exercises/generator/instance-generator.ts';
 	import { formatGradeForDisplay } from '#lib/utils/grades.ts';
-	import type { GradeCode } from '#lib/types/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { generateExerciseTypst } from '#lib/exercises/typst/exercise-typst-generator.ts';
 	import { getTypstService, PRIORITY } from '#lib/typst/service/index.ts';
@@ -107,6 +107,8 @@
 		guided: 'Rookie'
 	};
 
+	// Niveau calculé, à défaut les niveaux cochés (ADR 0058)
+	const shownGrades = $derived(displayedGrades(data.exercise.level, data.exercise.grades));
 	const hasVariations = $derived(isVariationsExercise(data.exercise));
 	const hasVariables = $derived(data.exercise.variables && data.exercise.variables.length > 0);
 	// isParameterized is true if there are variables OR variations (affects link sharing)
@@ -418,11 +420,9 @@
 
 								<!-- Exercise metadata -->
 								<div class="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-									{#if data.exercise.grades && data.exercise.grades.length > 0}
+									{#if shownGrades.length > 0}
 										<span
-											>Niveaux : {data.exercise.grades
-												.map((g) => formatGradeForDisplay(g as GradeCode))
-												.join(', ')}</span
+											>Niveaux : {shownGrades.map((g) => formatGradeForDisplay(g)).join(', ')}</span
 										>
 									{/if}
 								</div>
@@ -589,11 +589,9 @@
 
 							<!-- Exercise metadata -->
 							<div class="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-								{#if data.exercise.grades && data.exercise.grades.length > 0}
+								{#if shownGrades.length > 0}
 									<span
-										>Niveaux : {data.exercise.grades
-											.map((g) => formatGradeForDisplay(g as GradeCode))
-											.join(', ')}</span
+										>Niveaux : {shownGrades.map((g) => formatGradeForDisplay(g)).join(', ')}</span
 									>
 								{/if}
 							</div>
@@ -764,12 +762,8 @@
 
 						<!-- Exercise metadata -->
 						<div class="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-							{#if data.exercise.grades && data.exercise.grades.length > 0}
-								<span
-									>Niveaux : {data.exercise.grades
-										.map((g) => formatGradeForDisplay(g as GradeCode))
-										.join(', ')}</span
-								>
+							{#if shownGrades.length > 0}
+								<span>Niveaux : {shownGrades.map((g) => formatGradeForDisplay(g)).join(', ')}</span>
 							{/if}
 						</div>
 					</div>
