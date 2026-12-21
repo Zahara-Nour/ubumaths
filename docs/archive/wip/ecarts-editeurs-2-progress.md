@@ -2,11 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David (2026-12-21). V342 et L232 corrigés, tests rouges puis verts, rendu vu (`pnpm voir`), check 0 erreur, cliquet tenu. Revue `code-reviewer` (Sonnet) faite : correctif bon ; la ligne du registre se trompait sur la cause (le schéma de l'API **exige** `solution_md`, l. 159 de `validation/exercises.ts`) : la donnée ne peut venir que de la base (ancienne ou écrite hors API), lue sans schéma par `getExercise`. Commentaire corrigé.
-- **Prochaine action** : traiter la revue, commiter, ouvrir la PR, `pnpm pr:merger`, puis clore le lot (registre barré, « Pris par », journal archivé).
+- **État** : lot fini. PR #4409 mergée le 2026-12-21 ; V342 et L232 barrés au registre ; journal archivé.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : `ExerciseForm` reçoit la ligne brute de la base (`as unknown as Exercise`) : `solution_md` peut manquer malgré le type ; normalisé à l'initialisation de `variations`.
-- **Worktree** : `../ubumaths-wt-ecarts-editeurs-2`, branche `fix/ecarts-editeurs-2`.
 
 ## Écarts du lot
 
