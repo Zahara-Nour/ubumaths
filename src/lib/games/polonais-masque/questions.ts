@@ -4,7 +4,7 @@
  * quel pack elle appartient, donc comment lire la carte (valeur, ou rang d'une fraction).
  *
  * Une question se choisit dans une liste, jamais en texte libre (D5 du journal
- * docs/wip/qui-est-ce-progress.md). « Premier » n'y est pas : c'est une notion de 5e.
+ * docs/archive/wip/qui-est-ce-progress.md). « Premier » n'y est pas : c'est une notion de 5e.
  */
 
 import {

@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : les packs de cartes (D6, D27 à D29 du journal
- * docs/wip/qui-est-ce-progress.md). Un pack = une liste de cartes et sa liste de questions.
+ * docs/archive/wip/qui-est-ce-progress.md). Un pack = une liste de cartes et sa liste de questions.
  */
 
 export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures', 'courbes'] as const;

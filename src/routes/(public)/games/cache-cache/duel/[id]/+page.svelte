@@ -1,5 +1,5 @@
 <!--
-	Cache-cache, page d'un duel (lot 3c, docs/wip/qui-est-ce-progress.md).
+	Cache-cache, page d'un duel (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
 	La partie elle-même : DuelBoard ; ici, le titre, le retour au jeu et le canal.
 -->
 <script lang="ts">

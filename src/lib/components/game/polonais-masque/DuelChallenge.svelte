@@ -1,6 +1,6 @@
 <!--
 @component
-Cache-cache : « Défier un camarade » (lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache : « Défier un camarade » (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
 Un élève d'une école crée l'invitation (ou retrouve la sienne) avec le pack choisi au-dessus
 (« Choisis tes cartes », lot 4c) et part sur la page du duel.
 Sans consentement parental, le bouton est grisé avec le message (D24). Un visiteur est invité

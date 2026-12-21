@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : le pack des figures planes (CM2, 6e). Lot 5 du journal
- * docs/wip/qui-est-ce-progress.md : figures codées (angles droits, côtés égaux), questions
+ * docs/archive/wip/qui-est-ce-progress.md : figures codées (angles droits, côtés égaux), questions
  * « Est-ce un rectangle ? » et « Est-ce un losange ? » (un carré est les deux), ni cercle, ni
  * centre de symétrie, ni angles aigus ou obtus.
  *

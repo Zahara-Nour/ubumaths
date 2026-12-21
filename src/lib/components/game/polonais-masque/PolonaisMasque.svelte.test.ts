@@ -1,6 +1,6 @@
 /**
  * Cache-cache, partie solo : ce que l'élève voit et touche (lot 2,
- * docs/wip/qui-est-ce-progress.md). La logique est testée dans src/lib/games/polonais-masque/.
+ * docs/archive/wip/qui-est-ce-progress.md). La logique est testée dans src/lib/games/polonais-masque/.
  */
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

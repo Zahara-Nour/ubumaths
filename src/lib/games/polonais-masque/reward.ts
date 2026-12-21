@@ -1,6 +1,6 @@
 /**
  * Cache-cache : ce que vaut une partie gagnée (lot 6, D40 à D42 du journal
- * docs/wip/qui-est-ce-progress.md).
+ * docs/archive/wip/qui-est-ce-progress.md).
  *
  * La valeur ne sert qu'au bonus de la semaine (meilleure partie de la semaine) ; la première
  * victoire du jour rapporte 1 gidouille quelle que soit sa valeur (`record_game_reward`).
