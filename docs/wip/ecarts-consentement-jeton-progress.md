@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David (2026-12-21, « je valide » : les 3 propositions). PR 1 codée sur la branche (migration additive `20261221163158_consentement_jeton_empreinte`, code, tests verts, doc), revues en cours.
-- **Prochaine action** : revues → PR 1 → CI → merge → `db:migrate` (additive, conditions du CLAUDE.md). Puis PR 2 (destructive) **après** le `deploy:prod` de la PR 1, go de David.
+- **État** : phase 0 validée par David (2026-12-21, « je valide » : les 3 propositions). PR 1 codée et revue (code-reviewer, security-auditor : aucun bloquant), ouverte.
+- **Prochaine action** : CI → merge → `db:migrate` (additive, conditions du CLAUDE.md). Puis PR 2 (destructive) **après** le `deploy:prod` de la PR 1, go de David.
 - **En attente de David** : rien pour la PR 1 ; pour la PR 2, son go et le `deploy:prod`.
-- **Pièges** : PR 2 = retirer `consent_token`, le trigger `parental_consents_fill_token_hash`, et adapter le seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) et les tests qui créent par l'aide générique `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs` « le lien du parent accorde toujours »). T52 reste ouvert jusqu'à la PR 2.
+- **Pièges** : PR 2 = retirer `consent_token`, le trigger `parental_consents_fill_token_hash`, et adapter le seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) et les tests qui créent par l'aide générique `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs` « le lien du parent accorde toujours »). T52 reste ouvert jusqu'à la PR 2. ⚠️ PR 2 : recréer `guard_parental_consent_proof` sans `consent_token` (sinon tout UPDATE/INSERT du prof plante), et traiter T53 (création de la demande par le serveur seul, garde qui refuse l'empreinte à l'insertion).
 - **Worktree** : `../ubumaths-wt-ecarts-consentement-jeton`, branche `fix/ecarts-consentement-jeton`.
 
 ## Écarts
@@ -26,3 +26,4 @@ Question d'accès : personne ne gagne de lecture ; le prof et l'admin **perdent*
 
 - 2026-12-21 : lot pris (session lancée par `pnpm ecarts lancer`). Usages du jeton relevés : `send-email/+server.ts`, `child-registration.ts`, `get_consent_info`, `grant_parental_consent`, page `/consent/[token]`, `private-lessons/redeem.ts`, seed riche, 7 tests d'intégration.
 - 2026-12-21 : phase 0 validée. Tests rouges (5, colonne absente) → migration → verts ; 12 fichiers d'intégration du consentement verts (690 tests), tests serveur verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre. Vu à l'écran (`pnpm voir`, base locale) : lien neuf → page d'accord ; code en clair → « Lien invalide ».
+- 2026-12-21 : revues. Corrigé : envoi Brevo qui lève une exception → réservation et ancien lien remis ; garde Q76 étendue à `consent_token_hash` (un lien ne se déplace plus d'un élève à l'autre), renvoi par le client service ; test de l'ancien code (client du prof, sans empreinte). Accepté : course rare de deux envois lents qui échouent tous deux (empreinte d'un lien non envoyé remise). Inscrit : T53 (le prof choisit l'empreinte à la création, donc peut accorder lui-même ; statu quo d'avant), rangé dans ce lot pour la PR 2.
