@@ -34,6 +34,9 @@ export interface ExerciseRow {
 	slug: string | null;
 	title: string | null;
 	source: string | null;
+	/** Absents des lectures qui ne les demandent pas (ADR 0058, sujet d'examen). */
+	exam_paper_id?: string | null;
+	exam_exercise_number?: number | null;
 	topic: string | null;
 	category: string;
 	/** Absent des lectures qui ne le demandent pas : lu `classic`. */
@@ -80,6 +83,8 @@ export function toExercise(row: ExerciseRow, tags: string[] = []): Exercise {
 		slug: row.slug ?? undefined,
 		title: row.title ?? undefined,
 		source: row.source ?? undefined,
+		exam_paper_id: row.exam_paper_id ?? null,
+		exam_exercise_number: row.exam_exercise_number ?? null,
 		topic: row.topic ?? undefined,
 		category: asExerciseCategory(row.category),
 		format: asExerciseFormat(row.format),

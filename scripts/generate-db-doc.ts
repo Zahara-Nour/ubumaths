@@ -106,7 +106,8 @@ export const DOMAINS: Domain[] = [
 			'classification_nodes',
 			'tags',
 			'resource_tags',
-			'source_types'
+			'source_types',
+			'exam_papers'
 		]
 	},
 	{

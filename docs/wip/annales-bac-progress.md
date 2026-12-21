@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 2 (thèmes, #4403) **mergée et migrée en prod** (2026-12-21, `20261221130337`) ; vérifié en lecture seule : 10 groupes, 59 thèmes, 15 policies, liens sans UPDATE. PR 2 bis (#4406, `20261221162159`, **mergée et migrée en prod** le 2026-12-21, vérifié : 593 lignes) : la géométrie des complexes et des matrices propose « Géométrie avec coordonnées » (8 lignes, 585 → 593), décision de David du 2026-12-21. Code de #4399 et #4403 pas encore en prod (au prochain `deploy:prod`, demandé par David seul).
-- **Prochaine action** : PR 3 (sujet d'examen) dans un worktree neuf (`ubumaths-wt-annales-bac-sujets`) : table `exam_papers`, `exercises.exam_paper_id` + `exam_exercise_number`, éditeur de la source, texte déduit (§ « Découpage en PR », 3). Phase 0 courte (comportements déjà validés) ; question d'accès à poser avant le SQL. Revue `code-reviewer` + `security-auditor`.
+- **État** : PR 2 et 2 bis mergées et migrées en prod (2026-12-21). PR 3 (sujet d'examen) codée, testée, revue (`code-reviewer` + `security-auditor`, findings traités), PR ouverte depuis `feat/annales-bac-sujets`. v0.165.0 en prod ne contient pas encore #4399, #4403, #4406 (prochain `deploy:prod`, demandé par David seul).
+- **Prochaine action** : PR 3 verte → merger, puis `db:migrate` depuis le dépôt principal à jour (migration additive `20261221170522`, conditions remplies : accès tranché, tests rouges sans elle, audit sans bloquant restant), vérifier en lecture seule. Ensuite PR 4 (niveau calculé).
 - **En attente de David** : rien.
-- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). Correspondance des thèmes = arbre actif du 2026-12-21 : un nœud ajouté plus tard ne propose rien. `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **Pièges** : `categories.ts` et `themes.ts` sans import (partagés serveur / page). Une table neuve se classe dans `scripts/db-seed-riche/regles.ts` (sinon CI rouge). `exercises.source_type_id` et `source_types` existent déjà (écrits par le seul script de l'épreuve anticipée, lus nulle part dans `src/`). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
+- **Worktree** : `ubumaths-wt-annales-bac-sujets`, branche `feat/annales-bac-sujets`.
 
 ## But
 
@@ -453,3 +453,71 @@ test d'intégration le cas « format changé par `save_exercise_with_version` »
 ### PR 2 bis — complexes et matrices « avec coordonnées » (2026-12-21)
 
 David, après explication de la règle « sans coordonnées » (limitée à la branche Géométrie) : « je propose que les exercices de matrice et de nombres complexes liés à la géométrie proposent le thème de géométrie avec coordonnées », puis « oui » à la liste : Nombres complexes › Interprétation géométrique (et ses 5 sous-notions, « racines de l'unité » comprise) et Matrices › Transformations du plan (et « matrice d'une transformation »). Migration `20261221162159` (8 lignes, insertions seulement), aucun changement de code ni d'accès. Test d'intégration rouge sans elle (585 ≠ 593, thèmes du nœud), vert avec.
+
+## PR 3 — sujet d'examen
+
+### Phase 0 (2026-12-21) : ce que les annales montrent
+
+Relevé des 103 sujets de `extern/banque-bac/` (2021–2026) : les cinq champs de l'ADR (examen, année, mois,
+centre, jour) ne suffisent pas à distinguer tous les sujets.
+
+- **Précision** en plus du centre : `secours` (2025 Amérique du Nord J2), `groupe1`/`groupe2` (2023 Centres
+  étrangers), `devoile` (2024 Métropole), `sujet0` (2021 et 2024, sans centre ni jour).
+- **Sans centre** : sujets zéro, sujets de mars 2021 (J1 et J2 seulement).
+- **Sans jour** : sujets de 2021 (une seule épreuve).
+- **Même année, centre et jour, mois différent** : 14 cas (juin ou mai, puis septembre). Le mois doit donc
+  paraître dans le texte, sinon « Bac 2025 Métropole J1 · exercice 2 » désigne deux sujets.
+- `source_types` (Bac, Concours, Épreuve anticipée) sert de liste des examens : `exam_papers.source_type_id`.
+
+### Questions à David
+
+- **Q1 Précision.** Un sixième champ facultatif, liste fermée : secours · groupe 1 · groupe 2 · sujet
+  dévoilé · sujet zéro ; compté dans « sujet en double ». Ex. « Bac 2025 Amérique du Nord mai J2 (secours) ».
+  Recommandation : oui, liste fermée (le texte libre ferait « Secours » et « secours » deux sujets).
+- **Q2 Mois dans le texte.** Recommandation : toujours, après le centre : « Bac 2025 Métropole juin J1 ·
+  exercice 2 », « Bac 2025 Métropole septembre J1 · exercice 2 ».
+- **Q3 Centre.** Facultatif (sujets zéro, mars 2021) ; texte libre avec la liste des centres déjà saisis
+  proposée ; deux centres qui ne diffèrent que par la casse sont le même. Recommandation : oui.
+- **Q4 Question d'accès** (reprise de l'ADR) : qui pourra lire quoi, qu'il ne pouvait pas lire avant ?
+  Les sujets d'examen (liste de référence, sans donnée personnelle) lisibles par tous, même sans compte ;
+  créés, modifiés, supprimés par l'admin seul (dans l'éditeur, « créer un sujet » n'apparaît qu'à l'admin,
+  un prof choisit dans la liste). Le sujet et le numéro d'un exercice se lisent quand on lit l'exercice et
+  s'écrivent par qui écrit l'exercice. Un sujet qui a des exercices ne se supprime pas. Aucune donnée
+  d'élève lue en plus.
+
+### Réponses de David (2026-12-21)
+
+- Q1 à Q4 : « je valide », telles que proposées.
+- **Q4 corrigée** : l'éditeur ne s'ouvre qu'à l'auteur (compte prof, jamais admin), donc « créer un sujet » réservé
+  à l'admin ne s'afficherait jamais. David : **le prof crée aussi un sujet** depuis l'éditeur ; modifier et supprimer
+  restent à l'admin.
+- **Texte déduit écrit en base** (David suit la recommandation) : choisir un sujet fait écrire par la base « Bac 2025
+  Métropole juin J1 · exercice 2 » dans `exercises.source` ; l'admin qui corrige un sujet fait réécrire le texte de
+  ses exercices. Les lectures de `source` (page élève, PDF, bibliothèque, recherche, sauvegarde) restent telles
+  quelles. Écarté : texte calculé à chaque lecture (chaque lecture à changer, recherche par mots aveugle jusqu'à la
+  PR 5).
+
+### Réalisé (2026-12-21)
+
+- Migration `20261221170522_sujets_examen.sql` : `exam_papers` (examen = `source_types`, année, mois, centre, jour,
+  précision ; index unique sur les six, centre sans casse, absents égaux ; pas d'auteur, rien de personnel), champ
+  calculé `exam_paper_label` (seul endroit où le nom se fabrique), `exercises.exam_paper_id` +
+  `exam_exercise_number` (1 à 20, ensemble, unique par sujet, FK RESTRICT), trigger `exercises_exam_source`
+  (écrit `source`) et `exam_papers_rewrite_sources` (SECURITY DEFINER, réécrit `source` quand l'admin corrige).
+  Policies : lecture tous ; création prof ou admin ; modification et suppression admin.
+- Tests d'intégration `tests/integration/sujets-examen.test.ts` : 18 rouges sans la migration, verts avec.
+- `src/lib/exercises/exam-papers.ts` (sans import), `src/lib/server/exam-papers.ts`, `POST /api/exam-papers`
+  (double → sujet existant rendu, `existed: true`), `ExamSourceField.svelte` dans « Métadonnées » (année, puis
+  sujet de l'année, numéro, aperçu ; « Nouveau sujet »). PUT de l'exercice : sujet et numéro (Zod, ensemble),
+  numéro déjà pris → 409. Page « Nouvelle Corvée » : texte libre seulement.
+- Vu à l'écran (Playwright, compte prof, base locale) : choix d'un sujet de 2021, numéro 2, enregistrement, relu :
+  la base a écrit « Bac 2021 Amérique du Nord mai · exercice 2 » ; 0 erreur de console.
+- Laissé : renommer un type de source (`source_types.name`) ne réécrit pas les textes déjà écrits (rare, admin) ;
+  la sauvegarde admin (`exercise-backup.ts`) garde le texte, pas le sujet.
+- Revues (2026-12-21) : `code-reviewer` aucun bloquant ; corrigé : retirer le sujet met son texte dans le champ libre
+  (visible), l'année ne fait que filtrer (le sujet choisi reste), sujet sans numéro refusé aussi à la création, année
+  hors bornes refusée avant l'envoi, tri par mois, refus 409/400 aussi au POST. `security-auditor` : bloquant B1
+  (search_path du DEFINER sans `pg_temp`, garde de la CI) corrigé, plus garde d'appelant admin et déclaration dans
+  `DECLENCHEURS_DEFINER_VERIFIES` (M1), centre sans caractère de contrôle ni bidi (F1). Avis : `db:migrate` permis
+  une fois B1 corrigé. Laissé (F2, F3, F4) : numéro déjà pris révélé par le 409 (seul le prof écrit), renommer un
+  examen ne réécrit pas les textes, `created_at` lisible.

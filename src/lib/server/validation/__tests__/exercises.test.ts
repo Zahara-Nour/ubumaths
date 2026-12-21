@@ -827,3 +827,41 @@ describe('ressources : adresse http(s) seulement (écriture)', () => {
 		expect(createExerciseSchema.safeParse(withUrl('https://example.org/cours')).success).toBe(true);
 	});
 });
+
+describe('sujet d’examen d’un exercice (ADR 0058, PR 3)', () => {
+	const PAPER = '11111111-1111-4111-8111-111111111111';
+
+	it('sujet et numéro ensemble, ou retirés ensemble', () => {
+		expect(
+			updateExerciseSchema.safeParse({ exam_paper_id: PAPER, exam_exercise_number: 2 }).success
+		).toBe(true);
+		expect(
+			updateExerciseSchema.safeParse({ exam_paper_id: null, exam_exercise_number: null }).success
+		).toBe(true);
+		expect(updateExerciseSchema.safeParse({ title: 'Sans sujet' }).success).toBe(true);
+	});
+
+	it.each([
+		['sujet sans numéro', { exam_paper_id: PAPER }],
+		['numéro sans sujet', { exam_exercise_number: 2 }],
+		['sujet et numéro retiré', { exam_paper_id: PAPER, exam_exercise_number: null }],
+		['numéro 0', { exam_paper_id: PAPER, exam_exercise_number: 0 }],
+		['numéro 21', { exam_paper_id: PAPER, exam_exercise_number: 21 }],
+		['numéro décimal', { exam_paper_id: PAPER, exam_exercise_number: 1.5 }],
+		['sujet sans UUID', { exam_paper_id: 'bac-2025', exam_exercise_number: 1 }]
+	])('refuse : %s', (_name, body) => {
+		expect(updateExerciseSchema.safeParse(body).success).toBe(false);
+	});
+
+	it('à la création aussi, un sujet demande son numéro', () => {
+		const base = {
+			category: 'application',
+			variations: [{ label: 'guided', statement_md: 'É', solution_md: 'C' }]
+		};
+		expect(createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER }).success).toBe(false);
+		expect(
+			createExerciseSchema.safeParse({ ...base, exam_paper_id: PAPER, exam_exercise_number: 1 })
+				.success
+		).toBe(true);
+	});
+});

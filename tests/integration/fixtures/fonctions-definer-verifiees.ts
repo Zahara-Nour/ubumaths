@@ -1002,6 +1002,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
 	},
+	'exam_papers_rewrite_sources()': {
+		justification:
+			'déclencheur AFTER UPDATE de exam_papers : réécrit `exercises.source` des exercices du sujet corrigé, et seulement eux, d’après la ligne du sujet (ADR 0058, PR 3) ; DEFINER car l’admin n’écrit pas les exercices du prof ; ne lit rien pour l’appelant ; garde d’appelant admin'
+	},
 	'worksheet_assignment_history_write()': {
 		justification:
 			'déclencheur AFTER de worksheet_assignments : écrit la version et la déclinaison de la ligne que l’appelant vient d’écrire sous SA RLS dans worksheet_assignment_history, table sans droit pour authenticated (ADR 0050, Q30) ; ne lit rien, ne rend rien'

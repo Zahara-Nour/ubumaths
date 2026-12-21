@@ -7,6 +7,8 @@ couvre:
   - src/lib/exercises/edited-version.ts
   - src/lib/server/exercise-notions.ts
   - src/lib/server/exercise-themes.ts
+  - src/lib/server/exam-papers.ts
+  - 'src/routes/api/exam-papers/**'
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
   - 'src/routes/api/teacher/exercises/**'
@@ -56,6 +58,9 @@ Ce qu'un exercice peut porter :
 - **Des thèmes** : ce dont parle l'exercice, comme le dirait un prof qui le feuillette
   (« Logarithme », « Convexité »), choisis dans une liste fermée de 59 thèmes en 10 groupes.
   Plusieurs par exercice. Les notions de l'exercice en **proposent** ; le prof coche.
+- **Une source** : un **sujet d'examen** (« Bac 2025 Métropole juin J1 ») et le numéro de
+  l'exercice dans ce sujet, ou un texte libre (« Manuel de 3e, p. 42 »). Avec un sujet, le texte de
+  la source s'écrit tout seul : « Bac 2025 Métropole juin J1 · exercice 2 ».
 - **Sa visibilité** : un exercice est **privé** (seuls les élèves à qui on l'a donné, et ceux qui
   ont un lien de partage, l'ouvrent) ou **public** (tout le monde, par son adresse). Un exercice
   public peut en plus être **affiché sur Google**.
@@ -98,6 +103,14 @@ Corvées ») :
   thèmes » déplie la liste entière, groupe par groupe. Un thème coché qu'aucune notion ne propose est
   signalé (« aucune de ses notions ne renvoie à ce thème »), pas refusé. Les thèmes ne servent pas
   encore à chercher : les filtres de la Banque viendront avec le chantier `annales-bac`.
+- **« Source »**, dans « Métadonnées » : l'année puis le **sujet d'examen** de cette année, et le
+  numéro de l'exercice (1 par défaut) ; l'aperçu montre le texte qui sera enregistré. « Aucun (texte
+  libre) » rend le champ de texte. « Nouveau sujet » crée un sujet : examen, année, mois, centre et
+  jour (facultatifs : sujets zéro, sujets de 2021), précision (secours, groupe 1, groupe 2, sujet
+  dévoilé, sujet zéro) ; un sujet qui existait déjà (mêmes champs, centre sans tenir compte des
+  majuscules) est simplement choisi. Deux exercices d'un même sujet ne prennent pas le même numéro
+  (« Ce sujet d'examen a déjà un exercice avec ce numéro »). Un sujet se corrige ou se supprime par
+  l'admin seul ; la page « Nouvelle Corvée » n'a que le texte libre (choisir le sujet après).
 - En haut : voir le JSON ou le Markdown, **« Télécharger en PDF »** (avec ou sans correction).
 - **« Partager »** : pour un exercice public, son lien et un QR code ; pour tout exercice, des
   **liens de partage** qui l'ouvrent sans compte, pour 7, 30 ou 90 jours, ou sans fin (utiles
@@ -232,6 +245,7 @@ de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » 
 | `exercise_themes`, `exercise_theme_groups` | Liste fermée des thèmes d'exercice (ADR 0058) : 59 thèmes en 10 groupes (`key` stable lue par le code, `name` unique sans casse, `position`, `archived_at` pour retirer un thème des listes sans perdre les liens posés). Lecture publique, écriture admin. Migration `20261221130337`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `exercise_theme_links`                     | Thèmes **choisis** d'un exercice (le futur filtre ne lira qu'eux). Écrit par le bloc « Thèmes » de la page `exercices/[id]` (`ExerciseThemesEditor.svelte` → `PUT /api/exercises/[id]/themes`, `src/lib/server/exercise-themes.ts`) ; droits en base : prof **et** auteur de l'exercice, comme `exercise_classifications`. Un thème archivé ne se coche plus (trigger, 23514 ; le serveur refuse avant, en 400).                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `exercise_theme_nodes`                     | Correspondance thème ↔ nœud de l'arbre, **dépliée** (une ligne par nœud et par thème, 593 lignes sur 513 nœuds) : la table validée (« un nœud et sa descendance », avec des « sauf ») est lue une fois par la migration ; la géométrie des complexes et des matrices propose aussi « Géométrie avec coordonnées » (`20261221162159`). Sert seulement à **proposer** des thèmes (`proposeThemes`, `src/lib/exercises/themes.ts`, avec la règle « Géométrie sans coordonnées », qui n'a pas de nœud). Un nœud ajouté plus tard à l'arbre ne propose rien tant qu'on ne l'y ajoute pas.                                                                                                                                                                                                                                                                    |
+| `exam_papers`                              | Sujets d'examen (ADR 0058, `20261221170522`) : examen (`source_type_id` → `source_types`), `year`, `month`, `centre`, `day`, `variant` (liste fermée), facultatifs sauf les trois premiers ; index unique sur les six (centre sans casse, absents égaux). Nom fabriqué par la base, champ calculé `exam_paper_label` (« Bac 2025 Amérique du Nord mai J2 (secours) »). `exercises.exam_paper_id` + `exam_exercise_number` (1 à 20, unique par sujet, ensemble ou absents) : le trigger `exercises_exam_source` écrit alors `exercises.source` (« … · exercice 2 »), et `exam_papers_rewrite_sources` (SECURITY DEFINER) le réécrit quand l'admin corrige le sujet. Toutes les lectures de `source` restent telles quelles. Lu par `src/lib/server/exam-papers.ts`, créé par `POST /api/exam-papers`.                                                    |
 | `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 `src/lib/types/exercise-row.ts` (`toExercise`) convertit la ligne brute en type métier `Exercise` :
@@ -286,6 +300,18 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   `PUT /api/exercises/[id]/themes` exige le rôle prof et `created_by === user.id`, valide le corps
   par Zod (UUID, 100 au plus) et relit le DELETE (zéro ligne avec le thème encore posé → 403).
   Garde : `tests/integration/themes-exercices.test.ts`. _Vérifié le 2026-12-21._
+- **Sujets d'examen** (ADR 0058, question d'accès tranchée par David le 2026-12-21) : liste lue par
+  tous, anonyme compris (aucune donnée personnelle, pas même l'auteur) ; **créée** par le prof ou
+  l'admin (`POST /api/exam-papers`, `requireRoles(['teacher', 'admin'])`, Zod strict, double rendu
+  avec `existed: true`) ; corrigée et supprimée par l'admin seul ; un sujet qui a des exercices ne se
+  supprime pas (clé étrangère RESTRICT, 23503). Le sujet d'un exercice se lit et s'écrit comme
+  l'exercice (`PUT /api/exercises/[id]`, numéro déjà pris → 409). Garde :
+  `tests/integration/sujets-examen.test.ts`. Le trigger `exam_papers_rewrite_sources` (DEFINER)
+  refuse tout compte connecté non admin (garde d'appelant, déclaré dans
+  `DECLENCHEURS_DEFINER_VERIFIES`) ; le centre refuse caractères de contrôle et renversements de
+  sens (texte lu sans compte). Limites assumées : renommer un examen (`source_types.name`) ne
+  réécrit pas les textes déjà écrits ; la sauvegarde admin et l'export gardent le texte de la
+  source, pas le lien au sujet. _Vérifié le 2026-12-21._
 - **Maîtrise** : l'élève lit et écrit ses lignes ; le prof (et l'admin) **lit** celles des élèves
   de ses classes (`is_teacher_of_student`, migration 20261012120000).
 - **API** : `requireRole(locals, 'teacher')` sur l'écriture et le partage, puis contrôle

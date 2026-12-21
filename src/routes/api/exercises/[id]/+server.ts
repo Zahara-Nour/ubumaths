@@ -24,6 +24,7 @@ import {
 	SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE,
 	isSearchIndexedViolation
 } from '#lib/server/exercise-search-indexed.ts';
+import { examPaperWriteRefusal } from '#lib/server/exam-papers.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/exercises/[id]/+server');
@@ -106,6 +107,9 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		const code = (result.error as { code?: string }).code;
 		if (code === 'P0002') throw error(404, 'Version introuvable');
 		if (code === '42501') throw error(403, 'Seul l’auteur de l’exercice peut le modifier');
+		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
+		const examRefusal = examPaperWriteRefusal(result.error as { code?: string; message: string });
+		if (examRefusal) throw error(examRefusal.status, examRefusal.message);
 		// « Privé + Google » : refus métier ou contrainte de la base (23514)
 		if (isSearchIndexedViolation(result.error)) {
 			throw error(400, SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE);

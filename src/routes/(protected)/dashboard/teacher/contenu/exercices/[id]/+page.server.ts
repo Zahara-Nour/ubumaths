@@ -19,6 +19,7 @@ import {
 import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
 import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
 import { listExerciseThemeIds, loadThemeCatalog } from '#lib/server/exercise-themes.ts';
+import { listExamPapers, listSourceTypes } from '#lib/server/exam-papers.ts';
 import { GEOMETRY_BRANCH_NAME, nodesUnderBranch, proposeThemes } from '#lib/exercises/themes.ts';
 import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -139,12 +140,17 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 	let activeNodes: Awaited<ReturnType<typeof loadActiveNodes>>;
 	let themeCatalog: Awaited<ReturnType<typeof loadThemeCatalog>>;
 	let themeIds: string[];
+	let examPapers: Awaited<ReturnType<typeof listExamPapers>>;
+	let sourceTypes: Awaited<ReturnType<typeof listSourceTypes>>;
 	try {
-		[placements, activeNodes, themeCatalog, themeIds] = await Promise.all([
+		[placements, activeNodes, themeCatalog, themeIds, examPapers, sourceTypes] = await Promise.all([
 			listExerciseNotions(locals.supabase, id),
 			loadActiveNodes(locals.supabase),
 			loadThemeCatalog(locals.supabase),
-			listExerciseThemeIds(locals.supabase, id)
+			listExerciseThemeIds(locals.supabase, id),
+			// Sujets d'examen (ADR 0058) : la source de l'exercice se choisit parmi eux
+			listExamPapers(locals.supabase),
+			listSourceTypes(locals.supabase)
 		]);
 	} catch (e) {
 		logger.error('Lecture impossible :', e);
@@ -202,6 +208,8 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		themeGroups: themeCatalog.groups,
 		themes: themeCatalog.themes,
 		themeIds,
-		themeProposals
+		themeProposals,
+		examPapers,
+		sourceTypes
 	};
 };
