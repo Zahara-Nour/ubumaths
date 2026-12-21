@@ -216,11 +216,12 @@ const playerSchema = z.union([z.literal(0), z.literal(1)]);
 const DB_PACKS = {
 	'entiers-2-99': 'integers_2_99',
 	fractions: 'fractions',
-	figures: 'figures'
+	figures: 'figures',
+	courbes: 'courbes'
 } as const satisfies Record<DuelPackId, string>;
 
 const storedPackSchema = z
-	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions, DB_PACKS.figures])
+	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions, DB_PACKS.figures, DB_PACKS.courbes])
 	.transform(
 		(value): DuelPackId => DUEL_PACK_IDS.find((pack) => DB_PACKS[pack] === value) ?? DEFAULT_PACK
 	);

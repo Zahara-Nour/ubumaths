@@ -9,6 +9,7 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import type { DuelView, InvitationView } from '#lib/server/polonais-masque/duel.ts';
+import { cardLabel } from '#lib/games/polonais-masque/packs.ts';
 import { figureLabel } from '#lib/games/polonais-masque/figures.ts';
 import { fractionCard } from '#lib/games/polonais-masque/fractions.ts';
 import { drawGrid } from '#lib/games/polonais-masque/grid.ts';
@@ -671,5 +672,88 @@ describe('DuelBoard — pack des figures (lot 5c)', () => {
 		const item = document.querySelector('li.border-destructive\\/40');
 		expect(item?.textContent ?? '').toMatch(/Figure\s*B/);
 		expect(item?.querySelector('svg')).not.toBeNull();
+	});
+});
+
+describe('DuelBoard — pack des courbes (lot 7c)', () => {
+	const CURVES = drawGrid(() => 0.37, 'courbes');
+	// Ma courbe cachée : la courbe C ; celle de Tom : la courbe B
+	const MINE = CURVES[2];
+	const courbes = (overrides: Partial<DuelView> = {}) =>
+		duel({ pack: 'courbes', grid: CURVES, mySecret: MINE, ...overrides });
+
+	/** Aucune formule de la grille dans la page, tant que la partie dure (D46) */
+	function expectNoFormula() {
+		const text = document.body.textContent ?? '';
+		for (const card of CURVES)
+			expect(text, cardLabel('courbes', card)).not.toContain(cardLabel('courbes', card));
+	}
+
+	it('24 courbes tracées, la fenêtre dite une fois, aucune formule pendant la partie', async () => {
+		server();
+		await board(courbes());
+		await expect.element(page.getByRole('button', { name: 'Demander' })).toBeVisible();
+		expect(page.getByText(/tracée pour x de −4 à 4/).elements()).toHaveLength(1);
+		expect(document.querySelectorAll('svg polyline').length).toBeGreaterThanOrEqual(24);
+		expectNoFormula();
+	});
+
+	it('ma courbe cachée est tracée, avec sa lettre', async () => {
+		server();
+		await board(courbes());
+		const strip = page.getByText('Ta carte cachée :');
+		await expect.element(strip).toHaveTextContent(/Courbe\s*C/);
+		expect(strip.element().querySelector('svg')).not.toBeNull();
+	});
+
+	it('« Est-ce … ? » propose les courbes par leur lettre', async () => {
+		server();
+		await board(courbes());
+		const trigger = page.getByRole('combobox', { name: /Est-ce/ });
+		await expect.element(trigger).toHaveAccessibleName(/Choisis la courbe à deviner/);
+		await trigger.click();
+		const options = page
+			.getByRole('option', { name: /^Est-ce/ })
+			.elements()
+			.map((o) => o.textContent?.trim());
+		expect(options).toEqual([...'ABCDEFGHIJKLMNOPQRSTUVWX'].map((l) => `Est-ce la courbe ${l} ?`));
+	});
+
+	it('à sa question, je réponds en voyant MA courbe, petite et lettrée', async () => {
+		server();
+		await board(
+			courbes({ turn: 1, phase: 'answering', pendingQuestion: { kind: 'curve_increasing' } })
+		);
+		await expect.element(page.getByRole('button', { name: 'Oui' })).toBeVisible();
+		const question = document.querySelector('p.text-lg')?.textContent ?? '';
+		expect(question).toMatch(/\(ta\s+courbe\s*:\s*Courbe\s*C\s*\)/);
+		expect(document.querySelector('p.text-lg svg')).not.toBeNull();
+		expectNoFormula();
+	});
+
+	it('à la fin, les courbes sont nommées par leur lettre et leur formule', async () => {
+		server();
+		await board(
+			courbes({
+				status: 'finished',
+				phase: 'finished',
+				deadline: null,
+				end: {
+					winner: 0,
+					reason: 'resigned',
+					opponentSecret: CURVES[1],
+					wrongTraps: [],
+					reward: null
+				}
+			})
+		);
+		await expect
+			.element(
+				page.getByText(
+					`Tom a abandonné : tu gagnes. Sa carte cachée était la courbe B (${cardLabel('courbes', CURVES[1])}).`,
+					{ exact: true }
+				)
+			)
+			.toBeVisible();
 	});
 });
