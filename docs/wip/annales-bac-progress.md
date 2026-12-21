@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : PR 4 (niveau calculé) mergée le 2026-12-21 (#4425). Migration `20261221210556_niveau_calcule_exercices.sql` **pas encore appliquée en prod** (seule en attente). Détail : § « PR 4 — Réalisé ».
-- **Prochaine action** : migration appliquée → PR 5 (filtres de la bibliothèque et du sélecteur ; le filtre Niveau et la recherche lisent encore `grades`). Nouveau worktree depuis `origin/main`.
-- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (écriture en prod = David ; 4 conditions réunies). **Avant tout `deploy:prod`** : le code de `main` lit la vue `exercise_levels` (lecture en échec = repli sur les niveaux cochés, mais l'éditeur ne montrerait plus de niveau).
+- **État** : PR 4 (niveau calculé) mergée le 2026-12-21 (#4425). Migration `20261221210556_niveau_calcule_exercices.sql` appliquée en prod le 2026-12-21 (vue lue : 487 exercices, 352 avec niveau, 11 non reliés, 124 sans base). Détail : § « PR 4 — Réalisé ».
+- **Prochaine action** : PR 5 (filtres de la bibliothèque et du sélecteur ; le filtre Niveau et la recherche lisent encore `grades`). Nouveau worktree depuis `origin/main`.
+- **En attente de David** : rien (le `deploy:prod` reste à sa demande ; la base est prête pour le code de `main`).
 - **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Zod de réponse : déclarer toute clé neuve. Une vue mêlée aux tables dans un `from(union)` des tests casse le cliquet des types (« excessively deep »).
 - **Worktree** : aucun (celui de la PR 4 retiré au merge).
 
