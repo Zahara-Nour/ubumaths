@@ -432,7 +432,9 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   Père Ubu, exercices Blockly) y est rejointe après la connexion. Le formulaire porte
   `redirectTo` dans un champ caché (son action `?/login` efface la query de la page) ;
   `destinationAfterLogin` le passe à `validateRedirectUrl` et retombe sur `/dashboard` pour un
-  chemin absent, trop long (> 2 048) ou vers un autre site (`//…`, `https://…`, `/\…`). Même
+  chemin absent, trop long (> 2 048), avec un caractère de contrôle (un saut de ligne casse
+  l'en-tête `Location` : 500) ou vers un autre site (`//…`, `https://…`, `/\…`). Une adresse
+  absolue du même site est ramenée à son chemin (`redirect()` de SvelteKit 3 la refuserait). Même
   règle pour un utilisateur déjà connecté qui ouvre la page de connexion (V332, tests :
   `login-redirection.test.ts`).
 - **Google** : `googleSignIn` et `/auth/callback` sont **coupés côté serveur** tant que

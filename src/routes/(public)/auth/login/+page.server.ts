@@ -57,7 +57,13 @@ import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
 const logger = createServerLogger('login/+page.server.ts');
 
 const DEFAULT_DESTINATION = '/dashboard';
-const redirectToSchema = z.string().min(1).max(2048);
+// Sans caractère de contrôle : un saut de ligne passe `validateRedirectUrl` mais fait
+// échouer l'en-tête `Location` (500 après une connexion réussie).
+const redirectToSchema = z
+	.string()
+	.min(1)
+	.max(2048)
+	.regex(/^[^\u0000-\u001f\u007f]+$/);
 
 /**
  * Page où renvoyer l'utilisateur connecté : `redirectTo` s'il reste sur le site,
@@ -68,7 +74,12 @@ function destinationAfterLogin(rawRedirectTo: unknown, origin: string): string {
 	if (!parsed.success) return DEFAULT_DESTINATION;
 	// La garde partagée rend `/` pour une adresse refusée : ici, on retombe sur le tableau de bord.
 	const validated = validateRedirectUrl(parsed.data, origin);
-	return validated === parsed.data ? validated : DEFAULT_DESTINATION;
+	if (validated !== parsed.data) return DEFAULT_DESTINATION;
+	if (validated.startsWith('/')) return validated;
+	// Adresse absolue du même site : `redirect()` de SvelteKit 3 la refuse sans `external`,
+	// on n'en garde que le chemin.
+	const sameOrigin = new URL(validated);
+	return sameOrigin.pathname + sameOrigin.search + sameOrigin.hash;
 }
 
 /**
