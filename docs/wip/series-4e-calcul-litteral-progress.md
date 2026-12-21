@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : relecture validée par David, publication demandée._
+_Mis à jour le 2026-12-21 : 14 modèles publiés, fichier des séries prêt, écriture en prod demandée._
 
-- **État** : 14 brouillons en prod, rangés ; David valide la relecture (« je valide », aucun verdict en base) ;
-  simulation `publier-lot` : 14 passent · **Prochaine action** : vérifier en prod les 14 publiés, puis le fichier
-  des séries (`-fichier.py`) · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/4e-series-calcul-litteral --publier` (dépôt principal) · **Pièges** : `publier-lot` puis le
-  fichier des séries · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 14 modèles publiés (vérifié en prod) ; fichier `scripts/series/chapitres/4-calcul-litteral.json`
+  (16 séries, 89 q. + 4 cartes) : simulation prod 16 prêtes, essai local vu · **Prochaine action** : après le
+  `--publier` de David, vérifier en prod (16 séries, 16 rattachements, 0 chapitre lié), commiter les ids, PR, merge,
+  puis § 6 Finir · **En attente de David** : `creer-series-chapitre --publier` (chemins absolus du worktree) ·
+  **Pièges** : ids écrits dans le fichier du worktree, rien dans le dépôt principal · **Worktree / branche** :
+  `ubumaths-wt-series-4e-calcul-litteral-fichier`, `feat/series-4e-calcul-litteral-fichier`.
 
 ---
 
@@ -170,3 +171,8 @@ calcul-litteral-erreurs-4 --publier` (9 modifiés, vérifiés en prod). Ids et m
   `migration list --linked` : seule la nôtre en attente. `db:migrate` demandé à David.
 - 2026-12-20 : `db:migrate` de David ; vérifié en prod : 14 brouillons rangés sur leur nœud, un point chacun. Relecture demandée.
 - 2026-12-21 : aucun verdict en base ; David : « je valide ». Simulation `publier-lot` : 14 brouillons passent. Publication demandée.
+- 2026-12-21 : `publier-lot --publier` par David : 14/14 publiés (vérifié en prod). Fichier des séries
+  ([`questions/series-4e-calcul-litteral-fichier.py`](questions/series-4e-calcul-litteral-fichier.py)) : 16 séries,
+  93 items (89 questions + 4 cartes) ; simulation prod : 16 prêtes, 0 chapitre lié ; essai local (modèle
+  « Développer et factoriser 4e (essai) », chapitre dans « 6B West Bay ») : 16 enregistrées, rattachées, publiées,
+  relance vide, page du prof vue (Préparation, 2 parties, bilans en fin de partie), 0 erreur de console.
