@@ -53,6 +53,8 @@
 
 	// Extract error from URL query params (for OAuth callback errors)
 	let urlError = $derived(page.url.searchParams.get('error'));
+	// Page à rejoindre après la connexion (vérifiée côté serveur).
+	let redirectTo = $derived(page.url.searchParams.get('redirectTo') ?? '');
 
 	// Connexion en un geste aux comptes fictifs : serveur de dev seulement.
 	// `import.meta.env.DEV` est remplacé par `false` au build, qui n'embarque donc ni
@@ -178,6 +180,8 @@
 						}}
 						class="space-y-4"
 					>
+						<!-- L'action `?/login` efface la query : la page demandée passe par ce champ. -->
+						<input type="hidden" name="redirectTo" value={redirectTo} />
 						{#if GOOGLE_LOGIN_ENABLED}
 							<!-- "Retour" only makes sense when there is another method to go back to -->
 							<div class="mb-4 flex items-center justify-between">
