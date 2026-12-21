@@ -173,6 +173,18 @@ describe('exercise validation schemas', () => {
 			const result = updateExerciseSchema.safeParse({});
 			expect(result.success).toBe(true);
 		});
+
+		it('une mise à jour qui ne parle pas des niveaux ne les vide pas', () => {
+			const result = updateExerciseSchema.safeParse({ title: 'Titre' });
+			expect(result.success && 'grades' in result.data).toBe(false);
+		});
+
+		it('« possible aussi en… » : niveaux connus, sans doublon', () => {
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['T_EXP', '2'] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: [] }).success).toBe(true);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['1re'] }).success).toBe(false);
+			expect(updateExerciseSchema.safeParse({ extra_grades: ['2', '2'] }).success).toBe(false);
+		});
 	});
 
 	// ============================================================================

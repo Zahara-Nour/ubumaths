@@ -15,7 +15,8 @@
 	import { hasEnglishStatement } from '#lib/exercises/translation-draft.ts';
 	import LaTeXImportDialog from './LaTeXImportDialog.svelte';
 	import GenericFunctionInput from './GenericFunctionInput.svelte';
-	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
+	import ExerciseLevelField from './ExerciseLevelField.svelte';
+	import ExerciseLevelWarning from './ExerciseLevelWarning.svelte';
 	import TagBadgeSelector from '#lib/components/TagBadgeSelector.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -54,6 +55,8 @@
 		examPapers?: ExamPaperOption[];
 		/** Examens (Bac, Concours…) pour créer un sujet */
 		sourceTypes?: { id: string; name: string }[];
+		/** Notions de l'exercice : nomment celles qui n'ont aucun point (niveau calculé) */
+		notions?: { node_id: string; label: string }[];
 	}
 
 	let {
@@ -65,7 +68,8 @@
 		initialVariation,
 		onvariationchange,
 		examPapers = undefined,
-		sourceTypes = []
+		sourceTypes = [],
+		notions = []
 	}: Props = $props();
 
 	// Snapshot of the initial exercise prop for $state initializers below.
@@ -93,7 +97,10 @@
 	let topic = $state(initialExercise?.topic || '');
 	// Aperçus des versions : sens de `AB` selon le thème saisi (Q-J), comme à l'affichage
 	provideCapitalPairs(() => exerciseCapitalPairs(topic));
-	let gradeLevels = $state<GradeCode[]>((initialExercise?.grades as GradeCode[]) || []);
+	// Niveau calculé (ADR 0058) : lu, jamais saisi ; « Possible aussi en… » à la main.
+	// Les niveaux cochés (`grades`) ne sont plus envoyés : la base les garde tels quels.
+	let extraGrades = $state<GradeCode[]>(initialExercise?.extra_grades ?? []);
+	let level = $derived(exercise?.level ?? null);
 	let resources = $state<ExerciseResource[]>(
 		(initialExercise?.resources as unknown as ExerciseResource[]) || []
 	);
@@ -470,7 +477,7 @@
 			format,
 			tags,
 			topic: topic.trim() || null,
-			grades: gradeLevels,
+			extra_grades: extraGrades,
 			resources: (resources.length > 0 ? resources : null) as ExerciseInsert['resources'],
 			generic_functions: genericFunctions.length > 0 ? genericFunctions : null,
 			is_public: isPublic,
@@ -569,6 +576,12 @@
 </div>
 
 <form bind:this={formElement} onsubmit={handleSubmit} class="space-y-6 pb-20">
+	<!-- Pas de niveau calculé (ADR 0058) : visible même métadonnées repliées -->
+	<ExerciseLevelWarning
+		{level}
+		notionLabel={(id) => notions.find((n) => n.node_id === id)?.label}
+	/>
+
 	<!-- Metadata (collapsible, closed by default when editing) -->
 	<Collapsible.Root bind:open={metadataOpen}>
 		<Card.Root>
@@ -708,10 +721,7 @@
 							/>
 						</div>
 
-						<div class="space-y-2">
-							<Label>Niveaux</Label>
-							<GradeBadgeSelector bind:value={gradeLevels} placeholder="Ajouter des niveaux" />
-						</div>
+						<ExerciseLevelField {level} bind:extraGrades />
 					</div>
 
 					<!-- Visibilité : publique, puis « Afficher sur Google » -->
