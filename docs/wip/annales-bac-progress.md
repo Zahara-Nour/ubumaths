@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 close : ADR 0058 accepté, comportements et découpage en 9 PR validés (David, 2026-12-21). PR 1 (catégorie et format) en cours sur cette branche.
-- **Prochaine action** : PR 1, tests d'abord (renommage `automatisme` → `technique`, 4 catégories, champ format).
-- **En attente de David** : rien.
-- **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
+- **État** : phase 0 close (ADR 0058 accepté). PR 1 (catégorie Technique + format) commitée sur `feat/annales-bac` ; revues `code-reviewer` + `security-auditor` lancées le 2026-12-21 (à relancer sur `git show cc051af708` si leurs résultats sont perdus), puis PR, CI, merge, `db:migrate`.
+- **Prochaine action** : traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Puis PR 1 bis après le `deploy:prod` de David, et PR 2 (thèmes).
+- **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
+- **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
 ## But
@@ -363,6 +363,12 @@ ADR écrit : `docs/adr/0058-classement-des-exercices.md` (acceptée, stockage, l
 
 1. **Catégorie et format** : renommage `automatisme` → `technique` (migration de données), 4 valeurs,
    champ format, éditeur, affichage (page élève, PDF, bibliothèque). Petit, sans RLS neuve.
+   1 bis. **Renommage des lignes `automatisme` → `technique`** (migration de données) et contrainte réduite aux
+   quatre catégories, **après le `deploy:prod` de la PR 1** (sinon le code de prod, qui écrit encore
+   `automatisme`, serait refusé). Retirer alors `LEGACY_TECHNIQUE_CATEGORY` et `categoryDbValues` ; la
+   restauration d'une sauvegarde admin (`exercise-backup.ts`) devra convertir `automatisme` → `technique` ;
+   les tests d'intégration qui insèrent encore `automatisme` exprès (`exercices-categorie-format.test.ts`)
+   changent de sens.
 2. **Thèmes** : tables (liste, groupes, liens, correspondance) remplies par migration depuis
    `annales-bac-table-themes.md`, RLS, éditeur avec propositions. Revue : `code-reviewer` + `security-auditor`.
 3. **Sujet d'examen** : table, liens, éditeur de la source, texte déduit. Revue : idem.
