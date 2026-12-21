@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : PR 4 (niveau calculé), phase 0 tranchée (Q1 à Q4, § « PR 4 — niveau calculé »). Fait et poussé : hiérarchie `grades.ts` corrigée (Tle comp après 1re spé, expertes après Tle spé), tests et `docs/systeme/questions.md`. PR pas encore ouverte. Reste : migration (ligne `grade_predecessors` T_EXP ← T_SPE, `exercises.extra_grades`, vue du niveau `security_invoker`), tests d'intégration rouges d'abord, chargement du niveau (`src/lib/server/exercises.ts` : `getExercises`, `getExercise`, `getExerciseBySlug`, `getTeacherExercises`), page d'édition (niveau, « Possible aussi en… », bandeau, points proposés d'après les nœuds au lieu de `gradesToShow`), badges (sélecteur, aperçu, bibliothèque, page élève, page publique, PDF : niveau calculé, à défaut `grades`).
-- **Prochaine action** : migration + tests d'intégration rouges : ligne `grade_predecessors` T_EXP ← T_SPE ; `exercises.extra_grades` ; policy de lecture de `exercise_curriculum_points` « points des exercices lisibles » (anon + authenticated, calquée sur « Read classifications of readable exercises ») ; vue du niveau `security_invoker`. Puis le code. Revue : `code-reviewer` + `security-auditor` (policy neuve).
-- **En attente de David** : rien. Question d'accès **validée par David le 2026-12-21** : les points du programme d'un exercice se lisent dès qu'on lit l'exercice (élèves, visiteurs d'un exercice public), comme ses nœuds ; l'écriture reste prof et admin.
-- **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Mesure SQL de la phase 0 (règle sur `grade_predecessors` + sous-arbre des nœuds) : à reprendre pour la vue.
+- **État** : PR 4 (niveau calculé) codée, revues faites (`code-reviewer` Opus : 4 points corrigés ; `security-auditor` : aucun bloquant), PR ouverte, `pr:merger` en cours. Détail : § « PR 4 — Réalisé ».
+- **Prochaine action** : PR 4 mergée → `pnpm db:migrate` depuis le dépôt principal (additive ; 4 conditions réunies, vérifier d'abord les migrations en attente), puis PR 5 (filtres de la bibliothèque et du sélecteur ; le filtre Niveau et la recherche lisent encore `grades`).
+- **En attente de David** : rien.
+- **Pièges** : `categories.ts` et `themes.ts` sans import. Une table neuve se classe dans `scripts/db-seed-riche/regles.ts`. `extern/` : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine. Aucun exercice n'a de point du programme en prod : niveau par les nœuds partout. Zod de réponse : déclarer toute clé neuve (`level`), sinon retirée en silence.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-niveau`, branche `feat/annales-bac-niveau`.
 
 ## But
@@ -571,3 +571,25 @@ plus tôt. Filière supposée : collège → 2nde → 1re spé → Tle spé → 
 - **Q4 — signalement.** Proposé : un bandeau sur la page d'édition (« Hors programme ou pas encore relié : le nœud X
   n'a aucun point du programme » ; « aucun niveau commun » si les nœuds ne se rejoignent dans aucune filière). La
   liste des exercices signalés vient avec les filtres (PR 5 : Niveau « non calculé »).
+
+### Réalisé (2026-12-21)
+
+- Migration `20261221210556_niveau_calcule_exercices.sql` (additive) : `exercises.extra_grades` (CHECK codes
+  connus), `grade_predecessors` + T_EXP ← T_SPE, policy « Read curriculum points of readable exercises » (anon +
+  authenticated, calquée sur les rangements) + `grant select` à anon, vue `exercise_levels` (`security_invoker`,
+  calcul par exercice en `lateral` : 0,4 ms pour un, 36 ms pour 459 en local ; une première version en CTE globales
+  prenait 174 ms pour un seul). Points archivés exclus. Base locale : 11 exercices signalés « pas encore relié »,
+  comme la mesure de la phase 0.
+- Test `tests/integration/exercices-niveau-calcule.test.ts` (17, rouges sans la migration : vue absente).
+- Code : `src/lib/exercises/level.ts` (`displayedGrades` = niveau calculé, à défaut `grades`, plus l'exception),
+  `src/lib/server/exercise-levels.ts` (lecture groupée), badges (bibliothèque et son tri, sélecteur, aperçu, page
+  élève, page publique, PDF d'un exercice), éditeur (`ExerciseLevelField`, `ExerciseLevelWarning` au-dessus des
+  métadonnées repliées), points proposés d'après les niveaux des points des nœuds (arbres lus ensemble), relecture
+  de la page après chaque coche de point. `extra_grades` dans l'export, l'import et la sauvegarde admin.
+- Piège corrigé au passage : `grades` avait un `.default([])` sous `.partial()` ; une mise à jour sans `grades`
+  les aurait vidés. Défaut déplacé dans la création.
+- Vérifié à l'écran (`pnpm voir`, base locale) : bandeau « Hors programme ou pas encore relié » avec le nom de la
+  notion ; champ « Niveau » « 1ère Spé · 1ère techno, d'après ses notions » ; bibliothèque. PUT `extra_grades`
+  de bout en bout : écrit, `grades` intact, `level` rendu.
+- Reste pour la PR 5 : le filtre Niveau (`overlaps('grades')`) et la page de recherche lisent encore `grades` ;
+  un exercice créé depuis la PR 4 a `grades = []` et n'apparaît donc dans aucun filtre de niveau.
