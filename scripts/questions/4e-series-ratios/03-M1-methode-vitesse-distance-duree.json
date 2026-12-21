@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Méthode : vitesse, distance ou durée, quel calcul ?",
+	"description": "Choisir sans calculer : la formule selon ce qu'on cherche (durée, distance), convertir les minutes en heures, passer des m/s aux km/h",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît la distance d'un trajet et la vitesse moyenne. Pour trouver la durée, on…\n\n```choix\n- divise la distance par la vitesse\n- multiplie la distance par la vitesse\n- divise la vitesse par la distance\n- soustrait la vitesse de la distance\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$t = \\dfrac{d}{v}$ : on cherche combien de fois la distance parcourue en une heure tient dans la distance totale.",
+					"Multiplier donne un nombre trop grand ; la vitesse divisée par la distance n'est pas une durée ; une soustraction mélange des kilomètres et des kilomètres par heure."
+				]
+			},
+			"hint": "Essaie avec $100~\\unit{km}$ à $50~\\unit{km/h}$."
+		},
+		{
+			"statement": "On connaît la vitesse moyenne et la durée d'un trajet. Pour trouver la distance, on…\n\n```choix\n- multiplie la vitesse par la durée\n- divise la vitesse par la durée\n- additionne la vitesse et la durée\n- divise la durée par la vitesse\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d = v \\times t$ : en une heure on parcourt $v$ kilomètres, donc en $t$ heures on en parcourt $t$ fois plus.",
+					"Diviser ou additionner ne donne pas une distance."
+				]
+			},
+			"hint": "À $50~\\unit{km/h}$, quelle distance parcourt-on en $2~\\unit{h}$ ?"
+		},
+		{
+			"statement": "Un trajet dure $45~\\unit{min}$ et on cherche une vitesse en $\\unit{km/h}$. Avant de diviser, on…\n\n```choix\n- écrit la durée en heures : $0{,}75~\\unit{h}$\n- écrit la durée en heures : $0{,}45~\\unit{h}$\n- divise la distance par $100$\n- ne convertit rien\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une vitesse en $\\unit{km/h}$ demande une durée en **heures** : $45~\\unit{min} = \\dfrac{45}{60}~\\unit{h} = 0{,}75~\\unit{h}$.",
+					"$0{,}45~\\unit{h}$ lit les minutes comme des centièmes d'heure : une heure compte $60$ minutes, pas $100$."
+				]
+			},
+			"hint": "Quelle fraction d'heure font $45$ minutes ?"
+		},
+		{
+			"statement": "Pour passer d'une vitesse en $\\unit{m/s}$ à une vitesse en $\\unit{km/h}$, on…\n\n```choix\n- multiplie par $3{,}6$\n- divise par $3{,}6$\n- multiplie par $1\\,000$\n- divise par $60$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure ($3\\,600~\\unit{s}$) on parcourt $3\\,600$ fois plus de mètres, soit $3{,}6$ fois plus de kilomètres ($3\\,600 \\div 1\\,000 = 3{,}6$).",
+					"Diviser par $3{,}6$ fait le chemin inverse ; multiplier par $1\\,000$ oublie les secondes ; diviser par $60$ oublie les mètres et ne convertit qu'en minutes."
+				]
+			},
+			"hint": "Une vitesse en $\\unit{km/h}$ est-elle un plus grand ou un plus petit nombre que la même en $\\unit{m/s}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Diviser d par v",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : v ÷ d",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Multiplier v par t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : additionner",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t ÷ v",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,75 h",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0,45 h",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "× 3,6",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 3,6",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 1 000",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 60",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

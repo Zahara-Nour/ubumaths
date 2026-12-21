@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-053"
+	},
+	"title": "Problème : un ratio dans une recette ou une maquette",
+	"description": "Problèmes de ratio : la quantité de lait d'une pâte à crêpes, la longueur réelle d'un bateau d'après sa maquette",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une pâte à crêpes, la farine et le lait sont dans le ratio ${{a}} : {{b}}$ (en masse).\n\nAvec ${{eval:a*u}}~\\unit{g}$ de farine, il faut $?~\\unit{g}$ de lait.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "u",
+					"expression": "60|120"
+				}
+			],
+			"conditions": ["a<b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*u}}",
+					"expectedErrors": [
+						{
+							"label": "Ratio inversé",
+							"answer": "{{eval:a*a*u/b;d}}",
+							"message": "Le ratio farine : lait est ${{a}} : {{b}}$ : il y a **plus** de lait que de farine."
+						},
+						{
+							"label": "Écart ajouté",
+							"answer": "{{eval:a*u+b-a}}",
+							"message": "On n'ajoute pas l'écart entre ${{a}}$ et ${{b}}$ : une part vaut ${{u}}~\\unit{g}$, et le lait en compte ${{b}}$."
+						},
+						{
+							"label": "Multiplié sans diviser",
+							"answer": "{{eval:a*u*b}}",
+							"message": "Tu as multiplié la masse de farine par ${{b}}$ : divise-la d'abord par ${{a}}$ pour trouver une part."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La farine compte ${{a}}$ parts : une part vaut ${{eval:a*u}} \\div {{a}} = {{u}}~\\unit{g}$.",
+					"Le lait compte ${{b}}$ parts : ${{b}} \\times {{u}} = \\textcolor{{{color:primary}}}{ {{eval:b*u}} }~\\unit{g}$."
+				]
+			},
+			"hint": "Combien de grammes vaut une part ?"
+		},
+		{
+			"statement": "Une maquette de bateau est au ratio $1 : {{n}}$ : $1~\\unit{cm}$ sur la maquette représente ${{n}}~\\unit{cm}$ en vrai.\n\nLe bateau mesure ${{l}}~\\unit{cm}$ sur la maquette, soit $?~\\unit{m}$ en vrai.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|50|100|200"
+				},
+				{
+					"name": "l",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l*n/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueur en centimètres",
+							"answer": "{{eval:l*n}}",
+							"message": "C'est la longueur en **centimètres** : la question demande des mètres ($1~\\unit{m} = 100~\\unit{cm}$)."
+						},
+						{
+							"label": "Divisé par le ratio",
+							"answer": "{{eval:l/n;d}}",
+							"message": "Le vrai bateau est plus **grand** que la maquette : on multiplie par ${{n}}$."
+						},
+						{
+							"label": "Divisé par 10 au lieu de 100",
+							"answer": "{{eval:l*n/10;d}}",
+							"message": "$1~\\unit{m} = 100~\\unit{cm}$ : pour passer des centimètres aux mètres, on divise par $100$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{cm}$ sur la maquette représente ${{n}}~\\unit{cm}$, soit ${{eval:n/100;d}}~\\unit{m}$ en vrai.",
+					"${{l}} \\times {{eval:n/100;d}} = \\textcolor{{{color:primary}}}{ {{eval:l*n/100;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Combien de centimètres en vrai pour un centimètre de maquette ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 300",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "60"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : ratio inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "60"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le ratio farine : lait est $2 : 5$ : il y a **plus** de lait que de farine."
+			}
+		},
+		{
+			"description": "Erreur prévue : écart ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "60"
+			},
+			"answers": ["123"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas l'écart entre $2$ et $5$ : une part vaut $60~\\unit{g}$, et le lait en compte $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"u": "60"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la masse de farine par $5$ : divise-la d'abord par $2$ pour trouver une part."
+			}
+		},
+		{
+			"description": "Juste : 12",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"l": "24"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueur en centimètres",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"l": "24"
+			},
+			"answers": ["1200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur en **centimètres** : la question demande des mètres ($1~\\unit{m} = 100~\\unit{cm}$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par le ratio",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"l": "24"
+			},
+			"answers": ["0{,}48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vrai bateau est plus **grand** que la maquette : on multiplie par $50$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 10 au lieu de 100",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"l": "24"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\unit{m} = 100~\\unit{cm}$ : pour passer des centimètres aux mètres, on divise par $100$."
+			}
+		}
+	]
+}

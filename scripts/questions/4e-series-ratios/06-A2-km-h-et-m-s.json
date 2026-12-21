@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	},
+	"title": "Convertir des km/h en m/s et des m/s en km/h",
+	"description": "Convertir une vitesse de km/h en m/s (divisible par 3,6) et de m/s en km/h",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"exerciseInstruction": "Convertis.",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{v}}~\\unit{km/h} = ?~\\unit{m/s}$$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "18|36|54|72|90|108"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v/3.6}}",
+					"expectedErrors": [
+						{
+							"label": "Multiplié par 3,6",
+							"answer": "{{eval:v*3.6;d}}",
+							"message": "Une vitesse en $\\unit{m/s}$ est un plus **petit** nombre que la même en $\\unit{km/h}$ : on divise par $3{,}6$."
+						},
+						{
+							"label": "Divisé par 60 au lieu de 3 600",
+							"answer": "{{eval:v*1000/60}}",
+							"message": "Une heure compte $3\\,600$ secondes, pas $60$ : tu as trouvé des mètres par **minute**."
+						},
+						{
+							"label": "Mètres oubliés",
+							"answer": "{{eval:v/60;d}}",
+							"message": "Tu as divisé par $60$ sans écrire les kilomètres en mètres : $1~\\unit{km} = 1\\,000~\\unit{m}$ et $1~\\unit{h} = 3\\,600~\\unit{s}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{v}}~\\unit{km/h}$, ce sont ${{v}}\\,000~\\unit{m}$ en $3\\,600~\\unit{s}$.",
+					"En une seconde : ${{v}}\\,000 \\div 3\\,600 = \\textcolor{{{color:primary}}}{ {{eval:v/3.6}} }~\\unit{m/s}$ (diviser par $3{,}6$ revient au même)."
+				]
+			},
+			"hint": "Combien de mètres en une heure ? Combien de secondes dans une heure ?"
+		},
+		{
+			"statement": "$${{w}}~\\unit{m/s} = ?~\\unit{km/h}$$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "9|18|27|36|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w*3.6;d}}",
+					"expectedErrors": [
+						{
+							"label": "Divisé par 3,6",
+							"answer": "{{eval:w/3.6;d}}",
+							"message": "Une vitesse en $\\unit{km/h}$ est un plus **grand** nombre que la même en $\\unit{m/s}$ : on multiplie par $3{,}6$."
+						},
+						{
+							"label": "Multiplié par 60",
+							"answer": "{{eval:w*60}}",
+							"message": "Tu as trouvé des mètres par **minute**. Une heure compte $3\\,600$ secondes, et il faut ensuite des kilomètres."
+						},
+						{
+							"label": "Virgule oubliée",
+							"answer": "{{eval:w*36}}",
+							"message": "On multiplie par $3{,}6$, pas par $36$ : en une heure on parcourt $3\\,600~\\unit{m}$ par mètre par seconde, soit $3{,}6~\\unit{km}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure ($3\\,600~\\unit{s}$), on parcourt ${{w}} \\times 3\\,600~\\unit{m}$, soit ${{w}} \\times 3{,}6 = {{eval:w*3.6;d}}~\\unit{km}$.",
+					"${{w}}~\\unit{m/s} = \\textcolor{{{color:primary}}}{ {{eval:w*3.6;d}} }~\\unit{km/h}$."
+				]
+			},
+			"hint": "Combien de mètres parcourt-on en une heure ? Combien de kilomètres cela fait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 15",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié par 3,6",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["194{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une vitesse en $\\unit{m/s}$ est un plus **petit** nombre que la même en $\\unit{km/h}$ : on divise par $3{,}6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 60 au lieu de 3 600",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure compte $3\\,600$ secondes, pas $60$ : tu as trouvé des mètres par **minute**."
+			}
+		},
+		{
+			"description": "Erreur prévue : mètres oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"v": "54"
+			},
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $60$ sans écrire les kilomètres en mètres : $1~\\unit{km} = 1\\,000~\\unit{m}$ et $1~\\unit{h} = 3\\,600~\\unit{s}$."
+			}
+		},
+		{
+			"description": "Juste : 64{,}8",
+			"variationIndex": 1,
+			"variables": {
+				"w": "18"
+			},
+			"answers": ["64{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : divisé par 3,6",
+			"variationIndex": 1,
+			"variables": {
+				"w": "18"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une vitesse en $\\unit{km/h}$ est un plus **grand** nombre que la même en $\\unit{m/s}$ : on multiplie par $3{,}6$."
+			}
+		},
+		{
+			"description": "Erreur prévue : multiplié par 60",
+			"variationIndex": 1,
+			"variables": {
+				"w": "18"
+			},
+			"answers": ["1080"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé des mètres par **minute**. Une heure compte $3\\,600$ secondes, et il faut ensuite des kilomètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : virgule oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"w": "18"
+			},
+			"answers": ["648"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $3{,}6$, pas par $36$ : en une heure on parcourt $3\\,600~\\unit{m}$ par mètre par seconde, soit $3{,}6~\\unit{km}$."
+			}
+		}
+	]
+}

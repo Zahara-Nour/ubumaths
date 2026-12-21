@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-054"
+	},
+	"title": "Cours : vrai ou faux sur les égalités de rapports",
+	"description": "Vrai ou faux : produits en croix, suites proportionnelles, ajouter ne garde pas le rapport, la bonne diagonale",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $\\dfrac{a}{b} = \\dfrac{c}{d}$ (avec $b$ et $d$ non nuls), alors $a \\times d = b \\times c$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'égalité des produits en croix.",
+					"Par exemple $\\dfrac{2}{3} = \\dfrac{4}{6}$ et $2 \\times 6 = 3 \\times 4 = 12$."
+				]
+			},
+			"hint": "Essaie avec $\\dfrac{2}{3} = \\dfrac{4}{6}$."
+		},
+		{
+			"statement": "Les nombres ${{p}}$, ${{q}}$, ${{r}}$ et ${{eval:p*k}}$, ${{eval:q*k}}$, ${{eval:r*k}}$ sont proportionnels.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "5..7"
+				},
+				{
+					"name": "r",
+					"expression": "8..11"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{ {{eval:p*k}} }{ {{p}} } = \\dfrac{ {{eval:q*k}} }{ {{q}} } = \\dfrac{ {{eval:r*k}} }{ {{r}} } = {{k}}$ : les rapports sont égaux.",
+					"Les deux suites sont proportionnelles (dans le ratio ${{p}} : {{q}} : {{r}}$)."
+				]
+			},
+			"hint": "Calcule les trois rapports."
+		},
+		{
+			"statement": "Si on ajoute le même nombre à $a$ et à $b$, le rapport $\\dfrac{a}{b}$ ne change pas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ajouter ne conserve pas un rapport : $\\dfrac{1}{2} = 0{,}5$ mais $\\dfrac{1 + 2}{2 + 2} = \\dfrac{3}{4} = 0{,}75$.",
+					"C'est **multiplier** (ou diviser) les deux par le même nombre qui garde le rapport."
+				]
+			},
+			"hint": "Essaie avec $\\dfrac{1}{2}$ en ajoutant $2$ en haut et en bas."
+		},
+		{
+			"statement": "Si $\\dfrac{ {{a}} }{ {{b}} } = \\dfrac{ {{c}} }{x}$, alors $x = \\dfrac{ {{a}} \\times {{c}} }{ {{b}} }$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["a!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les produits en croix donnent ${{a}} \\times x = {{b}} \\times {{c}}$.",
+					"Donc $x = \\dfrac{ {{b}} \\times {{c}} }{ {{a}} }$ : on multiplie ${{b}}$ et ${{c}}$, placés en diagonale, puis on divise par ${{a}}$, le nombre en diagonale de $x$."
+				]
+			},
+			"hint": "Écris l'égalité des produits en croix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "8",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "8",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
