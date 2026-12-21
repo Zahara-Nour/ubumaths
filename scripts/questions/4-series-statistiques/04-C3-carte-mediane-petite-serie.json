@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "4-040"
+	},
+	"title": "Cours : la médiane d'une petite série (carte)",
+	"description": "Carte de cours : ranger, effectif impair (valeur du milieu) ou pair (moyenne des deux du milieu), ce que dit la médiane",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la **médiane** d'une série ? Comment la trouve-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **range** d'abord les valeurs dans l'ordre croissant.",
+					"Effectif **impair** : la médiane est la valeur du milieu ; il y a autant de valeurs avant qu'après. Avec $7$ valeurs, c'est la $4^{\\text{e}}$.",
+					"Effectif **pair** : on prend la moyenne des deux valeurs du milieu. Avec $8$ valeurs, c'est la moyenne de la $4^{\\text{e}}$ et de la $5^{\\text{e}}$.",
+					"Au moins la moitié des valeurs sont **inférieures ou égales** à la médiane, et au moins la moitié sont **supérieures ou égales**."
+				]
+			},
+			"hint": "Que faut-il faire aux valeurs avant de chercher le milieu ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "4-042"
+	},
+	"title": "Cours : vrai ou faux sur une valeur extrême",
+	"description": "Vrai ou faux : une valeur extrême change beaucoup la moyenne, peu la médiane ; la médiane des salaires",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ajouter une valeur très grande à une série change beaucoup sa moyenne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La valeur très grande s'ajoute à la somme : la moyenne augmente beaucoup.",
+					"Exemple : $10$ ; $11$ ; $12$ a pour moyenne $11$ ; avec $91$ en plus, la moyenne passe à $31$."
+				]
+			},
+			"hint": "Que devient la somme des valeurs ?"
+		},
+		{
+			"statement": "Ajouter une valeur très grande à une série change beaucoup sa médiane.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La médiane est la valeur du milieu de la série rangée : la nouvelle valeur se place à la fin, et le milieu se décale d'au plus une demi-place.",
+					"Exemple : $10$ ; $11$ ; $12$ a pour médiane $11$ ; avec $91$ en plus, elle passe à $11{,}5$."
+				]
+			},
+			"hint": "Où se place la nouvelle valeur dans la série rangée ?"
+		},
+		{
+			"statement": "Dans une entreprise où le patron gagne beaucoup plus que les autres salariés, la médiane des salaires donne une meilleure idée du salaire habituel que la moyenne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le salaire du patron, très grand, fait monter la moyenne au-dessus de presque tous les salaires.",
+					"La médiane, elle, bouge peu : au moins la moitié des salariés gagnent au plus la médiane."
+				]
+			},
+			"hint": "Lequel des deux indicateurs est tiré vers le haut par le salaire du patron ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

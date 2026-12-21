@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "4-043"
+	},
+	"title": "Problème : un effectif effacé, puis la moyenne",
+	"description": "Un tableau d'effectifs dont un effectif est effacé, l'effectif total donné : l'effectif manquant, puis la moyenne (erreurs : le total, les effectifs connus, le total partagé ; sans effectifs, divisée par le nombre de valeurs, effectif effacé oublié)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a demandé aux élèves d'une classe de $25$ élèves combien ils ont de frères et sœurs. Un effectif du tableau a été effacé : on l'a remplacé par $n$.\n\n| Frères et sœurs | $0$ | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|---|\n| Effectif | $4$ | $9$ | $n$ | $3$ | $2$ |\n\nL'effectif effacé est $n = ?$.\n\nLa moyenne de la série est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:7;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:25;d}}",
+							"message": "C'est l'effectif total : il faut lui retirer les effectifs connus.",
+							"label": "l'effectif total"
+						},
+						{
+							"answer": "{{eval:18;d}}",
+							"message": "C'est la somme des effectifs connus : l'effectif manquant est ce qu'il faut ajouter pour atteindre l'effectif total.",
+							"label": "la somme des effectifs connus"
+						},
+						{
+							"answer": "{{eval:5;d}}",
+							"message": "Tu as partagé l'effectif total entre les colonnes : les effectifs ne sont pas égaux, il faut retirer les effectifs connus du total.",
+							"label": "l'effectif total partagé entre les colonnes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:8/5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2;d}}",
+							"message": "Tu as fait la moyenne des valeurs du tableau, sans tenir compte de leurs effectifs.",
+							"label": "moyenne des valeurs sans les effectifs"
+						},
+						{
+							"answer": "{{eval:8;d}}",
+							"message": "Tu as bien multiplié chaque valeur par son effectif, mais il faut diviser par l'effectif total, pas par le nombre de valeurs différentes.",
+							"label": "somme pondérée divisée par le nombre de valeurs"
+						},
+						{
+							"answer": "{{eval:26/25;d}}",
+							"message": "Tu as oublié la colonne de l'effectif effacé dans la somme des produits : remplace $n$ par l'effectif que tu as trouvé.",
+							"label": "l'effectif effacé oublié dans la somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $25$ : $n = 25 - (4 + 9 + 3 + 2) = \\textcolor{{{color:primary}}}{7}$.",
+					"Moyenne : $\\dfrac{0 \\times 4 + 1 \\times 9 + 2 \\times 7 + 3 \\times 3 + 4 \\times 2}{25} = \\dfrac{40}{25} = \\textcolor{{{color:primary}}}{1{,}6}$."
+				]
+			},
+			"hint": "La somme de tous les effectifs est l'effectif total. Trouve d'abord $n$, puis calcule la moyenne."
+		},
+		{
+			"statement": "Une équipe de handball a joué $20$ matchs. On a relevé le nombre de buts encaissés à chaque match. Un effectif du tableau a été effacé : on l'a remplacé par $n$.\n\n| Buts encaissés | $18$ | $20$ | $22$ | $24$ | $26$ |\n|---|---|---|---|---|---|\n| Effectif | $3$ | $5$ | $n$ | $4$ | $2$ |\n\nL'effectif effacé est $n = ?$.\n\nLa moyenne de la série est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:20;d}}",
+							"message": "C'est l'effectif total : il faut lui retirer les effectifs connus.",
+							"label": "l'effectif total"
+						},
+						{
+							"answer": "{{eval:14;d}}",
+							"message": "C'est la somme des effectifs connus : l'effectif manquant est ce qu'il faut ajouter pour atteindre l'effectif total.",
+							"label": "la somme des effectifs connus"
+						},
+						{
+							"answer": "{{eval:4;d}}",
+							"message": "Tu as partagé l'effectif total entre les colonnes : les effectifs ne sont pas égaux, il faut retirer les effectifs connus du total.",
+							"label": "l'effectif total partagé entre les colonnes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:217/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:22;d}}",
+							"message": "Tu as fait la moyenne des valeurs du tableau, sans tenir compte de leurs effectifs.",
+							"label": "moyenne des valeurs sans les effectifs"
+						},
+						{
+							"answer": "{{eval:434/5;d}}",
+							"message": "Tu as bien multiplié chaque valeur par son effectif, mais il faut diviser par l'effectif total, pas par le nombre de valeurs différentes.",
+							"label": "somme pondérée divisée par le nombre de valeurs"
+						},
+						{
+							"answer": "{{eval:151/10;d}}",
+							"message": "Tu as oublié la colonne de l'effectif effacé dans la somme des produits : remplace $n$ par l'effectif que tu as trouvé.",
+							"label": "l'effectif effacé oublié dans la somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $20$ : $n = 20 - (3 + 5 + 4 + 2) = \\textcolor{{{color:primary}}}{6}$.",
+					"Moyenne : $\\dfrac{18 \\times 3 + 20 \\times 5 + 22 \\times 6 + 24 \\times 4 + 26 \\times 2}{20} = \\dfrac{434}{20} = \\textcolor{{{color:primary}}}{21{,}7}$."
+				]
+			},
+			"hint": "La somme de tous les effectifs est l'effectif total. Trouve d'abord $n$, puis calcule la moyenne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "1,6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'effectif total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["25", "1,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif total : il faut lui retirer les effectifs connus."
+			}
+		},
+		{
+			"description": "Erreur : la somme des effectifs connus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["18", "1,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des effectifs connus : l'effectif manquant est ce qu'il faut ajouter pour atteindre l'effectif total."
+			}
+		},
+		{
+			"description": "Erreur : l'effectif total partagé entre les colonnes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "1,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé l'effectif total entre les colonnes : les effectifs ne sont pas égaux, il faut retirer les effectifs connus du total."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des valeurs sans les effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des valeurs du tableau, sans tenir compte de leurs effectifs."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de valeurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque valeur par son effectif, mais il faut diviser par l'effectif total, pas par le nombre de valeurs différentes."
+			}
+		},
+		{
+			"description": "Erreur : l'effectif effacé oublié dans la somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "1,04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la colonne de l'effectif effacé dans la somme des produits : remplace $n$ par l'effectif que tu as trouvé."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "21,7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'effectif total",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["20", "21,7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif total : il faut lui retirer les effectifs connus."
+			}
+		},
+		{
+			"description": "Erreur : la somme des effectifs connus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["14", "21,7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des effectifs connus : l'effectif manquant est ce qu'il faut ajouter pour atteindre l'effectif total."
+			}
+		},
+		{
+			"description": "Erreur : l'effectif total partagé entre les colonnes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "21,7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé l'effectif total entre les colonnes : les effectifs ne sont pas égaux, il faut retirer les effectifs connus du total."
+			}
+		},
+		{
+			"description": "Erreur : moyenne des valeurs sans les effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des valeurs du tableau, sans tenir compte de leurs effectifs."
+			}
+		},
+		{
+			"description": "Erreur : somme pondérée divisée par le nombre de valeurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "86,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien multiplié chaque valeur par son effectif, mais il faut diviser par l'effectif total, pas par le nombre de valeurs différentes."
+			}
+		},
+		{
+			"description": "Erreur : l'effectif effacé oublié dans la somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "15,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la colonne de l'effectif effacé dans la somme des produits : remplace $n$ par l'effectif que tu as trouvé."
+			}
+		}
+	]
+}

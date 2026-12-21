@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "4-044"
+	},
+	"title": "Méthode : quel indicateur pour comparer deux séries ?",
+	"description": "Choisir sans calculer : l'étendue pour la régularité, la médiane quand il y a une valeur extrême, la moyenne × l'effectif pour un total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir lequel de deux joueurs de fléchettes est le plus régulier, on compare…\n\n```choix\n- les étendues de leurs scores\n- les moyennes de leurs scores\n- leurs meilleurs scores\n- leurs nombres de parties\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Être régulier, c'est avoir des scores peu dispersés : on compare les étendues.",
+					"La moyenne dit le niveau, pas la régularité ; un meilleur score ne dit rien des autres."
+				]
+			},
+			"hint": "Quel indicateur mesure l'écart entre les scores ?"
+		},
+		{
+			"statement": "Dans deux quartiers, on a relevé le prix des maisons vendues ; une maison de chaque quartier est un château, beaucoup plus cher que les autres. Pour comparer le prix habituel des maisons, on compare…\n\n```choix\n- les médianes des prix\n- les moyennes des prix\n- les étendues des prix\n- les prix les plus élevés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le château, valeur extrême, fait monter la moyenne ; la médiane bouge peu.",
+					"La médiane donne donc une meilleure idée du prix habituel. L'étendue mesure la dispersion, pas le niveau."
+				]
+			},
+			"hint": "Lequel des deux indicateurs est tiré vers le haut par une valeur extrême ?"
+		},
+		{
+			"statement": "L'équipe A a joué ${{a}}$ matchs avec une moyenne de ${{m}}$ points, l'équipe B ${{b}}$ matchs avec une moyenne de ${{p}}$ points. Pour savoir quelle équipe a marqué le plus de points en tout, on…\n\n```choix\n- calcule pour chacune « moyenne × nombre de matchs » et on compare\n- compare les moyennes\n- compare les nombres de matchs\n- compare les médianes\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..14"
+				},
+				{
+					"name": "b",
+					"expression": "16..20"
+				},
+				{
+					"name": "m",
+					"expression": "60..70"
+				},
+				{
+					"name": "p",
+					"expression": "50..59"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total des points est la moyenne multipliée par le nombre de matchs.",
+					"Avec des nombres de matchs différents, la meilleure moyenne n'a pas forcément le plus grand total."
+				]
+			},
+			"hint": "Comment retrouve-t-on la somme des valeurs à partir de la moyenne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étendues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyennes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : meilleur score",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de parties",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Médianes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyennes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étendues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus chers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Moyenne × nombre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "18",
+				"m": "65",
+				"p": "55"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyennes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "18",
+				"m": "65",
+				"p": "55"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombres de matchs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "18",
+				"m": "65",
+				"p": "55"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : médianes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "18",
+				"m": "65",
+				"p": "55"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

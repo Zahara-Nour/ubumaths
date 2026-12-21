@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "4-039"
+	},
+	"title": "Méthode : quel calcul pour une moyenne pondérée ?",
+	"description": "Choisir sans calculer : la moyenne d'un tableau d'effectifs, de notes à coefficients, la lecture d'un diagramme en barres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Des notes $8$, $12$ et $15$ ont pour effectifs $3$, $5$ et $2$. Pour calculer la note moyenne, on calcule…\n\n```choix\n- $(8 \\times 3 + 12 \\times 5 + 15 \\times 2) \\div 10$\n- $(8 + 12 + 15) \\div 3$\n- $(8 \\times 3 + 12 \\times 5 + 15 \\times 2) \\div 3$\n- $(3 + 5 + 2) \\div 3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque note compte autant de fois que son effectif, et on divise par l'effectif total, $3 + 5 + 2 = 10$.",
+					"$(8 + 12 + 15) \\div 3$ oublie les effectifs ; diviser par $3$ compte les notes différentes, pas les élèves ; $(3 + 5 + 2) \\div 3$ est la moyenne des effectifs."
+				]
+			},
+			"hint": "Combien d'élèves y a-t-il en tout ?"
+		},
+		{
+			"statement": "Une élève a eu ${{p}}$ (coefficient $1$), ${{q}}$ (coefficient $2$) et ${{r}}$ (coefficient $3$). Pour calculer sa moyenne, on calcule…\n\n```choix\n- $({{p}} \\times 1 + {{q}} \\times 2 + {{r}} \\times 3) \\div 6$\n- $({{p}} \\times 1 + {{q}} \\times 2 + {{r}} \\times 3) \\div 3$\n- $({{p}} + {{q}} + {{r}}) \\div 3$\n- $({{p}} + {{q}} + {{r}}) \\div 6$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "8..18"
+				},
+				{
+					"name": "q",
+					"expression": "8..18"
+				},
+				{
+					"name": "r",
+					"expression": "8..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients jouent le rôle des effectifs : on divise par leur somme, $1 + 2 + 3 = 6$.",
+					"Diviser par $3$ compte les notes, pas leurs coefficients ; $({{p}} + {{q}} + {{r}})$ oublie les coefficients."
+				]
+			},
+			"hint": "Par quoi divise-t-on : le nombre de notes ou la somme des coefficients ?"
+		},
+		{
+			"statement": "Une série est donnée par un diagramme en barres. La hauteur de la barre placée au-dessus de la valeur ${{v}}$ donne…\n\n```choix\n- l'effectif de la valeur ${{v}}$\n- la valeur ${{v}}$ elle-même\n- le rang de la valeur ${{v}}$ dans la série rangée\n- l'effectif total de la série\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sous chaque barre est écrite une valeur ; la hauteur de la barre est son effectif.",
+					"Pour la moyenne, on multiplie chaque valeur par la hauteur de sa barre, puis on divise par la somme des hauteurs."
+				]
+			},
+			"hint": "Que lit-on sur l'axe vertical d'un diagramme en barres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Somme pondérée ÷ effectif total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ nombre de notes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Somme pondérée ÷ 6",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "9",
+				"r": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "9",
+				"r": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans coefficients",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "9",
+				"r": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans coefficients ÷ 6",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12",
+				"q": "9",
+				"r": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Effectif",
+			"variationIndex": 2,
+			"variables": {
+				"v": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur",
+			"variationIndex": 2,
+			"variables": {
+				"v": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rang",
+			"variationIndex": 2,
+			"variables": {
+				"v": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"v": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

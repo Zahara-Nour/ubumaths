@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "4-039"
+	},
+	"title": "Cours : la moyenne pondérée d'une série (carte)",
+	"description": "Carte de cours : moyenne = somme ÷ effectif total, formule avec les effectifs, exemple, coefficients, entre la plus petite et la plus grande valeur",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on la **moyenne** d'une série donnée par un tableau d'effectifs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Moyenne** $=$ somme de toutes les valeurs $\\div$ effectif total.",
+					"Avec un tableau d'effectifs ou un diagramme en barres, chaque valeur compte autant de fois que son effectif : $\\text{moyenne} = \\dfrac{x_1 \\times n_1 + x_2 \\times n_2 + \\cdots}{n_1 + n_2 + \\cdots}$.",
+					"Exemple : notes $8$, $12$, $15$ d'effectifs $3$, $5$, $2$ : $\\dfrac{8 \\times 3 + 12 \\times 5 + 15 \\times 2}{3 + 5 + 2} = \\dfrac{114}{10} = 11{,}4$.",
+					"Des **coefficients** jouent le rôle des effectifs : on divise par la somme des coefficients.",
+					"La moyenne est comprise entre la plus petite et la plus grande valeur, mais ce n'est pas forcément une valeur de la série."
+				]
+			},
+			"hint": "Combien de fois une valeur d'effectif $5$ compte-t-elle dans la somme ?"
+		}
+	],
+	"testSpecs": []
+}
