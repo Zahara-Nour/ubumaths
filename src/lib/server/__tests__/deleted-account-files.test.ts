@@ -222,7 +222,9 @@ describe('sweepDeletedAccountFiles', () => {
 
 			expect(calls).toContainEqual({ op: 'eq', args: ['profiles', 'id', 'zz-eleve'] });
 			expect(result).toEqual({ checked: 1, cleared: 1, failed: 0, files: 3, kept: 0 });
-			expect(opsNamed('update')).toHaveLength(1);
+			const [update] = opsNamed('update');
+			// Le compte n'existe plus : la trace perd son identifiant.
+			expect(update.args[0]).toEqual({ storage_removed_at: expect.any(String), user_id: null });
 		});
 
 		it('compte encore là : rien n’est retiré, la ligne attend', async () => {

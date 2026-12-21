@@ -221,6 +221,10 @@ BEGIN
 	--    ici, puis on vide la ligne que cette modification vient d'écrire, et celles qui
 	--    avaient posé son identifiant dans ces profils (les autres modifications de ces
 	--    profils gardent leurs valeurs).
+	--    Limites acceptées (revues de la PR) : si deleteUser échoue ensuite, le compte
+	--    reste mais ces profils ont perdu « qui a changé leur statut » ; une ligne d'un
+	--    profil dont status_changed_by a changé depuis (plus dans v_status_profiles) et
+	--    qui garde l'identifiant de l'élève en old_values n'est pas vidée.
 	--    La garde guard_profile_reserved_fields laisse passer : current_user n'est ni
 	--    authenticated ni anon dans cette fonction SECURITY DEFINER.
 	WITH changed AS (

@@ -188,7 +188,12 @@ export async function sweepDeletedAccountFiles(
 		// que la date est écrite.
 		const { data: updated, error: updateError } = await serviceClient
 			.from('account_deletion_audit')
-			.update({ storage_removed_at: new Date().toISOString() })
+			// Suppression en échec reprise : le compte n'existe plus, la trace perd son
+			// identifiant comme une suppression terminée (route de suppression).
+			.update({
+				storage_removed_at: new Date().toISOString(),
+				...(row.status === 'failed' ? { user_id: null } : {})
+			})
 			.eq('id', row.id)
 			.is('storage_removed_at', null)
 			.select('id');
