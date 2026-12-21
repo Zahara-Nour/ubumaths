@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : écarts vérifiés (tous vrais), phase 0 posée à David le 2026-12-21, rien codé.
-- **Prochaine action** : selon les réponses, tests d'intégration rouges, puis migration (T48, L229)
-  et correctif de `record-attempt.ts` (L221).
-- **En attente de David** : Q1 (T48), Q2 (L221), Q3 (L229), ci-dessous.
-- **Pièges** : L221 contredit une décision de David (#504, 2026-09-28, « option A ») ; le test
-  `carte-de-cours.test.ts` la fixe. Ne rien coder sur L221 sans sa réponse.
+- **État** : phase 0 validée par David (2026-12-21, « oui »). Tests rouges puis verts, migration
+  `20261221111352` écrite ; revues `security-auditor` + `code-reviewer` en cours.
+- **Prochaine action** : revues, `db:types` (verrou pris par une autre session), PR, merge, puis
+  `db:migrate` depuis `main` (additive, conditions de `CLAUDE.md`).
+- **En attente de David** : rien.
+- **Pièges** : L221 se clôt sans code (décision #504 gardée) ; barrer au registre depuis `main`.
 - **Worktree** : `../ubumaths-wt-ecarts-rls-lecture-2`, branche `fix/ecarts-rls-lecture-2`.
 
 ## Constat (vérifié dans le code, 2026-12-21)
@@ -31,7 +31,9 @@
 - Effet relevé : un brouillon **jamais publié** est accepté aussi, si l'élève connaît son UUID.
 - `question_templates` n'a pas de colonne qui dise « a été publié un jour ».
 
-## Phase 0 (posée le 2026-12-21)
+## Phase 0 (posée et validée le 2026-12-21)
+
+David : « oui » aux trois propositions.
 
 - **Q1 (T48)** : retirer à `authenticated` le droit d'appeler la fonction (seuls les migrations et
   le client service s'en servent), plutôt qu'une garde prof dans son corps.
@@ -41,3 +43,13 @@
   propre compte, il n'apprend que les points d'un brouillon).
 - **Q3 (L229)** : compter `student_beasts` dans la fonction ; un point qui porte une Bête ne se
   supprime plus sans le voir.
+
+## PR 1
+
+- `tests/integration/rls-lecture-2-ecarts.test.ts` : 4 rouges sans la migration (élève, prof, admin
+  appellent la fonction ; Bêtes non comptées), 1 vert (client service). 5 verts avec la migration.
+- Migration `20261221111352_rls_lecture_2_comptage_point_reserve_et_betes.sql` : clé
+  `student_beasts`, `revoke execute … from public, anon, authenticated`.
+- Fixture `fonctions-definer-verifiees.ts` : entrée retirée (fonction réservée au service).
+  `garde-fonctions-security-definer` et `chapter-template-points` verts (29 tests en tout).
+- Doc : `base-de-donnees.md`.
