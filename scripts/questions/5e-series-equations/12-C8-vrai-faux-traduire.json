@@ -1,0 +1,124 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > mettre en équation",
+		"point": "5-125"
+	},
+	"title": "Cours : vrai ou faux sur la traduction d'un problème",
+	"description": "Vrai ou faux : multiplication à trou et non addition ; dire ce que représente x ; l'équation n'est pas le calcul qui la résout",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« $5$ cahiers identiques coûtent $12$ € ; $x$ est le prix d'un cahier. » L'équation est $x + 5 = 12$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5$ cahiers coûtent $5$ fois le prix d'un cahier : $5 \\times x = 12$, c'est-à-dire $5x = 12$.",
+					"C'est une multiplication à trou, pas une addition."
+				]
+			},
+			"hint": "Le prix de $5$ cahiers, est-ce $x + 5$ ou $5 \\times x$ ?"
+		},
+		{
+			"statement": "Quand on met un problème en équation, on dit ce que représente $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« $x$ est le prix d'un cahier » : sans cette phrase, on ne sait pas ce que veut dire la solution."
+				]
+			},
+			"hint": "Comment savoir ce que la solution veut dire ?"
+		},
+		{
+			"statement": "« Léa avait des billes ; elle en gagne $5$ et en a maintenant $12$. » L'équation qui traduit ce problème est $x = 12 - 5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'équation dit ce qui se passe : $x + 5 = 12$.",
+					"$x = 12 - 5$ est le calcul qui la résout, l'étape suivante."
+				]
+			},
+			"hint": "Que se passe-t-il dans l'énoncé, dans l'ordre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
