@@ -54,7 +54,8 @@ Dans une formule `$…$`, la règle ne touche pas :
 - une virgule suivie d'une espace (`f(1, 2)` : c'est ainsi que le moteur écrit ses arguments) ;
 - une virgule entre lettres (`f(x,y)`, `u_{n,k}`) ;
 - l'espace fine `\,` et la virgule déjà écrite `{,}` ;
-- le texte `\text{…}` (`\text{les nombres 2,3 et 4}`).
+- le texte `\text{…}` (`\text{les nombres 2,3 et 4}`) ; `\mathrm{…}` et `\operatorname{…}`, eux, sont
+  traités comme le reste de la formule.
 
 Elle touche, à tort, un indice de matrice `a_{1,2}` (s'écrit `a_{1;2}` ou `a_{12}`) et une liste
 écrite à la virgule `\{1,2,3\}` (s'écrit `\{1;2;3\}`) : l'affichage est serré, la valeur n'est

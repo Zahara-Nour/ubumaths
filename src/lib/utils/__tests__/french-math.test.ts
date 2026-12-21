@@ -215,6 +215,12 @@ describe('toFrenchDecimal', () => {
 			);
 		});
 
+		// Accepté (ADR 0059) : une liste écrite à la virgule s'affiche serrée ; on l'écrit au « ; ».
+		it('rend serrée une liste écrite à la virgule', () => {
+			expect(toFrenchDecimal('\\{1,2,3\\}')).toBe('\\{1{,}2{,}3\\}');
+			expect(toFrenchDecimal('(1,6)')).toBe('(1{,}6)');
+		});
+
 		it('reste nue dans un document en anglais (1,000 = mille)', () => {
 			expect(toLocaleDecimal('1,000', 'en')).toBe('1,000');
 		});
