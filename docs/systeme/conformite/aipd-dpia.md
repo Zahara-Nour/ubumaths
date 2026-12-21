@@ -23,8 +23,8 @@ verifie: 2026-12-08
 | **Responsable de traitement** | [À COMPLÉTER — voir registre]                                                       |
 | **DPO / référent**            | [À COMPLÉTER — ou « Non désigné »]                                                  |
 | **Périmètre de l'AIPD**       | Ensemble de la plateforme UbuMaths (comptes, suivi pédagogique, fonctions sociales) |
-| **Date**                      | 3 novembre 2026                                                                     |
-| **Version**                   | 0.5 (brouillon)                                                                     |
+| **Date**                      | 21 décembre 2026                                                                    |
+| **Version**                   | 0.6 (brouillon)                                                                     |
 
 _Vérifié le 2026-12-08._
 
@@ -40,14 +40,17 @@ un écran de l'appli, c'est un dossier que David garde et qu'il peut montrer à 
 demande. Elle est obligatoire pour Chiphre parce que deux critères sont réunis : les utilisateurs
 sont **mineurs** (du CP à la terminale), et l'appli **suit le niveau** de chacun (maîtrise,
 progression, parcours), ce que la loi appelle du profilage. Elle est encore **en brouillon**
-(version 0.5, commencée le 2026-06-15, plan d'action revu le 2026-11-03) : personne ne l'a signée.
+(version 0.6, commencée le 2026-06-15, plan d'action revu le 2026-11-03, données des parents
+ajoutées le 2026-12-21) : personne ne l'a signée.
 
 Elle répond, dans l'ordre que recommande la CNIL, à six questions :
 
 - **Quelles données ?** Le prénom, le nom et l'avatar ; l'adresse e-mail et le mot de passe
   (jamais gardé en clair) ; les réponses, scores et progrès ; les messages, échanges de cartes et
-  tableaux blancs ; les amis et la présence ; les gidouilles, cartes et succès. Chiphre ne demande
-  **ni date de naissance, ni genre, ni adresse, ni téléphone** : seulement, à un élève de Seconde,
+  tableaux blancs ; les amis et la présence ; les gidouilles, cartes et succès. Des **parents** :
+  l'adresse e-mail (accord des parents, carnet de liaison, invitation de cours particulier), et la
+  preuve de l'accord (date, adresse internet et navigateur du clic). Chiphre ne demande **ni date
+  de naissance, ni genre, ni adresse postale, ni téléphone** : seulement, à un élève de Seconde,
   s'il a 15 ans ou plus.
 - **Où vont-elles ?** La base et le site tournent **à Paris**. Partent ailleurs : la connexion avec
   Google (États-Unis, sous clauses contractuelles) et les courriels, envoyés par un prestataire
@@ -67,10 +70,11 @@ Elle répond, dans l'ordre que recommande la CNIL, à six questions :
   comparés à une liste de mots, et ceux qui en contiennent sont **marqués** pour le prof (ils
   partent quand même) ; un élève peut **signaler** un message. Les modifications de la base sont
   tracées (pas les lectures).
-- **Quels risques restent ?** Quatre, chacun noté en gravité et en vraisemblance (de
+- **Quels risques restent ?** Cinq, chacun noté en gravité et en vraisemblance (de
   « négligeable » à « maximale ») : quelqu'un lit ce qu'il ne devrait pas ; quelqu'un modifie des
-  données ; des données disparaissent ; et, propre aux mineurs, un **contact inapproprié** entre
-  élèves (harcèlement, informations personnelles). Ces notes sont une première estimation, à
+  données ; des données disparaissent ; un **lien de parent** (carnet de liaison, invitation de
+  cours particulier) tombe entre de mauvaises mains ; et, propre aux mineurs, un **contact
+  inapproprié** entre élèves (harcèlement, informations personnelles). Ces notes sont une première estimation, à
   valider par David.
 
 Elle finit par un **plan d'action** (ce qui reste à faire, avec qui et quand) et un cadre de
@@ -120,9 +124,9 @@ l'historique de l'analyse d'impact.
 
 - **La finir et la signer** (écart T15) : responsable, délégué et point de vue des familles sont
   encore « à compléter » ; l'identité du responsable manque aussi sur les mentions légales (T14).
-- **Le carnet de liaison n'est pas analysé** : il traite des données de parents (adresses, journal
-  des courriels envoyés) depuis novembre 2026, et l'historique note que son analyse de risque
-  « reste à intégrer » (T49). Même chose pour les invitations de cours particulier.
+- **Les liens des parents** : les journaux d'exécution de Vercel gardent l'adresse des pages, donc
+  le lien du carnet ou de l'invitation (non vérifié) ; et le lien de l'accord des parents est gardé
+  en clair dans la base, contrairement aux deux autres.
 - **Plan d'action** : confirmer la base légale de chaque traitement ; trancher la durée des
   journaux (30 jours aujourd'hui, ou un an comme le demande la loi sur l'économie numérique pour
   identifier un auteur) ; ranger les preuves d'acceptation des contrats des prestataires ;
@@ -160,20 +164,22 @@ _Vérifié le 2026-12-08._
 
 UbuMaths est une plateforme éducative de mathématiques (du CP à la terminale : `profiles_valid_grade`) offrant : exercices
 interactifs, suivi de progression, gamification, **messagerie**, **marketplace/échanges**, **amis**,
-intégration **Google Classroom**. Les finalités détaillées figurent dans le
-[registre des traitements](registre-traitements.md) (T1 à T8).
+intégration **Google Classroom**, **carnet de liaison** pour les parents, **invitations de cours
+particulier**. Les finalités détaillées figurent dans le
+[registre des traitements](registre-traitements.md) (T1 à T11).
 
 ### 2.2 Catégories de données
 
-| Catégorie                  | Exemples                                                         | Sensibilité        |
-| -------------------------- | ---------------------------------------------------------------- | ------------------ |
-| Identité                   | prénom, nom, avatar (aucun pseudonyme en base)                   | Données de mineurs |
-| Authentification           | email, mot de passe **haché**, identifiants Google OAuth         | Élevée (secrets)   |
-| Pédagogiques (profilage)   | réponses, scores, niveau de maîtrise, progression                | Données de mineurs |
-| Contenus utilisateur (UGC) | messages, échanges marketplace, tableau blanc, notebooks         | Modérables         |
-| Social                     | liste d'amis, présence                                           | Données de mineurs |
-| Gamification               | gidouilles, cartes VIP, achievements, jour de présence (Palotin) | Faible             |
-| Techniques                 | logs, métriques de performance (sans cookie)                     | Pseudonymisées     |
+| Catégorie                  | Exemples                                                                                                                       | Sensibilité        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| Identité                   | prénom, nom, avatar (aucun pseudonyme en base)                                                                                 | Données de mineurs |
+| Authentification           | email, mot de passe **haché**, identifiants Google OAuth                                                                       | Élevée (secrets)   |
+| Pédagogiques (profilage)   | réponses, scores, niveau de maîtrise, progression                                                                              | Données de mineurs |
+| Contenus utilisateur (UGC) | messages, échanges marketplace, tableau blanc, notebooks                                                                       | Modérables         |
+| Social                     | liste d'amis, présence                                                                                                         | Données de mineurs |
+| Gamification               | gidouilles, cartes VIP, achievements, jour de présence (Palotin)                                                               | Faible             |
+| Techniques                 | logs, métriques de performance (sans cookie)                                                                                   | Pseudonymisées     |
+| Parents                    | adresse e-mail, preuve de l'accord (date, IP, navigateur), état des adresses du carnet, journal des courriels (sans l'adresse) | Contact d'un tiers |
 
 > **Données NON collectées** (minimisation, art. 5.1.c) : genre, date de naissance précise, adresse
 > postale, téléphone, données biométriques ou de santé. Seule une réponse d'âge (« 15 ans ou plus »,
@@ -308,6 +314,22 @@ pas du code). Les mesures citées sont celles du § 5.
 
 _Vérifié le 2026-12-08._
 
+### Risque 4 — Un lien de parent entre de mauvaises mains
+
+Concerne le **carnet de liaison** (T9 du registre) et les **invitations de cours particulier**
+(T11) : deux liens envoyés par courriel, qui s'ouvrent sans compte.
+
+|                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Impacts**            | Carnet : un tiers lit le résumé du travail d'un élève (prénom, jours de travail par semaine, révisions en retard, évaluations faites ou non, jamais la note) et les courriels qu'il reçoit. Invitation : un tiers crée le compte de l'enfant et donne l'accord à la place du parent.                                                                                                                                                                                                                                                                                                                                          |
+| **Sources de risques** | Adresse mal tapée par le professeur, l'admin ou l'élève ; courriel transféré ou boîte partagée ; journaux d'exécution de Vercel, qui gardent l'adresse de la page, lien compris (non vérifié le 2026-12-21) ; antivirus de messagerie qui ouvre les liens.                                                                                                                                                                                                                                                                                                                                                                    |
+| **Menaces**            | Lecture du carnet par un tiers ; création d'un compte par un tiers ; envoi répété de courriels à une adresse.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Mesures**            | Liens de 32 octets aléatoires, gardés hachés ; carnet : une adresse saisie ne reçoit d'abord qu'une confirmation, par bouton (un antivirus qui ouvre le lien ne confirme rien), le destinataire peut répondre « Je ne suis pas le parent » (adresse effacée), le lien expire à la fin de l'année scolaire et le professeur peut le révoquer, l'élève voit exactement ce que voient ses parents ; invitation : lien de 7 jours, à usage unique, la page ne montre jamais l'adresse ; pour les deux : pages `noindex` sans cache ni Referer, même réponse pour un lien inconnu ou mort, limites de débit, aucune policy `anon`. |
+| **Gravité**            | Limitée [à valider]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Vraisemblance**      | Limitée [à valider]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+_Vérifié le 2026-12-21._
+
 ---
 
 ## 7. Risque spécifique — Protection des mineurs
@@ -365,6 +387,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 21 décembre 2026 | 0.6     | **Données des parents** intégrées (écart T49) : carnet de liaison (T9 du registre), accord des parents (T10) et invitations de cours particulier (T11) dans la description (§ 2.1, 2.2) et un **risque 4** (§ 6 : un lien de parent entre de mauvaises mains).                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 19 décembre 2026 | 0.5     | Politique de confidentialité v1.7 : durée de conservation des **signalements de bug** et de leur capture (90 jours après leur traitement, 1 an au plus après leur envoi ; écart D48), appliquée par la tâche hebdomadaire `bug-reports-retention`. Version de l'AIPD inchangée.                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 28 novembre 2026 | 0.5     | Politique de confidentialité v1.6 : le **lien du carnet de liaison** expire à la fin de l'année scolaire de l'école (ses dates saisies ; le 31 août sans dates), comme les liens du cahier de texte et du cours. Durée raccourcie ou égale, jamais allongée au-delà du 31 août sauf date de fin saisie plus tardive par l'école.                                                                                                                                                                                                                                                                                                                                                            |
 | 25 novembre 2026 | 0.5     | Politique de confidentialité v1.5 : durée de conservation des **invitations de cours particulier** (prénom de l'enfant, adresse du parent, niveau ; effacées 30 jours après leur fin). Version de l'AIPD inchangée.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
