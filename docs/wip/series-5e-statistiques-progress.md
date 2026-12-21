@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : rangement en prod, relecture à faire._
+_Mis à jour le 2026-12-21 : 24 modèles publiés, fichier des séries prêt._
 
-- **État** : 24 brouillons en prod, rangés et tagués (PR #4413, migration poussée par le `db:migrate` de la session
-  annales-bac, vérifié en prod : 24 rangés, 24 tags, migration `20261221170102` appliquée) · **Prochaine action** :
-  relecture par David, puis `publier-lot --publier` et `update-published-questions --lot statistiques-erreurs-5
---publier` (David, depuis le dépôt principal), puis fichier des séries dans un worktree `series-5e-statistiques-fichier`
-  · **En attente de David** : relecture des 24 brouillons dans `/dev/modeles?noeud=5&statut=draft` · **Pièges** :
-  un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt ; réponse ou message d'erreur prévue ≤ 500 caractères ·
-  **Worktree** : aucun (le prochain : `../ubumaths-wt-series-5e-statistiques-fichier`).
+- **État** : relecture validée, 24 modèles publiés par David (statut relu). Fichier des séries
+  `scripts/series/chapitres/5-statistiques.json` (générateur `questions/series-5e-statistiques-fichier.py`) : 33 séries,
+  167 items ; simulation prod : 33 prêtes, 0 refus, 0 chapitre lié ; essai local (« Statistiques 5e (essai) », classe
+  6B West Bay) : 33 enregistrées, rattachées, publiées, relance sans écriture, page prof vue, 0 erreur de console ·
+  **Prochaine action** : vérifier en prod, commiter le fichier avec ses ids, PR, merge, puis finir (archive, journal
+  d'année, Préparations des niveaux suivants) · **En attente de David** : `update-published-questions --lot
+statistiques-erreurs-5 --publier` et `creer-series-chapitre --publier` · **Pièges** : un `}}` LaTeX dans une branche
+  de `{{if}}` la ferme trop tôt · **Worktree / branche** : `../ubumaths-wt-series-5e-statistiques-fichier`,
+  `feat/series-5e-statistiques-fichier`.
 
 ---
 
