@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : phase 0 validée, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-21 : PR du lot #4391 mergée ; brouillons à créer par David._
 
-- **État** : 22 modèles neufs et 9 publiés complétés, specs vertes, essai local fait ; PR du lot ouverte · **Prochaine
-  action** : merge de la PR, puis worktree `series-4e-equations-rangement`, brouillons créés en prod par David, migration
-  de rangement, relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : programme
-  en pseudo-code trop large sur téléphone avec « répéter jusqu'à ce que … » → « tant que … ≠ … » · **Worktree /
-  branche** : `../ubumaths-wt-series-4e-equations`, `feat/series-4e-equations`.
+- **État** : lot mergé (#4391) · **Prochaine action** : après la création des brouillons (ids écrits dans ce
+  worktree), migration de rangement (`migration-rangement.ts --nom 4_series_equations`), PR, `db:migrate` par David,
+  relecture dans `/dev/modeles` · **En attente de David** : `create-questions --publier` (22 brouillons, depuis ce
+  worktree) et `update-published-questions --lot equations-erreurs-4 --publier` (depuis le dépôt principal) ·
+  **Pièges** : programme en pseudo-code trop large sur téléphone avec « répéter jusqu'à ce que » → « tant que … ≠ … » ·
+  **Worktree / branche** : `../ubumaths-wt-series-4e-equations-rangement`, `feat/series-4e-equations-rangement`.
 
 ---
 
@@ -187,3 +188,4 @@ changent.
   manquantes relevées ; page unique créée, validation demandée.
 - 2026-12-21 : découpage et composition validés (« je valide », les 5 recommandations) ; phase 0 du lot proposée.
 - 2026-12-21 : phase 0 validée (« oui ») ; lot écrit (22 neufs, 9 publiés complétés), essai local, PR du lot.
+- 2026-12-21 : PR du lot #4391 mergée ; worktree de rangement ouvert, brouillons demandés à David.
