@@ -5,11 +5,12 @@ Branche `relecture/shtam` (worktree `ubumaths-wt-relecture`).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, après l'article 36._
+_Mis à jour le 2026-12-21, après l'article 37._
 
-- **État** : articles 1 à 36 relus (35 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
-- **Prochaine action** : article 37, `patatovie-achille-tortue` (parution 2027-01-25), puis les 18 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
+- **État** : articles 1 à 37 relus (36 validés, 1 abandonné), chacun commité et poussé sur `main`. Journal sorti des archives le 2026-12-20 (archivé par erreur le 2026-10-10).
+- **Prochaine action** : article 38, `nombrilie-base-douze` (parution 2027-01-28), puis les 16 suivants dans l'ordre des dates. Afficher **le texte complet** de chaque article (David le demande), puis les remarques.
 - **En attente de David** : animation du tri à bulles pour l'article 34 (nouveau bloc ubumark `tri`, sur le modèle d'`engrenages`) : la veut-il, et chantier tout de suite (phase 0) ou ligne dans `outils-manquants.md` ?
+- **Titres** : David préfère les titres **courts** à double sens (« La Garde joue les dominos », « Achille court toujours ») aux titres en deux moitiés.
 - **Pièges** : la course au push (`main` avance pendant les vérifs) → un seul nouvel essai, rebase puis push ; prettier du hook n'abîme pas les articles (`.prettierignore`) ; une personne vivante peut être citée dans le vrai du faux, jamais parodiée (règle du 2026-12-20).
 - **Worktree** : `ubumaths-wt-relecture`, branche `relecture/shtam`, remise sur `origin/main` par rebase avant chaque push. Hors relecture : `czar-cle-publique.md` non suivi dans `ubumaths-wt-shtam-rsa`, jamais commité.
 
@@ -51,6 +52,7 @@ _Mis à jour le 2026-12-21, après l'article 36._
 | 34  | 2027-01-14 | Le tri des Palotins (`glitchistan-tri-des-palotins`)                                            | ✅ validé — titre « sa méthode n'est pas à la hauteur », Cotice (taille moyenne, rédacteur en chef dans la rangée) à la place de Merdranpo (grand échalas) ; idée : animation du tri à bulles (nouveau bloc ubumark `tri`), décision de David en attente                                                                   |
 | 35  | 2027-01-18 | Le ruban vert (`patatovie-contraposee-bordure`)                                                 | ✅ validé — réécrit (l'ancien « n'avait ni queue ni tête ») : ruban vert de l'impôt, contraposée juste puis réciproque fausse (rubans vendus au marché), titre « suit la règle / suit la mode », chute ruban rouge ; vrai du faux : multiples de 4, paradoxe du corbeau (Hempel) ; « phynanciers russes » retiré           |
 | 36  | 2027-01-21 | La Garde joue les dominos (`patatovie-chute-des-palotins`, ex-`patatovie-dominos`)              | ✅ validé — réécrit : plus de dominos qui parlent ; Merdranpo trébuche en queue de file, la Garde tombe, Bordure interroge un par un (quatorzième), Faustroll = initialisation + hérédité, chute « de sa propre initiative » ; titre « joue les dominos » (David) ; vrai du faux : n = 100, les deux étapes indispensables |
+| 37  | 2027-01-25 | Achille court toujours (`patatovie-achille-tortue`)                                             | ✅ validé — titre « Achille court toujours » (cours toujours), chute : Zénon revoit la course au ralenti en coupant chaque seconde en deux ; vrai du faux : un peu d'histoire (Zénon d'Élée, la flèche, la limite au XIXᵉ siècle)                                                                                          |
 
 ## Outillage ajouté pendant la relecture
 
