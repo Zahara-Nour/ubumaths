@@ -512,6 +512,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : la moyenne d'une série",
+					"templateId": "2c4bb8ea-1af3-4155-b542-35dfa457614b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : effectif et fréquence",
+					"templateId": "4a53c856-ba33-4cce-bafd-16f1456385d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une moyenne",
 					"templateId": "c73289f0-0dbc-44d4-b66b-f88afb4960d4",
 					"quantity": 2,
