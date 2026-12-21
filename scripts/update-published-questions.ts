@@ -55,7 +55,7 @@
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
  *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
- *          equations-erreurs-4, milieux-erreurs-4, ratios-erreurs-4
+ *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1440,6 +1440,17 @@ const EQUATIONS_ERREURS_4: readonly string[] = [
 
 /** Chantier `series-4e-milieux` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
  *  chapitre « Démontrer avec les milieux : droite des milieux et cercle circonscrit » ; rien d'autre ne change */
+/** Chantier `series-5e-equations` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries du
+ *  chapitre « Trouver le nombre inconnu : les équations » ; rien d'autre ne change */
+const EQUATIONS_ERREURS_5: readonly string[] = [
+	'2c695c23-74d0-44e4-998c-a048ad7d231b', // 5 « Soustraction x − a = b »
+	'60274461-d74e-4f9d-bde0-64059d17d7c7', // 5 « Soustraction x − a = b » (b négatif)
+	'91d67722-87da-4afd-a5e8-bda65c28ed84', // 5 « Addition » (fractions)
+	'8ad66c77-ecb1-44bb-86f6-321248445615', // 5 « Soustraction » (fractions)
+	'1a6ff542-94c6-4f90-a4cc-e67f9af3cc59', // 5 « Division x ÷ a = b »
+	'59ac62a2-3539-44f4-af7f-7c03cb4617f0' // 5 « Compléter une multiplication à trou »
+];
+
 const MILIEUX_ERREURS_4: readonly string[] = [
 	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
 	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
@@ -1929,6 +1940,10 @@ const LOTS: Record<string, Lot> = {
 	'ratios-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-ratios-erreurs',
 		cibles: RATIOS_ERREURS_4
+	},
+	'equations-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-equations-erreurs',
+		cibles: EQUATIONS_ERREURS_5
 	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',

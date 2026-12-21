@@ -1,0 +1,238 @@
+{
+	"id": "59ac62a2-3539-44f4-af7f-7c03cb4617f0",
+	"title": "Compléter une multiplication à trou",
+	"description": "Multiplier par $0{,}1$ un nombre décimal",
+	"grades": ["5"],
+	"level": 7,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "0..3"
+			},
+			{
+				"name": "b",
+				"expression": "1..2"
+			},
+			{
+				"name": "c",
+				"expression": "digits:a.b"
+			}
+		],
+		"conditions": ["mod(c*10^b,10)!=0", "c>=10^(a-1)"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"label": "c × 0,01",
+							"answer": "{{eval:c/100;d}}",
+							"message": "Tu as encore multiplié par 0,1 : on cherche le nombre qui, multiplié par 0,1, donne le résultat ; il est 10 fois plus grand que ce résultat."
+						},
+						{
+							"label": "Le résultat recopié",
+							"answer": "{{eval:c/10;d}}",
+							"message": "Tu as recopié le résultat : le nombre cherché, multiplié par 0,1, donne ce résultat ; il est donc 10 fois plus grand."
+						},
+						{
+							"label": "Décalé de deux rangs",
+							"answer": "{{eval:c*10}}",
+							"message": "Tu as décalé la virgule de deux rangs : multiplier par 0,1, c'est diviser par 10, donc le nombre cherché est seulement 10 fois plus grand que le résultat."
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "?*0.1 = {{eval:c*0.1;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.2}}}{{{eval:c;d}}} \\times 0{,}1 = {{eval:c*0.1;d}}$ car  ${{eval:c*0.1;d}} \\times 10 = {{solution:0}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"label": "c × 0,01",
+							"answer": "{{eval:c/100;d}}",
+							"message": "Tu as encore multiplié par 0,1 : on cherche le nombre qui, multiplié par 0,1, donne le résultat ; il est 10 fois plus grand que ce résultat."
+						},
+						{
+							"label": "Le résultat recopié",
+							"answer": "{{eval:c/10;d}}",
+							"message": "Tu as recopié le résultat : le nombre cherché, multiplié par 0,1, donne ce résultat ; il est donc 10 fois plus grand."
+						},
+						{
+							"label": "Décalé de deux rangs",
+							"answer": "{{eval:c*10}}",
+							"message": "Tu as décalé la virgule de deux rangs : multiplier par 0,1, c'est diviser par 10, donc le nombre cherché est seulement 10 fois plus grand que le résultat."
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "0.1*? = {{eval:0.1*c;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}1 \\times \\textcolor{{{color:primary.2}}}{{{eval:c;d}}} = {{eval:c*0.1;d}}$ car  ${{eval:c*0.1;d}} \\times 10 = {{solution:0}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["18{,}38"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "× 0,1, virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18.38"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["183{,}8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "mauvais décalage",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18{,}38"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "0,1 × ?",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,1838"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encore multiplié par 0,1 : on cherche le nombre qui, multiplié par 0,1, donne le résultat ; il est 10 fois plus grand que ce résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : c × 0,01",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1,838"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le résultat : le nombre cherché, multiplié par 0,1, donne ce résultat ; il est donc 10 fois plus grand."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : Le résultat recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["183,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé la virgule de deux rangs : multiplier par 0,1, c'est diviser par 10, donc le nombre cherché est seulement 10 fois plus grand que le résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : Décalé de deux rangs",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,1838"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encore multiplié par 0,1 : on cherche le nombre qui, multiplié par 0,1, donne le résultat ; il est 10 fois plus grand que ce résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : c × 0,01",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1,838"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le résultat : le nombre cherché, multiplié par 0,1, donne ce résultat ; il est donc 10 fois plus grand."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : Le résultat recopié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["183,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé la virgule de deux rangs : multiplier par 0,1, c'est diviser par 10, donc le nombre cherché est seulement 10 fois plus grand que le résultat."
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "Erreur prévue : Décalé de deux rangs",
+			"variationIndex": 1
+		}
+	]
+}

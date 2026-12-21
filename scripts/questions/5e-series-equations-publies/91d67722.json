@@ -1,0 +1,124 @@
+{
+	"id": "91d67722-87da-4afd-a5e8-bda65c28ed84",
+	"title": "Addition",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "5..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!a"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+{{b}}/{{a}}={{eval:b+c}}/{{a}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+\\frac{{{b}}}{{{a}}}=\\frac{{{eval:b+c}}}{{{a}}}               & \\quad \\lrArr \\quad x=\\frac{{{eval:b+c}}}{{{a}}}-\\frac{{{b}}}{{{a}}} \\\\               {{if:gcd({{c}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{c}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}               \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{b}}/{{a}}+x={{eval:c+b}}/{{a}}$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{{{b}}}{{{a}}} + x = \\frac{{{eval:b+c}}}{{{a}}}               & \\quad \\lrArr \\quad x=\\frac{{{eval:b+c}}}{{{a}}}-\\frac{{{b}}}{{{a}}} \\\\               {{if:gcd({{c}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{c}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}               \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{6}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "somme au lieu de différence",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "2",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "entier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "b/a + x",
+			"variationIndex": 1
+		}
+	]
+}
