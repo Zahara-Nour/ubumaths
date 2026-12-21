@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Cours : vrai ou faux sur les équations en une étape",
+	"description": "Vrai ou faux : soustraire pour défaire une addition ; diviser par un nombre non nul ; une solution en fraction",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $x + 5 = 2$, on ajoute $5$ aux deux membres.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On **soustrait** $5$ aux deux membres : $x + 5 - 5 = 2 - 5$, donc $x = -3$.",
+					"Ajouter $5$ donnerait $x + 10 = 7$ : $x$ ne serait toujours pas seul."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter $5$ » ?"
+		},
+		{
+			"statement": "Si on divise les deux membres d'une équation par un même nombre non nul, on obtient une équation qui a les mêmes solutions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser les deux membres par un même nombre non nul garde l'égalité vraie, et on peut revenir en arrière en multipliant : les solutions ne changent pas.",
+					"C'est ce qu'on fait pour résoudre $ax = c$ : on divise par $a$."
+				]
+			},
+			"hint": "Pourquoi faut-il que le nombre soit non nul ?"
+		},
+		{
+			"statement": "L'équation $3x = 7$ n'a pas de solution, car $7$ n'est pas un multiple de $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise les deux membres par $3$ : $x = \\dfrac{7}{3}$.",
+					"Une solution n'est pas forcément un nombre entier : $3 \\times \\dfrac{7}{3} = 7$."
+				]
+			},
+			"hint": "Une solution doit-elle être un nombre entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

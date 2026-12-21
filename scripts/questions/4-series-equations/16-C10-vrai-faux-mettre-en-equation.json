@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-071"
+	},
+	"title": "Cours : vrai ou faux sur la mise en équation",
+	"description": "Vrai ou faux : dire ce que représente x ; une solution qui ne convient pas au problème ; vérifier dans l'énoncé",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand on met un problème en équation, il faut dire ce que représente l'inconnue $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« $x$ est le nombre de séances » : sans cette phrase, on ne sait pas ce que l'équation calcule, ni ce que veut dire sa solution."
+				]
+			},
+			"hint": "Comment savoir ce que la solution veut dire ?"
+		},
+		{
+			"statement": "$x$ est un nombre de séances de cinéma. L'équation donne $x = 7{,}5$ : la réponse au problème est $7{,}5$ séances.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un nombre de séances est un nombre entier : $7{,}5$ ne convient pas au problème.",
+					"Il faut revoir l'équation, ou conclure qu'aucun nombre de séances ne répond à la question."
+				]
+			},
+			"hint": "Peut-on aller $7{,}5$ fois au cinéma ?"
+		},
+		{
+			"statement": "Après avoir résolu l'équation d'un problème, on vérifie la réponse dans l'énoncé.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On vérifie avec les données de l'énoncé, pas seulement dans l'équation : si l'équation est fausse, sa solution l'est aussi pour le problème."
+				]
+			},
+			"hint": "Que se passe-t-il si l'équation a été mal écrite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

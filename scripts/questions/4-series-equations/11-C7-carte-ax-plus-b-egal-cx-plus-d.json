@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-025"
+	},
+	"title": "Cours : résoudre ax + b = cx + d (carte)",
+	"description": "Carte de cours : regrouper les x, se ramener à ax + b = c, développer d'abord, vérifier dans les deux membres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre une équation comme $5x - 2 = 3x + 8$, où $x$ figure dans les deux membres ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **regroupe les termes en $x$** dans un membre : on soustrait $3x$ aux deux membres, $5x - 3x - 2 = 8$, donc $2x - 2 = 8$.",
+					"On se ramène à $ax + b = c$ : on ajoute $2$ aux deux membres, $2x = 10$, puis on divise par $2$, $x = 5$.",
+					"Avec des parenthèses ($3(x - 1) = 2x + 4$), on **développe** d'abord.",
+					"On vérifie dans les **deux** membres : $5 \\times 5 - 2 = 23$ et $3 \\times 5 + 8 = 23$."
+				]
+			},
+			"hint": "Que faire pour qu'il n'y ait plus de $x$ dans le membre de droite ?"
+		}
+	],
+	"testSpecs": []
+}

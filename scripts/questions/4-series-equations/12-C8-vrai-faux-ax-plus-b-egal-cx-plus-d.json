@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-025"
+	},
+	"title": "Cours : vrai ou faux sur ax + b = cx + d",
+	"description": "Vrai ou faux : soustraire cx aux deux membres, le signe en changeant de membre, développer d'abord",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans l'équation $5x - 2 = 3x + 8$, soustraire $3x$ aux deux membres donne $2x - 2 = 8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5x - 3x - 2 = 3x - 3x + 8$, donc $2x - 2 = 8$ : il n'y a plus de $x$ à droite."
+				]
+			},
+			"hint": "Que vaut $5x - 3x$ ?"
+		},
+		{
+			"statement": "Dans $5x - 2 = 3x + 8$, on peut faire passer $3x$ dans le membre de gauche sans changer son signe : $5x + 3x - 2 = 8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« Faire passer » $3x$, c'est soustraire $3x$ aux deux membres : à gauche, on obtient $5x - 3x$.",
+					"Le terme change de signe en changeant de membre."
+				]
+			},
+			"hint": "Quelle opération fait disparaître $3x$ à droite ?"
+		},
+		{
+			"statement": "Pour résoudre $2(x + 3) = x + 1$, on commence par développer $2(x + 3)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2(x + 3) = 2x + 6$ : l'équation devient $2x + 6 = x + 1$, qu'on résout en regroupant les $x$."
+				]
+			},
+			"hint": "Que faire des parenthèses ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

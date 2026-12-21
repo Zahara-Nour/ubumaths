@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Cours : résoudre une équation en une étape (carte)",
+	"description": "Carte de cours : la même opération sur les deux membres ; x + b = c, x − b = c, ax = c, x/a = c ; vérifier",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre une équation comme $x + 5 = 2$ ou $3x = 7$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On fait **la même opération sur les deux membres** : l'égalité reste vraie.",
+					"$x + b = c$ : on soustrait $b$ aux deux membres, $x = c - b$. Exemple : $x + 5 = 2$ donne $x = -3$.",
+					"$x - b = c$ : on ajoute $b$ aux deux membres, $x = c + b$.",
+					"$ax = c$ (avec $a \\neq 0$) : on divise les deux membres par $a$, $x = \\dfrac{c}{a}$. Exemple : $3x = 7$ donne $x = \\dfrac{7}{3}$ ; la solution n'est pas toujours un nombre entier.",
+					"$\\dfrac{x}{a} = c$ : on multiplie les deux membres par $a$, $x = a \\times c$.",
+					"On vérifie en remplaçant $x$ par la solution trouvée."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter $5$ » ? Et « multiplier par $3$ » ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,313 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Méthode : quelle opération pour résoudre en une étape ?",
+	"description": "Choisir sans calculer l'opération qui résout x + a = b, −ax = c, x/a = b, a − x = b",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $x + {{a}} = {{b}}$, on…\n\n```choix\n- soustrait ${{a}}$ aux deux membres\n- ajoute ${{a}}$ aux deux membres\n- soustrait ${{b}}$ aux deux membres\n- divise les deux membres par ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour défaire « ajouter ${{a}}$ », on soustrait ${{a}}$ aux **deux** membres : $x = {{b}} - {{a}}$."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter ${{a}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $-{{a}}x = {{eval:a*b}}$, on…\n\n```choix\n- divise les deux membres par $-{{a}}$\n- multiplie les deux membres par $-{{a}}$\n- ajoute ${{a}}$ aux deux membres\n- soustrait ${{eval:a*b}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}x$, c'est $-{{a}}$ multiplié par $x$ : on divise les deux membres par $-{{a}}$, **avec son signe**, et $x = \\dfrac{{{eval:a*b}}}{-{{a}}}$."
+				]
+			},
+			"hint": "Par quel nombre $x$ est-il multiplié ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $\\dfrac{x}{{{a}}} = {{b}}$, on…\n\n```choix\n- multiplie les deux membres par ${{a}}$\n- divise les deux membres par ${{a}}$\n- soustrait ${{a}}$ aux deux membres\n- multiplie le seul membre de gauche par ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour défaire « diviser par ${{a}}$ », on multiplie les **deux** membres par ${{a}}$ : $x = {{b}} \\times {{a}}$.",
+					"Multiplier un seul membre ne garde pas l'égalité vraie."
+				]
+			},
+			"hint": "Quelle opération défait « diviser par ${{a}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation ${{a}} - x = {{b}}$, on…\n\n```choix\n- soustrait ${{a}}$ aux deux membres, puis on prend les opposés\n- ajoute ${{a}}$ aux deux membres\n- divise les deux membres par ${{a}}$\n- soustrait ${{a}}$ au seul membre de gauche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait ${{a}}$ aux **deux** membres : $-x = {{b}} - {{a}}$, puis on prend les opposés des deux membres pour trouver $x$."
+				]
+			},
+			"hint": "Que reste-t-il à gauche si on enlève ${{a}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Soustraire a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Diviser par −a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par −a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire le second membre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Multiplier par a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Soustraire a puis opposés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "9",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a",
+			"variationIndex": 3,
+			"variables": {
+				"a": "9",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par a",
+			"variationIndex": 3,
+			"variables": {
+				"a": "9",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "9",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

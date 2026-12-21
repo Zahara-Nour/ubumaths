@@ -1,0 +1,266 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "4-024"
+	},
+	"title": "Méthode : la première étape pour résoudre ax + b = c",
+	"description": "Choisir sans calculer la première étape de ax − b = c, b − ax = c, x/a + b = c",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation ${{a}}x - {{b}} = {{c}}$, on commence par…\n\n```choix\n- ajouter ${{b}}$ aux deux membres\n- soustraire ${{b}}$ aux deux membres\n- diviser le seul membre de gauche par ${{a}}$\n- soustraire ${{a}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "1..20!a,b"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait d'abord « soustraire ${{b}}$ » : on ajoute ${{b}}$ aux deux membres, ${{a}}x = {{c}} + {{b}}$.",
+					"Puis on divisera les deux membres par ${{a}}$. ${{a}}$ multiplie $x$ : on ne le soustrait pas."
+				]
+			},
+			"hint": "Quelle opération défait « soustraire ${{b}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation ${{b}} - {{a}}x = {{c}}$, on commence par…\n\n```choix\n- soustraire ${{b}}$ aux deux membres\n- ajouter ${{b}}$ aux deux membres\n- diviser le seul membre de gauche par ${{a}}$\n- ajouter ${{a}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..20"
+				},
+				{
+					"name": "c",
+					"expression": "1..9!a"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève ${{b}}$ des deux membres : $-{{a}}x = {{c}} - {{b}}$.",
+					"Puis on divisera les deux membres par $-{{a}}$, avec son signe."
+				]
+			},
+			"hint": "Quel nombre est ajouté au terme en $x$ ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $\\dfrac{x}{{{a}}} + {{b}} = {{c}}$, on commence par…\n\n```choix\n- soustraire ${{b}}$ aux deux membres\n- ajouter ${{b}}$ aux deux membres\n- multiplier le seul membre de gauche par ${{a}}$\n- soustraire ${{a}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "10..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève ${{b}}$ des deux membres : $\\dfrac{x}{{{a}}} = {{c}} - {{b}}$.",
+					"Puis on multipliera les deux membres par ${{a}}$."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter ${{b}}$ » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Ajouter b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser un seul membre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Soustraire b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser un seul membre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "15",
+				"c": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Soustraire b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier un seul membre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

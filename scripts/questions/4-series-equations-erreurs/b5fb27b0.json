@@ -1,0 +1,419 @@
+{
+	"id": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
+	"title": "Addition",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+2*b!=0|{{eval:a+b}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+{{a}}={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+{{a}}={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+2*b!=0|{{eval:a+b}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}+x={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}+x={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+2*b!=0|{{eval:a+b}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+({{a}})={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+({{a}})={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:a+(b)}} + {{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+2*b!=0|{{eval:a+b}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}+x={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}+x={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:a+(b)}}+{{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "a+x, a>0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "x+(a), a<0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "soustraction au lieu d'addition",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "a+x, a<0",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "signe",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie le signe du résultat quand tu retranches le même nombre aux deux membres."
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre au lieu de le retrancher : pour isoler x, on retranche ce nombre des deux côtés."
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à retrancher le nombre ajouté à x, des deux côtés."
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 3
+		}
+	]
+}

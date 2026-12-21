@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "4-071"
+	},
+	"title": "Cours : mettre un problème en équation (carte)",
+	"description": "Carte de cours : choisir l'inconnue, exprimer, écrire l'équation, résoudre, vérifier dans le problème, conclure",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre un problème avec une équation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"1) **Choisir l'inconnue** et dire ce qu'elle représente : « $x$ est le nombre de séances ».",
+					"2) **Exprimer** les quantités de l'énoncé en fonction de $x$ : « le tarif A coûte $8x$ euros ».",
+					"3) **Écrire l'équation** qui traduit l'énoncé : $8x = 24 + 5x$.",
+					"4) **Résoudre** l'équation.",
+					"5) **Vérifier** que la solution convient **au problème** (un nombre de séances est un nombre entier positif), et dans l'énoncé.",
+					"6) **Conclure** par une phrase qui répond à la question."
+				]
+			},
+			"hint": "Par quoi commence-t-on, avant d'écrire une équation ?"
+		}
+	],
+	"testSpecs": []
+}
