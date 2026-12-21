@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (4, définies) ; format ; filtres (Q7, filtre Notion par recherche, ET entre nœuds) ; niveau calculé (Q8) ; **thèmes** : liste fermée de ~61 thèmes en 10 groupes de filtre (OU dans un groupe, ET entre groupes), noms compréhensibles seuls, `topic` converti puis supprimé, Python/Tableur en tags. **Arbre non modifié** : les doublons sont absorbés par la table de correspondance. **Table de correspondance thèmes ↔ nœuds validée en entier** (2026-12-21) : `docs/wip/annales-bac-table-themes.md`.
-- **Prochaine action** : relecture d'ensemble de la phase 0 (cohérence des décisions), puis ADR (classement des exercices : catégorie, format, sujet d'examen, niveau calculé, thèmes ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
-- **En attente de David** : rien.
+- **État** : phase 0, rien n'est codé. Tout est tranché (B, D, E, F, catégories, format, filtres, niveau calculé, 59 thèmes en 10 groupes, table thèmes ↔ nœuds, arbre non modifié). Relecture d'ensemble en cours (section en fin de journal) : point 1 tranché (case « principale » supprimée ; points du programme d'un exercice GARDÉS pour le suivi).
+- **Prochaine action** : poser à David le point 2 de la relecture, puis le point 3 ; ensuite ADR (classement des exercices ; rouvre ADR 0019 et 0020 point 1), comportements attendus (nominal / limite / erreur), découpage en PR.
+- **En attente de David** : point 2 de la relecture.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -72,16 +72,17 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
 - **Méthode (David)** : les questions suivantes **une par une**, en expliquant les tenants et aboutissants.
 - **Q7 — filtres (David, 2026-12-20 : propositions validées)**. Bibliothèque **et** sélecteur de fiche,
   **mêmes filtres**, **gardés dans l'adresse** :
-  1. **Notion** (arbre ; branche ou notion inclut tout ce qui est rangé dessous) ; **toutes les notions
-     d'un exercice comptent**, celles dont c'est la principale en tête ;
-  2. **Niveau** ; 3. **Catégorie** (nouvelle liste) ; 4. **Format** ;
-  3. **Source** : type (Bac, Brevet, Concours, Épreuve anticipée, « Sans source »), puis année et centre
+  1. **Notion** (arbre ; un nœud inclut tout ce qui est rangé dessous ; tous les nœuds d'un exercice
+     comptent ; choix par recherche, plusieurs nœuds = ET — voir « Filtre Notion » plus bas) ;
+  2. **Thèmes** (ajouté depuis : OU dans un groupe, ET entre groupes) ;
+  3. **Niveau** (calculé, Q8) ; 4. **Catégorie** (nouvelle liste) ; 5. **Format** ;
+  4. **Source** : type (Bac, Brevet, Concours, Épreuve anticipée, « Sans source »), puis année et centre
      pour un sujet d'examen ;
-  4. **Correction** : avec / sans / toutes (suivi des annales à corriger) ;
-  5. **Recherche par mots étendue à l'énoncé** (aujourd'hui `search_text` = titre + source seulement) ;
-  6. **Pas encore donné à [classe]** (fiche affectée à la classe, ou exercice affecté seul) — **dans ce
+  5. **Correction** : avec / sans / toutes (suivi des annales à corriger) ;
+  6. **Recherche par mots étendue à l'énoncé** (aujourd'hui `search_text` = titre + source seulement) ;
+  7. **Pas encore donné à [classe]** (fiche affectée à la classe, ou exercice affecté seul) — **dans ce
      chantier, en deuxième PR** après les autres filtres ;
-  7. **Tags** : inchangés en attendant leur chantier.
+  8. **Tags** : inchangés en attendant leur chantier.
 - **Q8 — niveau d'un exercice (David, 2026-12-20 : option (d) réaliste validée ; « je ne peux pas tout faire à la main »)** :
   1. Le niveau est **calculé** depuis les notions de l'exercice : **« possible à partir de »** = le premier
      niveau de la filière (générale : 2nde → 1re spé → Terminale spé) où toutes ses notions ont été vues,
@@ -270,20 +271,31 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
     Primitives) ; épreuves indépendantes successives / schéma de Bernoulli ; récurrence sous Suites.
   - _Primaire et collège, hors chantier_ (`futurs-chantiers.md`) : double et moitié (addition / multiplication),
     Vitesse / Unités composées (vide).
-- **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
-  1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
-     degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
-     trigonométrique · Suites · Récurrence · Limites de suites · Limites de fonctions · Continuité et TVI ·
-     Convexité · Primitives · Calcul intégral · Équations différentielles ;
-  2. _Calcul et algèbre_ (9) : Calcul numérique · Calcul littéral · Équations et inéquations · Nombres réels et
-     intervalles · Pourcentages et évolutions · Logique et raisonnement · Arithmétique · Nombres complexes ·
-     Matrices ;
-  3. _Où_ (2) : Géométrie plane · Géométrie dans l'espace ;
-  4. _Avec quoi_ (2) : Avec coordonnées · Sans coordonnées ;
-  5. _Pour faire quoi_ (3) : Configurations · Transformations · Mesures ;
-  6. _Probabilités et statistiques_ (14) : les 13 thèmes validés + Chaînes de Markov ;
-  7. _Graphes_ (1) : Graphes.
-- **Ordre de travail** : liste des thèmes d'abord (indépendante de l'arbre), puis doublons de l'arbre, puis la
-  table de correspondance thèmes ↔ nœuds (qui a besoin des deux).
-- **Suite demandée par David** : se mettre d'accord sur **la liste des principales** (le niveau notion de
-  l'arbre) et comprendre **le problème des doublons**.
+- **Liste des thèmes : celle de la table** `docs/wip/annales-bac-table-themes.md` (validée le 2026-12-21),
+  **59 thèmes en 10 groupes** : Analyse 19 · Calcul et algèbre 6 · Arithmétique 4 · Nombres complexes 4 ·
+  Matrices 3 · Graphes 3 · Probabilités et statistiques 13 · géométrie _Où_ 2, _Avec quoi_ 2, _Pour faire
+  quoi_ 3.
+
+## Relecture d'ensemble de la phase 0 (2026-12-21)
+
+- **Rangement d'un exercice dans l'arbre (David, 2026-12-21)** : un exercice garde **plusieurs nœuds, sans
+  rôle**, sur le nœud le plus précis. La case « principale » (`exercise_classifications.is_primary` et l'index
+  `exercise_classifications_one_primary`) **disparaît** : le cœur de l'exercice passe par les thèmes. La
+  migration de données prévue en Q9 (sous-notion principale → notion parente) est **abandonnée**. Retrait de la
+  colonne dans la PR destructive finale (avec `topic` et `exercises.grades`), après le `deploy:prod` du code qui
+  ne la lit plus : arrêt, explication, grep.
+- **Points du programme d'un exercice : on les GARDE (David, 2026-12-21)**. `exercise_curriculum_points` (0 ligne
+  en prod, personne n'en a encore posé) alimente le **suivi du programme** : une séance du cahier de textes qui
+  cite un exercice ou une fiche compte ses points comme vus (`curriculum-coverage.ts`). Choix des points sur la
+  page d'édition parmi ceux des nœuds de l'exercice ou de leur notion (règle en base). L'option (b) de Q8 n'a été
+  écartée que pour **calculer le niveau**, pas pour le suivi. Exercice et modèle fonctionnent donc pareil (arbre
+  - points propres), un exercice pouvant avoir plusieurs nœuds.
+  * ⚠️ Lien caché : la page d'édition propose les points **par niveau coché** (`exercises.grades`) → à remplacer
+    quand `grades` disparaît (Q8.6).
+  * Travail à prévoir : points du programme des 445 annales et des exercices existants (proposés d'après nœuds
+    et énoncé, validés par David en relecture) — avec le point 3 ci-dessous.
+- Topics « BAC » et « Concours général » → donnent aussi une **source**, pas seulement des thèmes.
+- Collège : 1 seul exercice en prod (3e, topic « Calcul ») → thème Calcul numérique, rien de perdu.
+- **Points encore ouverts** (un par un, avec David) : 2. Q8 « corriger les points du programme mal placés » contre « arbre non modifié » ; exercice rangé sur un
+  nœud sans point du programme (ex. Géométrie repérée › parabole) → pas de niveau calculé. 3. Qui range les 445 annales sur l'arbre et leur pose des points du programme (niveau calculé, filtre
+  Notion, suivi) ?
