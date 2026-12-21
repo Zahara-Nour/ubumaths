@@ -7,7 +7,8 @@ _Mis à jour le 2026-12-21 : brouillons créés, publiés complétés, PR de ran
 - **État** : 33 brouillons en prod, 17 publiés complétés ; PR de rangement (migration générée + fusion « écriture
   simplifiée » → « réduction ») · **Prochaine action** : merge, puis `db:migrate` par David (part aussi
   `20261221080554_polonais_duel_pack_courbes`, additive, chantier qui-est-ce : prévenir), vérifier en prod, relecture
-  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+  dans `/dev/modeles?noeud=5&statut=draft` · **En attente de David** : `db:migrate` après le merge · **Pièges** : PR de rangement de plus de 20 000 lignes possible → `pr:merger` refuse, merger à la main ;
+  la fusion change l'arbre : une migration d'arbre de plus va dans `TREE_CHANGES` ·
   **Worktree / branche** : `../ubumaths-wt-series-5e-calcul-litteral-rangement` (journal sur `main`).
 
 ---
