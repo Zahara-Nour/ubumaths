@@ -987,7 +987,8 @@ CREATE TABLE parental_consents (
     parent_email TEXT NOT NULL,
     parent_name TEXT,
     status consent_status DEFAULT 'pending', -- 'pending' | 'granted' | 'expired'
-    consent_token UUID UNIQUE DEFAULT gen_random_uuid(),
+    consent_token_hash TEXT UNIQUE NOT NULL, -- empreinte SHA-256 du code du lien (T52)
+    consent_token UUID UNIQUE DEFAULT gen_random_uuid(), -- ancien code en clair, plus lu
     expires_at TIMESTAMPTZ DEFAULT (NOW() + INTERVAL '7 days'),
     consent_given_at TIMESTAMPTZ,
     consent_ip INET,

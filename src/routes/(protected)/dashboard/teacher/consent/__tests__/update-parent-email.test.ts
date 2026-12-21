@@ -22,7 +22,11 @@ vi.mock('#lib/server/middleware/student-access.ts', () => ({
 const { closePendingConsentRequest } = vi.hoisted(() => ({
 	closePendingConsentRequest: vi.fn()
 }));
-vi.mock('#lib/server/parental-consent-requests.ts', () => ({ closePendingConsentRequest }));
+const LINK_HASH = 'b'.repeat(64);
+vi.mock('#lib/server/parental-consent-requests.ts', () => ({
+	closePendingConsentRequest,
+	newConsentLink: () => ({ token: 'jeton-du-lien', hash: LINK_HASH })
+}));
 
 const { actions } = await import('../+page.server');
 
@@ -102,7 +106,12 @@ describe('updateParentEmail', () => {
 		expect(closePendingConsentRequest).toHaveBeenCalledWith(expect.anything(), 'c1');
 		expect(calls.update).not.toHaveBeenCalled();
 		expect(calls.insert).toHaveBeenCalledWith(
-			expect.objectContaining({ parent_email: 'autre@exemple.fr', status: 'pending' })
+			expect.objectContaining({
+				parent_email: 'autre@exemple.fr',
+				status: 'pending',
+				// Seule l'empreinte du lien est écrite (T52).
+				consent_token_hash: LINK_HASH
+			})
 		);
 	});
 
@@ -136,7 +145,12 @@ describe('updateParentEmail', () => {
 		const { res, calls } = await modifier(null);
 		expect(res).toEqual({ success: true });
 		expect(calls.insert).toHaveBeenCalledWith(
-			expect.objectContaining({ parent_email: 'autre@exemple.fr', status: 'pending' })
+			expect.objectContaining({
+				parent_email: 'autre@exemple.fr',
+				status: 'pending',
+				// Seule l'empreinte du lien est écrite (T52).
+				consent_token_hash: LINK_HASH
+			})
 		);
 	});
 });

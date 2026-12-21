@@ -86,7 +86,7 @@ Liens : `contact_id` → `parent_contacts` · `student_id` → `profiles`
 
 ### `parental_consents`
 
-`consent_given_at?` · `consent_ip` · `consent_token` · `consent_user_agent?` · `created_at` · `email_count` · `expires_at` · `id` · `last_email_sent_at?` · `parent_email` · `parent_name?` · `status` · `student_id` · `updated_at`
+`consent_given_at?` · `consent_ip` · `consent_token` · `consent_token_hash` · `consent_user_agent?` · `created_at` · `email_count` · `expires_at` · `id` · `last_email_sent_at?` · `parent_email` · `parent_name?` · `status` · `student_id` · `updated_at`
 
 Liens : `student_id` → `profiles`
 

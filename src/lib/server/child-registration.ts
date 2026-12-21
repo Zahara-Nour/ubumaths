@@ -21,6 +21,7 @@ import {
 	childLoginBase,
 	pickChildLoginId
 } from '#lib/utils/child-account.ts';
+import { consentTokenHash, newConsentLink } from '#lib/server/parental-consent-requests.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
@@ -196,16 +197,23 @@ export async function createParentRequest(
 	studentId: string,
 	parentEmail: string
 ): Promise<{ token: string; expiresAt: Date } | null> {
+	// Le code du lien n'est pas gardé : la base n'en a que l'empreinte (T52).
+	const link = newConsentLink();
 	const { data, error } = await service
 		.from('parental_consents')
-		.insert({ student_id: studentId, parent_email: parentEmail, status: 'pending' })
-		.select('consent_token, expires_at')
+		.insert({
+			student_id: studentId,
+			parent_email: parentEmail,
+			status: 'pending',
+			consent_token_hash: link.hash
+		})
+		.select('expires_at')
 		.single();
 	if (error || !data) {
 		logger.error('Demande au parent non créée :', error?.message);
 		return null;
 	}
-	return { token: data.consent_token, expiresAt: new Date(data.expires_at) };
+	return { token: link.token, expiresAt: new Date(data.expires_at) };
 }
 
 /** Note l'envoi du courriel au parent sur sa demande. */
@@ -213,7 +221,7 @@ export async function markParentEmailSent(service: ServiceClient, token: string)
 	const { data, error } = await service
 		.from('parental_consents')
 		.update({ email_count: 1, last_email_sent_at: new Date().toISOString() })
-		.eq('consent_token', token)
+		.eq('consent_token_hash', consentTokenHash(token))
 		.select('id');
 	if (error || !data?.length) logger.error('Envoi au parent non noté :', error?.message);
 }

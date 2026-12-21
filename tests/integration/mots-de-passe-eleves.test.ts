@@ -30,6 +30,7 @@ import {
 	setProvisionalPassword
 } from '#lib/server/child-password.ts';
 import { childAccountEmail } from '#lib/utils/child-account.ts';
+import { consentTokenHash } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // HELPERS
@@ -78,11 +79,13 @@ async function enfant(code: string) {
 }
 
 async function confirmer(token: string) {
-	const { error } = await service
+	const { data, error } = await service
 		.from('parental_consents')
 		.update({ status: 'granted', consent_given_at: new Date().toISOString() })
-		.eq('consent_token', token);
+		.eq('consent_token_hash', consentTokenHash(token))
+		.select('id');
 	if (error) throw new Error(`confirmation : ${error.message}`);
+	if (data?.length !== 1) throw new Error('confirmation : aucune demande trouvée');
 }
 
 async function sessions(userId: string): Promise<number> {

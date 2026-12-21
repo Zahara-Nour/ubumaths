@@ -9605,6 +9605,7 @@ export type Database = {
 					consent_given_at: string | null;
 					consent_ip: unknown;
 					consent_token: string;
+					consent_token_hash: string;
 					consent_user_agent: string | null;
 					created_at: string;
 					email_count: number;
@@ -9622,6 +9623,7 @@ export type Database = {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
 					consent_token?: string;
+					consent_token_hash: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
 					email_count?: number;
@@ -9638,6 +9640,7 @@ export type Database = {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
 					consent_token?: string;
+					consent_token_hash?: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
 					email_count?: number;

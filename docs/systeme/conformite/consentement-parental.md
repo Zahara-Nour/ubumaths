@@ -47,8 +47,17 @@ verifie: 2026-12-08
 > (`src/lib/server/parental-consent-requests.ts`) la ferme (`expired` **et** `expires_at` =
 > maintenant : `grant_parental_consent` ne regarde que l'échéance) et une nouvelle demande, à
 > jeton neuf, est créée — par `updateParentEmail` comme par le renvoi `/api/consent/send-email`
-> (`consentRequestPlan` : même adresse → même lien, autre adresse → `replace`). Preuve :
+> (`consentRequestPlan` : même adresse → même demande, autre adresse → `replace`). Preuve :
 > `tests/integration/consentement-changement-adresse.test.ts`.
+>
+> **Le lien n'est gardé qu'en empreinte** (T52, 2026-12-21) : le serveur fabrique le code du lien
+> (`newConsentLink`) et la base n'en garde que l'empreinte SHA-256 (`consent_token_hash`), comme
+> le carnet et les invitations ; `get_consent_info` et `grant_parental_consent` cherchent la
+> demande par l'empreinte du code reçu. Chaque envoi, renvoi compris, fabrique donc un lien neuf :
+> le lien du courriel précédent cesse de marcher, sauf si l'envoi échoue (l'ancienne empreinte est
+> remise). Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
+> encore. L'ancienne colonne en clair `consent_token` n'est plus lue ; elle sera retirée après la
+> mise en prod. Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -247,7 +256,8 @@ parental_consents (new)
 ├── parent_email: TEXT (required, validated)
 ├── parent_name: TEXT (optional)
 ├── status: consent_status (pending/granted/expired)
-├── consent_token: UUID (for verification link)
+├── consent_token_hash: TEXT (empreinte SHA-256 du code du lien ; le code n'est pas gardé, T52)
+├── consent_token: UUID (ancien code en clair, plus lu ; retiré après la mise en prod)
 ├── expires_at: TIMESTAMPTZ (default NOW + 7 days)
 ├── consent_given_at: TIMESTAMPTZ
 ├── consent_ip: INET
@@ -396,6 +406,8 @@ _Vérifié le 2026-12-08._
      l'IP et le navigateur de la requête
    - `get_consent_info(token)` - returns student info for consent page (prénom, nom, niveau,
      professeur, école) ; exécutable par `anon`
+   - les deux cherchent la demande par l'empreinte du code reçu (`consent_token_hash`, migration
+     `20261221163158_consentement_jeton_empreinte`)
 
 3. `src/routes/(public)/consent/[token]/+page.server.ts`
 

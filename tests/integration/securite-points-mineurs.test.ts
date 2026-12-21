@@ -25,6 +25,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -189,6 +190,7 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			const { error } = await enseignant.from('parental_consents').insert({
 				student_id: eleveId,
 				parent_email: 'autre.zz-secu@example.com',
+				consent_token_hash: newConsentLink().hash,
 				status: 'granted',
 				consent_given_at: new Date().toISOString()
 			});
@@ -198,7 +200,12 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 		it("le professeur crée toujours une demande en attente et change l'e-mail du parent", async () => {
 			const { data: cree, error: errCree } = await enseignant
 				.from('parental_consents')
-				.insert({ student_id: eleveId, parent_email: 'p2.zz-secu@example.com', status: 'pending' })
+				.insert({
+					student_id: eleveId,
+					parent_email: 'p2.zz-secu@example.com',
+					status: 'pending',
+					consent_token_hash: newConsentLink().hash
+				})
 				.select('id');
 			expect(errCree).toBeNull();
 			expect(cree).toHaveLength(1);
