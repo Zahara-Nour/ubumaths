@@ -5,13 +5,19 @@ barre horizontale (D28), lue « 3/4 » par le lecteur d'écran ; une figure dess
 avec sa lettre (D34), lue « Figure K » ; une courbe tracée dans son quadrillage (D46), avec sa
 lettre, lue « Courbe K ».
 -->
+<script lang="ts" module>
+	import { curveGridLines } from '#lib/games/polonais-masque/index.ts';
+
+	/** Le quadrillage, le même pour toutes les courbes : calculé une fois. */
+	const GRID_LINES = curveGridLines();
+</script>
+
 <script lang="ts">
 	import {
 		cardLabel,
 		cardLetter,
 		CURVE_DRAWING_SIZE,
 		curveDrawing,
-		curveGridLines,
 		curveOf,
 		DRAWING_SIZE,
 		figureDrawing,
@@ -35,7 +41,6 @@ lettre, lue « Courbe K ».
 	const fraction = $derived(pack === 'fractions' ? fractionOf(card) : null);
 	const drawing = $derived(pack === 'figures' ? figureDrawing(figureOf(card).points) : null);
 	const curve = $derived(pack === 'courbes' ? curveDrawing(curveOf(card)) : null);
-	const lines = curveGridLines();
 	const letter = $derived(grid.includes(card) ? cardLetter(pack, grid, card) : null);
 	const spoken = $derived(pack === 'courbes' ? 'Courbe' : 'Figure');
 </script>
@@ -65,10 +70,10 @@ lettre, lue « Courbe K ».
 			stroke="currentColor"
 			aria-hidden="true"
 		>
-			{#each lines.grid as line, i (i)}
+			{#each GRID_LINES.grid as line, i (i)}
 				<line {...line} stroke-width="0.6" stroke-opacity="0.2" />
 			{/each}
-			{#each lines.axes as line, i (i)}
+			{#each GRID_LINES.axes as line, i (i)}
 				<line {...line} stroke-width="1" stroke-opacity="0.6" />
 			{/each}
 			{#each curve as piece, i (i)}

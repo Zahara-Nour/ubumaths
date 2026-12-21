@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-21, lot 7b en cours (branche `feat/qui-est-ce-courbes-solo`)._
 
 - **État** : **Cache-cache** ; trois packs en solo et en duel. Lot 6 (D40 à D44) : les victoires rapportent la gidouille du jour (type `cache_cache`), mergé (#4355) ; migration `20261220112436_cache_cache_gidouilles.sql` **en prod** (vérifiée : contrainte `daily_game_rewards_game_type_check` accepte `cache_cache`). Le code attend le prochain `deploy:prod`. Lot 7a (courbes, D45 à D49) : logique mergée (#4372), 46 courbes, 30 profils. Lot 7b (solo des courbes) : codé, vu à l'écran, PR à ouvrir.
-- **Prochaine action** : lot 7b, le solo des courbes : dessin (repère −4 à 4, quadrillage), fenêtre dite une fois à l'écran, `PACK_IDS`, `PACK_BONUS`, `PACK_WORDS` (« courbe », féminin), lettre par carte ; puis 7c (duel, migration additive de `polonais_duels_pack_check`).
+- **Prochaine action** : merger la PR du lot 7b (CI) ; puis 7c, le duel des courbes : migration additive de `polonais_duels_pack_check` (question d'accès déjà tranchée au découpage : rien de neuf à lire), `DB_PACKS`, `DUEL_PACK_IDS`.
 - **En attente de David** : `deploy:prod` pour livrer le lot 6 ; correction d'une réponse fausse qui nomme sa propre figure (D34, assumé) ; « Partager » sur vrai téléphone. Écart : V332.
 - **Pièges** :
   - noms internes inchangés : code `polonais-masque`, table `polonais_duels`, API `/api/games/polonais-masque`, canal `polonais:<id>` ; pages sous `/games/cache-cache` (`paths.ts`), anciennes adresses en 301 ;
@@ -542,4 +542,5 @@ Proposition : les mots « paire » / « impaire » (1re ; la question 10 le dit 
 - **Fenêtre dite une fois** : `PACKS.courbes.note`, « Chaque courbe est tracée pour x de −4 à 4, dans un quadrillage d'unité 1. », sous le panneau du tour.
 - **Page** : titre et description « … et les courbes », « du CM2 à la 2de ».
 - **Tests** : tracé (chaque point sur la courbe, morceaux de l'inverse, début de la racine, quadrillage), packs (lettre, mots, grilles, deux ordinateurs finissent 30 parties de courbes aux deux niveaux), gidouilles ; composant : 24 « Courbe A » à « Courbe X » tracées, phrase de la fenêtre une fois, pas de défi ; fin de partie nommée avec la formule.
+- **Revue** (`code-reviewer`, Sonnet) : rien de bloquant ; repris un commentaire périmé et le quadrillage calculé une fois (`<script module>`).
 - **Vu à l'écran** (Chromium, `localhost:5176`, script Playwright : choix des courbes, Galopin, une carte à la trappe) : ordi et iPhone 390 px, courbes lisibles, console sans erreur.
