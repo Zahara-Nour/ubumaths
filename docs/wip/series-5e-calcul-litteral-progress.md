@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition proposés._
+_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page à cocher · **Prochaine action** : lire la
-  réponse de David, puis phase 0 du lot · **En attente de David** : validation du découpage et de la composition
-  (4 questions ci-dessous) · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
+- **État** : composition validée ; phase 0 du lot (33 neufs, 17 publiés à compléter) proposée · **Prochaine action** :
+  après le « oui », worktree `series-5e-calcul-litteral`, générateurs du lot · **En attente de David** : validation de
+  la phase 0 · **Pièges** : 17 publiés de 5e sans erreur prévue ; 3 publiés de 5e sans point ·
   **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -70,7 +70,125 @@ Données : [`questions/series-5e-calcul-litteral-composition.py`](questions/seri
 4. Poser le point 5-039 (réduire) sur les 3 publiés sans point (`08a3f943`, `7410800b`, `8af22815`) dans la
    migration de rangement du lot ? Recommandation : oui.
 
+### Réponse de David (2026-12-21)
+
+« je valide », en réponse au message qui donnait une recommandation pour chacune des quatre questions (lu comme aux
+chapitres précédents) : composition validée ; **2. oui** (`niveauxPreparation: ["6", "CM2"]`, `niveauxAcceptes: ["4"]`
+pour `43c4f21f` et `050c8807` v2) ; **3. oui** (erreurs prévues des 17 publiés de 5e dans ce lot) ; **4. oui** (point
+5-039 sur `08a3f943`, `7410800b`, `8af22815`, dans la migration de rangement).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-21)
+
+33 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangés sur le nœud de leur point (lu en
+prod, tous sur leur nœud : « Calcul littéral » `ce9818ba` pour 5-034, 5-037, 5-040, 5-041, 5-042 ; « substitution »
+`2c5a0016` pour 5-035, 5-036 ; « réduction » `59d5a739` pour 5-039 ; « développement » `f5dfa3d0` pour 5-107 ;
+« factorisation » `2c0359a2` pour 5-038). **Titres grepés en prod le 2026-12-21 : aucun pris** (ceux des brouillons de
+4e, « Cours : vrai ou faux sur le développement », « Problème : calculer vite en développant »…, évités). Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 8 cartes (`courseCard`, chacune un modèle à part, non évaluable) et 8 vrai/faux,
+`intent: "course"` ; **Méthodes** = choix **simple**, sans calcul, `intent: "method"` ; **D1** = étapes à ranger,
+`intent: "proof"` ; **AL1** = choix sur un bloc `scratch` (ou `tableur`), `intent: "algorithm"` ; Applications et
+Problèmes à saisie. Chaque variation a un coup de pouce et une correction en étapes (sans « 1. » en tête). Énoncés
+selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrases à trou ; consigne commune (`Calcule.`,
+`Écris.`, `Développe.`) en `exerciseInstruction` seulement quand l'énoncé n'est que la formule ; `$$…$$` seulement
+seule ou en fin de phrase. Variables : jamais `e` ni `i`. Erreurs prévues : trois par case à écrire, vérifiées par
+script sur tous les tirages (aucune n'égale la bonne réponse ni une autre erreur de la case ; sinon garde `{{if}}` vers
+une autre vraie erreur) ; les choix, vrai/faux et étapes à ranger n'en reçoivent pas, le piège de chaque option va dans
+la correction.
+
+| Id  | Titre                                                               | Point | Variations (détail : composition)                               |
+| --- | ------------------------------------------------------------------- | ----- | --------------------------------------------------------------- |
+| C1  | Carte : écrire une formule avec une lettre                          | 5-034 | carte                                                           |
+| C2  | Cours : vrai ou faux sur l'écriture d'une formule                   | 5-034 | 4 : 3n = 3 + n ; n × n = 2n ; n + n + n = 3n ; 5 × n s'écrit 5n |
+| A1  | Écrire une formule en deux temps                                    | 5-034 | 3 : 3(n + 1) ; 2n + 5 ; (n + 1)²                                |
+| P1  | Problème : écrire une formule en situation                          | 5-034 | 3 : prix a n + b ; âge n + k ; périmètre 4x + 2a                |
+| P2  | Problème : la formule d'un motif                                    | 5-034 | 2 : allumettes 3n + 1 ; croix de jetons 4n + 1 (figure)         |
+| C3  | Carte : calculer une expression pour une valeur                     | 5-035 | carte                                                           |
+| C4  | Cours : vrai ou faux sur le calcul d'une expression pour une valeur | 5-035 | 4 : 3x = 34 ; x² = 10 ; 2x + 1 = 11 ; 4x² = 144 (nombres tirés) |
+| M1  | Méthode : calculer une expression pour une valeur                   | 5-035 | 3 : 5 × 3 ; 3² d'abord ; 3 × x d'abord                          |
+| P3  | Problème : utiliser une formule                                     | 5-035 | 3 : taxi 2x + 4 ; aire c² ; allumettes 3n + 1                   |
+| C5  | Carte : tester une égalité                                          | 5-036 | carte                                                           |
+| C6  | Cours : vrai ou faux sur le test d'une égalité                      | 5-036 | 3                                                               |
+| M2  | Méthode : tester une égalité                                        | 5-036 | 2                                                               |
+| C7  | Carte : somme ou produit                                            | 5-037 | carte                                                           |
+| C8  | Cours : vrai ou faux sur somme ou produit                           | 5-037 | 3                                                               |
+| M3  | Méthode : somme ou produit ?                                        | 5-037 | 2                                                               |
+| C9  | Carte : réduire une expression                                      | 5-039 | carte                                                           |
+| C10 | Cours : vrai ou faux sur la réduction                               | 5-039 | 4                                                               |
+| M4  | Méthode : réduire une somme                                         | 5-039 | 2                                                               |
+| P4  | Problème : réduire un périmètre                                     | 5-039 | 2 : triangle 4x + a ; rectangle 8x + 2b (figure)                |
+| C11 | Carte : développer avec k(a + b)                                    | 5-107 | carte                                                           |
+| C12 | Cours : vrai ou faux sur le développement avec k(a + b)             | 5-107 | 4                                                               |
+| M5  | Méthode : développer avec k(a + b)                                  | 5-107 | 2                                                               |
+| P5  | Problème : développer pour calculer vite                            | 5-107 | 2 : 7 × 102 ; aire k(x + b) développée                          |
+| C13 | Carte : factoriser avec k(a + b)                                    | 5-038 | carte                                                           |
+| C14 | Cours : vrai ou faux sur la factorisation avec k(a + b)             | 5-038 | 3                                                               |
+| M6  | Méthode : factoriser avec k(a + b)                                  | 5-038 | 2                                                               |
+| P6  | Problème : factoriser pour calculer vite                            | 5-038 | 2 : 37 × 8 + 37 × 2 ; prix k a + k b                            |
+| C15 | Carte : prouver ou réfuter                                          | 5-040 | carte                                                           |
+| C16 | Cours : vrai ou faux sur exemple, contre-exemple et preuve          | 5-041 | 4                                                               |
+| M7  | Méthode : prouver ou réfuter                                        | 5-040 | 3                                                               |
+| D1  | Prouver avec des lettres : étapes à ranger                          | 5-040 | 2 : programme qui double ; trois consécutifs, multiple de 3     |
+| AL1 | Conjecturer avec un programme                                       | 5-042 | 2 : « toujours le double » ; « toujours le nombre plus 5 »      |
+| P7  | Problème : deux programmes de calcul                                | 5-040 | 2 : k(x + a) − k a = k x ; 3(x + a) = 3x + 3a                   |
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case                | Erreurs prévues                                                |
+| ------ | ------------------- | -------------------------------------------------------------- |
+| A1     | 3(n + 1)            | 3n + 1 (parenthèses oubliées) ; 3 + n + 1 ; n + 3              |
+| A1     | 2n + 5              | 2(n + 5) ; 2 + n + 5 ; 7n                                      |
+| A1     | (n + 1)²            | n² + 1 ; n + 1² (= n + 1) ; 2(n + 1)                           |
+| P1     | a n + b             | (a + b) n ; a + n + b ; a n                                    |
+| P1     | n + k               | k n ; n − k ; k                                                |
+| P1     | 4x + 2a             | 2x + a (demi-périmètre) ; 4x + a ; x(x + a)                    |
+| P2     | 3n + 1              | 4n (côtés de chaque carré) ; 3n ; n + 3                        |
+| P2     | 4n + 1              | 5n ; 4n ; n + 4                                                |
+| P3     | taxi 2x + 4         | (2 + 4) × x ; 2 + x + 4 ; 2 × (x + 4)                          |
+| P3     | aire c²             | 2 × c ; 4 × c ; c + 2                                          |
+| P3     | allumettes 3n + 1   | 3 × (n + 1) ; 4 × n ; 3 × n                                    |
+| P4     | 4x + a              | 3x + a (un x oublié) ; 4x ; 4x + 2a                            |
+| P4     | 8x + 2b             | 4x + b (demi-périmètre) ; 8x + b ; 3x(x + b)                   |
+| P5     | 7 × 102             | 7 × 100 + 2 = 702 ; 7 × 12 = 84 ; 7 × 100 = 700                |
+| P5     | k(x + b) développée | k x + b ; k + x + b ; x + k b                                  |
+| P6     | 37 × 8 + 37 × 2     | 37 × 8 + 2 ; 37 + 10 ; 37 × 16                                 |
+| P6     | prix k a + k b      | k × a + b ; a + b ; k + a + b                                  |
+| P7     | k(x + a) − k a      | k x + k a (soustraction oubliée) ; x + a k − k a = x ; k x − a |
+| P7     | 3(x + a) développé  | 3x + a ; x + 3a ; 3 + x + a                                    |
+
+**Erreurs prévues des 17 publiés de 5e** (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par
+David ; un générateur par partie, confié à des agents `pedagogy-expert`, puis contrôle par script : seuls
+`expectedErrors` et les specs ajoutées changent) :
+
+| Modèle                            | Var.   | Erreurs prévues                                                                                                                                                              |
+| --------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `9815bed5` formules en mots       | v0–v5  | double : n², n + 2, 2 + n · triple : n³, n + 3, 3 + n · moitié : 2n, n − 2, 2/n · carré : 2n, n + 2, n³ · successeur : n − 1, 2n, n + 2 · prédécesseur : n + 1, 1 − n, n − 2 |
+| `61ffb696` périmètre et aire      | v0–v4  | 4c : c + 4, c⁴, 2c · c² : 4c, 2c, c + 2 · L × l : 2(L + l), L + l, 2L + 2l refusée (dite égale) → L + l + 2 · 2(L + l) : L × l, L + l, 2L + l · 3a : a + 3, a³, 4a           |
+| `d0e52256` k x, k + x             | v0–v3  | produit : nombres accolés (k et v écrits côte à côte), k + v, k · somme : k × v, nombres accolés, k                                                                          |
+| `6f196b0c` a x + b, deux lettres  | v0–v2  | r q accolés + s, r × (q + s), r + q + s · deux lettres : nombres accolés, s + u + r + q, (s u + r) q                                                                         |
+| `027d1e21` avec un carré, un cube | v0–v3  | a x² : (a x)², 2 a x, a + x² · − b : idem − b · (a x)² − b : a x² − b, 2 a x − b, a² x − b · x³ + b : 3x + b, x² + b, x³ − b                                                 |
+| `e1f18ff5` carré d'un décimal     | v0–v2  | 2x, virgule mal placée (X²/10), X² (virgule oubliée) ; avec a et + b, les mêmes                                                                                              |
+| `9356e80e` q x ± r x              | v0, v1 | (q ± r) x², q r x (produit des nombres), q ± r (lettre oubliée)                                                                                                              |
+| `378f7535` s + q x + r x          | v0–v5  | (s + q + r) x (tout additionné), (q ± r) x² + s, (q ± r) x (nombre oublié)                                                                                                   |
+| `8af22815` deux lettres           | v0–v2  | tout sur une lettre, (q + r + t + u) p ; lettres au carré, (q + r) p² + (t + u) s² ; un groupe oublié                                                                        |
+| `ac5d0413` relatifs               | v0     | (q + r) p², signe de r changé, q + r (lettre oubliée)                                                                                                                        |
+| `08a3f943` réduire un produit     | v0–v5  | nombres additionnés (3 × z × 3 → 6z), z × z → 2z (v3–v5), lettre oubliée                                                                                                     |
+| `7410800b` x × x, x × x × x       | v0, v1 | carré : 2x, x, x + 2 · cube : 3x, x², x + 3                                                                                                                                  |
+| `d4679e2d` k(a + b)               | v0–v7  | second terme non multiplié, signe du second produit changé (v4–v7 : + au lieu de −), tout multiplié (p q r au lieu de p q + p r)                                             |
+| `2f556139` facteur décimal        | v0–v3  | second terme non multiplié, virgule du second produit mal placée, signe changé (v1, v3) ou x non multiplié                                                                   |
+| `e66089e0` facteur commun         | v0–v5  | l'autre facteur (b ou c), le terme entier (a × b), la somme des facteurs non communs                                                                                         |
+| `9231b54b` factoriser             | v0–v5  | facteur gardé dans la parenthèse (a(a b + a c)), un terme non divisé, signe changé (v2, v3, v5) ou la mauvaise lettre en facteur                                             |
+| `1e68327e` (a ± b) x              | v0–v5  | case 3 seule : a × b, a ∓ b, virgule mal placée (v1–v5 décimaux) ; cases 1 et 2 (recopier un nombre) : aucune erreur d'élève prévisible, avertissement gardé                 |
+
+Les modèles empruntés à la 4e (`43c4f21f`, `050c8807`) ont déjà leurs erreurs prévues sur les cases à écrire.
+
+### Question posée à David
+
+Phase 0 du lot : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé (14 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 11 en cours.
+- 2026-12-21 : composition validée (« je valide », recommandations comprises). Phase 0 du lot proposée.
