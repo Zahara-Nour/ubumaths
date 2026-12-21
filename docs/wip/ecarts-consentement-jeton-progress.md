@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : PR 1 (#4411) mergée le 2026-12-21 (empreinte du lien, garde Q76 étendue). Migration `20261221163158` en prod (poussée avec les autres par la session annales-bac, sur décision de David « tout d'un coup » ; vérifiée par `supabase migration list`).
-- **Prochaine action** : PR 2 (destructive), **seulement après le `deploy:prod`** qui livre la PR 1 et le go de David : retirer `consent_token` ; recréer `guard_parental_consent_proof` sans `consent_token` (sinon tout UPDATE/INSERT du prof plante) ; retirer le trigger `parental_consents_fill_token_hash` ; T53 (demande créée par le serveur seul, garde qui refuse l'empreinte à l'insertion aux rôles de l'API) ; seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) ; tests qui créent par l'aide `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs`).
-- **En attente de David** : `deploy:prod` de la PR 1, puis son go pour la PR 2 (perte : les codes en clair des demandes créées avant le 2026-12-21, déjà doublés par leur empreinte).
+- **Prochaine action** : PR 2 (destructive), **seulement après le go de David** (la PR 1 est en prod depuis v0.166.0, `deploy:prod` du 2026-12-21) : retirer `consent_token` ; recréer `guard_parental_consent_proof` sans `consent_token` (sinon tout UPDATE/INSERT du prof plante) ; retirer le trigger `parental_consents_fill_token_hash` ; T53 (demande créée par le serveur seul, garde qui refuse l'empreinte à l'insertion aux rôles de l'API) ; seed riche (`scripts/db-seed-riche/echanges.ts`, `unique: ['consent_token']`) ; tests qui créent par l'aide `insert` (`securite-points-mineurs`, `anon-preparation`) ou lisent `consent_token` (`securite-points-mineurs`).
+- **En attente de David** : son go pour la PR 2 (perte : les codes en clair des demandes créées avant le 2026-12-21, déjà doublés par leur empreinte).
 - **Pièges** : T52 reste ouvert jusqu'à la PR 2 ; `db:migrate` pousse TOUTES les migrations en attente.
 - **Worktree** : retiré ; nouveau worktree `../ubumaths-wt-ecarts-consentement-jeton`, branche `fix/ecarts-consentement-jeton-2`.
 

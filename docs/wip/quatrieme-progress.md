@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : chapitre 10 (équations) fait, 19 séries._
+_Mis à jour le 2026-12-21 : chapitre 11 (droite des milieux et cercle) fait, 14 séries._
 
 - **État** : 15 modèles `4` en prod (`draft`, aucune classe liée), 82 points reliés ; chapitres 1 (relatifs, 20
-  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) 8 (développer et factoriser, 16 séries) 9 (statistiques, 18 séries) et 10 (équations, 19 séries) faits · **Prochaine
-  action** : chapitre 11 (`/series-chapitre 4`) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
+  séries), 2 (fractions, 15 séries), 3 (translation, 13 séries), 4 (inverse, 14 séries) 5 (puissances, 12 séries), 6 (programmes de calcul, 16 séries) 7 (Pythagore, 16 séries) 8 (développer et factoriser, 16 séries) 9 (statistiques, 18 séries) 10 (équations, 19 séries) et 11 (droite des milieux et cercle, 14 séries) faits · **Prochaine
+  action** : chapitre 12 (`/series-chapitre 4`) · **En attente de David** : rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe
   (David les publiera et les liera en préparant ses classes) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -162,23 +162,23 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 
 ## Chapitres de l'année
 
-| #   | Chapitre                      | Séries   | Chantier                    |
-| --- | ----------------------------- | -------- | --------------------------- |
-| 1   | Relatifs                      | ✅ 20    | `series-4e-relatifs`        |
-| 2   | Multiplier des fractions      | ✅ 15    | `series-4e-fractions`       |
-| 3   | Translation                   | ✅ 13    | `series-4e-translation`     |
-| 4   | Inverse et division           | ✅ 14    | `series-4e-inverse`         |
-| 5   | Puissances                    | ✅ 12    | `series-4e-puissances`      |
-| 6   | Programmes de calcul          | ✅ 16    | `series-4e-programmes`      |
-| 7   | Pythagore et racine carrée    | ✅ 16    | `series-4e-pythagore`       |
-| 8   | Développer et factoriser      | ✅ 16    | `series-4e-calcul-litteral` |
-| 9   | Statistiques                  | ✅ 18    | `series-4e-statistiques`    |
-| 10  | Équations                     | ✅ 19    | `series-4e-equations`       |
-| 11  | Droite des milieux et cercle  | en cours | `series-4e-milieux`         |
-| 12  | Ratios et grandeurs quotients | à faire  | `series-4e-ratios`          |
-| 13  | Pourcentages                  | à faire  | `series-4e-pourcentages`    |
-| 14  | Probabilités                  | à faire  | `series-4e-probabilites`    |
-| 15  | Pyramides et cônes            | à faire  | `series-4e-espace`          |
+| #   | Chapitre                      | Séries  | Chantier                    |
+| --- | ----------------------------- | ------- | --------------------------- |
+| 1   | Relatifs                      | ✅ 20   | `series-4e-relatifs`        |
+| 2   | Multiplier des fractions      | ✅ 15   | `series-4e-fractions`       |
+| 3   | Translation                   | ✅ 13   | `series-4e-translation`     |
+| 4   | Inverse et division           | ✅ 14   | `series-4e-inverse`         |
+| 5   | Puissances                    | ✅ 12   | `series-4e-puissances`      |
+| 6   | Programmes de calcul          | ✅ 16   | `series-4e-programmes`      |
+| 7   | Pythagore et racine carrée    | ✅ 16   | `series-4e-pythagore`       |
+| 8   | Développer et factoriser      | ✅ 16   | `series-4e-calcul-litteral` |
+| 9   | Statistiques                  | ✅ 18   | `series-4e-statistiques`    |
+| 10  | Équations                     | ✅ 19   | `series-4e-equations`       |
+| 11  | Droite des milieux et cercle  | ✅ 14   | `series-4e-milieux`         |
+| 12  | Ratios et grandeurs quotients | à faire | `series-4e-ratios`          |
+| 13  | Pourcentages                  | à faire | `series-4e-pourcentages`    |
+| 14  | Probabilités                  | à faire | `series-4e-probabilites`    |
+| 15  | Pyramides et cônes            | à faire | `series-4e-espace`          |
 
 ## Préparations à revoir
 
@@ -194,6 +194,7 @@ Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 point
 | 8 · Développer et factoriser (`4-calcul-litteral.json`) | 5e : « Réduire, développer et factoriser en 5e » (7 questions de 5e, sans Cours)                                                           | ✅ fait (2026-12-21, `series-5e-calcul-litteral`) : cartes `1155fc26`, `51323225`, `85433dfd`, `f20431d6` (somme ou produit, réduire, développer, factoriser) en tête |
 | 9 · Statistiques (`4-statistiques.json`)                | 5e : « Moyenne et fréquences en 5e » : cartes de 5e 2c4bb8ea (moyenne) et 4a53c856 (effectif et fréquence) en tête, puis 6 questions de 5e | rien : Cours de 5e ajouté le 2026-12-21 (chapitre 12 de 5e)                                                                                                           |
 | 10 · Équations (`4-equations.json`)                     | 5e : « Équations et égalités à trou de 5e » (5 questions de 5e, sans Cours)                                                                | aucun Cours de 5e d'équations : en ajouter un en tête quand il existera                                                                                               |
+| 11 · Droite des milieux et cercle (`4-milieux.json`)    | 6e et 5e : « Milieu, cercle circonscrit et rectangle » (3 cartes de Cours de 6e et 5e en tête, 5 questions de 6e et 5e)                    | rien ne manque pour le chapitre                                                                                                                                       |
 
 ## Remarques pour les chapitres suivants
 
