@@ -1,0 +1,675 @@
+{
+	"id": "08a3f943-6c02-448b-b157-32b19c568e76",
+	"title": "Réduire un produit",
+	"description": "Coefficients positifs",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c|x|y|z"
+			},
+			{
+				"name": "q",
+				"expression": "2..9"
+			},
+			{
+				"name": "r",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres additionnés",
+							"answer": "{{if:q*r!=q+r|{{eval:(q+r)*p}}|{{eval:q*r}}}}",
+							"message": "{{if:q*r!=q+r|Tu as additionné les nombres : dans un produit, on les multiplie.|Tu as oublié la lettre : elle reste dans le produit.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{eval:q*r}}",
+							"message": "Tu as oublié la lettre : elle reste dans le produit."
+						},
+						{
+							"label": "Lettre ajoutée",
+							"answer": "{{eval:q*r}}+{{p}}",
+							"message": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "p*q*r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{q}} \\times {{r}}               &= {{p}} \\times {{eval:q*r}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres additionnés",
+							"answer": "{{if:q*r!=q+r|{{eval:(q+r)*p}}|{{eval:q*r}}}}",
+							"message": "{{if:q*r!=q+r|Tu as additionné les nombres : dans un produit, on les multiplie.|Tu as oublié la lettre : elle reste dans le produit.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{eval:q*r}}",
+							"message": "Tu as oublié la lettre : elle reste dans le produit."
+						},
+						{
+							"label": "Lettre ajoutée",
+							"answer": "{{eval:q*r}}+{{p}}",
+							"message": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "q*p*r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}} \\times {{p}} \\times {{r}}               &= {{q}} \\times {{r}} \\times {{p}} \\\\               &= {{eval:r*q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres additionnés",
+							"answer": "{{if:q*r!=q+r|{{eval:(q+r)*p}}|{{eval:q*r}}}}",
+							"message": "{{if:q*r!=q+r|Tu as additionné les nombres : dans un produit, on les multiplie.|Tu as oublié la lettre : elle reste dans le produit.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{eval:q*r}}",
+							"message": "Tu as oublié la lettre : elle reste dans le produit."
+						},
+						{
+							"label": "Lettre ajoutée",
+							"answer": "{{eval:q*r}}+{{p}}",
+							"message": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "r*q*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{r}} \\times {{q}} \\times {{p}}               &= {{eval:r*q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}",
+					"expectedErrors": [
+						{
+							"label": "Lettre fois lettre pris pour le double",
+							"answer": "{{eval:(2*q)*p}}",
+							"message": "Une lettre multipliée par elle-même donne son carré, pas son double."
+						},
+						{
+							"label": "Lettre fois lettre pris pour la lettre",
+							"answer": "{{q}}{{p}}",
+							"message": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+						},
+						{
+							"label": "Nombre additionné",
+							"answer": "{{q}}+{{p}}^2",
+							"message": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "p*q*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{q}} \\times {{p}}               &= {{q}} \\times {{p}} \\times {{p}} \\\\               &= {{q}} \\times {{p}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression5}}}}",
+					"expectedErrors": [
+						{
+							"label": "Lettre fois lettre pris pour le double",
+							"answer": "{{eval:(2*q)*p}}",
+							"message": "Une lettre multipliée par elle-même donne son carré, pas son double."
+						},
+						{
+							"label": "Lettre fois lettre pris pour la lettre",
+							"answer": "{{q}}{{p}}",
+							"message": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+						},
+						{
+							"label": "Nombre additionné",
+							"answer": "{{q}}+{{p}}^2",
+							"message": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "p*p*q"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{p}} \\times {{q}}               &= {{p}}^2 \\times {{q}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression6}}}}",
+					"expectedErrors": [
+						{
+							"label": "Lettre fois lettre pris pour le double",
+							"answer": "{{eval:(2*q)*p}}",
+							"message": "Une lettre multipliée par elle-même donne son carré, pas son double."
+						},
+						{
+							"label": "Lettre fois lettre pris pour la lettre",
+							"answer": "{{q}}{{p}}",
+							"message": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+						},
+						{
+							"label": "Nombre additionné",
+							"answer": "{{q}}+{{p}}^2",
+							"message": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "q*p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}} \\times {{p}} \\times {{p}}               &= {{q}} \\times {{p}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z*3*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*3*3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "z9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3*z*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*z*3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3*3*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*3*z",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["z*3*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*3*z",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["z*z*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*z*3",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["3*z*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*z*z",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue : v0, nombres additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["11z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres : dans un produit, on les multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettre oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : elle reste dans le produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettre ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28+z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, nombres additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["11z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres : dans un produit, on les multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : elle reste dans le produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28+z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, nombres additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["11z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les nombres : dans un produit, on les multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, lettre oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : elle reste dans le produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, lettre ajoutée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28+z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la lettre : tout est multiplié, on écrit le nombre devant la lettre, sans signe +."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, lettre fois lettre pris pour le double",
+			"variationIndex": 3,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["8z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lettre multipliée par elle-même donne son carré, pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, lettre fois lettre pris pour la lettre",
+			"variationIndex": 3,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, nombre additionné",
+			"variationIndex": 3,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4+z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, lettre fois lettre pris pour le double",
+			"variationIndex": 4,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["8z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lettre multipliée par elle-même donne son carré, pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, lettre fois lettre pris pour la lettre",
+			"variationIndex": 4,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v4, nombre additionné",
+			"variationIndex": 4,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4+z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, lettre fois lettre pris pour le double",
+			"variationIndex": 5,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["8z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une lettre multipliée par elle-même donne son carré, pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, lettre fois lettre pris pour la lettre",
+			"variationIndex": 5,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la lettre une seule fois : une lettre multipliée par elle-même donne son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v5, nombre additionné",
+			"variationIndex": 5,
+			"variables": {
+				"p": "z|z",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["4+z^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre : dans un produit, il multiplie le carré de la lettre."
+			}
+		}
+	],
+	"rangement": {
+		"pointsAjoutes": ["5-039"]
+	}
+}

@@ -1,0 +1,321 @@
+{
+	"migration": "supabase/migrations/20261221081601_questions_5_series_calcul_litteral_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7be2717d-a527-4f92-98df-c867ccb4ad8d",
+			"title": "Carte : écrire une formule avec une lettre",
+			"fichier": "5e-series-calcul-litteral/01-C1-carte-ecrire-une-formule.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-034"]
+		},
+		{
+			"id": "059abd48-238a-48a8-8b09-c8b275965cf7",
+			"title": "Cours : vrai ou faux sur l’écriture d’une formule",
+			"fichier": "5e-series-calcul-litteral/02-C2-vrai-faux-ecrire-une-formule.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-034"]
+		},
+		{
+			"id": "17dee233-1f12-4286-9e53-108c2b0060f5",
+			"title": "Écrire une formule en deux temps",
+			"fichier": "5e-series-calcul-litteral/03-A1-ecrire-une-formule-en-deux-temps.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-034"]
+		},
+		{
+			"id": "8e4b34b5-3b15-43e5-ab04-f4c3848b804c",
+			"title": "Problème : écrire une formule en situation",
+			"fichier": "5e-series-calcul-litteral/04-P1-probleme-ecrire-une-formule.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-034"]
+		},
+		{
+			"id": "238180cb-e72a-4410-a58f-04cd3b11e3aa",
+			"title": "Problème : la formule d’un motif",
+			"fichier": "5e-series-calcul-litteral/05-P2-probleme-formule-d-un-motif.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-034"]
+		},
+		{
+			"id": "b97344e7-e0f6-4b8e-beb8-3d1d7d720619",
+			"title": "Carte : calculer une expression pour une valeur",
+			"fichier": "5e-series-calcul-litteral/06-C3-carte-calculer-pour-une-valeur.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-035"]
+		},
+		{
+			"id": "f6385975-b49f-47bc-b9c0-ecdc48d91083",
+			"title": "Cours : vrai ou faux sur le calcul d’une expression pour une valeur",
+			"fichier": "5e-series-calcul-litteral/07-C4-vrai-faux-calculer-pour-une-valeur.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-035"]
+		},
+		{
+			"id": "a81d4dcc-22ad-4596-a363-87a842bed597",
+			"title": "Méthode : calculer une expression pour une valeur",
+			"fichier": "5e-series-calcul-litteral/08-M1-methode-calculer-pour-une-valeur.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-035"]
+		},
+		{
+			"id": "3ddfd891-45bb-45b9-97cc-a9fa4541c4fe",
+			"title": "Problème : utiliser une formule",
+			"fichier": "5e-series-calcul-litteral/09-P3-probleme-utiliser-une-formule.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-035"]
+		},
+		{
+			"id": "2d777ac1-6a45-4939-ada1-d6d11075c913",
+			"title": "Carte : tester une égalité",
+			"fichier": "5e-series-calcul-litteral/10-C5-carte-tester-une-egalite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-036"]
+		},
+		{
+			"id": "53f9fe6b-09cf-4118-873b-814842cbbc8e",
+			"title": "Cours : vrai ou faux sur le test d’une égalité",
+			"fichier": "5e-series-calcul-litteral/11-C6-vrai-faux-tester-une-egalite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-036"]
+		},
+		{
+			"id": "462cc934-e753-410b-b209-6c987cf64313",
+			"title": "Méthode : tester une égalité",
+			"fichier": "5e-series-calcul-litteral/12-M2-methode-tester-une-egalite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "substitution",
+			"points": ["5-036"]
+		},
+		{
+			"id": "1155fc26-fb27-42c7-a0eb-4fb22f35200a",
+			"title": "Carte : somme ou produit",
+			"fichier": "5e-series-calcul-litteral/13-C7-cours-carte-somme-ou-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-037"]
+		},
+		{
+			"id": "bd329219-ab9c-48aa-a3a1-d436c4079f77",
+			"title": "Cours : vrai ou faux sur somme ou produit",
+			"fichier": "5e-series-calcul-litteral/14-C8-vrai-faux-somme-ou-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-037"]
+		},
+		{
+			"id": "39f4bee0-450f-4811-ac3c-e1ff04ec8053",
+			"title": "Méthode : somme ou produit ?",
+			"fichier": "5e-series-calcul-litteral/15-M3-methode-somme-ou-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-037"]
+		},
+		{
+			"id": "51323225-a919-4642-8ae3-bb3696c6e858",
+			"title": "Carte : réduire une expression",
+			"fichier": "5e-series-calcul-litteral/16-C9-cours-carte-reduire.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["5-039"]
+		},
+		{
+			"id": "d2f03af9-ca88-4330-9ae9-03979a49369c",
+			"title": "Cours : vrai ou faux sur la réduction",
+			"fichier": "5e-series-calcul-litteral/17-C10-vrai-faux-reduction.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["5-039"]
+		},
+		{
+			"id": "93afd84c-86c3-48c5-9ae9-2b46ad693a2e",
+			"title": "Méthode : réduire une somme",
+			"fichier": "5e-series-calcul-litteral/18-M4-methode-reduire-somme.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["5-039"]
+		},
+		{
+			"id": "ec6009df-83d4-4175-8911-82d065714be2",
+			"title": "Problème : réduire un périmètre",
+			"fichier": "5e-series-calcul-litteral/19-P4-probleme-reduire-perimetre.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "réduction",
+			"points": ["5-039"]
+		},
+		{
+			"id": "85433dfd-acf0-47ba-9f3d-fb43c245ffec",
+			"title": "Carte : développer avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/20-C11-cours-carte-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["5-107"]
+		},
+		{
+			"id": "89d159ce-a579-491c-8f4a-35e9f342c118",
+			"title": "Cours : vrai ou faux sur le développement avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/21-C12-vrai-faux-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["5-107"]
+		},
+		{
+			"id": "0cd3ebdd-d6f0-47cc-900b-4af76528aa4f",
+			"title": "Méthode : développer avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/22-M5-methode-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["5-107"]
+		},
+		{
+			"id": "cccc021f-6243-44e6-936b-4e76b8700969",
+			"title": "Problème : développer pour calculer vite",
+			"fichier": "5e-series-calcul-litteral/23-P5-probleme-developper-calculer-vite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["5-107"]
+		},
+		{
+			"id": "f20431d6-1734-424c-9305-925d9eaee058",
+			"title": "Carte : factoriser avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/24-C13-cours-carte-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["5-038"]
+		},
+		{
+			"id": "cd7e3ed5-924a-4896-85e1-9f8ee72aa13f",
+			"title": "Cours : vrai ou faux sur la factorisation avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/25-C14-vrai-faux-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["5-038"]
+		},
+		{
+			"id": "a536b97a-32ff-4c79-8f1f-2627c7bc7a08",
+			"title": "Méthode : factoriser avec k(a + b)",
+			"fichier": "5e-series-calcul-litteral/26-M6-methode-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["5-038"]
+		},
+		{
+			"id": "78f7b91a-5bfb-45da-80c3-a833ac9db892",
+			"title": "Problème : factoriser pour calculer vite",
+			"fichier": "5e-series-calcul-litteral/27-P6-probleme-factoriser-calculer-vite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["5-038"]
+		},
+		{
+			"id": "2bc7a005-9c67-41a3-b0ce-0d548e8ce450",
+			"title": "Carte : prouver ou réfuter",
+			"fichier": "5e-series-calcul-litteral/28-C15-carte-prouver-ou-refuter.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-040"]
+		},
+		{
+			"id": "10fea21c-7715-4f49-8308-4011f9783f42",
+			"title": "Cours : vrai ou faux sur exemple, contre-exemple et preuve",
+			"fichier": "5e-series-calcul-litteral/29-C16-vrai-faux-exemple-contre-exemple-preuve.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-041"]
+		},
+		{
+			"id": "58a36d18-0ae9-43bd-aa9c-7ef5e710616e",
+			"title": "Méthode : prouver ou réfuter",
+			"fichier": "5e-series-calcul-litteral/30-M7-methode-prouver-ou-refuter.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-040"]
+		},
+		{
+			"id": "4d219cf9-aa98-4fb3-b931-7913c3cd5e03",
+			"title": "Prouver avec des lettres : étapes à ranger",
+			"fichier": "5e-series-calcul-litteral/31-D1-prouver-avec-des-lettres-etapes.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-040"]
+		},
+		{
+			"id": "950ac63a-4bcb-4ef7-bde4-01f4857df806",
+			"title": "Conjecturer avec un programme",
+			"fichier": "5e-series-calcul-litteral/32-AL1-conjecturer-avec-un-programme.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-042"]
+		},
+		{
+			"id": "dd4e6385-1613-4065-9afb-cf5b8e83f17d",
+			"title": "Problème : deux programmes de calcul",
+			"fichier": "5e-series-calcul-litteral/33-P7-probleme-deux-programmes-de-calcul.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["5-040"]
+		}
+	],
+	"niveaux": [],
+	"tags": [
+		{
+			"id": "08a3f943-6c02-448b-b157-32b19c568e76",
+			"title": "Réduire un produit",
+			"fichier": "5e-series-calcul-litteral-points/08a3f943.json",
+			"noeud": "Algèbre > Calcul littéral > réduction",
+			"avant": [],
+			"ajoutes": ["5-039"]
+		},
+		{
+			"id": "8af22815-8c2a-4413-bad8-168028fcb30a",
+			"title": "Réduire une expression",
+			"fichier": "5e-series-calcul-litteral-points/8af22815.json",
+			"noeud": "Algèbre > Calcul littéral > réduction",
+			"avant": [],
+			"ajoutes": ["5-039"]
+		}
+	]
+}
