@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V351 · L236 · M81 · C71 · D62 · T53 · E121
+Derniers numéros : V351 · L236 · M81 · C71 · D62 · T55 · E121
 
 ## Écarts
 
@@ -782,3 +782,5 @@ Derniers numéros : V351 · L236 · M81 · C71 · D62 · T53 · E121
 - E121 · vérification à l'écran · calculatrice · Séance plein écran (/automaths/test, calque .series-fullscreen z-50) sur grand écran : le panneau large de la calculatrice d'une question (QuestionCalculatorPanel, fixed z-40, portalisé) passerait SOUS le calque, donc invisible, si la séance propose la calculatrice. Déduit des classes par la revue du lot palotins-2, pas vu à l'écran : ouvrir la calculatrice dans une séance plein écran sur ordinateur · preuve : à la main · à faire
 - T53 · RGPD · conformite · accord des parents (parental_consents) : le prof crée la demande avec son client et choisit l'empreinte du lien ; il peut donc connaître le lien et donner l'accord lui-même à la place du parent (avant T52 il lisait le code en clair : même effet). Correctif possible : création par le serveur seul (client service), garde qui refuse l'empreinte aux rôles de l'API à l'insertion. Relevé par l'audit du lot consentement-jeton, 2026-12-21 · preuve : à la main · à faire
 - L236 · bug latent · outillage · git ls-files sans maxBuffer dans check-doc-refs, check-doc-a-jour, docs-a-reverifier, migrer-diese : ENOBUFS dès que la liste dépasse 1 Mio (vu sur imports-lib-avec-extension.test.ts, corrigé là par la PR #4394) · preuve : à la main · à faire
+- T54 · RGPD · conformite · accord des parents (parental_consents) : la garde Q76 (guard_parental_consent_proof) ne protège pas parent_email ni status/expires_at en UPDATE ; par PostgREST direct, le prof (élève en classe) ou l'admin peut réécrire l'adresse d'une demande déjà accordée (là où part le lien « Mot de passe oublié » de l'enfant), contournant le 409 de l'interface, ou rouvrir une demande fermée (expired → pending, échéance repoussée). Correctif possible : garde qui refuse aux rôles de l'API le changement de parent_email quand old.status = 'granted' et tout retour de expired vers pending. Relevé par l'audit de la PR 2 du lot consentement-jeton, 2026-12-21 · preuve : à la main · à faire
+- T55 · RGPD · conformite · accord des parents : le prof n'a pas de droit UPDATE sur les demandes (parental_consents) des élèves hors classe (policy « Teachers can update consents for their students » liée à class_members) ; pour eux, closePendingConsentRequest et la mise à jour de last_email_sent_at (/api/consent/send-email) touchent zéro ligne : changer l'adresse du parent rend 409. Défaut de fonctionnement, sans risque. Relevé par l'audit de la PR 2 du lot consentement-jeton, 2026-12-21 · preuve : à la main · à faire
