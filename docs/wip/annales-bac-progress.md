@@ -2,8 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé « possible à partir de » (Q8). Tags hors chantier, pas de difficulté.
-- **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (Analyse, Calcul et algèbre validés ; Géométrie ensuite) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, grille de Géométrie validés ; filtre par thèmes OU dans un groupe, ET entre groupes.
+- **Prochaine action** : fixer avec David la liste des thèmes, groupe par groupe (Analyse, Calcul et algèbre, grille de Géométrie validés ; 3 points de géométrie à confirmer, puis Probabilités et statistiques, Expertes) ; ensuite doublons de l'arbre, table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
 - **En attente de David** : ses réponses sur produit scalaire (pas de thème ?), représentations paramétriques / équations cartésiennes (pas de thème ?) et cercle trigonométrique (rangé en Analyse ?).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
