@@ -259,12 +259,14 @@ export type ValidatedExerciseExport = z.infer<typeof exerciseExportSchema>;
  * Schema for ExerciseFrontmatter (YAML frontmatter in Markdown files)
  */
 export const exerciseFrontmatterSchema = z.object({
-	version: z.literal('1.0'),
+	// L'export Markdown de l'appli écrit « 2.0 » : les deux versions se relisent
+	version: z.enum(['1.0', '2.0']),
 
 	// Metadata
 	title: z.string().trim().optional(),
 	source: z.string().trim().optional(),
 	category: categorySchema,
+	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
 	tags: tagsSchema,
 	grades: gradesSchema,
 	topic: z.string().trim().optional()

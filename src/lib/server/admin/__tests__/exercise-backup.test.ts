@@ -389,6 +389,17 @@ describe('Backup Validation', () => {
 			expect(result.success).toBe(true);
 		});
 
+		it('restaure l’ancienne catégorie « automatisme » en « technique » (ADR 0058)', () => {
+			const backup = withCategory('automatisme');
+			const result = validateBackup(backup);
+			expect(result.success).toBe(true);
+			expect(result.data?.data.exercises[0].category).toBe('technique');
+		});
+
+		it('refuse une catégorie démesurée', () => {
+			expect(validateBackup(withCategory('x'.repeat(51))).success).toBe(false);
+		});
+
 		it('should reject exercise with invalid UUID', () => {
 			const invalidBackup = {
 				version: '1.0' as const,
@@ -713,3 +724,51 @@ describe('Share Token Record Validation', () => {
 		expect(result.success).toBe(true);
 	});
 });
+
+/** Sauvegarde minimale d'un exercice de la catégorie donnée. */
+function withCategory(category: string) {
+	return {
+		version: '1.0' as const,
+		format: 'chiphre-backup' as const,
+		created_at: new Date().toISOString(),
+		created_by: 'admin@test.com',
+		metadata: {
+			tables_included: ['exercises'],
+			record_counts: {
+				exercises: 1,
+				exercise_templates: 0,
+				exercise_favorites: 0,
+				exercise_share_tokens: 0
+			}
+		},
+		data: {
+			exercises: [
+				{
+					id: '550e8400-e29b-41d4-a716-446655440000',
+					slug: null,
+					title: null,
+					source: null,
+					category,
+					tags: [],
+					statement_md: 'Test',
+					solution_md: 'Test',
+					grades: null,
+					topic: null,
+					is_public: false,
+					distribution_mode: 'on_demand',
+					variables: {},
+					variations: null,
+					shared: null,
+					resources: null,
+					generic_functions: null,
+					created_at: new Date().toISOString(),
+					updated_at: new Date().toISOString(),
+					created_by: '550e8400-e29b-41d4-a716-446655440001'
+				}
+			],
+			exercise_templates: [],
+			exercise_favorites: [],
+			exercise_share_tokens: []
+		}
+	};
+}

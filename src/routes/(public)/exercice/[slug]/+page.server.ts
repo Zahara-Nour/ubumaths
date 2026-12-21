@@ -15,6 +15,7 @@ import type { PageServerLoad } from './$types';
 import { getExerciseBySlug, getExercise } from '#lib/server/exercises.ts';
 import { getExerciseByShareToken } from '#lib/server/exercise-share-tokens.ts';
 import type { Exercise } from '#lib/exercises/types.ts';
+import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
 
 /**
  * Check if string is a valid UUID v4
@@ -35,7 +36,9 @@ function dbRowToExercise(
 		slug: dbExercise.slug ?? undefined,
 		title: dbExercise.title ?? undefined,
 		source: dbExercise.source ?? undefined,
-		category: dbExercise.category as Exercise['category'],
+		// Ancienne valeur « automatisme » lue comme « technique » (ADR 0058)
+		category: asExerciseCategory(dbExercise.category),
+		format: asExerciseFormat(dbExercise.format),
 		tags: (dbExercise.tags as string[]) || [],
 		variables: dbExercise.variables as unknown as Exercise['variables'],
 		distribution_mode: dbExercise.distribution_mode as Exercise['distribution_mode'],

@@ -1253,6 +1253,8 @@ export interface ExerciseFrontmatterV2 {
 	title?: string;
 	source?: string;
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 	tags: string[];
 	grades?: GradeCode[];
 	topic?: string;

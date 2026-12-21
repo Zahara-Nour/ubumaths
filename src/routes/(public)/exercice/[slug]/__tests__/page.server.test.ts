@@ -207,3 +207,17 @@ describe('/exercice/[slug] — jeton et adresse', () => {
 		expect((await loadPage('?token=abc', id)).exercise.id).toBe(id);
 	});
 });
+
+describe('/exercice/[slug] — catégorie et format (ADR 0058)', () => {
+	it('lit l’ancienne catégorie « automatisme » comme « technique » et garde le format', async () => {
+		vi.mocked(getExerciseBySlug).mockResolvedValue({
+			data: exerciseRow({ category: 'automatisme', format: 'mcq' }),
+			error: null
+		});
+		const { exercise } = (await loadPage()) as unknown as {
+			exercise: { category: string; format: string };
+		};
+		expect(exercise.category).toBe('technique');
+		expect(exercise.format).toBe('mcq');
+	});
+});

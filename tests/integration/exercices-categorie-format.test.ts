@@ -156,4 +156,51 @@ describe('exercises.category et exercises.format', () => {
 		expect(data ?? []).toHaveLength(0);
 		expect((await stored(created!.id)).format).toBe('classic');
 	});
+
+	describe('par save_exercise_with_version (chemin de l’éditeur)', () => {
+		/** Exercice du prof avec une première version, comme après la création dans l'éditeur. */
+		async function exerciseWithVersion(): Promise<string> {
+			const { data: created } = await insertByTeacher({});
+			const { error } = await service.from('exercise_versions').insert({
+				exercise_id: created!.id,
+				number: 1,
+				created_by: teacherId,
+				variations: [{ label: 'default', statement_md: 'Q', solution_md: 'R' }] as never
+			});
+			if (error) throw new Error(`version impossible : ${error.message}`);
+			return created!.id;
+		}
+
+		it('l’auteur change le format et la catégorie', async () => {
+			const id = await exerciseWithVersion();
+			const { error } = await teacher.rpc('save_exercise_with_version', {
+				p_exercise_id: id,
+				p_identity: { format: 'true_false', category: 'technique' },
+				p_content: {}
+			});
+			expect(error).toBeNull();
+			expect(await stored(id)).toEqual({ category: 'technique', format: 'true_false' });
+		});
+
+		it('un format inconnu est refusé, rien ne bouge', async () => {
+			const id = await exerciseWithVersion();
+			const { error } = await teacher.rpc('save_exercise_with_version', {
+				p_exercise_id: id,
+				p_identity: { format: 'qcm' },
+				p_content: {}
+			});
+			expect(error?.code).toBe('23514');
+			expect((await stored(id)).format).toBe('classic');
+		});
+
+		it('un élève ne change pas le format', async () => {
+			const id = await exerciseWithVersion();
+			await student.rpc('save_exercise_with_version', {
+				p_exercise_id: id,
+				p_identity: { format: 'mcq' },
+				p_content: {}
+			});
+			expect((await stored(id)).format).toBe('classic');
+		});
+	});
 });

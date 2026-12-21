@@ -419,7 +419,7 @@ export async function exportBackupSQL(
   ${escapeSQL(ex.title)},
   ${escapeSQL(ex.source)},
   ${escapeSQL(ex.category)},
-  ${escapeSQL(ex.format ?? 'classic')},
+  ${escapeSQL(asExerciseFormat(ex.format))},
   ${escapeTextArray(ex.grades)},
   ${escapeSQL(ex.topic)},
   ${ex.is_public},

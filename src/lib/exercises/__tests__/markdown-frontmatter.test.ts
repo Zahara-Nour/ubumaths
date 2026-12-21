@@ -407,4 +407,43 @@ describe('round-trip serialization', () => {
 		expect(result.data?.title).toBeUndefined();
 		expect(result.data?.source).toBeUndefined();
 	});
+
+	// L'export Markdown de l'appli est en 2.0 : il doit se relire, format compris (ADR 0058)
+	it('relit un export 2.0 et garde son format', () => {
+		const original: ExerciseExport = {
+			version: '2.0',
+			category: 'application',
+			format: 'mcq',
+			tags: ['qcm'],
+			statement_md: 'Q',
+			solution_md: 'A'
+		};
+
+		const result = parseMarkdownWithFrontmatter(serializeToMarkdown(original));
+
+		expect(result.success).toBe(true);
+		expect(result.data?.version).toBe('2.0');
+		expect(result.data && 'format' in result.data ? result.data.format : undefined).toBe('mcq');
+	});
+
+	it('refuse un format inconnu dans le frontmatter', () => {
+		const markdown = [
+			'---',
+			'version: "2.0"',
+			'category: technique',
+			'format: devinette',
+			'tags: []',
+			'---',
+			'',
+			'# Énoncé',
+			'',
+			'Q',
+			'',
+			'# Solution',
+			'',
+			'A'
+		].join('\n');
+
+		expect(parseMarkdownWithFrontmatter(markdown).success).toBe(false);
+	});
 });
