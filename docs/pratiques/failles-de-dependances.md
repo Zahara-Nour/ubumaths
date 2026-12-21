@@ -103,7 +103,7 @@ Du plus sûr au moins sûr, prendre le premier qui marche :
 --diff=paquet@x.y.z`) et vérifié le mainteneur et la provenance de la publication. Exception datée,
    retirée quand la version a 3 jours.
 
-Un cas exploitable touche la prod : **prévenir David** (`pnpm prevenir question "…"`) avant d'agir,
+Un cas exploitable touche la prod : **prévenir David** (`pnpm prevenir question`, sans texte) avant d'agir,
 avec la réponse du tri.
 
 ## Automatique : la PR des failles du lundi

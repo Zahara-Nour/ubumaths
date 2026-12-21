@@ -122,5 +122,5 @@ git commit -m "docs(ecarts): ajout de E<n> (…)" -- docs/ecarts/registre.md && 
 2. Tests touchés : `pnpm check:incremental` (0 erreur), rejoués verts (sauf les vrais défauts).
 3. **Rien que de la doc** (tout en charge ou en écarts) : commit direct sur `main` depuis le dépôt principal (`git commit -m … -- docs/wip/trier-nuit-progress.md`), pas de PR ; le worktree reste, vide, David le retire.
 4. Sinon : un commit sur la branche (`test(verifs): nuit du <date>, …`, ligne `Doc-inchangée: tests et journal seulement`), `git push -u`, `gh pr create`. Suivre la CI (`gh pr checks <n> --watch`) ; rouge → corriger, deux fois au plus. **Pas de merge.**
-5. Prévenir David, une fois, à la fin : `pnpm prevenir geste "PR du tri du matin à merger"` (ou `pnpm prevenir question "tri du matin : une question dans le journal"`). Jamais le contenu dans le message (ntfy est un service extérieur).
+5. Prévenir David, une fois, à la fin : `pnpm prevenir geste "PR du tri du matin à merger"` (ou `pnpm prevenir question`, sans texte : il est refusé, la question se lit dans le journal). Jamais le contenu dans le message (ntfy est un service extérieur).
 6. Dernier message de la session : ce qui est rouge, la classe de chacun, la PR, ce qui attend David. Le merge par `pnpm pr:merger <n>` (depuis une session de David) retire le worktree et la branche.
