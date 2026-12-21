@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "5-083"
+	},
+	"title": "Cours : vrai ou faux sur les probabilités",
+	"description": "Vrai ou faux : une chance sur quatre = 1/4 (vrai) ; ne pas gagner au loto, proche de 1 (vrai) ; dix fois 1 de suite, 10/6 (faux) ; 3 rouges et 1 verte, une chance sur deux (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« Une chance sur quatre », c'est une probabilité de $\\dfrac{1}{4}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une chance sur quatre : une issue favorable sur quatre issues qui ont la même chance.",
+					"La probabilité est $\\dfrac{1}{4}$, soit $0{,}25$ ou $25~\\%$."
+				]
+			},
+			"hint": "Combien d'issues favorables, sur combien ?"
+		},
+		{
+			"statement": "La probabilité de ne pas trouver la bonne combinaison au loto est proche de $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il y a des millions de combinaisons et une seule gagne : gagner a une probabilité proche de $0$.",
+					"Ne pas gagner est donc presque certain : sa probabilité est proche de $1$."
+				]
+			},
+			"hint": "Gagner au loto, est-ce presque impossible ou presque certain ?"
+		},
+		{
+			"statement": "On lance un dé à $6$ faces dix fois de suite. La probabilité d'obtenir $1$ à chaque lancer est $\\dfrac{10}{6}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une probabilité ne dépasse jamais $1$ ; or $\\dfrac{10}{6}$ est plus grand que $1$.",
+					"Obtenir $1$ dix fois de suite est très peu probable : la probabilité est proche de $0$."
+				]
+			},
+			"hint": "Une probabilité peut-elle être plus grande que $1$ ?"
+		},
+		{
+			"statement": "Un sac contient $3$ boules rouges et $1$ boule verte, pareilles au toucher. On a une chance sur deux de tirer la verte, puisqu'il y a deux couleurs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ce sont les boules qui ont la même chance d'être tirées, pas les couleurs : il y a $4$ boules, dont $1$ verte.",
+					"La probabilité de tirer la verte est $\\dfrac{1}{4}$ : une chance sur quatre."
+				]
+			},
+			"hint": "Combien de boules y a-t-il dans le sac ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

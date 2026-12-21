@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "5-082"
+	},
+	"title": "Carte : le vocabulaire du hasard",
+	"description": "Carte de cours : expérience aléatoire (résultats connus, imprévisibles), issue, évènement réalisé par des issues (nombre pair : 2, 4, 6), évènement impossible et certain",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veulent dire « expérience aléatoire », « issue » et « évènement » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une expérience est **aléatoire** quand on connaît tous les résultats possibles sans pouvoir prévoir lequel sortira : lancer un dé, tirer une carte au hasard.",
+					"Chaque résultat possible est une **issue** : en lançant un dé à $6$ faces, les issues sont $1$, $2$, $3$, $4$, $5$ et $6$.",
+					"Un **évènement** est une condition que des issues réalisent : « obtenir un nombre pair » est réalisé par les issues $2$, $4$ et $6$.",
+					"Un évènement **impossible** n'est réalisé par aucune issue (« obtenir $7$ ») ; un évènement **certain** l'est par toutes (« obtenir un nombre plus petit que $10$ »)."
+				]
+			},
+			"hint": "En lançant un dé, peux-tu dire à l'avance ce que tu vas obtenir ?"
+		}
+	],
+	"testSpecs": []
+}

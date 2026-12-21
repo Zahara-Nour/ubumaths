@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "5-134"
+	},
+	"title": "Méthode : calculer une fréquence",
+	"description": "Choix sans calcul : fréquence = effectif ÷ effectif total (8 par 25) ; 3/20 en pourcentage, fraction de dénominateur 100 ; comparer deux classes de tailles différentes, par les fréquences",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une classe de $25$ élèves, $8$ viennent à pied. Pour calculer la fréquence des élèves qui viennent à pied, on divise…\n\n```choix\n- $8$ par $25$\n- $25$ par $8$\n- $8$ par $100$\n- $8$ par $17$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence = effectif $\\div$ effectif total : $8 \\div 25 = \\frac{8}{25}$, soit $0{,}32$.",
+					"$25 \\div 8$ renverse la division et dépasse $1$ ; diviser par $100$ supposerait $100$ élèves ; $17$ est le nombre d'élèves qui ne viennent pas à pied, pas l'effectif total."
+				]
+			},
+			"hint": "La fréquence est la part de quoi, dans quoi ?"
+		},
+		{
+			"statement": "Pour écrire la fréquence $\\frac{3}{20}$ en pourcentage, on…\n\n```choix\n- cherche la fraction égale de dénominateur $100$\n- écrit $3~\\%$\n- écrit $20~\\%$\n- calcule $20 \\div 3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage est une fraction de dénominateur $100$ : $\\frac{3}{20} = \\frac{3 \\times 5}{20 \\times 5} = \\frac{15}{100}$, soit $15~\\%$.",
+					"$3~\\%$ serait $3$ sur $100$, pas $3$ sur $20$ ; $20~\\%$ recopie l'effectif total ; $20 \\div 3$ renverse la fraction."
+				]
+			},
+			"hint": "Que veut dire « pour cent » ?"
+		},
+		{
+			"statement": "En 5e A, $12$ élèves sur $30$ font du théâtre ; en 5e B, $10$ élèves sur $20$. Pour savoir dans quelle classe la part des élèves qui font du théâtre est la plus grande, on compare…\n\n```choix\n- les fréquences des deux classes\n- les effectifs $12$ et $10$\n- les effectifs totaux $30$ et $20$\n- les nombres d'élèves qui ne font pas de théâtre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux classes n'ont pas le même nombre d'élèves : on compare les fréquences. $\\frac{12}{30} = 0{,}4$, soit $40~\\%$ ; $\\frac{10}{20} = 0{,}5$, soit $50~\\%$ : la part est la plus grande en 5e B, même si la 5e A compte plus d'élèves qui font du théâtre.",
+					"Les effectifs seuls, les effectifs totaux seuls ou les élèves qui ne font pas de théâtre ($18$ et $10$) ne disent rien de la part."
+				]
+			},
+			"hint": "Les deux classes ont-elles le même nombre d'élèves ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "8 par 25",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 25 par 8",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 8 par 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 8 par 17",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dénominateur 100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3 %",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 20 %",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 20 ÷ 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les fréquences",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les effectifs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les effectifs totaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les autres",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

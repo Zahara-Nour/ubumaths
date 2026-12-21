@@ -1,0 +1,329 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "5-080"
+	},
+	"title": "Problème : raisonner avec une moyenne",
+	"description": "Raisonner avec une moyenne : note manquante pour une moyenne visée (4m − somme), total d'une équipe (m × n), moyenne de deux groupes de même taille ; erreurs prévues : moyenne des trois notes, moyenne visée, total visé ; m + n, m, m × (n − 1) ; m₁ + m₂, total des deux groupes, écart",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sami a eu ${{a}}$, ${{b}}$ et ${{c}}$ à ses trois premiers contrôles. Il veut ${{m}}$ de moyenne sur les quatre contrôles.\n\nAu quatrième contrôle, il doit avoir $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "9..12"
+				},
+				{
+					"name": "a",
+					"expression": "8..16"
+				},
+				{
+					"name": "b",
+					"expression": "8..16"
+				},
+				{
+					"name": "c",
+					"expression": "eval:3*q-a-b"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:q+1}}..{{eval:q+2}}"
+				}
+			],
+			"conditions": ["c>=6", "c<=18", "4*m-3*q<=20"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*m-a-b-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Tu as calculé la moyenne des trois premières notes : cherche la note qui donne ${{m}}$ de moyenne sur quatre contrôles.",
+							"label": "moyenne des trois notes"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Avoir ${{m}}$ au quatrième contrôle ne suffit pas : les trois premières notes ont une moyenne plus basse.",
+							"label": "la moyenne visée"
+						},
+						{
+							"answer": "{{eval:4*m}}",
+							"message": "${{eval:4*m}}$ est le total des quatre notes : enlève encore les trois notes déjà obtenues.",
+							"label": "total visé sans soustraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour ${{m}}$ de moyenne sur quatre contrôles, il faut $4 \\times {{m}} = {{eval:4*m}}$ points en tout.",
+					"Il a déjà ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$ points.",
+					"Il lui manque ${{eval:4*m}} - {{eval:a+b+c}} = \\textcolor{{{color:primary}}}{ {{eval:4*m-a-b-c}} }$ points."
+				]
+			},
+			"hint": "Combien de points faut-il en tout pour avoir ${{m}}$ de moyenne sur quatre contrôles ?"
+		},
+		{
+			"statement": "Les ${{n}}$ joueurs d'une équipe ont marqué en moyenne ${{m}}$ points chacun.\n\nL'équipe a marqué $?$ points en tout.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..8"
+				},
+				{
+					"name": "m",
+					"expression": "6..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+n}}",
+							"message": "Tu as ajouté le nombre de joueurs : la moyenne est le total divisé par le nombre de joueurs, alors pour retrouver le total, fais l'inverse.",
+							"label": "m + n"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "${{m}}$, c'est la moyenne par joueur : l'équipe compte ${{n}}$ joueurs.",
+							"label": "m seul"
+						},
+						{
+							"answer": "{{eval:m*(n-1)}}",
+							"message": "Tu as compté un joueur de moins : l'équipe en compte ${{n}}$.",
+							"label": "m × (n − 1)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne est le total divisé par le nombre de joueurs : le total est la moyenne multipliée par le nombre de joueurs.",
+					"${{m}} \\times {{n}} = \\textcolor{{{color:primary}}}{ {{eval:m*n}} }$ points."
+				]
+			},
+			"hint": "Si chaque joueur avait marqué exactement ${{m}}$ points, combien l'équipe en aurait-elle ?"
+		},
+		{
+			"statement": "Dans une classe, les ${{n}}$ filles ont ${{f}}$ de moyenne en maths, et les ${{n}}$ garçons ${{g}}$.\n\nLa moyenne de la classe est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..15"
+				},
+				{
+					"name": "f",
+					"expression": "8..13"
+				},
+				{
+					"name": "g",
+					"expression": "{{eval:f+1}}..16"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(f+g)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f+g}}",
+							"message": "Tu as ajouté les deux moyennes sans diviser : la moyenne de la classe est comprise entre ${{f}}$ et ${{g}}$.",
+							"label": "m₁ + m₂"
+						},
+						{
+							"answer": "{{eval:n*(f+g)}}",
+							"message": "${{eval:n*(f+g)}}$ est le total des notes de la classe : divise-le par le nombre d'élèves, ${{eval:2*n}}$.",
+							"label": "total des deux groupes"
+						},
+						{
+							"answer": "{{eval:g-f}}",
+							"message": "Tu as calculé l'écart entre les deux moyennes : la moyenne de la classe est comprise entre ${{f}}$ et ${{g}}$.",
+							"label": "écart m₂ − m₁"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Total des filles : ${{n}} \\times {{f}} = {{eval:n*f}}$ ; total des garçons : ${{n}} \\times {{g}} = {{eval:n*g}}$.",
+					"La classe compte ${{eval:2*n}}$ élèves : $({{eval:n*f}} + {{eval:n*g}}) \\div {{eval:2*n}} = \\textcolor{{{color:primary}}}{ {{eval:(f+g)/2;d}} }$.",
+					"Les deux groupes ont la même taille : c'est aussi la moyenne de ${{f}}$ et ${{g}}$."
+				]
+			},
+			"hint": "Calcule le total des notes de chaque groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 18",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"a": "12",
+				"b": "8",
+				"m": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : moyenne des trois notes",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"a": "12",
+				"b": "8",
+				"m": "12"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la moyenne des trois premières notes : cherche la note qui donne $12$ de moyenne sur quatre contrôles."
+			}
+		},
+		{
+			"description": "Erreur prévue : la moyenne visée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"a": "12",
+				"b": "8",
+				"m": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avoir $12$ au quatrième contrôle ne suffit pas : les trois premières notes ont une moyenne plus basse."
+			}
+		},
+		{
+			"description": "Erreur prévue : total visé sans soustraire",
+			"variationIndex": 0,
+			"variables": {
+				"q": "10",
+				"a": "12",
+				"b": "8",
+				"m": "12"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$48$ est le total des quatre notes : enlève encore les trois notes déjà obtenues."
+			}
+		},
+		{
+			"description": "Réponse juste : 65",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "13"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : m + n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "13"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté le nombre de joueurs : la moyenne est le total divisé par le nombre de joueurs, alors pour retrouver le total, fais l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : m seul",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$13$, c'est la moyenne par joueur : l'équipe compte $5$ joueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : m × (n − 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"m": "13"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un joueur de moins : l'équipe en compte $5$."
+			}
+		},
+		{
+			"description": "Réponse juste : 12,5",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"f": "11",
+				"g": "14"
+			},
+			"answers": ["12,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : m₁ + m₂",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"f": "11",
+				"g": "14"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux moyennes sans diviser : la moyenne de la classe est comprise entre $11$ et $14$."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des deux groupes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"f": "11",
+				"g": "14"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$300$ est le total des notes de la classe : divise-le par le nombre d'élèves, $24$."
+			}
+		},
+		{
+			"description": "Erreur prévue : écart m₂ − m₁",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"f": "11",
+				"g": "14"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'écart entre les deux moyennes : la moyenne de la classe est comprise entre $11$ et $14$."
+			}
+		}
+	]
+}

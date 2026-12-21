@@ -1,0 +1,575 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "5-084"
+	},
+	"title": "Remplir un tableau d’effectifs et de fréquences",
+	"description": "Tableau d’effectifs et de fréquences : effectif de la sixième face d’un dé (40, 48, 50 ou 60 lancers), fréquence d’une face en nombre décimal (20, 25 ou 50 lancers), fréquence de pile sur 20 lancers en pourcentage (erreurs prévues : somme des cinq, nombre de lancers, lancers ÷ 6 ; effectif, pourcentage, effectif ÷ 100 ; effectif, fréquence décimale, pourcentage de face)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a lancé un dé à $6$ faces ${{N}}$ fois et noté les résultats.\n\n| Face | Effectif |\n|---|---|\n| $1$ | ${{x1}}$ |\n| $2$ | ${{x2}}$ |\n| $3$ | ${{x3}}$ |\n| $4$ | ${{x4}}$ |\n| $5$ | ${{x5}}$ |\n| $6$ | $?$ |\n",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "40|48|50|60"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:N==40|5|{{if:N==48|6|{{if:N==50|7|9}}}}}}"
+				},
+				{
+					"name": "d1",
+					"expression": "0..3"
+				},
+				{
+					"name": "d2",
+					"expression": "0..3"
+				},
+				{
+					"name": "d3",
+					"expression": "0..3"
+				},
+				{
+					"name": "d4",
+					"expression": "0..3"
+				},
+				{
+					"name": "d5",
+					"expression": "0..3"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:q+d1"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:q+d2"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:q+d3"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:q+d4"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:q+d5"
+				},
+				{
+					"name": "S",
+					"expression": "eval:x1+x2+x3+x4+x5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:N-S"
+				}
+			],
+			"conditions": ["c>=3", "c<=15"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{S}}",
+							"message": "C'est la somme des effectifs des cinq premières faces : retire-la du nombre de lancers, ${{N}}$.",
+							"label": "somme des cinq"
+						},
+						{
+							"answer": "{{N}}",
+							"message": "C'est le nombre de lancers : retire-lui les effectifs des cinq premières faces.",
+							"label": "nombre de lancers"
+						},
+						{
+							"answer": "{{if:mod(N,6)==0|{{if:N/6==c|{{eval:c+x5}}|{{eval:N/6}}}}|{{eval:c+x5}}}}",
+							"message": "{{if:mod(N,6)==0|{{if:N/6==c|Tu as oublié l'effectif de la face $5$ dans la somme des cinq premières faces.|Tu as partagé les lancers en six parts égales : les effectifs observés ne sont pas égaux. Retire du nombre de lancers les effectifs des cinq premières faces.}}|Tu as oublié l'effectif de la face $5$ dans la somme des cinq premières faces.}}",
+							"label": "lancers ÷ 6 (si entier et faux), sinon face 5 oubliée dans la somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des effectifs est égale au nombre de lancers, ${{N}}$.",
+					"Cinq premières faces : ${{x1}} + {{x2}} + {{x3}} + {{x4}} + {{x5}} = {{S}}$.",
+					"Effectif du $6$ : ${{N}} - {{S}} = \\textcolor{{{color:primary}}}{ {{c}} }$."
+				]
+			},
+			"hint": "Que vaut la somme de tous les effectifs ?"
+		},
+		{
+			"statement": "On a lancé un dé à $6$ faces ${{N}}$ fois et noté les résultats.\n\n| Face | Effectif |\n|---|---|\n| $1$ | ${{x1}}$ |\n| $2$ | ${{x2}}$ |\n| $3$ | ${{x3}}$ |\n| $4$ | ${{x4}}$ |\n| $5$ | ${{x5}}$ |\n| $6$ | ${{c}}$ |\n\nLa fréquence du $6$, en nombre décimal, est $?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:N==20|2|{{if:N==25|3|7}}}}"
+				},
+				{
+					"name": "d1",
+					"expression": "0..3"
+				},
+				{
+					"name": "d2",
+					"expression": "0..3"
+				},
+				{
+					"name": "d3",
+					"expression": "0..3"
+				},
+				{
+					"name": "d4",
+					"expression": "0..3"
+				},
+				{
+					"name": "d5",
+					"expression": "0..3"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:q+d1"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:q+d2"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:q+d3"
+				},
+				{
+					"name": "x4",
+					"expression": "eval:q+d4"
+				},
+				{
+					"name": "x5",
+					"expression": "eval:q+d5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:N-x1-x2-x3-x4-x5"
+				}
+			],
+			"conditions": ["c>=2", "c<=12"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/N;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "C'est l'effectif du $6$ : divise-le par le nombre de lancers, ${{N}}$.",
+							"label": "effectif"
+						},
+						{
+							"answer": "{{eval:100*c/N}}",
+							"message": "C'est la fréquence en pourcentage : on la demande en nombre décimal, sans multiplier par $100$.",
+							"label": "pourcentage"
+						},
+						{
+							"answer": "{{eval:c/100;d}}",
+							"message": "Tu as divisé par $100$ : la fréquence, c'est l'effectif divisé par le nombre de lancers, ${{N}}$.",
+							"label": "effectif ÷ 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence du $6$ est son effectif divisé par le nombre de lancers.",
+					"$\\dfrac{ {{c}} }{ {{N}} } = {{c}} \\div {{N}} = \\textcolor{{{color:primary}}}{ {{eval:c/N;d}} }$."
+				]
+			},
+			"hint": "Combien de lancers en tout ?"
+		},
+		{
+			"statement": "On a lancé une pièce $20$ fois et noté les résultats.\n\n| Issue | Pile | Face |\n|---|---|---|\n| Effectif | ${{p}}$ | ${{eval:20-p}}$ |\n\nLa fréquence de pile est $?~\\%$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..17"
+				}
+			],
+			"conditions": ["p!=10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "C'est l'effectif de pile : divise-le par le nombre de lancers, $20$, puis multiplie par $100$ pour l'écrire en pourcentage.",
+							"label": "effectif"
+						},
+						{
+							"answer": "{{eval:p/20;d}}",
+							"message": "C'est la fréquence en nombre décimal : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale"
+						},
+						{
+							"answer": "{{eval:100-5*p}}",
+							"message": "C'est la fréquence de face : on demande celle de pile.",
+							"label": "pourcentage de face"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence de pile : $\\dfrac{ {{p}} }{20} = {{eval:p/20;d}}$.",
+					"En pourcentage : ${{eval:p/20;d}} = \\dfrac{ {{eval:5*p}} }{100} = \\textcolor{{{color:primary}}}{ {{eval:5*p}}~\\% }$."
+				]
+			},
+			"hint": "Divise l'effectif de pile par le nombre de lancers, puis écris le résultat sur $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 11",
+			"variationIndex": 0,
+			"variables": {
+				"N": "48",
+				"q": "6",
+				"d1": "1",
+				"d2": "3",
+				"d3": "0",
+				"d4": "2",
+				"d5": "1",
+				"x1": "7",
+				"x2": "9",
+				"x3": "6",
+				"x4": "8",
+				"x5": "7",
+				"S": "37",
+				"c": "11"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : somme des cinq",
+			"variationIndex": 0,
+			"variables": {
+				"N": "48",
+				"q": "6",
+				"d1": "1",
+				"d2": "3",
+				"d3": "0",
+				"d4": "2",
+				"d5": "1",
+				"x1": "7",
+				"x2": "9",
+				"x3": "6",
+				"x4": "8",
+				"x5": "7",
+				"S": "37",
+				"c": "11"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des effectifs des cinq premières faces : retire-la du nombre de lancers, $48$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : nombre de lancers",
+			"variationIndex": 0,
+			"variables": {
+				"N": "48",
+				"q": "6",
+				"d1": "1",
+				"d2": "3",
+				"d3": "0",
+				"d4": "2",
+				"d5": "1",
+				"x1": "7",
+				"x2": "9",
+				"x3": "6",
+				"x4": "8",
+				"x5": "7",
+				"S": "37",
+				"c": "11"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de lancers : retire-lui les effectifs des cinq premières faces."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : lancers ÷ 6 (si entier et faux), sinon face 5 oubliée dans la somme",
+			"variationIndex": 0,
+			"variables": {
+				"N": "48",
+				"q": "6",
+				"d1": "1",
+				"d2": "3",
+				"d3": "0",
+				"d4": "2",
+				"d5": "1",
+				"x1": "7",
+				"x2": "9",
+				"x3": "6",
+				"x4": "8",
+				"x5": "7",
+				"S": "37",
+				"c": "11"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé les lancers en six parts égales : les effectifs observés ne sont pas égaux. Retire du nombre de lancers les effectifs des cinq premières faces."
+			}
+		},
+		{
+			"description": "Réponses justes : 9",
+			"variationIndex": 0,
+			"variables": {
+				"N": "40",
+				"q": "5",
+				"d1": "0",
+				"d2": "1",
+				"d3": "2",
+				"d4": "3",
+				"d5": "0",
+				"x1": "5",
+				"x2": "6",
+				"x3": "7",
+				"x4": "8",
+				"x5": "5",
+				"S": "31",
+				"c": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : somme des cinq",
+			"variationIndex": 0,
+			"variables": {
+				"N": "40",
+				"q": "5",
+				"d1": "0",
+				"d2": "1",
+				"d3": "2",
+				"d4": "3",
+				"d5": "0",
+				"x1": "5",
+				"x2": "6",
+				"x3": "7",
+				"x4": "8",
+				"x5": "5",
+				"S": "31",
+				"c": "9"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des effectifs des cinq premières faces : retire-la du nombre de lancers, $40$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : nombre de lancers",
+			"variationIndex": 0,
+			"variables": {
+				"N": "40",
+				"q": "5",
+				"d1": "0",
+				"d2": "1",
+				"d3": "2",
+				"d4": "3",
+				"d5": "0",
+				"x1": "5",
+				"x2": "6",
+				"x3": "7",
+				"x4": "8",
+				"x5": "5",
+				"S": "31",
+				"c": "9"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de lancers : retire-lui les effectifs des cinq premières faces."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : lancers ÷ 6 (si entier et faux), sinon face 5 oubliée dans la somme",
+			"variationIndex": 0,
+			"variables": {
+				"N": "40",
+				"q": "5",
+				"d1": "0",
+				"d2": "1",
+				"d3": "2",
+				"d4": "3",
+				"d5": "0",
+				"x1": "5",
+				"x2": "6",
+				"x3": "7",
+				"x4": "8",
+				"x5": "5",
+				"S": "31",
+				"c": "9"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'effectif de la face $5$ dans la somme des cinq premières faces."
+			}
+		},
+		{
+			"description": "Réponses justes : 0,14",
+			"variationIndex": 1,
+			"variables": {
+				"N": "50",
+				"q": "7",
+				"d1": "1",
+				"d2": "2",
+				"d3": "0",
+				"d4": "3",
+				"d5": "2",
+				"x1": "8",
+				"x2": "9",
+				"x3": "7",
+				"x4": "10",
+				"x5": "9",
+				"c": "7"
+			},
+			"answers": ["0,14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : effectif",
+			"variationIndex": 1,
+			"variables": {
+				"N": "50",
+				"q": "7",
+				"d1": "1",
+				"d2": "2",
+				"d3": "0",
+				"d4": "3",
+				"d5": "2",
+				"x1": "8",
+				"x2": "9",
+				"x3": "7",
+				"x4": "10",
+				"x5": "9",
+				"c": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif du $6$ : divise-le par le nombre de lancers, $50$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"N": "50",
+				"q": "7",
+				"d1": "1",
+				"d2": "2",
+				"d3": "0",
+				"d4": "3",
+				"d5": "2",
+				"x1": "8",
+				"x2": "9",
+				"x3": "7",
+				"x4": "10",
+				"x5": "9",
+				"c": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence en pourcentage : on la demande en nombre décimal, sans multiplier par $100$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : effectif ÷ 100",
+			"variationIndex": 1,
+			"variables": {
+				"N": "50",
+				"q": "7",
+				"d1": "1",
+				"d2": "2",
+				"d3": "0",
+				"d4": "3",
+				"d5": "2",
+				"x1": "8",
+				"x2": "9",
+				"x3": "7",
+				"x4": "10",
+				"x5": "9",
+				"c": "7"
+			},
+			"answers": ["0,07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $100$ : la fréquence, c'est l'effectif divisé par le nombre de lancers, $50$."
+			}
+		},
+		{
+			"description": "Réponses justes : 35",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : effectif",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif de pile : divise-le par le nombre de lancers, $20$, puis multiplie par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : fréquence décimale",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["0,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence en nombre décimal : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : pourcentage de face",
+			"variationIndex": 2,
+			"variables": {
+				"p": "7"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence de face : on demande celle de pile."
+			}
+		}
+	]
+}

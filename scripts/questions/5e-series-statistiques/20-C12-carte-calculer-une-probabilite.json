@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "5-083"
+	},
+	"title": "Carte : calculer une probabilité",
+	"description": "Carte de cours : issues équiprobables, probabilité = issues favorables ÷ issues ; une chance sur quatre = 1/4 = 0,25 = 25 % ; échelle de 0 à 1 (pile 1/2, une face 1/6, loto presque 0)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on une probabilité quand les issues ont toutes la même chance ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les issues ont toutes la même chance de sortir avec un dé équilibré, ou en tirant au hasard des objets pareils au toucher : elles sont **équiprobables**.",
+					"La probabilité d'un évènement est alors $\\dfrac{\\text{nombre d'issues qui le réalisent}}{\\text{nombre total d'issues}}$.",
+					"« Une chance sur quatre », c'est une probabilité de $\\dfrac{1}{4}$, soit $0{,}25$ ou $25~\\%$.",
+					"Une probabilité va de $0$ (évènement impossible) à $1$ (évènement certain) : pile, $\\dfrac{1}{2}$ ; une face d'un dé, $\\dfrac{1}{6}$ ; gagner au loto, presque $0$."
+				]
+			},
+			"hint": "Avec un dé équilibré, combien d'issues ? Combien réalisent l'évènement ?"
+		}
+	],
+	"testSpecs": []
+}

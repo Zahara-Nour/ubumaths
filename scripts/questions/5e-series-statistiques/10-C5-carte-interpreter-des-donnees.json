@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > diagrammes en barres",
+		"point": "5-137"
+	},
+	"title": "Carte : interpréter des données",
+	"description": "Carte de cours : la valeur la plus fréquente a le plus grand effectif (barre la plus haute, plus grand secteur), pas la plus grande valeur ; part d’un secteur proportionnelle à son angle (demi-disque 50 %, quart 25 %) ; la plus forte hausse est le segment qui monte le plus",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment interpréter un tableau, un diagramme ou un graphique ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La valeur **la plus fréquente** est celle qui a **le plus grand effectif** : la barre la plus haute, le plus grand secteur, la plus grande case du tableau. Ce n'est pas forcément la plus grande valeur.",
+					"Dans un diagramme circulaire, la part d'un secteur est proportionnelle à son angle : un demi-disque ($180°$) représente $50\\,\\%$, un quart de disque ($90°$) représente $25\\,\\%$.",
+					"Sur un graphique, la plus forte hausse est le segment qui **monte le plus** d'une année à la suivante, pas le point le plus haut. Un segment qui descend est une baisse."
+				]
+			},
+			"hint": "Où lit-on la valeur la plus fréquente ? Et une hausse ?"
+		}
+	],
+	"testSpecs": []
+}

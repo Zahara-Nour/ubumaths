@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > diagrammes en barres",
+		"point": "5-112"
+	},
+	"title": "Carte : représenter des données",
+	"description": "Carte de cours : tableau des effectifs avec le total ; diagramme en barres (même largeur, hauteur proportionnelle, axe régulier depuis 0) ; diagramme circulaire (angle = fréquence × 360°) ; graphique dans un repère, points reliés quand la grandeur varie de façon continue",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment représenter une série de données ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **tableau** range les catégories et leurs effectifs, avec le total.",
+					"Un **diagramme en barres** : une barre par catégorie, toutes de même largeur, de hauteur proportionnelle à l'effectif ; l'axe est gradué régulièrement à partir de $0$.",
+					"Un **diagramme circulaire** : l'angle de chaque secteur est proportionnel à l'effectif, $\\text{angle} = \\text{fréquence} \\times 360°$.",
+					"Un **graphique** dans un repère : un point par couple (abscisse ; ordonnée). On relie les points quand la grandeur varie de façon continue, comme une température heure par heure."
+				]
+			},
+			"hint": "Que montre la hauteur d'une barre ? Et l'angle d'un secteur ?"
+		}
+	],
+	"testSpecs": []
+}

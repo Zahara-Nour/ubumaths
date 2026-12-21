@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "5-139"
+	},
+	"title": "Cours : vrai ou faux sur la moyenne",
+	"description": "Vrai ou faux : la moyenne de 8 ; 10 ; 15 est la valeur du milieu (faux) ; moyenne plus grande que le maximum (faux) ; + 1 à chaque note, + 1 à la moyenne (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La moyenne de $8$ ; $10$ ; $15$ est la valeur du milieu, $10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$8 + 10 + 15 = 33$, puis $33 \\div 3 = 11$ : la moyenne est $11$, pas $10$.",
+					"La valeur du milieu n'est pas la moyenne : on additionne toutes les valeurs, puis on divise par leur nombre."
+				]
+			},
+			"hint": "Additionne les trois valeurs, puis divise."
+		},
+		{
+			"statement": "La moyenne de cinq notes peut être plus grande que la plus grande des cinq notes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La moyenne est toujours comprise entre la plus petite et la plus grande valeur.",
+					"Par exemple, $8$ ; $10$ ; $11$ ; $13$ ; $18$ : $60 \\div 5 = 12$, entre $8$ et $18$. Même si les cinq notes valaient $18$, la moyenne serait $18$, pas plus."
+				]
+			},
+			"hint": "Essaie avec cinq notes de ton choix."
+		},
+		{
+			"statement": "Si chaque note d'une série augmente de $1$ point, la moyenne augmente de $1$ point.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme gagne $1$ point par note, et on la divise par le nombre de notes : la moyenne gagne $1$ point.",
+					"Par exemple, $8$ ; $10$ ; $15$ ont pour moyenne $33 \\div 3 = 11$ ; $9$ ; $11$ ; $16$ ont pour moyenne $36 \\div 3 = 12$."
+				]
+			},
+			"hint": "Essaie avec $8$ ; $10$ ; $15$, puis avec $9$ ; $11$ ; $16$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

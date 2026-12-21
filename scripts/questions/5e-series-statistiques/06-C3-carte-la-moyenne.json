@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "5-080"
+	},
+	"title": "Carte : la moyenne d'une série",
+	"description": "Carte de cours : moyenne = somme des valeurs ÷ nombre de valeurs (12 ; 15 ; 9 ; 14 → 12,5) ; entre la plus petite et la plus grande valeur ; pas forcément une des valeurs ; même total que si chacun avait la moyenne",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on la moyenne d'une série de valeurs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **moyenne** d'une série est la somme des valeurs divisée par le nombre de valeurs.",
+					"Notes $12$ ; $15$ ; $9$ ; $14$ : $12 + 15 + 9 + 14 = 50$, puis $50 \\div 4 = 12{,}5$. La moyenne est $12{,}5$.",
+					"La moyenne est comprise entre la plus petite et la plus grande valeur ; elle n'est pas forcément l'une des valeurs.",
+					"Une moyenne de $12$ ne veut pas dire que chacun a $12$, mais que le total est le même que si chacun avait $12$."
+				]
+			},
+			"hint": "Que fait-on de toutes les valeurs, puis par quoi divise-t-on ?"
+		}
+	],
+	"testSpecs": []
+}

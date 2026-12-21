@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "5-080"
+	},
+	"title": "Méthode : calculer une moyenne",
+	"description": "Choix sans calcul : moyenne de 12 ; 15 ; 9 ; 14 = somme ÷ 4 ; une note au-dessus de la moyenne la fait augmenter (11 de moyenne, puis 15)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer la moyenne des notes $12$ ; $15$ ; $9$ ; $14$, on…\n\n```choix\n- additionne les quatre notes, puis on divise la somme par $4$\n- prend la note du milieu\n- ajoute la plus petite et la plus grande note, puis on divise par $2$\n- additionne les quatre notes, puis on divise la somme par $2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On additionne toutes les notes, puis on divise par leur nombre : $12 + 15 + 9 + 14 = 50$, et $50 \\div 4 = 12{,}5$.",
+					"La note du milieu n'est pas la moyenne ; la plus petite et la plus grande seules oublient les autres notes ; diviser par $2$ quand il y a quatre notes donne $25$, plus que la plus grande note."
+				]
+			},
+			"hint": "Combien y a-t-il de notes ?"
+		},
+		{
+			"statement": "Sami a $11$ de moyenne sur trois notes. Il a $15$ à la quatrième note. Sa moyenne…\n\n```choix\n- augmente\n- baisse\n- ne change pas\n- devient $13$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$15$ est plus grande que la moyenne $11$ : cette note fait monter la moyenne.",
+					"Les trois notes font $3 \\times 11 = 33$ points ; avec $15$, $48$ points, et $48 \\div 4 = 12$. Elle ne devient pas $13$ : $\\frac{11 + 15}{2} = 13$ oublie que $11$ compte pour trois notes."
+				]
+			},
+			"hint": "La nouvelle note est-elle au-dessus ou au-dessous de la moyenne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "somme ÷ 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : note du milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (min + max) ÷ 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme ÷ 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "augmente",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : baisse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ne change pas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : devient 13",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

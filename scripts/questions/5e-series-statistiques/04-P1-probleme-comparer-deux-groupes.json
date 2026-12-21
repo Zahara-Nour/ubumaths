@@ -1,0 +1,403 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "5-134"
+	},
+	"title": "Problème : comparer deux groupes avec les fréquences",
+	"description": "Comparer deux groupes de tailles différentes : sport en club en 5e A et 5e B (20 et 25 élèves), demi-pensionnaires de deux collèges (200 à 500 élèves) ; deux pourcentages puis la plus grande part ; erreurs prévues : effectif pris pour un pourcentage, fréquence décimale sans × 100, part des autres",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En 5e A, ${{a}}$ élèves sur ${{A}}$ font du sport en club. En 5e B, ${{b}}$ élèves sur ${{B}}$.\n\nEn 5e A, $?~\\%$ des élèves font du sport en club.\n\nEn 5e B, $?~\\%$ des élèves font du sport en club.\n\nLa part des élèves qui font du sport en club est la plus grande…\n\n```choix\nmelanger: non\n- en 5e A\n- en 5e B\n- autant dans les deux classes\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "20|25"
+				},
+				{
+					"name": "B",
+					"expression": "eval:45-A"
+				},
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["2*b<B", "a*B!=b*A"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{a}}$ élèves sur ${{A}}$, ce n'est pas ${{a}}$ sur $100$.",
+							"label": "effectif pris pour un pourcentage"
+						},
+						{
+							"answer": "{{eval:a/A;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-100*a/A}}",
+							"message": "Tu as calculé le pourcentage des élèves qui ne font pas de sport en club.",
+							"label": "part des autres"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*b/B}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{b}}$ élèves sur ${{B}}$, ce n'est pas ${{b}}$ sur $100$.",
+							"label": "effectif pris pour un pourcentage"
+						},
+						{
+							"answer": "{{eval:b/B;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-100*b/B}}",
+							"message": "Tu as calculé le pourcentage des élèves qui ne font pas de sport en club.",
+							"label": "part des autres"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a*B>b*A|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"5e A : $\\frac{{{a}}}{{{A}}} = \\frac{{{eval:100*a/A}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{eval:100*a/A}}~\\% }$.",
+					"5e B : $\\frac{{{b}}}{{{B}}} = \\frac{{{eval:100*b/B}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{eval:100*b/B}}~\\% }$.",
+					"La part est la plus grande $\\textcolor{{{color:primary}}}{\\text{en 5e {{if:a*B>b*A|A|B}}}}$. Les classes n'ont pas le même nombre d'élèves : on compare les pourcentages, pas les effectifs."
+				]
+			},
+			"hint": "Écris chaque part comme une fraction de dénominateur $100$."
+		},
+		{
+			"statement": "Au collège Nord, ${{a}}$ élèves sur ${{A}}$ sont demi-pensionnaires. Au collège Sud, ${{b}}$ élèves sur ${{B}}$.\n\nAu collège Nord, $?~\\%$ des élèves sont demi-pensionnaires.\n\nAu collège Sud, $?~\\%$ des élèves sont demi-pensionnaires.\n\nLa part des élèves demi-pensionnaires est la plus grande…\n\n```choix\nmelanger: non\n- au collège Nord\n- au collège Sud\n- autant dans les deux collèges\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "200|300|400|500"
+				},
+				{
+					"name": "B",
+					"expression": "200|300|400|500"
+				},
+				{
+					"name": "pa",
+					"expression": "30..80"
+				},
+				{
+					"name": "pb",
+					"expression": "30..80"
+				},
+				{
+					"name": "a",
+					"expression": "eval:pa*A/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:pb*B/100"
+				}
+			],
+			"conditions": ["A!=B", "pa!=pb", "pa!=50", "pb!=50", "b>a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{a}}$ élèves sur ${{A}}$, ce n'est pas ${{a}}$ sur $100$.",
+							"label": "effectif pris pour un pourcentage"
+						},
+						{
+							"answer": "{{eval:a/A;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-100*a/A}}",
+							"message": "Tu as calculé le pourcentage des élèves qui ne sont pas demi-pensionnaires.",
+							"label": "part des autres"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*b/B}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{b}}$ élèves sur ${{B}}$, ce n'est pas ${{b}}$ sur $100$.",
+							"label": "effectif pris pour un pourcentage"
+						},
+						{
+							"answer": "{{eval:b/B;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-100*b/B}}",
+							"message": "Tu as calculé le pourcentage des élèves qui ne sont pas demi-pensionnaires.",
+							"label": "part des autres"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a*B>b*A|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nord : $\\frac{{{a}}}{{{A}}} = \\frac{{{pa}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{pa}}~\\% }$.",
+					"Sud : $\\frac{{{b}}}{{{B}}} = \\frac{{{pb}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{pb}}~\\% }$.",
+					"La part est la plus grande $\\textcolor{{{color:primary}}}{\\text{au collège {{if:a*B>b*A|Nord|Sud}}}}$. {{if:a*B>b*A|Le collège Sud compte pourtant plus de demi-pensionnaires : les deux collèges n'ont pas le même nombre d'élèves, on compare les pourcentages, pas les effectifs.|Les deux collèges n'ont pas le même nombre d'élèves : on compare les pourcentages, pas les effectifs.}}"
+				]
+			},
+			"hint": "Écris chaque part comme une fraction de dénominateur $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 36 ; 40 ; 1",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["36", "40", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour un pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["9", "40", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $9$ élèves sur $25$, ce n'est pas $9$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["0,36", "40", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["64", "40", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage des élèves qui ne font pas de sport en club."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour un pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["36", "8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $8$ élèves sur $20$, ce n'est pas $8$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["36", "0,4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["36", "60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage des élèves qui ne font pas de sport en club."
+			}
+		},
+		{
+			"description": "Erreur : autre choix",
+			"variationIndex": 0,
+			"variables": {
+				"A": "25",
+				"a": "9",
+				"b": "8"
+			},
+			"answers": ["36", "40", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste : 60 ; 40 ; 0",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["60", "40", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour un pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["180", "40", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $180$ élèves sur $300$, ce n'est pas $180$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["0,6", "40", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["40", "40", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage des élèves qui ne sont pas demi-pensionnaires."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif pris pour un pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["60", "200", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $200$ élèves sur $500$, ce n'est pas $200$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["60", "0,4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["60", "60", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage des élèves qui ne sont pas demi-pensionnaires."
+			}
+		},
+		{
+			"description": "Erreur : autre choix",
+			"variationIndex": 1,
+			"variables": {
+				"A": "300",
+				"B": "500",
+				"pa": "60",
+				"pb": "40"
+			},
+			"answers": ["60", "40", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
