@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts palotins-2
 date: 2026-12-21
-status: phase 0 validée, en cours
+status: fini (#4410, 2026-12-21)
 ---
 
 # Lot d'écarts `palotins-2`
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David le 2026-12-21 (« je valide », Palotin visible en plein écran pour V346).
-- **Prochaine action** : revue `code-reviewer`, puis PR ; après merge, barrer V346 V347 V348 au registre et clore le lot.
-- **En attente de David** : rien.
-- **Pièges** : spec `VERIFS_PORT=5179 pnpm test:verifs palotins-2-ecran --project=ordi-chrome`
-  (verrou `eleves-10-15`) ; la bulle d'un passage ne revient pas à chaque essai, la spec ne teste
-  que l'avatar.
-- **Worktree** : `../ubumaths-wt-ecarts-palotins-2`, branche `fix/ecarts-palotins-2`.
+- **État** : lot fini, #4410 mergé le 2026-12-21 ; V346 V347 V348 barrés au registre.
+- **Prochaine action** : aucune. **En attente de David** : rien.
+- **Pièges** : E121 relevé à côté (calculatrice large peut-être sous le calque plein écran), au
+  registre, à ranger. **Worktree / branche** : retirés.
 
 ## Écarts
 
