@@ -178,3 +178,5 @@ calcul-litteral-erreurs-4 --publier` (9 modifiés, vérifiés en prod). Ids et m
   chapitre lié). Vérifié en prod : 16 séries, 16 rattachements, 48 entrées de modèles (= le fichier), aucune série
   sans notion ni partie, Préparation dans sa section. Ids commités. Journal d'année : chapitre 8 coché, Préparation
   inscrite à revoir. Chantier clos, journal archivé.
+- 2026-12-21 : cartes C1 et C3 ajoutées en tête de la Préparation de 3e « Simple distributivité »
+  (`3-calcul-litteral.json`, complétée en prod par David, vérifiée), #4381 mergée.
