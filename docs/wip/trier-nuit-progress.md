@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, tri de la nuit du 2026-12-21 en PR (branche `test/verifs-nuit-2026-12-21`)._
+_Mis à jour le 2026-12-21, tri de la nuit du 2026-12-21 mergé (#4377)._
 
 - **État** : nuit du 2026-12-21 triée : 34 rouges nouveaux, neuf tests. Six tests recalés sur des changements voulus ou un artefact (#1630, #2551, #2643, #2980, Grand Prix démo, sons du Czar sous Firefox), #1579 lit la classe en base, #2986 vert après remise de la base locale (nuit du 20 arrêtée en plein `mathoux-decorations`). Czar démo WebKit = E120.
 - **Prochaine action** : nuit du 2026-12-22 : les sept tests touchés verts sur les six navigateurs (sauf Czar démo WebKit, E120) ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19 ; toujours rouge le 21, déjà connu).
-- **En attente de David** : merger la PR du tri. #1748 (E113), E107 et E120 restent rouges : à ne pas retrier.
+- **En attente de David** : rien. #1748 (E113), E107 et E120 restent rouges : à ne pas retrier.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer. Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-21` (`test/verifs-nuit-2026-12-21`), retiré par `pr:merger`.
+- **Worktree / branche** : aucun (celui du 2026-12-21 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
