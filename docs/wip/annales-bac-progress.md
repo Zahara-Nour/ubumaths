@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4390) livrée (v0.165.0). **PR 1 bis (#4399) mergée et migrée en prod** (2026-12-21, `20261221121912`) ; vérifié en lecture seule : 304 `technique`, 168 `application`, 10 `synthese`, 5 `recherche`, 0 `automatisme` ; `updated_at` inchangés (max 2026-12-18) ; contrainte aux quatre catégories ; trigger `exercises_updated_at` réactivé. Code de #4399 pas encore en prod (au prochain `deploy:prod`, sans contrainte d'ordre désormais). Aucun worktree ouvert.
-- **Prochaine action** : PR 2 (thèmes) dans un worktree neuf (`ubumaths-wt-annales-bac-themes`) : tables liste/groupes/liens/correspondance remplies depuis `annales-bac-table-themes.md`, RLS, éditeur avec propositions (§ « Découpage en PR », 2). Revue `code-reviewer` + `security-auditor`. Question d'accès à poser à David avant le SQL.
+- **État** : PR 1 et 1 bis livrées et migrées. **PR 2 (thèmes) en cours** sur `feat/annales-bac-themes`. Phase 0 de la PR 2 tranchée (§ « PR 2 — thèmes »). Arbre local = arbre de prod (637 nœuds actifs, mêmes id, md5 vérifié le 2026-12-21).
+- **Prochaine action** : migration (groupes, thèmes, liens, correspondance dépliée), tests d'intégration RLS, fonction de propositions, API, éditeur. Revue `code-reviewer` + `security-auditor`.
 - **En attente de David** : rien.
 - **Pièges** : `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` ignoré par git : chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Corrigés retirés exprès : ne pas les re-télécharger.
-- **Worktree** : aucun (le prochain part d'`origin/main`).
+- **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac-themes` (branche `feat/annales-bac-themes`).
 
 ## But
 
@@ -414,3 +414,16 @@ test d'intégration le cas « format changé par `save_exercise_with_version` »
 - Mineurs : `?category=automatisme` → filtre Technique. `exerciseToExport(V2)` laissé tel quel (un export `automatisme` se réimporte en `technique`).
 - Sécurité (b) : trois cas `save_exercise_with_version` (auteur, format inconnu 23514, élève) au test d'intégration.
 - Rendu vu (`pnpm voir`, ordi, prof) : éditeur d'un exercice `automatisme` → « Technique », menu à 4 catégories, format « Classique » ; bibliothèque `?category=automatisme` → filtre Technique, 278 exercices, badge QCM ; 0 erreur de console.
+
+## PR 2 — thèmes
+
+### Réponses de David (2026-12-21)
+
+- **Question d'accès** : d'accord avec la proposition. Liste des thèmes, groupes et correspondance lisibles par
+  tous (même sans compte), écrits par l'admin seul ; thèmes d'un exercice lus quand on lit l'exercice, écrits par
+  le prof auteur (comme ses nœuds) ; aucune donnée d'élève lue en plus.
+- **Correspondance enregistrée dépliée** (David suit la recommandation) : la migration lit la table une fois
+  (nœud = lui et sa descendance, exceptions « sauf » respectées) et écrit une ligne par nœud et par thème. Un
+  nœud ajouté plus tard ne propose rien tant qu'il n'est pas ajouté ; contrôle des nœuds sans thème prévu.
+  Écarté : héritage du parent (les « sauf » ne s'expriment pas → thèmes en trop précochés).
+- **Précochés** : **tous** les thèmes proposés arrivent cochés, triés du plus fréquent au moins fréquent.
