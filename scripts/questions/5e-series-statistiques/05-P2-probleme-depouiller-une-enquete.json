@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "5-075"
+	},
+	"title": "Problème : dépouiller une enquête",
+	"description": "Dépouiller une enquête : 20 réponses brutes (couleur préférée, fruit préféré), effectif d'une réponse tirée puis sa fréquence en pourcentage ; erreurs prévues : une réponse oubliée, comptée deux fois, 20 − effectif ; effectif écrit en %, fréquence décimale sans × 100, part des autres",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a demandé à $20$ élèves leur couleur préférée. Voici leurs réponses :\n\nrouge, bleu, rouge, vert, rouge, bleu, bleu, jaune, vert, vert, rouge, rouge, bleu, rouge, vert, jaune, rouge, vert, vert, bleu.\n\nL'effectif de la réponse « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} » est $?$.\n\nSa fréquence est $?~\\%$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:k==1|7|{{if:k==2|5|{{if:k==3|6|2}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"message": "Il en manque une : recompte les réponses « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} » en les barrant une à une.",
+							"label": "une réponse oubliée"
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"message": "Tu en as une de trop : une réponse a été comptée deux fois. Barre chaque réponse déjà comptée.",
+							"label": "une réponse comptée deux fois"
+						},
+						{
+							"answer": "{{eval:20-n}}",
+							"message": "${{eval:20-n}}$, c'est le nombre de réponses qui ne sont pas « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} ».",
+							"label": "20 − effectif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{n}}$ réponses sur $20$, ce n'est pas ${{n}}$ sur $100$.",
+							"label": "effectif écrit en %"
+						},
+						{
+							"answer": "{{eval:n/20;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-5*n}}",
+							"message": "C'est le pourcentage des réponses qui ne sont pas « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} ».",
+							"label": "part des autres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les réponses « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} » en les barrant une à une : il y en a $\\textcolor{{{color:primary}}}{ {{n}} }$.",
+					"Il y a $20$ réponses en tout : la fréquence est $\\frac{{{n}}}{20} = \\frac{{{eval:5*n}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{eval:5*n}}~\\% }$."
+				]
+			},
+			"hint": "Barre les réponses « {{if:k==1|rouge|{{if:k==2|bleu|{{if:k==3|vert|jaune}}}}}} » une à une en les comptant."
+		},
+		{
+			"statement": "On a demandé à $20$ élèves leur fruit préféré. Voici leurs réponses :\n\nbanane, banane, orange, pomme, banane, fraise, orange, banane, banane, orange, fraise, fraise, pomme, pomme, banane, fraise, fraise, fraise, pomme, banane.\n\nL'effectif de la réponse « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} » est $?$.\n\nSa fréquence est $?~\\%$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:k==1|4|{{if:k==2|7|{{if:k==3|6|3}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"message": "Il en manque une : recompte les réponses « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} » en les barrant une à une.",
+							"label": "une réponse oubliée"
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"message": "Tu en as une de trop : une réponse a été comptée deux fois. Barre chaque réponse déjà comptée.",
+							"label": "une réponse comptée deux fois"
+						},
+						{
+							"answer": "{{eval:20-n}}",
+							"message": "${{eval:20-n}}$, c'est le nombre de réponses qui ne sont pas « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} ».",
+							"label": "20 − effectif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as écrit l'effectif comme un pourcentage : ${{n}}$ réponses sur $20$, ce n'est pas ${{n}}$ sur $100$.",
+							"label": "effectif écrit en %"
+						},
+						{
+							"answer": "{{eval:n/20;d}}",
+							"message": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage.",
+							"label": "fréquence décimale sans × 100"
+						},
+						{
+							"answer": "{{eval:100-5*n}}",
+							"message": "C'est le pourcentage des réponses qui ne sont pas « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} ».",
+							"label": "part des autres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les réponses « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} » en les barrant une à une : il y en a $\\textcolor{{{color:primary}}}{ {{n}} }$.",
+					"Il y a $20$ réponses en tout : la fréquence est $\\frac{{{n}}}{20} = \\frac{{{eval:5*n}}}{100}$, soit $\\textcolor{{{color:primary}}}{ {{eval:5*n}}~\\% }$."
+				]
+			},
+			"hint": "Barre les réponses « {{if:k==1|pomme|{{if:k==2|banane|{{if:k==3|fraise|orange}}}}}} » une à une en les comptant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 7 ; 35",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["7", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : une réponse oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["6", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en manque une : recompte les réponses « rouge » en les barrant une à une."
+			}
+		},
+		{
+			"description": "Erreur prévue : une réponse comptée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["8", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu en as une de trop : une réponse a été comptée deux fois. Barre chaque réponse déjà comptée."
+			}
+		},
+		{
+			"description": "Erreur prévue : 20 − effectif",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["13", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$13$, c'est le nombre de réponses qui ne sont pas « rouge »."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif écrit en %",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $7$ réponses sur $20$, ce n'est pas $7$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["7", "0,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["7", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage des réponses qui ne sont pas « rouge »."
+			}
+		},
+		{
+			"description": "Réponse juste : 7 ; 35",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["7", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : une réponse oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["6", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il en manque une : recompte les réponses « banane » en les barrant une à une."
+			}
+		},
+		{
+			"description": "Erreur prévue : une réponse comptée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["8", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu en as une de trop : une réponse a été comptée deux fois. Barre chaque réponse déjà comptée."
+			}
+		},
+		{
+			"description": "Erreur prévue : 20 − effectif",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["13", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$13$, c'est le nombre de réponses qui ne sont pas « banane »."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif écrit en %",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'effectif comme un pourcentage : $7$ réponses sur $20$, ce n'est pas $7$ sur $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence décimale sans × 100",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["7", "0,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence en écriture décimale : multiplie-la par $100$ pour l'écrire en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des autres",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["7", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage des réponses qui ne sont pas « banane »."
+			}
+		}
+	]
+}

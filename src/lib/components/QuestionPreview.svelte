@@ -178,7 +178,7 @@
 	}
 </script>
 
-@ <Card.Root>
+<Card.Root>
 	<Card.Header>
 		<div class="space-y-4">
 			<div class="flex items-center justify-between">

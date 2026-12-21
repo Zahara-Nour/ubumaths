@@ -1,0 +1,820 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "5-083"
+	},
+	"title": "Problème : comparer deux probabilités",
+	"description": "Comparer deux probabilités : deux sacs de boules rouges et bleues (dénominateurs 6 ou 8 contre 10 ou 12), une roue contre un dé ; probabilité de chaque situation puis la plus favorable (erreurs prévues : favorables ÷ défavorables, fraction renversée, probabilité de l’autre couleur ou de perdre)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le sac A contient ${{r}}$ boules rouges et ${{v}}$ boules bleues. Le sac B contient ${{s}}$ boules rouges et ${{w}}$ boules bleues. Toutes les boules sont pareilles au toucher. On tire une boule au hasard dans un sac : on gagne si elle est rouge.\n\nLa probabilité de gagner est $?$ avec le sac A et $?$ avec le sac B.\n\nLe plus favorable est :\n\n```choix\nmelanger: non\n- le sac A\n- le sac B\n- les deux sacs, autant\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "6|8"
+				},
+				{
+					"name": "u",
+					"expression": "10|12"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:t-2}}"
+				},
+				{
+					"name": "s",
+					"expression": "2..{{eval:u-2}}"
+				},
+				{
+					"name": "v",
+					"expression": "eval:t-r"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u-s"
+				},
+				{
+					"name": "L",
+					"expression": "eval:t*u/gcd(t,u)"
+				}
+			],
+			"conditions": ["2*r!=t", "2*s!=u", "r*u!=s*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{r}} }{ {{t}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{r}} }{ {{v}} }",
+							"message": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac.",
+							"label": "rouges ÷ bleues"
+						},
+						{
+							"answer": "\\dfrac{ {{t}} }{ {{r}} }",
+							"message": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules.",
+							"label": "fraction renversée"
+						},
+						{
+							"answer": "\\dfrac{ {{v}} }{ {{t}} }",
+							"message": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge.",
+							"label": "probabilité de la bleue"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\dfrac{ {{s}} }{ {{u}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{s}} }{ {{w}} }",
+							"message": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac.",
+							"label": "rouges ÷ bleues"
+						},
+						{
+							"answer": "\\dfrac{ {{u}} }{ {{s}} }",
+							"message": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules.",
+							"label": "fraction renversée"
+						},
+						{
+							"answer": "\\dfrac{ {{w}} }{ {{u}} }",
+							"message": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge.",
+							"label": "probabilité de la bleue"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:r*u>s*t|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les boules sont pareilles au toucher : chacune a la même chance d'être tirée. La probabilité de gagner est $\\dfrac{\\text{nombre de boules rouges}}{\\text{nombre total de boules}}$.",
+					"Sac A : ${{r}}$ rouges sur ${{t}}$ boules, la probabilité est $\\textcolor{{{color:primary}}}{ \\dfrac{ {{r}} }{ {{t}} } }$. Sac B : ${{s}}$ rouges sur ${{u}}$ boules, la probabilité est $\\textcolor{{{color:primary}}}{ \\dfrac{ {{s}} }{ {{u}} } }$.",
+					"Pour comparer, on écrit les deux fractions avec le dénominateur ${{L}}$ : $\\dfrac{ {{r}} }{ {{t}} } = \\dfrac{ {{eval:r*L/t}} }{ {{L}} }$ et {{if:u==L|$\\dfrac{ {{s}} }{ {{u}} }$ l'a déjà.|$\\dfrac{ {{s}} }{ {{u}} } = \\dfrac{ {{eval:s*L/u}} }{ {{L}} }$.}}",
+					"{{if:r*u>s*t|${{eval:r*L/t}} > {{eval:s*L/u}}$ : le plus favorable est $\\textcolor{{{color:primary}}}{ \\text{le sac A} }$.|${{eval:s*L/u}} > {{eval:r*L/t}}$ : le plus favorable est $\\textcolor{{{color:primary}}}{ \\text{le sac B} }$.}} Compter seulement les boules rouges ne suffit pas : il faut les rapporter au nombre total de boules du sac. Et les probabilités ne sont pas égales : les deux sacs ne se valent pas."
+				]
+			},
+			"hint": "Pour comparer les deux probabilités, écris-les avec le même dénominateur."
+		},
+		{
+			"statement": "Jeu de la roue : une roue est partagée en ${{n}}$ secteurs égaux, dont ${{g}}$ sont gagnants ; on la fait tourner. Jeu du dé : on lance un dé équilibré à $6$ faces et on gagne si on obtient {{if:k==1|le $6$|un nombre supérieur ou égal à ${{eval:7-k}}$}}.\n\nLa probabilité de gagner est $?$ avec la roue et $?$ avec le dé.\n\nLe jeu le plus favorable est :\n\n```choix\nmelanger: non\n- la roue\n- le dé\n- les deux jeux, autant\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8|10|12"
+				},
+				{
+					"name": "g",
+					"expression": "2..{{eval:n-2}}"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|4|5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:6*n/gcd(6,n)"
+				}
+			],
+			"conditions": ["2*g!=n", "6*g!=k*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{g}} }{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{g}} }{ {{eval:n-g}} }",
+							"message": "Tu as divisé par le nombre de secteurs perdants : divise par le nombre **total** de secteurs, ${{n}}$.",
+							"label": "gagnants ÷ perdants"
+						},
+						{
+							"answer": "\\dfrac{ {{n}} }{ {{g}} }",
+							"message": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de secteurs gagnants divisé par le nombre total de secteurs.",
+							"label": "fraction renversée"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:n-g}} }{ {{n}} }",
+							"message": "C'est la probabilité de perdre : on cherche celle de gagner.",
+							"label": "probabilité de perdre"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ 6 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}} }{ {{eval:6-k}} }",
+							"message": "Tu as divisé par le nombre de faces perdantes : divise par le nombre **total** de faces, $6$.",
+							"label": "gagnantes ÷ perdantes"
+						},
+						{
+							"answer": "\\dfrac{ 6 }{ {{k}} }",
+							"message": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de faces gagnantes divisé par le nombre total de faces.",
+							"label": "fraction renversée"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:6-k}} }{ 6 }",
+							"message": "C'est la probabilité de perdre : on cherche celle de gagner.",
+							"label": "probabilité de perdre"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:6*g>k*n|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les secteurs sont égaux et le dé est équilibré : les issues sont équiprobables. La probabilité de gagner est $\\dfrac{\\text{nombre d'issues gagnantes}}{\\text{nombre total d'issues}}$.",
+					"Roue : ${{g}}$ secteurs gagnants sur ${{n}}$, la probabilité est $\\textcolor{{{color:primary}}}{ \\dfrac{ {{g}} }{ {{n}} } }$. Dé : {{if:k==1|seul le $6$ gagne|{{if:k==2|le $5$ et le $6$ gagnent, soit $2$ faces|les faces de ${{eval:7-k}}$ à $6$ gagnent, soit ${{k}}$ faces}}}} sur $6$, la probabilité est $\\textcolor{{{color:primary}}}{ \\dfrac{ {{k}} }{ 6 } }$.",
+					"Pour comparer, on écrit les deux fractions avec le dénominateur ${{L}}$ : {{if:n==L|$\\dfrac{ {{g}} }{ {{n}} }$ l'a déjà|$\\dfrac{ {{g}} }{ {{n}} } = \\dfrac{ {{eval:g*L/n}} }{ {{L}} }$}} et $\\dfrac{ {{k}} }{6} = \\dfrac{ {{eval:k*L/6}} }{ {{L}} }$.",
+					"{{if:6*g>k*n|${{eval:g*L/n}} > {{eval:k*L/6}}$ : le plus favorable est $\\textcolor{{{color:primary}}}{ \\text{la roue} }$.|${{eval:k*L/6}} > {{eval:g*L/n}}$ : le plus favorable est $\\textcolor{{{color:primary}}}{ \\text{le dé} }$.}} On compare les probabilités, pas les nombres d'issues gagnantes ; elles ne sont pas égales : les deux jeux ne se valent pas."
+				]
+			},
+			"hint": "Pour comparer les deux probabilités, écris-les avec le même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : \\frac{3}{8} ; \\frac{5}{12} ; 1",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{12}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, en décimal",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["0,375", "\\frac{5}{12}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, fraction non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{10}{24}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : rouges ÷ bleues",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{5}{12}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{8}{3}", "\\frac{5}{12}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : probabilité de la bleue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{5}{8}", "\\frac{5}{12}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : rouges ÷ bleues",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{7}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{12}{5}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : probabilité de la bleue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{7}{12}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge."
+			}
+		},
+		{
+			"description": "Erreur de choix : le sac A",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{12}", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur de choix : les deux sacs",
+			"variationIndex": 0,
+			"variables": {
+				"t": "8",
+				"u": "12",
+				"r": "3",
+				"s": "5",
+				"v": "5",
+				"w": "7",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{12}", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponses justes : \\frac{5}{6} ; \\frac{7}{10} ; 0",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{7}{10}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, au dénominateur commun",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{21}{30}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : rouges ÷ bleues",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{1}", "\\frac{7}{10}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{6}{5}", "\\frac{7}{10}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : probabilité de la bleue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{7}{10}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : rouges ÷ bleues",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{7}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules du sac."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{10}{7}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de boules rouges divisé par le nombre total de boules."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : probabilité de la bleue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{3}{10}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule bleue : on cherche celle de tirer une boule rouge."
+			}
+		},
+		{
+			"description": "Erreur de choix : le sac B, plus de boules rouges",
+			"variationIndex": 0,
+			"variables": {
+				"t": "6",
+				"u": "10",
+				"r": "5",
+				"s": "7",
+				"v": "1",
+				"w": "3",
+				"L": "30"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{7}{10}", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponses justes : \\frac{3}{8} ; \\frac{2}{6} ; 0",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{2}{6}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, simplifiée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{1}{3}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, en décimal",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["0,375", "\\frac{2}{6}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : gagnants ÷ perdants",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{2}{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de secteurs perdants : divise par le nombre **total** de secteurs, $8$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{8}{3}", "\\frac{2}{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de secteurs gagnants divisé par le nombre total de secteurs."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : probabilité de perdre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{5}{8}", "\\frac{2}{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de perdre : on cherche celle de gagner."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : gagnantes ÷ perdantes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{2}{4}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de faces perdantes : divise par le nombre **total** de faces, $6$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{6}{2}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de faces gagnantes divisé par le nombre total de faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : probabilité de perdre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{4}{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de perdre : on cherche celle de gagner."
+			}
+		},
+		{
+			"description": "Erreur de choix : le dé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{2}{6}", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur de choix : les deux jeux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"g": "3",
+				"k": "2",
+				"L": "24"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{2}{6}", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponses justes : \\frac{3}{10} ; \\frac{4}{6} ; 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{4}{6}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : gagnants ÷ perdants",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{7}", "\\frac{4}{6}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de secteurs perdants : divise par le nombre **total** de secteurs, $10$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{10}{3}", "\\frac{4}{6}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de secteurs gagnants divisé par le nombre total de secteurs."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : probabilité de perdre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{4}{6}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de perdre : on cherche celle de gagner."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : gagnantes ÷ perdantes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{4}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de faces perdantes : divise par le nombre **total** de faces, $6$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : fraction renversée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{6}{4}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta fraction est à l'envers : une probabilité ne dépasse jamais $1$. C'est le nombre de faces gagnantes divisé par le nombre total de faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : probabilité de perdre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{2}{6}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de perdre : on cherche celle de gagner."
+			}
+		},
+		{
+			"description": "Erreur de choix : la roue",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"g": "3",
+				"k": "4",
+				"L": "30"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{4}{6}", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

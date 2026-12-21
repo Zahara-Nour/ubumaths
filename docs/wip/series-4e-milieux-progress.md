@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-21 : lot écrit et vérifié, PR #4408 ouverte, brouillons à créer en prod par David._
 
-- **État** : découpage et composition validés (« oui », 2026-12-21) ; phase 0 du lot proposée (14 neufs, 3 publiés
-  à compléter) · **Prochaine action** : à la validation, worktree `series-4e-milieux`, générateurs du lot ·
-  **En attente de David** : validation de la phase 0 ·
-  **Pièges** : `a95aedfd` (construction) a une alerte dans la page à cocher (solution non dessinée), à voir dans
-  l'aperçu · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; 14 neufs (122 specs vertes) et 3 publiés complétés (18 specs) sur la
+  branche `feat/series-4e-milieux` ; simulations prod : 14 à créer, 3 à modifier ; essai local fait · **Prochaine
+  action** : ids dans les fichiers, migration de rangement (`migration-rangement.ts --nom 4_series_milieux`) dans la
+  PR #4408, merge · **En attente de David** : `create-questions --publier` et `update-published-questions --lot
+milieux-erreurs-4 --publier` depuis le worktree · **Pièges** : ne pas merger #4408 avant les ids ·
+  **Worktree / branche** : `../ubumaths-wt-series-4e-milieux`, `feat/series-4e-milieux`.
 
 ---
 
@@ -139,3 +140,8 @@ David) :
 - 2026-12-21 : chapitre retrouvé (4 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher). Journal d'année : chapitre 11 en cours.
 - 2026-12-21 : composition validée (« oui ») ; phase 0 du lot proposée (14 neufs, 3 publiés à compléter).
+- 2026-12-21 : phase 0 validée (« oui »). Worktree `series-4e-milieux` ; générateurs `questions/series-4e-milieux.py` et
+  `-erreurs.py` (sur la branche) ; 14 neufs (122 specs) et 3 publiés complétés (18 specs ajoutées, seuls
+  `expectedErrors` et specs changent), 0 souci sur tous les tirages ; simulations prod : 14 à créer, 3 à modifier ;
+  essai local : 14 brouillons, 5 aperçus sans erreur de console. Écart à la phase 0 : quatre messages d'erreur disent
+  les segments en mots (« la façade », « le côté opposé à C ») au lieu de `$[AB]$`, que le juge réécrit. PR #4408.

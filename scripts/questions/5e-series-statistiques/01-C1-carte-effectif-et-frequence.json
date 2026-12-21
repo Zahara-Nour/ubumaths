@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "5-134"
+	},
+	"title": "Carte : effectif et fréquence",
+	"description": "Carte de cours : effectif, effectif total ; fréquence = effectif ÷ effectif total, entre 0 et 1 ; fraction, décimal ou pourcentage (6 sur 24 = 1/4 = 0,25 = 25 %) ; somme des fréquences = 1",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'appelle-t-on l'effectif et la fréquence d'une valeur ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**effectif** d'une valeur est le nombre de fois où elle apparaît dans la série ; l'**effectif total** est le nombre de données.",
+					"La **fréquence** d'une valeur est son effectif divisé par l'effectif total : un nombre compris entre $0$ et $1$.",
+					"Elle s'écrit en fraction, en écriture décimale ou en pourcentage : $6$ élèves sur $24$, c'est $\\frac{6}{24} = \\frac{1}{4} = 0{,}25 = 25~\\%$.",
+					"La somme des fréquences de toutes les valeurs vaut $1$, c'est-à-dire $100~\\%$."
+				]
+			},
+			"hint": "Par quoi divise-t-on l'effectif d'une valeur pour obtenir sa fréquence ?"
+		}
+	],
+	"testSpecs": []
+}
