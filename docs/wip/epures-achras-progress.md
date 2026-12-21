@@ -36,6 +36,41 @@ Ce qui manque pour une épure :
   côté, report d'angle… ;
 - un marqueur qui dit « défi » au tirage des jeux de classe (Q2).
 
+### Relevé des outils de géométrie (2026-12-21, demandé par David avant ses réponses)
+
+Trois moteurs, un seul langage de figures :
+
+- `geometry-core` (~37 000 lignes) : le langage de figures (93 instructions), la `Figure` et son
+  graphe de dépendances ; dessine le bloc ` ```figure `, les figures stockées, l'Atelier.
+- `constructions-v2` (~11 000 lignes) : les constructions animées (`/constructions`). Voies
+  `@euclide` déjà écrites : médiatrice, bissectrice, perpendiculaire, parallèle, cercle
+  circonscrit, report d'angle (`transporte`), triangle équilatéral, report de longueur.
+  Bibliothèque : 86 constructions classiques (lots 1 à 4 : compas seul, tangentes, polygones
+  réguliers…).
+- `questions/construction` (~16 000 lignes) : la case `figure` de l'élève. `constructionOf`
+  (`instruments.ts`) refait la construction de proche en proche à partir des coordonnées : point
+  construit = point de départ ou intersection de deux traits construits ; exceptions voulues
+  (compas piqué n'importe où sur un axe, deux cercles de même rayon pris à l'œil, équerre sur un
+  point quelconque d'un côté).
+
+Ce qui en découle pour les épures :
+
+- **Pas besoin d'un juge « on déforme »** : `constructionOf` refuse déjà tout ce qui n'est pas
+  construit.
+- **La réponse ne garde que la figure finale** (20 objets au plus, `answer.ts`) ; « Effacer »
+  retire le dernier objet sans trace. Compter les gestes = compter les traits gardés, sauf à
+  ajouter un historique à la réponse.
+- **La graine existe** : les variables `{{…}}` d'un modèle passent dans la figure ; le serveur
+  sait refaire la question.
+- **Perpendiculaire et parallèle** sont jugées, mais l'auteur doit mettre l'équerre dans
+  `outils:` sur papier uni ; au compas seul, le juge les accepterait probablement (à prouver par
+  un test).
+- **Pas encore jugés** : centre d'un cercle donné, tangente, carré au compas, report d'angle.
+  Piste : ouvrir `point/droite/cercle X = <expression>` à n'importe quelle expression du langage
+  sur papier uni pour une épure (à vérifier : pourquoi la liste est fermée aujourd'hui).
+- **Descente** : la liste blanche (`figure` seul, nom exact) écarte déjà `figure-a-completer`.
+  **Jeux de classe** : la figure à compléter n'est pas écartée (Q2).
+
 ## Phase 0 de l'étape 1 (le bloc)
 
 Questions posées à David le 2026-12-21 (voir la conversation) :
