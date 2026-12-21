@@ -129,7 +129,7 @@
 				{/if}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="scheduled">
-				Planifies
+				Planifiés
 				{#if scheduled.length > 0}
 					<span class="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs dark:bg-blue-900">
 						{scheduled.length}
@@ -145,7 +145,7 @@
 				{/if}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="cancelled">
-				Annules
+				Annulés
 				{#if cancelled.length > 0}
 					<span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs dark:bg-red-900">
 						{cancelled.length}
@@ -211,7 +211,7 @@
 			{#if scheduled.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
 					<Calendar class="mx-auto mb-4 h-12 w-12 opacity-50" />
-					<p>Aucun tournoi planifie</p>
+					<p>Aucun tournoi planifié</p>
 					<p class="mt-2 text-sm">Créez un tournoi pour commencer</p>
 					<Button onclick={handleCreateNew} class="mt-4">
 						<Plus class="mr-2 h-4 w-4" />

@@ -120,7 +120,7 @@
 	// Color options for MySelect
 	// Icon options for MySelect
 	let iconItems = $derived([
-		{ value: '', label: 'Aucune icone' },
+		{ value: '', label: 'Aucune icône' },
 		...CHAPTER_ICONS.map((i) => ({ value: i, label: i }))
 	]);
 
@@ -479,7 +479,7 @@
 			</div>
 
 			<div class="space-y-2">
-				<Label>Icone</Label>
+				<Label>Icône</Label>
 				<MySelect type="single" bind:value={createIcon} items={iconItems} />
 				<input type="hidden" name="icon" value={createIcon} />
 			</div>
@@ -538,7 +538,7 @@
 				</div>
 
 				<div class="space-y-2">
-					<Label>Icone</Label>
+					<Label>Icône</Label>
 					<MySelect type="single" bind:value={editIcon} items={iconItems} />
 					<input type="hidden" name="icon" value={editIcon} />
 				</div>

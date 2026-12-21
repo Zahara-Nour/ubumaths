@@ -125,7 +125,7 @@
 						id="name"
 						name="name"
 						type="text"
-						placeholder="Ex: Mon template personnalise"
+						placeholder="Ex: Mon template personnalisé"
 						bind:value={name}
 						disabled={!canEdit}
 						required

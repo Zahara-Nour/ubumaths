@@ -313,12 +313,12 @@
 				<!-- Top X Games -->
 				<div class="space-y-4">
 					<div class="flex items-center justify-between">
-						<Label>Meilleures parties comptabilisees</Label>
+						<Label>Meilleures parties comptabilisées</Label>
 						<span class="font-semibold">{topXGames[0]}</span>
 					</div>
 					<Slider type="multiple" bind:value={topXGames} min={1} max={20} step={1} class="w-full" />
 					<p class="text-sm text-muted-foreground">
-						Le classement sera base sur la moyenne des {topXGames[0]} meilleures parties de chaque joueur
+						Le classement sera basé sur la moyenne des {topXGames[0]} meilleures parties de chaque joueur
 					</p>
 				</div>
 			</Card.Content>

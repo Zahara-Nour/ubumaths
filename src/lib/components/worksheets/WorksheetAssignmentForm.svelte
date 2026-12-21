@@ -676,7 +676,7 @@
 
 			<!-- Optional title override -->
 			<div class="space-y-2">
-				<Label for="title">Titre personnalise (optionnel)</Label>
+				<Label for="title">Titre personnalisé (optionnel)</Label>
 				<Input
 					id="title"
 					bind:value={title}
@@ -686,7 +686,7 @@
 
 			<!-- Instructions -->
 			<div class="space-y-2">
-				<Label for="instructions">Instructions supplementaires</Label>
+				<Label for="instructions">Instructions supplémentaires</Label>
 				<Textarea
 					id="instructions"
 					bind:value={instructions}
@@ -716,7 +716,7 @@
 		<Card.Header>
 			<Card.Title class="flex items-center gap-2">
 				<Calendar class="h-5 w-5" />
-				Disponibilite
+				Disponibilité
 			</Card.Title>
 		</Card.Header>
 		<Card.Content class="space-y-4">
