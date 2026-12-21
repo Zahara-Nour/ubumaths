@@ -53,7 +53,8 @@
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
- *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5
+ *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
+ *          calcul-litteral-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1536,6 +1537,26 @@ const PUISSANCES_ERREURS_5: readonly string[] = [
 	'9d9b2301-700d-4613-bba3-5c62017fb193' // 5 « Calculer avec des carrés et des cubes »
 ];
 
+const CALCUL_LITTERAL_ERREURS_5: readonly string[] = [
+	'9815bed5-0680-42da-8e41-5840cfae89f8', // 5 « Écrire une formule »
+	'61ffb696-de5f-4c8f-a09d-7298682b5a0c', // 5 « Écrire une formule de périmètre ou d'aire »
+	'd0e52256-07bd-40b5-bfbf-4f768c232ef8', // 5 « Calculer en substituant une valeur »
+	'6f196b0c-bb7f-47b0-a842-de67922c3566', // 5 « Calculer en substituant les variables »
+	'027d1e21-9904-4684-99a9-7f118be80df9', // 5 « Calculer une expression avec un carré ou un cube » (entiers)
+	'e1f18ff5-bf48-4354-a1e5-c8ed17acd925', // 5 « Calculer une expression avec un carré ou un cube » (décimaux)
+	'9356e80e-54a5-4a3d-b581-77d4f5c4dd4c', // 5 « Réduire une somme »
+	'378f7535-ea7f-44ef-98ea-bb7d9c3c105f', // 5 « Réduire une somme »
+	'8af22815-8c2a-4413-bad8-168028fcb30a', // 5 « Réduire une expression »
+	'ac5d0413-2eee-4bed-998b-d540701667a0', // 5 « Réduire une somme »
+	'08a3f943-6c02-448b-b157-32b19c568e76', // 5 « Réduire un produit »
+	'7410800b-83d3-40a3-8a2d-dc4b16a4679d', // 5 « Simplifier à l'aide d'un carré ou d'un cube »
+	'd4679e2d-e8dc-4577-b7c4-1ef739189f8e', // 5 « Développer »
+	'2f556139-902b-4d03-853b-ad07d8fafc61', // 5 « Développer avec un facteur décimal »
+	'e66089e0-b7bd-49fe-a968-9a8df3d325fd', // 5 « Trouver un facteur commun »
+	'9231b54b-4e3d-4eef-9382-f27f18544c66', // 5 « Factoriser »
+	'1e68327e-c5eb-47ba-88b0-c3af2e9525ba' // 5 « Factoriser ax + bx »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1882,6 +1903,10 @@ const LOTS: Record<string, Lot> = {
 	'puissances-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-puissances-erreurs',
 		cibles: PUISSANCES_ERREURS_5
+	},
+	'calcul-litteral-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-calcul-litteral-erreurs',
+		cibles: CALCUL_LITTERAL_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

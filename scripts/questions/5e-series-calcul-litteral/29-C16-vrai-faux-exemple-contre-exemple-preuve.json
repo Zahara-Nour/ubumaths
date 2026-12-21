@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-041"
+	},
+	"title": "Cours : vrai ou faux sur exemple, contre-exemple et preuve",
+	"description": "Vrai ou faux : trois exemples ne prouvent pas (faux) ; un contre-exemple suffit (vrai) ; une conjecture n’est pas prouvée (faux) ; 3n + 3 = 3(n + 1) prouve un multiple de 3 (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vérifier une affirmation sur trois exemples prouve qu'elle est toujours vraie.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Trois exemples ne disent rien des autres nombres : une affirmation peut être vraie pour trois nombres et fausse pour un quatrième.",
+					"Pour prouver qu'elle est toujours vraie, on écrit avec une lettre et on transforme l'expression."
+				]
+			},
+			"hint": "Peut-on essayer tous les nombres un par un ?"
+		},
+		{
+			"statement": "Un seul contre-exemple suffit à prouver qu'une affirmation est fausse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une affirmation « pour tout nombre » est fausse dès qu'un seul nombre ne la vérifie pas.",
+					"Exemple : « $n + n$ est toujours égal à $n \\times n$ » est fausse, car $3 + 3 = 6$ et $3 \\times 3 = 9$."
+				]
+			},
+			"hint": "Que veut dire « pour tout nombre » ?"
+		},
+		{
+			"statement": "Une conjecture est une affirmation déjà prouvée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une conjecture est une affirmation qu'on **croit** vraie, souvent après des essais, mais qui n'est **pas encore** prouvée.",
+					"Une fois prouvée, elle devient une propriété."
+				]
+			},
+			"hint": "D'où vient une conjecture : d'essais, ou d'une preuve ?"
+		},
+		{
+			"statement": "$n$ désigne un nombre entier. Comme $3n + 3 = 3(n + 1)$, le nombre $3n + 3$ est un multiple de $3$, quel que soit $n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$n + 1$ est un nombre entier, donc $3(n + 1)$ est $3 \\times (\\text{un entier})$.",
+					"L'égalité est vraie pour tout $n$ : $3n + 3$ est toujours un multiple de $3$."
+				]
+			},
+			"hint": "Qu'est-ce qu'un multiple de $3$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

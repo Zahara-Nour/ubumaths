@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-040"
+	},
+	"title": "Carte : prouver ou réfuter",
+	"description": "Carte de cours : des exemples ne prouvent pas, un contre-exemple suffit à réfuter, une conjecture n’est pas encore prouvée, prouver « pour tout nombre » avec une lettre (réduire, développer, factoriser)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment prouve-t-on qu'une affirmation est vraie pour tout nombre ? Comment prouve-t-on qu'elle est fausse ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Des **exemples** ne prouvent pas qu'une affirmation est toujours vraie, même nombreux : on ne peut pas essayer tous les nombres.",
+					"Un seul **contre-exemple** suffit à prouver qu'une affirmation est fausse.",
+					"Une **conjecture** est une affirmation qu'on croit vraie, mais qui n'est pas encore prouvée.",
+					"Pour prouver une affirmation « pour tout nombre », on écrit avec une **lettre** et on transforme l'expression (réduire, développer, factoriser).",
+					"Exemple : $n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)$, donc la somme de trois entiers consécutifs est toujours un multiple de $3$."
+				]
+			},
+			"hint": "Peut-on essayer tous les nombres un par un ?"
+		}
+	],
+	"testSpecs": []
+}

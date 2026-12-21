@@ -1,0 +1,548 @@
+{
+	"id": "2f556139-902b-4d03-853b-ad07d8fafc61",
+	"title": "Développer avec un facteur décimal",
+	"description": "Développer et réduire k(x + q) ou k(x − q) avec un facteur ou un terme décimal : 0,5(x + 4) = 0,5x + 2 ; (x + 2,5) × 4 = 4x + 10",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x + {{eval:K*q/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "{{k}}x+{{q}}",
+							"message": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+						},
+						{
+							"label": "Virgule du second produit mal placée",
+							"answer": "{{k}}x+{{eval:K*q/100;d}}",
+							"message": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+						},
+						{
+							"label": "x non multiplié",
+							"answer": "x+{{eval:K*q/10;d}}",
+							"message": "Tu n'as pas multiplié $x$ : le facteur multiplie aussi $x$."
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis.\n\n$${{k}}(x + {{q}}) = ?$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "1..25"
+				},
+				{
+					"name": "k",
+					"expression": "eval:K/10;d"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["K!=10", "K!=20"],
+			"correction": {
+				"steps": [
+					"**Développer.** On multiplie le facteur par **chaque terme** de la parenthèse : $k(a + b) = k \\times a + k \\times b$ et $k(a - b) = k \\times a - k \\times b$.",
+					"$${{k}}(x + {{q}}) = {{k}} \\times x + {{k}} \\times {{q}} = \\textcolor{{{color:primary.0}}}{{{k}}x + {{eval:K*q/10;d}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x - {{eval:K*q/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "{{k}}x-{{q}}",
+							"message": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+						},
+						{
+							"label": "Virgule du second produit mal placée",
+							"answer": "{{k}}x-{{eval:K*q/100;d}}",
+							"message": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+						},
+						{
+							"label": "Signe du second produit changé",
+							"answer": "{{k}}x+{{eval:K*q/10;d}}",
+							"message": "Tu as changé le signe du second produit : c'est le signe de la parenthèse."
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis.\n\n$${{k}}(x - {{q}}) = ?$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "1..25"
+				},
+				{
+					"name": "k",
+					"expression": "eval:K/10;d"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["K!=10", "K!=20"],
+			"correction": {
+				"steps": [
+					"**Développer.** On multiplie le facteur par **chaque terme** de la parenthèse : $k(a + b) = k \\times a + k \\times b$ et $k(a - b) = k \\times a - k \\times b$.",
+					"$${{k}}(x - {{q}}) = {{k}} \\times x - {{k}} \\times {{q}} = \\textcolor{{{color:primary.0}}}{{{k}}x - {{eval:K*q/10;d}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}x + {{eval:p*Q/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "{{p}}x+{{r}}",
+							"message": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+						},
+						{
+							"label": "Virgule du second produit mal placée",
+							"answer": "{{p}}x+{{eval:p*Q/100;d}}",
+							"message": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+						},
+						{
+							"label": "x non multiplié",
+							"answer": "x+{{eval:p*Q/10;d}}",
+							"message": "Tu n'as pas multiplié $x$ : le facteur multiplie aussi $x$."
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis.\n\n$$(x + {{r}}) \\times {{p}} = ?$$",
+			"variables": [
+				{
+					"name": "Q",
+					"expression": "1..25"
+				},
+				{
+					"name": "r",
+					"expression": "eval:Q/10;d"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["Q!=10", "Q!=20"],
+			"correction": {
+				"steps": [
+					"**Développer.** On multiplie le facteur par **chaque terme** de la parenthèse : $k(a + b) = k \\times a + k \\times b$ et $k(a - b) = k \\times a - k \\times b$.",
+					"$$(x + {{r}}) \\times {{p}} = x \\times {{p}} + {{r}} \\times {{p}} = \\textcolor{{{color:primary.0}}}{{{p}}x + {{eval:p*Q/10;d}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}x - {{eval:p*Q/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "{{p}}x-{{r}}",
+							"message": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+						},
+						{
+							"label": "Virgule du second produit mal placée",
+							"answer": "{{p}}x-{{eval:p*Q/100;d}}",
+							"message": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+						},
+						{
+							"label": "Signe du second produit changé",
+							"answer": "{{p}}x+{{eval:p*Q/10;d}}",
+							"message": "Tu as changé le signe du second produit : c'est le signe de la parenthèse."
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis.\n\n$${{p}}(x - {{r}}) = ?$$",
+			"variables": [
+				{
+					"name": "Q",
+					"expression": "1..25"
+				},
+				{
+					"name": "r",
+					"expression": "eval:Q/10;d"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["Q!=10", "Q!=20"],
+			"correction": {
+				"steps": [
+					"**Développer.** On multiplie le facteur par **chaque terme** de la parenthèse : $k(a + b) = k \\times a + k \\times b$ et $k(a - b) = k \\times a - k \\times b$.",
+					"$${{p}}(x - {{r}}) = {{p}} \\times x - {{p}} \\times {{r}} = \\textcolor{{{color:primary.0}}}{{{p}}x - {{eval:p*Q/10;d}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}5x+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "0,5(x + 4) = 0,5x + 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,5x+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "0,5(x + 4) = 0,5x + 2 (virgule nue)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2+0{,}5x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "0,5(x + 4) = 2 + 0,5x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}5x+4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "Erreur : 0,5x + 4 (second terme oublié)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}5x+0{,}2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "Erreur : 0,5x + 0,2 (0,5 × 4 mal calculé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}5x+0{,}5\\times4"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"K": "5",
+				"k": "0.5",
+				"q": "4"
+			},
+			"description": "Non réduit : 0,5x + 0,5 × 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}2x-3{,}6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "12",
+				"k": "1.2",
+				"q": "3"
+			},
+			"description": "1,2(x − 3) = 1,2x − 3,6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}2x-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "12",
+				"k": "1.2",
+				"q": "3"
+			},
+			"description": "Erreur : 1,2x − 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}2x+3{,}6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "12",
+				"k": "1.2",
+				"q": "3"
+			},
+			"description": "Erreur : 1,2x + 3,6 (signe)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4x+10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"Q": "25",
+				"p": "4",
+				"r": "2.5"
+			},
+			"description": "(x + 2,5) × 4 = 4x + 10",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4x+2{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"Q": "25",
+				"p": "4",
+				"r": "2.5"
+			},
+			"description": "Erreur : 4x + 2,5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x+10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"Q": "25",
+				"p": "4",
+				"r": "2.5"
+			},
+			"description": "Erreur : x + 10",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3x-4{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"Q": "15",
+				"p": "3",
+				"r": "1.5"
+			},
+			"description": "3(x − 1,5) = 3x − 4,5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3x-1{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"Q": "15",
+				"p": "3",
+				"r": "1.5"
+			},
+			"description": "Erreur : 3x − 1,5",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : v0, second terme non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["1{,}5x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, virgule du second produit mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["1{,}5x+0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, x non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas multiplié $x$ : le facteur multiplie aussi $x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, second terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["1{,}5x-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, virgule du second produit mal placée",
+			"variationIndex": 1,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["1{,}5x-0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, signe du second produit changé",
+			"variationIndex": 1,
+			"variables": {
+				"K": "15",
+				"k": "1.5",
+				"q": "6"
+			},
+			"answers": ["1{,}5x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du second produit : c'est le signe de la parenthèse."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, second terme non multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["6x+1{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, virgule du second produit mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["6x+0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, x non multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas multiplié $x$ : le facteur multiplie aussi $x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, second terme non multiplié",
+			"variationIndex": 3,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["6x-1{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié que le premier terme de la parenthèse : le facteur multiplie chacun des termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, virgule du second produit mal placée",
+			"variationIndex": 3,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["6x-0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule du second produit est mal placée : refais cette multiplication d'un décimal."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, signe du second produit changé",
+			"variationIndex": 3,
+			"variables": {
+				"Q": "15",
+				"p": "6",
+				"r": "1.5"
+			},
+			"answers": ["6x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe du second produit : c'est le signe de la parenthèse."
+			}
+		}
+	]
+}

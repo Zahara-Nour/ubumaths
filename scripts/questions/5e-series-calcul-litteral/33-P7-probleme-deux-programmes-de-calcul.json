@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-040"
+	},
+	"title": "Problème : deux programmes de calcul",
+	"description": "Écrire avec x et réduire un programme (ajouter a, multiplier par k, soustraire ka → kx), écrire avec x et développer un programme (ajouter a, multiplier par 3 → 3x + 3a) pour le comparer à un autre ; erreurs prévues : soustraction oubliée, x ou a non multiplié, 3 ajouté",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "**Programme A** : choisir un nombre ; lui ajouter ${{a}}$ ; multiplier le résultat par ${{k}}$ ; soustraire ${{eval:k*a}}$.\n\n**Programme B** : choisir un nombre ; le multiplier par ${{k}}$.\n\nAvec le nombre choisi $x$, le programme A donne, sous forme réduite, $?$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x",
+					"expectedErrors": [
+						{
+							"label": "Soustraction oubliée",
+							"answer": "{{k}}x+{{eval:k*a}}",
+							"message": "Tu as oublié la dernière étape : il faut encore soustraire ${{eval:k*a}}$."
+						},
+						{
+							"label": "x non multiplié",
+							"answer": "x",
+							"message": "Le programme multiplie tout le résultat $x + {{a}}$ par ${{k}}$ : $x$ aussi est multiplié."
+						},
+						{
+							"label": "a non multiplié",
+							"answer": "{{k}}x-{{a}}",
+							"message": "Le nombre ${{a}}$ ajouté est lui aussi multiplié par ${{k}}$ : on développe avant de soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit le programme A avec $x$ : $x + {{a}}$, puis ${{k}}(x + {{a}})$, puis ${{k}}(x + {{a}}) - {{eval:k*a}}$.",
+					"On développe et on réduit : ${{k}}(x + {{a}}) - {{eval:k*a}} = {{k}}x + {{eval:k*a}} - {{eval:k*a}} = \\textcolor{{{color:primary}}}{ {{k}}x }$.",
+					"Le programme B donne aussi ${{k}}x$ : pour tout nombre choisi, les deux programmes donnent le même résultat."
+				]
+			},
+			"hint": "Écris chaque étape du programme A avec $x$, puis développe.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			]
+		},
+		{
+			"statement": "**Programme B** : choisir un nombre ; lui ajouter ${{a}}$ ; multiplier le résultat par $3$.\n\n**Programme C** : choisir un nombre ; le multiplier par $3$ ; ajouter ${{eval:3*a}}$.\n\nAvec le nombre choisi $x$, le programme B donne, sous forme développée, $?$.",
+			"blanks": [
+				{
+					"expectedAnswer": "3x+{{eval:3*a}}",
+					"expectedErrors": [
+						{
+							"label": "Second terme non multiplié",
+							"answer": "3x+{{a}}",
+							"message": "Le nombre ${{a}}$ aussi est multiplié par $3$ : on multiplie chaque terme de la parenthèse."
+						},
+						{
+							"label": "x non multiplié",
+							"answer": "x+{{eval:3*a}}",
+							"message": "$x$ aussi est multiplié par $3$ : on multiplie chaque terme de la parenthèse."
+						},
+						{
+							"label": "3 ajouté",
+							"answer": "x+{{eval:a+3}}",
+							"message": "Le programme multiplie par $3$, il n’ajoute pas $3$ : écris le produit, puis développe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit le programme B avec $x$ : $x + {{a}}$, puis $3(x + {{a}})$.",
+					"On développe : $3(x + {{a}}) = 3 \\times x + 3 \\times {{a}} = \\textcolor{{{color:primary}}}{ 3x + {{eval:3*a}} }$.",
+					"Le programme C donne aussi $3x + {{eval:3*a}}$ : pour tout nombre choisi, les deux programmes donnent le même résultat."
+				]
+			},
+			"hint": "Écris le résultat du programme B avec des parenthèses, puis développe.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : soustraction oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["4x+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière étape : il faut encore soustraire $12$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme multiplie tout le résultat $x + 3$ par $4$ : $x$ aussi est multiplié."
+			}
+		},
+		{
+			"description": "Erreur prévue : a non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["4x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ ajouté est lui aussi multiplié par $4$ : on développe avant de soustraire."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3x+15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $5$ aussi est multiplié par $3$ : on multiplie chaque terme de la parenthèse."
+			}
+		},
+		{
+			"description": "Erreur prévue : x non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["x+15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ aussi est multiplié par $3$ : on multiplie chaque terme de la parenthèse."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3 ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["x+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme multiplie par $3$, il n’ajoute pas $3$ : écris le produit, puis développe."
+			}
+		},
+		{
+			"description": "Forme factorisée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3(x+5)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

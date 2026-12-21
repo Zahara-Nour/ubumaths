@@ -1,0 +1,322 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-034"
+	},
+	"title": "Problème : écrire une formule en situation",
+	"description": "Écrire une formule en situation : n cahiers à a € et b € de port (a n + b), l’âge de Léa dans k ans (n + k), périmètre d’un rectangle de largeur x et de longueur x + a (4x + 2a) ; erreurs prévues : (a + b)n, a + n + b, port oublié, k n, n − k, demi-périmètre, aire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cahier coûte ${{a}}$ €. On commande $n$ cahiers, et les frais de port coûtent ${{b}}$ €.\n\nLe prix total, en €, est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}n+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}+{{b}})n",
+							"message": "Tu as ajouté les frais de port au prix d'un cahier : seul le prix des cahiers est multiplié par $n$.",
+							"label": "(a + b)n"
+						},
+						{
+							"answer": "{{a}}+n+{{b}}",
+							"message": "Tu as ajouté $n$ : $n$ cahiers à ${{a}}$ € coûtent ${{a}} \\times n$ €.",
+							"label": "a + n + b"
+						},
+						{
+							"answer": "{{a}}n",
+							"message": "Tu as oublié les frais de port : il faut ajouter ${{b}}$ € au prix des cahiers.",
+							"label": "port oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n$ cahiers à ${{a}}$ € coûtent ${{a}} \\times n = {{a}}n$ €.",
+					"On ajoute les frais de port : le prix total est $\\textcolor{{{color:primary}}}{ {{a}}n + {{b}} }$ €."
+				]
+			},
+			"hint": "Combien coûtent $n$ cahiers, sans les frais de port ?"
+		},
+		{
+			"statement": "Léa a $n$ ans aujourd'hui.\n\nDans ${{k}}$ ans, elle aura $?$ ans.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "n+{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}n",
+							"message": "Tu as multiplié : dans ${{k}}$ ans, Léa aura ${{k}}$ ans de plus.",
+							"label": "k n"
+						},
+						{
+							"answer": "n-{{k}}",
+							"message": "Tu as soustrait : dans ${{k}}$ ans, Léa sera plus âgée.",
+							"label": "n − k"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as écrit seulement le nombre d'années : il faut l'ajouter à l'âge de Léa, $n$.",
+							"label": "k seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque année, Léa prend un an.",
+					"Dans ${{k}}$ ans, elle aura $\\textcolor{{{color:primary}}}{n + {{k}}}$ ans."
+				]
+			},
+			"hint": "Si Léa avait $10$ ans aujourd'hui, quel âge aurait-elle dans ${{k}}$ ans ?"
+		},
+		{
+			"statement": "Un rectangle a pour largeur $x$ et pour longueur $x + {{a}}$.\n\nSon périmètre est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+{{eval:2*a}}",
+					"expectedErrors": [
+						{
+							"answer": "2x+{{a}}",
+							"message": "Tu as ajouté une largeur et une longueur : c'est le demi-périmètre. Le rectangle a deux largeurs et deux longueurs.",
+							"label": "demi-périmètre"
+						},
+						{
+							"answer": "4x+{{a}}",
+							"message": "Tu as compté ${{a}}$ une seule fois : les deux longueurs mesurent chacune $x + {{a}}$.",
+							"label": "4x + a"
+						},
+						{
+							"answer": "x(x+{{a}})",
+							"message": "Tu as calculé l'aire : le périmètre est la somme des longueurs des quatre côtés.",
+							"label": "aire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la somme des quatre côtés : $x + (x + {{a}}) + x + (x + {{a}})$.",
+					"Il y a quatre fois $x$ et deux fois ${{a}}$ : le périmètre est $\\textcolor{{{color:primary}}}{4x + {{eval:2*a}}}$."
+				]
+			},
+			"hint": "Écris la somme des longueurs des quatre côtés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, autre écriture",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["5+3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : (a + b)n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3+5)n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les frais de port au prix d'un cahier : seul le prix des cahiers est multiplié par $n$."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + n + b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3+n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $n$ : $n$ cahiers à $3$ € coûtent $3 \\times n$ €."
+			}
+		},
+		{
+			"description": "Erreur prévue : port oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les frais de port : il faut ajouter $5$ € au prix des cahiers."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["n+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, autre écriture",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4+n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : k n",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : dans $4$ ans, Léa aura $4$ ans de plus."
+			}
+		},
+		{
+			"description": "Erreur prévue : n − k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["n-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : dans $4$ ans, Léa sera plus âgée."
+			}
+		},
+		{
+			"description": "Erreur prévue : k seul",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit seulement le nombre d'années : il faut l'ajouter à l'âge de Léa, $n$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4x+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste, autre écriture",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2(2x+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : demi-périmètre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté une largeur et une longueur : c'est le demi-périmètre. Le rectangle a deux largeurs et deux longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : 4x + a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $3$ une seule fois : les deux longueurs mesurent chacune $x + 3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : aire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["x(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire : le périmètre est la somme des longueurs des quatre côtés."
+			}
+		}
+	]
+}

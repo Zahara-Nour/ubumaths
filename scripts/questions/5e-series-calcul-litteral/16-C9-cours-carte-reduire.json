@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "5-039"
+	},
+	"title": "Carte : réduire une expression",
+	"description": "Carte de cours : regrouper les termes en x et les nombres ; 3x + 5x = 8x ; 3x + 5 ne se réduit pas ; x = 1x ; 2 × 3x = 6x ; x × x = x²",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment réduit-on une expression comme $3x + 4 + 5x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On regroupe les termes en $x$ d'une part, les nombres d'autre part : $3x + 4 + 5x = 8x + 4$.",
+					"$3x + 5x = 8x$ : on additionne les nombres devant $x$.",
+					"$3x + 5$ ne se réduit pas : un terme en $x$ et un nombre ne s'additionnent pas.",
+					"$x = 1x$, donc $4x - x = 3x$.",
+					"Dans un produit : $2 \\times 3x = 6x$ et $x \\times x = x^2$."
+				]
+			},
+			"hint": "Peut-on additionner des $x$ et des nombres ?"
+		}
+	],
+	"testSpecs": []
+}

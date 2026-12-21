@@ -1,0 +1,157 @@
+{
+	"id": "9356e80e-54a5-4a3d-b581-77d4f5c4dd4c",
+	"title": "Réduire une somme",
+	"description": "Coefficients positifs, $2$ littéraux identiques",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:qp}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:qp}}+{{eval:rp}}               &= ({{q}}+{{r}}) \\times {{p}} \\\\               &= {{eval:q+r}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				},
+				{
+					"name": "r",
+					"expression": "q..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "{{eval:rp}}-{{eval:qp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:rp}}-{{eval:qp}}               &= ({{r}}-{{q}}) \\times {{p}} \\\\               &= {{eval:r-q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "bonne réponse 4c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2c+2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "expression recopiée 2c+2c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4c+0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["nullTerms"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "4c+0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "bonne réponse c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3c-2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "expression recopiée 3c-2c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1c"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["factorOne"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "1c",
+			"variationIndex": 1
+		}
+	]
+}

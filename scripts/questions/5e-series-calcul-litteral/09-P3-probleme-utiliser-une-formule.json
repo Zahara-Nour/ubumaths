@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "5-035"
+	},
+	"title": "Problème : utiliser une formule",
+	"description": "Utiliser une formule : prix d’un taxi 2x + 4 (x de 3 à 30 km), aire d’un carré c² (c de 5 à 12 cm), allumettes 3n + 1 (n de 20 à 50) ; erreurs prévues : (2 + 4) × x, 2 + x + 4, 2 × (x + 4), 2c, 4c, c + 2, 3(n + 1), 4n, 3n",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le prix d'une course de taxi, en €, est donné par la formule $2x + 4$, où $x$ est le nombre de kilomètres parcourus.\n\nUne course de ${{d}}~\\text{km}$ coûte $?$ €.",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*d+4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*d}}",
+							"message": "Tu as ajouté $2$ et $4$ avant de multiplier : la multiplication $2 \\times {{d}}$ passe avant l'addition.",
+							"label": "(2 + 4) × x"
+						},
+						{
+							"answer": "{{eval:d+6}}",
+							"message": "Tu as ajouté ${{d}}$ : $2x$ veut dire $2 \\times x$, il faut multiplier.",
+							"label": "2 + x + 4"
+						},
+						{
+							"answer": "{{eval:2*(d+4)}}",
+							"message": "Tu as multiplié $2$ par ${{d}} + 4$ : seul $x$ est multiplié par $2$, puis on ajoute $4$.",
+							"label": "2 × (x + 4)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{d}}$ : $2 \\times {{d}} + 4$.",
+					"La multiplication d'abord : ${{eval:2*d}} + 4 = \\textcolor{{{color:primary}}}{ {{eval:2*d+4}} }$ €."
+				]
+			},
+			"hint": "Remplace $x$ par ${{d}}$, puis respecte les priorités."
+		},
+		{
+			"statement": "L'aire d'un carré de côté $c$ est donnée par la formule $c^2$.\n\nUn carré de ${{s}}~\\text{cm}$ de côté a une aire de $?~\\text{cm}^2$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*s}}",
+							"message": "Tu as doublé le côté : $c^2 = c \\times c$, le côté multiplié par lui-même.",
+							"label": "2 × c"
+						},
+						{
+							"answer": "{{eval:4*s}}",
+							"message": "Tu as calculé le périmètre : l'aire est $c^2 = c \\times c$.",
+							"label": "4 × c"
+						},
+						{
+							"answer": "{{eval:s+2}}",
+							"message": "Tu as ajouté $2$ : $c^2 = c \\times c$, le côté multiplié par lui-même.",
+							"label": "c + 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $c$ par ${{s}}$ : $c^2 = {{s}}^2 = {{s}} \\times {{s}}$.",
+					"L'aire est $\\textcolor{{{color:primary}}}{ {{eval:s^2}} }~\\text{cm}^2$."
+				]
+			},
+			"hint": "Que veut dire $c^2$ ?"
+		},
+		{
+			"statement": "Pour construire l'étape $n$ d'un motif, il faut $3n + 1$ allumettes.\n\nÀ l'étape ${{s}}$, il faut $?$ allumettes.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "20..50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*s+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*(s+1)}}",
+							"message": "Tu as multiplié $3$ par ${{s}} + 1$ : seul $n$ est multiplié par $3$, puis on ajoute $1$.",
+							"label": "3 × (n + 1)"
+						},
+						{
+							"answer": "{{eval:4*s}}",
+							"message": "Tu as multiplié par $4$ : la formule est $3n + 1$, on multiplie par $3$ puis on ajoute $1$.",
+							"label": "4 × n"
+						},
+						{
+							"answer": "{{eval:3*s}}",
+							"message": "Tu as oublié d'ajouter $1$ : la formule est $3n + 1$.",
+							"label": "3 × n"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par ${{s}}$ : $3 \\times {{s}} + 1$.",
+					"La multiplication d'abord : ${{eval:3*s}} + 1 = \\textcolor{{{color:primary}}}{ {{eval:3*s+1}} }$ allumettes."
+				]
+			},
+			"hint": "Remplace $n$ par ${{s}}$, puis respecte les priorités."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : (2 + 4) × x",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $2$ et $4$ avant de multiplier : la multiplication $2 \\times 12$ passe avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 + x + 4",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $12$ : $2 x$ veut dire $2 \\times x$, il faut multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 × (x + 4)",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $2$ par $12 + 4$ : seul $x$ est multiplié par $2$, puis on ajoute $4$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 × c",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé le côté : $c^2 = c \\times c$, le côté multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : 4 × c",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire est $c^2 = c \\times c$."
+			}
+		},
+		{
+			"description": "Erreur prévue : c + 2",
+			"variationIndex": 1,
+			"variables": {
+				"s": "7"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $2$ : $c^2 = c \\times c$, le côté multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "25"
+			},
+			"answers": ["76"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 3 × (n + 1)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "25"
+			},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $3$ par $25 + 1$ : seul $n$ est multiplié par $3$, puis on ajoute $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 4 × n",
+			"variationIndex": 2,
+			"variables": {
+				"s": "25"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $4$ : la formule est $3 n + 1$, on multiplie par $3$ puis on ajoute $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3 × n",
+			"variationIndex": 2,
+			"variables": {
+				"s": "25"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter $1$ : la formule est $3 n + 1$."
+			}
+		}
+	]
+}

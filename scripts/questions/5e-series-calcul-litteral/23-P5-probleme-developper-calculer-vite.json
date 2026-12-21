@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "5-107"
+	},
+	"title": "Problème : développer pour calculer vite",
+	"description": "Calcul mental k × 102 = k × 100 + k × 2 (k de 3 à 9) ; aire d'un jardin k(x + b) écrite développée ; erreurs prévues : second terme non multiplié, 102 lu comme 12, second produit oublié, tout ajouté, premier terme non multiplié",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On écrit $102 = 100 + 2$ pour calculer de tête en développant :\n\n$${{k}} \\times 102 = ?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:102*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*k+2}}",
+							"message": "Le $2$ aussi est multiplié par ${{k}}$ : on ajoute ${{k}} \\times 2$, pas $2$.",
+							"label": "second terme non multiplié"
+						},
+						{
+							"answer": "{{eval:12*k}}",
+							"message": "$102 = 100 + 2$ : le premier produit est ${{k}} \\times 100$, pas ${{k}} \\times 10$.",
+							"label": "102 lu comme 12"
+						},
+						{
+							"answer": "{{eval:100*k}}",
+							"message": "Tu as calculé ${{k}} \\times 100$ : il reste à ajouter ${{k}} \\times 2$.",
+							"label": "second produit oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}} \\times 102 = {{k}} \\times (100 + 2) = {{k}} \\times 100 + {{k}} \\times 2$.",
+					"${{eval:100*k}} + {{eval:2*k}} = \\textcolor{{{color:primary}}}{ {{eval:102*k}} }$."
+				]
+			},
+			"hint": "Développe ${{k}} \\times (100 + 2)$."
+		},
+		{
+			"statement": "Un jardin rectangulaire mesure ${{k}}~\\text{m}$ de large et $x + {{b}}~\\text{m}$ de long.\n\nSon aire, sous forme développée, est $?~\\text{m}^2$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x+{{eval:k*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}x+{{b}}",
+							"message": "Le nombre ${{b}}$ aussi est multiplié par ${{k}}$ : la seconde partie du jardin a pour aire ${{k}} \\times {{b}}$.",
+							"label": "second terme non multiplié"
+						},
+						{
+							"answer": "{{k}}+x+{{b}}",
+							"message": "Une aire se calcule en multipliant la largeur par la longueur, pas en les ajoutant.",
+							"label": "tout ajouté"
+						},
+						{
+							"answer": "x+{{eval:k*b}}",
+							"message": "Le terme $x$ aussi est multiplié par ${{k}}$ : la première partie du jardin a pour aire ${{k}} \\times x$.",
+							"label": "premier terme non multiplié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire = largeur × longueur $= {{k}}(x + {{b}})$.",
+					"On développe : ${{k}} \\times x + {{k}} \\times {{b}} = \\textcolor{{{color:primary}}}{ {{k}}x + {{eval:k*b}} }$."
+				]
+			},
+			"hint": "Écris l'aire comme un produit, puis multiplie ${{k}}$ par chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["714"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second terme non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["702"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $2$ aussi est multiplié par $7$ : on ajoute $7 \\times 2$, pas $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 102 lu comme 12",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$102 = 100 + 2$ : le premier produit est $7 \\times 100$, pas $7 \\times 10$."
+			}
+		},
+		{
+			"description": "Erreur prévue : second produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $7 \\times 100$ : il reste à ajouter $7 \\times 2$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4x+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : second terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $5$ aussi est multiplié par $4$ : la seconde partie du jardin a pour aire $4 \\times 5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : tout ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4+x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire se calcule en multipliant la largeur par la longueur, pas en les ajoutant."
+			}
+		},
+		{
+			"description": "Erreur prévue : premier terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["x+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme $x$ aussi est multiplié par $4$ : la première partie du jardin a pour aire $4 \\times x$."
+			}
+		},
+		{
+			"description": "Forme factorisée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "5"
+			},
+			"answers": ["4(x+5)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

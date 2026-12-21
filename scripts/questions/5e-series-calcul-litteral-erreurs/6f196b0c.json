@@ -1,0 +1,500 @@
+{
+	"id": "6f196b0c-bb7f-47b0-a842-de67922c3566",
+	"title": "Calculer en substituant les variables",
+	"description": "Entiers naturels",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c"
+			},
+			{
+				"name": "q",
+				"expression": "2..9"
+			},
+			{
+				"name": "r",
+				"expression": "2..9"
+			},
+			{
+				"name": "s",
+				"expression": "2..9"
+			},
+			{
+				"name": "t",
+				"expression": "a|b|c!p"
+			},
+			{
+				"name": "u",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*q+s}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*r+q+s}}",
+							"message": "Tu as écrit {{r}} et {{q}} côte à côte : {{r}}{{p}} veut dire {{r}} × {{p}}, multiplie {{r}} par {{q}}."
+						},
+						{
+							"label": "r × (q + s)",
+							"answer": "{{if:r*(q+s)==10*r+q+s|{{r}}{{p}}+{{s}}|{{eval:r*(q+s)}}}}",
+							"message": "{{if:r*(q+s)==10*r+q+s|Tu as recopié l’expression : remplace ${{p}}$ par {{q}}, puis calcule.|Tu as additionné avant de multiplier : la multiplication passe avant l’addition.}}"
+						},
+						{
+							"label": "r + q + s",
+							"answer": "{{if:r*q==r+q|{{r}}{{p}}+{{s}}|{{eval:r+q+s}}}}",
+							"message": "{{if:r*q==r+q|Tu as recopié l’expression : remplace ${{p}}$ par {{q}}, puis calcule.|Tu as additionné {{r}} et {{q}} : {{r}}{{p}} veut dire {{r}} × {{p}}.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{p}}={{q}}$\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:rp}}+{{s}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{r}} \\textcolor{{{color:primary.0}}}{{{p}}} + {{s}} &= {{r}} \\times \\textcolor{{{color:primary.0}}}{{{q}}} + {{s}} \\\\ &= {{eval:r*q}} + {{s}}  \\\\ &=  {{solution}}  \\\\ \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+r*q}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:s+10*r+q}}",
+							"message": "Tu as écrit {{r}} et {{q}} côte à côte : {{r}}{{p}} veut dire {{r}} × {{p}}, multiplie {{r}} par {{q}}."
+						},
+						{
+							"label": "(s + r) × q",
+							"answer": "{{if:(s+r)*q==s+10*r+q|{{s}}+{{r}}{{p}}|{{eval:(s+r)*q}}}}",
+							"message": "{{if:(s+r)*q==s+10*r+q|Tu as recopié l’expression : remplace ${{p}}$ par {{q}}, puis calcule.|Tu as calculé de gauche à droite : la multiplication passe avant l’addition.}}"
+						},
+						{
+							"label": "s + r + q",
+							"answer": "{{if:r*q==r+q|{{s}}+{{r}}{{p}}|{{eval:s+r+q}}}}",
+							"message": "{{if:r*q==r+q|Tu as recopié l’expression : remplace ${{p}}$ par {{q}}, puis calcule.|Tu as additionné {{r}} et {{q}} : {{r}}{{p}} veut dire {{r}} × {{p}}.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{p}}={{q}}$\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{s}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{s}} + {{r}} \\textcolor{{{color:primary.0}}}{{{p}}} &= {{s}} + {{r}} \\times \\textcolor{{{color:primary.0}}}{{{q}}} \\\\ &= {{s}} + {{eval:r*q}}  \\\\ &=  {{solution}}  \\\\ \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*u+r*q}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*s+u+10*r+q}}",
+							"message": "Tu as écrit chaque nombre à côté de la valeur de sa lettre : {{s}}{{t}} veut dire {{s}} × {{t}}, et {{r}}{{p}} veut dire {{r}} × {{p}}."
+						},
+						{
+							"label": "s + u + r + q",
+							"answer": "{{if:s+u+r+q==s*u+r*q|{{s}}{{t}}+{{r}}{{p}}|{{eval:s+u+r+q}}}}",
+							"message": "{{if:s+u+r+q==s*u+r*q|Tu as recopié l’expression : remplace ${{t}}$ par {{u}} et ${{p}}$ par {{q}}, puis calcule.|Tu as tout additionné : {{s}}{{t}} veut dire {{s}} × {{t}}, et {{r}}{{p}} veut dire {{r}} × {{p}}.}}"
+						},
+						{
+							"label": "(s u + r) × q",
+							"answer": "{{if:(s*u+r)*q==10*s+u+10*r+q|{{s}}{{t}}+{{r}}{{p}}|{{eval:(s*u+r)*q}}}}",
+							"message": "{{if:(s*u+r)*q==10*s+u+10*r+q|Tu as recopié l’expression : remplace ${{t}}$ par {{u}} et ${{p}}$ par {{q}}, puis calcule.|Tu as calculé de gauche à droite : les deux multiplications passent avant l’addition.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{p}}={{q}}$ et ${{t}}={{u}}$\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{eval:st}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{s}} \\textcolor{{{color:primary.1}}}{{{t}}} + {{r}} \\textcolor{{{color:primary.0}}}{{{p}}} &= {{s}} \\times \\textcolor{{{color:primary.1}}}{{{u}}} + {{r}} \\times \\textcolor{{{color:primary.0}}}{{{q}}} \\\\ &= {{eval:s*u}} + {{eval:r*q}}  \\\\ &=  {{solution}}  \\\\ \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "bonne réponse 15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3c+6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "expression recopiée 3c+6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "bonne réponse 15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6+3c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "expression recopiée 6+3c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["51"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "bonne réponse 51",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6b+3c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"description": "expression recopiée 6b+3c",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (49)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 4 et 3 côte à côte : 4c veut dire 4 × c, multiplie 4 par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : r × (q + s) (36)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné avant de multiplier : la multiplication passe avant l’addition."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (6a+9)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "a|a",
+				"q": "3",
+				"r": "6",
+				"s": "9",
+				"t": "b|b",
+				"u": "2"
+			},
+			"answers": ["6a+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 3, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : r + q + s (13)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné 4 et 3 : 4c veut dire 4 × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (2a+2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "a|a",
+				"q": "2",
+				"r": "2",
+				"s": "2",
+				"t": "b|b",
+				"u": "2"
+			},
+			"answers": ["2a+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (49)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 4 et 3 côte à côte : 4c veut dire 4 × c, multiplie 4 par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : (s + r) × q (30)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite : la multiplication passe avant l’addition."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (5+3a)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "a|a",
+				"q": "5",
+				"r": "3",
+				"s": "5",
+				"t": "b|b",
+				"u": "2"
+			},
+			"answers": ["5+3a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 5, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : s + r + q (13)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné 4 et 3 : 4c veut dire 4 × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (2+2a)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "a|a",
+				"q": "2",
+				"r": "2",
+				"s": "2",
+				"t": "b|b",
+				"u": "2"
+			},
+			"answers": ["2+2a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (110)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit chaque nombre à côté de la valeur de sa lettre : 6b veut dire 6 × b, et 4c veut dire 4 × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : s + u + r + q (20)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout additionné : 6b veut dire 6 × b, et 4c veut dire 4 × c."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (2b+2a)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "a|a",
+				"q": "2",
+				"r": "2",
+				"s": "2",
+				"t": "b|b",
+				"u": "2"
+			},
+			"answers": ["2b+2a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $b$ par 2 et $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : (s u + r) × q (138)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "6",
+				"t": "b|b",
+				"u": "7"
+			},
+			"answers": ["138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite : les deux multiplications passent avant l’addition."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (7b+4a)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "a|a",
+				"q": "2",
+				"r": "4",
+				"s": "7",
+				"t": "b|b",
+				"u": "8"
+			},
+			"answers": ["7b+4a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $b$ par 8 et $a$ par 2, puis calcule."
+			}
+		}
+	]
+}

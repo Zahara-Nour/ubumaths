@@ -1,0 +1,423 @@
+{
+	"id": "d4679e2d-e8dc-4577-b7c4-1ef739189f8e",
+	"title": "Développer",
+	"description": "Simple - Coefficients positifs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "2..9"
+			},
+			{
+				"name": "q",
+				"expression": "2..9!p"
+			},
+			{
+				"name": "r",
+				"expression": "a|b|c|x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*q}}+{{p}}{{r}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "p(q+r)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\textcolor{{{color:primary.0}}}{{{p}}}({{q}}+{{r}})               &= \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{q}} + \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{r}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}{{r}}+{{eval:p*q}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "p(r+q)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\textcolor{{{color:primary.0}}}{{{p}}}({{r}}+{{q}})               &= \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{r}} + \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{q}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*p}}+{{p}}{{r}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "(q+r)*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               ({{q}}+{{r}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}}               &= {{q}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} + {{r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}{{r}}+{{eval:p*q}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "(r+q)*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               ({{r}}+{{q}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}}               &= {{r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} + {{q}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*p}}-{{p}}{{r}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "p(q-r)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\textcolor{{{color:primary.0}}}{{{p}}}({{q}}-{{r}})               &= \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{q}} - \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{r}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}{{r}}-{{eval:q*p}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "p(r-q)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\textcolor{{{color:primary.0}}}{{{p}}}({{r}}-{{q}})               &= \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{r}} - \\textcolor{{{color:primary.0}}}{{{p}}} \\times {{q}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*p}}-{{p}}{{r}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression7}}$$",
+			"variables": [
+				{
+					"name": "expression7",
+					"expression": "(q-r)*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               ({{q}}-{{r}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}}               &= {{q}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} - {{r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}{{r}}-{{eval:q*p}}"
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{expression8}}$$",
+			"variables": [
+				{
+					"name": "expression8",
+					"expression": "(r-q)*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               ({{r}}-{{q}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}}               &= {{r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} - {{q}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["27+9b"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 27+9b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9(3+b)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée 9(3+b)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9b+27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "9b+27",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9b+3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "9b+3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9b+27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 9b+27",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9(b+3)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée 9(b+3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["27+9b"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 27+9b",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(3+b)*9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée (3+b)*9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9b+27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 9b+27",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["(b+3)*9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée (b+3)*9",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["27-9b"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 27-9b",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9(3-b)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée 9(3-b)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9b-27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 9b-27",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9(b-3)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée 9(b-3)",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["27-9b"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 27-9b",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["(3-b)*9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée (3-b)*9",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["9b-27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "bonne réponse 9b-27",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["(b-3)*9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "9",
+				"q": "3",
+				"r": "b|b"
+			},
+			"description": "expression recopiée (b-3)*9",
+			"variationIndex": 7
+		}
+	]
+}

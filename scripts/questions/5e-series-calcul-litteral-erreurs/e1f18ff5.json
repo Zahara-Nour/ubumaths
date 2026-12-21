@@ -1,0 +1,401 @@
+{
+	"id": "e1f18ff5-bf48-4354-a1e5-c8ed17acd925",
+	"title": "Calculer une expression avec un carré ou un cube",
+	"description": "Calculer la valeur d'une expression littérale avec un carré pour une valeur décimale de x (un chiffre après la virgule) : x² pour x = 0,3 ; 4x² pour x = 1,2 ; x² + 5 pour x = 0,7",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:X*X/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "2x",
+							"answer": "{{if:X==2|{{eval:X/10;d}}|{{eval:2*X/10;d}}}}",
+							"message": "{{if:X==2|Tu as oublié le carré : calcule {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.|Tu as multiplié {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} par 2 : le carré de {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} est {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.}}"
+						},
+						{
+							"label": "Virgule mal placée",
+							"answer": "{{eval:X*X/10;d}}",
+							"message": "Tu as mal placé la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						},
+						{
+							"label": "Virgule oubliée",
+							"answer": "{{eval:X*X}}",
+							"message": "Tu as oublié la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = x^2$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..15"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				}
+			],
+			"conditions": ["X!=10"],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"$$A = \\textcolor{{{color:primary.1}}}{{{x}}^2} = {{x}} \\times {{x}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Un nombre à un chiffre après la virgule, multiplié par lui-même, en a deux."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*X*X/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "a × 2x",
+							"answer": "{{if:X==2|{{eval:a*X/10;d}}|{{eval:a*2*X/10;d}}}}",
+							"message": "{{if:X==2|Tu as oublié le carré : calcule {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.|Tu as multiplié {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} par 2 : le carré de {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} est {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.}}"
+						},
+						{
+							"label": "Virgule mal placée",
+							"answer": "{{eval:a*X*X/10;d}}",
+							"message": "Tu as mal placé la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						},
+						{
+							"label": "Virgule oubliée",
+							"answer": "{{eval:a*X*X}}",
+							"message": "Tu as oublié la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = {{a}}x^2$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..15"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["X!=10"],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"${{a}}x^2$ signifie ${{a}} \\times x^2$ : le carré porte seulement sur $x$.",
+					"$$A = {{a}} \\times \\textcolor{{{color:primary.1}}}{{{x}}^2} = {{a}} \\times {{eval:X*X/100;d}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:X*X/100+b;d}}",
+					"expectedErrors": [
+						{
+							"label": "2x + b",
+							"answer": "{{if:X==2|{{eval:X/10+b;d}}|{{eval:2*X/10+b;d}}}}",
+							"message": "{{if:X==2|Tu as oublié le carré : calcule {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.|Tu as multiplié {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} par 2 : le carré de {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} est {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} × {{if:X<10|0,{{X}}|1,{{eval:X-10}}}}.}}"
+						},
+						{
+							"label": "Virgule mal placée",
+							"answer": "{{eval:X*X/10+b;d}}",
+							"message": "Tu as mal placé la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						},
+						{
+							"label": "Virgule oubliée",
+							"answer": "{{eval:X*X+b}}",
+							"message": "Tu as oublié la virgule : {{if:X<10|0,{{X}}|1,{{eval:X-10}}}} a un chiffre après la virgule, son carré en a deux."
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = x^2 + {{b}}$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..15"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["X!=10"],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"$$A = \\textcolor{{{color:primary.1}}}{{{x}}^2} + {{b}} = {{x}} \\times {{x}} + {{b}} = {{eval:X*X/100;d}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0,09"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"description": "x² pour x = 0,3 : 0,09",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"description": "Erreur : 0,9 (virgule mal placée)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"description": "Erreur : 0,6 (x² lu 2x)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5,76"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "12",
+				"a": "4",
+				"x": "1.2"
+			},
+			"description": "4x² pour x = 1,2 : 5,76",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["23,04"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "12",
+				"a": "4",
+				"x": "1.2"
+			},
+			"description": "Erreur : 23,04 (lu (4x)²)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5,49"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "7",
+				"b": "5",
+				"x": "0.7"
+			},
+			"description": "x² + 5 pour x = 0,7 : 5,49",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6,4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "7",
+				"b": "5",
+				"x": "0.7"
+			},
+			"description": "Erreur : 6,4 (x² lu 2x)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : 2x (0,6)",
+			"variationIndex": 0,
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 0,3 par 2 : le carré de 0,3 est 0,3 × 0,3."
+			}
+		},
+		{
+			"description": "Erreur prévue : x (carré oublié) (0,2)",
+			"variationIndex": 0,
+			"variables": {
+				"X": "2",
+				"x": "0.2"
+			},
+			"answers": ["0,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule 0,2 × 0,2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule mal placée (0,9)",
+			"variationIndex": 0,
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"answers": ["0,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal placé la virgule : 0,3 a un chiffre après la virgule, son carré en a deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule oubliée (9)",
+			"variationIndex": 0,
+			"variables": {
+				"X": "3",
+				"x": "0.3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : 0,3 a un chiffre après la virgule, son carré en a deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : a × 2x (9,6)",
+			"variationIndex": 1,
+			"variables": {
+				"X": "12",
+				"x": "1.2",
+				"a": "4"
+			},
+			"answers": ["9,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 1,2 par 2 : le carré de 1,2 est 1,2 × 1,2."
+			}
+		},
+		{
+			"description": "Erreur prévue : a × x (carré oublié) (0,4)",
+			"variationIndex": 1,
+			"variables": {
+				"X": "2",
+				"x": "0.2",
+				"a": "2"
+			},
+			"answers": ["0,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule 0,2 × 0,2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule mal placée (57,6)",
+			"variationIndex": 1,
+			"variables": {
+				"X": "12",
+				"x": "1.2",
+				"a": "4"
+			},
+			"answers": ["57,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal placé la virgule : 1,2 a un chiffre après la virgule, son carré en a deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule oubliée (576)",
+			"variationIndex": 1,
+			"variables": {
+				"X": "12",
+				"x": "1.2",
+				"a": "4"
+			},
+			"answers": ["576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : 1,2 a un chiffre après la virgule, son carré en a deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2x + b (6,4)",
+			"variationIndex": 2,
+			"variables": {
+				"X": "7",
+				"x": "0.7",
+				"b": "5"
+			},
+			"answers": ["6,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 0,7 par 2 : le carré de 0,7 est 0,7 × 0,7."
+			}
+		},
+		{
+			"description": "Erreur prévue : x + b (carré oublié) (1,2)",
+			"variationIndex": 2,
+			"variables": {
+				"X": "2",
+				"x": "0.2",
+				"b": "1"
+			},
+			"answers": ["1,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule 0,2 × 0,2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule mal placée (9,9)",
+			"variationIndex": 2,
+			"variables": {
+				"X": "7",
+				"x": "0.7",
+				"b": "5"
+			},
+			"answers": ["9,9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal placé la virgule : 0,7 a un chiffre après la virgule, son carré en a deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule oubliée (54)",
+			"variationIndex": 2,
+			"variables": {
+				"X": "7",
+				"x": "0.7",
+				"b": "5"
+			},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : 0,7 a un chiffre après la virgule, son carré en a deux."
+			}
+		}
+	]
+}

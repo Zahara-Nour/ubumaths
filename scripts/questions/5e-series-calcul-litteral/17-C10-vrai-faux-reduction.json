@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "5-039"
+	},
+	"title": "Cours : vrai ou faux sur la réduction",
+	"description": "Vrai ou faux : ax + b = (a + b)x (faux) ; x + x = x² (faux, 2x) ; ax − x = (a − 1)x (vrai) ; ax × b = (ab)x (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}x + {{b}} = {{eval:a+b}}x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}x$ est un terme en $x$ et ${{b}}$ un nombre : ils ne s'additionnent pas.",
+					"${{a}}x + {{b}}$ ne se réduit pas. Pour $x = 2$, par exemple, ${{a}} \\times 2 + {{b}} = {{eval:2*a+b}}$, mais ${{eval:a+b}} \\times 2 = {{eval:2*(a+b)}}$."
+				]
+			},
+			"hint": "Essaie avec $x = 2$ : les deux membres sont-ils égaux ?"
+		},
+		{
+			"statement": "$x + x = x^2$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x + x$ est une somme : deux fois $x$, donc $x + x = 2x$.",
+					"$x^2 = x \\times x$ est un produit. Pour $x = 3$, $x + x = 6$ mais $x^2 = 9$."
+				]
+			},
+			"hint": "$x + x$, est-ce une somme ou un produit ?"
+		},
+		{
+			"statement": "${{a}}x - x = {{eval:a-1}}x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x = 1x$, donc ${{a}}x - x = {{a}}x - 1x$.",
+					"On soustrait les nombres devant $x$ : ${{a}} - 1 = {{eval:a-1}}$, donc ${{a}}x - x = {{eval:a-1}}x$."
+				]
+			},
+			"hint": "Combien y a-t-il de $x$ dans $x$ ?"
+		},
+		{
+			"statement": "${{a}}x \\times {{b}} = {{eval:a*b}}x$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un produit, on multiplie les nombres entre eux : ${{a}} \\times {{b}} = {{eval:a*b}}$.",
+					"Donc ${{a}}x \\times {{b}} = {{eval:a*b}}x$."
+				]
+			},
+			"hint": "Écris ${{a}}x \\times {{b}}$ comme ${{a}} \\times x \\times {{b}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

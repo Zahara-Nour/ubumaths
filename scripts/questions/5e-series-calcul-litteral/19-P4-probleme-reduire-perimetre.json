@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "5-039"
+	},
+	"title": "Problème : réduire un périmètre",
+	"description": "Périmètre réduit d'un triangle de côtés x, x + a, 2x (4x + a) et d'un rectangle de côtés 3x et x + b (8x + 2b), figure ; erreurs prévues : un x oublié, nombre oublié ou compté deux fois, demi-périmètre, aire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les côtés de ce triangle mesurent $x$, $x + {{a}}$ et $2x$.\n\n```figure\nfenetre: -1.5 ; 10.5 ; -1.5 ; 5.5\ngrille: non\ndescription: Un triangle dont les côtés sont marqués x, x + {{a}} et 2x. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, visible=faux)\nB = point(8, 0, visible=faux)\nC = point(3, 4.5, visible=faux)\npolygone(A, B, C)\ntexte(4, -0.7, \"2x\")\ntexte(0.8, 2.6, \"x\")\ntexte(7, 2.6, \"x + {{a}}\")\n```\n\nSon périmètre, sous forme réduite, est $P = ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4x+{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "3x+{{a}}",
+							"message": "Il manque un $x$ : compte les $x$ des trois côtés, $x$, $x$ et $2x$.",
+							"label": "un x oublié"
+						},
+						{
+							"answer": "4x",
+							"message": "Tu as oublié le nombre ${{a}}$ : il reste dans le périmètre.",
+							"label": "nombre oublié"
+						},
+						{
+							"answer": "4x+{{eval:2*a}}",
+							"message": "Le nombre ${{a}}$ n'est que dans un côté, $x + {{a}}$ : il compte une seule fois.",
+							"label": "nombre compté deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la somme des longueurs des trois côtés : $P = x + (x + {{a}}) + 2x$.",
+					"On regroupe les termes en $x$ : $x + x + 2x = 4x$ ; le nombre ${{a}}$ reste seul.",
+					"$P = \\textcolor{{{color:primary}}}{4x + {{a}}}$."
+				]
+			},
+			"hint": "Additionne les trois côtés, puis regroupe les termes en $x$ et les nombres."
+		},
+		{
+			"statement": "Ce rectangle a pour côtés $3x$ et $x + {{b}}$.\n\n```figure\nfenetre: -1 ; 12.5 ; -1.5 ; 4.5\ngrille: non\ndescription: Un rectangle dont la longueur est marquée 3x et la largeur x + {{b}}. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, visible=faux)\nB = point(9, 0, visible=faux)\nC = point(9, 3, visible=faux)\nD = point(0, 3, visible=faux)\npolygone(A, B, C, D)\nangle(B, A, D, marque=\"carre\")\nangle(C, B, A, marque=\"carre\")\nangle(D, C, B, marque=\"carre\")\nangle(A, D, C, marque=\"carre\")\ntexte(4.5, -0.7, \"3x\")\ntexte(10.6, 1.5, \"x + {{b}}\")\n```\n\nSon périmètre, sous forme réduite, est $P = ?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "8x+{{eval:2*b}}",
+					"expectedErrors": [
+						{
+							"answer": "4x+{{b}}",
+							"message": "Tu as ajouté deux côtés seulement : un rectangle en a quatre, deux de chaque longueur.",
+							"label": "demi-périmètre"
+						},
+						{
+							"answer": "8x+{{b}}",
+							"message": "Le nombre ${{b}}$ est dans deux côtés : il compte deux fois.",
+							"label": "nombre compté une fois"
+						},
+						{
+							"answer": "3x(x+{{b}})",
+							"message": "Tu as multiplié la longueur par la largeur, comme pour l'aire : le périmètre est la somme des côtés.",
+							"label": "aire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la somme des longueurs des quatre côtés : $P = 3x + (x + {{b}}) + 3x + (x + {{b}})$.",
+					"On regroupe les termes en $x$ : $3x + x + 3x + x = 8x$ ; et les nombres : ${{b}} + {{b}} = {{eval:2*b}}$.",
+					"$P = \\textcolor{{{color:primary}}}{8x + {{eval:2*b}}}$."
+				]
+			},
+			"hint": "Un rectangle a quatre côtés : écris-les tous, puis regroupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : un x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un $x$ : compte les $x$ des trois côtés, $x$, $x$ et $2 x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre $3$ : il reste dans le périmètre."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre compté deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $3$ n'est que dans un côté, $x + 3$ : il compte une seule fois."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["8x+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : demi-périmètre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté deux côtés seulement : un rectangle en a quatre, deux de chaque longueur."
+			}
+		},
+		{
+			"description": "Erreur prévue : nombre compté une fois",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["8x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $4$ est dans deux côtés : il compte deux fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : aire",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["3x(x+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la longueur par la largeur, comme pour l'aire : le périmètre est la somme des côtés."
+			}
+		},
+		{
+			"description": "Forme non réduite refusée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["x+x+3+2x"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme non réduite refusée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["3x+x+4+3x+x+4"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

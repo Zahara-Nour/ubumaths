@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-037"
+	},
+	"title": "Méthode : somme ou produit ?",
+	"description": "Choisir sans calculer : la dernière opération décide ; dans k(x + b), c'est la multiplication par k ; pièges : première opération, premier signe, parenthèses",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si ${{a}} + {{k}}(x + {{b}})$ est une somme ou un produit, on cherche…\n\n```choix\n- la dernière opération effectuée\n- la première opération effectuée\n- le premier signe qu'on lit\n- s'il y a des parenthèses\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la **dernière** opération effectuée qui décide : ici, on calcule $x + {{b}}$, puis on multiplie par ${{k}}$, puis on ajoute ${{a}}$. C'est une **somme**.",
+					"La première opération, le premier signe lu ou la présence de parenthèses ne disent pas ce qu'est l'expression : ${{k}}(x + {{b}})$ a des parenthèses et est un produit, alors que ${{a}} + {{k}}(x + {{b}})$ en a aussi et est une somme."
+				]
+			},
+			"hint": "Dans quel ordre fait-on les calculs de cette expression ?"
+		},
+		{
+			"statement": "Dans ${{k}}(x + {{b}})$, la dernière opération effectuée est…\n\n```choix\n- la multiplication par ${{k}}$\n- l'addition de $x$ et ${{b}}$\n- aucune : il n'y a pas de signe d'opération\n- l'addition de ${{k}}$ et $x$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse $x + {{b}}$, puis on la multiplie par ${{k}}$ : la dernière opération est la multiplication. ${{k}}(x + {{b}})$ est un **produit**.",
+					"L'addition de $x$ et ${{b}}$ se fait en premier, pas en dernier ; le signe $\\times$ est sous-entendu devant la parenthèse, il y a donc bien une opération ; ${{k}}$ et $x$ ne s'ajoutent pas."
+				]
+			},
+			"hint": "Quel signe est sous-entendu entre ${{k}}$ et la parenthèse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Dernière opération",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : première opération",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Multiplication par k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : addition x + b",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : addition k + x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

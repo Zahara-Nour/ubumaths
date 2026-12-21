@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "5-035"
+	},
+	"title": "Méthode : calculer une expression pour une valeur",
+	"description": "Choix sans calcul : 5x pour x = 3 s’écrit 5 × 3 ; dans 2x² on calcule d’abord 3² ; dans 4 + 3x on calcule d’abord 3 × 5 ; pièges : 53, 5 + 3, 5³, 2 × 3, 6², 4 + 3",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $5x$ pour $x = 3$, on écrit…\n\n```choix\n- $5 \\times 3$\n- $53$\n- $5 + 3$\n- $5^3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$5x$ veut dire $5 \\times x$ : on remplace $x$ par $3$ et on rétablit le signe $\\times$.",
+					"$53$ colle les chiffres sans le signe $\\times$ ; $5 + 3$ ajoute au lieu de multiplier ; $5^3$ est une puissance, $5 \\times 5 \\times 5$."
+				]
+			},
+			"hint": "Quel signe est caché entre $5$ et $x$ ?"
+		},
+		{
+			"statement": "Pour calculer $2x^2$ pour $x = 3$, on commence par calculer…\n\n```choix\n- $3^2$\n- $2 \\times 3$\n- $23$\n- $6^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le carré passe avant la multiplication : $2x^2 = 2 \\times 3^2$, on calcule d'abord $3^2 = 9$, puis $2 \\times 9 = 18$.",
+					"Commencer par $2 \\times 3$ conduit à $6^2$, qui serait $(2x)^2$ ; $23$ colle les chiffres sans le signe $\\times$."
+				]
+			},
+			"hint": "Dans $2x^2$, qu'est-ce qui est au carré ?"
+		},
+		{
+			"statement": "Pour calculer $4 + 3x$ pour $x = 5$, on commence par calculer…\n\n```choix\n- $3 \\times 5$\n- $4 + 3$\n- $4 + 5$\n- $3 + 5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant l'addition : on calcule d'abord $3x = 3 \\times 5 = 15$, puis $4 + 15 = 19$.",
+					"$4 + 3$ calcule de gauche à droite sans respecter les priorités ; $4 + 5$ oublie le facteur $3$ ; $3 + 5$ ajoute au lieu de multiplier."
+				]
+			},
+			"hint": "Quelle opération passe avant l'addition ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "5 × 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 53",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5 + 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5³",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2 × 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 23",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 6²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "3 × 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4 + 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 + 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3 + 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

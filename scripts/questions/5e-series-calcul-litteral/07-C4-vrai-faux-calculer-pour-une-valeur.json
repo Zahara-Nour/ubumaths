@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > substitution",
+		"point": "5-035"
+	},
+	"title": "Cours : vrai ou faux sur le calcul d’une expression pour une valeur",
+	"description": "Vrai ou faux, nombres tirés : k x = « k a » accolés (faux) ; x² = 2a (faux) ; 2x + 1 = 2a + 1 (vrai) ; k x² = (k a)² (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $x = {{a}}$, ${{k}}x = {{k}}{{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{k}}x$ veut dire ${{k}} \\times x$ : on rétablit le signe $\\times$, on n'écrit pas les chiffres côte à côte.",
+					"Pour $x = {{a}}$ : ${{k}}x = {{k}} \\times {{a}} = {{eval:k*a}}$."
+				]
+			},
+			"hint": "Quel signe est caché entre ${{k}}$ et $x$ ?"
+		},
+		{
+			"statement": "Pour $x = {{a}}$, $x^2 = {{eval:2*a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x^2 = x \\times x$ : c'est le carré de $x$, pas son double.",
+					"Pour $x = {{a}}$ : $x^2 = {{a}} \\times {{a}} = {{eval:a*a}}$."
+				]
+			},
+			"hint": "Que veut dire l'exposant $2$ ?"
+		},
+		{
+			"statement": "Pour $x = {{a}}$, $2x + 1 = {{eval:2*a+1}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On remplace $x$ par ${{a}}$ et on calcule d'abord le produit : $2 \\times {{a}} + 1 = {{eval:2*a}} + 1 = {{eval:2*a+1}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{a}}$, puis respecte les priorités."
+		},
+		{
+			"statement": "Pour $x = {{a}}$, ${{k}}x^2 = {{eval:(k*a)^2}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le carré passe avant la multiplication : ${{k}}x^2 = {{k}} \\times x^2$.",
+					"Pour $x = {{a}}$ : ${{k}} \\times {{a}}^2 = {{k}} \\times {{eval:a*a}} = {{eval:k*a*a}}$. ${{eval:(k*a)^2}}$ serait $({{k}} \\times {{a}})^2$, qui vient de $({{k}}x)^2$."
+				]
+			},
+			"hint": "Dans ${{k}}x^2$, qu'est-ce qui est au carré : $x$ ou ${{k}}x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"k": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

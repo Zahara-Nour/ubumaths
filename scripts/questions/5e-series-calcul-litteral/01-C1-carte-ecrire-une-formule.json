@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-034"
+	},
+	"title": "Carte : écrire une formule avec une lettre",
+	"description": "Carte de cours : une lettre désigne un nombre quelconque ; 3 × n s’écrit 3n ; n × n = n² ; double, triple, moitié, successeur, prédécesseur ; aire du rectangle L × l, périmètre du carré 4c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrit-on une formule avec une lettre ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une lettre désigne un nombre quelconque : $n$ peut valoir $3$, $10$ ou $2{,}5$.",
+					"Le signe $\\times$ se sous-entend devant une lettre ou une parenthèse : $3 \\times n$ s'écrit $3n$ et $3 \\times (n + 1)$ s'écrit $3(n + 1)$.",
+					"$n \\times n$ s'écrit $n^2$ (« $n$ au carré »).",
+					"Le double de $n$ est $2n$, son triple $3n$, sa moitié $\\dfrac{n}{2}$ ; le successeur de $n$ est $n + 1$, son prédécesseur $n - 1$.",
+					"Formules de grandeurs : l'aire d'un rectangle est $L \\times l$, le périmètre d'un carré de côté $c$ est $4c$."
+				]
+			},
+			"hint": "Que devient le signe $\\times$ devant une lettre ?"
+		}
+	],
+	"testSpecs": []
+}

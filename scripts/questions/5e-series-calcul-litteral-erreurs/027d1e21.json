@@ -1,0 +1,600 @@
+{
+	"id": "027d1e21-9904-4684-99a9-7f118be80df9",
+	"title": "Calculer une expression avec un carré ou un cube",
+	"description": "Calculer la valeur d'une expression littérale avec un carré ou un cube pour une valeur entière de x : 3x² − 7 et (3x)² − 7 pour x = 4 ; x³ + 5 pour x = 3",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x*x}}",
+					"expectedErrors": [
+						{
+							"label": "(a x)²",
+							"answer": "{{eval:(a*x)^2}}",
+							"message": "Le carré ne porte que sur $x$ : calcule d’abord le carré de {{x}}, puis multiplie par {{a}}."
+						},
+						{
+							"label": "2 a x",
+							"answer": "{{if:x==2|{{if:a==4|{{eval:a^2*x}}|{{eval:a*x}}}}|{{eval:2*a*x}}}}",
+							"message": "{{if:x==2|{{if:a==4|Le carré ne porte que sur $x$, pas sur {{a}} : calcule le carré de {{x}}, puis multiplie par {{a}}.|Tu as oublié le carré : calcule le carré de {{x}}, puis multiplie par {{a}}.}}|Tu as multiplié {{x}} par 2 : le carré de {{x}} est {{x}} × {{x}}.}}"
+						},
+						{
+							"label": "a + x²",
+							"answer": "{{eval:a+x^2}}",
+							"message": "Tu as ajouté {{a}} : {{a}}x² veut dire {{a}} × x², il faut multiplier."
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = {{a}}x^2$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "x",
+					"expression": "2..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"${{a}}x^2$ signifie ${{a}} \\times x^2$ : le carré porte seulement sur $x$.",
+					"$$A = {{a}} \\times \\textcolor{{{color:primary.1}}}{{{x}}^2} = {{a}} \\times {{eval:x*x}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x*x-b}}",
+					"expectedErrors": [
+						{
+							"label": "(a x)² − b",
+							"answer": "{{eval:(a*x)^2-b}}",
+							"message": "Le carré ne porte que sur $x$ : calcule d’abord le carré de {{x}}, puis multiplie par {{a}}."
+						},
+						{
+							"label": "2 a x − b",
+							"answer": "{{if:x==2|{{if:a==4|{{eval:a^2*x-b}}|{{eval:a*x-b}}}}|{{eval:2*a*x-b}}}}",
+							"message": "{{if:x==2|{{if:a==4|Le carré ne porte que sur $x$, pas sur {{a}} : calcule le carré de {{x}}, puis multiplie par {{a}}.|Tu as oublié le carré : calcule le carré de {{x}}, puis multiplie par {{a}}.}}|Tu as multiplié {{x}} par 2 : le carré de {{x}} est {{x}} × {{x}}.}}"
+						},
+						{
+							"label": "a + x² − b",
+							"answer": "{{eval:a+x^2-b}}",
+							"message": "Tu as ajouté {{a}} : {{a}}x² veut dire {{a}} × x², il faut multiplier."
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = {{a}}x^2 - {{b}}$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "x",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				}
+			],
+			"conditions": ["b<a*x*x"],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"${{a}}x^2$ signifie ${{a}} \\times x^2$ : le carré porte seulement sur $x$.",
+					"$$A = {{a}} \\times \\textcolor{{{color:primary.1}}}{{{x}}^2} - {{b}} = {{a}} \\times {{eval:x*x}} - {{b}} = {{eval:a*x*x}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*a*x*x-b}}",
+					"expectedErrors": [
+						{
+							"label": "a x² − b",
+							"answer": "{{eval:a*x^2-b}}",
+							"message": "Les parenthèses mettent tout le produit au carré : calcule d’abord {{a}} × {{x}}, puis son carré."
+						},
+						{
+							"label": "2 a x − b",
+							"answer": "{{if:x==2|{{eval:a*x-b}}|{{eval:2*a*x-b}}}}",
+							"message": "{{if:x==2|Tu as oublié le carré : calcule {{a}} × {{x}}, puis son carré.|Tu as multiplié par 2 : le carré de {{a}} × {{x}} est ce produit multiplié par lui-même.}}"
+						},
+						{
+							"label": "a² x − b",
+							"answer": "{{if:a==x|{{eval:(a*x)^2+b}}|{{if:a==2|{{eval:(a*x)^2+b}}|{{eval:a^2*x-b}}}}}}",
+							"message": "{{if:a==x|Tu as ajouté {{b}} au lieu de le soustraire.|{{if:a==2|Tu as ajouté {{b}} au lieu de le soustraire.|Le carré porte aussi sur $x$ : calcule d’abord {{a}} × {{x}}, puis son carré.}}}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = ({{a}}x)^2 - {{b}}$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "x",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				}
+			],
+			"conditions": ["a*x<=12", "b<a*a*x*x"],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"Les parenthèses : le carré porte sur tout le produit ${{a}}x$.",
+					"$$A = ({{a}} \\times \\textcolor{{{color:primary.1}}}{{{x}}})^2 - {{b}} = {{eval:a*x}}^2 - {{b}} = {{eval:a*a*x*x}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x*x*x+b}}",
+					"expectedErrors": [
+						{
+							"label": "3x + b",
+							"answer": "{{eval:3*x+b}}",
+							"message": "Tu as multiplié {{x}} par 3 : le cube de {{x}} est {{x}} × {{x}} × {{x}}."
+						},
+						{
+							"label": "x² + b",
+							"answer": "{{if:x==3|{{eval:x+3+b}}|{{eval:x^2+b}}}}",
+							"message": "{{if:x==3|Tu as ajouté 3 à {{x}} : le cube de {{x}} est {{x}} × {{x}} × {{x}}.|Tu as calculé le carré de {{x}} au lieu de son cube.}}"
+						},
+						{
+							"label": "x³ − b",
+							"answer": "{{if:(x*x*x-3*x-2*b)*(x*x*x-x*x-2*b)==0|{{if:(x-2)*(x-2)+(b-2)*(b-2)==0|{{eval:x+3+b}}|{{eval:x^3}}}}|{{eval:x^3-b}}}}",
+							"message": "{{if:(x*x*x-3*x-2*b)*(x*x*x-x*x-2*b)==0|{{if:(x-2)*(x-2)+(b-2)*(b-2)==0|Tu as ajouté 3 à {{x}} : le cube de {{x}} est {{x}} × {{x}} × {{x}}.|Tu as oublié d’ajouter {{b}}.}}|Tu as soustrait {{b}} au lieu de l’ajouter.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule $A$ pour $x = {{x}}$.\n\n$$A = x^3 + {{b}}$$\n\n$$A = ?$$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Remplacer.** On remplace $x$ par sa valeur, puis on calcule en respectant les priorités : d'abord les puissances, puis les multiplications, enfin les additions et les soustractions.",
+					"$x^3 = x \\times x \\times x$.",
+					"$$A = \\textcolor{{{color:primary.1}}}{{{x}}^3} + {{b}} = {{x}} \\times {{x}} \\times {{x}} + {{b}} = {{eval:x*x*x}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"description": "3x² pour x = 4 : 48",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"description": "Erreur : 144 (lu (3x)²)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"description": "Erreur : 24 (x² lu 2x)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["41"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"x": "4"
+			},
+			"description": "3x² − 7 pour x = 4 : 41",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["137"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"x": "4"
+			},
+			"description": "Erreur : 137 (lu (3x)² − 7)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["29"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"x": "2"
+			},
+			"description": "(3x)² − 7 pour x = 2 : 29",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"x": "2"
+			},
+			"description": "Erreur : 5 (lu 3x² − 7)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "5",
+				"x": "3"
+			},
+			"description": "x³ + 5 pour x = 3 : 32",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "5",
+				"x": "3"
+			},
+			"description": "Erreur : 14 (x³ lu 3x)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : (a x)² (144)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$ : calcule d’abord le carré de 4, puis multiplie par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 a x (24)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 4 par 2 : le carré de 4 est 4 × 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : a x (4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"x": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule le carré de 2, puis multiplie par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : a² x (32)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"x": "2"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$, pas sur 4 : calcule le carré de 2, puis multiplie par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + x² (19)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x": "4"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 : 3x² veut dire 3 × x², il faut multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a x)² − b (137)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"x": "4",
+				"b": "7"
+			},
+			"answers": ["137"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$ : calcule d’abord le carré de 4, puis multiplie par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 a x − b (17)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"x": "4",
+				"b": "7"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 4 par 2 : le carré de 4 est 4 × 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : a x − b (3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"x": "2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule le carré de 2, puis multiplie par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : a² x − b (31)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"x": "2",
+				"b": "1"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $x$, pas sur 4 : calcule le carré de 2, puis multiplie par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : a + x² − b (12)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"x": "4",
+				"b": "7"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 : 3x² veut dire 3 × x², il faut multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : a x² − b (5)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x": "2",
+				"b": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les parenthèses mettent tout le produit au carré : calcule d’abord 3 × 2, puis son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 a x − b (11)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"x": "3",
+				"b": "1"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le carré de 2 × 3 est ce produit multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : a x − b (-1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x": "2",
+				"b": "7"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : calcule 3 × 2, puis son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : a² x − b (11)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"x": "2",
+				"b": "7"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur $x$ : calcule d’abord 3 × 2, puis son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a x)² + b (37)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"x": "3",
+				"b": "1"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 1 au lieu de le soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a x)² + b (17)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"x": "2",
+				"b": "1"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 1 au lieu de le soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3x + b (14)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "3",
+				"b": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié 3 par 3 : le cube de 3 est 3 × 3 × 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : x² + b (5)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "2",
+				"b": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré de 2 au lieu de son cube."
+			}
+		},
+		{
+			"description": "Erreur prévue : x + 3 + b (11)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "3",
+				"b": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 à 3 : le cube de 3 est 3 × 3 × 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : x³ − b (22)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "3",
+				"b": "5"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait 5 au lieu de l’ajouter."
+			}
+		},
+		{
+			"description": "Erreur prévue : x³ (b oublié) (8)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "2",
+				"b": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d’ajouter 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : x + 3 + b (7)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "2",
+				"b": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 à 2 : le cube de 2 est 2 × 2 × 2."
+			}
+		}
+	]
+}

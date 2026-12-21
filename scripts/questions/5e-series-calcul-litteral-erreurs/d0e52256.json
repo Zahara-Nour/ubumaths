@@ -1,0 +1,475 @@
+{
+	"id": "d0e52256-07bd-40b5-bfbf-4f768c232ef8",
+	"title": "Calculer en substituant une valeur",
+	"description": "Expressions simples. Pas de simplification de la multiplication.",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "l",
+				"expression": "a|b|c"
+			},
+			{
+				"name": "v",
+				"expression": "2..9"
+			},
+			{
+				"name": "k",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*v}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*k+v}}",
+							"message": "Tu as écrit {{k}} et {{v}} côte à côte : il faut multiplier {{k}} par {{v}}."
+						},
+						{
+							"label": "k + v",
+							"answer": "{{if:k*v==k+v|{{k}}{{l}}|{{eval:k+v}}}}",
+							"message": "{{if:k*v==k+v|Tu as recopié l’expression : remplace ${{l}}$ par {{v}}, puis calcule.|Tu as additionné : il faut multiplier {{k}} par {{v}}.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{k}}",
+							"message": "Tu as oublié la lettre : remplace ${{l}}$ par {{v}}, puis multiplie."
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "k*l"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{k}} \\times \\textcolor{{{color:primary.0}}}{{{l}}} &= {{k}} \\times \\textcolor{{{color:primary.0}}}{{{v}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*k}}",
+					"expectedErrors": [
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*v+k}}",
+							"message": "Tu as écrit {{v}} et {{k}} côte à côte : il faut multiplier {{v}} par {{k}}."
+						},
+						{
+							"label": "v + k",
+							"answer": "{{if:k*v==k+v|{{l}}\\times{{k}}|{{eval:k+v}}}}",
+							"message": "{{if:k*v==k+v|Tu as recopié l’expression : remplace ${{l}}$ par {{v}}, puis calcule.|Tu as additionné : il faut multiplier {{v}} par {{k}}.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{k}}",
+							"message": "Tu as oublié la lettre : remplace ${{l}}$ par {{v}}, puis multiplie."
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "l*k"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{l}}} \\times {{k}} &= \\textcolor{{{color:primary.0}}}{{{v}}} \\times {{k}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k+v}}",
+					"expectedErrors": [
+						{
+							"label": "k × v",
+							"answer": "{{if:k*v==k+v|{{k}}+{{l}}|{{eval:k*v}}}}",
+							"message": "{{if:k*v==k+v|Tu as recopié l’expression : remplace ${{l}}$ par {{v}}, puis calcule.|Tu as multiplié : il faut ajouter {{v}} à {{k}}.}}"
+						},
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*k+v}}",
+							"message": "Tu as écrit {{k}} et {{v}} côte à côte : il faut ajouter {{v}} à {{k}}."
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{k}}",
+							"message": "Tu as oublié la lettre : remplace ${{l}}$ par {{v}}, puis ajoute."
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "k+l"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{k}} + \\textcolor{{{color:primary.0}}}{{{l}}} &= {{k}} + \\textcolor{{{color:primary.0}}}{{{v}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v+k}}",
+					"expectedErrors": [
+						{
+							"label": "v × k",
+							"answer": "{{if:k*v==k+v|{{l}}+{{k}}|{{eval:k*v}}}}",
+							"message": "{{if:k*v==k+v|Tu as recopié l’expression : remplace ${{l}}$ par {{v}}, puis calcule.|Tu as multiplié : il faut ajouter {{k}} à {{v}}.}}"
+						},
+						{
+							"label": "Nombres accolés",
+							"answer": "{{eval:10*v+k}}",
+							"message": "Tu as écrit {{v}} et {{k}} côte à côte : il faut ajouter {{k}} à {{v}}."
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{k}}",
+							"message": "Tu as oublié la lettre : remplace ${{l}}$ par {{v}}, puis ajoute."
+						}
+					]
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "l+k"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{l}}} + {{k}} &= \\textcolor{{{color:primary.0}}}{{{v}}} + {{k}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "6",
+				"l": "a|a",
+				"v": "7"
+			},
+			"description": "6 × a avec a = 7 → 42",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6a"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "6",
+				"l": "a|a",
+				"v": "7"
+			},
+			"description": "réponse littérale non substituée refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5",
+				"l": "c|c",
+				"v": "3"
+			},
+			"description": "c × 5 avec c = 3 → 15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"l": "b|b",
+				"v": "9"
+			},
+			"description": "4 + b avec b = 9 → 13",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"l": "b|b",
+				"v": "9"
+			},
+			"description": "confusion + / × refusée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"l": "c|c",
+				"v": "2"
+			},
+			"description": "c + 8 avec c = 2 → 10",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (47)",
+			"variationIndex": 0,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 4 et 7 côte à côte : il faut multiplier 4 par 7."
+			}
+		},
+		{
+			"description": "Erreur prévue : k + v (11)",
+			"variationIndex": 0,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : il faut multiplier 4 par 7."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (2a)",
+			"variationIndex": 0,
+			"variables": {
+				"l": "a|a",
+				"v": "2",
+				"k": "2"
+			},
+			"answers": ["2a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Lettre oubliée (4)",
+			"variationIndex": 0,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : remplace $b$ par 7, puis multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (74)",
+			"variationIndex": 1,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 7 et 4 côte à côte : il faut multiplier 7 par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : v + k (11)",
+			"variationIndex": 1,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : il faut multiplier 7 par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (a\\times2)",
+			"variationIndex": 1,
+			"variables": {
+				"l": "a|a",
+				"v": "2",
+				"k": "2"
+			},
+			"answers": ["a\\times2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Lettre oubliée (4)",
+			"variationIndex": 1,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : remplace $b$ par 7, puis multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : k × v (28)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : il faut ajouter 7 à 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (2+a)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "a|a",
+				"v": "2",
+				"k": "2"
+			},
+			"answers": ["2+a"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (47)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 4 et 7 côte à côte : il faut ajouter 7 à 4."
+			}
+		},
+		{
+			"description": "Erreur prévue : Lettre oubliée (4)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : remplace $b$ par 7, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur prévue : v × k (28)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : il faut ajouter 4 à 7."
+			}
+		},
+		{
+			"description": "Erreur prévue : Expression recopiée (a+2)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "a|a",
+				"v": "2",
+				"k": "2"
+			},
+			"answers": ["a+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l’expression : remplace $a$ par 2, puis calcule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Nombres accolés (74)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit 7 et 4 côte à côte : il faut ajouter 4 à 7."
+			}
+		},
+		{
+			"description": "Erreur prévue : Lettre oubliée (4)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "b|b",
+				"v": "7",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : remplace $b$ par 7, puis ajoute."
+			}
+		}
+	]
+}

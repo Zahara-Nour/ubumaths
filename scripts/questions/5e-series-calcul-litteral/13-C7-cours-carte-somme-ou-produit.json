@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "5-037"
+	},
+	"title": "Carte : somme ou produit",
+	"description": "Carte de cours : la dernière opération décide ; 3x + 2 est une somme (termes 3x et 2) ; 3(x + 2) est un produit (facteurs 3 et x + 2) ; 4 + 2(x + 1) est une somme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment savoir si une expression est une somme ou un produit ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"C'est la **dernière opération** effectuée qui décide.",
+					"$3x + 2$ est une **somme** : on calcule $3x$, puis on ajoute $2$. $3x$ et $2$ sont ses **termes**.",
+					"$3(x + 2)$ est un **produit** : on calcule $x + 2$, puis on multiplie par $3$. $3$ et $x + 2$ sont ses **facteurs**.",
+					"$4 + 2(x + 1)$ est une **somme** : la dernière opération est l'addition de $4$."
+				]
+			},
+			"hint": "Quelle opération fait-on en dernier ?"
+		}
+	],
+	"testSpecs": []
+}
