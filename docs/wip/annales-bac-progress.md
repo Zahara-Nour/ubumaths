@@ -2,8 +2,8 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 close (ADR 0058 accepté). PR 1 (catégorie Technique + format) commitée sur `feat/annales-bac` ; revues `code-reviewer` + `security-auditor` lancées le 2026-12-21 (à relancer sur `git show cc051af708` si leurs résultats sont perdus), puis PR, CI, merge, `db:migrate`.
-- **Prochaine action** : corriger les 3 points de la revue `code-reviewer` et les 2 de `security-auditor` (section « Revue `code-reviewer` de la PR 1 » en fin de journal) ; push bloqué par la garde doc (2026-12-21) → skill `doc-a-jour` pour base-de-donnees.md, comptes-classes-ecoles.md (sauvegarde : format), fiches-et-pdf.md, questions.md (catégories), surveillance-des-erreurs.md (`Doc-inchangée` si rien ne change) ; puis push, traiter les revues, ouvrir la PR 1, merger au vert, `db:migrate`. Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
+- **État** : PR 1 (catégorie Technique + format) prête : revues traitées (commit `a71368ace2`), doc à jour, rendu vu à l'écran (éditeur, bibliothèque). PR ouverte le 2026-12-21, CI en cours.
+- **Prochaine action** : merger au vert (`pnpm pr:merger`), puis `db:migrate` depuis `main` (additive, conditions remplies : `security-auditor` sans bloquant, tests d'intégration rouges sans la migration). Ensuite PR 1 bis après le `deploy:prod` de David, puis PR 2 (thèmes).
 - **En attente de David** : `deploy:prod` après le merge de la PR 1, pour ouvrir la PR 1 bis (renommage).
 - **Pièges** : PR 1 = transition : la base accepte `automatisme` ET `technique` ; le code lit les deux, n'écrit que `technique`. `categories.ts` sans import (sinon `ubumark` entre dans les schémas serveur). `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
@@ -405,3 +405,12 @@ vérifiée contre la prod en lecture seule, policies inchangées, `save_exercise
 À corriger : (a) `src/lib/server/validation/backup.ts:75` borner la catégorie restaurée
 (`z.enum([...EXERCISE_CATEGORY_VALUES, 'automatisme']).transform(...)`, rejoint le point 3 ci-dessus) ; (b) ajouter au
 test d'intégration le cas « format changé par `save_exercise_with_version` » (auteur OK, élève refusé).
+
+### Revues traitées (2026-12-21, commit `a71368ace2`)
+
+- Point 1 : le Markdown porte le `format` ; un export Markdown 2.0 ne se relisait **pas du tout** (frontmatter limité à `1.0`) : corrigé, test d'aller-retour.
+- Point 2 : page publique par `asExerciseCategory` / `asExerciseFormat` (test rouge sans le correctif). `instance-generator.ts` reçoit l'exercice déjà converti : rien à changer. `get_exercise_by_share_token` ne rend pas `format` (exercice par jeton lu `classic`) : sans effet tant que la page publique n'affiche pas le format ; à reprendre si un jour elle l'affiche.
+- Point 3 et sécurité (a) : restauration `automatisme` → `technique`, catégorie bornée 1–50 **sans** `z.enum` : la souplesse voulue par un test existant (vieille sauvegarde restaurable, contrainte de la base ligne par ligne) est gardée. SQL de sauvegarde : `asExerciseFormat`.
+- Mineurs : `?category=automatisme` → filtre Technique. `exerciseToExport(V2)` laissé tel quel (un export `automatisme` se réimporte en `technique`).
+- Sécurité (b) : trois cas `save_exercise_with_version` (auteur, format inconnu 23514, élève) au test d'intégration.
+- Rendu vu (`pnpm voir`, ordi, prof) : éditeur d'un exercice `automatisme` → « Technique », menu à 4 catégories, format « Classique » ; bibliothèque `?category=automatisme` → filtre Technique, 278 exercices, badge QCM ; 0 erreur de console.
