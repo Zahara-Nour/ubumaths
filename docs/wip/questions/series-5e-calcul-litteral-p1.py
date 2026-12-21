@@ -2,7 +2,7 @@
 series-5e-calcul-litteral (5e, chapitre « Calcul littéral ») dans le dossier donné
 (scripts/questions/5e-series-calcul-litteral), préfixes 01 à 12.
 
-Phase 0 validée par David le 2026-12-21 : docs/wip/series-5e-calcul-litteral-progress.md, section
+Phase 0 validée par David le 2026-12-21 : docs/archive/wip/series-5e-calcul-litteral-progress.md, section
 « Lot des modèles : phase 0 » (C1, C2, A1, P1, P2, C3, C4, M1, P3, C5, C6, M2). Détail des
 variations : docs/wip/questions/series-5e-calcul-litteral-composition.py.
 

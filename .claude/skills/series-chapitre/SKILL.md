@@ -519,6 +519,16 @@ Pièges propres à ces modèles :
 - Une Préparation de 4e peut attendre deux chapitres de 5e (Cours des puissances pour « Puissances », carrés pour
   « Pythagore ») : relire toutes les lignes du niveau suivant, pas seulement celle du chapitre de même nom.
 
+- Point à poser sur un **modèle publié sans point** : lire son nœud en prod (`classification_node_id`) dès l'inventaire,
+  pas d'après sa série. Un nœud voisin (« écriture simplifiée » à côté de « réduction ») refuse le point de l'autre, et
+  `migration-rangement.ts` refuse tout le lot. Calcul littéral de 5e (2026-12-21) : 4 modèles de 5e sans point sous
+  « écriture simplifiée », seul nœud dont le point est de 3e ; David a fait fusionner ce nœud dans « réduction ».
+- Migration qui **change l'arbre** (nœud archivé, point déplacé) : elle casse les tests qui rejouent d'anciennes migrations
+  sur l'arbre actuel (`migrations-rangement-tags` en tête) ; l'inscrire dans `TREE_CHANGES`
+  (`tests/helpers/database/later-migrations.ts`), qui rejoue chacune dans l'arbre de son époque, et noter le changement
+  dans les tests de seed (`ARCHIVES_DEPUIS`, `RERATTACHES_DEPUIS`). Son nom contient `rangement` pour rester dans les
+  exclusions de la CI des PR (`scripts/ci-integration-exclusions.sh`).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
