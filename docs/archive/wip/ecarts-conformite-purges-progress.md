@@ -1,22 +1,19 @@
 ---
 title: Lot d'écarts conformite-purges
 date: 2026-12-21
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `conformite-purges`
 
 ## Reprendre ici
 
-- **État** : PR #4398 mergée le 2026-12-21 ; L235 (reste de L218) au registre et dans « Attend
-  David ». Migration `20261221111602` PAS encore en prod.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, quand
-  `supabase migration list --linked` ne montre plus d'autre migration en attente que la nôtre
-  (au 2026-12-21 : `20261221111352` rls-lecture-2, `20261221111400` L216,
-  `20261221112555` équations 4e, à leurs sessions). Puis états du registre (L219, L220, L217 B,
-  L218 (2) clos ; L217 A et L218 (1) en attente du `deploy:prod`), puis clôture du lot.
-- **En attente de David** : décider si je migre avec les trois autres ou si j'attends leurs
-  sessions ; `deploy:prod` pour le volet TypeScript.
+- **État** : lot clos le 2026-12-21. PR #4398 mergée ; migration `20261221111602` en prod
+  (poussée par le `db:migrate` de la session 4eme). L219, L220 clos ; L217, L218 en attente du
+  `deploy:prod` (volet TypeScript) ; L235 (reste de L218) dans « Attend David ».
+- **Entre la migration et le `deploy:prod`** : la route en prod appelle le nouveau
+  `delete_user_account` (vidage + `status_changed_by`), sans le second vidage ; le cron ne
+  reprend que les suppressions terminées. Rien de moins bien qu'avant la migration.
 - **Pièges** : `admin-suppression-eleve` (PR ouverte, en pause) déplace la route de suppression
   dans `src/lib/server/account-deletion.ts` : son rebase devra garder le second appel de
   `minimize_account_audit_logs` après `deleteUser` (et le faire aussi pour la suppression par
