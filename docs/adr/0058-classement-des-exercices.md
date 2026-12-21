@@ -1,9 +1,9 @@
 # 0058 — Classement des exercices : thèmes, catégorie, format, sujet d'examen, niveau calculé
 
-- **Statut** : proposée — phase 0 du chantier `annales-bac` (journal `docs/wip/annales-bac-progress.md`).
+- **Statut** : acceptée (David, 2026-12-21, stockage compris) — phase 0 du chantier `annales-bac` (journal `docs/wip/annales-bac-progress.md`).
   Rouvre et amende [0019](0019-classement-branche-notion-sous-notion.md) (case « principale », liste
   des catégories, source) et [0020](0020-arbre-central-programmes-pointeurs.md) point 1 (taxonomie
-  « unique »). La partie **Stockage** est une proposition de Claude, à valider.
+  « unique »).
 - **Date** : 2026-12-21 · **Décidée par** : David (décisions du 2026-12-20 et du 2026-12-21)
 
 ## Contexte
@@ -124,7 +124,7 @@ Un champ par question posée (principe de l'ADR 0019, gardé) :
     format, tags `python` / `tableur`, source) ; David voit les deux premières annales, puis
     validation automatique.
 
-## Stockage (proposé par Claude, à valider)
+## Stockage
 
 - `exercise_themes` (la liste : nom, groupe, ordre, archivage) et `exercise_theme_groups` ;
   `exercise_theme_links` (exercice ↔ thème) ; `exercise_theme_nodes` (la table de correspondance).

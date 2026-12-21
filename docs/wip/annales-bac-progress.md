@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0, rien n'est codé. ADR 0058 écrit (statut « proposée »), comportements attendus et découpage en 9 PR écrits (section en fin de journal).
-- **Prochaine action** : après le go de David, passer l'ADR en « acceptée » et ouvrir la PR 1 (catégorie et format), tests d'abord.
-- **En attente de David** : validation de l'ADR 0058 (dont la partie Stockage), des comportements attendus et du découpage en PR.
+- **État** : phase 0 close : ADR 0058 accepté, comportements et découpage en 9 PR validés (David, 2026-12-21). PR 1 (catégorie et format) en cours sur cette branche.
+- **Prochaine action** : PR 1, tests d'abord (renommage `automatisme` → `technique`, 4 catégories, champ format).
+- **En attente de David** : rien.
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -327,9 +327,9 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   chaque annale reçoit un **titre qui évoque son sujet, jamais sa source** (ex. « Connexions stables à un
   réseau ») ; **pas de résumé** : titre + thèmes suffisent.
 
-## ADR et comportements attendus (proposés le 2026-12-21, à valider par David)
+## ADR et comportements attendus (validés par David le 2026-12-21)
 
-ADR écrit : `docs/adr/0058-classement-des-exercices.md` (statut « proposée » ; partie **Stockage** à valider).
+ADR écrit : `docs/adr/0058-classement-des-exercices.md` (acceptée, stockage, lecture du filtre Niveau, cas limites et découpage compris).
 
 ### Comportements attendus
 
