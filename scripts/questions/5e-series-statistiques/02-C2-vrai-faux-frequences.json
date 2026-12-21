@@ -1,0 +1,159 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "5-134"
+	},
+	"title": "Cours : vrai ou faux sur les fréquences",
+	"description": "Vrai ou faux : une fréquence peut valoir 1,5 (faux) ; 1/4, 0,25 et 25 % (vrai) ; somme des fréquences = 1 (vrai) ; plus grand effectif donc plus grande fréquence, classes de tailles différentes (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une fréquence peut valoir $1{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une fréquence est l'effectif d'une valeur divisé par l'effectif total.",
+					"L'effectif d'une valeur ne dépasse jamais l'effectif total : une fréquence est comprise entre $0$ et $1$."
+				]
+			},
+			"hint": "L'effectif d'une valeur peut-il dépasser l'effectif total ?"
+		},
+		{
+			"statement": "$\\frac{1}{4}$, $0{,}25$ et $25~\\%$ sont la même fréquence.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1 \\div 4 = 0{,}25$ et $\\frac{1}{4} = \\frac{25}{100}$, c'est-à-dire $25~\\%$ : ce sont trois écritures du même nombre."
+				]
+			},
+			"hint": "Calcule $1 \\div 4$."
+		},
+		{
+			"statement": "La somme des fréquences de toutes les valeurs d'une série vaut $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les effectifs de toutes les valeurs s'ajoutent en l'effectif total : divisée par l'effectif total, leur somme donne $1$, c'est-à-dire $100~\\%$.",
+					"Par exemple : $\\frac{6}{24} + \\frac{10}{24} + \\frac{8}{24} = \\frac{24}{24} = 1$."
+				]
+			},
+			"hint": "Que vaut la somme des effectifs de toutes les valeurs ?"
+		},
+		{
+			"statement": "En 5e A, $15$ élèves sur $30$ viennent à vélo ; en 5e B, $12$ élèves sur $20$. La fréquence des élèves qui viennent à vélo est plus grande en 5e A, puisque $15 > 12$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}5e A : $\\frac{15}{30} = 0{,}5$, soit $50~\\%$ ; 5e B : $\\frac{12}{20} = 0{,}6$, soit $60~\\%$.",
+					"La fréquence est plus grande en 5e B. Les deux classes n'ont pas le même nombre d'élèves : on compare les fréquences, pas les effectifs."
+				]
+			},
+			"hint": "Calcule la fréquence dans chaque classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

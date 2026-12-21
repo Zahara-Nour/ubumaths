@@ -1,0 +1,117 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > diagrammes circulaires",
+		"point": "5-113"
+	},
+	"title": "Méthode : construire un diagramme",
+	"description": "Choix sans calcul : l’angle du secteur de 12 élèves sur 30 est 12/30 × 360° ; l’échelle de l’axe d’un diagramme en barres se choisit d’après le plus grand effectif",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une classe de $30$ élèves, $12$ viennent à vélo. Pour l'angle du secteur « Vélo » d'un diagramme circulaire, on calcule…\n\n```choix\n- $\\dfrac{12}{30} \\times 360°$\n- $12 \\times 360°$\n- $\\dfrac{12}{30} \\times 100$\n- $12°$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fréquence des élèves à vélo est $\\dfrac{12}{30}$ ; l'angle de leur secteur est cette fréquence multipliée par l'angle du disque entier : $\\dfrac{12}{30} \\times 360° = 144°$.",
+					"$12 \\times 360°$ oublie de diviser par l'effectif total ; $\\dfrac{12}{30} \\times 100$ donne le pourcentage ($40\\,\\%$), pas l'angle ; $12°$ prend l'effectif pour un angle."
+				]
+			},
+			"hint": "Quelle est la fréquence des élèves à vélo ?"
+		},
+		{
+			"statement": "Pour choisir l'échelle de l'axe vertical d'un diagramme en barres, on regarde d'abord…\n\n```choix\n- le plus grand effectif\n- le plus petit effectif\n- le nombre de catégories\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'axe part de $0$ et doit aller au moins jusqu'au plus grand effectif, pour que la plus haute barre tienne : c'est lui qui fixe l'échelle.",
+					"Le plus petit effectif tient toujours sous les autres ; le nombre de catégories fixe le nombre de barres, sur l'axe horizontal, pas l'échelle."
+				]
+			},
+			"hint": "Quelle barre risque de ne pas tenir sur le dessin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "12/30 × 360°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12 × 360°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12/30 × 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Plus grand effectif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus petit effectif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de catégories",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

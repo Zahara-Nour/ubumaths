@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "5-084"
+	},
+	"title": "Carte : répéter une expérience",
+	"description": "Carte de cours : tableau d’effectifs des essais, fréquence = effectif ÷ nombre d’essais, fréquences variables d’une série à l’autre, proches de la probabilité sur beaucoup d’essais",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que se passe-t-il quand on répète une expérience aléatoire ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On note le résultat de chaque essai dans un tableau d'effectifs.",
+					"La **fréquence** d'une issue est $\\dfrac{\\text{effectif de l'issue}}{\\text{nombre d'essais}}$ ; on peut l'écrire en nombre décimal ou en pourcentage.",
+					"D'une série d'essais à l'autre, les fréquences changent : c'est le hasard.",
+					"Plus on répète l'expérience, plus la fréquence d'une issue se rapproche de sa probabilité : sur $1\\,000$ lancers d'une pièce, pile sort environ $500$ fois."
+				]
+			},
+			"hint": "Que divise-t-on pour obtenir une fréquence ?"
+		}
+	],
+	"testSpecs": []
+}

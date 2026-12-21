@@ -95,8 +95,9 @@ export function nodesUnderBranch(
  *
  * Règle « Géométrie sans coordonnées » (table validée, 2026-12-21) : proposée
  * quand l'exercice a des nœuds de géométrie (`geometryNodeIds` : ceux de la
- * branche Géométrie de l'arbre, pas les complexes ni les matrices, qui renvoient
- * aussi à des thèmes de géométrie) et qu'aucun de ses nœuds ne propose
+ * branche Géométrie de l'arbre ; la géométrie des complexes et des matrices
+ * propose « avec coordonnées » par la correspondance, décision de David du
+ * 2026-12-21) et qu'aucun de ses nœuds ne propose
  * « Géométrie avec coordonnées » ; sa fréquence est le nombre de nœuds de
  * géométrie.
  */

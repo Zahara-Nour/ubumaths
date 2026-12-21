@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : phase 0 du lot validée._
+_Mis à jour le 2026-12-21 : lot écrit et vérifié, écarts à valider._
 
-- **État** : composition validée (oui aux quatre questions) ; phase 0 du lot **validée** ; générateurs en cours ·
-  **Prochaine action** : générateurs du lot (agents), `question:specs`, simulation, essai local, PR · **En attente
-  de David** : rien · **Pièges** : titres de 6e voisins (« Problème : quel sac choisir ? ») ;
-  pourcentages et angles tirés entiers · **Worktree / branche** : `../ubumaths-wt-series-5e-statistiques`,
-  `feat/series-5e-statistiques`.
+- **État** : 24 modèles neufs et erreurs de 11 publiés écrits, vérifiés (35/35 `question:specs` en code 0), PR du
+  lot · **Prochaine action** : après le « oui » aux écarts, worktree `series-5e-statistiques-rangement`, brouillons
+  créés en prod par David, migration de rangement · **En attente de David** : « Écarts à la phase 0 : oui ? » ·
+  **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt (`question:specs` ne le voit pas) ;
+  réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
+  `../ubumaths-wt-series-5e-statistiques`, `feat/series-5e-statistiques`.
 
 ---
 
@@ -179,3 +180,47 @@ Les modèles empruntés à la 6e ont déjà leurs erreurs prévues sur les cases
 Phase 0 du lot : oui ? Recommandation : oui.
 
 **Réponse de David (2026-12-21)** : « oui ». Phase 0 du lot validée.
+
+## Lot écrit (2026-12-21)
+
+- Worktree `../ubumaths-wt-series-5e-statistiques`, branche `feat/series-5e-statistiques`.
+- Générateurs `questions/series-5e-statistiques-p1.py`, `-p2.py`, `-p3.py` (trois agents `pedagogy-expert`, relus) :
+  24 modèles dans `scripts/questions/5e-series-statistiques/`, **24/24 `question:specs` en code 0**, sans
+  avertissement ; tirages des saisies vérifiés (30 212 + 746 + 6 505 : aucune erreur sur la bonne réponse, aucune
+  paire d'erreurs d'une case égale) ; 400 tirages par modèle résolus par le moteur : aucun `{{…}}` restant.
+- Erreurs des publiés : `questions/series-5e-statistiques-erreurs.py`, instantané `5e-series-statistiques-publies/`,
+  sortie `5e-series-statistiques-erreurs/`, lot `statistiques-erreurs-5` d'`update-published-questions.ts`. 352 404
+  tirages vérifiés, chaque branche de garde essayée par une spec (copie du scratchpad) ; **11/11 en code 0**, sans
+  avertissement ; contrôle par script : seuls `expectedErrors` (cases qui n'en avaient pas) et des specs ajoutées
+  changent. Simulation contre la prod : 11 à modifier.
+- Simulation `create-questions` contre la prod : 24 à créer, 0 déjà en base. Essai local (copie dans le scratchpad) :
+  24 brouillons ; aperçu admin sur petit téléphone (`pnpm voir --petit`) de P1 et A2 (tableau vertical) : 0 erreur de
+  console.
+
+### Écarts à la phase 0 (à valider)
+
+1. **Nombres tirés** au lieu des valeurs fixes de la composition : P1 (classes de 20 et 25 élèves, collèges de 200 à
+   500, parts différentes de 50 %) ; P3 (notes, équipes, groupes) ; P4 (sac A de 6 ou 8 boules, sac B de 10 ou 12 ;
+   roue de 8, 10 ou 12 secteurs ; dé gagnant sur 1, 2, 4 ou 5 faces) ; A2 (40, 48, 50 ou 60 lancers ; 20, 25 ou 50 ;
+   pile jamais 10 sur 20). 3/8 contre 5/12 reste un tirage de P4.
+2. **P2** : les 20 réponses sont fixées par variation, la réponse demandée est tirée ; aucun effectif ne vaut 10.
+3. **A1** : v0, « le pourcentage pris pour l'angle » seulement quand il est entier (13 tirages sur 78), sinon
+   « l'effectif × 360 » ; « l'angle sur 180° » remplacé par « l'angle des autres secteurs » quand il n'est pas entier.
+   v1 : pourcentages multiples de 5 ; à 50 %, « l'angle du reste » (= 180°) remplacé par « × 36 au lieu de × 3,6 ».
+   v2 : trois angles connus de somme au plus 175°.
+4. **A2** v0 : « lancers ÷ 6 » remplacé par « face 5 oubliée dans la somme » quand 6 ne divise pas le nombre de
+   lancers.
+5. **Méthodes** : M1 v2 a deux pièges de plus ; M1 v0, v2 et C2 v3 portent des nombres ; M3 et M4 v1 ont trois
+   options, M4 v0 quatre.
+6. **P4** : les deux saisies, puis le choix ; le décimal exact est accepté (0,375).
+7. **M3** reste sous 5-135 (« courbes et repères ») comme validé, mais deux de ses trois variations portent sur un
+   tableau et un diagramme circulaire.
+8. **P1** ressemble au modèle de 5e « Problème : quelle classe a la plus grande proportion ? » (proportionnalité, même
+   contexte du sport en club) ; titres différents. À voir à la relecture.
+9. **Publiés** : `06c07f43` v0 a deux erreurs (l'année voisine, l'année), comme le tableau ; v1 prend l'année
+   suivante. Replis des gardes hors tableau : n − 2 (`273050b8`), n + 2 (`d85ade81`), le nombre de parts
+   (`593cb70b`), 1/n, 1/3, 2/8 (`5d0dc0e5`), 100/n (`f4f0d076`), deux graduations plus loin (`eeba38c7`), une autre
+   colonne ou un autre âge (`c5aa0dd9`, `446c1b41`). Message commun à une erreur et à son repli là où la limite de 500
+   caractères l'impose (`eeba38c7`, `06c07f43`).
+
+Question à David : ces écarts, oui ? Recommandation : oui.

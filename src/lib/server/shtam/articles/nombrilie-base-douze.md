@@ -1,5 +1,5 @@
 ---
-title: Réforme — le Royaume passe en base 12 pour avoir plus de diviseurs, les Galopins réclament deux doigts de plus
+title: On ne peut plus compter sur ses doigts
 date: 2027-01-28
 author: cotice
 lede: Père Ubu trouvait que 10 « ne se partageait pas assez ». Désormais, on compte par douzaines. Les mains des Polonais, elles, n'ont pas été informées de la réforme.
@@ -11,12 +11,13 @@ La mise en œuvre s'annonce délicate. En base 12, il faut deux nouveaux chiffre
 
 Dans les écoles, la colère gronde. Les Galopins, qui comptaient sur leurs doigts, se retrouvent avec deux doigts de moins que de chiffres. Une délégation a été reçue au palais pour réclamer deux doigts supplémentaires par personne. Mère Ubu a proposé de les vendre. « Un doigt, une gidouille. Les orteils sont en promotion. »
 
-Le Capitaine Bordure, lui, s'adapte. Il fait désormais marcher ses Palotins au rythme de « gauche, droite, gauche, droite », douze fois. « C'est plus long, mais c'est plus divisible. »
+Le premier impôt en base 12 vient d'être levé : 10 gidouilles par foyer. Les Polonais ont payé sans protester. C'était le même chiffre que l'an dernier.
 
 ## Le vrai du faux
 
 Nous comptons en **base 10** (sans doute à cause de nos dix doigts), mais d'autres bases sont possibles.
 
-- **10** n'a que **4 diviseurs** (1, 2, 5, 10), alors que **12** en a **6** (1, 2, 3, 4, 6, 12). C'est pour cela qu'on trouve la base 12 dans les **douzaines** d'œufs, les **12 heures** de l'horloge ou les 12 mois.
-- En base 12, le nombre douze s'écrit « 10 » : un paquet de douze, et zéro unité. Il faut deux chiffres de plus pour dix et onze.
-- Les ordinateurs, eux, comptent en **base 2** (binaire). Les Babyloniens comptaient en base 60, dont il nous reste les 60 minutes d'une heure et les 360 degrés d'un tour.
+- **10** n'a que **4 diviseurs** (1, 2, 5, 10), alors que **12** en a **6** (1, 2, 3, 4, 6, 12). C'est pour cela qu'on trouve la base 12 dans les **douzaines** d'œufs ou les **12 heures** de l'horloge.
+- En base 12, le nombre douze s'écrit « 10 » : un paquet de douze, et zéro unité. Il faut deux chiffres de plus pour dix et onze. Et « 25 » vaut $2 \times 12 + 5 = 29$.
+- **L'impôt de Père Ubu** : « 10 » gidouilles en base 12, ce sont douze gidouilles. L'impôt a augmenté de deux gidouilles, sans changer de chiffre.
+- Les ordinateurs, eux, comptent en **base 2** (binaire). Les Babyloniens comptaient en base 60 (60 a 12 diviseurs, encore plus pratique), dont il nous reste les 60 minutes d'une heure et les 360 degrés d'un tour.

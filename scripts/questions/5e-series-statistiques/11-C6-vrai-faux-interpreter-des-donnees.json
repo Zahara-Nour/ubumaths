@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "5-136"
+	},
+	"title": "Cours : vrai ou faux sur l’interprétation des données",
+	"description": "Vrai ou faux : l’âge le plus fréquent est 14 ans, le plus grand (faux, effectifs tirés) ; le plus grand secteur représente la catégorie la plus nombreuse (vrai) ; la plus forte hausse est là où la courbe est la plus haute (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici l'âge des élèves du club de théâtre.\n\n| Âge (ans) | 11 | 12 | 13 | 14 |\n| --- | --- | --- | --- | --- |\n| Effectif | ${{a}}$ | ${{b}}$ | ${{c}}$ | ${{d}}$ |\n\nL'âge le plus fréquent est $14$ ans, puisque c'est le plus grand âge.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:a>b && a>c|{{a}}|{{if:b>c|{{b}}|{{c}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:a>b && a>c|11|{{if:b>c|12|13}}}}"
+				}
+			],
+			"conditions": ["a!=b", "a!=c", "a!=d", "b!=c", "b!=d", "c!=d", "d<m"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'âge le plus fréquent est celui qui a **le plus grand effectif**, pas le plus grand âge.",
+					"Le plus grand effectif est ${{m}}$ : l'âge le plus fréquent est $\\textcolor{{{color:primary}}}{ {{r}} }$ ans. Les élèves de $14$ ans ne sont que ${{d}}$."
+				]
+			},
+			"hint": "Quel âge a le plus grand effectif ?"
+		},
+		{
+			"statement": "Dans un diagramme circulaire, le plus grand secteur représente la catégorie la plus nombreuse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'angle d'un secteur est proportionnel à l'effectif de sa catégorie.",
+					"Le plus grand secteur est donc celui de la catégorie qui a le plus grand effectif."
+				]
+			},
+			"hint": "De quoi dépend l'angle d'un secteur ?"
+		},
+		{
+			"statement": "Sur un graphique, entre deux années qui se suivent, la hausse est la plus forte là où la courbe est la plus haute.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La hausse se lit sur **l'écart** d'une année à la suivante : c'est le segment qui monte le plus, pas le point le plus haut.",
+					"Par exemple, passer de $2$ à $6$ est une hausse de $4$, alors que passer de $9$ à $10$, plus haut sur le graphique, n'est qu'une hausse de $1$."
+				]
+			},
+			"hint": "Compare une hausse de $2$ à $6$ et une hausse de $9$ à $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "7",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "12",
+				"c": "7",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -145,8 +145,9 @@ describe('thèmes d’exercice', () => {
 				.select('theme_id', { count: 'exact', head: true });
 			expect(groups.data).toHaveLength(10);
 			expect(themes.data).toHaveLength(59);
-			// 585 lignes sur l'arbre de 2026-12-21 (même arbre en prod, vérifié)
-			expect(nodes.count).toBe(585);
+			// 585 lignes sur l'arbre de 2026-12-21 (même arbre en prod, vérifié),
+			// + 8 « avec coordonnées » sur les complexes et les matrices (20261221162159)
+			expect(nodes.count).toBe(593);
 		});
 
 		it('un prof ne crée ni ne modifie un thème', async () => {
@@ -264,6 +265,31 @@ describe('thèmes d’exercice', () => {
 				'geometrie-mesures',
 				'geometrie-plane'
 			]);
+		});
+
+		it('la géométrie des complexes et des matrices propose « Géométrie avec coordonnées »', async () => {
+			expect(
+				await themesOfNode([
+					'Nombres complexes',
+					'Interprétation géométrique',
+					'affixes et distances'
+				])
+			).toEqual(['complexes-geometrie', 'geometrie-avec-coordonnees', 'geometrie-plane']);
+			expect(
+				await themesOfNode([
+					'Nombres complexes',
+					'Interprétation géométrique',
+					"racines de l'unité"
+				])
+			).toEqual(['complexes-geometrie', 'geometrie-avec-coordonnees', 'geometrie-plane']);
+			expect(await themesOfNode(['Matrices', 'Transformations du plan'])).toEqual([
+				'calcul-matriciel',
+				'geometrie-avec-coordonnees',
+				'geometrie-transformations'
+			]);
+			expect(
+				await themesOfNode(['Matrices', 'Transformations du plan', "matrice d'une transformation"])
+			).toEqual(['calcul-matriciel', 'geometrie-avec-coordonnees', 'geometrie-transformations']);
 		});
 
 		it('« Géométrie sans coordonnées » n’a aucun nœud (règle du code)', async () => {
