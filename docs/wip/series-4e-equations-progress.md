@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : découpage et composition proposés, validation demandée._
+_Mis à jour le 2026-12-21 : découpage et composition validés ; phase 0 du lot proposée._
 
-- **État** : chapitre relevé (4 points), 31 modèles exportés et lus (15 retenus), page unique créée · **Prochaine
-  action** : réponse de David → phase 0 du lot (22 modèles neufs, 9 publiés à compléter) · **En attente de David** :
-  « oui » (ou corrections) sur la page et les 5 questions ci-dessous · **Pièges** : aucun · **Worktree / branche** :
-  aucun (journal sur `main`).
+- **État** : découpage et composition validés (« je valide », les 5 recommandations) · **Prochaine action** : réponse
+  de David sur la phase 0 → worktree `../ubumaths-wt-series-4e-equations`, lot (22 neufs, 9 publiés à compléter) ·
+  **En attente de David** : validation de la phase 0 ci-dessous · **Pièges** : aucun · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ---
 
@@ -76,7 +76,87 @@ mettre en équation), 5 vrai/faux (C2, C4, C6, C8, C10), 7 Méthodes (M1 à M7),
 5. Préparation de 5e (`niveauxPreparation: ["5"]`), et erreurs prévues des 9 publiés repris qui n'en ont pas (liste
    sur la page), dans le même lot ? Recommandation : oui.
 
+### Réponse de David (2026-12-21)
+
+« Je valide » : découpage, composition et les 5 recommandations (deux parties, bilans de 15 et 9 ; `fd20acd6` de 3e
+repris, `niveauxAcceptes: ["3"]` ; groupe « Équations en une étape » ; tableur en Applications dans le bilan et
+Algorithmes hors bilan ; Préparation de 5e et erreurs prévues des 9 publiés dans le lot).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-21)
+
+22 modèles neufs, en brouillon, `grades: ['4']`, un point de 4e par modèle, rangés sur le nœud de leur point (lu en
+base : « ax + b = c » `603fba3a` pour 4-024 ; « ax + b = cx + d » `3dc5bb7e` pour 4-025 et 4-071 ; « Équations :
+premier degré » `f4d9a099` pour 4-026). Titres libres en prod (vérifié, les 22). Question d'accès : personne ne lit
+rien de neuf (brouillons, visibles des seuls admin et prof).
+
+Formes : **Cours** = 5 cartes (`courseCard`, chacune un modèle à part) et 5 vrai/faux, `intent: "course"` ;
+**Méthodes** = choix **simple** sans calcul, ou étapes à ranger (bloc `ranger`), `intent: "method"` ; A1, T1, T2
+sans intention ; AL1, AL2 `intent: "algorithm"`, programme en pseudo-code dans un bloc ` ``` `, comme `a589c237`.
+Énoncés : phrases à trou (« La solution de l'équation est $?$. ») ; aucune consigne commune (aucun énoncé n'est une
+formule seule) ; `$$…$$` seulement en fin de phrase ; feuille de tableur en tableau Markdown, comme `5c092e43`,
+**vertical** (une ligne par valeur de x). Les cases choix, vrai/faux et à ranger n'ont pas d'erreur prévue (le piège
+de chaque option va dans la correction) ; chaque case à écrire en a trois, vérifiées par script sur tous les tirages.
+
+| Id  | Titre                                                            | Point | Variations                                                                                                       |
+| --- | ---------------------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------- |
+| C1  | Cours : équation et solution (carte)                             | 4-024 | carte : inconnue, deux membres, solution ; tester = calculer chaque membre et comparer ; 3 et 2x + 1 = 7         |
+| C2  | Cours : vrai ou faux sur la solution d'une équation              | 4-024 | 3 : 3 solution de 2x + 1 = 7 (vrai) ; calculer le seul membre de gauche (faux) ; −2 et x × x = 4 (vrai)          |
+| A1  | Choisir la solution d'une équation parmi quatre nombres          | 4-024 | 2 (ax + b = c ; ax + b = cx + d) : choix simple ; pièges : l'opposé, signe changé, un seul membre vrai           |
+| C3  | Cours : résoudre une équation en une étape (carte)               | 4-024 | carte : même opération sur les deux membres ; x + b, x − b, ax (solution c/a), x/a ; vérifier                    |
+| C4  | Cours : vrai ou faux sur les équations en une étape              | 4-024 | 3 : x + 5 = 2, ajouter 5 (faux) ; diviser par un même nombre non nul (vrai) ; 3x = 7 sans solution (faux)        |
+| M1  | Méthode : quelle opération pour résoudre en une étape ?          | 4-024 | 4 (x + b = c ; −ax = c ; x/a = c ; a − x = c) : choix simple de l'opération                                      |
+| C5  | Cours : résoudre ax + b = c (carte)                              | 4-024 | carte : enlever b des deux membres, diviser par a ; 3x + 5 = 17 ; a négatif : −2x = 6, x = −3                    |
+| C6  | Cours : vrai ou faux sur ax + b = c                              | 4-024 | 3 : soustraire 5 au seul membre de gauche (faux) ; 2x + 3 = 4 a pour solution 1/2 (vrai) ; −2x = 6, x = 3 (faux) |
+| M2  | Méthode : la première étape pour résoudre ax + b = c             | 4-024 | 3 (ax − b = c ; b − ax = c ; x/a + b = c) : choix simple de la première étape                                    |
+| M3  | Méthode : résoudre ax + b = c, les étapes                        | 4-024 | 2 (ax + b = c ; b − ax = c) : étapes à ranger                                                                    |
+| C7  | Cours : résoudre ax + b = cx + d (carte)                         | 4-025 | carte : regrouper les x (− cx des deux membres), puis ax + b = c ; développer d'abord ; 5x − 2 = 3x + 8          |
+| C8  | Cours : vrai ou faux sur ax + b = cx + d                         | 4-025 | 3 : − 3x donne 2x − 2 = 8 (vrai) ; passer 3x sans changer son signe (faux) ; développer 2(x + 3) d'abord (vrai)  |
+| M4  | Méthode : la première étape pour résoudre ax + b = cx + d        | 4-025 | 3 (ax − b = cx + d ; k(x − b) = cx + d ; b − x = cx + d) : choix simple                                          |
+| M5  | Méthode : résoudre ax + b = cx + d, les étapes                   | 4-025 | 2 (sans, avec parenthèses) : étapes à ranger                                                                     |
+| C9  | Cours : mettre un problème en équation (carte)                   | 4-071 | carte : choisir l'inconnue, exprimer, écrire, résoudre, vérifier dans l'énoncé, conclure                         |
+| C10 | Cours : vrai ou faux sur la mise en équation                     | 4-071 | 3 : dire ce que représente x (vrai) ; x = 7,5 séances est la réponse (faux) ; vérifier dans l'énoncé (vrai)      |
+| M6  | Méthode : mettre un problème en équation, les étapes             | 4-071 | 1 (tarifs de cinéma, nombres tirés) : étapes à ranger                                                            |
+| M7  | Méthode : exprimer une quantité en fonction de x                 | 4-071 | 2 (longueur = largeur + n ; âge dans x ans) : choix simple                                                       |
+| T1  | Tableur : chercher la solution d'une équation                    | 4-026 | 2 : colonnes x, ax + b, cx + d (x de 0 à 8) ; solution entière (case x) ; non entière (deux cases)               |
+| T2  | Tableur : la formule pour tester une équation                    | 4-026 | 2 : formule de ax + b en B2 (=3*A2+5) ; formule de l'écart (=B2-C2) : choix simple                               |
+| AL1 | Algorithme : un programme qui cherche la solution d'une équation | 4-026 | 2 : « le programme affiche ? » (case) ; « ce programme cherche… » (choix)                                        |
+| AL2 | Algorithme : compléter un programme qui cherche une solution     | 4-026 | 2 (choix) : la condition d'arrêt pour 2x + 9 = 5x ; le pas 0,1 pour une solution non entière                     |
+
+Pièges des options : ceux de la composition (`questions/series-4e-equations-composition.py`). A1 rangé sous 4-024
+même en v1 (ax + b = cx + d) : il teste des nombres, c'est l'automatisme « tester si un nombre vérifie une égalité ».
+
+**Erreurs prévues des modèles neufs** (cases à écrire) :
+
+| Modèle | Case                        | Erreurs prévues                                                                                     |
+| ------ | --------------------------- | --------------------------------------------------------------------------------------------------- |
+| T1 v0  | x                           | la valeur commune des deux colonnes ; le numéro de la ligne de la feuille ; la valeur de x suivante |
+| T1 v1  | entier inférieur, supérieur | les deux bornes échangées ; l'encadrement décalé d'une ligne ; la valeur d'une colonne à la place   |
+| AL1 v0 | ce qu'affiche le programme  | la valeur commune des deux membres ; x + 1 (un tour de trop) ; x − 1 (un tour de moins)             |
+
+**Erreurs prévues des publiés repris** (`export-question-templates.ts`, puis `update-published-questions.ts` par
+David). Relues sur les variables en prod : les listes de la composition sont précisées ici.
+
+| Modèle                                 | Var.    | Énoncé (réponse)                  | Erreurs prévues                                                  |
+| -------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------- |
+| `53b5e68d` ax = c entier               | v0 à v3 | ax = ab (b)                       | ab − a (soustrait) ; a × ab (multiplié) ; −b (signe)             |
+| `6a60ed10` ax = c en fraction          | v0, v1  | ax = b (b/a)                      | a/b (renversée) ; b − a ; a × b                                  |
+| `4466d293` x/a = c                     | v0, v1  | x/a = b (ab)                      | b/a (divisé) ; a + b ; −ab (signe)                               |
+| `d80e2e02` a − x = c                   | v0, v1  | (a + b) − x = a (b)               | 2a + b (ajouté) ; −b (signe) ; a (le second membre recopié)      |
+| `dcf060e6` ax + b = 0                  | v0 à v7 | huit écritures (±b/a)             | l'opposé de la solution ; a/b renversée (avec le signe) ; −b − a |
+| `8c173562` ax + b = cx + d             | v0      | cx + b = dx + a ((a − b)/(c − d)) | (a − b)/(c + d) ; (a + b)/(c − d) ; (b − a)/(c − d) (signe)      |
+| `5e2db3d1` tarifs                      | v1      | b + ax = cx (b/(c − a))           | b/(c + a) ; b/c ; b/a                                            |
+| `5e2db3d1` nombre pensé                | v3      | ax + b = cx + d ((d − b)/(a − c)) | (b − d)/(a − c) (signe) ; (d − b)/(a + c) ; d − b (non divisé)   |
+| `5e2db3d1` cuves                       | v4      | b + ax = d + cx ((d − b)/(a − c)) | (d − b)/(a + c) ; d − b (non divisé) ; (d + b)/(a − c)           |
+| `b5fb27b0` x + a = c (Préparation, 5e) | v0 à v3 | x + a = a + b (b)                 | 2a + b (ajouté) ; −b (signe) ; a + b (le second membre recopié)  |
+| `aca32223` ax = c (Préparation, 5e)    | v0, v1  | ax = ab (b)                       | ab − a (soustrait) ; a × ab (multiplié) ; ab (le second membre)  |
+
+Une erreur qui peut valoir la bonne réponse, une autre erreur de la case, ou un quotient décimal illimité sur un
+tirage est gardée par un `{{if}}` (repli sur une autre vraie erreur) ou retirée, et le journal le dira. Un agent
+`pedagogy-expert` (Sonnet) pour les 9 publiés ; contrôle par script que seuls `expectedErrors` et les specs ajoutées
+changent.
+
 ## Journal
 
 - 2026-12-21 : chapitre retrouvé, 4 points relevés, 31 modèles exportés et lus (15 retenus) ; erreurs prévues
   manquantes relevées ; page unique créée, validation demandée.
+- 2026-12-21 : découpage et composition validés (« je valide », les 5 recommandations) ; phase 0 du lot proposée.
