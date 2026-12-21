@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : phase 0, rien n'est codé. Tranchés : B, D, E, F ; catégories (Technique · Application · Synthèse · Recherche) ; format (Classique · QCM · Vrai ou faux) ; filtres (Q7) ; niveau calculé (Q8) ; **thèmes** (liste fermée à part de l'arbre, plusieurs par exercice, proposés depuis les nœuds via une table de correspondance, `topic` converti puis supprimé, Python/Tableur en tags) ; groupes Analyse, Calcul et algèbre, Géométrie, Probabilités et statistiques validés ; Expertes en discussion ; filtre par thèmes OU dans un groupe, ET entre groupes.
-- **Prochaine action** : noms des thèmes compréhensibles seuls (question posée, cf. « Groupes à part validés ») ; ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
-- **En attente de David** : règle « un nom de thème se comprend seul » et liste des renommages proposés.
+- **Prochaine action** : définitions des 4 catégories (proposées, à valider) et forme du filtre Notion ; puis ensuite doublons de l'arbre (liste déjà amorcée dans « Doublons de l'arbre expliqués »), puis table de correspondance thèmes ↔ nœuds, relecture, ADR, comportements attendus, découpage en PR.
+- **En attente de David** : définitions des catégories et réglages du filtre Notion (posés le 2026-12-21).
 - **Pièges** : `extern/` est ignoré par git, donc depuis ce worktree il faut le chemin absolu `/Users/david/Coding/js/ubumaths/extern/banque-bac/`. Ne jamais nommer la plateforme d'origine (hook `nom-interdit`). Les corrigés ont été retirés exprès : ne pas les re-télécharger.
 - **Worktree** : `/Users/david/Coding/js/ubumaths-wt-annales-bac`, branche `feat/annales-bac`.
 
@@ -225,6 +225,12 @@ Posé le 2026-12-20 : marquer un QCM, filtres de recherche, niveau d'un exercice
   d'une transformation : Transformations (grille) + Calcul matriciel. Total : 10 groupes, ~61 thèmes.
   **Remarque de David** : certains noms ne se comprennent pas seuls (« Forme algébrique » n'évoque pas les
   complexes) → noms à revoir.
+- **Noms des thèmes (David, 2026-12-21) : règle « un nom de thème se comprend sans son groupe »** (il paraît seul
+  sur la carte d'un exercice, en relecture, dans une fiche). Renommages validés : Complexes : forme algébrique ·
+  Complexes : module, argument, forme exponentielle · Complexes : équations polynomiales · Graphes : vocabulaire
+  et connexité · Systèmes linéaires et matrices (les systèmes 2×2 de 2nde/1re vont en Équations et inéquations)
+  · Géométrie : configurations · Géométrie : transformations · Géométrie : mesures · Géométrie avec coordonnées ·
+  Géométrie sans coordonnées.
 - **Liste des thèmes, état provisoire (2026-12-21), NON validée en entier** :
   1. _Analyse_ (19) : Généralités sur les fonctions · Fonctions de référence · Fonctions affines · Second
      degré · Dérivation · Optimisation · Exponentielle · Logarithme · Fonctions trigonométriques · Cercle
