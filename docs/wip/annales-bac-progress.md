@@ -496,3 +496,21 @@ centre, jour) ne suffisent pas à distinguer tous les sujets.
   ses exercices. Les lectures de `source` (page élève, PDF, bibliothèque, recherche, sauvegarde) restent telles
   quelles. Écarté : texte calculé à chaque lecture (chaque lecture à changer, recherche par mots aveugle jusqu'à la
   PR 5).
+
+### Réalisé (2026-12-21)
+
+- Migration `20261221170522_sujets_examen.sql` : `exam_papers` (examen = `source_types`, année, mois, centre, jour,
+  précision ; index unique sur les six, centre sans casse, absents égaux ; pas d'auteur, rien de personnel), champ
+  calculé `exam_paper_label` (seul endroit où le nom se fabrique), `exercises.exam_paper_id` +
+  `exam_exercise_number` (1 à 20, ensemble, unique par sujet, FK RESTRICT), trigger `exercises_exam_source`
+  (écrit `source`) et `exam_papers_rewrite_sources` (SECURITY DEFINER, réécrit `source` quand l'admin corrige).
+  Policies : lecture tous ; création prof ou admin ; modification et suppression admin.
+- Tests d'intégration `tests/integration/sujets-examen.test.ts` : 18 rouges sans la migration, verts avec.
+- `src/lib/exercises/exam-papers.ts` (sans import), `src/lib/server/exam-papers.ts`, `POST /api/exam-papers`
+  (double → sujet existant rendu, `existed: true`), `ExamSourceField.svelte` dans « Métadonnées » (année, puis
+  sujet de l'année, numéro, aperçu ; « Nouveau sujet »). PUT de l'exercice : sujet et numéro (Zod, ensemble),
+  numéro déjà pris → 409. Page « Nouvelle Corvée » : texte libre seulement.
+- Vu à l'écran (Playwright, compte prof, base locale) : choix d'un sujet de 2021, numéro 2, enregistrement, relu :
+  la base a écrit « Bac 2021 Amérique du Nord mai · exercice 2 » ; 0 erreur de console.
+- Laissé : renommer un type de source (`source_types.name`) ne réécrit pas les textes déjà écrits (rare, admin) ;
+  la sauvegarde admin (`exercise-backup.ts`) garde le texte, pas le sujet.

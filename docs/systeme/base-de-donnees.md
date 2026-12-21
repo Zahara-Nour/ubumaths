@@ -181,7 +181,8 @@ les `question_templates` publiés (réponses comprises : `/automaths` génère d
 `source_types` (contenu public des programmes, ADR 0020) et le rangement des exercices lisibles
 (`exercise_classifications`) ; la liste des thèmes d'exercice (`exercise_theme_groups`,
 `exercise_themes`, `exercise_theme_nodes`) et les thèmes des exercices lisibles
-(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les liens `question_template_points` des modèles **publiés** (recherche
+(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les sujets d'examen (`exam_papers`, champ calculé
+`exam_paper_label`, `20261221170522`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
@@ -465,6 +466,12 @@ _Vérifié le 2026-12-08._
     `exercise_classifications`, trigger `exercise_theme_links_active_theme` qui refuse un thème
     archivé en 23514), `exercise_theme_nodes` (correspondance dépliée, une ligne par nœud). Détail
     dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le 2026-12-21._
+  - Sujets d'examen (ADR 0058, `20261221170522`) : `exam_papers` (créés par le prof ou l'admin,
+    corrigés et supprimés par l'admin) ; `exercises.exam_paper_id` + `exam_exercise_number` ;
+    **`exercises.source` écrite par la base** quand l'exercice a un sujet (trigger
+    `exercises_exam_source`, et `exam_papers_rewrite_sources` en SECURITY DEFINER quand l'admin
+    corrige un sujet). Détail dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le
+    2026-12-21._
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`

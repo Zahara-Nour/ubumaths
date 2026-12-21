@@ -331,7 +331,9 @@ vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lectur
 l'exercice qui le proposent, jamais un thème archivé, et ajoute « Géométrie sans coordonnées » quand
 l'exercice a des nœuds de la branche Géométrie de l'arbre (`nodesUnderBranch` ; la géométrie des complexes et des matrices, elle, propose « avec coordonnées » par la correspondance) sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
 un thème choisi qu'aucun nœud ne propose ; `initialThemeSelection` coche tous les proposés tant
-qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), la traduction
+qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), les **sujets
+d'examen** (`exam-papers.ts`, sans import : précisions, mois, bornes, `examSourceText` pour l'aperçu
+seulement, le texte enregistré étant écrit par la base), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
 exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
