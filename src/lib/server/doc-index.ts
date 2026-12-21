@@ -74,10 +74,11 @@ export interface DocIndexEntry {
 // Constantes
 
 /**
- * Les rubriques, dans l'ordre de l'accueil et du menu (décision 5 du 2026-12-20 ; RGPD à part
- * le 2026-12-21).
+ * Les rubriques, dans l'ordre de l'accueil et du menu (décision 5 du 2026-12-20 ; RGPD à part et
+ * « Pour commencer » en tête, avec la carte des fonctionnalités seule, le 2026-12-21).
  */
 export const DOC_RUBRIQUES = [
+	{ slug: 'pour-commencer', name: 'Pour commencer', hint: null, icon: '🧭' },
 	{ slug: 'eleves', name: 'Élèves et classes', hint: null, icon: '🎓' },
 	{
 		slug: 'rgpd',

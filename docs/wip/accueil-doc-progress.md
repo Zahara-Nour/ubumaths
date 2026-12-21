@@ -6,17 +6,19 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21, rubrique RGPD à part mergée (#4379), chantier à clore._
+_Mis à jour le 2026-12-21, « Pour commencer » en tête (PR fix/accueil-doc-pour-commencer)._
 
-- **État** : lot 1 et lot 2 (#4371) sur `main`. 2026-12-21 : David juge la conformité mal placée
-  dans « Sous le capot » → nouvelle rubrique `rgpd` « Données personnelles (RGPD) », après
-  « Élèves et classes » (les 8 docs de `systeme/conformite/`). Rien en prod sans `pnpm deploy:prod`.
-- **Prochaine action** : sur go de David, clore : versement (journal → `docs/archive/wip/`).
-- **En attente de David** : son avis sur les deux autres choix de classement (outils de classe du
-  prof → « Élèves et classes » ; carte des fonctionnalités → « Le site public ») ; puis le go pour
-  clore.
+- **État** : lots 1 et 2 (#4371), rubrique RGPD à part (#4379) sur `main`. 2026-12-21 : la carte
+  des fonctionnalités quitte « Le site public » pour une rubrique `pour-commencer` en tête (choix
+  de David). Rien en prod sans `pnpm deploy:prod`.
+- **Prochaine action** : merger la PR, puis attendre David sur le point ouvert ci-dessous.
+- **En attente de David** : où ranger les outils d'organisation. « Les outils de classe du prof »
+  (tableau blanc, diaporamas, kanban) et « Le pomodoro et les documents du prof » sont dans « Élèves
+  et classes » ; David : « à réfléchir », à relier à la réflexion
+  [outils-organisation-idees.md](outils-organisation-idees.md) (Kanban, Pomodoro introuvables
+  pour l'élève). Puis le go pour clore (versement → `docs/archive/wip/`).
 - **Pièges** : `scripts/docs-index/a-reverifier.json` est réécrit par chaque `pnpm release`.
-- **Worktree** : aucun (retiré par `pr:merger`).
+- **Worktree** : `ubumaths-wt-accueil-doc-commencer` (retiré par `pr:merger`).
 
 ## Le problème (2026-12-20)
 
