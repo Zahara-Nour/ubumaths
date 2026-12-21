@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-21 : PR du lot #4394 mergée, écarts validés._
+_Mis à jour le 2026-12-21 : brouillons créés en prod, migration de rangement en PR._
 
-- **État** : 24 modèles neufs et erreurs de 11 publiés sur `main` (PR #4394) ; écarts à la phase 0 validés ·
-  **Prochaine action** : David crée les 24 brouillons en prod (`create-questions --publier`, `--dir` du worktree de
-  rangement), puis vérifier les ids écrits, migration de rangement (`--nom 5_series_statistiques`) · **En attente de
-  David** : la création des brouillons · **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la ferme trop tôt
-  (`question:specs` ne le voit pas) ; réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
+- **État** : 24 brouillons créés en prod par David (ids dans les fichiers) ; migration
+  `20261221170102_questions_5_series_statistiques_rangement_tags.sql` (24 rangés), test d'intégration vert, en PR ·
+  **Prochaine action** : merge, puis `db:migrate` par David, relecture dans `/dev/modeles?noeud=5&statut=draft` ·
+  **En attente de David** : `db:migrate` après le merge · **Pièges** : un `}}` LaTeX dans une branche de `{{if}}` la
+  ferme trop tôt ; réponse ou message d'erreur prévue ≤ 500 caractères · **Worktree / branche** :
   `../ubumaths-wt-series-5e-statistiques-rangement`, `feat/series-5e-statistiques-rangement`.
 
 ---
