@@ -38,6 +38,11 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 vi.mock('#lib/server/middleware/student-access.ts', () => ({
 	verifyTeacherStudent: async () => true
 }));
+/** Le client service (renvoi : réservation, empreinte) est le même faux client. */
+let serviceClient: unknown = null;
+vi.mock('#lib/server/serviceRoleClient.ts', () => ({
+	createServiceRoleClient: () => serviceClient
+}));
 
 interface Existing {
 	email_count: number;
@@ -136,6 +141,7 @@ function post(client: unknown) {
 }
 
 async function call(client: unknown): Promise<{ status: number }> {
+	serviceClient = client;
 	const { POST } = await import('../+server');
 	try {
 		const res = await POST(post(client));

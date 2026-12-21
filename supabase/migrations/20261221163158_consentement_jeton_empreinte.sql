@@ -21,11 +21,17 @@
 --     empreinte ; chaque renvoi du lien change l'empreinte, l'ancien lien cesse
 --     de marcher (décision de David, 2026-12-21).
 --
+--   - la garde Q76 (guard_parental_consent_proof) protège aussi l'empreinte :
+--     les rôles de l'API ne la changent plus (sinon un lien reçu par le parent
+--     d'un élève pourrait être déplacé sur la demande d'un autre élève) ; le
+--     renvoi du lien la change par le client service.
+--
 -- Question d'accès : personne ne gagne de lecture. La colonne en clair reste
 -- pour l'instant (lisible comme avant) ; elle sera retirée par une migration
 -- destructive après le deploy:prod du code qui ne la lit plus.
 --
 -- ROLLBACK :
+--   recréer guard_parental_consent_proof telle que dans 20261001220000_securite_points_mineurs.sql ;
 --   drop trigger if exists parental_consents_token_hash_trg on public.parental_consents;
 --   drop function if exists public.parental_consents_fill_token_hash();
 --   puis recréer get_consent_info et grant_parental_consent telles que dans
@@ -250,4 +256,49 @@ BEGIN
         'student_name', v_student_name
     );
 END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 4. La garde Q76 protège aussi l'empreinte du lien
+-- ---------------------------------------------------------------------------
+-- Corps de 20261001220000_securite_points_mineurs.sql, plus la ligne consent_token_hash.
+
+create or replace function public.guard_parental_consent_proof()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+	if current_user not in ('authenticated', 'anon') then
+		return new;
+	end if;
+
+	if tg_op = 'INSERT' then
+		if new.status is distinct from 'pending'::public.consent_status
+			or new.consent_ip is not null
+			or new.consent_user_agent is not null
+			or new.consent_given_at is not null then
+			raise exception 'Une demande de consentement se crée en attente, sans preuve : seul le lien envoyé au parent l''accorde.'
+				using errcode = '42501';
+		end if;
+		return new;
+	end if;
+
+	-- Une demande reste attachée à son élève et à son lien : sinon une preuve réelle
+	-- pourrait être déplacée vers un autre élève. Le lien, c'est désormais son empreinte :
+	-- seul le serveur la change (renvoi du lien, client service).
+	if new.consent_ip is distinct from old.consent_ip
+		or new.student_id is distinct from old.student_id
+		or new.consent_token is distinct from old.consent_token
+		or new.consent_token_hash is distinct from old.consent_token_hash
+		or new.consent_user_agent is distinct from old.consent_user_agent
+		or new.consent_given_at is distinct from old.consent_given_at
+		or (new.status = 'granted'::public.consent_status
+			and old.status is distinct from 'granted'::public.consent_status) then
+		raise exception 'La preuve du consentement n''est écrite que par le lien envoyé au parent.'
+			using errcode = '42501';
+	end if;
+
+	return new;
+end;
 $$;

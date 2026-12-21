@@ -43,6 +43,7 @@ import { z } from 'zod';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { verifyTeacherStudent } from '#lib/server/middleware/student-access.ts';
 import { sendConsentEmail, isBrevoConfigured } from '#lib/server/email/brevo.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/consent/send-email/+server');
@@ -221,7 +222,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// n'ait pas bougé : deux requêtes simultanées (double clic) ne passent pas toutes
 	// les deux. Zéro ligne rendue (course perdue, ou RLS qui refuse en silence) →
 	// rien ne part, sinon l'envoi échapperait au quota.
-	const { data: reserved, error: reserveError } = await supabase
+	// Client service : l'empreinte du lien n'est changée que par le serveur (garde Q76,
+	// sinon un lien reçu pour un élève pourrait être déplacé sur un autre). L'accès à
+	// l'élève est déjà vérifié, et la demande a été lue avec le client du prof (RLS).
+	const service = createServiceRoleClient();
+	const { data: reserved, error: reserveError } = await service
 		.from('parental_consents')
 		.update({ email_count: sentBefore + 1, consent_token_hash: link.hash })
 		.eq('id', requestId)
@@ -266,7 +271,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	if (!result.success) {
 		logger.error('[Send Consent Email] Brevo error:', result.error);
-		const { data: released, error: releaseError } = await supabase
+		const { data: released, error: releaseError } = await service
 			.from('parental_consents')
 			.update({ email_count: sentBefore, consent_token_hash: previousHash })
 			.eq('id', requestId)

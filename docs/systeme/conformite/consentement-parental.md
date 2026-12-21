@@ -55,7 +55,9 @@ verifie: 2026-12-08
 > le carnet et les invitations ; `get_consent_info` et `grant_parental_consent` cherchent la
 > demande par l'empreinte du code reçu. Chaque envoi, renvoi compris, fabrique donc un lien neuf :
 > le lien du courriel précédent cesse de marcher, sauf si l'envoi échoue (l'ancienne empreinte est
-> remise). Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
+> remise). Seul le serveur change l'empreinte d'une demande (client service) : la garde Q76 la
+> refuse aux rôles de l'API, sinon un lien reçu pour un élève pourrait être déplacé sur la demande
+> d'un autre. Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
 > encore. L'ancienne colonne en clair `consent_token` n'est plus lue ; elle sera retirée après la
 > mise en prod. Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
 
