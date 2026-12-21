@@ -1,0 +1,545 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Comparer des séries : moyenne, médiane, étendue",
+		"id": "8aac489a-92a8-40c4-a6b0-0e21cc0d9b6f"
+	},
+	"grade": "4",
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "fd7fbb1c-1554-4d1d-ac91-720d8bbf8fbb",
+			"title": "4e · Moyenne · Cours",
+			"series_type": "course",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Calculer les indicateurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la moyenne pondérée d'une série (carte)",
+					"templateId": "9dc7c5b6-312e-441a-9ff6-fe067375c1b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la moyenne pondérée",
+					"templateId": "1a2930a0-daf0-4b09-a886-8f6bd215ef48",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ebe4073f-3e9f-455b-b153-11a94ef722b7",
+			"title": "4e · Moyenne · Méthodes",
+			"series_type": "methods",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour une moyenne pondérée ?",
+					"templateId": "b87ddc0a-e85d-4451-a494-448abfc5afa6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d446ad00-d5e3-4afb-a1d7-54da20b56d8f",
+			"title": "4e · Moyenne · Applications",
+			"series_type": "applications",
+			"notion": "moyenne",
+			"notion_node_id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+			"group_name": "Moyenne",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Moyenne pondérée",
+					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				}
+			]
+		},
+		{
+			"id": "7703d0e9-9c9e-4338-bcd0-c8225b7e4941",
+			"title": "4e · Médiane · Cours",
+			"series_type": "course",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Calculer les indicateurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la médiane d'une petite série (carte)",
+					"templateId": "81861649-3b7e-465d-b9b1-247192212fb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane d'une petite série",
+					"templateId": "1bbc3600-b6b1-4b94-bc18-87861507b9dd",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b03e23b5-00d6-48b1-8cbe-2a65afb1e3f8",
+			"title": "4e · Médiane · Méthodes",
+			"series_type": "methods",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver la médiane d'une petite série, les étapes",
+					"templateId": "8651bc70-2738-4cc8-bc63-455438f133ed",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la place de la médiane dans une série rangée",
+					"templateId": "2686d244-33fe-4c26-98ca-71e0c9f98aa0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2481cf0e-cb4d-4d99-8277-d4f36ed46452",
+			"title": "4e · Médiane · Applications",
+			"series_type": "applications",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer la médiane",
+					"templateId": "b2908d52-9b12-478e-a0d9-acebce7b013f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "c123f95a-aa8a-4649-81c6-f1519423e393",
+			"title": "4e · Étendue · Cours",
+			"series_type": "course",
+			"notion": "étendue",
+			"notion_node_id": "ea03e599-1f39-4172-a5b7-1a78e670b4a8",
+			"group_name": "Étendue",
+			"part_name": "Calculer les indicateurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'étendue d'une série (carte)",
+					"templateId": "b4c64f82-2877-4d9e-aac3-fdc3a7142458",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'étendue",
+					"templateId": "69d4bd08-1038-4d3c-b24e-2f9ca96bae3e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c06ccc63-b97a-4663-be90-0906748a4173",
+			"title": "4e · Étendue · Méthodes",
+			"series_type": "methods",
+			"notion": "étendue",
+			"notion_node_id": "ea03e599-1f39-4172-a5b7-1a78e670b4a8",
+			"group_name": "Étendue",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer et interpréter une étendue",
+					"templateId": "d1de1135-32f1-40e2-ba00-d8425315d352",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "78233099-c849-4ec8-8723-351d9e6360ac",
+			"title": "4e · Étendue · Applications",
+			"series_type": "applications",
+			"notion": "étendue",
+			"notion_node_id": "ea03e599-1f39-4172-a5b7-1a78e670b4a8",
+			"group_name": "Étendue",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une étendue",
+					"templateId": "4604b429-1559-4406-800a-4d73340c8b8a",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Interpréter une étendue",
+					"templateId": "e4d9eb0f-a896-45f4-af15-12a737b2da5a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "ec43af1e-15b6-4623-9279-e54ea4adf457",
+			"title": "4e · Avec le tableur · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Avec le tableur",
+			"part_name": "Calculer les indicateurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Formules du tableur",
+					"templateId": "5c092e43-3bb3-4f5d-8eaf-5f9da9a70039",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "c1caf4fc-690f-4e0d-af9a-ba52ef57aeaf",
+			"title": "4e · Calculer les indicateurs · Bilan",
+			"series_type": "review",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"part_name": "Calculer les indicateurs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Moyenne pondérée",
+					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Déterminer la médiane",
+					"templateId": "b2908d52-9b12-478e-a0d9-acebce7b013f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Calculer une étendue",
+					"templateId": "4604b429-1559-4406-800a-4d73340c8b8a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Interpréter une étendue",
+					"templateId": "e4d9eb0f-a896-45f4-af15-12a737b2da5a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Formules du tableur",
+					"templateId": "5c092e43-3bb3-4f5d-8eaf-5f9da9a70039",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la moyenne pondérée",
+					"templateId": "1a2930a0-daf0-4b09-a886-8f6bd215ef48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour une moyenne pondérée ?",
+					"templateId": "b87ddc0a-e85d-4451-a494-448abfc5afa6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane d'une petite série",
+					"templateId": "1bbc3600-b6b1-4b94-bc18-87861507b9dd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la place de la médiane dans une série rangée",
+					"templateId": "2686d244-33fe-4c26-98ca-71e0c9f98aa0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'étendue",
+					"templateId": "69d4bd08-1038-4d3c-b24e-2f9ca96bae3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer et interpréter une étendue",
+					"templateId": "d1de1135-32f1-40e2-ba00-d8425315d352",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6154ab48-1d93-455b-b9f1-ced5ab0576da",
+			"title": "4e · Valeur extrême · Cours",
+			"series_type": "course",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Valeur extrême",
+			"part_name": "Interpréter et comparer",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : une valeur extrême dans une série (carte)",
+					"templateId": "e8f650ad-448d-458b-a914-b44fc8256b6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une valeur extrême",
+					"templateId": "cb06ebad-dd06-43a4-bddd-caa70a0427ae",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c7ef32bc-6a34-48bf-b81b-8631f4f2c28b",
+			"title": "4e · Valeur extrême · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Valeur extrême",
+			"part_name": "Interpréter et comparer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ajouter une valeur extrême",
+					"templateId": "410c104b-81cd-4a6b-8796-01a303d88f54",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "2666ae49-2676-42b2-a9bf-259e5034bb51",
+			"title": "4e · Comparer deux séries · Méthodes",
+			"series_type": "methods",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Interpréter et comparer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel indicateur pour comparer deux séries ?",
+					"templateId": "fc2b95ec-9afe-47f6-bc7f-d16e0017babe",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "20db2913-bf54-45c0-a8b2-a627c7fc1def",
+			"title": "4e · Comparer deux séries · Problèmes",
+			"series_type": "problems",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Interpréter et comparer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux séries",
+					"templateId": "3afa8d97-c45c-49af-b1f2-6a42dc9d93e2",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Deux séries : même moyenne, même médiane ?",
+					"templateId": "10559df3-81ca-4497-87ee-a242b76cd8fc",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problème : comparer les moyennes de deux classes",
+					"templateId": "53455fbb-d35c-4b9e-bd21-283bb1747c18",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bb08274f-3db1-47bd-bf24-11d16a4faaeb",
+			"title": "4e · Problèmes avec les indicateurs · Problèmes",
+			"series_type": "problems",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Problèmes avec les indicateurs",
+			"part_name": "Interpréter et comparer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec les indicateurs",
+					"templateId": "7bb351d0-be4f-4b90-a70c-471560537518",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problème : un effectif effacé, puis la moyenne",
+					"templateId": "9b450250-c211-4509-abfe-c1d0bde9a9ce",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f65cd80c-3dc2-4881-96a8-e3f2ab585d6f",
+			"title": "4e · Interpréter et comparer · Bilan",
+			"series_type": "review",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"part_name": "Interpréter et comparer",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Ajouter une valeur extrême",
+					"templateId": "410c104b-81cd-4a6b-8796-01a303d88f54",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Comparer deux séries",
+					"templateId": "3afa8d97-c45c-49af-b1f2-6a42dc9d93e2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Deux séries : même moyenne, même médiane ?",
+					"templateId": "10559df3-81ca-4497-87ee-a242b76cd8fc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Problèmes avec les indicateurs",
+					"templateId": "7bb351d0-be4f-4b90-a70c-471560537518",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une valeur extrême",
+					"templateId": "cb06ebad-dd06-43a4-bddd-caa70a0427ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel indicateur pour comparer deux séries ?",
+					"templateId": "fc2b95ec-9afe-47f6-bc7f-d16e0017babe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer les moyennes de deux classes",
+					"templateId": "53455fbb-d35c-4b9e-bd21-283bb1747c18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un effectif effacé, puis la moyenne",
+					"templateId": "9b450250-c211-4509-abfe-c1d0bde9a9ce",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8330e453-cbe7-45b7-af3d-ff652815e57b",
+			"title": "4e · Préparation · Moyenne et fréquences en 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une moyenne",
+					"templateId": "c73289f0-0dbc-44d4-b66b-f88afb4960d4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une moyenne non entière",
+					"templateId": "087c7c9c-e359-4f9a-8ef8-7cf7b29c1730",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Interpréter une moyenne",
+					"templateId": "8190200a-4e24-41b2-b53d-e317a1fb1d7e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une fréquence",
+					"templateId": "21ebfb57-d44b-4be7-878e-d159fefda924",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
