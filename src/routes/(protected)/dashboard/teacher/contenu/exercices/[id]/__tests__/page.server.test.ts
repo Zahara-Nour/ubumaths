@@ -66,6 +66,33 @@ vi.mock('#lib/server/exercise-versions.ts', () => ({
 
 import { load } from '../+page.server';
 
+// Thèmes (ADR 0058) : « Calcul numérique » proposé par la sous-notion Addition.
+const THEME_GROUP = {
+	id: 'g-calcul',
+	key: 'calcul-algebre',
+	name: 'Calcul et algèbre',
+	position: 2
+};
+const THEMES = [
+	{
+		id: 't-calcul',
+		key: 'calcul-numerique',
+		name: 'Calcul numérique',
+		group_id: 'g-calcul',
+		position: 1,
+		archived_at: null
+	},
+	{
+		id: 't-litteral',
+		key: 'calcul-litteral',
+		name: 'Calcul littéral',
+		group_id: 'g-calcul',
+		position: 2,
+		archived_at: null
+	}
+];
+const THEME_NODES = [{ theme_id: 't-calcul', node_id: 's-addition' }];
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -81,7 +108,8 @@ async function loadWith(
 	grades: string[],
 	nodeIds: string[],
 	taggedPointIds: string[] = [],
-	search = ''
+	search = '',
+	themeIds: string[] = []
 ) {
 	exercise.grades = grades;
 	const fake = createFakeSupabase((table, calls) => {
@@ -92,6 +120,12 @@ async function loadWith(
 		}
 		if (table === 'exercise_curriculum_points') {
 			return { data: taggedPointIds.map((point_id) => ({ point_id })) };
+		}
+		if (table === 'exercise_theme_groups') return { data: [THEME_GROUP] };
+		if (table === 'exercise_themes') return { data: THEMES };
+		if (table === 'exercise_theme_nodes') return { data: THEME_NODES };
+		if (table === 'exercise_theme_links') {
+			return { data: themeIds.map((theme_id) => ({ theme_id })) };
 		}
 		throw new Error(`Table inattendue : ${table}`);
 	});
@@ -198,5 +232,23 @@ describe('version ouverte (ADR 0044)', () => {
 	it('?version= l’emporte sur la fiche', async () => {
 		const data = await loadWith(['5'], [], [], `?fiche=${WORKSHEET_ID}&version=2`);
 		expect(data.editedVersionId).toBe('v2');
+	});
+});
+
+describe('édition d’un exercice — thèmes (ADR 0058)', () => {
+	it('rend la liste des thèmes, ceux choisis et ceux que ses nœuds proposent', async () => {
+		const result = await loadWith(['5'], ['s-addition'], [], '', ['t-litteral']);
+		expect(result.themeGroups).toEqual([THEME_GROUP]);
+		expect(result.themes.map((t) => [t.id, t.archived])).toEqual([
+			['t-calcul', false],
+			['t-litteral', false]
+		]);
+		expect(result.themeIds).toEqual(['t-litteral']);
+		expect(result.themeProposals).toEqual([{ theme_id: 't-calcul', count: 1 }]);
+	});
+
+	it('non rangé : aucune proposition', async () => {
+		const result = await loadWith(['5'], []);
+		expect(result.themeProposals).toEqual([]);
 	});
 });
