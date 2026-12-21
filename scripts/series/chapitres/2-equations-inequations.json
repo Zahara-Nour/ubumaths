@@ -645,6 +645,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : résoudre ax + b = c (carte)",
+					"templateId": "a0dab45c-6443-4d0b-b5e3-c871f69c4c14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : résoudre ax + b = cx + d (carte)",
+					"templateId": "48b84d05-449a-43b2-8815-7e63636fb592",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : raisonner par analyse-synthèse",
 					"templateId": "2ceb0932-8669-48c2-baf5-846139f74f4c",
 					"quantity": 1,
