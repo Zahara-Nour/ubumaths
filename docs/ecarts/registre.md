@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V357 · L239 · M81 · C71 · D62 · T56 · E123
+Derniers numéros : V357 · L239 · M81 · C71 · D62 · T57 · E123
 
 ## Écarts
 
@@ -796,3 +796,4 @@ Derniers numéros : V357 · L239 · M81 · C71 · D62 · T56 · E123
 - V356 · bug visible · conformite · page des consentements du prof : l'étiquette d'un élève dispensé affiche « not_required », en anglais (getStatusBadge n'a pas ce cas) · preuve : à la main · à faire
 - V357 · bug visible · calculatrice · un exposant de deux chiffres tapé au clavier s'affiche mal : 2^20 montre « 2²0 » dans le champ et dans l'historique, alors que le calcul fait bien 2 puissance 20 (1 048 576) ; le champ sort de l'exposant après un chiffre (smartSuperscript de MathLive) et garde 2^20 sans accolades · preuve : à la main · à faire
 - T56 · RGPD · conformite · accord des parents : le prof ou l'admin peut poser profiles.consent_granted_at sur un élève sans demande ni preuve (guard_profile_consent_fields les laisse passer, par PostgREST direct) ; limite déjà décrite dans consentement-parental.md, à trancher. Relevé par l'audit de la PR #4454, 2026-12-22 · preuve : à la main · à faire
+- T57 · RGPD · Atelier · Test de vitesse fragile sur un runner chargé : « ECARTYPE de 200 valeurs… (< 400 ms) » (`src/lib/atelier/__tests__/formules-tableur.test.ts:383`) mesuré à 446 ms en CI (PR #4455, sans rapport), 169 ms au plus d'après son commentaire ; compter les calculs de la moyenne plutôt que la durée · preuve : à la main · à faire
